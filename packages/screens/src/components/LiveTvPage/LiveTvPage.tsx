@@ -7,6 +7,8 @@ import { ScopedField } from '@ValenceUI/ScopedField';
 import { Spinner } from '@ValenceUI/Spinner';
 import { notify } from '@ValenceUI/notify';
 import { useKeepLiveChannel } from '@ValenceClient/live/useKeepLiveChannel';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile';
 import { narrowLiveChannels } from '@ValenceClient/live/narrowLiveChannels';
 import { onNowAndNext } from '@ValenceClient/live/onNowAndNext';
 import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
@@ -45,11 +47,13 @@ const failedToKeep = () => {
  * until somebody asks to watch. A channel whose provider keeps its earlier programmes is marked in
  * the list and the guide, with a way to its earlier programmes that does not play it live first;
  * they are listed under the player to catch up on, and choosing another channel goes back to live.
+ * A kids' profile, which live TV is kept from, is told so calmly instead.
  */
 const LiveTvPage = () => {
   const { from, until, now } = useLiveWindow();
   const query = liveQueries.guide(new Date(from).toISOString(), new Date(until).toISOString());
-  const guide = useQuery(query);
+  const isKids = useIsWatchingKids();
+  const guide = useQuery({ ...query, enabled: !isKids });
   const [chosenId, setChosenId] = useState<string | null>(readLastChannel);
   const [showing, setShowing] = useState<string>(ALL);
   const [search, setSearch] = useState('');
@@ -90,6 +94,10 @@ const LiveTvPage = () => {
       catchUpList.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   };
+
+  if (isKids) {
+    return <NotOnAKidsProfile />;
+  }
 
   if (guide.isError) {
     return (

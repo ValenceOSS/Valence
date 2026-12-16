@@ -129,6 +129,7 @@ import type { PlaybackStartReason } from '@ValenceContracts/schemas/PlaybackStar
 import type { Converted } from '@ValenceContracts/schemas/Converted';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
+import { useScreenTimeNote } from '@ValenceClient/screenTime/useScreenTimeNote';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { placeToCarryOnFrom } from '@ValenceClient/offline/placeToCarryOnFrom';
@@ -357,7 +358,8 @@ const styles = StyleSheet.create({
  * @param watchParty - The watch party this phone holds. Where it is watching this, the film is kept
  * in step with the room — playing, pausing and moving go to the room rather than straight to the
  * player, and what the others did is said over the picture — and the party is opened from the
- * controls, to start one, see who is in it or leave. A copy kept on the phone is never in one.
+ * controls, to start one, see who is in it or leave. A copy kept on the phone is never in one, and
+ * a profile the owner keeps from parties is offered none.
  */
 const Watching = ({
   mediaId,
@@ -374,7 +376,10 @@ const Watching = ({
 }: WatchingProps) => {
   const cache = useQueryClient();
   const watcher = useWatchingProfile();
-  const skipsIntros = useQuery(profileQueries.watching()).data?.skipsIntros === true;
+  const watchingProfile = useQuery(profileQueries.watching()).data;
+  const skipsIntros = watchingProfile?.skipsIntros === true;
+  const mayJoinParties = watchingProfile?.mayJoinParties !== false;
+  const screenTimeNote = useScreenTimeNote();
   const watcherNow = useRef(watcher);
 
   useEffect(() => {
@@ -1663,6 +1668,7 @@ const Watching = ({
             },
             ...(chromecast.isOffered ? { onCast: chromecast.choose } : {}),
             castingTo: chromecast.deviceName,
+            screenTimeNote,
             onTouched: keepThemUp,
             onClose: onDone,
             onLock: () => {
@@ -1699,7 +1705,7 @@ const Watching = ({
                     onChooseEpisode(following.id);
                   },
             onParty:
-              isKept || watchParty === undefined
+              isKept || watchParty === undefined || !mayJoinParties
                 ? undefined
                 : () => {
                     setPanel('party');

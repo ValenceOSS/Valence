@@ -3,6 +3,15 @@ import { createMemoryProfileLimits } from './createMemoryProfileLimits';
 
 const CEILING = { libraryId: 'films', maximumAge: 12, allowsUnrated: false };
 
+const FILM = { kind: 'item', subjectId: 'arrival' } as const;
+
+const SHOW = { kind: 'series', subjectId: 'a-show' } as const;
+
+const TITLES = {
+  items: [{ id: 'arrival', title: 'Arrival' }],
+  series: [{ id: 'a-show', title: 'A Show' }],
+};
+
 describe('createMemoryProfileLimits', () => {
   it('keeps a profile out of nothing until somebody says otherwise', async () => {
     const limits = createMemoryProfileLimits();
@@ -89,5 +98,66 @@ describe('createMemoryProfileLimits', () => {
     await limits.clearCeiling('kid', 'films');
 
     await expect(limits.refusedLibraries('kid')).resolves.toEqual(['films']);
+  });
+
+  it('allows or denies a single title for a profile, newest first, once per title', async () => {
+    const limits = createMemoryProfileLimits(TITLES);
+
+    await expect(limits.titleExceptionsFor('kid')).resolves.toEqual([]);
+    await expect(limits.setTitleException('kid', FILM, 'allow')).resolves.toBe(true);
+    await expect(limits.setTitleException('kid', SHOW, 'allow')).resolves.toBe(true);
+    await expect(limits.setTitleException('kid', FILM, 'deny')).resolves.toBe(true);
+
+    await expect(limits.titleExceptionsFor('kid')).resolves.toEqual([
+      {
+        kind: 'item',
+        subjectId: 'arrival',
+        title: 'Arrival',
+        effect: 'deny',
+        artworkMediaId: 'arrival',
+      },
+      {
+        kind: 'series',
+        subjectId: 'a-show',
+        title: 'A Show',
+        effect: 'allow',
+        artworkMediaId: null,
+      },
+    ]);
+    await expect(limits.titleExceptionsFor('parent')).resolves.toEqual([]);
+  });
+
+  it('has nothing to allow or deny that it does not know of', async () => {
+    const limits = createMemoryProfileLimits(TITLES);
+
+    await expect(
+      limits.setTitleException('kid', { kind: 'item', subjectId: 'a-show' }, 'deny'),
+    ).resolves.toBe(false);
+    await expect(
+      limits.setTitleException('kid', { kind: 'series', subjectId: 'nowhere' }, 'deny'),
+    ).resolves.toBe(false);
+    await expect(createMemoryProfileLimits().setTitleException('kid', FILM, 'deny')).resolves.toBe(
+      false,
+    );
+    await expect(limits.titleExceptionsFor('kid')).resolves.toEqual([]);
+  });
+
+  it('forgets a single title, saying whether there was one to forget', async () => {
+    const limits = createMemoryProfileLimits(TITLES);
+
+    await limits.setTitleException('kid', FILM, 'deny');
+    await limits.setTitleException('kid', SHOW, 'deny');
+
+    await expect(limits.clearTitleException('kid', FILM)).resolves.toBe(true);
+    await expect(limits.clearTitleException('kid', FILM)).resolves.toBe(false);
+    await expect(limits.titleExceptionsFor('kid')).resolves.toEqual([
+      {
+        kind: 'series',
+        subjectId: 'a-show',
+        title: 'A Show',
+        effect: 'deny',
+        artworkMediaId: null,
+      },
+    ]);
   });
 });

@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import * as RadixHoverCard from '@radix-ui/react-hover-card';
 import { cn } from '@ValenceUI/cn';
 import { POPUP_MOTION } from '@ValenceUI/animations/motion';
@@ -7,7 +8,9 @@ import type { HoverCardProps } from './HoverCard.types';
 /**
  * Shows more about whatever the pointer has stopped on, without anything being pressed — a
  * description, a cast list, what a figure is measured over. Appears after a pause rather than at
- * once, so crossing a row of things does not flash a card on each of them.
+ * once, so crossing a row of things does not flash a card on each of them. A pointer only counts once
+ * it has moved over the thing, so one left resting where something else was pressed — a menu item
+ * that opened the page this card is on — does not open it by itself.
  *
  * @param children - The thing being hovered.
  * @param detail - What to show about it.
@@ -32,11 +35,28 @@ const HoverCard = ({
   className,
 }: HoverCardProps) => {
   const portalContainer = usePortalContainer();
+  const [isOpen, setIsOpen] = useState(false);
+  const isMeantRef = useRef(false);
+
+  const mean = () => {
+    isMeantRef.current = true;
+  };
 
   return (
-    <RadixHoverCard.Root openDelay={openDelayMs} closeDelay={isBlock ? 0 : 300}>
+    <RadixHoverCard.Root
+      open={isOpen}
+      onOpenChange={(next) => {
+        if (!next || isMeantRef.current) {
+          setIsOpen(next);
+        }
+      }}
+      openDelay={openDelayMs}
+      closeDelay={isBlock ? 0 : 300}
+    >
       <RadixHoverCard.Trigger asChild>
         <span
+          onPointerMove={mean}
+          onFocus={mean}
           className={cn('cursor-default', isBlock ? 'block' : 'inline-flex items-center gap-2')}
         >
           {children}

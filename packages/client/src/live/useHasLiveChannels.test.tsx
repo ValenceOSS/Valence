@@ -8,7 +8,12 @@ import type { LiveChannel } from '@ValenceContracts/schemas/LiveTv';
 
 const readFromServer = vi.hoisted(() => vi.fn());
 
+const isKids = vi.hoisted(() => ({ now: false }));
+
 vi.mock('@ValenceClient/query/readFromServer', () => ({ readFromServer }));
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => isKids.now,
+}));
 
 const guideOf = (channels: LiveChannel[]) => ({ hasProxy: false, channels, programmes: [] });
 
@@ -34,6 +39,21 @@ const drawn = () => {
 describe('useHasLiveChannels', () => {
   beforeEach(() => {
     readFromServer.mockReset();
+    isKids.now = false;
+  });
+
+  it('never asks while a kids’ profile is watching, since live channels have no age limit', async () => {
+    isKids.now = true;
+    readFromServer.mockResolvedValue(guideOf([aLiveChannel()]));
+
+    const { hook } = drawn();
+
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(readFromServer).not.toHaveBeenCalled();
+    expect(hook.result.current).toBe(false);
   });
 
   afterEach(() => {

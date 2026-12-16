@@ -25,7 +25,8 @@ const styles = StyleSheet.create({
  * without one while the next screen is being drawn — which, for the library after signing in, is
  * long enough to see. When the next screen's mark has found its place, this glides there and hands
  * over, setting off at once and settling quickly, so it keeps up with the screen changing around
- * it rather than trailing behind. A mark nobody takes up within a few seconds fades away.
+ * it rather than trailing behind. A mark nobody takes up within a few seconds fades away, and one
+ * no screen is to take up fades away at once.
  */
 const TheFlyingMark = () => {
   const way = useContext(THE_MARKS_PLACE);
@@ -89,7 +90,22 @@ const TheFlyingMark = () => {
       return true;
     };
 
-    way.flyWith({ leave, land });
+    const letGo = () => {
+      if (held.current === null) {
+        return;
+      }
+
+      held.current = null;
+      Animated.timing(shown, {
+        toValue: 0,
+        duration: FADES_OVER,
+        useNativeDriver: true,
+      }).start(() => {
+        setAt(null);
+      });
+    };
+
+    way.flyWith({ leave, land, letGo });
 
     return () => {
       way.flyWith(null);

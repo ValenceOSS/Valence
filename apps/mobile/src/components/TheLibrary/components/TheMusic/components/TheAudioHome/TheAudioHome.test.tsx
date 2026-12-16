@@ -11,6 +11,7 @@ import { fetchListening } from '@ValenceClient/books/fetchListening';
 import { fetchAudiobookDiscovery } from '@ValenceClient/books/fetchAudiobookDiscovery';
 import { fetchMyPodcasts } from '@ValenceClient/podcasts/fetchPodcasts';
 import { fetchMyRadio } from '@ValenceClient/radio/fetchRadio';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { anAlbum } from '@ValenceMobile/testing/anAlbum';
 import { anArtist } from '@ValenceMobile/testing/anArtist';
 import { aPlaylist } from '@ValenceMobile/testing/aPlaylist';
@@ -37,6 +38,19 @@ jest.mock('@ValenceClient/radio/fetchRadio');
 jest.mock('@ValenceClient/podcasts/usePlayEpisode', () => ({
   usePlayEpisode: () => mockPlayEpisode,
 }));
+jest.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: jest.fn(() => false),
+}));
+jest.mock('@ValenceClient/library/useStockedKinds', () => ({
+  useStockedKinds: () => ({
+    films: true,
+    shows: true,
+    books: true,
+    audiobooks: true,
+    music: true,
+  }),
+}));
+
 jest.mock('@ValenceClient/radio/usePlayStation', () => ({
   usePlayStation: () => mockPlayStation,
 }));
@@ -99,6 +113,7 @@ const places = () => ({
 
 beforeEach(() => {
   installPlatform(aFakePlatform());
+  jest.mocked(useIsWatchingKids).mockReturnValue(false);
   jest.mocked(fetchAlbums).mockResolvedValue([anAlbum()]);
   jest.mocked(fetchArtists).mockResolvedValue([anArtist({ isFavourite: true })]);
   jest.mocked(fetchLiked).mockResolvedValue([]);
@@ -169,6 +184,18 @@ describe('TheAudioHome', () => {
     ]) {
       expect(await drawn.findByText(heading)).toBeTruthy();
     }
+  });
+
+  it('shows a kids’ profile no podcast episodes, and asks for none', async () => {
+    jest.mocked(useIsWatchingKids).mockReturnValue(true);
+    jest.mocked(fetchMyPodcasts).mockClear();
+
+    const drawn = await render(<TheAudioHome {...places()} />, { wrapper: CacheScope });
+
+    expect(await drawn.findByText('Your playlists')).toBeTruthy();
+    expect(drawn.queryByText('New episodes')).toBeNull();
+    expect(drawn.queryByText('Half Heard')).toBeNull();
+    expect(fetchMyPodcasts).not.toHaveBeenCalled();
   });
 
   it('opens and plays what is chosen', async () => {

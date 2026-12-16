@@ -4,6 +4,7 @@ import { serveRadio } from './serveRadio';
 import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
 import type { RadioIcon } from '@ValenceServer/radio/RadioStore';
 import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
+import type { ScreenTimeClock } from '@ValenceServer/screenTime/createScreenTimeClock';
 
 const aStation = (key: string, more: Partial<RadioStation> = {}): RadioStation => ({
   key,
@@ -177,6 +178,34 @@ describe('serveRadio', () => {
       (await app.request('/api/radio/stream?url=https://example.test/dead', AS_PAT)).status,
     ).toBe(502);
     expect((await app.request('/api/radio/stream?url=nonsense', AS_PAT)).status).toBe(400);
+  });
+
+  it('starts no station for a profile whose screen time is up or whose bedtime it is', async () => {
+    const radio = someRadio();
+    const app = new OpenAPIHono();
+    const mayStart = vi.fn<ScreenTimeClock['mayStart']>((profileId) =>
+      Promise.resolve(profileId === 'kid' ? 'up' : null),
+    );
+
+    serveRadio(app, {
+      radio,
+      readProfileId: (headers) => Promise.resolve(headers.get('x-profile')),
+      screenTimeClock: { mayStart },
+    });
+
+    const kept = await app.request('/api/radio/stream?url=https://example.test/live', {
+      headers: { 'x-profile': 'kid' },
+    });
+
+    expect(kept.status).toBe(403);
+    await expect(kept.json()).resolves.toMatchObject({
+      code: 'error.playback.screenTimeIsUpForToday',
+    });
+    expect(radio.relay.open).not.toHaveBeenCalled();
+    expect(mayStart).toHaveBeenCalledWith('kid', null, 'music', 'https://example.test/live');
+    expect(
+      (await app.request('/api/radio/stream?url=https://example.test/live', AS_PAT)).status,
+    ).toBe(200);
   });
 
   it('turns away anybody not signed in', async () => {

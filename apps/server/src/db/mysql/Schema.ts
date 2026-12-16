@@ -2,6 +2,7 @@ import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFr
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
+import { SCREEN_TIME_COUNTS, SCREEN_TIME_ENDINGS } from '@ValenceContracts/schemas/ScreenTime';
 import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
 import { sql } from 'drizzle-orm';
 import {
@@ -260,6 +261,10 @@ const viewerProfile = mysqlTable(
     pinFailures: int('pinFailures').notNull().default(0),
     pinLockedUntil: moment('pinLockedUntil'),
     mayRequest: boolean('mayRequest').notNull().default(true),
+    isKids: boolean('isKids').notNull().default(false),
+    hidesExplicitMusic: boolean('hidesExplicitMusic').notNull().default(false),
+    mayJoinParties: boolean('mayJoinParties').notNull().default(true),
+    mayChangeSettings: boolean('mayChangeSettings').notNull().default(true),
     ownerOf: identifier('ownerOf').generatedAlwaysAs(
       sql`case when ${sql.identifier('isOwner')} then ${sql.identifier('userId')} end`,
       { mode: 'virtual' },
@@ -327,6 +332,40 @@ const profileAgeCeiling = mysqlTable(
     index('profile_age_ceiling_library_idx').on(table.libraryId),
     check('profile_age_ceiling_range', sql`${table.maximumAge} between 0 and 21`),
   ],
+);
+
+const profileScreenTime = mysqlTable('profile_screen_time', {
+  profileId: identifier('profileId')
+    .primaryKey()
+    .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+  weekdayMinutes: int('weekdayMinutes'),
+  weekendMinutes: int('weekendMinutes'),
+  bedtimeFrom: int('bedtimeFrom'),
+  bedtimeUntil: int('bedtimeUntil'),
+  counts: varchar('counts', { length: 10, enum: SCREEN_TIME_COUNTS })
+    .notNull()
+    .default('everything'),
+  whenTimeIsUp: varchar('whenTimeIsUp', { length: 8, enum: SCREEN_TIME_ENDINGS })
+    .notNull()
+    .default('finish'),
+  lateUntil: moment('lateUntil'),
+  setAt: momentNow('setAt').notNull(),
+});
+
+const screenTimeDay = mysqlTable(
+  'screen_time_day',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    day: varchar('day', { length: 10 }).notNull(),
+    videoSeconds: int('videoSeconds').notNull().default(0),
+    musicSeconds: int('musicSeconds').notNull().default(0),
+    booksSeconds: int('booksSeconds').notNull().default(0),
+    readingSeconds: int('readingSeconds').notNull().default(0),
+    extraSeconds: int('extraSeconds').notNull().default(0),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.day] })],
 );
 
 const watchHistory = mysqlTable(
@@ -536,6 +575,27 @@ const ageException = mysqlTable(
     index('age_exception_subject_item_idx').on(table.mediaItemId),
     index('age_exception_subject_series_idx').on(table.seriesId),
     check('age_exception_effect', sql`${table.effect} in ('allow', 'deny')`),
+  ],
+);
+
+const profileTitleException = mysqlTable(
+  'profile_title_exception',
+  {
+    id: identifier('id').primaryKey(),
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    mediaItemId: identifier('mediaItemId').references(() => mediaItem.id, { onDelete: 'cascade' }),
+    seriesId: identifier('seriesId').references(() => series.id, { onDelete: 'cascade' }),
+    effect: mediumtext('effect').notNull(),
+    setAt: momentNow('setAt').notNull(),
+  },
+  (table) => [
+    uniqueIndex('profile_title_exception_item_idx').on(table.profileId, table.mediaItemId),
+    uniqueIndex('profile_title_exception_series_idx').on(table.profileId, table.seriesId),
+    index('profile_title_exception_subject_item_idx').on(table.mediaItemId),
+    index('profile_title_exception_subject_series_idx').on(table.seriesId),
+    check('profile_title_exception_effect', sql`${table.effect} in ('allow', 'deny')`),
   ],
 );
 
@@ -2741,6 +2801,9 @@ export {
   apiKeyProfile,
   profileLibraryBlock,
   profileAgeCeiling,
+  profileTitleException,
+  profileScreenTime,
+  screenTimeDay,
   calendarFeed,
   pluginInstallation,
   pluginStorage,

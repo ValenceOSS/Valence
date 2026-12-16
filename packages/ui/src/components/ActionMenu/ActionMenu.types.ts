@@ -13,10 +13,13 @@ type ActionMenuItem = {
   onChoose: () => void;
 };
 
+type ActionMenuGroupLook = 'rows' | 'tiles';
+
 type ActionMenuGroup = {
   name?: string;
   items: ActionMenuItem[];
   control?: ReactNode;
+  look?: ActionMenuGroupLook;
 };
 
 type ActionMenuSize = 'sm' | 'md';
@@ -39,8 +42,16 @@ type ActionMenuProps = {
   size?: ActionMenuSize;
   look?: ActionMenuLook;
   isDisabled?: boolean;
+  areGroupsCards?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
   className?: string;
 };
 
-export type { ActionMenuGroup, ActionMenuItem, ActionMenuLook, ActionMenuProps, ActionMenuSize };
+export type {
+  ActionMenuGroup,
+  ActionMenuGroupLook,
+  ActionMenuItem,
+  ActionMenuLook,
+  ActionMenuProps,
+  ActionMenuSize,
+};

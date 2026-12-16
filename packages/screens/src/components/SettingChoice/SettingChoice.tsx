@@ -11,9 +11,17 @@ import type { SettingChoiceProps } from './SettingChoice.types';
  * @param options - What can be chosen.
  * @param selectedId - What is chosen now.
  * @param onSelect - Told what was chosen.
+ * @param isFull - Whether it fills the width it is given, for a choice under its own label rather
+ *   than at the end of a row.
  */
-const SettingChoice = ({ label, options, selectedId, onSelect }: SettingChoiceProps) => (
-  <div className="w-56 max-w-full">
+const SettingChoice = ({
+  label,
+  options,
+  selectedId,
+  onSelect,
+  isFull = false,
+}: SettingChoiceProps) => (
+  <div className={isFull ? 'w-full' : 'w-56 max-w-full'}>
     <OptionMenu
       label={label}
       groups={[{ name: label, selectedId, onSelect, options: [...options] }]}

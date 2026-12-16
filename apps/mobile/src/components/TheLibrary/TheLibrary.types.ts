@@ -26,6 +26,7 @@ type TheLibraryProps = {
   ) => ReactNode;
   calendarPage?: (header: ReactNode, onScrolled: (isScrolled: boolean) => void) => ReactNode;
   corner?: ReactNode;
+  isMarkWaiting?: boolean;
 };
 
 export type { TheLibraryProps };

@@ -9,6 +9,8 @@ import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { downloadQueries } from '@ValenceClient/query/downloadQueries';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
 import { announcementQueries } from '@ValenceClient/query/announcementQueries';
+import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
+import { ScreenTimeStandingSchema } from '@ValenceContracts/schemas/ScreenTime';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { ProfileNewsSchema } from '@ValenceClient/query/ProfileNewsSchema';
@@ -98,6 +100,17 @@ const useFreshFromTheSocket = (client: SaysWhatChanged | null = getRealtimeClien
 
       client.subscribe('requests', () => {
         void cache.invalidateQueries({ queryKey: requestsQueries.key });
+      }),
+
+      client.subscribe('screenTime', (event) => {
+        const standing = ScreenTimeStandingSchema.safeParse(event.payload);
+
+        if (standing.success) {
+          cache.setQueryData(screenTimeQueries.mine().queryKey, standing.data);
+        }
+
+        void cache.invalidateQueries({ queryKey: [...screenTimeQueries.key, 'profile'] });
+        void cache.invalidateQueries({ queryKey: sessionQueries.key });
       }),
 
       client.subscribe('watching', () => {

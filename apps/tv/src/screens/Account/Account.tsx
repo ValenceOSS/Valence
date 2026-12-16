@@ -1,4 +1,6 @@
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { switchProfile } from '@ValenceClient/profiles/switchProfile';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { memo, useEffect, useRef, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -45,14 +47,15 @@ import { canChangeServer } from '@ValenceTv/platform/canChangeServer';
 import { toTheDesktopLayout } from '@ValenceTv/platform/toTheDesktopLayout';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
-type Part = 'you' | 'requests' | 'askedFor' | 'history' | 'preferences';
+type Part = 'you' | 'requests' | 'askedFor' | 'history' | 'preferences' | 'server';
 
 /**
  * Who is watching on this television and which Valence it is, as one page the remote moves down a
  * section at a time — who they are with switching profile beside them, their requests with the
  * calendar and every request beneath, what they lately watched, their preferences each opening in
  * the panel down the right and handing the remote back to its button as it closes, and the ways out
- * with this build at the foot — lit by the request or viewing the remote rests on.
+ * with this build at the foot — lit by the request or viewing the remote rests on. A profile the
+ * owner keeps from changing its own settings has no preferences here.
  *
  * @param user - Who is signed in.
  * @param onChangeServer - Told when somebody wants a different Valence.
@@ -80,6 +83,8 @@ const AccountPage = ({
   const profile = watching.data ?? null;
   const server = useQuery(aboutQueries.server());
   const mayRequest = useMayRequest();
+  const isKids = useIsWatchingKids();
+  const mayChangeSettings = useWatchingMay('mayChangeSettings');
   const { isDemo } = useWhatIMayDo();
   const origin = theServersOrigin();
   const toDesktop = toTheDesktopLayout();
@@ -112,7 +117,13 @@ const AccountPage = ({
         ? 'askedFor'
         : hasHistory
           ? 'history'
-          : 'preferences';
+          : mayChangeSettings
+            ? 'preferences'
+            : 'server';
+
+  if (!mayChangeSettings && panel !== null) {
+    setPanel(null);
+  }
 
   const edgeFor = (part: Part) => (part === top ? upToBar.arrive : upToBar.leave);
 
@@ -200,13 +211,15 @@ const AccountPage = ({
 
               {mayRequest ? (
                 <FocusGuide isRemembering style={styles.row}>
-                  <Button
-                    label={say('common.calendar')}
-                    icon={CalendarDays}
-                    variant="secondary"
-                    onFocus={edgeFor('askedFor')}
-                    onPress={onCalendar}
-                  />
+                  {isKids ? null : (
+                    <Button
+                      label={say('common.calendar')}
+                      icon={CalendarDays}
+                      variant="secondary"
+                      onFocus={edgeFor('askedFor')}
+                      onPress={onCalendar}
+                    />
+                  )}
                   <Button
                     label={say('tv.account.allRequests')}
                     icon={ClipboardList}
@@ -229,17 +242,19 @@ const AccountPage = ({
                 />
               </View>
 
-              <Preferences
-                language={language}
-                isTurningNextTime={isTurningNextTime}
-                onOpen={setPanel}
-                onFocus={edgeFor('preferences')}
-                openers={{
-                  appearance: appearanceRef,
-                  whileWatching: whileWatchingRef,
-                  homePage: homePageRef,
-                }}
-              />
+              {mayChangeSettings ? (
+                <Preferences
+                  language={language}
+                  isTurningNextTime={isTurningNextTime}
+                  onOpen={setPanel}
+                  onFocus={edgeFor('preferences')}
+                  openers={{
+                    appearance: appearanceRef,
+                    whileWatching: whileWatchingRef,
+                    homePage: homePageRef,
+                  }}
+                />
+              ) : null}
 
               <View style={styles.section}>
                 <Text style={styles.heading}>{say('common.server')}</Text>
@@ -249,7 +264,7 @@ const AccountPage = ({
                     label={say('common.signOut')}
                     icon={LogOut}
                     variant="danger"
-                    onFocus={upToBar.leave}
+                    onFocus={edgeFor('server')}
                     onPress={() => {
                       void signOutHere().finally(() => {
                         void forgetWhatWasRead(cache);
@@ -261,7 +276,7 @@ const AccountPage = ({
                       label={say('common.useADifferentServer')}
                       icon={Server}
                       variant="ghost"
-                      onFocus={upToBar.leave}
+                      onFocus={edgeFor('server')}
                       onPress={onChangeServer}
                     />
                   ) : null}
@@ -270,7 +285,7 @@ const AccountPage = ({
                       label={say('tv.account.useTheDesktopLayout')}
                       icon={Monitor}
                       variant="ghost"
-                      onFocus={upToBar.leave}
+                      onFocus={edgeFor('server')}
                       onPress={() => {
                         Alert.alert(
                           say('tv.account.switchToTheDesktopLayout'),

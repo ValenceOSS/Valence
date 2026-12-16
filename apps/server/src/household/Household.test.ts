@@ -182,8 +182,8 @@ describe('setting a household up over HTTP', () => {
     await expect(households.read(userId)).resolves.toMatchObject({ avatar: null });
   });
 
-  it('puts an administrator’s picture on an account of several people, not on any of them', async () => {
-    const { app, auth, profiles, households, makeAdministrator } = build();
+  it('puts an administrator’s picture for an account of several people on its owner profile', async () => {
+    const { app, auth, profiles, makeAdministrator } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);
     const userId = await whoTheyAre(app, cookie);
 
@@ -198,10 +198,10 @@ describe('setting a household up over HTTP', () => {
     });
 
     expect(kept.status).toBe(204);
-    expect((await profiles.list(userId)).map((profile) => profile.avatar.kind)).not.toContain(
+    expect((await profiles.list(userId)).map((profile) => profile.avatar.kind)).toEqual([
       'photo',
-    );
-    await expect(households.read(userId)).resolves.toMatchObject({ avatar: { kind: 'photo' } });
+      'initial',
+    ]);
   });
 
   it('writes no picture for an account that is not there', async () => {

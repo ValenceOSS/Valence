@@ -3,6 +3,7 @@ import { fetchProfiles } from '@ValenceClient/profiles/fetchProfiles';
 import { fetchEveryone } from '@ValenceClient/profiles/fetchEveryone';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import { fetchProfileLibraries } from '@ValenceClient/profiles/fetchProfileLibraries';
+import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 
 const PROFILES = ['profiles'] as const;
@@ -64,6 +65,19 @@ const libraries = (profileId: string, accountId?: string) =>
   });
 
 /**
+ * The single titles a profile is blocked from or allowed past its age limits.
+ *
+ * @param profileId - The profile.
+ * @param accountId - Whose account, where an administrator is looking at somebody else's.
+ * @returns The query.
+ */
+const titles = (profileId: string, accountId?: string) =>
+  queryOptions({
+    queryKey: [...PROFILES, 'titles', profileId, accountId ?? 'mine'],
+    queryFn: () => fetchProfileTitles(profileId, accountId),
+  });
+
+/**
  * Every face on this server rather than only the ones on this account, which is what an operator
  * choosing whose viewing to be told about is picking from.
  *
@@ -75,6 +89,6 @@ const everyone = () =>
     queryFn: () => fetchEveryone(),
   });
 
-const profileQueries = { all, list, watching, libraries, everyone, key: PROFILES };
+const profileQueries = { all, list, watching, libraries, titles, everyone, key: PROFILES };
 
 export { profileQueries };

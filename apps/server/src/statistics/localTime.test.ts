@@ -7,6 +7,7 @@ describe('localTime', () => {
       day: '2026-10-16',
       weekday: 4,
       hour: 23,
+      minute: 30,
     });
   });
 
@@ -15,6 +16,7 @@ describe('localTime', () => {
       day: '2026-10-19',
       weekday: 0,
       hour: 8,
+      minute: 0,
     });
   });
 });

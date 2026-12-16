@@ -189,16 +189,40 @@ const serveAdminProfiles = (app: OpenAPIHono, context: AppContext): void => {
     const { userId: owner, profileId: changing } = context.req.valid('param');
     const named = await nameOfProfile(owner, changing);
 
-    const answer = await asked.management.setMayRequest(
+    const answer = await asked.management.setControls(
       asked.manager,
       context.req.valid('param').profileId,
-      context.req.valid('json').mayRequest,
+      { mayRequest: context.req.valid('json').mayRequest },
     );
 
     if (answer.kind === 'done') {
       await recordAudit(context, 'profile.changed', named, {
         account: await nameOfAccount(owner),
         fields: 'mayRequest',
+      });
+    }
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(accountProfileRoutes.controls, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const { userId: owner, profileId: changing } = context.req.valid('param');
+    const named = await nameOfProfile(owner, changing);
+    const change = context.req.valid('json');
+    const answer = await asked.management.setControls(asked.manager, changing, change);
+
+    if (answer.kind === 'done') {
+      await recordAudit(context, 'profile.changed', named, {
+        account: await nameOfAccount(owner),
+        fields: Object.keys(change).join(', '),
       });
     }
 
@@ -352,6 +376,170 @@ const serveAdminProfiles = (app: OpenAPIHono, context: AppContext): void => {
       await recordAudit(context, 'profile.changed', named, {
         account: await nameOfAccount(owner),
         fields: 'ceiling',
+      });
+    }
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(accountProfileRoutes.titles, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.titles(
+      asked.manager,
+      context.req.valid('param').profileId,
+    );
+
+    return answer.kind === 'done'
+      ? context.json(answer.body, 200)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(accountProfileRoutes.nameTitle, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const { userId: owner, profileId: changing } = context.req.valid('param');
+    const named = await nameOfProfile(owner, changing);
+    const answer = await asked.management.nameTitle(
+      asked.manager,
+      changing,
+      context.req.valid('json'),
+    );
+
+    if (answer.kind === 'done') {
+      await recordAudit(context, 'profile.changed', named, {
+        account: await nameOfAccount(owner),
+        fields: 'titles',
+      });
+    }
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(accountProfileRoutes.forgetTitle, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const { userId: owner, profileId: changing, kind, subjectId } = context.req.valid('param');
+    const named = await nameOfProfile(owner, changing);
+    const answer = await asked.management.forgetTitle(asked.manager, changing, {
+      kind,
+      subjectId,
+    });
+
+    if (answer.kind === 'done') {
+      await recordAudit(context, 'profile.changed', named, {
+        account: await nameOfAccount(owner),
+        fields: 'titles',
+      });
+    }
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(accountProfileRoutes.screenTime, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.screenTime(
+      asked.manager,
+      context.req.valid('param').profileId,
+    );
+
+    return answer.kind === 'done'
+      ? context.json(answer.body, 200)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(accountProfileRoutes.setScreenTime, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const { userId: owner, profileId } = context.req.valid('param');
+    const named = await nameOfProfile(owner, profileId);
+    const answer = await asked.management.setScreenTime(
+      asked.manager,
+      profileId,
+      context.req.valid('json'),
+    );
+
+    if (answer.kind === 'done') {
+      await recordAudit(context, 'profile.changed', named, {
+        account: await nameOfAccount(owner),
+        fields: 'screenTime',
+      });
+    }
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(accountProfileRoutes.clearScreenTime, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const { userId: owner, profileId } = context.req.valid('param');
+    const named = await nameOfProfile(owner, profileId);
+    const answer = await asked.management.setScreenTime(asked.manager, profileId, null);
+
+    if (answer.kind === 'done') {
+      await recordAudit(context, 'profile.changed', named, {
+        account: await nameOfAccount(owner),
+        fields: 'screenTime',
+      });
+    }
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(accountProfileRoutes.giveMoreTime, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const { userId: owner, profileId } = context.req.valid('param');
+    const named = await nameOfProfile(owner, profileId);
+    const answer = await asked.management.giveMoreTime(
+      asked.manager,
+      profileId,
+      context.req.valid('json'),
+    );
+
+    if (answer.kind === 'done') {
+      await recordAudit(context, 'profile.changed', named, {
+        account: await nameOfAccount(owner),
+        fields: 'screenTime',
       });
     }
 

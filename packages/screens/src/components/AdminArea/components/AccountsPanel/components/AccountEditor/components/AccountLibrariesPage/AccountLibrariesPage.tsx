@@ -35,16 +35,23 @@ const AccountLibrariesPage = ({ accountId, name, onChanged }: AccountLibrariesPa
 
     setMoving((now) => new Map(now).set(shelf.id, next));
 
+    const isLimitChanged =
+      next.maximumAge !== shelf.maximumAge || next.allowsUnrated !== shelf.allowsUnrated;
+    const accessRefused =
+      next.mayView === shelf.mayView
+        ? null
+        : await setLibraryAccess(accountId, shelf.id, next.mayView);
     const refused =
-      next.mayView !== shelf.mayView
-        ? await setLibraryAccess(accountId, shelf.id, next.mayView)
-        : await setCeiling(
+      accessRefused ??
+      (next.mayView && isLimitChanged
+        ? await setCeiling(
             accountId,
             shelf.id,
             next.maximumAge === null
               ? null
               : { maximumAge: next.maximumAge, allowsUnrated: next.allowsUnrated },
-          );
+          )
+        : null);
 
     if (refused !== null) {
       notify.failed(refused.message);

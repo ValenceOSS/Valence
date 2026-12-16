@@ -10,7 +10,10 @@ type ShelfProps = {
   onOpen: (media: MediaSummary) => void;
   onHold?: (media: MediaSummary) => void;
   shape?: MediaCardShape;
+  isLarge?: boolean;
+  isRound?: boolean;
   areEpisodes?: boolean;
+  areProgrammes?: boolean;
   isUrgent?: boolean;
   onFocus?: (media: MediaSummary) => void;
   upTo?: View | null;

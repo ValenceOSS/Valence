@@ -91,6 +91,7 @@ type AgeSubject = {
 type AgeExceptionEntry = AgeSubject & {
   title: string;
   effect: 'allow' | 'deny';
+  artworkMediaId: string | null;
 };
 
 type ShowService = {

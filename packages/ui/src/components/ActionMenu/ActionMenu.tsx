@@ -12,6 +12,7 @@ import { HoverHighlight } from '@ValenceUI/HoverHighlight';
 import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
 import { usePortalContainer } from '@ValenceUI/usePortalContainer';
 import { separateDestructive } from './separateDestructive';
+import { MenuTiles } from './components/MenuTiles/MenuTiles';
 import type { ActionMenuProps, ActionMenuSize } from './ActionMenu.types';
 
 const TRIGGER_SIZES: Record<ActionMenuSize, string> = {
@@ -77,6 +78,9 @@ const LOOKS = {
  *   a menu that says what it is; a segment, one part of a joined row of them; overlay, dark and
  *   solid, for a control laid over artwork; or play, a title's wide white button, for a main
  *   action that opens a choice, keeping its face while open, its menu as wide as it is.
+ * @param areGroupsCards - Whether each group stands in a card of its own, its items rows divided by
+ *   a fine rule and its name a small heading above it, as a sidebar draws its groups, rather than
+ *   groups divided by a rule across the menu.
  * @param onOpenChange - Told when it opens or closes, for a caller that must not vanish from under
  *   it while it is open.
  * @param className - Extra classes for the caller's own layout.
@@ -89,6 +93,7 @@ const ActionMenu = ({
   size = 'md',
   look = 'plain',
   isDisabled = false,
+  areGroupsCards = false,
   onOpenChange,
   className,
 }: ActionMenuProps) => {
@@ -136,6 +141,7 @@ const ActionMenu = ({
             : {})}
           className={cn(
             MENU.content,
+            groups.some((group) => group.look === 'tiles') ? 'min-w-66 coarse:min-w-74' : '',
             'max-h-[min(80vh,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto',
             POPUP_MOTION,
           )}
@@ -150,20 +156,70 @@ const ActionMenu = ({
           >
             <HoverHighlight rect={rect} radius="nested" />
 
-            {separateDestructive(groups).map((group, index) => (
+            {separateDestructive(groups).map((group, index, separated) => (
               <RadixMenu.Group
                 key={group.name ?? `group-${index.toString()}`}
-                className={cn(MENU.group, index === 0 ? '' : MENU.groupAfterFirst)}
+                className={cn(
+                  MENU.group,
+                  index === 0 ? '' : areGroupsCards ? 'mt-3' : MENU.groupAfterFirst,
+                  separated[index - 1]?.look === 'tiles' ? 'border-t-0' : '',
+                )}
               >
                 {group.name === undefined ? null : (
-                  <RadixMenu.Label className={MENU.label}>{group.name}</RadixMenu.Label>
+                  <RadixMenu.Label className={areGroupsCards ? MENU.cardLabel : MENU.label}>
+                    {group.name}
+                  </RadixMenu.Label>
                 )}
 
                 {group.control === undefined ? null : (
-                  <div className="relative z-10 px-2 py-1.5">{group.control}</div>
+                  <div className={cn('relative z-10', areGroupsCards ? '' : 'px-2 py-1.5')}>
+                    {group.control}
+                  </div>
                 )}
 
-                {group.items.map((item) => (
+                {group.look === 'tiles' ? (
+                  <MenuTiles
+                    items={group.items}
+                    onLeaveRows={clear}
+                    className={cn(
+                      '-mx-2 coarse:-mx-2.5',
+                      index === 0 ? '-mt-2 coarse:-mt-2.5' : '-mt-2',
+                      index === separated.length - 1
+                        ? '-mb-2 coarse:-mb-2.5'
+                        : areGroupsCards
+                          ? ''
+                          : '-mb-2',
+                    )}
+                  />
+                ) : null}
+
+                {areGroupsCards && group.look !== 'tiles' && group.items.length > 0 ? (
+                  <div className={MENU.card}>
+                    {group.items.map((item, at) => (
+                      <RadixMenu.Item
+                        key={item.id}
+                        disabled={item.isDisabled ?? false}
+                        {...(item.isCurrent === true ? { 'aria-current': 'true' as const } : {})}
+                        onSelect={(event) => {
+                          if (item.keepsOpen === true) {
+                            event.preventDefault();
+                          }
+
+                          item.onChoose();
+                        }}
+                        className={cn(
+                          MENU.cardItem,
+                          at === 0 ? '' : MENU.cardItemAfterFirst,
+                          item.isDestructive === true ? MENU.itemDestructive : MENU.itemPlain,
+                        )}
+                      >
+                        <MenuItemFace item={item} />
+                      </RadixMenu.Item>
+                    ))}
+                  </div>
+                ) : null}
+
+                {(group.look === 'tiles' || areGroupsCards ? [] : group.items).map((item) => (
                   <RadixMenu.Item
                     key={item.id}
                     data-highlight={item.id}

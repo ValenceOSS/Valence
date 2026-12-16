@@ -1,4 +1,5 @@
 import type { SongAsked } from '@ValenceServer/requests/musicBrainz/describeSongForRequest';
+import type { EpisodesHeard } from '@ValenceServer/screenTime/createEpisodesHeard';
 import type { BookStandingStore } from '@ValenceServer/books/standings/BookStandingStore';
 import type { AudiobookCatalogue } from '@ValenceServer/books/matching/AudiobookCatalogue';
 import type { BookAboutFound } from '@ValenceServer/books/about/BookAboutFound';
@@ -18,6 +19,7 @@ import type { StreamService } from '@ValenceServer/streamSources/createStreamSer
 import type { DeviceNotes } from '@ValenceServer/devices/DeviceNotes';
 import type { AskingDevices } from '@ValenceServer/devices/createAskingDevices';
 import type { ProfileLimits } from '@ValenceServer/profiles/limits/ProfileLimits';
+import type { ScreenTimeNeeds } from '@ValenceServer/profiles/management/createProfileManagement';
 import type { ChosenProfiles } from '@ValenceServer/profiles/ChosenProfiles';
 import type { Hardware } from '@ValenceContracts/schemas/Hardware';
 import type { BucketMounts } from '@ValenceServer/buckets/BucketMounts';
@@ -250,6 +252,8 @@ type CreateAppOptions = {
   profiles?: ProfileService;
   chosenProfiles?: ChosenProfiles;
   profileLimits?: ProfileLimits;
+  screenTime?: ScreenTimeNeeds;
+  episodesHeard?: EpisodesHeard;
   households?: HouseholdService;
   splashscreen?: SplashscreenStore;
   brandLogo?: PictureStore;

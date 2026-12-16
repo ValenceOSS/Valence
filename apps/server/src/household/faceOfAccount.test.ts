@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { describe, expect, it } from 'vitest';
 import { faceOfAccount } from './faceOfAccount';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
@@ -52,6 +53,7 @@ const aProfile = (change: Partial<ViewerProfile> = {}): ViewerProfile => ({
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-09-01T00:00:00.000Z',
   updatedAt: '2026-10-20T00:00:00.000Z',
@@ -84,41 +86,21 @@ describe('faceOfAccount', () => {
     });
   });
 
-  it('wears what the account chose for itself where several watch', () => {
-    expect(
-      faceOfAccount({ name: 'dcm', stored: CHOSEN, profiles: [aProfile(), DAD] }),
-    ).toMatchObject({
-      name: 'The Morgans',
-      colour: '#3ac47d',
-      avatar: { kind: 'drawn', seed: 'house' },
-      hasOwnName: true,
-      hasOwnPicture: true,
-    });
-  });
-
-  it('takes a picture of its own and the owner’s name, each on its own', () => {
+  it('wears its owner profile where several watch, whatever the account once chose', () => {
     expect(
       faceOfAccount({
         name: 'dcm',
-        stored: { ...NOTHING_OF_ITS_OWN, avatar: CHOSEN.avatar },
+        stored: { ...CHOSEN, updatedAt: '2026-10-21T00:00:00.000Z' },
         profiles: [aProfile(), DAD],
       }),
-    ).toMatchObject({ name: 'Dan', avatar: { kind: 'drawn' }, hasOwnPicture: true });
-  });
-
-  it('changes when either the account or its owner last changed, so no cache keeps the old one', () => {
-    const later = '2026-10-21T00:00:00.000Z';
-
-    expect(
-      faceOfAccount({
-        name: 'dcm',
-        stored: { ...CHOSEN, updatedAt: later },
-        profiles: [aProfile(), DAD],
-      }).updatedAt,
-    ).toBe(later);
-    expect(
-      faceOfAccount({ name: 'dcm', stored: CHOSEN, profiles: [aProfile(), DAD] }).updatedAt,
-    ).toBe('2026-10-20T00:00:00.000Z');
+    ).toEqual({
+      name: 'Dan',
+      colour: '#8b5ce8',
+      avatar: { kind: 'photo', isVideo: false, frame: null, hasFramedPicture: true },
+      updatedAt: '2026-10-20T00:00:00.000Z',
+      hasOwnName: false,
+      hasOwnPicture: false,
+    });
   });
 
   it('is what the account chose, or its name, before it has any profile', () => {

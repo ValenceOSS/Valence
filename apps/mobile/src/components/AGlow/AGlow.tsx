@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
@@ -6,7 +6,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
+import { ADotField } from '@ValenceMobile/components/ADotField/ADotField';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
@@ -21,15 +21,6 @@ const DIM_AT_FIRST = 0.35;
 
 const COMES_UP_OVER = 1600;
 
-const styles = StyleSheet.create({
-  dots: {
-    experimental_backgroundRepeat: 'repeat',
-    experimental_backgroundSize: '6px 6px',
-    height: DOTS_HIGH,
-  },
-  dotsHolder: { left: 0, position: 'absolute', right: 0, top: 0 },
-});
-
 /**
  * The light behind the top of a profile, in the profile's own colour: a glow falling from the top
  * corner and a softer one across from it, a field of fine dots around the picture fading out as it
@@ -40,15 +31,17 @@ const styles = StyleSheet.create({
  * @param colour - The profile's colour.
  * @param high - How tall it is.
  * @param lit - Changed to bring it up from dim again.
+ * @param startsLit - Whether it is already up when it is first drawn, for a copy drawn afresh on
+ *   each page of a card that was lit when the card opened.
  */
-const AGlow = ({ colour, high, lit }: AGlowProps) => {
+const AGlow = ({ colour, high, lit, startsLit = false }: AGlowProps) => {
   const colours = useTheColours();
   const isDark = colours.surface === theColours.dark.surface;
   const isStill = usePrefersStillness();
-  const glow = useSharedValue(isStill ? 1 : DIM_AT_FIRST);
+  const glow = useSharedValue(isStill || startsLit ? 1 : DIM_AT_FIRST);
+  const litFirst = useRef(lit);
   const strong = isDark ? 0.95 : 0.6;
   const soft = isDark ? 0.5 : 0.3;
-  const dot = isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.12)';
 
   useEffect(() => {
     if (isStill) {
@@ -57,9 +50,13 @@ const AGlow = ({ colour, high, lit }: AGlowProps) => {
       return;
     }
 
+    if (startsLit && lit === litFirst.current) {
+      return;
+    }
+
     glow.set(DIM_AT_FIRST);
     glow.set(withTiming(1, { duration: COMES_UP_OVER, easing: Easing.out(Easing.cubic) }));
-  }, [glow, isStill, lit]);
+  }, [glow, isStill, lit, startsLit]);
 
   const comingUp = useAnimatedStyle(() => ({ opacity: glow.get() }));
 
@@ -76,18 +73,7 @@ const AGlow = ({ colour, high, lit }: AGlowProps) => {
         ]}
       />
 
-      <View key={isDark ? 'dark' : 'light'} style={styles.dotsHolder}>
-        <AFadedEdge leading={0} trailing={DOTS_FADE} isUpright>
-          <View
-            style={[
-              styles.dots,
-              {
-                experimental_backgroundImage: `radial-gradient(circle, ${dot} 0.8px, transparent 1.3px)`,
-              },
-            ]}
-          />
-        </AFadedEdge>
-      </View>
+      <ADotField high={DOTS_HIGH} fadesOver={DOTS_FADE} />
 
       <View
         key={colours.surface}

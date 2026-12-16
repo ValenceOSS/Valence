@@ -1,11 +1,13 @@
-import { createElement as mockCreateElement } from 'react';
+import { createElement as mockCreateElement, useEffect as mockUseEffect } from 'react';
 import { BackHandler, Linking, Text as mockText, View as mockView } from 'react-native';
-import { act, render, userEvent } from '@testing-library/react-native';
+import { act, render, userEvent, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
+import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
 import { emitPresenceEvent } from '@ValenceClient/presence/presenceEvents';
 import { LibrarySchema, MediaDetailSchema } from '@ValenceContracts/schemas/Library';
 import { MusicAlbumSchema } from '@ValenceContracts/schemas/Music';
@@ -19,6 +21,9 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { Tab } from '@ValenceTv/navigation/Tab';
 import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
+import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
+import type { Notification } from '@ValenceContracts/schemas/Notification';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 
 const mockStandIn = (name: string, presses: Record<string, () => void> = {}) =>
   mockCreateElement(
@@ -44,6 +49,12 @@ const mockBook = {
 };
 
 const mockHeard: { now: 'music' | 'book' | null } = { now: null };
+
+const mockHomeTab = { requestTVFocus: jest.fn() };
+
+const mockFilmsTab = { requestTVFocus: jest.fn() };
+
+const mockCatalogueBuilt = jest.fn();
 
 const mockRedRising = anAudiobook().book;
 
@@ -128,6 +139,22 @@ jest.mock('@ValenceClient/playback/fetchPreRoll', () => ({
 
 jest.mock('@ValenceClient/party/useListenAlong', () => ({ useListenAlong: () => undefined }));
 
+const mockLeaveTheParty = jest.fn();
+
+jest.mock('@ValenceClient/party/useWatchParty', () => {
+  const actual = jest.requireActual<{
+    useWatchParty: (client: RealtimeClient) => WatchPartyState;
+  }>('@ValenceClient/party/useWatchParty');
+
+  return {
+    ...actual,
+    useWatchParty: (client: RealtimeClient) => ({
+      ...actual.useWatchParty(client),
+      leave: mockLeaveTheParty,
+    }),
+  };
+});
+
 jest.mock('@ValenceClient/music/theMusicPlayer', () => ({ theMusicPlayer: () => mockMusic }));
 
 jest.mock('@ValenceTv/music/useSystemNowPlaying', () => ({
@@ -148,8 +175,13 @@ jest.mock('@ValenceTv/books/useSystemNowPlayingABook', () => ({
   useSystemNowPlayingABook: () => undefined,
 }));
 
+const mockArrivals: { arrival: Notification | null; dismiss: jest.Mock } = {
+  arrival: null,
+  dismiss: jest.fn(),
+};
+
 jest.mock('@ValenceTv/notifications/useArrivals', () => ({
-  useArrivals: () => ({ arrival: null, dismiss: () => undefined }),
+  useArrivals: () => mockArrivals,
 }));
 
 jest.mock('@ValenceTv/components/MoodBackdrop/MoodBackdrop', () => ({
@@ -170,28 +202,39 @@ jest.mock('@ValenceTv/components/TopBar/TopBar', () => ({
     onChoose,
     hasMusic,
     hasBooks,
+    itemRef,
   }: {
     onChoose: (tab: Tab) => void;
     hasMusic: boolean;
     hasBooks: boolean;
+    itemRef: (item: Tab, element: { requestTVFocus: () => void }) => void;
   }) =>
-    mockStandIn(`${hasMusic ? 'Bar with music' : 'Bar'}${hasBooks ? ' and books' : ''}`, {
-      'Go to Books': () => {
-        onChoose('books');
+    mockCreateElement(
+      mockView,
+      {
+        ref: () => {
+          itemRef('home', mockHomeTab);
+          itemRef('films', mockFilmsTab);
+        },
       },
-      'Go to Films': () => {
-        onChoose('films');
-      },
-      'Go to Search': () => {
-        onChoose('search');
-      },
-      'Go to Account': () => {
-        onChoose('account');
-      },
-      'Go to History': () => {
-        onChoose('history');
-      },
-    }),
+      mockStandIn(`${hasMusic ? 'Bar with music' : 'Bar'}${hasBooks ? ' and books' : ''}`, {
+        'Go to Books': () => {
+          onChoose('books');
+        },
+        'Go to Films': () => {
+          onChoose('films');
+        },
+        'Go to Search': () => {
+          onChoose('search');
+        },
+        'Go to Account': () => {
+          onChoose('account');
+        },
+        'Go to History': () => {
+          onChoose('history');
+        },
+      }),
+    ),
 }));
 
 jest.mock('@ValenceTv/screens/WatchHistory/WatchHistory', () => ({
@@ -241,7 +284,13 @@ jest.mock('@ValenceTv/screens/Home/Home', () => ({
 }));
 
 jest.mock('@ValenceTv/screens/Catalogue/Catalogue', () => ({
-  Catalogue: ({ kind }: { kind: string }) => mockStandIn(`Catalogue of ${kind}`),
+  Catalogue: ({ kind }: { kind: string }) => {
+    mockUseEffect(() => {
+      mockCatalogueBuilt(kind);
+    }, [kind]);
+
+    return mockStandIn(`Catalogue of ${kind}`);
+  },
 }));
 
 jest.mock('@ValenceTv/screens/Account/Account', () => ({
@@ -396,6 +445,23 @@ const AN_ALBUM = MusicAlbumSchema.parse({
   addedAt: '2026-09-23T00:00:00.000Z',
 });
 
+const COUNTING: ScreenTimeStanding = {
+  state: 'counting',
+  allowanceSeconds: 3600,
+  usedSeconds: 3000,
+  leftSeconds: 600,
+  bedtime: null,
+  secondsUntilChange: null,
+  mayAskForMore: true,
+};
+
+const UP: ScreenTimeStanding = {
+  ...COUNTING,
+  state: 'up',
+  usedSeconds: 3600,
+  leftSeconds: 0,
+};
+
 const aCache = ({
   withMusic = false,
   withBooks = false,
@@ -444,9 +510,12 @@ beforeEach(() => {
   });
   mockMusic.leave.mockClear();
   mockMusic.pause.mockClear();
+  mockLeaveTheParty.mockClear();
   mockBook.close.mockClear();
   mockBook.pause.mockClear();
   mockHeard.now = null;
+  mockArrivals.arrival = null;
+  mockArrivals.dismiss.mockClear();
 });
 
 afterEach(() => {
@@ -743,5 +812,204 @@ describe('SignedIn', () => {
 
     expect(drawn.getByText('Listening')).toBeTruthy();
     expect(drawn.queryByText('Now playing')).toBeNull();
+  });
+
+  describe('screen time', () => {
+    it('covers everything once it is up, leaving the film and pausing what is heard', async () => {
+      const cache = aCache();
+      const drawn = await drawSignedIn(cache);
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Open Arrival' }));
+      await userEvent.press(drawn.getByRole('button', { name: 'Play the film' }));
+
+      expect(await drawn.findByText(`Playing ${mockArrival.id} from 0`)).toBeTruthy();
+
+      mockMusic.pause.mockClear();
+      mockBook.pause.mockClear();
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, {
+          ...COUNTING,
+          state: 'up',
+          usedSeconds: 3600,
+          leftSeconds: 0,
+        });
+      });
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+      expect(drawn.getByRole('button', { name: 'Switch profile' })).toBeTruthy();
+      expect(drawn.queryByText(`Playing ${mockArrival.id} from 0`)).toBeNull();
+      expect(mockMusic.pause).toHaveBeenCalled();
+      expect(mockBook.pause).toHaveBeenCalled();
+    });
+
+    it('leaves any party, so no host starts the music again beneath it', async () => {
+      const cache = aCache();
+
+      cache.setQueryData(screenTimeQueries.mine().queryKey, COUNTING);
+
+      const drawn = await drawSignedIn(cache);
+
+      expect(mockLeaveTheParty).not.toHaveBeenCalled();
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, UP);
+      });
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+      expect(mockLeaveTheParty).toHaveBeenCalled();
+    });
+
+    it('says nothing more of the last five minutes once more time is given', async () => {
+      const cache = aCache();
+
+      cache.setQueryData(screenTimeQueries.mine().queryKey, COUNTING);
+
+      const drawn = await drawSignedIn(cache);
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, {
+          ...COUNTING,
+          usedSeconds: 3360,
+          leftSeconds: 240,
+        });
+      });
+
+      expect(await drawn.findByText('Five minutes of screen time left')).toBeTruthy();
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, UP);
+      });
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, {
+          ...COUNTING,
+          allowanceSeconds: 7200,
+          leftSeconds: 4200,
+        });
+      });
+
+      await waitFor(() => {
+        expect(drawn.queryByText('That’s it for today')).toBeNull();
+      });
+      expect(drawn.queryByText('Five minutes of screen time left')).toBeNull();
+    });
+
+    it('closes every page open beneath it and builds the parts afresh', async () => {
+      const cache = aCache();
+      const drawn = await drawSignedIn(cache);
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Go to Films' }));
+      await userEvent.press(drawn.getByRole('button', { name: 'Open Arrival' }));
+
+      expect(drawn.getByText(`Film ${mockArrival.id}`)).toBeTruthy();
+
+      mockCatalogueBuilt.mockClear();
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, UP);
+      });
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+      expect(drawn.queryByText(`Film ${mockArrival.id}`)).toBeNull();
+      expect(mockCatalogueBuilt).toHaveBeenCalledWith('films');
+    });
+
+    it('hands the remote back to the bar, on the part showing, once more time is given', async () => {
+      const cache = aCache();
+
+      cache.setQueryData(screenTimeQueries.mine().queryKey, COUNTING);
+
+      const drawn = await drawSignedIn(cache);
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Go to Films' }));
+      mockHomeTab.requestTVFocus.mockClear();
+      mockFilmsTab.requestTVFocus.mockClear();
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, UP);
+      });
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+      expect(mockFilmsTab.requestTVFocus).not.toHaveBeenCalled();
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, COUNTING);
+      });
+
+      await waitFor(() => {
+        expect(drawn.queryByText('That’s it for today')).toBeNull();
+      });
+      expect(mockFilmsTab.requestTVFocus).toHaveBeenCalledTimes(1);
+      expect(mockHomeTab.requestTVFocus).not.toHaveBeenCalled();
+    });
+
+    it('covers nothing while there is time left', async () => {
+      const cache = aCache();
+
+      cache.setQueryData(screenTimeQueries.mine().queryKey, COUNTING);
+
+      const drawn = await drawSignedIn(cache);
+
+      expect(drawn.queryByText('That’s it for today')).toBeNull();
+      expect(drawn.queryByText('Five minutes of screen time left')).toBeNull();
+    });
+
+    it('says so in the corner as the last five minutes begin', async () => {
+      const cache = aCache();
+
+      cache.setQueryData(screenTimeQueries.mine().queryKey, COUNTING);
+
+      const drawn = await drawSignedIn(cache);
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, {
+          ...COUNTING,
+          usedSeconds: 3360,
+          leftSeconds: 240,
+        });
+      });
+
+      expect(await drawn.findByText('Five minutes of screen time left')).toBeTruthy();
+    });
+  });
+  describe('an invitation into a party', () => {
+    const INVITATION: Notification = {
+      id: '00000000-0000-4000-8000-0000000000e1',
+      event: 'party.invited',
+      title: { code: null, message: 'Dan asked you to watch along', values: {} },
+      body: { code: null, message: 'Arrival', values: {} },
+      link: `/watch/${mockArrival.id}?party=a-party`,
+      picture: null,
+      createdAt: '2026-12-16T00:00:00.000Z',
+      readAt: null,
+    };
+
+    it('is shown to a profile that may join parties', async () => {
+      mockArrivals.arrival = INVITATION;
+
+      const drawn = await drawSignedIn();
+
+      expect(drawn.getByText('Dan asked you to watch along')).toBeTruthy();
+      expect(mockArrivals.dismiss).not.toHaveBeenCalled();
+    });
+
+    it('is put away unseen for a profile the owner keeps out of parties', async () => {
+      mockArrivals.arrival = INVITATION;
+
+      const cache = aCache();
+
+      cache.setQueryData(
+        profileQueries.watching().queryKey,
+        aViewerProfile({ mayJoinParties: false }),
+      );
+
+      const drawn = await drawSignedIn(cache);
+
+      expect(drawn.queryByText('Dan asked you to watch along')).toBeNull();
+      expect(mockArrivals.dismiss).toHaveBeenCalled();
+    });
   });
 });

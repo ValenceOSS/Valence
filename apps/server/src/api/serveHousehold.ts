@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
 import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
 import { BrandSettingsSchema, NO_BRAND } from '@ValenceContracts/schemas/Brand';
@@ -295,7 +296,9 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
 
     const names = new Map((accounts ?? []).map((account) => [account.id, account.name]));
     const shownFaces = await Promise.all(
-      shown.map(async (profile) => {
+      shown.map(async (held) => {
+        const profile = { ...held, ...NO_PROFILE_CONTROLS };
+
         const accountId = faces === undefined ? null : ownerOf.get(profile.id);
 
         if (faces === undefined || accountId === null || accountId === undefined) {

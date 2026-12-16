@@ -16,6 +16,7 @@ import { registerPreTranscodingRoutes } from '@ValenceServer/preTranscoding/regi
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
+import { screenTimeRefusalFor } from '@ValenceServer/screenTime/screenTimeRefusalFor';
 
 /**
  * Registers the segment endpoints.
@@ -38,6 +39,7 @@ const serveSegment = (app: OpenAPIHono, context: AppContext): void => {
     readAccount,
     recordAudit,
     everyRequest,
+    screenTimeClock,
   } = context;
 
   app.openapi(listSegmentsRoute, async (context) => {
@@ -157,6 +159,14 @@ const serveSegment = (app: OpenAPIHono, context: AppContext): void => {
       requires,
       peerOf: (headers) => peerRequests.get(headers),
       everyRequest,
+      refusalToPlay: (viewer, trackId) =>
+        screenTimeRefusalFor(
+          screenTimeClock,
+          viewer.kind === 'account' ? viewer.profileId : null,
+          null,
+          'music',
+          trackId,
+        ),
     });
   }
 

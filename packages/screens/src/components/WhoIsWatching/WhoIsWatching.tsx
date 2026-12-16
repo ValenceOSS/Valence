@@ -5,7 +5,6 @@ import {
   ChevronRight as ChevronRightIcon,
   LogOut as LogOutIcon,
 } from '@keyline-icons/react';
-import { Lock as LockIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
 import { Icon } from '@ValenceUI/Icon';
@@ -95,6 +94,10 @@ const WhoIsWatching = ({
         clear();
         setStep({ kind: 'newPin', profile, why: choice.reason });
         break;
+      case 'needsPassword':
+        clear();
+        setStep({ kind: 'forgot', profile, why: choice.reason });
+        break;
       case 'waiting':
       case 'refused':
         setPin('');
@@ -180,8 +183,20 @@ const WhoIsWatching = ({
                   {...(prefersReducedMotion === true
                     ? {}
                     : { whileHover: { y: -8 }, whileTap: { scale: 0.97 } })}
-                  className="flex w-24 flex-col items-center gap-3 sm:w-32"
+                  className="flex w-24 flex-col-reverse items-center gap-3 sm:w-32"
                 >
+                  <span className="flex w-full flex-col items-center gap-0.5">
+                    <span className="w-full truncate text-center text-sm text-text-muted">
+                      {profile.name}
+                    </span>
+
+                    {profile.needsAPin === true ? (
+                      <span aria-hidden className="text-xs text-text-muted">
+                        {say('screens.profileFace.needsAPin')}
+                      </span>
+                    ) : null}
+                  </span>
+
                   <span
                     data-face-lands={profile.id === arriving ? true : undefined}
                     className={cn('relative w-full', profile.id === arriving ? ARRIVING : '')}
@@ -189,22 +204,9 @@ const WhoIsWatching = ({
                     <ProfileFace
                       profile={profile}
                       isLifted
+                      showsPin
                       className="aspect-square w-full text-4xl sm:text-5xl"
                     />
-
-                    {profile.hasPin ? (
-                      <span className="absolute -bottom-1 -end-1 flex size-7 items-center justify-center rounded-full bg-surface-raised text-text-muted shadow">
-                        <Icon
-                          of={LockIcon}
-                          size={14}
-                          label={say('screens.whoIsWatching.hasAPin')}
-                        />
-                      </span>
-                    ) : null}
-                  </span>
-
-                  <span className="w-full truncate text-center text-sm text-text-muted">
-                    {profile.name}
                   </span>
                 </motion.button>
               </motion.li>
@@ -251,7 +253,8 @@ const WhoIsWatching = ({
             <p className="text-center text-sm text-text-muted">{step.why}</p>
           ) : step.kind === 'forgot' ? (
             <p className="text-center text-sm text-text-muted">
-              {say('screens.whoIsWatching.enterThePasswordToChoose', { name: chosen.name })}
+              {step.why ??
+                say('screens.whoIsWatching.enterThePasswordToChoose', { name: chosen.name })}
             </p>
           ) : null}
 

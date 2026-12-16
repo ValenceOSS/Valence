@@ -18,6 +18,7 @@ type ButtonProps = {
   heldLabel?: string;
   tone?: 'bold' | 'bright' | 'ghost' | 'quiet' | 'bare';
   icon?: AGlyph;
+  isIconAfter?: boolean;
   fills?: boolean;
   isWide?: boolean;
   isBusy?: boolean;

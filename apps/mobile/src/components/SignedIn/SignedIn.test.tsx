@@ -38,6 +38,11 @@ import { aPartyMember } from '@ValenceClient/testing/aPartyMember';
 import { aWatchParty } from '@ValenceClient/testing/aWatchParty';
 import { aWatchPartyStateWith } from '@ValenceClient/testing/aWatchPartyStateWith';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { fetchScreenTime } from '@ValenceClient/screenTime/fetchScreenTime';
+import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
+import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 
 jest.mock('@ValenceClient/session/auth');
 jest.mock('@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS', () => ({
@@ -55,6 +60,7 @@ jest.mock('@ValenceClient/playback/startPlaybackSession');
 jest.mock('@ValenceClient/library/fetchShows');
 jest.mock('@ValenceClient/profiles/fetchProfiles');
 jest.mock('@ValenceClient/profiles/fetchProfileList');
+jest.mock('@ValenceClient/screenTime/fetchScreenTime');
 const mockPartyHeld: { current: WatchPartyState | null } = { current: null };
 
 jest.mock('@ValenceClient/party/useWatchParty', () => {
@@ -66,6 +72,21 @@ jest.mock('@ValenceClient/party/useWatchParty', () => {
     ...actual,
     useWatchParty: (client: RealtimeClient) =>
       mockPartyHeld.current ?? actual.useWatchParty(client),
+  };
+});
+
+const mockListening: { invitedTo: string | null } = { invitedTo: null };
+
+jest.mock('@ValenceClient/party/useListenAlong', () => {
+  const actual = jest.requireActual<{
+    useListenAlong: (watchParty: WatchPartyState, invitedTo: string | null) => void;
+  }>('@ValenceClient/party/useListenAlong');
+
+  return {
+    useListenAlong: (watchParty: WatchPartyState, invitedTo: string | null) => {
+      mockListening.invitedTo = invitedTo;
+      actual.useListenAlong(watchParty, invitedTo);
+    },
   };
 });
 
@@ -133,6 +154,16 @@ const ONLY_ONE = ViewerProfileSchema.parse({
   updatedAt: '2026-01-01T00:00:00.000Z',
 });
 
+const FREE: ScreenTimeStanding = {
+  state: 'free',
+  allowanceSeconds: null,
+  usedSeconds: 0,
+  leftSeconds: null,
+  bedtime: null,
+  secondsUntilChange: null,
+  mayAskForMore: false,
+};
+
 const around = (children: ReactNode) => (
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
     {children}
@@ -162,6 +193,7 @@ beforeEach(() => {
     .mocked(startPlaybackSession)
     .mockReset()
     .mockReturnValue(new Promise(() => undefined));
+  jest.mocked(fetchScreenTime).mockReset().mockResolvedValue(FREE);
 });
 
 const withOneTitle = () => {
@@ -414,6 +446,32 @@ describe('SignedIn', () => {
     expect(drawn.getByLabelText('What to show', { includeHiddenElements: true })).toBeTruthy();
   });
 
+  it('follows no invitation into a watch party for a profile kept from them', async () => {
+    withOneTitle();
+
+    const kept = ViewerProfileSchema.parse({ ...ONLY_ONE, mayJoinParties: false });
+
+    jest.mocked(fetchProfileList).mockResolvedValue({ profiles: [kept], chosenProfileId: kept.id });
+
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+
+    expect(await drawn.findByLabelText('What to show')).toBeTruthy();
+    await act(async () => {
+      await new Promise((settled) => {
+        setTimeout(settled, 0);
+      });
+    });
+
+    const [[followTap] = []] = jest.mocked(useNotificationTaps).mock.calls.slice(-1);
+
+    await act(() => {
+      followTap?.(`/watch/${ARRIVAL.id}?party=p-1`);
+    });
+
+    expect(drawn.getByLabelText('What to show')).toBeTruthy();
+    expect(startPlaybackSession).not.toHaveBeenCalled();
+  });
+
   it('opens a title when somebody presses its poster', async () => {
     withOneTitle();
 
@@ -510,6 +568,31 @@ describe('SignedIn', () => {
     expect(pressBack()).toBe(false);
   });
 
+  it('takes a child’s profile home from the calendar, which it does not have', async () => {
+    const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />
+      </QueryClientProvider>,
+    );
+
+    await userEvent.press(await drawn.findByRole('button', { name: 'Calendar' }));
+
+    expect(drawn.getByRole('button', { name: 'Calendar', selected: true })).toBeTruthy();
+
+    await act(() => {
+      cache.setQueryData(
+        profileQueries.watching().queryKey,
+        ViewerProfileSchema.parse({ ...ONLY_ONE, isKids: true }),
+      );
+    });
+
+    await waitFor(() => {
+      expect(drawn.queryByRole('button', { name: 'Calendar' })).toBeNull();
+    });
+    expect(drawn.getAllByRole('button', { name: 'Home', selected: true })).toHaveLength(2);
+  });
+
   describe('when an episode plays to its end', () => {
     const SHOWS = { ...A_LIBRARY, kind: 'shows' as const };
 
@@ -532,13 +615,14 @@ describe('SignedIn', () => {
 
     const THREE = [anEpisode(1), anEpisode(2), anEpisode(3)];
 
-    const asksAfter = (askStillWatchingAfter: number) => {
+    const asksAfter = (askStillWatchingAfter: number, isKids = false) => {
       const dan = ViewerProfileSchema.parse({
         id: '3fa85f64-5717-4562-b3fc-2c963f66afb1',
         name: 'Dan',
         colour: PROFILE_COLOURS[0],
         avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
         askStillWatchingAfter,
+        isKids,
         createdAt: '2026-01-01T00:00:00.000Z',
         updatedAt: '2026-01-01T00:00:00.000Z',
       });
@@ -729,6 +813,21 @@ describe('SignedIn', () => {
       });
     });
 
+    it('never plays the next one by itself for a kids’ profile', async () => {
+      asksAfter(0, true);
+
+      const drawn = await intoTheFirstEpisode();
+      const startedBefore = jest.mocked(startPlaybackSession).mock.calls.length;
+
+      await itEnds();
+
+      await waitFor(() => {
+        expect(drawn.queryByLabelText('Stop watching')).toBeNull();
+      });
+      expect(jest.mocked(startPlaybackSession).mock.calls.length).toBe(startedBefore);
+      expect(drawn.queryByText('Are you still watching?')).toBeNull();
+    });
+
     it('asks first once as many have followed as the profile allows', async () => {
       asksAfter(1);
 
@@ -787,6 +886,218 @@ describe('SignedIn', () => {
       await waitFor(() => {
         expect(jest.mocked(startPlaybackSession).mock.calls.at(-1)?.[0]).toBe(THREE[2]!.id);
       });
+    });
+  });
+
+  describe('screen time', () => {
+    const COUNTING: ScreenTimeStanding = {
+      ...FREE,
+      state: 'counting',
+      allowanceSeconds: 3600,
+      usedSeconds: 3000,
+      leftSeconds: 600,
+    };
+
+    const UP: ScreenTimeStanding = { ...COUNTING, state: 'up', usedSeconds: 3600, leftSeconds: 0 };
+
+    /**
+     * Draws the phone signed in with screen time counting down, once it has been read.
+     *
+     * @returns What was drawn, and the cache, to change the screen time in.
+     */
+    const drawCounting = async () => {
+      jest.mocked(fetchScreenTime).mockResolvedValue(COUNTING);
+
+      const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+      const drawn = await render(
+        <QueryClientProvider client={cache}>
+          <SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />
+        </QueryClientProvider>,
+      );
+
+      await waitFor(() => {
+        expect(cache.getQueryData(screenTimeQueries.mine().queryKey)).toEqual(COUNTING);
+      });
+
+      return { cache, drawn };
+    };
+
+    /**
+     * Has the screen time run out.
+     *
+     * @param cache - Where the screen time is held.
+     */
+    const runOut = async (cache: QueryClient) => {
+      jest.mocked(fetchScreenTime).mockResolvedValue(UP);
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, UP);
+      });
+    };
+
+    afterEach(() => {
+      mockPartyHeld.current = null;
+    });
+
+    it('leaves the party, and the listening party it was asked into, as it covers everything', async () => {
+      withOneTitle();
+
+      const party = aWatchPartyStateWith(jest.fn);
+
+      mockPartyHeld.current = party;
+
+      const { cache, drawn } = await drawCounting();
+
+      expect(await drawn.findByLabelText('What to show')).toBeTruthy();
+
+      const [[followTap] = []] = jest.mocked(useNotificationTaps).mock.calls.slice(-1);
+
+      await act(() => {
+        followTap?.('/music?party=l-1');
+      });
+
+      expect(mockListening.invitedTo).toBe('l-1');
+
+      await runOut(cache);
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+      expect(party.leave).toHaveBeenCalled();
+      expect(mockListening.invitedTo).toBeNull();
+    });
+
+    it('closes the film playing as coming out of it would, reading progress again', async () => {
+      withOneTitle();
+
+      const { cache, drawn } = await drawCounting();
+      const asking = jest.spyOn(cache, 'invalidateQueries');
+
+      await userEvent.press(await drawn.findByText('Films'));
+      await userEvent.press(await drawn.findByLabelText('Arrival'));
+      await userEvent.press(await drawn.findByText('Play'));
+      await drawn.findByLabelText('Stop watching');
+      asking.mockClear();
+
+      await runOut(cache);
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+      expect(drawn.queryByLabelText('Stop watching', { includeHiddenElements: true })).toBeNull();
+      expect(asking).toHaveBeenCalledWith({ queryKey: viewingQueries.progress().queryKey });
+    });
+
+    it('opens nothing beneath it, from a notification or an invitation', async () => {
+      withOneTitle();
+      jest.mocked(fetchScreenTime).mockResolvedValue(UP);
+
+      const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+
+      const behind = (
+        await drawn.findAllByText('Linguists meet a ship.', { includeHiddenElements: true })
+      ).length;
+      const [[followTap] = []] = jest.mocked(useNotificationTaps).mock.calls.slice(-1);
+
+      await act(() => {
+        followTap?.(`/?item=${ARRIVAL.id}`);
+        followTap?.(`/watch/${ARRIVAL.id}?party=p-1`);
+      });
+      await act(async () => {
+        await new Promise((settled) => {
+          setTimeout(settled, 0);
+        });
+      });
+
+      expect(
+        drawn.queryAllByText('Linguists meet a ship.', { includeHiddenElements: true }),
+      ).toHaveLength(behind);
+      expect(startPlaybackSession).not.toHaveBeenCalled();
+    });
+
+    it('says nothing more of the last five minutes once more time is given', async () => {
+      const { cache, drawn } = await drawCounting();
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, {
+          ...COUNTING,
+          usedSeconds: 3360,
+          leftSeconds: 240,
+        });
+      });
+
+      expect(await drawn.findByText('Five minutes of screen time left')).toBeTruthy();
+
+      await runOut(cache);
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+
+      const more = { ...COUNTING, allowanceSeconds: 7200, leftSeconds: 4200 };
+
+      jest.mocked(fetchScreenTime).mockResolvedValue(more);
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, more);
+      });
+
+      await waitFor(() => {
+        expect(drawn.queryByText('That’s it for today')).toBeNull();
+      });
+      expect(drawn.queryByText('Five minutes of screen time left')).toBeNull();
+    });
+
+    it('covers everything once the screen time is up, offering to switch profile', async () => {
+      jest.mocked(fetchScreenTime).mockResolvedValue({
+        ...FREE,
+        state: 'up',
+        allowanceSeconds: 3600,
+        usedSeconds: 3600,
+        leftSeconds: 0,
+      });
+
+      const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+
+      expect(await drawn.findByText('That’s it for today')).toBeTruthy();
+      expect(drawn.getByRole('button', { name: 'Switch profile' })).toBeTruthy();
+    });
+
+    it('covers nothing for a profile whose time is not counted', async () => {
+      const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+
+      await waitFor(() => {
+        expect(drawn.getByLabelText('What to show')).toBeTruthy();
+      });
+      expect(drawn.queryByText('That’s it for today')).toBeNull();
+    });
+
+    it('says so as the last five minutes begin', async () => {
+      const counting: ScreenTimeStanding = {
+        ...FREE,
+        state: 'counting',
+        allowanceSeconds: 3600,
+        usedSeconds: 3000,
+        leftSeconds: 600,
+      };
+
+      jest.mocked(fetchScreenTime).mockResolvedValue(counting);
+
+      const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+      const drawn = await render(
+        <QueryClientProvider client={cache}>
+          <SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />
+        </QueryClientProvider>,
+      );
+
+      await waitFor(() => {
+        expect(cache.getQueryData(screenTimeQueries.mine().queryKey)).toEqual(counting);
+      });
+      expect(drawn.queryByText('Five minutes of screen time left')).toBeNull();
+
+      await act(() => {
+        cache.setQueryData(screenTimeQueries.mine().queryKey, {
+          ...counting,
+          usedSeconds: 3360,
+          leftSeconds: 240,
+        });
+      });
+
+      expect(await drawn.findByText('Five minutes of screen time left')).toBeTruthy();
     });
   });
 });

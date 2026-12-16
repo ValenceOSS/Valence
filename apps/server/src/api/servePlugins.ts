@@ -92,7 +92,8 @@ const PICTURE_HEADERS = {
 
 /**
  * Registers the plugin endpoints: managing plugins, for administrators, and using them — their
- * pages, panels, themes, pictures and connected accounts — for anybody signed in.
+ * pages, panels, themes, pictures and connected accounts — for anybody signed in but a child's
+ * profile, which is offered none and turned away from each as if there were no such plugin.
  *
  * @param app - The application to register them on.
  * @param context - What they are answered with.
@@ -108,6 +109,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     music,
     callerOf,
     homeLeavesOutOf,
+    readActing,
   } = context;
   const libraryViewerOf = context.viewerOf;
 
@@ -121,7 +123,9 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     return (await requires(headers, 'server.plugins')) ? 'allowed' : 403;
   };
 
-  const viewerOf = async (headers: Headers): Promise<PluginViewer | null> => {
+  const viewerOf = async (
+    headers: Headers,
+  ): Promise<(PluginViewer & { isChild: boolean }) | null> => {
     const session = await readSessionOnce(auth, headers);
 
     if (session === null) {
@@ -141,6 +145,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       isAdmin: await requires(headers, 'server.plugins'),
       grants: await grantsOf(headers),
       reads,
+      isChild: (await readActing(headers))?.profile?.isKids === true,
     };
   };
 
@@ -437,6 +442,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
+    if (viewer.isChild) {
+      return context.json({ pages: [], panels: [], themes: [], nodes: [] }, 200);
+    }
+
     const draws = placesAsked(context.req.valid('query').places);
 
     if (plugins === undefined) {
@@ -463,6 +472,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
+    }
+
     const { id, page } = context.req.valid('param');
     const { draws } = context.req.valid('query');
     const drawn = await plugins?.render(id, { kind: 'page', id: page, subject: null }, viewer);
@@ -477,6 +490,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
+    }
+
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
     }
 
     const { id, page } = context.req.valid('param');
@@ -506,6 +523,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
+    }
+
     const { id, panel } = context.req.valid('param');
     const { kind, subject, draws } = context.req.valid('query');
     const drawn = await plugins?.render(
@@ -528,6 +549,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
+    }
+
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
     }
 
     const { id, panel } = context.req.valid('param');
@@ -555,8 +580,14 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(pluginAssetRoute, async (context) => {
-    if ((await viewerOf(context.req.raw.headers)) === null) {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
+    }
+
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
     }
 
     const { id, name } = context.req.valid('param');
@@ -578,6 +609,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
+    }
+
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
     }
 
     const { url, size } = context.req.valid('query');
@@ -606,9 +641,19 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(connectAccountRoute, async (context) => {
     const { id, provider } = context.req.valid('param');
     const { ticket, returnTo } = context.req.valid('query');
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer?.isChild === true) {
+      return context.html(
+        connectionPage(say('server.plugins.thatAccountWasNotConnected'), NO_SUCH.error),
+        422,
+        PAGE_HEADERS,
+      );
+    }
+
     const started = await plugins?.connect(id, provider, {
       ticket: ticket ?? null,
-      viewer: await viewerOf(context.req.raw.headers),
+      viewer,
       returnTo: whereToReturn(returnTo),
     });
 
@@ -684,6 +729,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
+    }
+
     const { id, provider } = context.req.valid('param');
 
     if (plugins === undefined || !(await plugins.disconnect(id, provider, viewer.profileId))) {
@@ -698,6 +747,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
+    }
+
+    if (viewer.isChild) {
+      return context.json({ rows: [] }, 200);
     }
 
     const homeLeavesOut = await homeLeavesOutOf(viewer.reads);
@@ -717,6 +770,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
+    if (viewer.isChild) {
+      return context.json({ rows: [] }, 200);
+    }
+
     return context.json({ rows: (await plugins?.homeRowChoices(viewer)) ?? [] }, 200);
   });
 
@@ -725,6 +782,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
+    }
+
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
     }
 
     const { id, row } = context.req.valid('param');
@@ -740,6 +801,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
+    }
+
     const kept = await plugins?.appPasswords(context.req.valid('param').id, viewer.profileId);
 
     return kept === undefined || kept === null
@@ -752,6 +817,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
+    }
+
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
     }
 
     const { id } = context.req.valid('param');
@@ -779,6 +848,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
+    }
+
+    if (viewer.isChild) {
+      return context.json(NO_SUCH, 404);
     }
 
     const { id, passwordId } = context.req.valid('param');

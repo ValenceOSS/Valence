@@ -1,3 +1,4 @@
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { Icon } from '@ValenceUI/Icon';
 import { showIdOf } from '@ValenceClient/library/showIdOf';
 import { Link } from '@ValenceUI/Link';
@@ -172,7 +173,9 @@ const MediaDetailDialog = ({
       : null,
   );
 
-  const prepared = useQuery({ ...downloadQueries.all(), enabled: canKeepFiles() });
+  const isKids = useIsWatchingKids();
+  const mayKeepFiles = canKeepFiles() && !isKids;
+  const prepared = useQuery({ ...downloadQueries.all(), enabled: mayKeepFiles });
 
   const prefersReducedMotion = useReducedMotionConfig();
 
@@ -211,10 +214,10 @@ const MediaDetailDialog = ({
   const shownResume = useHeldWhileLeaving(resumeSeconds, media !== null);
   const shownSiblings = useHeldWhileLeaving(siblings, media !== null, siblingKey);
   const originOf = useOriginOf();
-  const extras = detail?.extras ?? [];
+  const extras = (detail?.extras ?? []).filter((one) => !isKids || one.extraKind !== 'trailer');
   const trailer = extras.find((one) => one.extraKind === 'trailer') ?? null;
   const trailerKey = trailer === null ? (detail?.trailerKey ?? null) : null;
-  const hasTrailer = trailer !== null || trailerKey !== null;
+  const hasTrailer = !isKids && (trailer !== null || trailerKey !== null);
   const versions = detail?.versions ?? [];
   const filmCopies = useFilmCopies(media === null ? null : shown);
   const cardOrigin = useCardOrigin();
@@ -276,7 +279,7 @@ const MediaDetailDialog = ({
     .filter((mark, at, every) => every.findIndex((other) => other.label === mark.label) === at);
   const season = metadata?.seasonNumber ?? null;
   const genres = metadata?.genres ?? [];
-  const cast = metadata?.cast ?? [];
+  const cast = isKids ? [] : (metadata?.cast ?? []);
   const overview =
     typeof metadata?.overview === 'string' && metadata.overview !== '' ? metadata.overview : null;
 
@@ -387,7 +390,7 @@ const MediaDetailDialog = ({
             },
           },
         ]),
-    ...(canKeepFiles()
+    ...(mayKeepFiles
       ? [
           {
             id: 'download',
@@ -704,7 +707,7 @@ const MediaDetailDialog = ({
                   </p>
                 )}
 
-                {onRate === undefined ? null : (
+                {onRate === undefined || isKids ? null : (
                   <RatingPanel
                     subject={{ mediaId: shown.id }}
                     title={shown.title}
@@ -735,53 +738,57 @@ const MediaDetailDialog = ({
                 />
               ) : null}
 
-              <TitleDetails
-                seriesTitle={metadata?.seriesTitle}
-                releaseDate={metadata?.releaseDate}
-                status={metadata?.status}
-                budget={metadata?.budget}
-                revenue={metadata?.revenue}
-                rottenTomatoes={metadata?.rottenTomatoes}
-              />
+              {isKids ? null : (
+                <TitleDetails
+                  seriesTitle={metadata?.seriesTitle}
+                  releaseDate={metadata?.releaseDate}
+                  status={metadata?.status}
+                  budget={metadata?.budget}
+                  revenue={metadata?.revenue}
+                  rottenTomatoes={metadata?.rottenTomatoes}
+                />
+              )}
 
               <PartOfCollections subject={media === null ? null : subjectOfMedia(shown)} />
 
               <PluginPanels on="title" subjectId={shown.id} />
 
-              <DialogSection
-                {...(isLoading || cast.length === 0 ? { heading: say('common.cast') } : {})}
-              >
-                {isLoading ? (
-                  <>
-                    <ul aria-hidden className="flex gap-4">
-                      {Array.from({ length: CAST_PLACEHOLDERS }, (_, index) => index).map(
-                        (index) => (
-                          <li
-                            key={index}
-                            className="flex min-w-0 flex-1 flex-col items-center gap-3"
-                          >
-                            <Skeleton className="aspect-[2/3] w-full" />
-                            <Skeleton className="h-3 w-16" />
-                            <Skeleton className="h-3 w-12" />
-                          </li>
-                        ),
-                      )}
-                    </ul>
-                  </>
-                ) : cast.length === 0 ? (
-                  <>
-                    <p className="flex items-center gap-2 text-sm text-text-muted">
-                      <Icon of={InfoIcon} size={16} />
-                      {say('screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata')}
-                    </p>
-                  </>
-                ) : (
-                  <CastGrid
-                    members={cast}
-                    {...(onOpenPerson === undefined ? {} : { onOpenPerson })}
-                  />
-                )}
-              </DialogSection>
+              {isKids ? null : (
+                <DialogSection
+                  {...(isLoading || cast.length === 0 ? { heading: say('common.cast') } : {})}
+                >
+                  {isLoading ? (
+                    <>
+                      <ul aria-hidden className="flex gap-4">
+                        {Array.from({ length: CAST_PLACEHOLDERS }, (_, index) => index).map(
+                          (index) => (
+                            <li
+                              key={index}
+                              className="flex min-w-0 flex-1 flex-col items-center gap-3"
+                            >
+                              <Skeleton className="aspect-[2/3] w-full" />
+                              <Skeleton className="h-3 w-16" />
+                              <Skeleton className="h-3 w-12" />
+                            </li>
+                          ),
+                        )}
+                      </ul>
+                    </>
+                  ) : cast.length === 0 ? (
+                    <>
+                      <p className="flex items-center gap-2 text-sm text-text-muted">
+                        <Icon of={InfoIcon} size={16} />
+                        {say('screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata')}
+                      </p>
+                    </>
+                  ) : (
+                    <CastGrid
+                      members={cast}
+                      {...(onOpenPerson === undefined ? {} : { onOpenPerson })}
+                    />
+                  )}
+                </DialogSection>
+              )}
 
               {extras.length === 0 ? null : (
                 <Rail title={say('common.extras')} sizesCards hasArrows={false} className="px-0">

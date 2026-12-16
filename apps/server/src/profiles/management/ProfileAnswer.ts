@@ -5,7 +5,7 @@ type ProfileAnswer<Body> =
   | {
       kind: 'refused';
       status: 400 | 401 | 403 | 404 | 409 | 429;
-      body: RefusalBody & { needs?: 'pin' | 'newPin' };
+      body: RefusalBody & { needs?: 'pin' | 'newPin' | 'newPinWithPassword' };
     };
 
 export type { ProfileAnswer };

@@ -7,6 +7,7 @@ import { fetchPlaylists } from '@ValenceClient/music/fetchPlaylists';
 import { fetchMixes } from '@ValenceClient/music/fetchMixes';
 import { anAlbum } from '@ValenceMobile/testing/anAlbum';
 import { aPlaylist } from '@ValenceMobile/testing/aPlaylist';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { TheMusic } from './TheMusic';
 
 jest.mock('@ValenceClient/music/fetchMusic', () => ({
@@ -17,6 +18,9 @@ jest.mock('@ValenceClient/music/fetchMusic', () => ({
 }));
 jest.mock('@ValenceClient/music/fetchPlaylists');
 jest.mock('@ValenceClient/music/fetchMixes');
+jest.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: jest.fn(() => false),
+}));
 
 const mockServer = { hasCompilations: false };
 
@@ -28,6 +32,7 @@ jest.mock('@ValenceClient/about/useServerHas', () => ({
 beforeEach(() => {
   jest.clearAllMocks();
   mockServer.hasCompilations = false;
+  jest.mocked(useIsWatchingKids).mockReturnValue(false);
   installPlatform(aFakePlatform());
   jest.mocked(fetchAlbums).mockResolvedValue([anAlbum()]);
   jest.mocked(fetchArtists).mockResolvedValue([]);
@@ -46,7 +51,45 @@ const theFirst = <T,>(found: T[]): T => {
   return first;
 };
 
+/**
+ * Draws the audio tab with nothing listening.
+ *
+ * @returns What was drawn.
+ */
+const theTab = () =>
+  render(
+    <TheMusic
+      header={null}
+      onAlbum={jest.fn()}
+      onArtist={jest.fn()}
+      onPlaylist={jest.fn()}
+      onLiked={jest.fn()}
+      onMix={jest.fn()}
+      onAllAlbums={jest.fn()}
+      onAllArtists={jest.fn()}
+      onBook={jest.fn()}
+      onPodcast={jest.fn()}
+      onAsk={jest.fn()}
+    />,
+    { wrapper: CacheScope },
+  );
+
 describe('TheMusic', () => {
+  it('offers podcasts among its parts', async () => {
+    const drawn = await theTab();
+
+    expect(drawn.getAllByText('Podcasts').length).toBeGreaterThan(0);
+  });
+
+  it('offers a kids’ profile no podcasts', async () => {
+    jest.mocked(useIsWatchingKids).mockReturnValue(true);
+
+    const drawn = await theTab();
+
+    expect(drawn.getAllByText('Playlists').length).toBeGreaterThan(0);
+    expect(drawn.queryByText('Podcasts')).toBeNull();
+  });
+
   it('offers liked songs, this profile’s playlists, and what was added lately', async () => {
     const onLiked = jest.fn();
     const onPlaylist = jest.fn();

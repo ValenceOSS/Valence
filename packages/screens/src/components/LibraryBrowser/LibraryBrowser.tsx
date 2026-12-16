@@ -23,14 +23,18 @@ import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { pickFeatured } from '@ValenceClient/library/pickFeatured';
 import { cn } from '@ValenceUI/cn';
+import { ScreenTimeLeft } from '@ValenceScreens/components/ScreenTimeLeft/ScreenTimeLeft';
 import { ListeningRow } from './components/ListeningRow/ListeningRow';
 import { LISTENING_ROWS } from '@ValenceScreens/library/LISTENING_ROWS';
 import { useListeningRows } from '@ValenceScreens/library/useListeningRows';
 import { LibraryRail } from '@ValenceScreens/components/LibraryBrowser/components/LibraryRail/LibraryRail';
 import { EmptyLibrary } from '@ValenceScreens/components/LibraryBrowser/components/EmptyLibrary/EmptyLibrary';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
+import { hasWatchedAnything } from '@ValenceClient/playback/hasWatchedAnything';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
 import { useHomeRows } from '@ValenceClient/library/useHomeRows';
+import { useKidsHomeRows } from '@ValenceClient/library/useKidsHomeRows';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { useDismissWithUndo } from '@ValenceScreens/library/useDismissWithUndo';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -100,7 +104,8 @@ const LISTENING_COMES_AFTER = 2;
  * @param onFeatureChange - Told which item the hero is showing.
  * @param onPalette - Told the colours on screen, so the page can be lit by them.
  * @param onAddLibrary - Told to add a library, where the viewer may.
- * @param hasHero - Whether to open with a hero at all.
+ * @param hasHero - Whether to open with a hero at all; a child's home opens with one only until it
+ *   has watched a minute of something, and has rows of its own to open with.
  * @param isKept - Whether each item is kept.
  * @param onToggleKept - Told to keep something, or stop.
  * @param onHide - Told to hide something from this viewer.
@@ -173,13 +178,26 @@ const LibraryBrowser = ({
   const [hasArrived, setHasArrived] = useState(false);
   const whoIsWatching = useQuery(profileQueries.watching());
   const isProfileAwaited = !hasArrived && isOnItsFirstTry(whoIsWatching);
-  const home = useHomeRows(
-    isProfileAwaited ? null : (whoIsWatching.data?.id ?? user.id),
+  const isKids = useIsWatchingKids();
+  const viewerId = isProfileAwaited ? null : (whoIsWatching.data?.id ?? user.id);
+  const everyonesHome = useHomeRows(
+    isKids ? null : viewerId,
     watchable,
     progress,
-    isHome && !isProfileAwaited,
+    isHome && !isProfileAwaited && !isKids,
     !watched.isLoading,
   );
+  const kidsHome = useKidsHomeRows(
+    isKids ? viewerId : null,
+    watchable,
+    progress,
+    isHome && !isProfileAwaited && isKids,
+    !watched.isLoading,
+  );
+  const home = isKids ? kidsHome : everyonesHome;
+  const showsHero =
+    hasHero &&
+    (!isKids || ((watched.isFetched || !watched.isLoading) && !hasWatchedAnything(progress)));
   const dismiss = useDismissWithUndo();
   const { hasMore, isReadingMore, showMore } = home;
 
@@ -206,7 +224,8 @@ const LibraryBrowser = ({
   const [openedAt] = useState(() => Date.now());
 
   const homeRails = home.rails;
-  const listening = useListeningRows();
+  const everyListening = useListeningRows();
+  const listening = isKids ? [] : everyListening;
   const listeningAt = Math.min(LISTENING_COMES_AFTER, homeRails.length);
   const rails = isHome ? homeRails : groupIntoRails(items, openedAt, progress);
   const drawnRails = isHome
@@ -269,16 +288,17 @@ const LibraryBrowser = ({
     [
       ...rails.slice(0, WARMED_RAILS),
       ...rails.slice(Math.max(WARMED_RAILS, rails.length - WARMED_RAILS)),
-    ].flatMap(({ standsForShows = false, items: railItems }) =>
+    ].flatMap(({ standsForShows = false, showOf, isRound = false, items: railItems }) =>
       railItems.slice(0, WARMED_PER_RAIL).map((media) => {
         const isShow = isHome && standsForShows && showIdOf(media) !== null;
+        const isPoster = isHome && isKids && showOf === undefined && !isRound;
         const picture = cardArtworkOf(media, {
-          shape: isShow ? 'poster' : 'wide',
+          shape: isShow || isPoster ? 'poster' : 'wide',
           isSeries: isShow,
           drawsLarge: false,
         });
 
-        return isHome ? picture.wide : picture.resting;
+        return isHome && !isPoster ? picture.wide : picture.resting;
       }),
     ),
   );
@@ -313,7 +333,7 @@ const LibraryBrowser = ({
     };
   }, [search]);
 
-  const firstPick = hasHero ? heroPicks[0] : undefined;
+  const firstPick = showsHero ? heroPicks[0] : undefined;
   const firstSeries = firstPick === undefined ? null : showIdOf(firstPick);
   const firstFilm = useQuery({
     ...libraryQueries.detail(firstPick?.id ?? null),
@@ -324,7 +344,7 @@ const LibraryBrowser = ({
   );
   const comingUp = useQuery({
     ...libraryQueries.comingUp(),
-    enabled: isHome && onShow !== undefined,
+    enabled: isHome && !isKids && onShow !== undefined,
   });
 
   const isWaitingToArrive =
@@ -335,7 +355,7 @@ const LibraryBrowser = ({
     page.isLoading ||
     (isHome && isProfileAwaited) ||
     home.isReading ||
-    (hasHero && watchable.length > 0 && sample.isPending) ||
+    (showsHero && watchable.length > 0 && sample.isPending) ||
     isWaitingToArrive;
 
   if (!hasArrived && !isReading) {
@@ -517,7 +537,7 @@ const LibraryBrowser = ({
     );
   }
 
-  const hasSheet = hasHero && heroItems.length > 0;
+  const hasSheet = showsHero && heroItems.length > 0;
 
   return (
     <>
@@ -560,11 +580,11 @@ const LibraryBrowser = ({
           {...(hasSheet ? { 'data-meets-bar': '' } : {})}
           className={cn(
             'flex flex-col gap-5 px-4 sm:px-6',
-            hasSheet
-              ? 'valence-sheet relative z-10 min-h-[calc(100svh-var(--nav-clearance,0px))] pb-16 pt-2'
-              : '',
+            hasSheet ? 'valence-sheet relative z-10 pb-16 pt-2' : '',
           )}
         >
+          {isHome ? <ScreenTimeLeft className="text-text-muted" /> : null}
+
           <AnimatePresence presenceAffectsLayout={false}>
             <motion.div key={appliedSearch} initial={false} animate="shown">
               {rails.length === 0 ? (
@@ -577,7 +597,9 @@ const LibraryBrowser = ({
                 />
               ) : (
                 <div className="flex flex-col gap-10">
-                  {isHome && onShow !== undefined ? <ComingUp onOpenShow={onShow} /> : null}
+                  {isHome && !isKids && onShow !== undefined ? (
+                    <ComingUp onOpenShow={onShow} />
+                  ) : null}
 
                   <VirtualStack
                     count={drawnRails.length}
@@ -598,6 +620,7 @@ const LibraryBrowser = ({
                           key={rail.id}
                           rail={rail}
                           isHome={isHome}
+                          drawsPosters={isHome && isKids}
                           progress={progress}
                           flagOf={flagOf}
                           onPlayFilm={start}

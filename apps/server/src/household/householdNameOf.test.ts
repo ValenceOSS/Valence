@@ -9,9 +9,9 @@ describe('householdNameOf', () => {
     expect(householdNameOf({ name: 'dcm', household: 'The Morgans', profiles: [DAN] })).toBe('Dan');
   });
 
-  it('calls an account of several people what it chose to be called', () => {
+  it('calls an account of several people by its owner, whatever the account once chose', () => {
     expect(householdNameOf({ name: 'dcm', household: 'The Morgans', profiles: [DAD, DAN] })).toBe(
-      'The Morgans',
+      'Dan',
     );
   });
 
@@ -19,12 +19,12 @@ describe('householdNameOf', () => {
     expect(householdNameOf({ name: 'dcm', household: null, profiles: [DAD, DAN] })).toBe('Dan');
   });
 
-  it('treats a name of nothing but spaces as no name at all', () => {
-    expect(householdNameOf({ name: 'dcm', household: '   ', profiles: [DAD, DAN] })).toBe('Dan');
+  it('treats a chosen name of nothing but spaces as no name at all', () => {
+    expect(householdNameOf({ name: 'dcm', household: '   ', profiles: [] })).toBe('dcm');
   });
 
-  it('trims the spaces around a chosen name', () => {
-    expect(householdNameOf({ name: 'dcm', household: ' The Morgans ', profiles: [DAD, DAN] })).toBe(
+  it('trims the spaces around a name chosen before any profile', () => {
+    expect(householdNameOf({ name: 'dcm', household: ' The Morgans ', profiles: [] })).toBe(
       'The Morgans',
     );
   });

@@ -13,11 +13,12 @@ import { isAPin } from '@ValenceContracts/functions/isAPin';
  * Asks for a new PIN for a profile, twice, so a slip of the finger does not lock somebody out.
  *
  * @param name - Whose PIN it is.
+ * @param why - Why the PIN is asked for, where it is asked for before something else.
  * @param isOpen - Whether it is shown.
  * @param onClose - Told to put it away.
  * @param onSave - Told the new PIN, answering whether it was kept.
  */
-const ProfilePinDialog = ({ name, isOpen, onClose, onSave }: ProfilePinDialogProps) => {
+const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDialogProps) => {
   const [pin, setPin] = useState('');
   const [again, setAgain] = useState('');
   const [isSaving, setIsSaving] = useState(false);
@@ -34,7 +35,11 @@ const ProfilePinDialog = ({ name, isOpen, onClose, onSave }: ProfilePinDialogPro
 
   return (
     <Dialog label={title} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle size="compact" title={title} />
+      <DialogTitle
+        size="compact"
+        title={title}
+        {...(why === undefined ? {} : { detail: why, isDetailWrapped: true })}
+      />
 
       <Form
         label={title}

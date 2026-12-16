@@ -1,3 +1,4 @@
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { mixShelvesOf } from '@ValenceClient/music/mixShelvesOf';
 import { RecentlyPlayedShelf } from '@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf';
 import { recentlyPlayedEntryOf } from '@ValenceScreens/music/recentlyPlayedEntryOf';
@@ -62,7 +63,8 @@ const EYEBROWS: Record<MusicHero, () => string> = {
  *
  * Each profile lays it out its own way: which sections show and in what order, and what the head of
  * the page leads with, all chosen in Customise. Every section says in a line under its heading what
- * it holds, and whether it comes from the library or reaches beyond it.
+ * it holds, and whether it comes from the library or reaches beyond it. A child's profile is shown
+ * no radio stations, since nothing says what is said on them.
  */
 const MusicHome = () => {
   const { go } = usePlace();
@@ -75,7 +77,8 @@ const MusicHome = () => {
 
   useFreshMixes();
   const liked = useQuery(musicQueries.liked());
-  const myRadio = useQuery(radioQueries.mine());
+  const isKids = useIsWatchingKids();
+  const myRadio = useQuery({ ...radioQueries.mine(), enabled: !isKids });
   const { preferences } = useMusicPreferences();
   const [isCustomising, setIsCustomising] = useState(false);
   const hero = preferences?.hero ?? null;
@@ -92,14 +95,17 @@ const MusicHome = () => {
     ...requestsQueries.mediaRequests(),
     enabled: (hero === null || hero === 'newest') && leavesOutRequests,
   });
-  const popularStations = useQuery(
-    radioQueries.search({
+  const popularStations = useQuery({
+    ...radioQueries.search({
       order: 'clickcount',
       ...(preferences === null || preferences.homeCountry === null
         ? {}
         : { country: preferences.homeCountry }),
     }),
-  );
+    enabled: !isKids,
+  });
+  const kept = isKids ? undefined : myRadio.data;
+  const popular = isKids ? undefined : popularStations.data;
   const mine = (playlists.data ?? []).filter((playlist) => playlist.isMine);
   const shared = (playlists.data ?? []).filter((playlist) => !playlist.isMine);
 
@@ -258,20 +264,20 @@ const MusicHome = () => {
     favouriteStations: (
       <StationShelf
         heading={say('screens.radio.yourFavourites')}
-        stations={myRadio.data?.favourites ?? []}
+        stations={kept?.favourites ?? []}
         action={<SeeAllButton what={say('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
       />
     ),
     recentStations: (
       <StationShelf
         heading={say('screens.radio.recentlyPlayedStations')}
-        stations={myRadio.data?.recent ?? []}
+        stations={kept?.recent ?? []}
       />
     ),
     popularStations: (
       <StationShelf
         heading={say('screens.radio.popularStations')}
-        stations={popularStations.data ?? []}
+        stations={popular ?? []}
         action={<SeeAllButton what={say('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
       />
     ),

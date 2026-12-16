@@ -11,9 +11,10 @@ import type { ACarriedMarkProps } from './ACarriedMark.types';
  * @param high - How tall it sits.
  * @param isHandedOn - Whether it goes on to the next screen when this one goes, which the
  *   library's does not.
+ * @param isWaiting - Whether it holds off taking the mark up, while its screen is not to be seen.
  */
-const ACarriedMark = ({ high, isHandedOn = true }: ACarriedMarkProps) => {
-  const { placed, onPlaced, shown, following } = useTheCarriedMark(isHandedOn);
+const ACarriedMark = ({ high, isHandedOn = true, isWaiting = false }: ACarriedMarkProps) => {
+  const { placed, onPlaced, shown, following } = useTheCarriedMark(isHandedOn, isWaiting);
 
   return (
     <View ref={placed} collapsable={false} onLayout={onPlaced}>

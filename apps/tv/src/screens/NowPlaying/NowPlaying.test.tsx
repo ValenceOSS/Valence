@@ -3,6 +3,8 @@ import { act, render, userEvent } from '@testing-library/react-native';
 import { Animated } from 'react-native';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { aTrack } from '@ValenceClient/testing/aTrack';
 import { NowPlaying } from '@ValenceTv/screens/NowPlaying/NowPlaying';
 import { setListeningParty } from '@ValenceClient/party/listeningParty';
@@ -101,6 +103,7 @@ const draw = (
     liked?: string[];
     devices?: MusicDevice[];
     watchParty?: WatchPartyState;
+    mayJoinParties?: boolean;
   } = {},
   onEmpty = jest.fn(),
   onBack = jest.fn(),
@@ -112,6 +115,13 @@ const draw = (
   cache.setQueryData(musicQueries.lyrics(SONG.id).queryKey, seed.lyrics ?? null);
   cache.setQueryData(viewingQueries.favourites(null).queryKey, seed.liked ?? []);
   cache.setQueryData(musicQueries.devices().queryKey, seed.devices ?? []);
+
+  if (seed.mayJoinParties !== undefined) {
+    cache.setQueryData(
+      profileQueries.watching().queryKey,
+      aViewerProfile({ mayJoinParties: seed.mayJoinParties }),
+    );
+  }
 
   return render(
     <QueryClientProvider client={cache}>
@@ -179,6 +189,15 @@ describe('NowPlaying', () => {
     await userEvent.press(drawn.getByRole('button', { name: 'Start a listening party' }));
 
     expect(watchParty.open).toHaveBeenCalledWith(SONG.id, 'listen', undefined);
+  });
+
+  it('offers no listening party to a profile the owner keeps out of them', async () => {
+    aPlayer({ current: SONG, queue: QUEUE });
+
+    const drawn = await draw({ watchParty: aWatchPartyStateWith(jest.fn), mayJoinParties: false });
+
+    expect(drawn.queryByRole('button', { name: 'Listening party' })).toBeNull();
+    expect(drawn.getByRole('button', { name: 'Quality' })).toBeTruthy();
   });
 
   it('shows the song, who sings it, the album and how it is being heard', async () => {

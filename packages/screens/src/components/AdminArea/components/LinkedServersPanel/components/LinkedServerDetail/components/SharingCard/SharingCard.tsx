@@ -9,7 +9,7 @@ import { SelectField } from '@ValenceUI/SelectField';
 import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { AGE_CHOICES } from '@ValenceScreens/components/AdminArea/ageChoices';
+import { AGE_CHOICES } from '@ValenceClient/profiles/AGE_CHOICES';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { changeLinkSharing } from '@ValenceClient/admin/changeLinkSharing';

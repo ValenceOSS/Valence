@@ -1,6 +1,6 @@
 /**
- * What an account is called: its one profile's name where only one person watches on it, and
- * otherwise the name it chose for itself, or its owner profile's until it has.
+ * What an account is called: its owner profile's name, or, before it has any profile, the name it
+ * chose for itself, or its own.
  *
  * @param account - The account's own name, what it chose to be called, and its profiles.
  * @param account.name - The account's name, for an account with no profile yet.
@@ -14,15 +14,14 @@ const householdNameOf = (account: {
   profiles: readonly { name: string; isOwner: boolean }[];
 }): string => {
   const owner = account.profiles.find((profile) => profile.isOwner) ?? account.profiles[0];
-  const followed = owner?.name ?? account.name;
 
-  if (account.profiles.length === 1) {
-    return followed;
+  if (owner !== undefined) {
+    return owner.name;
   }
 
   const chosen = account.household?.trim() ?? '';
 
-  return chosen === '' ? followed : chosen;
+  return chosen === '' ? account.name : chosen;
 };
 
 export { householdNameOf };

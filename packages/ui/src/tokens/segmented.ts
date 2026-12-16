@@ -23,11 +23,20 @@ const SEGMENTED = {
       track: 'border border-[var(--surface-line)] bg-[var(--surface-track)]',
       mark: 'rounded-md border border-[var(--surface-line)] bg-[var(--surface-active)]',
       chosen: 'text-text hover:text-text focus-visible:text-text',
+      words: '',
     },
     accent: {
       track: 'border border-[var(--surface-line)] bg-[var(--surface-track)]',
       mark: 'rounded-md border border-[var(--surface-line)] bg-[var(--surface-active)]',
       chosen: 'text-text hover:text-text focus-visible:text-text',
+      words: '',
+    },
+    card: {
+      track:
+        'rounded-2xl border border-[var(--card-face-line)] bg-[var(--card-face)] p-1 [&>*]:h-9 [&>*]:rounded-xl [&>*]:text-sm',
+      mark: 'rounded-xl bg-[var(--surface-active)]',
+      chosen: 'text-text hover:text-text focus-visible:text-text',
+      words: 'block [text-box:trim-both_cap_alphabetic]',
     },
   },
 } as const;

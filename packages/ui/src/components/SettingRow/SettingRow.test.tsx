@@ -42,6 +42,20 @@ describe('SettingRow', () => {
     expect(screen.getByRole('button', { name: 'English' })).toBeInTheDocument();
   });
 
+  it('lets a row of controls too wide for it run onto a second line', () => {
+    render(
+      <SettingRow title="Today">
+        <button type="button">15 min</button>
+        <button type="button">30 min</button>
+      </SettingRow>,
+    );
+
+    expect(screen.getByRole('button', { name: '15 min' }).parentElement).toHaveClass(
+      'flex-wrap',
+      'max-w-full',
+    );
+  });
+
   it('is not itself something to press, so a row has one press target rather than two', () => {
     render(<SettingRow title="Launch at Login" description="Open Valence when you sign in" />);
 

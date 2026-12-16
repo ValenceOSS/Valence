@@ -9,6 +9,7 @@ describe('palette', () => {
       border: '#2a2a2a',
       text: '#fafafa',
       textMuted: '#a0a0a0',
+      warning: '#f5d04c',
       accent: '#3a8ee8',
       accentHover: '#5aa0ee',
       accentContrast: '#ffffff',

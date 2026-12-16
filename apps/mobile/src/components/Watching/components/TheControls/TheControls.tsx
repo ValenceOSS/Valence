@@ -179,6 +179,8 @@ const styles = StyleSheet.create({
  * @param onParty - Told they want the watch party, where one can be had.
  * @param onCast - Told they want to choose a Chromecast to play it on, where one can be.
  * @param castingTo - The device it is playing on, while it is cast, said beneath the title.
+ * @param screenTimeNote - How much screen time the profile watching has left, or that it is up
+ *   after this, said quietly beside the title while it is counted.
  */
 const TheControls = ({
   fade,
@@ -208,6 +210,7 @@ const TheControls = ({
   onParty,
   onCast,
   castingTo = null,
+  screenTimeNote = null,
 }: TheControlsProps) => {
   const room = useSafeAreaInsets();
   const [scrubbingTo, setScrubbingTo] = useState<number | null>(null);
@@ -246,6 +249,12 @@ const TheControls = ({
           {castingTo === null ? null : (
             <Text style={styles.year} numberOfLines={1}>
               {say('common.playingOnLabel', { label: castingTo })}
+            </Text>
+          )}
+
+          {screenTimeNote === null ? null : (
+            <Text style={styles.year} numberOfLines={1}>
+              {screenTimeNote}
             </Text>
           )}
         </View>

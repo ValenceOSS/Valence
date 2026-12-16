@@ -193,6 +193,45 @@ describe('TheAccount', () => {
     expect(drawn.queryByText('Home page')).toBeNull();
   });
 
+  it('keeps a profile the owner keeps from its settings to what it watched and was sent', async () => {
+    jest.mocked(useServerHas).mockImplementation((feature) => feature === 'home.leavesOut');
+
+    const kept = aProfile({ name: 'Sam', isOwner: false, mayChangeSettings: false });
+
+    jest.mocked(fetchProfileList).mockResolvedValue({ profiles: [kept], chosenProfileId: kept.id });
+
+    const drawn = await theAccount();
+
+    expect(await drawn.findByText('Sam')).toBeTruthy();
+    expect(await drawn.findByText('History')).toBeTruthy();
+    expect(drawn.getByText('Share links')).toBeTruthy();
+    expect(drawn.queryByText('Edit profile')).toBeNull();
+    expect(drawn.queryByText('Preferences')).toBeNull();
+    expect(drawn.queryByText('Appearance')).toBeNull();
+    expect(drawn.queryByText('Playback')).toBeNull();
+    expect(drawn.queryByText('Home page')).toBeNull();
+    expect(drawn.queryByText('Hidden')).toBeNull();
+    expect(drawn.queryByLabelText('Pick your face')).toBeNull();
+  });
+
+  it('marks a kids’ profile once, over the ring around its face', async () => {
+    const kid = aProfile({ name: 'Kiddo', isKids: true });
+
+    jest.mocked(fetchProfileList).mockResolvedValue({ profiles: [kid], chosenProfileId: kid.id });
+
+    const drawn = await theAccount();
+
+    expect(await drawn.findByText('Kiddo')).toBeTruthy();
+    expect(drawn.getAllByLabelText('Child profile')).toHaveLength(1);
+  });
+
+  it('opens the face chooser from the face for a profile that may change its settings', async () => {
+    const drawn = await theAccount();
+
+    expect(await drawn.findByText('Dan')).toBeTruthy();
+    expect(drawn.getByLabelText('Pick your face')).toBeTruthy();
+  });
+
   it('signs out, or moves to a different server', async () => {
     const onOut = jest.fn();
     const onElsewhere = jest.fn();

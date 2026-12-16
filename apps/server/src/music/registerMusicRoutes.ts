@@ -60,6 +60,7 @@ import {
 import { renditionFor } from './renditionFor';
 import { deviceOwnerOf } from '@ValenceServer/devices/deviceOwnerOf';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { RefusalBody } from '@ValenceI18n/RefusalBody';
 import { namedPreviewUrl } from '@ValenceServer/music/web/namedPreviewUrl';
 import type { Permission } from '@ValenceContracts/schemas/Permission';
 import type { MusicServices } from './MusicServices';
@@ -83,6 +84,7 @@ type MusicRouteOptions = {
   peerOf?: (headers: Headers) => string | undefined;
   reachPreview?: typeof fetch;
   everyRequest?: () => Promise<readonly MediaRequest[]>;
+  refusalToPlay?: (viewer: Viewer, trackId: string) => Promise<RefusalBody | null>;
 };
 
 const PREVIEW_HEADERS_PASSED_ON = ['content-length', 'content-range', 'accept-ranges'] as const;
@@ -149,6 +151,7 @@ const registerMusicRoutes = (
     peerOf,
     reachPreview = createPublicOnlyFetch(fetch),
     everyRequest,
+    refusalToPlay,
   }: MusicRouteOptions,
 ): void => {
   const mayLookUp = createRateLimiter({ most: LOOKUPS_AT_MOST, withinMs: LOOKUPS_WITHIN_MS });
@@ -1097,6 +1100,12 @@ const registerMusicRoutes = (
     quality: AudioQuality,
     range: string | null,
   ): Promise<Response> => {
+    const refusal = (await refusalToPlay?.(viewer, trackId)) ?? null;
+
+    if (refusal !== null) {
+      return Response.json(refusal, { status: 403 });
+    }
+
     const file = await music.library.readTrackFile(viewer, trackId);
 
     if (file === null) {

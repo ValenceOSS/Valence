@@ -9,6 +9,15 @@ vi.mock('@ValenceClient/linking/useOriginOf', () => ({
 vi.mock('@ValenceScreens/linking/useCardOrigin', () => ({
   useCardOrigin: () => () => ({}),
 }));
+vi.mock('@ValenceScreens/linking/useHereMark', () => ({
+  useHereMark: () => ({
+    initial: 'V',
+    colour: '#3a8ee8',
+    ink: '#ffffff',
+    label: 'From Valence',
+    pictureUrl: null,
+  }),
+}));
 
 describe('useLibrariesByOrigin', () => {
   it('gathers libraries by the server each comes from, this server first', () => {
@@ -25,5 +34,11 @@ describe('useLibrariesByOrigin', () => {
       ['This server', ['films', 'shows']],
       ['Friend’s server', ['their-anime', 'their-films']],
     ]);
+  });
+
+  it('marks this server’s own libraries with this server’s face', () => {
+    const groupsOf = renderHook(() => useLibrariesByOrigin()).result.current;
+
+    expect(groupsOf([{ id: 'films' }])[0]?.mark).toMatchObject({ initial: 'V', colour: '#3a8ee8' });
   });
 });

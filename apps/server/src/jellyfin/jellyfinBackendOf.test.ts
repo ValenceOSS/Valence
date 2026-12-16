@@ -8,6 +8,7 @@ import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryL
 import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
 import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
 import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
+import { createMemoryChosenProfiles } from '@ValenceServer/profiles/createMemoryChosenProfiles';
 import { createMemoryProfileService } from '@ValenceServer/profiles/createMemoryProfileService';
 import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
 import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
@@ -43,6 +44,7 @@ const aBackend = async () => {
     favourites: createMemoryFavouriteService(),
     ratings: createMemoryRatingService(),
     profiles: createMemoryProfileService(),
+    chosenProfiles: createMemoryChosenProfiles(),
   };
   const app = createApp(options);
 
@@ -53,7 +55,11 @@ const aBackend = async () => {
     send: async (request) => app.request(request),
   });
 
-  return { backend: jellyfinBackendOf(createAppContext(options)), origin };
+  return {
+    backend: jellyfinBackendOf(createAppContext(options)),
+    origin,
+    profiles: options.profiles,
+  };
 };
 
 describe('jellyfinBackendOf', () => {
@@ -66,6 +72,25 @@ describe('jellyfinBackendOf', () => {
 
     expect(answer.kind).toBe('signedIn');
     expect(answer.kind === 'signedIn' ? answer.caller.token.startsWith('s.') : false).toBe(true);
+  });
+
+  it('signs in to a profile with no PIN while parental controls are on, the password counting', async () => {
+    const { backend, origin, profiles } = await aBackend();
+    const signIn = () =>
+      backend.signIn(
+        { identifier: CREDENTIALS.email, profileName: null, password: CREDENTIALS.password },
+        origin,
+      );
+    const first = await signIn();
+    const accountId = first.kind === 'signedIn' ? first.caller.accountId : '';
+    const child = await profiles.create(accountId, { name: 'Sam', colour: '#3ac47d' });
+
+    await profiles.setControls(child.id, { isKids: true });
+
+    const answer = await signIn();
+
+    expect(answer.kind).toBe('signedIn');
+    expect(answer.kind === 'signedIn' ? answer.caller.profile.id : null).not.toBe(child.id);
   });
 
   it('refuses a password Valence refuses', async () => {

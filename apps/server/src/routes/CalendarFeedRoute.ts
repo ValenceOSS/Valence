@@ -12,6 +12,11 @@ const NOT_SIGNED_IN = {
   content: { 'application/json': { schema: CalendarFeedRefusal } },
 };
 
+const FOR_A_CHILD = {
+  description: 'A child profile is watching, which has no calendar',
+  content: { 'application/json': { schema: CalendarFeedRefusal } },
+};
+
 const calendarFeedRoute = createRoute({
   method: 'get',
   path: '/api/calendar/feed',
@@ -40,6 +45,7 @@ const ensureCalendarFeedRoute = createRoute({
       content: { 'application/json': { schema: CalendarFeedSchema } },
     },
     401: NOT_SIGNED_IN,
+    403: FOR_A_CHILD,
   },
 });
 
@@ -54,6 +60,7 @@ const renewCalendarFeedRoute = createRoute({
       content: { 'application/json': { schema: CalendarFeedSchema } },
     },
     401: NOT_SIGNED_IN,
+    403: FOR_A_CHILD,
   },
 });
 

@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import {
@@ -18,7 +19,7 @@ type FetchLike = (input: string, init?: RequestInit) => Promise<Answer | Respons
 
 const fetchMock = vi.fn<FetchLike>();
 
-const PROFILE: ViewerProfile = {
+const PROFILE = {
   id: '00000000-0000-4000-8000-000000000001',
   name: 'Marques',
   colour: '#3a8ee8',
@@ -32,10 +33,11 @@ const PROFILE: ViewerProfile = {
   language: null,
   isOwner: false,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
-};
+} satisfies ViewerProfile;
 
 /**
  * The body of the last request, as it was sent.

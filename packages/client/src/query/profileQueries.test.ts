@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { QueryClient } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { profileQueries } from './profileQueries';
@@ -17,6 +18,13 @@ vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
   fetchProfileList: () => fetchProfileList(),
 }));
 
+const fetchProfileTitles = vi.fn<(profileId: string, accountId?: string) => Promise<[]>>();
+
+vi.mock('@ValenceClient/profiles/fetchProfileTitles', () => ({
+  fetchProfileTitles: (profileId: string, accountId?: string) =>
+    fetchProfileTitles(profileId, accountId),
+}));
+
 const aProfile = (overrides: Partial<ViewerProfile> = {}): ViewerProfile => ({
   id: 'profile-1',
   name: 'Marques',
@@ -31,7 +39,7 @@ const aProfile = (overrides: Partial<ViewerProfile> = {}): ViewerProfile => ({
   language: null,
   isOwner: false,
   hasPin: false,
-  mayRequest: true,
+  ...NO_PROFILE_CONTROLS,
   createdAt: '2026-08-01T00:00:00.000Z',
   updatedAt: '2026-08-01T00:00:00.000Z',
   ...overrides,
@@ -52,7 +60,23 @@ const ask = async (): Promise<ViewerProfile | null> => {
   });
 };
 
+const askForTitles = async (accountId?: string) => {
+  const { queryKey, queryFn } = profileQueries.titles('kid', accountId);
+
+  if (typeof queryFn !== 'function') {
+    throw new TypeError('The query has no function to run.');
+  }
+
+  return queryFn({
+    queryKey,
+    signal: new AbortController().signal,
+    meta: undefined,
+    client: new QueryClient(),
+  });
+};
+
 beforeEach(() => {
+  fetchProfileTitles.mockReset().mockResolvedValue([]);
   fetchProfileList.mockReset().mockResolvedValue({ profiles: [aProfile()], chosenProfileId: null });
 });
 
@@ -92,5 +116,26 @@ describe('profileQueries.watching', () => {
     });
 
     expect((await ask())?.name).toBe('Default');
+  });
+});
+
+describe('profileQueries.titles', () => {
+  it('reads the titles of the account’s own profile', async () => {
+    await askForTitles();
+
+    expect(fetchProfileTitles).toHaveBeenCalledWith('kid', undefined);
+    expect(profileQueries.titles('kid').queryKey).toEqual(['profiles', 'titles', 'kid', 'mine']);
+  });
+
+  it('reads them on another account for an administrator, kept apart from the owner’s own', async () => {
+    await askForTitles('acc-1');
+
+    expect(fetchProfileTitles).toHaveBeenCalledWith('kid', 'acc-1');
+    expect(profileQueries.titles('kid', 'acc-1').queryKey).toEqual([
+      'profiles',
+      'titles',
+      'kid',
+      'acc-1',
+    ]);
   });
 });

@@ -1,5 +1,13 @@
 import { Broadcast } from '@keyline-icons/react-native';
-import { useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { Alert, FlatList, StyleSheet, View } from 'react-native';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,6 +20,7 @@ import { TheSearchBox } from '@ValenceMobile/components/TheSearch/components/The
 import { AChannelRow } from '@ValenceMobile/components/TheLiveTv/components/AChannelRow/AChannelRow';
 import { ACatchUpSheet } from '@ValenceMobile/components/TheLiveTv/components/ACatchUpSheet/ACatchUpSheet';
 import { whenNoSheetIsLeaving } from '@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving';
+import { IS_SHUT_AWAY } from '@ValenceMobile/components/SignedIn/IS_SHUT_AWAY';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { groupsOf } from '@ValenceClient/live/groupsOf';
 import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
@@ -96,7 +105,8 @@ const Between = () => <View style={styles.between} />;
  * searched loosely the way the web searches it. The list draws only the channels near the screen,
  * since a server can carry thousands, and each row finds its own programmes from the guide read
  * once by channel. A channel plays over the whole screen, turned sideways, and up and down there
- * move along the list as a remote would.
+ * move along the list as a remote would, until everything beneath is shut away, as it is once
+ * screen time is up, which stops it.
  *
  * @param header - What sits above it, which the library draws.
  * @param onScrolled - Told whether it has been scrolled from its top.
@@ -131,6 +141,13 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
   const close = useCallback(() => {
     setPlaying(null);
   }, []);
+  const isShutAway = useContext(IS_SHUT_AWAY);
+
+  useEffect(() => {
+    if (isShutAway) {
+      setPlaying(null);
+    }
+  }, [isShutAway]);
   const watch = useCallback((channelId: string) => {
     setStartsOn(null);
     setPlaying(channelId);
@@ -260,7 +277,7 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
         onScroll={onScroll}
       />
 
-      {chosen === null || chosen === undefined ? null : (
+      {chosen === null || chosen === undefined || isShutAway ? null : (
         <ALivePlayer
           channel={chosen}
           {...onNowAndNext(programmes, chosen.id, now)}

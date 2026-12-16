@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
 import { createMemoryProfileService } from './createMemoryProfileService';
@@ -348,10 +349,11 @@ describe('the owner of an account, and its other profiles', () => {
       userId: 'marques',
       name: 'Sam',
       isOwner: false,
-      mayRequest: true,
+      ...NO_PROFILE_CONTROLS,
       pinHash: null,
       pinFailures: 0,
       pinLockedUntil: null,
+      isScreenTimed: false,
     });
   });
 
@@ -370,6 +372,7 @@ describe('the owner of an account, and its other profiles', () => {
       pinHash: 'scrypt$salt$hash',
       pinFailures: 0,
       pinLockedUntil: null,
+      isScreenTimed: false,
     });
     await expect(profiles.list('marques')).resolves.toMatchObject([{ hasPin: true }]);
   });
@@ -395,6 +398,7 @@ describe('the owner of an account, and its other profiles', () => {
     await expect(profiles.standingOf(made.id)).resolves.toMatchObject({
       pinFailures: 5,
       pinLockedUntil: until,
+      isScreenTimed: false,
     });
   });
 
@@ -426,11 +430,11 @@ describe('the owner of an account, and its other profiles', () => {
     const profiles = createMemoryProfileService();
     const made = await profiles.create('marques', REQUEST);
 
-    await profiles.setMayRequest(made.id, false);
+    await profiles.setControls(made.id, { mayRequest: false });
 
     await expect(profiles.list('marques')).resolves.toMatchObject([{ mayRequest: false }]);
 
-    await profiles.setMayRequest(made.id, true);
+    await profiles.setControls(made.id, { mayRequest: true });
 
     await expect(profiles.standingOf(made.id)).resolves.toMatchObject({ mayRequest: true });
   });
@@ -440,7 +444,7 @@ describe('the owner of an account, and its other profiles', () => {
 
     await profiles.setPin('nobody', 'scrypt$salt$hash');
     await profiles.setPinTries('nobody', 1, null);
-    await profiles.setMayRequest('nobody', false);
+    await profiles.setControls('nobody', { mayRequest: false });
 
     expect(profiles.state).toEqual([]);
   });

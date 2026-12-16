@@ -188,7 +188,9 @@ const watchLiveRecordingRoute = createRoute({
     },
     400: refused('That programme can’t be caught up on'),
     401: refused('Nobody is signed in'),
-    403: refused('The channel is for adults, and this profile has an age limit'),
+    403: refused(
+      'The channel is for adults and this profile has an age limit, or its screen time is up',
+    ),
     404: refused('No such channel, or one with nothing to catch up on'),
     502: refused('The recording could not be started'),
   },
@@ -309,7 +311,9 @@ const watchLiveChannelRoute = createRoute({
       content: { 'application/json': { schema: LiveStreamSchema.openapi('LiveStream') } },
     },
     401: refused('Nobody is signed in'),
-    403: refused('The channel is for adults, and this profile has an age limit'),
+    403: refused(
+      'The channel is for adults and this profile has an age limit, or its screen time is up',
+    ),
     404: refused('No such channel'),
     502: refused('The channel could not be started'),
   },

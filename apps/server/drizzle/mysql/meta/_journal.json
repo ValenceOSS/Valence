@@ -729,6 +729,20 @@
       "when": 1797278954447,
       "tag": "0103_artists_keep_where_their_picture_came_from",
       "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "5",
+      "when": 1797378143159,
+      "tag": "0104_profiles_keep_screen_time",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "5",
+      "when": 1797382208910,
+      "tag": "0105_profiles_can_be_for_kids",
+      "breakpoints": true
     }
   ]
 }

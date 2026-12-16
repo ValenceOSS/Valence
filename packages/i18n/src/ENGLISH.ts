@@ -713,6 +713,7 @@ const ENGLISH = {
   'common.askingEveryIndexer': 'Searching all indexers',
   'common.askingTheCatalogue': 'Searching the catalogue',
   'common.askName': 'Ask {name}',
+  'common.askTheOwnerToLetYouWatchMore': 'Ask the owner to let you watch more.',
   'common.askTheServerAdminToAdd': 'Ask the server admin to add one.',
   'common.askTheServerAdminToScan': 'Ask the server admin to scan it.',
   'common.askYourServerAdminForANewPassword':
@@ -1042,6 +1043,9 @@ const ENGLISH = {
   'common.federationOutcome.aboveTheAge': 'Above the age limit',
   'common.federationOutcome.notShared': 'Not shared',
   'common.federationOutcome.tooMany': 'Rate limited',
+  'common.fieldHalfOfDay': '{field}, AM or PM',
+  'common.fieldHours': '{field}, hours',
+  'common.fieldMinutes': '{field}, minutes',
   'common.files': 'Files',
   'common.filing': 'Importing',
   'common.fillsItselfFromItsRules': 'Fills itself from its rules',
@@ -1756,6 +1760,7 @@ const ENGLISH = {
     'Couldn’t create a share link. You may not have permission to share.',
   'common.thatDidNotSignYouIn': 'Couldn’t sign you in. Try again.',
   'common.thatIsForAdministrators': 'Only administrators can do that.',
+  'common.thatIsNotATime': 'That isn’t a time.',
   'common.thatIsNotYourPassword': 'That password didn’t work. Check it and try again.',
   'common.thatLinkCouldNotBeWithdrawn': 'Couldn’t revoke that share link.',
   'common.thatPartyIsNotRunning': 'That party isn’t running.',
@@ -2010,6 +2015,7 @@ const ENGLISH = {
     'Music is requested by its MusicBrainz ID.',
   'contracts.schemas.music.dataSaver': 'Data saver',
   'contracts.schemas.music.theFileAsItIsOn': 'Original file',
+  'contracts.schemas.profileControls.changeAtLeastOneControl': 'Change at least one control.',
   'contracts.schemas.roundness.round': 'Round',
   'contracts.schemas.roundness.sharp': 'Sharp',
   'contracts.schemas.roundness.soft': 'Soft',
@@ -2356,6 +2362,9 @@ const ENGLISH = {
   'error.buckets.noSuchBucket': 'No such bucket.',
   'error.buckets.thatBucketCouldNotBeRead':
     'That bucket couldn’t be read. It needs a name, a bucket and an access key, and a secret the first time.',
+  'error.calendar.aChildsProfileHasNoCalendar': 'A child profile has no calendar.',
+  'error.collections.aChildsProfileCannotMakeCollections':
+    'A child profile can’t make or change collections.',
   'error.collections.aCollectionForYourselfNeedsRules':
     'A collection just for you has to be a smart one, with rules.',
   'error.collections.aSmartCollectionFillsItself':
@@ -2599,10 +2608,12 @@ const ENGLISH = {
   'error.person.theCatalogueKnowsNobodyByThat': 'The catalogue has no person with that ID.',
   'error.phone.aPhoneSignsInAtApi': 'Phones sign in at /api/phone.',
   'error.phone.thatSignInHasExpiredTry': 'That sign-in has expired. Try again.',
+  'error.playback.itIsBedtime': 'It’s bedtime, so nothing can play now.',
   'error.playback.noPreviewYet': 'No preview yet.',
   'error.playback.noSuchSession': 'No such session.',
   'error.playback.noSuchSessionOrSegment': 'No such session or segment.',
   'error.playback.noSuchThumbnails': 'No thumbnails found.',
+  'error.playback.screenTimeIsUpForToday': 'That’s all the screen time for today.',
   'error.playback.thatIsAboveTheQualityYou':
     'That’s above the quality you’re allowed to play. Start it from the player instead, which sends it at a quality you can watch.',
   'error.playback.thatSessionBelongsToSomebodyElse': 'That session belongs to someone else.',
@@ -2638,19 +2649,33 @@ const ENGLISH = {
   'error.profile.thatAddressAlreadyHasAnAccount': 'That email address already has an account.',
   'error.profile.thatIsNotAChangeTo': 'That isn’t a valid change to a profile.',
   'error.profile.thatIsNotAProfile': 'That isn’t a valid profile.',
+  'error.profiles.aChildCannotBeTheOwner': 'A child profile can’t be the owner.',
   'error.profiles.aKeyActsForOneProfile': 'An API key always acts for the profile that made it.',
+  'error.profiles.askTheOwnerToChangeThis': 'Ask the owner to change this.',
   'error.profiles.chooseANewPin': 'Choose a new PIN of 4 to 8 digits.',
   'error.profiles.chooseWhoIsWatching': 'Choose who’s watching first.',
   'error.profiles.enterThePin': 'Enter this profile’s PIN.',
   'error.profiles.keysAreMadeInValence': 'API keys are made in Valence’s own settings.',
+  'error.profiles.kidsProfilesGoUpToAge':
+    'A child profile can only be allowed titles up to age {age}.',
+  'error.profiles.notOnAKidsProfile': 'This isn’t on a child profile.',
   'error.profiles.onlyTheOwnerCanDoThat': 'Only the account’s owner can do that.',
+  'error.profiles.parentalControlsNeedThisPin':
+    'Parental controls are on, so this profile has to keep its PIN.',
+  'error.profiles.screenTimeIsNotKeptHere': 'This server doesn’t keep screen time.',
   'error.profiles.thatPinIsWrong': 'That isn’t the right PIN.',
   'error.profiles.theOwnerHasNoLimits': 'The owner’s profile can’t be limited.',
+  'error.profiles.theOwnerNeedsAPinForScreenTime':
+    'Set a PIN on the owner’s profile first, so nobody can get round screen time by switching to it.',
   'error.profiles.theOwnerProfileStays':
     'The owner’s profile can’t be removed. Make another profile the owner first.',
   'error.profiles.theOwnerProfileStaysOnItsAccount':
     'The owner’s profile can’t be moved to an account of its own. Make another profile the owner first.',
+  'error.profiles.thisProfileHasNoScreenTime': 'This profile has no screen time to add to.',
+  'error.profiles.thisProfileNeedsAPin':
+    'Parental controls are on, so this profile needs a PIN. Enter the account’s password to choose one.',
   'error.profiles.tooManyWrongPins': 'Too many wrong PINs. Try again in a little while.',
+  'error.radio.aChildsProfileHasNoRadio': 'A child profile has no radio.',
   'error.radio.onlyAnAdministratorChangesAStation':
     'Only an administrator can change a station’s icon for everyone.',
   'error.radio.thatIconIsNotThere': 'That station icon isn’t there.',
@@ -2802,6 +2827,7 @@ const ENGLISH = {
   'kodi.addOn.summary': 'Your Valence server in Kodi',
   'kodi.playback.recapSkipped': 'Recap skipped',
   'kodi.problems.thisKodiWasSignedOut': 'This Kodi was signed out of Valence. Sign in again.',
+  'kodi.profiles.nameNeedsAPin': '{name} (needs a PIN)',
   'kodi.profiles.nameWithAPin': '{name} (PIN)',
   'kodi.profiles.thatProfileCouldNotBeChosen': 'Couldn’t choose that profile. Try again.',
   'kodi.repository.description':
@@ -2960,6 +2986,16 @@ const ENGLISH = {
     '{upNext} is up next. Nothing will play or be marked as watched until you choose.',
   'phone.theAccount.editProfile': 'Edit profile',
   'phone.theAccount.inbox': 'Inbox',
+  'phone.theAccount.parentalControls.allowedTitles': 'Allowed titles',
+  'phone.theAccount.parentalControls.blockedTitles': 'Blocked titles',
+  'phone.theAccount.parentalControls.keptFromNameWhatever':
+    '{name} can’t watch these, whatever their age limit. Swipe to remove one.',
+  'phone.theAccount.parentalControls.letPastNamesAgeLimits':
+    '{name} can watch these, even above their age limit. Swipe to remove one.',
+  'phone.theAccount.parentalControls.nothingIsAllowedForName':
+    'Nothing is let past {name}’s age limits yet. Find a film or show above to allow it.',
+  'phone.theAccount.parentalControls.nothingIsBlockedForName':
+    'Nothing is blocked for {name} yet. Find a film or show above to block it.',
   'phone.theAccount.theDevices.nameThisPhone': '{name} · This phone',
   'phone.theAccount.theHidden.nothingHidden': 'Nothing hidden.',
   'phone.theAccount.theHidden.showTheNameLibrary': 'Show the {name} library',
@@ -3064,6 +3100,19 @@ const ENGLISH = {
   'phone.theNotifications.theyAreGoneForGood': 'They’ll be deleted permanently.',
   'phone.theNowPlayingBar.byArtists': ' · {artists}',
   'phone.theRequests.showRequestsFrom': 'Show requests from',
+  'phone.theScreenTime.addSomeTime': 'Add {time}',
+  'phone.theScreenTime.addTime': 'Add time',
+  'phone.theScreenTime.addTimeForName': 'Add time for {name}',
+  'phone.theScreenTime.bedtimeUntil': 'Bedtime until {until}',
+  'phone.theScreenTime.dailyAverage': 'Daily average',
+  'phone.theScreenTime.fieldEarlier': '{field}, earlier',
+  'phone.theScreenTime.fieldLater': '{field}, later',
+  'phone.theScreenTime.fiveMinutesLess': '5 minutes less',
+  'phone.theScreenTime.fiveMinutesMore': '5 minutes more',
+  'phone.theScreenTime.noLimitToday': 'No limit today',
+  'phone.theScreenTime.ofAllowance': 'of {allowance}',
+  'phone.theScreenTime.timeIsUpForToday': 'Time’s up for today',
+  'phone.theScreenTime.usedToday': 'used today',
   'phone.theSearch.asked.nothingAskedForYet': 'You haven’t requested anything yet.',
   'phone.theSearch.everythingInEveryLibrary': 'Search all libraries.',
   'phone.theSearch.theResults.nothingCalledAskedInTheLibrary':
@@ -3692,6 +3741,7 @@ const ENGLISH = {
     'When a profile locks after its PIN is guessed wrong',
   'screens.accountArea.onlyAnAdministratorCanChangeYourUsername':
     'Only an administrator can change your username or email.',
+  'screens.accountArea.parentAccount': 'Parent account',
   'screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins': 'Home rows from plugins',
   'screens.accountArea.pluginHomeRowsPanel.showTitleOnHome': 'Show {title} on Home',
   'screens.accountArea.pluginThemeRow.aThemeFromAPluginReplaces':
@@ -3765,17 +3815,6 @@ const ENGLISH = {
   'screens.accountDialog.admin': 'Admin',
   'screens.accountDialog.useTheTvLayout': 'Use the TV layout',
   'screens.accountDialog.yourAccount': 'Your account',
-  'screens.accountFaceCard.accountPicture': 'Account picture',
-  'screens.accountFaceCard.showsInsteadOfYourProfileName':
-    'Shows on the sign-in screen and beside requests, instead of your profile name.',
-  'screens.accountFaceCard.showsInsteadOfYourProfilePicture':
-    'Shows on the sign-in screen, instead of your profile picture.',
-  'screens.accountFaceCard.showsOnTheSignInScreen':
-    'Shows on the sign-in screen and beside requests. Leave it empty to use {name}.',
-  'screens.accountFaceCard.useMyProfileName': 'Use my profile name',
-  'screens.accountFaceCard.useMyProfilePicture': 'Use my profile picture',
-  'screens.accountFaceCard.usesYourProfilePicture':
-    'Shows on the sign-in screen. Uses your profile picture until you choose another.',
   'screens.accountsPanel.accountAvatarPicker.aPhotographOneOfTheDrawn':
     'A photo, an illustrated avatar, or the first letter of their name.',
   'screens.accountsPanel.accountAvatarPicker.aPhotoOrAnIllustratedAvatar':
@@ -7992,9 +8031,10 @@ const ENGLISH = {
   'screens.appShell.getValenceForSystem': 'Get Valence for {system}',
   'screens.appShell.manageProfiles': 'Manage profiles',
   'screens.appShell.myAccount': 'My account',
+  'screens.appShell.myProfile': 'My profile',
   'screens.appShell.myRequests': 'My requests',
+  'screens.appShell.newProfile': 'New profile',
   'screens.appShell.randomiser': 'Randomiser',
-  'screens.appShell.signInToAnotherAccount': 'Sign in to another account',
   'screens.appShell.someAnime': 'Some anime',
   'screens.appShell.somethingToListenTo': 'Something to listen to',
   'screens.appShell.somethingToRead': 'Something to read',
@@ -8297,8 +8337,7 @@ const ENGLISH = {
   'screens.downloadList.waitingToCarryOnFromDone': 'Waiting to resume from {done}.',
   'screens.downloadList.yourDownloadsCouldNotBeRead': 'Couldn’t load your downloads.',
   'screens.downloadsDialog.goOffline': 'Go offline',
-  'screens.downloadsDialog.onceOneIsOnThisDevice':
-    'Once a download is on this device, it stays until you delete it.',
+  'screens.downloadsDialog.onceOneIsOnThisDevice': 'Kept on this device until you delete them.',
   'screens.downloadsDialog.showOnlyWhatIsOnThis':
     'Show only what’s downloaded to this device. Turn this on before you lose your connection.',
   'screens.downloadsDialog.whatYouHaveAskedForOn':
@@ -8578,28 +8617,82 @@ const ENGLISH = {
     'Shows on the sign-in screen and beside your requests.',
   'screens.householdOnboarding.youSignedInAWhileAgo':
     'You signed in a while ago. Add a passkey from your account settings, where you can confirm it’s you.',
-  'screens.householdProfiles.allowRequests': 'Allow requests',
+  'screens.householdProfiles.aDailyAllowanceAndBedtimeForName':
+    'A daily allowance and a bedtime for {name}.',
+  'screens.householdProfiles.adult': 'Adult',
+  'screens.householdProfiles.ageGroup': 'Age group',
+  'screens.householdProfiles.allowTitle': 'Allow {title}',
   'screens.householdProfiles.anAccountHoldsSixProfiles': 'An account can hold 6 profiles.',
+  'screens.householdProfiles.anAllowanceFrom5MinTo24H': 'An allowance runs from 5 min to 24 h.',
   'screens.householdProfiles.anybodyCanThenChooseName':
     'Anybody using a device signed in to this account can then choose {name} without a PIN.',
+  'screens.householdProfiles.anybodyCanThenChooseTheOwner':
+    'Anybody using a device signed in to this account can then choose {name} without a PIN. Screen time needs the owner’s PIN, so it’s turned off for every profile.',
+  'screens.householdProfiles.aSimplerHomeForChildren':
+    'A simpler home for children, with limits you can change below.',
+  'screens.householdProfiles.askForThingsToBeAdded': 'Ask for new films, shows and music.',
+  'screens.householdProfiles.bedtime': 'Bedtime',
+  'screens.householdProfiles.bedtimeCannotStartAndEndTogether':
+    'Bedtime can’t start and end at the same time.',
+  'screens.householdProfiles.bedtimeEnds': 'Bedtime ends',
+  'screens.householdProfiles.bedtimeFromUntil': '{from}–{until}',
+  'screens.householdProfiles.bedtimeStarts': 'Bedtime starts',
+  'screens.householdProfiles.blockOrAllowOneTitle':
+    'Block a film or show whatever {name}’s age limits say, or allow one past them.',
+  'screens.householdProfiles.changeTheirOwnSettings':
+    'Change their own name, picture, PIN and preferences.',
   'screens.householdProfiles.changeThePin': 'Change the PIN',
-  'screens.householdProfiles.eachChangeIsKeptAsYouMakeIt': 'Each change is kept as you make it.',
+  'screens.householdProfiles.child': 'Child',
+  'screens.householdProfiles.chooseYourPinFirst':
+    'Parental controls only hold if a child can’t get into your profile, so choose a PIN for it first.',
+  'screens.householdProfiles.dailyAllowance': 'Daily allowance',
+  'screens.householdProfiles.dailyLimitsAndBedtimeForName': 'Daily limits and bedtime for {name}.',
   'screens.householdProfiles.eachProfileKeepsItsOwn':
     'Everybody on this account gets a profile of their own, with their own history, favourites and progress. As the account’s owner, only you can add, remove, lock or limit them.',
   'screens.householdProfiles.everythingNameWatchedGoes':
     'Everything {name} watched goes with the profile: history, progress, favourites, ratings and hidden items. This can’t be undone.',
+  'screens.householdProfiles.finishWhatIsPlaying': 'Finish what’s playing',
+  'screens.householdProfiles.gaveNameLengthMore': 'Gave {name} {length} more',
+  'screens.householdProfiles.hideExplicitSongs': 'Hide explicit songs',
+  'screens.householdProfiles.hideExplicitSongsFromName': 'Hide explicit songs from {name}',
+  'screens.householdProfiles.joinAWatchParty': 'Join a watch party and watch along with others.',
+  'screens.householdProfiles.letNameAskForThings': 'Let {name} ask for things',
+  'screens.householdProfiles.letNameChangeTheirOwnSettings': 'Let {name} change their own settings',
+  'screens.householdProfiles.letNameJoinWatchParties': 'Let {name} join watch parties',
+  'screens.householdProfiles.limitNamesScreenTime': 'Limit {name}’s screen time',
+  'screens.householdProfiles.makeNameAKidsProfile': 'Make {name} a child profile',
   'screens.householdProfiles.makeNameTheOwner': 'Make {name} the owner?',
   'screens.householdProfiles.makeOwner': 'Make owner',
-  'screens.householdProfiles.nameCanNoLongerAsk':
-    '{name} can no longer ask for anything to be added, until you allow it again.',
+  'screens.householdProfiles.nameBecomesTheOwnerWithoutAPin':
+    'The owner can change the account, its sign-in and its other profiles, and holds the account’s role. {name} becomes the owner, and the current owner becomes an ordinary profile. {name} has no PIN, so screen time is turned off for every profile.',
+  'screens.householdProfiles.nameCannotWatchThese':
+    '{name} can’t watch these, whatever their age limit.',
+  'screens.householdProfiles.nameCanWatchThese':
+    '{name} can watch these, even above their age limit.',
+  'screens.householdProfiles.nameIsNowAKidsProfile': '{name} is now a child profile',
+  'screens.householdProfiles.namesScreenTimeCouldNotBeRead':
+    '{name}’s screen time couldn’t be read.',
+  'screens.householdProfiles.namesTitlesCouldNotBeRead': '{name}’s titles couldn’t be read.',
+  'screens.householdProfiles.noDailyLimitOrBedtime': 'No daily limit or bedtime.',
   'screens.householdProfiles.noRequests': 'No requests',
+  'screens.householdProfiles.nothingPlaysAtBedtime': 'Nothing plays between these times.',
+  'screens.householdProfiles.oneMoreEpisode': 'One more episode',
+  'screens.householdProfiles.oneMoreEpisodeOrSong': 'One more episode or song',
+  'screens.householdProfiles.onlyVideo': 'Only video',
   'screens.householdProfiles.owner': 'Owner',
+  'screens.householdProfiles.parentalControls': 'Parental controls',
+  'screens.householdProfiles.parentalControlsForName': 'Parental controls for {name}',
   'screens.householdProfiles.pinForName': 'PIN for {name}',
   'screens.householdProfiles.removeNamesPin': 'Remove {name}’s PIN?',
   'screens.householdProfiles.removeThePin': 'Remove the PIN',
+  'screens.householdProfiles.screenTime': 'Screen time',
+  'screens.householdProfiles.screenTimeEachDay': 'Screen time on each of the last seven days',
+  'screens.householdProfiles.screenTimeForName': 'Screen time for {name}',
+  'screens.householdProfiles.setABedtimeForName': 'Set a bedtime for {name}',
   'screens.householdProfiles.setAPin': 'Set a PIN',
-  'screens.householdProfiles.stopNameRequesting': 'Stop {name} requesting?',
-  'screens.householdProfiles.stopRequests': 'Stop requests',
+  'screens.householdProfiles.singleTitles': 'Single titles',
+  'screens.householdProfiles.songsMarkedExplicitStayHidden': 'Songs marked explicit won’t show up.',
+  'screens.householdProfiles.stopStraightAway': 'Stop straight away',
   'screens.householdProfiles.theAccountsOwnLimitsStillApply':
     'Anything the whole account is limited from stays limited here too.',
   'screens.householdProfiles.theOwnerCanChangeTheAccount':
@@ -8608,7 +8701,19 @@ const ENGLISH = {
     'The profiles on this account couldn’t be read.',
   'screens.householdProfiles.theProfilesOnThisAccount':
     'The profiles on this account. Changes here apply at once, and the owner can change them too.',
+  'screens.householdProfiles.turningItOffLiftsEveryLimit':
+    'A simpler home for a child. Turning it off lifts every limit below.',
+  'screens.householdProfiles.usedAndBedtimeUntil': '{used} used · bedtime until {until}',
+  'screens.householdProfiles.usedAndLeft': '{used} used · {left} left',
+  'screens.householdProfiles.usedWithNoLimitToday': '{used} used, no limit today',
+  'screens.householdProfiles.watchParties': 'Watch parties',
+  'screens.householdProfiles.weekdays': 'Weekdays',
+  'screens.householdProfiles.weekends': 'Weekends',
+  'screens.householdProfiles.whatCounts': 'What counts',
+  'screens.householdProfiles.whatNameCanDo': 'What {name} can do',
   'screens.householdProfiles.whatNameCanWatch': 'What {name} can watch',
+  'screens.householdProfiles.whatNameMayWatchAndDo': 'What {name} may watch and do.',
+  'screens.householdProfiles.whenTimeIsUp': 'When time is up',
   'screens.immersiveMusic.titleImmersive': '{title}, immersive',
   'screens.importWizard.arrImportStep.addAMapping': 'Add a mapping',
   'screens.importWizard.arrImportStep.addAnotherApp': 'Add another app',
@@ -8890,6 +8995,11 @@ const ENGLISH = {
   'screens.libraryBrowser.libraryRail.titleRowOptions': '{title} row options',
   'screens.libraryBrowser.readingYourLibrary': 'Loading your library',
   'screens.libraryBrowser.thisServerHasNoFilmsOr': 'This server has no films or programmes yet.',
+  'screens.libraryReachList.ceilingAndUnrated': '{ceiling} + unrated',
+  'screens.libraryReachList.noAccess': 'No access',
+  'screens.libraryReachList.nothingInThisLibrary': 'Nothing in this library',
+  'screens.libraryReachList.unratedTitles': 'Unrated titles',
+  'screens.libraryReachList.whatNameCanWatchInLibrary': 'What {name} can watch in {library}',
   'screens.liveTvPage.allChannels': 'All channels',
   'screens.liveTvPage.backToLive': 'Back to live',
   'screens.liveTvPage.blockedEvenThroughTheVpn': 'Blocked, even through the VPN',
@@ -9730,6 +9840,9 @@ const ENGLISH = {
     'Scores are whole numbers, such as 100 or -500.',
   'screens.profileEditor.readProfileForm.theLargestSizeHasToBe':
     'The largest size must be more than the smallest.',
+  'screens.profileFace.kidsProfile': 'Child profile',
+  'screens.profileFace.nameKidsProfile': '{name}, child profile',
+  'screens.profileFace.needsAPin': 'Needs a PIN',
   'screens.profileGate.enterYourPassword': 'Enter your password.',
   'screens.profileGate.enterYourUsernameOrEmail': 'Enter your username or email address.',
   'screens.profileGate.pagesOfPeople': 'Profile pages',
@@ -10076,6 +10189,19 @@ const ENGLISH = {
     'You don’t have this permission, so you can’t give it.',
   'screens.rolesPanel.roleMembers.everyoneElse': 'Everyone else',
   'screens.rolesPanel.roleMembers.whetherNameHoldsThisRole': '{name} has this role',
+  'screens.screenTime.bedtimeEndsAtTime': 'Bedtime ends at {time}.',
+  'screens.screenTime.fiveMinutesOfScreenTimeLeft': 'Five minutes of screen time left',
+  'screens.screenTime.giveLengthMore': 'Give {length} more',
+  'screens.screenTime.giveTheTime': 'Give the time',
+  'screens.screenTime.itIsBedtime': 'It’s bedtime',
+  'screens.screenTime.minutesOfScreenTimeLeft': '{minutes} min of screen time left',
+  'screens.screenTime.moreTime': 'More time',
+  'screens.screenTime.ownersPin': 'Owner’s PIN',
+  'screens.screenTime.screenTimeIsUpAfterThis': 'Screen time is up after this',
+  'screens.screenTime.screenTimeStartsAgainTomorrow': 'Screen time starts again tomorrow.',
+  'screens.screenTime.thatIsItForToday': 'That’s it for today',
+  'screens.screenTime.theOwnerCanGiveMoreTime':
+    'Whoever owns the account can give more time with their PIN.',
   'screens.scrollingPages.theEnd': 'The end',
   'screens.searchArea.discoverPointer.cantFindIt': 'Can’t find what you’re looking for?',
   'screens.searchArea.discoverPointer.discoverHasCount.one':

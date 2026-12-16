@@ -1,3 +1,6 @@
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import type { VideoPlayerProps } from '@ValenceScreens/components/VideoPlayer/VideoPlayer.types';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
@@ -57,6 +60,8 @@ const WatchPage = () => {
   } = useShell();
 
   const { place, go, replace } = usePlace();
+  const mayJoinParties = useWatchingMay('mayJoinParties');
+  const isKids = useIsWatchingKids();
   const filmParty = watchParty.party?.kind === 'watch' ? watchParty.party : null;
   const prefersReducedMotion = useReducedMotionConfig();
 
@@ -109,6 +114,7 @@ const WatchPage = () => {
     following,
     carriedOn,
     askAfter: watcher?.askStillWatchingAfter ?? STILL_WATCHING_OFF,
+    playsOnByItself: !isKids,
   });
 
   const partyPlayback = usePartyPlayback(watchParty, playing?.id ?? null);
@@ -224,40 +230,52 @@ const WatchPage = () => {
         startSeconds={beginning.kind === 'wait' ? 0 : beginning.atSeconds}
         partyNotice={watchParty.notice}
         isImmersive
-        renderPartyMenu={({ isHidden, isPlaying, onOpenChange }) => (
-          <PartyMenu
-            party={filmParty}
-            durationSeconds={shown.durationSeconds}
-            meConnectionId={watchParty.meConnectionId}
-            startedHere={watchParty.startedHere}
-            waitingFor={watchParty.waitingFor}
-            isHidden={isHidden}
-            onOpenChange={onOpenChange}
-            onOpen={() => {
-              watchParty.open(shown.id, 'watch', isPlaying);
-            }}
-            onSetRole={watchParty.setRole}
-            onLoosen={watchParty.loosen}
-            chat={watchParty.chat}
-            onWrite={watchParty.write}
-            onRemove={watchParty.remove}
-            onSetPassword={watchParty.setPassword}
-            people={household}
-            onAsk={watchParty.ask}
-            onLeave={() => {
-              watchParty.leave();
-              go({ party: null });
-            }}
-            {...(filmParty === null
-              ? {}
-              : {
-                  invitation: invitationTo(filmParty.id, filmParty.mediaId, window.location.origin),
-                })}
-            onCopyInvitation={async (invitation) => {
-              await navigator.clipboard.writeText(invitation);
-            }}
-          />
-        )}
+        {...(mayJoinParties
+          ? {
+              renderPartyMenu: ({
+                isHidden,
+                isPlaying,
+                onOpenChange,
+              }: Parameters<NonNullable<VideoPlayerProps['renderPartyMenu']>>[0]) => (
+                <PartyMenu
+                  party={filmParty}
+                  durationSeconds={shown.durationSeconds}
+                  meConnectionId={watchParty.meConnectionId}
+                  startedHere={watchParty.startedHere}
+                  waitingFor={watchParty.waitingFor}
+                  isHidden={isHidden}
+                  onOpenChange={onOpenChange}
+                  onOpen={() => {
+                    watchParty.open(shown.id, 'watch', isPlaying);
+                  }}
+                  onSetRole={watchParty.setRole}
+                  onLoosen={watchParty.loosen}
+                  chat={watchParty.chat}
+                  onWrite={watchParty.write}
+                  onRemove={watchParty.remove}
+                  onSetPassword={watchParty.setPassword}
+                  people={household}
+                  onAsk={watchParty.ask}
+                  onLeave={() => {
+                    watchParty.leave();
+                    go({ party: null });
+                  }}
+                  {...(filmParty === null
+                    ? {}
+                    : {
+                        invitation: invitationTo(
+                          filmParty.id,
+                          filmParty.mediaId,
+                          window.location.origin,
+                        ),
+                      })}
+                  onCopyInvitation={async (invitation) => {
+                    await navigator.clipboard.writeText(invitation);
+                  }}
+                />
+              ),
+            }
+          : {})}
         {...(partyPlayback === null ? {} : { party: partyPlayback })}
         episodes={mayChooseWhatPlays ? showEpisodes : []}
         following={mayChooseWhatPlays ? following : null}

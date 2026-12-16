@@ -171,6 +171,18 @@ describe('TheControls', () => {
     expect(drawn.getByText('Arrival')).toBeTruthy();
   });
 
+  it('says quietly how much screen time is left while it is counted', async () => {
+    const drawn = await render(theControls({ screenTimeNote: '12 min of screen time left' }));
+
+    expect(drawn.getByText('12 min of screen time left')).toBeTruthy();
+  });
+
+  it('says nothing of screen time where it is not counted', async () => {
+    const drawn = await render(theControls());
+
+    expect(drawn.queryByText(/screen time/u)).toBeNull();
+  });
+
   it('marks the intro and every chapter break along the line', async () => {
     const drawn = await render(
       theControls({

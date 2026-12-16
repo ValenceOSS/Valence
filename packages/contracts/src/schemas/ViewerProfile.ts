@@ -113,6 +113,11 @@ const ViewerProfileSchema = z.object({
   isOwner: z.boolean().default(false),
   hasPin: z.boolean().default(false),
   mayRequest: z.boolean().default(true),
+  isKids: z.boolean().default(false),
+  hidesExplicitMusic: z.boolean().default(false),
+  mayJoinParties: z.boolean().default(true),
+  mayChangeSettings: z.boolean().default(true),
+  needsAPin: z.boolean().optional(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

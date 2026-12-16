@@ -58,7 +58,13 @@ beforeEach(() => {
 
 const panel = (name: string) =>
   render(
-    <AnAccountPanel panel={name} onBack={jest.fn()} onWatch={jest.fn()} onRead={jest.fn()} />,
+    <AnAccountPanel
+      panel={name}
+      onBack={jest.fn()}
+      onOpen={jest.fn()}
+      onWatch={jest.fn()}
+      onRead={jest.fn()}
+    />,
     { wrapper: CacheScope },
   );
 

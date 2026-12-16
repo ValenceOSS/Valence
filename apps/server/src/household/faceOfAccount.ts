@@ -8,8 +8,8 @@ import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFon
 const [DEFAULT_COLOUR] = PROFILE_COLOURS;
 
 /**
- * What an account looks like to everybody else: its owner profile, where it holds one person, and
- * otherwise whatever it chose for itself with its owner profile standing in for anything it did not.
+ * What an account looks like to everybody else: its owner profile, or, before it has any profile,
+ * whatever it chose for itself.
  *
  * @param account - The account's own name, what it chose for itself, and its profiles, owner first.
  * @param account.name - The account's name, for an account with no profile yet.
@@ -37,24 +37,13 @@ const faceOfAccount = (account: {
     };
   }
 
-  if (profiles.length === 1) {
-    return {
-      name,
-      colour: owner.colour,
-      avatar: owner.avatar,
-      updatedAt: owner.updatedAt,
-      hasOwnName: false,
-      hasOwnPicture: false,
-    };
-  }
-
   return {
     name,
-    colour: stored.colour ?? owner.colour,
-    avatar: stored.avatar ?? owner.avatar,
-    updatedAt: stored.updatedAt > owner.updatedAt ? stored.updatedAt : owner.updatedAt,
-    hasOwnName: stored.name !== null,
-    hasOwnPicture: stored.avatar !== null,
+    colour: owner.colour,
+    avatar: owner.avatar,
+    updatedAt: owner.updatedAt,
+    hasOwnName: false,
+    hasOwnPicture: false,
   };
 };
 

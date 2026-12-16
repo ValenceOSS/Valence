@@ -7,6 +7,8 @@ import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
 import { AFace } from '@ValenceMobile/components/AFace/AFace';
 import { AFaceEditor } from '@ValenceMobile/components/AFaceEditor/AFaceEditor';
 import type { AFaceChoice } from '@ValenceMobile/components/AFaceEditor/AFaceEditor.types';
+import { AColourGroup } from '@ValenceMobile/components/AColourGroup/AColourGroup';
+import { AGlassRing } from '@ValenceMobile/components/AGlassRing/AGlassRing';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { TextField } from '@ValenceMobile/components/TextField/TextField';
@@ -20,13 +22,12 @@ const FACE = 120;
 
 const styles = StyleSheet.create({
   head: { alignItems: 'center', gap: 14 },
-  round: { borderRadius: FACE / 2, height: FACE, overflow: 'hidden', width: FACE },
   row: { gap: 12, padding: 16 },
 });
 
 /**
- * Who the profile is: its picture in a circle, with the editor that changes it and its colour, and
- * its name. Each change is kept the moment it is made: a new picture or colour as soon as it is
+ * Who the profile is: its picture in a ring of glass, which opens the editor that changes it as the
+ * button under it does, its name, and its colour. Each change is kept the moment it is made: a new picture or colour as soon as it is
  * chosen, its photo sent first where it is one, and the name once somebody is done typing it,
  * leaving the name as it was where the field is left empty. A change that is not kept says so and
  * leaves what was typed in the field to try again.
@@ -123,9 +124,17 @@ const TheProfile = () => {
   return (
     <>
       <View style={styles.head}>
-        <View style={styles.round}>
-          <AFace profile={profile} picked={picked} side={FACE} />
-        </View>
+        <Button
+          tone="bare"
+          label={say('common.changePicture')}
+          onPress={() => {
+            setIsEditing(true);
+          }}
+        >
+          <AGlassRing side={FACE}>
+            <AFace profile={profile} picked={picked} side={FACE} />
+          </AGlassRing>
+        </Button>
 
         <Button
           tone="quiet"
@@ -152,6 +161,18 @@ const TheProfile = () => {
           />
         </View>
       </AGroup>
+
+      <AColourGroup
+        value={profile.colour}
+        onChoose={(colour) => {
+          setRefusal(null);
+          void change({ colour }).then((isKept) => {
+            if (!isKept) {
+              setRefusal(say('common.thoseChangesWereNotSaved'));
+            }
+          });
+        }}
+      />
 
       {refusal === null ? null : <Words tone="danger">{refusal}</Words>}
 

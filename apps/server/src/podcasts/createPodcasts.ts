@@ -22,6 +22,7 @@ type Podcasts = {
   follow: (profileId: string, key: string) => Promise<boolean>;
   unfollow: (profileId: string, key: string) => Promise<void>;
   keepProgress: (profileId: string, progress: PodcastProgress) => Promise<void>;
+  audioUrlOf: (profileId: string, showKey: string, episodeKey: string) => Promise<string | null>;
 };
 
 type PodcastsOptions = {
@@ -220,6 +221,13 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
     unfollow: (profileId, key) => store.unfollow(profileId, key),
 
     keepProgress: (profileId, progress) => store.keepProgress(profileId, progress),
+
+    audioUrlOf: async (profileId, showKey, episodeKey) => {
+      const show = await feedUrlOf(profileId, showKey);
+      const read = show === null || show.feedUrl === null ? null : await feed(show.feedUrl);
+
+      return read?.episodes.find((episode) => episode.key === episodeKey)?.audioUrl ?? null;
+    },
   };
 };
 

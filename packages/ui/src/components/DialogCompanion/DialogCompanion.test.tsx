@@ -94,6 +94,24 @@ describe('DialogCompanion', () => {
     expect(beside?.contains(screen.getByText('Accounts'))).toBe(false);
   });
 
+  it('holds what it draws at the column’s full width, so opening uncovers it rather than squeezing it', () => {
+    render(
+      <Dialog label="The server" isOpen onClose={vi.fn()}>
+        <p>Accounts</p>
+
+        <DialogCompanion label="What Sam may do" isOpen onClose={vi.fn()}>
+          <p>Their roles decide everything</p>
+        </DialogCompanion>
+      </Dialog>,
+    );
+
+    const face = screen
+      .getByText('Their roles decide everything')
+      .closest<HTMLElement>('[data-slot="dialog-companion"] > div');
+
+    expect(face?.style.width).toContain('min(26rem, 40vw)');
+  });
+
   it('takes the column away again once it is shut and has finished leaving', async () => {
     const { rerender } = render(
       <Dialog label="The server" isOpen onClose={vi.fn()}>

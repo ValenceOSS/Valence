@@ -1,9 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import {
-  setAddingAnotherAccount,
-  useAddingAnotherAccount,
-} from '@ValenceClient/session/addingAnotherAccount';
 import { FaceFlight } from '@ValenceScreens/components/FaceFlight/FaceFlight';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import type { FaceLeaving } from '@ValenceScreens/components/FaceFlight/FaceFlight.types';
@@ -54,6 +49,12 @@ import { whereThePartyTakes } from '@ValenceClient/party/whereThePartyTakes';
 import { signedInOnThisPage } from '@ValenceScreens/phone/signedInOnThisPage';
 import type { SignedInProps } from './SignedIn.types';
 import { say } from '@ValenceI18n/say';
+import { notify } from '@ValenceUI/notify';
+import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
+import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
+import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
+import { switchProfile } from '@ValenceClient/profiles/switchProfile';
+import { ScreenTimeIsUp } from '@ValenceScreens/components/ScreenTimeIsUp/ScreenTimeIsUp';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { useSignOut } from '@ValenceScreens/session/useSignOut';
 import { isNewerThanTheServer } from '@ValenceClient/playback/isNewerThanTheServer';
@@ -83,10 +84,14 @@ const HANDED_ON = ['/device', PHONE_SIGN_IN];
  * are for happens after. The phone's sheet is noted as signed in here, leads with a passkey, and
  * starts on whichever profile the app was signing in as.
  *
+ * A profile whose screen time is up, or whose bedtime it is, sees only that until somebody switches
+ * profile or its account's owner gives more time, and whatever was playing here is paused, as an
+ * episode played straight from its publisher is beyond the server to stop; its last five minutes
+ * are announced once.
+ *
  * @param title - What this instance is called.
  */
 const SignedIn = ({ title }: SignedInProps) => {
-  const isAddingAnAccount = useAddingAnotherAccount();
   const cache = useQueryClient();
   const { place, go, replace } = usePlace();
 
@@ -230,6 +235,22 @@ const SignedIn = ({ title }: SignedInProps) => {
   }, [watcher?.id]);
 
   useHomeForAnotherProfile(choice.state.kind === 'chosen' ? (watcher?.id ?? null) : null, replace);
+
+  const warnTimeRunsLow = useCallback(() => {
+    notify.say(say('screens.screenTime.fiveMinutesOfScreenTimeLeft'));
+  }, []);
+
+  const screenTime = useScreenTime(
+    user !== null && choice.state.kind === 'chosen',
+    warnTimeRunsLow,
+  );
+
+  useEffect(() => {
+    if (screenTime.isLockedOut) {
+      theMusicPlayer().pause();
+      theAudiobookPlayer().pause();
+    }
+  }, [screenTime.isLockedOut]);
 
   useEndListeningWithTheProfile(user?.id ?? null, watcher?.id ?? null);
 
@@ -440,30 +461,7 @@ const SignedIn = ({ title }: SignedInProps) => {
 
   return (
     <LayoutGroup>
-      {isAddingAnAccount && shell !== null ? (
-        <div className="relative">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="absolute top-[calc(var(--valence-window-bar)+1rem)] start-4 z-10"
-            onClick={() => {
-              setAddingAnotherAccount(false);
-            }}
-          >
-            {say('common.cancel')}
-          </Button>
-          <ProfileGate
-            name={title}
-            isTelevision={isTelevision}
-            leadsWithPasskey={false}
-            startsAs={null}
-            onSignedIn={() => {
-              setAddingAnotherAccount(false);
-              window.location.assign('/');
-            }}
-          />
-        </div>
-      ) : shell !== null ? (
+      {shell !== null ? (
         <shellContext.Provider value={shell}>
           {isFinishingSetup && serverSetup.data !== undefined ? (
             <SetupWizard
@@ -483,6 +481,15 @@ const SignedIn = ({ title }: SignedInProps) => {
               onChosen={choice.chose}
               onSignOut={() => {
                 void signOut();
+              }}
+            />
+          ) : screenTime.isSettling ? null : screenTime.isLockedOut &&
+            screenTime.standing !== null ? (
+            <ScreenTimeIsUp
+              standing={screenTime.standing}
+              watcher={watcher}
+              onSwitchProfile={() => {
+                void switchProfile(cache);
               }}
             />
           ) : unfinished === null || watcher?.isOwner === false ? (

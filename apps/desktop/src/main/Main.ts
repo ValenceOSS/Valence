@@ -296,7 +296,7 @@ const start = async (): Promise<void> => {
     showTheAppIcon(theWindow, thePreferenceFile().read(APP_ICON_KEY));
   });
 
-  answerAboutThisLaunch();
+  const beginTheLaunchAgain = answerAboutThisLaunch();
 
   answerAboutHeldFiles(library, reach, (channel, said) => {
     if (theWindow !== null && !theWindow.isDestroyed()) {
@@ -567,6 +567,7 @@ const start = async (): Promise<void> => {
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
+      beginTheLaunchAgain();
       theWindow = openAWindow();
 
       void showTheApplication(theWindow);
@@ -575,6 +576,7 @@ const start = async (): Promise<void> => {
 
   app.on('second-instance', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
+      beginTheLaunchAgain();
       theWindow = openAWindow();
 
       void showTheApplication(theWindow);

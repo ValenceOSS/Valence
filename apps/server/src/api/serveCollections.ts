@@ -29,9 +29,12 @@ const NO_PROFILE = refuse('error.music.chooseAProfileFirst');
 
 const FILLS_ITSELF = refuse('error.collections.aSmartCollectionFillsItself');
 
+const FOR_A_CHILD = refuse('error.collections.aChildsProfileCannotMakeCollections');
+
 /**
  * Registers the collection endpoints: reading collections for anybody signed in to an account, and
- * changing the server's for whoever may edit libraries and a profile's own for that profile.
+ * changing the server's for whoever may edit libraries and a profile's own for that profile, unless
+ * it is a child's, which may make and change none.
  *
  * A share guest is turned away from all of it. What a guest may reach was decided when their link
  * was made, and a collection would otherwise be a way round that.
@@ -40,7 +43,7 @@ const FILLS_ITSELF = refuse('error.collections.aSmartCollectionFillsItself');
  * @param context - What they are answered with.
  */
 const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
-  const { collections, viewerOf, requires } = context;
+  const { collections, viewerOf, requires, isAChildsProfile } = context;
 
   /**
    * Who is asking, where they are signed in to an account rather than following a share.
@@ -118,6 +121,10 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NO_PROFILE, 401);
     }
 
+    if (await isAChildsProfile(viewer.profileId)) {
+      return context.json(FOR_A_CHILD, 403);
+    }
+
     if (isPersonal === true && rules === undefined) {
       return context.json(refuse('error.collections.aCollectionForYourselfNeedsRules'), 400);
     }
@@ -148,7 +155,8 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
 
   /**
    * Whether the one asking may change a collection: the server's where they may edit libraries, a
-   * profile's own where it is theirs, and anybody else's answering as though it were not there.
+   * profile's own where it is theirs and not a child's, and anybody else's answering as though it
+   * were not there.
    *
    * @param headers - The request's headers.
    * @param collectionId - The collection.
@@ -168,9 +176,13 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (owned.profileId !== null) {
-      return owned.profileId === viewer.profileId
-        ? { isSmart: owned.isSmart, isPersonal: true, viewer }
-        : ({ body: NO_SUCH_COLLECTION, status: 404 } as const);
+      if (owned.profileId !== viewer.profileId) {
+        return { body: NO_SUCH_COLLECTION, status: 404 } as const;
+      }
+
+      return (await isAChildsProfile(viewer.profileId))
+        ? ({ body: FOR_A_CHILD, status: 403 } as const)
+        : { isSmart: owned.isSmart, isPersonal: true, viewer };
     }
 
     return (await requires(headers, 'library.edit'))

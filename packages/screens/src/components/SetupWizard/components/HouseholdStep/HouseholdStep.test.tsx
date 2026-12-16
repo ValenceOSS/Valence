@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -31,6 +32,7 @@ const aProfile = (id: string, name: string): ViewerProfile => ({
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -110,7 +112,7 @@ describe('HouseholdStep', () => {
     await waitFor(() => {
       expect(within(list).getByText('Sam')).toBeInTheDocument();
     });
-    expect(within(list).getByText('Owner')).toBeInTheDocument();
+    expect(within(list).getByText(/Owner/u)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Remove Marques' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove Sam' })).toBeInTheDocument();
   });
@@ -131,6 +133,8 @@ describe('HouseholdStep', () => {
   it('adds somebody by the name typed, with a colour of their own', async () => {
     renderStep();
 
+    await userEvent.click(await screen.findByRole('button', { name: 'Add a profile' }));
+
     const field = await screen.findByLabelText('Add a profile');
 
     expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
@@ -140,13 +144,13 @@ describe('HouseholdStep', () => {
     await waitFor(() => {
       expect(createProfile).toHaveBeenCalledWith('Alex', expect.stringMatching(/^#/));
     });
-    await waitFor(() => {
-      expect(field).toHaveValue('');
-    });
+    expect(await screen.findByRole('button', { name: 'Add a profile' })).toBeInTheDocument();
   });
 
   it('does not add somebody with only spaces for a name', async () => {
     renderStep();
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Add a profile' }));
 
     await userEvent.type(await screen.findByLabelText('Add a profile'), '   {Enter}', {
       delay: null,
@@ -159,6 +163,8 @@ describe('HouseholdStep', () => {
     createProfile.mockResolvedValue(false);
 
     renderStep();
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Add a profile' }));
 
     const field = await screen.findByLabelText('Add a profile');
 

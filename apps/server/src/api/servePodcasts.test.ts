@@ -1,4 +1,7 @@
 import { OpenAPIHono } from '@hono/zod-openapi';
+import { createEpisodesHeard } from '@ValenceServer/screenTime/createEpisodesHeard';
+import type { EpisodesHeard } from '@ValenceServer/screenTime/createEpisodesHeard';
+import type { ScreenTimeClock } from '@ValenceServer/screenTime/createScreenTimeClock';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { servePodcasts } from './servePodcasts';
 import type { Podcasts } from '@ValenceServer/podcasts/createPodcasts';
@@ -23,14 +26,20 @@ const somePodcasts = (): Podcasts => ({
   follow: vi.fn((_profileId: string, key: string) => Promise.resolve(key === 'itunes:1')),
   unfollow: vi.fn(() => Promise.resolve()),
   keepProgress: vi.fn(() => Promise.resolve()),
+  audioUrlOf: vi.fn(() => Promise.resolve(null)),
 });
 
-const aServer = (podcasts: Podcasts | undefined) => {
+const aServer = (
+  podcasts: Podcasts | undefined,
+  screenTime: { clock?: Pick<ScreenTimeClock, 'mayStart'>; heard?: EpisodesHeard } = {},
+) => {
   const app = new OpenAPIHono();
 
   servePodcasts(app, {
     podcasts,
     readProfileId: (headers) => Promise.resolve(headers.get('x-profile')),
+    screenTimeClock: screenTime.clock,
+    episodesHeard: screenTime.heard,
   });
 
   return app;
@@ -164,6 +173,73 @@ describe('servePodcasts', () => {
     expect(answer.headers.get('x-other')).toBeNull();
     expect(answer.headers.get('cache-control')).toBe('no-store');
     expect(await answer.text()).toBe('sound');
+  });
+
+  it('notes the episode a profile is listening to for its screen time, until it is finished', async () => {
+    const heard = createEpisodesHeard();
+    const app = aServer(somePodcasts(), { heard });
+    const keep = (isFinished: boolean) =>
+      app.request('/api/podcasts/progress', {
+        method: 'PUT',
+        headers: { 'x-profile': 'pat', 'content-type': 'application/json' },
+        body: JSON.stringify({
+          episodeKey: 'e1',
+          showKey: 'itunes:1',
+          positionSeconds: 10,
+          durationSeconds: 100,
+          isFinished,
+        }),
+      });
+
+    await keep(true);
+    expect(heard.of('pat')).toBeNull();
+
+    await keep(false);
+    expect(heard.of('pat')).toBe('e1');
+  });
+
+  it('names the episode heard by the address it plays from, as playing it through the server does', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response('sound'))),
+    );
+
+    const heard = createEpisodesHeard();
+    const mayStart = vi.fn<ScreenTimeClock['mayStart']>(() => Promise.resolve(null));
+    const podcasts: Podcasts = {
+      ...somePodcasts(),
+      audioUrlOf: vi.fn(() => Promise.resolve('https://93.184.216.34/e.mp3')),
+    };
+    const app = aServer(podcasts, { heard, clock: { mayStart } });
+
+    await app.request('/api/podcasts/progress', {
+      method: 'PUT',
+      headers: { 'x-profile': 'pat', 'content-type': 'application/json' },
+      body: JSON.stringify({
+        episodeKey: 'e1',
+        showKey: 'itunes:1',
+        positionSeconds: 10,
+        durationSeconds: 100,
+        isFinished: false,
+      }),
+    });
+    await app.request('/api/podcasts/audio?url=https://93.184.216.34/e.mp3', AS_PAT);
+
+    expect(podcasts.audioUrlOf).toHaveBeenCalledWith('pat', 'itunes:1', 'e1');
+    expect(heard.of('pat')).toBe('https://93.184.216.34/e.mp3');
+    expect(mayStart).toHaveBeenCalledWith('pat', null, 'music', heard.of('pat'));
+  });
+
+  it('refuses an episode played through the server once screen time is up', async () => {
+    const inner = vi.fn(() => Promise.resolve(new Response('sound')));
+
+    vi.stubGlobal('fetch', inner);
+
+    const app = aServer(somePodcasts(), { clock: { mayStart: () => Promise.resolve('up') } });
+    const answer = await app.request('/api/podcasts/audio?url=https://93.184.216.34/e.mp3', AS_PAT);
+
+    expect(answer.status).toBe(403);
+    expect(inner).not.toHaveBeenCalled();
   });
 
   it('refuses an episode it cannot play', async () => {

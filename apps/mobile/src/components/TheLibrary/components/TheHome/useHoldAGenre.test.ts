@@ -2,6 +2,7 @@ import { Alert } from 'react-native';
 import { renderHook, waitFor } from '@testing-library/react-native';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useHomePreferences } from '@ValenceClient/home/useHomePreferences';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { useHoldAGenre } from './useHoldAGenre';
 
@@ -12,6 +13,8 @@ const change = jest.fn<ReturnType<Change>, Parameters<Change>>();
 jest.mock('@ValenceClient/about/useServerHas');
 
 jest.mock('@ValenceClient/home/useHomePreferences');
+
+jest.mock('@ValenceClient/profiles/useWatchingMay');
 
 jest.mock('@ValenceMobile/platform/showActionSheet', () => ({ showActionSheet: jest.fn() }));
 
@@ -31,6 +34,7 @@ beforeEach(() => {
   change.mockResolvedValue(true);
   jest.mocked(showActionSheet).mockReset();
   jest.mocked(useServerHas).mockReturnValue(true);
+  jest.mocked(useWatchingMay).mockReturnValue(true);
   jest.mocked(useHomePreferences).mockReturnValue({
     isUnreadable: false,
     readAgain: jest.fn(),
@@ -40,6 +44,15 @@ beforeEach(() => {
 });
 
 describe('useHoldAGenre', () => {
+  it('offers nothing to a profile the owner keeps from its settings', async () => {
+    jest.mocked(useWatchingMay).mockReturnValue(false);
+
+    const { result } = await renderHook(() => useHoldAGenre());
+
+    expect(result.current).toBeNull();
+    expect(useWatchingMay).toHaveBeenCalledWith('mayChangeSettings');
+  });
+
   it('offers to hide the genre held, under its name', async () => {
     const { result } = await renderHook(() => useHoldAGenre());
 

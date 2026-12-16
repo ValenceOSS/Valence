@@ -187,6 +187,71 @@ describe('createProfileGate', () => {
     }
   });
 
+  it('turns a profile the owner keeps from its settings away from changing them', async () => {
+    const kept: Acting = {
+      ...KID,
+      profile: {
+        id: 'kid',
+        name: 'Kid',
+        isOwner: false,
+        mayRequest: false,
+        mayChangeSettings: false,
+      },
+    };
+
+    for (const [method, path] of [
+      ['PATCH', '/api/profiles/kid'],
+      ['PUT', '/api/profiles/kid/pin'],
+      ['PUT', '/api/profiles/kid/photo'],
+      ['PATCH', '/api/home-preferences'],
+      ['PATCH', '/api/music/preferences'],
+      ['PUT', '/api/notifications/preferences'],
+      ['PUT', '/api/media/m1/hidden'],
+      ['DELETE', '/api/series/s1/hidden'],
+      ['PUT', '/api/libraries/l1/hidden'],
+      ['PUT', '/api/books/discover/hidden'],
+      ['DELETE', '/api/books/discover/hidden/author/someone'],
+    ] as const) {
+      expect(await ask(kept, method, path)).toEqual({
+        status: 403,
+        code: 'error.profiles.askTheOwnerToChangeThis',
+      });
+    }
+
+    for (const [method, path] of [
+      ['GET', '/api/home-preferences'],
+      ['GET', '/api/hidden'],
+      ['GET', '/api/profiles'],
+      ['DELETE', '/api/profiles/chosen'],
+      ['POST', '/api/profiles/screen-time/more'],
+    ] as const) {
+      expect(await ask(kept, method, path)).toEqual({ status: 200, code: null });
+    }
+  });
+
+  it('keeps a kids’ profile from podcasts and live TV, and only a kids’ one', async () => {
+    const kids: Acting = {
+      ...KID,
+      profile: { id: 'kid', name: 'Kid', isOwner: false, mayRequest: false, isKids: true },
+    };
+
+    for (const path of [
+      '/api/podcasts/top',
+      '/api/podcasts/search',
+      '/api/podcasts/audio',
+      '/api/live/guide',
+      '/api/live/channels/c1/stream',
+    ]) {
+      expect(await ask(kids, 'GET', path)).toEqual({
+        status: 403,
+        code: 'error.profiles.notOnAKidsProfile',
+      });
+      expect(await ask(KID, 'GET', path)).toEqual({ status: 200, code: null });
+    }
+
+    expect(await ask(kids, 'GET', '/api/libraries')).toEqual({ status: 200, code: null });
+  });
+
   it('treats a server without profiles as its account’s owner', async () => {
     expect(await ask(WITHOUT_PROFILES, 'PATCH', '/api/account')).toEqual({
       status: 200,

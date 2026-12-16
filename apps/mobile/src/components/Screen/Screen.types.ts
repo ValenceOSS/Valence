@@ -17,9 +17,12 @@ type ScreenProps = {
   isSeeThrough?: boolean;
   scrolls?: boolean;
   centres?: boolean;
+  holdsStillWhileItFits?: boolean;
   onBack?: () => void;
   goesBackDown?: boolean;
   onScrolled?: (isScrolled: boolean) => void;
+  showing?: { name: string; at: number };
+  onScrolledTo?: (y: number) => void;
   rows?: ScreenRows;
   afterRows?: ReactNode;
 };

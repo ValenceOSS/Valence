@@ -16,8 +16,11 @@ import {
  *
  * Reading is answered synchronously, as a preference is, since it is read while something is drawn.
  * Only strings pass.
+ *
+ * @returns A way to begin again, as when a window opens after every one was closed, since macOS
+ *   leaves the application running and a window opening again is somebody coming back to it.
  */
-const answerAboutThisLaunch = (): void => {
+const answerAboutThisLaunch = (): (() => void) => {
   const kept = new Map<string, string>();
 
   ipcMain.on(READ_THIS_LAUNCH, (event) => {
@@ -35,6 +38,10 @@ const answerAboutThisLaunch = (): void => {
       kept.delete(key);
     }
   });
+
+  return () => {
+    kept.clear();
+  };
 };
 
 export { answerAboutThisLaunch };

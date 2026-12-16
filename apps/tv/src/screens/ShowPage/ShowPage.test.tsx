@@ -9,6 +9,8 @@ import { setRating } from '@ValenceClient/library/fetchRatings';
 import { setHidden } from '@ValenceClient/library/fetchHidden';
 import { Alert } from 'react-native';
 import { ShowPage } from '@ValenceTv/screens/ShowPage/ShowPage';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { useLikeThis } from '@ValenceClient/library/useLikeThis';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { ShowDetail } from '@ValenceContracts/schemas/Show';
@@ -321,6 +323,20 @@ describe('ShowPage', () => {
     await userEvent.longPress(drawn.getByRole('button', { name: 'Half Loop' }));
 
     expect(markWatched).toHaveBeenLastCalledWith([HALF_LOOP], true);
+  });
+
+  it('offers no way to hide the programme to a profile the owner keeps from changing its settings', async () => {
+    const cache = aCacheHolding({ ...SEVERANCE, seriesId: SERIES });
+
+    cache.setQueryData(
+      profileQueries.watching().queryKey,
+      aViewerProfile({ isKids: true, mayChangeSettings: false }),
+    );
+
+    const drawn = await drawShow(cache);
+
+    expect(await drawn.findAllByText('Severance')).not.toHaveLength(0);
+    expect(drawn.queryByRole('button', { name: 'Hide' })).toBeNull();
   });
 
   it('offers no stars or hiding for a programme the catalogue has not matched', async () => {

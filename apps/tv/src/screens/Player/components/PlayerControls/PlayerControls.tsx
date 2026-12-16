@@ -44,6 +44,8 @@ const SKIPS_BY = 10;
  * @param shuffle - Whether the episodes that follow are picked at random, and who to tell when it is
  *   pressed, for a programme with more than one episode; lit while it is on.
  * @param onTouched - Told whenever something is pressed, so the controls stay up.
+ * @param screenTimeNote - How much screen time the profile watching has left, or that it is up
+ *   after this, said quietly beneath the title while it is counted.
  */
 const PlayerControls = ({
   title,
@@ -66,6 +68,7 @@ const PlayerControls = ({
   onNext,
   shuffle = null,
   onTouched,
+  screenTimeNote = null,
 }: PlayerControlsProps) => (
   <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
     <Shade
@@ -87,6 +90,12 @@ const PlayerControls = ({
       {subtitle === null ? null : (
         <Text numberOfLines={1} style={styles.subtitle}>
           {subtitle}
+        </Text>
+      )}
+
+      {screenTimeNote === null ? null : (
+        <Text numberOfLines={1} style={styles.subtitle}>
+          {screenTimeNote}
         </Text>
       )}
     </View>

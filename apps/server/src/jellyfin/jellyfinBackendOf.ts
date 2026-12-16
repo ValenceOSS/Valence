@@ -250,7 +250,9 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
     }
 
     if (wanted !== undefined) {
-      const chosen = await ask(origin, headers, 'POST', `/api/profiles/${wanted.id}/choose`, {});
+      const chosen = await ask(origin, headers, 'POST', `/api/profiles/${wanted.id}/choose`, {
+        password,
+      });
 
       if (!chosen.ok) {
         await signOutOf(origin, headers);

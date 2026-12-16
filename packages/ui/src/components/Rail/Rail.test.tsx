@@ -182,6 +182,21 @@ describe('Rail', () => {
     expect(container.querySelector('ul')).toHaveClass('[--rail-per:2]');
   });
 
+  it('draws film artwork bigger where asked, with fewer to a row at every size', () => {
+    const { container } = render(
+      <Rail title="Favourites" sizesCards cards="big">
+        {items}
+      </Rail>,
+    );
+
+    expect(container.querySelector('ul')).toHaveClass(
+      '[--rail-per:1]',
+      'sm:[--rail-per:2]',
+      'lg:[--rail-per:3]',
+    );
+    expect(container.querySelector('ul')).not.toHaveClass('xl:[--rail-per:5]');
+  });
+
   it('shows an action beside the heading when one is given', () => {
     render(
       <Rail title="Recently added" action={<span>See all</span>}>

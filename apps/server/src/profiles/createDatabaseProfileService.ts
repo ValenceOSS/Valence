@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { SpokenLanguageSchema } from '@ValenceContracts/schemas/SpokenLanguage';
 import { countAffected } from '@ValenceDatabase/countAffected';
@@ -12,7 +13,7 @@ import { readFace } from '@ValenceServer/pictures/readFace';
 import { reframeFace } from '@ValenceServer/pictures/reframeFace';
 import { MOVING_FACE_TYPES } from '@ValenceServer/pictures/MOVING_FACE_TYPES';
 import { pickOneFaceEach } from './pickOneFaceEach';
-import { viewerProfile, user } from '#dialect/Schema';
+import { profileScreenTime, viewerProfile, user } from '#dialect/Schema';
 import { dropPrivatePlaylistsOf } from '@ValenceServer/playlists/dropPrivatePlaylistsOf';
 import {
   STILL_WATCHING_DEFAULT,
@@ -55,6 +56,10 @@ type ProfileRow = {
   isOwner: boolean;
   pinHash: string | null;
   mayRequest: boolean;
+  isKids: boolean;
+  hidesExplicitMusic: boolean;
+  mayJoinParties: boolean;
+  mayChangeSettings: boolean;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -142,6 +147,10 @@ const toProfile = (row: ProfileRow): ViewerProfile => ({
   isOwner: row.isOwner,
   hasPin: row.pinHash !== null,
   mayRequest: row.mayRequest,
+  isKids: row.isKids,
+  hidesExplicitMusic: row.hidesExplicitMusic,
+  mayJoinParties: row.mayJoinParties,
+  mayChangeSettings: row.mayChangeSettings,
   createdAt: row.createdAt.toISOString(),
   updatedAt: row.updatedAt.toISOString(),
 });
@@ -204,6 +213,10 @@ const COLUMNS = {
   isOwner: viewerProfile.isOwner,
   pinHash: viewerProfile.pinHash,
   mayRequest: viewerProfile.mayRequest,
+  isKids: viewerProfile.isKids,
+  hidesExplicitMusic: viewerProfile.hidesExplicitMusic,
+  mayJoinParties: viewerProfile.mayJoinParties,
+  mayChangeSettings: viewerProfile.mayChangeSettings,
   createdAt: viewerProfile.createdAt,
   updatedAt: viewerProfile.updatedAt,
 };
@@ -305,7 +318,7 @@ const createDatabaseProfileService = (
         language: null,
         isOwner: created.isOwner,
         hasPin: false,
-        mayRequest: true,
+        ...NO_PROFILE_CONTROLS,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };
@@ -426,15 +439,32 @@ const createDatabaseProfileService = (
           name: viewerProfile.name,
           isOwner: viewerProfile.isOwner,
           mayRequest: viewerProfile.mayRequest,
+          isKids: viewerProfile.isKids,
+          hidesExplicitMusic: viewerProfile.hidesExplicitMusic,
+          mayJoinParties: viewerProfile.mayJoinParties,
+          mayChangeSettings: viewerProfile.mayChangeSettings,
           pinHash: viewerProfile.pinHash,
           pinFailures: viewerProfile.pinFailures,
           pinLockedUntil: viewerProfile.pinLockedUntil,
+          weekdayMinutes: profileScreenTime.weekdayMinutes,
+          weekendMinutes: profileScreenTime.weekendMinutes,
+          bedtimeFrom: profileScreenTime.bedtimeFrom,
         })
         .from(viewerProfile)
+        .leftJoin(profileScreenTime, eq(profileScreenTime.profileId, viewerProfile.id))
         .where(eq(viewerProfile.id, profileId))
         .limit(1);
 
-      return row ?? null;
+      if (row === undefined) {
+        return null;
+      }
+
+      const { weekdayMinutes, weekendMinutes, bedtimeFrom, ...standing } = row;
+
+      return {
+        ...standing,
+        isScreenTimed: weekdayMinutes !== null || weekendMinutes !== null || bedtimeFrom !== null,
+      };
     },
 
     setPin: async (profileId, pinHash) => {
@@ -481,10 +511,10 @@ const createDatabaseProfileService = (
         return { kind: 'counted', failures, lockedUntil } as const;
       }),
 
-    setMayRequest: async (profileId, mayRequest) => {
+    setControls: async (profileId, controls) => {
       await db
         .update(viewerProfile)
-        .set({ mayRequest, updatedAt: new Date() })
+        .set({ ...controls, updatedAt: new Date() })
         .where(eq(viewerProfile.id, profileId));
     },
 

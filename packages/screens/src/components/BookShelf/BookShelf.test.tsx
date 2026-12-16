@@ -8,6 +8,11 @@ import type { Library } from '@ValenceContracts/schemas/Library';
 const fetchLibrariesMock = vi.hoisted(() => vi.fn());
 const fetchBooksMock = vi.hoisted(() => vi.fn());
 const fetchBookStandingsMock = vi.hoisted(() => vi.fn());
+const held = vi.hoisted(() => ({ isKids: false }));
+
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => held.isKids,
+}));
 
 vi.mock('@ValenceClient/books/fetchBookStandings', () => ({
   fetchBookStandings: fetchBookStandingsMock,
@@ -48,6 +53,7 @@ beforeEach(() => {
   fetchLibrariesMock.mockResolvedValue([aShelf()]);
   fetchBooksMock.mockResolvedValue([]);
   fetchBookStandingsMock.mockReset().mockResolvedValue([]);
+  held.isKids = false;
 });
 
 describe('BookShelf', () => {
@@ -84,6 +90,16 @@ describe('BookShelf', () => {
     expect(
       await screen.findByRole('heading', { name: 'No book libraries yet' }),
     ).toBeInTheDocument();
+  });
+
+  it('tells a kids’ profile with no books library calmly that books are not on it', async () => {
+    held.isKids = true;
+    fetchLibrariesMock.mockResolvedValue([]);
+
+    renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
+
+    expect(await screen.findByText('This isn’t on a child profile.')).toBeInTheDocument();
+    expect(screen.queryByText('Ask the server admin to add one.')).not.toBeInTheDocument();
   });
 
   it('draws the shelves once anything is on them', async () => {

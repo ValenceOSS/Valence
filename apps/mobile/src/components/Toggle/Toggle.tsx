@@ -1,8 +1,9 @@
-import { Switch } from 'react-native';
+import { Switch, View } from 'react-native';
 import type { ToggleProps } from './Toggle.types';
 
 /**
- * A switch, and the only place one is drawn, in the system's own colours.
+ * A switch, and the only place one is drawn, in the system's own colours, sitting where the row
+ * around it puts it.
  *
  * @param label - What it turns on, for somebody who cannot see it.
  * @param isOn - Whether it is.
@@ -10,13 +11,15 @@ import type { ToggleProps } from './Toggle.types';
  * @param isDisabled - Whether it can be touched.
  */
 const Toggle = ({ label, isOn, onToggle, isDisabled = false }: ToggleProps) => (
-  <Switch
-    accessibilityLabel={label}
-    accessibilityState={{ disabled: isDisabled }}
-    value={isOn}
-    onValueChange={onToggle}
-    disabled={isDisabled}
-  />
+  <View>
+    <Switch
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: isDisabled }}
+      value={isOn}
+      onValueChange={onToggle}
+      disabled={isDisabled}
+    />
+  </View>
 );
 
 Toggle.displayName = 'Toggle';

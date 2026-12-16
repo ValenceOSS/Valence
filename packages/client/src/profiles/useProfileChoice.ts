@@ -81,6 +81,14 @@ const useProfileChoice = (accountId: string | null) => {
     }
   }, [accountId, isOpen]);
 
+  useEffect(
+    () =>
+      profileLetGo.subscribe(() => {
+        setChoseAs(null);
+      }),
+    [],
+  );
+
   useEffect(() => {
     const now = data?.chosenProfileId ?? null;
 

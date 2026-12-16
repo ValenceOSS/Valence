@@ -30,11 +30,20 @@ const CORNER = 12;
  * @param onSelect - Told which was chosen.
  * @param isDark - Whether it is drawn over something dark, such as a playing film, whatever the
  *   page's own theme.
+ * @param isPlain - Whether it is drawn as a settings row's value is, in quieter ink with no square
+ *   behind it, for a choice at the end of a row.
  */
-const AChoiceMenu = ({ label, items, value, onSelect, isDark = false }: AChoiceMenuProps) => {
+const AChoiceMenu = ({
+  label,
+  items,
+  value,
+  onSelect,
+  isDark = false,
+  isPlain = false,
+}: AChoiceMenuProps) => {
   const colours = useTheColours();
   const chosen = items.find((item) => item.id === value)?.label ?? label;
-  const ink = isDark ? '#ffffff' : colours.text;
+  const ink = isDark ? '#ffffff' : isPlain ? colours.textMuted : colours.text;
 
   if (Platform.OS !== 'ios') {
     return <SegmentedRow label={label} items={items} value={value} onSelect={onSelect} />;
@@ -46,12 +55,16 @@ const AChoiceMenu = ({ label, items, value, onSelect, isDark = false }: AChoiceM
         label={
           <HStack
             spacing={6}
-            modifiers={[
-              padding({ horizontal: 14, vertical: 9 }),
-              background(`${ink}1f`),
-              cornerRadius(CORNER),
-              foregroundStyle(ink),
-            ]}
+            modifiers={
+              isPlain
+                ? [padding({ vertical: 9 }), foregroundStyle(ink)]
+                : [
+                    padding({ horizontal: 14, vertical: 9 }),
+                    background(`${ink}1f`),
+                    cornerRadius(CORNER),
+                    foregroundStyle(ink),
+                  ]
+            }
           >
             <Text modifiers={[font({ family: FONTS.sans.semibold, size: 15 })]}>{chosen}</Text>
             <Image systemName="chevron.up.chevron.down" size={11} />

@@ -45,6 +45,8 @@ const PAST_THE_TITLE = 40;
 
 const SCROLLED = 4;
 
+const SETTLES_WITHIN_MS = 1200;
+
 const CORNER_ON_A_CARD = 14;
 
 const ROOM_BELOW_THE_FIELD = 120;
@@ -103,9 +105,16 @@ const styles = StyleSheet.create({
  * @param centres - Whether the little there is belongs in the middle, which a page that scrolls
  *   keeps until there is more of it than fits. One that does not scroll keeps the same room above
  *   and below, so what is in it sits in the true middle rather than below the way back.
+ * @param holdsStillWhileItFits - Whether a page that scrolls stays put, rather than bouncing under
+ *   the finger, while all of it fits, scrolling only once there is more of it than the screen.
  * @param rows - A long run of rows for a page that scrolls, drawn after what is on it only as they
  *   come near the screen, each the same width as the rest of the page.
  * @param afterRows - What follows those rows.
+ * @param showing - Which of several pages drawn in turn on the one screen is showing, as a card's
+ *   parts are, and how far down it is to be shown: the screen goes there as one takes another's
+ *   place, and again as more of it is laid out until it can reach it.
+ * @param onScrolledTo - Told how far the page is scrolled as it scrolls, for whatever keeps where
+ *   each of its pages was left.
  */
 const Screen = ({
   children,
@@ -117,11 +126,14 @@ const Screen = ({
   isSeeThrough = false,
   scrolls = false,
   centres = false,
+  holdsStillWhileItFits = false,
   onBack,
   goesBackDown = false,
   onScrolled,
   rows,
   afterRows,
+  showing,
+  onScrolledTo,
 }: ScreenProps) => {
   const colours = useTheColours();
   const room = useSafeAreaInsets();
@@ -147,6 +159,28 @@ const Screen = ({
 
   const scroller = useRef<ScrollViewInstance>(null);
   const { height: screenTall } = useWindowDimensions();
+  const goingTo = useRef<number | null>(null);
+  const showingName = showing?.name;
+  const showingAt = showing?.at ?? 0;
+  const wasShowing = useRef(showingName);
+
+  useLayoutEffect(() => {
+    if (showingName === undefined || showingName === wasShowing.current) {
+      return undefined;
+    }
+
+    wasShowing.current = showingName;
+    goingTo.current = showingAt;
+    scroller.current?.scrollTo({ y: showingAt, animated: false });
+
+    const settled = setTimeout(() => {
+      goingTo.current = null;
+    }, SETTLES_WITHIN_MS);
+
+    return () => {
+      clearTimeout(settled);
+    };
+  }, [showingName, showingAt]);
   const bringIntoView = useCallback(
     (view: ComponentRef<typeof View>) => {
       const inner = scroller.current?.getInnerViewRef() ?? null;
@@ -168,7 +202,7 @@ const Screen = ({
     [rowCount],
   );
   const isHeadless = head === undefined;
-  const latest = useRef({ barFrom, headTall, isHeadless, onScrolled });
+  const latest = useRef({ barFrom, headTall, isHeadless, onScrolled, onScrolledTo });
   const wasScrolled = useRef<boolean | null>(null);
   const wasAtTop = useRef(true);
   const isGliding = useRef(false);
@@ -178,12 +212,14 @@ const Screen = ({
   const pulledBy = useRef(0);
 
   useLayoutEffect(() => {
-    latest.current = { barFrom, headTall, isHeadless, onScrolled };
+    latest.current = { barFrom, headTall, isHeadless, onScrolled, onScrolledTo };
   });
 
   const tellScrolled = useCallback(
     (y: number) => {
       const isScrolled = y > SCROLLED;
+
+      latest.current.onScrolledTo?.(y);
 
       tellTabs?.(y);
 
@@ -360,13 +396,34 @@ const Screen = ({
     showsVerticalScrollIndicator: false,
     scrollEventThrottle: 16,
     automaticallyAdjustKeyboardInsets: true,
+    alwaysBounceVertical: !holdsStillWhileItFits,
     keyboardShouldPersistTaps: 'handled',
     keyboardDismissMode: 'interactive',
     ...(hasBar
       ? { onScroll: withBar }
-      : onScrolled === undefined && tellCard === null && tellTabs === null
+      : onScrolled === undefined &&
+          onScrolledTo === undefined &&
+          tellCard === null &&
+          tellTabs === null
         ? {}
         : { onScroll: followAlone }),
+    ...(showing === undefined
+      ? {}
+      : {
+          onContentSizeChange: (_wide: number, tall: number) => {
+            const target = goingTo.current;
+
+            if (target === null) {
+              return;
+            }
+
+            scroller.current?.scrollTo({ y: target, animated: false });
+
+            if (tall >= target + screenTall) {
+              goingTo.current = null;
+            }
+          },
+        }),
     ...(tellCard === null ? {} : glides),
     bounces: tellCard === null || !isAtTop,
   } as const;

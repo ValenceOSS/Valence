@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { createElement as mockCreateElement } from 'react';
 import { Image as mockNativeImage } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
@@ -47,6 +48,7 @@ const PROFILE: ViewerProfile = {
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-09-01T00:00:00.000Z',
   updatedAt: '2026-09-02T00:00:00.000Z',
@@ -193,6 +195,25 @@ describe('Face', () => {
     const drawn = await render(<Face profile={PROFILE} size={80} />);
 
     expect(drawn.toJSON()).toHaveStyle({ borderRadius: tokens.radii.md });
+  });
+
+  it('carries a child in its corner for a kids’ profile', async () => {
+    const drawn = await render(<Face profile={{ ...PROFILE, isKids: true }} size={100} />);
+
+    expect(drawn.getByRole('image', { name: 'Child profile' })).toHaveStyle({
+      position: 'absolute',
+      width: 36,
+      height: 36,
+      left: -4,
+      bottom: -4,
+    });
+    expect(drawn.toJSON()).toHaveStyle({ width: 100, height: 100 });
+  });
+
+  it('carries nothing in its corner for anybody else', async () => {
+    const drawn = await render(<Face profile={PROFILE} size={100} />);
+
+    expect(drawn.queryByRole('image', { name: 'Child profile' })).toBeNull();
   });
 
   it('sets a display name so devtools can identify it', () => {

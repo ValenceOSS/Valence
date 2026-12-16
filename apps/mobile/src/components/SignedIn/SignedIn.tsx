@@ -6,9 +6,26 @@ import { householdQueries } from '@ValenceClient/query/householdQueries';
 import { ASetUpTheHousehold } from '@ValenceMobile/components/ASetUpTheHousehold/ASetUpTheHousehold';
 import { AVideoRemoteBar } from '@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar';
 import { Calendar, CircleUser, Home, Search } from '@keyline-icons/react-native';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { THE_MARKS_PLACE } from '@ValenceMobile/components/ACarriedMark/THE_MARKS_PLACE';
+import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, BackHandler, StyleSheet, View } from 'react-native';
+import Reanimated, {
+  Easing,
+  FadeIn,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -48,8 +65,12 @@ import { TheMusicRemote } from '@ValenceMobile/components/TheMusicRemote/TheMusi
 import { TheVideoFollower } from '@ValenceMobile/components/TheVideoFollower/TheVideoFollower';
 import { TheAudiobookRemote } from '@ValenceMobile/components/TheAudiobookRemote/TheAudiobookRemote';
 import { TheNowPlayingBar } from '@ValenceMobile/components/TheNowPlayingBar/TheNowPlayingBar';
-import { forgetTheMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { forgetTheAudiobookPlayer, listenAs } from '@ValenceClient/books/theAudiobookPlayer';
+import { forgetTheMusicPlayer, theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
+import {
+  forgetTheAudiobookPlayer,
+  listenAs,
+  theAudiobookPlayer,
+} from '@ValenceClient/books/theAudiobookPlayer';
 import { startListening } from '@ValenceClient/books/startListening';
 import { useListeningKeptFresh } from '@ValenceClient/books/useListeningKeptFresh';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
@@ -93,8 +114,17 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import { say } from '@ValenceI18n/say';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
+import { switchProfile } from '@ValenceClient/profiles/switchProfile';
+import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
+import { ScreenTimeIsUp } from '@ValenceMobile/components/ScreenTimeIsUp/ScreenTimeIsUp';
+import { ScreenTimeRunningLow } from '@ValenceMobile/components/ScreenTimeRunningLow/ScreenTimeRunningLow';
+import { IS_SHUT_AWAY } from '@ValenceMobile/components/SignedIn/IS_SHUT_AWAY';
 
 const LEAVES_WITHIN_MS = 4000;
+
+const COMES_OVER = 280;
+
+const COVER_COMES = FadeIn.duration(COMES_OVER).easing(Easing.out(Easing.cubic));
 
 const A_SERVER = /^[a-z][a-z0-9+.-]*:\/\/[^/?#\s]+/iu;
 
@@ -165,8 +195,8 @@ const alreadyIn = (card: APage | undefined, page: APage): APage | undefined => {
  * address bar: a title, a programme, a person or something to ask for is laid over whatever opened
  * it, and going back takes the top one off.
  *
- * The library, search, the calendar and the account are tabs along the bottom, the account opening
- * as a card over whichever tab is showing; downloads, requests and the inbox open from it, requests
+ * The library, search, the calendar and the account are tabs along the bottom, with no calendar for a
+ * child's profile, the account opening as a card over whichever tab is showing; downloads, requests and the inbox open from it, requests
  * only for somebody this server lets ask. Anything opened from a tab covers the tabs until they go
  * back. Something asked for that has arrived opens in the library from its page, and a programme is
  * found by the series it became, since that is all a request knows of it.
@@ -194,7 +224,22 @@ const alreadyIn = (card: APage | undefined, page: APage): APage | undefined => {
  * arrives with the notifications and a party outlives any one film being opened. Following one
  * opens the film it is watching, joined, or the music player for a listening party, whose music is
  * kept in step with the host's from then on; somebody put out of a party is told so — over the
- * player where one is open, and otherwise in an alert, so it is not missed.
+ * player where one is open, and otherwise in an alert, so it is not missed. A profile the owner
+ * keeps from parties is offered none and follows no invitation into one.
+ *
+ * A kids’ profile is never moved on to the next episode by itself, and is never asked to set up the
+ * household.
+ *
+ * Once the profile watching has used its screen time for the day, or it is bedtime, everything is
+ * covered by a screen saying so, from the frame it happens in, from which somebody else can be
+ * chosen or the account's owner can give more time: a film playing is closed, any watch or
+ * listening party is left, music and books pause, and every sheet open beneath is put away, since a
+ * sheet is a window no cover drawn in the app can lie over. Nothing beneath can be touched, read
+ * aloud or reached with the back button while it is up, and nothing opens beneath it, from a
+ * notification, a link or anywhere else, nor while the screen time is first being read. As the last
+ * five minutes begin, a note says so over whatever is showing, once each time they begin.
+ *
+ * A child's profile has no calendar, so one switched to from the calendar is taken home.
  *
  * Waits for the session before drawing any of it, because every request they make depends on being
  * signed in and a library drawn first would ask a question it cannot have the answer to.
@@ -248,7 +293,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
   const [listenInvitation, setListenInvitation] = useState<string | null>(null);
 
   useListenAlong(watchParty, listenInvitation);
-  const { notice: partyNotice, forgetNotice: forgetPartyNotice } = watchParty;
+  const { notice: partyNotice, forgetNotice: forgetPartyNotice, leave: leaveTheParty } = watchParty;
 
   useEffect(() => {
     if (partyNotice === null) {
@@ -269,6 +314,37 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
   const settingUp = useQuery(householdQueries.onboarding());
   const asksWhoIsWatching = useServerHas('profiles.chosenPerSession') !== false;
   const choice = useProfileChoice(asksWhoIsWatching ? (session.data?.id ?? null) : null);
+  const [isRunningLow, setIsRunningLow] = useState(false);
+
+  const warnRunningLow = useCallback(() => {
+    setIsRunningLow(true);
+  }, []);
+
+  const screenTime = useScreenTime(
+    session.data !== undefined && session.data !== null && choice.state.kind === 'chosen',
+    warnRunningLow,
+  );
+  const lockedOut =
+    screenTime.isLockedOut && screenTime.standing !== null ? screenTime.standing : null;
+  const isLockedOut = lockedOut !== null;
+  const marksWay = useContext(THE_MARKS_PLACE);
+  const isAppHidden =
+    choice.state.kind !== 'chosen' || screenTime.isSettling || screenTime.isLockedOut;
+  const isShutAway = isLockedOut || screenTime.isSettling;
+  const isShut = useRef(isShutAway);
+  const seen = useSharedValue(isAppHidden ? 0 : 1);
+  const hiding = useAnimatedStyle(() => ({ opacity: 1 - seen.get() }));
+  const colours = useTheColours();
+
+  useLayoutEffect(() => {
+    isShut.current = isShutAway;
+  }, [isShutAway]);
+
+  useLayoutEffect(() => {
+    seen.set(
+      isAppHidden ? 0 : withTiming(1, { duration: COMES_OVER, easing: Easing.out(Easing.cubic) }),
+    );
+  }, [isAppHidden, seen]);
   const [watchingHeld, setWatchingHeld] = useState<HeldFile | null>(null);
   const [askingAbout, setAskingAbout] = useState<MediaSummary | null>(null);
   const isPlayerUp = useRef(false);
@@ -282,9 +358,17 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       Alert.alert(say('common.partyMenu.watchParty'), partyNotice);
     }
   }, [partyNotice]);
+
+  const isChoosing = choice.state.kind === 'choosing';
+
+  useEffect(() => {
+    if (isChoosing) {
+      setPages([]);
+    }
+  }, [isChoosing]);
+
   const [part, setPart] = useState('home');
   const [searchSide, setSearchSide] = useState('discover');
-  const side = part === 'search' || part === 'calendar' ? part : 'home';
   const holding = useTheProgrammeOfEpisode(watching?.mediaId ?? null);
   const series = useQuery(libraryQueries.show(holding?.libraryId ?? null, holding?.id ?? null));
   const watcher = useQuery(profileQueries.watching());
@@ -301,10 +385,21 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     episodes,
   });
   const mayRequest = useMayRequest();
+  const isKids = watcher.data?.isKids === true;
+  const side = part === 'search' || (part === 'calendar' && !isKids) ? part : 'home';
+
+  useEffect(() => {
+    if (isKids && part === 'calendar') {
+      setPart('home');
+    }
+  }, [isKids, part]);
+  const mayJoinParties = watcher.data?.mayJoinParties !== false;
   const tabs = [
     { id: 'home', label: say('common.home'), icon: Home, symbol: 'house' },
     { id: 'search', label: say('common.search'), icon: Search, symbol: 'magnifyingglass' },
-    { id: 'calendar', label: say('common.calendar'), icon: Calendar, symbol: 'calendar' },
+    ...(isKids
+      ? []
+      : [{ id: 'calendar', label: say('common.calendar'), icon: Calendar, symbol: 'calendar' }]),
     {
       id: 'account',
       label: say('common.account'),
@@ -323,6 +418,10 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
   ];
 
   const open = useCallback((page: APage) => {
+    if (isShut.current) {
+      return;
+    }
+
     setPages((was) => {
       const top = was.at(-1);
 
@@ -385,10 +484,18 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
   };
 
   const toTheListeningPlayer = useCallback(() => {
+    if (isShut.current) {
+      return;
+    }
+
     setPages((was) => (was.at(-1)?.kind === 'listening' ? was : [...was, { kind: 'listening' }]));
   }, []);
 
   const toTheVideoRemote = useCallback(() => {
+    if (isShut.current) {
+      return;
+    }
+
     setPages((was) => (was.at(-1)?.kind === 'remote' ? was : [...was, { kind: 'remote' }]));
   }, []);
 
@@ -405,7 +512,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
 
   const carryOnListening = (bookId: string) => {
     void cache.fetchQuery(bookQueries.one(bookId)).then(async (detail) => {
-      if (detail !== null) {
+      if (detail !== null && !isShut.current) {
         await startListening(detail, thePhonesAudiobookPlayer());
         toTheListeningPlayer();
       }
@@ -431,11 +538,19 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
   };
 
   const choose = (mediaId: string, startSeconds: number) => {
+    if (isShut.current) {
+      return;
+    }
+
     setCarriedOn(0);
     setWatching({ mediaId, startSeconds });
   };
 
   const join = (invitation: PartyInvitation) => {
+    if (!mayJoinParties || isShut.current) {
+      return;
+    }
+
     if (invitation.kind === 'listen') {
       setListenInvitation(invitation.partyId);
       open({ kind: 'playing' });
@@ -451,16 +566,40 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     });
   };
 
-  const stopWatchingIt = ({ isStillShuffling = false } = {}) => {
-    setIsShuffling(isStillShuffling);
-    setWatching(null);
-    void cache.invalidateQueries({ queryKey: viewingQueries.progress().queryKey });
-  };
+  const stopWatchingIt = useCallback(
+    ({ isStillShuffling = false } = {}) => {
+      setIsShuffling(isStillShuffling);
+      setWatching(null);
+      void cache.invalidateQueries({ queryKey: viewingQueries.progress().queryKey });
+    },
+    [cache],
+  );
+
+  useEffect(() => {
+    if (!isLockedOut) {
+      return;
+    }
+
+    marksWay.letGo();
+    setPages([]);
+    leaveTheParty();
+    setListenInvitation(null);
+    theMusicPlayer().pause();
+    theAudiobookPlayer().pause();
+    setAskingAbout(null);
+    setWatchingHeld(null);
+    setIsRunningLow(false);
+    stopWatchingIt();
+  }, [isLockedOut, marksWay, leaveTheParty, stopWatchingIt]);
 
   const goBack = useRef<() => boolean>(() => false);
 
   useEffect(() => {
     goBack.current = () => {
+      if (isLockedOut) {
+        return false;
+      }
+
       if (askingAbout !== null) {
         setAskingAbout(null);
         setIsShuffling(false);
@@ -494,6 +633,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
         playing === null ? null : isShuffling ? shuffled.next : nextEpisode(episodes, playing),
       carriedOn,
       askAfter: watcher.data?.askStillWatchingAfter ?? STILL_WATCHING_OFF,
+      playsOnByItself: !isKids,
     });
   };
 
@@ -598,7 +738,9 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
         choose(mediaId, 0);
       },
       watchHeld: (file) => {
-        setWatchingHeld(file);
+        if (!isShut.current) {
+          setWatchingHeld(file);
+        }
       },
       join,
       lookAt,
@@ -725,7 +867,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     );
   }
 
-  if (settingUp.data?.isOnboarded === false && watcher.data?.isOwner !== false) {
+  if (settingUp.data?.isOnboarded === false && watcher.data?.isOwner !== false && !isKids) {
     return (
       <ASetUpTheHousehold
         household={settingUp.data.household}
@@ -755,6 +897,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
           ways={ways}
           isCovered={isCovered}
           mayRequest={mayRequest}
+          mayJoinParties={mayJoinParties}
           watchParty={page.kind === 'playing' ? watchParty : null}
         />
       ),
@@ -772,25 +915,30 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       <ATabPage isShowing>
         <TheLibrary
           side={side}
+          isMarkWaiting={screenTime.isSettling || isLockedOut}
           calendarPage={calendarPage}
-          corner={
-            <View style={styles.aside}>
-              <AGlassCircle
-                of={ScanQrCode}
-                label={say('common.signInATelevision')}
-                onPress={() => {
-                  void scanATelevision();
-                }}
-              />
-              <AGlassCircle
-                of={(inbox.data?.unread ?? 0) > 0 ? InboxDot : Inbox}
-                label={say('common.notifications')}
-                onPress={() => {
-                  open({ kind: 'inbox' });
-                }}
-              />
-            </View>
-          }
+          {...(isKids
+            ? {}
+            : {
+                corner: (
+                  <View style={styles.aside}>
+                    <AGlassCircle
+                      of={ScanQrCode}
+                      label={say('common.signInATelevision')}
+                      onPress={() => {
+                        void scanATelevision();
+                      }}
+                    />
+                    <AGlassCircle
+                      of={(inbox.data?.unread ?? 0) > 0 ? InboxDot : Inbox}
+                      label={say('common.notifications')}
+                      onPress={() => {
+                        open({ kind: 'inbox' });
+                      }}
+                    />
+                  </View>
+                ),
+              })}
           searchPage={searchPage}
           onWatch={choose}
           onLookAt={lookAt}
@@ -914,6 +1062,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       />
     ) : null;
   const isCovered = covering !== null;
+  const isOutOfReach = isCovered || isLockedOut || screenTime.isSettling;
   const isCoverOverASheet = CARDS_ARE_SHEETS && pages.some(isACard);
 
   const tabbed = (
@@ -950,36 +1099,63 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       <View
         style={styles.whole}
         collapsable={false}
-        pointerEvents={isCovered ? 'none' : 'auto'}
-        accessibilityElementsHidden={isCovered}
-        importantForAccessibility={isCovered ? 'no-hide-descendants' : 'auto'}
+        pointerEvents={isOutOfReach ? 'none' : 'auto'}
+        accessibilityElementsHidden={isOutOfReach}
+        importantForAccessibility={isOutOfReach ? 'no-hide-descendants' : 'auto'}
       >
-        <APageStack
-          pages={[
-            {
-              key: 'tabs',
-              page: <UnderThePlayer isCovered={isCovered}>{tabbed}</UnderThePlayer>,
-            },
-            ...pages.map((page, index) => stacked(page, index)),
-          ]}
-          onBack={close}
-          onStepBack={back}
-          {...(isCoverOverASheet && covering !== null ? { cover: covering } : {})}
-        />
-        <TheMusicRemote />
-        <TheVideoFollower isBusy={isCovered} />
-        <TheAudiobookRemote />
-        <TheFloatingPlayer
-          isShown={pages.length === 0 || MUSIC_PAGES.has(pages.at(-1)?.kind ?? 'playing')}
-          liftedBy={pages.length === 0 ? tabsHigh : 0}
-          onOpen={openWhatIsHeard}
-        />
+        <IS_SHUT_AWAY.Provider value={isShutAway}>
+          <APageStack
+            pages={[
+              {
+                key: 'tabs',
+                page: <UnderThePlayer isCovered={isCovered}>{tabbed}</UnderThePlayer>,
+              },
+              ...pages.map((page, index) => stacked(page, index)),
+            ]}
+            onBack={close}
+            onStepBack={back}
+            {...(isCoverOverASheet && covering !== null ? { cover: covering } : {})}
+          />
+          <TheMusicRemote />
+          <TheVideoFollower isBusy={isCovered} />
+          <TheAudiobookRemote />
+          <TheFloatingPlayer
+            isShown={pages.length === 0 || MUSIC_PAGES.has(pages.at(-1)?.kind ?? 'playing')}
+            liftedBy={pages.length === 0 ? tabsHigh : 0}
+            onOpen={openWhatIsHeard}
+          />
+        </IS_SHUT_AWAY.Provider>
       </View>
+      <Reanimated.View
+        pointerEvents="none"
+        style={[styles.over, { backgroundColor: colours.surface }, hiding]}
+      />
+      {isAppHidden ? (
+        <View pointerEvents="none" style={[styles.over, { backgroundColor: colours.surface }]} />
+      ) : null}
       {covering === null || isCoverOverASheet ? null : (
         <View style={styles.over} collapsable={false}>
           {covering}
         </View>
       )}
+      {lockedOut === null ? null : (
+        <Reanimated.View entering={COVER_COMES} style={styles.over} collapsable={false}>
+          <ScreenTimeIsUp
+            standing={lockedOut}
+            watcher={watcher.data ?? null}
+            onSwitchProfile={() => {
+              void switchProfile(cache);
+            }}
+          />
+        </Reanimated.View>
+      )}
+      {isRunningLow && !isLockedOut ? (
+        <ScreenTimeRunningLow
+          onGone={() => {
+            setIsRunningLow(false);
+          }}
+        />
+      ) : null}
       <AnAnnouncement />
     </View>
   );

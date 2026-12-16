@@ -106,6 +106,7 @@ import { originalLabel } from '@ValenceCore/functions/originalLabel';
 import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
 import { qualityToAsk } from '@ValenceClient/playback/qualityToAsk';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ScreenTimeLeft } from '@ValenceScreens/components/ScreenTimeLeft/ScreenTimeLeft';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { TrickplayPreview } from './components/TrickplayPreview/TrickplayPreview';
 import { PlayerControls } from './components/PlayerControls/PlayerControls';
@@ -3310,6 +3311,10 @@ const VideoPlayer = ({
       >
         {describePlaying(media)}
       </h2>
+
+      <ScreenTimeLeft
+        className={`shrink-0 pt-2 ${isImmersive ? 'text-on-scrim/80' : 'text-text-muted'}`}
+      />
 
       <Button
         isIconOnly

@@ -16,8 +16,8 @@ import { letGoOfTheProfile } from './letGoOfTheProfile';
  *   PIN rather than for who is watching.
  */
 const switchProfile = async (cache: QueryClient, askingFor?: string): Promise<void> => {
-  await letGoOfTheProfile();
   forgetChosenThisLaunch();
+  await letGoOfTheProfile();
 
   if (askingFor === undefined) {
     launchStore().forget(ASKING_FOR);

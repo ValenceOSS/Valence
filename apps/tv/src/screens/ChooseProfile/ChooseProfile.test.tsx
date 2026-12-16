@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { render, userEvent, waitFor } from '@testing-library/react-native';
 import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
 import { ChooseProfile } from '@ValenceTv/screens/ChooseProfile/ChooseProfile';
@@ -27,6 +28,7 @@ const aProfile = (
   language: null,
   isOwner: false,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-09-19T00:00:00.000Z',
   updatedAt: '2026-09-19T00:00:00.000Z',
@@ -74,6 +76,32 @@ describe('ChooseProfile', () => {
     expect(drawn.getByText('Who’s watching?')).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Jo' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Sam' })).toBeTruthy();
+  });
+
+  it('says under a face that it needs a PIN before it can be used', async () => {
+    const drawn = await render(
+      <ChooseProfile
+        profiles={[JO, { ...SAM, needsAPin: true }]}
+        onChosen={jest.fn()}
+        onSignOut={jest.fn()}
+        isArriving={false}
+        onFaceAt={jest.fn()}
+        onMarkAt={jest.fn()}
+      />,
+    );
+
+    expect(drawn.getByText('Needs a PIN')).toBeTruthy();
+  });
+
+  it('asks for the account’s password and a new PIN where the profile needs a PIN, saying why', async () => {
+    chosen.mockResolvedValue({ kind: 'needsPassword', reason: 'This profile needs a PIN.' });
+
+    const drawn = await draw();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Sam' }));
+
+    expect(await drawn.findByText('This profile needs a PIN.')).toBeTruthy();
+    expect(drawn.getAllByLabelText('Password').length).toBeGreaterThan(0);
   });
 
   it('chooses a face without a PIN straight away', async () => {

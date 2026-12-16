@@ -10,7 +10,16 @@ type RailProps = {
   onOpenTitle?: () => void;
   titleHref?: string;
   sizesCards?: boolean | undefined;
-  cards?: 'wide' | 'portrait' | 'compact' | 'large' | 'poster' | 'library' | 'banner' | undefined;
+  cards?:
+    | 'wide'
+    | 'big'
+    | 'portrait'
+    | 'compact'
+    | 'large'
+    | 'poster'
+    | 'library'
+    | 'banner'
+    | undefined;
   hasArrows?: boolean | undefined;
   turns?: 'arrows' | 'dots' | undefined;
   arrowSize?: 'sm' | 'lg' | undefined;

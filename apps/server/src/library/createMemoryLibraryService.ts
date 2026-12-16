@@ -692,6 +692,10 @@ const createMemoryLibraryService = (
                 (state.series ?? []).find((entry) => entry.id === subjectId)?.title ??
                 subjectId,
               effect: one.effect,
+              artworkMediaId:
+                one.mediaItemId === undefined
+                  ? (state.media.find((item) => seriesIdOf(state, item) === subjectId)?.id ?? null)
+                  : subjectId,
             },
           ];
         }),

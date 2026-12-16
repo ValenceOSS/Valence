@@ -15,6 +15,14 @@ describe('DialogTitle', () => {
     expect(screen.getByText('Media service up')).toBeInTheDocument();
   });
 
+  it('cuts a long explaining line short unless asked to let it run on', () => {
+    render(<DialogTitle title="Server" detail="Cut short" />);
+    render(<DialogTitle title="Server" detail="Run on" isDetailWrapped />);
+
+    expect(screen.getByText('Cut short')).toHaveClass('truncate');
+    expect(screen.getByText('Run on')).not.toHaveClass('truncate');
+  });
+
   it('draws what it is given before the title and beside it', () => {
     render(
       <DialogTitle title="Server" icon={<span data-testid="mark" />}>

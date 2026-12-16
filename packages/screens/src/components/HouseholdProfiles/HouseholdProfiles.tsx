@@ -8,9 +8,9 @@ import {
   Lock as LockFilledIcon,
   Pen as PenFilledIcon,
   Bin as BinFilledIcon,
-  FolderLock as FolderLockFilledIcon,
+  ShieldUser as ShieldUserFilledIcon,
   Unlock as UnlockFilledIcon,
-  Inbox as InboxFilledIcon,
+  Hourglass as HourglassFilledIcon,
 } from '@keyline-icons/react/fill';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
@@ -22,9 +22,11 @@ import { notify } from '@ValenceUI/notify';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { AccountFaceCard } from './components/AccountFaceCard/AccountFaceCard';
-import { ProfileLimitsDialog } from './components/ProfileLimitsDialog/ProfileLimitsDialog';
+import { addProfile } from '@ValenceClient/profiles/addProfile';
+import type { ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import { ProfileControlsDialog } from './components/ProfileControlsDialog/ProfileControlsDialog';
+import { ProfileTitlesDialog } from './components/ProfileTitlesDialog/ProfileTitlesDialog';
+import { ProfileScreenTimeDialog } from './components/ProfileScreenTimeDialog/ProfileScreenTimeDialog';
 import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
 import { ProfilePinDialog } from '@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog';
 import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
@@ -32,16 +34,16 @@ import type { HouseholdProfilesProps } from './HouseholdProfiles.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * The profiles on an account, each with what is done to it most — rename, PIN, what they may watch
+ * The profiles on an account, each with what is done to it most — rename, PIN, parental controls
  * and removing them — a press away at the end of its row, and the rest in a menu beside them, left
  * out where there is nothing else to do. The owner's row keeps the remove button, dimmed, so every
  * row lines up and it is plain the owner’s profile cannot be removed, and keeps room for a menu
  * where another row has one to line up with.
  * Everything its owner — or an administrator — may do to them:
- * add, rename and remove them, give each a PIN, stop one asking for things, narrow what one may
- * watch, and hand the account to another. The owner's own profile can be neither removed nor
- * limited, only handed on. Once more than one person watches, the owner may also give the account a
- * name and picture of its own.
+ * add them, a kids' one among them, rename and remove them, give each a PIN, decide what one may
+ * watch and do, set how long one may watch each day — back to its controls when reached from them —
+ * and hand the account to another. The owner's own profile can be neither removed nor limited, only
+ * handed on, and it is what the account shows on the sign-in screen.
  *
  * @param accountId - Whose account, where an administrator is managing somebody else's.
  */
@@ -50,18 +52,29 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
   const list = useQuery(profileQueries.list(accountId));
   const [renaming, setRenaming] = useState<ViewerProfile | null>(null);
   const [locking, setLocking] = useState<ViewerProfile | null>(null);
-  const [limiting, setLimiting] = useState<ViewerProfile | null>(null);
+  const [controllingId, setControllingId] = useState<string | null>(null);
+  const [pinWait, setPinWait] = useState<{
+    make: () => Promise<void>;
+    giveUp: () => void;
+  } | null>(null);
+  const [timing, setTiming] = useState<ViewerProfile | null>(null);
+  const [isTimingFromControls, setIsTimingFromControls] = useState(false);
+  const [titlesOf, setTitlesOf] = useState<ViewerProfile | null>(null);
+  const [titlesEffect, setTitlesEffect] = useState<'allow' | 'deny'>('deny');
   const [removing, setRemoving] = useState<ViewerProfile | null>(null);
   const [handing, setHanding] = useState<ViewerProfile | null>(null);
   const [unpinning, setUnpinning] = useState<ViewerProfile | null>(null);
-  const [stopping, setStopping] = useState<ViewerProfile | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
+  const whose = accountId === undefined ? {} : { accountId };
+
+  const refresh = async () => {
+    await cache.invalidateQueries({ queryKey: profileQueries.key });
+    await cache.invalidateQueries({ queryKey: sessionQueries.key });
+  };
+
   const act = async (change: Omit<Parameters<typeof changeProfiles>[0], 'accountId'>) => {
-    const refused = await changeProfiles({
-      ...change,
-      ...(accountId === undefined ? {} : { accountId }),
-    });
+    const refused = await changeProfiles({ ...change, ...whose });
 
     if (refused !== null) {
       notify.failed(refused);
@@ -69,10 +82,89 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
       return false;
     }
 
-    await cache.invalidateQueries({ queryKey: profileQueries.key });
-    await cache.invalidateQueries({ queryKey: sessionQueries.key });
+    await refresh();
 
     return true;
+  };
+
+  /**
+   * The owner's profile where it still has no PIN and the owner is the one managing it, which must
+   * have one before any parental control holds; an administrator managing somebody else's account
+   * is left to the server's own rules.
+   *
+   * @returns The owner's profile, or nothing where no PIN needs asking for.
+   */
+  const ownerWithoutAPin = (): ViewerProfile | null => {
+    const owner = list.data?.profiles.find((one) => one.isOwner);
+
+    return accountId !== undefined || owner === undefined || owner.hasPin ? null : owner;
+  };
+
+  /**
+   * Makes a parental control change at once where the owner has a PIN, and otherwise asks the owner
+   * to choose one first and makes it once they have, so no child can undo a limit by choosing the
+   * owner's profile.
+   *
+   * @param then - The change.
+   */
+  const ownerPinFirst = (then: () => void) => {
+    const owner = ownerWithoutAPin();
+
+    if (owner === null) {
+      then();
+
+      return;
+    }
+
+    setPinWait({
+      make: () => {
+        then();
+
+        return Promise.resolve();
+      },
+      giveUp: () => undefined,
+    });
+    setLocking(owner);
+  };
+
+  const make = async (name: string, colour: ProfileColour, isKids: boolean) => {
+    const made = await addProfile({ name, colour, ...whose });
+
+    if ('refused' in made) {
+      notify.failed(made.refused);
+
+      return false;
+    }
+
+    const isMade =
+      !isKids ||
+      (await act({ path: `/${made.added.id}/controls`, method: 'PATCH', body: { isKids: true } }));
+
+    if (!isMade || !isKids) {
+      await refresh();
+    }
+
+    return true;
+  };
+
+  const add = (name: string, colour: ProfileColour, isKids: boolean): Promise<boolean> => {
+    const owner = isKids ? ownerWithoutAPin() : null;
+
+    if (owner === null) {
+      return make(name, colour, isKids);
+    }
+
+    return new Promise((resolve) => {
+      setPinWait({
+        make: async () => {
+          resolve(await make(name, colour, isKids));
+        },
+        giveUp: () => {
+          resolve(false);
+        },
+      });
+      setLocking(owner);
+    });
   };
 
   if (list.isError) {
@@ -92,7 +184,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
   }
 
   const { profiles } = list.data;
-  const owner = profiles.find((profile) => profile.isOwner);
+  const controlling = profiles.find((profile) => profile.id === controllingId) ?? null;
 
   const hasAMenu = profiles.some((profile) => !profile.isOwner || profile.hasPin);
 
@@ -142,13 +234,15 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                 isIconOnly
                 variant="ghost"
                 size="sm"
-                label={say('screens.householdProfiles.whatNameCanWatch', { name: profile.name })}
+                label={say('screens.householdProfiles.parentalControlsForName', {
+                  name: profile.name,
+                })}
                 disabled={profile.isOwner}
                 onClick={() => {
-                  setLimiting(profile);
+                  setControllingId(profile.id);
                 }}
               >
-                <Icon of={FolderLockFilledIcon} size={16} />
+                <Icon of={ShieldUserFilledIcon} size={16} />
               </Button>
               <Button
                 isIconOnly
@@ -193,33 +287,26 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                           {
                             items: [
                               {
-                                id: 'requests',
-                                label: profile.mayRequest
-                                  ? say('screens.householdProfiles.stopRequests')
-                                  : say('screens.householdProfiles.allowRequests'),
-                                icon: <Icon of={InboxFilledIcon} size={16} />,
+                                id: 'screenTime',
+                                label: say('screens.householdProfiles.screenTime'),
+                                icon: <Icon of={HourglassFilledIcon} size={16} />,
                                 onChoose: () => {
-                                  if (profile.mayRequest) {
-                                    setStopping(profile);
-
-                                    return;
-                                  }
-
-                                  void act({
-                                    path: `/${profile.id}/may-request`,
-                                    method: 'PUT',
-                                    body: { mayRequest: true },
-                                  });
+                                  setIsTimingFromControls(false);
+                                  setTiming(profile);
                                 },
                               },
-                              {
-                                id: 'owner',
-                                label: say('screens.householdProfiles.makeOwner'),
-                                icon: <Icon of={CrownFilledIcon} size={16} />,
-                                onChoose: () => {
-                                  setHanding(profile);
-                                },
-                              },
+                              ...(profile.isKids
+                                ? []
+                                : [
+                                    {
+                                      id: 'owner',
+                                      label: say('screens.householdProfiles.makeOwner'),
+                                      icon: <Icon of={CrownFilledIcon} size={16} />,
+                                      onChoose: () => {
+                                        setHanding(profile);
+                                      },
+                                    },
+                                  ]),
                             ],
                           },
                         ]),
@@ -228,7 +315,8 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
               )}
             </span>
           )}
-          onAdd={(name, colour) => act({ path: '', method: 'POST', body: { name, colour } })}
+          mayMakeKids
+          onAdd={add}
         />
 
         <NameDialog
@@ -252,22 +340,73 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
 
         <ProfilePinDialog
           name={locking?.name ?? ''}
+          {...(pinWait === null
+            ? {}
+            : { why: say('screens.householdProfiles.chooseYourPinFirst') })}
           isOpen={locking !== null}
           onClose={() => {
+            pinWait?.giveUp();
             setLocking(null);
+            setPinWait(null);
           }}
-          onSave={(pin) =>
-            locking === null
-              ? Promise.resolve(false)
-              : act({ path: `/${locking.id}/pin`, method: 'PUT', body: { pin } })
-          }
+          onSave={async (pin) => {
+            if (locking === null) {
+              return false;
+            }
+
+            const isKept = await act({ path: `/${locking.id}/pin`, method: 'PUT', body: { pin } });
+
+            if (isKept) {
+              await pinWait?.make();
+            }
+
+            return isKept;
+          }}
         />
 
-        <ProfileLimitsDialog
-          profile={limiting}
-          {...(accountId === undefined ? {} : { accountId })}
+        <ProfileControlsDialog
+          profile={controlling}
+          {...whose}
+          onChanging={ownerPinFirst}
+          onScreenTime={(profile) => {
+            setControllingId(null);
+            setIsTimingFromControls(true);
+            setTiming(profile);
+          }}
+          onTitles={(profile, effect) => {
+            setControllingId(null);
+            setTitlesEffect(effect);
+            setTitlesOf(profile);
+          }}
           onClose={() => {
-            setLimiting(null);
+            setControllingId(null);
+          }}
+        />
+
+        <ProfileTitlesDialog
+          profile={titlesOf}
+          effect={titlesEffect}
+          {...whose}
+          onChanging={ownerPinFirst}
+          onClose={() => {
+            if (titlesOf !== null) {
+              setControllingId(titlesOf.id);
+            }
+
+            setTitlesOf(null);
+          }}
+        />
+
+        <ProfileScreenTimeDialog
+          profile={timing}
+          {...whose}
+          onClose={() => {
+            if (isTimingFromControls && timing !== null) {
+              setControllingId(timing.id);
+            }
+
+            setIsTimingFromControls(false);
+            setTiming(null);
           }}
         />
 
@@ -298,9 +437,12 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
 
         <ConfirmDialog
           title={say('screens.householdProfiles.makeNameTheOwner', { name: handing?.name ?? '' })}
-          detail={say('screens.householdProfiles.theOwnerCanChangeTheAccount', {
-            name: handing?.name ?? '',
-          })}
+          detail={say(
+            handing?.hasPin === false
+              ? 'screens.householdProfiles.nameBecomesTheOwnerWithoutAPin'
+              : 'screens.householdProfiles.theOwnerCanChangeTheAccount',
+            { name: handing?.name ?? '' },
+          )}
           confirmLabel={say('screens.householdProfiles.makeOwner')}
           isBusy={isBusy}
           isOpen={handing !== null}
@@ -322,9 +464,12 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
 
         <ConfirmDialog
           title={say('screens.householdProfiles.removeNamesPin', { name: unpinning?.name ?? '' })}
-          detail={say('screens.householdProfiles.anybodyCanThenChooseName', {
-            name: unpinning?.name ?? '',
-          })}
+          detail={say(
+            unpinning?.isOwner === true
+              ? 'screens.householdProfiles.anybodyCanThenChooseTheOwner'
+              : 'screens.householdProfiles.anybodyCanThenChooseName',
+            { name: unpinning?.name ?? '' },
+          )}
           confirmLabel={say('screens.householdProfiles.removeThePin')}
           isBusy={isBusy}
           isOpen={unpinning !== null}
@@ -345,41 +490,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
             );
           }}
         />
-
-        <ConfirmDialog
-          title={say('screens.householdProfiles.stopNameRequesting', {
-            name: stopping?.name ?? '',
-          })}
-          detail={say('screens.householdProfiles.nameCanNoLongerAsk', {
-            name: stopping?.name ?? '',
-          })}
-          confirmLabel={say('screens.householdProfiles.stopRequests')}
-          isBusy={isBusy}
-          isOpen={stopping !== null}
-          onClose={() => {
-            setStopping(null);
-          }}
-          onConfirm={() => {
-            if (stopping === null) {
-              return;
-            }
-
-            setIsBusy(true);
-            void act({
-              path: `/${stopping.id}/may-request`,
-              method: 'PUT',
-              body: { mayRequest: false },
-            }).then(() => {
-              setIsBusy(false);
-              setStopping(null);
-            });
-          }}
-        />
       </PanelCard>
-
-      {accountId === undefined && owner !== undefined && profiles.length > 1 ? (
-        <AccountFaceCard ownerId={owner.id} ownerName={owner.name} />
-      ) : null}
     </div>
   );
 };

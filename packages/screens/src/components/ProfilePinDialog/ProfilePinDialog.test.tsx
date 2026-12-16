@@ -23,6 +23,20 @@ describe('ProfilePinDialog', () => {
     expect(screen.getByLabelText('Type the PIN again')).toBeInTheDocument();
   });
 
+  it('says why the PIN is asked for, where it is asked for first', () => {
+    render(
+      <ProfilePinDialog
+        name="Dan"
+        why="Choose one first."
+        isOpen
+        onClose={vi.fn()}
+        onSave={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText('Choose one first.')).toBeInTheDocument();
+  });
+
   it('saves the PIN once both match, then closes', async () => {
     const { onSave, onClose, actor } = draw();
 

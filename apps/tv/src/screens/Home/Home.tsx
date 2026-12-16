@@ -1,3 +1,4 @@
+import { hasWatchedAnything } from '@ValenceClient/playback/hasWatchedAnything';
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RESUMING } from '@ValenceClient/library/groupIntoRails';
 import { useAskToDismiss } from '@ValenceNative/library/useAskToDismiss';
@@ -6,7 +7,10 @@ import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useHomeRows } from '@ValenceClient/library/useHomeRows';
+import { useKidsHomeRows } from '@ValenceClient/library/useKidsHomeRows';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { pickFeatured } from '@ValenceClient/library/pickFeatured';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
 import { Hero } from '@ValenceTv/components/Hero/Hero';
@@ -18,6 +22,7 @@ import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
 import { putOnTheTopShelf } from '@ValenceTv/platform/putOnTheTopShelf';
 import { putOnWatchNext } from '@ValenceTv/platform/putOnWatchNext';
 import { tokens } from '@ValenceTv/theme/tokens';
+import { UNDER_THE_BAR } from '@ValenceTv/theme/UNDER_THE_BAR';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { HomeProps } from './Home.types';
 import { say } from '@ValenceI18n/say';
@@ -40,13 +45,16 @@ const WATCH_NEXT_MOVES_EVERY_SECONDS = 300;
  * down towards them. Beneath the first shelf sits what this viewer has kept.
  *
  * Its shelf of what has just arrived is handed to the television too, for the row it shows above
- * Valence on the Home screen.
+ * Valence on the Home screen. A kids’ profile hands it what it is carrying on with instead, or else
+ * its first shelf, or an empty row where it has neither, so the row never keeps whatever somebody
+ * else was offered.
  *
- * Nothing is drawn until the titles for the top are known as well as the first shelves, so the
- * shelves are not drawn first and then pushed down the screen by the hero arriving above them. Only
- * the first time: the libraries changing later keeps the titles at the top until the new ones arrive.
- * Coming back up onto the hero's buttons scrolls the page back to the top, so the hero is seen whole
- * rather than half off the screen above.
+ * Nothing is drawn until it is known whose profile is watching, so a kids’ profile never glimpses
+ * the grown-up page first. Nor is anything drawn until the titles for the top are known as well as
+ * the first shelves, so the shelves are not drawn first and then pushed down the screen by the hero
+ * arriving above them. Only the first time: the libraries changing later keeps the titles at the
+ * top until the new ones arrive. Coming back up onto the hero's buttons scrolls the page back to the
+ * top, so the hero is seen whole rather than half off the screen above.
  *
  * It is drawn again only when what it is handed changes, not whenever the screen around it is: it
  * stays mounted beneath the other parts, and every move along the bar would otherwise draw every
@@ -56,6 +64,14 @@ const WATCH_NEXT_MOVES_EVERY_SECONDS = 300;
  * television's lists hold the remote back until the next row is built, which a quick run down the
  * page outruns. Each shelf builds its own cards as the remote nears them instead. More shelves are
  * asked for once the end of the page is within a screen and a half.
+ *
+ * A kids’ profile has a front page of its own, as on the web: the programmes it watches most drawn
+ * round and large, what it is carrying on with, its favourite programmes, its collections and its
+ * animation and family films on posters, with nothing kept beneath the first shelf, and a hero only
+ * until it has watched a minute of something. What it is carrying on with is drawn with each programme's own
+ * picture, and a favourite programme's shelf names its episodes and plays the one chosen, from where
+ * it was left. With no hero the first shelf sits beneath the bar, and pressing up from it goes to the
+ * bar's Home tab, as it does from the top of any page.
  *
  * @param viewerId - Whose front page it is.
  * @param watchable - The libraries holding something to watch.
@@ -89,12 +105,24 @@ const HomePage = ({
     },
     [playRef],
   );
-  const home = useHomeRows(viewerId, watchable, progress, true, isKnown);
+  const isKids = useIsWatchingKids();
+  const isProfileKnown = !useQuery(profileQueries.watching()).isPending;
+  const isEveryones = isProfileKnown && !isKids;
+  const everyonesHome = useHomeRows(
+    isEveryones ? viewerId : null,
+    watchable,
+    progress,
+    isEveryones,
+    isKnown,
+  );
+  const kidsHome = useKidsHomeRows(isKids ? viewerId : null, watchable, progress, isKids, isKnown);
+  const home = isKids ? kidsHome : everyonesHome;
+  const hasHero = isEveryones || (isKids && isKnown && !hasWatchedAnything(progress));
   const askToDismiss = useAskToDismiss();
 
   const sample = useQuery({
     ...libraryQueries.across(watchable, { search: '', limit: HERO_SAMPLE, forHome: true }),
-    enabled: watchable.length > 0,
+    enabled: hasHero && watchable.length > 0,
     placeholderData: keepPreviousData,
   });
 
@@ -143,15 +171,21 @@ const HomePage = ({
 
   const arrivals = home.rails.find((rail) => rail.id === 'recent')?.items;
   const resuming = home.rails.find((rail) => rail.id === RESUMING)?.items;
+  const kidsShelf =
+    home.isReading && home.rails.length === 0
+      ? undefined
+      : (resuming ?? home.rails[0]?.items ?? []);
+  const topShelf = isKids ? kidsShelf : arrivals?.length === 0 ? undefined : arrivals;
   const shelved = useRef('');
   const nextUp = useRef('');
 
   useEffect(() => {
-    const ids = (arrivals ?? []).map((media) => media.id).join();
+    const ids = (topShelf ?? []).map((media) => media.id).join();
+    const shelf = `${isKids ? 'kids' : 'everyone'}:${ids}`;
 
-    if (arrivals !== undefined && arrivals.length > 0 && ids !== shelved.current) {
-      shelved.current = ids;
-      putOnTheTopShelf(arrivals);
+    if (topShelf !== undefined && shelf !== shelved.current) {
+      shelved.current = shelf;
+      putOnTheTopShelf(topShelf);
     }
 
     const partWay = (resuming ?? [])
@@ -168,15 +202,22 @@ const HomePage = ({
     }
   });
 
-  const featured = useMemo(() => pickFeatured(sample.data ?? [], HERO_TURNS), [sample.data]);
-  const kept = useQuery(viewingQueries.favourites(viewerId));
-  const hasFavourites = (kept.data ?? []).length > 0;
+  const featured = useMemo(
+    () => (hasHero ? pickFeatured(sample.data ?? [], HERO_TURNS) : []),
+    [hasHero, sample.data],
+  );
+  const kept = useQuery(viewingQueries.favourites(isEveryones ? viewerId : null));
+  const hasFavourites = isEveryones && (kept.data ?? []).length > 0;
 
   if (isHeldBack) {
     return <View style={styles.page} />;
   }
 
-  if ((home.isReading && home.rails.length === 0) || (sample.isPending && watchable.length > 0)) {
+  if (
+    !isProfileKnown ||
+    (home.isReading && home.rails.length === 0) ||
+    (hasHero && sample.isPending && watchable.length > 0)
+  ) {
     return (
       <View style={styles.waiting}>
         <ActivityIndicator size="large" color={tokens.colours.text} />
@@ -198,7 +239,7 @@ const HomePage = ({
         <ScrollView
           ref={list}
           style={{ height: room.height }}
-          contentContainerStyle={styles.inside}
+          contentContainerStyle={[styles.inside, featured.length === 0 && styles.underTheBar]}
           showsVerticalScrollIndicator={false}
           scrollEventThrottle={HEARS_SCROLL_EVERY_MS}
           onScroll={heardScroll}
@@ -220,7 +261,7 @@ const HomePage = ({
             />
           )}
 
-          {home.rails.length === 0 ? (
+          {home.rails.length === 0 && !isKids ? (
             <FavouritesShelf
               viewerId={viewerId}
               watchable={watchable}
@@ -229,29 +270,41 @@ const HomePage = ({
             />
           ) : null}
 
-          {home.rails.map((rail, at) => (
-            <Fragment key={rail.id}>
-              <Shelf
-                title={rail.title}
-                items={rail.items}
-                progress={progress}
-                areEpisodes={rail.id === RESUMING}
-                isUrgent={at === 0}
-                onOpen={rail.id === RESUMING ? resume : onOpen}
-                {...(askToDismiss === null || rail.id !== RESUMING ? {} : { onHold: askToDismiss })}
-                {...(at === 0 ? { upTo: play } : {})}
-              />
+          {home.rails.map((rail, at) => {
+            const areProgrammes = isKids && rail.standsForShows === true;
+            const playsEpisodes = rail.id === RESUMING || rail.showOf !== undefined;
+            const isRound = rail.isRound === true;
+            const isPosters = isKids && !isRound && !playsEpisodes;
 
-              {at === 0 ? (
-                <FavouritesShelf
-                  viewerId={viewerId}
-                  watchable={watchable}
+            return (
+              <Fragment key={rail.id}>
+                <Shelf
+                  title={rail.title}
+                  items={rail.items}
                   progress={progress}
-                  onOpen={onOpen}
+                  areEpisodes={playsEpisodes && !areProgrammes}
+                  areProgrammes={areProgrammes}
+                  {...(isPosters ? { shape: 'poster' as const } : {})}
+                  isRound={isRound}
+                  isUrgent={at === 0}
+                  onOpen={playsEpisodes && !isRound ? resume : onOpen}
+                  {...(askToDismiss === null || rail.id !== RESUMING
+                    ? {}
+                    : { onHold: askToDismiss })}
+                  {...(at === 0 ? { upTo: play ?? upTo } : {})}
                 />
-              ) : null}
-            </Fragment>
-          ))}
+
+                {at === 0 && !isKids ? (
+                  <FavouritesShelf
+                    viewerId={viewerId}
+                    watchable={watchable}
+                    progress={progress}
+                    onOpen={onOpen}
+                  />
+                ) : null}
+              </Fragment>
+            );
+          })}
 
           {isReadingMore ? (
             <ActivityIndicator style={styles.more} color={tokens.colours.muted} />
@@ -276,6 +329,7 @@ const styles = StyleSheet.create({
     fontSize: tokens.type.body,
   },
   more: { marginVertical: tokens.space.lg },
+  underTheBar: { paddingTop: UNDER_THE_BAR },
 });
 
 export { Home };

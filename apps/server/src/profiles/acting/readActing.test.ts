@@ -94,6 +94,10 @@ describe('readActing', () => {
       name: 'Marques',
       isOwner: true,
       mayRequest: true,
+      isScreenTimed: false,
+      isKids: false,
+      mayJoinParties: true,
+      mayChangeSettings: true,
     });
     expect(acting?.mustChoose).toBe(false);
     await expect(chosen.chosenFor(sessionId)).resolves.toBe(made?.id);
@@ -140,7 +144,7 @@ describe('readActing', () => {
 
     const kid = await profiles.create(accountId, { name: 'Kid', colour: COLOUR });
 
-    await profiles.setMayRequest(kid.id, false);
+    await profiles.setControls(kid.id, { mayRequest: false });
     await chosen.choose(sessionId, kid.id);
 
     await expect(readActing({ auth, profiles, chosen }, headers())).resolves.toMatchObject({

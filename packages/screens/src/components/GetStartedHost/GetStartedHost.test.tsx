@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -45,6 +46,7 @@ const aWatcher = (isOwner: boolean): ViewerProfile => ({
   language: null,
   isOwner,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -154,6 +156,14 @@ describe('GetStartedHost', () => {
     expect(Number.parseInt(after?.textContent ?? '', 10)).toBe(
       Number.parseInt(before ?? '', 10) + 1,
     );
+  });
+
+  it('does not show it on a kids’ profile', () => {
+    renderInAShell(<GetStartedHost accountId="account-1" name="Valence" />, {
+      watcher: { ...aWatcher(false), isKids: true },
+    });
+
+    expect(screen.queryByRole('complementary', LIST)).not.toBeInTheDocument();
   });
 
   it('asks nobody else on the account for what only the owner can change', () => {

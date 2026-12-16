@@ -21,6 +21,8 @@ const BASE = 'http://localhost:8420';
 
 const FILMS = '2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f';
 
+const A_SHOW = '1b4e28ba-2fa1-41d2-883f-0016d3cca427';
+
 const PASSWORD = 'a-long-enough-password';
 
 const ProfileListSchema = z.object({
@@ -53,7 +55,7 @@ const build = () => {
   const { auth, settings, store } = createMemoryAuth();
   const profiles = createMemoryProfileService();
   const permissions = createMemoryPermissionService();
-  const profileLimits = createMemoryProfileLimits();
+  const profileLimits = createMemoryProfileLimits({ series: [{ id: A_SHOW, title: 'A Show' }] });
 
   const app = createApp({
     auth,
@@ -307,6 +309,46 @@ describe('an administrator managing somebody’s profiles', () => {
 
     await expect(context.profileLimits.refusedLibraries(household.kidId)).resolves.toEqual([]);
     await expect(context.profileLimits.ceilingsFor(household.kidId)).resolves.toEqual([]);
+  });
+
+  it('allows or denies a profile a single title, and forgets it', async () => {
+    const context = build();
+    const { administrator, household, base } = await anAdministratorAndAHousehold(context);
+    const titlesOf = `${base}/${household.kidId}/titles`;
+
+    expect(
+      (
+        await ask(context, administrator.cookie, 'PUT', titlesOf, {
+          kind: 'series',
+          subjectId: A_SHOW,
+          effect: 'allow',
+        })
+      ).status,
+    ).toBe(204);
+    expect(await (await ask(context, administrator.cookie, 'GET', titlesOf)).json()).toEqual({
+      exceptions: [
+        {
+          kind: 'series',
+          subjectId: A_SHOW,
+          title: 'A Show',
+          effect: 'allow',
+          artworkMediaId: null,
+        },
+      ],
+    });
+    expect(
+      (await ask(context, administrator.cookie, 'DELETE', `${titlesOf}/series/${A_SHOW}`)).status,
+    ).toBe(204);
+    await expect(context.profileLimits.titleExceptionsFor(household.kidId)).resolves.toEqual([]);
+    expect(
+      (
+        await ask(context, administrator.cookie, 'PUT', titlesOf, {
+          kind: 'item',
+          subjectId: A_SHOW,
+          effect: 'allow',
+        })
+      ).status,
+    ).toBe(404);
   });
 
   it('has no profile of another account to manage under this one', async () => {

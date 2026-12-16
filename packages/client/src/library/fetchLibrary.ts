@@ -64,6 +64,7 @@ type ListItemsOptions = {
   order?: 'title' | 'newest' | 'rated' | 'yourRating';
   minYourStars?: number;
   withVersions?: boolean;
+  withDetails?: boolean;
   showsOnce?: boolean;
   forHome?: boolean;
   limit?: number;
@@ -188,6 +189,7 @@ const itemsQueryOf = ({
   order,
   minYourStars,
   withVersions = false,
+  withDetails = false,
   showsOnce = false,
   forHome = false,
   limit = 60,
@@ -257,6 +259,10 @@ const itemsQueryOf = ({
 
   if (withVersions) {
     query.set('versions', 'all');
+  }
+
+  if (withDetails) {
+    query.set('details', 'full');
   }
 
   if (showsOnce) {

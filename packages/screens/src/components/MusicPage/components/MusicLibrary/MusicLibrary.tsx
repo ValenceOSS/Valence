@@ -66,6 +66,7 @@ import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
 import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import type { DragEvent, ReactNode } from 'react';
@@ -191,6 +192,7 @@ const MusicLibrary = () => {
   }, [cache, playingId]);
 
   const stock = useStockedKinds();
+  const isKids = useIsWatchingKids();
   const places = [
     { label: say('common.home'), to: { kind: 'home' }, of: HomeIcon, lit: HomeFilledIcon },
     {
@@ -224,18 +226,26 @@ const MusicLibrary = () => {
       of: PlaylistsIcon,
       lit: PlaylistsFilledIcon,
     },
-    {
-      label: say('common.podcasts'),
-      to: { kind: 'podcasts' } as const,
-      of: PodcastIcon,
-      lit: PodcastIcon,
-    },
-    {
-      label: say('screens.mixArtwork.station'),
-      to: { kind: 'radio' } as const,
-      of: RadioIcon,
-      lit: RadioIcon,
-    },
+    ...(isKids
+      ? []
+      : [
+          {
+            label: say('common.podcasts'),
+            to: { kind: 'podcasts' } as const,
+            of: PodcastIcon,
+            lit: PodcastIcon,
+          },
+        ]),
+    ...(isKids || (stock !== null && !stock.music)
+      ? []
+      : [
+          {
+            label: say('screens.mixArtwork.station'),
+            to: { kind: 'radio' } as const,
+            of: RadioIcon,
+            lit: RadioIcon,
+          },
+        ]),
     ...(stock?.audiobooks === true
       ? [
           {

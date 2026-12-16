@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
 import type { Library } from '@ValenceContracts/schemas/Library';
@@ -190,7 +191,7 @@ const someImportServices = (
           language: null,
           isOwner: true,
           hasPin: false,
-          mayRequest: true,
+          ...NO_PROFILE_CONTROLS,
           createdAt: new Date(0).toISOString(),
           updatedAt: new Date(0).toISOString(),
         };

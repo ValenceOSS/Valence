@@ -65,8 +65,8 @@ Choose a name in the list, or the actions menu on a row and then **Edit account*
 
 | Tab        | What you can do                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Profile    | Change the name, username and address, and set the account's picture. Leave the address empty for none.                 |
-| Profiles   | Add, rename and remove the account's profiles, clear a PIN, hand over ownership and limit a profile.                    |
+| Profile    | Change the name, username and address, and the picture, which is the owner profile's. Leave the address empty for none. |
+| Profiles   | Add, rename and remove the account's profiles, clear a PIN, hand over ownership, and set parental controls.             |
 | Signing in | Make, email or revoke a setup link; set a password; sign the account out everywhere; ban or let back in.                |
 | Devices    | See every device the account is signed in on, what each reaches Valence through, its address and when it was last used. |
 | Roles      | Switch each role on or off for this account.                                                                            |
@@ -211,29 +211,31 @@ The **Libraries** tab in the account editor controls reach per account. Every li
 - With a library switched on, an **age limit** menu lets you cap what may appear from that library by certification. Choose "Nothing above" plus a limit, or leave it open.
 - **Allow unrated** decides whether items with no certification appear under a limit. It only appears once a limit is set.
 
-Limits set here belong to the account and therefore to every profile on it. To hold back one person on a shared account, such as a child, the account's owner limits that profile instead: see [Limiting one profile](#limiting-one-profile).
+Limits set here belong to the account and therefore to every profile on it. To hold back one person on a shared account, such as a child, the account's owner limits that profile instead: see [Parental controls](#parental-controls).
 
 ## Profiles and the household
 
-The household is the account itself, presented to the family: it has a name, a colour and a picture, set up the first time somebody signs in. Under it sit up to six profiles, each of which keeps its own history, progress, favourites, ratings, hidden items, share links and requests.
+An account is the household that watches on it. Under it sit up to six profiles, each of which keeps its own history, progress, favourites, ratings, hidden items, share links and requests. The account has no name or picture of its own: everybody else, on the sign-in screen, beside requests and in webhooks, sees it as its owner profile, by that profile's name and picture. Renaming the owner's profile or changing its picture changes how the account appears.
 
 ### The owner and everybody else
 
 One profile on each account is its **owner**: the first one made, unless it was handed on. The owner is the only profile that can change the account itself:
 
 - its password, email address, username, two-step sign in, passkeys and API keys;
-- the household's name and picture, and the devices signed in to it;
-- the other profiles: adding, renaming and removing them, their PINs, and what each may watch.
+- the devices signed in to it;
+- the other profiles: adding, renaming and removing them, their PINs, their parental controls and their screen time.
 
-The owner also holds the account's role. Every other profile on the account can watch, share links, start watch parties, download, see requests and ask for things, and nothing more, however much the account's role grants. An Administrator's partner on the same account is not an administrator.
+The owner also holds the account's role. Every other profile on the account can watch, share links, start watch parties, download, see requests and ask for things, and nothing more, however much the account's role grants. An Administrator's partner on the same account is not an administrator. The owner can narrow that further for each profile: see [Parental controls](#parental-controls).
 
-Each profile can change its own name, picture and preferences, and set or remove its own PIN.
+Each profile can change its own name, picture and preferences, and set or remove its own PIN, unless the owner has kept it from its settings.
 
 ### Choosing who is watching
 
-An account with one profile and no PIN never asks: there is nobody else it could be. Once there are more, every start of the app asks **Who's watching?** after signing in, on every device. In a browser that means each new tab or window. The choice is held by the server for that device, so a profile cannot be chosen by anything other than the account's own sign-in and, where it has one, its PIN.
+An account with one profile and no PIN never asks: there is nobody else it could be. Once there are more, every start of the app asks **Who’s watching?** after signing in, on every device. In a browser that means each new tab or window. The choice is held by the server for that device, so a profile cannot be chosen by anything other than the account's own sign-in and, where it has one, its PIN.
 
-The account menu lists the account's profiles at the top. Choosing one without a PIN moves to it straight away; choosing one with a PIN asks for it first.
+To change profile without going back to the start, open the account menu from your face in the corner. The account's profiles are shown as faces across the top of it. Choosing one without a PIN moves to it straight away. Choosing one with a PIN asks for it in a dialog over whatever is showing, titled with the profile's name. A profile marked **Needs a PIN** asks for the account's password and a new PIN, typed twice, instead (see [PINs](#pins)).
+
+The owner also sees **Manage profiles**, which opens the account's profiles, and, on an account with fewer than three profiles, **New profile** faces with a plus that go straight to adding one. The menu item that opens your settings reads **My account** for the owner and **My profile** for everybody else.
 
 ### PINs
 
@@ -242,34 +244,48 @@ A profile with a PIN asks for it when chosen. A PIN is 4 to 8 digits.
 - After five wrong PINs in a row, that profile cannot be tried for a minute, then five, fifteen and sixty minutes after each further five. The owner is told each time it happens.
 - **Forgot the PIN?** under the PIN field asks for the account's password and a new PIN.
 - The owner can set, change or remove any profile's PIN from **Profiles** in their account. An administrator can clear one from the account editor.
+- While any profile on the account has a parental control, every profile without one must have a PIN, the owner's included. Such a profile is marked **Needs a PIN**, choosing it asks for the account's password and a new PIN, and its PIN can't be taken off while the controls are on.
 
-### Limiting one profile
+### Parental controls
 
-The owner can narrow what each other profile may watch from **Profiles → Libraries and ages**: which of the account's libraries it sees, and up to what age in each. A profile is only ever narrowed: it never sees a library or an age its account cannot. **Stop requests** keeps a profile from asking for things.
+The owner decides what each other profile may watch and do, and how long it may watch for, from **Profiles** in their account: the shield button on a profile's row opens its **Parental controls**, and **Screen time** is in the menu beside it.
+
+- **Child profile** gives a child a simpler Valence of their own, held to age 12 in film, programme and anime libraries and kept from podcasts, live TV, the calendar, share links and downloads. Choose **Child** under **Age group** when adding a profile, or turn it on in the profile's parental controls.
+- What it can watch: which of the account's libraries it sees and up to what age in each, whether explicit songs are hidden, and single titles blocked or let past its age limits.
+- What it can do: **Requests**, **Watch parties** and **Settings**.
+- **Screen time**: a daily allowance for weekdays and weekends, a bedtime, and what happens when time runs out.
+
+A profile is only ever narrowed: it never sees a library or an age its account cannot. The owner's own profile can't be limited. Before the owner sets a control, Valence asks them to give their own profile a PIN, so a child cannot lift their limits by choosing it, and screen time can't be set at all until it has one. [Parental controls and screen time](/use/parental-controls-and-screen-time) covers each control in full.
 
 ### Managing other people's profiles
 
-Administrators with `account.manage` manage any account's profiles from the **Profiles** tab of the account editor, with the same rules about who may act on whom as everything else there. From it they can add, rename and remove profiles, clear a forgotten PIN, hand ownership to another profile and narrow what a profile may watch.
+Administrators with `account.manage` manage any account's profiles from the **Profiles** tab of the account editor, with the same rules about who may act on whom as everything else there. From it they can add, rename and remove profiles, clear a forgotten PIN, hand ownership to another profile, and set a profile's parental controls and screen time.
 
 **Give a profile an account of its own** (an administrator's action, needing `account.manage`) moves a profile to a new account. It cannot move the owner's profile.
 
 ## Your own account
 
-Everyone gets an account area with these panels. Profiles, Security and Devices are shown to the account's owner only.
+Everyone gets an account area, opened from **My account** (or **My profile**) in the account menu. Its panels are grouped down the side. The **Sign-in and devices** group (Profiles, Security and Devices) is shown to the account's owner only.
 
-| Panel    | What it holds                                                                                                                                     |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profile  | Display name, profile picture, theme (kept on this device), motion preference, colour, the still-watching prompt and the Discord presence option. |
-| Security | Sign-in settings: two-step sign in, passkeys and, for those allowed, API keys.                                                                    |
-| Profiles | The profiles on the account, their PINs and what each may watch. See [Profiles and the household](#profiles-and-the-household).                   |
-| Devices  | Every device signed in to the account, with a way to rename or sign out each one.                                                                 |
-| Links    | Share links you have created, with a way to withdraw each. See [Sharing](/use/sharing).                                                           |
-| History  | What you have watched.                                                                                                                            |
-| Hidden   | What you have hidden, and whole libraries you have hidden, with a way to bring them back.                                                         |
+| Panel                 | What it holds                                                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Profile               | Your name, picture and PIN, your statistics, and, for the owner, the account's username and email address.                                 |
+| Downloads             | What is saved to watch offline. In the desktop app, or when opened from the downloads button.                                              |
+| Requests              | What you have asked for, for those who may request.                                                                                        |
+| Notifications         | Your inbox.                                                                                                                                |
+| Appearance            | Your language, and this device's theme, colours, text size and movement.                                                                   |
+| Playback              | How you watch, such as skipping intros and the still-watching prompt, and how this device streams.                                         |
+| Home page             | What shows on your home page. See [Your home page, per profile](/use/libraries#your-home-page-per-profile).                                |
+| Desktop notifications | Which notifications the desktop app shows. In the desktop app only.                                                                        |
+| Discord               | The Discord presence option, where it can be shown.                                                                                        |
+| Profiles              | The profiles on the account, their PINs, parental controls and screen time. See [Profiles and the household](#profiles-and-the-household). |
+| Security              | Sign-in settings: two-step sign in, passkeys and, for those allowed, API keys.                                                             |
+| Devices               | Every device signed in to the account, with a way to rename or sign out each one.                                                          |
+| History               | What you have watched.                                                                                                                     |
+| Hidden                | What you have hidden, and whole libraries you have hidden, with a way to bring them back.                                                  |
+| Share links           | Share links you have created, with a way to withdraw each. See [Sharing](/use/sharing).                                                    |
 
-### More than one account on a browser
-
-**Add another account** in the account menu brings up the way in over the app, so a second person can sign in without the first signing out. Up to five accounts can be signed in on one browser at once. Each keeps its own session, profiles, history and settings, and **Switch to** followed by a name in the same menu moves between them. **Sign out** signs every account on that browser out together, so walking away from a shared screen leaves nobody signed in. This is a browser and desktop app feature; the phone and television apps keep one account per server.
+Pages that plugins add follow under **Plugins**. A profile the owner keeps from its settings has none of the preference pages, nor Profile, Hidden or plugin pages, and a child profile has no Downloads or Share links.
 
 ### Sessions
 

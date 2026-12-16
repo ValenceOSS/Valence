@@ -18,6 +18,9 @@ import { aLiveTvStore } from '@ValenceServer/testing/aLiveTvStore';
 import { aStoredLiveSource } from '@ValenceServer/testing/aStoredLiveSource';
 import type { LiveTvOptions } from '@ValenceServer/live/LiveTvOptions';
 import type { StoredLiveChannel, StoredLiveSource } from '@ValenceServer/live/LiveTvStore';
+import { createMemoryProfileService } from '@ValenceServer/profiles/createMemoryProfileService';
+import { createMemoryScreenTimeStore } from '@ValenceServer/screenTime/createMemoryScreenTimeStore';
+import type { ScreenTimeClock } from '@ValenceServer/screenTime/createScreenTimeClock';
 
 const SOURCE = aStoredLiveSource();
 
@@ -42,11 +45,12 @@ type BuildOptions = {
   source?: StoredLiveSource;
   channel?: StoredLiveChannel;
   maximumAge?: number | null;
+  mayStart?: ScreenTimeClock['mayStart'];
 };
 
 const build = (
   transcoding: Pick<LiveTvOptions, 'joinTranscoded' | 'startTranscoded' | 'readTranscoded'> = {},
-  { source = SOURCE, channel = CHANNEL, maximumAge = null }: BuildOptions = {},
+  { source = SOURCE, channel = CHANNEL, maximumAge = null, mayStart }: BuildOptions = {},
 ) => {
   const { auth, settings, store } = createMemoryAuth();
   const permissions = createMemoryPermissionService();
@@ -80,6 +84,21 @@ const build = (
       routes,
       ...transcoding,
     },
+    ...(mayStart === undefined
+      ? {}
+      : {
+          profiles: createMemoryProfileService(),
+          screenTime: {
+            store: createMemoryScreenTimeStore(),
+            clock: {
+              mayStart,
+              standingNow: vi.fn(),
+              changed: vi.fn(),
+              today: () => '2026-12-16',
+              giveTime: vi.fn(),
+            },
+          },
+        }),
   });
 
   held.store.readChannel = () => Promise.resolve(channel);
@@ -425,6 +444,25 @@ describe('watching an Xtream provider’s channels', () => {
       code: 'error.live.thatChannelIsForAdults',
     });
     await expect(guide.json()).resolves.toMatchObject({ channels: [] });
+  });
+
+  it('starts no channel or recording for a profile whose screen time is up or whose bedtime it is', async () => {
+    const mayStart = vi.fn<ScreenTimeClock['mayStart']>(() => Promise.resolve('bedtime'));
+    const { viewer } = build({}, { source: XTREAM, channel: ON_XTREAM, mayStart });
+
+    const watched = await viewer.request(
+      `${TEST_ORIGIN}/api/live/channels/${CHANNEL_ID}/watch`,
+      post(),
+    );
+    const caughtUp = await viewer.request(
+      `${TEST_ORIGIN}/api/live/channels/${CHANNEL_ID}/recordings/watch`,
+      post({ startsAt: '2026-11-04T09:00:00.000Z', endsAt: '2026-11-04T10:00:00.000Z' }),
+    );
+
+    expect(watched.status).toBe(403);
+    await expect(watched.json()).resolves.toMatchObject({ code: 'error.playback.itIsBedtime' });
+    expect(caughtUp.status).toBe(403);
+    expect(mayStart).toHaveBeenCalledWith(expect.any(String), null, 'video', ON_XTREAM.id);
   });
 
   it('says every stream is in use when Valence already plays as many from the provider as it allows', async () => {

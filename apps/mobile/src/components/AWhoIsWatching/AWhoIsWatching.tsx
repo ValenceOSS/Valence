@@ -82,6 +82,10 @@ const AWhoIsWatching = ({
         clear();
         setStep({ kind: 'newPin', profile, why: choice.reason });
         break;
+      case 'needsPassword':
+        clear();
+        setStep({ kind: 'forgot', profile, why: choice.reason });
+        break;
       case 'waiting':
       case 'refused':
         setPin('');
@@ -132,7 +136,11 @@ const AWhoIsWatching = ({
                 <Button
                   key={profile.id}
                   tone="bare"
-                  label={profile.name}
+                  label={
+                    profile.isKids
+                      ? say('screens.profileFace.nameKidsProfile', { name: profile.name })
+                      : profile.name
+                  }
                   isDisabled={isAsking}
                   onPress={() => {
                     clear();
@@ -158,6 +166,7 @@ const AWhoIsWatching = ({
                   >
                     <AFace
                       profile={profile}
+                      showsPin
                       {...(profile.isOwner && isFaceArriving ? { tileMotion: styles.leftOut } : {})}
                     />
                   </View>
@@ -218,7 +227,8 @@ const AWhoIsWatching = ({
           </Words>
         ) : step.kind === 'forgot' ? (
           <Words tone="muted" isCentred>
-            {say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })}
+            {step.why ??
+              say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })}
           </Words>
         ) : null}
 

@@ -1717,6 +1717,26 @@ describe('Watching', () => {
     expect(watchParty.open).toHaveBeenCalledWith('a-film', 'watch', expect.any(Boolean));
   });
 
+  it('offers no watch party to a profile the owner keeps from them', async () => {
+    jest.mocked(startPlaybackSession).mockResolvedValue(started({ kind: 'direct', url: '/file' }));
+
+    const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+
+    cache.setQueryData(profileQueries.watching().queryKey, aProfile({ mayJoinParties: false }));
+
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <Watching mediaId="a-film" onDone={jest.fn()} watchParty={aWatchPartyStateWith(jest.fn)} />
+      </QueryClientProvider>,
+    );
+
+    await waitFor(() => {
+      expect(drawn.getByLabelText('Forward 10 seconds')).toBeTruthy();
+    });
+
+    expect(drawn.queryByLabelText('Watch party')).toBeNull();
+  });
+
   it('offers no watch party for a copy kept on the phone', async () => {
     aPhoneKeeping();
 

@@ -6,6 +6,8 @@ import { localDayOf } from '@ValenceCore/functions/localDayOf';
 import { calendarQueries } from '@ValenceClient/query/calendarQueries';
 import { filterCalendar } from '@ValenceClient/calendar/filterCalendar';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile';
 import { SEES_EVERY_REQUEST } from '@ValenceContracts/schemas/Permission';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { NothingHere } from '@ValenceUI/NothingHere';
@@ -41,7 +43,8 @@ const NOTHING_CHOSEN: ReadonlySet<string> = new Set();
  *
  * Which view and which day are kept in the address, so going back returns to them; what it is
  * narrowed to is kept on the page. Turning a page slides the next one in from the side turned
- * towards; changing the view lifts the new one into place.
+ * towards; changing the view lifts the new one into place. A kids' profile, which the calendar is
+ * kept from, is told so calmly instead.
  */
 const CalendarPage = () => {
   const { place, go } = usePlace();
@@ -55,7 +58,8 @@ const CalendarPage = () => {
   const maySeeEveryone = SEES_EVERY_REQUEST.some(may);
   const { filter, who } = readCalendarFilters(selected, maySeeEveryone);
   const { from, to } = daysShownIn(view, day, today);
-  const asked = useQuery(calendarQueries.releases(from, to, who));
+  const isKids = useIsWatchingKids();
+  const asked = useQuery({ ...calendarQueries.releases(from, to, who), enabled: !isKids });
   const entries = filterCalendar(asked.data ?? [], filter);
   const shown = asked.isError ? 'error' : asked.isPending ? 'reading' : `${view}:${from}`;
 
@@ -72,6 +76,10 @@ const CalendarPage = () => {
         break;
     }
   };
+
+  if (isKids) {
+    return <NotOnAKidsProfile />;
+  }
 
   return (
     <motion.main

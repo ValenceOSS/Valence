@@ -4,7 +4,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { NewCollectionButton } from './NewCollectionButton';
 
-const held = vi.hoisted(() => ({ mayEdit: false, hasSmart: true }));
+const held = vi.hoisted(() => ({ mayEdit: false, hasSmart: true, isKids: false }));
+
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => held.isKids,
+}));
 
 vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: () => held.hasSmart }));
 
@@ -36,6 +40,7 @@ vi.mock('@ValenceClient/library/fetchLibrary', () => ({
 beforeEach(() => {
   held.mayEdit = false;
   held.hasSmart = true;
+  held.isKids = false;
 });
 
 describe('NewCollectionButton', () => {
@@ -64,6 +69,25 @@ describe('NewCollectionButton', () => {
     const { container } = renderInAnAddress(<NewCollectionButton holds="film" onMade={vi.fn()} />);
 
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it('offers no smart collection to a kids’ profile', () => {
+    held.isKids = true;
+
+    const { container } = renderInAnAddress(<NewCollectionButton holds="film" onMade={vi.fn()} />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('offers a kids’ profile that looks after the libraries only one filled by hand', async () => {
+    held.isKids = true;
+    held.mayEdit = true;
+    renderInAnAddress(<NewCollectionButton holds="film" onMade={vi.fn()} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'New collection' }));
+
+    expect(await screen.findByRole('dialog', { name: 'New collection' })).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Smart collection' })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -1,3 +1,5 @@
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
@@ -53,9 +55,9 @@ const STARRING = 4;
 /**
  * A film's own page: everything about it beside its picture, and what can be done with it — carry
  * on from where this viewer left off, or start again, keep it on their list, give it stars from the
- * panel down the right, which Menu closes, or hide it, once asked. Where the library holds other
- * cuts of it the one to play is chosen from the same panel, and a trailer kept beside it plays in
- * the player. Beneath are the cast, each opening their own page, the facts about it — when it came
+ * panel down the right, which Menu closes, or hide it, once asked, where the owner lets this
+ * profile change its settings. Where the library holds other cuts of it the one to play is chosen
+ * from the same panel, and a trailer kept beside it plays in the player. Beneath are the cast, each opening their own page, the facts about it — when it came
  * out, what it cost and made, what the critics thought — and the films and programmes most like it.
  *
  * @param mediaId - The film.
@@ -86,6 +88,8 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
         },
     true,
   );
+  const isKids = useIsWatchingKids();
+  const mayChangeSettings = useWatchingMay('mayChangeSettings');
   const film = detail.data ?? null;
 
   if (film === null) {
@@ -117,10 +121,13 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
     playing !== null && originOf(playing.libraryId) !== null ? film.id : summary.id,
   );
   const watched = progress.get(summary.id);
-  const trailer =
-    (film.extras ?? []).find((extra) => extra.extraKind === 'trailer' && extra.id !== film.id) ??
-    null;
-  const starring = (film.metadata.cast ?? []).slice(0, STARRING).map((member) => member.name);
+  const trailer = isKids
+    ? null
+    : ((film.extras ?? []).find((extra) => extra.extraKind === 'trailer' && extra.id !== film.id) ??
+      null);
+  const starring = isKids
+    ? []
+    : (film.metadata.cast ?? []).slice(0, STARRING).map((member) => member.name);
   const genres = film.metadata.genres ?? [];
 
   const page = (
@@ -145,8 +152,12 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
       }
       below={
         <>
-          <CastRow cast={film.metadata.cast ?? []} onOpen={onOpenPerson} />
-          <DetailsRow details={describeTitleDetails(film.metadata)} />
+          {isKids ? null : (
+            <>
+              <CastRow cast={film.metadata.cast ?? []} onOpen={onOpenPerson} />
+              <DetailsRow details={describeTitleDetails(film.metadata)} />
+            </>
+          )}
           <LikeThisShelf mediaId={film.id} progress={progress} onOpen={onOpen} />
           <PluginPanels on="title" subjectId={film.id} />
         </>
@@ -217,22 +228,26 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
         }}
       />
 
-      <ActionRow
-        label={stars === null ? say('tv.rating.rateIt') : say('common.yourRating')}
-        {...(stars === null ? {} : { detail: sayCount('common.count.stars', stars) })}
-        icon={Star}
-        onPress={() => {
-          setPanel('rating');
-        }}
-      />
+      {isKids ? null : (
+        <ActionRow
+          label={stars === null ? say('tv.rating.rateIt') : say('common.yourRating')}
+          {...(stars === null ? {} : { detail: sayCount('common.count.stars', stars) })}
+          icon={Star}
+          onPress={() => {
+            setPanel('rating');
+          }}
+        />
+      )}
 
-      <ActionRow
-        label={say('common.hide')}
-        icon={EyeOff}
-        onPress={() => {
-          hiding.ask(summariseDetail(film));
-        }}
-      />
+      {mayChangeSettings ? (
+        <ActionRow
+          label={say('common.hide')}
+          icon={EyeOff}
+          onPress={() => {
+            hiding.ask(summariseDetail(film));
+          }}
+        />
+      ) : null}
     </TitleSpread>
   );
 

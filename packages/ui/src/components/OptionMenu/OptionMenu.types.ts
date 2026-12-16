@@ -40,6 +40,7 @@ type OptionMenuProps = {
   size?: 'sm' | 'md';
   triggerShape?:
     | 'icon'
+    | 'row'
     | 'field'
     | 'fieldJoined'
     | 'segment'

@@ -31,6 +31,7 @@ type TheControlsProps = {
   onParty?: (() => void) | undefined;
   onCast?: (() => void) | undefined;
   castingTo?: string | null;
+  screenTimeNote?: string | null;
 };
 
 export type { TheControlsProps };

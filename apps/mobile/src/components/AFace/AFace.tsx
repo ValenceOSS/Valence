@@ -19,11 +19,13 @@ import { placedPicture } from '@ValenceCore/pictures/placedPicture';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPicture';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
+import { say } from '@ValenceI18n/say';
 import type { AFaceProps } from './AFace.types';
 import { backdropOfAFace } from '@ValenceMobile/components/AFace/backdropOfAFace';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { FACE_ROUNDNESS } from '@ValenceMobile/components/AFace/FACE_ROUNDNESS';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { AFaceMarks } from '@ValenceMobile/components/AFaceMarks/AFaceMarks';
 
 const SIDE = 96;
 
@@ -35,12 +37,25 @@ const LETTER_SHARE = 0.4;
 
 const SETTLES_AFTER = 250;
 
+const GREY = '#808080';
+
 const styles = StyleSheet.create({
   face: { alignItems: 'center', gap: 8 },
   initial: { fontSize: 38 },
   largeInitial: { fontSize: 54 },
   smallInitial: { fontSize: 24 },
   picture: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  marked: { position: 'relative' },
+  waiting: { opacity: 0.4 },
+  greyed: {
+    bottom: 0,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    backgroundColor: GREY,
+    mixBlendMode: 'saturation',
+  },
   tile: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -92,7 +107,11 @@ const placedIn = (
  * The initial is drawn in the letter the profile chose, on its colour or its gradient, in dark or
  * light ink by whichever reads there rather than by the theme, as the web draws it. A drawn face on
  * a colour is read clear with the colour painted behind it, so a colour being chosen shows at once.
- * A photograph sits in its tile the way its owner framed it.
+ * A photograph sits in its tile the way its owner framed it. A kids’ profile carries a pram in its
+ * tile's bottom start corner and, on a screen where a profile is chosen, a lock in the end corner
+ * says it has a PIN, or a struck-through one that it needs one, as the web marks them; the marks
+ * move with the tile. A face that needs a PIN before it can be chosen is drawn faded and in grey, by
+ * a grey laid over it that takes the colour out of whatever is beneath.
  *
  * @param profile - Whose face to draw.
  * @param picked - A photograph chosen on this phone and not yet sent, to show in its place.
@@ -102,6 +121,10 @@ const placedIn = (
  * @param side - How wide to draw it, where neither of those sizes fits, without its name.
  * @param tileMotion - A movement for the picture alone, leaving its name where it is, for a face
  *   flying into its place.
+ * @param isUnmarked - Whether to leave off its marks, for a holder that clips the face and draws
+ *   them itself outside it.
+ * @param showsPin - Whether to mark its PIN and grey it while it needs one, for a screen where a
+ *   profile is chosen.
  */
 const AFace = ({
   profile,
@@ -110,6 +133,8 @@ const AFace = ({
   isSmall = false,
   side: sideAsked,
   tileMotion,
+  isUnmarked = false,
+  showsPin = false,
 }: AFaceProps) => {
   const colours = useTheColours();
   const [told, setTold] = useState<{ uri: string; seen: 'here' | 'missing' } | null>(null);
@@ -162,107 +187,139 @@ const AFace = ({
     }
   };
   const side = sideAsked ?? (isLarge ? LARGE_SIDE : isSmall ? SMALL_SIDE : SIDE);
+  const isWaiting = showsPin && profile.needsAPin === true;
   const localTone =
     profile.avatar.kind === 'photo' && (picked !== null || !profile.avatar.hasFramedPicture)
       ? toneOfFilter(profile.avatar.filter)
       : null;
+  const isMarked =
+    !isUnmarked &&
+    (profile.isKids === true ||
+      (showsPin && (profile.needsAPin === true || profile.hasPin === true)));
+
+  /**
+   * Draws the face's tile.
+   *
+   * @param motion - A movement for the tile, where it is not carried by what holds it.
+   * @returns The tile.
+   */
+  const tile = (motion: AFaceProps['tileMotion']) => (
+    <Animated.View
+      style={[
+        styles.tile,
+        isShowing
+          ? {
+              backgroundColor: isOnColour
+                ? profile.colour
+                : backdropOfAFace(profile.colour, true, colours.text),
+            }
+          : paintStyleOf(profile.colour, avatar.kind === 'initial' ? avatar.colourTo : null),
+        {
+          borderCurve: 'continuous',
+          borderRadius: Math.round(side * FACE_ROUNDNESS),
+          height: side,
+          width: side,
+        },
+        motion,
+      ]}
+    >
+      {profile.avatar.kind === 'photo' && profile.avatar.isVideo && picked === null ? (
+        <View style={styles.picture}>
+          <AMovingFace uri={onThisServer(profileAvatarUrl(profile))} />
+        </View>
+      ) : null}
+
+      {isShowing ? null : (
+        <Text
+          style={[
+            styles.initial,
+            isLarge && styles.largeInitial,
+            isSmall && styles.smallInitial,
+            sideAsked === undefined ? null : { fontSize: Math.round(sideAsked * LETTER_SHARE) },
+            {
+              color: LETTER_INKS[ink],
+              fontFamily:
+                LETTER_FACES[
+                  profile.avatar.kind === 'initial'
+                    ? profile.avatar.font
+                    : PLUS_JAKARTA_SANS_AS_STORED
+                ],
+            },
+          ]}
+        >
+          {profileInitial(profile.name)}
+        </Text>
+      )}
+
+      {picture === null ? null : (
+        <View style={styles.picture}>
+          <View
+            style={[
+              placedIn(
+                profile.avatar.kind !== 'photo' ||
+                  (picked === null && profile.avatar.hasFramedPicture)
+                  ? null
+                  : profile.avatar.frame,
+                measured?.uri === picture.uri ? measured.size : null,
+                side,
+              ),
+            ]}
+          >
+            {localTone === null ? (
+              <APicture
+                picture={picture}
+                onLoad={(size) => {
+                  loaded(picture.uri, size);
+                }}
+                onMissing={() => {
+                  tell(picture.uri, 'missing');
+                }}
+              />
+            ) : (
+              <ATonedPicture
+                uri={picture.uri}
+                tone={localTone}
+                style={styles.picture}
+                onLoad={(size) => {
+                  loaded(picture.uri, size);
+                }}
+                onMissing={() => {
+                  tell(picture.uri, 'missing');
+                }}
+              />
+            )}
+          </View>
+        </View>
+      )}
+
+      {isWaiting ? <View pointerEvents="none" style={styles.greyed} /> : null}
+    </Animated.View>
+  );
 
   return (
     <View style={[styles.face, { width: side }]}>
-      <Animated.View
-        style={[
-          styles.tile,
-          isShowing
-            ? {
-                backgroundColor: isOnColour
-                  ? profile.colour
-                  : backdropOfAFace(profile.colour, true, colours.text),
-              }
-            : paintStyleOf(profile.colour, avatar.kind === 'initial' ? avatar.colourTo : null),
-          {
-            borderCurve: 'continuous',
-            borderRadius: Math.round(side * FACE_ROUNDNESS),
-            height: side,
-            width: side,
-          },
-          tileMotion,
-        ]}
-      >
-        {profile.avatar.kind === 'photo' && profile.avatar.isVideo && picked === null ? (
-          <View style={styles.picture}>
-            <AMovingFace uri={onThisServer(profileAvatarUrl(profile))} />
-          </View>
-        ) : null}
-
-        {isShowing ? null : (
-          <Text
-            style={[
-              styles.initial,
-              isLarge && styles.largeInitial,
-              isSmall && styles.smallInitial,
-              sideAsked === undefined ? null : { fontSize: Math.round(sideAsked * LETTER_SHARE) },
-              {
-                color: LETTER_INKS[ink],
-                fontFamily:
-                  LETTER_FACES[
-                    profile.avatar.kind === 'initial'
-                      ? profile.avatar.font
-                      : PLUS_JAKARTA_SANS_AS_STORED
-                  ],
-              },
-            ]}
-          >
-            {profileInitial(profile.name)}
-          </Text>
+      <View>
+        {isMarked ? (
+          <Animated.View style={[styles.marked, { height: side, width: side }, tileMotion]}>
+            <View style={isWaiting ? styles.waiting : undefined}>{tile(undefined)}</View>
+            <AFaceMarks profile={profile} side={side} showsPin={showsPin} />
+          </Animated.View>
+        ) : (
+          tile(tileMotion)
         )}
-
-        {picture === null ? null : (
-          <View style={styles.picture}>
-            <View
-              style={[
-                placedIn(
-                  profile.avatar.kind !== 'photo' ||
-                    (picked === null && profile.avatar.hasFramedPicture)
-                    ? null
-                    : profile.avatar.frame,
-                  measured?.uri === picture.uri ? measured.size : null,
-                  side,
-                ),
-              ]}
-            >
-              {localTone === null ? (
-                <APicture
-                  picture={picture}
-                  onLoad={(size) => {
-                    loaded(picture.uri, size);
-                  }}
-                  onMissing={() => {
-                    tell(picture.uri, 'missing');
-                  }}
-                />
-              ) : (
-                <ATonedPicture
-                  uri={picture.uri}
-                  tone={localTone}
-                  style={styles.picture}
-                  onLoad={(size) => {
-                    loaded(picture.uri, size);
-                  }}
-                  onMissing={() => {
-                    tell(picture.uri, 'missing');
-                  }}
-                />
-              )}
-            </View>
-          </View>
-        )}
-      </Animated.View>
+      </View>
 
       {isLarge || isSmall || sideAsked !== undefined ? null : (
         <Words tone="muted" lines={1}>
           {profile.name}
         </Words>
       )}
+
+      {profile.needsAPin === true && !isLarge && !isSmall && sideAsked === undefined ? (
+        <Words size="small" tone="muted" lines={1}>
+          {say('screens.profileFace.needsAPin')}
+        </Words>
+      ) : null}
     </View>
   );
 };

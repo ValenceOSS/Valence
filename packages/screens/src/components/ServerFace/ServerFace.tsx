@@ -1,10 +1,6 @@
 import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
 import type { ServerFaceProps } from './ServerFace.types';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
-
-const AN_INITIAL = { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED } as const;
-
-const A_PHOTO = { kind: 'photo', isVideo: false, frame: null, hasFramedPicture: false } as const;
+import { serverAvatarOf } from '@ValenceClient/linking/serverAvatarOf';
 
 /**
  * What a server is shown by: the picture its admin gave it, or else its initial in its colour.
@@ -19,7 +15,7 @@ const ServerFace = ({ name, colour, picture, pending = null, className }: Server
   <FaceCircle
     name={name}
     colour={colour}
-    avatar={picture === null && pending === null ? AN_INITIAL : A_PHOTO}
+    avatar={serverAvatarOf(picture !== null || pending !== null)}
     source={picture ?? ''}
     pending={pending}
     {...(className === undefined ? {} : { className })}

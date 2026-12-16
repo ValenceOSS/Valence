@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProfileFace } from './ProfileFace';
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
@@ -19,7 +20,7 @@ const PROFILE: ViewerProfile = {
   language: null,
   isOwner: true,
   hasPin: false,
-  mayRequest: true,
+  ...NO_PROFILE_CONTROLS,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
 };
@@ -200,5 +201,61 @@ describe('ProfileFace', () => {
     );
 
     expect(pictureOf(container)).toHaveAttribute('alt', '');
+  });
+
+  it('marks a kids’ profile with a pram in the corner, sized with the face', () => {
+    const { container } = render(
+      <ProfileFace profile={{ ...PROFILE, isKids: true }} className="size-16" />,
+    );
+
+    expect(screen.getByRole('img', { name: 'Child profile' })).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="marked-face"]')).toHaveClass('size-16');
+  });
+
+  it('marks nothing on any other profile', () => {
+    render(<ProfileFace profile={PROFILE} />);
+
+    expect(screen.queryByRole('img', { name: 'Child profile' })).not.toBeInTheDocument();
+  });
+
+  it('marks a PIN, or the want of one, only where asked', () => {
+    const { rerender } = render(<ProfileFace profile={{ ...PROFILE, hasPin: true }} showsPin />);
+
+    expect(screen.getByRole('img', { name: 'Has a PIN' })).toBeInTheDocument();
+
+    rerender(<ProfileFace profile={{ ...PROFILE, hasPin: false, needsAPin: true }} showsPin />);
+
+    expect(screen.getByRole('img', { name: 'Needs a PIN' })).toBeInTheDocument();
+    expect(document.querySelector('[data-slot="marked-face"] > :first-child')).toHaveClass(
+      'grayscale',
+    );
+
+    rerender(<ProfileFace profile={{ ...PROFILE, hasPin: true }} />);
+
+    expect(screen.queryByRole('img', { name: 'Has a PIN' })).not.toBeInTheDocument();
+  });
+
+  it('marks a kids’ profile’s pram and its PIN in opposite corners, so both have room', () => {
+    render(<ProfileFace profile={{ ...PROFILE, isKids: true, hasPin: true }} showsPin />);
+
+    expect(screen.getByRole('img', { name: 'Child profile' }).parentElement).toHaveClass(
+      '-start-[4%]',
+    );
+    expect(screen.getByRole('img', { name: 'Has a PIN' }).parentElement).toHaveClass('-end-[4%]');
+  });
+
+  it('marks nothing where asked to draw the face alone', () => {
+    render(
+      <ProfileFace profile={{ ...PROFILE, isKids: true, hasPin: true }} showsPin isUnmarked />,
+    );
+
+    expect(screen.queryByRole('img', { name: 'Child profile' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'Has a PIN' })).not.toBeInTheDocument();
+  });
+
+  it('marks nothing of a profile with no PIN that needs none', () => {
+    const { container } = render(<ProfileFace profile={{ ...PROFILE, hasPin: false }} showsPin />);
+
+    expect(container.querySelector('[data-slot="marked-face"]')).toBeNull();
   });
 });

@@ -13,6 +13,8 @@ import { KeepTheLayout } from '@ValenceScreens/components/KeepTheLayout/KeepTheL
 import { startSpeaking } from '@ValenceClient/language/startSpeaking';
 import { fetchLanguagesInUse } from '@ValenceClient/language/fetchLanguagesInUse';
 import { directionOf } from '@ValenceI18n/directionOf';
+import { answerOtherTabs } from '@ValenceClient/profiles/answerOtherTabs';
+import { settleThisLaunch } from '@ValenceClient/profiles/settleThisLaunch';
 import { loadWords } from 'virtual:valence-words';
 import './styles/main.css';
 
@@ -21,11 +23,45 @@ reloadWhenCodeIsGone(window);
 
 const LANGUAGE_WAIT_MS = 1500;
 
-await Promise.race([
-  fetchLanguagesInUse(),
-  new Promise((resolve) => {
-    setTimeout(resolve, LANGUAGE_WAIT_MS);
-  }),
+const tabs = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('valence.tabs');
+
+const tabsChannel =
+  tabs === null
+    ? null
+    : {
+        post: (said: string) => {
+          tabs.postMessage(said);
+        },
+        hear: (listener: (said: string) => void) => {
+          const heard = (event: MessageEvent<string>) => {
+            listener(typeof event.data === 'string' ? event.data : '');
+          };
+
+          tabs.addEventListener('message', heard);
+
+          return () => {
+            tabs.removeEventListener('message', heard);
+          };
+        },
+      };
+
+const [arrived] = performance.getEntriesByType('navigation');
+
+if (tabsChannel !== null) {
+  answerOtherTabs(tabsChannel);
+}
+
+await Promise.all([
+  Promise.race([
+    fetchLanguagesInUse(),
+    new Promise((resolve) => {
+      setTimeout(resolve, LANGUAGE_WAIT_MS);
+    }),
+  ]),
+  settleThisLaunch(
+    tabsChannel,
+    arrived instanceof PerformanceNavigationTiming && arrived.type === 'reload',
+  ),
 ]);
 
 const spoken = await startSpeaking(navigator.languages, loadWords);

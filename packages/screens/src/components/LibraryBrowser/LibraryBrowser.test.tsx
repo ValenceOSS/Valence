@@ -1,3 +1,4 @@
+import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import userEvent from '@testing-library/user-event';
@@ -6,6 +7,7 @@ import { shellContext } from '@ValenceClient/shell/shellContext';
 import { aShell } from '@ValenceClient/testing/aShell';
 import { useQueryClient } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { LibraryBrowser } from './LibraryBrowser';
 import { useEffect } from 'react';
 import type { ReactElement } from 'react';
@@ -25,6 +27,17 @@ const fetchDetailMock = vi.hoisted(() =>
   vi.fn<(mediaId: string) => Promise<null>>(() => Promise.resolve(null)),
 );
 const fetchFacetsMock = vi.hoisted(() => vi.fn());
+const isWatchingKidsMock = vi.hoisted(() => vi.fn(() => false));
+const fetchWatchProgressMock = vi.hoisted(() => vi.fn(() => Promise.resolve<WatchProgress[]>([])));
+
+vi.mock('@ValenceClient/playback/watchProgress', async () => ({
+  ...(await vi.importActual<object>('@ValenceClient/playback/watchProgress')),
+  fetchWatchProgress: fetchWatchProgressMock,
+}));
+
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => isWatchingKidsMock(),
+}));
 
 vi.mock('@ValenceClient/books/fetchBooks', () => ({
   fetchBooks: vi.fn(() => Promise.resolve([])),
@@ -189,6 +202,8 @@ beforeEach(() => {
   fetchLibrariesMock.mockReset();
   fetchItemsMock.mockReset();
   fetchFacetsMock.mockReset();
+  isWatchingKidsMock.mockReset();
+  isWatchingKidsMock.mockReturnValue(false);
 
   fetchLibrariesMock.mockResolvedValue([films]);
   fetchItemsMock.mockResolvedValue({ items: [arrival], total: 1 });
@@ -959,6 +974,108 @@ describe('LibraryBrowser', () => {
     draw(<LibraryBrowser onPlay={vi.fn()} onReading={vi.fn()} />);
 
     expect(screen.queryByRole('status', { name: 'Loading your library' })).not.toBeInTheDocument();
+  });
+
+  describe('for a kids’ profile', () => {
+    beforeEach(() => {
+      isWatchingKidsMock.mockReturnValue(true);
+      fetchComingUpMock.mockClear();
+      fetchFacetsMock.mockResolvedValue({ genres: ['Animation'], decades: [], maxRating: 10 });
+      fetchItemsMock.mockImplementation((_libraryId: string, options: object) =>
+        Promise.resolve(
+          !('kind' in options)
+            ? { items: [arrival], total: 1 }
+            : options.kind === 'films'
+              ? { items: several('Cartoon', 5), total: 5 }
+              : { items: [], total: 0 },
+        ),
+      );
+    });
+
+    it('draws its own rows rather than everybody’s', async () => {
+      draw(<LibraryBrowser onPlay={vi.fn()} />);
+
+      expect(await screen.findByRole('region', { name: 'Films' })).toBeInTheDocument();
+      expect(screen.queryByRole('region', { name: 'Recently added' })).not.toBeInTheDocument();
+    });
+
+    it('stands its titles on their posters, more to a row', async () => {
+      draw(<LibraryBrowser onPlay={vi.fn()} />);
+
+      const rail = await screen.findByRole('region', { name: 'Films' });
+
+      expect(rail.querySelector('ul')).toHaveClass('[--rail-per:3]', 'lg:[--rail-per:6]');
+    });
+
+    it('opens on a hero while it has watched nothing, and leaves Coming up off', async () => {
+      draw(<LibraryBrowser hasHero onPlay={vi.fn()} onShow={vi.fn()} />);
+
+      await screen.findByRole('region', { name: 'Films' });
+
+      expect(await screen.findByRole('region', { name: 'Featured' })).toBeInTheDocument();
+      expect(fetchComingUpMock).not.toHaveBeenCalled();
+    });
+
+    it('keeps its hero while it asks again for what it has watched, after failing to read it', async () => {
+      /**
+       * Asks again for what has been watched, once told to, as another part of the page may.
+       */
+      const AsksAgain = ({ isTold }: { isTold: boolean }) => {
+        const cache = useQueryClient();
+
+        useEffect(() => {
+          if (isTold) {
+            void cache.refetchQueries({ queryKey: viewingQueries.progress().queryKey });
+          }
+        }, [cache, isTold]);
+
+        return null;
+      };
+
+      fetchWatchProgressMock
+        .mockRejectedValueOnce(new TypeError('offline'))
+        .mockReturnValueOnce(new Promise<WatchProgress[]>(() => undefined));
+
+      const { rerender } = draw(
+        <>
+          <AsksAgain isTold={false} />
+          <LibraryBrowser hasHero onPlay={vi.fn()} onShow={vi.fn()} />
+        </>,
+      );
+
+      expect(await screen.findByRole('region', { name: 'Featured' })).toBeInTheDocument();
+
+      rerender(
+        inShell(
+          <>
+            <AsksAgain isTold />
+            <LibraryBrowser hasHero onPlay={vi.fn()} onShow={vi.fn()} />
+          </>,
+        ),
+      );
+
+      await waitFor(() => {
+        expect(fetchWatchProgressMock).toHaveBeenCalledTimes(2);
+      });
+      expect(screen.getByRole('region', { name: 'Featured' })).toBeInTheDocument();
+    });
+
+    it('opens on no hero once it has watched something', async () => {
+      fetchWatchProgressMock.mockResolvedValueOnce([
+        {
+          mediaId: arrival.id,
+          positionSeconds: 600,
+          durationSeconds: 6000,
+          isFinished: false,
+          updatedAt: '2026-12-01T10:00:00.000Z',
+        },
+      ]);
+      draw(<LibraryBrowser hasHero onPlay={vi.fn()} onShow={vi.fn()} />);
+
+      await screen.findByRole('region', { name: 'Films' });
+
+      expect(screen.queryByRole('region', { name: 'Featured' })).not.toBeInTheDocument();
+    });
   });
 
   it('sets a display name so devtools can identify it', () => {

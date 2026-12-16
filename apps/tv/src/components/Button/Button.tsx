@@ -70,7 +70,9 @@ const PLAY_ROUND = 23;
  * @param spokenLabel - What a screen reader reads out in place of its words, where they alone do not
  *   say which of several alike buttons it is.
  * @param detail - A second, quieter line, such as where a server is.
- * @param icon - What is drawn before the words, as the web's buttons lead with an icon.
+ * @param icon - What is drawn beside the words.
+ * @param isIconAfter - Whether the icon comes after the words rather than before, as the web draws
+ *   a button that does something more.
  * @param onPress - Told when it is pressed.
  * @param onFocus - Told when the remote lands on it.
  * @param onBlur - Told when the remote leaves it.
@@ -93,6 +95,7 @@ const Button = ({
   spokenLabel,
   detail,
   icon,
+  isIconAfter = false,
   onPress,
   onFocus,
   onBlur,
@@ -126,6 +129,10 @@ const Button = ({
     >
       {(isFocused) => {
         const ink = isFocused ? (look.focusedInk ?? look.ink) : look.ink;
+        const drawnIcon =
+          icon === undefined || isLoading ? null : (
+            <Icon of={icon} colour={ink} size={iconSize ?? Math.round(TEXT[size] * ICON_TO_TEXT)} />
+          );
         const corner =
           isPill || isIconOnly
             ? tokens.radii.round
@@ -161,13 +168,7 @@ const Button = ({
             >
               {isLoading ? <ActivityIndicator color={ink} /> : null}
 
-              {icon === undefined || isLoading ? null : (
-                <Icon
-                  of={icon}
-                  colour={ink}
-                  size={iconSize ?? Math.round(TEXT[size] * ICON_TO_TEXT)}
-                />
-              )}
+              {isIconAfter ? null : drawnIcon}
 
               {isIconOnly ? null : (
                 <View style={styles.words}>
@@ -190,6 +191,8 @@ const Button = ({
                   )}
                 </View>
               )}
+
+              {isIconAfter ? drawnIcon : null}
             </View>
           </View>
         );

@@ -34,6 +34,7 @@ type APageInTheStackProps = {
   ways: TheWaysOut;
   isCovered: boolean;
   mayRequest: boolean;
+  mayJoinParties?: boolean;
   watchParty: WatchPartyState | null;
 };
 

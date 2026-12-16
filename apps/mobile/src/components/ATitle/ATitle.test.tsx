@@ -13,6 +13,8 @@ import { holdAWindowOf } from '@ValenceMobile/testing/holdAWindowOf';
 import { sendVideoCommand } from '@ValenceClient/video/videoDevices';
 import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
 import { ATitle } from './ATitle';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { MediaDetailSchema, MediaSummarySchema } from '@ValenceContracts/schemas/Library';
 import { useLikeThis } from '@ValenceClient/library/useLikeThis';
 import type { ReactNode } from 'react';
@@ -233,6 +235,52 @@ describe('ATitle', () => {
     });
 
     expect(drawn.queryByRole('button', { name: 'Share' })).toBeNull();
+  });
+
+  it.each([
+    { who: 'an adult’s profile', isKids: false, isOffered: true },
+    { who: 'a child’s profile', isKids: true, isOffered: false },
+  ])('offers downloading and sharing to $who only where it may', async ({ isKids, isOffered }) => {
+    jest.mocked(fetchMyPermissions).mockResolvedValue({
+      permissions: ['sharing.link', 'download.media'],
+      isAdministrator: false,
+    });
+    jest.mocked(fetchMediaDetail).mockResolvedValue(detailOf());
+
+    const cache = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
+    });
+
+    cache.setQueryData(profileQueries.watching().queryKey, aViewerProfile({ isKids }));
+
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <ATitle
+          mediaId="one"
+          onWatch={jest.fn()}
+          onLookAt={jest.fn()}
+          onLookAtPerson={jest.fn()}
+          onLookAtShow={jest.fn()}
+          onBack={jest.fn()}
+          onToTheRemote={jest.fn()}
+        />
+      </QueryClientProvider>,
+    );
+
+    await waitFor(() => {
+      expect(fetchMyPermissions).toHaveBeenCalled();
+    });
+    await waitFor(() => {
+      expect(drawn.getAllByText('Arrival').length).toBeGreaterThan(0);
+    });
+
+    if (isOffered) {
+      expect(await drawn.findByRole('button', { name: 'Share' })).toBeTruthy();
+      expect(drawn.getByRole('button', { name: 'Download' })).toBeTruthy();
+    } else {
+      expect(drawn.queryByRole('button', { name: 'Share' })).toBeNull();
+      expect(drawn.queryByRole('button', { name: 'Download' })).toBeNull();
+    }
   });
 
   it('says how long it runs', async () => {

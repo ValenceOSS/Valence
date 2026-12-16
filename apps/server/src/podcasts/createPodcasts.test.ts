@@ -205,4 +205,18 @@ describe('createPodcasts', () => {
     expect(store.unfollow).toHaveBeenCalledWith('pat', 'itunes:1');
     expect(store.keepProgress).toHaveBeenCalledWith('pat', progress);
   });
+
+  it('finds the address an episode’s sound comes from, through its show’s feed', async () => {
+    const podcasts = createPodcasts(
+      options({
+        store: aStore([aShow(1, { feedUrl: 'https://example.test/feed' })]),
+      }),
+    );
+
+    await expect(podcasts.audioUrlOf('pat', 'itunes:1', 'e1')).resolves.toBe(
+      'https://example.test/1.mp3',
+    );
+    await expect(podcasts.audioUrlOf('pat', 'itunes:1', 'gone')).resolves.toBeNull();
+    await expect(podcasts.audioUrlOf('pat', 'elsewhere', 'e1')).resolves.toBeNull();
+  });
 });

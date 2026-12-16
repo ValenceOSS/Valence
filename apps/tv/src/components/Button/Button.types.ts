@@ -23,6 +23,7 @@ type ButtonProps = {
   spokenLabel?: string;
   detail?: string;
   icon?: KeylineIcon;
+  isIconAfter?: boolean;
   onPress: () => void;
   ref?: Ref<View> | undefined;
   onFocus?: () => void;

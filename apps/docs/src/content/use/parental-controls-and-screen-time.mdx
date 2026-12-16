@@ -1,0 +1,173 @@
+---
+title: Parental controls and screen time
+description: Give a child a profile of their own, choose what each profile may watch and do, and set how long and when it may watch each day.
+order: 5
+---
+
+An account's owner decides, for each of the account's other profiles, what it may watch, what it may do and how long it may watch for. This page covers child profiles, the parental controls every other profile has, and screen time. How accounts, profiles and owners fit together is in [Accounts and roles](/use/accounts-and-roles#profiles-and-the-household).
+
+Everything here belongs to one profile, inside what its account may already do. A profile is only ever narrowed: it never sees a library, an age or a permission its account does not have. The owner's own profile cannot be limited.
+
+## Where to find them
+
+Open the account menu, choose **Manage profiles** (or **My account**, then **Profiles**), and use the buttons at the end of a profile's row.
+
+- The shield button opens the profile's **Parental controls**: whether it is a child profile, what it can watch, explicit songs, single titles, what it can do, and its screen time.
+- The menu beside it has **Screen time**, which opens the profile's screen time on its own.
+
+The phone app has the same controls: open **Profiles** in your account, then the profile. Every change is kept as you make it.
+
+An administrator with `account.manage` sees the same controls on the **Profiles** tab of an account in the admin area.
+
+### The owner's PIN comes first
+
+Parental controls only hold if a child cannot simply choose the owner's profile. So the first time you, as the owner, turn on a control while your own profile has no PIN, Valence asks you to choose one first ("Parental controls only hold if a child can’t get into your profile, so choose a PIN for it first.") and makes the change once you have. The same happens when you add a child profile.
+
+While any profile on the account has a parental control, every profile without one needs a PIN too, so a child cannot step around their limits by choosing somebody else's face:
+
+- Such a profile is marked **Needs a PIN** in the list. Choosing it asks for the account's password and a new PIN, typed twice, before it opens.
+- Its PIN can't be taken off. Trying says "Parental controls are on, so this profile has to keep its PIN."
+
+Screen time is stricter still: it can't be set at all until the owner's profile has a PIN. Taking the owner's PIN off, or making a profile with no PIN the owner, turns screen time off for every profile on the account, and Valence says so before you confirm.
+
+## Child profiles
+
+A child profile is a simpler Valence for a child, with limits already set.
+
+### Making one
+
+- When adding a profile, choose **Child** under **Age group** before pressing **Add**.
+- For a profile that already exists, open its parental controls and turn on **Child profile**.
+
+Turning it on sets the profile's controls to suit a child:
+
+- every film, programme and anime library is held to **Up to 12**, or to a lower limit already set there, with unrated titles kept out;
+- book and audiobook libraries are switched off until you allow one;
+- **Requests**, **Watch parties** and **Settings** are switched off, and **Hide explicit songs** is switched on.
+
+You can change any of these afterwards, within one rule: a child profile can't be allowed anything above 12 in a film, programme or anime library, and can't be given **No age limit** there. Screen time is left as you set it.
+
+Turning **Child profile** off lifts every limit on the profile: every library is open again with no age limit, and every control goes back to what any profile has. Screen time stays as you set it.
+
+A child profile can't be made the account's owner.
+
+### What a child profile gets
+
+A child profile has a home page of its own: what it is part way through, the programmes it watches most, the collections it may see and the best programmes and films it may see, as posters, with no endless rows beneath. The next episode never starts by itself.
+
+It is kept from:
+
+- podcasts, radio and live TV;
+- the release calendar;
+- making or changing collections of its own;
+- share links;
+- downloads;
+- anything plugins add: their pages, panels, themes and home rows.
+
+The server refuses the podcast, live TV, calendar, collection, share link and plugin requests of a child profile, whichever app asks. The apps also leave out trailers, cast and star ratings on a title's page, the notification bell, the randomiser, the poster wall, help and the link to the desktop app.
+
+## What it can watch
+
+The profile's parental controls list every library the account can reach, under a heading that names the profile.
+
+- Choose **No access** to keep the profile out of a library altogether.
+- In a film, programme or anime library, choose an age limit: **No age limit**, **Suitable for all**, **Up to 8**, **Up to 12**, **Up to 15** or **Up to 18**. Only ages at or below the account's own limit there are offered. **Allow unrated** lets in titles nobody has rated.
+- Music, book and audiobook libraries have no ratings to limit by, so they are either **Allowed** or **No access**.
+
+Ages are read from the certificates the catalogue supplies, as for an account's limits (see [Who can see what](/use/libraries#who-can-see-what)).
+
+### Explicit songs
+
+Under **Music**, **Hide explicit songs** keeps every song marked explicit away from the profile.
+
+### Single titles
+
+**Single titles** lets you name one film or programme whatever the profile's age limits say.
+
+- **Blocked titles** are kept from the profile, even where its age limit would let them in.
+- **Allowed titles** are let past the profile's age limits.
+
+Open either, then **Find a title** and choose **Block** or **Allow** beside the one you want. Each title found shows its age rating and year, so you can see whether its limits already reach it. An episode is named as its **Whole series**. Swipe one away on the phone, or use its remove button on the web, to take it off the list.
+
+A block always wins. An allowed title is let past the profile's own limits only, never past the account's.
+
+## What it can do
+
+A second heading that names the profile holds what it may do:
+
+| Control       | Turned off                                                                                                                       |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Requests      | The profile can't ask for new films, shows and music.                                                                            |
+| Watch parties | The profile can't start or join a watch party.                                                                                   |
+| Settings      | The profile can't change its own name, picture, PIN and preferences, or hide titles. Trying says "Ask the owner to change this." |
+
+A profile kept from its settings has no preference pages in its account, on any app.
+
+## Screen time
+
+Screen time gives a profile a daily allowance and a bedtime. Open it from the **Screen time** card in the profile's parental controls, or from **Screen time** in the profile's menu, and switch on **Screen time**. It starts at 1 hour on weekdays and 2 hours at weekends, counting everything and letting what is playing finish.
+
+### Daily allowance
+
+Set **Weekdays** and **Weekends** separately: **No limit**, 30 min, 1 h, 1 h 30 min, 2 h, 3 h, 4 h, or **Custom**, which takes any length from 5 minutes to 24 hours. Saturday and Sunday take the weekend allowance. The day starts at midnight on the server's clock, the same clock as [scheduled jobs](/use/jobs-and-logs#which-clock-a-schedule-keeps).
+
+### What counts
+
+Under **What counts**:
+
+- **Everything** counts video, music (podcast episodes included), audiobooks and reading. A book counts while its pages are being turned; one left open on the same page for a few minutes stops counting.
+- **Only video** counts films, programmes and other videos, and nothing else.
+
+What counts only decides what uses up the allowance. Once the time is up, or at bedtime, nothing plays, whichever is chosen.
+
+Only time spent playing counts, not time paused. Playing on two devices at once counts once.
+
+### When time is up
+
+Under **When time is up**:
+
+- **Stop straight away** stops what is playing.
+- **Finish what’s playing** lets whatever is playing at that moment run to its end. The player says "Screen time is up after this".
+- **One more episode**, or **One more episode or song** when everything counts, lets what is playing finish and one more episode, song or chapter follow it. A film is never the one more.
+
+After that, nothing more can start. A device asking to play is told "That’s all the screen time for today."
+
+### Bedtime
+
+Switch on **Bedtime** and set when **Bedtime starts** and **Bedtime ends**; it starts at 20:00 until 07:00 and may run past midnight. Nothing plays between those times. Bedtime ends what is playing the same way as running out of time does, following **When time is up**, and anything asked for during it is refused with "It’s bedtime, so nothing can play now."
+
+### Seeing how it is going
+
+The **Today** card shows how much the profile has used and how much is left. **Last 7 days** shows each of the last seven days, split into video, music, books and reading.
+
+While its time runs down, the profile sees how many minutes it has left in the player, and on the web on its home page too. As the last five minutes begin, every app says "Five minutes of screen time left" once.
+
+### Time's up
+
+Once the time is used up, or it is bedtime, the whole app is covered by a screen in the profile's colour, on the web, in the desktop app, on phones and on televisions. It says **That’s it for today** and "Screen time starts again tomorrow.", or **It’s bedtime** and when bedtime ends.
+
+- **Switch profile** goes back to choosing who's watching.
+- **Add time**, shown while the owner's profile has a PIN, lets the owner give more time there and then. Choose 15 min, 30 min, 1 h or **Custom** (in fives, up to 12 hours), type the **Owner’s PIN** and press **Give the time**. On the phone and television, the button names the time chosen. Wrong PINs count towards the owner's profile being locked for a while, as they do when choosing it.
+
+### Giving more time
+
+The owner can also give time from the **Today** card in the profile's screen time, with 15 min, 30 min or 1 h, without a PIN. Either way, time given:
+
+- adds to today's allowance;
+- during bedtime, puts bedtime off for that long, and tops up the allowance to last as long;
+- on a day with no allowance, puts the coming bedtime off.
+
+### What else changes
+
+A profile with screen time can't download, since nothing could count or stop what plays offline. The owner's profile can't be given screen time.
+
+## Through the API
+
+Each control is reached under `/api/profiles/{profileId}` by the owner, and under the same paths of `/api/admin/accounts/{userId}/profiles` by an administrator with `account.manage`:
+
+- `PATCH .../controls` changes whether it is a child profile, whether it may request, join watch parties and change its settings, and whether explicit songs are hidden.
+- `.../libraries` lists what the profile can reach, and `.../libraries/{libraryId}` and `.../libraries/{libraryId}/ceiling` open, close and limit one library.
+- `.../titles` lists, blocks and allows single titles.
+- `.../screen-time` reads, sets and removes screen time, and `POST .../screen-time/more` gives more time.
+
+A profile reads its own standing from `GET /api/profiles/screen-time`, and `POST /api/profiles/screen-time/more` gives it more time with the owner's PIN.

@@ -6,11 +6,13 @@ type ACardHeadProps = {
   title: string;
   detail?: string;
   inRing?: ReactNode;
+  ringMark?: ReactNode;
   side?: number;
   discRef?: Ref<ComponentRef<typeof View>>;
   onRing?: () => void;
   ringLabel?: string;
   lit?: number;
+  hasGlow?: boolean;
   tucked?: SharedValue<number>;
   isTucked?: boolean;
   tuckedTitle?: string;

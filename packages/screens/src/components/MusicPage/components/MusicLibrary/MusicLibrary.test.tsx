@@ -7,9 +7,13 @@ import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests
 import { aTrack } from '@ValenceClient/testing/aTrack';
 import { MusicLibrary, isSameView } from './MusicLibrary';
 
-const held = vi.hoisted(() => ({ hasSmart: false }));
+const held = vi.hoisted(() => ({ hasSmart: false, isKids: false }));
 
 vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: () => held.hasSmart }));
+
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => held.isKids,
+}));
 
 vi.mock('@ValenceClient/music/theMusicPlayer', () => ({
   theMusicPlayer: () => playing.player,
@@ -68,6 +72,7 @@ const ARTIST = {
 };
 
 beforeEach(() => {
+  held.isKids = false;
   window.localStorage.clear();
   playing = aFakeMusicPlayer();
   vi.stubGlobal(
@@ -223,6 +228,14 @@ describe('MusicLibrary', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Radio' }));
 
     expect(window.location.search).toContain('listen=radio');
+  });
+
+  it('offers neither podcasts nor radio to a child’s profile', () => {
+    held.isKids = true;
+    renderInAnAddress(<MusicLibrary />);
+
+    expect(screen.queryByRole('button', { name: 'Radio' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Podcasts' })).not.toBeInTheDocument();
   });
 
   it('opens a new playlist', async () => {

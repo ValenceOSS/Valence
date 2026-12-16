@@ -49,7 +49,7 @@ const statusOf = (
  * watching together and notifications. A step is done once they take it, or once the app can see it
  * has been done, a passkey the account already holds among them. Only to somebody who is not an
  * administrator and has not put the list away, or been through the older welcome tour, on this
- * device, and only while something on it is still left to do: skipping or finishing the last step
+ * device, never to a kids' profile, and only while something on it is still left to do: skipping or finishing the last step
  * puts it away, as skipping them all does.
  *
  * @param accountId - Who is signed in.
@@ -68,7 +68,13 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
   const isPushOn = howToPush.data?.preferences.some((one) => one.push) ?? false;
   const canPush = pushKey !== '' && canReceivePush();
 
-  if (isLoading || mayAdminister || progress.isDismissed || hasSeenTour(accountId)) {
+  if (
+    isLoading ||
+    mayAdminister ||
+    watcher?.isKids === true ||
+    progress.isDismissed ||
+    hasSeenTour(accountId)
+  ) {
     return null;
   }
 

@@ -22,6 +22,7 @@ import { registerListeningRoutes } from '@ValenceServer/books/registerListeningR
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
+import { screenTimeRefusalFor } from '@ValenceServer/screenTime/screenTimeRefusalFor';
 import { narrowAsAsked } from '@ValenceServer/images/narrowAsAsked';
 import { coverTagOf } from '@ValenceServer/books/coverTagOf';
 import { say } from '@ValenceI18n/say';
@@ -41,6 +42,7 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
     readProfileId,
     bookDevices,
     bookStandings,
+    screenTimeClock,
   } = context;
 
   app.openapi(findBooksRoute, async (context) => {
@@ -154,8 +156,25 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
     });
   });
 
+  /**
+   * The refusal to answer a request for a page of a book with where its reader's screen time is
+   * up or it is bedtime, or nothing where they may read on.
+   *
+   * @param headers - The request's headers.
+   * @param bookId - The book.
+   * @returns The refusal, or nothing.
+   */
+  const overScreenTime = async (headers: Headers, bookId: string) =>
+    screenTimeRefusalFor(screenTimeClock, await readProfileId(headers), null, 'reading', bookId);
+
   app.openapi(readBookPageRoute, async (context) => {
     const { bookId, chapterId, page } = context.req.valid('param');
+    const refusal = await overScreenTime(context.req.raw.headers, bookId);
+
+    if (refusal !== null) {
+      return Response.json(refusal, { status: 403 });
+    }
+
     const { width } = context.req.valid('query');
     const read =
       books === undefined || !(await bookInReach(context.req.raw.headers, bookId, chapterId))
@@ -186,6 +205,12 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(readBookDocumentRoute, async (context) => {
     const { bookId, chapterId } = context.req.valid('param');
+    const refusal = await overScreenTime(context.req.raw.headers, bookId);
+
+    if (refusal !== null) {
+      return Response.json(refusal, { status: 403 });
+    }
+
     const document =
       books === undefined || !(await bookInReach(context.req.raw.headers, bookId, chapterId))
         ? null
@@ -208,6 +233,12 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(readBookTextRoute, async (context) => {
     const { bookId, chapterId } = context.req.valid('param');
+    const refusal = await overScreenTime(context.req.raw.headers, bookId);
+
+    if (refusal !== null) {
+      return Response.json(refusal, { status: 403 });
+    }
+
     const { from, html } = context.req.valid('query');
     const lines =
       books === undefined || !(await bookInReach(context.req.raw.headers, bookId, chapterId))
@@ -284,6 +315,14 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
       isInReach: bookInReach,
       streamFile: streamBookFile,
       standings: bookStandings,
+      refusalToPlay: async (headers, chapterId) =>
+        screenTimeRefusalFor(
+          screenTimeClock,
+          await readProfileId(headers),
+          null,
+          'books',
+          chapterId,
+        ),
     });
   }
 

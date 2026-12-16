@@ -158,6 +158,43 @@ describe('OptionMenu', () => {
     expect(screen.getByRole('button', { name: 'Playback speed' })).toBeDisabled();
   });
 
+  it('draws its control as a whole row of a list, laid out by what it is given', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <OptionMenu
+        label="Playback speed"
+        trigger={<span>Speed 1x</span>}
+        groups={[speed()]}
+        triggerShape="row"
+      />,
+    );
+
+    const row = screen.getByRole('button', { name: 'Playback speed' });
+
+    expect(row).toHaveTextContent('Speed 1x');
+    expect(row).toHaveClass('group', 'w-full', 'text-start');
+    expect(row).not.toHaveClass('size-8');
+
+    await user.click(row);
+
+    expect(await screen.findByRole('menuitemradio', { name: '2x' })).toBeInTheDocument();
+  });
+
+  it('cannot be opened while disabled when drawn as a row', () => {
+    render(
+      <OptionMenu
+        label="Playback speed"
+        trigger={<span>Speed 1x</span>}
+        groups={[speed()]}
+        triggerShape="row"
+        isDisabled
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Playback speed' })).toBeDisabled();
+  });
+
   describe('in fullscreen', () => {
     /**
      * Says an element is fullscreen the way a browser reports it.

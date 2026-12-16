@@ -22,6 +22,7 @@ const colours = {
   danger: palette.danger,
   onDanger: palette.onDanger,
   success: palette.success,
+  warning: palette.warning,
   scrim: palette.scrim,
   onScrim: palette.onScrim,
 } as const;

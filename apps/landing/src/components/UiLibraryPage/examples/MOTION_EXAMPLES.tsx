@@ -11,6 +11,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { Reveal } from '@ValenceUI/Reveal';
 import { RevealItem } from '@ValenceUI/RevealItem';
 import { TideGround } from '@ValenceUI/TideGround';
+import { EasedSwapDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/EasedSwapDemo';
 import { AnimatedHeightDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/AnimatedHeightDemo';
 import { FormattedNumberDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/FormattedNumberDemo';
 import { HoverHighlightDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/HoverHighlightDemo';
@@ -36,6 +37,12 @@ const MOTION_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
     {
       title: 'Eases to what it holds',
       render: () => <AnimatedHeightDemo />,
+    },
+  ],
+  EasedSwap: [
+    {
+      title: 'A button giving way to its form',
+      render: () => <EasedSwapDemo />,
     },
   ],
   MenuPages: [

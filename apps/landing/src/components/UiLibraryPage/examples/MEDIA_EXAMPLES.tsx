@@ -16,6 +16,7 @@ import { MonogramArt } from '@ValenceUI/MonogramArt';
 import { NavBar } from '@ValenceUI/NavBar';
 import { QrCode } from '@ValenceUI/QrCode';
 import { Rail } from '@ValenceUI/Rail';
+import { RoundArtCard } from '@ValenceUI/RoundArtCard';
 import { FramedPicture } from '@ValenceUI/FramedPicture';
 import { PictureFramerDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/PictureFramerDemo';
 import { VideoSurfaceDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/VideoSurfaceDemo';
@@ -147,6 +148,17 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
             watchedFraction={0.55}
             onSelect={nothing}
           />
+        </div>
+      ),
+    },
+  ],
+  RoundArtCard: [
+    {
+      title: 'Round, with the name where a logo would be',
+      render: () => (
+        <div className="grid w-full max-w-sm grid-cols-2 gap-4">
+          <RoundArtCard title="Picked for you" imageUrl={ART} onSelect={nothing} />
+          <RoundArtCard title="Recently added" imageUrl={WIDE_ART} onSelect={nothing} />
         </div>
       ),
     },

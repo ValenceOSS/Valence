@@ -2,7 +2,7 @@ import type { AHomeShelfProps } from './AHomeShelf.types';
 
 /**
  * Whether a home shelf would be drawn just as it was: the same row, or the same programmes coming
- * up, with the same things to draw it from. A row is the same row however the page wraps it, so a
+ * up, with the same things to draw it from, at the same size. A row is the same row however the page wraps it, so a
  * page that puts its rows together again without changing one does not draw that one again.
  *
  * @param was - What the shelf was drawn from.
@@ -26,7 +26,8 @@ const isDrawnAlike = (was: AHomeShelfProps, now: AHomeShelfProps): boolean => {
     was.flagOf === now.flagOf &&
     was.onLookAt === now.onLookAt &&
     was.onDismiss === now.onDismiss &&
-    was.onHoldGenre === now.onHoldGenre
+    was.onHoldGenre === now.onHoldGenre &&
+    (was.drawsPosters ?? false) === (now.drawsPosters ?? false)
   );
 };
 

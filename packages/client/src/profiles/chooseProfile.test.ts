@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
@@ -22,6 +23,7 @@ const PROFILE: ViewerProfile = {
   language: null,
   isOwner: false,
   hasPin: true,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -29,7 +31,10 @@ const PROFILE: ViewerProfile = {
 
 const COULD_NOT = 'Couldn’t do that. Try again in a moment.';
 
-const refuseWith = (status: number, body: { error: string; needs?: 'pin' | 'newPin' }) => {
+const refuseWith = (
+  status: number,
+  body: { error: string; needs?: 'pin' | 'newPin' | 'newPinWithPassword' },
+) => {
   fetchMock.mockResolvedValue(Response.json(body, { status }));
 };
 
@@ -43,12 +48,12 @@ afterEach(() => {
 });
 
 describe('chooseProfile', () => {
-  it('chooses the profile, sending nothing where nothing was given', async () => {
+  it('chooses the profile, sending no proof where none was given', async () => {
     await expect(chooseProfile(PROFILE.id)).resolves.toEqual({ kind: 'chosen', profile: PROFILE });
     expect(fetchMock).toHaveBeenCalledWith(`/api/profiles/${PROFILE.id}/choose`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: '{}',
+      body: '{"understands":["pin","newPin","newPinWithPassword"]}',
     });
   });
 
@@ -56,8 +61,20 @@ describe('chooseProfile', () => {
     await chooseProfile('kid', { pin: '1234' });
     await chooseProfile('kid', { password: 'secret', newPin: '4321' });
 
-    expect(fetchMock.mock.calls[0]?.[1]?.body).toBe('{"pin":"1234"}');
-    expect(fetchMock.mock.calls[1]?.[1]?.body).toBe('{"password":"secret","newPin":"4321"}');
+    expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(
+      '{"pin":"1234","understands":["pin","newPin","newPinWithPassword"]}',
+    );
+    expect(fetchMock.mock.calls[1]?.[1]?.body).toBe(
+      '{"password":"secret","newPin":"4321","understands":["pin","newPin","newPinWithPassword"]}',
+    );
+  });
+
+  it('asks only to check the choice where it is told to', async () => {
+    await chooseProfile('kid', { pin: '1234' }, true);
+
+    expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(
+      '{"pin":"1234","understands":["pin","newPin","newPinWithPassword"],"isOnlyChecking":true}',
+    );
   });
 
   it('keeps a profile’s id from reaching past its own place in the address', async () => {
@@ -102,6 +119,15 @@ describe('chooseProfile', () => {
     await expect(chooseProfile('kid')).resolves.toEqual({
       kind: 'needsNewPin',
       reason: 'Choose a PIN for this profile.',
+    });
+  });
+
+  it('asks for the account’s password and a new PIN, saying why, where the profile needs a PIN', async () => {
+    refuseWith(403, { error: 'This profile needs a PIN.', needs: 'newPinWithPassword' });
+
+    await expect(chooseProfile('grown-up')).resolves.toEqual({
+      kind: 'needsPassword',
+      reason: 'This profile needs a PIN.',
     });
   });
 

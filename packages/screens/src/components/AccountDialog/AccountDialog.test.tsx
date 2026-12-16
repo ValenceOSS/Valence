@@ -325,6 +325,16 @@ describe('what each client and server offers', () => {
     expect(await within(theList()).findByRole('button', { name: 'Downloads' })).toBeInTheDocument();
   });
 
+  it('keeps downloads from a child’s profile, even in the desktop app or by address', async () => {
+    installATestClient({ thisClientKind: () => 'desktop' });
+    answerWith({ ...PROFILE, isKids: true });
+
+    draw('downloads');
+
+    expect(await screen.findByText('The profile page')).toBeInTheDocument();
+    expect(within(theList()).queryByRole('button', { name: 'Downloads' })).not.toBeInTheDocument();
+  });
+
   it('keeps downloads from a browser otherwise', async () => {
     draw();
 

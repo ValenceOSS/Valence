@@ -27,6 +27,10 @@ const releaseCalendarRoute = createRoute({
       description: 'Not signed in',
       content: { 'application/json': { schema: CalendarRefusal } },
     },
+    403: {
+      description: 'A child profile is watching, which has no calendar',
+      content: { 'application/json': { schema: CalendarRefusal } },
+    },
   },
 });
 

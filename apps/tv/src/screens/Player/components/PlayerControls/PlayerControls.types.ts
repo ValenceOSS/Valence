@@ -23,6 +23,7 @@ type PlayerControlsProps = {
   onNext: (() => void) | null;
   shuffle?: { isOn: boolean; onToggle: () => void } | null;
   onTouched: () => void;
+  screenTimeNote?: string | null;
 };
 
 export type { PlayerControlsProps };

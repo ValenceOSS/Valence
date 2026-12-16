@@ -17,7 +17,8 @@ import type { SegmentedRowProps } from './SegmentedRow.types';
  * @param label - What the choice is about, read out to anybody who cannot see it.
  * @param size - How large the track stands.
  * @param tone - How the chosen one is lit: inverted where the row is where you are, and tinted
- *   where it is a setting inside a dialog rather than a place to go.
+ *   where it is a setting inside a dialog rather than a place to go, or a card like the rows
+ *   around it where it sits among a menu's cards.
  * @param items - The choices, in the order they should be offered; one marked absent is drawn
  *   fainter, for a choice that can be made but which this server has nothing behind, and one given an
  *   icon carries it before its words, coloured as asked, for choices that each have a mark of their own.
@@ -75,7 +76,7 @@ const SegmentedRow = ({
         {item.icon === undefined ? null : (
           <Icon of={item.icon} size={14} className={cn('relative me-1.5', item.iconClassName)} />
         )}
-        {item.label}
+        <span className={SEGMENTED.tones[tone].words}>{item.label}</span>
       </Button>
     ))}
   </div>
