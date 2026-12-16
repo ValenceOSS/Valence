@@ -125,7 +125,9 @@ describe('ArtistDiscography', () => {
 
     expect(window.location.search).toContain('ask=');
 
-    window.history.replaceState(null, '', '/');
+    act(() => {
+      window.history.replaceState(null, '', '/');
+    });
 
     await userEvent.click(screen.getByRole('button', { name: 'Request Missing Album' }));
 

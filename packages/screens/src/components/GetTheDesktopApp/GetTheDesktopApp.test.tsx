@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
@@ -23,8 +23,10 @@ const drawIt = (waitsMs: number) => render(<GetTheDesktopApp waitsMs={waitsMs} /
  * Lets everything already due on the page happen.
  */
 const settle = async (): Promise<void> => {
-  await new Promise((done) => {
-    setTimeout(done, 0);
+  await act(async () => {
+    await new Promise((done) => {
+      setTimeout(done, 0);
+    });
   });
 };
 

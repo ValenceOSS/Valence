@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -54,6 +54,18 @@ const asTheDesktopClient = () => {
   document.documentElement.dataset['valenceDesktop'] = 'true';
 };
 
+/**
+ * Opens the offline app under a title, and lets what it reads from the device and the bar opening its
+ * places finish before handing it over.
+ *
+ * @param title - What this Valence is called.
+ */
+const open = async (title: string) => {
+  renderInAnAddress(<OfflineApp title={title} />);
+
+  await act(async () => {});
+};
+
 beforeEach(() => {
   installATestClient();
 });
@@ -64,42 +76,42 @@ afterEach(() => {
 });
 
 describe('OfflineApp', () => {
-  it('says which Valence this is, even with no server to ask', () => {
-    renderInAnAddress(<OfflineApp title="Kestrel" />);
+  it('says which Valence this is, even with no server to ask', async () => {
+    await open('Kestrel');
 
     expect(screen.getByText('Kestrel')).toBeInTheDocument();
   });
 
-  it('says it is offline', () => {
-    renderInAnAddress(<OfflineApp title="Valence" />);
+  it('says it is offline', async () => {
+    await open('Valence');
 
     expect(screen.getByText('Offline')).toBeInTheDocument();
   });
 
-  it('says the server cannot be reached when that is why', () => {
+  it('says the server cannot be reached when that is why', async () => {
     installATestClient({ reachability: outOfReach });
 
-    renderInAnAddress(<OfflineApp title="Valence" />);
+    await open('Valence');
 
     expect(screen.getByText(/Can’t reach Valence/)).toBeInTheDocument();
   });
 
-  it('says it was asked for when the server is answering fine', () => {
-    renderInAnAddress(<OfflineApp title="Valence" />);
+  it('says it was asked for when the server is answering fine', async () => {
+    await open('Valence');
 
     expect(screen.getByText(/You turned on offline mode/)).toBeInTheDocument();
   });
 
-  it('offers no way back while there is nothing to go back to', () => {
+  it('offers no way back while there is nothing to go back to', async () => {
     installATestClient({ reachability: outOfReach });
 
-    renderInAnAddress(<OfflineApp title="Valence" />);
+    await open('Valence');
 
     expect(screen.queryByRole('button', { name: /online|Reconnect/ })).not.toBeInTheDocument();
   });
 
-  it('offers the way back once the server is answering', () => {
-    renderInAnAddress(<OfflineApp title="Valence" />);
+  it('offers the way back once the server is answering', async () => {
+    await open('Valence');
 
     expect(screen.getByRole('button', { name: /Reconnect|Go back online/ })).toBeInTheDocument();
   });
@@ -107,7 +119,7 @@ describe('OfflineApp', () => {
   it('shows what is on the disk', async () => {
     installATestClient({ held: aFakeHeldFiles([aFile()]).held });
 
-    renderInAnAddress(<OfflineApp title="Valence" />);
+    await open('Valence');
 
     await waitFor(() => {
       expect(screen.getByText('The Third Man')).toBeInTheDocument();
@@ -117,7 +129,7 @@ describe('OfflineApp', () => {
   it('offers no search, no account and no admin, because none of them exist here', async () => {
     installATestClient({ held: aFakeHeldFiles([aFile()]).held });
 
-    renderInAnAddress(<OfflineApp title="Valence" />);
+    await open('Valence');
 
     await waitFor(() => {
       expect(screen.getByText('The Third Man')).toBeInTheDocument();
@@ -130,7 +142,7 @@ describe('OfflineApp', () => {
   it('plays one when it is chosen, and comes back again', async () => {
     installATestClient({ held: aFakeHeldFiles([aFile()]).held });
 
-    renderInAnAddress(<OfflineApp title="Valence" />);
+    await open('Valence');
 
     await userEvent.click(await screen.findByRole('button', { name: /^The Third Man/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Stop playing The Third Man' }));
@@ -143,7 +155,7 @@ describe('OfflineApp', () => {
 
     installATestClient({ held: files.held });
 
-    renderInAnAddress(<OfflineApp title="Valence" />);
+    await open('Valence');
 
     await waitFor(() => {
       expect(screen.getByText('The Third Man')).toBeInTheDocument();
@@ -165,17 +177,17 @@ describe('OfflineApp', () => {
     forgetTheKeptListening();
     await theKeptListening().keep(aKeptListening());
 
-    renderInAnAddress(<OfflineApp title="Valence" />);
+    await open('Valence');
 
     expect(screen.getByRole('heading', { name: 'Music and audiobooks' })).toBeInTheDocument();
     expect(screen.getByText('Even In Arcadia')).toBeInTheDocument();
   });
 
-  it('offers a way out to somebody stranded, which is when there is nothing else to press', () => {
+  it('offers a way out to somebody stranded, which is when there is nothing else to press', async () => {
     asTheDesktopClient();
     installATestClient({ reachability: outOfReach });
 
-    renderInAnAddress(<OfflineApp title="Kestrel" />);
+    await open('Kestrel');
 
     expect(screen.getByRole('button', { name: /Change server/ })).toBeInTheDocument();
   });
@@ -188,7 +200,7 @@ describe('OfflineApp', () => {
 
     document.addEventListener('valence:change-server', asked);
 
-    renderInAnAddress(<OfflineApp title="Kestrel" />);
+    await open('Kestrel');
 
     await userEvent.click(screen.getByRole('button', { name: /Change server/ }));
 
@@ -197,18 +209,18 @@ describe('OfflineApp', () => {
     expect(asked).toHaveBeenCalledTimes(1);
   });
 
-  it('offers it in a browser to nobody, since a browser is already where it was opened', () => {
+  it('offers it in a browser to nobody, since a browser is already where it was opened', async () => {
     installATestClient({ reachability: outOfReach });
 
-    renderInAnAddress(<OfflineApp title="Kestrel" />);
+    await open('Kestrel');
 
     expect(screen.queryByRole('button', { name: /Change server/ })).not.toBeInTheDocument();
   });
 
-  it('still offers to go back online where the server is answering again', () => {
+  it('still offers to go back online where the server is answering again', async () => {
     asTheDesktopClient();
 
-    renderInAnAddress(<OfflineApp title="Kestrel" />);
+    await open('Kestrel');
 
     expect(screen.getByRole('button', { name: /Reconnect|Go back online/ })).toBeInTheDocument();
   });

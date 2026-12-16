@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -130,7 +130,7 @@ describe('BookRail', () => {
       <BookRail libraryId="shelf" title="Books" onOpen={vi.fn()} />,
     );
 
-    await vi.waitFor(
+    await waitFor(
       () => {
         expect(container.querySelector('[class*="Skeleton"], .animate-pulse')).toBeNull();
       },

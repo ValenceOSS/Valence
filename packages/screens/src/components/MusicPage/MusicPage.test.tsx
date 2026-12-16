@@ -106,14 +106,13 @@ describe('MusicPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('gives the lyrics the whole height of the page, so their glow reaches its top edge', () => {
+  it('gives the lyrics the whole height of the page, so their glow reaches its top edge', async () => {
     window.history.pushState(null, '', '/music?listen=lyrics');
 
     renderInAnAddress(<MusicPage />);
 
+    expect(await screen.findByRole('button', { name: /Liked Songs/ })).toBeInTheDocument();
     expect(document.querySelector('.relative.flex.flex-col')).not.toHaveClass('pt-2');
-
-    window.history.pushState(null, '', '/');
   });
 
   it('sets a display name so devtools can identify it', () => {

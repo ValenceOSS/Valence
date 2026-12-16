@@ -257,7 +257,7 @@ describe('BookDialog', () => {
     serve([], { ...A_BOOK, hasText: true, hasAudio: true });
     open({ onListen });
 
-    await vi.waitFor(
+    await waitFor(
       () => {
         expect(screen.getByRole('button', { name: 'Read' })).toBeEnabled();
       },

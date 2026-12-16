@@ -111,7 +111,7 @@ describe('MusicFeature', () => {
     ).toBeInTheDocument();
   });
 
-  it('moves on to the next slide by itself', () => {
+  it('moves on to the next slide by itself', async () => {
     vi.useFakeTimers();
 
     try {
@@ -129,8 +129,8 @@ describe('MusicFeature', () => {
         />,
       );
 
-      act(() => {
-        vi.advanceTimersByTime(8000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(8000);
       });
 
       expect(screen.getByRole('heading', { name: 'Sundowning' })).toBeInTheDocument();

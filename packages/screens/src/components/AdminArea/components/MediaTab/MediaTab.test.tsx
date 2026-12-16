@@ -114,12 +114,16 @@ describe('MediaTab', () => {
     });
   });
 
-  it('offers no delete or move to whoever may not delete media', () => {
+  it('offers no delete or move to whoever may not delete media', async () => {
     render(
       <QueryClientProvider client={new QueryClient()}>
         <MediaTab libraries={LIBRARIES} mayDelete={false} {...HANDLERS} />
       </QueryClientProvider>,
     );
+
+    await waitFor(() => {
+      expect(drawn.props.at(-1)?.stillReading?.files).toBe(false);
+    });
 
     expect(drawn.props.at(-1)?.onDelete).toBeUndefined();
     expect(drawn.props.at(-1)?.onMoved).toBeUndefined();

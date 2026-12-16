@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreviewMomentPicker } from './PreviewMomentPicker';
@@ -46,7 +46,7 @@ const sheet: Trickplay = {
   ],
 };
 
-const draw = (overrides: Partial<Parameters<typeof PreviewMomentPicker>[0]> = {}) => {
+const draw = async (overrides: Partial<Parameters<typeof PreviewMomentPicker>[0]> = {}) => {
   const onClose = vi.fn();
   const onChanged = vi.fn();
 
@@ -63,6 +63,10 @@ const draw = (overrides: Partial<Parameters<typeof PreviewMomentPicker>[0]> = {}
     />,
   );
 
+  await waitFor(() => {
+    expect(asked.fetchTrickplay).toHaveBeenCalledWith('media-1');
+  });
+
   return { onClose, onChanged };
 };
 
@@ -77,32 +81,32 @@ beforeEach(() => {
 });
 
 describe('PreviewMomentPicker', () => {
-  it('starts where the automatic clip would, a fifth of the way in', () => {
-    draw();
+  it('starts where the automatic clip would, a fifth of the way in', async () => {
+    await draw();
 
     expect(slider()).toHaveAttribute('aria-valuenow', '1440');
   });
 
-  it('starts at the moment already chosen, where there is one', () => {
-    draw({ current: { atSeconds: 90, durationSeconds: null } });
+  it('starts at the moment already chosen, where there is one', async () => {
+    await draw({ current: { atSeconds: 90, durationSeconds: null } });
 
     expect(slider()).toHaveAttribute('aria-valuenow', '90');
   });
 
   it('shows the frame under the handle, not only under the pointer', async () => {
-    draw({ current: { atSeconds: 15, durationSeconds: null } });
+    await draw({ current: { atSeconds: 15, durationSeconds: null } });
 
     expect(await screen.findByRole('img', { name: 'Preview at 0:15' })).toBeInTheDocument();
   });
 
-  it('puts the end handle the chosen length after the start', () => {
-    draw({ current: { atSeconds: 15, durationSeconds: 30 } });
+  it('puts the end handle the chosen length after the start', async () => {
+    await draw({ current: { atSeconds: 15, durationSeconds: 30 } });
 
     expect(endSlider()).toHaveAttribute('aria-valuenow', '45');
   });
 
-  it('opens with the handles five minutes apart where no length was chosen, not on top of each other', () => {
-    draw({ current: { atSeconds: 15, durationSeconds: null } });
+  it('opens with the handles five minutes apart where no length was chosen, not on top of each other', async () => {
+    await draw({ current: { atSeconds: 15, durationSeconds: null } });
 
     expect(endSlider()).toHaveAttribute('aria-valuenow', '315');
   });
@@ -110,9 +114,11 @@ describe('PreviewMomentPicker', () => {
   it('carries the start along when the end is pulled more than five minutes away', async () => {
     const user = userEvent.setup();
 
-    draw({ current: { atSeconds: 15, durationSeconds: 300 } });
+    await draw({ current: { atSeconds: 15, durationSeconds: 300 } });
 
-    endSlider().focus();
+    act(() => {
+      endSlider().focus();
+    });
     await user.keyboard('{ArrowRight}');
 
     expect(endSlider()).toHaveAttribute('aria-valuenow', '316');
@@ -122,9 +128,11 @@ describe('PreviewMomentPicker', () => {
   it('carries the end along when the start is pulled more than five minutes away', async () => {
     const user = userEvent.setup();
 
-    draw({ current: { atSeconds: 15, durationSeconds: 300 } });
+    await draw({ current: { atSeconds: 15, durationSeconds: 300 } });
 
-    slider().focus();
+    act(() => {
+      slider().focus();
+    });
     await user.keyboard('{ArrowLeft}');
 
     expect(slider()).toHaveAttribute('aria-valuenow', '14');
@@ -132,7 +140,7 @@ describe('PreviewMomentPicker', () => {
   });
 
   it('shows the frames the clip starts and ends on with no time drawn over them', async () => {
-    draw({ current: { atSeconds: 5, durationSeconds: 10 } });
+    await draw({ current: { atSeconds: 5, durationSeconds: 10 } });
 
     expect(await screen.findByRole('img', { name: 'Preview at 0:05' })).toBeInTheDocument();
     expect(await screen.findByRole('img', { name: 'Preview at 0:15' })).toBeInTheDocument();
@@ -142,7 +150,7 @@ describe('PreviewMomentPicker', () => {
   it('holds the space of the frames when the item has no thumbnails yet', async () => {
     asked.fetchTrickplay.mockResolvedValue(null);
 
-    draw({ current: { atSeconds: 15, durationSeconds: null } });
+    await draw({ current: { atSeconds: 15, durationSeconds: null } });
 
     await waitFor(() => {
       expect(asked.fetchTrickplay).toHaveBeenCalledWith('media-1');
@@ -157,9 +165,11 @@ describe('PreviewMomentPicker', () => {
 
     asked.setPreviewMoment.mockResolvedValue(kept);
 
-    const { onChanged, onClose } = draw({ current: { atSeconds: 90, durationSeconds: 24 } });
+    const { onChanged, onClose } = await draw({ current: { atSeconds: 90, durationSeconds: 24 } });
 
-    endSlider().focus();
+    act(() => {
+      endSlider().focus();
+    });
     await user.keyboard('{ArrowRight}');
     await user.click(screen.getByRole('button', { name: 'Use this moment' }));
 
@@ -178,7 +188,7 @@ describe('PreviewMomentPicker', () => {
 
     asked.setPreviewMoment.mockResolvedValue({ atSeconds: 1440, durationSeconds: null });
 
-    draw({ current: { atSeconds: 1440, durationSeconds: 24 } });
+    await draw({ current: { atSeconds: 1440, durationSeconds: 24 } });
 
     await user.click(screen.getByRole('button', { name: 'Use this moment' }));
 
@@ -195,7 +205,7 @@ describe('PreviewMomentPicker', () => {
 
     asked.clearPreviewMoment.mockResolvedValue(true);
 
-    const { onChanged, onClose } = draw({ current: { atSeconds: 90, durationSeconds: 8 } });
+    const { onChanged, onClose } = await draw({ current: { atSeconds: 90, durationSeconds: 8 } });
 
     await user.click(screen.getByRole('button', { name: 'Reset to automatic' }));
 
@@ -206,8 +216,8 @@ describe('PreviewMomentPicker', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  it('offers no way back to automatic while the preview already is', () => {
-    draw();
+  it('offers no way back to automatic while the preview already is', async () => {
+    await draw();
 
     expect(screen.queryByRole('button', { name: 'Reset to automatic' })).not.toBeInTheDocument();
   });
@@ -217,7 +227,7 @@ describe('PreviewMomentPicker', () => {
 
     asked.setPreviewMoment.mockResolvedValue({ problem: 'That is past the end of the film.' });
 
-    const { onClose } = draw();
+    const { onClose } = await draw();
 
     await user.click(screen.getByRole('button', { name: 'Use this moment' }));
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { SubtitleCues } from './SubtitleCues';
 import { DEFAULT_CAPTION_STYLE } from '@ValenceClient/playback/captionStyle';
@@ -130,12 +130,24 @@ const aVideoShowing = (width: number, height: number) => {
   return video;
 };
 
-const framesGoBy = () =>
-  new Promise((resolve) => {
-    setTimeout(resolve, 120);
+/**
+ * Hands the drawing of frames to the test, so a frame is only drawn while the test lets time pass.
+ */
+const holdTheFrames = () => {
+  vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
+};
+
+/**
+ * Draws the frames of a few moments, for a test holding them.
+ */
+const framesGoBy = async () => {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(120);
   });
+};
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -214,6 +226,7 @@ describe('SubtitleCues', () => {
   });
 
   it('lets go of a line as soon as the timing is nudged past it', async () => {
+    holdTheFrames();
     served(A_FILE);
     const video = aVideoAt(2);
 
@@ -248,6 +261,7 @@ describe('SubtitleCues', () => {
   });
 
   it('never draws a newly chosen track at a moment the film has already left', async () => {
+    holdTheFrames();
     const asked: string[] = [];
 
     vi.stubGlobal(

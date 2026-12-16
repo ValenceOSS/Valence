@@ -93,15 +93,17 @@ afterEach(() => {
 
 /**
  * Runs the frames that would be drawn over a stretch of time, since the turning is counted in
- * frames rather than by a timer.
+ * frames rather than by a timer, and waits for a slide that turned away to finish leaving.
  */
-const frames = (milliseconds: number) => {
-  act(() => {
+const frames = async (milliseconds: number) => {
+  await act(async () => {
     for (let passed = 0; passed < milliseconds; passed += 16) {
       for (const tick of ticks) {
         tick(passed, 16);
       }
     }
+
+    await Promise.resolve();
   });
 };
 
@@ -217,12 +219,12 @@ describe('Hero', () => {
     expect(previewMock).toHaveBeenCalledWith(expect.objectContaining({ isHeld: false }));
   });
 
-  it('holds still while something is standing over the page', () => {
+  it('holds still while something is standing over the page', async () => {
     const uncover = coverPage();
 
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
-    frames(500);
+    await frames(500);
 
     expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
 
@@ -230,28 +232,28 @@ describe('Hero', () => {
       uncover();
     });
 
-    frames(150);
+    await frames(150);
 
     expect(screen.getByRole('heading', { name: 'Dune' })).toBeInTheDocument();
   });
 
-  it('moves on after a while', () => {
+  it('moves on after a while', async () => {
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
-    frames(150);
+    await frames(150);
 
     expect(screen.getByRole('heading', { name: 'Dune' })).toBeInTheDocument();
   });
 
-  it('comes back round to the beginning', () => {
+  it('comes back round to the beginning', async () => {
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
-    frames(150);
+    await frames(150);
 
     expect(screen.getByRole('heading', { name: 'Dune' })).toBeInTheDocument();
 
-    frames(150);
-    frames(150);
+    await frames(150);
+    await frames(150);
 
     expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
   });
@@ -261,7 +263,7 @@ describe('Hero', () => {
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
     await user.hover(screen.getByRole('button', { name: /Play/ }));
-    frames(500);
+    await frames(500);
 
     expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
   });
@@ -272,7 +274,7 @@ describe('Hero', () => {
 
     await user.hover(screen.getByText('preview'));
 
-    frames(150);
+    await frames(150);
 
     expect(screen.getByRole('heading', { name: 'Dune' })).toBeInTheDocument();
   });
@@ -304,12 +306,12 @@ describe('Hero', () => {
 
     expect(await screen.findByRole('heading', { name: 'Sicario' })).toBeInTheDocument();
 
-    frames(150);
+    await frames(150);
 
     expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
   });
 
-  it('holds still while someone is tabbing through it', () => {
+  it('holds still while someone is tabbing through it', async () => {
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
     act(() => {
@@ -317,25 +319,25 @@ describe('Hero', () => {
       screen.getByRole('button', { name: /Play/ }).focus();
     });
 
-    frames(500);
+    await frames(500);
 
     expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
   });
 
-  it('starts still for somebody who asked for less motion', () => {
+  it('starts still for somebody who asked for less motion', async () => {
     renderInAnAddress(
       <MotionConfig reducedMotion="always">
         <Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />
       </MotionConfig>,
     );
 
-    frames(500);
+    await frames(500);
 
     expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
     expect(previewMock).toHaveBeenLastCalledWith(expect.objectContaining({ isHeld: true }));
   });
 
-  it('never rotates when there is only one thing to show', () => {
+  it('never rotates when there is only one thing to show', async () => {
     renderInAnAddress(
       <Hero
         items={[items[0] ?? item('a', 'Arrival')]}
@@ -345,7 +347,7 @@ describe('Hero', () => {
       />,
     );
 
-    frames(500);
+    await frames(500);
 
     expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Show / })).not.toBeInTheDocument();

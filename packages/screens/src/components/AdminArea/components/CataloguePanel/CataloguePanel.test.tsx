@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aCatalogueEntry } from '@ValenceClient/testing/aCatalogueEntry';
@@ -201,12 +201,16 @@ describe('CataloguePanel', () => {
       aPanel();
 
       expect(await screen.findByText('Held Film')).toBeInTheDocument();
-      await vi.advanceTimersByTimeAsync(1000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000);
+      });
 
       const before = catalogue.reads;
 
       failing.count = 1;
-      await vi.advanceTimersByTimeAsync(31_000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(31_000);
+      });
 
       await waitFor(() => {
         expect(catalogue.reads).toBeGreaterThan(before);

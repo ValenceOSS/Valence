@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -141,6 +141,8 @@ const detail = (seasons: { seasonNumber: number; episodes: number[] }[]): ShowDe
 
 beforeEach(() => {
   fetchShowMock.mockReset();
+  fetchAskableMock.mockReset();
+  fetchAskableMock.mockResolvedValue(aCatalogueTitleDetail({ kind: 'series', id: '95396' }));
   collectionsMock.mockReset();
   collectionsMock.mockResolvedValue([]);
 });
@@ -931,10 +933,14 @@ describe('ShowDialog', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('draws nothing at all when no show is open', () => {
+  it('draws nothing at all when no show is open', async () => {
     const { container } = renderInAnAddress(
       <ShowDialog show={null} onClose={vi.fn()} onPlay={vi.fn()} />,
     );
+
+    await act(async () => {
+      await Promise.resolve();
+    });
 
     expect(container).toBeEmptyDOMElement();
   });
@@ -1068,10 +1074,14 @@ describe('what the header says about a series', () => {
     expect(await screen.findByText(`Like ${summary.coverMediaId}`)).toBeInTheDocument();
   });
 
-  it('draws nothing at all without a series to draw', () => {
+  it('draws nothing at all without a series to draw', async () => {
     const { container } = renderInAnAddress(
       <ShowDialog show={null} onClose={vi.fn()} onPlay={vi.fn()} />,
     );
+
+    await act(async () => {
+      await Promise.resolve();
+    });
 
     expect(container).toBeEmptyDOMElement();
   });
