@@ -1,16 +1,15 @@
 name: 'Release: Prepare'
 
-# Keeps a release open as a pull request, and cuts it when somebody merges that.
+# Keeps the next release open as a pull request, brought up to date on every push to main.
 #
 # The version and the changelog are worked out from the commits rather than written by hand, which
 # is the point: the commit messages are already the record, and a hand-maintained changelog is a
-# second record free to disagree with the first. Merging the pull request tags the release and
-# publishes it.
+# second record free to disagree with the first.
 #
-# The build itself is not repeated here. release.yml already knows how to produce the image and the
-# things worth downloading, so this calls it rather than owning a second copy that can drift. It is
-# called rather than triggered, because a tag pushed with the default GITHUB_TOKEN deliberately
-# starts no workflow, and a release nobody built is worse than no release at all.
+# It only ever opens and updates that pull request. Merging it, tagging the release and publishing
+# it are release.yml's, started by hand from the Actions tab, which builds and tests everything from
+# the pull request first and merges it only once that has all passed. Merging the pull request by
+# hand would leave a release nobody built, so it is never merged that way.
 
 on:
   push:
@@ -30,26 +29,9 @@ jobs:
     name: 'Release: Open or update the release pull request'
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
-    outputs:
-      released: ${{ steps.release.outputs.release_created }}
-      tag: ${{ steps.release.outputs.tag_name }}
     steps:
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
-        id: release
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
-
-  build:
-    name: 'Release: Build and publish'
-    needs: propose
-    if: github.repository == 'ValenceOSS/Valence' && (needs.propose.outputs.released == 'true')
-    uses: ./.github/workflows/release.yml
-    with:
-      tag: ${{ needs.propose.outputs.tag }}
-    permissions:
-      actions: write
-      contents: write
-      packages: write
-      pull-requests: read
-    secrets: inherit
+          skip-github-release: true

@@ -2,7 +2,8 @@ name: CI
 
 # One pipeline for every pull request and push to main, its jobs named by category: Validate, Security,
 # Lint, Typecheck, Build and Test, with a test job per package so each shows as its own group.
-# Releases and deployments live in their own workflows and reuse this one's result.
+# Releases and deployments live in their own workflows and reuse this one's result. Started by hand,
+# as release.yml does on the release pull request, it runs everything rather than what changed.
 
 on:
   push:
@@ -53,10 +54,11 @@ jobs:
         env:
           REF: ${{ github.ref_name }}
           BASE: main
+          EVENT: ${{ github.event_name }}
         run: |
           testable='["@valence/i18n","@valence/contracts","@valence/core","@valence/plugin-sdk","@valence/lint","@valence/brand","@valence/transcoder","@valence/ui","@valence/client","@valence/server","@valence/requests","@valence/database","@valence/web","@valence/desktop","@valence/landing","@valence/metrics","@valence/docs","@valence/mobile","@valence/tv","@valence/kodi"]'
 
-          if [ "$REF" = "$BASE" ]; then
+          if [ "$REF" = "$BASE" ] || [ "$EVENT" = "workflow_dispatch" ]; then
             {
               echo 'code=true'
               echo 'rust=true'

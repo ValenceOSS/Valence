@@ -1,43 +1,98 @@
 name: 'Release: Build and publish'
 
-# Cuts a release from a tag: the image, the things worth downloading, and notes written from the
-# commits themselves.
+# Cuts a release, started by hand from the Actions tab once release-please's pull request says what
+# it should be. Everything is built and tested from that pull request before anything is published,
+# and only once it has all passed is the pull request merged, the release tagged and the files and
+# images it already built published. A release that fails part way therefore leaves no tag, no
+# GitHub release and no image tag behind to be cleaned up, and what ships is exactly what was tested.
+#
+# 1. Find the open release pull request, and check it is up to date with main.
+# 2. Run CI on it in full, and the transcoder's tests against the FFmpeg it ships with.
+# 3. Build the images, pushed by digest with no tag, and every file the release carries.
+# 4. Merge the pull request, if main has not moved on since step 1.
+# 5. Have release-please tag it and create the release, then attach the files and tag the images.
+# 6. Announce it, and send the apps to the stores' testing tracks.
+#
+# Run with merge switched off, it stops after step 3: a full rehearsal that publishes nothing.
+#
+# If it fails after merging, re-run its failed jobs rather than starting it again: the files are
+# this run's artefacts, and release-please opens no new release pull request until the merged one
+# has been tagged.
 #
 # Notes come from Conventional Commits rather than being written by hand, because the commit
 # messages are already the record and a hand-written list is a second one that disagrees. The
 # grouping in .github/release.yml decides what lands under which heading.
 
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
-      tag:
-        description: The tag to release, which must already exist
-        required: true
-  # Called by release-please.yml once it has cut the tag. A tag pushed with the default
-  # GITHUB_TOKEN starts no workflow of its own, so the release that made it calls this directly.
-  workflow_call:
-    inputs:
-      tag:
-        description: The tag to release, which must already exist
-        required: true
-        type: string
+      merge:
+        description: Merge the release pull request and publish once everything has passed; off, it only builds and tests
+        type: boolean
+        default: true
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
   cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  # What CI already proved about this commit, rather than every test again on one runner. The commit
-  # a release tags has been through CI on main, so this waits for that run and goes on once it has
-  # passed. Where a later push to main cancelled it, CI is started on the tag itself and waited for.
-  verify:
-    name: 'Release: CI passed on this commit'
+  candidate:
+    name: 'Release: Find the release pull request'
     if: github.repository == 'ValenceOSS/Valence'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      number: ${{ steps.found.outputs.number }}
+      branch: ${{ steps.found.outputs.branch }}
+      sha: ${{ steps.found.outputs.sha }}
+      version: ${{ steps.found.outputs.version }}
+      tag: ${{ steps.found.outputs.tag }}
+    steps:
+      - id: found
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          pr=$(gh pr list --repo "$REPOSITORY" --base main --state open --label 'autorelease: pending' \
+            --json number,headRefName,headRefOid --jq '.[0] // empty')
+          if [ -z "$pr" ]; then
+            echo "::error::No release pull request is open. release-please opens one once main has something to release."
+            exit 1
+          fi
+
+          number=$(jq -r .number <<< "$pr")
+          branch=$(jq -r .headRefName <<< "$pr")
+          sha=$(jq -r .headRefOid <<< "$pr")
+
+          behind=$(gh api "repos/$REPOSITORY/compare/main...$sha" -q .behind_by)
+          if [ "$behind" != "0" ]; then
+            echo "::error::Release pull request #$number is $behind commits behind main. Wait for release-please to bring it up to date, then start this again."
+            exit 1
+          fi
+
+          version=$(gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$REPOSITORY/contents/.release-please-manifest.json?ref=$sha" | jq -r '."."')
+
+          echo "Releasing v$version from #$number ($sha)"
+          {
+            echo "number=$number"
+            echo "branch=$branch"
+            echo "sha=$sha"
+            echo "version=$version"
+            echo "tag=v$version"
+          } >> "$GITHUB_OUTPUT"
+
+  # The release pull request is opened with the default token, which starts no workflow, so CI has
+  # never run on it. It is started here by hand, which runs every job rather than only what changed,
+  # and its result is also the check main's ruleset asks for before the merge below.
+  ci:
+    name: 'Release: CI passed on this commit'
+    needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -47,40 +102,39 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
-          TAG: ${{ inputs.tag || github.ref_name }}
+          BRANCH: ${{ needs.candidate.outputs.branch }}
+          SHA: ${{ needs.candidate.outputs.sha }}
         run: |
-          sha=$(gh api "repos/$REPOSITORY/commits/$TAG" -q .sha)
-          echo "Waiting for CI on $TAG ($sha)"
-          asked=false
+          since=""
 
           for attempt in $(seq 1 85); do
-            runs=$(gh api "repos/$REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$sha&per_page=50" \
-              -q '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")]')
+            runs=$(gh api "repos/$REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SHA&per_page=50" \
+              -q "[.workflow_runs[] | select(.created_at >= \"$since\")]")
 
-            passed=$(echo "$runs" | jq -r '[.[] | select(.conclusion == "success")][0].html_url // empty')
+            passed=$(jq -r '[.[] | select(.conclusion == "success")][0].html_url // empty' <<< "$runs")
             if [ -n "$passed" ]; then
               echo "CI passed on this commit: $passed"
               exit 0
             fi
 
-            running=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
-            failed=$(echo "$runs" | jq -r '[.[] | select(.conclusion == "failure")][0].html_url // empty')
+            running=$(jq '[.[] | select(.status != "completed")] | length' <<< "$runs")
+            failed=$(jq -r '[.[] | select(.conclusion != null and .conclusion != "success")][0].html_url // empty' <<< "$runs")
 
-            if [ "$running" = "0" ] && [ -n "$failed" ]; then
-              echo "::error::CI failed on this commit: $failed"
+            if [ "$running" = "0" ] && [ -n "$since" ] && [ -n "$failed" ]; then
+              echo "::error::CI did not pass on this commit: $failed"
               exit 1
             fi
 
-            if [ "$running" = "0" ] && [ "$asked" = "false" ]; then
-              echo "No CI run is going for this commit, so one is started on $TAG."
-              gh workflow run ci.yml --repo "$REPOSITORY" --ref "$TAG"
-              asked=true
+            if [ "$running" = "0" ] && [ -z "$since" ]; then
+              since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+              echo "Starting CI on $BRANCH ($SHA)"
+              gh workflow run ci.yml --repo "$REPOSITORY" --ref "$BRANCH"
             fi
 
             sleep 30
           done
 
-          echo "::error::CI had not passed on $TAG after 42 minutes."
+          echo "::error::CI had not finished on $SHA after 42 minutes."
           exit 1
 
   # A job of its own, because it needs a different operating system. The transcoder's tests decode
@@ -92,7 +146,7 @@ jobs:
   # branch, so a release is the moment they must.
   verify-rust:
     name: 'Test: Transcoder with FFmpeg'
-    if: github.repository == 'ValenceOSS/Valence'
+    needs: candidate
     runs-on: ubuntu-24.04
     # Read only, and the checkout's token not left behind, in this job and in the native transcoder
     # builds: cargo runs every crate's build script, and none of them has any business holding the
@@ -115,7 +169,7 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.candidate.outputs.sha }}
           persist-credentials: false
 
       # By commit rather than by the branch name, here and below: jobs in this workflow hold tokens
@@ -145,72 +199,65 @@ jobs:
 
       - run: cargo test
 
-  # The tag names the release as "v0.3.0"; the running app should say "0.3.0", the way its own
-  # CHANGELOG and package version already do.
-  version:
-    name: 'Release: Work out the version'
-    if: github.repository == 'ValenceOSS/Valence'
-    runs-on: ubuntu-24.04
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-    steps:
-      - name: Work out the version
-        id: version
-        run: echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
-        env:
-          TAG: ${{ inputs.tag || github.ref_name }}
-
-  image:
-    name: 'Build: Image (${{ matrix.image.name }})'
-    if: github.repository == 'ValenceOSS/Valence'
-    needs: [verify, verify-rust, version]
+  # Two images from one repository: Valence itself, and the optional requests service beside it.
+  # Each is pushed by digest alone, with no tag, so nothing can pull it yet: the tags go on in
+  # `images` below, once the release pull request has merged.
+  #
+  # The version is handed over rather than read off the ref, which here is a commit on the release
+  # pull request with no semver in it to find.
+  image-valence:
+    name: 'Build: Image (valence)'
+    needs: [candidate, ci, verify-rust]
     permissions:
       contents: read
       packages: write
-    # Two images from one repository: Valence itself, and the optional requests service beside it.
-    # Each is built on runners of its own with caches of its own, since they share nothing but
-    # contracts.
-    strategy:
-      fail-fast: false
-      matrix:
-        image:
-          - name: valence
-            file: docker/server.Dockerfile
-            title: Valence
-            description: A self-hosted streaming platform
-          - name: valence-requests
-            file: apps/requests/Dockerfile
-            title: Valence requests
-            description: The optional service that finds and downloads what Valence is asked for
     uses: ./.github/workflows/image.yml
     with:
-      name: ${{ matrix.image.name }}
-      file: ${{ matrix.image.file }}
-      title: ${{ matrix.image.title }}
-      description: ${{ matrix.image.description }}
-      ref: ${{ inputs.tag || github.ref_name }}
+      name: valence
+      file: docker/server.Dockerfile
+      title: Valence
+      description: A self-hosted streaming platform
+      ref: ${{ needs.candidate.outputs.sha }}
       writes-cache: true
-      # The version is handed over rather than read off the ref. release-please calls this workflow
-      # rather than pushing a tag that starts it, so the ref here is main and there is no semver in
-      # it to find. Left to infer, every type=semver produced nothing and the image went out as
-      # latest alone, which is no use to anybody pinning a version.
+      tag-now: false
       tags: |
-        type=semver,pattern={{version}},value=${{ inputs.tag || github.ref_name }}
-        type=semver,pattern={{major}}.{{minor}},value=${{ inputs.tag || github.ref_name }}
-        type=semver,pattern={{major}},value=${{ inputs.tag || github.ref_name }}
+        type=semver,pattern={{version}},value=${{ needs.candidate.outputs.tag }}
+        type=semver,pattern={{major}}.{{minor}},value=${{ needs.candidate.outputs.tag }}
+        type=semver,pattern={{major}},value=${{ needs.candidate.outputs.tag }}
         type=raw,value=latest
-      version: ${{ needs.version.outputs.version }}
+      version: ${{ needs.candidate.outputs.version }}
+
+  image-requests:
+    name: 'Build: Image (valence-requests)'
+    needs: [candidate, ci, verify-rust]
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/image.yml
+    with:
+      name: valence-requests
+      file: apps/requests/Dockerfile
+      title: Valence requests
+      description: The optional service that finds and downloads what Valence is asked for
+      ref: ${{ needs.candidate.outputs.sha }}
+      writes-cache: true
+      tag-now: false
+      tags: |
+        type=semver,pattern={{version}},value=${{ needs.candidate.outputs.tag }}
+        type=semver,pattern={{major}}.{{minor}},value=${{ needs.candidate.outputs.tag }}
+        type=semver,pattern={{major}},value=${{ needs.candidate.outputs.tag }}
+        type=raw,value=latest
+      version: ${{ needs.candidate.outputs.version }}
 
   artefacts:
     name: 'Build: Release files'
-    if: github.repository == 'ValenceOSS/Valence'
-    needs: [verify, verify-rust]
+    needs: [candidate, ci, verify-rust]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.candidate.outputs.sha }}
 
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
@@ -261,8 +308,7 @@ jobs:
   # under three minutes with no wait, and on GitHub's macOS image where that is not set.
   transcoder-mac:
     name: 'Build: Transcoder for macOS'
-    if: github.repository == 'ValenceOSS/Valence'
-    needs: [verify, verify-rust, image, artefacts]
+    needs: [candidate, ci, verify-rust]
     runs-on: ${{ vars.APPLE_RUNNER || 'macos-26' }}
     permissions:
       contents: read
@@ -271,7 +317,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.candidate.outputs.sha }}
           persist-credentials: false
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
@@ -321,8 +367,7 @@ jobs:
   # finds beside itself as ffmpeg.exe and ffprobe.exe, for x64 and for Windows on Arm.
   transcoder-windows:
     name: 'Build: Transcoder for Windows (${{ matrix.arch }})'
-    if: github.repository == 'ValenceOSS/Valence'
-    needs: [verify, verify-rust, image, artefacts]
+    needs: [candidate, ci, verify-rust]
     runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
@@ -347,7 +392,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.candidate.outputs.sha }}
           persist-credentials: false
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
@@ -383,22 +428,117 @@ jobs:
   # The desktop app's installers, built by the workflow that owns that and attached below. A job that
   # calls a workflow rather than a step, so its artefacts are this run's like any other job's.
   #
-  # Last, after every check and every other build has passed. Four runners, one of them a macOS one,
-  # are the most expensive thing a release does and there is no point starting them for a release that
-  # is already going to fail.
+  # Only after CI and the transcoder's tests have passed. Four runners, one of them a macOS one, are
+  # the most expensive thing a release does and there is no point starting them for a release that is
+  # already going to fail.
   desktop:
     name: 'Build: Desktop app'
-    if: github.repository == 'ValenceOSS/Valence'
-    needs: [verify, verify-rust, image, artefacts]
+    needs: [candidate, ci, verify-rust]
     uses: ./.github/workflows/desktop.yml
     secrets: inherit
     with:
-      tag: ${{ inputs.tag || github.ref_name }}
+      tag: ${{ needs.candidate.outputs.tag }}
+      ref: ${{ needs.candidate.outputs.sha }}
+
+  # Everything above has passed, so the release pull request is merged, by commit so that a push to
+  # it since it was found cannot slip in. Not if main has moved on since: the merge would then hold
+  # code nothing above built, so the run stops and is started again once release-please has caught
+  # the pull request up.
+  merge:
+    name: 'Release: Merge the release pull request'
+    if: inputs.merge
+    needs:
+      [
+        candidate,
+        ci,
+        verify-rust,
+        image-valence,
+        image-requests,
+        artefacts,
+        transcoder-mac,
+        transcoder-windows,
+        desktop,
+      ]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          NUMBER: ${{ needs.candidate.outputs.number }}
+          SHA: ${{ needs.candidate.outputs.sha }}
+        run: |
+          behind=$(gh api "repos/$REPOSITORY/compare/main...$SHA" -q .behind_by)
+          if [ "$behind" != "0" ]; then
+            echo "::error::main has moved on by $behind commits since #$NUMBER was built. Start the release again once release-please has brought it up to date."
+            exit 1
+          fi
+          gh pr merge "$NUMBER" --repo "$REPOSITORY" --squash --match-head-commit "$SHA"
+
+  # release-please tags the merge and creates the GitHub release with its notes, and only that: the
+  # pull request side is release-please.yml's. Started with the default token, the merge above starts
+  # no workflow of its own, so nothing else races this to the tag.
+  tag:
+    name: 'Release: Tag it and create the release'
+    needs: [candidate, merge]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          skip-github-pull-request: true
+
+      - env:
+          CREATED: ${{ steps.release.outputs.release_created }}
+          MADE: ${{ steps.release.outputs.tag_name }}
+          WANTED: ${{ needs.candidate.outputs.tag }}
+        run: |
+          if [ "$CREATED" != "true" ] || [ "$MADE" != "$WANTED" ]; then
+            echo "::error::release-please was expected to create $WANTED, and created '${MADE:-nothing}'."
+            exit 1
+          fi
+          echo "Created $MADE"
+
+  # The images built above, by digest, now tagged with the release's version and latest.
+  images:
+    name: 'Deploy: Tag the images'
+    needs: [tag, image-valence, image-requests]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions
+
+      - uses: ./.github/actions/tag-image
+        with:
+          name: valence
+          image: ${{ needs.image-valence.outputs.image }}
+          tags: ${{ needs.image-valence.outputs.tags }}
+          annotations: ${{ needs.image-valence.outputs.annotations }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: ./.github/actions/tag-image
+        with:
+          name: valence-requests
+          image: ${{ needs.image-requests.outputs.image }}
+          tags: ${{ needs.image-requests.outputs.tags }}
+          annotations: ${{ needs.image-requests.outputs.annotations }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
   publish:
     name: 'Release: Publish'
-    if: github.repository == 'ValenceOSS/Valence'
-    needs: [image, artefacts, transcoder-mac, transcoder-windows, desktop]
+    needs: [candidate, tag, artefacts, transcoder-mac, transcoder-windows, desktop]
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -406,7 +546,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.candidate.outputs.sha }}
           fetch-depth: 0
 
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -447,13 +587,13 @@ jobs:
           gh release edit "$TAG" --notes-file notes.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ inputs.tag || github.ref_name }}
+          TAG: ${{ needs.candidate.outputs.tag }}
 
       - name: Hang the artefacts on it
         run: gh release upload "$TAG" release/* --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ inputs.tag || github.ref_name }}
+          TAG: ${{ needs.candidate.outputs.tag }}
 
   # Tells the community a release exists. The webhook belongs to the channel it is announced in, so
   # choosing the channel is choosing the webhook, and nothing in this file names one.
@@ -463,8 +603,7 @@ jobs:
   # it is left out, so the announcement never promises a build that was not made.
   announce:
     name: 'Deploy: Announce on Discord'
-    if: github.repository == 'ValenceOSS/Valence'
-    needs: [image, publish]
+    needs: [candidate, images, publish]
     runs-on: ubuntu-24.04
     steps:
       - name: Announce the release
@@ -523,7 +662,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
-          TAG: ${{ inputs.tag || github.ref_name }}
+          TAG: ${{ needs.candidate.outputs.tag }}
           GH_REPO: ${{ github.repository }}
 
   # The phone and television apps, to each store's testing track, once the release is out. After
@@ -532,12 +671,11 @@ jobs:
   # switched on; see apps.yml.
   apps:
     name: 'Deploy: App stores'
-    if: github.repository == 'ValenceOSS/Valence'
-    needs: publish
+    needs: [candidate, publish]
     uses: ./.github/workflows/apps.yml
     secrets: inherit
     permissions:
       contents: write
       pull-requests: read
     with:
-      tag: ${{ inputs.tag || github.ref_name }}
+      tag: ${{ needs.candidate.outputs.tag }}
