@@ -46,6 +46,26 @@ describe('Screen', () => {
     expect(drawn.getByText('Long')).toBeTruthy();
   });
 
+  it('bounces when dragged, unless told to hold still while all of it fits', async () => {
+    const bouncing = await render(
+      <Screen scrolls>
+        <Words>Short</Words>
+      </Screen>,
+      { wrapper: CacheScope },
+    );
+
+    expect(JSON.stringify(bouncing.toJSON())).toContain('"alwaysBounceVertical":true');
+
+    const still = await render(
+      <Screen scrolls holdsStillWhileItFits>
+        <Words>Short</Words>
+      </Screen>,
+      { wrapper: CacheScope },
+    );
+
+    expect(JSON.stringify(still.toJSON())).toContain('"alwaysBounceVertical":false');
+  });
+
   it('tells whoever asked only when the page leaves its top or comes back to it', async () => {
     const onScrolled = jest.fn();
     const drawn = await render(

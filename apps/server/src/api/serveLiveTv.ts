@@ -35,6 +35,7 @@ import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
 import { refuseWith } from '@ValenceI18n/refuseWith';
 import type { RefusalBody } from '@ValenceI18n/RefusalBody';
+import { screenTimeRefusalFor } from '@ValenceServer/screenTime/screenTimeRefusalFor';
 
 const GUIDE_SHOWS_BEHIND_MS = 60 * 60 * 1000;
 
@@ -54,6 +55,7 @@ const PROVIDER_CATCHES_UP_MS = 1500;
  * signed in may use. A channel is always played through this server, never from its provider,
  * except an embedded page, which the browser frames itself once the server has seen it allows that.
  * A single stream or embedded page can be given a picture an admin uploads, to show as its logo.
+ * A profile whose screen time is up, or whose bedtime it is, starts no channel or recording.
  *
  * @param app - The application to register them on.
  * @param context - What they are answered with.
@@ -66,6 +68,7 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     requires,
     readProfileId,
     readAccount,
+    screenTimeClock,
     forwardedFileHeaders,
     neverKeep,
     tooBigToRead,
@@ -431,6 +434,18 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.live.thatChannelIsForAdults'), 403);
     }
 
+    const overScreenTime = await screenTimeRefusalFor(
+      screenTimeClock,
+      await readProfileId(context.req.raw.headers),
+      null,
+      'video',
+      channel.id,
+    );
+
+    if (overScreenTime !== null) {
+      return context.json(overScreenTime, 403);
+    }
+
     const address = await liveTv.service.recordingAddressOf(
       id,
       new Date(startsAt),
@@ -578,6 +593,18 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
 
     if (channel.isAdult === true && (await isKeptFromAdult(context.req.raw.headers))) {
       return context.json(refuse('error.live.thatChannelIsForAdults'), 403);
+    }
+
+    const overScreenTime = await screenTimeRefusalFor(
+      screenTimeClock,
+      await readProfileId(context.req.raw.headers),
+      null,
+      'video',
+      channel.id,
+    );
+
+    if (overScreenTime !== null) {
+      return context.json(overScreenTime, 403);
     }
 
     if (await liveTv.service.isEmbedded(channel)) {

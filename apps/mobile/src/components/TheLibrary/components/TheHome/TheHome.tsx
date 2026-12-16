@@ -1,3 +1,4 @@
+import { hasWatchedAnything } from '@ValenceClient/playback/hasWatchedAnything';
 import { Film, FolderOpen } from '@keyline-icons/react-native';
 import { RESUMING } from '@ValenceClient/library/groupIntoRails';
 import { useAskToDismiss } from '@ValenceNative/library/useAskToDismiss';
@@ -22,6 +23,8 @@ import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { howToFillIt } from '@ValenceClient/library/howToFillIt';
 import { pickFeatured } from '@ValenceClient/library/pickFeatured';
 import { useHomeRows } from '@ValenceClient/library/useHomeRows';
+import { useKidsHomeRows } from '@ValenceClient/library/useKidsHomeRows';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
 import { AnArrival } from '@ValenceMobile/components/AnArrival/AnArrival';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
@@ -33,6 +36,7 @@ import { useHoldAGenre } from '@ValenceMobile/components/TheLibrary/components/T
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import type { ComingUp } from '@ValenceContracts/schemas/Show';
+import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { AShelfOf } from '@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf.types';
 import type { TheHomeProps } from './TheHome.types';
 import { say } from '@ValenceI18n/say';
@@ -48,6 +52,8 @@ const SCROLLED = 4;
 const STILL_SEEN_BY = 96;
 
 const NOTHING_COMING: ComingUp['shows'] = [];
+
+const NOTHING_FEATURED: readonly MediaSummary[] = [];
 
 const styles = StyleSheet.create({
   header: { gap: 20 },
@@ -74,6 +80,11 @@ const keyOfShelf = (shelf: AShelfOf): string =>
  *
  * It says it is ready once the first shelves and what is coming up are both in, so Coming up never
  * drops in after the rest.
+ *
+ * A kids’ profile is shown its own front page: nothing coming up, only its rows — the programmes it
+ * watches most drawn round, what it is part way through, its favourite programmes, collections and
+ * films for children — on posters, and a hero only until it has watched a minute of something. With nothing on
+ * it, it is told to ask the owner rather than the server admin.
  *
  * Scrolling does as little as it can: what is told the page and the tabs is told as it scrolls, but
  * the page is drawn again only when the hero passes in or out of view or the page leaves its top.
@@ -109,17 +120,39 @@ const TheHomePage = ({
   const watched = useQuery(viewingQueries.progress());
   const progress = useMemo(() => byMediaId(watched.data ?? []), [watched.data]);
   const viewer = who.data?.id ?? null;
-  const home = useHomeRows(viewer ?? '', watchable, progress, viewer !== null, !watched.isPending);
+  const isKids = useIsWatchingKids();
+  const everyonesHome = useHomeRows(
+    isKids ? null : (viewer ?? ''),
+    watchable,
+    progress,
+    viewer !== null && !isKids,
+    !watched.isPending,
+  );
+  const kidsHome = useKidsHomeRows(
+    isKids ? viewer : null,
+    watchable,
+    progress,
+    viewer !== null && isKids,
+    !watched.isPending,
+  );
+  const home = isKids ? kidsHome : everyonesHome;
+  const isNewToIt =
+    isKids && (watched.isFetched || !watched.isPending) && !hasWatchedAnything(progress);
+  const hasHero = !isKids || isNewToIt;
   const askToDismiss = useAskToDismiss();
   const holdAGenre = useHoldAGenre();
   const sample = useQuery({
     ...libraryQueries.across(watchable, { search: '', limit: FEATURED_FROM, forHome: true }),
     placeholderData: keepPreviousData,
+    enabled: hasHero,
   });
-  const featured = useMemo(() => pickFeatured(sample.data ?? [], FEATURED), [sample.data]);
-  const comingUp = useQuery(libraryQueries.comingUp());
+  const featured = useMemo(
+    () => (hasHero ? pickFeatured(sample.data ?? [], FEATURED) : NOTHING_FEATURED),
+    [hasHero, sample.data],
+  );
+  const comingUp = useQuery({ ...libraryQueries.comingUp(), enabled: !isKids });
   const today = new Date().toISOString().slice(0, 10);
-  const upcoming = comingUp.data ?? NOTHING_COMING;
+  const upcoming = isKids ? NOTHING_COMING : (comingUp.data ?? NOTHING_COMING);
   const isReading = home.isReading || isOnItsFirstTry(comingUp);
   const sayReady = useContext(THE_FIRST_SCREEN_IS_READY);
   const wasScrolled = useRef<boolean | null>(null);
@@ -128,8 +161,8 @@ const TheHomePage = ({
   const isHeroSeen = useRef(true);
   const [openedAt] = useState(() => Date.now());
   const everyTitle = useMemo(
-    () => [...(sample.data ?? []), ...home.rails.flatMap((rail) => rail.items)],
-    [sample.data, home.rails],
+    () => [...(hasHero ? (sample.data ?? []) : []), ...home.rails.flatMap((rail) => rail.items)],
+    [hasHero, sample.data, home.rails],
   );
   const fresh = useMemo(() => freshFlags(everyTitle, openedAt), [everyTitle, openedAt]);
   const flagged = useMemo(
@@ -165,7 +198,7 @@ const TheHomePage = ({
   const isEmpty =
     librariesAre !== 'reading' &&
     !isReading &&
-    (watchable.length === 0 || !sample.isPending) &&
+    (watchable.length === 0 || isKids || !sample.isPending) &&
     withComingUp.length === 0 &&
     featured.length === 0;
 
@@ -180,12 +213,13 @@ const TheHomePage = ({
           onLookAt={onLookAt}
           onLookAtShow={onLookAtShow}
           flagOf={flagOf}
+          drawsPosters={isKids}
           {...(askToDismiss === null ? {} : { onDismiss: askToDismiss })}
           {...(holdAGenre === null ? {} : { onHoldGenre: holdAGenre })}
         />
       </AnArrival>
     ),
-    [upcoming, progress, today, onLookAt, onLookAtShow, flagOf, askToDismiss, holdAGenre],
+    [upcoming, progress, today, onLookAt, onLookAtShow, flagOf, askToDismiss, holdAGenre, isKids],
   );
 
   const tellTabs = useContext(TABS_FOLLOW_SCROLLING);
@@ -231,29 +265,32 @@ const TheHomePage = ({
     () => (
       <View style={styles.header}>
         {header}
-        <View
-          onLayout={(event) => {
-            const { y, height } = event.nativeEvent.layout;
+        {!hasHero ? null : (
+          <View
+            onLayout={(event) => {
+              const { y, height } = event.nativeEvent.layout;
 
-            heroEnds.current = y + height;
-          }}
-        >
-          <AnArrival>
-            <TheFeatured
-              items={featured}
-              isInView={isHeroInView && isOnScreen}
-              onShowing={onShowing}
-              onWatch={onWatch}
-              onLookAt={onLookAt}
-              onLookAtShow={onLookAtShow}
-            />
-          </AnArrival>
-        </View>
+              heroEnds.current = y + height;
+            }}
+          >
+            <AnArrival>
+              <TheFeatured
+                items={featured}
+                isInView={isHeroInView && isOnScreen}
+                onShowing={onShowing}
+                onWatch={onWatch}
+                onLookAt={onLookAt}
+                onLookAtShow={onLookAtShow}
+              />
+            </AnArrival>
+          </View>
+        )}
         {isReading ? <ASpinner colour={colours.textMuted} /> : null}
       </View>
     ),
     [
       header,
+      hasHero,
       featured,
       onShowing,
       onWatch,
@@ -289,7 +326,13 @@ const TheHomePage = ({
       ListHeaderComponent={head}
       ListEmptyComponent={
         isEmpty ? (
-          librariesAre === 'missing' ? (
+          isKids ? (
+            <ANothingHere
+              of={Film}
+              title={say('common.nothingToWatchYet')}
+              detail={say('common.askTheOwnerToLetYouWatchMore')}
+            />
+          ) : librariesAre === 'missing' ? (
             <ANothingHere
               of={FolderOpen}
               title={say('common.noLibrariesYet')}

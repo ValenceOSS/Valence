@@ -1,5 +1,6 @@
 import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
 import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
+import { useHereMark } from '@ValenceScreens/linking/useHereMark';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -11,6 +12,7 @@ import { say } from '@ValenceI18n/say';
 const useLibrariesByOrigin = () => {
   const originOf = useOriginOf();
   const cardOrigin = useCardOrigin();
+  const hereMark = useHereMark();
 
   return <Shelf extends { id: string }>(libraries: readonly Shelf[]) => {
     const keyOf = (shelf: Shelf) => originOf(shelf.id)?.id ?? 'here';
@@ -25,7 +27,7 @@ const useLibrariesByOrigin = () => {
             {
               key,
               name: originOf(shelf.id)?.name ?? say('common.thisServer'),
-              mark: cardOrigin(shelf.id).origin,
+              mark: key === 'here' ? (hereMark ?? undefined) : cardOrigin(shelf.id).origin,
               libraries: libraries.filter((one) => keyOf(one) === key),
             },
           ] as const;

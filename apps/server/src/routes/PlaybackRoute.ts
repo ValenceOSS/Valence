@@ -146,7 +146,8 @@ const startRoute = createRoute({
       content: { 'application/json': { schema: StartResponse } },
     },
     403: {
-      description: 'A film played from a source, which this viewer may not play from sources',
+      description:
+        'A film played from a source, which this viewer may not play from sources, or screen time that is up or at bedtime',
       content: { 'application/json': { schema: PlaybackRefusal } },
     },
     404: {
@@ -295,7 +296,8 @@ const beginRoute = createRoute({
   responses: {
     204: { description: 'The session is now counted as playing' },
     403: {
-      description: 'The session belongs to somebody else',
+      description:
+        'The session belongs to somebody else, or its profile’s screen time is up or it is bedtime',
       content: { 'application/json': { schema: PlaybackError } },
     },
     404: {
@@ -363,7 +365,8 @@ const directFileRoute = createRoute({
     200: { description: 'The whole file' },
     206: { description: 'The requested byte range' },
     403: {
-      description: 'A film played from a source, which this viewer may not play from sources',
+      description:
+        'A film played from a source, which this viewer may not play from sources, or a profile whose screen time is up or whose bedtime it is',
       content: { 'application/json': { schema: PlaybackError } },
     },
     404: {

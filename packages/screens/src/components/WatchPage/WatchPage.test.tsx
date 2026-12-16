@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { screen, act } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
@@ -12,6 +13,12 @@ import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
 const drawn = vi.hoisted((): { player: VideoPlayerProps | null } => ({ player: null }));
+
+const held = vi.hoisted(() => ({ isKids: false }));
+
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => held.isKids,
+}));
 
 vi.mock('@ValenceScreens/components/VideoPlayer/VideoPlayer', () => ({
   VideoPlayer: (props: VideoPlayerProps) => {
@@ -46,6 +53,7 @@ const known = new Map([[ARRIVAL.id, ARRIVAL]]);
 
 beforeEach(() => {
   drawn.player = null;
+  held.isKids = false;
   vi.useFakeTimers({ shouldAdvanceTime: true });
   window.history.replaceState(null, '', `/watch/${ARRIVAL.id}`);
 });
@@ -222,6 +230,7 @@ describe('WatchPage', () => {
       language: null,
       isOwner: true,
       hasPin: false,
+      ...NO_PROFILE_CONTROLS,
       mayRequest: true,
       createdAt: '2026-01-01T00:00:00.000Z',
       updatedAt: '2026-01-01T00:00:00.000Z',
@@ -244,6 +253,41 @@ describe('WatchPage', () => {
     });
 
     expect(drawn.player?.willCarryOn).toBe(false);
+  });
+
+  it('never starts the next episode by itself for a kids’ profile, though it still offers it', async () => {
+    held.isKids = true;
+
+    const episode = (id: string, episodeNumber: number) => ({
+      ...ARRIVAL,
+      id,
+      title: `Episode ${episodeNumber.toString()}`,
+      durationSeconds: 1800,
+      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
+      seriesTitle: 'A Show',
+      seasonNumber: 1,
+      episodeNumber,
+    });
+    const first = episode('a1a1a1a1-0000-4000-8000-000000000001', 1);
+    const second = episode('a1a1a1a1-0000-4000-8000-000000000002', 2);
+    window.history.replaceState(null, '', `/watch/${first.id}`);
+
+    renderInAShell(<WatchPage />, {
+      known: new Map([first, second].map((one) => [one.id, one])),
+    });
+
+    expect(drawn.player?.willCarryOn).toBe(false);
+    expect(drawn.player?.following?.id).toBe(second.id);
+
+    act(() => {
+      drawn.player?.onEnded?.();
+    });
+
+    await vi.waitFor(() => {
+      expect(window.location.pathname).not.toContain('/watch/');
+    });
+    expect(window.location.search).toContain(first.id);
+    expect(drawn.player?.media.id).not.toBe(second.id);
   });
 
   it('has the player ask whether anybody is still watching in place of the next, once enough have followed on', async () => {
@@ -274,6 +318,7 @@ describe('WatchPage', () => {
       language: null,
       isOwner: true,
       hasPin: false,
+      ...NO_PROFILE_CONTROLS,
       mayRequest: true,
       createdAt: '2026-01-01T00:00:00.000Z',
       updatedAt: '2026-01-01T00:00:00.000Z',
@@ -343,6 +388,7 @@ describe('WatchPage', () => {
       language: null,
       isOwner: true,
       hasPin: false,
+      ...NO_PROFILE_CONTROLS,
       mayRequest: true,
       createdAt: '2026-01-01T00:00:00.000Z',
       updatedAt: '2026-01-01T00:00:00.000Z',
@@ -657,6 +703,7 @@ describe('WatchPage', () => {
         language: null,
         isOwner: true,
         hasPin: false,
+        ...NO_PROFILE_CONTROLS,
         mayRequest: true,
         createdAt: '2026-01-01T00:00:00.000Z',
         updatedAt: '2026-01-01T00:00:00.000Z',

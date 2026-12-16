@@ -20,6 +20,7 @@ type BookDevices = {
   reportReading: (owner: DeviceOwner, clientId: string, nowReading: NowReading | null) => boolean;
   listeningOn: (clientId: string) => NowListening | null;
   readingOn: (clientId: string) => NowReading | null;
+  readingAgeOf: (clientId: string) => number | null;
   order: (clientId: string, command: BookCommand) => boolean;
 };
 
@@ -59,6 +60,7 @@ const createBookDevices = ({ presence, onChanged, plays }: BookDevicesOptions): 
     reportReading: reading.report,
     listeningOn: listening.reportOf,
     readingOn: reading.reportOf,
+    readingAgeOf: reading.ageOf,
     order: (clientId, command) =>
       listening.reportOf(clientId) !== null && presence.tell(clientId, { kind: 'book', command }),
   };

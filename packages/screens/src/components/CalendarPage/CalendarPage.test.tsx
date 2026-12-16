@@ -12,6 +12,12 @@ const fetchReleaseCalendar = vi.fn<typeof Calendar.fetchReleaseCalendar>();
 
 const may = vi.hoisted(() => vi.fn(() => false));
 
+const held = vi.hoisted(() => ({ isKids: false }));
+
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => held.isKids,
+}));
+
 vi.mock('@ValenceClient/calendar/fetchReleaseCalendar', () => ({
   fetchReleaseCalendar: (...given: Parameters<typeof Calendar.fetchReleaseCalendar>) =>
     fetchReleaseCalendar(...given),
@@ -53,6 +59,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  held.isKids = false;
 });
 
 describe('CalendarPage', () => {
@@ -264,6 +271,15 @@ describe('CalendarPage', () => {
 
     expect(dayCard(nameTheShortDay('2026-10-09')).getByText('A Film')).toBeInTheDocument();
     expect(dayCard(nameTheShortDay('2026-10-08')).queryByText('A Show')).not.toBeInTheDocument();
+  });
+
+  it('says calmly that the calendar is not on a kids’ profile, reading nothing', async () => {
+    held.isKids = true;
+
+    renderInAnAddress(<CalendarPage />);
+
+    expect(await screen.findByText('This isn’t on a child profile.')).toBeInTheDocument();
+    expect(fetchReleaseCalendar).not.toHaveBeenCalled();
   });
 
   it('sets a display name so devtools can identify it', () => {

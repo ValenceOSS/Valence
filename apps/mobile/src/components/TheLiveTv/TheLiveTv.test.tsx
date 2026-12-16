@@ -6,6 +6,8 @@ import { readFromServer } from '@ValenceClient/query/readFromServer';
 import { watchLiveChannel } from '@ValenceClient/live/watchLiveChannel';
 import { watchLiveRecording } from '@ValenceClient/live/watchLiveRecording';
 import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
+import { settleTheOrientation } from '@ValenceMobile/platform/settleTheOrientation';
+import { IS_SHUT_AWAY } from '@ValenceMobile/components/SignedIn/IS_SHUT_AWAY';
 import { TheLiveTv } from './TheLiveTv';
 
 jest.mock('@ValenceClient/query/readFromServer', () => ({ readFromServer: jest.fn() }));
@@ -95,5 +97,40 @@ describe('TheLiveTv', () => {
       },
       { timeout: 4000 },
     );
+  });
+
+  it('stops the channel playing once everything beneath it is shut away', async () => {
+    jest.mocked(readFromServer).mockResolvedValue({
+      hasProxy: false,
+      channels: [aChannel(1)],
+      programmes: [],
+    });
+    jest.mocked(watchLiveChannel).mockReturnValue(new Promise(() => undefined));
+
+    const live = (isShutAway: boolean) => (
+      <CacheScope>
+        <IS_SHUT_AWAY.Provider value={isShutAway}>
+          <TheLiveTv header={null} />
+        </IS_SHUT_AWAY.Provider>
+      </CacheScope>
+    );
+    const drawn = await render(live(false));
+
+    await userEvent.press(await drawn.findByLabelText('Watch Channel 1'));
+
+    await waitFor(() => {
+      expect(settleTheOrientation).toHaveBeenLastCalledWith(1);
+    });
+
+    await drawn.rerender(live(true));
+
+    await waitFor(() => {
+      expect(settleTheOrientation).toHaveBeenLastCalledWith(-1);
+    });
+
+    jest.mocked(settleTheOrientation).mockClear();
+    await drawn.rerender(live(false));
+
+    expect(settleTheOrientation).not.toHaveBeenCalled();
   });
 });

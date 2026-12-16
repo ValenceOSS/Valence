@@ -38,6 +38,13 @@ import { summariseDetail } from '@ValenceClient/library/summariseDetail';
 import { ArrivalBanner } from '@ValenceTv/components/ArrivalBanner/ArrivalBanner';
 import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
 import { FocusFence } from '@ValenceTv/components/FocusFence/FocusFence';
+import { CornerCard } from '@ValenceTv/components/CornerCard/CornerCard';
+import { ScreenTimeIsUp } from '@ValenceTv/screens/SignedIn/components/ScreenTimeIsUp/ScreenTimeIsUp';
+import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
+import { switchProfile } from '@ValenceClient/profiles/switchProfile';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
+import { UNDER_THE_BAR } from '@ValenceTv/theme/UNDER_THE_BAR';
+import { Hourglass } from '@keyline-icons/react-native';
 import { MoodBackdrop } from '@ValenceTv/components/MoodBackdrop/MoodBackdrop';
 import { NowPlayingChip } from '@ValenceTv/components/NowPlayingChip/NowPlayingChip';
 import { TopBar } from '@ValenceTv/components/TopBar/TopBar';
@@ -90,8 +97,6 @@ import { nativeTagOf } from '@ValenceTv/navigation/nativeTagOf';
 import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
 const WATCHABLE = new Set(['movies', 'shows', 'anime']);
-
-const UNDER_THE_BAR = 130;
 
 const KEPT = ['films', 'shows', 'music', 'books', 'live', 'history', 'account'] as const;
 
@@ -184,10 +189,20 @@ const bookMoodOf = (book: Book): string | null => (book.hasCover ? bookCoverUrl(
  * Choosing an invitation opens the film it is watching, joined, or joins a listening party and
  * opens what is playing once the host's song arrives, the music kept in step with theirs from then
  * on; somebody put out of a party is told so — over the player where it is open, and otherwise in
- * an alert, so it is not missed.
+ * an alert, so it is not missed. A profile the owner keeps out of parties is not shown an
+ * invitation at all.
  *
  * When something this viewer asked for arrives, a banner slides in to say so, and Play/Pause opens
  * it; nothing is announced over the player.
+ *
+ * Once the profile watching has used its screen time for the day, or it is bedtime, a screen saying
+ * so covers everything, with the remote fenced out of what is beneath: every page opened over the
+ * parts closes, a film or channel playing included, the parts start afresh with nothing left open
+ * in them, any watch or listening party is left, and music and books pause, so Play/Pause and Menu
+ * reach nothing beneath and no host starts them again. From it somebody else can be chosen or the
+ * account's owner can give more time, and once time is given the remote goes back to the bar, on
+ * the part that was showing. As the last five minutes begin, a card below the bar says so, once
+ * each time they begin.
  *
  * It listens to the server's socket as the web does, so the library, notifications and requests are
  * read again the moment the server says they have changed, rather than when somebody next looks.
@@ -221,6 +236,16 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
   useSystemNowPlayingABook(heard === 'book');
 
   const watchingId = useQuery(profileQueries.watching()).data?.id ?? null;
+  const [warnings, setWarnings] = useState(0);
+
+  const warnRunningLow = useCallback(() => {
+    setWarnings((made) => made + 1);
+  }, []);
+
+  const screenTime = useScreenTime(true, warnRunningLow);
+  const lockedOut =
+    screenTime.isLockedOut && screenTime.standing !== null ? screenTime.standing : null;
+  const isLockedOut = lockedOut !== null;
 
   useEndListeningWithTheProfile(user.id, watchingId);
 
@@ -331,7 +356,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
   const [listenInvitation, setListenInvitation] = useState<string | null>(null);
 
   useListenAlong(watchParty, listenInvitation);
-  const { notice: partyNotice, forgetNotice: forgetPartyNotice } = watchParty;
+  const { notice: partyNotice, forgetNotice: forgetPartyNotice, leave: leaveTheParty } = watchParty;
   const { progress } = useProgress();
 
   useEffect(() => {
@@ -470,7 +495,15 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
   const cache = useQueryClient();
   const { arrival, dismiss } = useArrivals();
   const arrived = arrival === null ? null : readArrivalLink(arrival.link);
+  const mayJoinParties = useWatchingMay('mayJoinParties');
   const invitation = arrival === null ? null : readPartyInvitation(arrival.link);
+  const isKeptFromIt = invitation !== null && !mayJoinParties;
+
+  useEffect(() => {
+    if (isKeptFromIt) {
+      dismiss();
+    }
+  }, [isKeptFromIt, dismiss]);
 
   const openByMediaId = useCallback(
     (wanted: { kind: 'film' | 'show'; mediaId: string; seriesId?: string | null }) => {
@@ -764,13 +797,15 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
   }, [back, leaveLive]);
 
   useMenuButton(
-    top?.kind === 'live'
-      ? leaveTheLive
-      : opened.length > 0
-        ? back
-        : isBackHomeFirst(tab)
-          ? goHome
-          : null,
+    isLockedOut
+      ? null
+      : top?.kind === 'live'
+        ? leaveTheLive
+        : opened.length > 0
+          ? back
+          : isBackHomeFirst(tab)
+            ? goHome
+            : null,
   );
   const isWatching = top?.kind === 'play' || top?.kind === 'live';
   const isPlayerUp = useRef(false);
@@ -792,9 +827,34 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     }
   }, [isWatching]);
 
+  const [lockings, setLockings] = useState(0);
+  const wasLockedOut = useRef(false);
+
+  useEffect(() => {
+    if (!isLockedOut) {
+      return;
+    }
+
+    leaveTheParty();
+    setListenInvitation(null);
+    theMusicPlayer().pause();
+    theAudiobookPlayer().pause();
+    setOpened([]);
+    setWarnings(0);
+    setLockings((made) => made + 1);
+  }, [isLockedOut, leaveTheParty]);
+
+  useEffect(() => {
+    if (wasLockedOut.current && !isLockedOut) {
+      giveFocusTo(items.get(tab) ?? homeTab);
+    }
+
+    wasLockedOut.current = isLockedOut;
+  }, [isLockedOut, items, tab, homeTab]);
+
   const hearPlayPause = useCallback(
     (event: HWEvent) => {
-      if (event.eventType !== 'playPause' || isWatching || arrival !== null) {
+      if (event.eventType !== 'playPause' || isWatching || arrival !== null || isLockedOut) {
         return;
       }
 
@@ -810,7 +870,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
         music.toggle();
       }
     },
-    [isWatching, arrival, heard],
+    [isWatching, arrival, heard, isLockedOut],
   );
 
   useRemote(hearPlayPause);
@@ -820,337 +880,363 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
 
   return (
     <View style={styles.screen}>
-      <MoodBackdrop path={mood} />
-
       <FocusFence
-        isShut={top !== undefined}
-        style={[styles.parts, top !== undefined && styles.away]}
+        isShut={isLockedOut || screenTime.isSettling}
+        style={[styles.parts, screenTime.isSettling && styles.away]}
       >
-        <FadeIn isShown={top === undefined}>
-          <View style={styles.page}>
-            <FocusFence
-              isShut={tab !== 'home'}
-              style={[styles.layer, tab !== 'home' && styles.away]}
-            >
-              <FadeIn isShown={tab === 'home' && !isArriving}>
-                <Home
-                  isHeldBack={isArriving}
-                  viewerId={user.id}
-                  watchable={watchable}
-                  onOpen={openTitle}
-                  onPlay={play}
-                  isCovered={top !== undefined || tab !== 'home'}
-                  onFeature={feature}
-                  upTo={homeTab}
-                  playRef={setHeroPlay}
-                />
-              </FadeIn>
-            </FocusFence>
+        <MoodBackdrop path={mood} />
 
-            {KEPT.map((part) =>
-              visited.has(part) ? (
-                <FocusFence
-                  key={part}
-                  isShut={tab !== part}
-                  style={[styles.layer, styles.underTheBar, tab !== part && styles.away]}
-                >
-                  <FadeIn isShown={tab === part}>
-                    {part === 'music' ? (
-                      <Music
-                        onOpen={openMusic}
-                        onOpenBook={(bookId) => {
-                          open({ kind: 'book', bookId, mood: null });
-                        }}
-                        onOpenPodcast={(showKey) => {
-                          open({ kind: 'podcast', showKey, mood: null });
-                        }}
-                        onPlayed={openNowPlaying}
-                        onFeature={featureMusic}
-                        upTo={items.get('music') ?? null}
-                      />
-                    ) : part === 'books' ? (
-                      <Books
-                        libraryIds={bookLibraries}
-                        onOpen={openBook}
-                        onOpenSeries={openBookSeries}
-                        onFeature={featureBooks}
-                        upTo={items.get('books') ?? null}
-                      />
-                    ) : part === 'live' ? (
-                      <LiveGuide
-                        onWatch={watchLive}
-                        upTo={items.get('live') ?? null}
-                        cameBackTo={liveCameBack}
-                        isCovered={top !== undefined || tab !== 'live'}
-                      />
-                    ) : part === 'history' ? (
-                      <WatchHistory
-                        onOpen={openByMediaId}
-                        onPlay={playFrom}
-                        onMood={featureHistory}
-                        upTo={items.get('history') ?? null}
-                      />
-                    ) : part === 'account' ? (
-                      <Account
-                        user={user}
-                        onChangeServer={onChangeServer}
-                        onRequests={openRequests}
-                        onCalendar={openCalendar}
-                        onOpenRequest={openRequest}
-                        onOpenNamed={openByMediaId}
-                        upTo={items.get('account') ?? null}
-                        onMood={featureAccount}
-                      />
-                    ) : (
-                      <Catalogue
-                        kind={part}
-                        watchable={watchable}
-                        onOpen={openTitle}
-                        onFeature={part === 'films' ? featureFilm : featureShow}
-                        upTo={items.get(part) ?? null}
-                      />
-                    )}
-                  </FadeIn>
-                </FocusFence>
-              ) : null,
-            )}
-
-            {tab === 'search' ? (
-              <View style={styles.underTheBar}>
-                <FadeIn>
-                  <Search
+        <FocusFence
+          isShut={top !== undefined}
+          style={[styles.parts, top !== undefined && styles.away]}
+        >
+          <FadeIn isShown={top === undefined}>
+            <View style={styles.page}>
+              <FocusFence
+                isShut={tab !== 'home'}
+                style={[styles.layer, tab !== 'home' && styles.away]}
+              >
+                <FadeIn isShown={tab === 'home' && !isArriving}>
+                  <Home
+                    isHeldBack={isArriving}
+                    viewerId={user.id}
                     watchable={watchable}
                     onOpen={openTitle}
-                    onAsk={openAsk}
-                    onFeature={featureSearch}
-                    upTo={searchTag}
-                    hasMusic={hasMusic}
-                    onOpenMusic={openMusic}
-                    onPlayedMusic={openNowPlaying}
+                    onPlay={play}
+                    isCovered={top !== undefined || tab !== 'home'}
+                    onFeature={feature}
+                    upTo={homeTab}
+                    playRef={setHeroPlay}
                   />
                 </FadeIn>
-              </View>
-            ) : null}
+              </FocusFence>
+
+              {KEPT.map((part) =>
+                visited.has(part) ? (
+                  <FocusFence
+                    key={`${part}:${lockings.toString()}`}
+                    isShut={tab !== part}
+                    style={[styles.layer, styles.underTheBar, tab !== part && styles.away]}
+                  >
+                    <FadeIn isShown={tab === part}>
+                      {part === 'music' ? (
+                        <Music
+                          onOpen={openMusic}
+                          onOpenBook={(bookId) => {
+                            open({ kind: 'book', bookId, mood: null });
+                          }}
+                          onOpenPodcast={(showKey) => {
+                            open({ kind: 'podcast', showKey, mood: null });
+                          }}
+                          onPlayed={openNowPlaying}
+                          onFeature={featureMusic}
+                          upTo={items.get('music') ?? null}
+                        />
+                      ) : part === 'books' ? (
+                        <Books
+                          libraryIds={bookLibraries}
+                          onOpen={openBook}
+                          onOpenSeries={openBookSeries}
+                          onFeature={featureBooks}
+                          upTo={items.get('books') ?? null}
+                        />
+                      ) : part === 'live' ? (
+                        <LiveGuide
+                          onWatch={watchLive}
+                          upTo={items.get('live') ?? null}
+                          cameBackTo={liveCameBack}
+                          isCovered={top !== undefined || tab !== 'live'}
+                        />
+                      ) : part === 'history' ? (
+                        <WatchHistory
+                          onOpen={openByMediaId}
+                          onPlay={playFrom}
+                          onMood={featureHistory}
+                          upTo={items.get('history') ?? null}
+                        />
+                      ) : part === 'account' ? (
+                        <Account
+                          user={user}
+                          onChangeServer={onChangeServer}
+                          onRequests={openRequests}
+                          onCalendar={openCalendar}
+                          onOpenRequest={openRequest}
+                          onOpenNamed={openByMediaId}
+                          upTo={items.get('account') ?? null}
+                          onMood={featureAccount}
+                        />
+                      ) : (
+                        <Catalogue
+                          kind={part}
+                          watchable={watchable}
+                          onOpen={openTitle}
+                          onFeature={part === 'films' ? featureFilm : featureShow}
+                          upTo={items.get(part) ?? null}
+                        />
+                      )}
+                    </FadeIn>
+                  </FocusFence>
+                ) : null,
+              )}
+
+              {tab === 'search' ? (
+                <View style={styles.underTheBar}>
+                  <FadeIn>
+                    <Search
+                      watchable={watchable}
+                      onOpen={openTitle}
+                      onAsk={openAsk}
+                      onFeature={featureSearch}
+                      upTo={searchTag}
+                      hasMusic={hasMusic}
+                      onOpenMusic={openMusic}
+                      onPlayedMusic={openNowPlaying}
+                    />
+                  </FadeIn>
+                </View>
+              ) : null}
+            </View>
+          </FadeIn>
+
+          <TopBar
+            current={tab}
+            onChoose={choose}
+            profile={watching.data ?? null}
+            itemRef={itemRef}
+            onTabFocus={tabFocus}
+            isArriving={isArriving}
+            onFaceAt={onFaceAt}
+            onMarkAt={onMarkAt}
+            hasFilms={hasFilms}
+            hasShows={hasShows}
+            hasMusic={hasMusic}
+            hasBooks={hasBooks}
+            hasLive={hasLive}
+            rightOfTheBar={playingChip}
+            downFromTheBar={tab === 'home' ? heroPlay : null}
+          />
+        </FocusFence>
+
+        {top?.kind === 'film' ? (
+          <View style={styles.over}>
+            <FilmPage
+              key={top.mediaId}
+              mediaId={top.mediaId}
+              viewerId={user.id}
+              onPlay={play}
+              onOpenPerson={openPerson}
+              onOpen={openTitle}
+            />
           </View>
-        </FadeIn>
+        ) : null}
 
-        <TopBar
-          current={tab}
-          onChoose={choose}
-          profile={watching.data ?? null}
-          itemRef={itemRef}
-          onTabFocus={tabFocus}
-          isArriving={isArriving}
-          onFaceAt={onFaceAt}
-          onMarkAt={onMarkAt}
-          hasFilms={hasFilms}
-          hasShows={hasShows}
-          hasMusic={hasMusic}
-          hasBooks={hasBooks}
-          hasLive={hasLive}
-          rightOfTheBar={playingChip}
-          downFromTheBar={tab === 'home' ? heroPlay : null}
-        />
-      </FocusFence>
+        {top?.kind === 'show' ? (
+          <View style={styles.over}>
+            <ShowPage
+              key={top.showId}
+              libraryId={top.libraryId}
+              showId={top.showId}
+              viewerId={user.id}
+              onPlay={play}
+              onShuffle={shuffleFrom}
+              onOpenPerson={openPerson}
+              onOpen={openTitle}
+              onRequestMore={(tmdbId) => {
+                open({ kind: 'ask', titleKind: 'series', id: tmdbId.toString(), mood: null });
+              }}
+            />
+          </View>
+        ) : null}
 
-      {top?.kind === 'film' ? (
-        <View style={styles.over}>
-          <FilmPage
-            key={top.mediaId}
-            mediaId={top.mediaId}
-            viewerId={user.id}
-            onPlay={play}
-            onOpenPerson={openPerson}
-            onOpen={openTitle}
-          />
-        </View>
-      ) : null}
+        {top?.kind === 'person' ? (
+          <View style={styles.over}>
+            <PersonPage
+              key={top.personId}
+              personId={top.personId}
+              onOpen={openTitle}
+              onLight={lightTheTop}
+            />
+          </View>
+        ) : null}
 
-      {top?.kind === 'show' ? (
-        <View style={styles.over}>
-          <ShowPage
-            key={top.showId}
-            libraryId={top.libraryId}
-            showId={top.showId}
-            viewerId={user.id}
-            onPlay={play}
-            onShuffle={shuffleFrom}
-            onOpenPerson={openPerson}
-            onOpen={openTitle}
-            onRequestMore={(tmdbId) => {
-              open({ kind: 'ask', titleKind: 'series', id: tmdbId.toString(), mood: null });
-            }}
-          />
-        </View>
-      ) : null}
+        {top?.kind === 'ask' ? (
+          <View style={styles.over}>
+            <AskPage
+              key={`${top.titleKind}:${top.id}`}
+              kind={top.titleKind}
+              id={top.id}
+              onOpenFilm={openFilm}
+              onPlay={playFromSource}
+              onLight={lightTheTop}
+            />
+          </View>
+        ) : null}
 
-      {top?.kind === 'person' ? (
-        <View style={styles.over}>
-          <PersonPage
-            key={top.personId}
-            personId={top.personId}
-            onOpen={openTitle}
-            onLight={lightTheTop}
-          />
-        </View>
-      ) : null}
+        {top?.kind === 'music' ? (
+          <View style={styles.over}>
+            <MusicCollection
+              key={`${top.view.kind}:${top.view.kind === 'liked' ? '' : top.view.id}`}
+              view={top.view}
+              onPlayed={openNowPlaying}
+              onOpen={openMusic}
+              onLight={lightTheTop}
+            />
+          </View>
+        ) : null}
 
-      {top?.kind === 'ask' ? (
-        <View style={styles.over}>
-          <AskPage
-            key={`${top.titleKind}:${top.id}`}
-            kind={top.titleKind}
-            id={top.id}
-            onOpenFilm={openFilm}
-            onPlay={playFromSource}
-            onLight={lightTheTop}
-          />
-        </View>
-      ) : null}
+        {top?.kind === 'nowPlaying' ? (
+          <View style={styles.over}>
+            <NowPlaying onEmpty={closeNowPlaying} onBack={back} watchParty={watchParty} />
+          </View>
+        ) : null}
 
-      {top?.kind === 'music' ? (
-        <View style={styles.over}>
-          <MusicCollection
-            key={`${top.view.kind}:${top.view.kind === 'liked' ? '' : top.view.id}`}
-            view={top.view}
-            onPlayed={openNowPlaying}
-            onOpen={openMusic}
-            onLight={lightTheTop}
-          />
-        </View>
-      ) : null}
+        {top?.kind === 'book' ? (
+          <View style={styles.over}>
+            <BookPage key={top.bookId} bookId={top.bookId} onListen={openListening} />
+          </View>
+        ) : null}
 
-      {top?.kind === 'nowPlaying' ? (
-        <View style={styles.over}>
-          <NowPlaying onEmpty={closeNowPlaying} onBack={back} watchParty={watchParty} />
-        </View>
-      ) : null}
+        {top?.kind === 'bookSeries' ? (
+          <View style={styles.over}>
+            <BookSeriesPage
+              key={top.name}
+              libraryIds={bookLibraries}
+              name={top.name}
+              onOpen={openBook}
+            />
+          </View>
+        ) : null}
 
-      {top?.kind === 'book' ? (
-        <View style={styles.over}>
-          <BookPage key={top.bookId} bookId={top.bookId} onListen={openListening} />
-        </View>
-      ) : null}
+        {top?.kind === 'podcast' ? (
+          <View style={styles.over}>
+            <PodcastPage
+              key={top.showKey}
+              showKey={top.showKey}
+              onPlayed={openNowPlaying}
+              onLight={lightTheTop}
+            />
+          </View>
+        ) : null}
 
-      {top?.kind === 'bookSeries' ? (
-        <View style={styles.over}>
-          <BookSeriesPage
-            key={top.name}
-            libraryIds={bookLibraries}
-            name={top.name}
-            onOpen={openBook}
-          />
-        </View>
-      ) : null}
+        {top?.kind === 'listening' ? (
+          <View style={styles.over}>
+            <Listening onEmpty={closeListening} onBack={back} />
+          </View>
+        ) : null}
 
-      {top?.kind === 'podcast' ? (
-        <View style={styles.over}>
-          <PodcastPage
-            key={top.showKey}
-            showKey={top.showKey}
-            onPlayed={openNowPlaying}
-            onLight={lightTheTop}
-          />
-        </View>
-      ) : null}
+        {top?.kind === 'calendar' ? (
+          <View style={styles.over}>
+            <CalendarPage onOpen={openCalendarEntry} onLight={lightTheTop} />
+          </View>
+        ) : null}
 
-      {top?.kind === 'listening' ? (
-        <View style={styles.over}>
-          <Listening onEmpty={closeListening} onBack={back} />
-        </View>
-      ) : null}
+        {top?.kind === 'requests' ? (
+          <View style={styles.over}>
+            <RequestsPage onOpen={openRequest} onLight={lightTheTop} />
+          </View>
+        ) : null}
 
-      {top?.kind === 'calendar' ? (
-        <View style={styles.over}>
-          <CalendarPage onOpen={openCalendarEntry} onLight={lightTheTop} />
-        </View>
-      ) : null}
+        {top?.kind === 'play' ? (
+          <View style={[styles.over, styles.dark]}>
+            <PlayingTogether
+              key={`${top.mediaId}:${top.startSeconds.toString()}`}
+              watchParty={watchParty}
+              invitedTo={top.invitedTo ?? null}
+              mediaId={top.mediaId}
+              startSeconds={top.startSeconds}
+              carriedOn={top.carriedOn}
+              {...(top.subtitleLanguage === undefined
+                ? {}
+                : { subtitleLanguage: top.subtitleLanguage })}
+              {...(top.audioLanguage === undefined ? {} : { audioLanguage: top.audioLanguage })}
+              {...(top.startedFrom === undefined ? {} : { startedFrom: top.startedFrom })}
+              {...(top.shuffled === undefined ? {} : { shuffled: top.shuffled })}
+              onLeave={back}
+              onNext={playNext}
+              onPartyMovesTo={followTheParty}
+            />
+          </View>
+        ) : null}
 
-      {top?.kind === 'requests' ? (
-        <View style={styles.over}>
-          <RequestsPage onOpen={openRequest} onLight={lightTheTop} />
-        </View>
-      ) : null}
+        {top?.kind === 'live' ? (
+          <View style={[styles.over, styles.dark]}>
+            <LivePlayer
+              key={top.channelId}
+              channelId={top.channelId}
+              startsOn={top.startsOn}
+              onLeave={leaveLive}
+              onShowing={showLive}
+            />
+          </View>
+        ) : null}
 
-      {top?.kind === 'play' ? (
-        <View style={[styles.over, styles.dark]}>
-          <PlayingTogether
-            key={`${top.mediaId}:${top.startSeconds.toString()}`}
-            watchParty={watchParty}
-            invitedTo={top.invitedTo ?? null}
-            mediaId={top.mediaId}
-            startSeconds={top.startSeconds}
-            carriedOn={top.carriedOn}
-            {...(top.subtitleLanguage === undefined
-              ? {}
-              : { subtitleLanguage: top.subtitleLanguage })}
-            {...(top.audioLanguage === undefined ? {} : { audioLanguage: top.audioLanguage })}
-            {...(top.startedFrom === undefined ? {} : { startedFrom: top.startedFrom })}
-            {...(top.shuffled === undefined ? {} : { shuffled: top.shuffled })}
-            onLeave={back}
-            onNext={playNext}
-            onPartyMovesTo={followTheParty}
-          />
-        </View>
-      ) : null}
+        {isWatching || top?.kind === 'nowPlaying' || top?.kind === 'listening' ? null : (
+          <View style={styles.playing}>
+            <NowPlayingChip
+              ref={setPlayingChip}
+              onOpen={(which) => {
+                if (which === 'book') {
+                  if (top === undefined && hasBooks) {
+                    choose('books');
+                  }
 
-      {top?.kind === 'live' ? (
-        <View style={[styles.over, styles.dark]}>
-          <LivePlayer
-            key={top.channelId}
-            channelId={top.channelId}
-            startsOn={top.startsOn}
-            onLeave={leaveLive}
-            onShowing={showLive}
-          />
-        </View>
-      ) : null}
+                  openListening();
 
-      {isWatching || top?.kind === 'nowPlaying' || top?.kind === 'listening' ? null : (
-        <View style={styles.playing}>
-          <NowPlayingChip
-            ref={setPlayingChip}
-            onOpen={(which) => {
-              if (which === 'book') {
-                if (top === undefined && hasBooks) {
-                  choose('books');
+                  return;
                 }
 
-                openListening();
+                if (top === undefined && hasMusic) {
+                  choose('music');
+                }
 
-                return;
-              }
+                openNowPlaying();
+              }}
+            />
+          </View>
+        )}
 
-              if (top === undefined && hasMusic) {
-                choose('music');
-              }
+        {arrival === null || isWatching || isLockedOut || isKeptFromIt ? null : (
+          <ArrivalBanner
+            key={arrival.id}
+            arrival={arrival}
+            picture={
+              invitation?.kind === 'watch'
+                ? artworkUrl(invitation.mediaId, 'backdrop', { size: 'medium' })
+                : arrived === null
+                  ? null
+                  : artworkUrl(arrived.mediaId, 'backdrop', { size: 'medium' })
+            }
+            isAnInvitation={invitation !== null}
+            onWatch={
+              invitation === null
+                ? watchArrival
+                : () => {
+                    join(invitation);
+                  }
+            }
+            onDismiss={dismiss}
+          />
+        )}
+      </FocusFence>
 
-              openNowPlaying();
+      {lockedOut === null ? null : (
+        <View style={styles.over}>
+          <ScreenTimeIsUp
+            standing={lockedOut}
+            watcher={watching.data ?? null}
+            onSwitchProfile={() => {
+              void switchProfile(cache);
             }}
           />
         </View>
       )}
 
-      {arrival === null || isWatching ? null : (
-        <ArrivalBanner
-          key={arrival.id}
-          arrival={arrival}
-          picture={
-            invitation?.kind === 'watch'
-              ? artworkUrl(invitation.mediaId, 'backdrop', { size: 'medium' })
-              : arrived === null
-                ? null
-                : artworkUrl(arrived.mediaId, 'backdrop', { size: 'medium' })
-          }
-          isAnInvitation={invitation !== null}
-          onWatch={
-            invitation === null
-              ? watchArrival
-              : () => {
-                  join(invitation);
-                }
-          }
-          onDismiss={dismiss}
+      {warnings === 0 || isLockedOut ? null : (
+        <CornerCard
+          key={warnings}
+          icon={Hourglass}
+          says={say('screens.screenTime.fiveMinutesOfScreenTimeLeft')}
+          isUnderTheBar
         />
       )}
     </View>

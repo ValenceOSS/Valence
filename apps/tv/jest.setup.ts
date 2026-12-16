@@ -16,6 +16,7 @@ const mockPalette = {
   'color-danger': '#e8503a',
   'color-destructive-foreground': '#fcfcfc',
   'color-success': '#3ac47d',
+  'color-warning': '#f5d04c',
   'color-scrim': '#000000',
   'color-on-scrim': '#ffffff',
   'surface-line': '#333333',

@@ -59,4 +59,13 @@ describe('answerAboutThisLaunch', () => {
 
     expect(asked(READ_THIS_LAUNCH)).toEqual({});
   });
+
+  it('begins again when asked, as a window opening after every one was closed is', () => {
+    const beginAgain = answerAboutThisLaunch();
+
+    asked(WRITE_THIS_LAUNCH, 'valence.chosenThisLaunch', 'acc-1');
+    beginAgain();
+
+    expect(asked(READ_THIS_LAUNCH)).toEqual({});
+  });
 });

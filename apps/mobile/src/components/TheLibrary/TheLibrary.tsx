@@ -186,6 +186,8 @@ const styles = StyleSheet.create({
  * @param calendarPage - Draws the calendar beneath the bar.
  * @param corner - What stands in the bar's top corner, across from the name — the way to scan a
  *   television's code and the way to the inbox.
+ * @param isMarkWaiting - Whether the mark in its bar holds off taking up the mark flying in, while
+ *   the library is not to be seen.
  */
 const TheLibrary = ({
   onWatch,
@@ -209,6 +211,7 @@ const TheLibrary = ({
   searchPage,
   calendarPage,
   corner,
+  isMarkWaiting = false,
 }: TheLibraryProps) => {
   const colours = useTheColours();
   const brand = useTheBrand();
@@ -468,7 +471,7 @@ const TheLibrary = ({
       >
         <View style={styles.topRow}>
           <View style={styles.brand}>
-            <ACarriedMark isHandedOn={false} high={LOCKUP.markHigh} />
+            <ACarriedMark isHandedOn={false} isWaiting={isMarkWaiting} high={LOCKUP.markHigh} />
             <AWrittenName key={brand.name ?? ''} name={brand.name ?? say('common.valence')} />
           </View>
           {corner}

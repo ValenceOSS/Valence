@@ -1,15 +1,21 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { library, user, viewerProfile } from '#dialect/Schema';
+import { library, mediaItem, series, user, viewerProfile } from '#dialect/Schema';
+import { aMediaItemRow } from '@ValenceServer/testing/aMediaItemRow';
 import { createDatabaseProfileLimits } from './createDatabaseProfileLimits';
 
 const STARTING_POSTGRES_MS = 60_000;
 
 const CEILING = { libraryId: 'films', maximumAge: 12, allowsUnrated: false };
 
+const FILM = { kind: 'item', subjectId: 'arrival' } as const;
+
+const SHOW = { kind: 'series', subjectId: 'a-show' } as const;
+
 /**
- * Profile limits over a fresh database holding one account, two profiles and three libraries.
+ * Profile limits over a fresh database holding one account, two profiles, three libraries, a film
+ * and a series.
  *
  * @returns The limits, and the database behind them.
  */
@@ -26,6 +32,10 @@ const aStore = async () => {
     { id: 'shows', name: 'Shows', kind: 'shows', path: '/shows' },
     { id: 'music', name: 'Music', kind: 'music', path: '/music' },
   ]);
+  await db.insert(mediaItem).values({ ...aMediaItemRow('arrival', 'films'), title: 'Arrival' });
+  await db
+    .insert(series)
+    .values({ id: 'a-show', libraryId: 'shows', key: 'a-show', title: 'A Show' });
 
   return { db, limits: createDatabaseProfileLimits(db) };
 };
@@ -121,6 +131,106 @@ describe('createDatabaseProfileLimits', () => {
       await db.delete(viewerProfile).where(eq(viewerProfile.id, 'kid'));
 
       await expect(limits.ceilingsFor('kid')).resolves.toEqual([]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    'allows or denies a single title for a profile, once per title, the latest',
+    async () => {
+      const { limits } = await aStore();
+
+      await expect(limits.titleExceptionsFor('kid')).resolves.toEqual([]);
+      await expect(limits.setTitleException('kid', SHOW, 'allow')).resolves.toBe(true);
+      await expect(limits.setTitleException('kid', FILM, 'allow')).resolves.toBe(true);
+      await expect(limits.setTitleException('kid', SHOW, 'deny')).resolves.toBe(true);
+
+      expect(
+        [...(await limits.titleExceptionsFor('kid'))].sort((one, other) =>
+          one.kind.localeCompare(other.kind),
+        ),
+      ).toEqual([
+        {
+          kind: 'item',
+          subjectId: 'arrival',
+          title: 'Arrival',
+          effect: 'allow',
+          artworkMediaId: 'arrival',
+        },
+        {
+          kind: 'series',
+          subjectId: 'a-show',
+          title: 'A Show',
+          effect: 'deny',
+          artworkMediaId: null,
+        },
+      ]);
+      await expect(limits.titleExceptionsFor('parent')).resolves.toEqual([]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    'has nothing to allow or deny that the library does not hold',
+    async () => {
+      const { limits } = await aStore();
+
+      await expect(
+        limits.setTitleException('kid', { kind: 'item', subjectId: 'a-show' }, 'deny'),
+      ).resolves.toBe(false);
+      await expect(
+        limits.setTitleException('kid', { kind: 'series', subjectId: 'nowhere' }, 'deny'),
+      ).resolves.toBe(false);
+      await expect(limits.titleExceptionsFor('kid')).resolves.toEqual([]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    'forgets a single title, saying whether there was one to forget',
+    async () => {
+      const { limits } = await aStore();
+
+      await limits.setTitleException('kid', FILM, 'deny');
+      await limits.setTitleException('kid', SHOW, 'deny');
+
+      await expect(limits.clearTitleException('kid', FILM)).resolves.toBe(true);
+      await expect(limits.clearTitleException('kid', FILM)).resolves.toBe(false);
+      await expect(limits.titleExceptionsFor('kid')).resolves.toEqual([
+        {
+          kind: 'series',
+          subjectId: 'a-show',
+          title: 'A Show',
+          effect: 'deny',
+          artworkMediaId: null,
+        },
+      ]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    'forgets a profile’s single titles with the title, and with the profile',
+    async () => {
+      const { db, limits } = await aStore();
+
+      await limits.setTitleException('kid', FILM, 'deny');
+      await limits.setTitleException('kid', SHOW, 'allow');
+      await db.delete(mediaItem).where(eq(mediaItem.id, 'arrival'));
+
+      await expect(limits.titleExceptionsFor('kid')).resolves.toEqual([
+        {
+          kind: 'series',
+          subjectId: 'a-show',
+          title: 'A Show',
+          effect: 'allow',
+          artworkMediaId: null,
+        },
+      ]);
+
+      await db.delete(viewerProfile).where(eq(viewerProfile.id, 'kid'));
+
+      await expect(limits.titleExceptionsFor('kid')).resolves.toEqual([]);
     },
     STARTING_POSTGRES_MS,
   );

@@ -14,6 +14,8 @@ import { MediaDetailSchema, MediaSummarySchema } from '@ValenceContracts/schemas
 import { useLikeThis } from '@ValenceClient/library/useLikeThis';
 import { summariseDetail } from '@ValenceClient/library/summariseDetail';
 import { FilmPage } from '@ValenceTv/screens/FilmPage/FilmPage';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
 
 jest.mock('@ValenceClient/library/useLikeThis', () => ({ useLikeThis: jest.fn() }));
@@ -281,6 +283,20 @@ describe('FilmPage', () => {
     await waitFor(() => {
       expect(setHidden).toHaveBeenCalledWith({ kind: 'item', subjectId: FILM }, true);
     });
+  });
+
+  it('offers no way to hide the film to a profile the owner keeps from changing its settings', async () => {
+    const cache = aCacheHolding({});
+
+    cache.setQueryData(
+      profileQueries.watching().queryKey,
+      aViewerProfile({ isKids: true, mayChangeSettings: false }),
+    );
+
+    const drawn = await drawFilm(cache);
+
+    expect(drawn.getByRole('button', { name: 'Play' })).toBeTruthy();
+    expect(drawn.queryByRole('button', { name: 'Hide' })).toBeNull();
   });
 
   it('plays the cut chosen from the panel, and the trailer kept beside it', async () => {

@@ -12,6 +12,7 @@ import {
 } from '#dialect/Schema';
 import { upsert } from '@ValenceDatabase/upsert';
 import { localIdOf } from './localIdOf';
+import { keepKidsFromLibrary } from '@ValenceServer/profiles/limits/keepKidsFromLibrary';
 import { linkedAddressOf } from './linkedAddressOf';
 import { localRowsOf } from './localRowsOf';
 import { setEverythingFrom } from './setEverythingFrom';
@@ -105,7 +106,10 @@ const createCatalogueSync = ({
 
   const keepLibrary = async (serverId: string, shared: SharedLibrary) => {
     const id = localIdOf(serverId, shared.id);
-    const [kept] = await db.select({ id: library.id }).from(library).where(eq(library.id, id));
+    const [kept] = await db
+      .select({ id: library.id, kind: library.kind })
+      .from(library)
+      .where(eq(library.id, id));
 
     if (kept === undefined) {
       await db.insert(library).values({
@@ -121,6 +125,10 @@ const createCatalogueSync = ({
         .update(library)
         .set({ name: shared.name, kind: shared.kind })
         .where(eq(library.id, id));
+    }
+
+    if (kept?.kind !== shared.kind) {
+      await keepKidsFromLibrary(db, id);
     }
 
     return id;

@@ -4,6 +4,8 @@ type AColourSwatchesProps = {
   value: string;
   options: readonly string[];
   onChoose: (colour: string) => void;
+  isWrapped?: boolean;
+  hasCustom?: boolean;
   clear?: { isChosen: boolean; onChoose: () => void };
   gradients?: {
     options: readonly { from: string; to: string; name: StringKey }[];

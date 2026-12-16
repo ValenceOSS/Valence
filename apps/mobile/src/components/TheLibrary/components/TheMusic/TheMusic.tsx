@@ -1,3 +1,4 @@
+import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { User } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -23,6 +24,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
 import type { TheMusicProps } from './TheMusic.types';
 import { say } from '@ValenceI18n/say';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 
 const SECTIONS = [
   'home',
@@ -48,7 +50,9 @@ const styles = StyleSheet.create({
  * every artist, the playlists, podcasts, radio and audiobooks — each drawn beneath the chips in
  * place. A part's long grid of albums, artists, shows, stations or books is laid out two to a row
  * and drawn only as it comes near the screen, as every song is, so the tab stays quick however much
- * is in the library; and a part reads nothing until it is chosen.
+ * is in the library; and a part reads nothing until it is chosen. A kids’ profile has no podcasts
+ * or radio; radio is there only for a profile that may hear music, and audiobooks only for one with
+ * any to hear.
  *
  * @param header - What sits above it, which the library draws.
  * @param onAlbum - Told to open an album.
@@ -82,7 +86,16 @@ const TheMusic = ({
   const cache = useQueryClient();
   const { width } = useWindowDimensions();
   const [isMaking, setIsMaking] = useState(false);
-  const [section, setSection] = useState<Section>('home');
+  const isKids = useIsWatchingKids();
+  const stock = useStockedKinds();
+  const sections: readonly Section[] = SECTIONS.filter(
+    (one) =>
+      (one !== 'podcasts' || !isKids) &&
+      (one !== 'radio' || (!isKids && (stock === null || stock.music))) &&
+      (one !== 'audiobooks' || stock?.audiobooks === true),
+  );
+  const [chosenSection, setSection] = useState<Section>('home');
+  const section = sections.includes(chosenSection) ? chosenSection : 'home';
   const albums = useQuery({ ...musicQueries.albums('title'), enabled: section === 'albums' });
   const artists = useQuery({ ...musicQueries.artists(), enabled: section === 'artists' });
   const podcasts = usePodcastsPart(onPodcast, section === 'podcasts');
@@ -114,10 +127,10 @@ const TheMusic = ({
       <View style={styles.chips}>
         <AFilterChips
           label={say('phone.audio.partsOfTheAudioTab')}
-          chips={SECTIONS.map((one) => ({ id: one, label: names[one] }))}
+          chips={sections.map((one) => ({ id: one, label: names[one] }))}
           value={section}
           onSelect={(chosen) => {
-            setSection(SECTIONS.find((one) => one === chosen) ?? 'home');
+            setSection(sections.find((one) => one === chosen) ?? 'home');
           }}
         />
       </View>

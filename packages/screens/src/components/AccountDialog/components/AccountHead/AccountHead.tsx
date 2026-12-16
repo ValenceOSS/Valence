@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@ValenceUI/Button';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
+import { FaceRing } from '@ValenceScreens/components/FaceRing/FaceRing';
 import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
 import { KeptFaceEditor } from '@ValenceScreens/components/KeptFaceEditor/KeptFaceEditor';
 import { say } from '@ValenceI18n/say';
@@ -11,13 +13,14 @@ import type { AccountHeadProps } from './AccountHead.types';
  * Whose account is open, at the top of its list as the phone shows it: the profile's face large in
  * the middle in a ring of glass, its name with any marks such as being an admin beside it,
  * and since when it has been watching. Pressing the face opens the picture editor, kept the moment
- * it is used.
+ * it is used, unless the profile may not change its settings, when the face is only shown.
  *
  * @param marks - Badges beside the name, such as being an admin.
  * @param onKept - Told when a new face was kept.
  */
 const AccountHead = ({ marks, onKept }: AccountHeadProps) => {
   const profile = useQuery(profileQueries.watching()).data ?? null;
+  const mayChange = useWatchingMay('mayChangeSettings');
   const [isEditing, setIsEditing] = useState(false);
   const [sending, setSending] = useState<File | null>(null);
   const since =
@@ -32,6 +35,10 @@ const AccountHead = ({ marks, onKept }: AccountHeadProps) => {
     <div className="flex flex-col items-center gap-2 px-1 pb-1 text-center">
       {profile === null ? (
         <span className="size-23 shrink-0 rounded-full bg-subtle" />
+      ) : !mayChange ? (
+        <FaceRing className="size-23">
+          <ProfileFace profile={profile} className="size-full text-2xl" />
+        </FaceRing>
       ) : (
         <Button
           variant="ghost"
@@ -44,9 +51,9 @@ const AccountHead = ({ marks, onKept }: AccountHeadProps) => {
             setIsEditing(true);
           }}
         >
-          <span className="flex size-23 rounded-full bg-on-scrim/15 p-1.5">
+          <FaceRing className="size-23">
             <ProfileFace profile={profile} pending={sending} className="size-full text-2xl" />
-          </span>
+          </FaceRing>
         </Button>
       )}
 
@@ -63,7 +70,7 @@ const AccountHead = ({ marks, onKept }: AccountHeadProps) => {
         )}
       </div>
 
-      {profile === null ? null : (
+      {profile === null || !mayChange ? null : (
         <KeptFaceEditor
           profile={profile}
           isOpen={isEditing}

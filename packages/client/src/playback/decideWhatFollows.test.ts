@@ -11,6 +11,17 @@ describe('decideWhatFollows', () => {
     });
   });
 
+  it('lets an episode end where the next may not start by itself, as for a kids’ profile', () => {
+    expect(
+      decideWhatFollows({
+        following: episode,
+        carriedOn: 0,
+        askAfter: STILL_WATCHING_OFF,
+        playsOnByItself: false,
+      }),
+    ).toStrictEqual({ kind: 'nothing' });
+  });
+
   it('plays the next episode while the allowance holds', () => {
     expect(decideWhatFollows({ following: episode, carriedOn: 1, askAfter: 4 })).toStrictEqual({
       kind: 'play',

@@ -1,5 +1,6 @@
-import { Children, Fragment, useContext } from 'react';
+import { Children, Fragment, isValidElement, useContext } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Reanimated, { Easing, FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import { GROUND } from '@ValenceMobile/theme/GROUND';
 import { fillOn } from '@ValenceMobile/theme/fillOn';
@@ -7,6 +8,12 @@ import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
 import type { AGroupProps } from './AGroup.types';
+
+const SETTLES = LinearTransition.duration(200).easing(Easing.out(Easing.cubic));
+
+const COMES = FadeIn.duration(160);
+
+const GOES = FadeOut.duration(120);
 
 const styles = StyleSheet.create({
   card: { borderRadius: 16, overflow: 'hidden' },
@@ -34,8 +41,16 @@ const styles = StyleSheet.create({
  *   says its groups do.
  * @param lineFrom - How far in from its left edge the lines between rows start, so they can begin
  *   where the rows' words do.
+ * @param isSmooth - Whether rows that come and go fade in and out, with the card growing and
+ *   shrinking round them, rather than its size jumping, for a group whose rows a switch in it shows.
  */
-const AGroup = ({ children, title, isSeeThrough: asked, lineFrom = 16 }: AGroupProps) => {
+const AGroup = ({
+  children,
+  title,
+  isSeeThrough: asked,
+  lineFrom = 16,
+  isSmooth = false,
+}: AGroupProps) => {
   const pageSeesThrough = useContext(GROUPS_SEE_THROUGH);
   const isSeeThrough = asked ?? pageSeesThrough;
   const colours = useTheColours();
@@ -49,7 +64,8 @@ const AGroup = ({ children, title, isSeeThrough: asked, lineFrom = 16 }: AGroupP
         <Text style={[styles.title, { color: colours.textMuted }]}>{title}</Text>
       )}
 
-      <View
+      <Reanimated.View
+        {...(isSmooth ? { layout: SETTLES } : {})}
         style={[
           styles.card,
           isSeeThrough
@@ -68,9 +84,9 @@ const AGroup = ({ children, title, isSeeThrough: asked, lineFrom = 16 }: AGroupP
               },
         ]}
       >
-        {rows.map((row, at) => (
-          <Fragment key={at}>
-            {at === 0 ? null : (
+        {rows.map((row, at) => {
+          const line =
+            at === 0 ? null : (
               <View
                 style={[
                   styles.line,
@@ -78,11 +94,22 @@ const AGroup = ({ children, title, isSeeThrough: asked, lineFrom = 16 }: AGroupP
                   { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colours.border },
                 ]}
               />
-            )}
-            {row}
-          </Fragment>
-        ))}
-      </View>
+            );
+          const key = isValidElement(row) && row.key !== null ? row.key : at;
+
+          return isSmooth ? (
+            <Reanimated.View key={key} entering={COMES} exiting={GOES} layout={SETTLES}>
+              {line}
+              {row}
+            </Reanimated.View>
+          ) : (
+            <Fragment key={key}>
+              {line}
+              {row}
+            </Fragment>
+          );
+        })}
+      </Reanimated.View>
     </View>
   );
 };

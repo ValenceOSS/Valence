@@ -1,12 +1,29 @@
+import {
+  Lock as LockFilledIcon,
+  LockOff as LockOffFilledIcon,
+  Stroller as StrollerFilledIcon,
+} from '@keyline-icons/react/fill';
 import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
+import { say } from '@ValenceI18n/say';
+import { cn } from '@ValenceUI/cn';
+import { Icon } from '@ValenceUI/Icon';
 import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
 import type { ProfileFaceProps } from './ProfileFace.types';
 
+const MARK =
+  'absolute -bottom-[4%] z-10 flex size-[36%] max-h-10 min-h-[1.125rem] max-w-10 min-w-[1.125rem] items-center justify-center rounded-full bg-surface-raised shadow';
+
 /**
- * Draws what a profile looks like — their photograph, their drawn avatar, or their initial.
+ * Draws what a profile looks like — their photograph, their drawn avatar, or their initial — with
+ * a small pram in its lower left corner for a kids' profile and, where asked, its PIN in the lower
+ * right, so a kids' profile has room for both: a lock where it has one, a struck-through lock where
+ * it needs one and has none, its picture greyed out until it has one.
  *
  * @param profile - Whose face to draw.
  * @param pending - A photograph being uploaded, drawn in place of the stored one.
+ * @param showsPin - Whether to mark the profile's PIN, or that it needs one.
+ * @param isUnmarked - Whether to draw the face alone, with no mark at all, as a face too small to
+ *   carry one does.
  * @param className - Extra classes for the caller's own layout.
  */
 const ProfileFace = ({
@@ -14,19 +31,84 @@ const ProfileFace = ({
   pending = null,
   shape = 'circle',
   isLifted = false,
+  showsPin = false,
+  isUnmarked = false,
   className,
-}: ProfileFaceProps) => (
-  <FaceCircle
-    name={profile.name}
-    colour={profile.colour}
-    avatar={profile.avatar}
-    source={profileAvatarUrl(profile)}
-    pending={pending}
-    shape={shape}
-    isLifted={isLifted}
-    {...(className === undefined ? {} : { className })}
-  />
-);
+}: ProfileFaceProps) => {
+  const face = (sized: string | undefined) => (
+    <FaceCircle
+      name={profile.name}
+      colour={profile.colour}
+      avatar={profile.avatar}
+      source={profileAvatarUrl(profile)}
+      pending={pending}
+      shape={shape}
+      isLifted={isLifted}
+      {...(sized === undefined ? {} : { className: sized })}
+    />
+  );
+
+  const isWaiting = showsPin && profile.needsAPin === true;
+  const marks = [
+    ...(profile.isKids
+      ? [
+          {
+            id: 'kids',
+            side: '-start-[4%]',
+            of: StrollerFilledIcon,
+            tone: 'text-text-muted',
+            label: say('screens.profileFace.kidsProfile'),
+          },
+        ]
+      : []),
+    ...(!showsPin
+      ? []
+      : profile.needsAPin === true
+        ? [
+            {
+              id: 'pin',
+              side: '-end-[4%]',
+              of: LockOffFilledIcon,
+              tone: 'text-warning',
+              label: say('screens.profileFace.needsAPin'),
+            },
+          ]
+        : profile.hasPin
+          ? [
+              {
+                id: 'pin',
+                side: '-end-[4%]',
+                of: LockFilledIcon,
+                tone: 'text-text-muted',
+                label: say('screens.whoIsWatching.hasAPin'),
+              },
+            ]
+          : []),
+  ];
+
+  if (isUnmarked || marks.length === 0) {
+    return face(className);
+  }
+
+  return (
+    <span
+      data-slot="marked-face"
+      className={cn(
+        'relative isolate inline-flex shrink-0',
+        shape === 'circle' ? 'rounded-full' : 'rounded-lg',
+        className,
+      )}
+    >
+      {face(isWaiting ? 'size-full opacity-40 grayscale' : 'size-full')}
+
+      {marks.map((mark) => (
+        <span key={mark.id} className={cn(MARK, mark.side, mark.tone)}>
+          <Icon of={mark.of} className="size-[58%]" label={mark.label} />
+        </span>
+      ))}
+    </span>
+  );
+};
 
 ProfileFace.displayName = 'ProfileFace';
 

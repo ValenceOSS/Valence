@@ -1,3 +1,6 @@
+import { SettingRow } from '@ValenceUI/SettingRow';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { useQuery } from '@tanstack/react-query';
 import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
 import { motion } from 'motion/react';
 import { ApiKeyPanel } from '@ValenceScreens/components/ApiKeyPanel/ApiKeyPanel';
@@ -38,7 +41,8 @@ const NO_APP_PLUGINS: PluginContributions['apps'] = [];
 
 /**
  * One page of somebody's own account: who the profile is, what it watched over the last year, its
- * PIN and the details the account signs in with, how Valence looks and plays for it, its home
+ * PIN and the details the account signs in with (or, for a profile that isn't the owner, whose
+ * account it is on, called its parent's for a child), how Valence looks and plays for it, its home
  * page, what it has watched, hidden and shared, how the account is signed in to and where, and the
  * pages plugins add. Every setting here is kept the moment it is changed.
  *
@@ -57,6 +61,8 @@ const AccountArea = ({
   appPlugins = NO_APP_PLUGINS,
 }: AccountAreaProps) => {
   const { isDemo } = useWhatIMayDo();
+  const watching = useQuery(profileQueries.watching()).data;
+  const isTheOwner = watching?.isOwner !== false;
   const pluginPage = pluginPages.find((page) => page.id === panel);
 
   const page =
@@ -72,20 +78,34 @@ const AccountArea = ({
 
         <ProfileNumbers />
 
-        <PanelCard
-          title={say('common.signingIn')}
-          isFlush
-          actions={
-            <PanelCardInfo
-              label={say('common.aboutName', { name: say('common.signingIn') })}
-              detail={say('screens.accountArea.onlyAnAdministratorCanChangeYourUsername')}
-            />
-          }
-        >
-          <SettingList isInset>
-            <SignInRows user={user} />
-          </SettingList>
-        </PanelCard>
+        {isTheOwner ? (
+          <PanelCard
+            title={say('common.signingIn')}
+            isFlush
+            actions={
+              <PanelCardInfo
+                label={say('common.aboutName', { name: say('common.signingIn') })}
+                detail={say('screens.accountArea.onlyAnAdministratorCanChangeYourUsername')}
+              />
+            }
+          >
+            <SettingList isInset>
+              <SignInRows user={user} />
+            </SettingList>
+          </PanelCard>
+        ) : (
+          <PanelCard isFlush>
+            <SettingList isInset>
+              <SettingRow
+                title={
+                  watching.isKids ? say('screens.accountArea.parentAccount') : say('common.account')
+                }
+              >
+                <span className="truncate text-sm text-text-muted">{user.name}</span>
+              </SettingRow>
+            </SettingList>
+          </PanelCard>
+        )}
       </>
     ) : panel === 'appearance' ? (
       <>

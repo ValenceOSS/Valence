@@ -16,6 +16,12 @@ import type * as UseShowCopies from '@ValenceScreens/library/useShowCopies';
 
 const motion = vi.hoisted(() => ({ isReduced: false }));
 
+const held = vi.hoisted(() => ({ isKids: false }));
+
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => held.isKids,
+}));
+
 vi.mock('motion/react', async () => ({
   ...(await vi.importActual<typeof MotionReact>('motion/react')),
   useReducedMotion: () => motion.isReduced,
@@ -149,6 +155,7 @@ afterEach(() => {
   motion.isReduced = false;
   permissions.mayEditLibraries = false;
   copies.value = null;
+  held.isKids = false;
 });
 
 describe('ShowDialog', () => {
@@ -603,6 +610,15 @@ describe('ShowDialog', () => {
           ['2-2'],
         );
       });
+    });
+
+    it('offers no download to a child’s profile', async () => {
+      held.isKids = true;
+      renderInAnAddress(<ShowDialog show={PROGRAMME} onClose={vi.fn()} onPlay={vi.fn()} />);
+
+      await screen.findByRole('button', { name: /Play Episode 1/ });
+
+      expect(screen.queryByRole('button', { name: 'Download' })).not.toBeInTheDocument();
     });
 
     it('offers no download in a browser, which cannot be trusted to keep one', async () => {

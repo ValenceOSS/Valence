@@ -11,6 +11,10 @@ import { aBook } from '@ValenceMobile/testing/aBook';
 import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
 import { aChapter } from '@ValenceMobile/testing/aChapter';
 import { ABook } from './ABook';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { sessionQueries } from '@ValenceClient/query/sessionQueries';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 
 jest.mock('@ValenceMobile/hooks/usePictureLights', () => {
   const { usePictureLights: actual } = jest.requireActual<{
@@ -123,6 +127,34 @@ describe('ABook', () => {
     await userEvent.press(await drawn.findByText('Read again'));
 
     expect(onRead).toHaveBeenCalledWith(aBook().id, null, true);
+  });
+
+  it.each([
+    { who: 'an adult’s profile', isKids: false, isOffered: true },
+    { who: 'a child’s profile', isKids: true, isOffered: false },
+  ])('offers a way to share to $who only where it may', async ({ isKids, isOffered }) => {
+    jest.mocked(fetchBook).mockResolvedValue({ book: aBook(), chapters: [aChapter(1)] });
+    jest.mocked(fetchReading).mockResolvedValue([]);
+
+    const cache = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
+    });
+
+    cache.setQueryData(sessionQueries.permissions().queryKey, {
+      permissions: ['sharing.link'],
+      isAdministrator: false,
+      isDemo: false,
+    });
+    cache.setQueryData(profileQueries.watching().queryKey, aViewerProfile({ isKids }));
+
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <ABook bookId={aBook().id} onRead={jest.fn()} onListen={jest.fn()} onBack={jest.fn()} />
+      </QueryClientProvider>,
+    );
+
+    expect(await drawn.findByText('Dune')).toBeTruthy();
+    expect(drawn.queryByRole('button', { name: 'Share' }) !== null).toBe(isOffered);
   });
 
   it('lists the chapters of a series, each opening from its start', async () => {

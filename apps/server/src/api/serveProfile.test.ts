@@ -22,6 +22,8 @@ const FILMS = '2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f';
 
 const NOBODY = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
 
+const ARRIVAL = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
+
 const CREDENTIALS = {
   name: 'Dan',
   email: 'dan@valence.local',
@@ -74,7 +76,7 @@ const build = () => {
   const profiles = createMemoryProfileService();
   const permissions = createMemoryPermissionService();
   const chosenProfiles = createMemoryChosenProfiles();
-  const profileLimits = createMemoryProfileLimits();
+  const profileLimits = createMemoryProfileLimits({ items: [{ id: ARRIVAL, title: 'Arrival' }] });
   const onNamesChanged = vi.fn<() => void>();
 
   const app = createApp({
@@ -346,6 +348,12 @@ describe('a profile that is not the owner', () => {
       await ask(context, cookie, 'PUT', `/api/profiles/${kidId}/may-request`, { mayRequest: true }),
       await ask(context, cookie, 'GET', `/api/profiles/${kidId}/libraries`),
       await ask(context, cookie, 'PUT', `/api/profiles/${kidId}/libraries/${FILMS}`),
+      await ask(context, cookie, 'GET', `/api/profiles/${kidId}/titles`),
+      await ask(context, cookie, 'PUT', `/api/profiles/${kidId}/titles`, {
+        kind: 'item',
+        subjectId: ARRIVAL,
+        effect: 'allow',
+      }),
       await ask(context, cookie, 'PUT', `/api/profiles/${ownerId}/pin`, { pin: '2468' }),
       await ask(context, cookie, 'PATCH', `/api/profiles/${ownerId}`, {
         name: 'Mine now',
@@ -353,7 +361,9 @@ describe('a profile that is not the owner', () => {
       }),
     ];
 
-    expect(answers.map((answer) => answer.status)).toEqual([403, 403, 403, 403, 403, 403, 403]);
+    expect(answers.map((answer) => answer.status)).toEqual([
+      403, 403, 403, 403, 403, 403, 403, 403, 403,
+    ]);
   });
 
   it('may change itself and its own PIN', async () => {
@@ -449,6 +459,67 @@ describe('the account’s owner', () => {
     await ask(context, cookie, 'DELETE', `/api/profiles/${kidId}/libraries/${FILMS}/ceiling`);
 
     expect(await libraries()).toEqual([{ id: FILMS, mayView: true, maximumAge: null }]);
+  });
+
+  it('allows or denies a profile a single title, and forgets it', async () => {
+    const context = build();
+    const { cookie, kidId } = await aHousehold(context);
+    const titles = async () =>
+      (await ask(context, cookie, 'GET', `/api/profiles/${kidId}/titles`)).json();
+
+    expect(
+      (
+        await ask(context, cookie, 'PUT', `/api/profiles/${kidId}/titles`, {
+          kind: 'item',
+          subjectId: ARRIVAL,
+          effect: 'deny',
+        })
+      ).status,
+    ).toBe(204);
+    expect(await titles()).toEqual({
+      exceptions: [
+        {
+          kind: 'item',
+          subjectId: ARRIVAL,
+          title: 'Arrival',
+          effect: 'deny',
+          artworkMediaId: ARRIVAL,
+        },
+      ],
+    });
+    expect(
+      (await ask(context, cookie, 'DELETE', `/api/profiles/${kidId}/titles/item/${ARRIVAL}`))
+        .status,
+    ).toBe(204);
+    expect(await titles()).toEqual({ exceptions: [] });
+  });
+
+  it('has no single title to allow or deny that the library does not hold', async () => {
+    const context = build();
+    const { cookie, kidId } = await aHousehold(context);
+
+    const refused = await ask(context, cookie, 'PUT', `/api/profiles/${kidId}/titles`, {
+      kind: 'series',
+      subjectId: NOBODY,
+      effect: 'allow',
+    });
+
+    expect(refused.status).toBe(404);
+    expect((await refusalIn(refused)).code).toBe('error.libraryAccess.noSuchThingToMakeAn');
+  });
+
+  it('cannot name single titles for itself', async () => {
+    const context = build();
+    const { cookie, ownerId } = await aHousehold(context);
+
+    const refused = await ask(context, cookie, 'PUT', `/api/profiles/${ownerId}/titles`, {
+      kind: 'item',
+      subjectId: ARRIVAL,
+      effect: 'deny',
+    });
+
+    expect(refused.status).toBe(409);
+    expect((await refusalIn(refused)).code).toBe('error.profiles.theOwnerHasNoLimits');
   });
 
   it('cannot cap a library above the oldest age anything is certificated for', async () => {

@@ -49,6 +49,27 @@ const draw = () => {
   return { onChanged };
 };
 
+/**
+ * The menu beside a library, once the page has drawn it.
+ *
+ * @param library - The library's name.
+ * @returns The menu's button.
+ */
+const menuFor = (library: string) =>
+  screen.findByRole('button', { name: `What Dan can watch in ${library}` });
+
+/**
+ * Picks one choice from the menu beside a library.
+ *
+ * @param user - Who is choosing.
+ * @param library - The library's name.
+ * @param choice - The start of the choice's name.
+ */
+const pick = async (user: ReturnType<typeof userEvent.setup>, library: string, choice: RegExp) => {
+  await user.click(await menuFor(library));
+  await user.click(await screen.findByRole('menuitemradio', { name: choice }));
+};
+
 beforeEach(() => {
   notify.failed.mockReset();
   vi.mocked(fetchLibraryAccess).mockReset().mockResolvedValue([FILMS, SHOWS]);
@@ -57,18 +78,18 @@ beforeEach(() => {
 });
 
 describe('AccountLibrariesPage', () => {
-  it('shows each library, and whether the account may see it', async () => {
+  it('shows each library, and what the account may watch there', async () => {
     draw();
 
-    expect(await screen.findByRole('switch', { name: 'Give Dan access to Films' })).toBeChecked();
-    expect(screen.getByRole('switch', { name: 'Give Dan access to Shows' })).not.toBeChecked();
+    expect(await menuFor('Films')).toHaveTextContent('No age limit');
+    expect(await menuFor('Shows')).toHaveTextContent('No access');
   });
 
-  it('takes a library away the moment its switch is turned off', async () => {
+  it('takes a library away the moment no access is chosen', async () => {
     const user = userEvent.setup();
     const { onChanged } = draw();
 
-    await user.click(await screen.findByRole('switch', { name: 'Give Dan access to Films' }));
+    await pick(user, 'Films', /^No access/u);
 
     expect(setLibraryAccess).toHaveBeenCalledWith('usr-1', FILMS.id, false);
     expect(setCeiling).not.toHaveBeenCalled();
@@ -77,12 +98,12 @@ describe('AccountLibrariesPage', () => {
     });
   });
 
-  it('gives a library back the moment its switch is turned on', async () => {
+  it('gives a library back the moment an age is chosen for it', async () => {
     const user = userEvent.setup();
 
     draw();
 
-    await user.click(await screen.findByRole('switch', { name: 'Give Dan access to Shows' }));
+    await pick(user, 'Shows', /^No age limit/u);
 
     expect(setLibraryAccess).toHaveBeenCalledWith('usr-1', SHOWS.id, true);
   });
@@ -99,11 +120,11 @@ describe('AccountLibrariesPage', () => {
     const user = userEvent.setup();
     const { onChanged } = draw();
 
-    await user.click(await screen.findByRole('switch', { name: 'Give Dan access to Films' }));
+    await pick(user, 'Films', /^No access/u);
 
-    const moved = screen.getByRole('switch', { name: 'Give Dan access to Films' });
+    const moved = await menuFor('Films');
 
-    expect(moved).not.toBeChecked();
+    expect(moved).toHaveTextContent('No access');
     expect(moved).toBeDisabled();
     expect(onChanged).not.toHaveBeenCalled();
 
@@ -121,13 +142,11 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await user.click(await screen.findByRole('switch', { name: 'Give Dan access to Films' }));
+    await pick(user, 'Films', /^No access/u);
 
-    const shows = screen.getByRole('switch', { name: 'Give Dan access to Shows' });
+    expect(await menuFor('Shows')).toBeEnabled();
 
-    expect(shows).toBeEnabled();
-
-    await user.click(shows);
+    await pick(user, 'Shows', /^No age limit/u);
 
     expect(setLibraryAccess).toHaveBeenLastCalledWith('usr-1', SHOWS.id, true);
   });
@@ -141,7 +160,7 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await user.click(await screen.findByRole('switch', { name: 'Give Dan access to Films' }));
+    await pick(user, 'Films', /^No access/u);
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith(
@@ -149,9 +168,11 @@ describe('AccountLibrariesPage', () => {
       );
     });
     await waitFor(() => {
-      expect(screen.getByRole('switch', { name: 'Give Dan access to Films' })).toBeEnabled();
+      expect(screen.getByRole('button', { name: 'What Dan can watch in Films' })).toBeEnabled();
     });
-    expect(screen.getByRole('switch', { name: 'Give Dan access to Films' })).toBeChecked();
+    expect(screen.getByRole('button', { name: 'What Dan can watch in Films' })).toHaveTextContent(
+      'No age limit',
+    );
   });
 
   it('limits the age in that library alone', async () => {
@@ -159,16 +180,29 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await user.click(
-      await screen.findByRole('button', { name: /Age rating limit in Films for Dan/ }),
-    );
-    await user.click(await screen.findByRole('menuitemradio', { name: /Up to 12/ }));
+    await pick(user, 'Films', /^Up to 12/u);
 
     expect(setCeiling).toHaveBeenCalledWith('usr-1', FILMS.id, {
       maximumAge: 12,
       allowsUnrated: false,
     });
     expect(setLibraryAccess).not.toHaveBeenCalled();
+  });
+
+  it('gives a library and limits it at once where an age is chosen for one they had no access to', async () => {
+    const user = userEvent.setup();
+
+    draw();
+
+    await pick(user, 'Shows', /^Up to 12/u);
+
+    await waitFor(() => {
+      expect(setCeiling).toHaveBeenCalledWith('usr-1', SHOWS.id, {
+        maximumAge: 12,
+        allowsUnrated: false,
+      });
+    });
+    expect(setLibraryAccess).toHaveBeenCalledWith('usr-1', SHOWS.id, true);
   });
 
   it('lifts an age limit again', async () => {
@@ -178,10 +212,7 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await user.click(
-      await screen.findByRole('button', { name: /Age rating limit in Films for Dan/ }),
-    );
-    await user.click(await screen.findByRole('menuitemradio', { name: /No age limit/ }));
+    await pick(user, 'Films', /^No age limit/u);
 
     expect(setCeiling).toHaveBeenCalledWith('usr-1', FILMS.id, null);
   });
@@ -193,9 +224,8 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await user.click(
-      await screen.findByRole('button', { name: /Allow unrated titles in Films for Dan/ }),
-    );
+    await user.click(await menuFor('Films'));
+    await user.click(await screen.findByRole('menuitemcheckbox', { name: 'Allow unrated' }));
 
     expect(setCeiling).toHaveBeenCalledWith('usr-1', FILMS.id, {
       maximumAge: 15,
@@ -214,7 +244,7 @@ describe('AccountLibrariesPage', () => {
   it('says nothing of the sort while the account can still reach one', async () => {
     draw();
 
-    await screen.findByRole('switch', { name: 'Give Dan access to Films' });
+    await menuFor('Films');
 
     expect(screen.queryByText(/can’t access any library/)).not.toBeInTheDocument();
   });
@@ -230,7 +260,7 @@ describe('AccountLibrariesPage', () => {
   it('says nothing of a limit while none is set', async () => {
     draw();
 
-    await screen.findByRole('switch', { name: 'Give Dan access to Films' });
+    await menuFor('Films');
 
     expect(screen.queryByText(/including every profile on it/)).not.toBeInTheDocument();
   });

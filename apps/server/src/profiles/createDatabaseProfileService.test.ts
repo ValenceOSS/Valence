@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { mkdtemp, readdir, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -208,10 +209,11 @@ describe('createDatabaseProfileService', () => {
         userId: 'ada',
         name: 'Byron',
         isOwner: false,
-        mayRequest: true,
+        ...NO_PROFILE_CONTROLS,
         pinHash: null,
         pinFailures: 0,
         pinLockedUntil: null,
+        isScreenTimed: false,
       });
       await expect(service.standingOf('missing')).resolves.toBeNull();
     },
@@ -237,6 +239,7 @@ describe('createDatabaseProfileService', () => {
       await expect(service.standingOf(made.id)).resolves.toMatchObject({
         pinFailures: 5,
         pinLockedUntil: until,
+        isScreenTimed: false,
       });
       await expect(service.claimAPinTry('nobody', at, () => null)).resolves.toBeNull();
     },
@@ -255,6 +258,7 @@ describe('createDatabaseProfileService', () => {
       await expect(service.standingOf(made.id)).resolves.toMatchObject({
         pinFailures: 5,
         pinLockedUntil: until,
+        isScreenTimed: false,
       });
 
       await service.setPin(made.id, 'scrypt$salt$hash');
@@ -263,6 +267,7 @@ describe('createDatabaseProfileService', () => {
         pinHash: 'scrypt$salt$hash',
         pinFailures: 0,
         pinLockedUntil: null,
+        isScreenTimed: false,
       });
       await expect(service.list('ada')).resolves.toMatchObject([{ hasPin: true }]);
 
@@ -282,11 +287,11 @@ describe('createDatabaseProfileService', () => {
 
       const made = await service.create('ada', { name: 'Byron', colour: COLOUR });
 
-      await service.setMayRequest(made.id, false);
+      await service.setControls(made.id, { mayRequest: false });
 
       await expect(service.standingOf(made.id)).resolves.toMatchObject({ mayRequest: false });
 
-      await service.setMayRequest(made.id, true);
+      await service.setControls(made.id, { mayRequest: true });
 
       await expect(service.standingOf(made.id)).resolves.toMatchObject({ mayRequest: true });
     },

@@ -24,19 +24,25 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
  *
  * @param media - The title.
  * @param shape - The card's shape.
+ * @param isOfTitle - Whether the picture chosen for its programme as a whole is wanted rather than
+ *   an episode's own.
  * @returns Where the picture is served, or nothing where it has neither.
  */
-const pictureFor = (media: MediaSummary, shape: MediaCardShape): string | null => {
+const pictureFor = (
+  media: MediaSummary,
+  shape: MediaCardShape,
+  isOfTitle: boolean,
+): string | null => {
   const [first, second] =
     shape === 'wide' ? (['backdrop', 'poster'] as const) : (['poster', 'backdrop'] as const);
   const has = { backdrop: media.hasBackdrop, poster: media.hasPoster };
-  const size = shape === 'wide' ? 'medium' : 'small';
+  const options = { isOfTitle, size: shape === 'wide' ? ('medium' as const) : ('small' as const) };
 
   if (has[first]) {
-    return artworkUrl(media.id, first, { size });
+    return artworkUrl(media.id, first, options);
   }
 
-  return has[second] ? artworkUrl(media.id, second, { size }) : null;
+  return has[second] ? artworkUrl(media.id, second, options) : null;
 };
 
 /**
@@ -45,7 +51,8 @@ const pictureFor = (media: MediaSummary, shape: MediaCardShape): string | null =
  * far through it this viewer is. A title with no logo is named beneath while the remote is on it.
  *
  * A card standing for a programme is named for the programme rather than the episode it happens to
- * be, and an episode somebody is part-way through says which one it is.
+ * be, and an episode somebody is part-way through says which one it is. One standing for its
+ * programme can be drawn with the programme's own picture rather than a still from the episode.
  *
  * Only the name beneath changes as the remote lands on it and leaves, so the picture is built once
  * and handed back unchanged each time, and landing on a card never draws its pictures again. A card
@@ -59,6 +66,8 @@ const pictureFor = (media: MediaSummary, shape: MediaCardShape): string | null =
  * @param watchedFraction - How far through it this viewer is, where they have started it.
  * @param unwatchedCount - For a programme, how many of its episodes are left to watch.
  * @param isEpisode - Whether it stands for the episode itself rather than its programme.
+ * @param isOfProgramme - Whether it is drawn with its programme's own picture rather than the
+ *   episode's.
  * @param hasPreferredFocus - Whether the remote starts here.
  * @param isUrgent - Whether its pictures are fetched ahead of others, as the first shelf's are.
  * @param width - How wide it is, where it is sized to fill a grid rather than drawn at its shape's own
@@ -74,6 +83,7 @@ const MediaCard = ({
   watchedFraction,
   unwatchedCount,
   isEpisode = false,
+  isOfProgramme = false,
   hasPreferredFocus = false,
   isUrgent = false,
   width,
@@ -96,7 +106,7 @@ const MediaCard = ({
     () => (
       <View style={[styles.picture, size]}>
         <Artwork
-          path={pictureFor(media, shape)}
+          path={pictureFor(media, shape, isOfProgramme)}
           isUrgent={isUrgent}
           style={StyleSheet.absoluteFill}
         />
@@ -143,7 +153,7 @@ const MediaCard = ({
         )}
       </View>
     ),
-    [media, shape, size, isLettered, isUrgent, unwatchedCount, origin],
+    [media, shape, size, isLettered, isUrgent, unwatchedCount, origin, isOfProgramme],
   );
 
   return (

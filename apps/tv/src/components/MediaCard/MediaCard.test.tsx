@@ -113,6 +113,16 @@ describe('MediaCard', () => {
     expect(picturesIn(tall)).toEqual([`/api/media/${FILM.id}/image/poster?size=small`]);
   });
 
+  it('draws an episode standing for its programme with the programme’s own picture', async () => {
+    const drawn = await render(<MediaCard media={FILM} isOfProgramme onPress={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
+
+    expect(picturesIn(drawn)).toEqual([
+      `/api/media/${FILM.id}/image/backdrop?of=title&size=medium`,
+    ]);
+  });
+
   it('falls back to whichever picture a title has, and to none at all', async () => {
     const posterOnly = await render(
       <MediaCard media={{ ...FILM, hasBackdrop: false }} onPress={jest.fn()} />,

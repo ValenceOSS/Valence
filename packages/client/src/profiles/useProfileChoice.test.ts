@@ -1,7 +1,9 @@
+import { switchProfile } from './switchProfile';
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { createElement } from 'react';
 import type { ReactNode } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
@@ -44,6 +46,7 @@ const aProfile = (id: string, hasPin = false): ViewerProfile => ({
   language: null,
   isOwner: id === 'dan',
   hasPin,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -216,6 +219,37 @@ describe('useProfileChoice', () => {
     });
     expect(hasChosenThisLaunch('acc-1')).toBe(true);
     expect(reconnectRealtimeClient).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks who is watching on switching, even where the server keeps a locked kids’ profile chosen', async () => {
+    const { result } = renderHookInACache(() => ({
+      choice: useProfileChoice('acc-1'),
+      cache: useQueryClient(),
+    }));
+
+    await waitFor(() => {
+      expect(result.current.choice.state.kind).toBe('choosing');
+    });
+
+    fetchProfileList.mockResolvedValue({ profiles: [DAN, KID], chosenProfileId: KID.id });
+
+    act(() => {
+      result.current.choice.chose();
+    });
+
+    await waitFor(() => {
+      expect(result.current.choice.state).toEqual({ kind: 'chosen' });
+    });
+
+    fetchMock.mockImplementation(() => Promise.resolve(new Response(null, { status: 401 })));
+
+    await act(async () => {
+      await switchProfile(result.current.cache);
+    });
+
+    await waitFor(() => {
+      expect(result.current.choice.state.kind).toBe('choosing');
+    });
   });
 
   it('lets the app through at once where the profile chosen is the one the server already had', async () => {

@@ -1,3 +1,5 @@
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
@@ -76,7 +78,8 @@ const overviewOf = (show: ShowDetail, episode: MediaSummary): string | null =>
  * shuffle from an episode picked at random, listed together — and beneath, its seasons, landing on
  * one showing its episodes. Each season's row starts from its
  * first episode, rather than wherever the last season's was left. The programme can be given stars
- * from the panel down the right, which Menu closes, or hidden, once asked. Where the catalogue
+ * from the panel down the right, which Menu closes, or hidden, once asked, where the owner lets
+ * this profile change its settings. Where the catalogue
  * lists aired episodes the library does not hold, somebody who may ask for shows can ask for more
  * of it. Last come its cast, whether it is still running or has ended, and the films and programmes
  * most like it.
@@ -108,6 +111,8 @@ const ShowPage = ({
   const hiding = useHidden(viewerId);
   const rate = useRate(viewerId);
   const stars = useStars(viewerId, { seriesId: seriesId ?? '' });
+  const isKids = useIsWatchingKids();
+  const mayChangeSettings = useWatchingMay('mayChangeSettings');
   const [isRating, setIsRating] = useState(false);
   const { may } = useWhatIMayDo();
   const kinds = useRequestableKinds();
@@ -160,7 +165,9 @@ const ShowPage = ({
       : seasonKey(carryingOn.episode.seasonNumber ?? null));
 
   const episodes = seasons.find((season) => season.id === current)?.episodes ?? [];
-  const starring = (cover.data?.metadata.cast ?? []).slice(0, STARRING).map((one) => one.name);
+  const starring = isKids
+    ? []
+    : (cover.data?.metadata.cast ?? []).slice(0, STARRING).map((one) => one.name);
   const genres = show.genres ?? [];
   const watched = carryingOn === null ? undefined : progress.get(carryingOn.episode.id);
   const isSeasonWatched =
@@ -232,9 +239,13 @@ const ShowPage = ({
             }}
           />
 
-          <CastRow cast={cover.data?.metadata.cast ?? []} onOpen={onOpenPerson} />
+          {isKids ? null : (
+            <>
+              <CastRow cast={cover.data?.metadata.cast ?? []} onOpen={onOpenPerson} />
 
-          <DetailsRow details={describeTitleDetails({ status: cover.data?.metadata.status })} />
+              <DetailsRow details={describeTitleDetails({ status: cover.data?.metadata.status })} />
+            </>
+          )}
 
           <LikeThisShelf mediaId={show.coverMediaId} progress={progress} onOpen={onOpen} />
 
@@ -305,7 +316,7 @@ const ShowPage = ({
         />
       )}
 
-      {seriesId === null ? null : (
+      {isKids || seriesId === null ? null : (
         <ActionRow
           label={stars === null ? say('tv.rating.rateIt') : say('common.yourRating')}
           {...(stars === null ? {} : { detail: sayCount('common.count.stars', stars) })}
@@ -332,7 +343,7 @@ const ShowPage = ({
         />
       )}
 
-      {seriesId === null ? null : (
+      {seriesId === null || !mayChangeSettings ? null : (
         <ActionRow
           label={say('common.hide')}
           icon={EyeOff}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { Headphones, Share } from '@keyline-icons/react-native';
 import {
   BookOpen as BookOpenFilled,
@@ -89,10 +90,10 @@ const howFarInto = (read: ReadingProgress | undefined, pageCount: number | null)
 /**
  * One book, as the web's book dialog shows it: its cover, who wrote it and when, how far this
  * profile has read, its stars, what it is about, and a way in — carrying on from where they stopped,
- * starting where nobody has, or starting again from the first page once it is finished. A book
- * of several chapters, as a series of comics is, lists them in order, each with its number, how
- * many pages it runs to and how far into it somebody has read, and any can be opened from its
- * start.
+ * starting where nobody has, or starting again from the first page once it is finished, and a way
+ * to share it, though never from a child's profile. A book of several chapters, as a series of
+ * comics is, lists them in order, each with its number, how many pages it runs to and how far into
+ * it somebody has read, and any can be opened from its start.
  *
  * A book there is to hear has a way to listen to it too, carrying on from where this profile left
  * off, and saying where that was; it leads where the book has nothing to read. Its chapters are
@@ -107,7 +108,8 @@ const howFarInto = (read: ReadingProgress | undefined, pageCount: number | null)
  */
 const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => {
   const colours = useTheColours();
-  const mayShare = useWhatIMayDo().may('sharing.link');
+  const isKids = useIsWatchingKids();
+  const mayShare = useWhatIMayDo().may('sharing.link') && !isKids;
   const read = useQuery(bookQueries.one(bookId));
   const progress = useQuery(bookQueries.progress(bookId));
   const reading = useQuery(bookQueries.reading());

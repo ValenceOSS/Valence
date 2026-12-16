@@ -95,7 +95,7 @@ describe('an account several people watch on', () => {
     });
   });
 
-  it('keeps a name and picture of its own, leaving the owner profile alone', async () => {
+  it('puts a new name and picture on its owner profile, as the owner’s own page would', async () => {
     const { faces, profiles } = await anAccount('Dan', 'Dad');
 
     await faces.change(ACCOUNT, { name: 'The Morgans' });
@@ -104,21 +104,19 @@ describe('an account several people watch on', () => {
     await expect(faces.read(ACCOUNT, 'dcm')).resolves.toMatchObject({
       name: 'The Morgans',
       avatar: { kind: 'photo' },
-      hasOwnName: true,
-      hasOwnPicture: true,
+      hasOwnName: false,
+      hasOwnPicture: false,
     });
     await expect(profiles.list(ACCOUNT)).resolves.toMatchObject([
-      { name: 'Dan', avatar: { kind: 'initial' } },
+      { name: 'The Morgans', avatar: { kind: 'photo' } },
       { name: 'Dad' },
     ]);
   });
 
-  it('goes back to following its owner when it clears what it chose', async () => {
-    const { faces } = await anAccount('Dan', 'Dad');
+  it('wears its owner’s face over anything it once chose for itself', async () => {
+    const { faces, households } = await anAccount('Dan', 'Dad');
 
-    await faces.change(ACCOUNT, { name: 'The Morgans' });
-    await faces.savePhoto(ACCOUNT, await aPicture());
-    await faces.change(ACCOUNT, { name: null, avatar: null });
+    await households.change(ACCOUNT, { name: 'The Morgans' });
 
     await expect(faces.read(ACCOUNT, 'dcm')).resolves.toMatchObject({
       name: 'Dan',

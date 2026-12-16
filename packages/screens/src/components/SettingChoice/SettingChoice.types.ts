@@ -5,6 +5,7 @@ type SettingChoiceProps = {
   options: readonly MenuOption[];
   selectedId: string;
   onSelect: (id: string) => void;
+  isFull?: boolean;
 };
 
 export type { SettingChoiceProps };

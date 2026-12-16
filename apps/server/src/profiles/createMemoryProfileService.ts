@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { randomUUID } from 'node:crypto';
 import { processFace } from '@ValenceServer/pictures/processFace';
 import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
@@ -72,7 +73,7 @@ const createMemoryProfileService = (
       language: null,
       isOwner: listFor(userId).length === 0,
       hasPin: false,
-      mayRequest: true,
+      ...NO_PROFILE_CONTROLS,
       createdAt: stamp(),
       updatedAt: stamp(),
     };
@@ -223,9 +224,14 @@ const createMemoryProfileService = (
               name: held.profile.name,
               isOwner: held.profile.isOwner,
               mayRequest: held.profile.mayRequest,
+              isKids: held.profile.isKids,
+              hidesExplicitMusic: held.profile.hidesExplicitMusic,
+              mayJoinParties: held.profile.mayJoinParties,
+              mayChangeSettings: held.profile.mayChangeSettings,
               pinHash: held.pinHash ?? null,
               pinFailures: held.pinFailures ?? 0,
               pinLockedUntil: held.pinLockedUntil ?? null,
+              isScreenTimed: false,
             },
       );
     },
@@ -275,11 +281,21 @@ const createMemoryProfileService = (
       return Promise.resolve({ kind: 'counted', failures, lockedUntil: held.pinLockedUntil });
     },
 
-    setMayRequest: (profileId, mayRequest) => {
+    setControls: (profileId, controls) => {
       const held = find(profileId);
 
       if (held !== undefined) {
-        held.profile = { ...held.profile, mayRequest, updatedAt: stamp() };
+        const was = held.profile;
+
+        held.profile = {
+          ...was,
+          isKids: controls.isKids ?? was.isKids,
+          mayRequest: controls.mayRequest ?? was.mayRequest,
+          hidesExplicitMusic: controls.hidesExplicitMusic ?? was.hidesExplicitMusic,
+          mayJoinParties: controls.mayJoinParties ?? was.mayJoinParties,
+          mayChangeSettings: controls.mayChangeSettings ?? was.mayChangeSettings,
+          updatedAt: stamp(),
+        };
       }
 
       return Promise.resolve();

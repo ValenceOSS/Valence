@@ -2,6 +2,7 @@ import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFr
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
+import { SCREEN_TIME_COUNTS, SCREEN_TIME_ENDINGS } from '@ValenceContracts/schemas/ScreenTime';
 import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
 import { sql } from 'drizzle-orm';
 import {
@@ -252,6 +253,10 @@ const viewerProfile = pgTable(
     pinFailures: integer('pinFailures').notNull().default(0),
     pinLockedUntil: timestamp('pinLockedUntil'),
     mayRequest: boolean('mayRequest').notNull().default(true),
+    isKids: boolean('isKids').notNull().default(false),
+    hidesExplicitMusic: boolean('hidesExplicitMusic').notNull().default(false),
+    mayJoinParties: boolean('mayJoinParties').notNull().default(true),
+    mayChangeSettings: boolean('mayChangeSettings').notNull().default(true),
     ownerOf: text('ownerOf').generatedAlwaysAs(
       sql`case when ${sql.identifier('isOwner')} then ${sql.identifier('userId')} end`,
     ),
@@ -318,6 +323,36 @@ const profileAgeCeiling = pgTable(
     index('profile_age_ceiling_library_idx').on(table.libraryId),
     check('profile_age_ceiling_range', sql`${table.maximumAge} between 0 and 21`),
   ],
+);
+
+const profileScreenTime = pgTable('profile_screen_time', {
+  profileId: text('profileId')
+    .primaryKey()
+    .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+  weekdayMinutes: integer('weekdayMinutes'),
+  weekendMinutes: integer('weekendMinutes'),
+  bedtimeFrom: integer('bedtimeFrom'),
+  bedtimeUntil: integer('bedtimeUntil'),
+  counts: text('counts', { enum: SCREEN_TIME_COUNTS }).notNull().default('everything'),
+  whenTimeIsUp: text('whenTimeIsUp', { enum: SCREEN_TIME_ENDINGS }).notNull().default('finish'),
+  lateUntil: timestamp('lateUntil'),
+  setAt: timestamp('setAt').notNull().defaultNow(),
+});
+
+const screenTimeDay = pgTable(
+  'screen_time_day',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    day: text('day').notNull(),
+    videoSeconds: integer('videoSeconds').notNull().default(0),
+    musicSeconds: integer('musicSeconds').notNull().default(0),
+    booksSeconds: integer('booksSeconds').notNull().default(0),
+    readingSeconds: integer('readingSeconds').notNull().default(0),
+    extraSeconds: integer('extraSeconds').notNull().default(0),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.day] })],
 );
 
 const watchHistory = pgTable(
@@ -558,6 +593,35 @@ const ageException = pgTable(
       sql`num_nonnulls(${table.mediaItemId}, ${table.seriesId}) = 1`,
     ),
     check('age_exception_effect', sql`${table.effect} in ('allow', 'deny')`),
+  ],
+);
+
+const profileTitleException = pgTable(
+  'profile_title_exception',
+  {
+    id: text('id').primaryKey(),
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    mediaItemId: text('mediaItemId').references(() => mediaItem.id, { onDelete: 'cascade' }),
+    seriesId: text('seriesId').references(() => series.id, { onDelete: 'cascade' }),
+    effect: text('effect').notNull(),
+    setAt: timestamp('setAt').notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('profile_title_exception_item_idx')
+      .on(table.profileId, table.mediaItemId)
+      .where(sql`${table.mediaItemId} is not null`),
+    uniqueIndex('profile_title_exception_series_idx')
+      .on(table.profileId, table.seriesId)
+      .where(sql`${table.seriesId} is not null`),
+    index('profile_title_exception_subject_item_idx').on(table.mediaItemId),
+    index('profile_title_exception_subject_series_idx').on(table.seriesId),
+    check(
+      'profile_title_exception_one_subject',
+      sql`num_nonnulls(${table.mediaItemId}, ${table.seriesId}) = 1`,
+    ),
+    check('profile_title_exception_effect', sql`${table.effect} in ('allow', 'deny')`),
   ],
 );
 
@@ -2741,6 +2805,9 @@ export {
   apiKeyProfile,
   profileLibraryBlock,
   profileAgeCeiling,
+  profileTitleException,
+  profileScreenTime,
+  screenTimeDay,
   calendarFeed,
   pluginInstallation,
   pluginStorage,

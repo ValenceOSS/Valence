@@ -279,6 +279,8 @@ const createAppContext = (options: CreateAppOptions) => {
     unlockSecret = randomBytes(32).toString('hex'),
     chosenProfiles = createMemoryChosenProfiles(),
     profileLimits = createMemoryProfileLimits(),
+    screenTime,
+    episodesHeard,
     buckets = createInertBucketMounts(),
     brandLogo = createMemoryPictureStore({
       prefix: 'brand-logo',
@@ -534,6 +536,18 @@ const createAppContext = (options: CreateAppOptions) => {
    * @param profileId - Which profile on it, where one is known.
    * @returns What it may do.
    */
+  /**
+   * Whether a profile is a child's, which keeps it from the calendar, collections of its own and
+   * plugins.
+   *
+   * @param profileId - The profile, or nothing where none is acting.
+   * @returns Whether it is a child's.
+   */
+  const isAChildsProfile = async (profileId: string | null): Promise<boolean> =>
+    profileId !== null && profiles !== undefined
+      ? (await profiles.standingOf(profileId))?.isKids === true
+      : false;
+
   const permissionsOfProfile = async (
     accountId: string,
     profileId: string | null,
@@ -938,6 +952,7 @@ const createAppContext = (options: CreateAppOptions) => {
       : createProfileManagement({
           profiles,
           limits: profileLimits,
+          ...(screenTime === undefined ? {} : { screenTime }),
           chosen: chosenProfiles,
           library,
           checkPassword: async (accountId, password) =>
@@ -948,6 +963,11 @@ const createAppContext = (options: CreateAppOptions) => {
             ).isRight,
           announce: announceProfiles,
           ...(faces === undefined ? {} : { onSecondProfile: faces.forgetOwn }),
+          serverNameOf: async (serverId) => {
+            const server = await linkStore.readServer(serverId);
+
+            return server?.state === 'linked' ? server.name : null;
+          },
           onRemoved: (profileId) => {
             plugins?.profilesRemoved([profileId]);
           },
@@ -2403,8 +2423,11 @@ const createAppContext = (options: CreateAppOptions) => {
     demoAccounts,
     viewerOf,
     readActing,
+    isAChildsProfile,
     chosenProfiles,
     profileLimits,
+    screenTimeClock: screenTime?.clock,
+    episodesHeard,
     profileManagement,
     bookInReach,
     isOutOfReach,

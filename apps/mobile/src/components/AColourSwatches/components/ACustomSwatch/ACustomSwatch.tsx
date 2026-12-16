@@ -9,6 +9,7 @@ import { ASwatchRing } from '@ValenceMobile/components/AColourSwatches/component
 import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
+import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { HUES } from '@ValenceMobile/pictures/HUES';
 import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
@@ -27,6 +28,14 @@ const styles = StyleSheet.create({
     top: WHEEL,
     width: SWATCH - WHEEL * 2,
   },
+  row: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  says: { flex: 1 },
   swatch: { borderRadius: SWATCH / 2, height: SWATCH, overflow: 'hidden', width: SWATCH },
 });
 
@@ -37,8 +46,10 @@ const styles = StyleSheet.create({
  * @param label - What the colour is for, said for it and across the top of its sheet.
  * @param value - A colour chosen here, or empty while none is.
  * @param onChoose - Told each colour as the picker moves.
+ * @param says - What it is called on a row of its own, said beside it, the whole row opening the
+ *   picker, rather than standing alone among other swatches.
  */
-const ACustomSwatch = ({ label, value, onChoose }: ACustomSwatchProps) => {
+const ACustomSwatch = ({ label, value, onChoose, says }: ACustomSwatchProps) => {
   const colours = useTheColours();
   const [isPicking, setIsPicking] = useState(false);
   const isOwn = value !== '';
@@ -49,28 +60,58 @@ const ACustomSwatch = ({ label, value, onChoose }: ACustomSwatchProps) => {
         tone="bare"
         label={label}
         isChosen={isOwn}
+        isWide={says !== undefined}
         onPress={() => {
           setIsPicking(true);
         }}
       >
-        <ASwatchRing isChosen={isOwn}>
-          <View style={styles.swatch}>
-            <Canvas style={styles.swatch} pointerEvents="none">
-              <Circle cx={SWATCH / 2} cy={SWATCH / 2} r={SWATCH / 2}>
-                <SweepGradient c={vec(SWATCH / 2, SWATCH / 2)} colors={HUES} />
-              </Circle>
-            </Canvas>
-            <View
-              style={[styles.middle, { backgroundColor: isOwn ? value : colours.surfaceRaised }]}
-            >
-              <Icon
-                of={Palette}
-                size={20}
-                colour={isOwn ? LETTER_INKS[inkFor(value)] : colours.text}
-              />
+        {says === undefined ? (
+          <ASwatchRing isChosen={isOwn}>
+            <View style={styles.swatch}>
+              <Canvas style={styles.swatch} pointerEvents="none">
+                <Circle cx={SWATCH / 2} cy={SWATCH / 2} r={SWATCH / 2}>
+                  <SweepGradient c={vec(SWATCH / 2, SWATCH / 2)} colors={HUES} />
+                </Circle>
+              </Canvas>
+              <View
+                style={[styles.middle, { backgroundColor: isOwn ? value : colours.surfaceRaised }]}
+              >
+                <Icon
+                  of={Palette}
+                  size={20}
+                  colour={isOwn ? LETTER_INKS[inkFor(value)] : colours.text}
+                />
+              </View>
             </View>
+          </ASwatchRing>
+        ) : (
+          <View style={styles.row}>
+            <View style={styles.says}>
+              <Words>{says}</Words>
+            </View>
+            <ASwatchRing isChosen={isOwn}>
+              <View style={styles.swatch}>
+                <Canvas style={styles.swatch} pointerEvents="none">
+                  <Circle cx={SWATCH / 2} cy={SWATCH / 2} r={SWATCH / 2}>
+                    <SweepGradient c={vec(SWATCH / 2, SWATCH / 2)} colors={HUES} />
+                  </Circle>
+                </Canvas>
+                <View
+                  style={[
+                    styles.middle,
+                    { backgroundColor: isOwn ? value : colours.surfaceRaised },
+                  ]}
+                >
+                  <Icon
+                    of={Palette}
+                    size={20}
+                    colour={isOwn ? LETTER_INKS[inkFor(value)] : colours.text}
+                  />
+                </View>
+              </View>
+            </ASwatchRing>
           </View>
-        </ASwatchRing>
+        )}
       </Button>
 
       <ASheet

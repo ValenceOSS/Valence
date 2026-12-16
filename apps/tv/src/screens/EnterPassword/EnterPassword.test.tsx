@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, userEvent, waitFor } from '@testing-library/react-native';
 import { signInAsProfile } from '@ValenceClient/profiles/fetchEveryone';
@@ -47,6 +48,7 @@ const JO: ViewerProfile = {
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-09-19T00:00:00.000Z',
   updatedAt: '2026-09-19T00:00:00.000Z',

@@ -28,6 +28,29 @@ describe('Button', () => {
     expect(iconOnly.getByRole('button', { name: 'Pause' })).toBeTruthy();
   });
 
+  it('draws its icon before its words, unless told to draw it after', async () => {
+    /**
+     * Whether the icon is drawn ahead of the words, in the order the button lays them out.
+     *
+     * @param drawn - The button, as drawn.
+     * @returns Whether the icon comes first.
+     */
+    const iconLeads = (drawn: Awaited<ReturnType<typeof render>>) => {
+      const laidOut = JSON.stringify(drawn.toJSON());
+
+      return laidOut.indexOf('RNSVG') < laidOut.lastIndexOf('Add time');
+    };
+
+    expect(
+      iconLeads(await render(<Button label="Add time" icon={Play} onPress={jest.fn()} />)),
+    ).toBe(true);
+    expect(
+      iconLeads(
+        await render(<Button label="Add time" icon={Play} isIconAfter onPress={jest.fn()} />),
+      ),
+    ).toBe(false);
+  });
+
   it('reads out its spoken label in place of its words where it is given one', async () => {
     const drawn = await render(
       <Button label="Request" spokenLabel="Request Low Tide" onPress={jest.fn()} />,

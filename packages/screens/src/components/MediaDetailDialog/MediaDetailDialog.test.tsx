@@ -47,7 +47,11 @@ vi.mock('@ValenceClient/linking/fetchLinkedServerFaces', () => ({
   fetchLinkedServerFaces: facesMock,
 }));
 
-const watcher = vi.hoisted(() => ({ prefersBestCopy: false }));
+const watcher = vi.hoisted(() => ({ prefersBestCopy: false, isKids: false }));
+
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => watcher.isKids,
+}));
 
 vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
   fetchProfileList: () =>
@@ -192,6 +196,7 @@ afterEach(() => {
   permissions.mayOverride = false;
   permissions.mayEditLibraries = false;
   watcher.prefersBestCopy = false;
+  watcher.isKids = false;
 });
 
 /**
@@ -374,6 +379,14 @@ describe('MediaDetailDialog', () => {
 
   it('offers no download in a browser, which cannot be trusted to keep one', async () => {
     installPlatform(aFakePlatform({ canKeepFiles: () => false }));
+
+    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
+
+    expect(await isOffered(/Download/)).toBe(false);
+  });
+
+  it('offers no download to a child’s profile', async () => {
+    watcher.isKids = true;
 
     renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
 

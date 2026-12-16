@@ -68,6 +68,7 @@ type Seed = {
   compilations?: MusicAlbum[];
   folders?: PlaylistFolders;
   name?: string;
+  isKids?: boolean;
 };
 
 const draw = async (seed: Seed = {}) => {
@@ -96,7 +97,9 @@ const draw = async (seed: Seed = {}) => {
   mockServer.hasCompilations = seed.compilations !== undefined;
   cache.setQueryData(
     profileQueries.watching().queryKey,
-    seed.name === undefined ? null : aViewerProfile({ name: seed.name }),
+    seed.name === undefined && seed.isKids === undefined
+      ? null
+      : aViewerProfile({ name: seed.name ?? 'Dan', isKids: seed.isKids ?? false }),
   );
 
   const drawn = await render(
@@ -138,6 +141,25 @@ const heroIn = (drawn: Awaited<ReturnType<typeof draw>>['drawn']) => heroLinesIn
 describe('Music', () => {
   beforeEach(() => {
     global.fetch = jest.fn(() => new Promise<Response>(() => undefined));
+  });
+
+  it('offers podcasts among its parts', async () => {
+    const { drawn } = await draw();
+
+    expect(drawn.getByRole('button', { name: 'Podcasts' })).toBeTruthy();
+  });
+
+  it('offers no podcasts or radio to a kids’ profile, nor asks for any', async () => {
+    const { drawn } = await draw({ isKids: true });
+
+    expect(drawn.queryByRole('button', { name: 'Podcasts' })).toBeNull();
+    expect(drawn.queryByRole('button', { name: 'Radio' })).toBeNull();
+    expect(
+      jest
+        .mocked(global.fetch)
+        .mock.calls.map(([asked]) => (asked instanceof Request ? asked.url : asked.toString()))
+        .filter((asked) => asked.includes('/api/podcasts')),
+    ).toEqual([]);
   });
 
   it('waits while the albums are read', async () => {

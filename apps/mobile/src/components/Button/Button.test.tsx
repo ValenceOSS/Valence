@@ -1,5 +1,6 @@
 import { fireEvent, render, userEvent } from '@testing-library/react-native';
 import { Text } from 'react-native';
+import { Plus } from '@keyline-icons/react-native';
 import { Button } from './Button';
 
 describe('Button', () => {
@@ -7,6 +8,39 @@ describe('Button', () => {
     const drawn = await render(<Button onPress={jest.fn()}>Connect</Button>);
 
     expect(drawn.getByText('Connect')).toBeTruthy();
+  });
+
+  it('draws its icon before what it says, unless told to draw it after', async () => {
+    /**
+     * Whether the icon is drawn ahead of the words, in the order the button lays them out.
+     *
+     * @param drawn - The button, as drawn.
+     * @returns Whether the icon comes first.
+     */
+    const iconLeads = (drawn: Awaited<ReturnType<typeof render>>) => {
+      const laidOut = JSON.stringify(drawn.toJSON());
+
+      return laidOut.indexOf('RNSVG') < laidOut.lastIndexOf('Add time');
+    };
+
+    expect(
+      iconLeads(
+        await render(
+          <Button icon={Plus} onPress={jest.fn()}>
+            Add time
+          </Button>,
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      iconLeads(
+        await render(
+          <Button icon={Plus} isIconAfter onPress={jest.fn()}>
+            Add time
+          </Button>,
+        ),
+      ),
+    ).toBe(false);
   });
 
   it('does it when pressed', async () => {

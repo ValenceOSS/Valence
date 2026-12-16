@@ -2,6 +2,7 @@ import { fireEvent, render, userEvent, waitFor } from '@testing-library/react-na
 import { Text } from 'react-native';
 import { ABottomSheet } from './ABottomSheet';
 import { SHEETS_UP } from './SHEETS_UP';
+import { IS_SHUT_AWAY } from '@ValenceMobile/components/SignedIn/IS_SHUT_AWAY';
 
 describe('ABottomSheet', () => {
   it('rises with its title and what it holds', async () => {
@@ -35,6 +36,38 @@ describe('ABottomSheet', () => {
       <ABottomSheet isOpen={false} label="Quality" onClose={jest.fn()}>
         <Text>Lossless</Text>
       </ABottomSheet>,
+    );
+
+    expect(drawn.queryByText('Lossless')).toBeNull();
+  });
+
+  it('goes at once, asking to be put away, where what it is drawn over is shut away', async () => {
+    const onClose = jest.fn();
+    const sheet = (isShutAway: boolean) => (
+      <IS_SHUT_AWAY.Provider value={isShutAway}>
+        <ABottomSheet isOpen label="Quality" onClose={onClose}>
+          <Text>Lossless</Text>
+        </ABottomSheet>
+      </IS_SHUT_AWAY.Provider>
+    );
+    const drawn = await render(sheet(false));
+
+    expect(drawn.getByText('Lossless')).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
+
+    await drawn.rerender(sheet(true));
+
+    expect(drawn.queryByText('Lossless')).toBeNull();
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it('never rises while what it would be drawn over is shut away', async () => {
+    const drawn = await render(
+      <IS_SHUT_AWAY.Provider value>
+        <ABottomSheet isOpen label="Quality" onClose={jest.fn()}>
+          <Text>Lossless</Text>
+        </ABottomSheet>
+      </IS_SHUT_AWAY.Provider>,
     );
 
     expect(drawn.queryByText('Lossless')).toBeNull();

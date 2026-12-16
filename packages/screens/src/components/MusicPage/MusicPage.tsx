@@ -39,6 +39,8 @@ import { AskableDialog } from '@ValenceScreens/components/AskableDialog/AskableD
 import { isAskedInMusic } from '@ValenceScreens/music/isAskedInMusic';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile';
 import { placeOfArrival } from '@ValenceScreens/requests/placeOfArrival';
 import { MusicTitledPage } from './components/MusicTitledPage/MusicTitledPage';
 import { MusicVideoDialog } from './components/MusicVideoDialog/MusicVideoDialog';
@@ -72,13 +74,20 @@ const PANEL_TITLES = {
 } as const;
 
 /**
- * Draws whichever page of the music section the address names.
+ * Draws whichever page of the music section the address names, and in place of a podcast page while
+ * a kids’ profile is listening, a calm line saying podcasts are not on it.
  *
  * @param props - The view.
  * @param props.view - Which page.
  * @returns The page.
  */
 const MusicViewShown = ({ view }: { view: MusicView }) => {
+  const isKids = useIsWatchingKids();
+
+  if (isKids && (view.kind === 'podcasts' || view.kind === 'podcast' || view.kind === 'radio')) {
+    return <NotOnAKidsProfile />;
+  }
+
   if (view.kind === 'album') {
     return <AlbumView albumId={view.id} />;
   }

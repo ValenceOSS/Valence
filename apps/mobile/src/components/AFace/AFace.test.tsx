@@ -1,11 +1,16 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { fireEvent, render } from '@testing-library/react-native';
 import { theDrawnRoot } from '@ValenceMobile/testing/theDrawnRoot';
 import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
+import { StyleSheet } from 'react-native';
+import { z } from 'zod';
 import { AFace } from './AFace';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+
+const FadedSchema = z.object({ opacity: z.number() });
 
 const aProfile = (overrides: Partial<ViewerProfile> = {}): ViewerProfile => ({
   id: '176acd29-9b53-4193-831d-291bc7a9d4eb',
@@ -21,7 +26,7 @@ const aProfile = (overrides: Partial<ViewerProfile> = {}): ViewerProfile => ({
   language: null,
   isOwner: true,
   hasPin: false,
-  mayRequest: true,
+  ...NO_PROFILE_CONTROLS,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
   ...overrides,
@@ -52,6 +57,73 @@ describe('AFace', () => {
     const drawn = await render(<AFace profile={aProfile()} />);
 
     expect(drawn.getByText('Dan')).toBeTruthy();
+  });
+
+  it('says under a face that it needs a PIN before it can be used', async () => {
+    const drawn = await render(<AFace profile={{ ...aProfile(), needsAPin: true }} />);
+
+    expect(drawn.getByText('Needs a PIN')).toBeTruthy();
+  });
+
+  it('says nothing of a PIN under a face that needs none', async () => {
+    const drawn = await render(<AFace profile={aProfile()} />);
+
+    expect(drawn.queryByText('Needs a PIN')).toBeNull();
+  });
+
+  it('marks a kids’ profile in the corner of its face, sized with it', async () => {
+    const drawn = await render(<AFace profile={aProfile({ isKids: true })} side={100} />);
+
+    expect(drawn.getByLabelText('Child profile').parent).toHaveStyle({ width: 36, left: -4 });
+  });
+
+  it('marks a PIN, and a face that needs one, only where a profile is being chosen', async () => {
+    const plain = await render(<AFace profile={aProfile({ hasPin: true })} side={100} />);
+
+    expect(plain.queryByLabelText('Has a PIN')).toBeNull();
+
+    const chosen = await render(<AFace profile={aProfile({ hasPin: true })} side={100} showsPin />);
+
+    expect(chosen.getByLabelText('Has a PIN').parent).toHaveStyle({ right: -4 });
+
+    const waiting = await render(
+      <AFace profile={{ ...aProfile(), needsAPin: true }} side={100} showsPin />,
+    );
+
+    expect(waiting.getByLabelText('Needs a PIN')).toBeTruthy();
+  });
+
+  it('fades a face that needs a PIN where a profile is being chosen', async () => {
+    const drawn = await render(<AFace profile={{ ...aProfile(), needsAPin: true }} showsPin />);
+    const faded = (drawn.root?.queryAll(() => true) ?? []).some(
+      (node) => FadedSchema.safeParse(StyleSheet.flatten(node.props.style)).data?.opacity === 0.4,
+    );
+
+    expect(faded).toBe(true);
+  });
+
+  it('marks no other profile', async () => {
+    const drawn = await render(<AFace profile={aProfile()} />);
+
+    expect(drawn.queryByLabelText('Child profile')).toBeNull();
+  });
+
+  it('leaves the mark off a kids’ face whose holder draws it itself', async () => {
+    const drawn = await render(
+      <AFace profile={aProfile({ isKids: true })} side={100} isUnmarked />,
+    );
+
+    expect(drawn.queryByLabelText('Child profile')).toBeNull();
+  });
+
+  it('moves the mark with the tile, for a face flying into its place', async () => {
+    const drawn = await render(
+      <AFace profile={aProfile({ isKids: true })} side={100} tileMotion={{ opacity: 0 }} />,
+    );
+
+    expect(
+      drawn.getByLabelText('Child profile', { includeHiddenElements: true }).parent?.parent,
+    ).toHaveStyle({ opacity: 0 });
   });
 
   it('draws at the size it is given, its letter scaled with it and no name beneath', async () => {

@@ -39,7 +39,13 @@ import type { APageInTheStackProps } from './APageInTheStack.types';
  * @param props - The page, the ways out of it and what it is drawn under.
  * @returns What it shows.
  */
-const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProps): ReactNode => {
+const whatItShows = ({
+  page,
+  ways,
+  mayRequest,
+  mayJoinParties = true,
+  watchParty,
+}: APageInTheStackProps): ReactNode => {
   switch (page.kind) {
     case 'title':
       return (
@@ -53,7 +59,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onLookAtShow={ways.lookAtShow}
           onBack={ways.back}
           onToTheRemote={ways.toTheVideoRemote}
-          onStartParty={ways.watchTogether}
+          {...(mayJoinParties ? { onStartParty: ways.watchTogether } : {})}
         />
       );
     case 'show':
@@ -264,7 +270,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onArtist={ways.toArtist}
           onAlbum={ways.toAlbum}
           onBack={ways.back}
-          {...(watchParty === null ? {} : { watchParty })}
+          {...(watchParty === null || !mayJoinParties ? {} : { watchParty })}
         />
       );
     case 'listening':
@@ -283,6 +289,8 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
  * @param isCovered - Whether the player is over it.
  * @param mayRequest - Whether this server lets them ask for things.
  * @param watchParty - The party the music player follows, handed only to the music player.
+ * @param mayJoinParties - Whether the profile watching may start or join a party, without which
+ *   nothing offers one.
  */
 const OnePage = (props: APageInTheStackProps) => (
   <UnderThePlayer isCovered={props.isCovered}>

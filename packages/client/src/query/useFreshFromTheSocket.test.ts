@@ -7,6 +7,7 @@ import { aFakeSocket as aSocket } from '@ValenceClient/testing/aFakeSocket';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
+import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
@@ -210,6 +211,35 @@ describe('useFreshFromTheSocket', () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: viewingQueries.progress().queryKey });
   });
 
+  it('takes where screen time stands straight from the socket, and reads the session again', () => {
+    const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
+    const socket = aSocket();
+    const standing = {
+      state: 'up',
+      allowanceSeconds: 3600,
+      usedSeconds: 3600,
+      leftSeconds: 0,
+      bedtime: null,
+      secondsUntilChange: 3600,
+      mayAskForMore: true,
+    };
+
+    listening(socket);
+    socket.say('screenTime', { ...ANYTHING, topic: 'screenTime', payload: standing });
+
+    expect(cache.getQueryData(screenTimeQueries.mine().queryKey)).toEqual(standing);
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: sessionQueries.key });
+  });
+
+  it('leaves screen time alone where the socket says something it cannot read', () => {
+    const socket = aSocket();
+
+    listening(socket);
+    socket.say('screenTime', { ...ANYTHING, topic: 'screenTime', payload: { state: 'late' } });
+
+    expect(cache.getQueryData(screenTimeQueries.mine().queryKey)).toBeUndefined();
+  });
+
   it('throws away the downloads when one of them moves on, in place of asking every few seconds', () => {
     const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
     const socket = aSocket();
@@ -332,6 +362,7 @@ describe('useFreshFromTheSocket', () => {
       'presence',
       'profile',
       'requests',
+      'screenTime',
       'watching',
       'keeping',
       'plugins',

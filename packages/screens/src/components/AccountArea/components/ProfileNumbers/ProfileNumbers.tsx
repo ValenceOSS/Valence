@@ -20,7 +20,7 @@ import {
 } from '@ValenceContracts/schemas/HistorySummary';
 import type { HistorySummaryRange } from '@ValenceContracts/schemas/HistorySummary';
 import { PanelCardChoice } from '@ValenceScreens/components/PanelCardChoice/PanelCardChoice';
-import { hoursInWords } from '@ValenceScreens/admin/hoursInWords';
+import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { asc, eq, inArray } from 'drizzle-orm';
 import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
+import { createDatabaseProfileLimits } from '@ValenceServer/profiles/limits/createDatabaseProfileLimits';
 import {
   book,
   bookChapter,
@@ -1184,6 +1185,24 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
     await service.refuseLibrary('ada', FILMS_ID);
 
     await expect(service.refusedLibraries('ada')).resolves.toEqual([FILMS_ID]);
+  });
+
+  it('holds a child profile to the kids’ ceiling in a library opened to its account', async () => {
+    const { db, service } = await aLibrary();
+
+    await db
+      .insert(viewerProfile)
+      .values({ id: 'kid', userId: 'ada', name: 'Kid', colour: 'pink', isKids: true });
+    await service.allowLibrary('ada', FILMS_ID);
+
+    await expect(createDatabaseProfileLimits(db).ceilingsFor('kid')).resolves.toEqual([]);
+
+    await service.refuseLibrary('ada', FILMS_ID);
+    await service.allowLibrary('ada', FILMS_ID);
+
+    await expect(createDatabaseProfileLimits(db).ceilingsFor('kid')).resolves.toEqual([
+      { libraryId: FILMS_ID, maximumAge: 12, allowsUnrated: false },
+    ]);
   });
 
   it('says in one lookup whether a library is kept from a viewer, or is not there', async () => {

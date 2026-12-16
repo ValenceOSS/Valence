@@ -6,6 +6,7 @@ type AChoiceMenuProps = {
   value: string | null;
   onSelect: (id: string) => void;
   isDark?: boolean;
+  isPlain?: boolean;
 };
 
 export type { AChoiceMenuProps };

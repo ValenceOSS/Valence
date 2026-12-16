@@ -21,11 +21,14 @@ import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
  * of it for the answer.
  *
  * @param isHandedOn - Whether this screen's mark goes on to the next screen when this one goes.
+ * @param isWaiting - Whether it holds off taking the mark up for now, while its screen is not to
+ *   be seen, taking it up once it may be.
  * @returns What to hold the still view the mark sits in, what to call once that is laid out, how
  *   visible the mark is, and the movement to give it.
  */
 const useTheCarriedMark = (
   isHandedOn = true,
+  isWaiting = false,
 ): {
   placed: RefObject<ComponentRef<typeof View> | null>;
   shown: Animated.Value;
@@ -39,7 +42,7 @@ const useTheCarriedMark = (
   const [shown] = useState(() => new Animated.Value(0));
 
   const landAt = (at: ARectOnScreen) => {
-    if (hasLanded.current) {
+    if (hasLanded.current || isWaiting) {
       return;
     }
 

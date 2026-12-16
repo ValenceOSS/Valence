@@ -1,19 +1,21 @@
 import { render } from '@testing-library/react-native';
 import { AMoodBackground } from '@ValenceMobile/components/AMoodBackground/AMoodBackground';
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
+import { ADotField } from '@ValenceMobile/components/ADotField/ADotField';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { AWayInLights } from './AWayInLights';
 
-jest.mock('@ValenceMobile/hooks/usePictureLights', () => ({ usePictureLights: jest.fn(() => []) }));
 jest.mock('@ValenceMobile/components/AMoodBackground/AMoodBackground', () => ({
   AMoodBackground: jest.fn(() => null),
+}));
+jest.mock('@ValenceMobile/components/ADotField/ADotField', () => ({
+  ADotField: jest.fn(() => null),
 }));
 
 const drawn = () => jest.mocked(AMoodBackground).mock.calls.at(-1)?.[0];
 
 beforeEach(() => {
   jest.mocked(AMoodBackground).mockClear();
-  jest.mocked(usePictureLights).mockReturnValue([]);
+  jest.mocked(ADotField).mockClear();
 });
 
 describe('AWayInLights', () => {
@@ -23,19 +25,25 @@ describe('AWayInLights', () => {
     expect(drawn()).toEqual({ lights: [] });
   });
 
-  it('lights the colour of whoever is picked, where their picture gives none', async () => {
-    await render(<AWayInLights profile={aProfile({ colour: '#33aa55' })} />);
+  it('lights the colour of whoever is picked, whatever their picture', async () => {
+    await render(
+      <AWayInLights
+        profile={aProfile({
+          colour: '#33aa55',
+          avatar: { kind: 'photo', isVideo: false, frame: null, hasFramedPicture: false },
+        })}
+      />,
+    );
 
     expect(drawn()).toEqual({ lights: ['#33aa55'] });
   });
 
-  it('lights the colours read from their picture, where it gives some', async () => {
-    const palette = [{ colour: '#123456', at: '10% 10%' }];
+  it('lays fine dots over the lights, fading as they go down the screen', async () => {
+    await render(<AWayInLights profile={null} />);
 
-    jest.mocked(usePictureLights).mockReturnValue(palette);
+    const dots = jest.mocked(ADotField).mock.calls.at(-1)?.[0];
 
-    await render(<AWayInLights profile={aProfile()} />);
-
-    expect(drawn()).toEqual({ palette });
+    expect(dots?.high).toBeGreaterThan(0);
+    expect(dots?.fadesOver).toBeLessThan(dots?.high ?? 0);
   });
 });

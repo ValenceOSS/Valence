@@ -1,8 +1,10 @@
 import { promoteProfileRoute } from '@ValenceServer/routes/ProfileRoute';
 import {
+  askForMoreTimeRoute,
   chooseProfileRoute,
   forgetChosenProfileRoute,
   ownProfileRoutes,
+  ownScreenTimeRoute,
 } from '@ValenceServer/routes/ProfileManagementRoute';
 import type { ProfileManager } from '@ValenceServer/profiles/management/ProfileManager';
 import type { Acting } from '@ValenceServer/profiles/acting/Acting';
@@ -41,6 +43,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
     readActor,
     refusalOver,
     profileManagement: management,
+    screenTimeClock,
     callerOf,
   } = context;
 
@@ -214,10 +217,28 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(asked.refusal, asked.status);
     }
 
-    const answer = await asked.management.setMayRequest(
+    const answer = await asked.management.setControls(
       asked.manager,
       context.req.valid('param').profileId,
-      context.req.valid('json').mayRequest,
+      { mayRequest: context.req.valid('json').mayRequest },
+    );
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.controls, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.setControls(
+      asked.manager,
+      context.req.valid('param').profileId,
+      context.req.valid('json'),
     );
 
     return answer.kind === 'done'
@@ -326,6 +347,177 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
     return answer.kind === 'done'
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.titles, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.titles(
+      asked.manager,
+      context.req.valid('param').profileId,
+    );
+
+    return answer.kind === 'done'
+      ? context.json(answer.body, 200)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.nameTitle, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.nameTitle(
+      asked.manager,
+      context.req.valid('param').profileId,
+      context.req.valid('json'),
+    );
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.forgetTitle, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const { profileId, kind, subjectId } = context.req.valid('param');
+    const answer = await asked.management.forgetTitle(asked.manager, profileId, {
+      kind,
+      subjectId,
+    });
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.screenTime, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.screenTime(
+      asked.manager,
+      context.req.valid('param').profileId,
+    );
+
+    return answer.kind === 'done'
+      ? context.json(answer.body, 200)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.setScreenTime, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.setScreenTime(
+      asked.manager,
+      context.req.valid('param').profileId,
+      context.req.valid('json'),
+    );
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.clearScreenTime, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.setScreenTime(
+      asked.manager,
+      context.req.valid('param').profileId,
+      null,
+    );
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.giveMoreTime, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.giveMoreTime(
+      asked.manager,
+      context.req.valid('param').profileId,
+      context.req.valid('json'),
+    );
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownScreenTimeRoute, async (context) => {
+    const acting = await readActing(context.req.raw.headers);
+
+    if (acting === null) {
+      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+    }
+
+    if (acting.profile === null) {
+      return context.json(refuse('error.profiles.chooseWhoIsWatching'), 403);
+    }
+
+    return context.json(
+      screenTimeClock === undefined
+        ? {
+            state: 'free' as const,
+            allowanceSeconds: null,
+            usedSeconds: 0,
+            leftSeconds: null,
+            bedtime: null,
+            secondsUntilChange: null,
+            mayAskForMore: false,
+          }
+        : await screenTimeClock.standingNow(acting.profile.id),
+      200,
+    );
+  });
+
+  app.openapi(askForMoreTimeRoute, async (context) => {
+    const acting = await readActing(context.req.raw.headers);
+
+    if (acting === null || management === undefined) {
+      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+    }
+
+    if (acting.profile === null) {
+      return context.json(refuse('error.profiles.chooseWhoIsWatching'), 403);
+    }
+
+    const answer = await management.askForMoreTime(acting, context.req.valid('json'));
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : answer.status === 400 || answer.status === 403
+        ? context.json(answer.body, 403)
+        : context.json(answer.body, answer.status);
   });
 
   app.openapi(promoteProfileRoute, async (context) => {

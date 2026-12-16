@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
@@ -18,6 +19,7 @@ const aProfile = (avatar: ViewerProfile['avatar']): ViewerProfile => ({
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-09-22T10:00:00.000Z',

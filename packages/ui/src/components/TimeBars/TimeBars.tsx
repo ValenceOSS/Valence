@@ -42,6 +42,8 @@ const barUnder = (event: PointerEvent<HTMLElement>, count: number): number => {
  * @param isCompact - Whether to draw only the bars, small, for a figure's background.
  * @param hasLegend - Whether to name each series beneath the chart, where the caller names them itself.
  * @param formatTick - Says a moment along the bottom.
+ * @param hasEveryTick - Whether to say every bar's moment beneath it rather than a handful spread
+ *   along the bottom, for a few bars such as a week's days.
  * @param formatSpan - Says the stretch of time a bar covers, in the tooltip.
  * @param onPickRange - Told which stretch of time was picked, where picking is allowed.
  * @param className - Extra classes for the caller's own layout.
@@ -54,6 +56,7 @@ const TimeBars = ({
   isCompact = false,
   hasLegend = true,
   formatTick,
+  hasEveryTick = false,
   formatSpan,
   onPickRange,
   className,
@@ -207,31 +210,48 @@ const TimeBars = ({
 
       {isCompact ? null : (
         <>
-          <div aria-hidden className="relative h-4 text-[0.6875rem] tabular-nums text-text-muted">
-            {ticks.map((at, place) => {
-              const bar = bars[at];
-
-              return bar === undefined ? null : (
-                <span
-                  key={at}
-                  className={cn(
-                    'absolute top-0 whitespace-nowrap',
-                    place > 0 && place < ticks.length - 1 && '-translate-x-1/2',
-                    place % 2 === 1 && place < ticks.length - 1 && 'max-sm:hidden',
-                  )}
-                  style={
-                    place === 0
-                      ? { left: 0 }
-                      : place === ticks.length - 1
-                        ? { right: 0 }
-                        : { left: `${(((at + 0.5) / bars.length) * 100).toFixed(2)}%` }
-                  }
-                >
+          {hasEveryTick ? (
+            <div
+              aria-hidden
+              data-slot="every-tick"
+              className={cn(
+                'flex h-4 w-full text-[0.6875rem] tabular-nums text-text-muted',
+                bars.length <= FEW_BARS ? 'gap-1.5' : 'gap-px',
+              )}
+            >
+              {bars.map((bar) => (
+                <span key={bar.atMs} className="min-w-0 flex-1 truncate text-center">
                   {formatTick(bar.atMs)}
                 </span>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div aria-hidden className="relative h-4 text-[0.6875rem] tabular-nums text-text-muted">
+              {ticks.map((at, place) => {
+                const bar = bars[at];
+
+                return bar === undefined ? null : (
+                  <span
+                    key={at}
+                    className={cn(
+                      'absolute top-0 whitespace-nowrap',
+                      place > 0 && place < ticks.length - 1 && '-translate-x-1/2',
+                      place % 2 === 1 && place < ticks.length - 1 && 'max-sm:hidden',
+                    )}
+                    style={
+                      place === 0
+                        ? { left: 0 }
+                        : place === ticks.length - 1
+                          ? { right: 0 }
+                          : { left: `${(((at + 0.5) / bars.length) * 100).toFixed(2)}%` }
+                    }
+                  >
+                    {formatTick(bar.atMs)}
+                  </span>
+                );
+              })}
+            </div>
+          )}
 
           <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-xs text-text-muted">
             {hasLegend

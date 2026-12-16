@@ -16,6 +16,7 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { BookService } from './createDatabaseBookService';
 import type { BookStandingStore } from '@ValenceServer/books/standings/BookStandingStore';
 import { refuse } from '@ValenceI18n/refuse';
+import type { RefusalBody } from '@ValenceI18n/RefusalBody';
 
 type ListeningRouteOptions = {
   books: BookService;
@@ -24,6 +25,7 @@ type ListeningRouteOptions = {
   isInReach: (headers: Headers, bookId: string, chapterId?: string) => Promise<boolean>;
   streamFile: (path: string, range: string | null) => Promise<TranscoderStreamedFile | null>;
   standings?: BookStandingStore | undefined;
+  refusalToPlay?: (headers: Headers, chapterId: string) => Promise<RefusalBody | null>;
 };
 
 const NOBODY = refuse('error.common.nobodyIsSignedIn');
@@ -55,7 +57,15 @@ const SOUNDS: Partial<Record<BookFormat, string>> = {
  */
 const registerListeningRoutes = (
   app: OpenAPIHono,
-  { books, viewerOf, profileOf, isInReach, streamFile, standings }: ListeningRouteOptions,
+  {
+    books,
+    viewerOf,
+    profileOf,
+    isInReach,
+    streamFile,
+    standings,
+    refusalToPlay,
+  }: ListeningRouteOptions,
 ): void => {
   app.openapi(listBookStandingsRoute, async (context) => {
     const profileId = await profileOf(context.req.raw.headers);
@@ -102,6 +112,12 @@ const registerListeningRoutes = (
 
     if ((await viewerOf(context.req.raw.headers)) === null) {
       return context.json(NOBODY, 401);
+    }
+
+    const refusal = (await refusalToPlay?.(context.req.raw.headers, chapterId)) ?? null;
+
+    if (refusal !== null) {
+      return Response.json(refusal, { status: 403 });
     }
 
     const file = (await isInReach(context.req.raw.headers, bookId, chapterId))

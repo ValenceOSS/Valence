@@ -10,7 +10,7 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
 import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
-import { hoursInWords } from '@ValenceScreens/admin/hoursInWords';
+import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import { say } from '@ValenceI18n/say';
 import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
 import type { RecentViewing } from '@ValenceContracts/schemas/RecentViewing';

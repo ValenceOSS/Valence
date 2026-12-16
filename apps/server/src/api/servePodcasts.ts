@@ -10,8 +10,10 @@ import {
   unfollowPodcastRoute,
 } from '@ValenceServer/routes/PodcastRoute';
 import { refuse } from '@ValenceI18n/refuse';
+import { screenTimeRefusalFor } from '@ValenceServer/screenTime/screenTimeRefusalFor';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import type { AppContext } from '@ValenceServer/api/AppContext';
+import type { ScreenTimeClock } from '@ValenceServer/screenTime/createScreenTimeClock';
 
 const AudioQuerySchema = z.object({ url: z.string().url().max(2000) });
 
@@ -20,16 +22,20 @@ const PASSED_ON = ['content-type', 'content-length', 'content-range', 'accept-ra
 /**
  * Serves podcasts: Apple's directory to search and its charts, the shows each profile follows, each
  * show's episodes with how far the profile is through them, and an episode whose sound is not served
- * securely played through the server, which a page served securely cannot play itself.
+ * securely played through the server, which a page served securely cannot play itself. How far a
+ * profile is through an episode is noted for its screen time, and one whose time is up is refused
+ * an episode played through the server.
  *
  * @param app - The app to add the routes to.
  * @param context - What the routes need.
  */
 const servePodcasts = (
   app: OpenAPIHono,
-  context: Pick<AppContext, 'podcasts' | 'readProfileId'>,
+  context: Pick<AppContext, 'podcasts' | 'readProfileId' | 'episodesHeard'> & {
+    screenTimeClock?: Pick<ScreenTimeClock, 'mayStart'> | undefined;
+  },
 ): void => {
-  const { podcasts, readProfileId } = context;
+  const { podcasts, readProfileId, screenTimeClock, episodesHeard } = context;
 
   if (podcasts === undefined) {
     return;
@@ -111,13 +117,25 @@ const servePodcasts = (
       return context.json(nobody, 401);
     }
 
-    await podcasts.keepProgress(profileId, context.req.valid('json'));
+    const kept = context.req.valid('json');
+
+    await podcasts.keepProgress(profileId, kept);
+
+    if (!kept.isFinished && episodesHeard !== undefined) {
+      const audioUrl = await podcasts
+        .audioUrlOf(profileId, kept.showKey, kept.episodeKey)
+        .catch(() => null);
+
+      episodesHeard.heard(profileId, audioUrl ?? kept.episodeKey);
+    }
 
     return context.body(null, 204);
   });
 
   app.get('/api/podcasts/audio', async (context) => {
-    if ((await readProfileId(context.req.raw.headers)) === null) {
+    const profileId = await readProfileId(context.req.raw.headers);
+
+    if (profileId === null) {
       return context.json(nobody, 401);
     }
 
@@ -125,6 +143,18 @@ const servePodcasts = (
 
     if (!asked.success) {
       return context.json(refuse('error.podcasts.thatEpisodeCannotBePlayed'), 400);
+    }
+
+    const overScreenTime = await screenTimeRefusalFor(
+      screenTimeClock,
+      profileId,
+      null,
+      'music',
+      asked.data.url,
+    );
+
+    if (overScreenTime !== null) {
+      return context.json(overScreenTime, 403);
     }
 
     const range = context.req.header('range');

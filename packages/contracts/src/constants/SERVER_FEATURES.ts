@@ -24,6 +24,7 @@ const SERVER_FEATURES = [
   'requests.songs',
   'home.leavesOut',
   'home.leavesOutSections',
+  'profiles.parentalControls',
 ] as const;
 
 export { SERVER_FEATURES };

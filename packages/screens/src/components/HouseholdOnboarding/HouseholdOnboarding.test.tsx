@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
@@ -79,6 +80,7 @@ const OWNER: ViewerProfile = {
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -101,7 +103,7 @@ vi.mock('@ValenceClient/profiles/changeProfiles', () => ({
  */
 const pastThePeople = async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Not now' }));
-  await screen.findByRole('textbox', { name: 'Add a profile' });
+  await screen.findByRole('button', { name: 'Add a profile' });
   await userEvent.click(await screen.findByRole('button', { name: 'Not now' }));
 };
 
@@ -221,7 +223,7 @@ describe('setting a household up', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Not now' }));
 
     expect(await screen.findByText(/Who else watches here\?/)).toBeInTheDocument();
-    expect(await screen.findByRole('textbox', { name: 'Add a profile' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Add a profile' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Finish' })).not.toBeInTheDocument();
   });
 

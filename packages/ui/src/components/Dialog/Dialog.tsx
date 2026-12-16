@@ -92,7 +92,7 @@ const PLAIN_PANEL =
 
 const PLAIN_FACE = 'relative isolate flex min-h-0 flex-1 flex-col overflow-hidden';
 
-const EDGED = 'sm:p-2 sm:rounded-[calc(var(--radius-xl)+0.5625rem)]';
+const EDGED = 'sm:p-2 sm:rounded-[calc((var(--radius-xl)+0.5625rem)*min(var(--radius-scale),1))]';
 
 const ROW = [
   'flex flex-col gap-3 overflow-y-auto',
@@ -108,6 +108,8 @@ const BESIDE = [
 const BESIDE_WIDTH = 'min(26rem, 40vw)';
 
 const BESIDE_GAP = '1rem';
+
+const BESIDE_FACE_WIDTH = `calc(${BESIDE_WIDTH} - 0.625rem)`;
 
 const SIZE_CLASSES: Record<DialogSize, string> = {
   default: '',
@@ -145,7 +147,9 @@ const SIZE_CLASSES: Record<DialogSize, string> = {
  *
  * A dialog opened from inside a dialog stands beside it rather than over it, where anything within
  * asks for that. The panel and its companion are one row held at a fixed width, so the panel narrows
- * by exactly what the companion takes and neither is positioned by hand.
+ * by exactly what the companion takes and neither is positioned by hand. The companion's face keeps
+ * its full width while its column opens and closes, so what it holds is uncovered rather than
+ * squeezed.
  *
  * What stands beside it is carried here rather than copied: this holds the column, and whatever
  * asked for it draws into that column from where it already lives. A copy would be taken once, and a
@@ -390,7 +394,11 @@ const Dialog = ({
                   }
                   className={BESIDE}
                 >
-                  <div ref={holdColumn} className={FACE} />
+                  <div
+                    ref={holdColumn}
+                    className={cn(FACE, 'shrink-0')}
+                    style={{ width: hasRoomBeside ? BESIDE_FACE_WIDTH : '100%' }}
+                  />
                 </motion.div>
               )}
             </AnimatePresence>

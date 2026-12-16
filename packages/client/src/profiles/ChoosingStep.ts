@@ -4,6 +4,6 @@ type ChoosingStep =
   | { kind: 'faces' }
   | { kind: 'pin'; profile: ViewerProfile }
   | { kind: 'newPin'; profile: ViewerProfile; why: string }
-  | { kind: 'forgot'; profile: ViewerProfile };
+  | { kind: 'forgot'; profile: ViewerProfile; why?: string };
 
 export type { ChoosingStep };

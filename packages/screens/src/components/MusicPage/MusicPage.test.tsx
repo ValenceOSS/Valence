@@ -7,8 +7,14 @@ import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests
 import { setMusicPanel } from '@ValenceScreens/music/musicPanel';
 import { MusicPage } from './MusicPage';
 
+const held = vi.hoisted(() => ({ isKids: false }));
+
 vi.mock('@ValenceClient/music/theMusicPlayer', () => ({
   theMusicPlayer: () => aFakeMusicPlayer().player,
+}));
+
+vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: () => held.isKids,
 }));
 
 const atWidth = (isWide: boolean) => {
@@ -21,6 +27,7 @@ const atWidth = (isWide: boolean) => {
 };
 
 beforeEach(() => {
+  held.isKids = false;
   window.history.pushState(null, '', '/');
   atWidth(true);
   vi.stubGlobal(
@@ -70,6 +77,15 @@ describe('MusicPage', () => {
 
     expect(await screen.findByText('No music yet')).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Your library' })).toBeInTheDocument();
+  });
+
+  it('says calmly that podcasts are not on a kids’ profile', async () => {
+    held.isKids = true;
+    window.history.pushState(null, '', '/music?listen=podcasts');
+
+    renderInAnAddress(<MusicPage />);
+
+    expect(await screen.findByText('This isn’t on a child profile.')).toBeInTheDocument();
   });
 
   it('opens a page from the library', async () => {

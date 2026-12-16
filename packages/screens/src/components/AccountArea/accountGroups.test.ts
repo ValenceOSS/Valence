@@ -44,6 +44,41 @@ describe('accountGroups', () => {
     ]);
   });
 
+  it('keeps a profile the owner keeps from its settings to what it watched and was sent', () => {
+    expect(
+      groupsFor({
+        isOwner: false,
+        mayChangeSettings: false,
+        showsDiscord: true,
+        isOnTheDesktop: true,
+      }),
+    ).toEqual([
+      { label: undefined, ids: ['inbox'] },
+      { label: 'Watching and sharing', ids: ['history', 'links'] },
+    ]);
+  });
+
+  it('keeps a profile the owner keeps from its settings from what plugins connect, too', () => {
+    const page = {
+      id: 'plugin:trakt:sync',
+      label: 'Trakt',
+      pluginId: 'trakt',
+      pluginName: 'Trakt',
+      pageId: 'sync',
+      icon: null,
+    };
+
+    expect(groupsFor({ pluginPages: [page] }).at(-1)).toEqual({
+      label: 'Plugins',
+      ids: ['plugin:trakt:sync'],
+    });
+    expect(
+      groupsFor({ pluginPages: [page], mayChangeSettings: false }).some(
+        (group) => group.label === 'Plugins',
+      ),
+    ).toBe(false);
+  });
+
   it('names each page and gives it an icon and a lit twin', () => {
     const [profile] = accountGroups({
       isOwner: true,

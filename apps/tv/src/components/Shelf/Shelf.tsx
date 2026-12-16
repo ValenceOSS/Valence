@@ -3,12 +3,16 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
 import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
 import { MediaCard } from '@ValenceTv/components/MediaCard/MediaCard';
+import { RoundCard } from '@ValenceTv/components/RoundCard/RoundCard';
+import { ROUND_CARD_SIZE } from '@ValenceTv/components/RoundCard/ROUND_CARD_SIZE';
 import { cardSizes } from '@ValenceTv/components/MediaCard/cardSizes';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ShelfProps } from './Shelf.types';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { FocusedOnTop } from '@ValenceTv/components/FocusedOnTop/FocusedOnTop';
 import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
+
+const LARGER = 1.3;
 
 /**
  * Whether a shelf would be drawn the same: the same titles in the same order, and everything else it
@@ -27,7 +31,10 @@ const isSameShelf = (was: ShelfProps, now: ShelfProps): boolean =>
   was.onFocus === now.onFocus &&
   was.upTo === now.upTo &&
   was.shape === now.shape &&
+  was.isLarge === now.isLarge &&
+  was.isRound === now.isRound &&
   was.areEpisodes === now.areEpisodes &&
+  was.areProgrammes === now.areProgrammes &&
   was.isUrgent === now.isUrgent &&
   was.items.length === now.items.length &&
   was.items.every((media, at) => media === now.items[at] || media.id === now.items[at]?.id);
@@ -56,7 +63,12 @@ const isSameShelf = (was: ShelfProps, now: ShelfProps): boolean =>
  * @param onOpen - Told which title was chosen.
  * @param onHold - Told which title select was held on.
  * @param shape - Wide cards or posters.
+ * @param isLarge - Whether its cards are drawn larger than a shelf's own.
+ * @param isRound - Whether its titles are drawn as large round pictures, as a kids’ front page
+ *   draws the programmes a child watches most.
  * @param areEpisodes - Whether the cards stand for episodes rather than their programmes.
+ * @param areProgrammes - Whether an episode's card is drawn with its programme's own picture, as a
+ *   kids’ front page draws what it is carrying on with.
  * @param isUrgent - Whether its pictures are fetched ahead of the others', as the first shelf's are.
  * @param onFocus - Told which title the remote is on.
  * @param upTo - Where pressing up from any card goes, such as the front page's Play button above the
@@ -69,13 +81,21 @@ const ShelfRow = ({
   onOpen,
   onHold,
   shape = 'wide',
+  isLarge = false,
+  isRound = false,
   areEpisodes = false,
+  areProgrammes = false,
   isUrgent = false,
   onFocus,
   upTo,
 }: ShelfProps) => {
   const screen = useTheScreen();
-  const card = cardSizes[shape];
+  const natural = cardSizes[shape];
+  const card = isRound
+    ? { width: ROUND_CARD_SIZE, height: ROUND_CARD_SIZE }
+    : isLarge
+      ? { width: Math.round(natural.width * LARGER), height: Math.round(natural.height * LARGER) }
+      : natural;
   const inView = Math.ceil(screen.width / (card.width + tokens.space.md)) + 1;
 
   return (
@@ -98,11 +118,24 @@ const ShelfRow = ({
           renderItem={({ item }) => {
             const watched = progress.get(item.id);
 
+            if (isRound) {
+              return (
+                <RoundCard
+                  media={item}
+                  isUrgent={isUrgent}
+                  onPress={onOpen}
+                  {...(upTo === undefined ? {} : { upTo })}
+                />
+              );
+            }
+
             return (
               <MediaCard
                 media={item}
                 shape={shape}
+                {...(isLarge ? { width: card.width } : {})}
                 isEpisode={areEpisodes}
+                isOfProgramme={areProgrammes}
                 isUrgent={isUrgent}
                 onPress={onOpen}
                 {...(onHold === undefined ? {} : { onHold })}

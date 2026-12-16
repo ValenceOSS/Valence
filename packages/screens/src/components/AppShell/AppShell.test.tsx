@@ -157,22 +157,17 @@ describe('AppShell', () => {
     expect(props.onOpenAdmin).toHaveBeenCalledOnce();
   });
 
-  it('offers the other accounts signed in on this browser, and adding another', async () => {
+  it('offers no way to sign in to another account beside signing out', async () => {
     const user = userEvent.setup();
-    const onSwitchAccount = vi.fn();
-    const onAddAccount = vi.fn();
 
-    draw({ otherAccounts: [{ token: 't2', name: 'Bo' }], onSwitchAccount, onAddAccount });
+    draw({ onSignOut: vi.fn() });
 
     await user.click(screen.getByRole('button', { name: 'Account' }));
-    await user.click(await screen.findByRole('menuitem', { name: 'Switch to Bo' }));
 
-    expect(onSwitchAccount).toHaveBeenCalledWith('t2');
-
-    await user.click(screen.getByRole('button', { name: 'Account' }));
-    await user.click(await screen.findByRole('menuitem', { name: 'Sign in to another account' }));
-
-    expect(onAddAccount).toHaveBeenCalledOnce();
+    expect(await screen.findByRole('menuitem', { name: 'Sign out' })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('menuitem', { name: 'Sign in to another account' }),
+    ).not.toBeInTheDocument();
   });
 
   it('offers the owner the account’s profiles, to add or change them', async () => {
@@ -225,7 +220,9 @@ describe('AppShell', () => {
   it('lists no profiles where there is nobody else', async () => {
     const user = userEvent.setup();
 
-    draw({ profiles: [{ id: 'p-1', name: 'Sam', face: null, isCurrent: true }] });
+    draw({
+      profiles: [{ id: 'p-1', name: 'Sam', face: null, isCurrent: true }],
+    });
 
     await user.click(screen.getByRole('button', { name: 'Account' }));
     await screen.findByRole('menuitem', { name: 'My account' });
@@ -265,6 +262,27 @@ describe('AppShell', () => {
     draw();
 
     expect(screen.getByRole('button', { name: 'Downloads' })).toBeInTheDocument();
+  });
+
+  it('offers no downloads where it is not told how to raise them, as for a child', () => {
+    render(
+      <AppShell
+        section="home"
+        onSectionChange={vi.fn()}
+        isAccountOpen={false}
+        onOpenAccount={vi.fn()}
+        onOpenAdmin={vi.fn()}
+        isDownloadsOpen={false}
+        isSearchOpen={false}
+        onOpenSearch={vi.fn()}
+      >
+        <p>The library</p>
+      </AppShell>,
+      { wrapper: CacheScope },
+    );
+
+    expect(screen.queryByRole('button', { name: 'Downloads' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Search' })).toBeInTheDocument();
   });
 
   it('offers downloads in a browser too, to see how far along each has got', () => {

@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -30,6 +31,7 @@ const aProfile = (
   language: null,
   isOwner: false,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -292,6 +294,48 @@ describe('WhoIsWatching', () => {
         expect(onChosen).toHaveBeenCalledWith(SAM);
       });
       expect(chosen).toHaveBeenLastCalledWith(SAM.id, { newPin: '2468' });
+    });
+  });
+
+  describe('a profile that needs a PIN because of parental controls', () => {
+    it('says so under its face', () => {
+      renderInAnAddress(
+        <WhoIsWatching
+          name="Valence"
+          profiles={[DAN, { ...SAM, needsAPin: true }]}
+          onChosen={vi.fn()}
+          onSignOut={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByText('Needs a PIN')).toBeInTheDocument();
+    });
+
+    it('reads its name first, and that it needs a PIN only once', () => {
+      renderInAnAddress(
+        <WhoIsWatching
+          name="Valence"
+          profiles={[DAN, { ...SAM, needsAPin: true }]}
+          onChosen={vi.fn()}
+          onSignOut={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByRole('button', { name: /Sam/ })).toHaveAccessibleName(
+        /^Sam(?!.*Needs a PIN.*Needs a PIN).*Needs a PIN/u,
+      );
+    });
+
+    it('asks for the account’s password and a new PIN, saying why', async () => {
+      chosen.mockResolvedValueOnce({ kind: 'needsPassword', reason: 'This profile needs a PIN.' });
+
+      const { actor } = draw();
+
+      await actor.click(screen.getByRole('button', { name: /Sam/ }));
+
+      expect(await screen.findByText('This profile needs a PIN.')).toBeInTheDocument();
+      expect(screen.getByLabelText('Password')).toBeInTheDocument();
+      expect(screen.getByLabelText('New PIN')).toBeInTheDocument();
     });
   });
 

@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { MINUTE_MS } from '@ValenceCore/tokens/MINUTE_MS';
 import { liveWindowAt } from '@ValenceClient/live/liveWindowAt';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 
 /**
  * Whether the server has any live channels, read from the four hours of guide the web and phone
@@ -30,13 +31,15 @@ const useHasLiveChannels = (): boolean => {
     };
   }, []);
 
+  const isKids = useIsWatchingKids();
   const { until } = liveWindowAt(from);
   const live = useQuery({
     ...liveQueries.guide(new Date(from).toISOString(), new Date(until).toISOString()),
     select: (guide) => guide.channels.length > 0,
+    enabled: !isKids,
   });
 
-  return live.data ?? false;
+  return !isKids && (live.data ?? false);
 };
 
 export { useHasLiveChannels };

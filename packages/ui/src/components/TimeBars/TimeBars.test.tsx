@@ -84,6 +84,24 @@ describe('TimeBars', () => {
     expect(screen.getByText('Errors')).toBeInTheDocument();
   });
 
+  it('says every bar’s moment beneath it where asked, rather than a handful', () => {
+    const week = Array.from({ length: 7 }, (_, day) => ({
+      atMs: day * 1000,
+      values: { info: day, error: 0 },
+    }));
+
+    draw({ bars: week });
+
+    expect(screen.queryByText('t1')).not.toBeInTheDocument();
+
+    draw({ bars: week, hasEveryTick: true });
+
+    for (const day of ['t0', 't1', 't2', 't3', 't4', 't5', 't6']) {
+      expect(screen.getAllByText(day).length).toBeGreaterThan(0);
+    }
+    expect(screen.getAllByText('t1')).toHaveLength(1);
+  });
+
   it('leaves out the legend where the caller names the series itself, keeping the hint', () => {
     draw({ hasLegend: false, onPickRange: vi.fn() });
 

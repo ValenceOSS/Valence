@@ -80,6 +80,10 @@ const ChooseProfile = ({
         clear();
         setStep({ kind: 'newPin', profile, why: choice.reason });
         break;
+      case 'needsPassword':
+        clear();
+        setStep({ kind: 'forgot', profile, why: choice.reason });
+        break;
       case 'waiting':
       case 'refused':
         setPin('');
@@ -136,19 +140,24 @@ const ChooseProfile = ({
               >
                 {(isFocused) => (
                   <View style={styles.person}>
-                    {item.isOwner ? (
-                      <View
-                        ref={holdFace}
-                        collapsable={false}
-                        style={isArriving && styles.hidden}
-                        onLayout={faceLaidOut}
-                      >
-                        <Face profile={item} size={FACE_SIZE} isFocused={isFocused} />
-                      </View>
-                    ) : (
-                      <Face profile={item} size={FACE_SIZE} isFocused={isFocused} />
-                    )}
+                    <View style={item.needsAPin === true && styles.waiting}>
+                      {item.isOwner ? (
+                        <View
+                          ref={holdFace}
+                          collapsable={false}
+                          style={isArriving && styles.hidden}
+                          onLayout={faceLaidOut}
+                        >
+                          <Face profile={item} size={FACE_SIZE} isFocused={isFocused} showsPin />
+                        </View>
+                      ) : (
+                        <Face profile={item} size={FACE_SIZE} isFocused={isFocused} showsPin />
+                      )}
+                    </View>
                     <Text style={[styles.name, isFocused && styles.nameFocused]}>{item.name}</Text>
+                    {item.needsAPin === true ? (
+                      <Text style={styles.waitingNote}>{say('screens.profileFace.needsAPin')}</Text>
+                    ) : null}
                   </View>
                 )}
               </Focusable>
@@ -216,7 +225,8 @@ const ChooseProfile = ({
           <Text style={styles.note}>{step.why}</Text>
         ) : step.kind === 'forgot' ? (
           <Text style={styles.note}>
-            {say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })}
+            {step.why ??
+              say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })}
           </Text>
         ) : null}
 
@@ -328,6 +338,12 @@ const styles = StyleSheet.create({
   },
   person: { alignItems: 'center', gap: tokens.space.sm, width: FACE_SIZE + 20 },
   name: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  waiting: { opacity: 0.4 },
+  waitingNote: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   nameFocused: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontWeight: '600' },
   side: { width: 700, alignItems: 'center', gap: tokens.space.md },
   heading: {

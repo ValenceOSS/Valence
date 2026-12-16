@@ -10,6 +10,7 @@ import { Form } from '@ValenceUI/Form';
 import { FormField } from '@ValenceUI/FormField';
 import { Kbd } from '@ValenceUI/Kbd';
 import { MultiSelectField } from '@ValenceUI/MultiSelectField';
+import { PartsField } from '@ValenceUI/PartsField';
 import { PinField } from '@ValenceUI/PinField';
 import { ScopedField } from '@ValenceUI/ScopedField';
 import { SelectField } from '@ValenceUI/SelectField';
@@ -23,6 +24,7 @@ import { SwatchRow } from '@ValenceUI/SwatchRow';
 import { Switch } from '@ValenceUI/Switch';
 import { TagField } from '@ValenceUI/TagField';
 import { TextField } from '@ValenceUI/TextField';
+import { TimeField } from '@ValenceUI/TimeField';
 import { ROLE_COLOURS } from '@ValenceUI/tokens/roleColours';
 import { AppliedFiltersDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/AppliedFiltersDemo';
 import { RichTextFieldDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/RichTextFieldDemo';
@@ -398,6 +400,64 @@ const INPUT_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       title: 'With an error',
       render: () => (
         <PinField label="PIN" value="1234" error="That PIN is not right." onValueChange={nothing} />
+      ),
+    },
+  ],
+  PartsField: [
+    {
+      title: 'A length of time, typed in place',
+      render: () => (
+        <PartsField
+          label="Each day"
+          parts={[
+            { label: 'Hours', value: '1', after: 'h', onValueChange: nothing },
+            {
+              label: 'Minutes',
+              value: '30',
+              after: 'min',
+              isFilling: true,
+              onValueChange: nothing,
+            },
+          ]}
+          onCommit={nothing}
+        />
+      ),
+    },
+    {
+      title: 'Nothing that can be kept',
+      render: () => (
+        <PartsField
+          label="Each day"
+          parts={[
+            { label: 'Hours', value: '30', after: 'h', onValueChange: nothing },
+            { label: 'Minutes', value: '0', after: 'min', isFilling: true, onValueChange: nothing },
+          ]}
+          isInvalid
+          onCommit={nothing}
+        />
+      ),
+    },
+  ],
+  TimeField: [
+    {
+      title: 'Times of day, in 24 hours and in 12',
+      render: () => (
+        <div className="flex w-full max-w-xs flex-col gap-3">
+          <TimeField label="Bedtime" value={20 * 60} hourCycle="h23" onChange={nothing} />
+          <TimeField label="Wake time" value={7 * 60} hourCycle="h12" onChange={nothing} />
+        </div>
+      ),
+    },
+    {
+      title: 'With an error',
+      render: () => (
+        <TimeField
+          label="Wake time"
+          value={7 * 60}
+          hourCycle="h23"
+          error="Pick a time after bedtime."
+          onChange={nothing}
+        />
       ),
     },
   ],

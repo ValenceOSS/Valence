@@ -1,13 +1,13 @@
 import { showSlug } from '@ValenceCore/functions/showSlug';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { accountsHere } from '@ValenceClient/session/accountsHere';
-import { switchAccount } from '@ValenceClient/session/switchAccount';
-import { setAddingAnotherAccount } from '@ValenceClient/session/addingAnotherAccount';
+import { setAddingAProfile } from '@ValenceClient/profiles/addingAProfile';
 import { Outlet, useNavigate, useRouter } from '@tanstack/react-router';
 import { motion } from 'motion/react';
 import { groupVariants } from '@ValenceUI/animations/reveal';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { switchToProfile } from '@ValenceClient/profiles/switchToProfile';
+import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import { SwitchProfileDialog } from '@ValenceScreens/components/SwitchProfileDialog/SwitchProfileDialog';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { AppShell } from '@ValenceScreens/components/AppShell/AppShell';
 import { ShowDialog } from '@ValenceScreens/components/ShowDialog/ShowDialog';
@@ -32,6 +32,7 @@ import { notify } from '@ValenceUI/notify';
 import { markWatchedInPlace } from '@ValenceClient/playback/markWatchedInPlace';
 import { useFavourites } from '@ValenceClient/library/useFavourites';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useHidden } from '@ValenceClient/library/useHidden';
 import { ConfirmHiding } from '@ValenceScreens/components/ConfirmHiding/ConfirmHiding';
 import { DecideForSomebody } from '@ValenceScreens/components/DecideForSomebody/DecideForSomebody';
@@ -81,7 +82,8 @@ import { FITTED_SECTIONS } from '@ValenceScreens/components/ValenceShell/FITTED_
 /**
  * The chrome every section sits inside: the dock, the bell, the mood behind it, and the dialogs that
  * sit over whichever section is showing. The dialogs live here rather than in the pages because they
- * are opened from the address and outlive the page that opened them.
+ * are opened from the address and outlive the page that opened them. A child's profile gets a
+ * quieter bar: search and its account, without downloads, the randomiser, the wall or the bell.
  */
 
 const ValenceShell = () => {
@@ -95,6 +97,7 @@ const ValenceShell = () => {
   );
   const [isRemoteOpen, setIsRemoteOpen] = useState(false);
   const [isWallOpen, setIsWallOpen] = useState(false);
+  const [switchingTo, setSwitchingTo] = useState<ViewerProfile | null>(null);
   const hasTelevision = useVideoDevices().some((device) => device.kind === 'tv');
   const controlled = useSyncExternalStore(
     onControlledDevice,
@@ -115,13 +118,8 @@ const ValenceShell = () => {
     setStartOverride,
     watchParty,
     isHoldingTheScreen,
-    user,
   } = useShell();
-  const accountsOnThisBrowser = useQuery({
-    queryKey: ['session', 'accountsHere'],
-    queryFn: accountsHere,
-    staleTime: 60_000,
-  });
+  const isForAChild = watcher?.isKids === true;
 
   const surprise = useSurprise(pickAnything, (found) => {
     const move = place.inspecting !== null || place.show !== null ? replace : go;
@@ -148,6 +146,7 @@ const ValenceShell = () => {
   });
 
   const watching = useWatchingProfile();
+  const mayJoinParties = useWatchingMay('mayJoinParties');
   const favourites = useFavourites(watching);
   const keptBooks = useFavourites(watching, 'books');
   const rate = useRate(watching);
@@ -344,9 +343,13 @@ const ValenceShell = () => {
           void navigate({ to: '/admin' });
         }}
         isDownloadsOpen={place.account === 'downloads'}
-        onOpenDownloads={() => {
-          go({ account: 'downloads' });
-        }}
+        {...(isForAChild
+          ? {}
+          : {
+              onOpenDownloads: () => {
+                go({ account: 'downloads' });
+              },
+            })}
         isSearchOpen={place.finding !== null}
         onOpenSearch={() => {
           go({ finding: '' });
@@ -365,44 +368,48 @@ const ValenceShell = () => {
         onOpenMyRequests={() => {
           go({ section: 'requests', requestsView: 'mine' });
         }}
-        notifications={isTheDesktopClient() ? undefined : <NotificationBell {...bell} />}
-        onSurprise={surprise}
+        {...(isForAChild
+          ? {}
+          : {
+              ...(isTheDesktopClient() ? {} : { notifications: <NotificationBell {...bell} /> }),
+              onSurprise: surprise,
+              onOpenWall: () => {
+                setIsWallOpen(true);
+              },
+            })}
         isWallOpen={isWallOpen}
-        onOpenWall={() => {
-          setIsWallOpen(true);
-        }}
         onSignOut={() => {
           void leave();
-        }}
-        otherAccounts={(accountsOnThisBrowser.data ?? []).filter(
-          (other) => other.accountId !== user.id,
-        )}
-        onSwitchAccount={(token) => {
-          void switchAccount(token).then((moved) => {
-            if (moved) {
-              window.location.assign('/');
-            }
-          });
-        }}
-        onAddAccount={() => {
-          setAddingAnotherAccount(true);
         }}
         profiles={(profileList.data?.profiles ?? []).map((profile) => ({
           id: profile.id,
           name: profile.name,
-          face: <ProfileFace profile={profile} className="size-5 shrink-0 text-[0.5rem]" />,
+          face: <ProfileFace profile={profile} showsPin className="size-full text-sm" />,
           isCurrent: profile.id === watcher?.id,
         }))}
         onChooseProfile={(profileId) => {
           const profile = profileList.data?.profiles.find((each) => each.id === profileId);
 
-          if (profile !== undefined) {
-            void switchToProfile(cache, profile);
+          if (profile === undefined) {
+            return;
           }
+
+          if (profile.hasPin || profile.needsAPin === true) {
+            setSwitchingTo(profile);
+
+            return;
+          }
+
+          void switchToProfile(cache, profile);
         }}
+        isOwnersProfile={watcher?.isOwner !== false}
         {...(watcher?.isOwner === true
           ? {
               onManageProfiles: () => {
+                go({ account: 'profiles' });
+              },
+              onAddProfile: () => {
+                setAddingAProfile(true);
                 go({ account: 'profiles' });
               },
             }
@@ -410,7 +417,7 @@ const ValenceShell = () => {
         {...(watcher === null
           ? {}
           : {
-              avatar: <ProfileFace profile={watcher} className="size-7 text-xs" />,
+              avatar: <ProfileFace profile={watcher} isUnmarked className="size-7 text-xs" />,
               accountName: watcher.name,
             })}
       >
@@ -580,10 +587,14 @@ const ValenceShell = () => {
                 },
               }
             : {})}
-          onStartParty={(media) => {
-            watchParty.open(media.id);
-            go({ inspecting: null, playing: media.id });
-          }}
+          {...(mayJoinParties
+            ? {
+                onStartParty: (media: MediaSummary) => {
+                  watchParty.open(media.id);
+                  go({ inspecting: null, playing: media.id });
+                },
+              }
+            : {})}
           onClose={() => {
             go({ inspecting: null });
           }}
@@ -662,6 +673,13 @@ const ValenceShell = () => {
         />
 
         <SearchSheet />
+
+        <SwitchProfileDialog
+          profile={switchingTo}
+          onClose={() => {
+            setSwitchingTo(null);
+          }}
+        />
 
         <AccountDialog
           panel={place.account}

@@ -1,5 +1,7 @@
-import { Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { render, userEvent } from '@testing-library/react-native';
+import type { screen } from '@testing-library/react-native';
+import { z } from 'zod';
 import { makeMutable } from 'react-native-reanimated';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
@@ -9,6 +11,18 @@ import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { ACardHead } from './ACardHead';
 
 jest.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList: jest.fn() }));
+
+const ClippedSchema = z.object({ overflow: z.literal('hidden') });
+
+/**
+ * Whether anything around what was drawn cuts it off at its edges.
+ *
+ * @param node - What was drawn.
+ * @returns Whether it is clipped.
+ */
+const isClipped = (node: ReturnType<typeof screen.getByText> | null): boolean =>
+  node !== null &&
+  (ClippedSchema.safeParse(StyleSheet.flatten(node.props.style)).success || isClipped(node.parent));
 
 beforeEach(() => {
   installPlatform(aFakePlatform());
@@ -43,6 +57,22 @@ describe('ACardHead', () => {
     await userEvent.press(drawn.getByLabelText('Pick your face'));
 
     expect(onRing).toHaveBeenCalled();
+  });
+
+  it('draws a mark over the ring outside the disc, so none of it is cut away', async () => {
+    const drawn = await render(
+      <ACardHead
+        title="Dan"
+        inRing={<Text>D</Text>}
+        ringMark={<Text>Mark</Text>}
+        onRing={jest.fn()}
+        ringLabel="Pick your face"
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(isClipped(drawn.getByText('D'))).toBe(true);
+    expect(isClipped(drawn.getByText('Mark'))).toBe(false);
   });
 
   it('gives way to another name as its disc tucks away', async () => {

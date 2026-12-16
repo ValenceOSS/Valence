@@ -23,6 +23,7 @@ const VIEWER_TOPICS = [
   'plugins',
   'announcement',
   'watching',
+  'screenTime',
 ] as const;
 
 const ADMIN_TOPICS = [
@@ -53,6 +54,7 @@ const PERMISSION_BY_TOPIC: Readonly<Record<RealtimeTopic, Permission | null>> = 
   plugins: null,
   announcement: null,
   watching: null,
+  screenTime: null,
   monitor: 'server.monitor',
   sessions: 'streaming.view',
   logs: 'server.monitor',

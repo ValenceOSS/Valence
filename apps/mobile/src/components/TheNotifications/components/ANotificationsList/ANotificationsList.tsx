@@ -12,6 +12,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { whereANotificationLeads } from '@ValenceClient/notifications/whereANotificationLeads';
 import { readPartyInvitation } from '@ValenceClient/party/readPartyInvitation';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
 import type { ANotificationsListProps } from './ANotificationsList.types';
@@ -26,7 +27,8 @@ const styles = StyleSheet.create({
  * What the server has told this account, newest first, as the web's bell lists it: rows of one
  * grouped card, each with the poster of what it is about or a mark for its kind of news. Each opens
  * what it is about, where that is something a phone shows, and is read once opened. Everything can
- * be marked read at once, or, asked first, cleared.
+ * be marked read at once, or, asked first, cleared. Invitations to a party are left out for a
+ * profile the owner keeps from them.
  *
  * @param onOpen - Told to open the page a notification is about.
  * @param onJoin - Told to join the watch or listening party a notification asks them into.
@@ -36,7 +38,10 @@ const ANotificationsList = ({ onOpen, onJoin, onBack }: ANotificationsListProps)
   const cache = useQueryClient();
   const colours = useTheColours();
   const inbox = useQuery(notificationQueries.inbox());
-  const notifications = inbox.data?.notifications ?? [];
+  const mayJoinParties = useWatchingMay('mayJoinParties');
+  const notifications = (inbox.data?.notifications ?? []).filter(
+    (notification) => mayJoinParties || notification.event !== 'party.invited',
+  );
   const now = new Date();
 
   const reread = () => cache.invalidateQueries({ queryKey: notificationQueries.key });

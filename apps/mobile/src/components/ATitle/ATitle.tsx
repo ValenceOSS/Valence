@@ -1,3 +1,4 @@
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import {
   ChevronsUpDown,
@@ -73,6 +74,7 @@ import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNu
 import { say } from '@ValenceI18n/say';
 import { ALikeThisShelf } from '@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
 import { AnAddToCollectionSheet } from '@ValenceMobile/components/AnAddToCollectionSheet/AnAddToCollectionSheet';
 import { subjectOfMedia } from '@ValenceClient/collections/subjectOfMedia';
@@ -99,7 +101,9 @@ const styles = StyleSheet.create({
  * to watch it — from the start, from where somebody stopped, in another version, or on a television
  * of theirs that has Valence open — and the rest:
  * favouriting it, downloading it to the phone, rating it, its trailer, hiding it, who is in it, the
- * details the catalogue knows and whatever extras came with it.
+ * details the catalogue knows and whatever extras came with it. A child's profile is kept to a
+ * calmer page: no trailer, rating, details or cast, no collection to add it to, no downloading or
+ * sharing, and no More button once nothing is left in it.
  *
  * On a dark page it is tinted with the colour of its artwork, which the artwork fades into and
  * which deepens to the page's own colour towards the foot.
@@ -130,7 +134,11 @@ const ATitle = ({
   const watched = useQuery(viewingQueries.progress());
   const colours = useTheColours();
   const tint = useArtworkTint(asking.data?.metadata.hasBackdrop === true ? mediaId : null);
-  const mayShare = useWhatIMayDo().may('sharing.link');
+  const { may } = useWhatIMayDo();
+  const mayChangeSettings = useWatchingMay('mayChangeSettings');
+  const isKids = useIsWatchingKids();
+  const mayShare = may('sharing.link') && !isKids;
+  const mayDownload = may('download.media') && !isKids;
   const watching = useWatchingProfile();
   const favourites = useFavourites(watching);
   const hiding = useHidden(watching);
@@ -190,9 +198,11 @@ const ATitle = ({
 
   const { metadata } = title;
   const versions = title.versions ?? [];
-  const extras = (title.extras ?? []).filter((extra) => extra.id !== mediaId);
-  const trailer = extras.find((extra) => extra.extraKind === 'trailer') ?? null;
-  const trailerKey = title.trailerKey ?? null;
+  const extras = (title.extras ?? []).filter(
+    (extra) => extra.id !== mediaId && (!isKids || extra.extraKind !== 'trailer'),
+  );
+  const trailer = isKids ? null : (extras.find((extra) => extra.extraKind === 'trailer') ?? null);
+  const trailerKey = isKids ? null : (title.trailerKey ?? null);
   const isKept = favourites.isKept(mediaId);
   const rating =
     typeof title.metadata.certification === 'string' &&
@@ -260,23 +270,33 @@ const ATitle = ({
             },
           },
         ]),
-    {
-      id: 'collection',
-      label: say('common.addToACollection'),
-      symbol: 'rectangle.stack.badge.plus' as const,
-      onChoose: () => {
-        setCollecting(subjectOfMedia({ id: title.id, seriesId: programme?.seriesId ?? null }));
-      },
-    },
-    {
-      id: 'hide',
-      label: say('common.hide'),
-      symbol: 'eye.slash' as const,
-      startsAGroup: true,
-      onChoose: () => {
-        hiding.ask({ id: title.id, title: title.title, seriesId: null, seriesTitle });
-      },
-    },
+    ...(isKids
+      ? []
+      : [
+          {
+            id: 'collection',
+            label: say('common.addToACollection'),
+            symbol: 'rectangle.stack.badge.plus' as const,
+            onChoose: () => {
+              setCollecting(
+                subjectOfMedia({ id: title.id, seriesId: programme?.seriesId ?? null }),
+              );
+            },
+          },
+        ]),
+    ...(mayChangeSettings
+      ? [
+          {
+            id: 'hide',
+            label: say('common.hide'),
+            symbol: 'eye.slash' as const,
+            startsAGroup: true,
+            onChoose: () => {
+              hiding.ask({ id: title.id, title: title.title, seriesId: null, seriesTitle });
+            },
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -396,30 +416,32 @@ const ATitle = ({
               }}
             />
 
-            <ARoundAction
-              icon={held?.state === 'here' ? CircleCheckFilled : Download}
-              says={
-                held === null
-                  ? preparing === null
-                    ? say('common.download')
-                    : say('phone.aTitle.preparingPercent', {
-                        percent: Math.round(preparing.progress * 100).toString(),
-                      })
-                  : held.state === 'here'
-                    ? say('common.downloaded')
-                    : held.ofBytes === null || held.ofBytes === 0
-                      ? say('common.downloading')
-                      : `${Math.round((held.bytes / held.ofBytes) * 100).toString()}%`
-              }
-              isDisabled={held !== null || preparing !== null}
-              onPress={() => {
-                void askToKeepOnThisPhone(mediaId, title.title).then(async (isAsked) => {
-                  if (isAsked) {
-                    await cache.invalidateQueries({ queryKey: downloadQueries.all().queryKey });
-                  }
-                });
-              }}
-            />
+            {mayDownload || (held !== null && !isKids) ? (
+              <ARoundAction
+                icon={held?.state === 'here' ? CircleCheckFilled : Download}
+                says={
+                  held === null
+                    ? preparing === null
+                      ? say('common.download')
+                      : say('phone.aTitle.preparingPercent', {
+                          percent: Math.round(preparing.progress * 100).toString(),
+                        })
+                    : held.state === 'here'
+                      ? say('common.downloaded')
+                      : held.ofBytes === null || held.ofBytes === 0
+                        ? say('common.downloading')
+                        : `${Math.round((held.bytes / held.ofBytes) * 100).toString()}%`
+                }
+                isDisabled={held !== null || preparing !== null}
+                onPress={() => {
+                  void askToKeepOnThisPhone(mediaId, title.title).then(async (isAsked) => {
+                    if (isAsked) {
+                      await cache.invalidateQueries({ queryKey: downloadQueries.all().queryKey });
+                    }
+                  });
+                }}
+              />
+            ) : null}
 
             {mayShare ? (
               <ARoundAction
@@ -439,9 +461,11 @@ const ATitle = ({
               />
             ) : null}
 
-            <AMenu label={say('common.more')} title={title.title} items={more}>
-              <ARoundAction icon={MoreHorizontal} says={say('common.more')} />
-            </AMenu>
+            {more.length === 0 ? null : (
+              <AMenu label={say('common.more')} title={title.title} items={more}>
+                <ARoundAction icon={MoreHorizontal} says={say('common.more')} />
+              </AMenu>
+            )}
           </View>
         </ARising>
 
@@ -476,11 +500,13 @@ const ATitle = ({
           }}
         />
 
-        <ACardPart>
-          <TheStars subject={{ mediaId }} />
-        </ACardPart>
+        {isKids ? null : (
+          <ACardPart>
+            <TheStars subject={{ mediaId }} />
+          </ACardPart>
+        )}
 
-        {details.length === 0 && versions.length === 0 ? null : (
+        {isKids || (details.length === 0 && versions.length === 0) ? null : (
           <ACardPart>
             <View style={styles.details}>
               <Words size="heading">{say('common.details')}</Words>
@@ -522,7 +548,7 @@ const ATitle = ({
           </ACardPart>
         )}
 
-        {(metadata.cast ?? []).length === 0 ? null : (
+        {isKids || (metadata.cast ?? []).length === 0 ? null : (
           <ACardPart>
             <TheCast cast={metadata.cast ?? []} onLookAtPerson={onLookAtPerson} />
           </ACardPart>

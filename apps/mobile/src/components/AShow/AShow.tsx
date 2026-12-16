@@ -1,3 +1,4 @@
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import {
   CircleCheck,
   Download,
@@ -75,6 +76,7 @@ import type { AShowProps } from './AShow.types';
 import { say } from '@ValenceI18n/say';
 import { ALikeThisShelf } from '@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
@@ -122,14 +124,14 @@ const styles = StyleSheet.create({
 
 /**
  * A programme, as the web's page about one: what it is and how it stands, a button that picks up
- * wherever somebody is in it, its trailer, hiding it, your stars and the household's, and its
+ * wherever somebody is in it, its trailer (never to a child's profile), hiding it, your stars and the household's, and its
  * seasons — the ones the library is missing among them, and each season's missing episodes in their
  * places, with when they air — and, for somebody who may ask for programmes, a way to ask for the
  * aired episodes the library is missing.
  *
  * It is drawn as a card, as a film's is: tinted from its artwork on a dark page, with one wide way
- * to pick up where somebody is, round buttons for marking it watched, downloading, sharing and the
- * rest, and what it is about held to a few lines.
+ * to pick up where somebody is, round buttons for marking it watched, downloading and sharing
+ * (neither for a child's profile) and the rest, and what it is about held to a few lines.
  *
  * It opens on the season somebody is part way through, or the one after the last they finished,
  * scrolled to the episode they are to carry on from.
@@ -162,7 +164,10 @@ const AShow = ({
   const watched = useQuery(viewingQueries.progress());
   const colours = useTheColours();
   const { may } = useWhatIMayDo();
-  const mayShare = may('sharing.link');
+  const mayChangeSettings = useWatchingMay('mayChangeSettings');
+  const isKids = useIsWatchingKids();
+  const mayShare = may('sharing.link') && !isKids;
+  const mayDownload = may('download.media') && !isKids;
   const kinds = useRequestableKinds();
   const mayAskForProgrammes = may('requests.ask') && kinds.has('series');
   const me = useMe();
@@ -294,8 +299,10 @@ const AShow = ({
     await keep(way.mediaIds ?? held.map((episode) => episode.id));
   };
   const isSeenThrough = isWatchedThrough(show, (mediaId) => fractionOf(mediaId) >= 1, today);
-  const trailer = (show.extras ?? []).find((extra) => extra.extraKind === 'trailer') ?? null;
-  const trailerKey = show.trailerKey ?? null;
+  const trailer = isKids
+    ? null
+    : ((show.extras ?? []).find((extra) => extra.extraKind === 'trailer') ?? null);
+  const trailerKey = isKids ? null : (show.trailerKey ?? null);
   const next = show.nextEpisode ?? null;
   const tmdbId = show.tmdbId ?? null;
   const facts = [
@@ -366,20 +373,24 @@ const AShow = ({
             },
           },
         ]),
-    {
-      id: 'hide',
-      label: say('common.hide'),
-      symbol: 'eye.slash' as const,
-      startsAGroup: true,
-      onChoose: () => {
-        hiding.ask({
-          id: show.coverMediaId,
-          title: show.title,
-          seriesId: show.seriesId,
-          seriesTitle: show.title,
-        });
-      },
-    },
+    ...(mayChangeSettings
+      ? [
+          {
+            id: 'hide',
+            label: say('common.hide'),
+            symbol: 'eye.slash' as const,
+            startsAGroup: true,
+            onChoose: () => {
+              hiding.ask({
+                id: show.coverMediaId,
+                title: show.title,
+                seriesId: show.seriesId,
+                seriesTitle: show.title,
+              });
+            },
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -508,7 +519,7 @@ const AShow = ({
               />
             )}
 
-            {seriesId === null || held.length === 0 ? null : (
+            {seriesId === null || held.length === 0 || !mayDownload ? null : (
               <ARoundAction
                 icon={Download}
                 says={say('common.download')}
@@ -528,9 +539,11 @@ const AShow = ({
               />
             )}
 
-            <AMenu label={say('common.more')} title={show.title} items={more}>
-              <ARoundAction icon={MoreHorizontal} says={say('common.more')} />
-            </AMenu>
+            {more.length === 0 ? null : (
+              <AMenu label={say('common.more')} title={show.title} items={more}>
+                <ARoundAction icon={MoreHorizontal} says={say('common.more')} />
+              </AMenu>
+            )}
           </View>
         </ARising>
 
@@ -552,7 +565,7 @@ const AShow = ({
           }}
         />
 
-        {show.seriesId === null ? null : (
+        {isKids || show.seriesId === null ? null : (
           <ACardPart>
             <TheStars subject={{ seriesId: show.seriesId }} />
           </ACardPart>

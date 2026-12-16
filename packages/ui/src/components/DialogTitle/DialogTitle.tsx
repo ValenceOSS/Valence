@@ -17,6 +17,8 @@ import type { DialogTitleProps } from './DialogTitle.types';
  *
  * @param title - What the dialog is about.
  * @param detail - A line explaining it, where the title alone leaves something unsaid.
+ * @param isDetailWrapped - Whether a long explaining line runs onto more lines rather than being cut
+ *   short, for one that says something a narrow screen should not lose.
  * @param icon - Something to draw before the title, such as whose account this is.
  * @param below - A row beneath the head, such as the dialog's own tabs.
  * @param children - Anything to sit beside the title, such as a close button.
@@ -28,6 +30,7 @@ import type { DialogTitleProps } from './DialogTitle.types';
 const DialogTitle = ({
   title,
   detail,
+  isDetailWrapped = false,
   icon,
   below,
   children,
@@ -61,7 +64,8 @@ const DialogTitle = ({
             {detail === undefined ? null : (
               <p
                 className={cn(
-                  'truncate font-body text-text-muted',
+                  'font-body text-text-muted',
+                  isDetailWrapped ? 'text-pretty' : 'truncate',
                   isCompact ? 'text-xs' : 'text-sm',
                 )}
               >

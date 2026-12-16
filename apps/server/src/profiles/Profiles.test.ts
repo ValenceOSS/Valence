@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
 import { z } from 'zod';
@@ -14,7 +15,6 @@ import { createMemoryProfileService } from './createMemoryProfileService';
 import { createMemoryHouseholdService } from '@ValenceServer/household/createMemoryHouseholdService';
 import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
 import { makeAdministrator, signUpForTest } from '@ValenceServer/auth/signUpForTest';
-import { WayInSchema } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { CreateAppOptions } from '@ValenceServer/api/CreateAppOptions';
 import {
@@ -380,6 +380,26 @@ describe('profiles over HTTP', () => {
     expect(body.profiles).toHaveLength(1);
   });
 
+  it('never says before sign-in which profiles are kids’ ones or what they may do', async () => {
+    const { app, auth, settings, profiles } = build();
+    const cookie = await signUpForTest(app, auth, CREDENTIALS);
+
+    await read(app, cookie);
+
+    const accountId = profiles.state[0]?.userId ?? '';
+    const kid = await profiles.create(accountId, { name: 'Kid', colour: '#3ac47d' });
+
+    await profiles.setControls(kid.id, { isKids: true, mayRequest: false, mayJoinParties: false });
+    await settings.write({ showsProfilesBeforeSignIn: true });
+
+    const said = await (await app.request(`${BASE}/api/profiles/everyone`)).text();
+
+    expect(said).toContain('Kid');
+    expect(said).not.toContain('"isKids":true');
+    expect(said).not.toContain('"mayRequest":false');
+    expect(said).not.toContain('"mayJoinParties":false');
+  });
+
   it('shows an account one person watches on as that person, whatever it chose before', async () => {
     const { app, auth, settings, profiles, households } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);
@@ -398,7 +418,7 @@ describe('profiles over HTTP', () => {
     expect(body.profiles[0]?.colour).not.toBe('#3ac47d');
   });
 
-  it('shows an account several watch on as itself, not as the first of its profiles', async () => {
+  it('shows an account several watch on as its owner, whatever the account once chose for itself', async () => {
     const { app, auth, settings, profiles, households } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);
     const [owner] = await read(app, cookie);
@@ -425,41 +445,25 @@ describe('profiles over HTTP', () => {
 
     expect(body.profiles).toHaveLength(1);
     expect(shown?.id).toBe(owner?.id);
-    expect(shown?.name).toBe('The Smiths');
-    expect(shown?.colour).toBe('#3ac47d');
+    expect(shown?.name).toBe(owner?.name);
+    expect(shown?.colour).toBe(profiles.state[0]?.profile.colour);
     expect(shown?.pictureUrl.startsWith(`/api/profiles/${owner?.id ?? ''}/household?v=`)).toBe(
       true,
     );
   });
 
-  it('fits a household name longer than a profile may hold, so the apps still read the way in', async () => {
-    const { app, auth, settings, profiles, households } = build();
-    const cookie = await signUpForTest(app, auth, CREDENTIALS);
-
-    await read(app, cookie);
-
-    const accountId = profiles.state[0]?.userId ?? '';
-
-    await profiles.create(accountId, { name: 'Kid', colour: '#e8503a' });
-    await households.change(accountId, { name: 'The household at the end of the long road' });
-    await settings.write({ showsProfilesBeforeSignIn: true });
-
-    const wayIn = WayInSchema.safeParse(
-      await (await app.request(`${BASE}/api/profiles/everyone`)).json(),
-    );
-
-    expect(wayIn.success).toBe(true);
-    expect(wayIn.data?.profiles[0]?.name.endsWith('…')).toBe(true);
-  });
-
-  it('serves a household’s processed picture on the way in, by its owner’s face', async () => {
-    const { app, auth, settings, profiles, households } = build();
+  it('serves the owner’s processed picture for an account of several on the way in', async () => {
+    const { app, auth, settings, profiles } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);
     const [owner] = await read(app, cookie);
     const accountId = profiles.state[0]?.userId ?? '';
 
     await profiles.create(accountId, { name: 'Kid', colour: '#e8503a' });
-    await households.savePhoto(accountId, { body: await aPicture(), contentType: 'image/png' });
+    await app.request(`${BASE}/api/account/photo`, {
+      method: 'PUT',
+      headers: { cookie, origin: BASE, 'content-type': 'image/png' },
+      body: await aPicture(),
+    });
     await settings.write({ showsProfilesBeforeSignIn: true });
 
     const response = await app.request(`${BASE}/api/profiles/${owner?.id ?? ''}/household`);
@@ -845,6 +849,7 @@ describe('giving a profile an account of its own', () => {
       language: null,
       isOwner: true,
       hasPin: false,
+      ...NO_PROFILE_CONTROLS,
       mayRequest: true,
       createdAt: '2026-01-01T00:00:00.000Z',
       updatedAt: '2026-01-01T00:00:00.000Z',

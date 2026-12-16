@@ -26,6 +26,8 @@ describe('isDrawnAlike', () => {
     expect(isDrawnAlike(drawnFrom, { ...drawnFrom, onDismiss: jest.fn() })).toBe(false);
     expect(isDrawnAlike(drawnFrom, { ...drawnFrom, onHoldGenre: jest.fn() })).toBe(false);
     expect(isDrawnAlike(drawnFrom, { ...drawnFrom, onLookAtShow: jest.fn() })).toBe(false);
+    expect(isDrawnAlike(drawnFrom, { ...drawnFrom, drawsPosters: true })).toBe(false);
+    expect(isDrawnAlike(drawnFrom, { ...drawnFrom, drawsPosters: false })).toBe(true);
   });
 
   it('leaves a row alone when only what is coming up changes', () => {

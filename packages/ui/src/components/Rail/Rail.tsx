@@ -26,6 +26,7 @@ const TOKENS = ['[--rail-gap:1rem] [--rail-peek:0rem]', RAIL.lane].join(' ');
 
 const PER = {
   wide: '[--rail-per:2] sm:[--rail-per:2] md:[--rail-per:3] lg:[--rail-per:4] xl:[--rail-per:5] min-[1920px]:[--rail-per:6] min-[2560px]:[--rail-per:7] min-[3200px]:[--rail-per:8]',
+  big: '[--rail-per:1] sm:[--rail-per:2] lg:[--rail-per:3] min-[1920px]:[--rail-per:4] min-[2560px]:[--rail-per:5] min-[3200px]:[--rail-per:6]',
   portrait:
     '[--rail-per:3] @md:[--rail-per:4] @2xl:[--rail-per:5] @4xl:[--rail-per:7] @6xl:[--rail-per:9] @[120rem]:[--rail-per:11] @[160rem]:[--rail-per:13] @[200rem]:[--rail-per:16]',
   compact:
@@ -81,6 +82,8 @@ const LEAD_SCREENS = 2;
  * @param about - One line under the title saying what the row is and why it is there.
  * @param tag - A small label beside the title, such as where the row's cards come from.
  * @param action - A control for the right of the title bar, such as a way to see everything.
+ * @param cards - How large each card stands, and so how many fit to a row: film artwork lying
+ *   flat, the same drawn bigger with fewer to a row, or one of the upright and square shapes.
  * @param onOpenTitle - Told when the title was pressed, where the row leads somewhere fuller.
  * @param titleHref - The address the title leads to, which makes it a link that can also be opened in
  *   a tab of its own; told to `onOpenTitle` when it is simply clicked.

@@ -1,4 +1,7 @@
+import { z } from 'zod';
 import { render, userEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
+import { theDrawnRoot } from '@ValenceMobile/testing/theDrawnRoot';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
@@ -58,6 +61,40 @@ const { shows: upcoming } = ComingUpSchema.parse({
 beforeEach(() => {
   installPlatform(aFakePlatform());
 });
+
+const WidthSchema = z.object({ width: z.number() });
+
+/**
+ * How many things drawn are as wide as asked.
+ *
+ * @param width - How wide.
+ * @returns How many are.
+ */
+const drawnAsWideAs = (width: number): number =>
+  theDrawnRoot().queryAll(
+    (node) => WidthSchema.safeParse(StyleSheet.flatten(node.props.style)).data?.width === width,
+  ).length;
+
+/**
+ * Draws a row of one film, at the size asked.
+ *
+ * @param drawsPosters - Whether to stand it on its poster.
+ * @returns What was drawn.
+ */
+const aRowOfOne = (drawsPosters: boolean) =>
+  render(
+    <AHomeShelf
+      shelf={{ kind: 'rail', rail: { id: 'recent', title: 'Recently added', items: [aFilm] } }}
+      upcoming={upcoming}
+      progress={new Map()}
+      today="2026-09-24"
+      onLookAt={jest.fn()}
+      onLookAtShow={jest.fn()}
+      flagOf={() => null}
+      drawsPosters={drawsPosters}
+    />,
+    { wrapper: CacheScope },
+  );
 
 describe('AHomeShelf', () => {
   it('draws a row of titles under its name, each opening its page', async () => {
@@ -229,6 +266,46 @@ describe('AHomeShelf', () => {
     );
 
     expect(drawn.getByText('Coming up')).toBeTruthy();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Severance' }));
+
+    expect(onLookAtShow).toHaveBeenCalledWith(LIBRARY, 'severance');
+  });
+
+  it('stands its titles on their posters where asked to, as a kids’ front page has them', async () => {
+    await aRowOfOne(true);
+
+    expect(drawnAsWideAs(104)).toBeGreaterThan(0);
+    expect(drawnAsWideAs(208)).toBe(0);
+  });
+
+  it('draws its titles as wide pictures otherwise', async () => {
+    await aRowOfOne(false);
+
+    expect(drawnAsWideAs(208)).toBeGreaterThan(0);
+    expect(drawnAsWideAs(104)).toBe(0);
+  });
+
+  it('draws a round row as large round pictures, each opening its programme', async () => {
+    const onLookAtShow = jest.fn();
+    const drawn = await render(
+      <AHomeShelf
+        shelf={{
+          kind: 'rail',
+          rail: { id: 'your-shows', title: 'Your shows', items: [anEpisode], isRound: true },
+        }}
+        upcoming={upcoming}
+        progress={new Map()}
+        today="2026-09-24"
+        onLookAt={jest.fn()}
+        onLookAtShow={onLookAtShow}
+        flagOf={() => null}
+        drawsPosters
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(drawnAsWideAs(132)).toBeGreaterThan(0);
 
     await userEvent.press(drawn.getByRole('button', { name: 'Severance' }));
 

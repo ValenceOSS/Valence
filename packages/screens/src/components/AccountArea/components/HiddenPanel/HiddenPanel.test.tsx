@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,7 +19,9 @@ vi.mock('@ValenceClient/library/fetchHidden', () => ({
 }));
 
 const fetchLibraries = vi.hoisted(() =>
-  vi.fn<() => Promise<{ id: string; name: string; kind: string }[]>>(),
+  vi.fn<
+    () => Promise<{ id: string; name: string; kind: string; linkedServerId?: string | null }[]>
+  >(),
 );
 
 vi.mock('@ValenceClient/library/fetchLibrary', () => ({ fetchLibraries }));
@@ -26,6 +29,22 @@ vi.mock('@ValenceClient/library/fetchLibrary', () => ({ fetchLibraries }));
 const fetchProfiles = vi.hoisted(() => vi.fn(() => Promise.resolve([])));
 
 vi.mock('@ValenceClient/profiles/fetchProfiles', () => ({ fetchProfiles }));
+
+const NORTHSIDE = '00000000-0000-4000-8000-00000000c0de';
+
+vi.mock('@ValenceClient/linking/fetchLinkedServerFaces', () => ({
+  fetchLinkedServerFaces: () =>
+    Promise.resolve([
+      {
+        id: '00000000-0000-4000-8000-00000000c0de',
+        name: 'Northside',
+        colour: '#3a7be8',
+        isReachable: true,
+        takesRequests: false,
+        pictureAt: null,
+      },
+    ]),
+}));
 
 const WATCHER: ViewerProfile = {
   id: 'profile-1',
@@ -41,6 +60,7 @@ const WATCHER: ViewerProfile = {
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -69,6 +89,22 @@ beforeEach(() => {
 });
 
 describe('HiddenPanel', () => {
+  it('sets a linked server’s libraries apart under its name, after this server’s own', async () => {
+    fetchLibraries.mockResolvedValue([
+      { id: 'library-1', name: 'Shows', kind: 'shows' },
+      { id: 'library-3', name: 'Cartoons', kind: 'shows', linkedServerId: NORTHSIDE },
+    ]);
+
+    draw();
+
+    expect(await screen.findByText('Northside')).toBeInTheDocument();
+    expect(screen.getByText('This server')).toBeInTheDocument();
+    expect(
+      screen.getByText('This server').compareDocumentPosition(screen.getByText('Northside')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it('holds libraries and titles in cards of their own', async () => {
     draw();
 

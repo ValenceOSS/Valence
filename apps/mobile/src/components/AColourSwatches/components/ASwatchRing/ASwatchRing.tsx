@@ -1,12 +1,15 @@
 import { StyleSheet, View } from 'react-native';
 import { SWATCH } from '@ValenceMobile/components/AColourSwatches/SWATCH';
+import { SWATCH_RING } from '@ValenceMobile/components/AColourSwatches/SWATCH_RING';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ASwatchRingProps } from './ASwatchRing.types';
 
-const RING = 2;
-
 const styles = StyleSheet.create({
-  ring: { borderRadius: SWATCH / 2 + RING * 2, borderWidth: RING, padding: RING },
+  ring: {
+    borderRadius: SWATCH / 2 + SWATCH_RING * 2,
+    borderWidth: SWATCH_RING,
+    padding: SWATCH_RING,
+  },
 });
 
 /**

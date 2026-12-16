@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -36,6 +37,7 @@ const aProfile = (
   language: null,
   isOwner: false,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -70,7 +72,7 @@ describe('PeopleStep', () => {
 
     expect(await screen.findByText('Sam')).toBeInTheDocument();
     expect(screen.getByText('Dan')).toBeInTheDocument();
-    expect(screen.getAllByText('Owner')).toHaveLength(1);
+    expect(screen.getAllByText(/Owner/u)).toHaveLength(1);
   });
 
   it('offers to go on without anybody else, alone on the account', async () => {
@@ -84,6 +86,7 @@ describe('PeopleStep', () => {
     const { actor } = draw();
 
     await screen.findByText('Dan');
+    await actor.click(screen.getByRole('button', { name: 'Add a profile' }));
     await actor.type(screen.getByRole('textbox', { name: 'Add a profile' }), '  Sam  ');
     await actor.click(screen.getByRole('button', { name: 'Add' }));
 
@@ -94,9 +97,7 @@ describe('PeopleStep', () => {
         body: { name: 'Sam', colour: PROFILE_COLOURS[1] },
       });
     });
-    await waitFor(() => {
-      expect(screen.getByRole('textbox', { name: 'Add a profile' })).toHaveValue('');
-    });
+    expect(await screen.findByRole('button', { name: 'Add a profile' })).toBeInTheDocument();
   });
 
   it('reads the people again once somebody is added', async () => {
@@ -106,6 +107,7 @@ describe('PeopleStep', () => {
 
     holding([DAN, SAM]);
 
+    await actor.click(screen.getByRole('button', { name: 'Add a profile' }));
     await actor.type(screen.getByRole('textbox', { name: 'Add a profile' }), 'Sam');
     await actor.click(screen.getByRole('button', { name: 'Add' }));
 
@@ -114,9 +116,10 @@ describe('PeopleStep', () => {
   });
 
   it('will not add somebody with no name', async () => {
-    draw();
+    const { actor } = draw();
 
     await screen.findByText('Dan');
+    await actor.click(screen.getByRole('button', { name: 'Add a profile' }));
 
     expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
   });
@@ -127,6 +130,7 @@ describe('PeopleStep', () => {
     const { actor } = draw();
 
     await screen.findByText('Dan');
+    await actor.click(screen.getByRole('button', { name: 'Add a profile' }));
     await actor.type(screen.getByRole('textbox', { name: 'Add a profile' }), 'Sam');
     await actor.click(screen.getByRole('button', { name: 'Add' }));
 
@@ -148,7 +152,7 @@ describe('PeopleStep', () => {
 
     await screen.findByText('Six');
 
-    expect(screen.queryByRole('textbox', { name: 'Add a profile' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add a profile' })).not.toBeInTheDocument();
   });
 
   it('asks for no PIN once others share the account', async () => {

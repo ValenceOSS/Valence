@@ -1,15 +1,13 @@
 import { switchProfile } from '@ValenceClient/profiles/switchProfile';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
   SlideInLeft,
   SlideInRight,
-  SlideOutLeft,
-  SlideOutRight,
   useSharedValue,
-  withSpring,
+  withTiming,
 } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { UserPen } from '@keyline-icons/react-native';
@@ -43,6 +41,7 @@ import { describeTheServer } from '@ValenceClient/about/describeTheServer';
 import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { AFace } from '@ValenceMobile/components/AFace/AFace';
+import { AFaceMarks } from '@ValenceMobile/components/AFaceMarks/AFaceMarks';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { ARising } from '@ValenceMobile/components/ARising/ARising';
 import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
@@ -50,7 +49,11 @@ import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useAccountPanels } from '@ValenceMobile/components/TheAccount/useAccountPanels';
 import { ACCOUNT_PANELS } from '@ValenceMobile/components/TheAccount/ACCOUNT_PANELS';
+import { parentPanelOf } from '@ValenceMobile/components/TheAccount/parentPanelOf';
+import { slidesOut } from '@ValenceMobile/components/TheAccount/slidesOut';
+import { useScrollMemory } from '@ValenceMobile/components/TheAccount/useScrollMemory';
 import { AFaceChooser } from '@ValenceMobile/components/TheAccount/components/AFaceChooser/AFaceChooser';
+import { ACardGlow } from '@ValenceMobile/components/ACardGlow/ACardGlow';
 import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
 import { CARD_GOES_BACK } from '@ValenceMobile/components/APageStack/CARD_GOES_BACK';
 import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
@@ -64,21 +67,24 @@ import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
 import type { TheAccountProps } from './TheAccount.types';
 import { say } from '@ValenceI18n/say';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 
-const FACE = 112;
+const FACE = 132;
 
 const LINES_FROM = 50;
 
 const SWAPS_OVER = 260;
 
-const SETTLES_AFTER = 80;
+const FACE_GONE_AT = 140;
 
-const TUCKS = { damping: 16, mass: 0.7, stiffness: 260 };
+const SETTLES_AFTER = 80;
 
 const styles = StyleSheet.create({
   about: { alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingTop: 4 },
   away: { opacity: 0 },
   content: { gap: 24 },
+  overTheGlow: { zIndex: 1 },
 });
 
 /**
@@ -93,6 +99,9 @@ const styles = StyleSheet.create({
  * top right corner, the name gives way to the part's own, and the lists slide away to the left as
  * the part slides in from the right; going back, or pressing the face in its corner, runs it all
  * the other way.
+ *
+ * A profile the owner keeps from its settings is shown none of the parts that change them — its
+ * face, name and PIN, its preferences and what it hides — nor the face chooser.
  *
  * @param onOut - Told to sign out.
  * @param onElsewhere - Told that somebody wants to point this phone at a different server.
@@ -130,6 +139,8 @@ const TheAccount = ({
   const hasSeasons = useServerHas('library.seasonalFilms') === true;
   const hasHomeChoices = canLeaveOffHome || hasSeasons;
   const { isDemo } = useWhatIMayDo();
+  const mayChangeSettings = useWatchingMay('mayChangeSettings');
+  const isKids = useIsWatchingKids();
   const panels = useAccountPanels();
   const pluginPanels = panels.filter((panel) =>
     ACCOUNT_PANELS.every((ours) => ours.id !== panel.id),
@@ -152,30 +163,50 @@ const TheAccount = ({
   const [lit, setLit] = useState(0);
   const [panel, setPanel] = useState<string | null>(null);
   const [isForward, setIsForward] = useState(true);
+  const [shownAt, setShownAt] = useState(0);
+  const [heldBy, setHeldBy] = useState(0);
+  const [headAt, setHeadAt] = useState(0);
+  const [pageAt, setPageAt] = useState(0);
+  const [hasMoved, setHasMoved] = useState(false);
+  const memory = useScrollMemory();
   const [isSwapping, setIsSwapping] = useState(false);
   const tucked = useSharedValue(0);
+  const [tuck, setTuck] = useState({ to: 0, isAtOnce: true });
   const isStill = usePrefersStillness();
+
+  useLayoutEffect(() => {
+    tucked.set(tuck.isAtOnce ? tuck.to : withTiming(tuck.to, { duration: SWAPS_OVER }));
+  }, [tuck, tucked]);
+
   const head = useAccountPanelHead(panel ?? 'profile');
-
-  useEffect(() => {
-    const to = panel === null ? 0 : 1;
-
-    tucked.set(isStill ? to : withSpring(to, TUCKS));
-  }, [panel, isStill, tucked]);
 
   /**
    * Opens a part of the account in this card, or goes back to the account itself: which way it
    * goes is settled a frame before what is shown changes, so what leaves has already been told
-   * which way to leave, and the slide is only armed for the swap, so closing the card does not
-   * send what is on it sliding away.
+   * which way to leave, and how far to hold itself against the screen jumping to where the next was
+   * left, and the slide is only armed for the swap, so closing the card does not
+   * send what is on it sliding away. Where the account was scrolled past its face, the face goes
+   * to or from the corner at once, since its flight would only be seen as the page jumps.
    *
    * @param next - The part, or nothing for the account.
+   * @param isAhead - Whether it lies further in than what is showing, which slides it in from the
+   *   side a page further in comes from.
    */
-  const openHere = (next: string | null) => {
+  const openHere = (next: string | null, isAhead: boolean = next !== null) => {
+    const { at, moves } = memory.leave(panel ?? 'account', next ?? 'account', isAhead);
+
+    const tuckedTo = next === null ? 0 : 1;
+    const isAtOnce =
+      isStill || ((panel === null) !== (next === null) && Math.max(at, at - moves) >= FACE_GONE_AT);
+
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    setIsForward(next !== null);
+    setIsForward(isAhead);
+    setHeldBy(moves);
+    setHasMoved(true);
     setIsSwapping(true);
     requestAnimationFrame(() => {
+      setTuck({ to: tuckedTo, isAtOnce });
+      setShownAt(at);
       setPanel(next);
     });
     setTimeout(() => {
@@ -185,6 +216,10 @@ const TheAccount = ({
 
   const onOpen = (next: string) => {
     openHere(next);
+  };
+
+  const goBack = () => {
+    openHere(panel === null ? null : parentPanelOf(panel), false);
   };
   const since =
     profile === null
@@ -209,14 +244,18 @@ const TheAccount = ({
   };
 
   const tiles = [
-    {
-      icon: Download,
-      says: say('common.downloads'),
-      figure: held.length,
-      onPress: () => {
-        onOpen('downloads');
-      },
-    },
+    ...(isKids
+      ? []
+      : [
+          {
+            icon: Download,
+            says: say('common.downloads'),
+            figure: held.length,
+            onPress: () => {
+              onOpen('downloads');
+            },
+          },
+        ]),
     ...(onAsk === undefined
       ? []
       : [
@@ -244,73 +283,81 @@ const TheAccount = ({
       <GROUPS_SEE_THROUGH.Provider value>
         <Screen
           scrolls
-          onBack={
-            panel === null
-              ? onBack
-              : () => {
-                  openHere(null);
-                }
-          }
+          onBack={panel === null ? onBack : goBack}
+          showing={{ name: panel ?? 'account', at: shownAt }}
+          onScrolledTo={memory.onScrolledTo}
         >
-          {profile === null ? (
-            <Words size="title">{say('common.account')}</Words>
-          ) : (
-            <ACardHead
-              title={profile.name}
-              {...(since === null ? {} : { detail: say('common.watchingSince', { when: since }) })}
-              inRing={
-                <View style={isFaceAway ? styles.away : null}>
-                  <AFace profile={profile} side={FACE} />
-                </View>
-              }
-              side={FACE}
-              discRef={disc}
-              onRing={
-                panel === null
-                  ? choose
-                  : () => {
-                      openHere(null);
-                    }
-              }
-              ringLabel={
-                panel === null ? say('phone.faceChooser.pickYourFace') : say('common.back')
-              }
-              lit={lit}
-              tucked={tucked}
-              isTucked={panel !== null}
-              tuckedTitle={head.title}
-              {...(head.detail === null ? {} : { tuckedDetail: head.detail })}
-            />
-          )}
+          <View
+            style={styles.overTheGlow}
+            onLayout={(event) => {
+              setHeadAt(event.nativeEvent.layout.y);
+            }}
+          >
+            {profile === null ? (
+              <Words size="title">{say('common.account')}</Words>
+            ) : (
+              <ACardHead
+                title={profile.name}
+                {...(since === null
+                  ? {}
+                  : { detail: say('common.watchingSince', { when: since }) })}
+                inRing={
+                  <View style={isFaceAway ? styles.away : null}>
+                    <AFace profile={profile} side={FACE} isUnmarked />
+                  </View>
+                }
+                ringMark={
+                  profile.isKids && !isFaceAway ? (
+                    <AFaceMarks profile={profile} side={FACE} />
+                  ) : undefined
+                }
+                side={FACE}
+                discRef={disc}
+                {...(panel === null && !mayChangeSettings
+                  ? {}
+                  : {
+                      onRing: panel === null ? choose : goBack,
+                    })}
+                ringLabel={
+                  panel === null ? say('phone.faceChooser.pickYourFace') : say('common.back')
+                }
+                lit={lit}
+                hasGlow={false}
+                tucked={tucked}
+                isTucked={panel !== null}
+                tuckedTitle={head.title}
+                {...(head.detail === null ? {} : { tuckedDetail: head.detail })}
+              />
+            )}
+          </View>
 
           <Animated.View
             key={panel ?? 'account'}
             style={styles.content}
+            onLayout={(event) => {
+              setPageAt(event.nativeEvent.layout.y);
+            }}
             {...(isStill || !isSwapping
               ? {}
               : {
                   entering: (isForward ? SlideInRight : SlideInLeft).duration(SWAPS_OVER),
-                  exiting: (isForward ? SlideOutLeft : SlideOutRight).duration(SWAPS_OVER),
+                  exiting: slidesOut(isForward, heldBy, SWAPS_OVER),
                 })}
           >
+            {profile === null ? null : (
+              <ACardGlow lit={lit} headAt={headAt - pageAt} startsLit={hasMoved} />
+            )}
             {panel === 'downloads' ? (
               <TheDownloads isBare onWatch={onWatchHeld} onPlaying={onPlaying} />
             ) : panel === 'requests' && onAsk !== undefined ? (
               <ARequestsList onAsk={onAsk} />
             ) : panel === 'inbox' ? (
-              <ANotificationsList
-                onOpen={onOpenPage}
-                onJoin={onJoin}
-                onBack={() => {
-                  openHere(null);
-                }}
-              />
+              <ANotificationsList onOpen={onOpenPage} onJoin={onJoin} onBack={goBack} />
             ) : panel !== null ? (
               <AnAccountPanel
                 panel={panel}
-                onBack={() => {
-                  openHere(null);
-                }}
+                onBack={goBack}
+                onOpen={onOpen}
                 onWatch={onWatch}
                 onRead={onRead}
               />
@@ -318,13 +365,15 @@ const TheAccount = ({
               <>
                 <ARising turn={1}>
                   <AGroup isSeeThrough lineFrom={LINES_FROM}>
-                    <AnAccountRow
-                      icon={UserPen}
-                      says={say('phone.theAccount.editProfile')}
-                      onPress={() => {
-                        onOpen('profile');
-                      }}
-                    />
+                    {mayChangeSettings ? (
+                      <AnAccountRow
+                        icon={UserPen}
+                        says={say('phone.theAccount.editProfile')}
+                        onPress={() => {
+                          onOpen('profile');
+                        }}
+                      />
+                    ) : null}
                     {tiles.map((tile) => (
                       <AnAccountRow
                         key={tile.says}
@@ -346,33 +395,35 @@ const TheAccount = ({
                   </AGroup>
                 </ARising>
 
-                <ARising turn={2}>
-                  <AGroup title={say('common.preferences')} isSeeThrough lineFrom={LINES_FROM}>
-                    <AnAccountRow
-                      icon={Palette}
-                      says={say('common.appearance')}
-                      onPress={() => {
-                        onOpen('appearance');
-                      }}
-                    />
-                    <AnAccountRow
-                      icon={PlayIcon}
-                      says={say('common.playback')}
-                      onPress={() => {
-                        onOpen('playback');
-                      }}
-                    />
-                    {hasHomeChoices ? (
+                {mayChangeSettings ? (
+                  <ARising turn={2}>
+                    <AGroup title={say('common.preferences')} isSeeThrough lineFrom={LINES_FROM}>
                       <AnAccountRow
-                        icon={Home}
-                        says={say('common.homePage')}
+                        icon={Palette}
+                        says={say('common.appearance')}
                         onPress={() => {
-                          onOpen('home');
+                          onOpen('appearance');
                         }}
                       />
-                    ) : null}
-                  </AGroup>
-                </ARising>
+                      <AnAccountRow
+                        icon={PlayIcon}
+                        says={say('common.playback')}
+                        onPress={() => {
+                          onOpen('playback');
+                        }}
+                      />
+                      {hasHomeChoices ? (
+                        <AnAccountRow
+                          icon={Home}
+                          says={say('common.homePage')}
+                          onPress={() => {
+                            onOpen('home');
+                          }}
+                        />
+                      ) : null}
+                    </AGroup>
+                  </ARising>
+                ) : null}
 
                 {isDemo || profile?.isOwner === false ? null : (
                   <ARising turn={3}>
@@ -381,6 +432,13 @@ const TheAccount = ({
                       isSeeThrough
                       lineFrom={LINES_FROM}
                     >
+                      <AnAccountRow
+                        icon={Users}
+                        says={say('common.profiles')}
+                        onPress={() => {
+                          onOpen('profiles');
+                        }}
+                      />
                       <AnAccountRow
                         icon={ShieldCheck}
                         says={say('common.security')}
@@ -412,20 +470,24 @@ const TheAccount = ({
                         onOpen('history');
                       }}
                     />
-                    <AnAccountRow
-                      icon={EyeOff}
-                      says={say('common.hidden')}
-                      onPress={() => {
-                        onOpen('hidden');
-                      }}
-                    />
-                    <AnAccountRow
-                      icon={Link}
-                      says={say('common.sharedLinks')}
-                      onPress={() => {
-                        onOpen('shares');
-                      }}
-                    />
+                    {mayChangeSettings ? (
+                      <AnAccountRow
+                        icon={EyeOff}
+                        says={say('common.hidden')}
+                        onPress={() => {
+                          onOpen('hidden');
+                        }}
+                      />
+                    ) : null}
+                    {isKids ? null : (
+                      <AnAccountRow
+                        icon={Link}
+                        says={say('common.sharedLinks')}
+                        onPress={() => {
+                          onOpen('shares');
+                        }}
+                      />
+                    )}
                   </AGroup>
                 </ARising>
 

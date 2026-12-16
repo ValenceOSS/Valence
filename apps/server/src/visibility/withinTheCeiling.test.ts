@@ -2,7 +2,14 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { createDatabase } from '#dialect/createDatabase';
 import { NOWHERE } from '#dialect/NOWHERE';
 import { sqlAsPostgresQuotes } from '@ValenceServer/testing/sqlAsPostgresQuotes';
-import { mediaItem, profileAgeCeiling, viewerProfile } from '#dialect/Schema';
+import { eq } from 'drizzle-orm';
+import {
+  mediaItem,
+  musicTrack,
+  profileAgeCeiling,
+  profileTitleException,
+  viewerProfile,
+} from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import { withinTheCeiling } from './withinTheCeiling';
 import { aVisibilityPlayground } from '@ValenceServer/visibility/aVisibilityPlayground';
@@ -58,6 +65,32 @@ const aPlaygroundWithProfiles = async () => {
         await db
           .insert(profileAgeCeiling)
           .values({ profileId, libraryId, maximumAge, allowsUnrated });
+      }
+    },
+    name: async (
+      profileId: string,
+      effect: 'allow' | 'deny',
+      subject: { mediaItemId: string } | { seriesId: string },
+    ) => {
+      for (const db of reached) {
+        await db.insert(profileTitleException).values({
+          id: `${profileId}-${effect}-${JSON.stringify(subject)}`,
+          profileId,
+          effect,
+          ...subject,
+        });
+      }
+    },
+    hideExplicitMusicFrom: async (profileId: string) => {
+      for (const db of reached) {
+        await db
+          .update(musicTrack)
+          .set({ isExplicit: true })
+          .where(eq(musicTrack.mediaItemId, 'song'));
+        await db
+          .update(viewerProfile)
+          .set({ hidesExplicitMusic: true })
+          .where(eq(viewerProfile.id, profileId));
       }
     },
   };
@@ -248,6 +281,59 @@ describe('a profile’s age cap, on a database', () => {
       );
       expect(await itemsKeptBy((db) => withinTheCeiling(db, viewers.kidWithoutProfiles))).toContain(
         'episode-15',
+      );
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    'blocks a single title for one profile, whatever its cap allows',
+    async () => {
+      const { viewers, itemsKeptBy, name } = await aPlaygroundWithProfiles();
+
+      await name('teen-face', 'deny', { mediaItemId: 'cartoon' });
+      await name('teen-face', 'deny', { seriesId: 'show' });
+
+      const kept = await itemsKeptBy((db) => withinTheCeiling(db, viewers.teenAsAProfile));
+
+      expect(kept).not.toContain('cartoon');
+      expect(kept).not.toContain('episode-15');
+      expect(await itemsKeptBy((db) => withinTheCeiling(db, viewers.teen))).toContain('cartoon');
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    'lets a single title past one profile’s cap, and never past its account’s',
+    async () => {
+      const { viewers, itemsKeptBy, cap, name } = await aPlaygroundWithProfiles();
+
+      await cap('teen-face', 'films', 7);
+      await name('teen-face', 'allow', { mediaItemId: 'film-12' });
+
+      expect(await itemsKeptBy((db) => withinTheCeiling(db, viewers.teenAsAProfile))).toContain(
+        'film-12',
+      );
+
+      await name('kid-face', 'allow', { mediaItemId: 'film-12' });
+
+      expect(await itemsKeptBy((db) => withinTheCeiling(db, viewers.kid))).not.toContain('film-12');
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    'keeps explicit songs from a profile set to hide them, and only from it',
+    async () => {
+      const { viewers, itemsKeptBy, hideExplicitMusicFrom } = await aPlaygroundWithProfiles();
+
+      await hideExplicitMusicFrom('teen-face');
+
+      expect(await itemsKeptBy((db) => withinTheCeiling(db, viewers.teenAsAProfile))).not.toContain(
+        'song',
+      );
+      expect(await itemsKeptBy((db) => withinTheCeiling(db, viewers.adminAsAProfile))).toContain(
+        'song',
       );
     },
     STARTING_POSTGRES_MS,

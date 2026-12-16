@@ -14,6 +14,7 @@ const AgeExceptionSchema = z.object({
   subjectId: z.string().uuid(),
   title: z.string(),
   effect: z.enum(['allow', 'deny']),
+  artworkMediaId: z.string().nullable().default(null),
 });
 
 const AgeExceptionListSchema = z.object({ exceptions: z.array(AgeExceptionSchema) });

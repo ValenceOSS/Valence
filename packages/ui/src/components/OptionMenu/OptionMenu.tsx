@@ -96,7 +96,8 @@ const OptionText = ({ option, mark }: { option: MenuOption; mark: 'tick' | 'dot'
  * @param columns - The choices, in one or more named columns.
  * @param className - Extra classes for the caller's own layout.
  * @param size - How tall its field is, to sit level with the fields and buttons beside it.
- * @param triggerShape - How its own control is drawn: a glyph, a field, a choice that runs on
+ * @param triggerShape - How its own control is drawn: a glyph, a whole row of a list that the trigger
+ *   lays out itself, a field, a choice that runs on
  *   from the text field before it, one segment of a row of joined choices, a button, a quiet button for the heading of a card, or an arrow
  *   that runs on from the button before it and is painted as that button.
  */
@@ -206,10 +207,12 @@ const OptionMenu = ({
                           ? JOINED_LOOKS.field
                           : triggerShape === 'segment'
                             ? JOINED_LOOKS.segment
-                            : cn(
-                                'size-8 justify-center rounded-lg',
-                                'hover:bg-[var(--surface-hover)] data-[state=open]:bg-[var(--surface-active)]',
-                              ),
+                            : triggerShape === 'row'
+                              ? 'group w-full text-start'
+                              : cn(
+                                  'size-8 justify-center rounded-lg',
+                                  'hover:bg-[var(--surface-hover)] data-[state=open]:bg-[var(--surface-active)]',
+                                ),
           className,
         )}
       >

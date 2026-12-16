@@ -1,4 +1,5 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { IS_SHUT_AWAY } from '@ValenceMobile/components/SignedIn/IS_SHUT_AWAY';
 import { SHEETS_UP } from '@ValenceMobile/components/ABottomSheet/SHEETS_UP';
 import { SHEETS_LEAVING } from '@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING';
 import { X } from '@keyline-icons/react-native';
@@ -71,6 +72,10 @@ const styles = StyleSheet.create({
  * told so, since the sheet is drawn in a window of its own but its touches still pass through the
  * page, which would otherwise take a swipe on the sheet for one on itself and slide away under it.
  *
+ * Where what it is drawn over is shut away, as everything is once screen time is up, it goes at
+ * once and its owner is told to put it away, since a sheet is a window above the app that no cover
+ * drawn in the app can lie over.
+ *
  * @param isOpen - Whether it is out.
  * @param label - What it is for, for anybody who cannot see it.
  * @param title - What it says at its top, where it says anything.
@@ -100,7 +105,9 @@ const ABottomSheet = ({
   const room = useSafeAreaInsets();
   const isStill = usePrefersStillness();
   const { height } = useWindowDimensions();
-  const [isShowing, setIsShowing] = useState(isOpen);
+  const isShutAway = useContext(IS_SHUT_AWAY);
+  const isUp = isOpen && !isShutAway;
+  const [isShowing, setIsShowing] = useState(isUp);
   const sheet = useId();
 
   useEffect(() => {
@@ -115,17 +122,17 @@ const ABottomSheet = ({
     };
   }, [isShowing, sheet]);
 
-  const wasOpen = useRef(isOpen);
+  const wasOpen = useRef(isUp);
 
   useLayoutEffect(() => {
-    if (isOpen) {
+    if (isUp) {
       SHEETS_LEAVING.delete(sheet);
     } else if (wasOpen.current) {
       SHEETS_LEAVING.add(sheet);
     }
 
-    wasOpen.current = isOpen;
-  }, [isOpen, sheet]);
+    wasOpen.current = isUp;
+  }, [isUp, sheet]);
 
   useEffect(() => {
     if (!isShowing && Platform.OS !== 'ios') {
@@ -148,7 +155,13 @@ const ABottomSheet = ({
   });
 
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && isShutAway) {
+      latest.get('onClose')?.();
+    }
+  }, [isOpen, isShutAway, latest]);
+
+  useEffect(() => {
+    if (isUp) {
       setIsShowing(true);
       lowered.setValue(height);
 
@@ -185,14 +198,14 @@ const ABottomSheet = ({
         setIsShowing(false);
       }
     });
-  }, [isOpen, isStill, height, lowered, dimmed]);
+  }, [isUp, isStill, height, lowered, dimmed]);
 
   const grab = useRef({ fromX: 0, fromY: 0, at: 0, when: 0, speed: 0 });
-  const isOpenNow = useRef(isOpen);
+  const isOpenNow = useRef(isUp);
 
   useEffect(() => {
-    isOpenNow.current = isOpen;
-  }, [isOpen]);
+    isOpenNow.current = isUp;
+  }, [isUp]);
 
   /**
    * Whether this sheet takes a drag now: only while it is open rather than sinking away, and only
@@ -265,7 +278,7 @@ const ABottomSheet = ({
 
   return (
     <Modal
-      visible={isShowing}
+      visible={isShowing && !isShutAway}
       transparent
       animationType="none"
       statusBarTranslucent

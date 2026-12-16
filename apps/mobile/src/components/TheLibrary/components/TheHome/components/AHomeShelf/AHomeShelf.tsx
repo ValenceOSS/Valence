@@ -6,6 +6,10 @@ import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
 import { ACard } from '@ValenceMobile/components/ACard/ACard';
 import { ACardOrigins } from '@ValenceMobile/components/ACardOrigins/ACardOrigins';
 import { APoster } from '@ValenceMobile/components/APoster/APoster';
+import { ARoundArt } from '@ValenceMobile/components/ARoundArt/ARoundArt';
+import { ROUND_ART_WIDTH } from '@ValenceMobile/components/ARoundArt/ROUND_ART_WIDTH';
+import { theStillFor } from '@ValenceMobile/components/APoster/theStillFor';
+import { showIdOf } from '@ValenceClient/library/showIdOf';
 import { POSTER_WIDTH } from '@ValenceMobile/components/APoster/POSTER_WIDTH';
 import { STILL_WIDTH } from '@ValenceMobile/components/APoster/STILL_WIDTH';
 import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
@@ -50,6 +54,7 @@ const programmeIdOf = ({ show }: ComingUp['shows'][number]): string => show.id;
  * @param onDismiss - Told to take a title off continue watching, where the server can.
  * @param onHoldGenre - Told which genre a row is drawn from when its name is held down, where
  *   anything can be done with it.
+ * @param drawsLarge - Whether its titles are drawn on larger cards, as a kids’ front page has them.
  */
 const AHomeShelfDrawn = ({
   shelf,
@@ -61,7 +66,11 @@ const AHomeShelfDrawn = ({
   onLookAtShow,
   onDismiss,
   onHoldGenre,
+  drawsPosters = false,
 }: AHomeShelfProps) => {
+  const isRound = shelf.kind === 'rail' && shelf.rail.isRound === true;
+  const isPosters = drawsPosters && shelf.kind === 'rail' && shelf.rail.showOf === undefined;
+  const cardWidth = isRound ? ROUND_ART_WIDTH : isPosters ? POSTER_WIDTH : STILL_WIDTH;
   const isResuming = shelf.kind === 'rail' && shelf.rail.id === RESUMING;
   const genre = shelf.kind === 'rail' ? shelf.rail.genre : undefined;
 
@@ -74,9 +83,9 @@ const AHomeShelfDrawn = ({
           media={media}
           asProgramme
           isCarryingOn={isResuming}
-          isStill={isResuming}
+          isStill={isResuming && !isPosters}
           watched={known === undefined ? 0 : watchedFraction(known)}
-          look="art"
+          look={isPosters ? 'poster' : 'art'}
           flag={flagOf(media)}
           onLookAt={onLookAt}
           onLookAtShow={onLookAtShow}
@@ -84,7 +93,38 @@ const AHomeShelfDrawn = ({
         />
       );
     },
-    [progress, isResuming, flagOf, onLookAt, onLookAtShow, onDismiss],
+    [progress, isResuming, flagOf, onLookAt, onLookAtShow, onDismiss, isPosters],
+  );
+
+  const drawRound = useCallback(
+    (media: MediaSummary) => {
+      const title = media.seriesTitle ?? media.title;
+
+      return (
+        <Button
+          tone="bare"
+          label={title}
+          onPress={() => {
+            const showId = showIdOf(media);
+
+            if (showId === null) {
+              onLookAt(media.id);
+            } else {
+              onLookAtShow(media.libraryId, showId);
+            }
+          }}
+        >
+          <ARoundArt
+            title={title}
+            artwork={theStillFor(media)}
+            logo={
+              media.hasLogo ? onThisServer(artworkUrl(media.id, 'logo', { size: 'small' })) : null
+            }
+          />
+        </Button>
+      );
+    },
+    [onLookAt, onLookAtShow],
   );
 
   const drawComingUp = useCallback(
@@ -124,8 +164,8 @@ const AHomeShelfDrawn = ({
         title={shelf.rail.title}
         items={shelf.rail.items}
         keyOf={idOf}
-        drawn={drawTitle}
-        cardWidth={STILL_WIDTH}
+        drawn={isRound ? drawRound : drawTitle}
+        cardWidth={cardWidth}
         {...(genre === undefined || onHoldGenre === undefined
           ? {}
           : {

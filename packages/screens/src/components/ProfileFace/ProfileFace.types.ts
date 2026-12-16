@@ -5,6 +5,8 @@ type ProfileFaceProps = {
   pending?: File | null;
   shape?: 'circle' | 'tile';
   isLifted?: boolean;
+  showsPin?: boolean;
+  isUnmarked?: boolean;
   className?: string;
 };
 

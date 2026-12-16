@@ -57,6 +57,38 @@ describe('narrowToProfile', () => {
     );
   });
 
+  it('takes saving copies away from a profile with screen-time rules', () => {
+    const narrowed = narrowToProfile(HELD, {
+      profile: { ...profile(false), isScreenTimed: true },
+      mustChoose: false,
+    });
+
+    expect(narrowed.has('download.media')).toBe(false);
+    expect(narrowed.has('sharing.link')).toBe(true);
+  });
+
+  it('takes watch parties away from a profile the owner kept out of them', () => {
+    const narrowed = narrowToProfile(HELD, {
+      profile: { ...profile(false), mayJoinParties: false },
+      mustChoose: false,
+    });
+
+    expect(narrowed.has('sharing.party')).toBe(false);
+    expect(narrowed.has('sharing.link')).toBe(true);
+  });
+
+  it('takes share links and downloads away from a child profile, and nothing else it may do', () => {
+    const narrowed = narrowToProfile(HELD, {
+      profile: { ...profile(false), isKids: true },
+      mustChoose: false,
+    });
+
+    expect(narrowed.has('sharing.link')).toBe(false);
+    expect(narrowed.has('download.media')).toBe(false);
+    expect(narrowed.has('sharing.party')).toBe(true);
+    expect(narrowed.has('requests.ask')).toBe(true);
+  });
+
   it('never gives a profile more than its account holds', () => {
     const held = new Set<GrantedPermission>(['sharing.link']);
 

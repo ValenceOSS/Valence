@@ -1,3 +1,4 @@
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { useQuery } from '@tanstack/react-query';
 import { Icon } from '@ValenceUI/Icon';
@@ -33,10 +34,9 @@ import {
   Home as HomeFilledIcon,
   Inbox as InboxFilledIcon,
   Laptop as LaptopFilledIcon,
-  LogIn as LogInFilledIcon,
   LogOut as LogOutFilledIcon,
+  Plus as PlusFilledIcon,
   UserCog as UserCogFilledIcon,
-  Users as UsersFilledIcon,
   CircleQuestion as CircleQuestionFilledIcon,
   Search as SearchFilledIcon,
   Settings as SettingsFilledIcon,
@@ -76,6 +76,8 @@ const SOLID_WITHIN = 64;
 const SHEET_SOLID_BY = 0.5;
 
 const MARKS_PLACE = 'valence-mark';
+
+const TILES_AT_LEAST = 3;
 
 /**
  * How far the bar should be painted in, given how far the page has scrolled.
@@ -185,7 +187,8 @@ const SECTION_LABELS: Record<ShellSection, string> = {
  * the end of the scroll. The bar is clear until the page has been scrolled and painted in after, so
  * the top of a page is the page rather than chrome laid over it. Sections arrive rather than appear.
  * Where a page is scrolled to is left to the router: a page opened afresh starts at the top, and going
- * back to one puts it where it was left.
+ * back to one puts it where it was left. A child's profile is offered neither help nor the desktop
+ * app, which are for the grown-ups.
  *
  * @param section - Which section is showing.
  * @param onSectionChange - Told which section was chosen.
@@ -199,22 +202,24 @@ const SECTION_LABELS: Record<ShellSection, string> = {
  *   nothing is given.
  * @param isAdministrator - Whether to offer the admin section at all.
  * @param isDownloadsOpen - Whether the downloads dialog is raised.
- * @param onOpenDownloads - Told to raise the downloads dialog.
+ * @param onOpenDownloads - Told to raise the downloads dialog, where the bar offers it at all.
  * @param isSearchOpen - Whether the search drawer is raised.
  * @param onOpenSearch - Told to raise the search drawer.
  * @param onOpenAdmin - Told to leave for the server page, from the account menu.
  * @param isAccountOpen - Whether the account dialog is raised, which lights the bar's face.
  * @param onOpenAccount - Told to raise the account dialog.
+ * @param isOwnersProfile - Whether the profile watching owns the account, which the menu calls the
+ *   account rather than the profile.
  * @param avatar - The face to draw on the account control.
  * @param accountName - The name of whoever is watching, drawn beside their face.
  * @param onSignOut - Told to end the session.
- * @param otherAccounts - The other accounts signed in on this browser, offered to move to.
- * @param onSwitchAccount - Told which of them to move to.
- * @param onAddAccount - Told to sign another account in beside this one.
  * @param profiles - The account's profiles, listed at the top of the account menu to move between,
- *   where it has more than one.
+ *   where it has more than one. The owner sees at least three faces there, the room left filled
+ *   with blank faces with a plus that open the way to add one.
  * @param onChooseProfile - Told which of them to move to.
  * @param onManageProfiles - Told to open the account's profiles, offered to the account's owner.
+ * @param onAddProfile - Told to open the account's profiles on the way to add one, offered to the
+ *   owner beside their faces.
  * @param isWallOpen - Whether the wall of every poster is showing.
  * @param onOpenWall - Told to show the wall of every poster, where there is one.
  * @param onSurprise - Told to choose something at random, optionally from one kind of library.
@@ -228,8 +233,8 @@ const SECTION_LABELS: Record<ShellSection, string> = {
  *   place to go — and every place is offered until the answer arrives, rather than places
  *   appearing one by one as it does.
  * @param mayRequest - Whether this viewer may ask for things, which is when Discover and — where an
- *   administrator has turned it on — the release
- *   calendar are offered at all.
+ *   administrator has turned it on, and it is not a child's profile watching — the release calendar
+ *   are offered at all.
  * @param onOpenFavourites - Told to show what this viewer has kept, from the account menu.
  * @param onOpenMyRequests - Told to show what this viewer has asked for, from the account menu.
  * @param notifications - The bell and what is behind it.
@@ -248,6 +253,7 @@ const AppShell = ({
   isAdministrator = false,
   isAccountOpen,
   onOpenAccount,
+  isOwnersProfile = true,
   onOpenAdmin,
   isDownloadsOpen,
   onOpenDownloads,
@@ -256,12 +262,10 @@ const AppShell = ({
   avatar,
   accountName,
   onSignOut,
-  otherAccounts = [],
-  onSwitchAccount,
-  onAddAccount,
   profiles = [],
   onChooseProfile,
   onManageProfiles,
+  onAddProfile,
   onSurprise,
   isWallOpen = false,
   onOpenWall,
@@ -302,7 +306,8 @@ const AppShell = ({
   const [desktopApp] = useState(desktopAppOffer);
 
   const kinds = libraryKinds ?? [];
-  const showsCalendar = useQuery(aboutQueries.server()).data?.showsCalendar === true;
+  const isKids = useIsWatchingKids();
+  const showsCalendar = useQuery(aboutQueries.server()).data?.showsCalendar === true && !isKids;
 
   const places = BROWSE_SECTIONS.filter(
     (id) =>
@@ -339,15 +344,19 @@ const AppShell = ({
     );
 
   const actions: NavBarAction[] = [
-    {
-      id: 'downloads',
-      label: say('common.downloads'),
-      icon: <Icon of={DownloadFilledIcon} size={22} />,
-      activeIcon: <Icon of={DownloadFilledIcon} size={22} />,
-      gesture: 'settle' as const,
-      isCurrent: isDownloadsOpen,
-      onSelect: onOpenDownloads,
-    },
+    ...(onOpenDownloads === undefined
+      ? []
+      : [
+          {
+            id: 'downloads',
+            label: say('common.downloads'),
+            icon: <Icon of={DownloadFilledIcon} size={22} />,
+            activeIcon: <Icon of={DownloadFilledIcon} size={22} />,
+            gesture: 'settle' as const,
+            isCurrent: isDownloadsOpen,
+            onSelect: onOpenDownloads,
+          },
+        ]),
     {
       id: 'search',
       label: say('common.search'),
@@ -439,35 +448,54 @@ const AppShell = ({
           align="end"
           look={accountName === undefined ? 'face' : 'pill'}
           trigger={face}
+          areGroupsCards
           groups={[
-            ...(profiles.length < 2 && onManageProfiles === undefined
+            ...(profiles.length < 2 && (profiles.length === 0 || onAddProfile === undefined)
+              ? []
+              : [
+                  {
+                    look: 'tiles' as const,
+                    items: [
+                      ...profiles.map((profile) => ({
+                        id: `profile-${profile.id}`,
+                        label: profile.name,
+                        icon: profile.face,
+                        isCurrent: profile.isCurrent,
+                        onChoose: () => {
+                          if (!profile.isCurrent) {
+                            onChooseProfile?.(profile.id);
+                          }
+                        },
+                      })),
+                      ...(profiles.length === 0 || onAddProfile === undefined
+                        ? []
+                        : Array.from(
+                            { length: Math.max(0, TILES_AT_LEAST - profiles.length) },
+                            (_, at) => ({
+                              id: `new-profile-${String(at)}`,
+                              label: say('screens.appShell.newProfile'),
+                              icon: (
+                                <span className="flex size-full items-center justify-center rounded-full bg-subtle text-text-muted">
+                                  <Icon of={PlusFilledIcon} size={18} />
+                                </span>
+                              ),
+                              onChoose: onAddProfile,
+                            }),
+                          )),
+                    ],
+                  },
+                ]),
+            ...(onManageProfiles === undefined
               ? []
               : [
                   {
                     items: [
-                      ...(profiles.length < 2
-                        ? []
-                        : profiles.map((profile) => ({
-                            id: `profile-${profile.id}`,
-                            label: profile.name,
-                            icon: profile.face,
-                            isCurrent: profile.isCurrent,
-                            onChoose: () => {
-                              if (!profile.isCurrent) {
-                                onChooseProfile?.(profile.id);
-                              }
-                            },
-                          }))),
-                      ...(onManageProfiles === undefined
-                        ? []
-                        : [
-                            {
-                              id: 'manage-profiles',
-                              label: say('screens.appShell.manageProfiles'),
-                              icon: <Icon of={UserCogFilledIcon} size={16} />,
-                              onChoose: onManageProfiles,
-                            },
-                          ]),
+                      {
+                        id: 'manage-profiles',
+                        label: say('screens.appShell.manageProfiles'),
+                        icon: <Icon of={UserCogFilledIcon} size={16} />,
+                        onChoose: onManageProfiles,
+                      },
                     ],
                   },
                 ]),
@@ -497,7 +525,9 @@ const AppShell = ({
               [
                 {
                   id: 'account',
-                  label: say('screens.appShell.myAccount'),
+                  label: isOwnersProfile
+                    ? say('screens.appShell.myAccount')
+                    : say('screens.appShell.myProfile'),
                   icon: <Icon of={CircleUserFilledIcon} size={16} />,
                   onChoose: onOpenAccount,
                 },
@@ -511,15 +541,19 @@ const AppShell = ({
                       },
                     ]
                   : []),
-                {
-                  id: 'help',
-                  label: say('common.help'),
-                  icon: <Icon of={CircleQuestionFilledIcon} size={16} />,
-                  onChoose: () => {
-                    window.open(HELP_ADDRESS, '_blank', 'noopener,noreferrer');
-                  },
-                },
-                ...(desktopApp === null
+                ...(isKids
+                  ? []
+                  : [
+                      {
+                        id: 'help',
+                        label: say('common.help'),
+                        icon: <Icon of={CircleQuestionFilledIcon} size={16} />,
+                        onChoose: () => {
+                          window.open(HELP_ADDRESS, '_blank', 'noopener,noreferrer');
+                        },
+                      },
+                    ]),
+                ...(desktopApp === null || isKids
                   ? []
                   : [
                       {
@@ -542,6 +576,7 @@ const AppShell = ({
                 <SegmentedRow
                   label={say('common.theme')}
                   size="sm"
+                  tone="card"
                   items={THEME_CHOICES.map((choice) => ({ id: choice.id, label: choice.label }))}
                   value={theme}
                   onSelect={(id) => {
@@ -562,6 +597,7 @@ const AppShell = ({
                 <SegmentedRow
                   label={say('common.movement')}
                   size="sm"
+                  tone="card"
                   items={MOTION_CHOICES.map((choice) => ({ id: choice.id, label: choice.label }))}
                   value={movement}
                   onSelect={(id) => {
@@ -575,32 +611,6 @@ const AppShell = ({
                 />
               ),
             },
-            ...(onSwitchAccount === undefined && onAddAccount === undefined
-              ? []
-              : [
-                  {
-                    items: [
-                      ...otherAccounts.map((other) => ({
-                        id: `account-${other.token}`,
-                        label: say('screens.appShell.switchToName', { name: other.name }),
-                        icon: <Icon of={UsersFilledIcon} size={16} />,
-                        onChoose: () => {
-                          onSwitchAccount?.(other.token);
-                        },
-                      })),
-                      ...(onAddAccount === undefined
-                        ? []
-                        : [
-                            {
-                              id: 'add-account',
-                              label: say('screens.appShell.signInToAnotherAccount'),
-                              icon: <Icon of={LogInFilledIcon} size={16} />,
-                              onChoose: onAddAccount,
-                            },
-                          ]),
-                    ],
-                  },
-                ]),
             ...(onSignOut === undefined
               ? []
               : [

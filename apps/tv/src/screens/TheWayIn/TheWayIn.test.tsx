@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { createElement as mockCreateElement } from 'react';
 import { Text as mockText, View as mockView } from 'react-native';
 import { act, render, userEvent, waitFor } from '@testing-library/react-native';
@@ -39,6 +40,7 @@ const mockJo: ViewerProfile = {
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-09-19T00:00:00.000Z',
   updatedAt: '2026-09-19T00:00:00.000Z',

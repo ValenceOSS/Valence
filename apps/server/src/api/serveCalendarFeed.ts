@@ -31,7 +31,8 @@ const FEED_CACHING = 'private, max-age=900';
  * credential.
  *
  * A banned account's link serves nothing, though banning one also deletes its links, so a link
- * cannot outlast the account's sessions and keys.
+ * cannot outlast the account's sessions and keys. A child's profile has no link and cannot make
+ * one, and a link made before the profile became a child's serves nothing while it is one.
  *
  * The feed is worked out for the person the link belongs to, exactly as the calendar in the app is
  * — their face's age ceiling and hidden titles, the libraries they may see, and their own requests —
@@ -41,8 +42,15 @@ const FEED_CACHING = 'private, max-age=900';
  * @param context - What the routes read from.
  */
 const serveCalendarFeed = (app: OpenAPIHono, context: AppContext): void => {
-  const { viewerOf, calendarFeeds, permissionsOfProfile, askerFor, listUsers, isAccountBanned } =
-    context;
+  const {
+    viewerOf,
+    calendarFeeds,
+    permissionsOfProfile,
+    askerFor,
+    listUsers,
+    isAccountBanned,
+    isAChildsProfile,
+  } = context;
   const read = createCalendarReader(context);
 
   /**
@@ -66,7 +74,10 @@ const serveCalendarFeed = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
     }
 
-    return context.json({ feed: await calendarFeeds.read(owner) }, 200);
+    return context.json(
+      { feed: (await isAChildsProfile(owner.profileId)) ? null : await calendarFeeds.read(owner) },
+      200,
+    );
   });
 
   app.openapi(ensureCalendarFeedRoute, async (context) => {
@@ -74,6 +85,10 @@ const serveCalendarFeed = (app: OpenAPIHono, context: AppContext): void => {
 
     if (owner === null) {
       return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+    }
+
+    if (await isAChildsProfile(owner.profileId)) {
+      return context.json(refuse('error.calendar.aChildsProfileHasNoCalendar'), 403);
     }
 
     return context.json(await calendarFeeds.ensure(owner), 200);
@@ -84,6 +99,10 @@ const serveCalendarFeed = (app: OpenAPIHono, context: AppContext): void => {
 
     if (owner === null) {
       return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+    }
+
+    if (await isAChildsProfile(owner.profileId)) {
+      return context.json(refuse('error.calendar.aChildsProfileHasNoCalendar'), 403);
     }
 
     return context.json(await calendarFeeds.renew(owner), 201);
@@ -105,7 +124,11 @@ const serveCalendarFeed = (app: OpenAPIHono, context: AppContext): void => {
     const { file } = context.req.valid('param');
     const owner = await calendarFeeds.resolve(file.slice(0, -'.ics'.length));
 
-    if (owner === null || ((await isAccountBanned?.(owner.accountId)) ?? false)) {
+    if (
+      owner === null ||
+      ((await isAccountBanned?.(owner.accountId)) ?? false) ||
+      (await isAChildsProfile(owner.profileId))
+    ) {
       return context.json(refuse('error.common.thisLinkDoesNotWork'), 404);
     }
 

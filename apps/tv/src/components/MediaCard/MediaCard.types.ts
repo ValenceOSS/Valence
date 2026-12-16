@@ -11,6 +11,7 @@ type MediaCardProps = {
   watchedFraction?: number;
   unwatchedCount?: number;
   isEpisode?: boolean;
+  isOfProgramme?: boolean;
   hasPreferredFocus?: boolean;
   isUrgent?: boolean;
   width?: number;

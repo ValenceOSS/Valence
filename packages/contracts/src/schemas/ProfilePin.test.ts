@@ -41,6 +41,14 @@ describe('ChooseProfileSchema', () => {
     expect(ChooseProfileSchema.parse({ newPin: '4321' }).newPin).toBe('4321');
     expect(ChooseProfileSchema.safeParse({ newPin: '43' }).success).toBe(false);
   });
+
+  it('reads what the app understands a refusal to need, values it does not know among them', () => {
+    expect(
+      ChooseProfileSchema.parse({ understands: ['pin', 'newPinWithPassword', 'later'] })
+        .understands,
+    ).toEqual(['pin', 'newPinWithPassword', 'later']);
+    expect(ChooseProfileSchema.safeParse({ understands: 'pin' }).success).toBe(false);
+  });
 });
 
 describe('ProfilePinChangeSchema', () => {

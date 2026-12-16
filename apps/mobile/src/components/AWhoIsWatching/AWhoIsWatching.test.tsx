@@ -120,6 +120,35 @@ describe('AWhoIsWatching', () => {
     expect(onChosen).not.toHaveBeenCalled();
   });
 
+  it('marks a kids’ profile on the wall of faces', async () => {
+    const drawn = await render(
+      <AWhoIsWatching
+        profiles={[DAN, { ...SAM, isKids: true }]}
+        onChosen={jest.fn()}
+        onSignOut={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(drawn.getAllByLabelText('Child profile', { includeHiddenElements: true })).toHaveLength(
+      1,
+    );
+  });
+
+  it('names a kids’ profile as one to a screen reader', async () => {
+    const drawn = await render(
+      <AWhoIsWatching
+        profiles={[DAN, { ...SAM, name: 'Kiddo', isKids: true }]}
+        onChosen={jest.fn()}
+        onSignOut={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(drawn.getByRole('button', { name: 'Kiddo, child profile' })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Dan' })).toBeTruthy();
+  });
+
   it('says why a face was refused on the wall of faces', async () => {
     chosen.mockResolvedValue({ kind: 'refused', reason: 'Valence couldn’t be reached.' });
 
@@ -131,6 +160,19 @@ describe('AWhoIsWatching', () => {
       expect(drawn.getByText('Valence couldn’t be reached.')).toBeTruthy();
     });
     expect(drawn.getByText('Who’s watching?')).toBeTruthy();
+  });
+
+  it('asks for the account’s password and a new PIN where the profile needs a PIN, saying why', async () => {
+    chosen.mockResolvedValueOnce({ kind: 'needsPassword', reason: 'This profile needs a PIN.' });
+
+    const drawn = await draw();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Sam' }));
+
+    await waitFor(() => {
+      expect(drawn.getByText('This profile needs a PIN.')).toBeTruthy();
+    });
+    expect(drawn.getByLabelText('Password')).toBeTruthy();
   });
 
   describe('a PIN the owner must choose', () => {

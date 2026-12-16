@@ -1,3 +1,4 @@
+import { fetchWatchProgress } from '@ValenceClient/playback/watchProgress';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
@@ -11,6 +12,10 @@ import { AHomeShelf } from '@ValenceMobile/components/TheLibrary/components/TheH
 import { TheFeatured } from '@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured';
 import { aTitle } from '@ValenceMobile/testing/aTitle';
 import { useHoldAGenre } from '@ValenceMobile/components/TheLibrary/components/TheHome/useHoldAGenre';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { useKidsHomeRows } from '@ValenceClient/library/useKidsHomeRows';
+import { useQuery } from '@tanstack/react-query';
+import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { TheHome } from './TheHome';
 
 const mockRows: { made: (() => ReturnType<typeof useHomeRows>) | null } = { made: null };
@@ -26,6 +31,20 @@ jest.mock('@ValenceClient/library/useHomeRows', () => {
   };
 });
 
+jest.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+  useIsWatchingKids: jest.fn(() => false),
+}));
+
+jest.mock('@ValenceClient/library/useKidsHomeRows', () => ({
+  useKidsHomeRows: jest.fn(() => ({
+    rails: [],
+    isReading: false,
+    hasMore: false,
+    isReadingMore: false,
+    showMore: jest.fn(),
+  })),
+}));
+
 jest.mock(
   '@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf',
   () => ({ AHomeShelf: jest.fn(() => null) }),
@@ -39,6 +58,11 @@ jest.mock('@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatur
 
 jest.mock('@ValenceMobile/components/TheLibrary/components/TheHome/useHoldAGenre', () => ({
   useHoldAGenre: jest.fn(),
+}));
+
+jest.mock('@ValenceClient/playback/watchProgress', () => ({
+  ...jest.requireActual<object>('@ValenceClient/playback/watchProgress'),
+  fetchWatchProgress: jest.fn(() => Promise.resolve([])),
 }));
 
 jest.mock('@ValenceClient/library/fetchShows', () => ({
@@ -69,6 +93,9 @@ beforeEach(() => {
   jest.mocked(fetchComingUp).mockResolvedValue([]);
   mockRows.made = null;
   jest.mocked(useHoldAGenre).mockReturnValue(null);
+  jest.mocked(useIsWatchingKids).mockReturnValue(false);
+  jest.mocked(fetchWatchProgress).mockResolvedValue([]);
+  jest.mocked(TheFeatured).mockImplementation(() => <Text>Featured</Text>);
 });
 
 describe('TheHome', () => {
@@ -262,6 +289,144 @@ describe('TheHome', () => {
 
     await waitFor(() => {
       expect(sayReady).toHaveBeenCalled();
+    });
+  });
+
+  describe('for a kids’ profile', () => {
+    const KIDS_ROW = { id: 'kids:animation', title: 'Animation', items: [aTitle()] };
+
+    beforeEach(() => {
+      jest.mocked(useIsWatchingKids).mockReturnValue(true);
+      jest.mocked(useKidsHomeRows).mockReturnValue({
+        rails: [KIDS_ROW],
+        isReading: false,
+        hasMore: false,
+        isReadingMore: false,
+        showMore: jest.fn(),
+      });
+      jest.mocked(AHomeShelf).mockClear();
+    });
+
+    it('stands the kids’ rows on posters', async () => {
+      await render(aHome('there'), { wrapper: CacheScope });
+
+      await waitFor(() => {
+        expect(jest.mocked(AHomeShelf).mock.lastCall?.[0]).toMatchObject({
+          shelf: { kind: 'rail', rail: KIDS_ROW },
+          drawsPosters: true,
+        });
+      });
+    });
+
+    it('shows a hero while nothing has been watched, and asks nothing of what is coming up', async () => {
+      jest.mocked(fetchComingUp).mockClear();
+
+      const drawn = await render(aHome('there'), { wrapper: CacheScope });
+
+      await waitFor(() => {
+        expect(drawn.getByText('Featured')).toBeTruthy();
+      });
+      expect(fetchComingUp).not.toHaveBeenCalled();
+    });
+
+    it('keeps its hero up while it asks again for what has been watched, after failing to read it', async () => {
+      jest
+        .mocked(fetchWatchProgress)
+        .mockRejectedValueOnce(new TypeError('offline'))
+        .mockReturnValue(new Promise(() => undefined));
+      jest.mocked(TheFeatured).mockImplementation(() => {
+        useQuery(viewingQueries.progress());
+
+        return <Text>Featured</Text>;
+      });
+
+      const drawn = await render(aHome('there'), { wrapper: CacheScope });
+
+      await waitFor(() => {
+        expect(drawn.getByText('Featured')).toBeTruthy();
+      });
+      await waitFor(() => {
+        expect(jest.mocked(fetchWatchProgress).mock.calls.length).toBeGreaterThan(1);
+      });
+
+      const drawnSoFar = jest.mocked(TheFeatured).mock.calls.length;
+
+      await act(() => new Promise((settle) => setTimeout(settle, 50)));
+
+      expect(drawn.getByText('Featured')).toBeTruthy();
+      expect(jest.mocked(TheFeatured).mock.calls.length).toBeLessThan(drawnSoFar + 5);
+    });
+
+    it('shows no hero once something has been watched, and asks nothing of what is coming up', async () => {
+      jest.mocked(fetchWatchProgress).mockResolvedValueOnce([
+        {
+          mediaId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
+          positionSeconds: 600,
+          durationSeconds: 6000,
+          isFinished: false,
+          updatedAt: '2026-12-01T10:00:00.000Z',
+        },
+      ]);
+      jest.mocked(fetchComingUp).mockClear();
+
+      const drawn = await render(aHome('there'), { wrapper: CacheScope });
+
+      await waitFor(() => {
+        expect(AHomeShelf).toHaveBeenCalled();
+      });
+      expect(drawn.queryByText('Featured')).toBeNull();
+      expect(fetchComingUp).not.toHaveBeenCalled();
+      expect(
+        jest.mocked(AHomeShelf).mock.calls.every(([shelf]) => shelf.shelf.kind === 'rail'),
+      ).toBe(true);
+    });
+
+    it('says to ask the owner, rather than the server admin, when nothing is allowed', async () => {
+      jest.mocked(useKidsHomeRows).mockReturnValue({
+        rails: [],
+        isReading: false,
+        hasMore: false,
+        isReadingMore: false,
+        showMore: jest.fn(),
+      });
+
+      const drawn = await render(aHome('there'), { wrapper: CacheScope });
+
+      expect(await drawn.findByText('Nothing to watch yet')).toBeTruthy();
+      expect(drawn.getByText('Ask the owner to let you watch more.')).toBeTruthy();
+      expect(drawn.queryByText('Ask the server admin to scan your libraries.')).toBeNull();
+    });
+
+    it('says the same where the server has no libraries it may see', async () => {
+      jest.mocked(useKidsHomeRows).mockReturnValue({
+        rails: [],
+        isReading: false,
+        hasMore: false,
+        isReadingMore: false,
+        showMore: jest.fn(),
+      });
+
+      const drawn = await render(aHome('missing'), { wrapper: CacheScope });
+
+      expect(await drawn.findByText('Ask the owner to let you watch more.')).toBeTruthy();
+      expect(drawn.queryByText('No libraries yet')).toBeNull();
+    });
+
+    it('draws every other profile’s rows at the usual size', async () => {
+      jest.mocked(useIsWatchingKids).mockReturnValue(false);
+      mockRows.made = () => ({
+        rails: [{ id: 'new', title: 'New', items: [aTitle()] }],
+        isReading: false,
+        hasMore: false,
+        isReadingMore: false,
+        showMore: jest.fn(),
+      });
+
+      await render(aHome('there'), { wrapper: CacheScope });
+
+      await waitFor(() => {
+        expect(jest.mocked(AHomeShelf).mock.lastCall?.[0].drawsPosters).toBe(false);
+      });
     });
   });
 

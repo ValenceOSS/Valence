@@ -73,6 +73,17 @@ describe('AccountHead', () => {
     expect(screen.queryByRole('button', { name: 'Change picture' })).not.toBeInTheDocument();
   });
 
+  it('offers no picture editor to a profile that may not change its settings', async () => {
+    const held = { ...PROFILE, mayChangeSettings: false };
+
+    fetchProfileList.mockResolvedValue({ profiles: [held], chosenProfileId: held.id });
+
+    draw();
+
+    expect(await screen.findByText('Marques')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Change picture' })).not.toBeInTheDocument();
+  });
+
   it('opens the picture editor when the face is pressed, and shuts it again', async () => {
     const actor = userEvent.setup();
 

@@ -4,11 +4,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { Button } from '@ValenceUI/Button';
 import { AccountArea } from './AccountArea';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
+import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import type { SessionUser } from '@ValenceContracts/schemas/Session';
 import type { PluginAccountPage } from './AccountArea.types';
 import type { IdentityRowsProps } from '@ValenceScreens/components/IdentityRows/IdentityRows.types';
 import type { LanguageRowProps } from '@ValenceScreens/components/LanguageRow/LanguageRow.types';
 import type { PluginSurfaceViewProps } from '@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView.types';
+
+vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList: vi.fn() }));
 
 vi.mock('@ValenceScreens/components/IdentityRows/IdentityRows', () => ({
   IdentityRows: ({ onKept }: IdentityRowsProps) => (
@@ -182,6 +186,29 @@ describe('AccountArea', () => {
     expect(screen.getByText('The profile’s PIN')).toBeInTheDocument();
     expect(screen.getByText('The username and email')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'About Signing in' })).toBeInTheDocument();
+  });
+
+  it('calls the account a child’s profile is on its parent account', async () => {
+    const mia = aViewerProfile({ name: 'Mia', isOwner: false, isKids: true });
+
+    vi.mocked(fetchProfileList).mockResolvedValue({ profiles: [mia], chosenProfileId: mia.id });
+    drawOn('profile');
+
+    expect(await screen.findByText('Parent account')).toBeInTheDocument();
+    expect(screen.getByText(USER.name)).toBeInTheDocument();
+  });
+
+  it('says whose account a profile is on, in place of how the account signs in, for anyone but the owner', async () => {
+    const sam = aViewerProfile({ name: 'Sam', isOwner: false });
+
+    vi.mocked(fetchProfileList).mockResolvedValue({ profiles: [sam], chosenProfileId: sam.id });
+    drawOn('profile');
+
+    expect(await screen.findByText(USER.name)).toBeInTheDocument();
+    expect(screen.queryByText('Parent account')).not.toBeInTheDocument();
+    expect(screen.getByText(USER.name)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Signing in', level: 3 })).not.toBeInTheDocument();
+    expect(screen.queryByText('The username and email')).not.toBeInTheDocument();
   });
 
   it('leaves the PIN off the profile page of the shared demo', () => {

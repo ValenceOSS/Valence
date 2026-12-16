@@ -30,6 +30,8 @@ import {
   searchRadioRoute,
 } from '@ValenceServer/routes/RadioRoute';
 import { refuse } from '@ValenceI18n/refuse';
+import { screenTimeRefusalFor } from '@ValenceServer/screenTime/screenTimeRefusalFor';
+import type { ScreenTimeClock } from '@ValenceServer/screenTime/createScreenTimeClock';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
 import type { AppContext } from '@ValenceServer/api/AppContext';
@@ -47,7 +49,9 @@ const ICON_NAME = /^[a-f0-9]{16}-\d+\.[a-z]+$/u;
 /**
  * Serves internet radio: the stations each profile keeps — favourites, those played lately and its
  * own — the open directory to search and browse, adding stations by address or from an M3U or PLS
- * file, and playing a station through the server with what it says is on.
+ * file, and playing a station through the server with what it says is on. A child's profile is
+ * turned away from all of it, since nothing says what is said on a station, and a profile whose
+ * screen time is up, or whose bedtime it is, starts no station.
  *
  * @param app - The app to add the routes to.
  * @param context - What the routes need.
@@ -56,15 +60,27 @@ const serveRadio = (
   app: OpenAPIHono,
   context: Pick<AppContext, 'radio' | 'readProfileId'> & {
     requires?: ((headers: Headers, permission: Permission) => Promise<boolean>) | undefined;
+    isAChildsProfile?: ((profileId: string | null) => Promise<boolean>) | undefined;
+    screenTimeClock?: Pick<ScreenTimeClock, 'mayStart'> | undefined;
   },
 ): void => {
-  const { radio, readProfileId, requires } = context;
+  const { radio, readProfileId, requires, isAChildsProfile, screenTimeClock } = context;
 
   if (radio === undefined) {
     return;
   }
 
   const nobody = refuse('error.common.nobodyIsSignedIn');
+
+  app.use('/api/radio/*', async (context, next) => {
+    if ((await isAChildsProfile?.(await readProfileId(context.req.raw.headers))) === true) {
+      return context.json(refuse('error.radio.aChildsProfileHasNoRadio'), 403);
+    }
+
+    await next();
+
+    return undefined;
+  });
 
   /**
    * The stations given, with the icons chosen for them in place of their logos.
@@ -399,7 +415,9 @@ const serveRadio = (
   });
 
   app.get('/api/radio/stream', async (context) => {
-    if ((await readProfileId(context.req.raw.headers)) === null) {
+    const profileId = await readProfileId(context.req.raw.headers);
+
+    if (profileId === null) {
       return context.json(nobody, 401);
     }
 
@@ -407,6 +425,18 @@ const serveRadio = (
 
     if (!asked.success) {
       return context.json(refuse('error.radio.thatStationCannotBePlayed'), 400);
+    }
+
+    const overScreenTime = await screenTimeRefusalFor(
+      screenTimeClock,
+      profileId,
+      null,
+      'music',
+      asked.data.url,
+    );
+
+    if (overScreenTime !== null) {
+      return context.json(overScreenTime, 403);
     }
 
     const sound = await radio.relay.open(asked.data.url, context.req.raw.signal);

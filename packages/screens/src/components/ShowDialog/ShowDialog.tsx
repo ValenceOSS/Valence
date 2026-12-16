@@ -1,3 +1,4 @@
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { cn } from '@ValenceUI/cn';
 import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { ShowStatusBadge } from '@ValenceScreens/components/ShowStatusBadge/ShowStatusBadge';
@@ -197,9 +198,10 @@ const ShowDialog = ({
       );
     });
   };
+  const isKids = useIsWatchingKids();
   const trailer = (detail?.extras ?? []).find((one) => one.extraKind === 'trailer') ?? null;
   const trailerKey = trailer === null ? (detail?.trailerKey ?? null) : null;
-  const hasTrailer = trailer !== null || trailerKey !== null;
+  const hasTrailer = !isKids && (trailer !== null || trailerKey !== null);
 
   const progress = useQuery(viewingQueries.progress());
   const progressById = useMemo(() => byMediaId(progress.data ?? []), [progress.data]);
@@ -491,7 +493,7 @@ const ShowDialog = ({
             },
           },
         ]),
-    ...(!canKeepFiles() || (shown.seriesId ?? null) === null || detail === null
+    ...(!canKeepFiles() || isKids || (shown.seriesId ?? null) === null || detail === null
       ? []
       : [
           {
@@ -743,7 +745,7 @@ const ShowDialog = ({
                 </p>
               )}
 
-              {onRate === undefined || (shown.seriesId ?? null) === null ? null : (
+              {onRate === undefined || isKids || (shown.seriesId ?? null) === null ? null : (
                 <RatingPanel
                   subject={{ seriesId: shown.seriesId ?? '' }}
                   title={shown.title}

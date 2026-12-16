@@ -199,3 +199,24 @@ it("draws a choice's icon before its words, coloured as asked", () => {
     screen.getByRole('button', { name: 'Urgent' }).querySelector('.text-danger'),
   ).not.toBeNull();
 });
+
+it("stands in a card when it sits among a menu's cards", () => {
+  render(
+    <SegmentedRow
+      label="Theme"
+      tone="card"
+      items={[
+        { id: 'light', label: 'Light' },
+        { id: 'dark', label: 'Dark' },
+      ]}
+      value="light"
+      onSelect={() => {}}
+    />,
+  );
+
+  expect(screen.getByRole('group', { name: 'Theme' })).toHaveClass(
+    'rounded-2xl',
+    'bg-[var(--card-face)]',
+  );
+  expect(screen.getByText('Light')).toHaveClass('[text-box:trim-both_cap_alphabetic]');
+});

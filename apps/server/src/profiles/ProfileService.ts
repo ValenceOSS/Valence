@@ -2,6 +2,10 @@ import type { Avatar, ProfileColour, ViewerProfile } from '@ValenceContracts/sch
 import type { PictureFault } from './whatIsWrongWithThePicture';
 import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
 import type { Language } from '@ValenceI18n/LANGUAGES';
+import type {
+  ProfileControls,
+  ProfileControlsChange,
+} from '@ValenceContracts/schemas/ProfileControls';
 
 type ProfileRequest = {
   name: string;
@@ -21,11 +25,11 @@ type ProfileStanding = {
   userId: string;
   name: string;
   isOwner: boolean;
-  mayRequest: boolean;
   pinHash: string | null;
   pinFailures: number;
   pinLockedUntil: Date | null;
-};
+  isScreenTimed: boolean;
+} & ProfileControls;
 
 type PinTry =
   | { kind: 'locked'; until: Date }
@@ -54,7 +58,7 @@ type ProfileService = {
     at: Date,
     lockFor: (failures: number) => Date | null,
   ) => Promise<PinTry | null>;
-  setMayRequest: (profileId: string, mayRequest: boolean) => Promise<void>;
+  setControls: (profileId: string, controls: ProfileControlsChange) => Promise<void>;
   handOver: (userId: string, profileId: string) => Promise<boolean>;
   savePhoto: (
     userId: string,

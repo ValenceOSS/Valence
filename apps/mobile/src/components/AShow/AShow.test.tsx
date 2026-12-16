@@ -11,6 +11,8 @@ import { chooseFromTheMenu } from '@ValenceMobile/testing/chooseFromTheMenu';
 import { theMenuChoices } from '@ValenceMobile/testing/theMenuChoices';
 import { holdAWindowOf } from '@ValenceMobile/testing/holdAWindowOf';
 import { AShow } from './AShow';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { useLikeThis } from '@ValenceClient/library/useLikeThis';
 import type { ReactNode } from 'react';
 
@@ -133,6 +135,40 @@ describe('AShow', () => {
       expect(drawn.getAllByText('Severance').length).toBeGreaterThan(0);
     });
     expect(useLikeThis).toHaveBeenCalledWith(PILOT);
+  });
+
+  it.each([
+    { who: 'an adult’s profile', isKids: false, isOffered: true },
+    { who: 'a child’s profile', isKids: true, isOffered: false },
+  ])('offers downloading and sharing to $who only where it may', async ({ isKids, isOffered }) => {
+    jest
+      .mocked(fetchShow)
+      .mockResolvedValue({ ...TWO_SEASONS, seriesId: '3fa85f64-5717-4562-b3fc-2c963f66af99' });
+
+    const cache = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
+    });
+
+    cache.setQueryData(profileQueries.watching().queryKey, aViewerProfile({ isKids }));
+
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <AShow
+          libraryId="l"
+          showId="s"
+          onWatch={jest.fn()}
+          onLookAt={jest.fn()}
+          onLookAtShow={jest.fn()}
+          onBack={jest.fn()}
+        />
+      </QueryClientProvider>,
+    );
+
+    await waitFor(() => {
+      expect(drawn.getAllByText('Severance').length).toBeGreaterThan(0);
+    });
+    expect(drawn.queryByRole('button', { name: 'Download' }) !== null).toBe(isOffered);
+    expect(drawn.queryByRole('button', { name: 'Share' }) !== null).toBe(isOffered);
   });
 
   it('offers its seasons where there is more than one', async () => {

@@ -1,4 +1,5 @@
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
+import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
 import { dirname, isAbsolute, relative } from 'node:path';
 import { firstAnswerOf } from '@ValenceServer/library/firstAnswerOf';
 import { createVersionChoices } from './createVersionChoices';
@@ -22,6 +23,7 @@ import { createArtworkChoices } from '@ValenceServer/library/createArtworkChoice
 import { createTitleEditStore } from '@ValenceServer/metadata/createTitleEditStore';
 import { overlayShowEdits } from '@ValenceServer/metadata/overlayShowEdits';
 import { jobBehindTheKey } from '@ValenceServer/library/jobBehindTheKey';
+import { keepKidsFromLibrary } from '@ValenceServer/profiles/limits/keepKidsFromLibrary';
 import { randomUUID } from 'node:crypto';
 import { rm, stat } from 'node:fs/promises';
 import { stacksIn } from './placement/stacksIn';
@@ -1890,6 +1892,7 @@ const createDatabaseLibraryService = ({
       };
 
       await db.insert(library).values(created);
+      await keepKidsFromLibrary(db, created.id);
 
       return {
         ...created,
@@ -1920,16 +1923,21 @@ const createDatabaseLibraryService = ({
         return null;
       }
 
+      const becomes =
+        input.kind === undefined ||
+        !mayBecomeKind(LibraryKindSchema.catch('movies').parse(before.kind), input.kind)
+          ? null
+          : input.kind;
+
       await db
         .update(library)
         .set({
-          ...(input.kind === undefined ||
-          !mayBecomeKind(LibraryKindSchema.catch('movies').parse(before.kind), input.kind)
+          ...(becomes === null
             ? {}
             : {
-                kind: input.kind,
+                kind: becomes,
                 flavour: null,
-                ...(input.kind === 'anime' ? { requestFulfilment: null } : {}),
+                ...(becomes === 'anime' ? { requestFulfilment: null } : {}),
               }),
           defaultAudioLanguage: input.defaultAudioLanguage,
           ...(input.filesAtOnce === undefined ? {} : { filesAtOnce: input.filesAtOnce }),
@@ -1962,6 +1970,10 @@ const createDatabaseLibraryService = ({
           ...(input.fulfilment === undefined ? {} : { requestFulfilment: input.fulfilment }),
         })
         .where(eq(library.id, libraryId));
+
+      if (becomes !== null && becomes !== before.kind) {
+        await keepKidsFromLibrary(db, libraryId);
+      }
 
       if (!before.looksUpArtwork && input.looksUpArtwork === true) {
         await db
@@ -2537,9 +2549,13 @@ const createDatabaseLibraryService = ({
     },
 
     allowLibrary: async (accountId, libraryId) => {
-      await db
+      const opened = await db
         .delete(libraryBlock)
         .where(and(eq(libraryBlock.userId, accountId), eq(libraryBlock.libraryId, libraryId)));
+
+      if (countAffected(opened) > 0) {
+        await keepKidsFromLibrary(db, libraryId, accountId);
+      }
     },
 
     refuseLibrary: async (accountId, libraryId) => {
@@ -2599,18 +2615,35 @@ const createDatabaseLibraryService = ({
         .where(eq(ageException.userId, accountId))
         .orderBy(desc(ageException.grantedAt));
 
+      const covers = await coverEpisodesOf(
+        db,
+        rows.flatMap((row) => (row.seriesId === null ? [] : [row.seriesId])),
+      );
+
       return rows.flatMap((row): AgeExceptionEntry[] => {
         const effect = row.effect === 'deny' ? ('deny' as const) : ('allow' as const);
 
         if (row.mediaItemId !== null && row.itemTitle !== null) {
           return [
-            { kind: 'item' as const, subjectId: row.mediaItemId, title: row.itemTitle, effect },
+            {
+              kind: 'item' as const,
+              subjectId: row.mediaItemId,
+              title: row.itemTitle,
+              effect,
+              artworkMediaId: row.mediaItemId,
+            },
           ];
         }
 
         if (row.seriesId !== null && row.seriesTitle !== null) {
           return [
-            { kind: 'series' as const, subjectId: row.seriesId, title: row.seriesTitle, effect },
+            {
+              kind: 'series' as const,
+              subjectId: row.seriesId,
+              title: row.seriesTitle,
+              effect,
+              artworkMediaId: covers.get(row.seriesId) ?? null,
+            },
           ];
         }
 

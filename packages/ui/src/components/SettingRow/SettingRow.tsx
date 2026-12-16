@@ -9,14 +9,16 @@ import type { SettingRowProps } from './SettingRow.types';
  *
  * The words keep room enough to read before giving any up: where the control would leave them
  * narrower than that, as a menu does on a phone, it moves beneath them instead of squeezing them
- * into a column a word wide. A switch is small enough to stay beside them.
+ * into a column a word wide. A switch is small enough to stay beside them, and a row of buttons too
+ * wide for the row runs onto a second line rather than out of it.
  *
  * The row is not itself pressable. What answers the setting is the control on the right, which
  * keeps one press target per row instead of two that disagree about what they do.
  *
  * @param title - What the setting is.
  * @param info - A way to read more about it, set beside the title.
- * @param description - What changing it does, in one line, which may carry a link or a warning.
+ * @param description - What changing it does, usually in one line, which may carry a link, a warning
+ *   or a short list.
  * @param icon - Something to draw before the title, centred on the title and its description.
  * @param children - The control that answers it.
  * @param isMarked - Whether this is the row being pointed at, which outlines it.
@@ -56,15 +58,15 @@ const SettingRow = ({
         </span>
 
         {description === undefined ? null : (
-          <span className="font-body text-[0.8125rem] leading-snug text-text-muted">
+          <div className="font-body text-[0.8125rem] leading-snug text-text-muted">
             {description}
-          </span>
+          </div>
         )}
       </div>
     </div>
 
     {children === undefined ? null : (
-      <div className="flex shrink-0 items-center gap-2">{children}</div>
+      <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{children}</div>
     )}
   </div>
 );

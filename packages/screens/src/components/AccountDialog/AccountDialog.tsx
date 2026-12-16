@@ -47,7 +47,7 @@ const SIGN_OUT = 'sign-out';
  *
  * Downloads are listed among the pages, as on the phone, on the desktop where files are kept; a
  * browser lists them only while the navigation bar's button has them open, to show what other
- * devices have asked for.
+ * devices have asked for. A child's profile is never offered them.
  *
  * Which page is open is in the address, so a particular one can be linked to and the back button
  * moves between them.
@@ -75,7 +75,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
     isDemo,
     showsDiscord: canShowOnDiscord(),
     isOnTheDesktop,
-    listsDownloads: isOnTheDesktop || panel === 'downloads',
+    listsDownloads: profile?.isKids !== true && (isOnTheDesktop || panel === 'downloads'),
     mayRequest,
     pluginPages,
     counts: {
@@ -84,7 +84,12 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
       unread: inbox.data?.unread ?? 0,
     },
   };
-  const groups = accountGroups({ ...where, isOwner: profile?.isOwner ?? false });
+  const groups = accountGroups({
+    ...where,
+    isOwner: profile?.isOwner ?? false,
+    mayChangeSettings: profile?.mayChangeSettings ?? true,
+    mayShareLinks: profile?.isKids !== true,
+  });
   const pages = groups.flatMap((group) => group.items);
   const isWaitingForTheOwner = profile === null && panel !== null && FOR_THE_OWNER.has(panel);
   const chosen = isWaitingForTheOwner

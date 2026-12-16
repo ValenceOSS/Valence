@@ -146,6 +146,57 @@ describe('LibraryRail', () => {
     expect(screen.queryByRole('button', { name: /row options$/ })).not.toBeInTheDocument();
   });
 
+  it('names each episode of a programme’s own row on the front page', () => {
+    const show = aMediaSummary({ seriesId: 'a-show', seriesTitle: 'Severance' });
+    const episode = aMediaSummary({
+      id: '00000000-0000-4000-8000-0000000000e1',
+      title: 'Good News About Hell',
+      seriesId: 'a-show',
+      seriesTitle: 'Severance',
+      seasonNumber: 1,
+      episodeNumber: 1,
+    });
+
+    draw({
+      rail: { id: 'show:a-show', title: 'Severance', items: [episode], showOf: show },
+      isHome: true,
+    });
+
+    expect(screen.getByText('Good News About Hell')).toBeInTheDocument();
+  });
+
+  it('stands its titles on their posters where asked, more to a row', () => {
+    draw({ isHome: true, drawsPosters: true });
+
+    const row = screen.getByRole('region', { name: 'Drama' });
+
+    expect(row.querySelector('ul')).toHaveClass('[--rail-per:3]', 'lg:[--rail-per:6]');
+  });
+
+  it('draws its cards at the usual size otherwise', () => {
+    draw({ isHome: true });
+
+    const row = screen.getByRole('region', { name: 'Drama' });
+
+    expect(row.querySelector('ul')).toHaveClass('[--rail-per:2]', 'xl:[--rail-per:5]');
+  });
+
+  it('draws a round rail as large round pictures, each opening its programme', async () => {
+    const onOpenShow = vi.fn();
+
+    draw({
+      rail: { id: 'your-shows', title: 'Your shows', items: [ARRIVAL], isRound: true },
+      isHome: true,
+      drawsPosters: true,
+      onOpenShow,
+    });
+
+    await userEvent.click(screen.getByRole('button', { name: ARRIVAL.title }));
+
+    expect(onOpenShow).toHaveBeenCalledWith(ARRIVAL);
+    expect(document.querySelector('.rounded-full.aspect-square')).not.toBeNull();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(LibraryRail.displayName).toBe('LibraryRail');
   });

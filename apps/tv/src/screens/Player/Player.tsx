@@ -61,11 +61,14 @@ import { SubtitleLine } from '@ValenceTv/screens/Player/components/SubtitleLine/
 import { SettingsMenu } from '@ValenceTv/screens/Player/components/SettingsMenu/SettingsMenu';
 import { ratingOf } from '@ValenceTv/library/ratingOf';
 import { StartedFrom } from '@ValenceTv/screens/Player/components/StartedFrom/StartedFrom';
+import { useScreenTimeNote } from '@ValenceClient/screenTime/useScreenTimeNote';
 import { VolumeIndicator } from '@ValenceTv/screens/Player/components/VolumeIndicator/VolumeIndicator';
 import { StreamStats } from '@ValenceTv/screens/Player/components/StreamStats/StreamStats';
 import { TrackMenu } from '@ValenceTv/screens/Player/components/TrackMenu/TrackMenu';
 import { SubtitleSearch } from '@ValenceTv/screens/Player/components/SubtitleSearch/SubtitleSearch';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useQualityLimit } from '@ValenceClient/streams/useQualityLimit';
 import { isAboveQuality } from '@ValenceContracts/functions/isAboveQuality';
 import { UpNext } from '@ValenceTv/screens/Player/components/UpNext/UpNext';
@@ -212,7 +215,8 @@ const qualityLabelOf = (quality: QualityPreference): string =>
  * @param watchParty - The watch party this television holds. Where it is watching this, the film is
  * kept in step with the room — Play/Pause, skipping and scrubbing go to the room rather than
  * straight to the player, and what the others did is said over the picture — and the party is
- * reached from the settings, to start one, see who is in it, or leave. A party wanting its password
+ * reached from the settings, to start one, see who is in it, or leave, by a profile the owner lets
+ * join parties. A party wanting its password
  * asks for it over the film, as a menu would: the controls stay away and the remote stays on the
  * asking, rather than a press bringing the controls up to take the remote from it.
  */
@@ -231,8 +235,11 @@ const Player = ({
   const cache = useQueryClient();
   const mayFindSubtitles = useWhatIMayDo().may('media.override');
   const { maxQuality: qualityLimit } = useQualityLimit();
+  const screenTimeNote = useScreenTimeNote();
   const detail = useQuery(libraryQueries.detail(mediaId));
   const watching = useQuery(profileQueries.watching());
+  const isKids = useIsWatchingKids();
+  const mayJoinParties = useWatchingMay('mayJoinParties');
   const segments = useQuery(playbackQueries.segments(mediaId));
   const chapters = useQuery(playbackQueries.chapters(mediaId));
   const tracks = useQuery(playbackQueries.subtitleTracks(mediaId));
@@ -290,6 +297,7 @@ const Player = ({
     following,
     carriedOn,
     askAfter: watching.data?.askStillWatchingAfter ?? STILL_WATCHING_OFF,
+    playsOnByItself: !isKids,
   });
 
   const about = useQuery(aboutQueries.server());
@@ -1332,6 +1340,7 @@ const Player = ({
       {isShowing && !isAnythingOpen && !isUpNextUp ? (
         <PlayerControls
           title={title}
+          screenTimeNote={screenTimeNote}
           year={detail.data?.year ?? null}
           rating={
             detail.data === undefined || detail.data === null
@@ -1494,7 +1503,7 @@ const Player = ({
                     value: placeOfEpisode(summary),
                   },
                 ]),
-            ...(watchParty === undefined
+            ...(watchParty === undefined || !mayJoinParties
               ? []
               : [
                   {

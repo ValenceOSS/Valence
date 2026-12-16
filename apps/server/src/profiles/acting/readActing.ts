@@ -57,6 +57,10 @@ const readActing = (reads: ReadsActing, headers: Headers): Promise<Acting | null
             name: standing.name,
             isOwner: standing.isOwner,
             mayRequest: standing.mayRequest,
+            isScreenTimed: standing.isScreenTimed,
+            isKids: standing.isKids,
+            mayJoinParties: standing.mayJoinParties,
+            mayChangeSettings: standing.mayChangeSettings,
           };
     };
 

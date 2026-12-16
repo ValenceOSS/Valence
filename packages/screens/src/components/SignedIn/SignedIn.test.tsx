@@ -1,11 +1,15 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadEveryPage } from '@ValenceScreens/testing/loadEveryPage';
 import { renderTheApp } from '@ValenceScreens/testing/renderTheApp';
 import { signedInOnThisPage } from '@ValenceScreens/phone/signedInOnThisPage';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
+import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 
 const fetchMock = vi.fn();
 
@@ -72,6 +76,7 @@ const aProfile = (id: string, name: string, hasPin = false): ViewerProfile => ({
   language: null,
   isOwner: name === 'Operator',
   hasPin,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -102,11 +107,13 @@ const serverWith = (
     isAdministrator = true,
     profiles = [ONLY],
     chosenProfileId = ONLY.id,
+    screenTime = null,
   }: {
     isFlowOpen?: boolean;
     isAdministrator?: boolean;
     profiles?: ViewerProfile[];
     chosenProfileId?: string | null;
+    screenTime?: ScreenTimeStanding | null;
   } = {},
 ) => {
   fetchMock.mockImplementation((asked: string) => {
@@ -130,6 +137,10 @@ const serverWith = (
 
     if (input.startsWith('/api/profiles/everyone')) {
       return Promise.resolve(ok({ profiles: [] }));
+    }
+
+    if (input === '/api/profiles/screen-time' && screenTime !== null) {
+      return Promise.resolve(ok(screenTime));
     }
 
     if (input === '/api/profiles') {
@@ -219,6 +230,52 @@ describe('SignedIn', () => {
 
     expect(await screen.findByRole('navigation', { name: 'Sections' })).toBeInTheDocument();
     expect(screen.queryByText('Who’s watching?')).not.toBeInTheDocument();
+  });
+
+  it('shows only that screen time is up, in place of the pages, once it is', async () => {
+    serverWith({ user: OPERATOR }, true, {
+      screenTime: {
+        state: 'up',
+        allowanceSeconds: 3600,
+        usedSeconds: 3600,
+        leftSeconds: 0,
+        bedtime: null,
+        secondsUntilChange: 3600,
+        mayAskForMore: true,
+      },
+    });
+
+    renderTheApp();
+
+    expect(await screen.findByRole('heading', { name: 'That’s it for today' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Sections' })).not.toBeInTheDocument();
+  });
+
+  it('stops the music and the audiobook once screen time is up', async () => {
+    serverWith({ user: OPERATOR }, true, {
+      screenTime: {
+        state: 'up',
+        allowanceSeconds: 3600,
+        usedSeconds: 3600,
+        leftSeconds: 0,
+        bedtime: null,
+        secondsUntilChange: 3600,
+        mayAskForMore: true,
+      },
+    });
+
+    const music = vi.spyOn(theMusicPlayer(), 'pause');
+    const book = vi.spyOn(theAudiobookPlayer(), 'pause');
+
+    renderTheApp();
+
+    expect(await screen.findByRole('heading', { name: 'That’s it for today' })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(book).toHaveBeenCalled();
+    });
+    expect(music).toHaveBeenCalled();
+    music.mockRestore();
+    book.mockRestore();
   });
 
   it('sets the household up before anything else when nobody has', async () => {

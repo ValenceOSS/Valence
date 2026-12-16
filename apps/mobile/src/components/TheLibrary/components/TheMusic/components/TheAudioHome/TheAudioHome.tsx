@@ -1,3 +1,4 @@
+import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import {
   BookOpen,
   Heart,
@@ -24,6 +25,7 @@ import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { podcastQueries } from '@ValenceClient/query/podcastQueries';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
 import { AQuickCard } from '@ValenceMobile/components/AQuickCard/AQuickCard';
@@ -57,7 +59,8 @@ const styles = StyleSheet.create({
  * the mixes made for them, their top mixes, the next books in their series and those coming out,
  * the stations built around the artists they play, what was added lately, their playlists, the
  * newest episodes of the shows they follow, their favourite stations and the playlists shared with
- * them.
+ * them. A kids’ profile is shown no podcast episodes or radio stations, and a profile is shown
+ * audiobooks only where it has any to hear.
  *
  * @param onAlbum - Told to open an album.
  * @param onArtist - Told to open an artist.
@@ -98,19 +101,26 @@ const TheAudioHome = ({
   const playlists = useQuery(musicQueries.playlists());
   const liked = useQuery(musicQueries.liked());
   const mixes = useQuery(musicQueries.mixes());
-  const listening = useQuery(bookQueries.listening());
-  const discovered = useQuery(bookQueries.discover());
-  const podcasts = useQuery(podcastQueries.mine());
-  const radio = useQuery(radioQueries.mine());
+  const isKids = useIsWatchingKids();
+  const stock = useStockedKinds();
+  const hasBooks = stock?.audiobooks === true;
+  const listening = useQuery({ ...bookQueries.listening(), enabled: hasBooks });
+  const discovered = useQuery({ ...bookQueries.discover(), enabled: hasBooks });
+  const podcasts = useQuery({ ...podcastQueries.mine(), enabled: !isKids });
+  const radio = useQuery({ ...radioQueries.mine(), enabled: !isKids && stock?.music === true });
+  const stations = isKids ? undefined : radio.data;
   const mine = (playlists.data ?? []).filter((playlist) => playlist.isMine);
   const shared = (playlists.data ?? []).filter((playlist) => !playlist.isMine);
   const recent = albums.data ?? [];
   const shelved = mixShelvesOf(mixes.data ?? []);
-  const books = stillListening(listening.data ?? []);
-  const episodes = podcasts.data?.continuing ?? [];
+  const books = hasBooks ? stillListening(listening.data ?? []) : [];
+  const episodes = isKids ? [] : (podcasts.data?.continuing ?? []);
+  const newest = isKids ? [] : (podcasts.data?.newest ?? []);
   const followed = (artists.data ?? []).filter((artist) => artist.isFavourite);
   const shelfOf = (kind: 'nextInSeries' | 'upcoming') =>
-    (discovered.data?.shelves ?? []).find((shelf) => shelf.kind === kind)?.books ?? [];
+    hasBooks
+      ? ((discovered.data?.shelves ?? []).find((shelf) => shelf.kind === kind)?.books ?? [])
+      : [];
 
   const aPlaylist = (playlist: PlaylistSummary) => {
     const ownCover = playlistArtworkUrl(playlist);
@@ -354,9 +364,9 @@ const TheAudioHome = ({
         />
       </AShelf>
 
-      {(podcasts.data?.newest ?? []).length === 0 ? null : (
+      {newest.length === 0 ? null : (
         <AShelf title={say('common.newEpisodes')}>
-          {(podcasts.data?.newest ?? []).map((episode) => (
+          {newest.map((episode) => (
             <AMusicTile
               key={episode.key}
               title={episode.title}
@@ -380,9 +390,9 @@ const TheAudioHome = ({
         </AShelf>
       )}
 
-      {(radio.data?.favourites ?? []).length === 0 ? null : (
+      {(stations?.favourites ?? []).length === 0 ? null : (
         <AShelf title={say('common.yourStations')}>
-          {(radio.data?.favourites ?? []).map((station) => (
+          {(stations?.favourites ?? []).map((station) => (
             <AMusicTile
               key={station.key}
               title={station.name}

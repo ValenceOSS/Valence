@@ -737,6 +737,12 @@ import { keepingProfile } from '@ValenceServer/downloads/keepingProfile';
 import { watchADownload } from '@ValenceServer/downloads/watchADownload';
 import { readCertificatesAgain } from '@ValenceServer/library/readCertificatesAgain';
 import { say } from '@ValenceI18n/say';
+import { stopPlayingOn } from '@ValenceServer/presence/stopPlayingOn';
+import { localTime } from '@ValenceServer/statistics/localTime';
+import { createDatabaseScreenTimeStore } from '@ValenceServer/screenTime/createDatabaseScreenTimeStore';
+import { createScreenTimeClock } from '@ValenceServer/screenTime/createScreenTimeClock';
+import { activityOf } from '@ValenceServer/screenTime/activityOf';
+import { createEpisodesHeard } from '@ValenceServer/screenTime/createEpisodesHeard';
 import { settleCookieSecurity } from '@ValenceServer/settings/settleCookieSecurity';
 import { readMediaFile } from '@ValenceServer/playback/readMediaFile';
 import { EVERY_APP_ALLOWED } from '@ValenceContracts/schemas/AllowedApps';
@@ -752,6 +758,8 @@ import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFoun
 const READS_THE_REQUESTS_CONSOLE_EVERY_MS = 10_000;
 
 const MEASURES_THIS_PROCESS_EVERY_MS = 5_000;
+
+const SCREEN_TIME_COUNTED_EVERY_MS = 5_000;
 
 const MEASURES_STREAMING_EVERY_MS = 1_000;
 
@@ -6954,7 +6962,8 @@ const downloadForPlugins = async (url: string, mostBytes: number): Promise<Uint8
 
 /**
  * Starts the plugins, once the application can say how a plugin asks for something on somebody's
- * behalf.
+ * behalf. To a plugin, a child's profile does not exist: it cannot act or read for one, list one,
+ * notify one or sign one in.
  *
  * @param requests - How a plugin searches the catalogues and asks for something.
  * @returns The plugins.
@@ -6980,7 +6989,13 @@ const startPlugins = (
       })
       .from(viewerProfile)
       .innerJoin(user, eq(user.id, viewerProfile.userId))
-      .where(and(eq(viewerProfile.id, profileId), or(isNull(user.banned), eq(user.banned, false))))
+      .where(
+        and(
+          eq(viewerProfile.id, profileId),
+          eq(viewerProfile.isKids, false),
+          or(isNull(user.banned), eq(user.banned, false)),
+        ),
+      )
       .limit(1);
 
     return found ?? null;
@@ -7376,6 +7391,94 @@ const announceAs = (port: number, brand: string | null): void => {
     onTheNetwork.stop(announce);
   }
 };
+
+const screenTimeStore = createDatabaseScreenTimeStore(db);
+const episodesHeard = createEpisodesHeard();
+let householdZone = 'UTC';
+const screenTimeClock = createScreenTimeClock({
+  store: screenTimeStore,
+  entries: () => presence.list(),
+  activityOn: (entry) =>
+    activityOf(entry, {
+      musicOn: (clientId) => musicServices.devices.playingOn(clientId),
+      listeningOn: (clientId) => bookDevices.listeningOn(clientId),
+      readingOn: (clientId) => bookDevices.readingOn(clientId),
+      readingAgeOf: (clientId) => bookDevices.readingAgeOf(clientId),
+      episodeOf: (profileId) => episodesHeard.of(profileId),
+    }),
+  stop: async (activity, why) => {
+    const isOwnPlayer = await stopPlayingOn(
+      { playback: playbackService, music: musicServices, bookDevices },
+      activity.clientId,
+      activity.transcoderSessionId,
+    );
+
+    if (!isOwnPlayer && activity.kind === 'video') {
+      presence.stop(
+        activity.clientId,
+        say(
+          why === 'bedtime'
+            ? 'error.playback.itIsBedtime'
+            : 'error.playback.screenTimeIsUpForToday',
+        ),
+      );
+    }
+  },
+  clock: (at) => {
+    const local = localTime(householdZone)(new Date(at));
+
+    return {
+      day: local.day,
+      weekday: local.weekday,
+      minuteOfDay: local.hour * 60 + local.minute,
+      secondOfMinute: new Date(at).getUTCSeconds(),
+    };
+  },
+  isEpisode: async (mediaId) => {
+    const rows = await db
+      .select({ seriesId: mediaItem.seriesId, episodeNumber: mediaItem.episodeNumber })
+      .from(mediaItem)
+      .where(eq(mediaItem.id, mediaId))
+      .limit(1);
+    const row = rows[0];
+
+    return row !== undefined && row.seriesId !== null && row.episodeNumber !== null;
+  },
+  ownerHasPin: async (profileId) => {
+    const standing = await profileService.standingOf(profileId);
+    const owner =
+      standing === null
+        ? undefined
+        : (await profileService.list(standing.userId)).find((one) => one.isOwner);
+
+    return owner === undefined ? false : owner.hasPin;
+  },
+  tell: (profileId, standing) => {
+    realtime.publish('screenTime', standing, { kind: 'profiles', profileIds: [profileId] });
+  },
+});
+
+/**
+ * Counts screen time every few seconds, one count after another so a slow one never overlaps the
+ * next, reading the household's time zone afresh each time in case it was changed.
+ */
+const countScreenTime = (): void => {
+  void (async () => {
+    try {
+      householdZone = await readJobsTimezone();
+      await screenTimeClock.tick();
+    } catch (error) {
+      log.warn(
+        'playback',
+        `screen time could not be counted: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+
+    setTimeout(countScreenTime, SCREEN_TIME_COUNTED_EVERY_MS).unref();
+  })();
+};
+
+countScreenTime();
 
 const app = createApp({
   stringsFolder: fileURLToPath(new URL('../../../packages/i18n', import.meta.url)),
@@ -7820,6 +7923,8 @@ const app = createApp({
   createAccountWithoutPassword: addAccountWithoutPassword,
   chosenProfiles,
   profileLimits: createDatabaseProfileLimits(db),
+  screenTime: { store: screenTimeStore, clock: screenTimeClock },
+  episodesHeard,
   buckets: bucketMounts,
   discordIdOf,
   editAccount: async (userId, changes) => {
@@ -8311,7 +8416,10 @@ const askSomebodyToTheParty = async (
 
   const accountId = await profileService.accountOf(profileId);
 
-  if (accountId === null) {
+  if (
+    accountId === null ||
+    (await profileService.standingOf(profileId))?.mayJoinParties === false
+  ) {
     return;
   }
 

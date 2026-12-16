@@ -1,3 +1,4 @@
+import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, userEvent, waitFor } from '@testing-library/react-native';
@@ -335,6 +336,7 @@ const aViewer = (askStillWatchingAfter: number): ViewerProfile => ({
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -1061,6 +1063,17 @@ describe('Player', () => {
       expect(watchParty.open).toHaveBeenCalledWith(MEDIA_ID, 'watch', expect.any(Boolean));
     });
 
+    it('offers no party in the settings to a profile the owner keeps out of them', async () => {
+      const { drawn } = await draw({
+        watchParty: aWatchPartyStateWith(jest.fn),
+        viewer: { ...aViewer(0), mayJoinParties: false },
+      });
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Settings' }));
+
+      expect(drawn.queryByRole('button', { name: 'Watch party, Off' })).toBeNull();
+    });
+
     it('asks for the password a party wants, and Menu gives up on it', async () => {
       const watchParty = aWatchPartyStateWith(jest.fn, {
         passwordWanted: { partyId: 'p-9', wasWrong: false },
@@ -1768,6 +1781,18 @@ describe('Player', () => {
       await tell('playToEnd', {});
 
       expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 2, undefined, undefined);
+    });
+
+    it('lets the episode end without carrying on for a kids’ profile', async () => {
+      const { onNext, onLeave } = await draw({
+        show: SHOW,
+        viewer: { ...aViewer(0), isKids: true },
+      });
+
+      await tell('playToEnd', {});
+
+      expect(onNext).not.toHaveBeenCalled();
+      expect(onLeave).toHaveBeenCalled();
     });
 
     it('starts the count of episodes followed on untouched again when Play Next is pressed', async () => {

@@ -37,6 +37,18 @@ describe('PlayerControls', () => {
     expect(drawn.getByText('S1: E2 · Half Loop')).toBeTruthy();
   });
 
+  it('says quietly how much screen time is left while it is counted', async () => {
+    const drawn = await draw({ screenTimeNote: '12 min of screen time left' }).drawn;
+
+    expect(drawn.getByText('12 min of screen time left')).toBeTruthy();
+  });
+
+  it('says nothing of screen time where it is not counted', async () => {
+    const drawn = await draw().drawn;
+
+    expect(drawn.queryByText(/screen time/u)).toBeNull();
+  });
+
   it('leaves out what it does not know', async () => {
     const drawn = await draw({ year: null, rating: null, subtitle: null }).drawn;
 

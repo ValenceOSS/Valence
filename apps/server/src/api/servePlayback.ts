@@ -32,6 +32,7 @@ import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
 import { deviceOfRequest } from '@ValenceServer/devices/deviceOfRequest';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
+import { screenTimeRefusalFor } from '@ValenceServer/screenTime/screenTimeRefusalFor';
 import { ClientKindSchema } from '@ValenceContracts/schemas/ClientKind';
 import { CLIENT_KIND_HEADER } from '@ValenceContracts/constants/CLIENT_KIND_HEADER';
 import { say } from '@ValenceI18n/say';
@@ -67,6 +68,7 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
     forwardedFileHeaders,
     neverKeep,
     readProfileId,
+    screenTimeClock,
     isTheSessionOfWhoeverIsAsking,
     isTheDeviceOfWhoeverIsAsking,
     streamLimitOf,
@@ -214,6 +216,21 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
         { ...refuse('error.streams.youMayNotPlayFilmsFrom'), problem: 'unreadable' as const },
         403,
       );
+    }
+
+    const overScreenTime =
+      isReadiedAhead === true
+        ? null
+        : await screenTimeRefusalFor(
+            screenTimeClock,
+            await readProfileId(context.req.raw.headers),
+            clientId ?? null,
+            'video',
+            mediaId,
+          );
+
+    if (overScreenTime !== null) {
+      return context.json({ ...overScreenTime, problem: 'stopped' as const }, 403);
     }
 
     const limit = await limitOf(context.req.raw.headers);
@@ -371,6 +388,18 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
 
     if (await mayNotPlayFromSources(mediaId, context.req.raw.headers)) {
       return context.json(refuse('error.streams.youMayNotPlayFilmsFrom'), 403);
+    }
+
+    const overScreenTime = await screenTimeRefusalFor(
+      screenTimeClock,
+      await readProfileId(context.req.raw.headers),
+      null,
+      'video',
+      mediaId,
+    );
+
+    if (overScreenTime !== null) {
+      return context.json({ ...overScreenTime, problem: 'stopped' as const }, 403);
     }
 
     const limit = await limitOf(context.req.raw.headers);
@@ -586,6 +615,20 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
 
     if (readied === undefined) {
       return context.json(refuse('error.playback.noSuchSession'), 404);
+    }
+
+    const overScreenTime = await screenTimeRefusalFor(
+      screenTimeClock,
+      readied.startedBy,
+      clientId ?? readied.clientId ?? null,
+      'video',
+      readied.mediaId,
+    );
+
+    if (overScreenTime !== null) {
+      await playback.stop(readied.session.sessionId);
+
+      return context.json({ ...overScreenTime, problem: 'stopped' as const }, 403);
     }
 
     await announce(

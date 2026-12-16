@@ -3,14 +3,22 @@ import type { ReactNode } from 'react';
 import { act, render, screen, userEvent } from '@testing-library/react-native';
 import { Pressable as mockPressable, Text as mockText } from 'react-native';
 import { useIsOnTop as mockUseIsOnTop } from '@ValenceMobile/hooks/useIsOnTop';
+import { aWatchPartyStateWith } from '@ValenceClient/testing/aWatchPartyStateWith';
 import { APageInTheStack } from './APageInTheStack';
 import type { TheWaysOut } from './APageInTheStack.types';
 
 const mockDrawn = jest.fn();
 
+const mockOffersAParty = jest.fn();
+
 jest.mock('@ValenceMobile/components/ATitle/ATitle', () => ({
-  ATitle: (props: { mediaId: string; onLookAtPerson: (personId: number) => void }) => {
+  ATitle: (props: {
+    mediaId: string;
+    onLookAtPerson: (personId: number) => void;
+    onStartParty?: () => void;
+  }) => {
     mockDrawn(props.mediaId);
+    mockOffersAParty(props.onStartParty !== undefined);
 
     return mockCreateElement(
       mockPressable,
@@ -71,6 +79,7 @@ const A_TITLE = { kind: 'title', mediaId: 'arrival' } as const;
 
 beforeEach(() => {
   mockDrawn.mockClear();
+  mockOffersAParty.mockClear();
 });
 
 describe('APageInTheStack', () => {
@@ -133,5 +142,57 @@ describe('APageInTheStack', () => {
     );
 
     expect(screen.getByText('alone')).toBeTruthy();
+  });
+
+  it('follows the party with the music, where the profile may join one', async () => {
+    await render(
+      <APageInTheStack
+        page={{ kind: 'playing' }}
+        ways={someWays()}
+        isCovered={false}
+        mayRequest
+        watchParty={aWatchPartyStateWith(jest.fn)}
+      />,
+    );
+
+    expect(screen.getByText('in a party')).toBeTruthy();
+  });
+
+  it('offers no party with the music to a profile kept from them', async () => {
+    await render(
+      <APageInTheStack
+        page={{ kind: 'playing' }}
+        ways={someWays()}
+        isCovered={false}
+        mayRequest
+        mayJoinParties={false}
+        watchParty={aWatchPartyStateWith(jest.fn)}
+      />,
+    );
+
+    expect(screen.getByText('alone')).toBeTruthy();
+  });
+
+  it('offers to watch a title together where the profile may join a party', async () => {
+    await render(
+      <APageInTheStack page={A_TITLE} ways={someWays()} isCovered mayRequest watchParty={null} />,
+    );
+
+    expect(mockOffersAParty).toHaveBeenLastCalledWith(true);
+  });
+
+  it('offers no watch party on a title to a profile kept from them', async () => {
+    await render(
+      <APageInTheStack
+        page={A_TITLE}
+        ways={someWays()}
+        isCovered
+        mayRequest
+        mayJoinParties={false}
+        watchParty={null}
+      />,
+    );
+
+    expect(mockOffersAParty).toHaveBeenLastCalledWith(false);
   });
 });

@@ -554,11 +554,33 @@ const createPluginService = ({
   };
 
   /**
-   * Puts each event in the line of every plugin that may hear it.
+   * Puts each event in the line of every plugin that may hear it. No plugin hears what a child's
+   * profile does, or anything else about one but that it was removed.
    *
-   * @param events - What happened.
+   * @param allEvents - What happened.
    */
-  const sortOut = async (events: readonly PluginEvent[]): Promise<void> => {
+  const sortOut = async (allEvents: readonly PluginEvent[]): Promise<void> => {
+    const named = [
+      ...new Set(
+        allEvents.flatMap((event) =>
+          event.topic === 'profile.removed' || event.profileId === null ? [] : [event.profileId],
+        ),
+      ),
+    ];
+    const unknown = new Set(
+      (
+        await Promise.all(
+          named.map(async (id) => ((await host.profiles.read(id)) === null ? [id] : [])),
+        )
+      ).flat(),
+    );
+    const events = allEvents.filter(
+      (event) =>
+        event.topic === 'profile.removed' ||
+        event.profileId === null ||
+        !unknown.has(event.profileId),
+    );
+
     if (events.length === 0) {
       return;
     }

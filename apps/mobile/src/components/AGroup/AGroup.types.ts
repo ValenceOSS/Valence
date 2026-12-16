@@ -5,6 +5,7 @@ type AGroupProps = {
   title?: string;
   isSeeThrough?: boolean;
   lineFrom?: number;
+  isSmooth?: boolean;
 };
 
 export type { AGroupProps };

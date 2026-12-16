@@ -3,7 +3,9 @@ import { Rail } from '@ValenceUI/Rail';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { say } from '@ValenceI18n/say';
 import { DrawnWhenNear } from '@ValenceUI/DrawnWhenNear';
+import { RoundArtCard } from '@ValenceUI/RoundArtCard';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
+import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
 import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
 import { showIdOf } from '@ValenceClient/library/showIdOf';
@@ -20,7 +22,11 @@ const EAGER_CARDS = 8;
  *
  * @param props - The rail, how far through each of its titles the viewer is, and what its cards do.
  * @param props.rail - The rail.
- * @param props.isHome - Whether it is on the front page, where cards are drawn as artwork.
+ * @param props.isHome - Whether it is on the front page, where cards are drawn as artwork, all but a
+ *   programme's own episodes, which are drawn with their names.
+ * @param props.drawsPosters - Whether its titles stand upright on their posters, as a kids’ front
+ *   page draws them, all but a programme's own episodes; a round rail is drawn as large round
+ *   pictures whatever is asked.
  * @param props.progress - How far through each title the viewer is.
  * @param props.flagOf - What a title is flagged as, such as new.
  * @param props.onPlayFilm - Plays a title from a given point.
@@ -37,6 +43,7 @@ const EAGER_CARDS = 8;
 const LibraryRailFace = ({
   rail,
   isHome,
+  drawsPosters = false,
   progress,
   flagOf,
   onPlayFilm,
@@ -50,7 +57,8 @@ const LibraryRailFace = ({
   onDismiss,
   onKeepGenreOffHome,
 }: LibraryRailProps) => {
-  const { showOf, opens, standsForShows = false, genre } = rail;
+  const { showOf, opens, standsForShows = false, genre, isRound = false } = rail;
+  const isPosters = drawsPosters && showOf === undefined;
   const hrefOf = useHrefOf();
   const leadsTo =
     showOf === undefined && opens !== undefined && onOpenRail !== undefined && hrefOf !== null
@@ -88,12 +96,51 @@ const LibraryRailFace = ({
       />
     );
 
+  if (isRound) {
+    return (
+      <DrawnWhenNear>
+        {() => (
+          <Rail title={rail.title} sizesCards cards="wide" className="-mx-4 sm:-mx-6">
+            {rail.items.map((media, at) => (
+              <div key={media.id} className="shrink-0 snap-start">
+                <RoundArtCard
+                  title={media.seriesTitle ?? media.title}
+                  {...(media.hasBackdrop || media.hasPoster
+                    ? {
+                        imageUrl: media.hasBackdrop
+                          ? artworkUrl(media.id, 'backdrop', { isOfTitle: true, size: 'medium' })
+                          : artworkUrl(media.id, 'poster', { size: 'medium' }),
+                      }
+                    : {})}
+                  {...(media.hasLogo
+                    ? { logoUrl: artworkUrl(media.id, 'logo', { size: 'medium' }) }
+                    : {})}
+                  isLazy={at >= EAGER_CARDS}
+                  onSelect={() => {
+                    if (onOpenShow === undefined) {
+                      onInspect(media);
+
+                      return;
+                    }
+
+                    onOpenShow(media);
+                  }}
+                />
+              </div>
+            ))}
+          </Rail>
+        )}
+      </DrawnWhenNear>
+    );
+  }
+
   return (
     <DrawnWhenNear>
       {() => (
         <Rail
           title={rail.title}
           sizesCards
+          cards={isPosters ? 'poster' : 'wide'}
           className="-mx-4 sm:-mx-6"
           {...(openTitle === undefined ? {} : { onOpenTitle: openTitle })}
           {...(leadsTo === undefined ? {} : { titleHref: leadsTo })}
@@ -110,7 +157,8 @@ const LibraryRailFace = ({
               <div key={media.id} className="shrink-0 snap-start">
                 <RailCard
                   media={media}
-                  look={isHome ? 'art' : 'card'}
+                  look={isHome && showOf === undefined && !isPosters ? 'art' : 'card'}
+                  {...(isPosters ? { shape: 'poster' as const } : {})}
                   isLazy={at >= EAGER_CARDS}
                   isSeries={isShow}
                   {...(flag === null ? {} : { flag })}
@@ -151,7 +199,9 @@ const drawsTheSame = (before: LibraryRailProps, now: LibraryRailProps): boolean 
   before.rail.opens?.filters === now.rail.opens?.filters &&
   before.rail.standsForShows === now.rail.standsForShows &&
   before.rail.genre === now.rail.genre &&
+  before.rail.isRound === now.rail.isRound &&
   before.isHome === now.isHome &&
+  before.drawsPosters === now.drawsPosters &&
   before.progress === now.progress &&
   before.onPlayFilm === now.onPlayFilm &&
   before.onPlayShow === now.onPlayShow &&

@@ -2770,6 +2770,11 @@
     "context": "Button asking a linked Valence server to get a title, rather than this one. {name} is that server."
   },
   {
+    "handler": "common.askTheOwnerToLetYouWatchMore",
+    "text": "Ask the owner to let you watch more.",
+    "context": "The line under “Nothing to watch yet” on a kids' profile's home page when there is nothing it's allowed to watch. The owner is the person who runs the account and decides what a kids' profile may see."
+  },
+  {
     "handler": "common.askTheServerAdminToAdd",
     "text": "Eklemesi için sunucu yöneticisinden iste.",
     "context": "Shown, used in several places, among them the library (from `howToFillIt`) and the book shelf."
@@ -4349,6 +4354,21 @@
     "handler": "common.federationOutcome.tooMany",
     "text": "İstek sınırı aşıldı",
     "context": "In the record of what a linked server asked for: refused, because it asked too many times in a minute."
+  },
+  {
+    "handler": "common.fieldHalfOfDay",
+    "text": "{field}, AM or PM",
+    "context": "Read out for the AM or PM part of a time field on a device that tells the time in 12 hours, such as Bedtime starts, AM or PM; pressing it swaps one for the other."
+  },
+  {
+    "handler": "common.fieldHours",
+    "text": "{field}, hours",
+    "context": "Read out for the hours of a field holding hours and minutes, such as a bedtime or a daily allowance: Bedtime starts, hours."
+  },
+  {
+    "handler": "common.fieldMinutes",
+    "text": "{field}, minutes",
+    "context": "Read out for the minutes of a field holding hours and minutes, such as a bedtime or a daily allowance: Bedtime starts, minutes."
   },
   {
     "handler": "common.files",
@@ -7744,6 +7764,11 @@
     "context": "Shown, used in several places, among them the app on the server (from `createAppContext`) and the app on the server (from `serveAccount`)."
   },
   {
+    "handler": "common.thatIsNotATime",
+    "text": "That isn’t a time.",
+    "context": "Under a time field whose hours or minutes, as typed, make no time of day, such as 25 hours or 70 minutes."
+  },
+  {
     "handler": "common.thatIsNotYourPassword",
     "text": "Bu şifre çalışmadı. Kontrol edip yeniden dene.",
     "context": "The message, used in the auth on the server (from `confirmItIsYou`) and in the session (from `auth`)."
@@ -8897,6 +8922,11 @@
     "handler": "contracts.schemas.music.theFileAsItIsOn",
     "text": "Özgün dosya",
     "context": "Shown in the music in the schemas."
+  },
+  {
+    "handler": "contracts.schemas.profileControls.changeAtLeastOneControl",
+    "text": "Change at least one control.",
+    "context": "Why the server refuses a change to a profile's parental controls that names none of them."
   },
   {
     "handler": "contracts.schemas.roundness.round",
@@ -10154,6 +10184,16 @@
     "context": "An error the server answers with (HTTP 400) when a bucket being added, changed or tried is incomplete (from `serveBuckets`)."
   },
   {
+    "handler": "error.calendar.aChildsProfileHasNoCalendar",
+    "text": "A child's profile has no calendar.",
+    "context": "Error returned when a child's profile asks for the release calendar or a link to subscribe to it."
+  },
+  {
+    "handler": "error.collections.aChildsProfileCannotMakeCollections",
+    "text": "A child's profile can't make or change collections.",
+    "context": "Error returned when a child's profile tries to make a collection of its own or change one."
+  },
+  {
     "handler": "error.collections.aCollectionForYourselfNeedsRules",
     "text": "Yalnızca senin için olan bir koleksiyon, kuralları olan akıllı bir koleksiyon olmalı.",
     "context": "An error the server answers with (HTTP 400) when somebody makes a collection for themselves without rules (from `serveCollections`)."
@@ -11069,6 +11109,11 @@
     "context": "An error the server answers with (HTTP 401) in the app on the server (from `servePhone`)."
   },
   {
+    "handler": "error.playback.itIsBedtime",
+    "text": "It’s bedtime, so nothing can play until the morning.",
+    "context": "An error the server answers with (HTTP 403) when a child's profile tries to play or read something during the bedtime its account owner set; also the reason shown when playback is stopped for it (from `screenTimeRefusalFor` and the screen-time clock)."
+  },
+  {
     "handler": "error.playback.noPreviewYet",
     "text": "Henüz önizleme yok.",
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `servePlayback`)."
@@ -11087,6 +11132,11 @@
     "handler": "error.playback.noSuchThumbnails",
     "text": "Küçük resim bulunamadı.",
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `servePlayback`)."
+  },
+  {
+    "handler": "error.playback.screenTimeIsUpForToday",
+    "text": "That’s all the screen time for today.",
+    "context": "An error the server answers with (HTTP 403) when a child's profile tries to play or read something after its daily screen time has run out; also the reason shown when playback is stopped for it (from `screenTimeRefusalFor` and the screen-time clock)."
   },
   {
     "handler": "error.playback.thatIsAboveTheQualityYou",
@@ -11239,9 +11289,19 @@
     "context": "An error the server answers with (HTTP 400) in the profiles in the requests service (from `createProfileRoutes`)."
   },
   {
+    "handler": "error.profiles.aChildCannotBeTheOwner",
+    "text": "A child’s profile can’t be the owner.",
+    "context": "An error the server answers with (HTTP 409) when someone tries to make a kids' profile the account's owner (from `createProfileManagement`)."
+  },
+  {
     "handler": "error.profiles.aKeyActsForOneProfile",
     "text": "Bir API anahtarı her zaman onu oluşturan profil adına işlem yapar.",
     "context": "An error the server answers with (HTTP 403) when a request made with an API key tries to choose a different profile (from `createProfileManagement`)."
+  },
+  {
+    "handler": "error.profiles.askTheOwnerToChangeThis",
+    "text": "Ask the owner to change this.",
+    "context": "An error the server answers with (HTTP 403) when a profile the owner keeps from its own settings, such as a kids' profile, tries to change them."
   },
   {
     "handler": "error.profiles.chooseANewPin",
@@ -11264,9 +11324,29 @@
     "context": "An error the server answers with (HTTP 403) when something asks the sign-in service directly for an API key (from `createProfileGate`)."
   },
   {
+    "handler": "error.profiles.kidsProfilesGoUpToAge",
+    "text": "A kids’ profile can only be allowed titles up to age {age}.",
+    "context": "An error the server answers with (HTTP 409) when the owner tries to raise a kids' profile's age limit above the kids' highest age, or remove it. {age} is that age."
+  },
+  {
+    "handler": "error.profiles.notOnAKidsProfile",
+    "text": "This isn’t on a kids’ profile.",
+    "context": "An error the server answers with (HTTP 403) when a kids' profile asks for something kept from kids, such as podcasts."
+  },
+  {
     "handler": "error.profiles.onlyTheOwnerCanDoThat",
     "text": "Bunu yalnızca hesabın sahibi yapabilir.",
     "context": "An error the server answers with (HTTP 403) when a profile other than the account owner's tries to change the account, its other profiles or its sign-in (from `createProfileGate`)."
+  },
+  {
+    "handler": "error.profiles.parentalControlsNeedThisPin",
+    "text": "Parental controls are on, so this profile has to keep its PIN.",
+    "context": "An error the server answers with (HTTP 409) when somebody removes the PIN from a profile with no limits while another profile on the account has parental controls (from `createProfileManagement`)."
+  },
+  {
+    "handler": "error.profiles.screenTimeIsNotKeptHere",
+    "text": "This server doesn’t keep screen time.",
+    "context": "An error the server answers with (HTTP 404) when somebody reads or sets a profile's screen-time rules on a server running without the screen-time store (from `createProfileManagement`)."
   },
   {
     "handler": "error.profiles.thatPinIsWrong",
@@ -11279,6 +11359,11 @@
     "context": "An error the server answers with (HTTP 409) when somebody tries to limit the libraries, ages or requesting of the account owner's profile (from `createProfileManagement`)."
   },
   {
+    "handler": "error.profiles.theOwnerNeedsAPinForScreenTime",
+    "text": "Set a PIN on the owner’s profile first, so nobody can get round screen time by switching to it.",
+    "context": "An error the server answers with (HTTP 409) when the account owner tries to set screen-time rules on a child's profile, or a child asks for more time, while the owner's own profile has no PIN (from `createProfileManagement`)."
+  },
+  {
     "handler": "error.profiles.theOwnerProfileStays",
     "text": "Sahibin profili kaldırılamaz. Önce başka bir profili sahip yap.",
     "context": "An error the server answers with (HTTP 409) when somebody tries to remove the account owner's profile (from `createProfileManagement`)."
@@ -11289,9 +11374,24 @@
     "context": "An error the server answers with (HTTP 403) when an administrator tries to give the account owner's profile an account of its own (from `serveProfile`)."
   },
   {
+    "handler": "error.profiles.thisProfileHasNoScreenTime",
+    "text": "This profile has no screen time to add to.",
+    "context": "An error the server answers with (HTTP 409) when more screen time is given to a profile that has no screen-time rules (from `createProfileManagement`)."
+  },
+  {
+    "handler": "error.profiles.thisProfileNeedsAPin",
+    "text": "Parental controls are on, so this profile needs a PIN. Enter the account’s password to choose one.",
+    "context": "An error the server answers with (HTTP 403) when somebody chooses a profile with no limits and no PIN while another profile on the account has parental controls (from `createProfileManagement`)."
+  },
+  {
     "handler": "error.profiles.tooManyWrongPins",
     "text": "Çok fazla yanlış PIN. Biraz sonra yeniden dene.",
     "context": "An error the server answers with (HTTP 429) after five wrong PINs in a row for one profile, and again after every five more; it waits longer each time (from `createProfileManagement`)."
+  },
+  {
+    "handler": "error.radio.aChildsProfileHasNoRadio",
+    "text": "A child’s profile has no radio.",
+    "context": "Error returned when a child's profile asks for internet radio: its stations, searches or a stream. Stations can't be checked for what is said on them."
   },
   {
     "handler": "error.radio.onlyAnAdministratorChangesAStation",
@@ -11827,6 +11927,11 @@
     "handler": "kodi.problems.thisKodiWasSignedOut",
     "text": "This Kodi was signed out of Valence. Sign in again.",
     "context": "A short note in the corner of Kodi's screen when the server no longer accepts the add-on's session."
+  },
+  {
+    "handler": "kodi.profiles.nameNeedsAPin",
+    "text": "{name} (needs a PIN)",
+    "context": "A profile in the add-on's list of who's watching, when it can't be chosen until a new PIN is set for it, with the account's password. {name} is the profile's name."
   },
   {
     "handler": "kodi.profiles.nameWithAPin",
@@ -12514,6 +12619,36 @@
     "context": "The name of the tile on the phone's account page that opens what the server has told this account."
   },
   {
+    "handler": "phone.theAccount.parentalControls.allowedTitles",
+    "text": "Allowed titles",
+    "context": "The title of the page in a profile's parental controls listing the films and shows that profile may watch even though its age limits would keep them away."
+  },
+  {
+    "handler": "phone.theAccount.parentalControls.blockedTitles",
+    "text": "Blocked titles",
+    "context": "The title of the page in a profile's parental controls listing the films and shows that profile may never watch, whatever its age limits say."
+  },
+  {
+    "handler": "phone.theAccount.parentalControls.keptFromNameWhatever",
+    "text": "Kept from {name} whatever their age limits say. Swipe one away to lift it.",
+    "context": "The line under the Blocked titles page's title. {name} is the profile's name. Swiping a title to the left removes it from the list."
+  },
+  {
+    "handler": "phone.theAccount.parentalControls.letPastNamesAgeLimits",
+    "text": "Let past {name}’s age limits. Swipe one away to take it back.",
+    "context": "The line under the Allowed titles page's title. {name} is the profile's name. Swiping a title to the left removes it from the list."
+  },
+  {
+    "handler": "phone.theAccount.parentalControls.nothingIsAllowedForName",
+    "text": "Nothing is let past {name}’s age limits yet. Find a film or show below to allow it.",
+    "context": "Shown on the Allowed titles page when the list is empty. {name} is the profile's name."
+  },
+  {
+    "handler": "phone.theAccount.parentalControls.nothingIsBlockedForName",
+    "text": "Nothing is blocked for {name} yet. Find a film or show below to block it.",
+    "context": "Shown on the Blocked titles page when the list is empty. {name} is the profile's name."
+  },
+  {
     "handler": "phone.theAccount.theDevices.nameThisPhone",
     "text": "{name} · Bu telefon",
     "context": "Shown in the devices in the account of the phone app. {name} is filled in by the app."
@@ -12902,6 +13037,71 @@
     "handler": "phone.theRequests.showRequestsFrom",
     "text": "Show requests from",
     "context": "The title of the menu on the phone's requests page that narrows the list to what one person asked for, or everyone."
+  },
+  {
+    "handler": "phone.theScreenTime.addSomeTime",
+    "text": "Add {time}",
+    "context": "On a profile's screen time page in the phone app, the button under the hours and minutes wheels, once a custom amount of extra time is chosen, that gives it for today. {time} is a length of time, such as 1 h 20 min."
+  },
+  {
+    "handler": "phone.theScreenTime.addTime",
+    "text": "Add time",
+    "context": "On a profile's screen time page in the phone app, the row under today's figure that opens a list of extra time to give the profile for today only, such as +15 min."
+  },
+  {
+    "handler": "phone.theScreenTime.addTimeForName",
+    "text": "Add time for {name}",
+    "context": "The title of the sheet opened from Add time on a profile's screen time page in the phone app, offering extra time such as +15 min for today only. {name} is the profile's name."
+  },
+  {
+    "handler": "phone.theScreenTime.bedtimeUntil",
+    "text": "Bedtime until {until}",
+    "context": "On a profile's screen time page in the phone app, under today's figure, while it is the profile's bedtime and nothing plays. {until} is a time of day, such as 07:00."
+  },
+  {
+    "handler": "phone.theScreenTime.dailyAverage",
+    "text": "Daily average",
+    "context": "On a profile's screen time page in the phone app, the label over the average time a day across the last seven days, such as Daily average 42 min."
+  },
+  {
+    "handler": "phone.theScreenTime.fieldEarlier",
+    "text": "{field}, earlier",
+    "context": "Read out for the button that moves a time of day a quarter of an hour earlier, on phones without the system's own time picker, such as Bedtime starts, earlier."
+  },
+  {
+    "handler": "phone.theScreenTime.fieldLater",
+    "text": "{field}, later",
+    "context": "Read out for the button that moves a time of day a quarter of an hour later, on phones without the system's own time picker, such as Bedtime starts, later."
+  },
+  {
+    "handler": "phone.theScreenTime.fiveMinutesLess",
+    "text": "5 minutes less",
+    "context": "Button taking five minutes off a length of time being chosen, on phones without time wheels. Read by screen readers."
+  },
+  {
+    "handler": "phone.theScreenTime.fiveMinutesMore",
+    "text": "5 minutes more",
+    "context": "Button adding five minutes to a length of time being chosen, on phones without time wheels. Read by screen readers."
+  },
+  {
+    "handler": "phone.theScreenTime.noLimitToday",
+    "text": "No limit today",
+    "context": "On a profile's screen time page in the phone app, under today's figure, on a day whose allowance is set to no limit."
+  },
+  {
+    "handler": "phone.theScreenTime.ofAllowance",
+    "text": "of {allowance}",
+    "context": "On a profile's screen time page in the phone app, beside the large figure for how long the profile has watched today, such as 35 min of 1 h. {allowance} is today's allowance, such as 1 h or 1 h 30 min."
+  },
+  {
+    "handler": "phone.theScreenTime.timeIsUpForToday",
+    "text": "Time’s up for today",
+    "context": "On a profile's screen time page in the phone app, under today's figure, once the profile has used all of today's allowance."
+  },
+  {
+    "handler": "phone.theScreenTime.usedToday",
+    "text": "used today",
+    "context": "On a profile's screen time page in the phone app, beside the large figure for how long the profile has watched today, on a day with no limit, such as 35 min used today."
   },
   {
     "handler": "phone.theSearch.asked.nothingAskedForYet",
@@ -14984,6 +15184,11 @@
     "context": "Shown by the information button on the card on somebody’s profile page that lists their username and email, which they can read but not change."
   },
   {
+    "handler": "screens.accountArea.parentAccount",
+    "text": "Parent account",
+    "context": "On the Profile page of the account settings, for a child's profile: the row naming the account the profile belongs to, with the account's name beside it."
+  },
+  {
     "handler": "screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins",
     "text": "Eklentilerden ana sayfa satırları",
     "context": "The title of the account area's list of rows plugins offer for the home page (from `PluginHomeRowsPanel`)."
@@ -15257,41 +15462,6 @@
     "handler": "screens.accountDialog.yourAccount",
     "text": "Hesabın",
     "context": "The label of a dialog in the account dialog."
-  },
-  {
-    "handler": "screens.accountFaceCard.accountPicture",
-    "text": "Hesap resmi",
-    "context": "The title of the dialog in the profiles panel that gives an account several people watch on a picture of its own."
-  },
-  {
-    "handler": "screens.accountFaceCard.showsInsteadOfYourProfileName",
-    "text": "Giriş ekranında ve isteklerin yanında profil adın yerine gösterilir.",
-    "context": "The description of the account's name in the profiles panel, once the account has a name of its own."
-  },
-  {
-    "handler": "screens.accountFaceCard.showsInsteadOfYourProfilePicture",
-    "text": "Giriş ekranında profil resmin yerine gösterilir.",
-    "context": "The description of the account's picture in the profiles panel, once the account has a picture of its own."
-  },
-  {
-    "handler": "screens.accountFaceCard.showsOnTheSignInScreen",
-    "text": "Giriş ekranında ve isteklerin yanında gösterilir. {name} adını kullanmak için boş bırak.",
-    "context": "The description of the account's name in the profiles panel, shown once an account has more than one profile. {name} is the owner profile's name, which the account uses until it has a name of its own."
-  },
-  {
-    "handler": "screens.accountFaceCard.useMyProfileName",
-    "text": "Profil adımı kullan",
-    "context": "The label of a button in the profiles panel that drops the account's own name, so the sign-in screen and requests show the owner profile's name again."
-  },
-  {
-    "handler": "screens.accountFaceCard.useMyProfilePicture",
-    "text": "Profil resmimi kullan",
-    "context": "The label of a button in the profiles panel that drops the account's own picture, so the sign-in screen shows the owner profile's picture again."
-  },
-  {
-    "handler": "screens.accountFaceCard.usesYourProfilePicture",
-    "text": "Giriş ekranında gösterilir. Başka bir tane seçene kadar profil resmini kullanır.",
-    "context": "The description of the account's picture in the profiles panel, shown once an account has more than one profile."
   },
   {
     "handler": "screens.accountsPanel.accountAvatarPicker.aPhotographOneOfTheDrawn",
@@ -31464,19 +31634,24 @@
     "context": "The label in the app shell."
   },
   {
+    "handler": "screens.appShell.myProfile",
+    "text": "My profile",
+    "context": "In the account menu on the web, for a profile that does not own the account: opens its own settings. The account's owner sees “My account” there instead."
+  },
+  {
     "handler": "screens.appShell.myRequests",
     "text": "İsteklerim",
     "context": "The label in the app shell."
   },
   {
+    "handler": "screens.appShell.newProfile",
+    "text": "New profile",
+    "context": "In the account menu on the web, under a blank face with a plus, shown to an account's owner while the account has only their own profile. Opens the account's profiles to add one."
+  },
+  {
     "handler": "screens.appShell.randomiser",
     "text": "Rastgele seçici",
     "context": "The label in the app shell."
-  },
-  {
-    "handler": "screens.appShell.signInToAnotherAccount",
-    "text": "Başka bir hesaba giriş yap",
-    "context": "In the account menu: signs another account in beside this one, to switch between them, without signing this one out (from `AppShell`)."
   },
   {
     "handler": "screens.appShell.someAnime",
@@ -33844,9 +34019,24 @@
     "context": "Shown in the household onboarding."
   },
   {
-    "handler": "screens.householdProfiles.allowRequests",
-    "text": "İsteklere izin ver",
-    "context": "An action on a profile the owner had stopped from asking for things: let it ask again."
+    "handler": "screens.householdProfiles.aDailyAllowanceAndBedtimeForName",
+    "text": "A daily allowance and a bedtime for {name}.",
+    "context": "Under the screen-time on/off setting in the profile's screen-time dialog, saying what turning it on sets up. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.adult",
+    "text": "Adult",
+    "context": "One side of the choice beside a new profile's name: an ordinary profile."
+  },
+  {
+    "handler": "screens.householdProfiles.ageGroup",
+    "text": "Age group",
+    "context": "Read out for the choice beside a new profile's name, between Adult and Child, when adding a profile to an account."
+  },
+  {
+    "handler": "screens.householdProfiles.allowTitle",
+    "text": "Allow {title}",
+    "context": "In the parental controls dialog: the label, for screen readers, of the button beside a search result that lets the profile watch it past its age limits. {title} is the film or show."
   },
   {
     "handler": "screens.householdProfiles.anAccountHoldsSixProfiles",
@@ -33854,9 +34044,64 @@
     "context": "Shown instead of the field to add a profile once an account has as many as it may."
   },
   {
+    "handler": "screens.householdProfiles.anAllowanceFrom5MinTo24H",
+    "text": "An allowance runs from 5 min to 24 h.",
+    "context": "Under a daily allowance of one's own in a profile's screen time settings, where the hours and minutes typed come to less than 5 minutes or more than 24 hours, or the minutes are past 59."
+  },
+  {
     "handler": "screens.householdProfiles.anybodyCanThenChooseName",
     "text": "Bu hesaba giriş yapılmış bir cihazı kullanan herkes bundan sonra {name} profilini PIN’siz seçebilir.",
     "context": "The text of the dialog confirming that a profile's PIN is taken away. {name} is the profile."
+  },
+  {
+    "handler": "screens.householdProfiles.anybodyCanThenChooseTheOwner",
+    "text": "Anybody using a device signed in to this account can then choose {name} without a PIN. Screen time needs the owner’s PIN, so it’s turned off for every profile.",
+    "context": "The text of the dialog confirming that the owner's PIN is taken away. {name} is the owner's profile."
+  },
+  {
+    "handler": "screens.householdProfiles.aSimplerHomeForChildren",
+    "text": "A simpler home for children, with limits you can change below.",
+    "context": "The description of the Kids' profile switch in Parental controls, while it is off. The limits it sets show in the cards below it once it is on."
+  },
+  {
+    "handler": "screens.householdProfiles.askForThingsToBeAdded",
+    "text": "Ask for things to be added to the library.",
+    "context": "In the parental controls dialog: what the Requests setting allows."
+  },
+  {
+    "handler": "screens.householdProfiles.bedtime",
+    "text": "Bedtime",
+    "context": "In a profile's screen-time dialog: the setting for the hours each night when nothing can play on the profile."
+  },
+  {
+    "handler": "screens.householdProfiles.bedtimeCannotStartAndEndTogether",
+    "text": "Bedtime can’t start and end at the same time.",
+    "context": "Shown under the bedtime fields in a profile's screen-time dialog when the start and end times are the same, which is not kept."
+  },
+  {
+    "handler": "screens.householdProfiles.bedtimeEnds",
+    "text": "Bedtime ends",
+    "context": "The label of the time field for when a profile's bedtime ends each morning, in its screen-time dialog."
+  },
+  {
+    "handler": "screens.householdProfiles.bedtimeFromUntil",
+    "text": "{from}–{until}",
+    "context": "In a profile's parental controls, the Screen time card's Bedtime row: when bedtime starts and ends, such as 20:00–07:00."
+  },
+  {
+    "handler": "screens.householdProfiles.bedtimeStarts",
+    "text": "Bedtime starts",
+    "context": "The label of the time field for when a profile's bedtime begins each evening, in its screen-time dialog."
+  },
+  {
+    "handler": "screens.householdProfiles.blockOrAllowOneTitle",
+    "text": "Block a film or show whatever {name}’s age limits say, or allow one past them.",
+    "context": "In the parental controls dialog: what the single titles section is for. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.changeTheirOwnSettings",
+    "text": "Change their own name, picture, PIN and preferences.",
+    "context": "In the parental controls dialog: what the Settings setting allows a profile to do."
   },
   {
     "handler": "screens.householdProfiles.changeThePin",
@@ -33864,9 +34109,24 @@
     "context": "An action on a profile that already has a PIN."
   },
   {
-    "handler": "screens.householdProfiles.eachChangeIsKeptAsYouMakeIt",
-    "text": "Her değişiklik yaparken kaydedilir.",
-    "context": "Shown under the title of the panel that limits what a profile can watch."
+    "handler": "screens.householdProfiles.child",
+    "text": "Child",
+    "context": "One side of the choice beside a new profile's name: a Kids profile, with the Kids limits."
+  },
+  {
+    "handler": "screens.householdProfiles.chooseYourPinFirst",
+    "text": "Parental controls only hold if a child can’t get into your profile, so choose a PIN for it first.",
+    "context": "Shown in the PIN dialog that opens for the account owner, when their own profile has no PIN yet, as they first change a profile's parental controls or add a child profile."
+  },
+  {
+    "handler": "screens.householdProfiles.dailyAllowance",
+    "text": "Daily allowance",
+    "context": "Title of the card in a profile's screen time settings holding how long it may watch on weekdays and weekends, what counts, and what happens when time is up."
+  },
+  {
+    "handler": "screens.householdProfiles.dailyLimitsAndBedtimeForName",
+    "text": "Daily limits and bedtime for {name}.",
+    "context": "The line under the title Screen time where an account's owner sets one profile's daily allowance and bedtime, in the web's dialog and on the phone's page. {name} is the profile's name."
   },
   {
     "handler": "screens.householdProfiles.eachProfileKeepsItsOwn",
@@ -33879,6 +34139,56 @@
     "context": "The text of the dialog confirming a profile's removal. {name} is the profile."
   },
   {
+    "handler": "screens.householdProfiles.finishWhatIsPlaying",
+    "text": "Finish what’s playing",
+    "context": "One of the choices under When time is up in a profile's screen-time dialog: whatever is playing may finish, but nothing new starts."
+  },
+  {
+    "handler": "screens.householdProfiles.gaveNameLengthMore",
+    "text": "Gave {name} {length} more",
+    "context": "A notice once the account owner has given a profile more screen time for today from its screen-time dialog. {name} is the profile's name; {length} is how much more, written as on the button pressed, such as 15 min or 1 h."
+  },
+  {
+    "handler": "screens.householdProfiles.hideExplicitSongs",
+    "text": "Hide explicit songs",
+    "context": "In the parental controls dialog: the title of the setting that keeps songs marked explicit from a profile."
+  },
+  {
+    "handler": "screens.householdProfiles.hideExplicitSongsFromName",
+    "text": "Hide explicit songs from {name}",
+    "context": "In the parental controls dialog: the label, for screen readers, of the switch that hides explicit songs. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.joinAWatchParty",
+    "text": "Join a watch party and watch along with others.",
+    "context": "In the parental controls dialog: what the Watch parties setting allows."
+  },
+  {
+    "handler": "screens.householdProfiles.letNameAskForThings",
+    "text": "Let {name} ask for things",
+    "context": "In the parental controls dialog: the label, for screen readers, of the switch for requests. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.letNameChangeTheirOwnSettings",
+    "text": "Let {name} change their own settings",
+    "context": "In the parental controls dialog: the label, for screen readers, of the switch for changing settings. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.letNameJoinWatchParties",
+    "text": "Let {name} join watch parties",
+    "context": "In the parental controls dialog: the label, for screen readers, of the switch for watch parties. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.limitNamesScreenTime",
+    "text": "Limit {name}’s screen time",
+    "context": "Read out for the switch that turns screen time on or off for a profile, in its screen-time dialog. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.makeNameAKidsProfile",
+    "text": "Make {name} a kids’ profile",
+    "context": "In the parental controls dialog: the label, for screen readers, of the switch that makes a profile a kids' one. {name} is the profile's name."
+  },
+  {
     "handler": "screens.householdProfiles.makeNameTheOwner",
     "text": "{name} sahip yapılsın mı?",
     "context": "The title of the dialog confirming that a profile becomes the account's owner. {name} is the profile."
@@ -33889,9 +34199,39 @@
     "context": "An action on a profile: make it the account's owner instead of the current one."
   },
   {
-    "handler": "screens.householdProfiles.nameCanNoLongerAsk",
-    "text": "{name}, sen tekrar izin verene kadar hiçbir şeyin eklenmesini isteyemez.",
-    "context": "The text of the dialog confirming that a profile can no longer ask for things to be added. {name} is the profile."
+    "handler": "screens.householdProfiles.nameBecomesTheOwnerWithoutAPin",
+    "text": "The owner can change the account, its sign-in and its other profiles, and holds the account’s role. {name} becomes the owner, and the current owner becomes an ordinary profile. {name} has no PIN, so screen time is turned off for every profile.",
+    "context": "The text of the dialog confirming that a profile without a PIN becomes the account's owner. {name} is the profile."
+  },
+  {
+    "handler": "screens.householdProfiles.nameCannotWatchThese",
+    "text": "{name} can’t watch these, whatever their age limit.",
+    "context": "Under the heading of the parental controls' page of blocked titles, on the web. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.nameCanWatchThese",
+    "text": "{name} can watch these, even above their age limit.",
+    "context": "Under the heading of the parental controls' page of allowed titles, on the web. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.nameIsNowAKidsProfile",
+    "text": "{name} is now a kids’ profile",
+    "context": "A short notice after the owner turns a profile into a kids' profile in Parental controls. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.namesScreenTimeCouldNotBeRead",
+    "text": "{name}’s screen time couldn’t be read.",
+    "context": "Shown in a profile's screen-time dialog when its screen time could not be read from the server, with a button to try again. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.namesTitlesCouldNotBeRead",
+    "text": "{name}’s titles couldn’t be read.",
+    "context": "In the parental controls dialog: shown when the titles a profile is blocked from or allowed couldn't be loaded. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.noDailyLimitOrBedtime",
+    "text": "No daily limit or bedtime.",
+    "context": "In a profile's parental controls, the Screen time card while screen time is off."
   },
   {
     "handler": "screens.householdProfiles.noRequests",
@@ -33899,9 +34239,39 @@
     "context": "A badge beside a profile the owner stopped from asking for films, series and music."
   },
   {
+    "handler": "screens.householdProfiles.nothingPlaysAtBedtime",
+    "text": "Nothing plays between these times.",
+    "context": "Under the Bedtime setting in a profile's screen-time dialog, saying what a bedtime does."
+  },
+  {
+    "handler": "screens.householdProfiles.oneMoreEpisode",
+    "text": "One more episode",
+    "context": "In a profile's screen time settings, a choice of what happens when time is up, offered while only video counts: whatever is playing finishes and one more episode may play, never another film."
+  },
+  {
+    "handler": "screens.householdProfiles.oneMoreEpisodeOrSong",
+    "text": "One more episode or song",
+    "context": "One of the choices under When time is up in a profile's screen-time dialog: one more episode or song may start once screen time runs out, then it stops."
+  },
+  {
+    "handler": "screens.householdProfiles.onlyVideo",
+    "text": "Only video",
+    "context": "One of the choices under What counts in a profile's screen-time dialog: only watching video uses up screen time, while music and books do not. The other choice is Everything."
+  },
+  {
     "handler": "screens.householdProfiles.owner",
     "text": "Sahip",
     "context": "A badge beside the profile that owns the account: the one that can change the account and holds its role."
+  },
+  {
+    "handler": "screens.householdProfiles.parentalControls",
+    "text": "Parental controls",
+    "context": "In the household profiles settings: the title of the dialog where the owner decides what one profile may watch and do."
+  },
+  {
+    "handler": "screens.householdProfiles.parentalControlsForName",
+    "text": "Parental controls for {name}",
+    "context": "In the household profiles settings: the label of the button on a profile's row that opens its parental controls. {name} is the profile's name."
   },
   {
     "handler": "screens.householdProfiles.pinForName",
@@ -33919,23 +34289,48 @@
     "context": "An action on a profile: stop asking for its PIN when it is chosen."
   },
   {
+    "handler": "screens.householdProfiles.screenTime",
+    "text": "Screen time",
+    "context": "In the household profiles settings: the menu item on a profile's row that opens its screen-time settings, and the title of the setting in that dialog that turns screen time on or off."
+  },
+  {
+    "handler": "screens.householdProfiles.screenTimeEachDay",
+    "text": "Screen time on each of the last seven days",
+    "context": "Read out for the chart in a profile's screen-time dialog of how many minutes of video, music, books and reading it used on each of the last seven days."
+  },
+  {
+    "handler": "screens.householdProfiles.screenTimeForName",
+    "text": "Screen time for {name}",
+    "context": "The title of the dialog where the account owner sets how long a profile may watch each day and when its bedtime is. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.setABedtimeForName",
+    "text": "Set a bedtime for {name}",
+    "context": "Read out for the switch that turns a profile's bedtime on or off, in its screen-time dialog. {name} is the profile's name."
+  },
+  {
     "handler": "screens.householdProfiles.setAPin",
     "text": "PIN belirle",
     "context": "An action on a profile: give it a PIN that has to be typed to choose it."
   },
   {
-    "handler": "screens.householdProfiles.stopNameRequesting",
-    "text": "{name} istek yapmayı bıraksın mı?",
-    "context": "The title of the dialog confirming that a profile can no longer ask for things to be added. {name} is the profile."
+    "handler": "screens.householdProfiles.singleTitles",
+    "text": "Single titles",
+    "context": "In the parental controls dialog: the heading over the films and shows a profile is blocked from or allowed one by one, whatever its age limits say."
   },
   {
-    "handler": "screens.householdProfiles.stopRequests",
-    "text": "İstekleri durdur",
-    "context": "An action on a profile: it can no longer ask for films, series or music to be added."
+    "handler": "screens.householdProfiles.songsMarkedExplicitStayHidden",
+    "text": "Songs marked explicit don’t show up or play.",
+    "context": "In the parental controls dialog: what hiding explicit songs does."
+  },
+  {
+    "handler": "screens.householdProfiles.stopStraightAway",
+    "text": "Stop straight away",
+    "context": "One of the choices under When time is up in a profile's screen-time dialog: playback stops the moment screen time runs out."
   },
   {
     "handler": "screens.householdProfiles.theAccountsOwnLimitsStillApply",
-    "text": "Tüm hesabın sınırlandığı her şey burada da sınırlı kalır.",
+    "text": "Anything the whole account is limited from stays limited here too.",
     "context": "A note under the list of libraries in the panel that limits what a profile can watch: limits set on the account by an administrator still apply to the profile."
   },
   {
@@ -33954,9 +34349,64 @@
     "context": "The text above the list of an account's profiles in the admin area's account editor."
   },
   {
+    "handler": "screens.householdProfiles.turningItOffLiftsEveryLimit",
+    "text": "A simpler home for a child. Turning it off lifts every limit below.",
+    "context": "Under the Kids’ profile switch in Parental controls while it is on. Turning it off on purpose changes none of the other controls, which the owner changes one by one."
+  },
+  {
+    "handler": "screens.householdProfiles.usedAndBedtimeUntil",
+    "text": "{used} used · bedtime until {until}",
+    "context": "In a profile's screen-time dialog, the Today row while it is bedtime: how much was used today and when bedtime ends, such as 07:00."
+  },
+  {
+    "handler": "screens.householdProfiles.usedAndLeft",
+    "text": "{used} used · {left} left",
+    "context": "Under Today in a profile's screen-time dialog: how much screen time the profile has used today and how much it has left. {used} and {left} are short durations such as 35 min or 1 h 20 min."
+  },
+  {
+    "handler": "screens.householdProfiles.usedWithNoLimitToday",
+    "text": "{used} used, no limit today",
+    "context": "Under Today in a profile's screen-time dialog, on a day with no daily limit: how much screen time the profile has used today. {used} is a short duration such as 35 min or 1 h 20 min."
+  },
+  {
+    "handler": "screens.householdProfiles.watchParties",
+    "text": "Watch parties",
+    "context": "In the parental controls dialog: the title of the setting for whether a profile may join watch parties."
+  },
+  {
+    "handler": "screens.householdProfiles.weekdays",
+    "text": "Weekdays",
+    "context": "In a profile's screen-time dialog: the setting for how long the profile may watch on each day from Monday to Friday, and the heading of its list of choices."
+  },
+  {
+    "handler": "screens.householdProfiles.weekends",
+    "text": "Weekends",
+    "context": "In a profile's screen-time dialog: the setting for how long the profile may watch on Saturday and Sunday, and the heading of its list of choices."
+  },
+  {
+    "handler": "screens.householdProfiles.whatCounts",
+    "text": "What counts",
+    "context": "In a profile's screen-time dialog: the setting for what uses up the day's screen time, either everything or only video."
+  },
+  {
+    "handler": "screens.householdProfiles.whatNameCanDo",
+    "text": "What {name} can do",
+    "context": "In the parental controls dialog: the heading over the switches for what a profile may do, such as asking for things or joining watch parties. {name} is the profile's name."
+  },
+  {
     "handler": "screens.householdProfiles.whatNameCanWatch",
     "text": "{name} neleri izleyebilir",
     "context": "The title of the dialog that chooses a profile's libraries and age limits. {name} is the profile."
+  },
+  {
+    "handler": "screens.householdProfiles.whatNameMayWatchAndDo",
+    "text": "What {name} may watch and do. Each change is kept as you make it.",
+    "context": "In the parental controls dialog: the line under its title. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.householdProfiles.whenTimeIsUp",
+    "text": "When time is up",
+    "context": "In a profile's screen-time dialog: the setting for what happens to whatever is playing once the day's screen time runs out."
   },
   {
     "handler": "screens.immersiveMusic.titleImmersive",
@@ -35047,6 +35497,31 @@
     "handler": "screens.libraryBrowser.thisServerHasNoFilmsOr",
     "text": "Bu sunucuda henüz film veya program yok.",
     "context": "The detail of a nothing here in the library browser."
+  },
+  {
+    "handler": "screens.libraryReachList.ceilingAndUnrated",
+    "text": "{ceiling} + unrated",
+    "context": "What the menu beside a library shows when it has an age limit and also lets in titles with no rating. {ceiling} is the limit, such as Up to 12."
+  },
+  {
+    "handler": "screens.libraryReachList.noAccess",
+    "text": "No access",
+    "context": "In the menu beside a library when choosing what a profile or account can watch: the choice that keeps the whole library from them, and what the menu shows once it is chosen."
+  },
+  {
+    "handler": "screens.libraryReachList.nothingInThisLibrary",
+    "text": "Nothing in this library",
+    "context": "The detail under No access in the menu beside a library, matching the details under each age choice, such as 12, 12A and below."
+  },
+  {
+    "handler": "screens.libraryReachList.unratedTitles",
+    "text": "Unrated titles",
+    "context": "Heading over the Allow unrated choice in the menu beside a library."
+  },
+  {
+    "handler": "screens.libraryReachList.whatNameCanWatchInLibrary",
+    "text": "What {name} can watch in {library}",
+    "context": "The accessible name of the menu beside a library that sets access, age limit and unrated titles for one person. {name} is the profile or account, {library} the library."
   },
   {
     "handler": "screens.liveTvPage.allChannels",
@@ -38655,6 +39130,21 @@
     "context": "The problem in the profile editor (from `readProfileForm`)."
   },
   {
+    "handler": "screens.profileFace.kidsProfile",
+    "text": "Kids’ profile",
+    "context": "Read aloud by screen readers for the small child drawn in the corner of a kids' profile's face."
+  },
+  {
+    "handler": "screens.profileFace.nameKidsProfile",
+    "text": "{name}, kids’ profile",
+    "context": "What a screen reader says for a kids' profile's face where it can be pressed, such as on the phone's who's-watching screen: “Kiddo, kids’ profile”. {name} is the profile's name."
+  },
+  {
+    "handler": "screens.profileFace.needsAPin",
+    "text": "Needs a PIN",
+    "context": "A badge on a profile, in profile lists and on the who's-watching screen, saying it can't be used until it has a PIN, because another profile on the account has parental controls."
+  },
+  {
     "handler": "screens.profileGate.enterYourPassword",
     "text": "Şifreni gir.",
     "context": "Shown under the password field on the sign-in screen when Sign in is pressed with the field empty."
@@ -40033,6 +40523,66 @@
     "handler": "screens.rolesPanel.roleMembers.whetherNameHoldsThisRole",
     "text": "{name} bu role sahip",
     "context": "The label of a switch in the role members in the roles panel. {name} is filled in by the app."
+  },
+  {
+    "handler": "screens.screenTime.bedtimeEndsAtTime",
+    "text": "Bedtime ends at {time}.",
+    "context": "Under the heading of the screen shown at bedtime. {time} is the clock time bedtime ends, such as 07:00."
+  },
+  {
+    "handler": "screens.screenTime.fiveMinutesOfScreenTimeLeft",
+    "text": "Five minutes of screen time left",
+    "context": "A notice shown once as a child's profile reaches the last five minutes of its screen time for the day."
+  },
+  {
+    "handler": "screens.screenTime.giveLengthMore",
+    "text": "Give {length} more",
+    "context": "What a screen reader says for one of the buttons giving a child more screen time today, in a profile's screen-time dialog. {length} is how much, written as on the button, such as 15 min or 1 h."
+  },
+  {
+    "handler": "screens.screenTime.giveTheTime",
+    "text": "Give the time",
+    "context": "The button that gives a child the screen time chosen, once the account owner has entered their PIN."
+  },
+  {
+    "handler": "screens.screenTime.itIsBedtime",
+    "text": "It’s bedtime",
+    "context": "The heading on the screen that covers the whole app during the bedtime a child's profile's account owner set."
+  },
+  {
+    "handler": "screens.screenTime.minutesOfScreenTimeLeft",
+    "text": "{minutes} min of screen time left",
+    "context": "A quiet note in the player and on the home page of how much of today's screen time a child's profile has left. {minutes} is a whole number of minutes."
+  },
+  {
+    "handler": "screens.screenTime.moreTime",
+    "text": "More time",
+    "context": "The button on the screen shown when a child's screen time is up or it is bedtime, which opens a way for the account owner to give more time with their PIN."
+  },
+  {
+    "handler": "screens.screenTime.ownersPin",
+    "text": "Owner’s PIN",
+    "context": "The label of the field for the account owner's PIN when giving a child more screen time."
+  },
+  {
+    "handler": "screens.screenTime.screenTimeIsUpAfterThis",
+    "text": "Screen time is up after this",
+    "context": "A quiet note in the player while a child's profile is let finish what is playing after its screen time ran out, since nothing after it will start."
+  },
+  {
+    "handler": "screens.screenTime.screenTimeStartsAgainTomorrow",
+    "text": "Screen time starts again tomorrow.",
+    "context": "Under the heading of the screen shown once a child's profile has used its screen time for the day."
+  },
+  {
+    "handler": "screens.screenTime.thatIsItForToday",
+    "text": "That’s it for today",
+    "context": "The heading on the screen that covers the whole app once a child's profile has used its screen time for the day, as its account owner set it."
+  },
+  {
+    "handler": "screens.screenTime.theOwnerCanGiveMoreTime",
+    "text": "Whoever owns the account can give more time with their PIN.",
+    "context": "Explains, on the way to give a child more screen time, that the account owner's PIN is needed there and then."
   },
   {
     "handler": "screens.scrollingPages.theEnd",

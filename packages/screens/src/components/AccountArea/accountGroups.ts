@@ -41,6 +41,16 @@ import { PLUGIN_PAGE_ACTIVE_ICONS } from '@ValenceScreens/components/AccountArea
 import { say } from '@ValenceI18n/say';
 import type { PluginAccountPage } from './AccountArea.types';
 
+const SETTINGS_PAGES: ReadonlySet<string> = new Set([
+  'profile',
+  'appearance',
+  'watching',
+  'home',
+  'notifications',
+  'discord',
+  'hidden',
+]);
+
 /**
  * The pages of somebody's account in the groups they are listed in, leaving out the ones this
  * account, this server or this client has no use for. Their downloads, requests and notifications
@@ -48,7 +58,7 @@ import type { PluginAccountPage } from './AccountArea.types';
  *
  * @param asked - Who is asking and where: whether they own the account, whether it is the shared
  *   demo, whether Discord can be shown, whether this is the desktop app, whether to list downloads, whether they may request,
- *   the pages plugins add, and how many downloads, requests still coming and unread notifications
+ *   whether they may share links, which a child's profile may not, the pages plugins add, and how many downloads, requests still coming and unread notifications
  *   they have.
  * @returns The groups, each with at least one page.
  */
@@ -59,6 +69,8 @@ const accountGroups = (asked: {
   isOnTheDesktop: boolean;
   listsDownloads: boolean;
   mayRequest: boolean;
+  mayChangeSettings?: boolean;
+  mayShareLinks?: boolean;
   pluginPages: readonly PluginAccountPage[];
   counts: { downloads: number; requests: number; unread: number };
 }): SidebarGroupData[] =>
@@ -189,12 +201,16 @@ const accountGroups = (asked: {
           icon: EyeOffIcon,
           activeIcon: EyeOffFilledIcon,
         },
-        {
-          id: 'links',
-          label: say('common.sharedLinks'),
-          icon: LinkIcon,
-          activeIcon: LinkFilledIcon,
-        },
+        ...(asked.mayShareLinks === false
+          ? []
+          : [
+              {
+                id: 'links',
+                label: say('common.sharedLinks'),
+                icon: LinkIcon,
+                activeIcon: LinkFilledIcon,
+              },
+            ]),
       ],
     },
     {
@@ -207,6 +223,18 @@ const accountGroups = (asked: {
           page.icon === null ? SettingsFilledIcon : glyphFor(PLUGIN_PAGE_ACTIVE_ICONS, page.icon),
       })),
     },
-  ].filter((group) => group.items.length > 0);
+  ]
+    .map((group) => ({
+      ...group,
+      items:
+        asked.mayChangeSettings === false
+          ? group.items.filter(
+              (item) =>
+                !SETTINGS_PAGES.has(item.id) &&
+                !asked.pluginPages.some((page) => page.id === item.id),
+            )
+          : group.items,
+    }))
+    .filter((group) => group.items.length > 0);
 
 export { accountGroups };

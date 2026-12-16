@@ -32,6 +32,26 @@ describe('SettingChoice', () => {
     expect(onSelect).toHaveBeenCalledWith('two');
   });
 
+  it('fills the width it is given where asked, and keeps to a short answer’s width otherwise', () => {
+    const { container, rerender } = render(
+      <SettingChoice label="Files at once" options={OPTIONS} selectedId="2" onSelect={vi.fn()} />,
+    );
+
+    expect(container.firstElementChild).toHaveClass('w-56');
+
+    rerender(
+      <SettingChoice
+        label="Files at once"
+        options={OPTIONS}
+        selectedId="2"
+        onSelect={vi.fn()}
+        isFull
+      />,
+    );
+
+    expect(container.firstElementChild).toHaveClass('w-full');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(SettingChoice.displayName).toBe('SettingChoice');
   });

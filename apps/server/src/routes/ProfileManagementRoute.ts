@@ -1,5 +1,10 @@
+import { ProfileControlsChangeSchema } from '@ValenceContracts/schemas/ProfileControls';
 import { createRoute, z } from '@hono/zod-openapi';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
+import {
+  AgeExceptionListSchema,
+  SetExceptionSchema,
+} from '@ValenceContracts/schemas/LibraryAccess';
 import {
   ViewerProfileSchema,
   ViewerProfileRequestSchema,
@@ -15,6 +20,13 @@ import {
   ProfileCeilingRequestSchema,
   ProfileLibrariesSchema,
 } from '@ValenceContracts/schemas/ProfileLibraries';
+import {
+  MoreTimeSchema,
+  MoreTimeWithPinSchema,
+  ProfileScreenTimeSchema,
+  ScreenTimeRulesSchema,
+  ScreenTimeStandingSchema,
+} from '@ValenceContracts/schemas/ScreenTime';
 
 const ManagementError = RefusalSchema.openapi('ProfileManagementError');
 
@@ -63,6 +75,12 @@ const profileManagementRoutes = <Shape extends z.ZodRawShape>(
   const account = z.object(shape);
   const one = z.object({ ...shape, profileId: z.string().uuid() });
   const shelf = z.object({ ...shape, profileId: z.string().uuid(), libraryId: z.string().min(1) });
+  const title = z.object({
+    ...shape,
+    profileId: z.string().uuid(),
+    kind: z.enum(['item', 'series']),
+    subjectId: z.string().uuid(),
+  });
 
   return {
     list: createRoute({
@@ -137,6 +155,17 @@ const profileManagementRoutes = <Shape extends z.ZodRawShape>(
       },
       responses: { 204: { description: 'Changed' }, ...refusals },
     }),
+    controls: createRoute({
+      method: 'patch',
+      path: `${base}/{profileId}/controls`,
+      tags: [tag],
+      summary: 'Make a profile a kids’ one, or change what it may do',
+      request: {
+        params: one,
+        body: { content: { 'application/json': { schema: ProfileControlsChangeSchema } } },
+      },
+      responses: { 204: { description: 'Changed' }, ...refusals },
+    }),
     owner: createRoute({
       method: 'post',
       path: `${base}/{profileId}/owner`,
@@ -194,6 +223,83 @@ const profileManagementRoutes = <Shape extends z.ZodRawShape>(
       request: { params: shelf },
       responses: { 204: { description: 'Lifted' }, ...refusals },
     }),
+    titles: createRoute({
+      method: 'get',
+      path: `${base}/{profileId}/titles`,
+      tags: [tag],
+      summary: 'The single titles allowed or denied a profile, whatever its age caps say',
+      request: { params: one },
+      responses: {
+        200: {
+          description: 'Each film, episode or series allowed or denied the profile, newest first',
+          content: { 'application/json': { schema: AgeExceptionListSchema } },
+        },
+        ...refusals,
+      },
+    }),
+    nameTitle: createRoute({
+      method: 'put',
+      path: `${base}/{profileId}/titles`,
+      tags: [tag],
+      summary: 'Allow or deny a profile one film, episode or series, whatever its age caps say',
+      request: {
+        params: one,
+        body: { content: { 'application/json': { schema: SetExceptionSchema } } },
+      },
+      responses: { 204: { description: 'Set' }, ...refusals },
+    }),
+    forgetTitle: createRoute({
+      method: 'delete',
+      path: `${base}/{profileId}/titles/{kind}/{subjectId}`,
+      tags: [tag],
+      summary: 'Forget a single title allowed or denied a profile, leaving its age caps to decide',
+      request: { params: title },
+      responses: { 204: { description: 'Forgotten' }, ...refusals },
+    }),
+    screenTime: createRoute({
+      method: 'get',
+      path: `${base}/{profileId}/screen-time`,
+      tags: [tag],
+      summary: 'A profile’s screen-time rules, where it stands today, and its last week',
+      request: { params: one },
+      responses: {
+        200: {
+          description: 'The profile’s screen time',
+          content: { 'application/json': { schema: ProfileScreenTimeSchema } },
+        },
+        ...refusals,
+      },
+    }),
+    setScreenTime: createRoute({
+      method: 'put',
+      path: `${base}/{profileId}/screen-time`,
+      tags: [tag],
+      summary: 'Set how long and until when a profile may watch, listen and read each day',
+      request: {
+        params: one,
+        body: { content: { 'application/json': { schema: ScreenTimeRulesSchema } } },
+      },
+      responses: { 204: { description: 'Set' }, ...refusals },
+    }),
+    clearScreenTime: createRoute({
+      method: 'delete',
+      path: `${base}/{profileId}/screen-time`,
+      tags: [tag],
+      summary: 'Take away a profile’s screen-time rules',
+      request: { params: one },
+      responses: { 204: { description: 'Taken away' }, ...refusals },
+    }),
+    giveMoreTime: createRoute({
+      method: 'post',
+      path: `${base}/{profileId}/screen-time/more`,
+      tags: [tag],
+      summary: 'Give a profile more screen time today, or put its bedtime off',
+      request: {
+        params: one,
+        body: { content: { 'application/json': { schema: MoreTimeSchema } } },
+      },
+      responses: { 204: { description: 'Given' }, ...refusals },
+    }),
   };
 };
 
@@ -202,6 +308,8 @@ const chooseProfileRoute = createRoute({
   path: '/api/profiles/{profileId}/choose',
   tags: ['Profiles'],
   summary: 'Choose who is watching on this device, with the profile’s PIN where it has one',
+  description:
+    'A profile with no PIN that needs one, because another profile on the account has parental controls, is chosen with the account’s `password`, and a `newPin` to give it where the app asks for one. Refused without them, it says it `needs` `newPinWithPassword` only where `understands` lists that; otherwise it says `pin`, which older apps answer through their forgotten-PIN step.',
   request: {
     params: z.object({ profileId: z.string().uuid() }),
     body: {
@@ -218,7 +326,7 @@ const chooseProfileRoute = createRoute({
       content: { 'application/json': { schema: ViewerProfileSchema } },
     },
     400: {
-      description: 'A password was sent without a new PIN',
+      description: 'A password was sent without a new PIN for a profile that has a PIN',
       content: { 'application/json': { schema: ProfileChoiceRefusalSchema } },
     },
     401: {
@@ -258,6 +366,60 @@ const forgetChosenProfileRoute = createRoute({
   },
 });
 
+const ownScreenTimeRoute = createRoute({
+  method: 'get',
+  path: '/api/profiles/screen-time',
+  tags: ['Profiles'],
+  summary: 'Where the profile acting for this device stands with its screen time today',
+  responses: {
+    200: {
+      description: 'Where it stands',
+      content: { 'application/json': { schema: ScreenTimeStandingSchema } },
+    },
+    401: {
+      description: 'Not signed in',
+      content: { 'application/json': { schema: ManagementError } },
+    },
+    403: {
+      description: 'Nobody has chosen who is watching',
+      content: { 'application/json': { schema: ManagementError } },
+    },
+  },
+});
+
+const askForMoreTimeRoute = createRoute({
+  method: 'post',
+  path: '/api/profiles/screen-time/more',
+  tags: ['Profiles'],
+  summary: 'Ask for more screen time today, with the owner’s PIN',
+  request: {
+    body: { content: { 'application/json': { schema: MoreTimeWithPinSchema } } },
+  },
+  responses: {
+    204: { description: 'Given' },
+    401: {
+      description: 'Not signed in, or the PIN is wrong',
+      content: { 'application/json': { schema: ProfileChoiceRefusalSchema } },
+    },
+    403: {
+      description: 'Nobody has chosen who is watching',
+      content: { 'application/json': { schema: ProfileChoiceRefusalSchema } },
+    },
+    404: {
+      description: 'No profile is acting for this device',
+      content: { 'application/json': { schema: ProfileChoiceRefusalSchema } },
+    },
+    409: {
+      description: 'The profile has no screen-time rules, or the owner has no PIN',
+      content: { 'application/json': { schema: ProfileChoiceRefusalSchema } },
+    },
+    429: {
+      description: 'Too many wrong PINs for now',
+      content: { 'application/json': { schema: ProfileChoiceRefusalSchema } },
+    },
+  },
+});
+
 const ownProfileRoutes = profileManagementRoutes('/api/profiles', 'Profiles', {});
 
 const accountProfileRoutes = profileManagementRoutes(
@@ -266,4 +428,11 @@ const accountProfileRoutes = profileManagementRoutes(
   { userId: z.string().min(1) },
 );
 
-export { accountProfileRoutes, chooseProfileRoute, forgetChosenProfileRoute, ownProfileRoutes };
+export {
+  accountProfileRoutes,
+  askForMoreTimeRoute,
+  chooseProfileRoute,
+  forgetChosenProfileRoute,
+  ownProfileRoutes,
+  ownScreenTimeRoute,
+};

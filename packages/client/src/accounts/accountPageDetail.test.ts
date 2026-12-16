@@ -8,7 +8,7 @@ describe('accountPageDetail', () => {
     expect(accountPageDetail('profiles')).toBe('Everyone who watches on this account');
     expect(accountPageDetail('requests')).toBe('What you’ve requested');
     expect(accountPageDetail('inbox')).toBe('Your notifications');
-    expect(accountPageDetail('downloads')).toMatch(/stays until you delete it/u);
+    expect(accountPageDetail('downloads')).toBe('Kept on this device until you delete them.');
   });
 
   it('knows the pages the phone and the web name differently', () => {

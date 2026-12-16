@@ -54,7 +54,7 @@ Valence separates who signs in from who is watching.
 - An **account** is a sign-in: an email and a password, and optionally two-factor authentication and passkeys. Accounts are created by an administrator through invitations, not by open signup. Roles are attached to accounts.
 - A **profile** belongs to an account and is who is watching. Each profile has a name, a colour and a picture, and owns its own watch progress, history, favourites and ratings. A household with one account on the television can still give every member their own continue watching.
 
-There is also a **household**, which has a name, a colour and a picture of its own. Profile pictures are stored under `/config/profiles`, which is why the `config` volume matters. See [Storage and volumes](/install/storage-and-volumes).
+An account has no name or picture of its own: everybody else sees it as its owner profile. The account's owner can also set parental controls and screen time on its other profiles, or make one a child profile; see [Parental controls and screen time](/use/parental-controls-and-screen-time). Profile pictures are stored under `/config/profiles`, which is why the `config` volume matters. See [Storage and volumes](/install/storage-and-volumes).
 
 The Settings page can choose whether profiles are shown before sign-in.
 

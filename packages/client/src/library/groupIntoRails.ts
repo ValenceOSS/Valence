@@ -16,6 +16,7 @@ type Rail = {
   showOf?: MediaSummary;
   standsForShows?: boolean;
   genre?: string;
+  isRound?: boolean;
 };
 
 const RESUMING = 'resume';

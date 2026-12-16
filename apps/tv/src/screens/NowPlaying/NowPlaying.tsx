@@ -32,6 +32,7 @@ import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { PartyPanel } from '@ValenceTv/components/PartyPanel/PartyPanel';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { Badges } from '@ValenceTv/components/Badges/Badges';
 import { Button } from '@ValenceTv/components/Button/Button';
 import { CoverGlow } from '@ValenceTv/components/CoverGlow/CoverGlow';
@@ -110,7 +111,8 @@ const HEART = 72;
  * In somebody else's listening party the song and where it has got to are the host's: skipping,
  * shuffling and repeating are put away, and pausing and moving through the song go to the host
  * unless they have let everybody. The party is opened from beside the other ways to send the music
- * elsewhere, to start one around the song playing, see who is listening, or leave.
+ * elsewhere, to start one around the song playing, see who is listening, or leave, by a profile the
+ * owner lets join parties.
  *
  * @param onEmpty - Told when nothing is playing any more, to close the screen.
  * @param onBack - Told when the button at the top left is pressed, to go back as Menu does.
@@ -128,6 +130,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
   });
   const [wantsWords, setWantsWords] = useState(true);
   const [panel, setPanel] = useState<'queue' | 'devices' | 'party' | 'sound' | null>(null);
+  const mayJoinParties = useWatchingMay('mayJoinParties');
   const listening = useListeningParty();
   const everyone = useQuery({
     ...sessionQueries.everyone(),
@@ -511,7 +514,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
                   setPanel('sound');
                 }}
               />
-              {watchParty === undefined ? null : (
+              {watchParty === undefined || !mayJoinParties ? null : (
                 <Button
                   onFocus={awayFromTheEdges}
                   label={say('common.listeningParty')}
@@ -555,7 +558,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
       {panel === 'devices' ? <DevicesPanel shown={shown} onChosen={closePanel} /> : null}
       {panel === 'sound' ? <SoundPanel /> : null}
 
-      {panel === 'party' && watchParty !== undefined ? (
+      {panel === 'party' && watchParty !== undefined && mayJoinParties ? (
         <PartyPanel
           kind="listen"
           watchParty={watchParty}

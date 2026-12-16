@@ -10,7 +10,7 @@ type SegmentedItem = {
 
 type SegmentedSize = 'xs' | 'sm' | 'md';
 
-type SegmentedTone = 'inverted' | 'accent';
+type SegmentedTone = 'inverted' | 'accent' | 'card';
 
 type SegmentedRowProps = {
   label: string;

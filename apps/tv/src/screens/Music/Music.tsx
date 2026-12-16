@@ -1,3 +1,4 @@
+import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { usePlaylistTree } from '@ValenceClient/music/usePlaylistTree';
 import { findPlaylistFolder } from '@ValenceClient/music/findPlaylistFolder';
@@ -12,6 +13,7 @@ import { mixShelvesOf } from '@ValenceClient/music/mixShelvesOf';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { usePlayStation } from '@ValenceClient/radio/usePlayStation';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -134,7 +136,8 @@ const rowsOf = (items: readonly MusicItem[]): MusicItem[][] =>
  * their playlists, their compilations, the newest episodes of the shows they follow, the books coming out and the
  * stations they keep. Each other part is a list drawn only as it comes near the screen — every song
  * read a page at a time as it is scrolled — under shelves where it has them, and reads nothing until
- * it is chosen.
+ * it is chosen. A kids’ profile has no podcasts or radio anywhere on it; radio is there only for a
+ * profile that may hear music, and audiobooks only for one with any to hear.
  *
  * The page is lit by the picture of whatever the remote rests on, once it has rested there a moment
  * rather than at every step.
@@ -154,7 +157,14 @@ const MusicPage = ({
   onFeature,
   upTo,
 }: MusicProps) => {
-  const [section, setSection] = useState<Section>('home');
+  const isKids = useIsWatchingKids();
+  const [chosenSection, setSection] = useState<Section>('home');
+  const stock = useStockedKinds();
+  const isOffered = (one: Section) =>
+    (one !== 'podcasts' || !isKids) &&
+    (one !== 'radio' || (!isKids && (stock === null || stock.music))) &&
+    (one !== 'audiobooks' || stock?.audiobooks === true);
+  const section = isOffered(chosenSection) ? chosenSection : 'home';
   const isHome = section === 'home';
   const albums = useQuery(musicQueries.albums('recent'));
   const everyAlbum = useQuery({ ...musicQueries.albums('title'), enabled: section === 'albums' });
@@ -191,20 +201,25 @@ const MusicPage = ({
   );
   const mixes = useQuery(musicQueries.mixes());
   const watching = useQuery(profileQueries.watching());
-  const listening = useQuery(bookQueries.listening());
+  const listening = useQuery({ ...bookQueries.listening(), enabled: stock?.audiobooks === true });
   const discovered = useQuery({
     ...bookQueries.discover(),
-    enabled: isHome || section === 'audiobooks',
+    enabled: stock?.audiobooks === true && (isHome || section === 'audiobooks'),
   });
   const podcasts = useQuery({
     ...podcastQueries.mine(),
-    enabled: isHome || section === 'podcasts',
+    enabled: !isKids && (isHome || section === 'podcasts'),
   });
+  const heardPodcasts = isKids ? undefined : podcasts.data;
   const topPodcasts = useInfiniteQuery({
     ...podcastQueries.top(),
-    enabled: section === 'podcasts',
+    enabled: !isKids && section === 'podcasts',
   });
-  const radio = useQuery({ ...radioQueries.mine(), enabled: isHome || section === 'radio' });
+  const radio = useQuery({
+    ...radioQueries.mine(),
+    enabled: !isKids && stock?.music === true && (isHome || section === 'radio'),
+  });
+  const stations = isKids ? undefined : radio.data;
   const popular = useQuery({
     ...radioQueries.search({ order: 'clickcount' }),
     enabled: section === 'radio',
@@ -304,7 +319,7 @@ const MusicPage = ({
           ...stillListening(listening.data ?? NOTHING).map(({ book, detail }) =>
             bookItem(book, detail, onOpenBook),
           ),
-          ...(podcasts.data?.continuing ?? NOTHING).map((episode) =>
+          ...(heardPodcasts?.continuing ?? NOTHING).map((episode) =>
             episodeItem(episode, playEpisodeHere),
           ),
         ],
@@ -341,14 +356,14 @@ const MusicPage = ({
       },
       {
         title: say('common.newEpisodes'),
-        items: (podcasts.data?.newest ?? NOTHING).map((episode) =>
+        items: (heardPodcasts?.newest ?? NOTHING).map((episode) =>
           episodeItem(episode, playEpisodeHere),
         ),
       },
       ...discoveredOf('upcoming'),
       {
         title: say('common.yourStations'),
-        items: (radio.data?.favourites ?? NOTHING).map((station) =>
+        items: (stations?.favourites ?? NOTHING).map((station) =>
           stationItem(station, playStationHere),
         ),
       },
@@ -375,8 +390,8 @@ const MusicPage = ({
     playStationHere,
     played.data,
     playlists.data,
-    podcasts.data,
-    radio.data,
+    heardPodcasts,
+    stations,
     recent,
     watching.data?.name,
   ]);
@@ -443,19 +458,19 @@ const MusicPage = ({
           shelves: [
             {
               title: say('common.yourShows'),
-              items: (podcasts.data?.shows ?? NOTHING).map((show) =>
+              items: (heardPodcasts?.shows ?? NOTHING).map((show) =>
                 podcastItem(show, onOpenPodcast),
               ),
             },
             {
               title: say('common.continueListening'),
-              items: (podcasts.data?.continuing ?? NOTHING).map((episode) =>
+              items: (heardPodcasts?.continuing ?? NOTHING).map((episode) =>
                 episodeItem(episode, playEpisodeHere),
               ),
             },
             {
               title: say('common.newEpisodes'),
-              items: (podcasts.data?.newest ?? NOTHING).map((episode) =>
+              items: (heardPodcasts?.newest ?? NOTHING).map((episode) =>
                 episodeItem(episode, playEpisodeHere),
               ),
             },
@@ -470,13 +485,13 @@ const MusicPage = ({
           shelves: [
             {
               title: say('common.yourStations'),
-              items: (radio.data?.favourites ?? NOTHING).map((station) =>
+              items: (stations?.favourites ?? NOTHING).map((station) =>
                 stationItem(station, playStationHere),
               ),
             },
             {
               title: say('common.playedLately'),
-              items: (radio.data?.recent ?? NOTHING).map((station) =>
+              items: (stations?.recent ?? NOTHING).map((station) =>
                 stationItem(station, playStationHere),
               ),
             },
@@ -521,10 +536,10 @@ const MusicPage = ({
     openFolderId,
     enterFolder,
     leaveFolder,
-    podcasts.data,
+    heardPodcasts,
     topPodcasts.data,
     topPodcasts.isPending,
-    radio.data,
+    stations,
     rising.data,
     popular.data,
     popular.isPending,
@@ -608,7 +623,10 @@ const MusicPage = ({
   const top = (
     <View style={styles.top}>
       <SectionRow
-        sections={SECTIONS.map((id) => ({ id, label: names[id] }))}
+        sections={SECTIONS.filter(isOffered).map((id) => ({
+          id,
+          label: names[id],
+        }))}
         chosen={section}
         onChoose={setSection}
         onFocus={() => {

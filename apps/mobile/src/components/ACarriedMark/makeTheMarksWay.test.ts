@@ -17,7 +17,7 @@ describe('makeTheMarksWay', () => {
 
   it('hands where the mark left and lands to whatever carries it', () => {
     const way = makeTheMarksWay();
-    const flyer = { leave: jest.fn(), land: jest.fn(() => true) };
+    const flyer = { leave: jest.fn(), land: jest.fn(() => true), letGo: jest.fn() };
     const whenThere = jest.fn();
 
     way.flyWith(flyer);
@@ -28,9 +28,20 @@ describe('makeTheMarksWay', () => {
     expect(flyer.land).toHaveBeenCalledWith(AT, whenThere);
   });
 
+  it('lets go of the flying mark when no screen is to take it up', () => {
+    const way = makeTheMarksWay();
+    const flyer = { leave: jest.fn(), land: jest.fn(() => true), letGo: jest.fn() };
+
+    way.flyWith(flyer);
+    way.leave(AT);
+    way.letGo();
+
+    expect(flyer.letGo).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps a mark waiting while the splash holds it, then flies it from the splash', () => {
     const way = makeTheMarksWay();
-    const flyer = { leave: jest.fn(), land: jest.fn(() => true) };
+    const flyer = { leave: jest.fn(), land: jest.fn(() => true), letGo: jest.fn() };
     const whenThere = jest.fn();
     const SPLASH = { x: 150, y: 400, width: 76, height: 56 };
 

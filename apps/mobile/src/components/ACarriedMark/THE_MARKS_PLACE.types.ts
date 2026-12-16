@@ -3,6 +3,7 @@ import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
 type AFlyer = {
   leave: (at: ARectOnScreen) => void;
   land: (at: ARectOnScreen, whenThere: () => void) => boolean;
+  letGo: () => void;
 };
 
 type TheMarksWay = AFlyer & {

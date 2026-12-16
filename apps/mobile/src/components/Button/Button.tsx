@@ -61,7 +61,9 @@ const styles = StyleSheet.create({
  *   white on a dark page and dark on a light one, as every client draws it; the thing to press over
  *   artwork, which is white whatever the page is; a soft pill for a thing somebody may want rather
  *   than the thing to press; a thing that can be; or only the press itself.
- * @param icon - What is drawn before what it says, where anything is.
+ * @param icon - What is drawn beside what it says, where anything is.
+ * @param isIconAfter - Whether the icon comes after what it says rather than before, as the web
+ *   draws a button that does something more.
  * @param fills - Whether it takes up the whole of whatever holds it, for a press area with no shape
  *   of its own — the picture a film is playing on, which is pressed to put the controls away.
  * @param isWide - Whether it takes the full width it is given, where it would otherwise keep to the
@@ -87,6 +89,7 @@ const Button = ({
   heldLabel,
   tone = 'bold',
   icon,
+  isIconAfter = false,
   fills = false,
   holdsStill = false,
   isWide = false,
@@ -133,7 +136,7 @@ const Button = ({
     children
   ) : (
     <View style={styles.said}>
-      {icon === undefined ? null : <Icon of={icon} size={18} colour={said} />}
+      {icon === undefined || isIconAfter ? null : <Icon of={icon} size={18} colour={said} />}
 
       <Text
         style={[
@@ -143,6 +146,8 @@ const Button = ({
       >
         {children}
       </Text>
+
+      {icon !== undefined && isIconAfter ? <Icon of={icon} size={18} colour={said} /> : null}
     </View>
   );
 

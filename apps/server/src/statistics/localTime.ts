@@ -2,6 +2,7 @@ type LocalTime = {
   day: string;
   weekday: number;
   hour: number;
+  minute: number;
 };
 
 const WEEKDAYS: Readonly<Record<string, number>> = {
@@ -16,10 +17,10 @@ const WEEKDAYS: Readonly<Record<string, number>> = {
 
 /**
  * Builds a reader of where a moment falls on the clock somewhere: its calendar day, its day of the
- * week counted from Monday, and its hour. A zone this server does not know reads as UTC.
+ * week counted from Monday, its hour and its minute. A zone this server does not know reads as UTC.
  *
  * @param zone - The IANA time zone, such as `Europe/London`.
- * @returns What turns a moment into its local day, weekday and hour.
+ * @returns What turns a moment into its local day, weekday, hour and minute.
  */
 const localTime = (zone: string): ((at: Date) => LocalTime) => {
   const options = {
@@ -28,6 +29,7 @@ const localTime = (zone: string): ((at: Date) => LocalTime) => {
     day: '2-digit',
     weekday: 'short',
     hour: '2-digit',
+    minute: '2-digit',
     hourCycle: 'h23',
   } as const;
   let format: Intl.DateTimeFormat;
@@ -47,6 +49,7 @@ const localTime = (zone: string): ((at: Date) => LocalTime) => {
       day: `${parts.year ?? ''}-${parts.month ?? ''}-${parts.day ?? ''}`,
       weekday: WEEKDAYS[parts.weekday ?? ''] ?? 0,
       hour: Number(parts.hour ?? 0) % 24,
+      minute: Number(parts.minute ?? 0),
     };
   };
 };

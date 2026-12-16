@@ -1,21 +1,53 @@
-import { createElement as mockCreateElement } from 'react';
-import { Text as mockText } from 'react-native';
+import { z } from 'zod';
+import { createElement as mockCreateElement, createRef } from 'react';
+import { StyleSheet, Text as mockText, View } from 'react-native';
 import { act, fireEvent, render, userEvent } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useHomeRows } from '@ValenceClient/library/useHomeRows';
+import { useKidsHomeRows } from '@ValenceClient/library/useKidsHomeRows';
+import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { UNDER_THE_BAR } from '@ValenceTv/theme/UNDER_THE_BAR';
 import { putOnTheTopShelf } from '@ValenceTv/platform/putOnTheTopShelf';
 import { putOnWatchNext } from '@ValenceTv/platform/putOnWatchNext';
 import { Home } from '@ValenceTv/screens/Home/Home';
+import type { useFocusHints as mockUseFocusHints } from '@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
 
+const mockAskedUpTo = jest.fn<void, [View | null | undefined]>();
+
+jest.mock('@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints', () => {
+  const actual = jest.requireActual<{ useFocusHints: typeof mockUseFocusHints }>(
+    '@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints',
+  );
+
+  return {
+    useFocusHints: (...told: Parameters<typeof mockUseFocusHints>) => {
+      mockAskedUpTo(told[2]?.up);
+
+      return actual.useFocusHints(...told);
+    },
+  };
+});
+
 jest.mock('@ValenceClient/library/useHomeRows', () => ({ useHomeRows: jest.fn() }));
+
+jest.mock('@ValenceClient/library/useKidsHomeRows', () => ({ useKidsHomeRows: jest.fn() }));
+
+jest.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({ useIsWatchingKids: jest.fn() }));
 
 jest.mock('@ValenceTv/platform/putOnTheTopShelf', () => ({ putOnTheTopShelf: jest.fn() }));
 
 jest.mock('@ValenceTv/platform/putOnWatchNext', () => ({ putOnWatchNext: jest.fn() }));
+
+const WidthSchema = z.object({ width: z.number() });
+
+const PaddedSchema = z.object({ paddingTop: z.number() });
+
+const SourceSchema = z.array(z.object({ uri: z.string() }));
 
 const mockAskToDismiss = jest.fn();
 
@@ -85,6 +117,7 @@ const aCache = (favourites: readonly string[] = []): QueryClient => {
     libraryQueries.across([LIBRARY], { search: '', limit: 40, forHome: true }).queryKey,
     [DUNE],
   );
+  cache.setQueryData(profileQueries.watching().queryKey, null);
   cache.setQueryData(viewingQueries.progress().queryKey, [HALFWAY]);
   cache.setQueryData(viewingQueries.favourites('viewer').queryKey, [...favourites]);
   cache.setQueryData(
@@ -106,6 +139,7 @@ const drawHome = async (
     isHeldBack?: boolean;
     favourites?: readonly string[];
     cache?: QueryClient;
+    upTo?: View | null;
   } = {},
 ) => {
   const drawn = await render(
@@ -117,7 +151,7 @@ const drawHome = async (
         onPlay={told.onPlay ?? jest.fn()}
         isCovered={false}
         onFeature={jest.fn()}
-        upTo={null}
+        upTo={told.upTo ?? null}
         playRef={jest.fn()}
         isHeldBack={told.isHeldBack ?? false}
       />
@@ -134,6 +168,8 @@ const drawHome = async (
 beforeEach(() => {
   jest.spyOn(global, 'fetch').mockImplementation(() => new Promise(() => undefined));
   jest.mocked(useHomeRows).mockReturnValue(someRows());
+  jest.mocked(useKidsHomeRows).mockReturnValue(someRows({ rails: [] }));
+  jest.mocked(useIsWatchingKids).mockReturnValue(false);
   jest.mocked(putOnTheTopShelf).mockClear();
   jest.mocked(putOnWatchNext).mockClear();
 });
@@ -148,6 +184,18 @@ describe('Home', () => {
 
     expect(drawn.queryByText('Continue Watching')).toBeNull();
     expect(drawn.queryByText(/Featuring/)).toBeNull();
+  });
+
+  it('waits to know whose profile is watching before drawing anything', async () => {
+    const cache = aCache();
+
+    cache.removeQueries({ queryKey: profileQueries.watching().queryKey });
+
+    const drawn = await drawHome({ cache });
+
+    expect(drawn.queryByText('Continue Watching')).toBeNull();
+    expect(drawn.queryByText(/Featuring/)).toBeNull();
+    expect(useHomeRows).toHaveBeenLastCalledWith(null, [LIBRARY], expect.anything(), false, true);
   });
 
   it('waits for the first shelves before drawing any', async () => {
@@ -292,5 +340,221 @@ describe('Home', () => {
     await fireEvent(drawn.getByText('Continue Watching'), 'contentSizeChange', 1920, 1200);
 
     expect(showMore).not.toHaveBeenCalled();
+  });
+
+  describe('for a kids’ profile', () => {
+    const KIDS_ROWS = someRows({
+      rails: [
+        { id: 'resume', title: 'Continue Watching', items: [ARRIVAL] },
+        { id: 'genre:animation', title: 'Animation', items: [DUNE] },
+      ],
+    });
+
+    beforeEach(() => {
+      jest.mocked(useIsWatchingKids).mockReturnValue(true);
+      jest.mocked(useKidsHomeRows).mockReturnValue(KIDS_ROWS);
+    });
+
+    it('draws a kids’ front page’s rows rather than everybody’s', async () => {
+      const drawn = await drawHome();
+
+      expect(drawn.getByText('Animation')).toBeTruthy();
+      expect(drawn.queryByText('Recently Added')).toBeNull();
+      expect(useKidsHomeRows).toHaveBeenLastCalledWith(
+        'viewer',
+        [LIBRARY],
+        expect.anything(),
+        true,
+        true,
+      );
+      expect(useHomeRows).toHaveBeenLastCalledWith(null, [LIBRARY], expect.anything(), false, true);
+    });
+
+    it('features nothing across the top, and keeps nothing beneath the first shelf', async () => {
+      const drawn = await drawHome({ favourites: [DUNE.id] });
+
+      expect(drawn.queryByText(/Featuring/)).toBeNull();
+      expect(drawn.queryByText('Favourites')).toBeNull();
+    });
+
+    it('stands its titles on posters, and what it is carrying on with on wide cards', async () => {
+      const drawn = await drawHome();
+      const widths = (drawn.root?.queryAll((node) => node.type === 'View') ?? []).map(
+        (node) => WidthSchema.safeParse(StyleSheet.flatten(node.props.style)).data?.width,
+      );
+
+      expect(widths).toContain(240);
+      expect(widths).toContain(420);
+      expect(widths).not.toContain(546);
+    });
+
+    it('draws the programmes it watches most as large round pictures, each opening its page', async () => {
+      const onOpen = jest.fn();
+
+      jest.mocked(useKidsHomeRows).mockReturnValue(
+        someRows({
+          rails: [{ id: 'your-shows', title: 'Your shows', items: [DUNE], isRound: true }],
+        }),
+      );
+
+      const drawn = await drawHome({ onOpen });
+      const widths = (drawn.root?.queryAll((node) => node.type === 'View') ?? []).map(
+        (node) => WidthSchema.safeParse(StyleSheet.flatten(node.props.style)).data?.width,
+      );
+
+      expect(widths).toContain(300);
+
+      await userEvent.press(drawn.getByRole('button', { name: DUNE.title }));
+
+      expect(onOpen).toHaveBeenCalledWith(DUNE);
+    });
+
+    it('features titles across the top until it has watched something', async () => {
+      const cache = aCache();
+
+      cache.setQueryData(viewingQueries.progress().queryKey, []);
+
+      const drawn = await drawHome({ cache });
+
+      expect(drawn.getByText(/Featuring/)).toBeTruthy();
+    });
+
+    it('starts its shelves beneath the bar, with nothing above them', async () => {
+      const drawn = await drawHome();
+      const padded = (drawn.root?.queryAll(() => true) ?? []).some(
+        (node) =>
+          PaddedSchema.safeParse(StyleSheet.flatten(node.props.contentContainerStyle)).data
+            ?.paddingTop === UNDER_THE_BAR,
+      );
+
+      expect(padded).toBe(true);
+    });
+
+    it('still lets the remote move from shelf to shelf, carrying on from the first', async () => {
+      const onPlay = jest.fn();
+      const onOpen = jest.fn();
+      const drawn = await drawHome({ onPlay, onOpen });
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Arrival' }));
+      await userEvent.press(drawn.getByRole('button', { name: 'Dune' }));
+
+      expect(onPlay).toHaveBeenCalledWith(ARRIVAL, 3600);
+      expect(onOpen).toHaveBeenCalledWith(DUNE);
+    });
+
+    it('names the episodes on a favourite programme’s shelf', async () => {
+      const pilot = aMedia({
+        id: '00000000-0000-4000-8000-000000000003',
+        title: 'Pilot',
+        seriesTitle: 'The Programme',
+        seasonNumber: 1,
+        episodeNumber: 1,
+      });
+
+      jest.mocked(useKidsHomeRows).mockReturnValue(
+        someRows({
+          rails: [{ id: 'show:programme', title: 'The Programme', items: [pilot], showOf: pilot }],
+        }),
+      );
+
+      const drawn = await drawHome();
+
+      expect(drawn.getByText('S1 · E1  Pilot')).toBeTruthy();
+    });
+
+    it('hands the television’s top shelf what it is carrying on with', async () => {
+      await drawHome();
+
+      expect(putOnTheTopShelf).toHaveBeenLastCalledWith([ARRIVAL]);
+    });
+
+    it('hands the top shelf its first shelf where it is carrying on with nothing', async () => {
+      jest
+        .mocked(useKidsHomeRows)
+        .mockReturnValue(
+          someRows({ rails: [{ id: 'genre:animation', title: 'Animation', items: [DUNE] }] }),
+        );
+
+      await drawHome();
+
+      expect(putOnTheTopShelf).toHaveBeenLastCalledWith([DUNE]);
+    });
+
+    it('empties the top shelf rather than leave somebody else’s titles on it', async () => {
+      jest.mocked(useKidsHomeRows).mockReturnValue(someRows({ rails: [] }));
+
+      await drawHome();
+
+      expect(putOnTheTopShelf).toHaveBeenLastCalledWith([]);
+    });
+
+    it('sends the remote up from the first shelf to the bar, having nothing above it', async () => {
+      const holder = createRef<View>();
+
+      await render(<View ref={holder} />);
+
+      const bar = holder.current;
+
+      mockAskedUpTo.mockClear();
+      await drawHome({ upTo: bar });
+
+      expect(bar).not.toBeNull();
+      expect(mockAskedUpTo).toHaveBeenCalledWith(bar);
+    });
+
+    it('draws what it is carrying on with by each programme’s own picture', async () => {
+      jest.mocked(useKidsHomeRows).mockReturnValue(
+        someRows({
+          rails: [
+            { id: 'resume', title: 'Continue Watching', items: [ARRIVAL], standsForShows: true },
+          ],
+        }),
+      );
+
+      const drawn = await drawHome();
+      const pictures = (
+        drawn.root?.queryAll((node) => node.type === 'ViewManagerAdapter_ExpoImage') ?? []
+      ).flatMap((node) => SourceSchema.parse(node.props.source).map((source) => source.uri));
+
+      expect(pictures).toContain(`/api/media/${ARRIVAL.id}/image/backdrop?of=title&size=medium`);
+    });
+
+    it('plays an episode chosen on a favourite programme’s shelf, from where it was left', async () => {
+      const pilot = aMedia({
+        id: ARRIVAL.id,
+        title: 'Pilot',
+        seriesTitle: 'The Programme',
+        seasonNumber: 1,
+        episodeNumber: 1,
+      });
+      const onPlay = jest.fn();
+      const onOpen = jest.fn();
+
+      jest.mocked(useKidsHomeRows).mockReturnValue(
+        someRows({
+          rails: [{ id: 'show:programme', title: 'The Programme', items: [pilot], showOf: pilot }],
+        }),
+      );
+
+      const drawn = await drawHome({ onPlay, onOpen });
+
+      await userEvent.press(drawn.getByRole('button', { name: 'The Programme' }));
+
+      expect(onPlay).toHaveBeenCalledWith(pilot, 3600);
+      expect(onOpen).not.toHaveBeenCalled();
+    });
+
+    it('waits for nothing to take turns across the top before drawing', async () => {
+      const cache = aCache();
+
+      cache.removeQueries({
+        queryKey: libraryQueries.across([LIBRARY], { search: '', limit: 40, forHome: true })
+          .queryKey,
+      });
+
+      const drawn = await drawHome({ cache });
+
+      expect(drawn.getByText('Animation')).toBeTruthy();
+    });
   });
 });
