@@ -7,9 +7,7 @@ import { releaseQueryTimers } from '@ValenceClient/testing/releaseQueryTimers';
 
 releaseQueryTimers();
 
-failOnConsole({ beforeEach, afterEach }, console, [
-  /^Image: style\.tintColor is deprecated\. Please use props\.tintColor\.$/u,
-]);
+failOnConsole({ beforeEach, afterEach }, console);
 
 beforeEach(() => {
   installPlatform(aFakePlatform({ thisClientKind: () => 'tv' }));

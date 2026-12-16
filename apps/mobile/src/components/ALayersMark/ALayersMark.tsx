@@ -28,12 +28,7 @@ const ALayersMark = ({
   loops = false,
   label,
 }: ALayersMarkProps) => {
-  const styles = layersStylesOf(
-    width,
-    height,
-    useLayersStacking({ arrives: isAnimated, loops }),
-    ink,
-  );
+  const styles = layersStylesOf(width, height, useLayersStacking({ arrives: isAnimated, loops }));
 
   return (
     <View
@@ -51,6 +46,7 @@ const ALayersMark = ({
             key={at.toString()}
             source={picture}
             resizeMode="contain"
+            tintColor={ink}
             style={styles.layers[at]}
           />
         ))}
