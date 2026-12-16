@@ -32,36 +32,56 @@ permissions:
   contents: read
 
 jobs:
+  # What CI already proved about this commit, rather than every test again on one runner. The commit
+  # a release tags has been through CI on main, so this waits for that run and goes on once it has
+  # passed. Where a later push to main cancelled it, CI is started on the tag itself and waited for.
   verify:
-    name: Verify the TypeScript packages
+    name: 'Release: CI passed on this commit'
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      actions: write
+      contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          ref: ${{ inputs.tag || github.ref_name }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          sha=$(gh api "repos/$REPOSITORY/commits/$TAG" -q .sha)
+          echo "Waiting for CI on $TAG ($sha)"
+          asked=false
 
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+          for attempt in $(seq 1 85); do
+            runs=$(gh api "repos/$REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$sha&per_page=50" \
+              -q '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")]')
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+            passed=$(echo "$runs" | jq -r '[.[] | select(.conclusion == "success")][0].html_url // empty')
+            if [ -n "$passed" ]; then
+              echo "CI passed on this commit: $passed"
+              exit 0
+            fi
 
-      - run: pnpm install --frozen-lockfile
+            running=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
+            failed=$(echo "$runs" | jq -r '[.[] | select(.conclusion == "failure")][0].html_url // empty')
 
-      - run: pnpm lint
+            if [ "$running" = "0" ] && [ -n "$failed" ]; then
+              echo "::error::CI failed on this commit: $failed"
+              exit 1
+            fi
 
-      - run: pnpm typecheck
+            if [ "$running" = "0" ] && [ "$asked" = "false" ]; then
+              echo "No CI run is going for this commit, so one is started on $TAG."
+              gh workflow run ci.yml --repo "$REPOSITORY" --ref "$TAG"
+              asked=true
+            fi
 
-      - run: pnpm db:check
+            sleep 30
+          done
 
-      # Two packages at a time. Turbo sizes itself to the machine and every package's own runner sizes
-      # itself the same way, so every suite at once on one GitHub runner is thrashing rather than
-      # parallelism, and a test that takes one second alone takes past its timeout in the crowd. That
-      # is why the pull request gate gives each package a runner, which a release does not need to.
-      - run: pnpm turbo run test --concurrency=2
+          echo "::error::CI had not passed on $TAG after 42 minutes."
+          exit 1
 
   # A job of its own, because it needs a different operating system. The transcoder's tests decode
   # against the FFmpeg Valence ships, which is packaged for Debian and wants libraries the runner's

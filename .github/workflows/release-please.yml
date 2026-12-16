@@ -48,6 +48,7 @@ jobs:
     with:
       tag: ${{ needs.propose.outputs.tag }}
     permissions:
+      actions: write
       contents: write
       packages: write
       pull-requests: read
