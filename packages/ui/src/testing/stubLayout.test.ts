@@ -18,4 +18,14 @@ describe('stubLayout', () => {
     expect(document.elementFromPoint(0, 0)).toBeNull();
     expect(document.elementFromPoint(40, 40)).toBeNull();
   });
+
+  it('lets the window be asked to scroll, where there is nothing laid out to scroll', () => {
+    expect(() => {
+      window.scrollTo({ top: 40 });
+      window.scrollTo(0, 40);
+      window.scroll(0, 40);
+      window.scrollBy(0, 40);
+    }).not.toThrow();
+    expect(window.scrollY).toBe(0);
+  });
 });

@@ -1,11 +1,14 @@
 import { createElement } from 'react';
 import '@testing-library/jest-dom/vitest';
 import { configure } from '@testing-library/react';
-import { afterEach, vi } from 'vitest';
+import { afterEach, beforeEach, vi } from 'vitest';
+import { failOnConsole } from '@valence/core/src/testing/failOnConsole';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
 import { MotionGlobalConfig } from 'motion/react';
 import { quietLateRenderWarnings } from './src/testing/quietLateRenderWarnings';
 import './src/testing/stubLayout';
+import './src/testing/stubChartLayout';
+import './src/testing/stubCanvas';
 
 class LayoutlessResizeObserver implements ResizeObserver {
   observe(): void {
@@ -20,24 +23,6 @@ class LayoutlessResizeObserver implements ResizeObserver {
     return undefined;
   }
 }
-
-/**
- * Says there is nothing to draw on, on a jsdom that cannot draw.
- *
- * jsdom implements no 2D canvas, and rather than answering the question it reports a
- * not-implemented error to the console the test runner is watching — which fails the run without
- * failing a test. Answering null is both true and the answer the components already handle, since a
- * real browser returns null for a context it cannot give either.
- */
-const answerCanvasQuestions = (): void => {
-  if (typeof HTMLCanvasElement === 'undefined') {
-    return;
-  }
-
-  HTMLCanvasElement.prototype.getContext = () => null;
-};
-
-answerCanvasQuestions();
 
 /**
  * Gives elements the pointer-capture methods, on a jsdom that has none.
@@ -136,6 +121,8 @@ vi.mock('@paper-design/shaders-react', () => ({
 afterEach(tidyAfterATest);
 
 quietLateRenderWarnings(console);
+
+failOnConsole({ beforeEach, afterEach }, console, [/not wrapped in act\(/]);
 
 /**
  * Gives a screen longer to arrive than a second.
