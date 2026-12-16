@@ -40,10 +40,10 @@ const PRECEDENCE: readonly ScreenTimeKind[] = ['video', 'music', 'books', 'readi
  * Counts the screen time of every profile with rules and holds them to it. Each tick adds the time
  * since the last to the day of whichever profile is playing something, once however many devices it
  * plays on, under the kind that counts most: video, then music, then audiobooks, then reading. When
- * a profile's time is up or its bedtime comes, what it was playing is stopped, let finish or given
- * one more episode or song, never another film, as its owner chose; anything else it starts is
- * refused. A profile is told whenever what
- * it may do changes, and once each day as its last five minutes begin.
+ * a profile's time is up or its bedtime comes, whatever it was playing is stopped, let finish or
+ * given one more episode or song, never another film, as its owner chose, and anything else it
+ * starts is refused, whatever kind counts towards its time. A profile is told whenever what it may
+ * do changes, and once each day as its last five minutes begin.
  *
  * @param needs - Where rules and use are kept, what each device is doing, how to stop it, the local
  *   clock, whether a video is an episode, and who to tell.
@@ -150,9 +150,6 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
     }
   };
 
-  const isLimited = (held: HeldRules, kind: ScreenTimeKind) =>
-    held.rules.counts === 'everything' || kind === 'video';
-
   const holdTo = async (
     profileId: string,
     held: HeldRules,
@@ -160,7 +157,6 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
     why: Refusal,
     activities: readonly Activity[],
   ) => {
-    const limited = activities.filter((activity) => isLimited(held, activity.kind));
     const letFinish = finishing.get(profileId) ?? new Map<string, LetFinish>();
 
     if (standing.state === 'free' || standing.state === 'counting') {
@@ -175,12 +171,12 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
     ranOut.add(profileId);
 
     for (const [clientId] of letFinish) {
-      if (!limited.some((activity) => activity.clientId === clientId)) {
+      if (!activities.some((activity) => activity.clientId === clientId)) {
         letFinish.delete(clientId);
       }
     }
 
-    for (const activity of limited) {
+    for (const activity of activities) {
       const allowed = letFinish.get(activity.clientId);
 
       if (
@@ -296,7 +292,7 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
 
     const held = ruled.get(profileId);
 
-    if (held === undefined || !isLimited(held, kind)) {
+    if (held === undefined) {
       return null;
     }
 

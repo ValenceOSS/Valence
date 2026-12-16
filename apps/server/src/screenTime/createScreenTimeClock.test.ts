@@ -229,7 +229,7 @@ describe('createScreenTimeClock', () => {
     expect(stop).toHaveBeenCalledWith(expect.objectContaining({ kind: 'reading' }), 'up');
   });
 
-  it('stops what is playing at bedtime, and leaves other kinds alone where only video counts', async () => {
+  it('stops everything playing at bedtime, and starts nothing, even where only video counts', async () => {
     const { clock, play, run, stop, at } = await aClock({
       ...RULES,
       weekdayMinutes: null,
@@ -242,9 +242,10 @@ describe('createScreenTimeClock', () => {
     at(19 * 60);
     await run(5);
 
-    expect(stop).toHaveBeenCalledTimes(1);
+    expect(stop).toHaveBeenCalledTimes(2);
     expect(stop).toHaveBeenCalledWith(expect.objectContaining({ kind: 'video' }), 'bedtime');
-    await expect(clock.mayStart('kid', 'phone', 'music', 'another-song')).resolves.toBeNull();
+    expect(stop).toHaveBeenCalledWith(expect.objectContaining({ kind: 'music' }), 'bedtime');
+    await expect(clock.mayStart('kid', 'phone', 'music', 'another-song')).resolves.toBe('bedtime');
     await expect(clock.mayStart('kid', 'tv', 'video', 'film')).resolves.toBe('bedtime');
   });
 

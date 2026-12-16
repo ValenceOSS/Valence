@@ -34252,7 +34252,7 @@
   {
     "handler": "screens.householdProfiles.onlyVideo",
     "text": "Only video",
-    "context": "One of the choices under What counts in a profile's screen-time dialog: only watching video uses up screen time, while music and books do not. The other choice is Everything."
+    "context": "One of the choices under What counts in a profile's screen-time dialog: only watching video uses up screen time, while music and books do not, though nothing plays once the time is up. The other choice is Everything."
   },
   {
     "handler": "screens.householdProfiles.owner",
