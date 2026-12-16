@@ -377,3 +377,28 @@ jobs:
           key: jest-@valence/mobile-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts', 'apps/tv/jest.config.ts') }}
 
       - run: pnpm turbo run test:shard --filter=@valence/mobile
+
+  # The one check main's ruleset requires. A job skipped because nothing it covers changed never
+  # reports under its own name, so the ruleset cannot name each job; this one always runs and fails
+  # when any job above failed or was cancelled.
+  passed:
+    name: 'Validate: Everything passed'
+    if: always()
+    needs:
+      [
+        changes,
+        lint,
+        typecheck,
+        test-packages,
+        test-rust,
+        test-windows,
+        test-server,
+        test-screens,
+        test-mobile,
+      ]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
