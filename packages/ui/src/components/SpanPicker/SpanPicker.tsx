@@ -113,7 +113,9 @@ const SpanPicker = ({
     change({ start: span.start + shift, end: span.end + shift });
   };
 
-  const ticks = Array.from({ length: TICKS }, (_, at) => Math.round((at / (TICKS - 1)) * last));
+  const ticks = [
+    ...new Set(Array.from({ length: TICKS }, (_, at) => Math.round((at / (TICKS - 1)) * last))),
+  ];
 
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
