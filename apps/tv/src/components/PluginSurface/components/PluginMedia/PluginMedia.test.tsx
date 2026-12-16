@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { MediaDetailSchema } from '@ValenceContracts/schemas/Library';
 import { PluginMedia } from '@ValenceTv/components/PluginSurface/components/PluginMedia/PluginMedia';
+import { letTheCacheSettle } from '@ValenceTv/testing/letTheCacheSettle';
 
 const FILM = '00000000-0000-4000-8000-000000000001';
 
@@ -26,7 +27,7 @@ const detail = MediaDetailSchema.parse({
 
 describe('PluginMedia', () => {
   it('draws the title from the library’s own record', async () => {
-    const cache = new QueryClient();
+    const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
     cache.setQueryData(libraryQueries.detail(FILM).queryKey, detail);
 
@@ -35,6 +36,8 @@ describe('PluginMedia', () => {
         <PluginMedia mediaId={FILM} />
       </QueryClientProvider>,
     );
+
+    await letTheCacheSettle(cache);
 
     expect(drawn.getByLabelText(/Arrival/u)).toBeTruthy();
   });

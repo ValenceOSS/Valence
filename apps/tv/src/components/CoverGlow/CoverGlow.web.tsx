@@ -8,7 +8,7 @@ import type { CoverGlowProps } from './CoverGlow.types';
  * draws a blurred glow of the cover that a browser would have to blur on the processor.
  */
 const CoverGlowPlain = (_props: CoverGlowProps) => (
-  <View style={[StyleSheet.absoluteFill, styles.surface]} pointerEvents="none" />
+  <View style={[StyleSheet.absoluteFill, styles.surface]} />
 );
 
 const CoverGlow = memo(CoverGlowPlain);
@@ -16,7 +16,7 @@ const CoverGlow = memo(CoverGlowPlain);
 CoverGlow.displayName = 'CoverGlow';
 
 const styles = StyleSheet.create({
-  surface: { backgroundColor: tokens.colours.canvas },
+  surface: { backgroundColor: tokens.colours.canvas, pointerEvents: 'none' },
 });
 
 export { CoverGlow };

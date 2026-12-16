@@ -137,8 +137,10 @@ describe('NowPlaying', () => {
     mockMenu.back = null;
   });
 
-  afterEach(() => {
-    setListeningParty(null);
+  afterEach(async () => {
+    await act(() => {
+      setListeningParty(null);
+    });
   });
 
   it('hands the song to the host of somebody else’s listening party', async () => {

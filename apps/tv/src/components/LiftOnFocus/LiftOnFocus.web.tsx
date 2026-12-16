@@ -84,7 +84,6 @@ const LiftOnFocus = ({
       {isCard ? (
         <View
           ref={drawnRing}
-          pointerEvents="none"
           style={[
             styles.ring,
             { height: shadowHeight + RING_GAP * 2, borderRadius: cornerRadius + RING_GAP },
@@ -100,6 +99,7 @@ LiftOnFocus.displayName = 'LiftOnFocus';
 const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
+    pointerEvents: 'none',
     top: -RING_GAP,
     left: -RING_GAP,
     right: -RING_GAP,

@@ -22,7 +22,7 @@ const ControllerHint = () => {
   }
 
   return (
-    <View style={styles.along} pointerEvents="none">
+    <View style={styles.along}>
       <View style={styles.hint}>
         <Text style={styles.words}>{say('tv.controllerHint.holdMenuThenChooseGameControls')}</Text>
       </View>
@@ -35,6 +35,7 @@ ControllerHint.displayName = 'ControllerHint';
 const styles = StyleSheet.create({
   along: {
     position: 'absolute',
+    pointerEvents: 'none',
     left: 0,
     right: 0,
     bottom: tokens.space.lg,

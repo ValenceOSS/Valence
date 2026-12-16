@@ -1,4 +1,4 @@
-import { render, userEvent } from '@testing-library/react-native';
+import { act, render, userEvent, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
@@ -351,9 +351,12 @@ describe('ShowPage', () => {
 
     expect(jest.mocked(Alert.alert).mock.calls.at(-1)?.[0]).toBe('Hide Severance?');
 
-    buttons.find((button) => button.text === 'Hide it')?.onPress?.();
-
-    expect(setHidden).toHaveBeenCalledWith({ kind: 'series', subjectId: SERIES }, true);
+    await act(() => {
+      buttons.find((button) => button.text === 'Hide it')?.onPress?.();
+    });
+    await waitFor(() => {
+      expect(setHidden).toHaveBeenCalledWith({ kind: 'series', subjectId: SERIES }, true);
+    });
   });
 
   it('offers to request more where an aired season is missing, to somebody who may', async () => {

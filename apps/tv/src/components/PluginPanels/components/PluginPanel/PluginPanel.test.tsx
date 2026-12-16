@@ -1,19 +1,12 @@
-import { render, userEvent } from '@testing-library/react-native';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { userEvent } from '@testing-library/react-native';
 import { fetchPluginSurface } from '@ValenceClient/plugins/fetchPluginSurface';
 import { actOnPluginSurface } from '@ValenceClient/plugins/actOnPluginSurface';
 import { SurfaceSchema } from '@ValenceSDK/surface/SurfaceSchema';
 import { PluginPanel } from '@ValenceTv/components/PluginPanels/components/PluginPanel/PluginPanel';
-import type { ReactNode } from 'react';
+import { drawInACache } from '@ValenceTv/testing/drawInACache';
 
 jest.mock('@ValenceClient/plugins/fetchPluginSurface', () => ({ fetchPluginSurface: jest.fn() }));
 jest.mock('@ValenceClient/plugins/actOnPluginSurface', () => ({ actOnPluginSurface: jest.fn() }));
-
-const Scope = ({ children }: { children: ReactNode }) => (
-  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-    {children}
-  </QueryClientProvider>
-);
 
 const props = {
   pluginId: 'anilist',
@@ -41,7 +34,7 @@ describe('PluginPanel', () => {
       kind: 'navigate',
       to: '/api/plugins/anilist/accounts/anilist/connect',
     });
-    const drawn = await render(<PluginPanel {...props} />, { wrapper: Scope });
+    const drawn = await drawInACache(<PluginPanel {...props} />);
 
     await userEvent.press(await drawn.findByText('Connect AniList'));
 
@@ -51,7 +44,7 @@ describe('PluginPanel', () => {
 
   it('leaves out a panel that cannot be read', async () => {
     jest.mocked(fetchPluginSurface).mockRejectedValue(new Error('Away'));
-    const drawn = await render(<PluginPanel {...props} />, { wrapper: Scope });
+    const drawn = await drawInACache(<PluginPanel {...props} />);
 
     expect(drawn.toJSON()).toBeNull();
   });
