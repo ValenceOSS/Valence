@@ -218,10 +218,12 @@ jobs:
 
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
+      # A Mac of our own keeps pnpm's store between jobs by itself, and sending it to GitHub's cache
+      # from there takes minutes, so only GitHub's runners use the cache.
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .nvmrc
-          cache: ${{ runner.os != 'macOS' && 'pnpm' || '' }}
+          cache: ${{ runner.environment == 'github-hosted' && 'pnpm' || '' }}
 
       - run: pnpm install --frozen-lockfile --filter=valence --filter=@valence/lint --filter='@valence/desktop...'
 
@@ -272,9 +274,11 @@ jobs:
         if: runner.os == 'macOS' && runner.environment == 'self-hosted'
         shell: bash
         run: |
-          if [ -d /Applications/Xcode_26.6.app ]; then
-            echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
+          if [ ! -d /Applications/Xcode_26.6.app ]; then
+            echo "::error::$RUNNER_NAME is missing Xcode 26.6 at /Applications/Xcode_26.6.app"
+            exit 1
           fi
+          echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
 
       # The certificate goes into a keychain of this job's own, made and unlocked here, where the
       # builder finds the Developer ID in it. The builder can make one itself from the certificate,

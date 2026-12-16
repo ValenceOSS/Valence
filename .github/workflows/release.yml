@@ -257,12 +257,13 @@ jobs:
   #
   # Both architectures on one Apple silicon runner: Intel is a cross-compile, and macOS runners cost
   # ten times a Linux one. The FFmpeg is valence-ffmpeg's portable build, statically linked, so the
-  # folder needs nothing else installed.
+  # folder needs nothing else installed. It runs on the Macs APPLE_RUNNER names, which build it in
+  # under three minutes with no wait, and on GitHub's macOS image where that is not set.
   transcoder-mac:
     name: 'Build: Transcoder for macOS'
     if: github.repository == 'ValenceOSS/Valence'
     needs: [verify, verify-rust, image, artefacts]
-    runs-on: macos-26
+    runs-on: ${{ vars.APPLE_RUNNER || 'macos-26' }}
     permissions:
       contents: read
     env:
@@ -277,6 +278,15 @@ jobs:
         with:
           toolchain: stable
           targets: aarch64-apple-darwin, x86_64-apple-darwin
+
+      - name: Use Xcode 26.6 on a Mac of our own
+        if: runner.environment == 'self-hosted'
+        run: |
+          if [ ! -d /Applications/Xcode_26.6.app ]; then
+            echo "::error::$RUNNER_NAME is missing Xcode 26.6 at /Applications/Xcode_26.6.app"
+            exit 1
+          fi
+          echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
 
       - name: Build both architectures
         run: |
