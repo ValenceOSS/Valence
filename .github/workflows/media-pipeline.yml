@@ -1,4 +1,4 @@
-name: Media pipeline
+name: 'Test: Media pipeline'
 
 # The deeper check, run deliberately rather than on every push.
 #
@@ -37,7 +37,7 @@ env:
 
 jobs:
   transcoder:
-    name: Build the corpus and test the transcoder
+    name: 'Test: Media pipeline'
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     # In Debian rather than on the runner's Ubuntu, because the FFmpeg Valence ships is built for

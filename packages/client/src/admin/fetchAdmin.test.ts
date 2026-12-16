@@ -1439,7 +1439,7 @@ describe('watchActiveSessions', () => {
         () => {
           expect(onSessions).toHaveBeenCalled();
         },
-        { timeout: 5_000 },
+        { timeout: 250 },
       ),
     ).rejects.toThrow();
   });

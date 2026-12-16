@@ -1,5 +1,5 @@
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { z } from 'zod';
 import { createApp } from '@ValenceServer/App';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
@@ -143,6 +143,36 @@ const signedInAsAdmin = async (
   }
 
   return cookie;
+};
+
+/**
+ * Asks for the admin overview with the clock faked, and moves it past how long the overview waits
+ * for a service, so a test of one that never answers does not sit out the real wait.
+ */
+const askedPastThePatience = async (
+  app: ReturnType<typeof build>['app'],
+  cookie: string,
+): Promise<Response> => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+
+  let isAnswered = false;
+  const asking = Promise.resolve(
+    app.request(`${BASE}/api/admin/overview`, { headers: { cookie, origin: BASE } }),
+  ).finally(() => {
+    isAnswered = true;
+  });
+
+  while (!isAnswered) {
+    await vi.advanceTimersByTimeAsync(1_000);
+    await new Promise<void>((resolve) => {
+      setImmediate(resolve);
+    });
+  }
+
+  return asking;
 };
 
 const heldOn = (id: string, deviceId: string): HeldSession => ({
@@ -1487,9 +1517,7 @@ describe('an admin page while the media service is not answering', () => {
     });
     const cookie = await signedInAsAdmin(app, auth, store, permissions);
 
-    const response = await app.request(`${BASE}/api/admin/overview`, {
-      headers: { cookie, origin: BASE },
-    });
+    const response = await askedPastThePatience(app, cookie);
 
     expect(response.status).toBe(200);
   }, 20_000);
@@ -1521,9 +1549,7 @@ describe('an admin page while the media service is not answering', () => {
     });
     const cookie = await signedInAsAdmin(app, auth, store, permissions);
 
-    const body = await (
-      await app.request(`${BASE}/api/admin/overview`, { headers: { cookie, origin: BASE } })
-    ).json();
+    const body = await (await askedPastThePatience(app, cookie)).json();
 
     expect(body).toMatchObject({
       transcoder: { toneMapping: 'unavailable', hardwareToneMaps: [] },
@@ -1536,9 +1562,7 @@ describe('an admin page while the media service is not answering', () => {
     });
     const cookie = await signedInAsAdmin(app, auth, store, permissions);
 
-    const body = await (
-      await app.request(`${BASE}/api/admin/overview`, { headers: { cookie, origin: BASE } })
-    ).json();
+    const body = await (await askedPastThePatience(app, cookie)).json();
 
     expect(body).toMatchObject({ transcoder: { isReachable: false } });
   }, 20_000);

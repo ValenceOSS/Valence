@@ -1,12 +1,13 @@
-name: Dev image
+name: 'Deploy: Dev image'
 
-# Builds the images from main every time something is merged, so what has just landed can be pulled
-# and tried without waiting for a release.
+# Builds the images from main when somebody asks, from the Run workflow button on this workflow's
+# page or with `gh workflow run dev-image.yml`, so what has landed can be pulled and tried without
+# waiting for a release.
 #
 # A dev image is tagged for the release it is on the way to — `0.3.1-dev` — and moves with every
-# merge until that release is cut, alongside `dev`, which always means the newest, and `sha-3a2e85d`,
+# build until that release is cut, alongside `dev`, which always means the newest, and `sha-3a2e85d`,
 # which is that one commit. It is never `latest`: that tag belongs to a release and to nothing else,
-# so a server following it cannot be moved onto unreleased code by a merge. The release itself is
+# so a server following it cannot be moved onto unreleased code by a build. The release itself is
 # built by release.yml, and an image somebody asked for by hand from a pull request by
 # nightly-image.yml.
 #
@@ -18,22 +19,7 @@ name: Dev image
 # sites, notes, and the workflows that belong to other pipelines. Anything else, this file included,
 # builds.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'apps/docs/**'
-      - 'apps/landing/**'
-      - 'apps/metrics/**'
-      - '.github/workflows/metrics.yml'
-      - '**/*.md'
-      - '.github/workflows/nightly-image.yml'
-      - '.github/workflows/prune-images.yml'
-      - '.github/workflows/media-pipeline.yml'
-      - '.github/workflows/desktop-dev.yml'
-      - '.github/workflows/release.yml'
-      - '.github/workflows/release-please.yml'
-      - 'release-please-config.json'
-      - '.release-please-manifest.json'
+  workflow_dispatch:
 
 concurrency:
   group: dev-image-${{ github.ref }}
@@ -41,16 +27,16 @@ concurrency:
 
 jobs:
   version:
-    name: Work out the next version
-    if: github.repository == 'ValenceOSS/Valence'
+    name: 'Release: Work out the next version'
+    if: github.repository == 'ValenceOSS/Valence' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/next-version.yml
     permissions:
       contents: read
       pull-requests: read
 
   image:
-    name: Image (${{ matrix.image.name }})
-    if: github.repository == 'ValenceOSS/Valence'
+    name: 'Build: Image (${{ matrix.image.name }})'
+    if: github.repository == 'ValenceOSS/Valence' && github.ref == 'refs/heads/main'
     needs: version
     # Two images from one repository: Valence itself, and the optional requests service beside it.
     # Each is built on runners of its own with caches of its own, since they share nothing but

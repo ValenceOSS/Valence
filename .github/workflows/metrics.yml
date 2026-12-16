@@ -1,4 +1,4 @@
-name: Metrics site
+name: 'Deploy: Metrics site'
 
 # Builds metrics.getvalence.app, the public statistics site, whenever it or what it is built from
 # changes on main, and puts it on its server: the image goes to GHCR, then the server is told over
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   image:
-    name: Build and push the image
+    name: 'Build: Metrics image'
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     permissions:
@@ -60,7 +60,7 @@ jobs:
           provenance: false
 
   deploy:
-    name: Deploy to the server
+    name: 'Deploy: Metrics site'
     if: github.repository == 'ValenceOSS/Valence'
     needs: image
     runs-on: ubuntu-24.04

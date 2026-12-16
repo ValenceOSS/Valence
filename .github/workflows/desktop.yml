@@ -1,10 +1,10 @@
-name: Desktop app
+name: 'Build: Desktop app'
 
 # Builds the desktop app's installers, so a release has something to attach.
 #
 # A workflow of its own, called by release.yml, because it needs a different operating system and
 # so that it can be run by hand to prove the app still packages without cutting a release. To build
-# only some platforms, for trying a branch out, start desktop-test-build.yml instead. It runs on
+# only some platforms, for trying a branch out, untick the others when starting it. It runs on
 # a release and when somebody starts it, and on nothing else: four runners, one of them a macOS one,
 # is not a cost every pull request should carry.
 #
@@ -42,10 +42,18 @@ on:
         description: Branch or commit to build the source from, where it should not be the tag itself
         required: false
         default: ''
-      platforms:
-        description: Which of Windows, macOS and Linux to build, separated by commas, or empty for all three
-        required: false
-        default: ''
+      windows:
+        description: Windows
+        type: boolean
+        default: true
+      macos:
+        description: macOS
+        type: boolean
+        default: true
+      linux:
+        description: Linux
+        type: boolean
+        default: true
       dev_version:
         description: A dev channel version to stamp on it, such as 1.4.0-dev.12, or empty for none
         required: false
@@ -82,7 +90,7 @@ permissions:
 
 jobs:
   # Which platforms to build: all three for a release or a run started here, and whichever were
-  # ticked for a test build started from desktop-test-build.yml. A matrix cannot be trimmed by an
+  # ticked when it was started by hand. A matrix cannot be trimmed by an
   # input directly, so the rows are written out here and the ones asked for handed to the build.
   #
   # Linux is two rows, each on a runner of its own processor: an AppImage holds one architecture,
@@ -104,12 +112,14 @@ jobs:
     steps:
       - id: chosen
         env:
-          ASKED: ${{ inputs.platforms }}
+          ASKED: ${{ github.event_name == 'workflow_dispatch' && format('{0},{1},{2}', inputs.windows && 'Windows' || '', inputs.macos && 'macOS' || '', inputs.linux && 'Linux' || '') || inputs.platforms }}
+          MAC_RUNNER: ${{ vars.DESKTOP_MAC_RUNNER || 'macos-26' }}
         run: |
-          include=$(jq -c --arg asked "$ASKED" '
+          include=$(jq -c --arg asked "$ASKED" --arg mac "$MAC_RUNNER" '
             ($asked | split(",") | map(select(. != ""))) as $wanted
-            | [.[] | select($asked == "" or (.platform as $platform | $wanted | index($platform)))
-                   | .files |= join("\n")]' <<'ROWS'
+            | [.[] | select(($wanted | length) == 0 or (.platform as $platform | $wanted | index($platform)))
+                   | .files |= join("\n")
+                   | if .platform == "macOS" then .runner = $mac else . end]' <<'ROWS'
           [
             {
               "name": "Windows",
@@ -208,12 +218,14 @@ jobs:
 
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
+      # A Mac of our own keeps pnpm's store between jobs by itself, and sending it to GitHub's cache
+      # from there takes minutes, so only GitHub's runners use the cache.
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: ${{ runner.environment == 'github-hosted' && 'pnpm' || '' }}
 
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter=valence --filter=@valence/lint --filter='@valence/desktop...'
 
       # The app's own package.json says 0.0.0, since versions are cut by release-please rather than
       # written into packages. The installer is named for the release it belongs to, so the version
@@ -255,6 +267,18 @@ jobs:
       - name: Build the native module
         if: matrix.native != ''
         run: pnpm --filter @valence/desktop run native ${{ matrix.native }}
+
+      # Our own Macs keep the Xcode the TestFlight builds use beside the system's command-line tools,
+      # which have no actool, so the builder is pointed at it as those builds are.
+      - name: Use the Xcode our own Macs keep
+        if: runner.os == 'macOS' && runner.environment == 'self-hosted'
+        shell: bash
+        run: |
+          if [ ! -d /Applications/Xcode_26.6.app ]; then
+            echo "::error::$RUNNER_NAME is missing Xcode 26.6 at /Applications/Xcode_26.6.app"
+            exit 1
+          fi
+          echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
 
       # The certificate goes into a keychain of this job's own, made and unlocked here, where the
       # builder finds the Developer ID in it. The builder can make one itself from the certificate,
@@ -336,3 +360,12 @@ jobs:
           name: valence-desktop-${{ matrix.artefact }}
           path: ${{ matrix.files }}
           if-no-files-found: error
+
+      # A Mac of our own keeps what a job leaves behind, unlike GitHub's, which is thrown away. The
+      # signing keychain made above, and the notarising key, go when the job does.
+      - name: Take the signing keychain away again
+        if: always() && matrix.name == 'macOS' && env.IS_SIGNED == 'true'
+        shell: bash
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2> /dev/null || true
+          rm -rf "$RUNNER_TEMP/notarising"

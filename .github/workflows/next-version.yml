@@ -1,4 +1,4 @@
-name: Next version
+name: 'Release: Next version'
 
 # Works out the release that main is on the way to, for the dev builds to be named after: the dev
 # images in dev-image.yml and the desktop app's dev channel in desktop-dev.yml. One answer, asked for
@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   version:
-    name: Work out the next version
+    name: 'Release: Work out the next version'
     runs-on: ubuntu-24.04
 
     permissions:

@@ -1,4 +1,4 @@
-name: Phone app to TestFlight
+name: 'Deploy: Phone app to TestFlight'
 
 # Builds the phone app on one of GitHub's macOS runners and uploads it to TestFlight.
 #

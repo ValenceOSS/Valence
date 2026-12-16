@@ -971,19 +971,25 @@ describe('VideoPlayer', () => {
   });
 
   it('reconnects once the server answers again, asking for a session from where it was', async () => {
-    attachMock.mockRejectedValueOnce({ category: 1, code: 1002 });
-    renderInAnAddress(<VideoPlayer media={media} startSeconds={600} onClose={vi.fn()} />);
+    vi.useFakeTimers({ shouldAdvanceTime: true });
 
-    expect(await screen.findByText('Reconnecting…')).toBeInTheDocument();
+    try {
+      attachMock.mockRejectedValueOnce({ category: 1, code: 1002 });
+      renderInAnAddress(<VideoPlayer media={media} startSeconds={600} onClose={vi.fn()} />);
 
-    await waitFor(
-      () => {
+      expect(await screen.findByText('Reconnecting…')).toBeInTheDocument();
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(3_000);
+      });
+      await waitFor(() => {
         expect(startMock).toHaveBeenCalledTimes(2);
-      },
-      { timeout: 5000 },
-    );
-    expect(startMock.mock.calls.at(-1)?.[3]).toBe(600);
-    expect(reportMock).not.toHaveBeenCalled();
+      });
+      expect(startMock.mock.calls.at(-1)?.[3]).toBe(600);
+      expect(reportMock).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('says it could not reach the server once it has waited long enough, and offers to try again', async () => {
@@ -1666,27 +1672,34 @@ describe('VideoPlayer', () => {
         plan: { ...transcodingPlan, video: { kind: 'passthrough', reason } },
       },
     });
-    renderInAnAddress(<VideoPlayer media={media} startSeconds={600} onClose={vi.fn()} />);
-    await settled();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
 
-    const element = screen.getByLabelText('Arrival');
-    const stream = fakeMediaElement(element);
+    try {
+      renderInAnAddress(<VideoPlayer media={media} startSeconds={600} onClose={vi.fn()} />);
+      await settled();
 
-    stream.loaded({ duration: 7200, seekableTo: 7200 });
-    stream.playTo(600);
-    stream.playTo(605);
-    stream.playTo(100);
+      const element = screen.getByLabelText('Arrival');
+      const stream = fakeMediaElement(element);
 
-    Object.defineProperty(element, 'error', { configurable: true, value: { code: 2 } });
-    fireEvent.error(element);
+      stream.loaded({ duration: 7200, seekableTo: 7200 });
+      stream.playTo(600);
+      stream.playTo(605);
+      stream.playTo(100);
 
-    expect(await screen.findByText('Reconnecting…')).toBeInTheDocument();
-    await waitFor(
-      () => {
+      Object.defineProperty(element, 'error', { configurable: true, value: { code: 2 } });
+      fireEvent.error(element);
+
+      expect(await screen.findByText('Reconnecting…')).toBeInTheDocument();
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(3_000);
+      });
+      await waitFor(() => {
         expect(startMock.mock.calls.at(-1)?.[3]).toBe(100);
-      },
-      { timeout: 5000 },
-    );
+      });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('keeps the place it was asked to start at when it reloads a file slow to answer', async () => {

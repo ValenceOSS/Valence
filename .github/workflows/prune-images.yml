@@ -1,4 +1,4 @@
-name: Prune images
+name: 'Deploy: Prune old images'
 
 # Deletes old commit and nightly images from the registry, and the untagged images they leave
 # behind, and nothing else.
@@ -37,7 +37,7 @@ concurrency:
 
 jobs:
   prune:
-    name: Prune old commit images
+    name: 'Deploy: Prune old commit images'
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
 

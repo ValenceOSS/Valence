@@ -48,5 +48,8 @@
       "dependsOn": ["^build"]
     },
     "lint": {}
+  },
+  "remoteCache": {
+    "signature": true
   }
 }

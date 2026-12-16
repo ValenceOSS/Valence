@@ -10,11 +10,11 @@ Updating Valence means pulling a newer image and recreating the container. The d
 
 Three kinds of image are published, and only one of them is `latest`.
 
-| Tag                                 | What it is                                                      | When it is built                       |
-| ----------------------------------- | --------------------------------------------------------------- | -------------------------------------- |
-| `latest`, `1.0.0`, `1.0`, `1`       | A release                                                       | When a release is cut                  |
-| `1.0.1-dev`, `dev`, `sha-3a2e85d`   | The newest `main`, unreleased                                   | Every time something is merged         |
-| `3a2e85d-nightly`, `pr-123-nightly` | A build somebody asked for by hand, usually from a pull request | When the Nightly image workflow is run |
+| Tag                                 | What it is                                                      | When it is built                               |
+| ----------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- |
+| `latest`, `1.0.0`, `1.0`, `1`       | A release                                                       | When a release is cut                          |
+| `1.0.1-dev`, `dev`, `sha-3a2e85d`   | The newest `main`, unreleased                                   | When a maintainer builds one from main         |
+| `3a2e85d-nightly`, `pr-123-nightly` | A build somebody asked for by hand, usually from a pull request | When the Deploy: Preview image workflow is run |
 
 The version numbers in the table are examples of the pattern, not the current release.
 

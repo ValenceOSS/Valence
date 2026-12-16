@@ -1,4 +1,4 @@
-name: Android phone APK
+name: 'Build: Android phone APK'
 
 # Builds the phone app for Android as an APK, for installing by hand outside Google Play, and attaches
 # it to a release as valence-android.apk.

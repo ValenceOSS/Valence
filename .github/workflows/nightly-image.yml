@@ -1,4 +1,4 @@
-name: Nightly image
+name: 'Deploy: Preview image'
 
 # Builds an image by hand, from a pull request or any branch, tag or sha, so a change can be run
 # somewhere real before it merges.
@@ -35,7 +35,7 @@ concurrency:
 
 jobs:
   source:
-    name: Work out what to build
+    name: 'Build: Work out what to build'
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
 
@@ -68,7 +68,7 @@ jobs:
           REF: ${{ inputs.ref }}
 
   image:
-    name: Image (${{ matrix.image.name }})
+    name: 'Build: Image (${{ matrix.image.name }})'
     if: github.repository == 'ValenceOSS/Valence'
     needs: source
     # Two images from one repository: Valence itself, and the optional requests service beside it.
