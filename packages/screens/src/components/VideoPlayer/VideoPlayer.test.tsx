@@ -293,6 +293,33 @@ const settled = async () => {
   });
 };
 
+/**
+ * Waits for what the player reads beside its session — the title, its segments, its subtitles and
+ * its frames — to have arrived for an item, so none of it lands after the test has finished.
+ *
+ * @param mediaId - Which item.
+ */
+const sideReadsArrived = async (mediaId = media.id) => {
+  await waitFor(() => {
+    expect(detailMock).toHaveBeenCalledWith(mediaId);
+    expect(segmentsMock).toHaveBeenCalledWith(mediaId);
+    expect(subtitlesMock).toHaveBeenCalledWith(mediaId);
+    expect(trickplayMock).toHaveBeenCalledWith(mediaId);
+  });
+};
+
+/**
+ * Waits for the player to have attached its stream and be ready to play, which is the last of what
+ * it does by itself on arriving, with everything it does on the way handled as it happens.
+ */
+const playable = async () => {
+  await act(async () => {
+    await vi.waitFor(() => {
+      expect(screen.getByRole('button', { name: /^(Play|Pause)$/u })).toBeEnabled();
+    });
+  });
+};
+
 const seekableTo = (element: HTMLElement, seconds: number) => {
   Object.defineProperty(element, 'seekable', {
     configurable: true,
@@ -382,11 +409,13 @@ describe('VideoPlayer', () => {
     expect(await screen.findByLabelText('Arrival')).toBeInTheDocument();
   });
 
-  it('shows a spinner while the session is starting', () => {
+  it('shows a spinner while the session is starting', async () => {
     startMock.mockReturnValue(new Promise(() => undefined));
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     expect(screen.getByRole('status', { name: 'Preparing playback' })).toBeInTheDocument();
+
+    await sideReadsArrived();
   });
 
   it('asks the server for a session for this item', async () => {
@@ -527,7 +556,9 @@ describe('VideoPlayer', () => {
 
     await settled();
     stopWatchingMock.mockClear();
-    chooseOffline(true);
+    act(() => {
+      chooseOffline(true);
+    });
     unmount();
 
     expect(stopWatchingMock).not.toHaveBeenCalled();
@@ -1327,8 +1358,8 @@ describe('VideoPlayer', () => {
 
     Object.defineProperty(element, 'paused', { configurable: true, value: true });
 
-    act(() => {
-      vi.advanceTimersByTime(30_000);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(30_000);
     });
 
     expect(heartbeatMock).toHaveBeenCalledWith('abc', false, 'client-1');
@@ -1348,8 +1379,8 @@ describe('VideoPlayer', () => {
     unmount();
     heartbeatMock.mockClear();
 
-    act(() => {
-      vi.advanceTimersByTime(60_000);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60_000);
     });
 
     expect(heartbeatMock).not.toHaveBeenCalled();
@@ -1535,7 +1566,7 @@ describe('VideoPlayer', () => {
     }
   });
 
-  it('does not send a keepalive stop before a session has actually started', () => {
+  it('does not send a keepalive stop before a session has actually started', async () => {
     const fetchMock = vi.fn<(input: string, options?: RequestInit) => void>();
 
     vi.stubGlobal('fetch', fetchMock);
@@ -1550,6 +1581,7 @@ describe('VideoPlayer', () => {
 
     expect(stopWatchingMock).toHaveBeenCalledWith('client-1', true);
 
+    await sideReadsArrived();
     vi.unstubAllGlobals();
   });
 
@@ -1563,11 +1595,13 @@ describe('VideoPlayer', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  it('disables the transport until playback is ready', () => {
+  it('disables the transport until playback is ready', async () => {
     startMock.mockReturnValue(new Promise(() => undefined));
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     expect(screen.getByRole('button', { name: 'Play' })).toBeDisabled();
+
+    await sideReadsArrived();
   });
 
   it('shows a running position against the length of the film', async () => {
@@ -1880,7 +1914,10 @@ describe('VideoPlayer', () => {
 
     expect(screen.queryByRole('img', { name: /Preview at/ })).not.toBeInTheDocument();
 
-    pending(null);
+    await act(async () => {
+      pending(null);
+      await Promise.resolve();
+    });
   });
 
   it("drops the previous item's stats when another is played", async () => {
@@ -1902,6 +1939,8 @@ describe('VideoPlayer', () => {
     );
 
     expect(screen.queryByText('Transcode')).not.toBeInTheDocument();
+
+    await sideReadsArrived('media-2');
   });
 
   it('stops a session that arrived after the viewer had already moved on', async () => {
@@ -2150,14 +2189,16 @@ describe('VideoPlayer', () => {
       await screen.findByRole('menuitemradio', { name: 'English \u00b7 5.1 \u00b7 AC3' }),
     );
 
-    await vi.waitFor(() => expect(order).toContain('teardown started'), { timeout: 5_000 });
+    await waitFor(() => {
+      expect(order).toContain('teardown started');
+    });
 
     expect(order.filter((step) => step === 'attach')).toHaveLength(1);
 
     releaseTeardown();
 
-    await vi.waitFor(() => expect(order.filter((step) => step === 'attach')).toHaveLength(2), {
-      timeout: 5_000,
+    await waitFor(() => {
+      expect(order.filter((step) => step === 'attach')).toHaveLength(2);
     });
 
     expect(order.indexOf('teardown finished')).toBeLessThan(order.lastIndexOf('attach'));
@@ -2188,10 +2229,12 @@ describe('VideoPlayer', () => {
     });
   });
 
-  it('shows the full spinner when there is no frame to hold', () => {
+  it('shows the full spinner when there is no frame to hold', async () => {
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     expect(screen.getByRole('status', { name: 'Preparing playback' })).toBeInTheDocument();
+
+    await settled();
   });
 
   it('mutes and unmutes the media element itself', async () => {
@@ -2747,8 +2790,9 @@ describe('VideoPlayer', () => {
     try {
       renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
 
-      const element = await screen.findByLabelText('Arrival');
+      await playable();
 
+      const element = screen.getByLabelText('Arrival');
       fireEvent.play(element);
 
       for (const seconds of [1, 2, 3, 4]) {
@@ -2760,8 +2804,8 @@ describe('VideoPlayer', () => {
         fireEvent.timeUpdate(element);
       }
 
-      act(() => {
-        vi.advanceTimersByTime(4000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000);
       });
 
       expect(stageOf(screen.getByLabelText('Arrival')).className).toContain('cursor-none');
@@ -2778,12 +2822,13 @@ describe('VideoPlayer', () => {
         <VideoPlayer media={media} onClose={vi.fn()} isImmersive />,
       );
 
-      const element = await screen.findByLabelText('Arrival');
+      await playable();
 
+      const element = screen.getByLabelText('Arrival');
       fireEvent.play(element);
 
-      act(() => {
-        vi.advanceTimersByTime(4000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000);
       });
 
       expect(stageOf(element).className).toContain('cursor-none');
@@ -2810,8 +2855,8 @@ describe('VideoPlayer', () => {
       fireEvent.play(element);
       fireEvent.pause(element);
 
-      act(() => {
-        vi.advanceTimersByTime(11_000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(11_000);
       });
 
       expect(await screen.findByText('Paused')).toBeInTheDocument();
@@ -2841,15 +2886,16 @@ describe('VideoPlayer', () => {
 
       await settled();
 
-      const element = await screen.findByLabelText('Arrival');
+      await playable();
 
+      const element = screen.getByLabelText('Arrival');
       fireEvent.play(element);
       fireEvent.pause(element);
 
       expect(screen.queryByText('Paused')).not.toBeInTheDocument();
 
-      act(() => {
-        vi.advanceTimersByTime(11_000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(11_000);
       });
 
       expect(await screen.findByText('Paused')).toBeInTheDocument();
@@ -2878,8 +2924,8 @@ describe('VideoPlayer', () => {
 
       fireEvent.play(await screen.findByLabelText('Arrival'));
 
-      act(() => {
-        vi.advanceTimersByTime(20_000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(20_000);
       });
 
       expect(screen.queryByText('Paused')).not.toBeInTheDocument();
@@ -2894,12 +2940,13 @@ describe('VideoPlayer', () => {
     try {
       renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
 
-      const element = await screen.findByLabelText('Arrival');
+      await playable();
 
+      const element = screen.getByLabelText('Arrival');
       fireEvent.play(element);
 
-      act(() => {
-        vi.advanceTimersByTime(4000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000);
       });
 
       const stage = stageOf(screen.getByLabelText('Arrival'));
@@ -3088,12 +3135,13 @@ describe('VideoPlayer', () => {
     try {
       renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
 
-      const element = await screen.findByLabelText('Arrival');
+      await playable();
 
+      const element = screen.getByLabelText('Arrival');
       fireEvent.play(element);
 
-      act(() => {
-        vi.advanceTimersByTime(4000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000);
       });
 
       const stage = stageOf(element);
@@ -3120,8 +3168,9 @@ describe('VideoPlayer', () => {
     try {
       renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
 
-      const element = await screen.findByLabelText('Arrival');
+      await playable();
 
+      const element = screen.getByLabelText('Arrival');
       fireEvent.play(element);
 
       const stage = stageOf(element);
@@ -3147,7 +3196,9 @@ describe('VideoPlayer', () => {
       const actor = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) });
       renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
 
-      const element = await screen.findByLabelText('Arrival');
+      await playable();
+
+      const element = screen.getByLabelText('Arrival');
       const stage = stageOf(element);
       const tap = { clientX: 500, clientY: 250, pointerType: 'touch' };
 
@@ -3155,8 +3206,8 @@ describe('VideoPlayer', () => {
       fireEvent.play(element);
       await actor.click(screen.getByRole('button', { name: 'Settings' }));
 
-      act(() => {
-        vi.advanceTimersByTime(4000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000);
       });
 
       fireEvent.pointerDown(element, tap);
@@ -3181,12 +3232,13 @@ describe('VideoPlayer', () => {
     try {
       renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
 
-      const element = await screen.findByLabelText('Arrival');
+      await playable();
 
+      const element = screen.getByLabelText('Arrival');
       fireEvent.play(element);
 
-      act(() => {
-        vi.advanceTimersByTime(4000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000);
       });
 
       const stage = stageOf(element);
@@ -3528,13 +3580,14 @@ describe('VideoPlayer', () => {
 
       renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
 
-      const element = await screen.findByLabelText('Arrival');
+      await playable();
 
+      const element = screen.getByLabelText('Arrival');
       fireEvent.play(element);
       await actor.click(screen.getByRole('button', { name: 'Settings' }));
 
-      act(() => {
-        vi.advanceTimersByTime(6000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(6000);
       });
 
       const bar = screen.getByRole('button', { name: 'Settings' }).closest('.absolute');
@@ -4257,22 +4310,30 @@ describe('when the player is in a watch party', () => {
   });
 
   it('keeps reporting while the party is changing faster than it reports', async () => {
-    const { onReport, view, full } = await inParty();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
 
-    for (let pass = 0; pass < 10; pass += 1) {
-      view.rerender(
-        <VideoPlayer
-          media={media}
-          onClose={vi.fn()}
-          isImmersive
-          party={{ ...full, referenceSeconds: pass }}
-        />,
-      );
+    try {
+      const { onReport, view, full } = await inParty();
 
-      await new Promise((settle) => setTimeout(settle, 300));
+      for (let pass = 0; pass < 10; pass += 1) {
+        view.rerender(
+          <VideoPlayer
+            media={media}
+            onClose={vi.fn()}
+            isImmersive
+            party={{ ...full, referenceSeconds: pass }}
+          />,
+        );
+
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(300);
+        });
+      }
+
+      expect(onReport).toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
     }
-
-    expect(onReport).toHaveBeenCalled();
   });
 
   it('does not start the picture while the room is still waiting for somebody', async () => {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
@@ -128,6 +128,13 @@ const Kept = ({ opensOn }: { opensOn: string }) => {
  */
 const theList = () => screen.getByRole('navigation', { name: 'What to change' });
 
+/**
+ * Lets what the dialog reads on being drawn arrive.
+ */
+const letItsReadsArrive = async () => {
+  await act(async () => {});
+};
+
 beforeEach(() => {
   fetchMock.mockReset();
   answerWith();
@@ -146,8 +153,9 @@ afterEach(() => {
 });
 
 describe('AccountDialog', () => {
-  it('is shut when the address names no page', () => {
+  it('is shut when the address names no page', async () => {
     draw(null);
+    await letItsReadsArrive();
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
@@ -367,8 +375,9 @@ describe('what each client and server offers', () => {
     expect(notify.say).toHaveBeenCalledWith('AniList was turned off by an administrator.');
   });
 
-  it('listens for no plugin while one of Valence’s own pages is open', () => {
+  it('listens for no plugin while one of Valence’s own pages is open', async () => {
     draw('security');
+    await letItsReadsArrive();
 
     expect(withdrawn.pluginId).toBeNull();
   });

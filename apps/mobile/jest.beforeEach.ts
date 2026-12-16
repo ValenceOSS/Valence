@@ -1,5 +1,7 @@
 import { cleanup } from '@testing-library/react-native';
+import { notifyManager } from '@tanstack/react-query';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
+import { failOnConsole } from '@ValenceCore/testing/failOnConsole';
 import { letUnmountingFinish } from '@ValenceCore/testing/letUnmountingFinish';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { releaseQueryTimers } from '@ValenceClient/testing/releaseQueryTimers';
@@ -19,6 +21,8 @@ if ('prototype' in View && typeof View.prototype === 'object') {
 
 releaseQueryTimers();
 
+notifyManager.setScheduler(queueMicrotask);
+
 beforeEach(() => {
   installPlatform(aFakePlatform());
   forgetTheFakePlayer();
@@ -28,3 +32,5 @@ afterEach(async () => {
   await cleanup();
   await letUnmountingFinish();
 });
+
+failOnConsole({ beforeEach, afterEach }, console);

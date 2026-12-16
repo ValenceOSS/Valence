@@ -2,7 +2,7 @@ import type { PasswordHashing } from './PasswordHashing';
 import { betterAuth } from 'better-auth';
 import { createAuthMiddleware, APIError } from 'better-auth/api';
 import { z } from 'zod';
-import type { DBAdapter, DBAdapterInstance } from 'better-auth';
+import type { BetterAuthOptions, DBAdapter, DBAdapterInstance } from 'better-auth';
 import type { SignInAttempt } from '@ValenceServer/auth/describeSignInAttempt';
 import { deviceOfRequest } from '@ValenceServer/devices/deviceOfRequest';
 import { CALLER_HEADER } from '@ValenceServer/web/CALLER_HEADER';
@@ -42,6 +42,7 @@ type CreateAuthOptions = {
   settings: SettingsStore;
   cookieSecure: boolean;
   passwordHashing?: PasswordHashing;
+  logger?: BetterAuthOptions['logger'];
   onUserCreated?: (userId: string) => Promise<void>;
   onUserChanged?: (userId: string) => Promise<void>;
   onSignedIn?: (userId: string, at: Date) => Promise<void>;
@@ -86,7 +87,7 @@ const SIGN_OUT_PATH = '/sign-out';
  * own. Without either, a television that finished signing in was left on the sign-in screen.
  *
  * @param options - The environment, the database, the settings store, whether cookies are secure,
- * and the hooks fired when an account is made or changed, signs in, a session ends, or a reset is
+ * where the library's own warnings go in place of the console, and the hooks fired when an account is made or changed, signs in, a session ends, or a reset is
  * asked for.
  * @returns The authentication layer.
  */
@@ -96,6 +97,7 @@ const createAuth = ({
   settings,
   cookieSecure,
   passwordHashing,
+  logger,
   onUserCreated,
   onUserChanged,
   onSignedIn,
@@ -116,6 +118,7 @@ const createAuth = ({
       port: env.PORT,
       settings,
     }),
+    ...(logger === undefined ? {} : { logger }),
     emailAndPassword: {
       enabled: true,
       minPasswordLength: MINIMUM_PASSWORD_LENGTH,

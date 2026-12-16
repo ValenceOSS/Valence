@@ -13,7 +13,7 @@ import type { ShadeProps } from './Shade.types';
  * @param style - Its size and place.
  */
 const Shade = ({ flat, style }: ShadeProps) => (
-  <View style={[style, { backgroundColor: flat }]} pointerEvents="none" />
+  <View style={[style, { backgroundColor: flat, pointerEvents: 'none' }]} />
 );
 
 Shade.displayName = 'Shade';

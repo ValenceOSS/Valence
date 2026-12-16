@@ -27,15 +27,19 @@ afterEach(() => {
 });
 
 describe('DownloadsPanel', () => {
-  it('offers to go offline where files can be kept', () => {
+  it('offers to go offline where files can be kept', async () => {
     renderInAnAddress(<DownloadsPanel />);
+
+    await screen.findByText(/No downloads yet/);
 
     expect(screen.getByRole('switch', { name: 'Go offline' })).toBeInTheDocument();
   });
 
-  it('in a browser, offers no going offline', () => {
+  it('in a browser, offers no going offline', async () => {
     installATestClient({ canKeepFiles: () => false });
     renderInAnAddress(<DownloadsPanel />);
+
+    await screen.findByText(/No downloads yet/);
 
     expect(screen.queryByText('Go offline')).toBeNull();
   });
@@ -53,6 +57,8 @@ describe('DownloadsPanel', () => {
 
     renderInAnAddress(<DownloadsPanel />);
 
+    await screen.findByText(/No downloads yet/);
+
     expect(screen.getByRole('heading', { name: 'Music and audiobooks' })).toBeInTheDocument();
     expect(screen.getByText('Even In Arcadia')).toBeInTheDocument();
   });
@@ -63,6 +69,8 @@ describe('DownloadsPanel', () => {
     await theKeptListening().keep(aKeptListening());
 
     renderInAnAddress(<DownloadsPanel />);
+
+    await screen.findByText(/No downloads yet/);
 
     expect(screen.queryByRole('heading', { name: 'Music and audiobooks' })).not.toBeInTheDocument();
   });

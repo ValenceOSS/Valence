@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -155,6 +155,13 @@ const drawOn = (
     />,
   );
 
+/**
+ * Lets what a page asked the server for on opening arrive.
+ */
+const letItsReadsArrive = async () => {
+  await act(async () => {});
+};
+
 beforeEach(() => {
   fetchMock.mockReset();
   fetchMock.mockResolvedValue({ ok: true, json: () => Promise.resolve({}) });
@@ -240,24 +247,27 @@ describe('AccountArea', () => {
     expect(screen.queryByRole('button', { name: 'The name and the face' })).not.toBeInTheDocument();
   });
 
-  it('draws the sign-in and the API keys on the security page', () => {
+  it('draws the sign-in and the API keys on the security page', async () => {
     drawOn('security');
+    await letItsReadsArrive();
 
     expect(screen.getByText('Two-factor authentication')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'API keys', level: 3 })).toBeInTheDocument();
   });
 
-  it('leaves the sign-in off the security page of a shared demo account', () => {
+  it('leaves the sign-in off the security page of a shared demo account', async () => {
     isDemo.mockReturnValue(true);
 
     drawOn('security');
+    await letItsReadsArrive();
 
     expect(screen.queryByText('Two-factor authentication')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'API keys', level: 3 })).toBeInTheDocument();
   });
 
-  it('gives app passwords a card of their own only where a plugin takes them', () => {
+  it('gives app passwords a card of their own only where a plugin takes them', async () => {
     const without = drawOn('security');
+    await letItsReadsArrive();
 
     expect(
       screen.queryByRole('heading', { name: 'App passwords', level: 3 }),
@@ -266,6 +276,7 @@ describe('AccountArea', () => {
     without.unmount();
 
     drawOn('security', { appPlugins: [{ pluginId: 'music', pluginName: 'Music apps' }] });
+    await letItsReadsArrive();
 
     expect(screen.getByRole('heading', { name: 'App passwords', level: 3 })).toBeInTheDocument();
   });

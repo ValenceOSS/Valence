@@ -49,8 +49,8 @@ describe('useHandOff in a browser', () => {
     const drawn = render(<Places heading="up" told={(told) => (handOff = told)} />);
     const edge = drawn.getByLabelText('Edge');
 
-    edge.focus();
     act(() => {
+      edge.focus();
       handOff?.arrive();
     });
 
@@ -70,8 +70,8 @@ describe('useHandOff in a browser', () => {
     const target = drawn.getByLabelText('Target');
 
     nextFocusOverrides.set(edge, { right: target });
-    edge.focus();
     act(() => {
+      edge.focus();
       handOff?.arrive();
       handOff?.leave();
     });
@@ -86,8 +86,8 @@ describe('useHandOff in a browser', () => {
     );
     const edge = drawn.getByLabelText('Edge');
 
-    edge.focus();
     act(() => {
+      edge.focus();
       handOff?.arrive();
     });
 

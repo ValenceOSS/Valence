@@ -1,8 +1,8 @@
-import { fireEvent, render, userEvent } from '@testing-library/react-native';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { z } from 'zod';
 import { Shelf } from '@ValenceTv/components/Shelf/Shelf';
+import { drawInACache } from '@ValenceTv/testing/drawInACache';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
 
@@ -31,7 +31,7 @@ const FillSchema = z.object({ backgroundColor: z.string(), flex: z.number() });
 
 const NO_PROGRESS: ReadonlyMap<string, WatchProgress> = new Map();
 
-type Drawn = Awaited<ReturnType<typeof render>>;
+type Drawn = Awaited<ReturnType<typeof drawInACache>>;
 
 const progressShown = (drawn: Drawn): number[] =>
   (drawn.root?.queryAll((node) => node.props.style !== undefined) ?? []).flatMap((node) => {
@@ -42,14 +42,13 @@ const progressShown = (drawn: Drawn): number[] =>
 
 describe('Shelf', () => {
   it('names the row and shows its titles', async () => {
-    const drawn = await render(
+    const drawn = await drawInACache(
       <Shelf
         title="Recently added"
         items={[DUNE, ARRIVAL]}
         progress={NO_PROGRESS}
         onOpen={jest.fn()}
       />,
-      { wrapper: CacheScope },
     );
 
     expect(drawn.getByText('Recently added')).toBeOnTheScreen();
@@ -59,14 +58,13 @@ describe('Shelf', () => {
 
   it('says which title was chosen', async () => {
     const onOpen = jest.fn();
-    const drawn = await render(
+    const drawn = await drawInACache(
       <Shelf
         title="Recently added"
         items={[DUNE, ARRIVAL]}
         progress={NO_PROGRESS}
         onOpen={onOpen}
       />,
-      { wrapper: CacheScope },
     );
 
     await userEvent.press(drawn.getByRole('button', { name: 'Arrival' }));
@@ -76,7 +74,7 @@ describe('Shelf', () => {
 
   it('says which title select was held on', async () => {
     const onHold = jest.fn();
-    const drawn = await render(
+    const drawn = await drawInACache(
       <Shelf
         title="Continue watching"
         items={[DUNE, ARRIVAL]}
@@ -84,7 +82,6 @@ describe('Shelf', () => {
         onOpen={jest.fn()}
         onHold={onHold}
       />,
-      { wrapper: CacheScope },
     );
 
     await userEvent.longPress(drawn.getByRole('button', { name: 'Arrival' }));
@@ -94,7 +91,7 @@ describe('Shelf', () => {
 
   it('says which title the remote is on', async () => {
     const onFocus = jest.fn();
-    const drawn = await render(
+    const drawn = await drawInACache(
       <Shelf
         title="Recently added"
         items={[DUNE]}
@@ -102,7 +99,6 @@ describe('Shelf', () => {
         onOpen={jest.fn()}
         onFocus={onFocus}
       />,
-      { wrapper: CacheScope },
     );
 
     await fireEvent(drawn.getByRole('button', { name: 'Dune' }), 'focus');
@@ -123,14 +119,13 @@ describe('Shelf', () => {
         },
       ],
     ]);
-    const drawn = await render(
+    const drawn = await drawInACache(
       <Shelf
         title="Continue watching"
         items={[DUNE, ARRIVAL]}
         progress={progress}
         onOpen={jest.fn()}
       />,
-      { wrapper: CacheScope },
     );
 
     expect(progressShown(drawn)).toEqual([0.25]);
@@ -143,7 +138,7 @@ describe('Shelf', () => {
       seasonNumber: 1,
       episodeNumber: 1,
     };
-    const drawn = await render(
+    const drawn = await drawInACache(
       <Shelf
         title="Next up"
         items={[episode]}
@@ -151,7 +146,6 @@ describe('Shelf', () => {
         onOpen={jest.fn()}
         areEpisodes
       />,
-      { wrapper: CacheScope },
     );
 
     expect(drawn.getByRole('button', { name: 'Severance' })).toBeOnTheScreen();
@@ -160,14 +154,14 @@ describe('Shelf', () => {
 
   it('draws again when it is handed different titles or a different name', async () => {
     const onOpen = jest.fn();
-    const drawn = await render(
+    const drawn = await drawInACache(
       <Shelf title="Recently added" items={[DUNE]} progress={NO_PROGRESS} onOpen={onOpen} />,
-      { wrapper: CacheScope },
     );
 
     await drawn.rerender(
       <Shelf title="Just added" items={[DUNE, ARRIVAL]} progress={NO_PROGRESS} onOpen={onOpen} />,
     );
+    await drawn.settled();
 
     expect(drawn.getByText('Just added')).toBeOnTheScreen();
     expect(drawn.getByRole('button', { name: 'Arrival' })).toBeOnTheScreen();
@@ -175,9 +169,8 @@ describe('Shelf', () => {
 
   it('keeps what it drew when handed the same titles again in a new list', async () => {
     const onOpen = jest.fn();
-    const drawn = await render(
+    const drawn = await drawInACache(
       <Shelf title="Recently added" items={[DUNE]} progress={NO_PROGRESS} onOpen={onOpen} />,
-      { wrapper: CacheScope },
     );
 
     await drawn.rerender(
@@ -188,6 +181,7 @@ describe('Shelf', () => {
         onOpen={onOpen}
       />,
     );
+    await drawn.settled();
 
     expect(drawn.getByRole('button', { name: 'Dune' })).toBeOnTheScreen();
   });

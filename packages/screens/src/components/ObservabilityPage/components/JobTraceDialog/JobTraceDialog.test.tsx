@@ -1,6 +1,6 @@
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchJobHistoryIssues } from '@ValenceClient/admin/fetchAdmin';
@@ -216,7 +216,9 @@ describe('JobTraceDialog', () => {
       expect(await screen.findByText('Line a')).toBeInTheDocument();
       expect(screen.queryByText('Read another folder')).not.toBeInTheDocument();
 
-      await vi.advanceTimersByTimeAsync(2100);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2100);
+      });
 
       expect(await screen.findByText('Read another folder')).toBeInTheDocument();
       expect(
@@ -231,7 +233,9 @@ describe('JobTraceDialog', () => {
 
       expect(await screen.findByText('Line a')).toBeInTheDocument();
 
-      await vi.advanceTimersByTimeAsync(6000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(6000);
+      });
 
       expect(fetchLogs).toHaveBeenCalledTimes(1);
       expect(fetchJobRun).toHaveBeenCalledTimes(1);

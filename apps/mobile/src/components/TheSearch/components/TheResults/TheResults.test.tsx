@@ -1,6 +1,10 @@
 import { render, userEvent, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fetchItemsAcross, fetchLibraryItems } from '@ValenceClient/library/fetchLibrary';
+import {
+  fetchItemsAcross,
+  fetchLibraries,
+  fetchLibraryItems,
+} from '@ValenceClient/library/fetchLibrary';
 import { askedOfEachLibrary } from '@ValenceClient/testing/askedOfEachLibrary';
 import { MediaSummarySchema } from '@ValenceContracts/schemas/Library';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
@@ -45,6 +49,7 @@ const theResults = (onLookAt = jest.fn(), onLookAtShow = jest.fn()) =>
   );
 
 beforeEach(() => {
+  jest.mocked(fetchLibraries).mockReset().mockResolvedValue([]);
   jest.mocked(fetchLibraryItems).mockReset();
   jest
     .mocked(fetchItemsAcross)

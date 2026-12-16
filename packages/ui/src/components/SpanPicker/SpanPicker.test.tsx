@@ -61,4 +61,21 @@ describe('SpanPicker', () => {
   it('sets a display name so devtools can identify it', () => {
     expect(SpanPicker.displayName).toBe('SpanPicker');
   });
+  it('names each tick once when there are fewer readings than ticks', () => {
+    render(
+      <SpanPicker
+        values={[1, 2]}
+        ceiling={2}
+        span={{ start: 0, end: 1 }}
+        onSpanChange={vi.fn()}
+        tickOf={(at) => `tick ${String(at)}`}
+        label="Which part of the week the chart shows"
+      />,
+    );
+
+    expect(screen.getAllByText(/^tick /u).map((tick) => tick.textContent)).toEqual([
+      'tick 0',
+      'tick 1',
+    ]);
+  });
 });

@@ -9,6 +9,7 @@ import { keepTheSessionToken } from '@ValenceTv/platform/theSessionToken';
 import { holdTheSession } from '@ValenceTv/session/holdTheSession';
 import { signOutHere } from '@ValenceTv/session/signOutHere';
 import { TheWayIn } from '@ValenceTv/screens/TheWayIn/TheWayIn';
+import { letTheCacheSettle } from '@ValenceTv/testing/letTheCacheSettle';
 import type { Leaving } from '@ValenceTv/components/Flight/Flight.types';
 import type { SessionUser } from '@ValenceContracts/schemas/Session';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
@@ -286,6 +287,7 @@ describe('TheWayIn', () => {
     await act(async () => {
       await cache.refetchQueries();
     });
+    await letTheCacheSettle(cache);
 
     expect(drawn.getByText('Signed in as Marques')).toBeTruthy();
     expect(drawn.queryByText('Could not reach http://valence.local:8420')).toBeNull();

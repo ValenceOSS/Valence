@@ -358,24 +358,30 @@ describe('WatchPage', () => {
       drawn.player?.onEnded?.();
     });
 
-    await vi.waitFor(() => {
-      expect(drawn.player?.media.id).toBe(second.id);
+    await act(async () => {
+      await vi.waitFor(() => {
+        expect(drawn.player?.media.id).toBe(second.id);
+      });
     });
 
     act(() => {
       drawn.player?.onEnded?.();
     });
 
-    await vi.waitFor(() => {
-      expect(drawn.player?.stillWatching).toBeDefined();
+    await act(async () => {
+      await vi.waitFor(() => {
+        expect(drawn.player?.stillWatching).toBeDefined();
+      });
     });
 
     act(() => {
       drawn.player?.stillWatching?.onStop();
     });
 
-    await vi.waitFor(() => {
-      expect(window.location.pathname).not.toContain('/watch/');
+    await act(async () => {
+      await vi.waitFor(() => {
+        expect(window.location.pathname).not.toContain('/watch/');
+      });
     });
     expect(window.location.search).toContain(second.id);
   });
@@ -528,12 +534,14 @@ describe('WatchPage', () => {
       drawn.player?.onClose?.();
     });
 
-    await vi.waitFor(
-      () => {
-        expect(window.location.pathname).toBe('/');
-      },
-      { timeout: 5_000 },
-    );
+    await act(async () => {
+      await vi.waitFor(
+        () => {
+          expect(window.location.pathname).toBe('/');
+        },
+        { timeout: 5_000 },
+      );
+    });
 
     expect(window.location.search).toContain(`item=${ARRIVAL.id}`);
   });
@@ -573,8 +581,10 @@ describe('WatchPage', () => {
 
       renderInAShell(<WatchPage />, { known, watchParty: party.watchParty });
 
-      await vi.waitFor(() => {
-        expect(drawn.player).not.toBeNull();
+      await act(async () => {
+        await vi.waitFor(() => {
+          expect(drawn.player).not.toBeNull();
+        });
       });
       act(() => {
         drawn.player?.onEnded?.();
@@ -592,8 +602,10 @@ describe('WatchPage', () => {
         watchParty: party.watchParty,
       });
 
-      await vi.waitFor(() => {
-        expect(drawn.player?.willCarryOn).toBe(true);
+      await act(async () => {
+        await vi.waitFor(() => {
+          expect(drawn.player?.willCarryOn).toBe(true);
+        });
       });
       act(() => {
         drawn.player?.onEnded?.();
@@ -611,8 +623,10 @@ describe('WatchPage', () => {
         watchParty: party.watchParty,
       });
 
-      await vi.waitFor(() => {
-        expect(drawn.player).not.toBeNull();
+      await act(async () => {
+        await vi.waitFor(() => {
+          expect(drawn.player).not.toBeNull();
+        });
       });
 
       expect(drawn.player?.willCarryOn).toBe(false);
@@ -633,8 +647,10 @@ describe('WatchPage', () => {
         watchParty: party.watchParty,
       });
 
-      await vi.waitFor(() => {
-        expect(drawn.player).not.toBeNull();
+      await act(async () => {
+        await vi.waitFor(() => {
+          expect(drawn.player).not.toBeNull();
+        });
       });
 
       expect(drawn.player?.episodes).toEqual([]);
@@ -668,8 +684,10 @@ describe('WatchPage', () => {
         watcher,
       });
 
-      await vi.waitFor(() => {
-        expect(drawn.player).not.toBeNull();
+      await act(async () => {
+        await vi.waitFor(() => {
+          expect(drawn.player).not.toBeNull();
+        });
       });
       act(() => {
         drawn.player?.onEnded?.();
@@ -678,8 +696,10 @@ describe('WatchPage', () => {
         drawn.player?.onEnded?.();
       });
 
-      await vi.waitFor(() => {
-        expect(drawn.player?.stillWatching).toBeDefined();
+      await act(async () => {
+        await vi.waitFor(() => {
+          expect(drawn.player?.stillWatching).toBeDefined();
+        });
       });
       act(() => {
         drawn.player?.stillWatching?.onStop();

@@ -23,6 +23,8 @@ type MemoryUserRow = { id: string; role?: string };
 
 type MemorySessionRow = { id: string; token: string; ipAddress?: string | null };
 
+type LoggedLine = { level: string; message: string };
+
 /**
  * Builds the empty tables the in-memory auth adapter works against, one per table the auth library
  * expects to find, so that a fresh store is a fresh store rather than one carrying the last test's
@@ -55,7 +57,8 @@ const emptyStore = (): {
 /**
  * Builds an authentication layer and settings store held in memory, so the HTTP surface can be
  * tested without Postgres. Models the behaviour the routes depend on — signing up, signing in,
- * sessions, missing accounts — and nothing else.
+ * sessions, missing accounts — and nothing else. What the library would have written to the console
+ * about a refusal is kept with the rest of the state instead, where a test can read it.
  *
  * @param overrides - Anything to start with, such as accounts that already exist.
  * @returns The authentication layer, its settings store, and the state behind them.
@@ -71,8 +74,10 @@ const createMemoryAuth = (
   sessionsStarted: { sessionId: string; userAgent: string | null }[];
   sessionsEnded: string[];
   codesIssued: { userCode: string; userAgent: string | null }[];
+  logged: LoggedLine[];
   store: ReturnType<typeof emptyStore>;
 } => {
+  const logged: LoggedLine[] = [];
   const sessionsStarted: { sessionId: string; userAgent: string | null }[] = [];
   const sessionsEnded: string[] = [];
   const codesIssued: { userCode: string; userAgent: string | null }[] = [];
@@ -160,6 +165,11 @@ const createMemoryAuth = (
     settings,
     cookieSecure: env.COOKIE_SECURE ?? false,
     passwordHashing: { hash: hashQuickly, verify: verifyQuickly },
+    logger: {
+      log: (level, message) => {
+        logged.push({ level, message });
+      },
+    },
     onUserCreated: (userId) => {
       profiles.push(userId);
 
@@ -197,6 +207,7 @@ const createMemoryAuth = (
     sessionsStarted,
     sessionsEnded,
     codesIssued,
+    logged,
     store,
   };
 };

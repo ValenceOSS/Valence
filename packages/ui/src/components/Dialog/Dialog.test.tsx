@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent, { PointerEventsCheckLevel } from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { forgetPageCovers, isPageCovered } from '@ValenceUI/pageCover';
@@ -275,7 +275,9 @@ describe('Dialog', () => {
         writable: true,
       });
 
-      document.dispatchEvent(new Event('fullscreenchange'));
+      act(() => {
+        document.dispatchEvent(new Event('fullscreenchange'));
+      });
     };
 
     afterEach(() => {

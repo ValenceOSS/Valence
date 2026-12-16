@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_CAPTION_STYLE } from '@ValenceClient/playback/captionStyle';
@@ -155,7 +155,9 @@ describe('PlayerControls', () => {
     const user = userEvent.setup();
     const props = draw();
 
-    screen.getByRole('slider', { name: 'Seek through Arrival' }).focus();
+    act(() => {
+      screen.getByRole('slider', { name: 'Seek through Arrival' }).focus();
+    });
     await user.keyboard('{ArrowRight}{ArrowLeft}');
 
     expect(vi.mocked(props.onSkip).mock.calls).toEqual([[SKIP_SECONDS], [-SKIP_SECONDS]]);
@@ -167,7 +169,9 @@ describe('PlayerControls', () => {
     const props = propsOf();
     const { rerender } = render(<PlayerControls {...props} />);
 
-    screen.getByRole('slider', { name: 'Seek through Arrival' }).focus();
+    act(() => {
+      screen.getByRole('slider', { name: 'Seek through Arrival' }).focus();
+    });
     await user.keyboard('{Home}');
     await waitFor(() => {
       expect(props.onSeek).toHaveBeenCalledWith(0);
@@ -190,7 +194,9 @@ describe('PlayerControls', () => {
     const user = userEvent.setup();
     const props = draw({ volume: 0.5 });
 
-    screen.getByRole('slider', { name: 'Volume' }).focus();
+    act(() => {
+      screen.getByRole('slider', { name: 'Volume' }).focus();
+    });
     await user.keyboard('{ArrowRight}');
 
     expect(props.onVolumeChange).toHaveBeenCalledWith(0.51);
@@ -240,7 +246,9 @@ describe('PlayerControls', () => {
     expect(slider).toHaveAttribute('aria-valuenow', '150');
     expect(screen.getByText('150%')).toBeInTheDocument();
 
-    slider.focus();
+    act(() => {
+      slider.focus();
+    });
     await user.keyboard('{ArrowRight}');
 
     expect(onHdrBrightnessChange).toHaveBeenCalledWith(1.6);

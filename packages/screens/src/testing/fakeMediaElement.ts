@@ -1,3 +1,5 @@
+import { act } from '@testing-library/react';
+
 type FakeMediaControls = {
   loaded: (options: { seekableTo?: number; bufferedTo?: number; duration?: number }) => void;
   addTextTrack: (options?: {
@@ -128,7 +130,9 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
         define('buffered', range(bufferedTo));
       }
 
-      element.dispatchEvent(new Event('progress'));
+      act(() => {
+        element.dispatchEvent(new Event('progress'));
+      });
     },
 
     addTextTrack: ({ mode = 'showing', cues = [] } = {}) => {
@@ -142,7 +146,9 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
     presentFrame: (mediaTime) => {
       const next = frameCallbacks.shift();
 
-      next?.(0, { mediaTime });
+      act(() => {
+        next?.(0, { mediaTime });
+      });
     },
 
     popOut: () => {
@@ -163,11 +169,15 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
 
     playTo: (seconds) => {
       define('currentTime', seconds);
-      element.dispatchEvent(new Event('timeupdate'));
+      act(() => {
+        element.dispatchEvent(new Event('timeupdate'));
+      });
     },
 
     stop: () => {
-      element.dispatchEvent(new Event('ended'));
+      act(() => {
+        element.dispatchEvent(new Event('ended'));
+      });
     },
   };
 };

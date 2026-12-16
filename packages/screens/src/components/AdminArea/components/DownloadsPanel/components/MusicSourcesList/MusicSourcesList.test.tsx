@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MUSIC_SOURCE_KINDS, MUSIC_SOURCES_DEFAULTS } from '@ValenceContracts/schemas/MusicSources';
@@ -54,7 +54,11 @@ describe('MusicSourcesList', () => {
 
     renderInAnAddress(<MusicSourcesList />);
 
-    (await screen.findByRole('button', { name: 'Move Soulseek' })).focus();
+    const handle = await screen.findByRole('button', { name: 'Move Soulseek' });
+
+    act(() => {
+      handle.focus();
+    });
     await user.keyboard('{ArrowDown}');
 
     expect(changeMusicSources).toHaveBeenCalledWith({
@@ -75,6 +79,11 @@ describe('MusicSourcesList', () => {
       songs: ['soulseek', 'torrent', 'usenet'],
     });
     expect(screen.getByText('Moved to 1 of 3')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('table', { name: 'Order for songs' })).toHaveTextContent(
+        /Soulseek.*Torrent.*Usenet/u,
+      );
+    });
   });
 
   it('lists only the kinds of source the server has', async () => {

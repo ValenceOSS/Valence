@@ -122,7 +122,7 @@ describe('DialogCompanion', () => {
     });
   });
 
-  it('keeps showing what it held while the column is still leaving', () => {
+  it('keeps showing what it held while the column is still leaving, and lets it go once it has left', async () => {
     const { rerender } = render(
       <Dialog label="The server" isOpen onClose={vi.fn()}>
         <p>Accounts</p>
@@ -145,6 +145,10 @@ describe('DialogCompanion', () => {
 
     expect(screen.getByText('Their roles decide everything')).toBeInTheDocument();
     expect(screen.queryByText('Nothing to show')).not.toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(screen.queryByText('Their roles decide everything')).not.toBeInTheDocument();
+    });
   });
 
   it('lies over the dialog it came from where there is no room to stand beside it', () => {

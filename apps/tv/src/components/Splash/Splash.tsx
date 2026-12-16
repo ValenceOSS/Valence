@@ -89,7 +89,6 @@ const Splash = ({ isDone, onGone }: SplashProps) => {
 
   return (
     <Animated.View
-      pointerEvents="none"
       style={[
         StyleSheet.absoluteFill,
         styles.ground,
@@ -159,6 +158,7 @@ Splash.displayName = 'Splash';
 const styles = StyleSheet.create({
   ground: {
     backgroundColor: tokens.colours.canvas,
+    pointerEvents: 'none',
     alignItems: 'center',
     justifyContent: 'center',
   },

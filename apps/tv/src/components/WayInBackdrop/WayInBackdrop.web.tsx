@@ -10,13 +10,13 @@ import type { WayInBackdropProps } from './WayInBackdrop.types';
  * of signing in.
  */
 const WayInBackdrop = (_props: WayInBackdropProps) => (
-  <View style={[StyleSheet.absoluteFill, styles.surface]} pointerEvents="none" />
+  <View style={[StyleSheet.absoluteFill, styles.surface]} />
 );
 
 WayInBackdrop.displayName = 'WayInBackdrop';
 
 const styles = StyleSheet.create({
-  surface: { backgroundColor: tokens.colours.canvas },
+  surface: { backgroundColor: tokens.colours.canvas, pointerEvents: 'none' },
 });
 
 export { WayInBackdrop };

@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { saveChangelogSeen, readChangelogSeen } from '@ValenceScreens/admin/changelogSeen';
@@ -62,12 +62,16 @@ describe('WhatsNewInValence', () => {
     expect(screen.queryByText(/What’s new in Valence/)).not.toBeInTheDocument();
   });
 
-  it('opens the full notes and remembers it has been seen', () => {
+  it('opens the full notes and remembers it has been seen', async () => {
     saveChangelogSeen('1.8.0');
 
     const onOpenUpdates = draw(check());
 
     fireEvent.click(screen.getByRole('button', { name: 'See everything new' }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('button', { name: 'See everything new' })).not.toBeInTheDocument();
+    });
 
     expect(onOpenUpdates).toHaveBeenCalledOnce();
     expect(readChangelogSeen()).toBe('1.9.0');

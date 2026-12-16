@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import { Pressable, Text } from 'react-native';
 import { FocusFence } from '@ValenceTv/components/FocusFence/FocusFence';
 import { guideRules } from '@ValenceTv/focus/guideRules';
@@ -24,7 +24,9 @@ describe('FocusFence in a browser', () => {
       </FocusFence>,
     );
 
-    drawn.getByLabelText('Inside').focus();
+    act(() => {
+      drawn.getByLabelText('Inside').focus();
+    });
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Inside');
 
     drawn.rerender(
@@ -51,7 +53,9 @@ describe('FocusFence in a browser', () => {
     );
     const drawn = render(fenced(false));
 
-    drawn.getByLabelText('Second').focus();
+    act(() => {
+      drawn.getByLabelText('Second').focus();
+    });
     drawn.rerender(fenced(true));
     drawn.rerender(fenced(false));
 
@@ -73,9 +77,13 @@ describe('FocusFence in a browser', () => {
     );
     const drawn = render(shut(false));
 
-    drawn.getByLabelText('Inside').focus();
+    act(() => {
+      drawn.getByLabelText('Inside').focus();
+    });
     drawn.rerender(shut(true));
-    drawn.getByLabelText('Outside').focus();
+    act(() => {
+      drawn.getByLabelText('Outside').focus();
+    });
     drawn.rerender(shut(false));
 
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Outside');

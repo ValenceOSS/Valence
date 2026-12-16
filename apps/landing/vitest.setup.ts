@@ -1,10 +1,13 @@
 import '@testing-library/jest-dom/vitest';
 import { configure } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
+import { failOnConsole } from '@valence/core/src/testing/failOnConsole';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
 import '@valence/ui/src/testing/stubTheLight';
 import '@valence/ui/src/testing/stubMediaElements';
 import '@valence/ui/src/testing/stubLayout';
+import '@valence/ui/src/testing/stubCanvas';
+import '@valence/ui/src/testing/stubChartLayout';
 import { MotionGlobalConfig } from 'motion/react';
 
 class LayoutlessResizeObserver implements ResizeObserver {
@@ -60,6 +63,8 @@ if (!('IntersectionObserver' in globalThis)) {
 MotionGlobalConfig.skipAnimations = true;
 
 afterEach(tidyAfterATest);
+
+failOnConsole({ beforeEach, afterEach }, console);
 
 /**
  * Gives a screen longer to arrive than a second.

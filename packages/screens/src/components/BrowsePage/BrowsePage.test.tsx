@@ -76,9 +76,11 @@ describe('BrowsePage', () => {
     for (const section of ['shows', 'new', 'favourites']) {
       window.history.replaceState(null, '', `/${section}`);
 
-      renderInAShell(<BrowsePage />);
+      const { unmount } = renderInAShell(<BrowsePage />);
 
       expect(drawn.props?.kind).toBe(section);
+
+      unmount();
     }
   });
 

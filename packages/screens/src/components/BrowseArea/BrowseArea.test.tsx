@@ -473,7 +473,7 @@ describe('how a page of the library is laid out', () => {
 
     renderInAnAddress(<BrowseArea kind="shows" onPlay={vi.fn()} onInspect={vi.fn()} />);
 
-    await vi.waitFor(
+    await waitFor(
       () => {
         expect(
           screen.getAllByText(/^(Long Running|Already Over)$/).map((title) => title.textContent),
@@ -492,7 +492,7 @@ describe('how a page of the library is laid out', () => {
     await user.click(await screen.findByRole('button', { name: 'Decade' }));
     await user.click(await screen.findByRole('menuitemcheckbox', { name: '1990s' }));
 
-    await vi.waitFor(
+    await waitFor(
       () => {
         expect(fetchLibraryItems).toHaveBeenCalledWith(
           'library-1',

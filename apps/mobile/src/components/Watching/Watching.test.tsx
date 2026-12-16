@@ -165,6 +165,7 @@ beforeEach(() => {
   jest.mocked(isTheServerUp).mockReset().mockResolvedValue(true);
   jest.mocked(reportWhatStopped).mockReset();
   jest.mocked(reportWatchProgress).mockReset().mockResolvedValue(true);
+  jest.mocked(fetchSegments).mockReset().mockResolvedValue([]);
   jest.mocked(fetchSubtitleTracks).mockReset().mockResolvedValue([]);
   jest.mocked(fetchSubtitleCues).mockReset().mockResolvedValue(null);
   jest.mocked(fetchPlainSubtitleCues).mockReset().mockResolvedValue([]);
@@ -1610,6 +1611,9 @@ describe('Watching', () => {
     await userEvent.press(drawn.getByLabelText('Stop watching'));
 
     expect(onDone).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(drawn.queryByLabelText('Reading')).toBeNull();
+    });
   });
 
   it('stops the picture when they ask it to', async () => {

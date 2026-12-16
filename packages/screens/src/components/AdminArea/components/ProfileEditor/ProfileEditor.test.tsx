@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -97,6 +97,13 @@ const open = (profile: QualityProfile | null = null, kind: string | null = 'Film
 };
 
 /**
+ * Lets the dialog finish swapping the kind chooser for the editor.
+ */
+const letItSettle = async () => {
+  await act(async () => {});
+};
+
+/**
  * Moves to one of the dialog's tabs, since only the one showing is rendered.
  */
 const goTo = async (user: ReturnType<typeof userEvent.setup>, tab: string) => {
@@ -104,8 +111,9 @@ const goTo = async (user: ReturnType<typeof userEvent.setup>, tab: string) => {
 };
 
 describe('ProfileEditor', () => {
-  it('opens as a dialog over the profiles rather than replacing them', () => {
+  it('opens as a dialog over the profiles rather than replacing them', async () => {
     open();
+    await letItSettle();
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
@@ -310,8 +318,10 @@ describe('ProfileEditor', () => {
     });
   });
 
-  it('asks a music profile for formats and sizes an album, with nothing to say about who it is for', () => {
+  it('asks a music profile for formats and sizes an album, with nothing to say about who it is for', async () => {
     open(null, 'Music');
+    await letItSettle();
+
     expect(screen.getByRole('list', { name: 'Formats' })).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: 'Resolutions' })).not.toBeInTheDocument();
     expect(screen.getByRole('spinbutton', { name: 'Maximum (MB per album)' })).toBeInTheDocument();

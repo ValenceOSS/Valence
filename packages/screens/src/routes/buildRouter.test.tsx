@@ -32,6 +32,20 @@ describe('buildRouter', () => {
     expect(matched('/favourites')).toBe('/signed-in/shell/favourites');
   });
 
+  it('loads a page that is handed this instance’s name before drawing it, rather than mid-draw', () => {
+    const { routesById } = buildRouter();
+
+    for (const id of [
+      '/share/$token',
+      '/reset-password',
+      '/welcome/$token',
+      '/signed-in/device',
+      '/signed-in/phone-sign-in',
+    ] as const) {
+      expect(routesById[id].options.component?.preload).toBeTypeOf('function');
+    }
+  });
+
   it('has no route for the account, which is a dialog raised over whatever is showing', () => {
     expect(matched('/account')).toBe('/signed-in/shell/$');
   });

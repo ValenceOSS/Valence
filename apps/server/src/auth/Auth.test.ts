@@ -170,8 +170,8 @@ describe('createAuth', () => {
     expect(response.status).toBeGreaterThanOrEqual(400);
   });
 
-  it('rejects a wrong password', async () => {
-    const { auth } = createMemoryAuth();
+  it('rejects a wrong password, and says so in its own log rather than the console', async () => {
+    const { auth, logged } = createMemoryAuth();
     await auth.handler(post('/api/auth/sign-up/email', credentials));
 
     const response = await auth.handler(
@@ -182,6 +182,7 @@ describe('createAuth', () => {
     );
 
     expect(response.status).toBeGreaterThanOrEqual(400);
+    expect(logged).toContainEqual({ level: 'warn', message: 'Invalid password' });
   });
 
   it('issues a session cookie on sign in', async () => {

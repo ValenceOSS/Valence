@@ -35,3 +35,13 @@ if (typeof Document !== 'undefined') {
     value: () => null,
   });
 }
+
+if (typeof window !== 'undefined') {
+  for (const move of ['scroll', 'scrollBy', 'scrollTo'] as const) {
+    Object.defineProperty(window, move, {
+      configurable: true,
+      writable: true,
+      value: () => undefined,
+    });
+  }
+}

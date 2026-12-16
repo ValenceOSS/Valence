@@ -126,10 +126,19 @@ describe('Link', () => {
     );
 
     const link = screen.getByRole('link', { name: 'Arrival' });
+    const leftToTheBrowser: boolean[] = [];
+    const stayOnThisPage = (event: MouseEvent) => {
+      leftToTheBrowser.push(!event.defaultPrevented);
+      event.preventDefault();
+    };
 
-    expect(fireEvent.click(link, { metaKey: true })).toBe(true);
-    expect(fireEvent.click(link, { ctrlKey: true })).toBe(true);
-    expect(fireEvent.click(link, { button: 1 })).toBe(true);
+    document.addEventListener('click', stayOnThisPage);
+    fireEvent.click(link, { metaKey: true });
+    fireEvent.click(link, { ctrlKey: true });
+    fireEvent.click(link, { button: 1 });
+    document.removeEventListener('click', stayOnThisPage);
+
+    expect(leftToTheBrowser).toEqual([true, true, true]);
     expect(onNavigate).not.toHaveBeenCalled();
   });
 

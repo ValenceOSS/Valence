@@ -11,14 +11,14 @@ describe('DesktopShot', () => {
     ).toBeInTheDocument();
   });
 
-  it('draws a page passed in inside the real app instead', () => {
+  it('draws a page passed in inside the real app instead', async () => {
     render(
       <DesktopShot isShown here="music">
         <p>The music page</p>
       </DesktopShot>,
     );
 
-    expect(screen.getByText('The music page')).toBeInTheDocument();
+    expect(await screen.findByText('The music page')).toBeInTheDocument();
     expect(screen.queryByAltText('The Valence app on a Mac, open on its home page')).toBeNull();
   });
 

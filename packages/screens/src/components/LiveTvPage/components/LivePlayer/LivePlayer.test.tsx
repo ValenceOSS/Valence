@@ -118,8 +118,10 @@ describe('LivePlayer', () => {
       expect(attachShaka).toHaveBeenCalled();
     });
 
-    container.querySelector('video')?.dispatchEvent(new Event('playing'));
-    faults.say({ category: 1, httpStatus: 404 });
+    act(() => {
+      container.querySelector('video')?.dispatchEvent(new Event('playing'));
+      faults.say({ category: 1, httpStatus: 404 });
+    });
 
     await waitFor(() => {
       expect(watchLiveChannel).toHaveBeenCalledTimes(2);
@@ -134,7 +136,9 @@ describe('LivePlayer', () => {
       expect(attachShaka).toHaveBeenCalled();
     });
 
-    container.querySelector('video')?.dispatchEvent(new Event('playing'));
+    act(() => {
+      container.querySelector('video')?.dispatchEvent(new Event('playing'));
+    });
     fireEvent.click(await screen.findByRole('button', { name: /^Forward \d+ seconds$/ }));
 
     await waitFor(() => {
@@ -183,8 +187,10 @@ describe('LivePlayer', () => {
     try {
       const video = container.querySelector('video');
 
-      video?.dispatchEvent(new Event('playing'));
-      video?.dispatchEvent(new Event('waiting'));
+      act(() => {
+        video?.dispatchEvent(new Event('playing'));
+        video?.dispatchEvent(new Event('waiting'));
+      });
       await act(async () => {
         await vi.advanceTimersByTimeAsync(10_000);
       });

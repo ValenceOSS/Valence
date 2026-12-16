@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MEDIA_EXAMPLES } from './MEDIA_EXAMPLES';
 
@@ -14,9 +14,11 @@ describe('MEDIA_EXAMPLES', () => {
     Object.entries(MEDIA_EXAMPLES).flatMap(([name, examples]) =>
       examples.map((example): [string, typeof example] => [`${name}: ${example.title}`, example]),
     ),
-  )('draws %s', (_, example) => {
+  )('draws %s', async (_, example) => {
     const { container } = render(<>{example.render()}</>);
 
-    expect(container).not.toBeEmptyDOMElement();
+    await waitFor(() => {
+      expect(container).not.toBeEmptyDOMElement();
+    });
   });
 });

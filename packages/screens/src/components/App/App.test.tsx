@@ -1,4 +1,4 @@
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { focusManager } from '@tanstack/react-query';
 import { renderTheApp } from '@ValenceScreens/testing/renderTheApp';
 import userEvent from '@testing-library/user-event';
@@ -303,11 +303,22 @@ afterEach(() => {
 const arrive = async () => {
   for (let pass = 0; pass < 8; pass += 1) {
     await act(async () => {
-      vi.advanceTimersByTime(10_000);
-      await Promise.resolve();
-      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(10_000);
     });
   }
+};
+
+/**
+ * Presses something whose answer comes a moment later, so the answer lands while the test is still
+ * watching for it rather than in the gap after a pretend person's click has been tidied away.
+ *
+ * @param element - What is pressed.
+ */
+const press = async (element: HTMLElement) => {
+  await act(async () => {
+    fireEvent.click(element);
+    await vi.advanceTimersByTimeAsync(0);
+  });
 };
 
 beforeAll(loadEveryPage, 60_000);
@@ -413,7 +424,9 @@ describe('App routing', () => {
     const account = await screen.findByRole('dialog', { name: 'Your account' });
 
     serverState({ setup: setupComplete, session: null });
-    await actor.click(await within(account).findByRole('button', { name: /Sign out/ }));
+    const signOut = await within(account).findByRole('button', { name: /Sign out/ });
+
+    await press(signOut);
     await arrive();
 
     expect(await screen.findByText('Who’s watching?')).toBeInTheDocument();
@@ -444,7 +457,7 @@ describe('App routing', () => {
     const rail = await screen.findByRole('region', { name: 'Recently added' });
 
     await actor.click(within(rail).getByRole('link', { name: /Arrival/ }));
-    await actor.click(await screen.findByRole('button', { name: 'Play' }));
+    await press(await screen.findByRole('button', { name: 'Play' }));
 
     expect(await screen.findByRole('slider', { name: 'Seek through Arrival' })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -463,7 +476,7 @@ describe('App routing', () => {
     const rail = await screen.findByRole('region', { name: 'Recently added' });
 
     await actor.click(within(rail).getByRole('link', { name: /Arrival/ }));
-    await actor.click(await screen.findByRole('button', { name: 'Play' }));
+    await press(await screen.findByRole('button', { name: 'Play' }));
 
     const player = await screen.findByLabelText('Arrival');
 
@@ -531,13 +544,12 @@ describe('App routing', () => {
   });
 
   it('opens something chosen at random', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     serverState({ setup: setupComplete, session: { user }, ...aLibraryWithArrival });
     renderTheApp();
 
     await arrive();
 
-    await actor.click(await screen.findByRole('button', { name: 'Randomiser' }));
+    await press(await screen.findByRole('button', { name: 'Randomiser' }));
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
   });
@@ -634,8 +646,10 @@ describe('App routing', () => {
     });
     renderTheApp();
 
-    await waitFor(() => {
-      expect(socket.listeners.get('party')).toBeDefined();
+    await act(async () => {
+      await vi.waitFor(() => {
+        expect(socket.listeners.get('party')).toBeDefined();
+      });
     });
 
     act(() => {
@@ -757,7 +771,7 @@ describe('App routing', () => {
     await actor.click(within(rail).getByRole('link', { name: /Arrival/ }));
     const dialog = await screen.findByRole('dialog', { name: 'Arrival' });
 
-    await actor.click(await within(dialog).findByRole('button', { name: 'Start again' }));
+    await press(await within(dialog).findByRole('button', { name: 'Start again' }));
 
     await waitFor(() => {
       const asked = fetchMock.mock.calls.find(([input]) =>
@@ -887,7 +901,7 @@ describe('App routing', () => {
     const rail = await screen.findByRole('region', { name: 'Recently added' });
 
     await actor.click(within(rail).getByRole('link', { name: /Arrival/ }));
-    await actor.click(await screen.findByRole('button', { name: 'Play' }));
+    await press(await screen.findByRole('button', { name: 'Play' }));
     await screen.findByRole('slider', { name: 'Seek through Arrival' });
 
     expect(fetchMock).toHaveBeenCalledWith(

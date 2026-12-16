@@ -29,12 +29,7 @@ const LayersMark = ({
   label,
   ink = tokens.colours.text,
 }: LayersMarkProps) => {
-  const styles = layersStylesOf(
-    width,
-    height,
-    useLayersStacking({ arrives: isAnimated, loops }),
-    ink,
-  );
+  const styles = layersStylesOf(width, height, useLayersStacking({ arrives: isAnimated, loops }));
 
   return (
     <View
@@ -52,6 +47,7 @@ const LayersMark = ({
             key={at.toString()}
             source={picture}
             resizeMode="contain"
+            tintColor={ink}
             style={styles.layers[at]}
           />
         ))}

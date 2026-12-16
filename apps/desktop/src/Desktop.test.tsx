@@ -186,17 +186,17 @@ describe('Desktop', () => {
     expect(screen.queryByRole('button', { name: /Valence on media-box/u })).toBeNull();
   });
 
-  it('offers the servers this client was pointed at before', () => {
+  it('offers the servers this client was pointed at before', async () => {
     aClient();
     rememberServerAddress('https://demo.getvalence.app');
     rememberServerAddress(null);
 
     render(<Desktop />, { wrapper: CacheScope });
 
-    expect(screen.getByRole('button', { name: 'demo.getvalence.app' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'demo.getvalence.app' })).toBeInTheDocument();
   });
 
-  it('names this build at the foot of the screen that asks', () => {
+  it('names this build at the foot of the screen that asks', async () => {
     aClient({
       buildInfo: () => ({
         version: '1.2.0',
@@ -208,18 +208,20 @@ describe('Desktop', () => {
     render(<Desktop />, { wrapper: CacheScope });
 
     expect(
-      screen.getByText('Valence 1.2.0 (2ae1bc1) · arm64 · Electron 33.0.0 · Chromium 130.0.0'),
+      await screen.findByText(
+        'Valence 1.2.0 (2ae1bc1) · arm64 · Electron 33.0.0 · Chromium 130.0.0',
+      ),
     ).toBeInTheDocument();
   });
 
-  it('asks for an address where nothing was found on this machine', () => {
+  it('asks for an address where nothing was found on this machine', async () => {
     aClient();
 
     render(<Desktop />, { wrapper: CacheScope });
 
+    expect(await screen.findByLabelText('Server address')).toBeInTheDocument();
     expect(asking()).not.toBeNull();
     expect(screen.queryByText('Found on this machine')).toBeNull();
-    expect(screen.getByLabelText('Server address')).toBeInTheDocument();
   });
 
   it('asks on a fresh install even where nothing is answering, rather than drawing an empty shelf', async () => {
@@ -314,12 +316,17 @@ describe('Desktop', () => {
     ).toBeInTheDocument();
   });
 
-  it('draws the screen it owns in the theme somebody chose, not the one the machine prefers', () => {
+  it('draws the screen it owns in the theme somebody chose, not the one the machine prefers', async () => {
     aClient({}, null, 'dark');
 
     render(<Desktop />, { wrapper: CacheScope });
 
-    expect([asking() === null, document.documentElement.dataset['theme']]).toEqual([false, 'dark']);
+    await waitFor(() => {
+      expect([asking() === null, document.documentElement.dataset['theme']]).toEqual([
+        false,
+        'dark',
+      ]);
+    });
   });
 
   it('leaves somebody with downloads in offline mode rather than asking them again', async () => {
@@ -353,16 +360,17 @@ describe('Desktop', () => {
     expect(close.mock.calls).toEqual([[]]);
   });
 
-  it('leaves them to macOS, which draws its own traffic lights', () => {
+  it('leaves them to macOS, which draws its own traffic lights', async () => {
     document.documentElement.dataset['valencePlatform'] = 'darwin';
     aClient();
 
     render(<Desktop />, { wrapper: CacheScope });
 
+    expect(await screen.findByLabelText('Server address')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Minimise' })).not.toBeInTheDocument();
   });
 
-  it('turns maximise into restore as the window is maximised, and takes them away in full screen', () => {
+  it('turns maximise into restore as the window is maximised, and takes them away in full screen', async () => {
     document.documentElement.dataset['valencePlatform'] = 'win32';
     let tell: (frame: WindowFrame) => void = () => undefined;
     window.valence.frame.whenChanged = (listener) => {
@@ -378,7 +386,7 @@ describe('Desktop', () => {
       tell({ isMaximised: true, isFullScreen: false });
     });
 
-    expect(screen.getByRole('button', { name: 'Restore down' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Restore down' })).toBeInTheDocument();
 
     act(() => {
       tell({ isMaximised: true, isFullScreen: true });

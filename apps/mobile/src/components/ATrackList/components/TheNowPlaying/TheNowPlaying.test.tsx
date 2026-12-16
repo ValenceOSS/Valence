@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { render, waitFor } from '@testing-library/react-native';
+import { act, render, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
@@ -33,8 +33,10 @@ describe('TheNowPlaying', () => {
       { wrapper: CacheScope },
     );
 
-    thePhonesMusicPlayer().play([aTrack(3)], 0, {
-      source: { kind: 'album', id: 'arcadia', name: 'Even In Arcadia' },
+    await act(() => {
+      thePhonesMusicPlayer().play([aTrack(3)], 0, {
+        source: { kind: 'album', id: 'arcadia', name: 'Even In Arcadia' },
+      });
     });
 
     await waitFor(() => {

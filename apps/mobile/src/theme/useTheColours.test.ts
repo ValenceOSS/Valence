@@ -1,5 +1,5 @@
 import { useColorScheme } from 'react-native';
-import { renderHook } from '@testing-library/react-native';
+import { act, renderHook } from '@testing-library/react-native';
 import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { chooseTheme } from '@ValenceClient/shell/theme';
@@ -67,7 +67,9 @@ describe('useTheColours', () => {
     expect(colours.accent).toBe('#7c9cff');
     expect(colours.surface).toBe('#0b0d12');
 
-    chooseTheme('light');
+    await act(() => {
+      chooseTheme('light');
+    });
 
     expect((await renderHook(() => useTheColours())).result.current).toBe(theColours.light);
   });

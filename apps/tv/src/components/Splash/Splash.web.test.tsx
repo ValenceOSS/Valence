@@ -1,5 +1,5 @@
-import { render } from '@testing-library/react';
-import { Animated } from 'react-native';
+import { act, render } from '@testing-library/react';
+import { AccessibilityInfo, Animated } from 'react-native';
 import { Splash } from '@ValenceTv/components/Splash/Splash';
 
 describe('Splash in a browser', () => {
@@ -7,11 +7,15 @@ describe('Splash in a browser', () => {
     jest.restoreAllMocks();
   });
 
-  it('neither breathes nor fades, and is gone the moment the app is ready', () => {
+  it('neither breathes nor fades, and is gone the moment the app is ready', async () => {
     const loop = jest.spyOn(Animated, 'loop');
     const timing = jest.spyOn(Animated, 'timing');
     const onGone = jest.fn();
     const drawn = render(<Splash isDone={false} onGone={onGone} />);
+
+    await act(async () => {
+      await AccessibilityInfo.isReduceMotionEnabled();
+    });
 
     expect(onGone).not.toHaveBeenCalled();
 

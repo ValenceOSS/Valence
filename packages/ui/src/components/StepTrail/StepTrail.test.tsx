@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StepTrail } from './StepTrail';
 import type { StepTrailStep } from './StepTrail.types';
@@ -62,7 +62,7 @@ describe('StepTrail', () => {
     expect(items[2]).not.toHaveAttribute('aria-current');
   });
 
-  it('keeps a done step folded until its row is pressed, and folds it again', () => {
+  it('keeps a done step folded until its row is pressed, and folds it again', async () => {
     render(<StepTrail label="Fetching Dune" steps={STEPS} />);
 
     const row = screen.getByRole('button', { name: 'Found a release' });
@@ -78,6 +78,10 @@ describe('StepTrail', () => {
     fireEvent.click(row);
 
     expect(row).toHaveAttribute('aria-expanded', 'false');
+
+    await waitFor(() => {
+      expect(screen.queryByText('Asked three indexers')).toBeNull();
+    });
   });
 
   it('is no button for a step with nothing to unfold', () => {

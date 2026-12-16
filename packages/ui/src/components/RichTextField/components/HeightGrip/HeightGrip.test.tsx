@@ -46,7 +46,9 @@ describe('HeightGrip', () => {
 
     const grip = screen.getByRole('separator', { name: 'Height' });
 
-    grip.focus();
+    act(() => {
+      grip.focus();
+    });
     await user.keyboard('{ArrowDown}');
 
     expect(grip).toHaveAttribute('aria-valuenow', '216');

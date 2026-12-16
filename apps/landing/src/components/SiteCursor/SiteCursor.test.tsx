@@ -2,10 +2,12 @@ import { fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SiteCursor } from './SiteCursor';
 
-const pointing = (matches: boolean) =>
-  vi.fn(() => ({
-    matches,
-    media: '',
+const FINE_POINTER = '(hover: hover) and (pointer: fine)';
+
+const pointing = (isFine: boolean) =>
+  vi.fn((media: string) => ({
+    matches: isFine && media === FINE_POINTER,
+    media,
     onchange: null,
     addListener: vi.fn(),
     removeListener: vi.fn(),

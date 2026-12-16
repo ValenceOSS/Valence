@@ -1,9 +1,13 @@
 import '@testing-library/jest-dom/vitest';
 import { configure } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
+import { failOnConsole } from '@valence/core/src/testing/failOnConsole';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
+import '@valence/ui/src/testing/stubCanvas';
 
 afterEach(tidyAfterATest);
+
+failOnConsole({ beforeEach, afterEach }, console);
 
 /**
  * Gives a screen longer to arrive than a second.

@@ -1,5 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { JSDOM } from 'jsdom';
+import { afterEach, beforeEach } from 'vitest';
+import { failOnConsole } from '@valence/core/src/testing/failOnConsole';
 import { installBrowserPlatform } from './src/platform/installBrowserPlatform';
 
 /**
@@ -40,3 +42,5 @@ const restoreWebStorage = (): void => {
 restoreWebStorage();
 
 installBrowserPlatform();
+
+failOnConsole({ beforeEach, afterEach }, console);

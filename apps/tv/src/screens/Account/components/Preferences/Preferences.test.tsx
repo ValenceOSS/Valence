@@ -11,6 +11,7 @@ import { aLibrary } from '@ValenceClient/testing/aLibrary';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { somePluginContributions } from '@ValenceClient/testing/somePluginContributions';
 import { Preferences } from '@ValenceTv/screens/Account/components/Preferences/Preferences';
+import { letTheCacheSettle } from '@ValenceTv/testing/letTheCacheSettle';
 import type { View } from 'react-native';
 import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
@@ -34,7 +35,7 @@ const SHOWS = '00000000-0000-4000-8000-0000000000a2';
  * @param options - The profile, what its home page keeps off, the language and what opening tells.
  * @returns What was drawn.
  */
-const drawFor = ({
+const drawFor = async ({
   profile = aViewerProfile(),
   kept = { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] },
   language = 'fr',
@@ -72,7 +73,7 @@ const drawFor = ({
     change: jest.fn(() => Promise.resolve(true)),
   });
 
-  return render(
+  const drawn = await render(
     <QueryClientProvider client={cache}>
       <Preferences
         language={language}
@@ -87,6 +88,10 @@ const drawFor = ({
       />
     </QueryClientProvider>,
   );
+
+  await letTheCacheSettle(cache);
+
+  return drawn;
 };
 
 beforeEach(() => {

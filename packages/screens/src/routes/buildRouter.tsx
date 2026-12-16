@@ -158,21 +158,27 @@ const buildRouter = (title = say('common.valence')) => {
   const share = createRoute({
     getParentRoute: () => root,
     path: '/share/$token',
-    component: () => <SharePage name={title} />,
+    component: Object.assign(() => <SharePage name={title} />, {
+      preload: async () => SharePage.preload?.(),
+    }),
     ...carries,
   });
 
   const reset = createRoute({
     getParentRoute: () => root,
     path: '/reset-password',
-    component: () => <ResetPasswordPage name={title} />,
+    component: Object.assign(() => <ResetPasswordPage name={title} />, {
+      preload: async () => ResetPasswordPage.preload?.(),
+    }),
     validateSearch: resetSearch,
   });
 
   const welcome = createRoute({
     getParentRoute: () => root,
     path: '/welcome/$token',
-    component: () => <WelcomePage name={title} />,
+    component: Object.assign(() => <WelcomePage name={title} />, {
+      preload: async () => WelcomePage.preload?.(),
+    }),
   });
 
   const signedIn = createRoute({
@@ -224,13 +230,17 @@ const buildRouter = (title = say('common.valence')) => {
   const device = createRoute({
     getParentRoute: () => signedIn,
     path: '/device',
-    component: () => <DeviceApproval name={title} />,
+    component: Object.assign(() => <DeviceApproval name={title} />, {
+      preload: async () => DeviceApproval.preload?.(),
+    }),
   });
 
   const phone = createRoute({
     getParentRoute: () => signedIn,
     path: '/phone-sign-in',
-    component: () => <PhoneSignIn name={title} />,
+    component: Object.assign(() => <PhoneSignIn name={title} />, {
+      preload: async () => PhoneSignIn.preload?.(),
+    }),
     validateSearch: phoneSearch,
   });
 

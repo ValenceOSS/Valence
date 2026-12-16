@@ -14,6 +14,16 @@ describe('VirtualGrid', () => {
     expect(screen.getByText('Card 1')).toBeInTheDocument();
   });
 
+  it('keeps each card apart by its place itself, so a caller need not key what it draws', () => {
+    render(
+      <VirtualGrid count={3} leastCardWidth={170} rowHeight={300}>
+        {(at) => <p>{`Card ${(at + 1).toString()}`}</p>}
+      </VirtualGrid>,
+    );
+
+    expect(screen.getByText('Card 1')).toBeInTheDocument();
+  });
+
   it('draws nothing at all where there is nothing to draw', () => {
     render(
       <VirtualGrid count={0} leastCardWidth={170} rowHeight={300}>

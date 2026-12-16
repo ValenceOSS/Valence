@@ -1,4 +1,5 @@
-import { screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
@@ -101,10 +102,16 @@ describe('OnItsWayShelf', () => {
   it('draws nothing where nothing is on its way', async () => {
     held.requests = [];
 
-    renderInAnAddress(<OnItsWayShelf onAsk={vi.fn()} onOpenAll={vi.fn()} />);
+    const answers = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
-    await new Promise((resolve) => {
-      setTimeout(resolve, 50);
+    renderInAnAddress(
+      <QueryClientProvider client={answers}>
+        <OnItsWayShelf onAsk={vi.fn()} onOpenAll={vi.fn()} />
+      </QueryClientProvider>,
+    );
+
+    await waitFor(() => {
+      expect(answers.isFetching()).toBe(0);
     });
 
     expect(screen.queryByText('Requested')).not.toBeInTheDocument();

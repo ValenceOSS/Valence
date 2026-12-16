@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import {
   RouterProvider,
   createMemoryHistory,
@@ -15,7 +15,8 @@ import type { RouteComponent } from '@tanstack/react-router';
  *
  * @param component - What to render at the root.
  * @param path - Where the router starts.
- * @returns Whatever `render` returns, once the router has matched its first route.
+ * @returns Whatever `render` returns, once the router has matched its first route and what it drew
+ *   has stopped waiting on anything it loads.
  */
 const renderInDocsRouter = async (component: RouteComponent, path = '/'): Promise<RenderResult> => {
   const root = createRootRoute({ component });
@@ -29,7 +30,7 @@ const renderInDocsRouter = async (component: RouteComponent, path = '/'): Promis
 
   await router.load();
 
-  return render(<RouterProvider router={router} />);
+  return act(() => Promise.resolve(render(<RouterProvider router={router} />)));
 };
 
 export { renderInDocsRouter };

@@ -6,6 +6,7 @@ import {
   fetchItemsAcross,
   fetchLibraries,
   fetchLibraryItems,
+  fetchMediaDetail,
 } from '@ValenceClient/library/fetchLibrary';
 import { askedOfEachLibrary } from '@ValenceClient/testing/askedOfEachLibrary';
 import { fetchWatchProgress } from '@ValenceClient/playback/watchProgress';
@@ -167,6 +168,7 @@ beforeEach(() => {
   jest.mocked(fetchLibraries).mockReset();
   jest.mocked(fetchCollections).mockReset().mockResolvedValue([]);
   jest.mocked(fetchLibraryItems).mockReset();
+  jest.mocked(fetchMediaDetail).mockReset().mockResolvedValue(null);
   jest
     .mocked(fetchItemsAcross)
     .mockReset()

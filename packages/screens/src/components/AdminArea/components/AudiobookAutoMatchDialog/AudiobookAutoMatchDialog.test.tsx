@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
 import { shellContext } from '@ValenceClient/shell/shellContext';
 import { aShell } from '@ValenceClient/testing/aShell';
@@ -329,7 +329,7 @@ describe('AudiobookAutoMatchDialog', () => {
       </shellContext.Provider>,
     );
 
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(onMatched).toHaveBeenCalledOnce();
     });
     expect(screen.getByRole('button', { name: 'Match 3 audiobooks' })).toBeInTheDocument();

@@ -235,8 +235,14 @@ const TheLibrary = ({
   }, [side]);
   const [along] = useState(() => new Animated.Value(SIDES.indexOf(side)));
   const [isSliding, setIsSliding] = useState(false);
+  const slidTo = useRef(side);
 
   useEffect(() => {
+    if (slidTo.current === side) {
+      return;
+    }
+
+    slidTo.current = side;
     setIsBarAway(false);
     setIsSliding(true);
     Animated.timing(along, {

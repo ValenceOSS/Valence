@@ -23,9 +23,11 @@ describe('useSiteTheme', () => {
     systemIs(true);
     document.documentElement.setAttribute('data-theme', 'light');
 
-    const { result } = renderHook(() => useSiteTheme());
+    const { result, unmount } = renderHook(() => useSiteTheme());
 
     expect(result.current).toBe('light');
+
+    unmount();
   });
 
   it("follows the system's theme where none is chosen", () => {

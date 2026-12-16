@@ -5,9 +5,10 @@ import { toast } from 'sonner';
 import { MotionGlobalConfig } from 'motion/react';
 import { installATestClient } from './src/testing/installATestClient';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
-import { quietLateRenderWarnings } from '@valence/ui/src/testing/quietLateRenderWarnings';
+import { failOnConsole } from '@valence/core/src/testing/failOnConsole';
 import '@valence/ui/src/testing/stubMediaElements';
 import '@valence/ui/src/testing/stubLayout';
+import '@valence/ui/src/testing/stubChartLayout';
 
 /**
  * Gives the tests web storage back, on a Node that has taken it away.
@@ -279,7 +280,9 @@ if (typeof Element !== 'undefined' && !('animate' in Element.prototype)) {
 
 afterEach(tidyAfterATest);
 
-quietLateRenderWarnings(console);
+failOnConsole({ beforeEach, afterEach }, console, [
+  /You have Reduced Motion enabled on your device/u,
+]);
 
 /**
  * Takes back everything that outlives the component that made it.
