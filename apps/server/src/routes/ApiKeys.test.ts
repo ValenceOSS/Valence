@@ -252,8 +252,13 @@ describe('what a key may do', () => {
     const { asKey, mint } = await signedInWith(['account.keys', 'library.edit']);
 
     const made = await mint({ name: 'Just libraries', permissions: ['library.edit'] });
+    const answer = await asKey(made.key, '/api/libraries', 'POST', {
+      name: 'Films',
+      kind: 'movies',
+      path: '/media/films',
+    });
 
-    expect((await asKey(made.key, '/api/libraries', 'POST')).status).not.toBe(403);
+    expect(answer.status).toBe(201);
   });
 
   it('stops working the moment it is revoked', async () => {

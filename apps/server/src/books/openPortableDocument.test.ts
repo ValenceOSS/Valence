@@ -2,21 +2,36 @@ import type { Said } from '@ValenceI18n/SaidSchema';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { setLog } from 'mupdf';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { openPortableDocument } from './openPortableDocument';
 
-const A_DOCUMENT = [
-  '%PDF-1.4',
+const OBJECTS = [
   '1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj',
-  '2 0 obj<</Type/Pages/Kids[3 0 R 6 0 R]/Count 2>>endobj',
+  '2 0 obj<</Type/Pages/Kids[3 0 R 5 0 R]/Count 2>>endobj',
   '3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 100]/Contents 4 0 R>>endobj',
-  '4 0 obj<</Length 20>>stream',
-  '0 0 1 rg 0 0 99 99 re f',
-  'endstream',
-  'endobj',
-  '6 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 100]/Contents 4 0 R>>endobj',
-  'trailer<</Root 1 0 R>>',
-].join('\n');
+  ['4 0 obj<</Length 23>>stream', '0 0 1 rg 0 0 99 99 re f', 'endstream', 'endobj'].join('\n'),
+  '5 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 100]/Contents 4 0 R>>endobj',
+];
+
+const HEADER = '%PDF-1.4\n';
+
+const STARTS = OBJECTS.reduce<number[]>(
+  (starts, object, at) => [...starts, (starts[at] ?? 0) + object.length + 1],
+  [HEADER.length],
+);
+
+const A_DOCUMENT = [
+  HEADER,
+  ...OBJECTS.map((object) => `${object}\n`),
+  `xref\n0 ${(OBJECTS.length + 1).toString()}\n`,
+  '0000000000 65535 f \n',
+  ...STARTS.slice(0, OBJECTS.length).map(
+    (start) => `${start.toString().padStart(10, '0')} 00000 n \n`,
+  ),
+  `trailer<</Size ${(OBJECTS.length + 1).toString()}/Root 1 0 R>>\n`,
+  `startxref\n${(STARTS.at(-1) ?? 0).toString()}\n%%EOF\n`,
+].join('');
 
 let where = '';
 
@@ -69,17 +84,26 @@ describe('openPortableDocument', () => {
     expect(await (await openDrawn())?.readPage(-1)).toBeNull();
   });
 
-  it('will not open a file that is not a document', async () => {
+  it('will not open a file that is not a document, which MuPDF complains of as it tries', async () => {
     const wrong = join(where, 'not.pdf');
 
     await writeFile(wrong, 'this is not a document');
 
     const reasons: Said[] = [];
+    const complaints: string[] = [];
 
-    expect(await openPortableDocument(wrong, (reason) => reasons.push(reason))).toBeNull();
+    setLog((complaint) => complaints.push(complaint));
+
+    try {
+      expect(await openPortableDocument(wrong, (reason) => reasons.push(reason))).toBeNull();
+    } finally {
+      setLog(null);
+    }
+
     expect(reasons.map((reason) => reason.code)).toStrictEqual([
       'server.library.unreadable.damaged',
     ]);
+    expect(complaints).toContain('format error: cannot find version marker');
   });
 
   it('will not open a file that is not there', async () => {
