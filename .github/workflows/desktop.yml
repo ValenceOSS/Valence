@@ -105,11 +105,13 @@ jobs:
       - id: chosen
         env:
           ASKED: ${{ inputs.platforms }}
+          MAC_RUNNER: ${{ vars.DESKTOP_MAC_RUNNER || 'macos-26' }}
         run: |
-          include=$(jq -c --arg asked "$ASKED" '
+          include=$(jq -c --arg asked "$ASKED" --arg mac "$MAC_RUNNER" '
             ($asked | split(",") | map(select(. != ""))) as $wanted
             | [.[] | select($asked == "" or (.platform as $platform | $wanted | index($platform)))
-                   | .files |= join("\n")]' <<'ROWS'
+                   | .files |= join("\n")
+                   | if .platform == "macOS" then .runner = $mac else . end]' <<'ROWS'
           [
             {
               "name": "Windows",
@@ -193,6 +195,9 @@ jobs:
     runs-on: ${{ matrix.runner }}
     env:
       IS_SIGNED: ${{ secrets.MAC_CERTIFICATE_P12 != '' }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM || secrets.TURBO_TEAM }}
+      TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
     strategy:
       fail-fast: false
       matrix:
@@ -211,9 +216,9 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: ${{ runner.os != 'macOS' && 'pnpm' || '' }}
 
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter=valence --filter='@valence/desktop...'
 
       # The app's own package.json says 0.0.0, since versions are cut by release-please rather than
       # written into packages. The installer is named for the release it belongs to, so the version
@@ -242,7 +247,7 @@ jobs:
           DEV_VERSION: ${{ inputs.dev_version }}
           REPO: ${{ github.repository }}
 
-      - run: pnpm --filter @valence/desktop exec electron-vite build
+      - run: pnpm turbo run build --filter=@valence/desktop
 
       # The part of the app written in Rust, which asks Windows for a passkey. A Mac and Linux sign in
       # with one in the browser, so they build nothing and need no toolchain.
@@ -336,3 +341,12 @@ jobs:
           name: valence-desktop-${{ matrix.artefact }}
           path: ${{ matrix.files }}
           if-no-files-found: error
+
+      # A Mac of our own keeps what a job leaves behind, unlike GitHub's, which is thrown away. The
+      # signing keychain made above, and the notarising key, go when the job does.
+      - name: Take the signing keychain away again
+        if: always() && matrix.name == 'macOS' && env.IS_SIGNED == 'true'
+        shell: bash
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2> /dev/null || true
+          rm -rf "$RUNNER_TEMP/notarising"
