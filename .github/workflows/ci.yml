@@ -183,18 +183,9 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/cache
-          key: turbo-build-${{ github.sha }}
-          restore-keys: turbo-build-
+      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
       - run: pnpm typecheck
-
-      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/cache
-          key: turbo-build-${{ github.sha }}
 
   test-packages:
     name: 'Test: Packages (${{ matrix.group }})'
@@ -225,19 +216,7 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/cache
-          key: turbo-build-${{ github.sha }}
-          restore-keys: turbo-build-
-
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-light-${{ matrix.group }}-${{ github.sha }}
-          restore-keys: turbo-tests-light-${{ matrix.group }}-
-
-      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
+      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
@@ -245,18 +224,6 @@ jobs:
           key: jest-@valence/tv-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts', 'apps/tv/jest.config.ts') }}
 
       - run: pnpm turbo run test --concurrency=2 $(echo "$PACKAGES" | jq -r '.[] | "--filter=" + .')
-
-      - name: Keep the test results
-        run: |
-          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
-          for hash in $(pnpm turbo run test $(echo "$PACKAGES" | jq -r '.[] | "--filter=" + .') --dry=json | jq -r '.tasks[] | select(.task == "test") | .hash'); do
-            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
-          done
-
-      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-light-${{ matrix.group }}-${{ github.sha }}
 
   test-rust:
     name: 'Test: Rust and Kodi'
@@ -326,60 +293,66 @@ jobs:
       - run: cargo test -p valence-desktop-native
 
   test-server:
-    name: 'Test: Server'
+    name: 'Test: Server (${{ matrix.shard }}/2)'
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.packages), '@valence/server') && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-24.04' || fromJSON('["self-hosted", "valence-fast"]') }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    env:
+      VITEST_SHARD: ${{ matrix.shard }}/2
     steps:
       - *checkout
 
       - uses: ./.github/actions/setup
 
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/cache
-          key: turbo-build-${{ github.sha }}
-          restore-keys: turbo-build-
+      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
-      - run: pnpm turbo run test --filter=@valence/server -- --maxWorkers=10
+      - run: pnpm turbo run test:shard --filter=@valence/server
 
   test-screens:
-    name: 'Test: Screens'
+    name: 'Test: Screens (${{ matrix.shard }}/3)'
     needs: changes
     if: needs.changes.outputs.screens == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-24.04' || fromJSON('["self-hosted", "valence-fast"]') }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    env:
+      VITEST_SHARD: ${{ matrix.shard }}/3
     steps:
       - *checkout
 
       - uses: ./.github/actions/setup
 
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/cache
-          key: turbo-build-${{ github.sha }}
-          restore-keys: turbo-build-
+      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
-      - run: pnpm turbo run test --filter=@valence/screens -- --maxWorkers=10
+      - run: pnpm turbo run test:shard --filter=@valence/screens
 
   test-mobile:
-    name: 'Test: Mobile'
+    name: 'Test: Mobile (${{ matrix.shard }}/2)'
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.packages), '@valence/mobile') && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-24.04' || fromJSON('["self-hosted", "valence-slow"]') }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    env:
+      VITEST_SHARD: ${{ matrix.shard }}/2
     steps:
       - *checkout
 
       - uses: ./.github/actions/setup
 
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/cache
-          key: turbo-build-${{ github.sha }}
-          restore-keys: turbo-build-
+      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: apps/mobile/.jest-cache
-          key: jest-mac-@valence/mobile-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts') }}
+          key: jest-@valence/mobile-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts', 'apps/tv/jest.config.ts') }}
 
-      - run: pnpm turbo run test --filter=@valence/mobile -- --maxWorkers=3
+      - run: pnpm turbo run test:shard --filter=@valence/mobile
