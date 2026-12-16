@@ -18,6 +18,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+
 jobs:
   changes:
     name: 'Validate: What changed'
@@ -183,7 +187,8 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
+      - if: env.TURBO_TOKEN == ''
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
       - run: pnpm typecheck
 
@@ -216,7 +221,8 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
+      - if: env.TURBO_TOKEN == ''
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
@@ -308,7 +314,8 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
+      - if: env.TURBO_TOKEN == ''
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
       - run: pnpm turbo run test:shard --filter=@valence/server
 
@@ -328,7 +335,8 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
+      - if: env.TURBO_TOKEN == ''
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
       - run: pnpm turbo run test:shard --filter=@valence/screens
 
@@ -348,7 +356,8 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
+      - if: env.TURBO_TOKEN == ''
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
