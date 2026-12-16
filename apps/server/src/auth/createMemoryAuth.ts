@@ -8,6 +8,8 @@ import { LINK_SETTINGS_DEFAULTS } from '@ValenceServer/linking/LinkSettings';
 import { PRE_ROLL_DEFAULTS } from '@ValenceContracts/schemas/PreRollSettings';
 import { memoryAdapter } from 'better-auth/adapters/memory';
 import { createAuth } from './Auth';
+import { hashQuickly } from './hashQuickly';
+import { verifyQuickly } from './verifyQuickly';
 import type { ValenceAuth } from './Auth';
 import { readEnv } from '@ValenceServer/env/Env';
 import type { Env } from '@ValenceServer/env/Env';
@@ -157,6 +159,7 @@ const createMemoryAuth = (
     database: memoryAdapter(store),
     settings,
     cookieSecure: env.COOKIE_SECURE ?? false,
+    passwordHashing: { hash: hashQuickly, verify: verifyQuickly },
     onUserCreated: (userId) => {
       profiles.push(userId);
 

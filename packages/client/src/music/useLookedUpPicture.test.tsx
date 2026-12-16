@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { useLookedUpPicture } from './useLookedUpPicture';
 
 afterEach(() => {
@@ -133,12 +133,18 @@ describe('useLookedUpPicture', () => {
       vi.fn(() => Promise.resolve(new Response(null, { status: 202 }))),
     );
 
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+
     const { result } = renderHook(() => useLookedUpPicture(src, { onGivenUp }), {
       wrapper: ({ children }: { children: ReactNode }) => (
         <QueryClientProvider client={client}>{children}</QueryClientProvider>
       ),
     });
 
+    await act(() => vi.advanceTimersByTimeAsync(2_500));
     await waitFor(
       () => {
         expect(result.current).toEqual({ src: null, isLooking: false });

@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { forgetTheMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { forgetThePreviewPlayer } from '@ValenceClient/music/thePreviewPlayer';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
@@ -70,10 +70,16 @@ describe('usePreview', () => {
 
     vi.stubGlobal('fetch', fetchMock);
 
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+
     const named = '/api/music/catalogue/named-previews?title=Glue&artist=Bicep';
     const { result } = renderHook(() => usePreview(named));
 
     expect(result.current.isAvailable).toBe(false);
+    await act(() => vi.advanceTimersByTimeAsync(2_500));
     await waitFor(
       () => {
         expect(result.current.isAvailable).toBe(true);

@@ -1,3 +1,4 @@
+import type { PasswordHashing } from './PasswordHashing';
 import { betterAuth } from 'better-auth';
 import { createAuthMiddleware, APIError } from 'better-auth/api';
 import { z } from 'zod';
@@ -40,6 +41,7 @@ type CreateAuthOptions = {
   database: AuthDatabase;
   settings: SettingsStore;
   cookieSecure: boolean;
+  passwordHashing?: PasswordHashing;
   onUserCreated?: (userId: string) => Promise<void>;
   onUserChanged?: (userId: string) => Promise<void>;
   onSignedIn?: (userId: string, at: Date) => Promise<void>;
@@ -93,6 +95,7 @@ const createAuth = ({
   database,
   settings,
   cookieSecure,
+  passwordHashing,
   onUserCreated,
   onUserChanged,
   onSignedIn,
@@ -118,6 +121,7 @@ const createAuth = ({
       minPasswordLength: MINIMUM_PASSWORD_LENGTH,
       resetPasswordTokenExpiresIn: PASSWORD_RESET_LIFETIME_SECONDS,
       revokeSessionsOnPasswordReset: true,
+      ...(passwordHashing === undefined ? {} : { password: passwordHashing }),
       sendResetPassword: async ({ user, url }) => {
         await onPasswordResetRequested?.(user.email, url, user.name);
       },
