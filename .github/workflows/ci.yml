@@ -326,16 +326,10 @@ jobs:
       - run: cargo test -p valence-desktop-native
 
   test-server:
-    name: 'Test: Server (${{ matrix.shard }}/2)'
+    name: 'Test: Server'
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.packages), '@valence/server') && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2]
-    env:
-      VITEST_SHARD: ${{ matrix.shard }}/2
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-24.04' || fromJSON('["self-hosted", "valence-fast"]') }}
     steps:
       - *checkout
 
@@ -347,39 +341,13 @@ jobs:
           key: turbo-build-${{ github.sha }}
           restore-keys: turbo-build-
 
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-@valence/server-${{ matrix.shard }}-of-2-${{ github.sha }}
-          restore-keys: turbo-tests-@valence/server-${{ matrix.shard }}-of-2-
-
-      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
-
-      - run: pnpm turbo run test:shard --filter=@valence/server
-
-      - name: Keep the test results
-        run: |
-          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
-          for hash in $(pnpm turbo run test:shard --filter=@valence/server --dry=json | jq -r '.tasks[] | select(.task == "test:shard") | .hash'); do
-            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
-          done
-
-      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-@valence/server-${{ matrix.shard }}-of-2-${{ github.sha }}
+      - run: pnpm turbo run test --filter=@valence/server -- --maxWorkers=10
 
   test-screens:
-    name: 'Test: Screens (${{ matrix.shard }}/3)'
+    name: 'Test: Screens'
     needs: changes
     if: needs.changes.outputs.screens == 'true' && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3]
-    env:
-      VITEST_SHARD: ${{ matrix.shard }}/3
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-24.04' || fromJSON('["self-hosted", "valence-fast"]') }}
     steps:
       - *checkout
 
@@ -391,39 +359,13 @@ jobs:
           key: turbo-build-${{ github.sha }}
           restore-keys: turbo-build-
 
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-@valence/screens-${{ matrix.shard }}-of-3-${{ github.sha }}
-          restore-keys: turbo-tests-@valence/screens-${{ matrix.shard }}-of-3-
-
-      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
-
-      - run: pnpm turbo run test:shard --filter=@valence/screens
-
-      - name: Keep the test results
-        run: |
-          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
-          for hash in $(pnpm turbo run test:shard --filter=@valence/screens --dry=json | jq -r '.tasks[] | select(.task == "test:shard") | .hash'); do
-            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
-          done
-
-      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-@valence/screens-${{ matrix.shard }}-of-3-${{ github.sha }}
+      - run: pnpm turbo run test --filter=@valence/screens -- --maxWorkers=10
 
   test-mobile:
-    name: 'Test: Mobile (${{ matrix.shard }}/2)'
+    name: 'Test: Mobile'
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.packages), '@valence/mobile') && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2]
-    env:
-      VITEST_SHARD: ${{ matrix.shard }}/2
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-24.04' || fromJSON('["self-hosted", "valence-slow"]') }}
     steps:
       - *checkout
 
@@ -434,30 +376,10 @@ jobs:
           path: .turbo/cache
           key: turbo-build-${{ github.sha }}
           restore-keys: turbo-build-
-
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-@valence/mobile-${{ matrix.shard }}-of-2-${{ github.sha }}
-          restore-keys: turbo-tests-@valence/mobile-${{ matrix.shard }}-of-2-
-
-      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: apps/mobile/.jest-cache
-          key: jest-@valence/mobile-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts', 'apps/tv/jest.config.ts') }}
+          key: jest-mac-@valence/mobile-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts') }}
 
-      - run: pnpm turbo run test:shard --filter=@valence/mobile
-
-      - name: Keep the test results
-        run: |
-          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
-          for hash in $(pnpm turbo run test:shard --filter=@valence/mobile --dry=json | jq -r '.tasks[] | select(.task == "test:shard") | .hash'); do
-            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
-          done
-
-      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-@valence/mobile-${{ matrix.shard }}-of-2-${{ github.sha }}
+      - run: pnpm turbo run test --filter=@valence/mobile -- --maxWorkers=3
