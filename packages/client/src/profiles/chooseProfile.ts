@@ -16,23 +16,30 @@ type ProfileChoice =
 /**
  * Chooses who is watching on this device, with the profile's PIN where it has one, a new PIN where
  * the owner must choose one, or the account's password and a new PIN where somebody forgot theirs.
- * It says which of those it knows to ask for, so the server asks it for any of them.
+ * It says which of those it knows to ask for, so the server asks it for any of them. Where it is
+ * only checking, the server says whether the choice would be taken without taking it.
  *
  * @param profileId - Who is watching.
  * @param proof - The PIN, a new PIN, or the password, as the profile needs.
  * @param proof.pin - The profile's PIN.
  * @param proof.newPin - A PIN to set as it is chosen.
  * @param proof.password - The account's password, to set a forgotten PIN again.
- * @returns What came of it.
+ * @param isOnlyChecking - Whether to check the choice without making it.
+ * @returns What came of it: chosen, where only checking, means it would be.
  */
 const chooseProfile = async (
   profileId: string,
   proof: { pin?: string; newPin?: string; password?: string } = {},
+  isOnlyChecking = false,
 ): Promise<ProfileChoice> => {
   const response = await fetch(`/api/profiles/${encodeURIComponent(profileId)}/choose`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ ...proof, understands: [...PROFILE_CHOICE_NEEDS] }),
+    body: JSON.stringify({
+      ...proof,
+      understands: [...PROFILE_CHOICE_NEEDS],
+      ...(isOnlyChecking ? { isOnlyChecking: true } : {}),
+    }),
   }).catch(() => null);
 
   if (response === null) {

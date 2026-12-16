@@ -8,6 +8,7 @@ const ChooseProfileSchema = z.object({
   pin: z.string().max(64).optional(),
   newPin: PinSchema.optional(),
   understands: z.array(z.string().max(40)).max(20).optional(),
+  isOnlyChecking: z.boolean().optional(),
 });
 
 const ProfilePinChangeSchema = z.object({ pin: PinSchema.nullable() });

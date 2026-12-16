@@ -71,19 +71,27 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
           ? say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })
           : undefined));
 
+  /**
+   * Checks the PIN or password first, letting go of what the current profile was doing only once
+   * the server will take the choice, so a wrong PIN leaves everything as it was.
+   */
   const ask = async () => {
     setIsAsking(true);
     setProblem(null);
-    await letGoOfTheProfile();
 
-    const choice = await chooseProfile(
-      profile.id,
+    const proof =
       asking.kind === 'pin'
         ? { pin }
         : asking.kind === 'password'
           ? { password, newPin: pin }
-          : { newPin: pin },
-    );
+          : { newPin: pin };
+    const checked = await chooseProfile(profile.id, proof, true);
+
+    if (checked.kind === 'chosen') {
+      await letGoOfTheProfile();
+    }
+
+    const choice = checked.kind === 'chosen' ? await chooseProfile(profile.id, proof) : checked;
 
     setIsAsking(false);
 

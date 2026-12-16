@@ -306,6 +306,52 @@ describe('choosing who is watching', () => {
     await expect(household.chosen.chosenFor('session-1')).resolves.toBe(household.kid.id);
   });
 
+  it('checks a PIN without choosing the profile, counting a wrong one as ever', async () => {
+    const household = await aHousehold();
+
+    await household.management.setPin(household.asOwner, household.kid.id, '2468');
+
+    expect(
+      await household.management.choose(
+        household.unchosen,
+        household.kid.id,
+        { pin: '1357', isOnlyChecking: true },
+        DEVICE,
+      ),
+    ).toMatchObject({ kind: 'refused', body: { code: 'error.profiles.thatPinIsWrong' } });
+    expect((await standing(household, household.kid.id))?.pinFailures).toBe(1);
+    expect(
+      await household.management.choose(
+        household.unchosen,
+        household.kid.id,
+        { pin: '2468', isOnlyChecking: true },
+        DEVICE,
+      ),
+    ).toMatchObject({ kind: 'done', body: { id: household.kid.id } });
+    await expect(household.chosen.chosenFor('session-1')).resolves.toBeNull();
+    expect(household.chosenFor).toHaveLength(0);
+  });
+
+  it('keeps no new PIN while only checking the account’s password', async () => {
+    const household = await aHousehold();
+
+    await household.management.setPin(household.asOwner, household.kid.id, '2468');
+
+    expect(
+      await household.management.choose(
+        household.unchosen,
+        household.kid.id,
+        { password: PASSWORD, newPin: '9753', isOnlyChecking: true },
+        DEVICE,
+      ),
+    ).toMatchObject({ kind: 'done' });
+    expect(household.checkPassword).toHaveBeenCalledWith(ACCOUNT, PASSWORD);
+    expect(
+      await secretMatches('2468', (await standing(household, household.kid.id))?.pinHash ?? ''),
+    ).toBe(true);
+    await expect(household.chosen.chosenFor('session-1')).resolves.toBeNull();
+  });
+
   it('counts a wrong PIN, and asks again', async () => {
     const household = await aHousehold();
 

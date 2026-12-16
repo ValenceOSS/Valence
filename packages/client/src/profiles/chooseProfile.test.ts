@@ -69,6 +69,14 @@ describe('chooseProfile', () => {
     );
   });
 
+  it('asks only to check the choice where it is told to', async () => {
+    await chooseProfile('kid', { pin: '1234' }, true);
+
+    expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(
+      '{"pin":"1234","understands":["pin","newPin","newPinWithPassword"],"isOnlyChecking":true}',
+    );
+  });
+
   it('keeps a profile’s id from reaching past its own place in the address', async () => {
     await chooseProfile('a/b');
 

@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
+import { letGoOfTheProfile } from '@ValenceClient/profiles/letGoOfTheProfile';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { SwitchProfileDialog } from './SwitchProfileDialog';
@@ -32,6 +33,7 @@ const typeAPin = async (onClose = vi.fn()) => {
 
 beforeEach(() => {
   vi.mocked(chooseProfile).mockReset();
+  vi.mocked(letGoOfTheProfile).mockClear();
 });
 
 describe('SwitchProfileDialog', () => {
@@ -50,10 +52,12 @@ describe('SwitchProfileDialog', () => {
     await waitFor(() => {
       expect(onClose).toHaveBeenCalled();
     });
-    expect(chooseProfile).toHaveBeenCalledWith('sam', { pin: '1234' });
+    expect(chooseProfile).toHaveBeenNthCalledWith(1, 'sam', { pin: '1234' }, true);
+    expect(letGoOfTheProfile).toHaveBeenCalledTimes(1);
+    expect(chooseProfile).toHaveBeenLastCalledWith('sam', { pin: '1234' });
   });
 
-  it('says so and stays open when the PIN is wrong', async () => {
+  it('says so and stays open when the PIN is wrong, letting go of nothing', async () => {
     const onClose = vi.fn();
 
     vi.mocked(chooseProfile).mockResolvedValue({ kind: 'needsPin', reason: null });
@@ -61,6 +65,8 @@ describe('SwitchProfileDialog', () => {
 
     expect(await screen.findByText('That isn’t the right PIN.')).toBeInTheDocument();
     expect(onClose).not.toHaveBeenCalled();
+    expect(chooseProfile).toHaveBeenCalledTimes(1);
+    expect(letGoOfTheProfile).not.toHaveBeenCalled();
   });
 
   it('asks for a new PIN, twice, where the profile turns out to need one', async () => {

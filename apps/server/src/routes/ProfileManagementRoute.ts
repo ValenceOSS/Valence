@@ -309,7 +309,7 @@ const chooseProfileRoute = createRoute({
   tags: ['Profiles'],
   summary: 'Choose who is watching on this device, with the profile’s PIN where it has one',
   description:
-    'A profile with no PIN that needs one, because another profile on the account has parental controls, is chosen with the account’s `password`, and a `newPin` to give it where the app asks for one. Refused without them, it says it `needs` `newPinWithPassword` only where `understands` lists that; otherwise it says `pin`, which older apps answer through their forgotten-PIN step.',
+    'A profile with no PIN that needs one, because another profile on the account has parental controls, is chosen with the account’s `password`, and a `newPin` to give it where the app asks for one. Refused without them, it says it `needs` `newPinWithPassword` only where `understands` lists that; otherwise it says `pin`, which older apps answer through their forgotten-PIN step. With `isOnlyChecking`, it checks all of that, counting a wrong PIN or password as it always does, without choosing the profile or keeping a new PIN, so an app can let go of what the current profile was doing only once the choice will be taken.',
   request: {
     params: z.object({ profileId: z.string().uuid() }),
     body: {
@@ -322,7 +322,7 @@ const chooseProfileRoute = createRoute({
   },
   responses: {
     200: {
-      description: 'The profile now acting for this device',
+      description: 'The profile now acting for this device, or that would be where only checking',
       content: { 'application/json': { schema: ViewerProfileSchema } },
     },
     400: {

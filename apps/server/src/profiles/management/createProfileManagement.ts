@@ -449,7 +449,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
           return refusal;
         }
 
-        if (newPin !== undefined) {
+        if (newPin !== undefined && asked.isOnlyChecking !== true) {
           await profiles.setPin(profileId, await hashSecret(newPin));
         }
       } else if (standing.pinHash !== null) {
@@ -469,6 +469,12 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
         if (refusal !== null) {
           return refusal;
         }
+      }
+
+      if (asked.isOnlyChecking === true) {
+        return target === undefined
+          ? refused(404, 'error.common.noSuchProfileOnThisAccount')
+          : { kind: 'done', body: target };
       }
 
       await chosen.choose(acting.sessionId, profileId);
