@@ -99,7 +99,7 @@ Its jobs run in this order.
 
 | Job                  | What it does                                                                                                                                                                                                                          |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `verify`             | Checks out the tag and runs `pnpm lint`, `pnpm typecheck`, `pnpm db:check` and `pnpm test`                                                                                                                                            |
+| `verify`             | Waits for CI's result on the tagged commit and goes on once it has passed, starting CI on the tag where a later push to `main` cancelled it                                                                                           |
 | `verify-rust`        | In a `debian:bookworm-slim` container with Valence's FFmpeg, runs `cargo fmt --all --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test`                                                                             |
 | `image`              | Runs `image.yml` for two images, in parallel: `valence` (from `docker/server.Dockerfile`) and `valence-requests` (from `apps/requests/Dockerfile`), each for amd64 and arm64                                                          |
 | `artefacts`          | Runs `pnpm build` and packs `compose.yaml`, `compose.native-transcoder.yaml`, `env.example` (from `docker/env.example`) and `valence-web.tar.gz` (the built web client)                                                               |
@@ -110,7 +110,7 @@ Its jobs run in this order.
 | `announce`           | Posts to Discord                                                                                                                                                                                                                      |
 | `apps`               | Runs `apps.yml` once the release is published: the phone and Apple TV apps to TestFlight, and, where `PUBLISH_ANDROID` is on, the phone and Android TV apps to Google Play's internal testing and the Fire TV APK to the release      |
 
-`verify-rust` matters because pull requests only run the Rust tests when they touch the transcoder. A release is the moment they must run for everything. The `image` and `artefacts` jobs only start once both verify jobs pass, so a failing test stops the release before any image is pushed.
+`verify` reuses what CI already proved instead of running every test again on one runner, which took about forty minutes: the tagged commit has been through CI on `main`, and the release only waits for that result. `verify-rust` still runs, because the suites that decode with Valence's FFmpeg never run in CI, and a release is the moment they must. The `image` and `artefacts` jobs only start once both verify jobs pass, so a failing check stops the release before any image is pushed.
 
 ### Notes and the changelog
 
@@ -139,11 +139,11 @@ The app reports its version from the `VALENCE_VERSION` build argument, which the
 
 ### Dev images
 
-`dev-image.yml` runs on every push to `main`. It works out the next version by reading the title of the open release pull request, and where there is none it adds one to the patch number of the manifest version. Then it pushes `<next>-dev`, `dev` and `sha-<short>` for both images. This is what makes `main` testable by pulling an image, without waiting for a release.
+`dev-image.yml` (**Deploy: Dev image**) runs when somebody asks for it, from **Run workflow** on its page under the Actions tab or with `gh workflow run dev-image.yml`, and only on `main`. It works out the next version by reading the title of the open release pull request, and where there is none it adds one to the patch number of the manifest version. Then it pushes `<next>-dev`, `dev` and `sha-<short>` for both images. This is what makes `main` testable by pulling an image, without waiting for a release. The desktop app's dev channel works the same way, from `desktop-dev.yml` (**Deploy: Desktop dev channel**).
 
-### Nightly images
+### Preview images
 
-`nightly-image.yml` is manual (`workflow_dispatch`). It takes these inputs.
+`nightly-image.yml` (**Deploy: Preview image**) is manual (`workflow_dispatch`). It takes these inputs.
 
 | Input     | Meaning                                                     |
 | --------- | ----------------------------------------------------------- |
