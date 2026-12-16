@@ -1,4 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
+import type { RenderResult } from '@testing-library/react';
+import type { ReactElement } from 'react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NavBar } from './NavBar';
@@ -20,19 +22,30 @@ const ITEMS = [
 
 const props = { items: ITEMS, selectedId: 'home', onSelect: vi.fn() };
 
+const drawBar = async (bar: ReactElement): Promise<RenderResult> => {
+  const drawn = render(bar);
+  const capsule = drawn.container.querySelector('.valence-rail')?.parentElement;
+
+  await waitFor(() => {
+    expect(capsule).toHaveStyle({ width: 'auto' });
+  });
+
+  return drawn;
+};
+
 afterEach(() => {
   motion.isReduced = false;
 });
 
 describe('NavBar', () => {
-  it('names itself, so a screen reader can skip to it', () => {
-    render(<NavBar {...props} />);
+  it('names itself, so a screen reader can skip to it', async () => {
+    await drawBar(<NavBar {...props} />);
 
     expect(screen.getByRole('navigation', { name: 'Sections' })).toBeInTheDocument();
   });
 
-  it('is one bar rather than two, so places and tools read as one navigation', () => {
-    render(
+  it('is one bar rather than two, so places and tools read as one navigation', async () => {
+    await drawBar(
       <NavBar
         {...props}
         actions={[{ id: 'search', label: 'Search', icon: null, onSelect: vi.fn() }]}
@@ -115,14 +128,14 @@ describe('NavBar', () => {
     expect(onSelect).toHaveBeenCalledWith('films');
   });
 
-  it('offers no choice beside a place that has only the one library', () => {
-    render(<NavBar {...props} />);
+  it('offers no choice beside a place that has only the one library', async () => {
+    await drawBar(<NavBar {...props} />);
 
     expect(screen.queryByRole('button', { name: /Which/ })).not.toBeInTheDocument();
   });
 
-  it('gives the icon of the place somebody is on room to draw at any text size, so its stroke is not cut off', () => {
-    const { container } = render(
+  it('gives the icon of the place somebody is on room to draw at any text size, so its stroke is not cut off', async () => {
+    const { container } = await drawBar(
       <NavBar
         {...props}
         items={[{ id: 'home', label: 'Home', icon: <svg data-testid="glyph" /> }]}
@@ -134,28 +147,28 @@ describe('NavBar', () => {
     ).toHaveClass('md:w-[1.375rem]', 'md:px-0.5');
   });
 
-  it('runs along the top of the window rather than floating at its foot', () => {
-    const { container } = render(<NavBar {...props} />);
+  it('runs along the top of the window rather than floating at its foot', async () => {
+    const { container } = await drawBar(<NavBar {...props} />);
 
     expect(container.querySelector('header')).toHaveClass('fixed', 'top-0', 'inset-x-0');
   });
 
-  it('is solid where the page does not say how far it has been scrolled', () => {
-    const { container } = render(<NavBar {...props} />);
+  it('is solid where the page does not say how far it has been scrolled', async () => {
+    const { container } = await drawBar(<NavBar {...props} />);
 
     expect(container.querySelector('[data-slot="nav-bar-fill"]')).toHaveStyle({ opacity: '1' });
   });
 
-  it('is clear at the top of a page, and painted in as far as the page says', () => {
-    const { container: top } = render(<NavBar {...props} solidity={0} />);
-    const { container: halfway } = render(<NavBar {...props} solidity={0.5} />);
+  it('is clear at the top of a page, and painted in as far as the page says', async () => {
+    const { container: top } = await drawBar(<NavBar {...props} solidity={0} />);
+    const { container: halfway } = await drawBar(<NavBar {...props} solidity={0.5} />);
 
     expect(top.querySelector('[data-slot="nav-bar-fill"]')).toHaveStyle({ opacity: '0' });
     expect(halfway.querySelector('[data-slot="nav-bar-fill"]')).toHaveStyle({ opacity: '0.5' });
   });
 
-  it('says which place is being stood on', () => {
-    render(<NavBar {...props} />);
+  it('says which place is being stood on', async () => {
+    await drawBar(<NavBar {...props} />);
 
     expect(screen.getByRole('button', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('button', { name: 'Films' })).not.toHaveAttribute('aria-current');
@@ -179,8 +192,8 @@ describe('NavBar', () => {
     expect(elsewhere).not.toHaveAttribute('aria-current');
   });
 
-  it('stands a mark behind the place being stood on, and nowhere else', () => {
-    const { container } = render(<NavBar {...props} />);
+  it('stands a mark behind the place being stood on, and nowhere else', async () => {
+    const { container } = await drawBar(<NavBar {...props} />);
 
     const marks = container.querySelectorAll('[data-mark="nav-bar-places"]');
 
@@ -205,8 +218,8 @@ describe('NavBar', () => {
     );
   });
 
-  it('floats the places in one capsule of glass, apart from the mark and the tools', () => {
-    render(
+  it('floats the places in one capsule of glass, apart from the mark and the tools', async () => {
+    await drawBar(
       <NavBar
         {...props}
         actions={[{ id: 'search', label: 'Search', icon: <span />, onSelect: vi.fn() }]}
@@ -235,8 +248,8 @@ describe('NavBar', () => {
     );
   });
 
-  it('draws the mark in the same corner as the places it moves between', () => {
-    const { container } = render(<NavBar {...props} />);
+  it('draws the mark in the same corner as the places it moves between', async () => {
+    const { container } = await drawBar(<NavBar {...props} />);
 
     expect(container.querySelector('[data-mark="nav-bar-places"]')).toHaveClass('rounded-full');
   });
@@ -252,8 +265,8 @@ describe('NavBar', () => {
     expect(onSelect).toHaveBeenCalledWith('films');
   });
 
-  it('marks every tool as something whose open panel can hold it still', () => {
-    render(
+  it('marks every tool as something whose open panel can hold it still', async () => {
+    await drawBar(
       <NavBar
         {...props}
         actions={[{ id: 'search', label: 'Search', icon: null, onSelect: vi.fn() }]}
@@ -266,15 +279,15 @@ describe('NavBar', () => {
     );
   });
 
-  it('writes the places as words where there is room for them', () => {
-    render(<NavBar {...props} />);
+  it('writes the places as words where there is room for them', async () => {
+    await drawBar(<NavBar {...props} />);
 
     expect(screen.getByRole('button', { name: 'Home' })).toHaveTextContent('Home');
     expect(screen.getByText('Films').parentElement).toHaveClass('hidden', 'md:inline-flex');
   });
 
-  it('draws each tool as a round button of one size, so a face sits in it as well as a glyph', () => {
-    render(
+  it('draws each tool as a round button of one size, so a face sits in it as well as a glyph', async () => {
+    await drawBar(
       <NavBar
         {...props}
         actions={[{ id: 'search', label: 'Search', icon: null, onSelect: vi.fn() }]}
@@ -284,8 +297,8 @@ describe('NavBar', () => {
     expect(screen.getByRole('button', { name: 'Search' })).toHaveClass('size-8.5', 'rounded-full');
   });
 
-  it('names every place for anybody who cannot see the icons', () => {
-    render(<NavBar {...props} />);
+  it('names every place for anybody who cannot see the icons', async () => {
+    await drawBar(<NavBar {...props} />);
 
     for (const label of ['Home', 'Films']) {
       expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
@@ -320,8 +333,8 @@ describe('NavBar', () => {
     expect(onSelect).toHaveBeenCalled();
   });
 
-  it('draws a tool that opens something as itself, not wrapped in a button', () => {
-    render(
+  it('draws a tool that opens something as itself, not wrapped in a button', async () => {
+    await drawBar(
       <NavBar
         {...props}
         actions={[
@@ -339,8 +352,8 @@ describe('NavBar', () => {
     expect(screen.queryByRole('button', { name: 'Notifications' })).not.toBeInTheDocument();
   });
 
-  it('says a tool is the current place, since search is both', () => {
-    render(
+  it('says a tool is the current place, since search is both', async () => {
+    await drawBar(
       <NavBar
         {...props}
         actions={[
@@ -366,20 +379,20 @@ describe('NavBar', () => {
 });
 
 describe('what the bar can carry besides places', () => {
-  it('shows a mark for the instance when it is given one', () => {
-    render(<NavBar {...props} brand={<span>Valence</span>} />);
+  it('shows a mark for the instance when it is given one', async () => {
+    await drawBar(<NavBar {...props} brand={<span>Valence</span>} />);
 
     expect(screen.getByText('Valence')).toBeInTheDocument();
   });
 
-  it('carries no mark at all when it is not given one', () => {
-    render(<NavBar {...props} />);
+  it('carries no mark at all when it is not given one', async () => {
+    await drawBar(<NavBar {...props} />);
 
     expect(screen.queryByText('Valence')).not.toBeInTheDocument();
   });
 
-  it('draws the icon a place carries', () => {
-    render(
+  it('draws the icon a place carries', async () => {
+    await drawBar(
       <NavBar
         {...props}
         items={[{ id: 'home', label: 'Home', icon: <span data-testid="home-icon" /> }]}
@@ -389,8 +402,8 @@ describe('what the bar can carry besides places', () => {
     expect(screen.getByTestId('home-icon')).toBeInTheDocument();
   });
 
-  it('fills the icon in for the place being stood on', () => {
-    render(
+  it('fills the icon in for the place being stood on', async () => {
+    await drawBar(
       <NavBar
         {...props}
         items={[
@@ -408,8 +421,8 @@ describe('what the bar can carry besides places', () => {
     expect(screen.queryByTestId('outline')).not.toBeInTheDocument();
   });
 
-  it('falls back to the ordinary icon when a place has no filled one', () => {
-    render(
+  it('falls back to the ordinary icon when a place has no filled one', async () => {
+    await drawBar(
       <NavBar
         {...props}
         items={[{ id: 'home', label: 'Home', icon: <span data-testid="outline" /> }]}
@@ -419,8 +432,8 @@ describe('what the bar can carry besides places', () => {
     expect(screen.getByTestId('outline')).toBeInTheDocument();
   });
 
-  it('holds both drawings for a place whose mark fills as it is pointed at', () => {
-    render(
+  it('holds both drawings for a place whose mark fills as it is pointed at', async () => {
+    await drawBar(
       <NavBar
         {...props}
         items={[
@@ -468,8 +481,8 @@ describe('what the bar can carry besides places', () => {
     });
   });
 
-  it('shows a count on a tool that has something to say', () => {
-    render(
+  it('shows a count on a tool that has something to say', async () => {
+    await drawBar(
       <NavBar
         {...props}
         actions={[
@@ -605,15 +618,15 @@ describe('the place being stood on', () => {
     },
   ];
 
-  it('carries its icon beside its word, where every other place keeps to its word', () => {
-    render(<NavBar items={WITH_ICONS} selectedId="home" onSelect={vi.fn()} />);
+  it('carries its icon beside its word, where every other place keeps to its word', async () => {
+    await drawBar(<NavBar items={WITH_ICONS} selectedId="home" onSelect={vi.fn()} />);
 
     expect(screen.getByTestId('home-icon-on').closest('span.z-10')).not.toHaveClass('md:w-0');
     expect(screen.getByTestId('films-icon').closest('span.z-10')).toHaveClass('md:w-0');
   });
 
-  it('closes an icon away rather than dropping it, so a place changing does not jump', () => {
-    render(<NavBar items={WITH_ICONS} selectedId="home" onSelect={vi.fn()} />);
+  it('closes an icon away rather than dropping it, so a place changing does not jump', async () => {
+    await drawBar(<NavBar items={WITH_ICONS} selectedId="home" onSelect={vi.fn()} />);
 
     const folded = screen.getByTestId('films-icon').closest('span.z-10');
 

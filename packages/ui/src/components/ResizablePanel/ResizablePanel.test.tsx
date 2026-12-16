@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ResizablePanel } from './ResizablePanel';
 import type * as MotionReact from 'motion/react';
@@ -57,6 +57,12 @@ const press = (edge: HTMLElement, clientX = 500) => {
   fireEvent.pointerUp(edge, { clientX, pointerId: 1 });
 };
 
+const letGoSettles = async (edge: HTMLElement) => {
+  await waitFor(() => {
+    expect(edge.parentElement).not.toHaveAttribute('data-resizing');
+  });
+};
+
 describe('ResizablePanel', () => {
   it('holds what it is given beside an edge that says how wide it is', () => {
     const { edge } = renderPanel();
@@ -88,7 +94,7 @@ describe('ResizablePanel', () => {
     expect(onWidthChange).toHaveBeenLastCalledWith(200);
   });
 
-  it('folds down to its edge when the edge is pressed, and opens again at the width it had', () => {
+  it('folds down to its edge when the edge is pressed, and opens again at the width it had', async () => {
     const { edge, panel, onWidthChange } = renderFolding();
 
     press(edge);
@@ -100,6 +106,8 @@ describe('ResizablePanel', () => {
 
     expect(panel?.style.getPropertyValue('--panel-width')).toBe('300px');
     expect(onWidthChange).toHaveBeenLastCalledWith(300);
+
+    await letGoSettles(edge);
   });
 
   it('folds and opens with Enter and Space too', () => {
@@ -112,7 +120,7 @@ describe('ResizablePanel', () => {
     expect(panel?.style.getPropertyValue('--panel-width')).toBe('300px');
   });
 
-  it('opens a folded panel as its edge is dragged out', () => {
+  it('opens a folded panel as its edge is dragged out', async () => {
     const { edge, onWidthChange } = renderFolding();
 
     press(edge);
@@ -121,9 +129,11 @@ describe('ResizablePanel', () => {
     fireEvent.pointerUp(edge, { clientX: 250, pointerId: 1 });
 
     expect(onWidthChange).toHaveBeenLastCalledWith(266);
+
+    await letGoSettles(edge);
   });
 
-  it('folds when its edge is dragged well past its narrowest, and opens at the width it had', () => {
+  it('folds when its edge is dragged well past its narrowest, and opens at the width it had', async () => {
     const { edge, panel, onWidthChange } = renderFolding();
 
     fireEvent.pointerDown(edge, { button: 0, clientX: 500, pointerId: 1 });
@@ -136,9 +146,11 @@ describe('ResizablePanel', () => {
 
     expect(panel?.style.getPropertyValue('--panel-width')).toBe('300px');
     expect(onWidthChange).toHaveBeenLastCalledWith(300);
+
+    await letGoSettles(edge);
   });
 
-  it('springs back to its narrowest rather than folding when dragged only a little past it', () => {
+  it('springs back to its narrowest rather than folding when dragged only a little past it', async () => {
     const { edge, onWidthChange } = renderFolding();
 
     fireEvent.pointerDown(edge, { button: 0, clientX: 500, pointerId: 1 });
@@ -146,9 +158,11 @@ describe('ResizablePanel', () => {
     fireEvent.pointerUp(edge, { clientX: 620, pointerId: 1 });
 
     expect(onWidthChange).toHaveBeenLastCalledWith(200);
+
+    await letGoSettles(edge);
   });
 
-  it('does not fold when pressed unless it was asked to', () => {
+  it('does not fold when pressed unless it was asked to', async () => {
     const { edge, onWidthChange } = renderPanel();
 
     edge.setPointerCapture = vi.fn();
@@ -156,9 +170,11 @@ describe('ResizablePanel', () => {
 
     expect(edge.parentElement?.style.getPropertyValue('--panel-width')).toBe('300px');
     expect(onWidthChange).toHaveBeenLastCalledWith(300);
+
+    await letGoSettles(edge);
   });
 
-  it('settles inside its limits however far it is dragged', () => {
+  it('settles inside its limits however far it is dragged', async () => {
     const { edge, onWidthChange } = renderPanel();
 
     edge.setPointerCapture = vi.fn();
@@ -167,6 +183,8 @@ describe('ResizablePanel', () => {
     fireEvent.pointerUp(edge, { clientX: 100, pointerId: 1 });
 
     expect(onWidthChange).toHaveBeenLastCalledWith(400);
+
+    await letGoSettles(edge);
   });
 
   it('widens with the right arrow when it is the trailing edge that is dragged', () => {

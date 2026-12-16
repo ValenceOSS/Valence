@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
@@ -252,9 +252,13 @@ describe('SiteNav', () => {
     expect(resources).toHaveAttribute('aria-expanded', 'false');
 
     vi.useRealTimers();
+
+    await waitFor(() => {
+      expect(screen.queryByRole('region', { name: 'Resources' })).toBeNull();
+    });
   });
 
-  it('opens a section clicked before resting on it has opened it, and shuts it on a second click', () => {
+  it('opens a section clicked before resting on it has opened it, and shuts it on a second click', async () => {
     drawOn();
 
     const resources = screen.getByRole('button', { name: 'Resources' });
@@ -266,9 +270,13 @@ describe('SiteNav', () => {
     fireEvent.click(resources);
 
     expect(resources).toHaveAttribute('aria-expanded', 'false');
+
+    await waitFor(() => {
+      expect(screen.queryByRole('region', { name: 'Resources' })).toBeNull();
+    });
   });
 
-  it('shuts a section opened by a click on the next click, after the pointer leaves and comes back', () => {
+  it('shuts a section opened by a click on the next click, after the pointer leaves and comes back', async () => {
     drawOn();
 
     const resources = screen.getByRole('button', { name: 'Resources' });
@@ -279,6 +287,10 @@ describe('SiteNav', () => {
     fireEvent.click(resources);
 
     expect(resources).toHaveAttribute('aria-expanded', 'false');
+
+    await waitFor(() => {
+      expect(screen.queryByRole('region', { name: 'Resources' })).toBeNull();
+    });
   });
 
   it('opens the project on GitHub, in a new tab', async () => {

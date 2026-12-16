@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ReorderGrip } from './ReorderGrip';
@@ -70,7 +70,9 @@ describe('ReorderGrip', () => {
 
     render(<TwoRows />);
 
-    screen.getByRole('button', { name: 'Move Films' }).focus();
+    act(() => {
+      screen.getByRole('button', { name: 'Move Films' }).focus();
+    });
     await user.keyboard('{ArrowDown}');
 
     expect(screen.getAllByRole('listitem').map((row) => row.textContent)).toEqual([

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { DataTable } from './DataTable';
@@ -519,7 +519,9 @@ describe('DataTable', () => {
       />,
     );
 
-    screen.getByRole('button', { name: 'Move Films' }).focus();
+    act(() => {
+      screen.getByRole('button', { name: 'Move Films' }).focus();
+    });
     await user.keyboard('{ArrowDown}');
 
     expect(onReorder).toHaveBeenLastCalledWith(['Shows', 'Films']);
@@ -547,9 +549,13 @@ describe('DataTable', () => {
       />,
     );
 
-    screen.getByRole('button', { name: 'Move Films' }).focus();
+    act(() => {
+      screen.getByRole('button', { name: 'Move Films' }).focus();
+    });
     await user.keyboard('{ArrowUp}');
-    screen.getByRole('button', { name: 'Move Shows' }).focus();
+    act(() => {
+      screen.getByRole('button', { name: 'Move Shows' }).focus();
+    });
     await user.keyboard('{ArrowDown}');
 
     expect(onReorder).not.toHaveBeenCalled();

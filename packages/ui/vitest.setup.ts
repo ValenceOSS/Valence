@@ -5,7 +5,6 @@ import { afterEach, beforeEach, vi } from 'vitest';
 import { failOnConsole } from '@valence/core/src/testing/failOnConsole';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
 import { MotionGlobalConfig } from 'motion/react';
-import { quietLateRenderWarnings } from './src/testing/quietLateRenderWarnings';
 import './src/testing/stubLayout';
 import './src/testing/stubChartLayout';
 import './src/testing/stubCanvas';
@@ -120,9 +119,7 @@ vi.mock('@paper-design/shaders-react', () => ({
 
 afterEach(tidyAfterATest);
 
-quietLateRenderWarnings(console);
-
-failOnConsole({ beforeEach, afterEach }, console, [/not wrapped in act\(/]);
+failOnConsole({ beforeEach, afterEach }, console);
 
 /**
  * Gives a screen longer to arrive than a second.

@@ -51,7 +51,7 @@ describe('SplashScreen', () => {
     expect(screen.queryByLabelText('Valence')).not.toBeInTheDocument();
   });
 
-  it('keeps its ground once the mark has been handed on, and only then lets it go', () => {
+  it('keeps its ground once the mark has been handed on, and only then lets it go', async () => {
     const { rerender } = render(<SplashScreen label="Loading" />);
 
     expect(screen.getByRole('status', { name: 'Loading' })).not.toHaveClass('pointer-events-none');
@@ -62,6 +62,10 @@ describe('SplashScreen', () => {
 
     expect(ground).toBeInTheDocument();
     expect(ground).toHaveClass('pointer-events-none');
+
+    await waitFor(() => {
+      expect(screen.queryByRole('progressbar')).toBeNull();
+    });
   });
 
   it('sets a display name so devtools can identify it', () => {
