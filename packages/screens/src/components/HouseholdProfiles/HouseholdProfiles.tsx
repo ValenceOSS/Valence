@@ -136,9 +136,11 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
       return false;
     }
 
-    if (isKids) {
-      await act({ path: `/${made.added.id}/controls`, method: 'PATCH', body: { isKids: true } });
-    } else {
+    const isMade =
+      !isKids ||
+      (await act({ path: `/${made.added.id}/controls`, method: 'PATCH', body: { isKids: true } }));
+
+    if (!isMade || !isKids) {
       await refresh();
     }
 
