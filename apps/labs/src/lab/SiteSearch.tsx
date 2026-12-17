@@ -1,10 +1,20 @@
-import { AppWindow, ArrowLeftRight, Blocks, Home, Monitor, Moon, Palette, Search, Sun } from '@keyline-icons/react';
+import {
+  AppWindow,
+  ArrowLeftRight,
+  Blocks,
+  Home,
+  Monitor,
+  Moon,
+  Palette,
+  Search,
+  Sun,
+} from '@keyline-icons/react';
 import { useEffect, useState } from 'react';
-import { Button } from '../ui/Button/Button';
-import { CommandPalette } from '../ui/CommandPalette/CommandPalette';
-import type { CommandPaletteGroup } from '../ui/CommandPalette/CommandPalette.types';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { CommandPalette } from '@ValenceLabs/core/components/CommandPalette/CommandPalette';
+import type { CommandPaletteGroup } from '@ValenceLabs/core/components/CommandPalette/CommandPalette.types';
 
-type Page = { name: string; slug: string; isNew?: boolean };
+type Page = { name: string; slug: string; isNew?: boolean | undefined };
 
 type SiteSearchProps = {
   groups: readonly { name: string; items: readonly Page[] }[];
@@ -30,7 +40,15 @@ const SiteSearch = ({ groups, onTheme, onDir }: SiteSearchProps) => {
   const palette: CommandPaletteGroup[] = [
     ...groups.map((g) => ({
       heading: g.name,
-      items: g.items.map((p) => ({ id: `page:${p.slug}`, label: p.name, detail: p.isNew ? 'New' : undefined, icon: g.name === 'Foundations' || g.name === 'Components' || g.name === 'Screens' ? ICONS[g.name] : Blocks })),
+      items: g.items.map((p) => ({
+        id: `page:${p.slug}`,
+        label: p.name,
+        detail: p.isNew ? 'New' : undefined,
+        icon:
+          g.name === 'Foundations' || g.name === 'Components' || g.name === 'Screens'
+            ? ICONS[g.name]
+            : Blocks,
+      })),
     })),
     {
       heading: 'Do',
@@ -52,8 +70,24 @@ const SiteSearch = ({ groups, onTheme, onDir }: SiteSearchProps) => {
   };
   return (
     <>
-      <Button variant="secondary" size="sm" icon={Search} shortcut={['mod', 'K']} className="site-search" onClick={() => setOpen(true)}>Search</Button>
-      <CommandPalette label="Search the lab" open={open} onOpenChange={setOpen} groups={palette} onSelect={choose} placeholder="Search components, screens and settings" />
+      <Button
+        variant="secondary"
+        size="sm"
+        icon={Search}
+        shortcut={['mod', 'K']}
+        className="site-search"
+        onClick={() => setOpen(true)}
+      >
+        Search
+      </Button>
+      <CommandPalette
+        label="Search the lab"
+        open={open}
+        onOpenChange={setOpen}
+        groups={palette}
+        onSelect={choose}
+        placeholder="Search components, screens and settings"
+      />
     </>
   );
 };

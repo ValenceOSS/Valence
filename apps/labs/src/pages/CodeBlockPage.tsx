@@ -1,5 +1,5 @@
-import { Demo, Section } from '../lab/Demo';
-import { CodeBlock } from '../ui/CodeBlock/CodeBlock';
+import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
 
 const ROUTE = `import { streamText } from "ai"
 
@@ -33,7 +33,10 @@ const LOG = `21:04:11 scan: /media/films
 21:04:31 done in 20s`;
 
 const CodeBlockPage = () => (
-  <Section title="CodeBlock" note="It shows a block of code, coloured by what each piece is, with its lines numbered and chosen lines marked with a band. The copy button shows when you point at the block or tab to it. Long lines scroll sideways unless it's told to wrap, and the block scrolls with the arrow keys once focused. It can fold down to its first few lines, as the code under every example on this site does. Plain text, such as a log, keeps the numbers and bands without colour.">
+  <Section
+    title="CodeBlock"
+    note="It shows a block of code, coloured by what each piece is, with its lines numbered and chosen lines marked with a band. The copy button shows when you point at the block or tab to it. Long lines scroll sideways unless it's told to wrap, and the block scrolls with the arrow keys once focused. It can fold down to its first few lines, as the code under every example on this site does. Plain text, such as a log, keeps the numbers and bands without colour."
+  >
     <Demo title="Numbered, with lines marked" wide>
       <div style={{ width: '100%' }}>
         <CodeBlock code={ROUTE} marked={[[6, 10]]} label="A chat route" />

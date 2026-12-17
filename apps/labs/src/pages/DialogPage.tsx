@@ -1,24 +1,23 @@
 import { SquarePen } from '@keyline-icons/react';
-import { Info } from '@keyline-icons/react/fill';
+import { Info, Sparkles } from '@keyline-icons/react/fill';
 import { useState } from 'react';
-import { Demo, Row, Section } from '../lab/Demo';
-import { Button } from '../ui/Button/Button';
-import { Dialog } from '../ui/Dialog/Dialog';
-import { DialogContent } from '../ui/Dialog/DialogContent';
-import { DialogCover } from '../ui/Dialog/DialogCover';
-import { filmOf } from './media/films';
-import { Sparkles } from '@keyline-icons/react/fill';
-import { DialogFooter } from '../ui/Dialog/DialogFooter';
-import { DialogHeader } from '../ui/Dialog/DialogHeader';
-import { DialogSubtitle } from '../ui/Dialog/DialogSubtitle';
-import { DialogTitle } from '../ui/Dialog/DialogTitle';
-import { Field } from '../ui/Field/Field';
-import { Input } from '../ui/Input/Input';
-import { TextArea } from '../ui/TextArea/TextArea';
-import { Switch } from '../ui/Switch/Switch';
-import { RadioGroup } from '../ui/RadioGroup/RadioGroup';
-import { Radio } from '../ui/RadioGroup/Radio';
-import { Stepper } from '../ui/Stepper/Stepper';
+import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogCover } from '@ValenceLabs/core/components/DialogCover/DialogCover';
+import { filmOf } from '@ValenceLabsSite/pages/media/films';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { TextArea } from '@ValenceLabs/core/components/TextArea/TextArea';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { Stepper } from '@ValenceLabs/core/components/Stepper/Stepper';
 
 const LIBRARY_STEPS = [
   { value: 'kind', label: 'What it holds' },
@@ -39,7 +38,17 @@ const Steps = () => {
     <>
       <Button onClick={begin}>Add a library</Button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogHeader below={<Stepper label="Adding a library" shape="bar" steps={LIBRARY_STEPS} current={LIBRARY_STEPS[at]?.value ?? 'kind'} />} close>
+        <DialogHeader
+          below={
+            <Stepper
+              label="Adding a library"
+              shape="bar"
+              steps={LIBRARY_STEPS}
+              current={LIBRARY_STEPS[at]?.value ?? 'kind'}
+            />
+          }
+          close
+        >
           <DialogTitle>Add a library</DialogTitle>
         </DialogHeader>
         <DialogContent step={at}>
@@ -51,20 +60,35 @@ const Steps = () => {
             </RadioGroup>
           ) : at === 1 ? (
             <div className="dg-form">
-              <Field label="Folder" description="Valence watches it for anything new."><Input defaultValue="/Volumes/Media/Films" /></Field>
+              <Field label="Folder" description="Valence watches it for anything new.">
+                <Input defaultValue="/Volumes/Media/Films" />
+              </Field>
               <Switch label="Scan it straight away" defaultChecked />
             </div>
           ) : (
             <div className="dg-form">
-              <Field label="Name"><Input defaultValue="Films" /></Field>
-              <Field label="Sort them by" optional><Input placeholder="Title" /></Field>
+              <Field label="Name">
+                <Input defaultValue="Films" />
+              </Field>
+              <Field label="Sort them by" optional>
+                <Input placeholder="Title" />
+              </Field>
             </div>
           )}
         </DialogContent>
         <DialogFooter
-          lead={at === 0 ? undefined : <Button variant="ghost" onClick={() => setAt((n) => n - 1)}>Back</Button>}
+          lead={
+            at === 0 ? undefined : (
+              <Button variant="ghost" onClick={() => setAt((n) => n - 1)}>
+                Back
+              </Button>
+            )
+          }
           dismiss={{ label: 'Cancel', onChoose: () => setOpen(false) }}
-          confirm={{ label: last ? 'Add library' : 'Continue', onChoose: () => (last ? setOpen(false) : setAt((n) => n + 1)) }}
+          confirm={{
+            label: last ? 'Add library' : 'Continue',
+            onChoose: () => (last ? setOpen(false) : setAt((n) => n + 1)),
+          }}
         />
       </Dialog>
     </>
@@ -83,7 +107,9 @@ const EditDetails = () => {
   };
   return (
     <>
-      <Button icon={SquarePen} onClick={() => setOpen(true)}>Edit details</Button>
+      <Button icon={SquarePen} onClick={() => setOpen(true)}>
+        Edit details
+      </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogHeader close>
           <DialogTitle>Edit details</DialogTitle>
@@ -91,18 +117,40 @@ const EditDetails = () => {
         </DialogHeader>
         <DialogContent>
           <div className="dg-form">
-            <Field label="Title"><Input defaultValue="Arrival" /></Field>
-            <Field label="Sort title"><Input defaultValue="Arrival" /></Field>
-            <Field label="Original title" optional><Input placeholder="As released" /></Field>
-            <Field label="Tagline"><Input defaultValue="Why are they here?" /></Field>
-            <Field label="Summary"><TextArea rows={5} defaultValue="When twelve mysterious spacecraft appear around the world, linguistics professor Louise Banks is tasked with interpreting the language of the apparent alien visitors." /></Field>
-            <Field label="Studio"><Input defaultValue="Paramount Pictures" /></Field>
-            <Field label="Release date"><Input defaultValue="11 November 2016" /></Field>
-            <Field label="Content rating"><Input defaultValue="12A" /></Field>
+            <Field label="Title">
+              <Input defaultValue="Arrival" />
+            </Field>
+            <Field label="Sort title">
+              <Input defaultValue="Arrival" />
+            </Field>
+            <Field label="Original title" optional>
+              <Input placeholder="As released" />
+            </Field>
+            <Field label="Tagline">
+              <Input defaultValue="Why are they here?" />
+            </Field>
+            <Field label="Summary">
+              <TextArea
+                rows={5}
+                defaultValue="When twelve mysterious spacecraft appear around the world, linguistics professor Louise Banks is tasked with interpreting the language of the apparent alien visitors."
+              />
+            </Field>
+            <Field label="Studio">
+              <Input defaultValue="Paramount Pictures" />
+            </Field>
+            <Field label="Release date">
+              <Input defaultValue="11 November 2016" />
+            </Field>
+            <Field label="Content rating">
+              <Input defaultValue="12A" />
+            </Field>
             <Switch label="Lock these details" defaultChecked />
           </div>
         </DialogContent>
-        <DialogFooter dismiss={{ label: 'Cancel', onChoose: () => setOpen(false) }} confirm={{ label: 'Save', onChoose: save, loading: saving }} />
+        <DialogFooter
+          dismiss={{ label: 'Cancel', onChoose: () => setOpen(false) }}
+          confirm={{ label: 'Save', onChoose: save, loading: saving }}
+        />
       </Dialog>
     </>
   );
@@ -112,13 +160,20 @@ const StageDialog = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secondary" onClick={() => setOpen(true)}>Open a stage</Button>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Open a stage
+      </Button>
       <Dialog open={open} onOpenChange={setOpen} size="stage" edge="#c0663c">
         <DialogHeader close>
           <DialogTitle>Arrival</DialogTitle>
           <DialogSubtitle>2016 · 1 h 56 min · Sci-fi</DialogSubtitle>
         </DialogHeader>
-        <DialogContent><div className="dg-stage">The stage size is for something you look at more than fill in, like a title's page. Its rim takes the artwork's colour through edge.</div></DialogContent>
+        <DialogContent>
+          <div className="dg-stage">
+            The stage size is for something you look at more than fill in, like a title's page. Its
+            rim takes the artwork's colour through edge.
+          </div>
+        </DialogContent>
       </Dialog>
     </>
   );
@@ -128,14 +183,27 @@ const HeldDialog = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secondary" onClick={() => setOpen(true)}>Open a held dialog</Button>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Open a held dialog
+      </Button>
       <Dialog open={open} onOpenChange={setOpen} holdsOutsideClicks>
-        <DialogHeader compact actions={<Button variant="ghost" size="sm" icon={Info} label="Help" />}>
+        <DialogHeader
+          compact
+          actions={<Button variant="ghost" size="sm" icon={Info} label="Help" />}
+        >
           <DialogTitle>Finish setting up</DialogTitle>
           <DialogSubtitle>This one stays open until you choose</DialogSubtitle>
         </DialogHeader>
-        <DialogContent><p className="dg-p">Clicking outside or pressing Escape won't close it, so nothing half-done gets lost.</p></DialogContent>
-        <DialogFooter note="The library folder couldn't be reached." dismiss={{ label: 'Later', onChoose: () => setOpen(false) }} confirm={{ label: 'Try again', onChoose: () => setOpen(false) }} />
+        <DialogContent>
+          <p className="dg-p">
+            Clicking outside or pressing Escape won't close it, so nothing half-done gets lost.
+          </p>
+        </DialogContent>
+        <DialogFooter
+          note="The library folder couldn't be reached."
+          dismiss={{ label: 'Later', onChoose: () => setOpen(false) }}
+          confirm={{ label: 'Try again', onChoose: () => setOpen(false) }}
+        />
       </Dialog>
     </>
   );
@@ -148,14 +216,21 @@ const Arrived = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secondary" onClick={() => setOpen(true)}>A better copy arrived</Button>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        A better copy arrived
+      </Button>
       <Dialog open={open} onOpenChange={setOpen} size="cover">
         <DialogCover src={FILM.backdrop} />
         <DialogHeader>
           <DialogTitle>Interstellar is now in 4K</DialogTitle>
-          <DialogSubtitle>A 4K Dolby Vision copy replaced the 1080p one. You'll carry on from 1:11:20.</DialogSubtitle>
+          <DialogSubtitle>
+            A 4K Dolby Vision copy replaced the 1080p one. You'll carry on from 1:11:20.
+          </DialogSubtitle>
         </DialogHeader>
-        <DialogFooter dismiss={{ label: 'Later', onChoose: () => setOpen(false) }} confirm={{ label: 'Carry on watching', onChoose: () => setOpen(false) }} />
+        <DialogFooter
+          dismiss={{ label: 'Later', onChoose: () => setOpen(false) }}
+          confirm={{ label: 'Carry on watching', onChoose: () => setOpen(false) }}
+        />
       </Dialog>
     </>
   );
@@ -167,18 +242,31 @@ const WhatsNew = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secondary" onClick={() => setOpen(true)}>What's new</Button>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        What's new
+      </Button>
       <Dialog open={open} onOpenChange={setOpen} size="cover">
         <DialogCover>
-          <span className="dc-mark dc-mark-big"><Sparkles /></span>
-          <span className="dc-mark dc-mark-a"><Sparkles /></span>
-          <span className="dc-mark dc-mark-b"><Sparkles /></span>
+          <span className="dc-mark dc-mark-big">
+            <Sparkles />
+          </span>
+          <span className="dc-mark dc-mark-a">
+            <Sparkles />
+          </span>
+          <span className="dc-mark dc-mark-b">
+            <Sparkles />
+          </span>
         </DialogCover>
         <DialogHeader>
           <DialogTitle>Valence 1.12 is here</DialogTitle>
-          <DialogSubtitle>New charts for how your server is doing, and a quicker home screen.</DialogSubtitle>
+          <DialogSubtitle>
+            New charts for how your server is doing, and a quicker home screen.
+          </DialogSubtitle>
         </DialogHeader>
-        <DialogFooter dismiss={{ label: 'Not now', onChoose: () => setOpen(false) }} confirm={{ label: 'See what’s new', onChoose: () => setOpen(false) }} />
+        <DialogFooter
+          dismiss={{ label: 'Not now', onChoose: () => setOpen(false) }}
+          confirm={{ label: 'See what’s new', onChoose: () => setOpen(false) }}
+        />
       </Dialog>
     </>
   );
@@ -187,19 +275,55 @@ WhatsNew.displayName = 'WhatsNew';
 
 const DialogPage = () => (
   <>
-    <Section title="Dialog" note="Dialog is built on Base UI's Dialog: an outer shell holding a face, framed twice like the app's panels, over a blurred backdrop. It fades in growing from 95%, leaves faster than it came, and slides up from the bottom on a phone, where it fills the screen. Focus moves into it, stays there, and goes back to whatever opened it. DialogHeader holds DialogTitle, which names it for screen readers, and DialogSubtitle, which describes it; DialogContent scrolls and blurs into the foot while there's more below; DialogFooter puts dismiss before confirm, stacking them on a phone.">
-      <Demo title="Editing a film" wide><Row><EditDetails /></Row></Demo>
+    <Section
+      title="Dialog"
+      note="Dialog is built on Base UI's Dialog: an outer shell holding a face, framed twice like the app's panels, over a blurred backdrop. It fades in growing from 95%, leaves faster than it came, and slides up from the bottom on a phone, where it fills the screen. Focus moves into it, stays there, and goes back to whatever opened it. DialogHeader holds DialogTitle, which names it for screen readers, and DialogSubtitle, which describes it; DialogContent scrolls and blurs into the foot while there's more below; DialogFooter puts dismiss before confirm, stacking them on a phone."
+    >
+      <Demo title="Editing a film" wide>
+        <Row>
+          <EditDetails />
+        </Row>
+      </Demo>
     </Section>
-    <Section title="Several steps" note="For a dialog that walks through steps, DialogContent takes step: each new step slides in from the side it's heading, back or forward, and the dialog eases to its new height rather than jumping. A Stepper bar under the title says where you are; the footer leads with Back once there's somewhere to go back to, and the last step's button says what it does.">
-      <Demo title="Adding a library" wide><Row><Steps /></Row></Demo>
+    <Section
+      title="Several steps"
+      note="For a dialog that walks through steps, DialogContent takes step: each new step slides in from the side it's heading, back or forward, and the dialog eases to its new height rather than jumping. A Stepper bar under the title says where you are; the footer leads with Back once there's somewhere to go back to, and the last step's button says what it does."
+    >
+      <Demo title="Adding a library" wide>
+        <Row>
+          <Steps />
+        </Row>
+      </Demo>
     </Section>
-    <Section title="Sizes and holding" note="The stage size is wider and taller, for a title's page. edge tints the shell's rim with the artwork's colour, as the show, film and book dialogs do. holdsOutsideClicks keeps a dialog open through clicks outside and Escape, for something that shouldn't be lost halfway. DialogHeader's close puts a close button in the header and actions holds anything beside it, such as help; a held dialog leaves close out. The footer can carry a note, which is read out when it appears.">
-      <Demo title="Stage, with an edge"><Row><StageDialog /></Row></Demo>
-      <Demo title="Held"><Row><HeldDialog /></Row></Demo>
+    <Section
+      title="Sizes and holding"
+      note="The stage size is wider and taller, for a title's page. edge tints the shell's rim with the artwork's colour, as the show, film and book dialogs do. holdsOutsideClicks keeps a dialog open through clicks outside and Escape, for something that shouldn't be lost halfway. DialogHeader's close puts a close button in the header and actions holds anything beside it, such as help; a held dialog leaves close out. The footer can carry a note, which is read out when it appears."
+    >
+      <Demo title="Stage, with an edge">
+        <Row>
+          <StageDialog />
+        </Row>
+      </Demo>
+      <Demo title="Held">
+        <Row>
+          <HeldDialog />
+        </Row>
+      </Demo>
     </Section>
-    <Section title="Cover" note="The cover size is a narrow dialog led by a picture, for news and moments rather than forms. DialogCover runs it from edge to edge across the top and fades it into the dialog, settling in from a soft blur as the dialog opens. It takes an image, such as a film's backdrop, or a wash of colour with marks laid over it. The words below are centred, and the actions stack full width with the main one on top.">
-      <Demo title="With a film's backdrop"><Row><Arrived /></Row></Demo>
-      <Demo title="With floating marks"><Row><WhatsNew /></Row></Demo>
+    <Section
+      title="Cover"
+      note="The cover size is a narrow dialog led by a picture, for news and moments rather than forms. DialogCover runs it from edge to edge across the top and fades it into the dialog, settling in from a soft blur as the dialog opens. It takes an image, such as a film's backdrop, or a wash of colour with marks laid over it. The words below are centred, and the actions stack full width with the main one on top."
+    >
+      <Demo title="With a film's backdrop">
+        <Row>
+          <Arrived />
+        </Row>
+      </Demo>
+      <Demo title="With floating marks">
+        <Row>
+          <WhatsNew />
+        </Row>
+      </Demo>
     </Section>
   </>
 );

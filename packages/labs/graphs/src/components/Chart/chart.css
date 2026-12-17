@@ -1,0 +1,224 @@
+.v-chart {
+  --tone: var(--color-accent);
+  position: relative;
+  display: block;
+  width: 100%;
+  color: var(--tone);
+}
+.v-chart[data-tone='success'] {
+  --tone: var(--color-success);
+}
+.v-chart[data-tone='info'] {
+  --tone: var(--color-info);
+}
+.v-chart[data-tone='warning'] {
+  --tone: var(--color-warning);
+}
+.v-chart[data-tone='attention'] {
+  --tone: var(--color-attention);
+}
+.v-chart[data-tone='error'] {
+  --tone: var(--color-error);
+}
+.v-chart[data-tone='quiet'] {
+  --tone: var(--color-muted);
+}
+.v-chart svg {
+  display: block;
+  overflow: visible;
+}
+.v-chart-grid line {
+  stroke: var(--color-border);
+}
+.v-chart-axis text {
+  fill: var(--color-muted);
+  font: 500 11px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.v-chart-bar {
+  fill: color-mix(in oklab, var(--tone) 55%, transparent);
+  transition: fill 0.15s var(--ease-out);
+}
+.v-chart-bar[data-on] {
+  fill: var(--tone);
+}
+.v-chart-guide {
+  stroke: color-mix(in oklab, var(--color-text) 30%, transparent);
+  stroke-dasharray: 3 3;
+}
+.v-chart-dot {
+  fill: var(--tone);
+  stroke: var(--color-raised);
+  stroke-width: 2;
+}
+.v-spark {
+  display: block;
+  width: 100%;
+  height: 28px;
+  color: var(--tone);
+  overflow: visible;
+}
+.v-chart-empty {
+  margin: 0;
+  padding: 24px 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.v-trend {
+  position: relative;
+}
+.v-trend-grid line {
+  stroke: var(--color-border);
+  stroke-dasharray: 3 4;
+}
+.v-trend .v-chart-axis text {
+  font-size: 12px;
+}
+.v-trend-guide {
+  stroke: color-mix(in oklab, var(--color-text) 28%, transparent);
+}
+.v-tip-heading {
+  padding: 6px 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.v-tip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 8px;
+}
+.v-tip-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+}
+.v-tip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.v-tip-value {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: plaintext;
+}
+.v-tip-note {
+  margin-top: 2px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--color-border);
+  font-size: 11px;
+  color: var(--color-muted);
+}
+.v-figures {
+  display: grid;
+  gap: 12px 24px;
+  margin: 0;
+}
+.v-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.v-figure[data-align='center'] {
+  align-items: center;
+  text-align: center;
+}
+.v-figure[data-align='end'] {
+  align-items: flex-end;
+  text-align: end;
+}
+.v-figure dt {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.v-figure dd {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .v-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .v-figure[data-align] {
+    align-items: flex-start;
+    text-align: start;
+  }
+}
+.v-span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.v-span-strip {
+  position: relative;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-border) 40%, transparent);
+  touch-action: none;
+  user-select: none;
+}
+.v-span-shape {
+  position: absolute;
+  inset: 4px 0 0;
+  width: 100%;
+  height: calc(100% - 4px);
+  fill: color-mix(in oklab, var(--color-muted) 30%, transparent);
+}
+.v-span-window {
+  position: absolute;
+  inset-block: 2px;
+  border: 2px solid color-mix(in oklab, var(--color-muted) 70%, transparent);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--color-text) 7%, transparent);
+  cursor: grab;
+  outline: 0;
+}
+.v-span-window:active {
+  cursor: grabbing;
+}
+.v-span-window:focus-visible {
+  border-color: var(--color-text);
+}
+.v-span-handle {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-muted);
+  translate: 0 -50%;
+  cursor: ew-resize;
+  transition: background-color 0.15s var(--ease-out);
+}
+.v-span-handle[data-edge='start'] {
+  left: -4px;
+}
+.v-span-handle[data-edge='end'] {
+  right: -4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v-span-handle:hover {
+    background: var(--color-text);
+  }
+}
+.v-span-ticks {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 4px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}

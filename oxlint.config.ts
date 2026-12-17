@@ -3,7 +3,7 @@ import { defineConfig } from 'oxlint';
 const PARENT_IMPORT_BAN = {
   group: ['../*'],
   message:
-    'Parent-relative imports are banned. Use @ValenceUI/*, @ValenceCore/*, @ValenceContracts/*, @ValenceSDK/* or @ValenceI18n/*.',
+    'Parent-relative imports are banned. Use @ValenceUI/*, @ValenceLabs/*, @ValenceCore/*, @ValenceContracts/*, @ValenceSDK/* or @ValenceI18n/*.',
 };
 
 const RETIRED_ICON_SET_BAN = {
@@ -264,6 +264,7 @@ export default defineConfig({
       files: [
         'packages/ui/**/*.tsx',
         'packages/screens/**/*.tsx',
+        'packages/labs/*/src/**/*.tsx',
         'apps/web/**/*.tsx',
         'apps/desktop/**/*.tsx',
       ],
@@ -273,6 +274,7 @@ export default defineConfig({
       files: [
         'packages/ui/src/**/*.tsx',
         'packages/screens/src/**/*.tsx',
+        'packages/labs/*/src/**/*.tsx',
         'apps/web/src/**/*.tsx',
         'apps/landing/src/**/*.tsx',
         'apps/docs/src/**/*.tsx',
@@ -284,6 +286,7 @@ export default defineConfig({
       files: [
         'packages/ui/src/**/*.{ts,tsx}',
         'packages/screens/src/**/*.{ts,tsx}',
+        'packages/labs/*/src/**/*.{ts,tsx}',
         'apps/web/src/**/*.{ts,tsx}',
         'apps/desktop/src/**/*.{ts,tsx}',
       ],
@@ -298,6 +301,7 @@ export default defineConfig({
         'packages/client/src/**/*.{ts,tsx}',
         'packages/ui/src/**/*.{ts,tsx}',
         'packages/screens/src/**/*.{ts,tsx}',
+        'packages/labs/screens/src/**/*.{ts,tsx}',
         'apps/web/src/**/*.{ts,tsx}',
         'apps/desktop/src/**/*.{ts,tsx}',
         'apps/mobile/src/**/*.{ts,tsx}',
@@ -326,6 +330,9 @@ export default defineConfig({
         'packages/ui/src/components/FilePicker/FilePicker.tsx',
         'packages/ui/src/components/EmbeddedVideo/EmbeddedVideo.tsx',
         'packages/ui/src/components/Link/Link.tsx',
+        'packages/labs/core/src/components/Link/Link.tsx',
+        'packages/labs/core/src/components/FileInput/FileInput.tsx',
+        'packages/labs/core/src/components/TextArea/TextArea.tsx',
       ],
       rules: { 'valence/banned-syntax': ['error', ...TYPE_BANS] },
     },

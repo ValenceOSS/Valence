@@ -1,6 +1,6 @@
 import { Star } from '@keyline-icons/react/fill';
-import { AgeRating } from '../../ui/AgeRating/AgeRating';
-import { Badge } from '../../ui/Badge/Badge';
+import { AgeRating } from '@ValenceLabs/core/components/AgeRating/AgeRating';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import type { Film } from './films';
 import './media.css';
 
@@ -17,15 +17,25 @@ const TitleMeta = ({ film }: { film: Film }) => (
   </p>
 );
 
-const TitleBadges = ({ film, size = 'sm' }: { film: Film; size?: 'sm' | 'md' }) => (
+const TitleBadges = ({ film, size = 'sm' }: { film: Film; size?: 'sm' | 'md' | undefined }) => (
   <div className="mx-badges">
     <AgeRating rating={film.rating} size={size === 'sm' ? 'md' : 'lg'} />
-    {film.quality.map((q) => <Badge key={q} tone="outline" size={size}>{q}</Badge>)}
+    {film.quality.map((q) => (
+      <Badge key={q} tone="outline" size={size}>
+        {q}
+      </Badge>
+    ))}
   </div>
 );
 
 const TitleGenres = ({ film }: { film: Film }) => (
-  <div className="mx-genres">{film.genres.map((g) => <Badge key={g} size="md">{g}</Badge>)}</div>
+  <div className="mx-genres">
+    {film.genres.map((g) => (
+      <Badge key={g} size="md">
+        {g}
+      </Badge>
+    ))}
+  </div>
 );
 
 export { TitleBadges, TitleGenres, TitleMeta };

@@ -1,0 +1,317 @@
+.v-toaster {
+  --gap: 10px;
+  position: fixed;
+  z-index: 80;
+  width: min(26rem, calc(100vw - 2rem));
+  outline: 0;
+}
+.v-toaster[data-position='bottom-right'] {
+  right: 24px;
+  bottom: 24px;
+}
+.v-toaster[data-position='top-center'] {
+  top: 24px;
+  left: 50%;
+  translate: -50% 0;
+}
+.v-toaster:has(.v-toast[data-compact]) {
+  width: min(30rem, calc(100vw - 2rem));
+}
+.v-toast {
+  --r: calc(60px*var(--round));
+  --lift: calc(var(--toast-offset-y)*-1 - var(--toast-index)*var(--gap));
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: calc(1000 - var(--toast-index));
+  display: flex;
+  justify-content: flex-end;
+  transform: translateX(var(--toast-swipe-movement-x))
+    translateY(calc(var(--toast-swipe-movement-y) + var(--lift)));
+  transition:
+    transform 0.45s var(--ease-drawer),
+    opacity 0.45s var(--ease-drawer),
+    height 0.3s var(--ease-out);
+  user-select: none;
+}
+.v-toaster[data-position='top-center'] .v-toast {
+  --lift: calc(var(--toast-offset-y) + var(--toast-index)*var(--gap));
+  top: 0;
+  bottom: auto;
+  justify-content: center;
+}
+.v-toast[data-limited] {
+  opacity: 0;
+  pointer-events: none;
+}
+.v-toast:not([data-compact]) {
+  padding: 5px;
+}
+.v-toast:not([data-compact])::before,
+.v-toast-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--r) + 5px);
+  background: var(--color-panel-card);
+  box-shadow:
+    0 2px 8px rgb(0 0 0/0.2),
+    0 16px 40px -12px rgb(0 0 0/0.5);
+  transform: scale(var(--frame, 1));
+  transform-origin: var(--origin, bottom center);
+  transition: transform 0.45s var(--ease-drawer);
+}
+.v-toast-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  transition: opacity 0.25s var(--ease-out);
+}
+.v-toast[data-tone='failed']:not([data-compact])::before {
+  border-color: color-mix(in oklab, var(--color-error) 35%, var(--color-border));
+}
+.v-toast-face {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 8px 12px 14px;
+  border-radius: var(--r);
+  background: var(--color-raised);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+.v-toast-mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  animation: v-toast-mark 0.3s var(--ease-out);
+}
+.v-toast-mark[data-tone='worked'] {
+  color: var(--color-success);
+}
+.v-toast-mark[data-tone='failed'] {
+  color: var(--color-error);
+}
+.v-toast-mark[data-tone='warning'] {
+  color: var(--color-warning);
+}
+.v-toast-mark[data-tone='info'] {
+  color: var(--color-muted);
+}
+.v-toast-spin {
+  display: inline-flex;
+  color: var(--color-muted);
+}
+.v-toast-spin .v-spinner {
+  --size: 100%;
+}
+@keyframes v-toast-mark {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+.v-toast-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.v-toast-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.v-toast-detail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+.v-toast-detail:empty {
+  display: none;
+}
+.v-toast-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.v-btn.v-toast-close {
+  flex: none;
+  margin-top: -2px;
+}
+.v-toast-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 2px 2px 0 12px;
+  font-size: 13px;
+}
+.v-toast-count {
+  margin: 0;
+  color: var(--color-muted);
+}
+.v-toast-count span {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+.v-toast-count span[data-danger] {
+  color: var(--color-error);
+}
+.v-toast-pill {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-width: min(22rem, 100%);
+  max-width: 100%;
+  padding: 7px 7px 7px 15px;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+.v-toast-pill::before {
+  border-radius: 999px;
+  background: var(--color-raised);
+}
+.v-toast[data-tone='failed'] .v-toast-pill::before {
+  border-color: color-mix(in oklab, var(--color-error) 35%, var(--color-border));
+}
+.v-toast-pill .v-toast-mark {
+  width: 16px;
+  height: 16px;
+}
+.v-toast-line {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.v-toast-line .v-toast-title {
+  font-size: 13px;
+}
+.v-toast-line .v-toast-detail {
+  font-size: 13px;
+}
+@media (max-width: 639px) {
+  .v-toaster[data-position='bottom-right'] {
+    right: 16px;
+    bottom: 16px;
+  }
+  .v-toaster[data-position='top-center'] {
+    top: 16px;
+  }
+}
+.v-toaster[data-contained] {
+  position: absolute;
+}
+.v-toast-body > * {
+  flex-shrink: 0;
+}
+
+.v-toaster {
+  --dir: -1;
+}
+.v-toaster[data-position='top-center'] {
+  --dir: 1;
+}
+.v-toast {
+  --peek: 12px;
+  --scale: max(0, 1 - var(--toast-index)*0.06);
+  --tall: var(--toast-frontmost-height, var(--toast-height));
+  --y: calc(
+    var(--toast-swipe-movement-y) +
+      var(--dir)*(var(--toast-index)*var(--peek) + (1 - var(--scale))*var(--tall))
+  );
+  --frame: var(--scale);
+  isolation: isolate;
+  transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--y));
+}
+.v-toaster[data-position='top-center'] .v-toast {
+  --origin: top center;
+}
+.v-toast::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(var(--gap) + 1px);
+  top: 100%;
+}
+.v-toaster[data-position='top-center'] .v-toast::after {
+  top: auto;
+  bottom: 100%;
+}
+.v-toast:has(> .v-toast-body[data-behind]),
+.v-toast:has(> .v-toast-pill[data-behind]) {
+  height: var(--tall);
+}
+.v-toast[data-expanded]:has(> [data-behind]) {
+  height: var(--toast-height);
+}
+.v-toast[data-expanded] {
+  --frame: 1;
+  transform: translateX(var(--toast-swipe-movement-x))
+    translateY(calc(var(--toast-swipe-movement-y) + var(--lift)));
+}
+.v-toast:not([data-expanded]) .v-toast-body[data-behind],
+.v-toast:not([data-expanded]) .v-toast-pill[data-behind] > * {
+  opacity: 0;
+}
+.v-toast-pill > * {
+  transition: opacity 0.25s var(--ease-out);
+}
+.v-toast[data-compact]:has(> .v-toast-pill[data-behind]) .v-toast-pill {
+  height: 100%;
+}
+.v-toast[data-starting-style] {
+  transform: translateY(calc(var(--dir)*-1*(100% + 24px)));
+}
+.v-toast[data-ending-style] {
+  opacity: 0;
+  transform: translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--y) - var(--dir)*16px));
+}
+.v-toast[data-expanded][data-ending-style] {
+  transform: translateX(var(--toast-swipe-movement-x))
+    translateY(calc(var(--toast-swipe-movement-y) + var(--lift) - var(--dir)*16px));
+}
+.v-toast[data-ending-style][data-swipe-direction='right'] {
+  transform: translateX(calc(var(--toast-swipe-movement-x) + 120%)) translateY(var(--y));
+}
+.v-toast[data-ending-style][data-swipe-direction='down'] {
+  transform: translateY(calc(var(--toast-swipe-movement-y) + 120%));
+}
+.v-toast[data-ending-style][data-swipe-direction='up'] {
+  transform: translateY(calc(var(--toast-swipe-movement-y) - 120%));
+}
+.v-toast[data-swiping] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-toast {
+    transition: opacity 0.2s ease;
+  }
+}
+.v-toast[data-expanded] .v-toast-body,
+.v-toast[data-expanded] .v-toast-pill > * {
+  transition-delay: 0.12s;
+}

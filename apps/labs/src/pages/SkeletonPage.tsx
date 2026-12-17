@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Demo, Section } from '../lab/Demo';
-import { Badge } from '../ui/Badge/Badge';
-import { Button } from '../ui/Button/Button';
-import { Skeleton } from '../ui/Skeleton/Skeleton';
+import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 
 const FILMS = [
   { title: 'Dune: Part Two', year: '2024', tint: 'linear-gradient(160deg,#c98a4b,#3b2414)' },
@@ -19,7 +19,10 @@ const SkeletonPage = () => {
     return () => clearTimeout(timer);
   }, [ready]);
   return (
-    <Section title="Skeleton" note="Skeleton holds the space something will take while it's still being fetched, so a page settles into place instead of jumping as each part lands. The caller shapes it, since only the caller knows what's coming: card corners by default, softer ones for a cover, a circle, or lines of text with the last one shorter. One shimmer sweeps across every skeleton on the page together, rather than each pulsing on its own; with less motion asked for they only breathe. A label makes it a status for screen readers; without one it's hidden, for when something nearby already says what's loading.">
+    <Section
+      title="Skeleton"
+      note="Skeleton holds the space something will take while it's still being fetched, so a page settles into place instead of jumping as each part lands. The caller shapes it, since only the caller knows what's coming: card corners by default, softer ones for a cover, a circle, or lines of text with the last one shorter. One shimmer sweeps across every skeleton on the page together, rather than each pulsing on its own; with less motion asked for they only breathe. A label makes it a status for screen readers; without one it's hidden, for when something nearby already says what's loading."
+    >
       <Demo title="Shapes" wide>
         <div className="sk-row">
           <Skeleton width={120} height={72} />
@@ -30,21 +33,55 @@ const SkeletonPage = () => {
       </Demo>
       <Demo title="Loading into place" wide>
         <div className="sk-stack">
-          <Button size="sm" variant="secondary" onClick={() => setReady(false)}>Load again</Button>
+          <Button size="sm" variant="secondary" onClick={() => setReady(false)}>
+            Load again
+          </Button>
           <div className="sk-grid" aria-busy={!ready}>
             {FILMS.map((film) => (
               <div key={film.title} className="sk-card">
-                {ready ? <div className="sk-cover" style={{ background: film.tint }} /> : <Skeleton shape="soft" className="sk-cover" label={film === FILMS[0] ? 'Loading recently added' : undefined} />}
-                {ready ? <><p className="sk-title">{film.title}</p><p className="sk-meta">{film.year}</p></> : <Skeleton shape="text" lines={2} className="sk-words" />}
+                {ready ? (
+                  <div className="sk-cover" style={{ background: film.tint }} />
+                ) : (
+                  <Skeleton
+                    shape="soft"
+                    className="sk-cover"
+                    label={film === FILMS[0] ? 'Loading recently added' : undefined}
+                  />
+                )}
+                {ready ? (
+                  <>
+                    <p className="sk-title">{film.title}</p>
+                    <p className="sk-meta">{film.year}</p>
+                  </>
+                ) : (
+                  <Skeleton shape="text" lines={2} className="sk-words" />
+                )}
               </div>
             ))}
           </div>
           <ul className="sk-list">
             {FILMS.slice(0, 3).map((film) => (
               <li key={film.title}>
-                {ready ? <span className="sk-avatar" style={{ background: film.tint }} /> : <Skeleton shape="round" width={36} />}
-                {ready ? <span className="sk-line"><b>{film.title}</b><span>Added {film.year}</span></span> : <Skeleton shape="text" lines={2} className="sk-line" />}
-                {ready ? <Badge tone="success" soft>Ready</Badge> : <Skeleton width={64} height={24} />}
+                {ready ? (
+                  <span className="sk-avatar" style={{ background: film.tint }} />
+                ) : (
+                  <Skeleton shape="round" width={36} />
+                )}
+                {ready ? (
+                  <span className="sk-line">
+                    <b>{film.title}</b>
+                    <span>Added {film.year}</span>
+                  </span>
+                ) : (
+                  <Skeleton shape="text" lines={2} className="sk-line" />
+                )}
+                {ready ? (
+                  <Badge tone="success" soft>
+                    Ready
+                  </Badge>
+                ) : (
+                  <Skeleton width={64} height={24} />
+                )}
               </li>
             ))}
           </ul>

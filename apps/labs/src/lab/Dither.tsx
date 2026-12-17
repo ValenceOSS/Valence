@@ -2,7 +2,13 @@ import { useEffect, useRef } from 'react';
 
 type Stop = readonly [number, number, number];
 
-const STOPS: readonly Stop[] = [[142, 160, 238], [74, 108, 247], [58, 86, 204], [30, 40, 92], [14, 16, 26]];
+const STOPS: readonly Stop[] = [
+  [142, 160, 238],
+  [74, 108, 247],
+  [58, 86, 204],
+  [30, 40, 92],
+  [14, 16, 26],
+];
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5] as const;
 const SQUARE = 4;
 const STRENGTH = 0.2;
@@ -19,7 +25,7 @@ const paint = (image: ImageData, seconds: number) => {
       const scaled = along * steps;
       const lower = Math.min(steps - 1, Math.floor(scaled));
       const part = scaled - lower;
-      const from = STOPS[lower] ?? STOPS[0];
+      const from = STOPS[lower] ?? STOPS[0] ?? [0, 0, 0];
       const to = STOPS[lower + 1] ?? from;
       const stop = part > ((BAYER[(y % 4) * 4 + (x % 4)] ?? 0) + 0.5) / 16 ? to : from;
       const at = (y * width + x) * 4;
@@ -33,7 +39,7 @@ const paint = (image: ImageData, seconds: number) => {
 };
 
 /** Valence's blues as the slowly drifting dithered gradient getvalence.app opens its pages on, spreading down from the top centre, still for anyone who asked for less motion. */
-const Dither = ({ className }: { className?: string }) => {
+const Dither = ({ className }: { className?: string | undefined }) => {
   const surface = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = surface.current;
@@ -57,14 +63,26 @@ const Dither = ({ className }: { className?: string }) => {
       image = context.createImageData(across, down);
       draw(performance.now());
     };
-    const loop = (now: number) => { draw(now); frame = requestAnimationFrame(loop); };
+    const loop = (now: number) => {
+      draw(now);
+      frame = requestAnimationFrame(loop);
+    };
     const watcher = new ResizeObserver(size);
     watcher.observe(canvas);
     size();
     if (!still) frame = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(frame); watcher.disconnect(); };
+    return () => {
+      cancelAnimationFrame(frame);
+      watcher.disconnect();
+    };
   }, []);
-  return <canvas ref={surface} aria-hidden="true" className={['site-dither', className].filter(Boolean).join(' ')} />;
+  return (
+    <canvas
+      ref={surface}
+      aria-hidden="true"
+      className={['site-dither', className].filter(Boolean).join(' ')}
+    />
+  );
 };
 
 export { Dither };

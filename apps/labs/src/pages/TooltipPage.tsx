@@ -1,8 +1,19 @@
-import { Bold, Code, Italic, Play, Repeat, Shuffle, SkipBack, SkipForward, Strikethrough, Underline } from '@keyline-icons/react';
-import { Demo, Row, Section } from '../lab/Demo';
-import { Button } from '../ui/Button/Button';
-import { Tooltip } from '../ui/Tooltip/Tooltip';
-import { TooltipGroup } from '../ui/Tooltip/TooltipGroup';
+import {
+  Bold,
+  Code,
+  Italic,
+  Play,
+  Repeat,
+  Shuffle,
+  SkipBack,
+  SkipForward,
+  Strikethrough,
+  Underline,
+} from '@keyline-icons/react';
+import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
+import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
 
 const PlayerControls = () => (
   <Row>
@@ -19,7 +30,13 @@ const Toolbar = () => (
     <div className="tt-bar" role="toolbar" aria-label="Formatting">
       <Button variant="ghost" size="sm" icon={Bold} label="Bold" shortcut={['mod', 'B']} />
       <Button variant="ghost" size="sm" icon={Italic} label="Italic" shortcut={['mod', 'I']} />
-      <Button variant="ghost" size="sm" icon={Underline} label="Underline" shortcut={['mod', 'U']} />
+      <Button
+        variant="ghost"
+        size="sm"
+        icon={Underline}
+        label="Underline"
+        shortcut={['mod', 'U']}
+      />
       <Button variant="ghost" size="sm" icon={Strikethrough} label="Strikethrough" />
       <Button variant="ghost" size="sm" icon={Code} label="Code" shortcut={['mod', 'E']} />
     </div>
@@ -28,11 +45,18 @@ const Toolbar = () => (
 
 const Detail = () => (
   <Row>
-    <Tooltip label="Dune Part Two" detail={'Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.HDR.DV.TrueHD.Atmos.7.1-FGT.mkv'}>
-      <span className="tt-file" tabIndex={0}>Dune Part Two</span>
+    <Tooltip
+      label="Dune Part Two"
+      detail={'Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.HDR.DV.TrueHD.Atmos.7.1-FGT.mkv'}
+    >
+      <span className="tt-file" tabIndex={0}>
+        Dune Part Two
+      </span>
     </Tooltip>
     <Tooltip label="Opens below" side="bottom">
-      <span className="tt-file" tabIndex={0}>Below</span>
+      <span className="tt-file" tabIndex={0}>
+        Below
+      </span>
     </Tooltip>
   </Row>
 );
@@ -41,7 +65,9 @@ const Arrow = () => (
   <Row>
     {(['top', 'bottom', 'inline-start', 'inline-end'] as const).map((side) => (
       <Tooltip key={side} label={`On the ${side.replace('inline-', '')}`} side={side} arrow>
-        <span className="tt-file" tabIndex={0}>{side.replace('inline-', '')}</span>
+        <span className="tt-file" tabIndex={0}>
+          {side.replace('inline-', '')}
+        </span>
       </Tooltip>
     ))}
   </Row>
@@ -49,13 +75,27 @@ const Arrow = () => (
 
 const TooltipPage = () => (
   <>
-    <Section title="Tooltip" note="Tooltip is built on Base UI's Tooltip: it names a control for the pointer that has stopped on it, in a chip of the page's colours turned over, ink for a ground and the ground for its words, so it reads as a label on every surface rather than one more button. It grows from the edge nearest the control after 250 milliseconds, and keyboard focus shows it too. Button shows its label as a tooltip on its own, with its shortcut in caps after the name; tooltip={false} turns that off. TooltipScope, wrapped once at the root, makes the next name instant once one is showing, so a row of icons feels quick rather than reluctant. arrow adds a point toward the control, which follows it when the chip has to slide to stay on screen.">
-      <Demo title="Buttons name themselves"><PlayerControls /></Demo>
-      <Demo title="A line of detail, and sides"><Detail /></Demo>
-      <Demo title="With an arrow"><Arrow /></Demo>
+    <Section
+      title="Tooltip"
+      note="Tooltip is built on Base UI's Tooltip: it names a control for the pointer that has stopped on it, in a chip of the page's colours turned over, ink for a ground and the ground for its words, so it reads as a label on every surface rather than one more button. It grows from the edge nearest the control after 250 milliseconds, and keyboard focus shows it too. Button shows its label as a tooltip on its own, with its shortcut in caps after the name; tooltip={false} turns that off. TooltipScope, wrapped once at the root, makes the next name instant once one is showing, so a row of icons feels quick rather than reluctant. arrow adds a point toward the control, which follows it when the chip has to slide to stay on screen."
+    >
+      <Demo title="Buttons name themselves">
+        <PlayerControls />
+      </Demo>
+      <Demo title="A line of detail, and sides">
+        <Detail />
+      </Demo>
+      <Demo title="With an arrow">
+        <Arrow />
+      </Demo>
     </Section>
-    <Section title="Sharing one" note="TooltipGroup gives a toolbar or a rail one chip that glides to each control the pointer moves on to and changes its words, rather than closing and opening again. The Sidebar's rail and Pagination's dots use it now.">
-      <Demo title="A toolbar"><Toolbar /></Demo>
+    <Section
+      title="Sharing one"
+      note="TooltipGroup gives a toolbar or a rail one chip that glides to each control the pointer moves on to and changes its words, rather than closing and opening again. The Sidebar's rail and Pagination's dots use it now."
+    >
+      <Demo title="A toolbar">
+        <Toolbar />
+      </Demo>
     </Section>
   </>
 );

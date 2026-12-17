@@ -1,11 +1,11 @@
 import { Monitor, Smartphone, Tv } from '@keyline-icons/react';
 import { useState } from 'react';
-import { Button } from '../ui/Button/Button';
-import { Form } from '../ui/Form/Form';
-import { Field } from '../ui/Field/Field';
-import { Radio } from '../ui/RadioGroup/Radio';
-import { RadioGroup } from '../ui/RadioGroup/RadioGroup';
-import { Demo, Section } from '../lab/Demo';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
+import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
 
 const RadioGroupPage = () => {
   const [plan, setPlan] = useState<string | null>('standard');
@@ -13,11 +13,18 @@ const RadioGroupPage = () => {
   const [sent, setSent] = useState<string | null>(null);
   return (
     <>
-      <Section title="One of a few" note="RadioGroup is Base UI's RadioGroup: one Tab stop, arrow keys move the choice, and it's read as a set of radio buttons. Radio is each option. plain puts a dot beside each label; the dot fills like the primary Button and its pip pops in.">
+      <Section
+        title="One of a few"
+        note="RadioGroup is Base UI's RadioGroup: one Tab stop, arrow keys move the choice, and it's read as a set of radio buttons. Radio is each option. plain puts a dot beside each label; the dot fills like the primary Button and its pip pops in."
+      >
         <Demo title="Plain">
           <RadioGroup label="Start playback" defaultValue="resume">
             <Radio value="resume" label="Where I left off" />
-            <Radio value="start" label="From the beginning" description="Ignores what you've already watched." />
+            <Radio
+              value="start"
+              label="From the beginning"
+              description="Ignores what you've already watched."
+            />
             <Radio value="ask" label="Ask each time" />
             <Radio value="never" label="Unavailable" disabled />
           </RadioGroup>
@@ -32,13 +39,32 @@ const RadioGroupPage = () => {
           </div>
         </Demo>
       </Section>
-      <Section title="Rows and tiles" note="rows makes the whole row the button, with something on the right to tell them apart; a tint glides to the row chosen. tiles sets a few weighty options side by side, led by a picture, and a frame glides between them.">
+      <Section
+        title="Rows and tiles"
+        note="rows makes the whole row the button, with something on the right to tell them apart; a tint glides to the row chosen. tiles sets a few weighty options side by side, led by a picture, and a frame glides between them."
+      >
         <Demo title="Rows" wide>
           <RadioGroup look="rows" label="Download quality" value={plan} onValueChange={setPlan}>
-            <Radio value="saver" label="Data saver" description="Fine on a phone." aside="0.3 GB/h" />
-            <Radio value="standard" label="Standard" description="Good on any screen." aside="1 GB/h" />
+            <Radio
+              value="saver"
+              label="Data saver"
+              description="Fine on a phone."
+              aside="0.3 GB/h"
+            />
+            <Radio
+              value="standard"
+              label="Standard"
+              description="Good on any screen."
+              aside="1 GB/h"
+            />
             <Radio value="high" label="High" description="Best for a TV." aside="3 GB/h" />
-            <Radio value="original" label="Original" description="Not available offline." aside="18 GB/h" disabled />
+            <Radio
+              value="original"
+              label="Original"
+              description="Not available offline."
+              aside="18 GB/h"
+              disabled
+            />
           </RadioGroup>
         </Demo>
         <Demo title="Tiles" wide>
@@ -49,22 +75,47 @@ const RadioGroupPage = () => {
           </RadioGroup>
         </Demo>
       </Section>
-      <Section title="Swatches" note="swatches draws each option as its colour, ringed when chosen; each still says its name to screen readers and on hover.">
+      <Section
+        title="Swatches"
+        note="swatches draws each option as its colour, ringed when chosen; each still says its name to screen readers and on hover."
+      >
         <Demo title="Accent">
-          <RadioGroup look="swatches" label="Accent colour" description={`Chosen: ${colour ?? 'none'}`} value={colour} onValueChange={setColour}>
-            {[['#456af6', 'Blurple'], ['#69ff91', 'Mint'], ['#fcff69', 'Lemon'], ['#ffac69', 'Peach'], ['#ff6969', 'Coral'], ['#f2f2f4', 'Mist']].map(([c, n]) => <Radio key={c} value={c ?? ''} label={n ?? ''} />)}
+          <RadioGroup
+            look="swatches"
+            label="Accent colour"
+            description={`Chosen: ${colour ?? 'none'}`}
+            value={colour}
+            onValueChange={setColour}
+          >
+            {[
+              ['#456af6', 'Blurple'],
+              ['#69ff91', 'Mint'],
+              ['#fcff69', 'Lemon'],
+              ['#ffac69', 'Peach'],
+              ['#ff6969', 'Coral'],
+              ['#f2f2f4', 'Mist'],
+            ].map(([c, n]) => (
+              <Radio key={c} value={c ?? ''} label={n ?? ''} />
+            ))}
           </RadioGroup>
         </Demo>
         <Demo title="In a form">
           <Form onFormSubmit={(v) => setSent(String(v.speed))}>
-            <Field name="speed" label="Speed" hideLabel messages={{ valueMissing: 'Choose a speed.' }}>
+            <Field
+              name="speed"
+              label="Speed"
+              hideLabel
+              messages={{ valueMissing: 'Choose a speed.' }}
+            >
               <RadioGroup name="speed" required label="Playback speed">
                 <Radio value="1" label="Normal" />
                 <Radio value="1.5" label="1.5×" />
                 <Radio value="2" label="2×" />
               </RadioGroup>
             </Field>
-            <div className="v-form-actions"><Button type="submit">Save</Button></div>
+            <div className="v-form-actions">
+              <Button type="submit">Save</Button>
+            </div>
             {sent === null ? null : <p className="muted">Sent {sent}.</p>}
           </Form>
         </Demo>

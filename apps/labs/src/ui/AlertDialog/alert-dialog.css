@@ -1,8 +1,0 @@
-.v-dialog.v-alert-dialog{width:min(28rem,92vw)}
-.v-alert-dialog .v-dialog-face{--band:64px}
-.v-alert-detail{margin:0;font-size:14px;line-height:1.5;color:var(--color-muted)}
-.v-alert-dialog .v-dialog-scroll>div{display:grid;gap:16px}
-@media(max-width:639px){
-  .v-dialog.v-alert-dialog{width:auto;height:auto;max-height:none;margin:auto 12px 12px;padding:4px;border:1px solid var(--color-border);border-radius:calc(var(--r) + 5px)}
-  .v-alert-dialog .v-dialog-face{border-radius:var(--r)}
-}

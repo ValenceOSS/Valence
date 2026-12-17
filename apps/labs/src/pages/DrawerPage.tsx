@@ -1,16 +1,16 @@
 import { ListMusic, SlidersHorizontal } from '@keyline-icons/react';
 import { useState } from 'react';
-import { Demo, Row, Section } from '../lab/Demo';
-import { Button } from '../ui/Button/Button';
-import { Checkbox } from '../ui/Checkbox/Checkbox';
-import { DialogContent } from '../ui/Dialog/DialogContent';
-import { DialogFooter } from '../ui/Dialog/DialogFooter';
-import { DialogHeader } from '../ui/Dialog/DialogHeader';
-import { DialogSubtitle } from '../ui/Dialog/DialogSubtitle';
-import { DialogTitle } from '../ui/Dialog/DialogTitle';
-import { Drawer } from '../ui/Drawer/Drawer';
-import { Radio } from '../ui/RadioGroup/Radio';
-import { RadioGroup } from '../ui/RadioGroup/RadioGroup';
+import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Drawer } from '@ValenceLabs/core/components/Drawer/Drawer';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
 
 const QUEUE = [
   { title: 'Nightcall', artist: 'Kavinsky', length: '4:18' },
@@ -31,7 +31,9 @@ const Queue = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secondary" icon={ListMusic} onClick={() => setOpen(true)}>Up next</Button>
+      <Button variant="secondary" icon={ListMusic} onClick={() => setOpen(true)}>
+        Up next
+      </Button>
       <Drawer open={open} onOpenChange={setOpen}>
         <DialogHeader close>
           <DialogTitle>Up next</DialogTitle>
@@ -42,7 +44,10 @@ const Queue = () => {
             {QUEUE.map((song, at) => (
               <li key={song.title}>
                 <span className="dr-at">{at + 1}</span>
-                <span className="dr-song"><b>{song.title}</b><span>{song.artist}</span></span>
+                <span className="dr-song">
+                  <b>{song.title}</b>
+                  <span>{song.artist}</span>
+                </span>
                 <span className="dr-len">{song.length}</span>
               </li>
             ))}
@@ -58,7 +63,9 @@ const FilterDrawer = () => {
   const [sort, setSort] = useState('added');
   return (
     <>
-      <Button variant="secondary" icon={SlidersHorizontal} onClick={() => setOpen(true)}>Filter films</Button>
+      <Button variant="secondary" icon={SlidersHorizontal} onClick={() => setOpen(true)}>
+        Filter films
+      </Button>
       <Drawer open={open} onOpenChange={setOpen}>
         <DialogHeader close>
           <DialogTitle>Filter films</DialogTitle>
@@ -78,16 +85,30 @@ const FilterDrawer = () => {
             </div>
           </div>
         </DialogContent>
-        <DialogFooter dismiss={{ label: 'Reset' }} confirm={{ label: 'Show 128 films', onChoose: () => setOpen(false) }} />
+        <DialogFooter
+          dismiss={{ label: 'Reset' }}
+          confirm={{ label: 'Show 128 films', onChoose: () => setOpen(false) }}
+        />
       </Drawer>
     </>
   );
 };
 
 const DrawerPage = () => (
-  <Section title="Drawer" note="Drawer is built on Base UI's Drawer: a dialog that rises from the foot of the screen, for something worth stepping aside to rather than stopping for. It wears the same double frame as Dialog with its top corners rounded and its foot running off the screen, and holds the same DialogHeader, DialogContent and DialogFooter. It follows a swipe down from anywhere on it and lets go past halfway or on a quick flick, the backdrop clearing as it goes; the grabber at the top closes it on a click too. It fills the width on a phone.">
-    <Demo title="A queue"><Row><Queue /></Row></Demo>
-    <Demo title="Filters, with a footer"><Row><FilterDrawer /></Row></Demo>
+  <Section
+    title="Drawer"
+    note="Drawer is built on Base UI's Drawer: a dialog that rises from the foot of the screen, for something worth stepping aside to rather than stopping for. It wears the same double frame as Dialog with its top corners rounded and its foot running off the screen, and holds the same DialogHeader, DialogContent and DialogFooter. It follows a swipe down from anywhere on it and lets go past halfway or on a quick flick, the backdrop clearing as it goes; the grabber at the top closes it on a click too. It fills the width on a phone."
+  >
+    <Demo title="A queue">
+      <Row>
+        <Queue />
+      </Row>
+    </Demo>
+    <Demo title="Filters, with a footer">
+      <Row>
+        <FilterDrawer />
+      </Row>
+    </Demo>
   </Section>
 );
 DrawerPage.displayName = 'DrawerPage';

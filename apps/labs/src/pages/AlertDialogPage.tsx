@@ -1,9 +1,9 @@
 import { Bin, LogOut } from '@keyline-icons/react';
 import { useState } from 'react';
-import { Demo, Row, Section } from '../lab/Demo';
-import { AlertDialog } from '../ui/AlertDialog/AlertDialog';
-import { Button } from '../ui/Button/Button';
-import { Checkbox } from '../ui/Checkbox/Checkbox';
+import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
 
 const DeleteConfirm = () => {
   const [open, setOpen] = useState(false);
@@ -17,7 +17,9 @@ const DeleteConfirm = () => {
   };
   return (
     <>
-      <Button variant="error" icon={Bin} onClick={() => setOpen(true)}>Delete playlist</Button>
+      <Button variant="error" icon={Bin} onClick={() => setOpen(true)}>
+        Delete playlist
+      </Button>
       <AlertDialog
         open={open}
         onOpenChange={setOpen}
@@ -36,7 +38,9 @@ const SignOut = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secondary" icon={LogOut} onClick={() => setOpen(true)}>Sign out everywhere</Button>
+      <Button variant="secondary" icon={LogOut} onClick={() => setOpen(true)}>
+        Sign out everywhere
+      </Button>
       <AlertDialog
         open={open}
         onOpenChange={setOpen}
@@ -54,9 +58,20 @@ const SignOut = () => {
 
 const AlertDialogPage = () => (
   <>
-    <Section title="AlertDialog" note="AlertDialog is built on Base UI's AlertDialog, in the same double frame as Dialog but narrower. It asks before something that can't be undone and says plainly what will happen, rather than asking whether you're sure; the confirming button names the action. A destructive answer is red, so the button that can't be taken back never looks like the ones that can. Clicking outside never dismisses it, focus starts on the way out, and while the work runs it stays open and busy so nothing is confirmed twice. On a phone it sits at the bottom as a card rather than filling the screen.">
-      <Demo title="Destructive, with busy"><Row><DeleteConfirm /></Row></Demo>
-      <Demo title="Not destructive, with something extra"><Row><SignOut /></Row></Demo>
+    <Section
+      title="AlertDialog"
+      note="AlertDialog is built on Base UI's AlertDialog, in the same double frame as Dialog but narrower. It asks before something that can't be undone and says plainly what will happen, rather than asking whether you're sure; the confirming button names the action. A destructive answer is red, so the button that can't be taken back never looks like the ones that can. Clicking outside never dismisses it, focus starts on the way out, and while the work runs it stays open and busy so nothing is confirmed twice. On a phone it sits at the bottom as a card rather than filling the screen."
+    >
+      <Demo title="Destructive, with busy">
+        <Row>
+          <DeleteConfirm />
+        </Row>
+      </Demo>
+      <Demo title="Not destructive, with something extra">
+        <Row>
+          <SignOut />
+        </Row>
+      </Demo>
     </Section>
   </>
 );

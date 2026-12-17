@@ -1,0 +1,169 @@
+.v-progress {
+  --tone: var(--color-primary);
+  display: grid;
+  gap: 8px;
+  width: 80px;
+  font-family: var(--font-sans);
+}
+.v-progress[data-full] {
+  width: 100%;
+}
+.v-progress[data-tone='quiet'] {
+  --tone: color-mix(in oklab, var(--color-muted) 70%, transparent);
+}
+.v-progress[data-tone='success'] {
+  --tone: var(--color-success);
+}
+.v-progress[data-tone='warning'] {
+  --tone: var(--color-warning);
+}
+.v-progress[data-tone='error'] {
+  --tone: var(--color-error);
+}
+.v-progress[data-tone='info'] {
+  --tone: var(--color-info);
+}
+.v-progress[data-tone='pending'] {
+  --tone: var(--color-attention);
+}
+.v-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.v-progress-label {
+  font-weight: 500;
+  color: var(--color-text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v-progress-value {
+  margin-left: auto;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.v-progress-track {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-text) 10%, transparent);
+}
+.v-progress[data-thin] .v-progress-track {
+  height: 4px;
+}
+.v-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tone);
+  transition:
+    width 0.5s var(--ease-out),
+    background-color 0.3s ease;
+}
+.v-progress[data-indeterminate] .v-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40% !important;
+  animation: v-progress-slide 1.4s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+.v-progress-detail {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-muted);
+}
+@keyframes v-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-progress-fill {
+    transition: none;
+  }
+  .v-progress[data-indeterminate] .v-progress-fill {
+    animation: v-progress-breathe 2s ease-in-out infinite;
+    transform: translateX(75%);
+  }
+}
+@keyframes v-progress-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+.v-progress:not([data-shape='bar']) {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12'%3E%3Cpath d='M-8 6Q0 1 8 6T24 6T40 6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.v-progress:not([data-shape='bar']) .v-progress-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 12px;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+}
+.v-progress:not([data-shape='bar']) .v-progress-fill {
+  flex: none;
+  height: 12px;
+  border-radius: 0;
+  -webkit-mask: var(--wave) 0 50%/32px 12px repeat-x;
+  mask: var(--wave) 0 50%/32px 12px repeat-x;
+  animation: v-progress-flow 1.2s linear infinite;
+}
+.v-progress-rest {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-text) 14%, transparent);
+}
+.v-progress-rest::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--tone);
+  corner-shape: round;
+}
+.v-progress[data-complete] .v-progress-rest {
+  display: none;
+}
+.v-progress[data-thin]:not([data-shape='bar']) .v-progress-track {
+  height: 10px;
+}
+.v-progress[data-thin]:not([data-shape='bar']) .v-progress-rest {
+  height: 3px;
+}
+.v-progress:not([data-shape='bar'])[data-indeterminate] .v-progress-fill {
+  position: static;
+  flex: 1;
+  width: auto !important;
+  transform: none;
+}
+.v-progress:not([data-shape='bar'])[data-indeterminate] .v-progress-rest {
+  display: none;
+}
+@keyframes v-progress-flow {
+  to {
+    -webkit-mask-position: 32px 50%;
+    mask-position: 32px 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-progress:not([data-shape='bar']) .v-progress-fill {
+    animation: none;
+  }
+}

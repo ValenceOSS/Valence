@@ -1,0 +1,89 @@
+.rc-holder {
+  position: relative;
+}
+.rc-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: rgb(0 0 0/0.12);
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out);
+}
+.rc-shade[data-raised] {
+  opacity: 1;
+}
+@starting-style {
+  .rc-shade[data-raised] {
+    opacity: 0;
+  }
+}
+.rc-panel {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 24px);
+  padding: 6px;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+.rc-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: var(--color-raised);
+  box-shadow:
+    0 0 0 1px var(--color-border),
+    0 2px 8px rgb(0 0 0/0.45),
+    0 20px 48px -16px rgb(0 0 0/0.75);
+  pointer-events: none;
+}
+.rc-picture {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-void);
+  box-shadow:
+    0 2px 6px rgb(0 0 0/0.5),
+    0 18px 40px -20px rgb(0 0 0/0.8);
+  transform-origin: top left;
+  will-change: transform;
+  color-scheme: dark;
+}
+.rc-picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rc-picture-corner {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+}
+.rc-details {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.rc-details .mx-preview {
+  padding: 16px 10px 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-shade {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.rc-details .mx-preview-actions > .v-btn:first-child {
+  flex: 1 0 auto;
+}

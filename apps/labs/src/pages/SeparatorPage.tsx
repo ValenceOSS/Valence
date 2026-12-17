@@ -1,10 +1,13 @@
 import { Bold, Italic, Link as LinkIcon, List, Underline } from '@keyline-icons/react';
-import { Demo, Section } from '../lab/Demo';
-import { Button } from '../ui/Button/Button';
-import { Separator } from '../ui/Separator/Separator';
+import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 
 const SeparatorPage = () => (
-  <Section title="Separator" note="Separator is built on Base UI's Separator, so a screen reader hears where one set ends. It runs across by default, or upright between tools in a bar. Menus and selects use it inset to their padding, and a list of rows can inset it past their icons. Give it a label and the word sits in a gap in its middle, for a choice like signing in one way or another.">
+  <Section
+    title="Separator"
+    note="Separator is built on Base UI's Separator, so a screen reader hears where one set ends. It runs across by default, or upright between tools in a bar. Menus and selects use it inset to their padding, and a list of rows can inset it past their icons. Give it a label and the word sits in a gap in its middle, for a choice like signing in one way or another."
+  >
     <Demo title="Across, in a stack of settings">
       <div style={{ display: 'grid', gap: 12, width: 320, fontSize: 14 }}>
         <span>Playback</span>
@@ -17,7 +20,16 @@ const SeparatorPage = () => (
       </div>
     </Demo>
     <Demo title="Upright, between tools">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 2, padding: 4, border: '1px solid var(--color-border)', borderRadius: 14 }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 2,
+          padding: 4,
+          border: '1px solid var(--color-border)',
+          borderRadius: 14,
+        }}
+      >
         <Button variant="ghost" size="sm" icon={Bold} label="Bold" />
         <Button variant="ghost" size="sm" icon={Italic} label="Italic" />
         <Button variant="ghost" size="sm" icon={Underline} label="Underline" />

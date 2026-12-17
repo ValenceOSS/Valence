@@ -1,0 +1,186 @@
+.v-switch {
+  --h: 26px;
+  --gap: max(4px, calc(var(--h)*0.14));
+  --kh: calc(var(--h) - var(--gap)*2);
+  --w: calc(var(--h)*2.15);
+  --kw: calc(var(--h)*1.231);
+  --fs: 14.5px;
+  --on: var(--color-text);
+  --off: color-mix(in srgb, var(--color-muted) 25%, transparent);
+  --knob-on: color-mix(in oklab, var(--color-text) 10%, var(--color-raised));
+  --knob-off: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text);
+  font: 400 var(--fs)/1.35 var(--font-sans);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.v-switch[data-size='sm'] {
+  --h: 30px;
+}
+.v-switch[data-size='md'] {
+  --h: 36px;
+  --fs: 15px;
+}
+.v-switch[data-size='lg'] {
+  --h: 44px;
+  --fs: 16px;
+  gap: 14px;
+}
+.v-switch[data-size='xl'] {
+  --h: 56px;
+  --fs: 17px;
+  gap: 16px;
+}
+.v-switch[data-tone='overlay'] {
+  --on: #fff;
+  --off: rgb(255 255 255/0.25);
+  --knob-on: #111;
+  --knob-off: #fff;
+  color: #fff;
+}
+.v-switch:has(.v-switch-desc) {
+  align-items: flex-start;
+}
+.v-switch-track {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  --pad: calc((var(--h) - var(--kh))/2);
+  width: var(--w);
+  height: var(--h);
+  padding: var(--pad);
+  border-radius: 999px;
+  background: var(--off);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 10%, transparent);
+  transition:
+    background-color 0.2s ease,
+    transform var(--bounce-dur) var(--bounce-ease);
+}
+.v-switch:has(.v-switch-desc) .v-switch-track {
+  margin-top: calc((var(--fs)*1.35 - var(--h))/2 + 1px);
+}
+.v-switch-track::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.v-switch-track[data-checked] {
+  background: var(--on);
+}
+.v-switch-track:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.v-switch:not([data-disabled]):active .v-switch-track {
+  transform: scale(0.94);
+  transition-duration: 0.2s, 0.1s;
+}
+.v-switch-knob {
+  display: block;
+  width: var(--kw);
+  height: var(--kh);
+  border-radius: 999px;
+  background: var(--knob-off);
+  box-shadow:
+    0 1px 2px rgb(0 0 0/0.2),
+    0 2px 6px -2px rgb(0 0 0/0.25);
+  transform-origin: left;
+  translate: 0;
+  transition:
+    translate 0.32s cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 0.2s ease;
+}
+.v-switch-knob[data-checked] {
+  translate: calc(var(--w) - var(--kw) - var(--pad)*2) 0;
+  transform-origin: right;
+  background: var(--knob-on);
+}
+.v-switch-knob[data-moved='a'] {
+  animation: v-switch-stretch-a 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.v-switch-knob[data-moved='b'] {
+  animation: v-switch-stretch-b 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes v-switch-stretch-a {
+  40% {
+    scale: 1.3 1;
+  }
+}
+@keyframes v-switch-stretch-b {
+  40% {
+    scale: 1.3 1;
+  }
+}
+.v-switch-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.v-switch-label {
+  font-weight: 500;
+}
+.v-switch-desc {
+  font-size: calc(var(--fs)*0.88);
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+.v-switch[data-tone='overlay'] .v-switch-desc {
+  color: rgb(255 255 255/0.7);
+}
+.v-switch-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--color-muted);
+}
+.v-switch[data-look='row'] {
+  display: flex;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: calc(44px*var(--round));
+  transition: background-color 0.15s ease;
+}
+.v-switch[data-look='row'] .v-switch-text {
+  flex: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v-switch[data-look='row']:not([data-disabled]):hover {
+    background: var(--color-wash);
+  }
+}
+.v-switch[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.v-switch:has([data-readonly]) {
+  cursor: default;
+}
+.v-switch-track[data-invalid] {
+  box-shadow: inset 0 0 0 1.5px var(--color-error-mark);
+}
+.v-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-switch-knob {
+    transition: background-color 0.2s ease;
+  }
+  .v-switch-knob[data-moved] {
+    animation: none;
+  }
+}
+.v-switch[data-look='plain'] .v-switch-track {
+  order: -1;
+}

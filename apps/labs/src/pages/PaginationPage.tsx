@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Demo, Section } from '../lab/Demo';
-import { Pagination } from '../ui/Pagination/Pagination';
+import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
 
 const SLIDES = ['Arrival', 'Dune: Part Two', 'Blade Runner 2049', 'Sicario'];
 const SLIDE_MS = 6000;
@@ -36,9 +36,21 @@ const Hero = () => {
     setPage(next);
   };
   return (
-    <div className="pg-hero" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
+    <div
+      className="pg-hero"
+      onPointerEnter={() => setHeld(true)}
+      onPointerLeave={() => setHeld(false)}
+    >
       <p className="pg-title">{SLIDES[page]}</p>
-      <Pagination label="Featured" count={SLIDES.length} page={page} onPageChange={choose} names={SLIDES} tone="overlay" progress={progress} />
+      <Pagination
+        label="Featured"
+        count={SLIDES.length}
+        page={page}
+        onPageChange={choose}
+        names={SLIDES}
+        tone="overlay"
+        progress={progress}
+      />
     </div>
   );
 };
@@ -53,8 +65,17 @@ const Table = () => {
   const to = Math.min((page + 1) * PER, ROWS);
   return (
     <div className="pg-table">
-      <div className="pg-rows">Rows {from}–{to}</div>
-      <Pagination look="arrows" label="Jobs" count={pages} page={page} onPageChange={setPage} summary={`Rows ${from}–${to} of ${ROWS}`} />
+      <div className="pg-rows">
+        Rows {from}–{to}
+      </div>
+      <Pagination
+        look="arrows"
+        label="Jobs"
+        count={pages}
+        page={page}
+        onPageChange={setPage}
+        summary={`Rows ${from}–${to} of ${ROWS}`}
+      />
     </div>
   );
 };
@@ -62,8 +83,13 @@ const Table = () => {
 const DotsSection = () => {
   const [page, setPage] = useState(1);
   return (
-    <Section title="Dots" note="Pagination's dots replace PageDots: the current page widens into a pill, the rest brighten on hover, and a carousel can pass progress to fill the pill as its slide plays. Over pictures, tone overlay keeps them white. Named pages say their name to screen readers; the names will show in our Tooltip once it's built.">
-      <Demo title="Over a hero, filling as it plays" wide><Hero /></Demo>
+    <Section
+      title="Dots"
+      note="Pagination's dots replace PageDots: the current page widens into a pill, the rest brighten on hover, and a carousel can pass progress to fill the pill as its slide plays. Over pictures, tone overlay keeps them white. Named pages say their name to screen readers; the names will show in our Tooltip once it's built."
+    >
+      <Demo title="Over a hero, filling as it plays" wide>
+        <Hero />
+      </Demo>
       <Demo title="On the page">
         <Pagination label="Steps" count={5} page={page} onPageChange={setPage} />
       </Demo>
@@ -72,8 +98,13 @@ const DotsSection = () => {
 };
 
 const ArrowsSection = () => (
-  <Section title="Arrows" note="The arrows look is the footer under DataTable: what's showing on the left, read out politely when it changes, and secondary buttons for the page before and after, which turn off at either end and mirror in right-to-left text.">
-    <Demo title="Under a table" wide><Table /></Demo>
+  <Section
+    title="Arrows"
+    note="The arrows look is the footer under DataTable: what's showing on the left, read out politely when it changes, and secondary buttons for the page before and after, which turn off at either end and mirror in right-to-left text."
+  >
+    <Demo title="Under a table" wide>
+      <Table />
+    </Demo>
   </Section>
 );
 

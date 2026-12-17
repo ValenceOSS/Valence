@@ -12,6 +12,7 @@ packages:
   - 'apps/transcoder'
   - 'apps/tv'
   - 'packages/*'
+  - 'packages/labs/*'
 
 autoInstallPeers: true
 saveExact: true
