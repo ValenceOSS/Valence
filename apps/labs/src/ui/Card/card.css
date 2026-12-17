@@ -46,3 +46,6 @@ button.v-card:active{transform:scale(.98)}
 .v-card-stat-value{display:flex;align-items:center;gap:10px;font:600 28px/1 var(--font-sans);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--color-text)}
 .v-card-stat-value svg{width:22px;height:22px;flex:none}
 .v-card-stat-detail{font-size:13px;line-height:18px;color:var(--color-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-card.v-btn{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;font:inherit;font-family:var(--font-sans);line-height:normal;white-space:normal;text-align:start;user-select:auto}
+.v-card.v-btn>.v-btn-text{display:contents}
+.v-card.v-btn:active:not([data-disabled]){transform:scale(.98)}

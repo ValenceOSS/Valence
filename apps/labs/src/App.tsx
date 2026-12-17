@@ -5,11 +5,20 @@ import { ArrowLeft, ArrowRight, Monitor, Moon, Sun } from '@keyline-icons/react'
 import { ApiReference } from './lab/ApiReference';
 import { Dither } from './lab/Dither';
 import { OnThisPage } from './lab/OnThisPage';
+import { TypographyPage } from './pages/TypographyPage';
+import { TextAreaPage } from './pages/TextAreaPage';
+import { NumberFieldPage } from './pages/NumberFieldPage';
+import { IconPickerPage } from './pages/IconPickerPage';
+import { CalendarPage } from './pages/CalendarPage';
+import { DatePickerPage } from './pages/DatePickerPage';
+import { TickRailPage } from './pages/TickRailPage';
+import { SeparatorPage } from './pages/SeparatorPage';
+import { TracePage } from './pages/TracePage';
+import { CodeBlockPage } from './pages/CodeBlockPage';
 import { SiteFooter } from './lab/SiteFooter';
 import { Badge } from './ui/Badge/Badge';
 import { Button } from './ui/Button/Button';
 import { SiteStart } from './lab/SiteStart';
-import { STATUS_LABEL } from './lab/status';
 import './styles/site.css';
 import { ButtonPage } from './pages/ButtonPage';
 import { ColourPage } from './pages/ColourPage';
@@ -53,6 +62,7 @@ import { RailCardPage } from './pages/RailCardPage';
 import { RailPage } from './pages/RailPage';
 import { ShareBarPage } from './pages/ShareBarPage';
 import { AreaChartPage, BarChartPage, SparklinePage } from './pages/ChartsPage';
+import { TrendChartPage } from './pages/TrendChartPage';
 import { DialogPage } from './pages/DialogPage';
 import { SidebarPage } from './pages/SidebarPage';
 import { TabsPage } from './pages/TabsPage';
@@ -73,9 +83,9 @@ import { ScreenHomePage } from './pages/ScreenHomePage';
 import { ScreenTitlePage } from './pages/ScreenTitlePage';
 import { ScreenAdminPage } from './pages/ScreenAdminPage';
 
-const PAGES: Readonly<Record<string, ComponentType>> = { colour: ColourPage, button: ButtonPage, dropdown: DropdownPage, 'context-menu': ContextMenuPage, field: FieldPage, input: InputPage, 'input-group': InputGroupPage, select: SelectPage, label: LabelPage, combobox: ComboboxPage, 'otp-input': OtpInputPage, 'file-input': FileInputPage, 'colour-input': ColourInputPage, 'rich-text-input': RichTextInputPage, rating: RatingPage, checkbox: CheckboxPage, 'radio-group': RadioGroupPage, switch: SwitchPage, slider: SliderPage, toggle: TogglePage, link: LinkPage, kbd: KbdPage, tabs: TabsPage, sidebar: SidebarPage, breadcrumbs: BreadcrumbsPage, pagination: PaginationPage, stepper: StepperPage, dialog: DialogPage, 'alert-dialog': AlertDialogPage, drawer: DrawerPage, popover: PopoverPage, 'preview-card': PreviewCardPage, tooltip: TooltipPage, 'command-palette': CommandPalettePage, toast: ToastPage, alert: AlertPage, badge: BadgePage, progress: ProgressPage, spinner: SpinnerPage, skeleton: SkeletonPage, 'empty-state': EmptyStatePage, 'error-state': ErrorStatePage, card: CardPage, list: ListPage, section: SectionPage, 'scroll-area': ScrollAreaPage, collapsible: CollapsiblePage, resizable: ResizablePage, avatar: AvatarPage, 'data-table': DataTablePage, rail: RailPage, 'area-chart': AreaChartPage, 'bar-chart': BarChartPage, sparkline: SparklinePage, 'share-bar': ShareBarPage, 'rail-card': RailCardPage, 'screen-home': ScreenHomePage, 'screen-title': ScreenTitlePage, 'screen-admin': ScreenAdminPage };
+const PAGES: Readonly<Record<string, ComponentType>> = { colour: ColourPage, button: ButtonPage, dropdown: DropdownPage, 'context-menu': ContextMenuPage, field: FieldPage, input: InputPage, 'input-group': InputGroupPage, select: SelectPage, label: LabelPage, combobox: ComboboxPage, 'otp-input': OtpInputPage, 'file-input': FileInputPage, 'colour-input': ColourInputPage, 'rich-text-input': RichTextInputPage, rating: RatingPage, checkbox: CheckboxPage, 'radio-group': RadioGroupPage, switch: SwitchPage, slider: SliderPage, toggle: TogglePage, link: LinkPage, kbd: KbdPage, tabs: TabsPage, sidebar: SidebarPage, breadcrumbs: BreadcrumbsPage, pagination: PaginationPage, stepper: StepperPage, dialog: DialogPage, 'alert-dialog': AlertDialogPage, drawer: DrawerPage, popover: PopoverPage, 'preview-card': PreviewCardPage, tooltip: TooltipPage, 'command-palette': CommandPalettePage, toast: ToastPage, alert: AlertPage, badge: BadgePage, progress: ProgressPage, spinner: SpinnerPage, skeleton: SkeletonPage, 'empty-state': EmptyStatePage, 'error-state': ErrorStatePage, card: CardPage, list: ListPage, section: SectionPage, 'scroll-area': ScrollAreaPage, collapsible: CollapsiblePage, resizable: ResizablePage, avatar: AvatarPage, 'data-table': DataTablePage, rail: RailPage, 'area-chart': AreaChartPage, 'trend-chart': TrendChartPage, 'bar-chart': BarChartPage, sparkline: SparklinePage, 'share-bar': ShareBarPage, 'rail-card': RailCardPage, 'typography': TypographyPage, 'text-area': TextAreaPage, 'number-field': NumberFieldPage, 'icon-picker': IconPickerPage, 'calendar': CalendarPage, 'date-picker': DatePickerPage, 'tick-rail': TickRailPage, 'separator': SeparatorPage, 'trace': TracePage, 'code-block': CodeBlockPage, 'screen-home': ScreenHomePage, 'screen-title': ScreenTitlePage, 'screen-admin': ScreenAdminPage };
 
-const EXTRA: Readonly<Record<string, readonly string[]>> = { toggle: ['Toggle', 'ToggleGroup'], field: ['Field', 'Form'], badge: ['Badge', 'AgeRating'], 'area-chart': ['Chart'], 'bar-chart': ['Chart'], sparkline: ['Chart'] };
+const EXTRA: Readonly<Record<string, readonly string[]>> = { toggle: ['Toggle', 'ToggleGroup'], field: ['Field', 'Form'], badge: ['Badge', 'AgeRating'], 'area-chart': ['Chart'], 'trend-chart': ['Chart'], 'bar-chart': ['Chart'], sparkline: ['Chart'], collapsible: ['Collapsible', 'Accordion'], stepper: ['Stepper'], slider: ['Slider'] };
 
 const foldersOf = (slug: string) => EXTRA[slug] ?? [slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('')];
 
@@ -108,10 +118,17 @@ const App = () => {
     localStorage.setItem('lab-theme', theme);
   }, [theme]);
   useEffect(() => { document.documentElement.dir = dir; }, [dir]);
+  useEffect(() => {
+    const first = document.querySelector<HTMLElement>('.content > .lab-section:first-of-type > h2');
+    if (first !== null && first.textContent === COMPONENTS.find((c) => c.slug === slug)?.name) first.dataset.same = '';
+  }, [slug]);
   const item = COMPONENTS.find((c) => c.slug === slug);
   const Page = item ? PAGES[item.slug] : undefined;
-  const groups = [...new Set(COMPONENTS.map((c) => c.group))];
-  const flat = COMPONENTS;
+  const foundations = COMPONENTS.filter((c) => c.group === 'Foundations');
+  const screens = COMPONENTS.filter((c) => c.group === 'Screens');
+  const parts = COMPONENTS.filter((c) => c.group !== 'Foundations' && c.group !== 'Screens').toSorted((a, b) => a.name.localeCompare(b.name));
+  const groups = [{ name: 'Foundations', items: foundations }, { name: 'Components', items: parts }, { name: 'Screens', items: screens }];
+  const flat = groups.flatMap((g) => g.items);
   const at = item ? flat.indexOf(item) : -1;
   const before = at > 0 ? flat[at - 1] : undefined;
   const after = at >= 0 && at < flat.length - 1 ? flat[at + 1] : flat[0];
@@ -145,32 +162,37 @@ const App = () => {
           <Button variant="primary" size="sm" onClick={() => { window.location.href = 'https://getvalence.app/downloads'; }}>Get started</Button>
         </div>
       </header>
-      <section className="site-hero" data-small={item ? '' : undefined}>
-        <Dither />
-        <div className="site-hero-words">
-          <p className="site-hero-eyebrow">{item ? item.group : 'Valence labs'}</p>
-          {item ? <h1>{item.name}</h1> : <h1>What Valence is <span>built on</span></h1>}
-          {item ? (
-            <p className="site-hero-line">Replaces today's {item.replaces}. <span className="status" data-status={item.status}>{STATUS_LABEL[item.status]}</span></p>
-          ) : null}
-        </div>
-      </section>
+      {item ? null : (
+        <section className="site-hero">
+          <Dither />
+          <div className="site-hero-words">
+            <p className="site-hero-eyebrow">Valence labs</p>
+            <h1>What Valence is <span>built on</span></h1>
+          </div>
+        </section>
+      )}
       <div className="shell" data-screen={screen ? '' : undefined}>
         <nav className="sidenav" aria-label="Components">
           <Link look="bare" href="#/" current={slug === ''}>Overview</Link>
           {groups.map((g) => (
-            <div key={g}>
-              <h3>{g}</h3>
-              {COMPONENTS.filter((c) => c.group === g).map((c) => (
+            <div key={g.name}>
+              <h3>{g.name}</h3>
+              {g.items.map((c) => (
                 <Link look="bare" key={c.slug} href={`#/${c.slug}`} current={c.slug === slug}>
                   {c.name}
-                  {c.isNew ? <Badge tone="accent" size="sm" icon={null}>NEW</Badge> : null}
+                  {c.isNew ? <Badge tone="success" soft shine size="sm" icon={null}>New</Badge> : null}
                 </Link>
               ))}
             </div>
           ))}
         </nav>
         <main className="content">
+          {item ? (
+            <header className="page-head">
+              <h1>{item.name}</h1>
+              <p>{item.replaces === '' ? 'New to Valence, with nothing it replaces.' : item.replaces.startsWith('the ') ? `Replaces ${item.replaces} in today's app.` : `Replaces today's ${item.replaces}.`}</p>
+            </header>
+          ) : null}
           {item ? (Page ? <Page /> : <TodoPage name={item.name} replaces={item.replaces} status={item.status} />) : <article className="prose"><Progress /></article>}
           {item && !screen ? <ApiReference key={item.slug} of={foldersOf(item.slug)} /> : null}
           <nav className="pager" aria-label="More components">

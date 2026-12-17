@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 type StepperStep = {
   value: string;
   label: string;
@@ -14,4 +16,21 @@ type StepperProps = {
   className?: string;
 };
 
-export type { StepperProps, StepperStep };
+type ChecklistStep = {
+  value: string;
+  label: string;
+  detail: string;
+  action: string;
+  picture?: ReactNode;
+};
+
+type StepperChecklistProps = {
+  label: string;
+  steps: readonly ChecklistStep[];
+  done: readonly string[];
+  onStart: (value: string) => void;
+  countText?: (done: number, total: number) => string;
+  className?: string;
+};
+
+export type { ChecklistStep, StepperChecklistProps, StepperProps, StepperStep };

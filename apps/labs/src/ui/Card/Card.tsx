@@ -1,3 +1,4 @@
+import { Button } from '../Button/Button';
 import { useId } from 'react';
 import type { CardProps } from './Card.types';
 import './card.css';
@@ -22,10 +23,10 @@ const Card = ({ children, look = 'shell', title, actions, tabs, padding = 'md', 
   const classes = ['v-card', className].filter(Boolean).join(' ');
   if (onPress !== undefined) {
     return (
-      <button type="button" className={classes} {...look_} data-pressable="" aria-label={label} onClick={onPress}>
+      <Button variant="plain" morph={false} tooltip={false} className={classes} {...look_} data-pressable="" aria-label={label} onClick={onPress}>
         {head}
         {body}
-      </button>
+      </Button>
     );
   }
   return (

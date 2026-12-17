@@ -72,15 +72,12 @@ td a{text-decoration:none}td a:hover{text-decoration:underline}
 .aria-readout div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px}
 .aria-readout span{color:var(--color-muted)}
 .aria-readout b{font-weight:600;color:var(--color-text)}
-.lab-chip{display:inline-flex;align-items:center;gap:2px;height:26px;padding-inline:9px 2px;border-radius:9px;background:var(--color-wash-hover);font:500 13px/1 var(--font-sans)}
-.lab-chip .v-btn{--h:22px;border-radius:7px}
 .lab-label-stack{display:grid;gap:6px;width:100%}
 .otp-status{margin:2px 0 0;min-height:1.4em;font-size:13px}
 .fi-wide{max-width:560px}
 .fi-reject{margin:0;font-size:13px;color:var(--color-error-ink)}
 .ci-preview{display:flex;align-items:end;gap:16px}.ci-preview>.v-field{flex:1}
 .rt-wide{max-width:620px}
-.rt-raw{margin:0;padding:10px 12px;border-radius:10px;background:var(--color-wash);font:12.5px/1.5 var(--font-mono,ui-monospace,monospace);color:var(--color-muted);white-space:pre-wrap}
 .sw-list{display:grid;gap:2px;max-width:520px}
 .sw-art{display:flex;align-items:end;height:160px;padding:18px;border-radius:18px;background:linear-gradient(160deg,#3b2a6b,#b0436e 60%,#f29b5c)}
 .sl-video{display:flex;align-items:end;height:170px;padding:16px 18px;border-radius:18px;background:linear-gradient(transparent 40%,rgb(0 0 0/.7)),linear-gradient(140deg,#24435c,#5b2d4f 55%,#c0663c)}
@@ -284,7 +281,7 @@ td a{text-decoration:none}td a:hover{text-decoration:underline}
 .rz-logs{margin:0;padding:10px;list-style:none;font-size:13px}
 .rz-logs li{padding:7px 10px;border-radius:calc(24px*var(--round));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rz-logs li:nth-child(4){background:var(--color-wash)}
-.rz-pre{flex:1;min-width:0;margin:0;padding:14px 16px;overflow:auto;font-size:12px;line-height:1.7;color:var(--color-muted)}
+.rz-pre.v-code{flex:1;min-width:0;border-top:0;border-inline-start:1px solid var(--color-border);font-size:12px}
 .av-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .av-row+.av-row{margin-top:14px}
 .av-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,320px));gap:16px;width:100%}

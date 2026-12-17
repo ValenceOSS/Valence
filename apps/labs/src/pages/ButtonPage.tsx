@@ -10,13 +10,13 @@ import type { ButtonVariant } from '../ui/Button/Button.types';
 import { DropdownItem } from '../ui/Dropdown/DropdownItem';
 import { DropdownRadioGroup } from '../ui/Dropdown/DropdownRadioGroup';
 import { DropdownRadioItem } from '../ui/Dropdown/DropdownRadioItem';
-import { DropdownSeparator } from '../ui/Dropdown/DropdownSeparator';
 import { Demo, Row, Section } from '../lab/Demo';
 import { Bell as BellLine, CircleCheck, Dice5, Download as DownloadLine, Heart, Maximize2, MoreHorizontal as MoreLine, RotateCcw, Search, Share as ShareLine, SquarePlay, VolumeOff, X } from '@keyline-icons/react';
 import { Pause } from '@keyline-icons/react/fill';
 import { TooltipGroup } from '../ui/Tooltip/TooltipGroup';
 import { PROFILE, filmOf } from './media/films';
 import './media/media.css';
+import { Separator } from '../ui/Separator/Separator';
 
 const VARIANTS: readonly ButtonVariant[] = ['primary', 'secondary', 'outline', 'dashed', 'ghost', 'link', 'success', 'warning', 'error', 'info'];
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
@@ -26,13 +26,14 @@ const MoreItems = () => (
     <DropdownItem icon={Check} shortcut="W">Mark as watched</DropdownItem>
     <DropdownItem icon={ListPlus}>Add to playlist</DropdownItem>
     <DropdownItem icon={SquarePen}>Fix match</DropdownItem>
-    <DropdownSeparator />
+    <Separator inset="menu" />
     <DropdownItem icon={BinLine} tone="error" shortcut="⌫">Remove</DropdownItem>
   </>
 );
 
 const ButtonPage = () => {
   const [loading, setLoading] = useState(false);
+  const [cleared, setCleared] = useState(0);
   const [on, setOn] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [loved, setLoved] = useState(true);
@@ -92,6 +93,21 @@ const ButtonPage = () => {
           </Row>
         </Demo>
       </Section>
+      <Section title="Swap and hold" note={<><code>swap</code> gives a button a second label that slides up into place when it's pointed at, focused or pressed, while the button keeps the width of the longer of the two, so nothing beside it moves. It says a little more about what pressing will do: <em>Download</em> becomes <em>Get 4K, 62 GB</em>. The first label is still the button's name to a screen reader. <code>hold</code> makes a button you press and hold to confirm, for something hard to undo. A fill wipes across it at a steady pace over 1.2 seconds. Let go sooner and it drains back, and nothing happens. Hold it through and it confirms, with a little pulse and its <code>done</code> label. Space and Enter hold it from the keyboard, and a screen reader hears how to use it.</>}>
+        <Demo title="Text swap">
+          <Row>
+            <Button variant="primary" size="lg" swap="Get 4K, 62 GB">Download</Button>
+            <Button variant="secondary" swap="Mark as watched">Watched 3 of 8</Button>
+          </Row>
+        </Demo>
+        <Demo title="Hold to confirm">
+          <Row>
+            <Button variant="secondary" size="lg" shape="pill" hold={{ onConfirm: () => setCleared((n) => n + 1), done: 'Cleared' }}>Hold to clear history</Button>
+            <Button variant="outline" icon={BinLine} hold={{ onConfirm: () => setCleared((n) => n + 1), duration: 2000, done: 'Deleted' }}>Delete library</Button>
+          </Row>
+          <p className="lab-note">{cleared === 0 ? 'Nothing confirmed yet.' : `Confirmed ${cleared} ${cleared === 1 ? 'time' : 'times'}.`}</p>
+        </Demo>
+      </Section>
       <Section title="Groups, split buttons and menus" note={<>A split button is written as children: <code>{'<Button><ButtonContainer>Play<ButtonSplit>…</ButtonSplit></ButtonContainer></Button>'}</code>. A Button holding <code>ButtonMenu</code> becomes a Dropdown trigger.</>}>
         <Demo title="ButtonGroup">
           <Row>
@@ -126,7 +142,7 @@ const ButtonPage = () => {
                 <ButtonSplit label="More ways to delete">
                   <DropdownItem>Delete this episode</DropdownItem>
                   <DropdownItem>Delete the season</DropdownItem>
-                  <DropdownSeparator />
+                  <Separator inset="menu" />
                   <DropdownItem tone="error">Delete the files too</DropdownItem>
                 </ButtonSplit>
               </ButtonContainer>
@@ -173,7 +189,7 @@ const ButtonPage = () => {
           </Row>
         </Demo>
         <Demo title="Header dock: ghost, round, named on hover, with a count" wide>
-          <div className="mx-dock-demo">
+          <div className="mx-dock-stage">
             <TooltipGroup side="bottom">
               <div className="mx-dock" role="toolbar" aria-label="Quick actions">
                 <Button variant="ghost" shape="pill" size="lg" icon={DownloadLine} label="Downloads" count={2} countLabel="2 downloading" />

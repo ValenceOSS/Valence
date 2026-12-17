@@ -4,7 +4,7 @@ type DialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   children: ReactNode;
-  size?: 'default' | 'stage';
+  size?: 'default' | 'stage' | 'cover';
   edge?: string;
   holdsOutsideClicks?: boolean;
   instant?: boolean;
@@ -42,4 +42,6 @@ type DialogFooterProps = {
   children?: ReactNode;
 };
 
-export type { DialogAction, DialogFooterProps, DialogHeaderProps, DialogProps, DialogSubtitleProps, DialogTitleProps };
+type DialogCoverProps = { src?: string; alt?: string; tint?: string; children?: ReactNode };
+
+export type { DialogCoverProps, DialogAction, DialogFooterProps, DialogHeaderProps, DialogProps, DialogSubtitleProps, DialogTitleProps };

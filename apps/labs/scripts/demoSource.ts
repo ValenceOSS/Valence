@@ -79,6 +79,16 @@ const format = (code: string) => code.split('\n').flatMap((line) => {
   return out;
 }).join('\n');
 
+const localSource = (code: string, body: string) => {
+  const names = [...body.matchAll(/<([A-Z]\w*)\s*\/>/g)].map((m) => m[1]).filter((n) => new RegExp(`^const ${n} = `, 'm').test(code));
+  const name = names.length === 1 && body.replace(/<[^>]*>/g, '').trim() === '' ? names[0] : undefined;
+  if (name === undefined) return body;
+  const start = code.search(new RegExp(`^const ${name} = `, 'm'));
+  if (start === -1) return body;
+  const next = code.slice(start + 1).search(/\n(?=const |function |export |type |\S+\.displayName)/);
+  return code.slice(start, next === -1 ? undefined : start + 1 + next).trim();
+};
+
 const withSource = (code: string) => {
   let out = '';
   let at = 0;
@@ -88,7 +98,7 @@ const withSource = (code: string) => {
     if (end === -1 || code[end - 1] === '/') continue;
     const close = code.indexOf('</Demo>', end);
     if (close === -1) continue;
-    out += code.slice(at, end) + ` code={${JSON.stringify(format(dedent(code.slice(end + 1, close))))}}`;
+    out += code.slice(at, end) + ` code={${JSON.stringify(format(localSource(code, dedent(code.slice(end + 1, close)))))}}`;
     at = end;
     open.lastIndex = close;
   }

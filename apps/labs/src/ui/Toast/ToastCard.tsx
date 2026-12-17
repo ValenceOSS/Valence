@@ -1,3 +1,4 @@
+import { Badge } from '../Badge/Badge';
 import { Toast } from '@base-ui/react/toast';
 import type { ToastRootToastObject } from '@base-ui/react/toast';
 import { X } from '@keyline-icons/react';
@@ -56,7 +57,7 @@ const ToastCard = ({ toast, swipe, onAct }: { toast: ToastRootToastObject<ToastD
             <Toast.Title className="v-toast-title" />
             <Toast.Description className="v-toast-detail" />
             {data?.tags === undefined || data.tags.length === 0 ? null : (
-              <div className="v-toast-tags">{data.tags.map((tag) => <span key={tag} className="v-toast-tag">{tag}</span>)}</div>
+              <div className="v-toast-tags">{data.tags.map((tag) => <Badge key={tag} tone="quiet" size="sm" icon={null}>{tag}</Badge>)}</div>
             )}
           </div>
           {dismiss}

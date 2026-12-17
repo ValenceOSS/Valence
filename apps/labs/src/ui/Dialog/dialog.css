@@ -49,3 +49,19 @@
 .v-dialog[data-contained]{width:min(48rem,100%);max-height:100%}
 .v-dialog[data-contained][data-size=stage]{width:min(76rem,100%);height:100%;max-height:100%}
 .v-dialog[data-edged] .v-dialog-blur{background-color:var(--edge)}
+.v-dialog[data-size=cover]{width:min(26rem,92vw)}
+.v-dialog[data-size=cover] .v-dialog-face{background:var(--color-raised)}
+.v-dialog-cover{position:relative;flex:none;height:220px;overflow:hidden;background:var(--cover-tint,linear-gradient(160deg,color-mix(in oklab,var(--color-periwinkle) 70%,var(--color-raised)),color-mix(in oklab,var(--color-coral) 35%,var(--color-raised))))}
+.v-dialog-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 35%,var(--color-raised));pointer-events:none}
+.v-dialog-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:v-cover-settle .7s var(--ease-out) both}
+@keyframes v-cover-settle{from{scale:1.08;filter:blur(6px)}}
+.v-dialog-cover-art{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.v-dialog[data-size=cover] .v-dialog-head{align-items:center;min-height:0;margin-top:-28px;position:relative;z-index:1;padding:0 28px 4px;border:0;background:none;text-align:center}
+.v-dialog[data-size=cover] .v-dialog-head-row{justify-content:center}
+.v-dialog[data-size=cover] .v-dialog-body{padding:0 28px;text-align:center;justify-content:center;color:var(--color-muted);font-size:var(--text-base);line-height:var(--leading-normal)}
+.v-dialog[data-size=cover] .v-dialog-foot{flex-direction:column-reverse;align-items:stretch;gap:8px;min-height:0;padding:24px 28px 28px;border:0;background:none}
+.v-dialog[data-size=cover] .v-dialog-foot .v-btn{width:100%;height:44px}
+@media(prefers-reduced-motion:reduce){.v-dialog-cover-img{animation:none}}
+.v-dialog[data-size=cover] .v-dialog-head-row,.v-dialog[data-size=cover] .v-dialog-titles{min-width:0;width:100%;align-items:center}
+.v-dialog[data-size=cover] .v-dialog-title{white-space:normal;text-wrap:balance;font-size:var(--text-2xl)}
+.v-dialog[data-size=cover] .v-dialog-subtitle{white-space:normal;text-wrap:pretty;overflow:visible;margin-top:6px;font-size:var(--text-md);line-height:var(--leading-normal)}

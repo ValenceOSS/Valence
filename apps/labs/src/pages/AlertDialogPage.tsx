@@ -5,7 +5,7 @@ import { AlertDialog } from '../ui/AlertDialog/AlertDialog';
 import { Button } from '../ui/Button/Button';
 import { Checkbox } from '../ui/Checkbox/Checkbox';
 
-const DeleteDemo = () => {
+const DeleteConfirm = () => {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const confirm = () => {
@@ -32,7 +32,7 @@ const DeleteDemo = () => {
   );
 };
 
-const SignOutDemo = () => {
+const SignOut = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -55,8 +55,8 @@ const SignOutDemo = () => {
 const AlertDialogPage = () => (
   <>
     <Section title="AlertDialog" note="AlertDialog replaces ConfirmDialog on Base UI's AlertDialog, in the same double frame as Dialog but narrower. It asks before something that can't be undone and says plainly what will happen, rather than asking whether you're sure; the confirming button names the action. A destructive answer is red, so the button that can't be taken back never looks like the ones that can. Clicking outside never dismisses it, focus starts on the way out, and while the work runs it stays open and busy so nothing is confirmed twice. On a phone it sits at the bottom as a card rather than filling the screen.">
-      <Demo title="Destructive, with busy"><Row><DeleteDemo /></Row></Demo>
-      <Demo title="Not destructive, with something extra"><Row><SignOutDemo /></Row></Demo>
+      <Demo title="Destructive, with busy"><Row><DeleteConfirm /></Row></Demo>
+      <Demo title="Not destructive, with something extra"><Row><SignOut /></Row></Demo>
     </Section>
   </>
 );

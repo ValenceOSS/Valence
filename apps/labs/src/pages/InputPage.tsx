@@ -1,33 +1,15 @@
 import { At, Copy, X, Eye, EyeClosed, Globe, Link, Lock, Search } from '@keyline-icons/react';
 import { useState } from 'react';
 import { Button } from '../ui/Button/Button';
+import { Combobox } from '../ui/Combobox/Combobox';
 import { Field } from '../ui/Field/Field';
 import { Input } from '../ui/Input/Input';
-import { TextArea } from '../ui/Input/TextArea';
 import { Demo, Row, Section } from '../lab/Demo';
+
+const GENRES = [{ value: 'sci-fi', label: 'Sci-fi' }, { value: 'drama', label: 'Drama' }, { value: 'thriller', label: 'Thriller' }, { value: 'comedy', label: 'Comedy' }, { value: 'animation', label: 'Animation' }];
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
-const TagBox = () => {
-  const [tags, setTags] = useState(['Sci-fi', 'Drama']);
-  const [draft, setDraft] = useState('');
-  return (
-    <div
-      className="v-inset-box"
-      onMouseDown={(e) => {
-        if (e.target !== e.currentTarget) return;
-        e.preventDefault();
-        e.currentTarget.querySelector('input')?.focus();
-      }}
-    >
-      {tags.map((t) => (
-        <span key={t} className="lab-chip">{t}<Button size="xs" variant="ghost" icon={X} label={`Remove ${t}`} onClick={() => setTags(tags.filter((x) => x !== t))} /></span>
-      ))}
-      <Input look="inset" placeholder="Add a genre" aria-label="Genres" value={draft} onValueChange={(v) => setDraft(v)}
-        onKeyDown={(e) => { if (e.key === 'Enter' && draft.trim() !== '') { e.preventDefault(); setTags([...tags, draft.trim()]); setDraft(''); } if (e.key === 'Backspace' && draft === '') setTags(tags.slice(0, -1)); }} />
-    </div>
-  );
-};
 
 const InputPage = () => {
   const [query, setQuery] = useState('Arrival');
@@ -89,8 +71,8 @@ const InputPage = () => {
             <Input look="bare" icon={Search} placeholder="Search settings" aria-label="Search settings" />
           </div>
         </Demo>
-        <Demo title="Inset, inside a tag box">
-          <TagBox />
+        <Demo title="Inset, as a tag box">
+          <Combobox multiple creatable aria-label="Genres" placeholder="Add a genre" defaultValue={['sci-fi', 'drama']} options={GENRES} />
         </Demo>
       </Section>
       <Section title="States" note="Hover darkens the edge. Focus draws the edge in text colour with a soft ring. A wrong answer turns the edge red, read-only and disabled fill the box with a wash, and disabled also mutes the text.">
@@ -103,17 +85,6 @@ const InputPage = () => {
             <Field label="Disabled" disabled><Input defaultValue="Can't change this" /></Field>
             <Field label="Disabled, empty" disabled><Input placeholder="Nothing here" /></Field>
           </div>
-        </Demo>
-      </Section>
-      <Section title="Several lines" note="TextArea is the same box for longer text. It can stand at a fixed number of rows, or start one line high and grow as you write, up to 16 lines.">
-        <Demo title="Fixed rows">
-          <Field label="Overview"><TextArea rows={4} defaultValue="A linguist works with the military to communicate with alien lifeforms after twelve mysterious spacecraft appear around the world." /></Field>
-        </Demo>
-        <Demo title="Grows with what's written">
-          <Field label="Note" description="Starts a line high."><TextArea grow placeholder="Write a note…" /></Field>
-        </Demo>
-        <Demo title="Code">
-          <Field label="Rename pattern"><TextArea code rows={3} defaultValue={'{title} ({year})/{title} - S{season:00}E{episode:00}'} /></Field>
         </Demo>
       </Section>
     </>

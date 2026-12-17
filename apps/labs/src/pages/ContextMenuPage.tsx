@@ -8,9 +8,9 @@ import { DropdownItem } from '../ui/Dropdown/DropdownItem';
 import { DropdownPopup } from '../ui/Dropdown/DropdownPopup';
 import { DropdownRadioGroup } from '../ui/Dropdown/DropdownRadioGroup';
 import { DropdownRadioItem } from '../ui/Dropdown/DropdownRadioItem';
-import { DropdownSeparator } from '../ui/Dropdown/DropdownSeparator';
 import { DropdownSubmenu } from '../ui/Dropdown/DropdownSubmenu';
 import { Demo, Section } from '../lab/Demo';
+import { Separator } from '../ui/Separator/Separator';
 
 const FILES = [
   { name: 'Arrival (2016).mkv', size: '18.2 GB' },
@@ -36,11 +36,11 @@ const ContextMenuPage = () => {
               <DropdownItem icon={Play} shortcut="↵">Play</DropdownItem>
               <DropdownCheckboxItem icon={Check} checked={watched} onCheckedChange={(v: boolean) => setWatched(v)}>Watched</DropdownCheckboxItem>
               <DropdownItem icon={ListPlus}>Add to playlist</DropdownItem>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownItem icon={Info} shortcut="⌘I">Details</DropdownItem>
               <DropdownItem icon={SquarePen}>Fix match</DropdownItem>
               <DropdownItem icon={Share}>Share</DropdownItem>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownItem icon={Bin} tone="error" shortcut="⌫">Remove from library</DropdownItem>
             </DropdownPopup>
           </ContextMenuRoot>
@@ -57,7 +57,7 @@ const ContextMenuPage = () => {
                   <DropdownItem icon={Download}>Download</DropdownItem>
                   <DropdownItem icon={Copy} shortcut="⌘C">Copy path</DropdownItem>
                   <DropdownItem icon={Link}>Copy link</DropdownItem>
-                  <DropdownSeparator />
+                  <Separator inset="menu" />
                   <DropdownItem icon={Bin} tone="error">Delete file</DropdownItem>
                 </DropdownPopup>
               </ContextMenuRoot>
@@ -75,7 +75,7 @@ const ContextMenuPage = () => {
                   <DropdownRadioItem value="wall">Wall</DropdownRadioItem>
                 </DropdownRadioGroup>
               </DropdownGroup>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownCheckboxItem icon={Eye} checked={hidden} onCheckedChange={(v: boolean) => setHidden(v)}>Show hidden titles</DropdownCheckboxItem>
               <DropdownSubmenu label="Quality" icon={Gauge}>
                 <DropdownRadioGroup defaultValue="auto">
@@ -92,7 +92,7 @@ const ContextMenuPage = () => {
                   <DropdownRadioItem value="de">German</DropdownRadioItem>
                 </DropdownRadioGroup>
               </DropdownSubmenu>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownItem icon={Folder}>Open in Finder</DropdownItem>
             </DropdownPopup>
           </ContextMenuRoot>

@@ -1,0 +1,24 @@
+@property --share{syntax:'<number>';inherits:true;initial-value:0}
+.v-num{display:inline-flex;flex-direction:column;align-items:center;gap:12px;font-family:var(--font-sans)}
+.v-num-root{display:contents}
+.v-num-group{display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:var(--color-wash);corner-shape:round}
+.v-num-group:has(.v-num-input:focus-visible){box-shadow:0 0 0 2px var(--color-ring)}
+.v-num-middle{display:flex;align-items:center;justify-content:center;gap:10px;min-width:9ch;padding-inline:4px}
+.v-num-ring{flex:none;width:22px;height:22px;border-radius:50%;corner-shape:round;background:conic-gradient(var(--color-accent) calc(var(--share)*1turn),color-mix(in oklab,var(--color-text) 14%,transparent) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));transition:--share .22s var(--ease-out)}
+.v-num-field{position:relative;display:grid;place-items:center}
+.v-num-input{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--num-size);font-weight:600;text-align:center;color:transparent;caret-color:transparent;outline:0;font-variant-numeric:tabular-nums}
+.v-num-input[data-typing]{position:static;width:6ch;color:var(--color-text);caret-color:var(--color-accent)}
+.v-num{--num-size:26px}
+.v-num[data-size=lg]{--num-size:34px}
+.v-roll{display:inline-flex;align-items:baseline;font-size:var(--num-size);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--color-text);font-variant-numeric:tabular-nums;white-space:pre;pointer-events:none;overflow:hidden;padding-block:2px}
+.v-roll-char{display:inline-block}
+.v-roll-char[data-unit]{color:var(--color-muted);font-weight:500;margin-inline-start:1px}
+.v-roll[data-way=up] .v-roll-char{animation:v-roll-up .22s var(--ease-out)}
+.v-roll[data-way=down] .v-roll-char{animation:v-roll-down .22s var(--ease-out)}
+@keyframes v-roll-up{from{translate:0 60%;opacity:0;filter:blur(2px)}}
+@keyframes v-roll-down{from{translate:0 -60%;opacity:0;filter:blur(2px)}}
+.v-num-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.v-num-presets .v-btn[data-pressed]{background:var(--color-wash);color:var(--color-text)}
+@media(prefers-reduced-motion:reduce){.v-roll .v-roll-char{animation:none}.v-num-ring{transition:none}}
+.v-num-field>*{grid-area:1/1}
+.v-num-sizer{visibility:hidden;pointer-events:none}

@@ -35,3 +35,5 @@
 .v-check-group[data-look=grid] .v-check-items{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .v-check-items>.v-check[data-parent]{padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
 @media(prefers-reduced-motion:reduce){.v-check-box{animation:none!important}.v-check-tick,.v-check-dash{transition:none!important}}
+.v-check-mark{cursor:inherit;pointer-events:none}
+.v-check-mark[data-shape=round] .v-check-box{border-radius:50%;corner-shape:round}

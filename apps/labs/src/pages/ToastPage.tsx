@@ -6,7 +6,7 @@ import { Toaster } from '../ui/Toast/Toaster';
 
 const wait = (ms: number, fails = false) => new Promise<number>((done, fail) => setTimeout(() => (fails ? fail(new Error('The server stopped answering')) : done(214)), ms));
 
-const PlayerDemo = () => {
+const NowPlaying = () => {
   const n = useRef(0);
   return (
     <div className="ts-player">
@@ -46,7 +46,7 @@ const ToastPage = () => (
       </Demo>
     </Section>
     <Section title="Over the player" note="The player goes fullscreen, which would hide toasts sent to the page, so it holds its own Toaster that takes only toasts sent to where='player'. There they're one slim pill at the top centre, clear of the controls.">
-      <Demo title="Player" wide><PlayerDemo /></Demo>
+      <Demo title="Player" wide><NowPlaying /></Demo>
     </Section>
   </>
 );

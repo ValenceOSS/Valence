@@ -1,0 +1,8 @@
+.v-textarea{position:relative;height:auto;align-items:stretch;padding:0}
+.v-textarea .v-input-control{display:block;height:auto;padding:calc((var(--h) - var(--fs)*1.45)/2) var(--px);line-height:1.45;resize:vertical;min-height:calc(var(--h) - 2px);white-space:pre-wrap;overflow-wrap:break-word}
+.v-textarea[data-grow] .v-input-control{field-sizing:content;resize:none;max-height:calc(var(--most,12)*1lh + var(--h))}
+.v-textarea:has(.v-textarea-count) .v-input-control{padding-bottom:calc(var(--fs)*1.45 + 10px)}
+.v-textarea-count{position:absolute;inset-inline-end:var(--px);bottom:8px;font-size:12px;line-height:1;color:var(--color-muted);font-variant-numeric:tabular-nums;pointer-events:none;transition:color .15s var(--ease-out)}
+.v-textarea-count[data-near]{color:var(--color-warning-ink,var(--color-warning))}
+.v-textarea[data-over] .v-textarea-count{color:var(--color-error-ink,var(--color-error))}
+.v-textarea[data-over]{border-color:var(--color-error)}

@@ -9,10 +9,10 @@ import { DropdownGroup } from '../ui/Dropdown/DropdownGroup';
 import { DropdownItem } from '../ui/Dropdown/DropdownItem';
 import { DropdownRadioGroup } from '../ui/Dropdown/DropdownRadioGroup';
 import { DropdownRadioItem } from '../ui/Dropdown/DropdownRadioItem';
-import { DropdownSeparator } from '../ui/Dropdown/DropdownSeparator';
 import { DropdownSubmenu } from '../ui/Dropdown/DropdownSubmenu';
 import { DropdownSwitchItem } from '../ui/Dropdown/DropdownSwitchItem';
 import { Demo, Row, Section } from '../lab/Demo';
+import { Separator } from '../ui/Separator/Separator';
 
 const DropdownPage = () => {
   const [show, setShow] = useState({ watched: true, progress: true, unwatched: false });
@@ -31,13 +31,13 @@ const DropdownPage = () => {
               <DropdownItem icon={Copy} shortcut="⌘D">Duplicate</DropdownItem>
               <DropdownItem icon={Download}>Download</DropdownItem>
               <DropdownItem icon={Share} disabled>Share (disabled)</DropdownItem>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownItem icon={Bin} tone="error" shortcut="⌫">Delete</DropdownItem>
             </ButtonMenu></Button>
             <Button variant="ghost" icon={MoreFill} label="More actions"><ButtonMenu>
               <DropdownItem icon={Check}>Mark as watched</DropdownItem>
               <DropdownItem icon={ListPlus}>Add to playlist</DropdownItem>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownItem icon={Bin} tone="error">Remove</DropdownItem>
             </ButtonMenu></Button>
           </Row>
@@ -50,7 +50,7 @@ const DropdownPage = () => {
                 <DropdownCheckboxItem checked={show.progress} onCheckedChange={(v: boolean) => setShow((s) => ({ ...s, progress: v }))}>In progress</DropdownCheckboxItem>
                 <DropdownCheckboxItem checked={show.unwatched} onCheckedChange={(v: boolean) => setShow((s) => ({ ...s, unwatched: v }))}>Unwatched</DropdownCheckboxItem>
               </DropdownGroup>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownGroup label="Sort by">
                 <DropdownRadioGroup value={sort} onValueChange={(v: string) => setSort(v)}>
                   <DropdownRadioItem value="added">Date added</DropdownRadioItem>
@@ -67,7 +67,7 @@ const DropdownPage = () => {
               <DropdownSwitchItem icon={Sparkles} checked={auto} onCheckedChange={(v: boolean) => setAuto(v)}>Autoplay next</DropdownSwitchItem>
               <DropdownSwitchItem icon={Film} checked={skip} onCheckedChange={(v: boolean) => setSkip(v)}>Skip intros</DropdownSwitchItem>
               <DropdownSwitchItem icon={Tv} checked={hdr} onCheckedChange={(v: boolean) => setHdr(v)}>HDR</DropdownSwitchItem>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownSubmenu label="Quality" icon={Gauge}>
                 <DropdownRadioGroup defaultValue="auto">
                   <DropdownRadioItem value="auto">Automatic</DropdownRadioItem>
@@ -98,7 +98,7 @@ const DropdownPage = () => {
               <DropdownItem icon={Folder}>Films</DropdownItem>
               <DropdownItem icon={Folder}>Shows</DropdownItem>
               <DropdownItem icon={Folder}>Kids</DropdownItem>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownItem icon={Link}>New library…</DropdownItem>
             </ButtonMenu></Button>
           </Row>
@@ -123,7 +123,7 @@ const DropdownPage = () => {
             <Button variant="outline" icon={MoreHorizontal} label="Inbox actions"><ButtonMenu>
               <DropdownItem icon={Check} badge={<Badge size="tally" icon={null}>12</Badge>} shortcut="⌘⇧A">Mark all as read</DropdownItem>
               <DropdownItem icon={DownloadIcon} badge={<Badge tone="warning" soft size="tally">2</Badge>}>Stalled downloads</DropdownItem>
-              <DropdownSeparator />
+              <Separator inset="menu" />
               <DropdownItem icon={Settings}>Notification settings</DropdownItem>
             </ButtonMenu></Button>
           </Row>

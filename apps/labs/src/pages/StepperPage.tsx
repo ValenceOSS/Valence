@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Demo, Section } from '../lab/Demo';
 import { Button } from '../ui/Button/Button';
 import { Stepper } from '../ui/Stepper/Stepper';
+import { StepperChecklist } from '../ui/Stepper/StepperChecklist';
 import type { StepperStep } from '../ui/Stepper/Stepper.types';
 
 const STEPS: readonly StepperStep[] = [
@@ -53,10 +54,34 @@ const BarSection = () => {
   );
 };
 
+const ART = (from: string, to: string) => <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${from}, ${to})` }} />;
+
+const SETUP = [
+  { value: 'library', label: 'Add a library', detail: 'Point Valence at a folder of films or shows, and it fetches artwork and details for everything in it.', action: 'Add a library', picture: ART('var(--color-periwinkle)', 'var(--color-mint)') },
+  { value: 'people', label: 'Invite someone', detail: 'Send a link to someone in your household. They choose their own name and picture.', action: 'Copy an invite link', picture: ART('var(--color-peach)', 'var(--color-coral)') },
+  { value: 'away', label: 'Watch away from home', detail: 'Turn on remote access to watch from anywhere with the same account.', action: 'Turn on remote access', picture: ART('var(--color-mint)', 'var(--color-lemon)') },
+  { value: 'tv', label: 'Get the TV app', detail: 'Sign in on your television with a code, no typing with a remote.', action: 'Show me how', picture: ART('var(--color-lemon)', 'var(--color-peach)') },
+];
+
+const ChecklistSection = () => {
+  const [done, setDone] = useState<readonly string[]>(['library']);
+  return (
+    <Section title="Checklist" note="StepperChecklist is a new shape for getting started: a card of steps with a ring and a count of how many are done. Point at a step, or focus it, and a preview slides along beside the list to it, saying what the step does with a picture and its action before you press. The preview is for the eye; the step itself is the button, and a screen reader hears its description with it. Done steps get a tick that pops in and are struck through.">
+      <Demo title="Getting started" wide>
+        <div style={{ minHeight: 300, width: '100%', maxWidth: 540 }}>
+          <StepperChecklist label="Set up Valence" steps={SETUP} done={done} onStart={(value) => setDone((d) => (d.includes(value) ? d.filter((v) => v !== value) : [...d, value]))} />
+        </div>
+      </Demo>
+    </Section>
+  );
+};
+ChecklistSection.displayName = 'ChecklistSection';
+
 const StepperPage = () => (
   <>
     <ListSection />
     <BarSection />
+    <ChecklistSection />
   </>
 );
 StepperPage.displayName = 'StepperPage';

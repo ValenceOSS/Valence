@@ -83,7 +83,7 @@ const CardPage = () => {
               <div className="cd-tabbar"><TabList label="Queue" look="underline" size="sm" fill><Tab value="up-next">Up next</Tab><Tab value="history">History</Tab><Tab value="downloads">Downloads</Tab></TabList></div>
               <TabPanel value="up-next"><ul className="cd-rows"><li><span>Severance</span><span>S2 E4</span><Badge>Next</Badge></li><li><span>Shōgun</span><span>S1 E7</span><Badge tone="pending" soft>New</Badge></li></ul></TabPanel>
               <TabPanel value="history"><ul className="cd-rows"><li><span>Arrival</span><span>Yesterday</span><Badge tone="success" soft>Watched</Badge></li><li><span>The Prestige</span><span>Monday</span><Badge tone="success" soft>Watched</Badge></li></ul></TabPanel>
-              <TabPanel value="downloads"><ul className="cd-rows"><li><span>Dune: Part Two</span><span>18.4 GB</span><Badge tone="working" soft>Downloading</Badge></li></ul></TabPanel>
+              <TabPanel value="downloads"><ul className="cd-rows"><li><span>Dune: Part Two</span><span>18.4 GB</span><Badge tone="working" shine soft>Downloading</Badge></li></ul></TabPanel>
             </Card>
           </Tabs>
         </div>
@@ -92,7 +92,7 @@ const CardPage = () => {
         <Card title="Recent activity" padding="none" actions={<Button variant="ghost" size="xs" icon={MoreHorizontal} label="More" />} className="cd-wide">
           <ul className="cd-rows">
             <li><span>Dune: Part Two</span><span>Living room</span><Badge tone="success" soft>Direct play</Badge></li>
-            <li><span>Arrival</span><span>Bedroom TV</span><Badge tone="working" soft>Transcoding</Badge></li>
+            <li><span>Arrival</span><span>Bedroom TV</span><Badge tone="working" shine soft>Transcoding</Badge></li>
             <li><span>The Prestige</span><span>Phone</span><Badge tone="pending" soft>Buffering</Badge></li>
           </ul>
         </Card>

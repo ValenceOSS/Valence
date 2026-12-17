@@ -1,5 +1,6 @@
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { useId } from 'react';
+import { CheckboxTick } from './CheckboxTick';
 import type { CheckboxProps } from './Checkbox.types';
 import './checkbox.css';
 
@@ -10,10 +11,7 @@ const Checkbox = ({ label, description, hideLabel = false, size = 'md', look = '
     <label className={['v-check', className].filter(Boolean).join(' ')} data-size={size} data-look={look} data-disabled={rest.disabled || undefined} data-parent={rest.parent || undefined}>
       <BaseCheckbox.Root {...rest} className="v-check-box" {...(description === undefined ? {} : { 'aria-describedby': descId })}>
         <BaseCheckbox.Indicator className="v-check-ind" keepMounted>
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path className="v-check-tick" d="M3.6 8.4 6.6 11.3 12.4 4.9" pathLength={1} />
-            <path className="v-check-dash" d="M4.2 8h7.6" pathLength={1} />
-          </svg>
+          <CheckboxTick />
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>
       {label === undefined && description === undefined ? null : (

@@ -16,7 +16,8 @@
 .v-cb-chips>.v-input-icon{margin-inline:6px 2px}
 .v-chip{display:inline-flex;align-items:center;gap:2px;height:calc(var(--h) - 10px);padding-inline:9px 2px;border-radius:calc((var(--h) - 10px)*var(--round));background:var(--color-wash-hover);font:500 calc(var(--fs)*.93)/1 var(--font-sans);color:var(--color-text);outline:none;transition:box-shadow .15s ease}
 .v-chip:focus-visible,.v-chip[data-highlighted]{box-shadow:0 0 0 2px var(--color-ring)}
-.v-chip-remove{all:unset;display:grid;place-items:center;width:calc(var(--h) - 14px);height:calc(var(--h) - 14px);border-radius:calc((var(--h) - 14px)*var(--round));color:var(--color-muted);cursor:pointer;transition:background-color .15s ease,color .15s ease,transform var(--bounce-dur) var(--bounce-ease)}
+.v-cb-chips{--chip-x:calc(var(--h) - 14px)}
+.v-chip-remove.v-btn{display:grid;place-items:center;width:var(--chip-x);height:var(--chip-x);padding:0;border:0;border-radius:calc(var(--chip-x)*var(--round));color:var(--color-muted);cursor:pointer;transition:background-color .15s ease,color .15s ease,transform var(--bounce-dur) var(--bounce-ease)}
 .v-chip-remove svg{width:13px;height:13px}
-@media(hover:hover) and (pointer:fine){.v-chip-remove:hover{background:var(--color-wash);color:var(--color-text)}}
-.v-chip-remove:active{transform:scale(.85)}
+@media(hover:hover) and (pointer:fine){.v-chip-remove.v-btn:hover{background:var(--color-wash);color:var(--color-text)}}
+.v-chip-remove.v-btn:active{transform:scale(.85)}

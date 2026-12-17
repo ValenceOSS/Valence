@@ -80,3 +80,11 @@ h1,h2,h3{font-family:var(--font-sans)}
 @media(max-width:1200px){.shell{grid-template-columns:240px minmax(0,1fr)}.toc{display:none}}
 @media(max-width:760px){.shell,.shell[data-screen]{grid-template-columns:minmax(0,1fr)}.sidenav{display:none}.content{padding:32px 18px 72px}}
 .sidenav a .v-badge{margin-inline-start:auto}
+.shell{max-width:none;margin:0}
+.sidenav{border-inline-end:1px solid var(--color-border);padding-top:20px}
+.sidenav h3:first-of-type{margin-top:14px}
+.page-head{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.page-head h1{margin:0;font:600 clamp(30px,3vw,40px)/1.1 var(--font-display,var(--font-sans));letter-spacing:-.03em;color:var(--color-text)}
+.page-head p{margin:0;font-size:17px;line-height:1.6;color:var(--color-muted);text-wrap:pretty}
+.content{max-width:860px;padding-top:40px}
+.content>.lab-section:first-of-type>h2[data-same]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

@@ -1,3 +1,4 @@
+import { CodeBlock } from '../ui/CodeBlock/CodeBlock';
 import { Clock, Film, Folder, Heart, Home, MusicNote, Tv } from '@keyline-icons/react';
 import { useState } from 'react';
 import { Demo, Section } from '../lab/Demo';
@@ -55,7 +56,7 @@ const ResizablePage = () => {
             <Resizable label="Log list width" defaultWidth={240} minWidth={160} maxWidth={360}>
               <ol className="rz-logs">{['Scan started', 'Found 14 new files', 'Matched 12', 'Two need a look', 'Thumbnails made', 'Scan finished'].map((entry) => <li key={entry}>{entry}</li>)}</ol>
             </Resizable>
-            <pre className="rz-pre">{'21:04:11 scan: /media/films\n21:04:12 found 14 new files\n21:04:19 matched 12 of 14\n21:04:19 unmatched: home-video-2019.mkv\n21:04:19 unmatched: clip.mp4\n21:04:31 thumbnails: 12 made\n21:04:31 done in 20s'}</pre>
+            <CodeBlock className="rz-pre" look="flush" language="text" label="Scan log" marked={[[4, 5]]} code={'21:04:11 scan: /media/films\n21:04:12 found 14 new files\n21:04:19 matched 12 of 14\n21:04:19 unmatched: home-video-2019.mkv\n21:04:19 unmatched: clip.mp4\n21:04:31 thumbnails: 12 made\n21:04:31 done in 20s'} />
           </div>
         </Card>
       </Demo>

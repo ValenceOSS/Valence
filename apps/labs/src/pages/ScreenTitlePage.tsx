@@ -86,11 +86,11 @@ const TitleDialog = ({ film, open, onClose, onOpen, frame }: { film: Film; open:
               <ul className="mx-rail mx-cast" data-kind="person">
                 {CAST.map((c) => (
                   <li key={c.name}>
-                    <a className="mx-person-tile" href="#/screen-title">
+                    <Link look="bare" className="mx-person-tile" href="#/screen-title">
                       <Avatar name={c.name} size="xl" tooltip={false} />
                       <b>{c.name}</b>
                       <span>{c.role}</span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

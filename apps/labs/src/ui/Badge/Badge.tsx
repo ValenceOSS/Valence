@@ -7,7 +7,7 @@ import './badge.css';
 const MARKS: Partial<Record<BadgeTone, Glyph>> = { success: CircleCheck, warning: TriangleAlert, error: CircleX, info: Info, pending: Clock, ended: CircleMinus };
 
 /** States one small fact beside what it's about, a status saying itself in both its colour and its mark, or only its mark when given a label instead of words. */
-const Badge = ({ children, tone = 'quiet', soft = false, colour, icon, label, size = 'sm', workingLabel = 'In progress', className }: BadgeProps) => {
+const Badge = ({ children, tone = 'quiet', soft = false, colour, icon, label, size = 'sm', workingLabel = 'In progress', shine = false, className }: BadgeProps) => {
   const custom = colour !== undefined;
   const Mark = icon === null ? undefined : (icon ?? (custom ? undefined : MARKS[tone]));
   const working = tone === 'working' && !custom;
@@ -19,6 +19,7 @@ const Badge = ({ children, tone = 'quiet', soft = false, colour, icon, label, si
       data-size={size}
       data-soft={soft || custom ? '' : undefined}
       data-mark-only={markOnly ? '' : undefined}
+      data-shine={shine ? '' : undefined}
       ref={(el) => {
         if (el !== null && colour !== undefined) el.style.setProperty('--tone', colour);
       }}

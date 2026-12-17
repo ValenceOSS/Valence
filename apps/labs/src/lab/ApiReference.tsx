@@ -1,3 +1,4 @@
+import { formatType } from './formatType';
 import { useEffect, useState } from 'react';
 import { API, type Attr, type Prop } from 'virtual:lab-api';
 import { Badge } from '../ui/Badge/Badge';
@@ -40,11 +41,12 @@ const KEYS: Readonly<Record<string, readonly [string[], string][]>> = {
 
 const words = (text: string) => (text === '' ? <span className="api-none">—</span> : <span>{text.split('`').map((bit, i) => (i % 2 === 1 ? <code key={i}>{bit}</code> : bit))}</span>);
 
-const propColumns = (baseNote?: string): DataTableColumn<Prop & { id: string }>[] => [
-  { accessorKey: 'name', header: 'Prop', size: 190, cell: ({ row }) => <span className="api-name"><code>{row.original.name}</code>{row.original.required ? <Badge tone="pending" soft size="sm" icon={null}>Required</Badge> : null}{row.original.ours ? <Badge tone="outline" size="sm">{baseNote ?? 'Set by us'}</Badge> : null}</span> },
-  { accessorKey: 'type', header: 'Type', size: 300, cell: ({ row }) => <code className="api-type">{row.original.type}</code> },
-  { accessorKey: 'fallback', header: 'Default', size: 140, cell: ({ row }) => (row.original.fallback === '' ? <span className="api-none">—</span> : <code>{row.original.fallback}</code>) },
-  { accessorKey: 'about', header: 'Description', size: 480, cell: ({ row }) => words(row.original.about) },
+const propColumns = (props: readonly Prop[], baseNote?: string): DataTableColumn<Prop & { id: string }>[] => [
+  { accessorKey: 'name', header: 'Prop', size: 190, cell: ({ row }) => <code className="api-prop">{row.original.name}</code> },
+  { id: 'marks', header: '', size: 90, cell: ({ row }) => <span className="api-marks">{row.original.required ? <Badge tone="pending" soft size="xs" icon={null}>Required</Badge> : null}{row.original.ours ? <Badge tone="outline" size="xs">{baseNote ?? 'Set by us'}</Badge> : null}</span> },
+  { accessorKey: 'type', header: 'Type', size: 460, cell: ({ row }) => <code className="api-type" data-long={row.original.type.length > 60 || undefined}>{row.original.type.length > 60 ? formatType(row.original.type) : row.original.type}</code> },
+  { accessorKey: 'fallback', header: 'Default', size: 140, cell: ({ row }) => (row.original.fallback === '' ? <span className="api-none">—</span> : <code className="api-default">{row.original.fallback}</code>) },
+  ...(props.some((p) => p.about !== '') ? [{ accessorKey: 'about', header: 'Description', size: 480, cell: ({ row }: { row: { original: Prop } }) => <span className="api-desc">{words(row.original.about)}</span> }] : []),
 ];
 
 const attrColumns: DataTableColumn<Attr & { id: string }>[] = [
@@ -99,13 +101,13 @@ const ApiReference = ({ of }: { of: readonly string[] }) => {
           <Card key={part.name} look="shell" title={part.name} padding="none" actions={<Link look="muted" href={`${SOURCE}${part.file}`}>Source</Link>}>
             <div className="api-part">
               {part.about === '' ? null : <p className="api-about">{words(part.about)}</p>}
-              {part.props.length === 0 ? null : <DataTable label={`${part.name} props`} columns={propColumns()} rows={withIds(part.props)} height="auto" look="framed" search={part.props.length > 8} searchLabel="Search props" />}
+              {part.props.length === 0 ? null : <DataTable label={`${part.name} props`} columns={propColumns(part.props)} rows={withIds(part.props)} height="auto" look="framed" widths="fit" search={part.props.length > 8} searchLabel="Search props" />}
               {part.base.map((b) => (
                 <div key={b.part} className="api-base">
                   <h3><Badge tone="info" soft size="sm" icon={null}>Base UI</Badge><code>{b.part}</code>{b.docs === '' ? null : <Link look="muted" href={b.docs} className="api-docs">Base UI docs</Link>}</h3>
                   {b.about === '' ? null : <p className="api-about">{words(b.about)}</p>}
-                  {b.props.length === 0 ? null : <DataTable label={`${b.part} props`} columns={propColumns()} rows={withIds(b.props)} height="auto" look="framed" search={b.props.length > 8} searchLabel="Search props" />}
-                  {b.data.length === 0 ? null : <DataTable label={`${b.part} data attributes`} columns={attrColumns} rows={withIds(b.data)} height="auto" look="framed" />}
+                  {b.props.length === 0 ? null : <DataTable label={`${b.part} props`} columns={propColumns(b.props)} rows={withIds(b.props)} height="auto" look="framed" widths="fit" search={b.props.length > 8} searchLabel="Search props" />}
+                  {b.data.length === 0 ? null : <DataTable label={`${b.part} data attributes`} columns={attrColumns} rows={withIds(b.data)} height="auto" look="framed" widths="fit" />}
                 </div>
               ))}
             </div>
@@ -114,11 +116,11 @@ const ApiReference = ({ of }: { of: readonly string[] }) => {
         <Card look="shell" title="Accessibility" padding="none">
           <div className="api-part">
             <p className="api-about">The roles and ARIA attributes this page's examples render, read from the page as it is now.</p>
-            {seen.length === 0 ? null : <DataTable label="Rendered roles and attributes" columns={seenColumns} rows={seen} height="auto" look="framed" />}
+            {seen.length === 0 ? null : <DataTable label="Rendered roles and attributes" columns={seenColumns} rows={seen} height="auto" look="framed" widths="fit" />}
             {keys.length === 0 ? null : (
               <>
                 <h3>Keyboard</h3>
-                <DataTable label="Keyboard" columns={keyColumns} rows={keys} height="auto" look="framed" />
+                <DataTable label="Keyboard" columns={keyColumns} rows={keys} height="auto" look="framed" widths="fit" />
               </>
             )}
           </div>

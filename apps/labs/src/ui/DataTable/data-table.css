@@ -100,3 +100,4 @@ th:focus-within .v-table-sort[data-idle]{opacity:.45}
 .v-table[data-look=flush]{--surface:var(--color-raised);padding:1px}
 .v-table[data-look=flush] .v-table-scroll{border-radius:calc(var(--r,1px) - 1px);corner-shape:inherit}
 .v-table[data-look=flush] .v-table-grid th{color:var(--color-muted)}
+.v-table-grid[data-widths=fit]{table-layout:auto;width:100%}

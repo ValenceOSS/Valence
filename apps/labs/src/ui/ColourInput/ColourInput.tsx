@@ -100,7 +100,7 @@ const ColourInput = ({ value: valueProp, defaultValue = '#456af6', onValueChange
         />
       </span>
       <Popover.Portal>
-        <Popover.Positioner className="dd-pos" sideOffset={6} align="start" anchor={box}>
+        <Popover.Positioner className="dd-pos" sideOffset={6} align="start" anchor={box} collisionAvoidance={{ side: 'flip', align: 'shift', fallbackAxisSide: 'none' }}>
           <Popover.Popup ref={setPop} className="dd-popup v-colour-pop" initialFocus={() => pop?.querySelector<HTMLElement>('[role=slider]') ?? null}>
             <ColourArea hsv={hsv} onChange={fromHsv} label="Shade" />
             <div className="v-colour-row">

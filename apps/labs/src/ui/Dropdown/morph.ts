@@ -9,6 +9,9 @@ const sideOf = (m: DOMRect, r: DOMRect): Side => {
 
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 
+/** How round to clip a menu partway through growing: its own corner, eased down because a clip's circular corner cuts deeper than the menu's squircle. */
+const cornerOf = (el: HTMLElement) => (Number.parseFloat(getComputedStyle(el).borderTopLeftRadius) || 14) * 0.6;
+
 const overFrames = (el: HTMLElement, m: DOMRect, r: DOMRect, rad: number): Keyframe[] => {
   const s = { l: Math.max(r.left, m.left), r: Math.min(r.right, m.right), t: Math.max(r.top, m.top), b: Math.min(r.bottom, m.bottom) };
   const frame = (pw: number, ph: number, rr: number, scale: number, offset: number): Keyframe => {
@@ -19,7 +22,7 @@ const overFrames = (el: HTMLElement, m: DOMRect, r: DOMRect, rad: number): Keyfr
     return { offset, transform: `scale(${scale})`, clipPath: `inset(${T - m.top}px ${m.right - R}px ${m.bottom - B}px ${L - m.left}px round ${rr}px)` };
   };
   el.style.transformOrigin = `${(s.l + s.r) / 2 - m.left}px ${(s.t + s.b) / 2 - m.top}px`;
-  return [frame(0, 0, rad, 0.99, 0), frame(0.7, 0.35, (rad + 14) / 2, 0.995, 0.3), frame(1, 1, 14, 1, 1)];
+  return [frame(0, 0, rad, 0.99, 0), frame(0.7, 0.35, (rad + cornerOf(el)) / 2, 0.995, 0.3), frame(1, 1, 0, 1, 1)];
 };
 
 const overlaps = (m: DOMRect, r: DOMRect) => m.top < r.bottom - 2 && m.bottom > r.top + 2 && m.left < r.right && m.right > r.left;
@@ -55,8 +58,9 @@ const growFrames = (el: HTMLElement, trigger: HTMLElement): Keyframe[] => {
     return { offset, transform: `translate(${tx}px, ${ty}px) scale(${scale})`, clipPath: clip };
   };
   el.style.transformOrigin = nested && !vertical ? `${edge - m.left}px ${cy - m.top}px` : `${cx - m.left}px ${cy - m.top}px`;
-  const mid = vertical ? frame(0.7, 0.35, (rad + 14) / 2, 0.97, 0.3) : frame(0.35, 0.7, (rad + 14) / 2, 0.97, 0.3);
-  return [frame(0, 0, rad, 0.94, 0), mid, frame(1, 1, 14, 1, 1)];
+  const half = (rad + cornerOf(el)) / 2;
+  const mid = vertical ? frame(0.7, 0.35, half, 0.97, 0.3) : frame(0.35, 0.7, half, 0.97, 0.3);
+  return [frame(0, 0, rad, 0.94, 0), mid, frame(1, 1, 0, 1, 1)];
 };
 
 const bounce = () => {
@@ -128,8 +132,8 @@ const subOpen = (el: HTMLElement, trigger: HTMLElement, parent: string) => {
   el.style.transformOrigin = '0 0';
   el.animate(
     [
-      { offset: 0, transform: `translate(${from.left - m.left}px, ${from.top - m.top}px) scale(${sx}, ${sy})`, clipPath: `inset(0px ${cw}px ${ch}px 0px round 14px)` },
-      { offset: 1, transform: 'none', clipPath: 'inset(0px 0px 0px 0px round 14px)' },
+      { offset: 0, transform: `translate(${from.left - m.left}px, ${from.top - m.top}px) scale(${sx}, ${sy})`, clipPath: `inset(0px ${cw}px ${ch}px 0px round ${cornerOf(el)}px)` },
+      { offset: 1, transform: 'none', clipPath: 'inset(0px 0px 0px 0px round 0px)' },
     ],
     { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' },
   );
@@ -152,7 +156,7 @@ const pointFrames = (el: HTMLElement, x: number, y: number): Keyframe[] => {
     const R = lerp(x + 2, m.right, p);
     const T = lerp(y - 2, m.top, p);
     const B = lerp(y + 2, m.bottom, p);
-    return { offset, transform: `scale(${scale})`, clipPath: `inset(${T - m.top}px ${m.right - R}px ${m.bottom - B}px ${L - m.left}px round ${lerp(4, 14, p)}px)` };
+    return { offset, transform: `scale(${scale})`, clipPath: `inset(${T - m.top}px ${m.right - R}px ${m.bottom - B}px ${L - m.left}px round ${lerp(4, cornerOf(el), p)}px)` };
   };
   el.style.transformOrigin = `${x - m.left}px ${y - m.top}px`;
   return [frame(0, 0.96, 0), frame(0.55, 0.98, 0.3), frame(1, 1, 1)];

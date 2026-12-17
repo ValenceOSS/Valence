@@ -113,7 +113,7 @@ const partsOf = (folder: string): Part[] => {
     const source = readFileSync(join(dir, file), 'utf8');
     const local = `${source}\n${types}`;
     const decl = local.search(new RegExp(`type ${name}Props(?:<[^=]*>)?\\s*=`));
-    const about = docText(source.match(new RegExp(`/\\*\\*([^]*?)\\*/\\s*(?:const|function) ${name}\\b`))?.[1] ?? '');
+    const about = docText(source.match(new RegExp(`/\\*\\*((?:(?!\\*/)[^])*)\\*/\\s*(?:const|function) ${name}\\b`))?.[1] ?? '');
     if (decl === -1 && about === '') continue;
     const fallbacks = defaultsOf(source, name);
     const props: Prop[] = [];

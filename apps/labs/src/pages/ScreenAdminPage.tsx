@@ -55,7 +55,7 @@ const COLUMNS: DataTableColumn<Happening>[] = [
   { accessorKey: 'who', header: 'Who', size: 190, cell: ({ row }) => <span className="sa-who"><Avatar name={row.original.who} size="xs" tooltip={false} />{row.original.who}</span> },
   { accessorKey: 'title', header: 'What', size: 260, meta: { fills: true }, cell: ({ row }) => <span className="sa-what"><span>{row.original.what}</span> <b>{row.original.title}</b></span> },
   { accessorKey: 'device', header: 'Device', size: 170, meta: { hidesOnPhones: true } },
-  { accessorKey: 'state', header: 'Status', size: 200, cell: ({ row }) => <Badge tone={row.original.tone} soft>{row.original.state}</Badge> },
+  { accessorKey: 'state', header: 'Status', size: 200, cell: ({ row }) => <Badge tone={row.original.tone} shine={row.original.tone === 'working'} soft>{row.original.state}</Badge> },
   { accessorKey: 'when', header: 'When', size: 140, meta: { end: true } },
 ];
 
@@ -81,7 +81,7 @@ const ScreenAdminPage = () => {
         </div>
         <div className="sa-pills">
           <Badge tone="success" soft size="md">2 streaming</Badge>
-          <Badge tone="working" soft size="md">Scanning Films</Badge>
+          <Badge tone="working" shine soft size="md">Scanning Films</Badge>
           <Badge tone="outline" size="md" icon={null}>v0.48.2</Badge>
         </div>
       </header>

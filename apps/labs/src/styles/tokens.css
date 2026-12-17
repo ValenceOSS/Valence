@@ -85,6 +85,10 @@
   --color-error-ink: light-dark(var(--color-coral-ink), var(--color-coral));
   --color-error-on:color-mix(in oklab,var(--color-coral) 24%,black);
   --color-info: var(--color-periwinkle);
+  --color-highlight: light-dark(oklch(0.54 0.115 85), oklch(0.8834 0.1013 87));
+  --color-busy: light-dark(oklch(0.6 0.16 50), oklch(0.76 0.15 55));
+  --color-inbound: light-dark(oklch(0.58 0.11 195), oklch(0.8 0.12 195));
+  --color-outbound: light-dark(oklch(0.56 0.2 330), oklch(0.74 0.18 330));
   --color-info-mark: var(--color-periwinkle-mark);
   --color-info-ink: light-dark(var(--color-periwinkle-ink), var(--color-periwinkle));
   --color-info-on:color-mix(in oklab,var(--color-periwinkle) 24%,black);
@@ -92,6 +96,9 @@
   --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Clash Grotesk', 'Outfit', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-2xs: 11px; --text-xs: 12px; --text-sm: 13px; --text-base: 14px; --text-md: 16px; --text-lg: 18px; --text-xl: 22px; --text-2xl: 28px; --text-3xl: 36px; --text-4xl: 48px; --text-5xl: 64px;
+  --leading-tight: 1.1; --leading-snug: 1.25; --leading-normal: 1.45; --leading-loose: 1.65;
+  --tracking-display: -.03em; --tracking-heading: -.015em; --tracking-body: 0em; --tracking-caps: .08em;
   --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-drawer: cubic-bezier(.32, .72, 0, 1);
@@ -103,6 +110,6 @@
 
 @supports (corner-shape:squircle){
   *,::before,::after{corner-shape:squircle}
-  :where(.v-radio-dot,.v-radio-pip,.v-radio-check,.v-radio-swatch,.v-radio-swatch-ring,.v-colour-thumb,.v-otp-char,.v-file-spin,.v-side-count,.v-dot-pip,.v-dot-fill,.v-slider-knob,.v-stepper-dot,.v-switch-knob,.v-colour[data-shape=pill] .v-colour-swatch,.dot,.pg-ring,.ci-chip,.sb-avatar,.sb-logo){corner-shape:round}
-  [class*=spin],[class*=spin]::before,[class*=spin]::after,.v-btn[data-loading]::after,.dd-switch::after,.v-slider-track::before,.po-notes li[data-fresh]::before{corner-shape:round}
+  :where(.v-radio-dot,.v-radio-pip,.v-radio-check,.v-radio-swatch,.v-radio-swatch-ring,.v-colour-thumb,.v-otp-char,.v-file-spin,.v-side-count,.v-dot-pip,.v-dot-fill,.v-badge[data-size=count],.v-badge[data-size=tally],.v-slider-knob,.v-stepper-dot,.v-switch-knob,.v-colour[data-shape=pill] .v-colour-swatch,.dot,.pg-ring,.ci-chip,.sb-avatar,.sb-logo){corner-shape:round}
+  [class*=spin],[class*=spin]::before,[class*=spin]::after,.v-btn[data-loading]::after,.v-slider-track::before,.po-notes li[data-fresh]::before{corner-shape:round}
 }

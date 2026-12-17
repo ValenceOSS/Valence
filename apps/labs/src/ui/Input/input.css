@@ -27,9 +27,6 @@
 .v-input-end{flex:none;display:flex;align-items:center;gap:2px;margin-inline-end:calc(var(--px)*-.55)}
 
 .v-input[data-code] .v-input-control{font-family:var(--font-mono);font-size:calc(var(--fs)*.92)}
-.v-textarea{height:auto;align-items:stretch;padding:0}
-.v-textarea .v-input-control{display:block;height:auto;padding:calc((var(--h) - var(--fs)*1.45)/2) var(--px);line-height:1.45;resize:vertical;min-height:calc(var(--h) - 2px);white-space:pre-wrap;overflow-wrap:break-word}
-.v-textarea[data-grow] .v-input-control{field-sizing:content;resize:none;max-height:16lh}
 .v-shake{animation:v-shake .32s var(--ease-out)}
 @keyframes v-shake{20%{transform:translateX(-4px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}}
 @media(prefers-reduced-motion:reduce){.v-shake{animation:none}}

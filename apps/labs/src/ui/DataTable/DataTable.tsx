@@ -73,6 +73,7 @@ const DataTable = <Row extends RowData>({
   sorting: givenSorting,
   onSortingChange,
   look = 'framed',
+  widths = 'set',
   className,
 }: DataTableProps<Row>) => {
   const idOf = (row: Row, at: number) => getRowId?.(row) ?? String(at);
@@ -444,9 +445,9 @@ const DataTable = <Row extends RowData>({
         onScroll={(event) => { edges(); reachEnd(event.currentTarget); light(null); }}
       >
         <span ref={glide} className="v-table-glide" aria-hidden="true" />
-        <table className="v-table-grid" aria-label={label} aria-rowcount={virtual || onReachEnd !== undefined ? (totalRows ?? -1) : undefined} style={{ width: `max(100%, ${table.getTotalSize()}px)` }}>
+        <table className="v-table-grid" data-widths={widths} aria-label={label} aria-rowcount={virtual || onReachEnd !== undefined ? (totalRows ?? -1) : undefined} style={widths === 'fit' ? undefined : { width: `max(100%, ${table.getTotalSize()}px)` }}>
           <colgroup>
-            {leafHeaders.map((header) => <col key={header.id} style={header.column.columnDef.meta?.fills === true ? undefined : { width: header.getSize() }} />)}
+            {leafHeaders.map((header) => <col key={header.id} style={widths === 'fit' || header.column.columnDef.meta?.fills === true ? undefined : { width: header.getSize() }} />)}
           </colgroup>
           <thead ref={head}>
             {table.getHeaderGroups().map((group) => (

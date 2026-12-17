@@ -7,13 +7,13 @@ import { DropdownPopup } from '../Dropdown/DropdownPopup';
 import { DropdownRadioGroup } from '../Dropdown/DropdownRadioGroup';
 import { DropdownRadioItem } from '../Dropdown/DropdownRadioItem';
 import { DropdownRoot } from '../Dropdown/DropdownRoot';
-import { DropdownSeparator } from '../Dropdown/DropdownSeparator';
 import { DropdownTrigger } from '../Dropdown/DropdownTrigger';
 import { Link } from '../Link/Link';
 import { useSlidingMark } from '../ToggleGroup/useSlidingMark';
 import type { TabNavItem, TabNavProps } from './Tabs.types';
 import '../ToggleGroup/toggle-group.css';
 import './tabs.css';
+import { Separator } from '../Separator/Separator';
 
 /** The places across the top of the app: a capsule whose mark follows the pointer and settles back on the current place, or a bar whose raised pill sits on the current place. A place can carry a badge and open a menu of its pages. */
 const TabNav = ({ label, items, value, onNavigate, look = 'capsule', defaultMenu, className }: TabNavProps) => {
@@ -50,7 +50,7 @@ const TabNav = ({ label, items, value, onNavigate, look = 'capsule', defaultMenu
           );
           return (
             <Fragment key={group ?? at}>
-              {at === 0 ? null : <DropdownSeparator />}
+              {at === 0 ? null : <Separator inset="menu" />}
               {group === undefined ? pick : <DropdownGroup label={group}>{pick}</DropdownGroup>}
             </Fragment>
           );

@@ -10,9 +10,9 @@ import { DataTable } from '../ui/DataTable/DataTable';
 import type { DataTableColumn } from '../ui/DataTable/DataTable.types';
 import { rowActionsColumn } from '../ui/DataTable/rowActionsColumn';
 import { DropdownItem } from '../ui/Dropdown/DropdownItem';
-import { DropdownSeparator } from '../ui/Dropdown/DropdownSeparator';
 import { EmptyState } from '../ui/EmptyState/EmptyState';
 import { Progress } from '../ui/Progress/Progress';
+import { Separator } from '../ui/Separator/Separator';
 
 type Film = { id: string; title: string; year: number; kind: string; quality: string; size: number; added: string; by: string; watched: number };
 
@@ -39,7 +39,7 @@ const filmActions = (film: Film) => (
     <DropdownItem icon={SquarePen}>Edit {film.title}</DropdownItem>
     <DropdownItem icon={ListPlus}>Add to playlist</DropdownItem>
     <DropdownItem icon={FolderOpen}>Show in folder</DropdownItem>
-    <DropdownSeparator />
+    <Separator inset="menu" />
     <DropdownItem icon={Bin} tone="error">Remove</DropdownItem>
   </>
 );

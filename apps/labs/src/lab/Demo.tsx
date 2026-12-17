@@ -1,14 +1,10 @@
-import { Check, Copy, SquareArrowUpRight, Fullscreen, Link as LinkIcon, MoreHorizontal, RotateCcw } from '@keyline-icons/react';
+import { Check, Copy, SquareArrowUpRight, Link as LinkIcon, MoreHorizontal, RotateCcw } from '@keyline-icons/react';
 import { useState, type ReactNode } from 'react';
 import { Button } from '../ui/Button/Button';
 import { ButtonMenu } from '../ui/Button/ButtonMenu';
 import { Card } from '../ui/Card/Card';
-import { Dialog } from '../ui/Dialog/Dialog';
-import { DialogContent } from '../ui/Dialog/DialogContent';
-import { DialogHeader } from '../ui/Dialog/DialogHeader';
-import { DialogTitle } from '../ui/Dialog/DialogTitle';
 import { DropdownItem } from '../ui/Dropdown/DropdownItem';
-import { highlight } from './highlight';
+import { CodeBlock } from '../ui/CodeBlock/CodeBlock';
 import '../styles/demo.css';
 
 const FOLDED = 4;
@@ -23,11 +19,9 @@ const fileOf = (page: string) => `${page.split('-').map((w) => w.charAt(0).toUpp
 const Demo = ({ title, children, wide, art, code }: { title: string; children: ReactNode; wide?: boolean; art?: boolean; code?: string }) => {
   const [round, setRound] = useState(0);
   const [open, setOpen] = useState(false);
-  const [whole, setWhole] = useState(false);
   const [copied, setCopied] = useState(false);
-  const anchor = `${pageOf()}--${slugOf(title)}`;
+  const anchor = `${pageOf()}--example-${slugOf(title)}`;
   const lines = code === undefined ? 0 : code.split('\n').length;
-  const shown = code === undefined ? '' : open ? code : code.split('\n').slice(0, FOLDED).join('\n');
   const copy = () => {
     if (code === undefined) return;
     void navigator.clipboard.writeText(code).then(() => {
@@ -40,8 +34,7 @@ const Demo = ({ title, children, wide, art, code }: { title: string; children: R
     <>
       {code !== undefined && lines > FOLDED ? <Button variant="secondary" size="sm" onClick={() => setOpen(!open)}>{open ? 'Collapse code' : 'Expand code'}</Button> : null}
       {code === undefined ? null : <Button variant="ghost" size="sm" icon={copied ? Check : Copy} label={copied ? 'Copied' : 'Copy code'} onClick={copy} />}
-      <Button variant="ghost" size="sm" icon={Fullscreen} label="View full screen" onClick={() => setWhole(true)} />
-      <Button variant="ghost" size="sm" icon={RotateCcw} label="Reset demo" onClick={() => setRound(round + 1)} />
+      <Button variant="ghost" size="sm" icon={RotateCcw} label="Reset example" onClick={() => setRound(round + 1)} />
       <Button variant="ghost" size="sm" icon={MoreHorizontal} label="More">
         <ButtonMenu>
           <DropdownItem icon={LinkIcon} onClick={() => void navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}#/${pageOf()}#${anchor}`)}>Copy link to this example</DropdownItem>
@@ -53,17 +46,11 @@ const Demo = ({ title, children, wide, art, code }: { title: string; children: R
   return (
     <div className="demo" id={anchor} data-wide={wide ? '' : undefined}>
       <Card look="shell" title={title} actions={actions} padding="none">
-        <div className="demo-stage">{whole ? null : preview}</div>
+        <div className="demo-stage">{preview}</div>
         {code === undefined ? null : (
-          <pre className="demo-code" dir="ltr" data-folded={!open && lines > FOLDED ? '' : undefined}><code>{highlight(shown)}</code></pre>
+          <CodeBlock code={code} look="flush" copy={false} foldAt={FOLDED} open={open} label={`Code for ${title}`} />
         )}
       </Card>
-      <Dialog open={whole} onOpenChange={setWhole} size="stage" label={title}>
-        <DialogHeader close closeLabel="Close">
-          <DialogTitle>{title}</DialogTitle>
-        </DialogHeader>
-        <DialogContent>{whole ? <div className="demo-whole">{preview}</div> : null}</DialogContent>
-      </Dialog>
     </div>
   );
 };

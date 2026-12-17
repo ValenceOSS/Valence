@@ -1,0 +1,7 @@
+.tr-stage{display:flex;gap:16px;width:100%;max-width:560px;height:340px;padding:16px 20px 16px 8px;border:1px solid var(--color-border);border-radius:calc(28px*var(--round));background:var(--color-surface)}
+.tr-stage .v-tickrail{align-self:center}
+.tr-scroll{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.tr-scroll section{padding:12px 0 20px;border-bottom:1px solid var(--color-border)}
+.tr-scroll section:last-child{border-bottom:0;min-height:100%}
+.tr-scroll h3{margin:0 0 6px;font-size:var(--text-lg);font-weight:600;letter-spacing:var(--tracking-heading)}
+.tr-scroll p{margin:0;font-size:var(--text-base);line-height:var(--leading-normal);color:var(--color-muted)}

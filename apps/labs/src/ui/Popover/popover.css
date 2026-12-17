@@ -1,5 +1,5 @@
 .v-popover-pos{z-index:55;outline:0;filter:drop-shadow(0 12px 24px rgb(0 0 0/.16)) drop-shadow(0 2px 4px rgb(0 0 0/.08))}
-.v-popover{display:flex;flex-direction:column;min-width:240px;max-width:min(24rem,calc(100vw - 24px));max-height:min(70vh,var(--available-height));overflow:hidden;border:1px solid var(--color-border);border-radius:14px;background:var(--color-raised);font:14px/1.4 var(--sans);color:var(--color-text);outline:0;will-change:transform,clip-path}
+.v-popover{--item-r:calc(34px*var(--round));display:flex;flex-direction:column;min-width:240px;max-width:min(24rem,calc(100vw - 24px));max-height:min(70vh,var(--available-height));overflow:hidden;border:1px solid var(--color-border);border-radius:calc(var(--item-r) + 6px);background:var(--color-raised);font:14px/1.4 var(--sans);color:var(--color-text);outline:0;will-change:transform,clip-path}
 .v-popover>*{animation:rise .25s ease-out both}
 .v-popover>*+*{animation-delay:30ms}
 .v-popover-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;padding:10px 10px 4px 14px}

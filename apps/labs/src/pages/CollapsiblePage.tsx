@@ -1,5 +1,6 @@
 import { Settings } from '@keyline-icons/react';
 import { Demo, Section } from '../lab/Demo';
+import { Accordion } from '../ui/Accordion/Accordion';
 import { Card } from '../ui/Card/Card';
 import { Collapsible } from '../ui/Collapsible/Collapsible';
 import { ReadMore } from '../ui/Collapsible/ReadMore';
@@ -7,7 +8,16 @@ import { List } from '../ui/List/List';
 import { ListRow } from '../ui/List/ListRow';
 import { Switch } from '../ui/Switch/Switch';
 
+const FAQ = [
+  { value: 'free', title: 'Is Valence free?', children: <><b>Yes, and open source.</b> Run it on your own computer or server for as many people as you like. Nothing is held back for a paid tier.</> },
+  { value: 'where', title: 'Where does my library live?', children: <>On your own drives. Valence reads the folders you point it at and never uploads your films anywhere.</> },
+  { value: 'away', title: 'Can I watch away from home?', children: <>Yes. Turn on remote access in the server's settings, and sign in from anywhere with the same account.</> },
+  { value: 'devices', title: 'What can I watch on?', children: <>A browser, and Valence's apps for the desktop, your phone and your TV.</> },
+  { value: 'convert', title: 'What if a device can’t play a file?', children: <>Valence converts it as it streams, on the graphics card when there is one, so you don't have to keep a second copy.</> },
+];
+
 const CollapsiblePage = () => (
+  <>
   <Section title="Collapsible" note="Collapsible replaces ReadMore and adds a titled part that opens in place. ReadMore cuts a passage to a few lines and offers the rest only where there's measurably more: a paragraph's height depends on the width it's given and the size the reader chose, so counting characters would offer to expand text that's already whole. It measures again when the width changes, fades the cut edge, and eases open and shut with the control staying put. Collapsible, on Base UI, is for detail most people won't need, like advanced settings, with a chevron that turns and the height easing open.">
     <Demo title="ReadMore" wide>
       <div className="co-grid">
@@ -40,6 +50,14 @@ const CollapsiblePage = () => (
       </Card>
     </Demo>
   </Section>
+  <Section title="Accordion" note="Accordion is new, a collapsible type for a set of questions that open one at a time, on Base UI's Accordion. One panel sits behind them. Open a question and the panel slides to it and grows to fit the answer, in 300ms on the drawer curve, while the answer drops in with it. Open another and the panel moves on rather than one closing and another opening. Each question is a button in a heading, so a screen reader lists them and hears which is open.">
+    <Demo title="Questions about Valence" wide>
+      <div style={{ width: '100%', maxWidth: 520 }}>
+        <Accordion items={FAQ} defaultValue="free" />
+      </div>
+    </Demo>
+  </Section>
+  </>
 );
 CollapsiblePage.displayName = 'CollapsiblePage';
 

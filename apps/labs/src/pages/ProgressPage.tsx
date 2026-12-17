@@ -46,7 +46,7 @@ const ProgressPage = () => {
       </Demo>
       <Demo title="In context" wide>
         <ul className="pr-list">
-          <li><div className="pr-words"><span>Dune: Part Two</span><Progress label="Downloading Dune: Part Two" value={ticking} thin full tone="info" /></div><Badge tone="working" soft>Downloading</Badge><Button variant="ghost" size="sm" icon={X} label="Cancel" /></li>
+          <li><div className="pr-words"><span>Dune: Part Two</span><Progress label="Downloading Dune: Part Two" value={ticking} thin full tone="info" /></div><Badge tone="working" shine soft>Downloading</Badge><Button variant="ghost" size="sm" icon={X} label="Cancel" /></li>
           <li><div className="pr-words"><span>Arrival</span><Progress label="Waiting to transcode Arrival" value={0} thin full tone="pending" /></div><Badge tone="pending" soft>Waiting</Badge><Button variant="ghost" size="sm" icon={X} label="Cancel" /></li>
           <li><div className="pr-words"><span>The Prestige</span><Progress label="Copying The Prestige" value={42} thin full tone="error" /></div><Badge tone="error" soft>Stopped at 42%</Badge><Button variant="secondary" size="sm">Retry</Button></li>
         </ul>

@@ -27,7 +27,7 @@ const QUEUE = [
   { title: 'They Broke His Neck', artist: 'Cliff Martinez', length: '1:57' },
 ];
 
-const QueueDemo = () => {
+const Queue = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -53,7 +53,7 @@ const QueueDemo = () => {
   );
 };
 
-const FilterDemo = () => {
+const FilterDrawer = () => {
   const [open, setOpen] = useState(false);
   const [sort, setSort] = useState('added');
   return (
@@ -86,8 +86,8 @@ const FilterDemo = () => {
 
 const DrawerPage = () => (
   <Section title="Drawer" note="Drawer replaces Drawer on Base UI's Drawer: a dialog that rises from the foot of the screen, for something worth stepping aside to rather than stopping for. It wears the same double frame as Dialog with its top corners rounded and its foot running off the screen, and holds the same DialogHeader, DialogContent and DialogFooter. It follows a swipe down from anywhere on it and lets go past halfway or on a quick flick, the backdrop clearing as it goes; the grabber at the top closes it on a click too. It fills the width on a phone.">
-    <Demo title="A queue"><Row><QueueDemo /></Row></Demo>
-    <Demo title="Filters, with a footer"><Row><FilterDemo /></Row></Demo>
+    <Demo title="A queue"><Row><Queue /></Row></Demo>
+    <Demo title="Filters, with a footer"><Row><FilterDrawer /></Row></Demo>
   </Section>
 );
 DrawerPage.displayName = 'DrawerPage';

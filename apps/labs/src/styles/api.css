@@ -4,10 +4,16 @@
 .api-part h3,.api-base h3{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;font-weight:600}
 .api-part h3 code{font-size:14px}
 .api-name{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
-.api-type{white-space:normal;overflow-wrap:anywhere}
+.api-type{padding:0;background:none;color:var(--color-text);white-space:normal;overflow-wrap:break-word;line-height:1.6}
 .api-none{color:var(--color-muted)}
 .api-attrs,.api-keys{display:inline-flex;flex-wrap:wrap;gap:4px}
 .api-docs{margin-inline-start:auto;font-size:13px;font-weight:500}
 .v-card-actions .v-link{font-size:13px;padding-inline-end:8px}
 .api-part .v-table-grid td{white-space:normal;overflow:visible;padding-block:10px;line-height:1.5;vertical-align:top}
 .api-part .v-table-grid td:has(> code:only-child),.api-part .v-table-grid td:has(> .api-name){vertical-align:top}
+.api-prop,.api-default{white-space:nowrap}
+.api-type:not([data-long]){white-space:nowrap}
+.api-type[data-long]{white-space:pre}
+.api-part .v-table-grid td:has(> .api-desc){min-width:200px}
+.api-marks{display:inline-flex;gap:4px;white-space:nowrap}
+.api-part .v-table-grid td:has(> .api-marks){padding-inline:0}

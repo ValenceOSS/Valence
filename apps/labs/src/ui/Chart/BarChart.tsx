@@ -4,8 +4,8 @@ import { Group } from '@visx/group';
 import { ParentSize } from '@visx/responsive';
 import { scaleBand, scaleLinear } from '@visx/scale';
 import { Bar } from '@visx/shape';
-import { useState } from 'react';
-import { ChartTip } from './ChartTip';
+import { useRef, useState } from 'react';
+import { TooltipAt } from '../Tooltip/TooltipAt';
 import type { ChartProps } from './Chart.types';
 import './chart.css';
 
@@ -14,8 +14,9 @@ const EDGE = { top: 12, right: 8, bottom: 28, left: 44 };
 /** Amounts side by side, one rounded bar each over faint rows, the bar under the pointer lit in full and its value told in a tip above it; drawn by visx to fill its box's width. */
 const BarChart = ({ label, data, format = (v) => v.toLocaleString(), tone = 'accent', height = 220, max, ticks = 4, className }: ChartProps) => {
   const [on, setOn] = useState<number | null>(null);
+  const box = useRef<HTMLElement>(null);
   return (
-    <figure className={['v-chart', className].filter(Boolean).join(' ')} data-tone={tone} style={{ height, margin: 0 }}>
+    <figure ref={box} className={['v-chart', className].filter(Boolean).join(' ')} data-tone={tone} style={{ height, margin: 0 }}>
       <ParentSize>
         {({ width }) => {
           const inner = Math.max(0, width - EDGE.left - EDGE.right);
@@ -37,7 +38,7 @@ const BarChart = ({ label, data, format = (v) => v.toLocaleString(), tone = 'acc
                   <AxisBottom scale={across} top={tall} hideAxisLine hideTicks axisClassName="v-chart-axis" tickLabelProps={{ textAnchor: 'middle', dy: 6 }} />
                 </Group>
               </svg>
-              {point === undefined ? null : <ChartTip point={point} x={EDGE.left + (across(point.label) ?? 0) + across.bandwidth() / 2} y={EDGE.top + up(point.value)} format={format} />}
+              <TooltipAt at={point === undefined ? null : { within: box, x: EDGE.left + (across(point.label) ?? 0) + across.bandwidth() / 2, y: EDGE.top + up(point.value) }} label={point === undefined ? '' : format(point.value)} detail={point?.label} />
             </>
           );
         }}

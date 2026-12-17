@@ -50,6 +50,7 @@ type DataTableProps<Row extends RowData> = {
   sorting?: DataTableSorting | null;
   onSortingChange?: (sorting: DataTableSorting | null) => void;
   look?: 'framed' | 'flush';
+  widths?: 'set' | 'fit';
   className?: string;
 };
 

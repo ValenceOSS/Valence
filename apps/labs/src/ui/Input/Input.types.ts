@@ -18,9 +18,4 @@ type InputLook = {
 
 type InputProps = InputLook & Omit<ComponentProps<typeof BaseInput>, 'size' | 'className' | 'render'>;
 
-type TextAreaProps = Omit<InputLook, 'shape' | 'icon' | 'unit' | 'end' | 'look' | 'allow' | 'fit'> & {
-  rows?: number;
-  grow?: boolean;
-} & Omit<ComponentProps<'textarea'>, 'className' | 'rows'>;
-
-export type { InputLook, InputProps, TextAreaProps };
+export type { InputLook, InputProps };

@@ -23,7 +23,7 @@
 .v-toast-detail{margin:0;font-size:13px;line-height:1.4;color:var(--color-muted);overflow-wrap:anywhere}
 .v-toast-detail:empty{display:none}
 .v-toast-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.v-toast-tag{padding:2px 8px;border-radius:calc(16px*var(--round));background:var(--color-wash);font-size:12px}
+
 .v-btn.v-toast-close{flex:none;margin-top:-2px}
 .v-toast-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:2px 2px 0 12px;font-size:13px}
 .v-toast-count{margin:0;color:var(--color-muted)}

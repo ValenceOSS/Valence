@@ -3,7 +3,7 @@
 .v-rt:has([data-invalid]),.v-rt[data-full]{--edge:var(--color-error-mark)}
 .v-rt-bar{display:flex;align-items:center;gap:2px;padding:5px 5px 4px;border-bottom:1px solid color-mix(in srgb,var(--color-text) 9%,transparent);overflow-x:auto;scrollbar-width:none;cursor:default}
 .v-rt-group{display:flex;gap:2px}
-.v-rt-sep{width:1px;align-self:stretch;margin:4px 4px;background:color-mix(in srgb,var(--color-text) 12%,transparent)}
+
 .v-rt-spring{flex:1}
 .v-rt-tool[data-pressed]{background:var(--color-wash-hover);color:var(--color-text)}
 .v-rt-tool[data-pressed] .v-ic{transform:scale(1.06)}

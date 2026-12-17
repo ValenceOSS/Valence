@@ -4,8 +4,8 @@ import { Group } from '@visx/group';
 import { ParentSize } from '@visx/responsive';
 import { scaleLinear, scalePoint } from '@visx/scale';
 import { AreaClosed, LinePath } from '@visx/shape';
-import { useId, useState, type PointerEvent } from 'react';
-import { ChartTip } from './ChartTip';
+import { useId, useRef, useState, type PointerEvent } from 'react';
+import { TooltipAt } from '../Tooltip/TooltipAt';
 import type { ChartProps } from './Chart.types';
 import './chart.css';
 
@@ -14,9 +14,10 @@ const EDGE = { top: 12, right: 8, bottom: 28, left: 44 };
 /** How a reading has moved over time, a line filled softly beneath it over faint rows, with the value under the pointer told in a tip that follows it; drawn by visx to fill its box's width. */
 const AreaChart = ({ label, data, format = (v) => v.toLocaleString(), tone = 'accent', height = 220, max, ticks = 4, className }: ChartProps) => {
   const fill = useId();
+  const box = useRef<HTMLElement>(null);
   const [on, setOn] = useState<number | null>(null);
   return (
-    <figure className={['v-chart', className].filter(Boolean).join(' ')} data-tone={tone} style={{ height, margin: 0 }}>
+    <figure ref={box} className={['v-chart', className].filter(Boolean).join(' ')} data-tone={tone} style={{ height, margin: 0 }}>
       <ParentSize>
         {({ width }) => {
           const inner = Math.max(0, width - EDGE.left - EDGE.right);
@@ -54,7 +55,7 @@ const AreaChart = ({ label, data, format = (v) => v.toLocaleString(), tone = 'ac
                   <rect width={inner} height={tall} fill="transparent" onPointerMove={move} onPointerLeave={() => setOn(null)} />
                 </Group>
               </svg>
-              {point === undefined || on === null ? null : <ChartTip point={point} x={EDGE.left + at(on)} y={EDGE.top + up(point.value)} format={format} />}
+              <TooltipAt at={point === undefined || on === null ? null : { within: box, x: EDGE.left + at(on), y: EDGE.top + up(point.value) }} label={point === undefined ? '' : format(point.value)} detail={point?.label} />
             </>
           );
         }}

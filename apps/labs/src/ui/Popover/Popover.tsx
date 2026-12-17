@@ -49,7 +49,7 @@ const Popover = ({ trigger, label, title, actions, children, open, onOpenChange,
         }}
       />
       <BasePopover.Portal>
-        <BasePopover.Positioner anchor={steady} className="v-popover-pos" side={side} align={align} sideOffset={offset} collisionPadding={12}>
+        <BasePopover.Positioner anchor={steady} className="v-popover-pos" side={side} align={align} sideOffset={offset} collisionPadding={12} collisionAvoidance={{ side: 'flip', align: 'shift', fallbackAxisSide: 'none' }}>
           <BasePopover.Popup
             ref={(node: HTMLDivElement | null) => {
               popup.current = node;

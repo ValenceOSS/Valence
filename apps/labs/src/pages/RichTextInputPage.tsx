@@ -1,3 +1,4 @@
+import { CodeBlock } from '../ui/CodeBlock/CodeBlock';
 import { useState } from 'react';
 import { Field } from '../ui/Field/Field';
 import { RichTextInput } from '../ui/RichTextInput/RichTextInput';
@@ -15,7 +16,7 @@ const RichTextInputPage = () => {
             <Field label="Announcement" description="Shown at the top of everyone's home screen.">
               <RichTextInput value={message} onValueChange={setMessage} limit={280} placeholder="Write an announcement" aria-label="Announcement" />
             </Field>
-            <pre className="rt-raw" aria-label="As sent">{message}</pre>
+            <CodeBlock language="text" wrap numbers={false} label="As sent" code={message} />
           </div>
         </Demo>
       </Section>

@@ -3,18 +3,18 @@ import { RotateCcw, MoreHorizontal } from '@keyline-icons/react';
 import { Button } from '../../ui/Button/Button';
 import { ButtonMenu } from '../../ui/Button/ButtonMenu';
 import { DropdownItem } from '../../ui/Dropdown/DropdownItem';
-import { DropdownSeparator } from '../../ui/Dropdown/DropdownSeparator';
 import { PreviewCardStill } from '../../ui/PreviewCard/PreviewCardStill';
 import type { Film } from './films';
 import { TitleBadges, TitleGenres, TitleMeta } from './TitleFacts';
 import './media.css';
+import { Separator } from '../../ui/Separator/Separator';
 
 const TitleMenu = () => (
   <>
     <DropdownItem>Mark as watched</DropdownItem>
     <DropdownItem>Add to playlist</DropdownItem>
     <DropdownItem>Download</DropdownItem>
-    <DropdownSeparator />
+    <Separator inset="menu" />
     <DropdownItem>Fix match</DropdownItem>
   </>
 );

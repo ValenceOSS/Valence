@@ -2,17 +2,14 @@
 .demo-stage{display:grid;place-items:center;min-height:220px;padding:40px 32px}
 .demo-stage>.demo-body{display:grid;gap:14px;width:100%;justify-items:center}
 .demo-stage>.demo-body>*{max-width:100%}
-.demo-code{margin:0;background:light-dark(var(--color-mist),var(--color-void));padding:16px 20px 18px;overflow-x:auto;border-top:1px solid var(--color-border);font-family:var(--mono);font-size:13px;line-height:1.65;color:var(--color-text);text-align:left;tab-size:2}
-.demo-code code{display:block;font:inherit;background:none;padding:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.demo-code[data-folded]{max-height:calc(4*1.65em + 34px);overflow-y:hidden;mask-image:linear-gradient(#000 70%,transparent)}
-.demo-whole{display:grid;place-items:center;min-height:60vh;padding:24px}
-.demo-whole>.demo-body{display:grid;gap:14px;width:100%;justify-items:center}
-.hl-comment{color:var(--color-muted);font-style:italic}
-.hl-string{color:var(--color-success-ink)}
-.hl-tag{color:var(--color-info-ink)}
-.hl-attr{color:var(--color-attention-ink)}
-.hl-keyword{color:var(--color-error-ink)}
-.hl-number{color:var(--color-warning-ink)}
-.hl-brace{color:var(--color-muted)}
 .demo>.v-card>.v-card-body{overflow:hidden;isolation:isolate}
 .demo[data-wide] .demo-body{justify-items:stretch}
+.lab-note{margin:12px 0 0;font-size:13px;color:var(--color-muted);text-align:center}
+.dc-mark{position:absolute;display:grid;place-items:center;color:white;filter:drop-shadow(0 8px 16px rgb(0 0 0/.25));animation:dc-float 6s ease-in-out infinite}
+.dc-mark svg{width:100%;height:100%}
+.dc-mark-big{width:84px;height:84px;top:58px;left:calc(50% - 42px)}
+.dc-mark-a{width:34px;height:34px;top:40px;left:18%;opacity:.8;animation-delay:-2s;filter:blur(1px)}
+.dc-mark-b{width:26px;height:26px;top:120px;right:20%;opacity:.7;animation-delay:-4s;filter:blur(1.5px)}
+@keyframes dc-float{50%{translate:0 -8px;rotate:6deg}}
+@media(prefers-reduced-motion:reduce){.dc-mark{animation:none}}
+.demo>.v-card>.v-card-body:has([data-anchor]){isolation:auto}

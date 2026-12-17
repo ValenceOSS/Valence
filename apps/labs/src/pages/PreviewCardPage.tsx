@@ -6,7 +6,7 @@ import { FILMS } from './media/films';
 import { TitlePreview } from './media/TitlePreview';
 import './media/media.css';
 
-const ShelfDemo = () => (
+const Shelf = () => (
   <div className="mx-pc-shelf">
     {FILMS.slice(0, 6).map((film) => (
       <PreviewCard key={film.id} media side="bottom" align="center" detail={<TitlePreview film={film} />}>
@@ -18,7 +18,7 @@ const ShelfDemo = () => (
 
 const HOURS = [2, 1, 0, 0, 0, 1, 3, 5, 4, 3, 3, 4, 6, 5, 4, 4, 6, 8, 11, 14, 16, 13, 9, 5];
 
-const PeopleDemo = () => (
+const People = () => (
   <p className="pc-copy">
     Directed by{' '}
     <PreviewCard
@@ -46,7 +46,7 @@ const PeopleDemo = () => (
   </p>
 );
 
-const NoteDemo = () => (
+const Note = () => (
   <PreviewCard
     side="bottom"
     align="start"
@@ -56,7 +56,7 @@ const NoteDemo = () => (
   </PreviewCard>
 );
 
-const HoursDemo = () => (
+const Hours = () => (
   <PreviewCardGroup block list delay={150}>
     <div className="pc-hours" role="list" aria-label="Busy hours">
       {HOURS.map((n, hour) => (
@@ -80,10 +80,10 @@ const HoursDemo = () => (
 
 const PreviewCardPage = () => (
   <Section title="PreviewCard" note="PreviewCard replaces HoverCard on Base UI's PreviewCard. It shows more about whatever the pointer has stopped on without anything being pressed, a person, a term, what a figure is measured over. It waits 400 milliseconds before opening, so crossing a row of things doesn't flash a card on each, and stays a moment after the pointer leaves so it can be reached. It grows out of what it describes like a menu does. With list it lays out facts in rows; with block it hangs from a block such as a cell and closes the moment the pointer moves to the next one, which pairs with a shorter delay for a grid you scan across. With media it becomes the library's title card: wider, tight to its edges, with a PreviewCardStill on top holding the paused trailer and its own control, then the title, its facts and the actions to play it. Cards in a row share one through PreviewCardGroup: it grows out of the first, then glides to each next one, resizing to fit and sliding its content over in the direction you moved, instead of closing and opening again.">
-    <Demo title="Words in a sentence" wide><PeopleDemo /></Demo>
-    <Demo title="Explaining a term"><Row><NoteDemo /></Row></Demo>
-    <Demo title="A grid sharing one card"><HoursDemo /></Demo>
-    <Demo title="A title in the library: media" wide><ShelfDemo /></Demo>
+    <Demo title="Words in a sentence" wide><People /></Demo>
+    <Demo title="Explaining a term"><Row><Note /></Row></Demo>
+    <Demo title="A grid sharing one card"><Hours /></Demo>
+    <Demo title="A title in the library: media" wide><Shelf /></Demo>
   </Section>
 );
 PreviewCardPage.displayName = 'PreviewCardPage';

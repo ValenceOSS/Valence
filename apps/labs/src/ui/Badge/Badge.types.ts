@@ -3,7 +3,7 @@ import type { Glyph } from '../Glyph';
 
 type BadgeTone = 'quiet' | 'accent' | 'success' | 'warning' | 'error' | 'info' | 'working' | 'pending' | 'ended' | 'contrast' | 'overlay' | 'outline' | 'dashed';
 
-type BadgeSize = 'sm' | 'md' | 'count' | 'tally';
+type BadgeSize = 'xs' | 'sm' | 'md' | 'count' | 'tally';
 
 type BadgeProps = {
   children?: ReactNode;
@@ -14,6 +14,7 @@ type BadgeProps = {
   label?: string;
   size?: BadgeSize;
   workingLabel?: string;
+  shine?: boolean;
   className?: string;
 };
 

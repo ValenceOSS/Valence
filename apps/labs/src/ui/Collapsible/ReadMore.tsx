@@ -1,3 +1,4 @@
+import { Button } from '../Button/Button';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ReadMoreProps } from './Collapsible.types';
 import './collapsible.css';
@@ -25,9 +26,9 @@ const ReadMore = ({ children, lines = 4, moreLabel = 'Read more', lessLabel = 'S
     <div className={['v-readmore', className].filter(Boolean).join(' ')}>
       <div ref={text} id={passage} className="v-readmore-text" data-open={open ? '' : undefined} data-cut={more && !open ? '' : undefined}>{children}</div>
       {more ? (
-        <button type="button" className="v-readmore-toggle" aria-expanded={open} aria-controls={passage} onClick={() => setOpen((now) => !now)}>
+        <Button variant="plain" morph={false} tooltip={false} className="v-readmore-toggle" aria-expanded={open} aria-controls={passage} onClick={() => setOpen((now) => !now)}>
           {open ? lessLabel : moreLabel}
-        </button>
+        </Button>
       ) : null}
     </div>
   );

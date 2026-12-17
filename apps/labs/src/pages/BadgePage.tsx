@@ -1,7 +1,7 @@
 import { Film, Star } from '@keyline-icons/react/fill';
 import { Bell, Download, ListFilter } from '@keyline-icons/react';
 import { Button } from '../ui/Button/Button';
-import { Demo, Section } from '../lab/Demo';
+import { Demo, Row, Section } from '../lab/Demo';
 import { Badge } from '../ui/Badge/Badge';
 import type { BadgeTone } from '../ui/Badge/Badge.types';
 import { AgeRating } from '../ui/AgeRating/AgeRating';
@@ -26,12 +26,18 @@ const TONES: { tone: BadgeTone; words: string }[] = [
 ];
 
 const BadgePage = () => (
-  <Section title="Badge" note="Badge replaces Badge and ToneMark. It states one small fact beside what it's about: a count, a status, a format. Status tones are filled with the same colours as the status Buttons, with dark text on them, and soft turns any tone into a tint of its colour for busier places. A status says itself twice, in its colour and in a solid mark after its words, so it still reads without the colour; work in progress shimmers and spins instead, so it doesn't read as settled. Given no words and a label, a Badge is only its mark, which is what ToneMark was.">
+  <Section title="Badge" note="Badge replaces Badge and ToneMark. It states one small fact beside what it's about: a count, a status, a format. Status tones are filled with the same colours as the status Buttons, with dark text on them, and soft turns any tone into a tint of its colour for busier places. A status says itself twice, in its colour and in a solid mark after its words, so it still reads without the colour; work in progress spins instead, so it doesn't read as settled. Give a badge shine and a light sweeps across its words, for work under way or something new. Given no words and a label, a Badge is only its mark, which is what ToneMark was.">
     <Demo title="Tones" wide>
-      <div className="bd-row">{TONES.map(({ tone, words }) => <Badge key={tone} tone={tone}>{words}</Badge>)}</div>
+      <div className="bd-row">{TONES.map(({ tone, words }) => <Badge key={tone} tone={tone} shine={tone === 'working'}>{words}</Badge>)}</div>
     </Demo>
     <Demo title="Soft" wide>
-      <div className="bd-row">{TONES.slice(0, 9).map(({ tone, words }) => <Badge key={tone} tone={tone} soft>{words}</Badge>)}</div>
+      <div className="bd-row">{TONES.slice(0, 9).map(({ tone, words }) => <Badge key={tone} tone={tone} shine={tone === 'working'} soft>{words}</Badge>)}</div>
+    </Demo>
+    <Demo title="Shine">
+      <Row>
+        <Badge tone="success" soft shine icon={null}>New</Badge>
+        <Badge tone="accent" soft shine icon={null}>Beta</Badge>
+      </Row>
     </Demo>
     <Demo title="Sizes, counts and marks" wide>
       <div className="bd-row">
@@ -42,7 +48,7 @@ const BadgePage = () => (
         <Badge tone="success" label="Done" />
         <Badge tone="warning" label="Slow" />
         <Badge tone="error" label="Failed" size="md" />
-        <Badge tone="working" label="Scanning" />
+        <Badge tone="working" shine label="Scanning" />
         <Badge tone="pending" label="Queued" />
       </div>
     </Demo>
@@ -51,13 +57,13 @@ const BadgePage = () => (
         <div className="bd-row">
           <Button variant="secondary" icon={Download}>Downloads <Badge tone="error" size="count" soft>1</Badge></Button>
           <Button variant="secondary" icon={ListFilter}>Filters <Badge tone="accent" size="tally">3</Badge></Button>
-          <Button variant="secondary">Scan library <Badge tone="working" size="count" soft>2</Badge></Button>
+          <Button variant="secondary">Scan library <Badge tone="working" shine size="count" soft>2</Badge></Button>
           <span className="bd-anchor"><Button variant="secondary" icon={Bell} label="Notifications" /><Badge tone="error" size="count" icon={null}>4</Badge></span>
           <span className="bd-anchor"><Button variant="ghost" icon={Download} label="Downloads" /><Badge tone="success" label="Done" /></span>
         </div>
         <ul className="bd-list">
           <li><span className="bd-title">Dune: Part Two</span><Badge>4K</Badge><Badge>HDR10</Badge><Badge tone="success" soft>Downloaded</Badge></li>
-          <li><span className="bd-title">Arrival</span><Badge>1080p</Badge><Badge tone="working" soft>Transcoding</Badge></li>
+          <li><span className="bd-title">Arrival</span><Badge>1080p</Badge><Badge tone="working" shine soft>Transcoding</Badge></li>
           <li><span className="bd-title">Blade Runner 2049</span><Badge>4K</Badge><Badge tone="pending" soft>Waiting to search</Badge></li>
           <li><span className="bd-title">The Prestige</span><Badge>720p</Badge><Badge tone="error" soft>Missing file</Badge></li>
         </ul>

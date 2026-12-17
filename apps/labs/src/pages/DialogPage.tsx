@@ -5,13 +5,16 @@ import { Demo, Row, Section } from '../lab/Demo';
 import { Button } from '../ui/Button/Button';
 import { Dialog } from '../ui/Dialog/Dialog';
 import { DialogContent } from '../ui/Dialog/DialogContent';
+import { DialogCover } from '../ui/Dialog/DialogCover';
+import { filmOf } from './media/films';
+import { Sparkles } from '@keyline-icons/react/fill';
 import { DialogFooter } from '../ui/Dialog/DialogFooter';
 import { DialogHeader } from '../ui/Dialog/DialogHeader';
 import { DialogSubtitle } from '../ui/Dialog/DialogSubtitle';
 import { DialogTitle } from '../ui/Dialog/DialogTitle';
 import { Field } from '../ui/Field/Field';
 import { Input } from '../ui/Input/Input';
-import { TextArea } from '../ui/Input/TextArea';
+import { TextArea } from '../ui/TextArea/TextArea';
 import { Switch } from '../ui/Switch/Switch';
 import { RadioGroup } from '../ui/RadioGroup/RadioGroup';
 import { Radio } from '../ui/RadioGroup/Radio';
@@ -23,7 +26,7 @@ const LIBRARY_STEPS = [
   { value: 'name', label: 'What to call it' },
 ];
 
-const StepsDemo = () => {
+const Steps = () => {
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0);
   const [kind, setKind] = useState('films');
@@ -68,7 +71,7 @@ const StepsDemo = () => {
   );
 };
 
-const EditDemo = () => {
+const EditDetails = () => {
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const save = () => {
@@ -105,7 +108,7 @@ const EditDemo = () => {
   );
 };
 
-const StageDemo = () => {
+const StageDialog = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -121,7 +124,7 @@ const StageDemo = () => {
   );
 };
 
-const HeldDemo = () => {
+const HeldDialog = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -138,17 +141,65 @@ const HeldDemo = () => {
   );
 };
 
+const FILM = filmOf('interstellar');
+
+/** A cover dialog telling someone a better copy of a film arrived, the film's backdrop across its top. */
+const Arrived = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)}>A better copy arrived</Button>
+      <Dialog open={open} onOpenChange={setOpen} size="cover">
+        <DialogCover src={FILM.backdrop} />
+        <DialogHeader>
+          <DialogTitle>Interstellar is now in 4K</DialogTitle>
+          <DialogSubtitle>A 4K Dolby Vision copy replaced the 1080p one. You'll carry on from 1:11:20.</DialogSubtitle>
+        </DialogHeader>
+        <DialogFooter dismiss={{ label: 'Later', onChoose: () => setOpen(false) }} confirm={{ label: 'Carry on watching', onChoose: () => setOpen(false) }} />
+      </Dialog>
+    </>
+  );
+};
+Arrived.displayName = 'Arrived';
+
+/** A cover dialog announcing a new version, with marks floating over a wash of colour instead of a picture. */
+const WhatsNew = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)}>What's new</Button>
+      <Dialog open={open} onOpenChange={setOpen} size="cover">
+        <DialogCover>
+          <span className="dc-mark dc-mark-big"><Sparkles /></span>
+          <span className="dc-mark dc-mark-a"><Sparkles /></span>
+          <span className="dc-mark dc-mark-b"><Sparkles /></span>
+        </DialogCover>
+        <DialogHeader>
+          <DialogTitle>Valence 1.12 is here</DialogTitle>
+          <DialogSubtitle>New charts for how your server is doing, and a quicker home screen.</DialogSubtitle>
+        </DialogHeader>
+        <DialogFooter dismiss={{ label: 'Not now', onChoose: () => setOpen(false) }} confirm={{ label: 'See what’s new', onChoose: () => setOpen(false) }} />
+      </Dialog>
+    </>
+  );
+};
+WhatsNew.displayName = 'WhatsNew';
+
 const DialogPage = () => (
   <>
     <Section title="Dialog" note="Dialog replaces Dialog and its parts on Base UI's Dialog: an outer shell holding a face, framed twice like the app's panels, over a blurred backdrop. It fades in growing from 95%, leaves faster than it came, and slides up from the bottom on a phone, where it fills the screen. Focus moves into it, stays there, and goes back to whatever opened it. DialogHeader holds DialogTitle, which names it for screen readers, and DialogSubtitle, which describes it; DialogContent scrolls and blurs into the foot while there's more below; DialogFooter puts dismiss before confirm, stacking them on a phone.">
-      <Demo title="Editing a film" wide><Row><EditDemo /></Row></Demo>
+      <Demo title="Editing a film" wide><Row><EditDetails /></Row></Demo>
     </Section>
     <Section title="Several steps" note="For a dialog that walks through steps, DialogContent takes step: each new step slides in from the side it's heading, back or forward, and the dialog eases to its new height rather than jumping. A Stepper bar under the title says where you are; the footer leads with Back once there's somewhere to go back to, and the last step's button says what it does.">
-      <Demo title="Adding a library" wide><Row><StepsDemo /></Row></Demo>
+      <Demo title="Adding a library" wide><Row><Steps /></Row></Demo>
     </Section>
     <Section title="Sizes and holding" note="The stage size is wider and taller, for a title's page. edge tints the shell's rim with the artwork's colour, as the show, film and book dialogs do. holdsOutsideClicks keeps a dialog open through clicks outside and Escape, for something that shouldn't be lost halfway. DialogHeader's close puts a close button in the header and actions holds anything beside it, such as help; a held dialog leaves close out. The footer can carry a note, which is read out when it appears.">
-      <Demo title="Stage, with an edge"><Row><StageDemo /></Row></Demo>
-      <Demo title="Held"><Row><HeldDemo /></Row></Demo>
+      <Demo title="Stage, with an edge"><Row><StageDialog /></Row></Demo>
+      <Demo title="Held"><Row><HeldDialog /></Row></Demo>
+    </Section>
+    <Section title="Cover" note="The cover size is a narrow dialog led by a picture, for news and moments rather than forms. DialogCover runs it from edge to edge across the top and fades it into the dialog, settling in from a soft blur as the dialog opens. It takes an image, such as a film's backdrop, or a wash of colour with marks laid over it. The words below are centred, and the actions stack full width with the main one on top.">
+      <Demo title="With a film's backdrop"><Row><Arrived /></Row></Demo>
+      <Demo title="With floating marks"><Row><WhatsNew /></Row></Demo>
     </Section>
   </>
 );

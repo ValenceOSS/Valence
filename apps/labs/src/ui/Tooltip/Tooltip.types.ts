@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement, ReactNode, RefObject } from 'react';
 
 type TooltipSide = 'top' | 'bottom' | 'inline-start' | 'inline-end';
 
@@ -26,4 +26,16 @@ type TooltipGroupProps = {
   arrow?: boolean;
 };
 
-export type { TooltipGroupProps, TooltipProps, TooltipScopeProps, TooltipSide, TooltipWords };
+type TooltipPoint = { within: RefObject<Element | null>; x: number; y: number };
+
+type TooltipAtProps = {
+  at: TooltipPoint | null;
+  label?: string;
+  detail?: string;
+  children?: ReactNode;
+  look?: 'tooltip' | 'panel';
+  side?: TooltipSide;
+  offset?: number;
+};
+
+export type { TooltipAtProps, TooltipPoint, TooltipGroupProps, TooltipProps, TooltipScopeProps, TooltipSide, TooltipWords };

@@ -1,3 +1,4 @@
+import { Button } from '../Button/Button';
 import { Link } from '../Link/Link';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { Badge } from '../Badge/Badge';
@@ -30,7 +31,7 @@ const SidebarItem = ({ value, label, href, icon: Icon, activeIcon, count = 0, ur
     <li className="v-side-li">
       <Tooltip label={label} side="inline-end" disabled={!rail}>
         {href === undefined ? (
-          <button type="button" {...shared} aria-current={current ? 'page' : undefined} onClick={() => onNavigate(value)}>{face}</button>
+          <Button variant="plain" morph={false} tooltip={false} {...shared} aria-current={current ? 'page' : undefined} onClick={() => onNavigate(value)}>{face}</Button>
         ) : (
           <Link look="bare" href={href} current={current} {...shared} onNavigate={() => onNavigate(value)}>{face}</Link>
         )}

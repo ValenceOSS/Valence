@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import type { Glyph } from '../Glyph';
+import type { Hold } from './useHoldToConfirm';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'dashed' | 'ghost' | 'link' | 'plain' | 'success' | 'warning' | 'error' | 'info' | 'glass';
 
@@ -25,6 +26,8 @@ type ButtonProps = ButtonLook & {
   count?: number;
   countMax?: number;
   countLabel?: string;
+  swap?: ReactNode;
+  hold?: Hold & { done?: ReactNode; hint?: string };
   children?: ReactNode;
 } & Omit<ComponentProps<'button'>, 'children' | 'disabled'>;
 

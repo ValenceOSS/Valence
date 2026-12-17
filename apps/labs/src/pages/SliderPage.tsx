@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Field } from '../ui/Field/Field';
 import { Slider } from '../ui/Slider/Slider';
+import { StepSlider } from '../ui/Slider/StepSlider';
 import { Demo, Section } from '../lab/Demo';
 
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
@@ -41,6 +42,23 @@ const SliderPage = () => {
         </Demo>
         <Demo title="Disabled" wide>
           <Slider aria-label="Disabled" max={10} defaultValue={4} disabled />
+        </Demo>
+      </Section>
+      <Section title="Steps" note="StepSlider is new, for a choice between a few ordered steps rather than a number, on Base UI's Slider. The rail has a dot at each step, and the fill runs to the chosen one with a bar at its end, springing there when it's pressed or stepped with the keys and following the pointer when it's dragged. The step's name rolls in above and what it means is told below, and a screen reader hears the name rather than a number.">
+        <Demo title="Transcoding effort">
+          <div style={{ width: 340 }}>
+            <StepSlider
+              label="Transcoding effort"
+              defaultValue="balanced"
+              steps={[
+                { value: 'fastest', label: 'Fastest', detail: 'Starts playing straight away, at a lower picture quality.' },
+                { value: 'fast', label: 'Fast', detail: 'Quick to start, with a little less detail in busy scenes.' },
+                { value: 'balanced', label: 'Balanced', detail: 'Good picture quality without keeping the graphics card busy.' },
+                { value: 'quality', label: 'Quality', detail: 'Sharper picture, but takes longer to start and works the graphics card harder.' },
+                { value: 'best', label: 'Best', detail: 'The best picture it can make. Only for a powerful server.' },
+              ]}
+            />
+          </div>
         </Demo>
       </Section>
     </>

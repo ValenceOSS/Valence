@@ -70,3 +70,10 @@
 .v-side[data-placement=top] .v-side-item{--item:38px;width:auto;height:38px;padding-inline:13px;color:var(--color-text);font-size:14px}
 .v-side[data-placement=top] .v-side-count{margin-inline-start:2px}
 .v-side[data-placement=top] .v-side-tick{display:none}
+.v-side-toggle.v-btn{display:grid;width:32px;height:32px;padding:0;border:0;border-radius:calc(32px*var(--round));color:var(--color-muted)}
+.v-side-toggle.v-btn>.v-btn-text,.v-side-item.v-btn>.v-btn-text{display:contents}
+.v-side-item.v-btn{display:flex;justify-content:flex-start;width:100%;height:var(--item);padding-block:0;padding-inline:10px;border:0;border-radius:var(--r);font:inherit;white-space:nowrap}
+.v-side-item.v-btn:active{transform:none}
+.v-side[data-state=rail] .v-side-item.v-btn{justify-content:center;width:var(--rail-item,40px);height:40px;padding:0}
+.v-side[data-layout=cards] .v-side-item.v-btn{padding-inline:12px}
+.v-side[data-placement=top] .v-side-item.v-btn{width:auto;height:38px;padding-inline:13px}

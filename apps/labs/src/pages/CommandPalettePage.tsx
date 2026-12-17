@@ -35,7 +35,7 @@ const GROUPS: readonly CommandPaletteGroup[] = [
   },
 ];
 
-const PaletteDemo = () => {
+const Palette = () => {
   const [open, setOpen] = useState(false);
   const [chosen, setChosen] = useState<string | null>(null);
   useEffect(() => {
@@ -60,7 +60,7 @@ const PaletteDemo = () => {
 
 const CommandPalettePage = () => (
   <Section title="CommandPalette" note="CommandPalette replaces CommandPalette, moving it from cmdk onto Base UI's Autocomplete, its list held open inside a Dialog. It opens at once with no animation, since it's reached for from the keyboard many times a day, and sits high on the screen so it doesn't jump as the results shrink. The first result is always highlighted, so Enter chooses straight away; the arrows move a highlight that slides between results as it does in menus. Typing filters by every word in a result's name or detail, or the caller can search for itself with query and onQueryChange. Results can carry an icon, a line of detail and their own shortcut.">
-    <Demo title="Press ⌘K, or the button" wide><PaletteDemo /></Demo>
+    <Demo title="Press ⌘K, or the button" wide><Palette /></Demo>
   </Section>
 );
 CommandPalettePage.displayName = 'CommandPalettePage';

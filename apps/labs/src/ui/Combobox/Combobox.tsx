@@ -1,3 +1,4 @@
+import { Button } from '../Button/Button';
 import { Combobox as Base } from '@base-ui/react/combobox';
 import { Check, Plus, X } from '@keyline-icons/react';
 import { ChevronsUpDown } from '@keyline-icons/react/fill';
@@ -127,7 +128,7 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
             {(value: Row[]) => value.map((o) => (
               <Base.Chip key={o.value} className="v-chip" aria-label={o.label}>
                 {o.label}
-                <Base.ChipRemove className="v-chip-remove" aria-label={`Remove ${o.label}`}><X aria-hidden="true" /></Base.ChipRemove>
+                <Base.ChipRemove render={<Button variant="plain" morph={false} tooltip={false} className="v-chip-remove" aria-label={`Remove ${o.label}`} />}><X aria-hidden="true" /></Base.ChipRemove>
               </Base.Chip>
             ))}
           </Base.Value>

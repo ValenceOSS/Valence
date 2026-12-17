@@ -17,6 +17,7 @@ import '../Button/button.css';
 import '../Input/input.css';
 import '../Dropdown/dropdown.css';
 import './rich-text-input.css';
+import { Separator } from '../Separator/Separator';
 
 type Tool = { name: string; label: string; keys: string; icon: ComponentType<SVGProps<SVGSVGElement>>; run: (e: Editor) => void; block?: boolean };
 
@@ -121,7 +122,7 @@ const RichTextInput = ({ value, defaultValue = '', onValueChange, limit, placeho
       {readOnly ? null : (
         <Toolbar.Root className="v-rt-bar" aria-label="Formatting">
           <Toolbar.Group className="v-rt-group">{MARKS.map(tool)}</Toolbar.Group>
-          <Toolbar.Separator className="v-rt-sep" />
+          <Toolbar.Separator render={<Separator orientation="vertical" inset="menu" />} />
           <Toolbar.Group className="v-rt-group">
             {BLOCKS.map(tool)}
             <Popover.Root open={linkOpen} onOpenChange={(next) => { if (next) setHref(state.href); setLinkOpen(next); }}>
@@ -129,7 +130,7 @@ const RichTextInput = ({ value, defaultValue = '', onValueChange, limit, placeho
                 <Link className="v-ic" aria-hidden="true" />
               </Popover.Trigger>
               <Popover.Portal>
-                <Popover.Positioner className="dd-pos" sideOffset={6} align="start">
+                <Popover.Positioner className="dd-pos" sideOffset={6} align="start" collisionAvoidance={{ side: 'flip', align: 'shift', fallbackAxisSide: 'none' }}>
                   <Popover.Popup ref={setPop} className="dd-popup v-rt-link-pop" finalFocus={() => editor.view.dom}>
                     <form className="v-rt-link-form" onSubmit={(e) => { e.preventDefault(); saveLink(); }}>
                       <InputGroup size="sm">

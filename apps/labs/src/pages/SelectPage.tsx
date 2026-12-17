@@ -8,8 +8,8 @@ import { InputGroup } from '../ui/InputGroup/InputGroup';
 import { Select } from '../ui/Select/Select';
 import { SelectGroup } from '../ui/Select/SelectGroup';
 import { SelectItem } from '../ui/Select/SelectItem';
-import { SelectSeparator } from '../ui/Select/SelectSeparator';
 import { Demo, Row, Section } from '../lab/Demo';
+import { Separator } from '../ui/Separator/Separator';
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
@@ -71,12 +71,12 @@ const SelectPage = () => {
           <Field label="Subtitle language">
             <Select defaultValue="en" icon={Globe}>
               <SelectItem value="off">Off</SelectItem>
-              <SelectSeparator />
+              <Separator inset="menu" />
               <SelectGroup label="Recent">
                 <SelectItem value="en">English</SelectItem>
                 <SelectItem value="fr">French</SelectItem>
               </SelectGroup>
-              <SelectSeparator />
+              <Separator inset="menu" />
               <SelectGroup label="All languages">
                 {['Arabic', 'Chinese', 'Danish', 'Dutch', 'Finnish', 'German', 'Greek', 'Hindi', 'Italian', 'Japanese', 'Korean', 'Norwegian', 'Polish', 'Portuguese', 'Spanish', 'Swedish', 'Turkish'].map((l) => (
                   <SelectItem key={l} value={l.toLowerCase()}>{l}</SelectItem>

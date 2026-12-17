@@ -1,6 +1,6 @@
-.dd-pos{z-index:50;outline:0;filter:drop-shadow(0 12px 24px rgb(0 0 0/.16)) drop-shadow(0 2px 4px rgb(0 0 0/.08))}
-.dd-popup{position:relative;background:var(--color-raised);border:1px solid var(--color-border);border-radius:14px;padding:5px;min-width:200px;font:14px/1.3 var(--sans);color:var(--color-text);outline:0;will-change:transform,clip-path;transform-origin:var(--transform-origin)}
-.dd-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;cursor:pointer;outline:0;position:relative;z-index:1;user-select:none}
+.dd-pos{z-index:55;outline:0;filter:drop-shadow(0 12px 24px rgb(0 0 0/.16)) drop-shadow(0 2px 4px rgb(0 0 0/.08))}
+.dd-popup{--item-r:calc(34px*var(--round));position:relative;background:var(--color-raised);border:1px solid var(--color-border);border-radius:calc(var(--item-r) + 6px);padding:5px;min-width:200px;font:14px/1.3 var(--sans);color:var(--color-text);outline:0;will-change:transform,clip-path;transform-origin:var(--transform-origin)}
+.dd-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--item-r);cursor:pointer;outline:0;position:relative;z-index:1;user-select:none}
 .dd-item>svg{width:16px;height:16px;flex:none;color:var(--color-muted);transition:color .15s ease}
 .dd-item[data-highlighted]>svg{color:var(--color-text)}
 .dd-label{flex:1;white-space:nowrap}
@@ -11,17 +11,12 @@
 .dd-end{margin-inline-start:auto;display:inline-flex;align-items:center}
 .dd-end svg{width:16px;height:16px}
 .dd-chev{color:var(--color-muted)}:dir(rtl) .dd-chev{transform:scaleX(-1)}
-.dd-switch{width:30px;height:18px;border-radius:999px;background:color-mix(in oklab,var(--color-text) 18%,transparent);position:relative;flex:none;transition:background-color .2s ease}
-.dd-switch::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.3);transition:translate var(--bounce-dur) var(--bounce-ease)}
-.dd-item[data-checked] .dd-switch{background:var(--color-primary)}
-.dd-item[data-checked] .dd-switch::after{translate:12px;background:var(--color-on-primary)}
-:dir(rtl) .dd-item[data-checked] .dd-switch::after{translate:-12px}
-.dd-sep{height:1px;background:var(--color-border);margin:4px 6px;border:0}
+
 .dd-glabel{padding:6px 10px 3px;font-size:12px;font-weight:600;color:var(--color-muted)}
-.dd-hl{position:absolute;left:0;top:0;width:0;height:0;border-radius:9px;background:var(--color-wash);opacity:0;pointer-events:none;z-index:0;transition:transform .2s var(--out-ease),height .2s var(--out-ease),width .2s var(--out-ease),background-color .2s ease,opacity .15s ease}
+.dd-hl{position:absolute;left:0;top:0;width:0;height:0;border-radius:var(--item-r);background:var(--color-wash);opacity:0;pointer-events:none;z-index:0;transition:transform .2s var(--out-ease),height .2s var(--out-ease),width .2s var(--out-ease),background-color .2s ease,opacity .15s ease}
 .dd-hl[data-on]{opacity:1}
 .dd-hl[data-tone=error]{background:color-mix(in oklab,var(--color-error) 18%,transparent)}
-@media(prefers-reduced-motion:reduce){.dd-hl{transition:opacity .15s ease,background-color .15s ease}.dd-switch::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.dd-hl{transition:opacity .15s ease,background-color .15s ease}}
 .dd-popup>:not(.dd-hl){animation:rise .25s ease-out both;animation-delay:calc((sibling-index() - 1) * 30ms)}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.dd-popup>:not(.dd-hl){animation-name:fade}}
@@ -30,3 +25,5 @@
 .dd-label+.dd-badge+.dd-kbd{margin-inline-start:8px}
 .dd-item[data-current]>svg{color:var(--color-text)}
 .dd-item[data-current] .dd-label{font-weight:600}
+
+.dd-item .v-switch-mark{margin-inline-start:auto;pointer-events:none}
