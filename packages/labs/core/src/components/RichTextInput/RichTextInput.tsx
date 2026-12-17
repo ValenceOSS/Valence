@@ -27,8 +27,8 @@ import {
   type SVGProps,
 } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { closeMorph } from '@ValenceLabs/core/components/Dropdown/closeMorph';
-import { openMorph } from '@ValenceLabs/core/components/Dropdown/openMorph';
+import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
+import { openMorph } from '@ValenceLabs/core/animations/openMorph';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
 import { fromEditorDocument } from './fromEditorDocument';

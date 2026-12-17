@@ -10,12 +10,12 @@ import {
   type ReactNode,
 } from 'react';
 import { useDropdown } from '@ValenceLabs/core/components/Dropdown/useDropdown';
-import { closeAt } from '@ValenceLabs/core/components/Dropdown/closeAt';
-import { closeMorph } from '@ValenceLabs/core/components/Dropdown/closeMorph';
-import { openAt } from '@ValenceLabs/core/components/Dropdown/openAt';
-import { openMorph } from '@ValenceLabs/core/components/Dropdown/openMorph';
-import { subClose } from '@ValenceLabs/core/components/Dropdown/subClose';
-import { subOpen } from '@ValenceLabs/core/components/Dropdown/subOpen';
+import { closeAt } from '@ValenceLabs/core/animations/closeAt';
+import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
+import { openAt } from '@ValenceLabs/core/animations/openAt';
+import { openMorph } from '@ValenceLabs/core/animations/openMorph';
+import { subClose } from '@ValenceLabs/core/animations/subClose';
+import { subOpen } from '@ValenceLabs/core/animations/subOpen';
 
 const ParentPopup = createContext('');
 import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteadyAnchor';

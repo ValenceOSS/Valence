@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
+import { StillAnimation } from './StillAnimation';
 
 class NothingResizes implements ResizeObserver {
   observe(): void {
@@ -37,6 +38,11 @@ const prepareTests = (): void => {
       removeEventListener: () => undefined,
       dispatchEvent: () => false,
     });
+  }
+  if (typeof Element.prototype.animate !== 'function') {
+    Element.prototype.animate = (keyframes, options) =>
+      new StillAnimation(Array.isArray(keyframes) ? keyframes : [], options);
+    Element.prototype.getAnimations = () => [];
   }
   HTMLCanvasElement.prototype.getContext = () => null;
   afterEach(cleanup);

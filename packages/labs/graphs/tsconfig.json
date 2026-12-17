@@ -9,5 +9,11 @@
     "declaration": false,
     "declarationMap": false
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "../core/src/**/*.d.ts"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "../core/src/**/*.d.ts",
+    "vitest.config.ts",
+    "vitest.setup.ts"
+  ]
 }

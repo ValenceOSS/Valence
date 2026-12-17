@@ -27,4 +27,20 @@ type FileInputProps = Omit<ButtonLook, 'disabled'> & {
   'aria-label'?: string;
 };
 
-export type { FileInputProps };
+type DroppedReader = {
+  readEntries: (done: (batch: DroppedEntry[]) => void, failed: () => void) => void;
+};
+
+type DroppedEntry = {
+  isFile: boolean;
+  isDirectory: boolean;
+  file?: ((done: (file: File) => void, failed: () => void) => void) | undefined;
+  createReader?: (() => DroppedReader) | undefined;
+};
+
+type Dropped = {
+  items: Iterable<{ webkitGetAsEntry: () => DroppedEntry | null }>;
+  files: Iterable<File>;
+};
+
+export type { Dropped, DroppedEntry, DroppedReader, FileInputProps };
