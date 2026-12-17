@@ -24,7 +24,7 @@ const FILMS = [
 const BARS = [32, 48, 41, 66, 58, 80, 72];
 
 const SectionPage = () => (
-  <LabSection title="Section" note="Section replaces HeadedSection. It's a part of a page with a heading, laid flat on the page: a small title over a thin line, with the part's own controls at the end, and the content beneath. It draws no box, so it's never a card and can't end up as a card inside one. Inset sets the content into a well, for a chart, list or table that should read as one thing. Shelf is the larger heading a page of rows uses, with no line, for things like Recently added with See all at the end. Tabs sit under the title row, as they do in a Card.">
+  <LabSection title="Section" note="It's a part of a page with a heading, laid flat on the page: a small title over a thin line, with the part's own controls at the end, and the content beneath. It draws no box, so it's never a card and can't end up as a card inside one. Inset sets the content into a well, for a chart, list or table that should read as one thing. Shelf is the larger heading a page of rows uses, with no line, for things like Recently added with See all at the end. Tabs sit under the title row, as they do in a Card.">
     <Demo title="Quiet, with controls" wide>
       <div className="sc-page">
         <Section title="Downloads" actions={<Button variant="ghost" size="xs" icon={RefreshCw} label="Refresh" />}>

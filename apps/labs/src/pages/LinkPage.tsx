@@ -6,7 +6,7 @@ const LinkPage = () => {
   const [went, setWent] = useState('nowhere yet');
   return (
     <>
-      <Section title="In words" note="Link is a plain anchor, as today's is: it goes somewhere, where Button's link variant does something. Its underline is faint until pointed at. A link to another site opens in a new tab, carries a small arrow, and tells screen readers it opens a new tab; opensHere keeps it in this one.">
+      <Section title="In words" note="Link is a plain anchor: it goes somewhere, where Button's link variant does something. Its underline is faint until pointed at. A link to another site opens in a new tab, carries a small arrow, and tells screen readers it opens a new tab; opensHere keeps it in this one.">
         <Demo title="In a sentence" wide>
           <p className="lk-copy">
             Valence reads your library from the folders you choose. See <Link href="#/link" onNavigate={() => setWent('Library settings')}>library settings</Link> to add one, or read <Link href="https://example.com/guide">the setup guide</Link> for the details.

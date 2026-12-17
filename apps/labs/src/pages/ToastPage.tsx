@@ -22,7 +22,7 @@ const NowPlaying = () => {
 const ToastPage = () => (
   <>
     <Toaster />
-    <Section title="Toast" note="Toast replaces Toaster and NoticeCard, moving from Sonner onto Base UI's Toast. Toasts are drawn as the repo's notice card, framed twice like a dialog: a mark, what happened and a line more, tags, and a dismiss button, with a footer for an action and a count down to closing. They arrive at the bottom right, newest in front with older ones tucked behind it, and fan out to be read when pointed at; four show at most. Pointing at them, or leaving the tab, holds their timers and the countdown. Swipe one right or down to dismiss it. Callers use say, worked, failed, warn and working, or during, which shows a spinning mark while work runs and then turns the same toast into how it went.">
+    <Section title="Toast" note="Toast is built on Base UI's Toast. Toasts are drawn as the repo's notice card, framed twice like a dialog: a mark, what happened and a line more, tags, and a dismiss button, with a footer for an action and a count down to closing. They arrive at the bottom right, newest in front with older ones tucked behind it, and fan out to be read when pointed at; four show at most. Pointing at them, or leaving the tab, holds their timers and the countdown. Swipe one right or down to dismiss it. Callers use say, worked, failed, warn and working, or during, which shows a spinning mark while work runs and then turns the same toast into how it went.">
       <Demo title="Each kind" wide>
         <Row>
           <Button variant="secondary" onClick={() => say('Arrival was added to Watch later')}>Info</Button>

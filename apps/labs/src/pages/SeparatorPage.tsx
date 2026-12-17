@@ -4,7 +4,7 @@ import { Button } from '../ui/Button/Button';
 import { Separator } from '../ui/Separator/Separator';
 
 const SeparatorPage = () => (
-  <Section title="Separator" note="Separator replaces DropdownSeparator, SelectSeparator and the rich text toolbar's divider, which each drew their own hairline. It's one line between things that belong apart, drawn on Base UI's Separator, so a screen reader hears where one set ends. It runs across by default, or upright between tools in a bar. Menus and selects use it inset to their padding, and a list of rows can inset it past their icons. Give it a label and the word sits in a gap in its middle, for a choice like signing in one way or another.">
+  <Section title="Separator" note="Separator is built on Base UI's Separator, so a screen reader hears where one set ends. It runs across by default, or upright between tools in a bar. Menus and selects use it inset to their padding, and a list of rows can inset it past their icons. Give it a label and the word sits in a gap in its middle, for a choice like signing in one way or another.">
     <Demo title="Across, in a stack of settings">
       <div style={{ display: 'grid', gap: 12, width: 320, fontSize: 14 }}>
         <span>Playback</span>

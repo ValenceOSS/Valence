@@ -21,7 +21,7 @@ const LibraryIcon = () => {
 LibraryIcon.displayName = 'LibraryIcon';
 
 const IconPickerPage = () => (
-  <Section title="IconPicker" note="IconPicker is new. It picks an icon in a colour, or an emoji, to mark something you've made, such as a library or a collection. The swatch opens a panel with a tab for icons and one for emoji. Icons take one of a row of colours, and the grid shows them in that colour as you choose. A search narrows either set by name, and the grid is in named groups. The grid is one tab stop, walked with the arrow keys, Home and End, and each cell says its name. Below sit a way back to the default and a way to remove the icon.">
+  <Section title="IconPicker" note="It picks an icon in a colour, or an emoji, to mark something you've made, such as a library or a collection. The swatch opens a panel with a tab for icons and one for emoji. Icons take one of a row of colours, and the grid shows them in that colour as you choose. A search narrows either set by name, and the grid is in named groups. The grid is one tab stop, walked with the arrow keys, Home and End, and each cell says its name. Below sit a way back to the default and a way to remove the icon.">
     <Demo title="A library's icon" wide>
       <LibraryIcon />
     </Demo>

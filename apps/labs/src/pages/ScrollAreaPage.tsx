@@ -11,7 +11,7 @@ const TINTS = ['#c98a4b', '#8fa3b5', '#e07b39', '#9b8c6f', '#c2a36b', '#6f8b9b',
 const CHIPS = ['All', 'Films', 'Shows', 'Music', 'Audiobooks', 'Podcasts', 'Home videos', 'Live TV', 'Recordings', 'Photos', 'Collections'];
 
 const ScrollAreaPage = () => (
-  <Section title="ScrollArea" note="ScrollArea replaces ScrollFade, ScrollRail and ScrollTrack, on Base UI's ScrollArea. An edge fades into nothing only where there's more to scroll to, so a list cut off by its height says so and one that fits shows no fade at all. Up and down, Valence's slim scrollbar shows while you're over it or scrolling. Sideways, the scrollbar stays in view so it can be dragged or clicked without a trackpad, and a mouse wheel turned over the row scrolls it sideways. The thumb thickens under the pointer and again while held, so a drag is felt to take. A label names it as a region; disabled holds it still.">
+  <Section title="ScrollArea" note="ScrollArea is built on Base UI's ScrollArea. An edge fades into nothing only where there's more to scroll to, so a list cut off by its height says so and one that fits shows no fade at all. Up and down, Valence's slim scrollbar shows while you're over it or scrolling. Sideways, the scrollbar stays in view so it can be dragged or clicked without a trackpad, and a mouse wheel turned over the row scrolls it sideways. The thumb thickens under the pointer and again while held, so a drag is felt to take. A label names it as a region; disabled holds it still.">
     <Demo title="Up and down" wide>
       <div className="sa-row">
         <Card title="Season 1" padding="none" className="sa-card">

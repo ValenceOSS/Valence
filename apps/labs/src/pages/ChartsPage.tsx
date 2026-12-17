@@ -12,7 +12,7 @@ const LOAD = [22, 31, 28, 45, 39, 52, 48, 61, 57, 44, 49, 38];
 
 const AreaChartPage = () => (
   <>
-    <Section title="AreaChart" note="AreaChart is new, drawn with visx. It shows how one reading has moved over time: a line softly filled beneath, over faint rows with their values at the start. Move along it and a guide, a dot and a tip follow the pointer to the nearest reading. It fills the width it's given and redraws when that changes.">
+    <Section title="AreaChart" note="AreaChart is drawn with visx. It shows how one reading has moved over time: a line softly filled beneath, over faint rows with their values at the start. Move along it and a guide, a dot and a tip follow the pointer to the nearest reading. It fills the width it's given and redraws when that changes.">
       <Demo title="Plays over two weeks" wide>
         <Card title="Plays" look="shell"><AreaChart label="Plays a day over the last two weeks" data={PLAYS} /></Card>
       </Demo>
@@ -24,7 +24,7 @@ const AreaChartPage = () => (
 );
 
 const BarChartPage = () => (
-  <Section title="BarChart" note="BarChart is new, drawn with visx. It puts amounts side by side, one rounded bar each over faint rows. The bar under the pointer lights in full and a tip above it tells its amount.">
+  <Section title="BarChart" note="BarChart is drawn with visx. It puts amounts side by side, one rounded bar each over faint rows. The bar under the pointer lights in full and a tip above it tells its amount.">
     <Demo title="When people watch" wide>
       <Card title="Plays by time of day" look="shell"><BarChart label="Plays by time of day" data={HOURS} /></Card>
     </Demo>
@@ -32,7 +32,7 @@ const BarChartPage = () => (
 );
 
 const SparklinePage = () => (
-  <Section title="Sparkline" note="Sparkline is new, drawn with visx, and is what CardSparkline draws with. It is a small line of how a reading has moved lately with no axes, to sit beside the reading it belongs to.">
+  <Section title="Sparkline" note="Sparkline is drawn with visx, and is what CardSparkline draws with. It is a small line of how a reading has moved lately with no axes, to sit beside the reading it belongs to.">
     <Demo title="Tones">
       <div style={{ display: 'grid', gap: 16, width: 240 }}>
         {(['accent', 'success', 'warning', 'error', 'quiet'] as const).map((tone) => <Sparkline key={tone} label={`Load, ${tone}`} points={LOAD} tone={tone} />)}

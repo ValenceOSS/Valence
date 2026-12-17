@@ -48,7 +48,7 @@ const TabsPage = () => {
   const [films, setFilms] = useState('home-films');
   return (
     <>
-      <Section title="Segmented" note="Tabs is Base UI's Tabs and replaces Tabs, TabPanel and TabRow. TabList's segmented look is ToggleGroup's: the active tab sits on a primary mark that slides to the next, its icon turning solid. Arrow keys move between tabs and Enter or Space opens one; the panel slides in from the side its tab lies on.">
+      <Section title="Segmented" note="Tabs is built on Base UI's Tabs. TabList's segmented look is ToggleGroup's: the active tab sits on a primary mark that slides to the next, its icon turning solid. Arrow keys move between tabs and Enter or Space opens one; the panel slides in from the side its tab lies on.">
         <Demo title="Switching panels" wide>
           <Tabs value={tab} onValueChange={setTab}>
             <div className="in-stack">
@@ -85,7 +85,7 @@ const TabsPage = () => {
           </Tabs>
         </Demo>
       </Section>
-      <Section title="Top navigation" note="TabNav is the capsule of places across the top of the app, today's NavBar places. They're links, not tabs, since each is a page: the current one is marked for screen readers and its icon opens beside its name, solid. The mark follows the pointer or keyboard focus and settles back on the current place when it leaves. A place with choices, such as Shows or Films with libraries on several servers, opens a Dropdown to pick one, its libraries grouped under each server's name.">
+      <Section title="Top navigation" note="TabNav is the capsule of places across the top of the app. They're links, not tabs, since each is a page: the current one is marked for screen readers and its icon opens beside its name, solid. The mark follows the pointer or keyboard focus and settles back on the current place when it leaves. A place with choices, such as Shows or Films with libraries on several servers, opens a Dropdown to pick one, its libraries grouped under each server's name.">
         <Demo title="The app's places" wide>
           <div className="tb-hero">
             <TabNav label="Places" items={PLACES.map((p) => (p.value === 'films' ? { ...p, choices: { label: 'Film library', options: [{ value: 'home-films', label: 'All films', group: 'Home' }, { value: 'home-4k', label: '4K', group: 'Home' }, { value: 'home-classics', label: 'Classics', group: 'Home' }, { value: 'cabin-films', label: 'All films', group: 'Cabin' }, { value: 'mum-films', label: 'All films', group: "Mum's server" }, { value: 'mum-family', label: 'Family', group: "Mum's server" }], value: films, onValueChange: setFilms } } : p.value === 'shows' ? { ...p, choices: { label: 'Show library', options: [{ value: 'home-all', label: 'All shows', group: 'Home' }, { value: 'home-kids', label: 'Kids', group: 'Home' }, { value: 'home-anime', label: 'Anime', group: 'Home' }, { value: 'cabin-all', label: 'All shows', group: 'Cabin' }, { value: 'cabin-docs', label: 'Documentaries', group: 'Cabin' }, { value: 'mum-all', label: 'All shows', group: "Mum's server" }], value: library, onValueChange: setLibrary } } : p))} value={place} onNavigate={setPlace} />

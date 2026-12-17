@@ -18,7 +18,7 @@ const FAQ = [
 
 const CollapsiblePage = () => (
   <>
-  <Section title="Collapsible" note="Collapsible replaces ReadMore and adds a titled part that opens in place. ReadMore cuts a passage to a few lines and offers the rest only where there's measurably more: a paragraph's height depends on the width it's given and the size the reader chose, so counting characters would offer to expand text that's already whole. It measures again when the width changes, fades the cut edge, and eases open and shut with the control staying put. Collapsible, on Base UI, is for detail most people won't need, like advanced settings, with a chevron that turns and the height easing open.">
+  <Section title="Collapsible" note="Collapsible is a titled part that opens in place. ReadMore cuts a passage to a few lines and offers the rest only where there's measurably more: a paragraph's height depends on the width it's given and the size the reader chose, so counting characters would offer to expand text that's already whole. It measures again when the width changes, fades the cut edge, and eases open and shut with the control staying put. Collapsible, on Base UI, is for detail most people won't need, like advanced settings, with a chevron that turns and the height easing open.">
     <Demo title="ReadMore" wide>
       <div className="co-grid">
         <Card look="raised" title="Dune: Part Two">
@@ -50,7 +50,7 @@ const CollapsiblePage = () => (
       </Card>
     </Demo>
   </Section>
-  <Section title="Accordion" note="Accordion is new, a collapsible type for a set of questions that open one at a time, on Base UI's Accordion. One panel sits behind them. Open a question and the panel slides to it and grows to fit the answer, in 300ms on the drawer curve, while the answer drops in with it. Open another and the panel moves on rather than one closing and another opening. Each question is a button in a heading, so a screen reader lists them and hears which is open.">
+  <Section title="Accordion" note="Accordion is a collapsible type for a set of questions that open one at a time, on Base UI's Accordion. One panel sits behind them. Open a question and the panel slides to it and grows to fit the answer, in 300ms on the drawer curve, while the answer drops in with it. Open another and the panel moves on rather than one closing and another opening. Each question is a button in a heading, so a screen reader lists them and hears which is open.">
     <Demo title="Questions about Valence" wide>
       <div style={{ width: '100%', maxWidth: 520 }}>
         <Accordion items={FAQ} defaultValue="free" />

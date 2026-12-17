@@ -26,7 +26,7 @@ const TONES: { tone: BadgeTone; words: string }[] = [
 ];
 
 const BadgePage = () => (
-  <Section title="Badge" note="Badge replaces Badge and ToneMark. It states one small fact beside what it's about: a count, a status, a format. Status tones are filled with the same colours as the status Buttons, with dark text on them, and soft turns any tone into a tint of its colour for busier places. A status says itself twice, in its colour and in a solid mark after its words, so it still reads without the colour; work in progress spins instead, so it doesn't read as settled. Give a badge shine and a light sweeps across its words, for work under way or something new. Given no words and a label, a Badge is only its mark, which is what ToneMark was.">
+  <Section title="Badge" note="It states one small fact beside what it's about: a count, a status, a format. Status tones are filled with the same colours as the status Buttons, with dark text on them, and soft turns any tone into a tint of its colour for busier places. A status says itself twice, in its colour and in a solid mark after its words, so it still reads without the colour; work in progress spins instead, so it doesn't read as settled. Give a badge shine and a light sweeps across its words, for work under way or something new. Given no words and a label, a Badge is only its mark, which is what ToneMark was.">
     <Demo title="Tones" wide>
       <div className="bd-row">{TONES.map(({ tone, words }) => <Badge key={tone} tone={tone} shine={tone === 'working'}>{words}</Badge>)}</div>
     </Demo>

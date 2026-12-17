@@ -15,7 +15,7 @@ const SliderPage = () => {
   const [committed, setCommitted] = useState<number | null>(null);
   return (
     <>
-      <Section title="One value" note="Slider is Base UI's Slider. The track swells under the pointer and the handle stretches with the speed it's dragged, then settles, as today's Slider does. valueLabel names the value above the handle while it's pointed at, focused or dragged, without a tooltip's delay; arrow keys step it, Page keys jump, Home and End go to the ends.">
+      <Section title="One value" note="Slider is Base UI's Slider. The track swells under the pointer and the handle stretches with the speed it's dragged, then settles. valueLabel names the value above the handle while it's pointed at, focused or dragged, without a tooltip's delay; arrow keys step it, Page keys jump, Home and End go to the ends.">
         <Demo title="Volume" wide>
           <Field label="Volume" description={`${volume}%`}>
             <Slider aria-label="Volume" max={100} value={volume} onValueChange={setVolume} valueLabel={(v) => `${v}%`} />
@@ -27,7 +27,7 @@ const SliderPage = () => {
           </Field>
         </Demo>
       </Section>
-      <Section title="A range" note="range with two handles replaces RangeSlider. Each handle has its own name for screen readers, and they can't cross.">
+      <Section title="A range" note="A range takes two handles. Each handle has its own name for screen readers, and they can't cross.">
         <Demo title="Release years" wide>
           <Field label="Released between" description={`${years[0]} and ${years[1]}`}>
             <Slider range aria-label="Released between" handleLabels={['From', 'To']} min={1920} max={2026} value={years} onValueChange={setYears} valueLabel={(v) => String(v)} />
@@ -44,7 +44,7 @@ const SliderPage = () => {
           <Slider aria-label="Disabled" max={10} defaultValue={4} disabled />
         </Demo>
       </Section>
-      <Section title="Steps" note="StepSlider is new, for a choice between a few ordered steps rather than a number, on Base UI's Slider. The rail has a dot at each step, and the fill runs to the chosen one with a bar at its end, springing there when it's pressed or stepped with the keys and following the pointer when it's dragged. The step's name rolls in above and what it means is told below, and a screen reader hears the name rather than a number.">
+      <Section title="Steps" note="StepSlider is for a choice between a few ordered steps rather than a number, on Base UI's Slider. The rail has a dot at each step, and the fill runs to the chosen one with a bar at its end, springing there when it's pressed or stepped with the keys and following the pointer when it's dragged. The step's name rolls in above and what it means is told below, and a screen reader hears the name rather than a number.">
         <Demo title="Transcoding effort">
           <div style={{ width: 340 }}>
             <StepSlider

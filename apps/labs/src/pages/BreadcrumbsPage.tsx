@@ -20,7 +20,7 @@ const FolderSection = () => {
   const [at, setAt] = useState(PATH[PATH.length - 1]?.value ?? '/');
   const crumbs = PATH.slice(0, PATH.findIndex((c) => c.value === at) + 1);
   return (
-    <Section title="A folder path" note="Breadcrumbs replaces Breadcrumbs, as in the admin area's folder browser: ghost buttons joined by solid chevrons, the last crumb plain text marked as where you are, its icon solid. When the trail is longer than most (five by default), the first crumb stays and the middle folds into a menu behind a ghost button; the row scrolls to keep the end in view when it still runs out of room.">
+    <Section title="A folder path" note="Breadcrumbs show a path, as in the admin area's folder browser: ghost buttons joined by solid chevrons, the last crumb plain text marked as where you are, its icon solid. When the trail is longer than most (five by default), the first crumb stays and the middle folds into a menu behind a ghost button; the row scrolls to keep the end in view when it still runs out of room.">
       <Demo title="Folders" wide>
         <div className="bc-stack">
           <Breadcrumbs label="Folder" crumbs={crumbs} onNavigate={setAt} />

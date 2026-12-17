@@ -11,7 +11,7 @@ const SwitchPage = () => {
   const [proxy, setProxy] = useState(false);
   return (
     <>
-      <Section title="On or off, at once" note="Switch is Base UI's Switch, for a setting that takes effect the moment it's pressed; Checkbox is for choices sent with a form. The words are part of the control, so pressing them flips it. Plain puts the switch before the words so a column of them lines up. The long knob stretches as it slides, its trailing side a moment behind, then settles, as today's Switch does.">
+      <Section title="On or off, at once" note="Switch is Base UI's Switch, for a setting that takes effect the moment it's pressed; Checkbox is for choices sent with a form. The words are part of the control, so pressing them flips it. Plain puts the switch before the words so a column of them lines up. The long knob stretches as it slides, its trailing side a moment behind, then settles.">
         <Demo title="Plain">
           <div className="in-stack">
             <Switch label="Autoplay next episode" defaultChecked />

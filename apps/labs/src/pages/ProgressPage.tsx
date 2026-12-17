@@ -17,7 +17,7 @@ const useTicking = () => {
 const ProgressPage = () => {
   const ticking = useTicking();
   return (
-    <Section title="Progress" note="Progress replaces ProgressBar. It shows how far through long-running work something is. A null value means the work has started but hasn't said how much there is, drawn as a short length sliding along the track rather than an empty bar, which would read as nothing happening; with less motion asked for it rests and gently pulses. Tones match the status colours, so a failed copy can turn red where it stopped. Shape can draw the done part as a flowing wave, with a thin line for what's left ending in a dot; both hold still when less motion is asked for. It's 80px on its own, or fills its space when it has a visible label or a detail line beneath.">
+    <Section title="Progress" note="It shows how far through long-running work something is. A null value means the work has started but hasn't said how much there is, drawn as a short length sliding along the track rather than an empty bar, which would read as nothing happening; with less motion asked for it rests and gently pulses. Tones match the status colours, so a failed copy can turn red where it stopped. Shape can draw the done part as a flowing wave, with a thin line for what's left ending in a dot; both hold still when less motion is asked for. It's 80px on its own, or fills its space when it has a visible label or a detail line beneath.">
       <Demo title="Tones" wide>
         <div className="pr-stack">
           <Progress label="Primary" value={64} full />

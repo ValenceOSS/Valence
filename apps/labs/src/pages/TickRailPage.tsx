@@ -58,7 +58,7 @@ const Guide = () => {
 Guide.displayName = 'Guide';
 
 const TickRailPage = () => (
-  <Section title="TickRail" note="TickRail is new. It's a rail of short ticks down the side of a long page, one per section, for finding your place without a list of headings taking up room. Point along it and the ticks swell around the pointer, in full under it and easing off over three rows on a cosine curve, in 120ms while you move and 200ms as they settle. The tick under the pointer previews its section in a panel beside the rail, through TooltipAt. Pressing a tick goes to that section, and the current one is drawn in the accent. From the keyboard it's one tab stop, with the arrow keys, Home and End to walk it; focus previews the same way.">
+  <Section title="TickRail" note="It's a rail of short ticks down the side of a long page, one per section, for finding your place without a list of headings taking up room. Point along it and the ticks swell around the pointer, in full under it and easing off over three rows on a cosine curve, in 120ms while you move and 200ms as they settle. The tick under the pointer previews its section in a panel beside the rail, through TooltipAt. Pressing a tick goes to that section, and the current one is drawn in the accent. From the keyboard it's one tab stop, with the arrow keys, Home and End to walk it; focus previews the same way.">
     <Demo title="Beside a long guide" wide>
       <Guide />
     </Demo>

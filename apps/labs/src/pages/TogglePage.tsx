@@ -26,7 +26,7 @@ const ToggleSection = () => {
 const SegmentedSection = () => {
   const [view, setView] = useState('albums');
   return (
-    <Section title="Segmented" note="ToggleGroup's segmented look replaces SegmentedRow: the chosen one sits on a primary mark, its icon turning solid; exactly one is chosen, and pressing the chosen one again keeps it. The mark slides to the new choice, as today's does. Arrow keys move between them; fill stretches it across its container.">
+    <Section title="Segmented" note="In ToggleGroup's segmented look, the chosen one sits on a primary mark, its icon turning solid; exactly one is chosen, and pressing the chosen one again keeps it. The mark slides to the new choice. Arrow keys move between them; fill stretches it across its container.">
       <Demo title="Views" wide>
         <div className="in-stack">
           <ToggleGroup label="Show" value={view} onValueChange={setView}>

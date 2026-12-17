@@ -50,7 +50,7 @@ const SpinnerPage = () => {
   const amount = useFilling();
   const [status, setStatus] = useState<SpinnerStatus>('pending');
   return (
-    <Section title="Spinner" note="Spinner replaces Spinner and StatusRing. It shows that something is happening without saying how far along, and its label is required, because a spinner is invisible to anybody not looking and the label is the only thing saying what's being waited for. Given progress it fills round the ring instead and is read out as a progress bar. The ring has the statuses StatusRing had: pending is a slow dashed ring, and when work ends it closes into a full ring and draws a tick, a cross or a dash, so one spinner can settle in place rather than being swapped for an icon. It takes the colour of the text around it, and Badge and Toast now use it for their working state.">
+    <Section title="Spinner" note="It shows that something is happening without saying how far along, and its label is required, because a spinner is invisible to anybody not looking and the label is the only thing saying what's being waited for. Given progress it fills round the ring instead and is read out as a progress bar. The ring has the statuses StatusRing had: pending is a slow dashed ring, and when work ends it closes into a full ring and draws a tick, a cross or a dash, so one spinner can settle in place rather than being swapped for an icon. It takes the colour of the text around it, and Badge and Toast now use it for their working state.">
       <Demo title="Sizes" wide>
         <div className="sp-row">
           <Spinner label="Loading" size="xs" />

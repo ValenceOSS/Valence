@@ -44,7 +44,7 @@ const Agent = () => {
 Agent.displayName = 'Agent';
 
 const TracePage = () => (
-  <Section title="Trace" note="Trace is new. It shows what was done to reach something, a step to a line, such as Valence working out why a film won't play. Each step is marked at its head by how it went: a spinner while it runs, with its words shimmering, a tick when it's done, a warning in the error colour when it failed, or an icon of its own, such as a globe for sources. A step with something to show folds it beneath, behind a chevron, on a hairline that ties it to the step. Steps rise in one after another as they arrive. Joined, the steps hang on a line that turns green as they're done, like a request making its way into the library.">
+  <Section title="Trace" note="It shows what was done to reach something, a step to a line, such as Valence working out why a film won't play. Each step is marked at its head by how it went: a spinner while it runs, with its words shimmering, a tick when it's done, a warning in the error colour when it failed, or an icon of its own, such as a globe for sources. A step with something to show folds it beneath, behind a chevron, on a hairline that ties it to the step. Steps rise in one after another as they arrive. Joined, the steps hang on a line that turns green as they're done, like a request making its way into the library.">
     <Demo title="Working out a problem" wide>
       <Agent />
     </Demo>

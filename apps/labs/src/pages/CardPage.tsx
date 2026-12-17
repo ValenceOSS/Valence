@@ -38,7 +38,7 @@ const CardPage = () => {
   const [atOnce, setAtOnce] = useState('4');
   return (
     <>
-    <Section title="Card" note="Card replaces Card, PanelCard, GlassPanel and Well, which were one surface in different finishes. The default shell is the house's two layers: a tinted frame holding the title and actions, with a raised face set into it carrying the content, so a table inside can run to its edges. Raised is a single lifted surface, glass floats over artwork and lets it through, well is set into whatever it sits on for a list or chart that should read as one thing, and plain draws nothing. Given onPress the whole card is a button underneath, lifting on hover and pressing in; highlighted rings a block that needs looking at. Tabs sit in the shell under the title row, so the face holds only what the chosen tab shows.">
+    <Section title="Card" note="Card is one surface in several finishes. The default shell is the house's two layers: a tinted frame holding the title and actions, with a raised face set into it carrying the content, so a table inside can run to its edges. Raised is a single lifted surface, glass floats over artwork and lets it through, well is set into whatever it sits on for a list or chart that should read as one thing, and plain draws nothing. Given onPress the whole card is a button underneath, lifting on hover and pressing in; highlighted rings a block that needs looking at. Tabs sit in the shell under the title row, so the face holds only what the chosen tab shows.">
       <Demo title="Shell, with title and actions" wide>
         <div className="cd-grid">
           <Card title="Storage" actions={<Button variant="ghost" size="xs" icon={RefreshCw} label="Refresh" />}>

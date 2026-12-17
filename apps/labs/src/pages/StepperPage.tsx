@@ -28,7 +28,7 @@ const useWalk = () => {
 const ListSection = () => {
   const { current, controls } = useWalk();
   return (
-    <Section title="List" note="Stepper replaces Stepper, the setup wizard's guide. In the list shape every step shows in order: a number until it's done and a tick after, popping in with a little bounce, a line that fills down to the next step, and a wash that glides to the current one. Screen readers hear the current step and which are done.">
+    <Section title="List" note="In the list shape every step shows in order: a number until it's done and a tick after, popping in with a little bounce, a line that fills down to the next step, and a wash that glides to the current one. Screen readers hear the current step and which are done.">
       <Demo title="Setting up a server" wide>
         <div className="st-wizard">
           <div className="st-rail"><Stepper label="Setup" shape="list" steps={STEPS} current={current} /></div>
@@ -66,7 +66,7 @@ const SETUP = [
 const ChecklistSection = () => {
   const [done, setDone] = useState<readonly string[]>(['library']);
   return (
-    <Section title="Checklist" note="StepperChecklist is a new shape for getting started: a card of steps with a ring and a count of how many are done. Point at a step, or focus it, and a preview slides along beside the list to it, saying what the step does with a picture and its action before you press. The preview is for the eye; the step itself is the button, and a screen reader hears its description with it. Done steps get a tick that pops in and are struck through.">
+    <Section title="Checklist" note="StepperChecklist is a shape for getting started: a card of steps with a ring and a count of how many are done. Point at a step, or focus it, and a preview slides along beside the list to it, saying what the step does with a picture and its action before you press. The preview is for the eye; the step itself is the button, and a screen reader hears its description with it. Done steps get a tick that pops in and are struck through.">
       <Demo title="Getting started" wide>
         <div style={{ minHeight: 300, width: '100%', maxWidth: 540 }}>
           <StepperChecklist label="Set up Valence" steps={SETUP} done={done} onStart={(value) => setDone((d) => (d.includes(value) ? d.filter((v) => v !== value) : [...d, value]))} />

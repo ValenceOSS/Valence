@@ -47,7 +47,7 @@ const ComboboxPage = () => {
           </Field>
         </Demo>
       </Section>
-      <Section title="Adding what isn't listed" note="creatable offers “Add …” at the bottom when what you typed isn't an option, so a list of suggestions can still take something new. This replaces TagField: the details show how often each tag is used.">
+      <Section title="Adding what isn't listed" note="creatable offers “Add …” at the bottom when what you typed isn't an option, so a list of suggestions can still take something new. The details show how often each tag is used.">
         <Demo title="Tags" wide>
           <Field label="Tags">
             <Combobox multiple creatable options={TAGS} value={tags} onValueChange={setTags} placeholder="Add a tag" icon={Tag} />

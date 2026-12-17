@@ -79,7 +79,7 @@ const RenameField = () => {
 };
 
 const PopoverPage = () => (
-  <Section title="Popover" note="Popover replaces PopoverPanel on Base UI's Popover: a panel hung off the control that opened it, for something richer than a menu, like a form, a set of choices or a list with its own controls. It grows out of its trigger exactly as a Dropdown does, and the trigger stays lit while it's open. It keeps to the screen wherever the trigger is, flipping side when there's no room, and scrolls inside past 70% of the screen. Opening it puts focus on the panel itself rather than its first control; Escape or a click outside closes it and focus goes back to the trigger. A title across the top can carry an action of its own.">
+  <Section title="Popover" note="Popover is built on Base UI's Popover: a panel hung off the control that opened it, for something richer than a menu, like a form, a set of choices or a list with its own controls. It grows out of its trigger exactly as a Dropdown does, and the trigger stays lit while it's open. It keeps to the screen wherever the trigger is, flipping side when there's no room, and scrolls inside past 70% of the screen. Opening it puts focus on the panel itself rather than its first control; Escape or a click outside closes it and focus goes back to the trigger. A title across the top can carry an action of its own.">
     <Demo title="A list with an action"><Row><Notes /></Row></Demo>
     <Demo title="Choices, opening upward"><Row><SleepTimer /></Row></Demo>
     <Demo title="A small form"><Row><RenameField /></Row></Demo>

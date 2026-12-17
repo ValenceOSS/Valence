@@ -14,7 +14,7 @@ const Review = () => {
 Review.displayName = 'Review';
 
 const TextAreaPage = () => (
-  <Section title="TextArea" note="TextArea replaces TextArea, which lived inside Input. It's the same box as Input for longer text, in the same sizes. It can stand at a fixed number of rows, or start a line high and grow as you write, up to a most you set (12 lines unless you say otherwise), and scroll after that. Give it a limit and a count sits in its corner, turning amber near the limit and red past it, when the box reads as invalid. The count is spoken only once it's near. Code turns off spell checking and sets the text in the code face.">
+  <Section title="TextArea" note="It's the same box as Input for longer text, in the same sizes. It can stand at a fixed number of rows, or start a line high and grow as you write, up to a most you set (12 lines unless you say otherwise), and scroll after that. Give it a limit and a count sits in its corner, turning amber near the limit and red past it, when the box reads as invalid. The count is spoken only once it's near. Code turns off spell checking and sets the text in the code face.">
     <Demo title="Fixed rows">
       <div style={{ width: 380 }}>
         <Field label="Overview"><TextArea rows={4} defaultValue="A linguist works with the military to communicate with alien lifeforms after twelve mysterious spacecraft appear around the world." /></Field>

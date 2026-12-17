@@ -3,7 +3,7 @@ import { Demo, Section } from '../lab/Demo';
 import { Alert } from '../ui/Alert/Alert';
 
 const AlertPage = () => (
-  <Section title="Alert" note="Alert replaces Callout. It says one thing someone has to know before they act, in the place they'd act: media mounted read-only, not enough room to start, a choice that costs more than it saves. It isn't for things that just happened; that's a Toast. The tone sets how much attention it draws, and warnings and errors are announced to screen readers as they appear, while quiet, info and success are context and aren't. Each tone has its own mark, which an icon can replace. An action sits at the end, drawn as a Button in the alert's own tone, so an error's button is an error button.">
+  <Section title="Alert" note="It says one thing someone has to know before they act, in the place they'd act: media mounted read-only, not enough room to start, a choice that costs more than it saves. It isn't for things that just happened; that's a Toast. The tone sets how much attention it draws, and warnings and errors are announced to screen readers as they appear, while quiet, info and success are context and aren't. Each tone has its own mark, which an icon can replace. An action sits at the end, drawn as a Button in the alert's own tone, so an error's button is an error button.">
     <Demo title="Tones" wide>
       <div className="al-stack">
         <Alert title="Subtitles are matched by file name">Name them like the film, for example Arrival (2016).en.srt.</Alert>

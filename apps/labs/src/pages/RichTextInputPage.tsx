@@ -10,7 +10,7 @@ const RichTextInputPage = () => {
   const [message, setMessage] = useState(START);
   return (
     <>
-      <Section title="A formatted message" note="RichTextInput replaces RichTextField. It's Input's box with a toolbar along the top, and the message shows as it will look while you write it. It still reads and writes the same marks every Valence app reads (**bold**, ||spoiler||, > quote, - list), and typing those marks or the usual shortcuts works too. The toolbar is one stop for Tab; arrow keys move along it. The box grows a line at a time up to maxLines, then scrolls.">
+      <Section title="A formatted message" note="It's Input's box with a toolbar along the top, and the message shows as it will look while you write it. It still reads and writes the same marks every Valence app reads (**bold**, ||spoiler||, > quote, - list), and typing those marks or the usual shortcuts works too. The toolbar is one stop for Tab; arrow keys move along it. The box grows a line at a time up to maxLines, then scrolls.">
         <Demo title="Announcement" wide>
           <div className="in-stack rt-wide">
             <Field label="Announcement" description="Shown at the top of everyone's home screen.">

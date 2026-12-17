@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Monitor, Moon, Sun } from '@keyline-icons/react'
 import { ApiReference } from './lab/ApiReference';
 import { Dither } from './lab/Dither';
 import { OnThisPage } from './lab/OnThisPage';
+import { SiteSearch } from './lab/SiteSearch';
 import { TypographyPage } from './pages/TypographyPage';
 import { TextAreaPage } from './pages/TextAreaPage';
 import { NumberFieldPage } from './pages/NumberFieldPage';
@@ -148,6 +149,7 @@ const App = () => {
           <Link look="bare" href="https://getvalence.app/changelog">Changelog</Link>
         </nav>
         <div className="site-nav-end">
+          <SiteSearch groups={groups} onTheme={setTheme} onDir={setDir} />
           <ToggleGroup label="Theme" size="sm" value={theme} onValueChange={(v) => { if (v === 'system' || v === 'light' || v === 'dark') setTheme(v); }}>
             <Toggle value="system" icon={Monitor} label="System theme" />
             <Toggle value="light" icon={Sun} label="Light theme" />
@@ -157,9 +159,6 @@ const App = () => {
             <Toggle value="ltr">LTR</Toggle>
             <Toggle value="rtl">RTL</Toggle>
           </ToggleGroup>
-          <Button variant="ghost" size="md" label="View the source on GitHub" onClick={() => window.open('https://github.com/ValenceOSS/Valence', '_blank', 'noopener,noreferrer')}><span className="site-glyph" data-of="github" aria-hidden="true" /></Button>
-          <Button variant="ghost" size="md" label="Join the Discord" onClick={() => window.open('https://discord.gg/uTtcAHMy9N', '_blank', 'noopener,noreferrer')}><span className="site-glyph" data-of="discord" aria-hidden="true" /></Button>
-          <Button variant="primary" size="sm" onClick={() => { window.location.href = 'https://getvalence.app/downloads'; }}>Get started</Button>
         </div>
       </header>
       {item ? null : (
@@ -190,7 +189,6 @@ const App = () => {
           {item ? (
             <header className="page-head">
               <h1>{item.name}</h1>
-              <p>{item.replaces === '' ? 'New to Valence, with nothing it replaces.' : item.replaces.startsWith('the ') ? `Replaces ${item.replaces} in today's app.` : `Replaces today's ${item.replaces}.`}</p>
             </header>
           ) : null}
           {item ? (Page ? <Page /> : <TodoPage name={item.name} replaces={item.replaces} status={item.status} />) : <article className="prose"><Progress /></article>}

@@ -44,7 +44,7 @@ const AppSection = () => {
   const [state, setState] = useState<SidebarState>('open');
   const [look, setLook] = useState('flush');
   return (
-    <Section title="In the app" note="Sidebar replaces Sidebar and SidebarGroup. A wash follows the pointer or keyboard focus from place to place and settles back on the current one; in a foldable group a bar on the group's line marks the current place too. Foldable groups fold away on Base UI's Collapsible and show the total waiting inside while folded. The toggle tucks the sidebar into a rail of icons, where counts become dots, and the edges fade when there's more to scroll. header sits beside the toggle and footer under the places; both step aside in the rail.">
+    <Section title="In the app" note="A wash follows the pointer or keyboard focus from place to place and settles back on the current one; in a foldable group a bar on the group's line marks the current place too. Foldable groups fold away on Base UI's Collapsible and show the total waiting inside while folded. The toggle tucks the sidebar into a rail of icons, where counts become dots, and the edges fade when there's more to scroll. header sits beside the toggle and footer under the places; both step aside in the rail.">
       <Demo title="Library" wide>
         <div className="sb-controls">
           <ToggleGroup label="Sidebar" size="sm" value={state} onValueChange={(v: string) => setState(STATES.find((s) => s === v) ?? 'open')}>

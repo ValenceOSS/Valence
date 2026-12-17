@@ -32,7 +32,7 @@ const RadioGroupPage = () => {
           </div>
         </Demo>
       </Section>
-      <Section title="Rows and tiles" note="rows makes the whole row the button, with something on the right to tell them apart; a tint glides to the row chosen. tiles sets a few weighty options side by side, led by a picture, and a frame glides between them. This replaces ChoiceList.">
+      <Section title="Rows and tiles" note="rows makes the whole row the button, with something on the right to tell them apart; a tint glides to the row chosen. tiles sets a few weighty options side by side, led by a picture, and a frame glides between them.">
         <Demo title="Rows" wide>
           <RadioGroup look="rows" label="Download quality" value={plan} onValueChange={setPlan}>
             <Radio value="saver" label="Data saver" description="Fine on a phone." aside="0.3 GB/h" />
@@ -49,7 +49,7 @@ const RadioGroupPage = () => {
           </RadioGroup>
         </Demo>
       </Section>
-      <Section title="Swatches" note="swatches draws each option as its colour, ringed when chosen; each still says its name to screen readers and on hover. This replaces SwatchRow.">
+      <Section title="Swatches" note="swatches draws each option as its colour, ringed when chosen; each still says its name to screen readers and on hover.">
         <Demo title="Accent">
           <RadioGroup look="swatches" label="Accent colour" description={`Chosen: ${colour ?? 'none'}`} value={colour} onValueChange={setColour}>
             {[['#456af6', 'Blurple'], ['#69ff91', 'Mint'], ['#fcff69', 'Lemon'], ['#ffac69', 'Peach'], ['#ff6969', 'Coral'], ['#f2f2f4', 'Mist']].map(([c, n]) => <Radio key={c} value={c ?? ''} label={n ?? ''} />)}

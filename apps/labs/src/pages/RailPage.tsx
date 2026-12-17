@@ -9,7 +9,7 @@ const WATCHING = FILMS.filter((f) => f.watched !== undefined);
 
 const RailPage = () => (
   <>
-    <Section title="Rail" note="Rail replaces Rail and SnapRow. It is one titled row of a library that scrolls sideways, as many whole cards as fit, turned a page of whole cards at a time by arrows beside its title so a card is never cut down the middle. The arrows dim at either end rather than vanishing, so the header doesn't shift. The first time a row comes into view its heading rises in, then its cards one after another on the house bounce; reduced motion only fades them.">
+    <Section title="Rail" note="It is one titled row of a library that scrolls sideways, as many whole cards as fit, turned a page of whole cards at a time by arrows beside its title so a card is never cut down the middle. The arrows dim at either end rather than vanishing, so the header doesn't shift. The first time a row comes into view its heading rises in, then its cards one after another on the house bounce; reduced motion only fades them.">
       <Demo title="Posters" wide>
         <div style={{ width: '100%' }}>
           <Rail title="Recently added" cards="poster" action={<Link href="#/rail" look="muted">See all</Link>}>

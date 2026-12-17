@@ -116,7 +116,7 @@ LoadChart.displayName = 'LoadChart';
 const SINGLE = [4, 6, 5, 9, 7, 12, 30, 52, 41, 18, 10, 8, 7, 11, 9, 6, null, null, 5, 7, 6, 8, 14, 9];
 
 const TrendChartPage = () => (
-  <Section title="TrendChart" note="TrendChart replaces TrendChart and SpanPicker's strip, drawn with visx where they used recharts. It lays several readings over the same stretch of time: one main line with the strongest fill, the others over it each in its own colour, on dashed rows with their values down the end. Move along it and every line gets a dot, and a tip panel beside the guide tells each reading at that moment. A gap where nothing was measured breaks the line. ChartFigures sets the few figures it's read by above it, and SpanPicker below picks which stretch of a long series it shows: drag the window, stretch it by either edge, click the strip to move it there, or use the arrow keys.">
+  <Section title="TrendChart" note="TrendChart is drawn with visx. It lays several readings over the same stretch of time: one main line with the strongest fill, the others over it each in its own colour, on dashed rows with their values down the end. Move along it and every line gets a dot, and a tip panel beside the guide tells each reading at that moment. A gap where nothing was measured breaks the line. ChartFigures sets the few figures it's read by above it, and SpanPicker below picks which stretch of a long series it shows: drag the window, stretch it by either edge, click the strip to move it there, or use the arrow keys.">
     <Demo title="Server load over a week" wide>
       <Card look="shell"><LoadChart /></Card>
     </Demo>

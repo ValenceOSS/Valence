@@ -54,7 +54,7 @@ const SignOut = () => {
 
 const AlertDialogPage = () => (
   <>
-    <Section title="AlertDialog" note="AlertDialog replaces ConfirmDialog on Base UI's AlertDialog, in the same double frame as Dialog but narrower. It asks before something that can't be undone and says plainly what will happen, rather than asking whether you're sure; the confirming button names the action. A destructive answer is red, so the button that can't be taken back never looks like the ones that can. Clicking outside never dismisses it, focus starts on the way out, and while the work runs it stays open and busy so nothing is confirmed twice. On a phone it sits at the bottom as a card rather than filling the screen.">
+    <Section title="AlertDialog" note="AlertDialog is built on Base UI's AlertDialog, in the same double frame as Dialog but narrower. It asks before something that can't be undone and says plainly what will happen, rather than asking whether you're sure; the confirming button names the action. A destructive answer is red, so the button that can't be taken back never looks like the ones that can. Clicking outside never dismisses it, focus starts on the way out, and while the work runs it stays open and busy so nothing is confirmed twice. On a phone it sits at the bottom as a card rather than filling the screen.">
       <Demo title="Destructive, with busy"><Row><DeleteConfirm /></Row></Demo>
       <Demo title="Not destructive, with something extra"><Row><SignOut /></Row></Demo>
     </Section>
