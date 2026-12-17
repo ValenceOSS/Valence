@@ -13,16 +13,11 @@ import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
 import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
 import '@ValenceLabsSite/styles/demo.css';
+import { slugOf } from '@ValenceLabsSite/lab/slugOf';
 
 const FOLDED = 4;
 
 const REPO = 'https://github.com/ValenceOSS/Valence/blob/main/apps/labs/src/pages/';
-
-const slugOf = (words: string) =>
-  words
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
 
 const pageOf = () => window.location.hash.replace(/^#\/?/, '').split('#')[0] || 'progress';
 

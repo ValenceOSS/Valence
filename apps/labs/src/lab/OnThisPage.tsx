@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'react';
+import { slugOf } from '@ValenceLabsSite/lab/slugOf';
 
 type Entry = { id: string; words: string; depth: 2 | 3 };
-
-const slugOf = (words: string) =>
-  words
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
 
 /** The page's sections and examples listed beside it, each a link to its place, with the one being read marked as you scroll. */
 const OnThisPage = ({ slug }: { slug: string }) => {

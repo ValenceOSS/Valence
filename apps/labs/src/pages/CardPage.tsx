@@ -1,12 +1,4 @@
-import {
-  ArrowDown,
-  ArrowUp,
-  Info,
-  MoreHorizontal,
-  Pause,
-  Plus,
-  RefreshCw,
-} from '@keyline-icons/react';
+import { ArrowDown, ArrowUp, MoreHorizontal, Pause, Plus, RefreshCw } from '@keyline-icons/react';
 import { useState } from 'react';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
@@ -28,26 +20,15 @@ import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
 import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
 import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
 import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
+import { AboutButton } from '@ValenceLabsSite/lab/AboutButton';
+import { storageText } from '@ValenceLabsSite/lab/storageText';
+import { wave } from '@ValenceLabsSite/lab/wave';
 
 const FILMS = [
   { title: 'Dune: Part Two', year: '2024', tint: 'linear-gradient(160deg,#c98a4b,#3b2414)' },
   { title: 'Arrival', year: '2016', tint: 'linear-gradient(160deg,#8fa3b5,#1d2733)' },
   { title: 'Blade Runner 2049', year: '2017', tint: 'linear-gradient(160deg,#e07b39,#2a1430)' },
 ];
-
-const wave = (n: number, base: number, swing: number, seed: number) =>
-  Array.from({ length: n }, (_, at) =>
-    Math.max(
-      0,
-      base + Math.sin(at / 3.1 + seed) * swing + Math.sin(at / 1.4 + seed * 3) * swing * 0.3,
-    ),
-  );
-
-const TB = (gb: number) => (gb >= 1000 ? `${(gb / 1000).toFixed(1)} TB` : `${Math.round(gb)} GB`);
-
-const about = (what: string) => (
-  <Button variant="ghost" size="xs" icon={Info} label={`About ${what}`} />
-);
 
 const CardPage = () => {
   const [range, setRange] = useState<string | null>('week');
@@ -66,8 +47,8 @@ const CardPage = () => {
               actions={<Button variant="ghost" size="xs" icon={RefreshCw} label="Refresh" />}
             >
               <div className="cd-figure">
-                <b>3.2 TB</b>
-                <span>of 4 TB used</span>
+                <b>3.2 storageText</b>
+                <span>of 4 storageText used</span>
               </div>
               <Progress label="Storage used" value={80} tone="warning" full thin />
             </Card>
@@ -372,7 +353,7 @@ const CardPage = () => {
       >
         <Demo title="Server readings" wide>
           <div className="ad-stats">
-            <Card title="CPU" actions={about('CPU')}>
+            <Card title="CPU" actions={<AboutButton what="CPU" />}>
               <CardStat
                 value="1%"
                 detail="12 cores · 3.4 GHz"
@@ -382,7 +363,7 @@ const CardPage = () => {
                 tone="accent"
               />
             </Card>
-            <Card title="Memory" actions={about('memory')}>
+            <Card title="Memory" actions={<AboutButton what="memory" />}>
               <CardStat
                 value="34%"
                 detail="10.9 of 32 GB"
@@ -392,7 +373,7 @@ const CardPage = () => {
                 tone="success"
               />
             </Card>
-            <Card title="Graphics" actions={about('graphics')}>
+            <Card title="Graphics" actions={<AboutButton what="graphics" />}>
               <CardStat
                 value="18%"
                 detail="NVIDIA RTX 3060 · 2 encodes"
@@ -406,7 +387,7 @@ const CardPage = () => {
         </Demo>
         <Demo title="A reading with two figures" wide>
           <div className="ad-stats ad-stats-1">
-            <Card title="Network" actions={about('network')}>
+            <Card title="Network" actions={<AboutButton what="network" />}>
               <CardStat
                 value={
                   <>
@@ -474,10 +455,10 @@ const CardPage = () => {
             }
           >
             <ShareBar
-              label="/media, 8 TB"
+              label="/media, 8 storageText"
               total={8000}
-              format={TB}
-              headline={{ value: '1.9 TB', caption: 'free of 8 TB on /media' }}
+              format={storageText}
+              headline={{ value: '1.9 storageText', caption: 'free of 8 storageText on /media' }}
               parts={[
                 { label: 'Films', amount: 3420 },
                 { label: 'Shows', amount: 2150 },

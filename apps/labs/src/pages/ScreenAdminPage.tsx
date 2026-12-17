@@ -8,7 +8,6 @@ import {
   Folders,
   GlobeSearch,
   Grid2x2,
-  Info,
   Layers,
   RefreshCw,
   Search,
@@ -39,20 +38,9 @@ import { Select } from '@ValenceLabs/core/components/Select/Select';
 import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { TabNav } from '@ValenceLabs/core/components/TabNav/TabNav';
 import './admin-lab.css';
-
-const wave = (n: number, base: number, swing: number, seed: number) =>
-  Array.from({ length: n }, (_, at) =>
-    Math.max(
-      0,
-      base + Math.sin(at / 3.1 + seed) * swing + Math.sin(at / 1.4 + seed * 3) * swing * 0.3,
-    ),
-  );
-
-const TB = (gb: number) => (gb >= 1000 ? `${(gb / 1000).toFixed(1)} TB` : `${Math.round(gb)} GB`);
-
-const about = (what: string) => (
-  <Button variant="ghost" size="xs" icon={Info} label={`About ${what}`} />
-);
+import { AboutButton } from '@ValenceLabsSite/lab/AboutButton';
+import { storageText } from '@ValenceLabsSite/lab/storageText';
+import { wave } from '@ValenceLabsSite/lab/wave';
 
 const REQUEST_PAGES = [
   { value: 'requests', label: 'Requests', href: '#/screen-admin', icon: Grid2x2 },
@@ -363,7 +351,7 @@ const ScreenAdminPage = () => {
           </ol>
         </Card>
         <div className="sa-readings">
-          <Card title="CPU" actions={about('CPU')}>
+          <Card title="CPU" actions={<AboutButton what="CPU" />}>
             <CardStat
               value="1%"
               trend={wave(36, 2, 1, 1)}
@@ -372,7 +360,7 @@ const ScreenAdminPage = () => {
               tone="accent"
             />
           </Card>
-          <Card title="Memory" actions={about('memory')}>
+          <Card title="Memory" actions={<AboutButton what="memory" />}>
             <CardStat
               value="34%"
               trend={wave(36, 34, 2, 2)}
@@ -381,7 +369,7 @@ const ScreenAdminPage = () => {
               tone="success"
             />
           </Card>
-          <Card title="Graphics" actions={about('graphics')}>
+          <Card title="Graphics" actions={<AboutButton what="graphics" />}>
             <CardStat
               value="18%"
               trend={wave(36, 18, 9, 3)}
@@ -390,7 +378,7 @@ const ScreenAdminPage = () => {
               tone="warning"
             />
           </Card>
-          <Card title="Storage" actions={about('storage')}>
+          <Card title="Storage" actions={<AboutButton what="storage" />}>
             <CardStat
               value="12 MB/s"
               trend={wave(36, 12, 8, 6)}
@@ -398,7 +386,7 @@ const ScreenAdminPage = () => {
               tone="quiet"
             />
           </Card>
-          <Card title="Network" actions={about('network')}>
+          <Card title="Network" actions={<AboutButton what="network" />}>
             <CardStat
               value={
                 <>
@@ -468,10 +456,10 @@ const ScreenAdminPage = () => {
           >
             <div className="sa-disk">
               <ShareBar
-                label="/media, 8 TB"
+                label="/media, 8 storageText"
                 total={8000}
-                format={TB}
-                headline={{ value: '1.9 TB', caption: 'free of 8 TB on /media' }}
+                format={storageText}
+                headline={{ value: '1.9 storageText', caption: 'free of 8 storageText on /media' }}
                 parts={[
                   { label: 'Films', amount: 3420 },
                   { label: 'Shows', amount: 2150 },
