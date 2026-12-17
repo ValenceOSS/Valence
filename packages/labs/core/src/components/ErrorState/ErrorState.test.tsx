@@ -1,0 +1,22 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { ErrorState } from './ErrorState';
+
+describe('ErrorState', () => {
+  it('says what went wrong and tries again', async () => {
+    const onTryAgain = vi.fn();
+    render(
+      <ErrorState
+        title="Could not reach the server"
+        code="ECONNREFUSED"
+        onTryAgain={onTryAgain}
+        tryAgainLabel="Try again"
+      />,
+    );
+    expect(screen.getByText('Could not reach the server')).toBeInTheDocument();
+    expect(screen.getByText('ECONNREFUSED')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(onTryAgain).toHaveBeenCalledOnce();
+  });
+});

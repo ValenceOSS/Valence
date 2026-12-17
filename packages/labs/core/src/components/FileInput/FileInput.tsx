@@ -63,6 +63,8 @@ const FileInput = ({
       el.value = '';
       return;
     }
+    const held = [...(el.files ?? [])];
+    if (held.length === chosen.length && held.every((f, i) => f === chosen[i])) return;
     const dt = new DataTransfer();
     chosen.forEach((f) => dt.items.add(f));
     el.files = dt.files;
