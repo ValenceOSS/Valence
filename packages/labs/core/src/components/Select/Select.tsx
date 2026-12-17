@@ -1,10 +1,12 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { ChevronsUpDown } from '@keyline-icons/react/fill';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { closeMorph, openMorph, overlaps } from '@ValenceLabs/core/components/Dropdown/morph';
+import { closeMorph } from '@ValenceLabs/core/components/Dropdown/closeMorph';
+import { openMorph } from '@ValenceLabs/core/components/Dropdown/openMorph';
+import { overlaps } from '@ValenceLabs/core/components/Dropdown/overlaps';
 import { steadyAnchor } from '@ValenceLabs/core/components/Dropdown/steadyAnchor';
 import { useHighlightPill } from '@ValenceLabs/core/components/Dropdown/useHighlightPill';
-import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroupContext';
+import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
 import { optionsOf, type Option } from './optionsOf';
 import type { MultiSelectProps, SelectProps } from './Select.types';
 import '@ValenceLabs/core/components/Input/input.css';

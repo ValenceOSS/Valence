@@ -1,7 +1,7 @@
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import type { TooltipProps } from './Tooltip.types';
 import { TooltipFace } from '@ValenceLabs/core/components/Tooltip/components/TooltipFace/TooltipFace';
-import { useTooltipGroup } from './TooltipGroupContext';
+import { useTooltipGroup } from './useTooltipGroup';
 import './tooltip.css';
 
 /** Names a control for the pointer that has stopped on it, in a chip of the page's colours turned over that grows from the edge nearest the control. */

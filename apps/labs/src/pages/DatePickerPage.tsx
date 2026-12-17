@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { DatePicker } from '@ValenceLabs/core/components/DatePicker/DatePicker';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 

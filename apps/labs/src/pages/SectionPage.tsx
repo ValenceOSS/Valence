@@ -1,5 +1,6 @@
 import { ChevronRight, Download, RefreshCw } from '@keyline-icons/react';
-import { Demo, Section as LabSection } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section as LabSection } from '@ValenceLabsSite/lab/Section';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Link } from '@ValenceLabs/core/components/Link/Link';

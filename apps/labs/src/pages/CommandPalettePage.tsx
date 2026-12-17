@@ -10,7 +10,9 @@ import {
   Users,
 } from '@keyline-icons/react';
 import { useState } from 'react';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { CommandPalette } from '@ValenceLabs/core/components/CommandPalette/CommandPalette';
 import type { CommandPaletteGroup } from '@ValenceLabs/core/components/CommandPalette/CommandPalette.types';
@@ -68,6 +70,7 @@ const Palette = () => {
     </Row>
   );
 };
+Palette.displayName = 'Palette';
 
 const CommandPalettePage = () => (
   <Section

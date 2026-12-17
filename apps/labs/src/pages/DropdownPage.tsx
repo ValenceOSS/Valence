@@ -39,7 +39,9 @@ import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGr
 import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import { DropdownSubmenu } from '@ValenceLabs/core/components/DropdownSubmenu/DropdownSubmenu';
 import { DropdownSwitchItem } from '@ValenceLabs/core/components/DropdownSwitchItem/DropdownSwitchItem';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 
 const DropdownPage = () => {
@@ -273,5 +275,6 @@ const DropdownPage = () => {
     </>
   );
 };
+DropdownPage.displayName = 'DropdownPage';
 
 export { DropdownPage };

@@ -1,8 +1,10 @@
 import { Info } from '@keyline-icons/react';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
 import { PreviewCardGroup } from '@ValenceLabs/core/components/PreviewCardGroup/PreviewCardGroup';
-import { FILMS } from '@ValenceLabsSite/pages/media/films';
+import { FILMS } from '@ValenceLabsSite/pages/media/FILMS';
 import { TitlePreview } from '@ValenceLabsSite/pages/media/TitlePreview';
 import '@ValenceLabsSite/pages/media/media.css';
 
@@ -23,6 +25,7 @@ const Shelf = () => (
     ))}
   </div>
 );
+Shelf.displayName = 'Shelf';
 
 const HOURS = [2, 1, 0, 0, 0, 1, 3, 5, 4, 3, 3, 4, 6, 5, 4, 4, 6, 8, 11, 14, 16, 13, 9, 5];
 
@@ -56,6 +59,7 @@ const People = () => (
     .
   </p>
 );
+People.displayName = 'People';
 
 const Note = () => (
   <PreviewCard
@@ -69,6 +73,7 @@ const Note = () => (
     </span>
   </PreviewCard>
 );
+Note.displayName = 'Note';
 
 const Hours = () => (
   <PreviewCardGroup block list delay={150}>
@@ -99,6 +104,7 @@ const Hours = () => (
     </div>
   </PreviewCardGroup>
 );
+Hours.displayName = 'Hours';
 
 const PreviewCardPage = () => (
   <Section

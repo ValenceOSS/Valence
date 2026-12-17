@@ -1,4 +1,4 @@
-import { resolveHex } from './hex';
+import { resolveHex } from './resolveHex';
 
 const LIGHT = ['mist', 'white', 'fog', 'stone', 'ink', 'blurple-ink'] as const;
 const STATUS = ['mint', 'lemon', 'peach', 'coral', 'periwinkle', 'mint'] as const;
@@ -32,6 +32,7 @@ const Cell = ({ name, ring }: { name: string; ring?: boolean | undefined }) => (
     </span>
   </div>
 );
+Cell.displayName = 'Cell';
 
 const PaletteGrid = () => (
   <div
@@ -54,5 +55,6 @@ const PaletteGrid = () => (
     ))}
   </div>
 );
+PaletteGrid.displayName = 'PaletteGrid';
 
 export { PaletteGrid };

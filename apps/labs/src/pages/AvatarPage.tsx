@@ -1,11 +1,12 @@
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
 import { AvatarCount } from '@ValenceLabs/core/components/AvatarCount/AvatarCount';
 import { AvatarGroup } from '@ValenceLabs/core/components/AvatarGroup/AvatarGroup';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { PROFILE } from '@ValenceLabsSite/pages/media/films';
+import { PROFILE } from '@ValenceLabsSite/pages/media/PROFILE';
 
 const picture = (from: string, to: string) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="32" cy="26" r="11" fill="rgba(255,255,255,.55)"/><ellipse cx="32" cy="58" rx="20" ry="15" fill="rgba(255,255,255,.55)"/></svg>`)}`;

@@ -1,8 +1,10 @@
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Link } from '@ValenceLabs/core/components/Link/Link';
 import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { FILMS } from '@ValenceLabsSite/pages/media/films';
-import { PosterTile, StillTile } from '@ValenceLabsSite/pages/media/MediaTiles';
+import { FILMS } from '@ValenceLabsSite/pages/media/FILMS';
+import { PosterTile } from '@ValenceLabsSite/pages/media/PosterTile';
+import { StillTile } from '@ValenceLabsSite/pages/media/StillTile';
 import '@ValenceLabsSite/pages/media/media.css';
 
 const WATCHING = FILMS.filter((f) => f.watched !== undefined);
@@ -68,5 +70,6 @@ const RailPage = () => (
     </Section>
   </>
 );
+RailPage.displayName = 'RailPage';
 
 export { RailPage };

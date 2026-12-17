@@ -45,9 +45,12 @@ import type { ButtonVariant } from '@ValenceLabs/core/components/Button/Button.t
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
 import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
 import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
-import { PROFILE, filmOf } from '@ValenceLabsSite/pages/media/films';
+import { PROFILE } from '@ValenceLabsSite/pages/media/PROFILE';
+import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
 import '@ValenceLabsSite/pages/media/media.css';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 
@@ -78,6 +81,7 @@ const MoreItems = () => (
     </DropdownItem>
   </>
 );
+MoreItems.displayName = 'MoreItems';
 
 const ButtonPage = () => {
   const [loading, setLoading] = useState(false);
@@ -477,5 +481,6 @@ const ButtonPage = () => {
     </>
   );
 };
+ButtonPage.displayName = 'ButtonPage';
 
 export { ButtonPage };

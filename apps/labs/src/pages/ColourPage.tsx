@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
-import { contrast, resolveHex } from '@ValenceLabsSite/lab/hex';
-import { FAMILIES, ROLES } from '@ValenceLabsSite/lab/palette';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
+import { contrast } from '@ValenceLabsSite/lab/contrast';
+import { resolveHex } from '@ValenceLabsSite/lab/resolveHex';
+import { FAMILIES } from '@ValenceLabsSite/lab/FAMILIES';
+import { ROLES } from '@ValenceLabsSite/lab/ROLES';
 import { PaletteGrid } from '@ValenceLabsSite/lab/PaletteGrid';
 
 const useTick = () => {
@@ -30,6 +33,7 @@ const Copy = ({ text }: { text: string }) => {
     </code>
   );
 };
+Copy.displayName = 'Copy';
 
 const PAIRS = [
   ['text', 'surface'],
@@ -161,5 +165,6 @@ const ColourPage = () => {
     </>
   );
 };
+ColourPage.displayName = 'ColourPage';
 
 export { ColourPage };

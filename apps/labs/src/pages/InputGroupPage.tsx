@@ -9,7 +9,8 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
 import { InputGroupText } from '@ValenceLabs/core/components/InputGroupText/InputGroupText';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
@@ -33,6 +34,7 @@ const Stepper = () => {
     </InputGroup>
   );
 };
+Stepper.displayName = 'Stepper';
 
 const InputGroupPage = () => {
   const [role, setRole] = useState('viewer');
@@ -133,5 +135,6 @@ const InputGroupPage = () => {
     </>
   );
 };
+InputGroupPage.displayName = 'InputGroupPage';
 
 export { InputGroupPage };

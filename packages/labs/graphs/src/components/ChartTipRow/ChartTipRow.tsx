@@ -21,16 +21,4 @@ const ChartTipRow = ({
 );
 ChartTipRow.displayName = 'ChartTipRow';
 
-/** The heading of a chart's tip, saying when the readings under the pointer were taken. */
-const ChartTipHeading = ({ children }: { children: ReactNode }) => (
-  <div className="v-tip-heading">{children}</div>
-);
-ChartTipHeading.displayName = 'ChartTipHeading';
-
-/** A small line at the foot of a chart's tip, for what a reading is drawn against. */
-const ChartTipNote = ({ children }: { children: ReactNode }) => (
-  <div className="v-tip-note">{children}</div>
-);
-ChartTipNote.displayName = 'ChartTipNote';
-
-export { ChartTipHeading, ChartTipNote, ChartTipRow };
+export { ChartTipRow };

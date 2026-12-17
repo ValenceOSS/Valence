@@ -1,6 +1,6 @@
 import { Menu } from '@base-ui/react/menu';
 import type { ComponentProps } from 'react';
-import { useDropdown } from '@ValenceLabs/core/components/Dropdown/DropdownContext';
+import { useDropdown } from '@ValenceLabs/core/components/Dropdown/useDropdown';
 import { assignRef } from '@ValenceLabs/core/functions/assignRef';
 
 type DropdownTriggerProps = ComponentProps<typeof Menu.Trigger>;

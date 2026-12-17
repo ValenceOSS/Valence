@@ -1,5 +1,6 @@
 import { Bold, Italic, Link as LinkIcon, List, Underline } from '@keyline-icons/react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 

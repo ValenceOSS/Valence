@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
-import { monotoneArea } from '@ValenceLabs/graphs/components/Chart/monotonePath';
+import { monotoneArea } from '@ValenceLabs/graphs/components/Chart/monotoneArea';
 import type { ChosenSpan } from '@ValenceLabs/graphs/components/Chart/Chart.types';
 import type { SpanPickerProps } from './SpanPicker.types';
 import '@ValenceLabs/graphs/components/Chart/chart.css';

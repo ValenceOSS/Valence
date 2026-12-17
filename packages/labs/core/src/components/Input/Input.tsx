@@ -1,6 +1,6 @@
 import { Input as BaseInput } from '@base-ui/react/input';
 import { useId, useState } from 'react';
-import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroupContext';
+import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
 import { useRestrict } from './useRestrict';
 import type { InputProps } from './Input.types';
 import './input.css';

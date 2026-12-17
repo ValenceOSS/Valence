@@ -5,7 +5,8 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const USERNAME = z
   .string()
@@ -59,6 +60,7 @@ const AriaReadout = () => {
     </div>
   );
 };
+AriaReadout.displayName = 'AriaReadout';
 
 const FieldPage = () => {
   const [sent, setSent] = useState<string | null>(null);
@@ -207,5 +209,6 @@ const FieldPage = () => {
     </>
   );
 };
+FieldPage.displayName = 'FieldPage';
 
 export { FieldPage };

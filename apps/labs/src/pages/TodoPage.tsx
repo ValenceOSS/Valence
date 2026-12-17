@@ -1,4 +1,4 @@
-import { STATUS_LABEL } from '@ValenceLabsSite/lab/status';
+import { STATUS_LABEL } from '@ValenceLabsSite/lab/STATUS_LABEL';
 
 const TodoPage = ({
   name,
@@ -20,5 +20,6 @@ const TodoPage = ({
     </p>
   </div>
 );
+TodoPage.displayName = 'TodoPage';
 
 export { TodoPage };

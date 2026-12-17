@@ -26,5 +26,6 @@ const SiteStart = () => (
     </div>
   </section>
 );
+SiteStart.displayName = 'SiteStart';
 
 export { SiteStart };

@@ -5,7 +5,8 @@ import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
 import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const RadioGroupPage = () => {
   const [plan, setPlan] = useState<string | null>('standard');
@@ -123,5 +124,6 @@ const RadioGroupPage = () => {
     </>
   );
 };
+RadioGroupPage.displayName = 'RadioGroupPage';
 
 export { RadioGroupPage };

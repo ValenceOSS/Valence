@@ -4,9 +4,11 @@ import { CircleCheck, CloudUpload, File as FileGlyph, Upload, X } from '@keyline
 import { useEffect, useId, useRef, useState, type DragEvent } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { useWidthMorph } from '@ValenceLabs/core/components/Button/useWidthMorph';
-import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroupContext';
+import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
 import '@ValenceLabs/core/components/InputGroup/input-group.css';
-import { accepts, filesOf, sizeOf } from './filesOf';
+import { accepts } from './accepts';
+import { filesOf } from './filesOf';
+import { sizeOf } from './sizeOf';
 import type { FileInputProps } from './FileInput.types';
 import '@ValenceLabs/core/components/Button/button.css';
 import '@ValenceLabs/core/components/Input/input.css';

@@ -4,7 +4,8 @@ import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
 import { CheckboxGroup } from '@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const LIBRARIES = ['films', 'shows', 'music', 'books'];
 
@@ -96,5 +97,6 @@ const CheckboxPage = () => {
     </>
   );
 };
+CheckboxPage.displayName = 'CheckboxPage';
 
 export { CheckboxPage };

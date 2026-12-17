@@ -4,7 +4,9 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Combobox } from '@ValenceLabs/core/components/Combobox/Combobox';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const GENRES = [
   { value: 'sci-fi', label: 'Sci-fi' },
@@ -212,5 +214,6 @@ const InputPage = () => {
     </>
   );
 };
+InputPage.displayName = 'InputPage';
 
 export { InputPage };

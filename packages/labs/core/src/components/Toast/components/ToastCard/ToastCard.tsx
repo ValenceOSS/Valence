@@ -1,6 +1,5 @@
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Toast } from '@base-ui/react/toast';
-import type { ToastRootToastObject } from '@base-ui/react/toast';
+import { Toast, type ToastRootToastObject } from '@base-ui/react/toast';
 import { X } from '@keyline-icons/react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';

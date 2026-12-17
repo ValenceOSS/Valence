@@ -5,7 +5,9 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const useFakeUpload = () => {
   const [progress, setProgress] = useState<number | undefined>(undefined);
@@ -62,6 +64,7 @@ const PerFile = () => {
     </FileInput>
   );
 };
+PerFile.displayName = 'PerFile';
 
 const Uploading = () => {
   const btn = useFakeUpload();
@@ -121,6 +124,7 @@ const Uploading = () => {
     </>
   );
 };
+Uploading.displayName = 'Uploading';
 
 const FileInputPage = () => {
   const [busy, setBusy] = useState(false);
@@ -246,5 +250,6 @@ const FileInputPage = () => {
     </>
   );
 };
+FileInputPage.displayName = 'FileInputPage';
 
 export { FileInputPage };

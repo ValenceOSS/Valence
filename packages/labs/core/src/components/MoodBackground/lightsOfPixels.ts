@@ -1,21 +1,30 @@
 import type { MoodLight } from './MoodBackground.types';
 
-const READ_AT = 48;
 const SPREAD = 1.9;
+
 const ACROSS = 6;
+
 const DOWN = 4;
+
 const VIVID_FROM = 0.12;
+
 const VIVID_FULL = 0.5;
+
 const BRIGHT_FULL = 40;
+
 const LIFT_TO = 170;
+
 const BLUE_FROM = 185;
+
 const BLUE_TO = 265;
 
 const COLUMNS = Array.from(
   { length: ACROSS },
   (_, at) => Math.round(((at + 0.5) / ACROSS) * 1000) / 10,
 );
+
 const ROWS = Array.from({ length: DOWN }, (_, at) => Math.round(((at + 0.5) / DOWN) * 1000) / 10);
+
 const ZONES = ROWS.flatMap((y, row) =>
   COLUMNS.map((x, column) => ({
     from: [column / ACROSS, row / DOWN, 1 / ACROSS, 1 / DOWN] as const,
@@ -72,4 +81,4 @@ const lightsOfPixels = (pixels: ArrayLike<number>, side: number): MoodLight[] =>
     return { at: zone.at, color: `rgb(${r} ${g} ${b})`, weight };
   });
 
-export { lightsOfPixels, READ_AT };
+export { lightsOfPixels };

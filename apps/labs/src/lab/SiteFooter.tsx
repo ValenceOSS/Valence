@@ -118,5 +118,6 @@ const SiteFooter = () => (
     </div>
   </footer>
 );
+SiteFooter.displayName = 'SiteFooter';
 
 export { SiteFooter };

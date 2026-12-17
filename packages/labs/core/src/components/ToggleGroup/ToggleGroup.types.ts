@@ -26,4 +26,12 @@ type MultipleToggleGroupProps = ToggleGroupLook & {
 
 type ToggleGroupProps = SingleToggleGroupProps | MultipleToggleGroupProps;
 
-export type { MultipleToggleGroupProps, SingleToggleGroupProps, ToggleGroupProps };
+type ToggleGroupSetting = { look: 'segmented' | 'tools'; size: 'xs' | 'sm' | 'md' };
+
+export type {
+  MultipleToggleGroupProps,
+  SingleToggleGroupProps,
+  ToggleGroupLook,
+  ToggleGroupProps,
+  ToggleGroupSetting,
+};

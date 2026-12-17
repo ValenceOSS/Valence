@@ -25,7 +25,8 @@ import { DropdownPopup } from '@ValenceLabs/core/components/DropdownPopup/Dropdo
 import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
 import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import { DropdownSubmenu } from '@ValenceLabs/core/components/DropdownSubmenu/DropdownSubmenu';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 
 const FILES = [
@@ -148,5 +149,6 @@ const ContextMenuPage = () => {
     </>
   );
 };
+ContextMenuPage.displayName = 'ContextMenuPage';
 
 export { ContextMenuPage };

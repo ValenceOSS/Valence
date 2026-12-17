@@ -1,42 +1,10 @@
-import type { MouseEvent } from 'react';
 import { Link } from '@ValenceLabs/core/components/Link/Link';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import type { Film } from './films';
+import type { Film } from './Film.types';
 import './media.css';
+import { opener } from './opener';
 
 type TileProps = { film: Film; onOpen?: ((film: Film) => void) | undefined };
-
-const opener = (film: Film, onOpen: TileProps['onOpen']) =>
-  onOpen === undefined
-    ? undefined
-    : (event: MouseEvent) => {
-        event.preventDefault();
-        onOpen(film);
-      };
-
-const PosterTile = ({
-  film,
-  caption = true,
-  onOpen,
-}: TileProps & { caption?: boolean | undefined }) => (
-  <Link
-    look="bare"
-    className="mx-tile"
-    href="#/screen-title"
-    aria-label={`${film.title}, ${film.year}`}
-    onClick={opener(film, onOpen)}
-  >
-    <span className="mx-poster" data-rest="">
-      <img src={film.poster} alt="" loading="lazy" />
-    </span>
-    {caption ? (
-      <span className="mx-tile-text" aria-hidden="true">
-        <b>{film.title}</b>
-        <span>{film.year}</span>
-      </span>
-    ) : null}
-  </Link>
-);
 
 const StillTile = ({ film, onOpen }: TileProps) => (
   <Link
@@ -60,5 +28,6 @@ const StillTile = ({ film, onOpen }: TileProps) => (
     </span>
   </Link>
 );
+StillTile.displayName = 'StillTile';
 
-export { PosterTile, StillTile };
+export { StillTile };

@@ -7,11 +7,13 @@ import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
 import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
 import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
 import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { useIcon } from './useIcon';
 import { PickerGrid } from '@ValenceLabs/core/components/IconPicker/components/PickerGrid/PickerGrid';
-import type { IconPickerProps, PickedIcon } from './IconPicker.types';
-import './icon-picker.css';
-import { PickedGlyph } from '@ValenceLabs/core/components/IconPicker/components/PickedGlyph/PickedGlyph';
+import type {
+  IconPickerProps,
+  PickedIcon,
+} from '@ValenceLabs/core/components/IconPicker/IconPicker.types';
+import '@ValenceLabs/core/components/IconPicker/icon-picker.css';
+import { PickedMark } from '@ValenceLabs/core/components/IconPicker/components/PickedMark/PickedMark';
 
 const COLOURS = [
   { name: 'Slate', value: 'var(--color-muted)' },
@@ -23,20 +25,6 @@ const COLOURS = [
   { name: 'Coral', value: 'var(--color-coral)' },
   { name: 'Pink', value: 'var(--color-outbound)' },
 ] as const;
-
-/** Draws a chosen icon in its colour, or a chosen emoji, at the size of the box it sits in. */
-const PickedMark = ({ value }: { value: PickedIcon | null }) => {
-  const Glyph = useIcon(value?.kind === 'icon' ? value.name : null);
-  if (value === null) return <span className="v-ip-none" aria-hidden="true" />;
-  if (value.kind === 'emoji')
-    return (
-      <span className="v-ip-emoji" aria-hidden="true">
-        {value.emoji}
-      </span>
-    );
-  return Glyph === undefined ? null : <PickedGlyph of={Glyph} colour={value.colour} />;
-};
-PickedMark.displayName = 'PickedMark';
 
 /** Picks an icon in a colour, or an emoji, to mark something such as a library: a panel with a tab for each, the icons in a colour from a row of swatches, the emoji every one there is from frimousse, both searched, grouped and walked with the arrow keys by frimousse. */
 const IconPicker = ({
@@ -139,4 +127,4 @@ const IconPicker = ({
 };
 IconPicker.displayName = 'IconPicker';
 
-export { IconPicker, PickedMark };
+export { IconPicker };

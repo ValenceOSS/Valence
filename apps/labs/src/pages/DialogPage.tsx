@@ -1,12 +1,14 @@
 import { SquarePen } from '@keyline-icons/react';
 import { Info, Sparkles } from '@keyline-icons/react/fill';
 import { useState } from 'react';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
 import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
 import { DialogCover } from '@ValenceLabs/core/components/DialogCover/DialogCover';
-import { filmOf } from '@ValenceLabsSite/pages/media/films';
+import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
 import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
 import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
 import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
@@ -94,6 +96,7 @@ const Steps = () => {
     </>
   );
 };
+Steps.displayName = 'Steps';
 
 const EditDetails = () => {
   const [open, setOpen] = useState(false);
@@ -155,6 +158,7 @@ const EditDetails = () => {
     </>
   );
 };
+EditDetails.displayName = 'EditDetails';
 
 const StageDialog = () => {
   const [open, setOpen] = useState(false);
@@ -178,6 +182,7 @@ const StageDialog = () => {
     </>
   );
 };
+StageDialog.displayName = 'StageDialog';
 
 const HeldDialog = () => {
   const [open, setOpen] = useState(false);
@@ -208,6 +213,7 @@ const HeldDialog = () => {
     </>
   );
 };
+HeldDialog.displayName = 'HeldDialog';
 
 const FILM = filmOf('interstellar');
 

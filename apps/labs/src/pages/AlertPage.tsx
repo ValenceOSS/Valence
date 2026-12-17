@@ -1,5 +1,6 @@
 import { HardDrive } from '@keyline-icons/react/fill';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 
 const AlertPage = () => (

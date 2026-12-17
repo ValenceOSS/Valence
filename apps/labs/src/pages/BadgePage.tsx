@@ -8,12 +8,16 @@ import {
   Users,
 } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import { AgeRating } from '@ValenceLabs/core/components/AgeRating/AgeRating';
-import { filmOf } from '@ValenceLabsSite/pages/media/films';
-import { TitleBadges, TitleGenres, TitleMeta } from '@ValenceLabsSite/pages/media/TitleFacts';
+import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
+import { TitleBadges } from '@ValenceLabsSite/pages/media/TitleBadges';
+import { TitleGenres } from '@ValenceLabsSite/pages/media/TitleGenres';
+import { TitleMeta } from '@ValenceLabsSite/pages/media/TitleMeta';
 import '@ValenceLabsSite/pages/media/media.css';
 
 const TONES: { tone: BadgeTone; words: string }[] = [

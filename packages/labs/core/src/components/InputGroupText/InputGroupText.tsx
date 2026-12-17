@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroupContext';
+import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
 
 /** A fixed piece of text joined to an input, such as https:// before an address or a domain after it. */
 const InputGroupText = ({ className, ...rest }: ComponentProps<'span'>) => {

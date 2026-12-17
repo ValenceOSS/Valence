@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const LinkPage = () => {
   const [went, setWent] = useState('nowhere yet');
@@ -80,5 +81,6 @@ const LinkPage = () => {
     </>
   );
 };
+LinkPage.displayName = 'LinkPage';
 
 export { LinkPage };

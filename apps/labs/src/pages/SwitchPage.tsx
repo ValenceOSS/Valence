@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const SwitchPage = () => {
   const [dark, setDark] = useState(true);
@@ -111,5 +112,6 @@ const SwitchPage = () => {
     </>
   );
 };
+SwitchPage.displayName = 'SwitchPage';
 
 export { SwitchPage };

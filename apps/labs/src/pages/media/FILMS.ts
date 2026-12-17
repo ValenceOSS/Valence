@@ -1,23 +1,5 @@
-type Film = {
-  id: string;
-  title: string;
-  year: number;
-  runtime: string;
-  score: number;
-  size: string;
-  rating: string;
-  quality: readonly string[];
-  genres: readonly string[];
-  synopsis: string;
-  poster: string;
-  backdrop: string;
-  director: string;
-  watched?: number | undefined;
-  position?: string | undefined;
-  left?: string | undefined;
-};
-
-const art = (file: string) => `/art/${file}`;
+import { art } from './art';
+import type { Film } from './Film.types';
 
 const FILMS: readonly Film[] = [
   {
@@ -181,9 +163,4 @@ const FILMS: readonly Film[] = [
   },
 ];
 
-const filmOf = (id: string): Film => FILMS.find((f) => f.id === id) ?? FILMS[0]!;
-
-const PROFILE = { name: 'Marques', src: art('in-rainbows-w342.webp') };
-
-export { FILMS, PROFILE, filmOf };
-export type { Film };
+export { FILMS };

@@ -1,5 +1,6 @@
 import { Clapperboard, FolderPlus, ListMusic, Search, Settings } from '@keyline-icons/react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 
 const noop = () => undefined;

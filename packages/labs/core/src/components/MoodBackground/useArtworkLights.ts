@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { cardTintOf } from './cardTintOf';
-import { lightsOfPixels, READ_AT } from './lightsOfPixels';
+import { lightsOfPixels } from './lightsOfPixels';
+import { READ_AT } from './READ_AT';
 import type { MoodLight } from './MoodBackground.types';
 
 type Read = { lights: readonly MoodLight[]; tint: string | null };

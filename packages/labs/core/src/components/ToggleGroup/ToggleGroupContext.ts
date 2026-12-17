@@ -1,11 +1,6 @@
-import { createContext, useContext } from 'react';
+import { createContext } from 'react';
+import type { ToggleGroupSetting } from './ToggleGroup.types';
 
-type ToggleGroupLook = { look: 'segmented' | 'tools'; size: 'xs' | 'sm' | 'md' };
+const ToggleGroupContext = createContext<ToggleGroupSetting | null>(null);
 
-const ToggleGroupContext = createContext<ToggleGroupLook | null>(null);
-
-/** Reads the look of the ToggleGroup a toggle sits in, if any. */
-const useToggleGroup = () => useContext(ToggleGroupContext);
-
-export { ToggleGroupContext, useToggleGroup };
-export type { ToggleGroupLook };
+export { ToggleGroupContext };

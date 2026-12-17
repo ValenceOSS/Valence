@@ -10,7 +10,9 @@ import {
   Strikethrough,
   Underline,
 } from '@keyline-icons/react';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
@@ -24,6 +26,7 @@ const PlayerControls = () => (
     <Button variant="ghost" icon={Repeat} label="Repeat" />
   </Row>
 );
+PlayerControls.displayName = 'PlayerControls';
 
 const Toolbar = () => (
   <TooltipGroup arrow>
@@ -42,6 +45,7 @@ const Toolbar = () => (
     </div>
   </TooltipGroup>
 );
+Toolbar.displayName = 'Toolbar';
 
 const Detail = () => (
   <Row>
@@ -60,6 +64,7 @@ const Detail = () => (
     </Tooltip>
   </Row>
 );
+Detail.displayName = 'Detail';
 
 const Arrow = () => (
   <Row>
@@ -72,6 +77,7 @@ const Arrow = () => (
     ))}
   </Row>
 );
+Arrow.displayName = 'Arrow';
 
 const TooltipPage = () => (
   <>

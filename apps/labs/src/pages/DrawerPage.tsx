@@ -1,6 +1,8 @@
 import { ListMusic, SlidersHorizontal } from '@keyline-icons/react';
 import { useState } from 'react';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
 import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
@@ -57,6 +59,7 @@ const Queue = () => {
     </>
   );
 };
+Queue.displayName = 'Queue';
 
 const FilterDrawer = () => {
   const [open, setOpen] = useState(false);
@@ -93,6 +96,7 @@ const FilterDrawer = () => {
     </>
   );
 };
+FilterDrawer.displayName = 'FilterDrawer';
 
 const DrawerPage = () => (
   <Section

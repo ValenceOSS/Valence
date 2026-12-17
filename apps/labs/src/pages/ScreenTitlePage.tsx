@@ -19,11 +19,15 @@ import { useArtworkLights } from '@ValenceLabs/core/components/MoodBackground/us
 import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
 import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { filmOf, type Film } from '@ValenceLabsSite/pages/media/films';
+import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
+import type { Film } from '@ValenceLabsSite/pages/media/Film.types';
 import { HomeScreen } from '@ValenceLabsSite/pages/media/HomeScreen';
-import { PosterTile } from '@ValenceLabsSite/pages/media/MediaTiles';
-import { TitleBadges, TitleGenres, TitleMeta } from '@ValenceLabsSite/pages/media/TitleFacts';
-import { TitleMenu, TitlePreview } from '@ValenceLabsSite/pages/media/TitlePreview';
+import { PosterTile } from '@ValenceLabsSite/pages/media/PosterTile';
+import { TitleBadges } from '@ValenceLabsSite/pages/media/TitleBadges';
+import { TitleGenres } from '@ValenceLabsSite/pages/media/TitleGenres';
+import { TitleMeta } from '@ValenceLabsSite/pages/media/TitleMeta';
+import { TitleMenu } from '@ValenceLabsSite/pages/media/TitleMenu';
+import { TitlePreview } from '@ValenceLabsSite/pages/media/TitlePreview';
 import '@ValenceLabsSite/pages/media/media.css';
 
 const LIKE = [
@@ -221,6 +225,7 @@ const TitleDialog = ({
     </Dialog>
   );
 };
+TitleDialog.displayName = 'TitleDialog';
 
 const ScreenTitlePage = () => {
   const [frame, setFrame] = useState<HTMLDivElement | null>(null);
@@ -244,5 +249,6 @@ const ScreenTitlePage = () => {
     </HomeScreen>
   );
 };
+ScreenTitlePage.displayName = 'ScreenTitlePage';
 
 export { ScreenTitlePage };

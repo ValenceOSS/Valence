@@ -76,5 +76,6 @@ const OnThisPage = ({ slug }: { slug: string }) => {
     </aside>
   );
 };
+OnThisPage.displayName = 'OnThisPage';
 
 export { OnThisPage };

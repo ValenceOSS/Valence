@@ -18,7 +18,7 @@ import {
   ButtonSplit,
   type ButtonSplitProps,
 } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
-import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroupContext';
+import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
 import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { useWidthMorph } from './useWidthMorph';
 import { useHoldToConfirm } from './useHoldToConfirm';

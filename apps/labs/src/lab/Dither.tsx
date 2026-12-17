@@ -84,5 +84,6 @@ const Dither = ({ className }: { className?: string | undefined }) => {
     />
   );
 };
+Dither.displayName = 'Dither';
 
 export { Dither };

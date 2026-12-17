@@ -1,7 +1,8 @@
 import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
 import { Clock, Film, Folder, Heart, Home, MusicNote, Tv } from '@keyline-icons/react';
 import { useState } from 'react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
 import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';

@@ -5,7 +5,9 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const PROFILE = [
   '#456af6',
@@ -98,5 +100,6 @@ const ColourInputPage = () => {
     </>
   );
 };
+ColourInputPage.displayName = 'ColourInputPage';
 
 export { ColourInputPage };

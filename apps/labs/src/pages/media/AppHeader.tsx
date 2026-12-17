@@ -21,7 +21,7 @@ import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { TabNav } from '@ValenceLabs/core/components/TabNav/TabNav';
 import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
-import { PROFILE } from './films';
+import { PROFILE } from './PROFILE';
 import './media.css';
 
 const PLACES = [
@@ -82,5 +82,6 @@ const AppHeader = ({ place }: { place: string }) => {
     </header>
   );
 };
+AppHeader.displayName = 'AppHeader';
 
 export { AppHeader };

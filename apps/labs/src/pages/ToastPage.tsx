@@ -1,14 +1,14 @@
 import { useRef } from 'react';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import {
-  during,
-  failed,
-  say,
-  warn,
-  worked,
-  working,
-} from '@ValenceLabs/core/components/Toast/notify';
+import { during } from '@ValenceLabs/core/components/Toast/during';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { say } from '@ValenceLabs/core/components/Toast/say';
+import { warn } from '@ValenceLabs/core/components/Toast/warn';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { working } from '@ValenceLabs/core/components/Toast/working';
 import { Toaster } from '@ValenceLabs/core/components/Toaster/Toaster';
 
 const wait = (ms: number, fails = false) =>
@@ -53,6 +53,7 @@ const NowPlaying = () => {
     </div>
   );
 };
+NowPlaying.displayName = 'NowPlaying';
 
 const ToastPage = () => (
   <>

@@ -1,6 +1,6 @@
 import { ContextMenu } from '@base-ui/react/context-menu';
 import type { ComponentProps } from 'react';
-import { useDropdown } from '@ValenceLabs/core/components/Dropdown/DropdownContext';
+import { useDropdown } from '@ValenceLabs/core/components/Dropdown/useDropdown';
 import { assignRef } from '@ValenceLabs/core/functions/assignRef';
 
 type ContextMenuTriggerProps = ComponentProps<typeof ContextMenu.Trigger>;

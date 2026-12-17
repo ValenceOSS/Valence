@@ -9,7 +9,9 @@ import { MoodBackground } from '@ValenceLabs/core/components/MoodBackground/Mood
 import { useArtworkLights } from '@ValenceLabs/core/components/MoodBackground/useArtworkLights';
 import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { AppHeader } from './AppHeader';
-import { FILMS, filmOf, type Film } from './films';
+import { FILMS } from './FILMS';
+import { filmOf } from './filmOf';
+import type { Film } from './Film.types';
 import { FilmCard } from './FilmCard';
 import './media.css';
 
@@ -121,5 +123,6 @@ const HomeScreen = ({ onOpen, held = false, frame, children }: HomeScreenProps) 
     </div>
   );
 };
+HomeScreen.displayName = 'HomeScreen';
 
 export { HomeScreen };

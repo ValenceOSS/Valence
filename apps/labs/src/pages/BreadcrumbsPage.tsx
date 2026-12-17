@@ -7,7 +7,8 @@ import {
 } from '@keyline-icons/react/fill';
 import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Breadcrumbs } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs';
 import type { Crumb } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs.types';
 
@@ -84,6 +85,7 @@ const FolderSection = () => {
     </Section>
   );
 };
+FolderSection.displayName = 'FolderSection';
 
 const BreadcrumbsPage = () => <FolderSection />;
 BreadcrumbsPage.displayName = 'BreadcrumbsPage';

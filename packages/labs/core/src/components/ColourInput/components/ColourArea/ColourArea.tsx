@@ -1,5 +1,7 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
-import { clamp, toHex, type Hsv } from '@ValenceLabs/core/components/ColourInput/colour';
+import { clamp } from '@ValenceLabs/core/components/ColourInput/clamp';
+import { toHex } from '@ValenceLabs/core/components/ColourInput/toHex';
+import type { Hsv } from '@ValenceLabs/core/components/ColourInput/ColourInput.types';
 
 type ColourAreaProps = {
   hsv: Hsv;

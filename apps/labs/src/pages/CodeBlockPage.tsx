@@ -1,4 +1,5 @@
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
 
 const ROUTE = `import { streamText } from "ai"

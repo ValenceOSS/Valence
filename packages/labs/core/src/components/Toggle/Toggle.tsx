@@ -1,5 +1,5 @@
 import { Toggle as BaseToggle } from '@base-ui/react/toggle';
-import { useToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroupContext';
+import { useToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/useToggleGroup';
 import type { ToggleProps } from './Toggle.types';
 import '@ValenceLabs/core/components/Button/button.css';
 import '@ValenceLabs/core/components/ToggleGroup/toggle-group.css';

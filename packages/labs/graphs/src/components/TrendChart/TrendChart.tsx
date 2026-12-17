@@ -5,7 +5,8 @@ import { ParentSize } from '@visx/responsive';
 import { scaleLinear } from '@visx/scale';
 import { useId, useRef, useState, type PointerEvent } from 'react';
 import { TooltipAt } from '@ValenceLabs/core/components/TooltipAt/TooltipAt';
-import { monotoneArea, monotoneLine } from '@ValenceLabs/graphs/components/Chart/monotonePath';
+import { monotoneArea } from '@ValenceLabs/graphs/components/Chart/monotoneArea';
+import { monotoneLine } from '@ValenceLabs/graphs/components/Chart/monotoneLine';
 import type { TrendChartProps } from './TrendChart.types';
 import '@ValenceLabs/graphs/components/Chart/chart.css';
 

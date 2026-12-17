@@ -4,7 +4,8 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Combobox } from '@ValenceLabs/core/components/Combobox/Combobox';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const LANGUAGES = [
   'Arabic',
@@ -178,5 +179,6 @@ const ComboboxPage = () => {
     </>
   );
 };
+ComboboxPage.displayName = 'ComboboxPage';
 
 export { ComboboxPage };

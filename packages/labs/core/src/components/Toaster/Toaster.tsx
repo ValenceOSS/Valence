@@ -1,7 +1,7 @@
 import { Toast } from '@base-ui/react/toast';
 import type { ToastData, ToasterProps } from '@ValenceLabs/core/components/Toast/Toast.types';
 import { ToastCard } from '@ValenceLabs/core/components/Toast/components/ToastCard/ToastCard';
-import { toastManager } from '@ValenceLabs/core/components/Toast/toastManagers';
+import { toastManager } from '@ValenceLabs/core/components/Toast/toastManager';
 import './toast.css';
 
 const Toasts = ({
@@ -32,6 +32,7 @@ const Toasts = ({
     </Toast.Viewport>
   );
 };
+Toasts.displayName = 'Toasts';
 
 /** Where toasts arrive, mounted once near the root, or once more inside something that goes fullscreen, like the player, which then takes only the toasts sent to it. */
 const Toaster = ({

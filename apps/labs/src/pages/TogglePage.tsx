@@ -33,7 +33,8 @@ import {
 import { useState } from 'react';
 import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const ToggleSection = () => {
   const [shuffle, setShuffle] = useState(false);
@@ -71,6 +72,7 @@ const ToggleSection = () => {
     </Section>
   );
 };
+ToggleSection.displayName = 'ToggleSection';
 
 const SegmentedSection = () => {
   const [view, setView] = useState('albums');
@@ -127,6 +129,7 @@ const SegmentedSection = () => {
     </Section>
   );
 };
+SegmentedSection.displayName = 'SegmentedSection';
 
 const ToolsSection = () => {
   const [marks, setMarks] = useState<string[]>(['bold']);
@@ -183,6 +186,7 @@ const ToolsSection = () => {
     </Section>
   );
 };
+ToolsSection.displayName = 'ToolsSection';
 
 const TogglePage = () => (
   <>
@@ -191,5 +195,6 @@ const TogglePage = () => (
     <ToolsSection />
   </>
 );
+TogglePage.displayName = 'TogglePage';
 
 export { TogglePage };

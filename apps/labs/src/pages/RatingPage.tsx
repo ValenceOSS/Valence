@@ -3,7 +3,9 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { Rating } from '@ValenceLabs/core/components/Rating/Rating';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const RatingPage = () => {
   const [mine, setMine] = useState<number | null>(4);
@@ -71,5 +73,6 @@ const RatingPage = () => {
     </>
   );
 };
+RatingPage.displayName = 'RatingPage';
 
 export { RatingPage };

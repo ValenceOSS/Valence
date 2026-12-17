@@ -1,5 +1,4 @@
-import { Toast } from '@base-ui/react/toast';
-import type { ToastManager } from '@base-ui/react/toast';
+import { Toast, type ToastManager } from '@base-ui/react/toast';
 import type { ToastData } from './Toast.types';
 
 const managers = new Map<string, ToastManager<ToastData>>();

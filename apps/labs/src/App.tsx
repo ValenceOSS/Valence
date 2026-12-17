@@ -62,7 +62,9 @@ import { DataTablePage } from '@ValenceLabsSite/pages/DataTablePage';
 import { RailCardPage } from '@ValenceLabsSite/pages/RailCardPage';
 import { RailPage } from '@ValenceLabsSite/pages/RailPage';
 import { ShareBarPage } from '@ValenceLabsSite/pages/ShareBarPage';
-import { AreaChartPage, BarChartPage, SparklinePage } from '@ValenceLabsSite/pages/ChartsPage';
+import { AreaChartPage } from '@ValenceLabsSite/pages/AreaChartPage';
+import { BarChartPage } from '@ValenceLabsSite/pages/BarChartPage';
+import { SparklinePage } from '@ValenceLabsSite/pages/SparklinePage';
 import { TrendChartPage } from '@ValenceLabsSite/pages/TrendChartPage';
 import { DialogPage } from '@ValenceLabsSite/pages/DialogPage';
 import { SidebarPage } from '@ValenceLabsSite/pages/SidebarPage';
@@ -389,5 +391,6 @@ const App = () => {
     </DirectionProvider>
   );
 };
+App.displayName = 'App';
 
 export { App };

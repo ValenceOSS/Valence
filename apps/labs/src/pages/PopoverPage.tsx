@@ -1,6 +1,8 @@
 import { Bell, Moon, SquarePen } from '@keyline-icons/react';
 import { useState } from 'react';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
@@ -44,6 +46,7 @@ const Notes = () => {
     </Popover>
   );
 };
+Notes.displayName = 'Notes';
 
 const SleepTimer = () => {
   const [after, setAfter] = useState('30');
@@ -71,6 +74,7 @@ const SleepTimer = () => {
     </Popover>
   );
 };
+SleepTimer.displayName = 'SleepTimer';
 
 const RenameField = () => {
   const [open, setOpen] = useState(false);
@@ -111,6 +115,7 @@ const RenameField = () => {
     </Popover>
   );
 };
+RenameField.displayName = 'RenameField';
 
 const PopoverPage = () => (
   <Section

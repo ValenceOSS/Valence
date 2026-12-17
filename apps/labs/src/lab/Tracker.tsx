@@ -1,5 +1,5 @@
 import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { STATUS_LABEL } from './status';
+import { STATUS_LABEL } from './STATUS_LABEL';
 
 type Item = { group: string; name: string; slug: string; replaces: string; status: string };
 
@@ -48,5 +48,6 @@ const Tracker = ({ items }: { items: readonly Item[] }) => {
     </div>
   );
 };
+Tracker.displayName = 'Tracker';
 
 export { Tracker };

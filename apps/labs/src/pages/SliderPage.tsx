@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
 import { StepSlider } from '@ValenceLabs/core/components/StepSlider/StepSlider';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
@@ -144,5 +145,6 @@ const SliderPage = () => {
     </>
   );
 };
+SliderPage.displayName = 'SliderPage';
 
 export { SliderPage };

@@ -18,7 +18,9 @@ import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
 import { Select } from '@ValenceLabs/core/components/Select/Select';
 import { SelectGroup } from '@ValenceLabs/core/components/SelectGroup/SelectGroup';
 import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Demo, Row, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Row } from '@ValenceLabsSite/lab/Row';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
@@ -230,5 +232,6 @@ const SelectPage = () => {
     </>
   );
 };
+SelectPage.displayName = 'SelectPage';
 
 export { SelectPage };

@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { IconPicker } from '@ValenceLabs/core/components/IconPicker/IconPicker';
+import { IconPicker } from '@ValenceLabs/core/components/IconPicker/components/IconPicker/IconPicker';
 import type { PickedIcon } from '@ValenceLabs/core/components/IconPicker/IconPicker.types';
 
 const DEFAULT: PickedIcon = { kind: 'icon', name: 'film', colour: 'var(--color-periwinkle)' };

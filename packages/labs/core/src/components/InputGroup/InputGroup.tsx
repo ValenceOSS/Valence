@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
-import { InputGroupContext, type InputGroupState } from './InputGroupContext';
+import { InputGroupContext } from './InputGroupContext';
+import type { InputGroupState } from './InputGroupContext.types';
 import './input-group.css';
 
 type InputGroupProps = Partial<InputGroupState> & {

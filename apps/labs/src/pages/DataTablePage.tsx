@@ -1,6 +1,7 @@
 import { Bin, Download, FolderOpen, ListPlus, SearchX, SquarePen } from '@keyline-icons/react';
 import { useEffect, useRef, useState } from 'react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
@@ -420,6 +421,7 @@ const Library = () => {
     </div>
   );
 };
+Library.displayName = 'Library';
 
 const Queue = () => {
   const [queue, setQueue] = useState<Queued[]>(
@@ -441,6 +443,7 @@ const Queue = () => {
     />
   );
 };
+Queue.displayName = 'Queue';
 
 const Logs = () => {
   const [lines, setLines] = useState(() => makeLines(0, 100));
@@ -470,6 +473,7 @@ const Logs = () => {
     />
   );
 };
+Logs.displayName = 'Logs';
 
 const DataTablePage = () => (
   <Section

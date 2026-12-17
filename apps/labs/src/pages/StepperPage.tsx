@@ -1,6 +1,7 @@
 import { MoveLeft } from '@keyline-icons/react';
 import { useState } from 'react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Stepper } from '@ValenceLabs/core/components/Stepper/Stepper';
 import { StepperChecklist } from '@ValenceLabs/core/components/StepperChecklist/StepperChecklist';
@@ -58,6 +59,7 @@ const ListSection = () => {
     </Section>
   );
 };
+ListSection.displayName = 'ListSection';
 
 const BarSection = () => {
   const { current, controls } = useWalk();
@@ -85,6 +87,7 @@ const BarSection = () => {
     </Section>
   );
 };
+BarSection.displayName = 'BarSection';
 
 const ART = (from: string, to: string) => (
   <div

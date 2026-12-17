@@ -1,5 +1,5 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
-import { useTabListLook } from '@ValenceLabs/core/components/Tabs/TabListContext';
+import { useTabListLook } from '@ValenceLabs/core/components/Tabs/useTabListLook';
 import type { TabProps } from '@ValenceLabs/core/components/Tabs/Tabs.types';
 
 /** One tab in a TabList, with an optional icon that turns solid while it's active. */

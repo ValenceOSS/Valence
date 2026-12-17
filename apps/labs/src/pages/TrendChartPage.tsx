@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { ChartFigures } from '@ValenceLabs/graphs/components/ChartFigures/ChartFigures';
-import {
-  ChartTipHeading,
-  ChartTipNote,
-  ChartTipRow,
-} from '@ValenceLabs/graphs/components/ChartTipRow/ChartTipRow';
+import { ChartTipHeading } from '@ValenceLabs/graphs/components/ChartTipHeading/ChartTipHeading';
+import { ChartTipNote } from '@ValenceLabs/graphs/components/ChartTipNote/ChartTipNote';
+import { ChartTipRow } from '@ValenceLabs/graphs/components/ChartTipRow/ChartTipRow';
 import type { ChosenSpan } from '@ValenceLabs/graphs/components/Chart/Chart.types';
 import { SpanPicker } from '@ValenceLabs/graphs/components/SpanPicker/SpanPicker';
 import { TrendChart } from '@ValenceLabs/graphs/components/TrendChart/TrendChart';

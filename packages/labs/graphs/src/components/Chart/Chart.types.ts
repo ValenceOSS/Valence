@@ -25,4 +25,6 @@ type ChartFigure = {
   align?: 'start' | 'center' | 'end' | undefined;
 };
 
-export type { ChartFigure, ChartPoint, ChartProps, ChartTone, ChosenSpan, TrendLine };
+type Point = { x: number; y: number };
+
+export type { ChartFigure, ChartPoint, ChartProps, ChartTone, ChosenSpan, Point, TrendLine };

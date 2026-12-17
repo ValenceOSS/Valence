@@ -8,7 +8,8 @@ import {
   Tv,
 } from '@keyline-icons/react/fill';
 import { RefreshCw } from '@keyline-icons/react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { ShareBar } from '@ValenceLabs/core/components/ShareBar/ShareBar';
@@ -97,5 +98,6 @@ const ShareBarPage = () => (
     </Demo>
   </Section>
 );
+ShareBarPage.displayName = 'ShareBarPage';
 
 export { ShareBarPage };

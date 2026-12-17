@@ -4,7 +4,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
 import { Link } from '@ValenceLabs/core/components/Link/Link';
 import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
-import { BOUNCE } from './springOf';
+import { BOUNCE } from './BOUNCE';
 import type { RailProps } from './Rail.types';
 import './rail.css';
 

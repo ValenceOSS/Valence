@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
+import type { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card';
 
 type PreviewCardProps = {
   children: ReactNode;
@@ -29,4 +30,16 @@ type PreviewCardGroupProps = {
   className?: string | undefined;
 };
 
-export type { PreviewCardGroupProps, PreviewCardProps, PreviewCardStillProps };
+type PreviewCardGroupState = {
+  handle: BasePreviewCard.Handle<ReactNode>;
+  delay: number;
+  block: boolean;
+  active: RefObject<HTMLElement | null>;
+};
+
+export type {
+  PreviewCardGroupProps,
+  PreviewCardGroupState,
+  PreviewCardProps,
+  PreviewCardStillProps,
+};

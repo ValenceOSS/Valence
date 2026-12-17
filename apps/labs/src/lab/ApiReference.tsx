@@ -408,5 +408,6 @@ const ApiReference = ({ of }: { of: readonly string[] }) => {
     </section>
   );
 };
+ApiReference.displayName = 'ApiReference';
 
 export { ApiReference };

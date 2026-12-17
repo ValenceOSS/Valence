@@ -1,6 +1,7 @@
 import { Popover as BasePopover } from '@base-ui/react/popover';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { closeMorph, openMorph } from '@ValenceLabs/core/components/Dropdown/morph';
+import { closeMorph } from '@ValenceLabs/core/components/Dropdown/closeMorph';
+import { openMorph } from '@ValenceLabs/core/components/Dropdown/openMorph';
 import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteadyAnchor';
 import type { PopoverProps } from './Popover.types';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';

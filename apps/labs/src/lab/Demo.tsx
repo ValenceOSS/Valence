@@ -15,6 +15,7 @@ import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
 import '@ValenceLabsSite/styles/demo.css';
 
 const FOLDED = 4;
+
 const REPO = 'https://github.com/ValenceOSS/Valence/blob/main/apps/labs/src/pages/';
 
 const slugOf = (words: string) =>
@@ -121,23 +122,6 @@ const Demo = ({
     </div>
   );
 };
+Demo.displayName = 'Demo';
 
-const Row = ({ children }: { children: ReactNode }) => <div className="row">{children}</div>;
-
-const Section = ({
-  title,
-  children,
-  note,
-}: {
-  title: string;
-  note?: ReactNode | undefined;
-  children: ReactNode;
-}) => (
-  <section className="lab-section">
-    <h2>{title}</h2>
-    {note ? <p className="note">{note}</p> : null}
-    <div className="demos">{children}</div>
-  </section>
-);
-
-export { Demo, Row, Section };
+export { Demo };

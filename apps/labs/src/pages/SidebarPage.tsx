@@ -43,7 +43,8 @@ import {
 } from '@keyline-icons/react/fill';
 import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Sidebar } from '@ValenceLabs/core/components/Sidebar/Sidebar';
 import type {
   SidebarGroupData,
@@ -176,6 +177,7 @@ const AppSection = () => {
     </Section>
   );
 };
+AppSection.displayName = 'AppSection';
 
 const SETTINGS: readonly SidebarGroupData[] = [
   {
@@ -271,6 +273,7 @@ const CardsSection = () => {
     </Section>
   );
 };
+CardsSection.displayName = 'CardsSection';
 
 const TopSection = () => {
   const [place, setPlace] = useState('overview');
@@ -307,6 +310,7 @@ const TopSection = () => {
     </Section>
   );
 };
+TopSection.displayName = 'TopSection';
 
 const SidebarPage = () => (
   <>

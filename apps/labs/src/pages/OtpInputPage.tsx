@@ -3,7 +3,8 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { OtpInput } from '@ValenceLabs/core/components/OtpInput/OtpInput';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const SignInCode = () => {
   const [code, setCode] = useState('');
@@ -34,6 +35,7 @@ const SignInCode = () => {
     </Field>
   );
 };
+SignInCode.displayName = 'SignInCode';
 
 const OtpInputPage = () => {
   const [pin, setPin] = useState('');
@@ -121,5 +123,6 @@ const OtpInputPage = () => {
     </>
   );
 };
+OtpInputPage.displayName = 'OtpInputPage';
 
 export { OtpInputPage };

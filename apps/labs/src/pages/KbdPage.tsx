@@ -1,5 +1,6 @@
 import { Kbd } from '@ValenceLabs/core/components/Kbd/Kbd';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const KbdPage = () => (
   <>
@@ -81,5 +82,6 @@ const KbdPage = () => (
     </Section>
   </>
 );
+KbdPage.displayName = 'KbdPage';
 
 export { KbdPage };

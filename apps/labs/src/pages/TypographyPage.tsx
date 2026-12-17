@@ -1,4 +1,5 @@
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import '@ValenceLabsSite/styles/typography.css';
 
 const SCALE = [

@@ -1,11 +1,14 @@
 import { Pause } from '@keyline-icons/react/fill';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { RailCard } from '@ValenceLabs/core/components/RailCard/RailCard';
-import { FILMS, filmOf } from '@ValenceLabsSite/pages/media/films';
+import { FILMS } from '@ValenceLabsSite/pages/media/FILMS';
+import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
 import { FilmCard } from '@ValenceLabsSite/pages/media/FilmCard';
-import { PosterTile, StillTile } from '@ValenceLabsSite/pages/media/MediaTiles';
-import { TitleDetails } from '@ValenceLabsSite/pages/media/TitlePreview';
+import { PosterTile } from '@ValenceLabsSite/pages/media/PosterTile';
+import { StillTile } from '@ValenceLabsSite/pages/media/StillTile';
+import { TitleDetails } from '@ValenceLabsSite/pages/media/TitleDetails';
 import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import '@ValenceLabsSite/pages/media/media.css';
 
@@ -67,5 +70,6 @@ const RailCardPage = () => (
     </Section>
   </>
 );
+RailCardPage.displayName = 'RailCardPage';
 
 export { RailCardPage };

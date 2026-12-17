@@ -2,9 +2,10 @@ import { Pause, Play } from '@keyline-icons/react/fill';
 import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { RailCard } from '@ValenceLabs/core/components/RailCard/RailCard';
-import type { Film } from './films';
-import { PosterTile, StillTile } from './MediaTiles';
-import { TitleDetails } from './TitlePreview';
+import type { Film } from './Film.types';
+import { PosterTile } from './PosterTile';
+import { StillTile } from './StillTile';
+import { TitleDetails } from './TitleDetails';
 
 const PreviewPause = () => {
   const [paused, setPaused] = useState(false);
@@ -19,6 +20,7 @@ const PreviewPause = () => {
     />
   );
 };
+PreviewPause.displayName = 'PreviewPause';
 
 const FilmCard = ({
   film,
@@ -41,5 +43,6 @@ const FilmCard = ({
     )}
   </RailCard>
 );
+FilmCard.displayName = 'FilmCard';
 
 export { FilmCard };

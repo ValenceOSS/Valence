@@ -1,5 +1,12 @@
-import { Extension, Mark, Node, markInputRule, markPasteRule, mergeAttributes } from '@tiptap/core';
-import type { AnyExtension } from '@tiptap/core';
+import {
+  Extension,
+  Mark,
+  Node,
+  markInputRule,
+  markPasteRule,
+  mergeAttributes,
+  type AnyExtension,
+} from '@tiptap/core';
 import { Plugin } from '@tiptap/pm/state';
 import { StarterKit } from '@tiptap/starter-kit';
 import { isWebAddress } from '@ValenceCore/functions/isWebAddress';

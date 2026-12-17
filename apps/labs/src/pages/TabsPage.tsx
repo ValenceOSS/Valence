@@ -42,7 +42,8 @@ import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
 import { TabNav } from '@ValenceLabs/core/components/TabNav/TabNav';
 import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
 import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import './admin-lab.css';
 
@@ -290,5 +291,6 @@ const TabsPage = () => {
     </>
   );
 };
+TabsPage.displayName = 'TabsPage';
 
 export { TabsPage };

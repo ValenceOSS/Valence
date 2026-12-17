@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { TickRail } from '@ValenceLabs/core/components/TickRail/TickRail';
 import '@ValenceLabsSite/styles/tick-rail-demo.css';
 

@@ -9,20 +9,18 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { useDropdown } from '@ValenceLabs/core/components/Dropdown/DropdownContext';
-import {
-  closeAt,
-  closeMorph,
-  openAt,
-  openMorph,
-  subClose,
-  subOpen,
-} from '@ValenceLabs/core/components/Dropdown/morph';
+import { useDropdown } from '@ValenceLabs/core/components/Dropdown/useDropdown';
+import { closeAt } from '@ValenceLabs/core/components/Dropdown/closeAt';
+import { closeMorph } from '@ValenceLabs/core/components/Dropdown/closeMorph';
+import { openAt } from '@ValenceLabs/core/components/Dropdown/openAt';
+import { openMorph } from '@ValenceLabs/core/components/Dropdown/openMorph';
+import { subClose } from '@ValenceLabs/core/components/Dropdown/subClose';
+import { subOpen } from '@ValenceLabs/core/components/Dropdown/subOpen';
 
 const ParentPopup = createContext('');
 import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteadyAnchor';
 import { useHighlightPill } from '@ValenceLabs/core/components/Dropdown/useHighlightPill';
-import { eventKey } from '@ValenceLabs/core/components/Dropdown/shortcutKey';
+import { eventKey } from '@ValenceLabs/core/components/Dropdown/eventKey';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 
 type DropdownPopupProps = {

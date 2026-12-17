@@ -1,7 +1,7 @@
 import { Radio as BaseRadio } from '@base-ui/react/radio';
 import { Check } from '@keyline-icons/react';
 import { useId } from 'react';
-import { useRadioLook } from '@ValenceLabs/core/components/RadioGroup/RadioGroupContext';
+import { useRadioLook } from '@ValenceLabs/core/components/RadioGroup/useRadioLook';
 import type { RadioProps } from '@ValenceLabs/core/components/RadioGroup/RadioGroup.types';
 
 /** One option of a RadioGroup, drawn in the group's look. */

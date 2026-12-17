@@ -503,5 +503,6 @@ const ScreenAdminPage = () => {
     </div>
   );
 };
+ScreenAdminPage.displayName = 'ScreenAdminPage';
 
 export { ScreenAdminPage };

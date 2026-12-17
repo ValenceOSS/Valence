@@ -1,5 +1,6 @@
 import { Bell, Globe, Moon, Subtitles } from '@keyline-icons/react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
@@ -53,6 +54,7 @@ const Settings = () => (
     </ListRow>
   </List>
 );
+Settings.displayName = 'Settings';
 
 const ListPage = () => (
   <Section

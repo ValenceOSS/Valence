@@ -1,9 +1,10 @@
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { closeMorph, openMorph } from '@ValenceLabs/core/components/Dropdown/morph';
+import { closeMorph } from '@ValenceLabs/core/components/Dropdown/closeMorph';
+import { openMorph } from '@ValenceLabs/core/components/Dropdown/openMorph';
 import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteadyAnchor';
 import type { PreviewCardProps } from './PreviewCard.types';
-import { usePreviewCardGroup } from './PreviewCardGroupContext';
+import { usePreviewCardGroup } from './usePreviewCardGroup';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 import './preview-card.css';
 

@@ -2,7 +2,8 @@ import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
 import { useState } from 'react';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { RichTextInput } from '@ValenceLabs/core/components/RichTextInput/RichTextInput';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 
 const START =
   '**Maintenance tonight** from 10pm.\n> Downloads pause while it runs.\n- Watch history is kept\n- Visit https://valence.example/status for updates';
@@ -77,5 +78,6 @@ const RichTextInputPage = () => {
     </>
   );
 };
+RichTextInputPage.displayName = 'RichTextInputPage';
 
 export { RichTextInputPage };

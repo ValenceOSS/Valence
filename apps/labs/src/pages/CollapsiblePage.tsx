@@ -1,5 +1,6 @@
 import { Settings } from '@keyline-icons/react';
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Accordion } from '@ValenceLabs/core/components/Accordion/Accordion';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { Collapsible } from '@ValenceLabs/core/components/Collapsible/Collapsible';

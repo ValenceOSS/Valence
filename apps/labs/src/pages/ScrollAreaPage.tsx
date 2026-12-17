@@ -1,4 +1,5 @@
-import { Demo, Section } from '@ValenceLabsSite/lab/Demo';
+import { Demo } from '@ValenceLabsSite/lab/Demo';
+import { Section } from '@ValenceLabsSite/lab/Section';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
