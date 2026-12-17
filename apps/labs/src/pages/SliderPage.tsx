@@ -1,0 +1,50 @@
+import { useState } from 'react';
+import { Field } from '../ui/Field/Field';
+import { Slider } from '../ui/Slider/Slider';
+import { Demo, Section } from '../lab/Demo';
+
+const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+
+const CHAPTERS = [{ at: 0, name: 'Opening' }, { at: 610, name: 'The signal' }, { at: 1480, name: 'Heptapods' }, { at: 2150, name: 'Non-zero-sum' }];
+const chapterAt = (v: number) => [...CHAPTERS].reverse().find((c) => v >= c.at)?.name ?? '';
+
+const SliderPage = () => {
+  const [volume, setVolume] = useState(60);
+  const [years, setYears] = useState<[number, number]>([1990, 2010]);
+  const [committed, setCommitted] = useState<number | null>(null);
+  return (
+    <>
+      <Section title="One value" note="Slider is Base UI's Slider. The track swells under the pointer and the handle stretches with the speed it's dragged, then settles, as today's Slider does. valueLabel names the value above the handle while it's pointed at, focused or dragged, without a tooltip's delay; arrow keys step it, Page keys jump, Home and End go to the ends.">
+        <Demo title="Volume" wide>
+          <Field label="Volume" description={`${volume}%`}>
+            <Slider aria-label="Volume" max={100} value={volume} onValueChange={setVolume} valueLabel={(v) => `${v}%`} />
+          </Field>
+        </Demo>
+        <Demo title="Committed on release" wide>
+          <Field label="Subtitle delay" description={committed === null ? 'Drag and let go.' : `Set to ${committed} ms when you let go.`}>
+            <Slider aria-label="Subtitle delay" min={-2000} max={2000} step={50} defaultValue={0} notches={[0]} valueLabel={(v) => `${v > 0 ? '+' : ''}${v} ms`} onValueCommit={setCommitted} />
+          </Field>
+        </Demo>
+      </Section>
+      <Section title="A range" note="range with two handles replaces RangeSlider. Each handle has its own name for screen readers, and they can't cross.">
+        <Demo title="Release years" wide>
+          <Field label="Released between" description={`${years[0]} and ${years[1]}`}>
+            <Slider range aria-label="Released between" handleLabels={['From', 'To']} min={1920} max={2026} value={years} onValueChange={setYears} valueLabel={(v) => String(v)} />
+          </Field>
+        </Demo>
+      </Section>
+      <Section title="In a player" note="The player's seek bar, as today: notches split the track into chapters, the piece under the pointer brightens and bulges like liquid around it, a line marks where you're pointing, and renderPreview shows the time and chapter there. stretches mark parts such as an intro. slim and revealHandle are for compact bars; tone='overlay' is for over video.">
+        <Demo title="Seek bar" wide>
+          <div className="sl-video">
+            <Slider aria-label="Move through Arrival" tone="overlay" max={2700} defaultValue={620} stretches={[{ from: 40, to: 130 }]} notches={CHAPTERS.slice(1).map((c) => c.at)} renderPreview={(v) => <span className="sl-preview"><b>{time(v)}</b><span>{chapterAt(v)}</span></span>} />
+          </div>
+        </Demo>
+        <Demo title="Disabled" wide>
+          <Slider aria-label="Disabled" max={10} defaultValue={4} disabled />
+        </Demo>
+      </Section>
+    </>
+  );
+};
+
+export { SliderPage };

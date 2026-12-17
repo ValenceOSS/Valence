@@ -1,0 +1,13 @@
+.api-part{display:grid;gap:16px;padding:20px}
+.api-about{margin:0;font-size:15px;line-height:1.6;color:color-mix(in oklab,var(--color-text) 66%,transparent)}
+.api-base{display:grid;gap:12px;padding-top:20px;border-top:1px solid var(--color-border)}
+.api-part h3,.api-base h3{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;font-weight:600}
+.api-part h3 code{font-size:14px}
+.api-name{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.api-type{white-space:normal;overflow-wrap:anywhere}
+.api-none{color:var(--color-muted)}
+.api-attrs,.api-keys{display:inline-flex;flex-wrap:wrap;gap:4px}
+.api-docs{margin-inline-start:auto;font-size:13px;font-weight:500}
+.v-card-actions .v-link{font-size:13px;padding-inline-end:8px}
+.api-part .v-table-grid td{white-space:normal;overflow:visible;padding-block:10px;line-height:1.5;vertical-align:top}
+.api-part .v-table-grid td:has(> code:only-child),.api-part .v-table-grid td:has(> .api-name){vertical-align:top}

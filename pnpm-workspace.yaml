@@ -3,6 +3,7 @@ packages:
   - 'apps/mobile'
   - 'apps/docs'
   - 'apps/kodi'
+  - 'apps/labs'
   - 'apps/landing'
   - 'apps/metrics'
   - 'apps/web'

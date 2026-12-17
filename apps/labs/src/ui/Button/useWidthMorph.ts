@@ -1,0 +1,29 @@
+import { useCallback, useLayoutEffect, useRef, type Ref } from 'react';
+
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** A ref that eases an element's width to its new size whenever its content changes what that size is. */
+const useWidthMorph = <T extends HTMLElement>(outer?: Ref<T>, on = true) => {
+  const node = useRef<T | null>(null);
+  const last = useRef<number | null>(null);
+  const ref = useCallback((el: T | null) => {
+    node.current = el;
+    if (typeof outer === 'function') outer(el);
+    else if (outer) outer.current = el;
+  }, [outer]);
+  useLayoutEffect(() => {
+    const el = node.current;
+    if (el === null || !on) return;
+    const running = el.getAnimations().find((a) => a.id === 'v-width');
+    const from = running ? el.getBoundingClientRect().width : last.current;
+    running?.cancel();
+    const to = el.getBoundingClientRect().width;
+    last.current = to;
+    if (from === null || Math.abs(from - to) < 0.5 || reduced()) return;
+    const anim = el.animate([{ width: `${from}px`, overflow: 'hidden' }, { width: `${to}px`, overflow: 'hidden' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
+    anim.id = 'v-width';
+  });
+  return ref;
+};
+
+export { useWidthMorph };

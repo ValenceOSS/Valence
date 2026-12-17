@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@font-face{font-family:'Outfit';src:url('../fonts/Outfit-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Clash Grotesk';src:url('../fonts/ClashGrotesk-Variable.woff2') format('woff2');font-weight:200 700;font-display:swap}
+
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-mist: #f2f2f4;
+  --color-fog: #d7d7d9;
+  --color-stone: #848486;
+  --color-ink: #1e1e20;
+  --color-void: #090909;
+  --color-carbon: #1a1a1a;
+  --color-onyx: #121212;
+  --color-coal: #151515;
+  --color-graphite: #272727;
+  --color-ash: #737373;
+  --color-cloud: #ebebeb;
+
+  --color-blurple: #456af6;
+  --color-blurple-ink: #3c5de8;
+  --color-blurple-50: #ebecf4;
+  --color-blurple-100: #bac6f4;
+  --color-blurple-200: #8aa0f6;
+  --color-blurple-300: #6280f5;
+  --color-blurple-400: #4367ee;
+  --color-blurple-500: #3754c0;
+  --color-blurple-600: #2a3e8b;
+  --color-blurple-700: #192348;
+  --color-blurple-800: #0b0c12;
+
+  --color-mint: #69ff91;
+  --color-mint-mark: #4cbd6a;
+  --color-mint-ink: #327a45;
+  --color-mint-deep: #2d713f;
+  --color-lemon: #ffdd4f;
+  --color-lemon-mark: #c9a332;
+  --color-lemon-ink: #85650f;
+  --color-lemon-deep: #6e5410;
+  --color-peach: #ffac69;
+  --color-peach-mark: #bd814c;
+  --color-peach-ink: #91623b;
+  --color-peach-deep: #6e4520;
+  --color-coral: #ff6969;
+  --color-coral-mark: #bd4c4c;
+  --color-coral-ink: #b54a4a;
+  --color-coral-deep: #562222;
+  --color-periwinkle: #6978ff;
+  --color-periwinkle-mark: #4c6cbd;
+  --color-periwinkle-ink: #5662d1;
+  --color-periwinkle-deep: #151e34;
+
+  --color-surface: light-dark(var(--color-mist), var(--color-void));
+  --color-raised: light-dark(var(--color-white), var(--color-carbon));
+  --color-frame: light-dark(var(--color-white), var(--color-onyx));
+  --color-panel: light-dark(var(--color-white), var(--color-carbon));
+  --color-field: light-dark(var(--color-white), var(--color-coal));
+  --color-panel-card: light-dark(rgb(30 30 32 / .05), var(--color-coal));
+  --color-border: light-dark(var(--color-fog), var(--color-graphite));
+  --color-text: light-dark(var(--color-ink), var(--color-cloud));
+  --color-muted: light-dark(var(--color-stone), var(--color-ash));
+  --color-primary: light-dark(var(--color-ink), var(--color-white));
+  --color-on-primary: light-dark(var(--color-white), var(--color-void));
+  --color-accent: light-dark(var(--color-blurple-ink), var(--color-blurple));
+  --color-wash: light-dark(rgb(30 30 32 / .06), rgb(255 255 255 / .1));
+  --color-wash-hover: light-dark(rgb(30 30 32 / .1), rgb(255 255 255 / .15));
+  --color-line: light-dark(rgb(215 215 217 / .7), rgb(255 255 255 / .1));
+  --color-ring: color-mix(in oklab, var(--color-text) 55%, transparent);
+
+  --color-success: var(--color-mint);
+  --color-success-mark: var(--color-mint-mark);
+  --color-success-ink: light-dark(var(--color-mint-ink), var(--color-mint));
+  --color-success-on:color-mix(in oklab,var(--color-mint) 24%,black);
+  --color-warning: var(--color-lemon);
+  --color-warning-mark: var(--color-lemon-mark);
+  --color-warning-ink: light-dark(var(--color-lemon-ink), var(--color-lemon));
+  --color-warning-on:color-mix(in oklab,var(--color-lemon) 24%,black);
+  --color-attention: var(--color-peach);
+  --color-attention-mark: var(--color-peach-mark);
+  --color-attention-ink: light-dark(var(--color-peach-ink), var(--color-peach));
+  --color-attention-on:color-mix(in oklab,var(--color-peach) 24%,black);
+  --color-error: var(--color-coral);
+  --color-error-mark: var(--color-coral-mark);
+  --color-error-ink: light-dark(var(--color-coral-ink), var(--color-coral));
+  --color-error-on:color-mix(in oklab,var(--color-coral) 24%,black);
+  --color-info: var(--color-periwinkle);
+  --color-info-mark: var(--color-periwinkle-mark);
+  --color-info-ink: light-dark(var(--color-periwinkle-ink), var(--color-periwinkle));
+  --color-info-on:color-mix(in oklab,var(--color-periwinkle) 24%,black);
+
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Clash Grotesk', 'Outfit', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+}
+
+:root{--round:.5;--shadow-raise:0 1px 2px light-dark(rgb(0 0 0/.1),rgb(0 0 0/.4)),0 8px 20px -6px light-dark(rgb(0 0 0/.28),rgb(0 0 0/.6));--focus-ring:2px solid var(--color-ring);--focus-offset:2px}
+:root{color-scheme:light dark;--r:10px;--bounce-ease:var(--ease-bounce);--bounce-dur:.45s;--out-ease:var(--ease-out);--sans:var(--font-sans);--display:var(--font-display);--mono:var(--font-mono)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+@supports (corner-shape:squircle){
+  *,::before,::after{corner-shape:squircle}
+  :where(.v-radio-dot,.v-radio-pip,.v-radio-check,.v-radio-swatch,.v-radio-swatch-ring,.v-colour-thumb,.v-otp-char,.v-file-spin,.v-side-count,.v-dot-pip,.v-dot-fill,.v-slider-knob,.v-stepper-dot,.v-switch-knob,.v-colour[data-shape=pill] .v-colour-swatch,.dot,.pg-ring,.ci-chip,.sb-avatar,.sb-logo){corner-shape:round}
+  [class*=spin],[class*=spin]::before,[class*=spin]::after,.v-btn[data-loading]::after,.dd-switch::after,.v-slider-track::before,.po-notes li[data-fresh]::before{corner-shape:round}
+}

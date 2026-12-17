@@ -1,0 +1,20 @@
+.v-kbd{display:inline-flex;flex-shrink:0;vertical-align:baseline;font:inherit}
+.v-kbd-keys{display:inline-flex;align-items:center;gap:3px}
+.v-kbd[data-size=sm] .v-kbd-keys{gap:2px}
+.v-kbd-key{--cap:var(--color-raised);--edge:color-mix(in oklab,var(--color-text) 16%,transparent);--ink:var(--color-muted);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;--k:22px;min-width:var(--k);height:var(--k);padding:0 7px;border-radius:calc(var(--k)*var(--round));background:var(--cap);color:var(--ink);font:600 11.5px/1 var(--font-sans);font-variant-numeric:tabular-nums;border:1px solid var(--edge)}
+.v-kbd[data-size=sm] .v-kbd-key{--k:18px;padding:0 5px;font-size:10.5px}
+.v-kbd[data-variant=outline] .v-kbd-key{--cap:transparent;--edge:color-mix(in oklab,var(--color-text) 28%,transparent)}
+.v-kbd[data-variant=dashed] .v-kbd-key{--cap:transparent;--edge:color-mix(in oklab,var(--color-text) 34%,transparent);border-style:dashed}
+.v-kbd[data-variant=ghost] .v-kbd-key{--cap:var(--color-wash);border-color:transparent}
+.v-kbd[data-tone=overlay][data-variant=outline] .v-kbd-key,.v-kbd[data-tone=overlay][data-variant=dashed] .v-kbd-key{--cap:transparent;--edge:rgb(255 255 255/.4)}
+.v-kbd[data-tone=overlay][data-variant=ghost] .v-kbd-key{--cap:rgb(255 255 255/.16)}
+.v-kbd-key:not([data-wide]){width:var(--k);padding:0}
+.v-kbd-key[data-wide]{letter-spacing:.02em}
+.v-kbd-key[data-symbol]{font-size:14px}
+.v-kbd[data-size=sm] .v-kbd-key[data-symbol]{font-size:12.5px}
+.v-kbd[data-look=plain] .v-kbd-key[data-symbol]{font-size:14px}
+.v-kbd[data-tone=overlay] .v-kbd-key{--cap:rgb(255 255 255/.14);--edge:rgb(255 255 255/.2);--ink:rgb(255 255 255/.85)}
+.v-kbd[data-look=plain] .v-kbd-keys{gap:.12em}
+.v-kbd[data-look=plain] .v-kbd-key{min-width:0;width:auto;height:auto;padding:0;background:none;border:0;color:var(--color-muted);font:600 12.5px/1 var(--font-sans);letter-spacing:.04em}
+.v-kbd[data-look=plain][data-tone=overlay] .v-kbd-key{color:rgb(255 255 255/.7)}
+.v-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

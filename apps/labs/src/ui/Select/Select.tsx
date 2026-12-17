@@ -1,0 +1,112 @@
+import { Select as BaseSelect } from '@base-ui/react/select';
+import { ChevronsUpDown } from '@keyline-icons/react/fill';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { closeMorph, openMorph, overlaps } from '../Dropdown/morph';
+import { steadyAnchor } from '../Dropdown/steadyAnchor';
+import { useHighlightPill } from '../Dropdown/useHighlightPill';
+import { useInputGroup } from '../InputGroup/InputGroupContext';
+import { optionsOf, type Option } from './optionsOf';
+import type { MultiSelectProps, SelectProps } from './Select.types';
+import '../Input/input.css';
+import '../Dropdown/dropdown.css';
+import './select.css';
+
+const face = (option: Option | undefined, showDetail: boolean) =>
+  option === undefined ? null : (
+    <>
+      {option.icon ? <option.icon className="v-select-ic" aria-hidden="true" /> : null}
+      <span className="v-select-text">{option.children}</span>
+      {showDetail && option.detail !== undefined ? <span className="v-select-detail">{option.detail}</span> : null}
+    </>
+  );
+
+const baseOf = <P extends SelectProps | MultiSelectProps>(p: P) => {
+  const { size, shape, shadow, icon, placeholder, showDetail, className, children, open, onOpenChange, multiple, ...base } = p;
+  return base;
+};
+
+/** One choice, or several, picked from a list that grows out of a box drawn like an Input. */
+const Select = (props: SelectProps | MultiSelectProps) => {
+  const { size: sizeProp, shape: shapeProp, shadow = false, icon: Icon, placeholder, showDetail = false, className, children, open: openProp, onOpenChange } = props;
+  const group = useInputGroup();
+  const size = sizeProp ?? group?.size ?? 'md';
+  const shape = shapeProp ?? group?.shape ?? 'rounded';
+  const options = useMemo(() => optionsOf(children), [children]);
+  const byValue = useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);
+  const items = useMemo(() => Object.fromEntries(options.map((o) => [o.value, o.children])), [options]);
+  const [inner, setInner] = useState(false);
+  const open = openProp ?? inner;
+  const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const pill = useRef<HTMLSpanElement | null>(null);
+  const steady = useMemo(() => steadyAnchor({ current: trigger }), [trigger]);
+  const opened = useRef(false);
+  const byPointer = useRef(false);
+  useHighlightPill(el, pill);
+  useLayoutEffect(() => {
+    if (!el || !trigger) return undefined;
+    if (open) {
+      if (opened.current) return undefined;
+      opened.current = true;
+      if (byPointer.current) el.setAttribute('data-pointer-open', '');
+      byPointer.current = false;
+      el.style.opacity = '0';
+      requestAnimationFrame(() => {
+        el.style.opacity = '';
+        if (!opened.current) return;
+        if (!overlaps(el.getBoundingClientRect(), trigger.getBoundingClientRect())) trigger.setAttribute('data-anchor', '');
+        openMorph(el, trigger);
+      });
+      return undefined;
+    }
+    if (!opened.current) return undefined;
+    opened.current = false;
+    closeMorph(el, trigger).finished.then(() => trigger.removeAttribute('data-anchor'), () => undefined);
+    return undefined;
+  }, [open, el, trigger]);
+  const handleOpen = (next: boolean, details: Parameters<NonNullable<SelectProps['onOpenChange']>>[1]) => {
+    if (next && props.readOnly) return;
+    setInner(next);
+    onOpenChange?.(next, details);
+  };
+  const look = {
+    className: ['v-input', 'v-select', className].filter(Boolean).join(' '),
+    'data-size': size,
+    'data-shape': shape,
+    'data-shadow': shadow || undefined,
+    ref: setTrigger,
+    onPointerDown: () => { byPointer.current = true; },
+    onKeyDown: () => { byPointer.current = false; },
+  };
+  const value = (
+    <BaseSelect.Value className="v-select-value">
+      {(v: string | string[] | null) => {
+        if (v === null || (Array.isArray(v) && v.length === 0)) return <span className="v-select-placeholder">{placeholder}</span>;
+        if (Array.isArray(v)) return <span className="v-select-text">{v.map((x) => byValue.get(x)?.children ?? x).join(', ')}</span>;
+        return face(byValue.get(v), showDetail);
+      }}
+    </BaseSelect.Value>
+  );
+  const body = (
+    <>
+      <BaseSelect.Trigger {...look}>
+        {Icon === undefined ? null : <Icon className="v-input-icon" aria-hidden="true" />}
+        {value}
+        <BaseSelect.Icon className="v-select-chev"><ChevronsUpDown aria-hidden="true" /></BaseSelect.Icon>
+      </BaseSelect.Trigger>
+      <BaseSelect.Portal>
+        <BaseSelect.Positioner anchor={steady} className="dd-pos" sideOffset={6} align="start" alignItemWithTrigger={false}>
+          <BaseSelect.Popup ref={setEl} className="dd-popup v-select-popup">
+            <BaseSelect.List className="v-select-list">{children}</BaseSelect.List>
+            <span ref={pill} className="dd-hl" aria-hidden="true" />
+          </BaseSelect.Popup>
+        </BaseSelect.Positioner>
+      </BaseSelect.Portal>
+    </>
+  );
+  if (props.multiple === true) return <BaseSelect.Root<string, true> {...baseOf(props)} multiple items={items} open={open} onOpenChange={handleOpen}>{body}</BaseSelect.Root>;
+  return <BaseSelect.Root<string, false> {...baseOf(props)} items={items} open={open} onOpenChange={handleOpen}>{body}</BaseSelect.Root>;
+};
+Select.displayName = 'Select';
+
+export { Select };

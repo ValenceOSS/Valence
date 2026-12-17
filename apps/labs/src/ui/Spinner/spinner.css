@@ -1,0 +1,25 @@
+.v-spinner{--size:24px;--amount:0;display:inline-flex;flex:none;width:var(--size);height:var(--size);color:currentColor;vertical-align:middle}
+.v-spinner[data-size=xs]{--size:12px}
+.v-spinner[data-size=sm]{--size:16px}
+.v-spinner[data-size=lg]{--size:32px}
+.v-spinner svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.v-spinner[data-size=xs] svg{stroke-width:2.75}
+.v-spinner-track{opacity:0;transition:opacity .3s ease}
+.v-spinner[data-known] .v-spinner-track{opacity:.18}
+.v-spinner-turn{transform-origin:12px 12px;transform:rotate(-90deg);animation:v-spinner-turn 1.1s linear infinite;animation-play-state:paused}
+.v-spinner[data-status=running]:not([data-known]) .v-spinner-turn,.v-spinner[data-status=pending] .v-spinner-turn{animation-play-state:running}
+.v-spinner[data-status=pending] .v-spinner-turn{animation-duration:6s}
+.v-spinner-arc{stroke-dasharray:.68 1;transition:stroke-dasharray .35s cubic-bezier(.77,0,.175,1),color .3s ease}
+.v-spinner[data-known] .v-spinner-turn{animation:none}
+.v-spinner[data-known] .v-spinner-arc{stroke-dasharray:var(--amount) 1}
+.v-spinner[data-status=pending] .v-spinner-arc{stroke-dasharray:.035 .09;opacity:.55}
+.v-spinner:is([data-status=done],[data-status=failed],[data-status=cancelled]) .v-spinner-arc{stroke-dasharray:1 0}
+.v-spinner[data-status=done]{color:var(--color-success-ink)}
+.v-spinner[data-status=failed]{color:var(--color-error-ink)}
+.v-spinner[data-status=cancelled]{color:var(--color-muted)}
+.v-spinner-glyph{stroke-dasharray:1 2;stroke-dashoffset:1.05;opacity:0;transition:stroke-dashoffset .16s cubic-bezier(.23,1,.32,1),opacity 0s linear .16s}
+.v-spinner[data-status=done] [data-glyph=done],.v-spinner[data-status=failed] [data-glyph=failed],.v-spinner[data-status=cancelled] [data-glyph=cancelled]{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .24s cubic-bezier(.23,1,.32,1) .12s,opacity 0s linear .12s}
+.v-spinner-center{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:64px;padding:24px}
+.v-spinner-center[data-center=page]{min-height:calc(100svh - 12rem)}
+@keyframes v-spinner-turn{to{transform:rotate(270deg)}}
+@media(prefers-reduced-motion:reduce){.v-spinner-turn{animation-duration:3s}.v-spinner-arc,.v-spinner-glyph{transition:opacity .2s ease}.v-spinner-glyph{stroke-dashoffset:0}}

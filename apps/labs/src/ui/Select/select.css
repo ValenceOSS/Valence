@@ -1,0 +1,27 @@
+.v-select{cursor:pointer;text-align:start;user-select:none;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s ease,background-color .15s ease,outline-color .15s ease,transform var(--bounce-dur) var(--bounce-ease)}
+.v-select:active:not([data-disabled]){transform:scale(.97);transition-duration:.15s,.15s,.15s,.1s}
+.v-select:focus-visible{outline:var(--focus-ring)}
+.v-select[data-popup-open]{--edge:color-mix(in srgb,var(--color-text) 40%,transparent)}
+.v-select[data-invalid]{--edge:var(--color-error-mark)}
+.v-select[data-invalid]:focus-visible{outline-color:var(--color-error-mark)}
+.v-select[data-disabled]{background:var(--color-wash);--edge:transparent;color:var(--color-muted);cursor:not-allowed}
+.v-select[data-readonly]{background:var(--color-wash);--edge:transparent;cursor:default}
+.v-select[data-anchor]{z-index:60}
+.v-select-value{flex:1;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden}
+.v-select-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-select-detail{flex:none;margin-inline-start:auto;color:var(--color-muted);font-size:calc(var(--fs)*.92)}
+.v-select-placeholder{color:var(--color-muted)}
+.v-select-ic{flex:none;width:calc(var(--fs)*1.15);height:calc(var(--fs)*1.15)}
+.v-select-chev{flex:none;display:flex;margin-inline-end:calc(var(--px)*-.25);color:var(--color-muted)}
+.v-select-chev svg{width:calc(var(--fs)*1.05);height:calc(var(--fs)*1.05)}
+.v-select-popup{min-width:var(--anchor-width);max-height:min(var(--available-height),360px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.v-select-list{display:grid;outline:none}
+.dd-popup>.v-select-list{animation:none}
+.v-select-list>*{animation:rise .25s ease-out both;animation-delay:calc((sibling-index() - 1) * 30ms)}
+@media(prefers-reduced-motion:reduce){.v-select-list>*{animation-name:fade}}
+.dd-detail{margin-inline-start:auto;padding-inline-start:16px;color:var(--color-muted);font-size:12.5px}
+.dd-detail+.dd-end{margin-inline-start:8px}
+.v-select[data-readonly]{cursor:default;user-select:none}
+.v-select[data-readonly]:active{transform:none}
+.v-select[data-readonly] .v-select-chev{display:none}
+@media(hover:hover) and (pointer:fine){.v-select[data-readonly]:hover{--edge:transparent}}

@@ -1,0 +1,14 @@
+.v-section{display:flex;flex-direction:column;gap:12px;min-width:0;font-family:var(--font-sans);color:var(--color-text)}
+.v-section-head{display:grid;gap:4px;border-bottom:1px solid var(--color-border)}
+.v-section-head[data-tabbed]{gap:2px}
+.v-section-headline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:32px;padding-bottom:6px}
+.v-section-head[data-tabbed] .v-section-headline{padding-bottom:0}
+.v-section-tabs{margin-bottom:-1px}
+.v-section>.v-section-head .v-section-title{margin:0;font-family:var(--font-sans);font-size:12px;font-weight:500;line-height:16px;letter-spacing:0;color:var(--color-muted)}
+.v-section[data-size=shelf]{gap:16px}
+.v-section[data-size=shelf]>.v-section-head{border-bottom:0}
+.v-section[data-size=shelf] .v-section-headline{padding-bottom:0}
+.v-section[data-size=shelf]>.v-section-head .v-section-title{font-size:20px;font-weight:600;line-height:28px;letter-spacing:-.01em;color:var(--color-text)}
+.v-section-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.v-section-well{flex:1;min-height:0}
+.v-section-actions a{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}

@@ -1,0 +1,21 @@
+import { ChevronRight } from '@keyline-icons/react';
+import { Button } from '../Button/Button';
+import type { RowOpenerProps } from './DataTable.types';
+
+/** The chevron that opens a row onto the rows beneath it, turning as it does. */
+const RowOpener = ({ open, label, onToggle }: RowOpenerProps) => (
+  <Button
+    variant="ghost"
+    size="xs"
+    icon={ChevronRight}
+    label={label}
+    tooltip={false}
+    aria-expanded={open}
+    className="v-table-opener"
+    data-open={open ? '' : undefined}
+    onClick={(event) => { event.stopPropagation(); onToggle(); }}
+  />
+);
+RowOpener.displayName = 'RowOpener';
+
+export { RowOpener };

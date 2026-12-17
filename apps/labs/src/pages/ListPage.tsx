@@ -1,0 +1,77 @@
+import { Bell, Globe, Moon, Subtitles } from '@keyline-icons/react';
+import { Demo, Section } from '../lab/Demo';
+import { Button } from '../ui/Button/Button';
+import { Card } from '../ui/Card/Card';
+import { Field } from '../ui/Field/Field';
+import { Input } from '../ui/Input/Input';
+import { List } from '../ui/List/List';
+import { ListFact } from '../ui/List/ListFact';
+import { ListGroup } from '../ui/List/ListGroup';
+import { ListHeading } from '../ui/List/ListHeading';
+import { ListNote } from '../ui/List/ListNote';
+import { ListRow } from '../ui/List/ListRow';
+import { Select } from '../ui/Select/Select';
+import { SelectItem } from '../ui/Select/SelectItem';
+import { Switch } from '../ui/Switch/Switch';
+
+const Settings = () => (
+  <List>
+    <ListRow icon={Moon} title="Autoplay next episode" description="Starts the next one after a short countdown.">
+      <Switch label="Autoplay next episode" hideLabel defaultChecked />
+    </ListRow>
+    <ListRow icon={Subtitles} title="Subtitle language" description="Used when a film has more than one.">
+      <Select defaultValue="en" size="sm"><SelectItem value="en">English</SelectItem><SelectItem value="fr">French</SelectItem><SelectItem value="ja">Japanese</SelectItem></Select>
+    </ListRow>
+    <ListRow icon={Bell} title="Notifications" description="New episodes, finished downloads and failed scans." marked>
+      <Button size="sm" variant="secondary">Choose…</Button>
+    </ListRow>
+    <ListRow icon={Globe} title="Remote access" description="Watch away from home through valence.app.">
+      <Switch label="Remote access" hideLabel />
+    </ListRow>
+  </List>
+);
+
+const ListPage = () => (
+  <Section title="List" note="List replaces SettingList, SettingRow, SettingGroup, InfoRow, InfoHeading and InfoNote. A List stacks rows with a hairline between them and nothing around them, so a panel reads as one thing rather than a column of cards. A ListRow says one setting in two lines and is answered on the right; when the list is narrow the control moves beneath the words rather than squeezing them a word wide, though a switch is small enough to stay beside them. The row itself isn't pressable, so there's one press target per row; marked puts a small dot after the title for a setting that wants attention. ListGroup is a setting answered in several fields, side by side where there's room, as a fieldset. ListFact, ListHeading and ListNote make an information card: facts quietly labelled at the start with values at the end, a heading line, and a note qualifying them.">
+    <Demo title="Settings in a card" wide>
+      <Card title="Playback" className="ls-card"><Settings /></Card>
+    </Demo>
+    <Demo title="Inset, running to a flush card’s edges" wide>
+      <Card title="Mail" padding="none" className="ls-card">
+        <List inset>
+          <ListRow title="Send email" description="For invitations and password resets."><Switch label="Send email" hideLabel defaultChecked /></ListRow>
+          <ListGroup title="Mail server" description="Where Valence sends from.">
+            <Field label="Host"><Input placeholder="smtp.example.com" /></Field>
+            <Field label="Port"><Input placeholder="587" inputMode="numeric" /></Field>
+            <Field label="Security"><Select defaultValue="tls"><SelectItem value="tls">STARTTLS</SelectItem><SelectItem value="ssl">SSL</SelectItem><SelectItem value="none">None</SelectItem></Select></Field>
+          </ListGroup>
+          <ListRow title="Test it" description="Sends one email to you."><Button size="sm" variant="secondary">Send a test</Button></ListRow>
+        </List>
+      </Card>
+    </Demo>
+    <Demo title="Narrow, as on a phone" wide>
+      <Card title="Playback" className="ls-narrow"><Settings /></Card>
+    </Demo>
+    <Demo title="An information card" wide>
+      <div className="ls-facts">
+        <Card look="raised" padding="sm">
+          <ListHeading>Read 2 minutes ago</ListHeading>
+          <ListFact label="Resolution">3840 × 2160</ListFact>
+          <ListFact label="Video">HEVC Main 10 · HDR10</ListFact>
+          <ListFact label="Audio">TrueHD 7.1 Atmos</ListFact>
+          <ListFact label="Size">18.4 GB</ListFact>
+          <ListNote>Plays directly on the living room TV; phones get a 1080p transcode.</ListNote>
+        </Card>
+        <Card look="raised" padding="sm">
+          <ListHeading>Tuesday, 21:00</ListHeading>
+          <ListFact label="Streams" swatch="var(--color-info)">4</ListFact>
+          <ListFact label="Transcodes" swatch="var(--color-attention)">2</ListFact>
+          <ListFact label="Bandwidth" swatch="var(--color-success)">38 Mb/s</ListFact>
+        </Card>
+      </div>
+    </Demo>
+  </Section>
+);
+ListPage.displayName = 'ListPage';
+
+export { ListPage };

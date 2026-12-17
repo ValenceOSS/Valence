@@ -1,0 +1,4 @@
+.v-mood{--bloom-strength:1;position:absolute;inset-inline:0;top:0;z-index:-1;height:min(140vh,100%);overflow:hidden;pointer-events:none}
+:root[data-theme=light] .v-mood,.light .v-mood{--bloom-strength:.9}
+.v-mood-orbs{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:var(--bloom-strength)}
+.v-mood-fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,transparent 38%,var(--mood-ground,var(--color-frame)) 96%)}

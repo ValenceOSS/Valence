@@ -1,0 +1,37 @@
+.v-check{--b:18px;--fs:14.5px;display:inline-flex;align-items:flex-start;gap:10px;color:var(--color-text);font:400 var(--fs)/1.35 var(--font-sans);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.v-check[data-size=sm]{--b:16px;--fs:13.5px;gap:8px}.v-check[data-size=lg]{--b:22px;--fs:16px;gap:12px}
+.v-check:not(:has(.v-check-desc)){align-items:center}
+.v-check-box{all:unset;box-sizing:border-box;position:relative;flex:none;display:grid;place-items:center;width:var(--b);height:var(--b);margin-top:calc((var(--fs)*1.35 - var(--b))/2);border-radius:calc(var(--b)*var(--round)*.6);background:var(--color-raised);box-shadow:inset 0 0 0 1px var(--edge,color-mix(in srgb,var(--color-text) 22%,transparent));color:var(--color-on-primary);transition:background-color .15s ease,box-shadow .15s ease,transform var(--bounce-dur) var(--bounce-ease)}
+.v-check:not(:has(.v-check-desc)) .v-check-box{margin-top:0}
+.v-check-box::after{content:"";position:absolute;inset:-8px}
+@media(hover:hover) and (pointer:fine){.v-check:not([data-disabled]):hover .v-check-box:not([data-checked]):not([data-indeterminate]){--edge:color-mix(in srgb,var(--color-text) 40%,transparent)}}
+.v-check:not([data-disabled]):active .v-check-box{transform:scale(.88);transition-duration:.15s,.15s,.1s}
+.v-check-box[data-checked],.v-check-box[data-indeterminate]{background:var(--color-primary);--edge:transparent}
+.v-check-box[data-checked],.v-check-box[data-indeterminate]{animation:v-check-pop .35s var(--bounce-ease)}
+@keyframes v-check-pop{40%{transform:scale(1.1)}}
+.v-check-box:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.v-check-box[data-invalid]:not([data-checked]){--edge:var(--color-error-mark)}
+.v-check-ind{display:grid;width:100%;height:100%}
+.v-check-ind svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.v-check-tick,.v-check-dash{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .1s ease-out}
+.v-check-ind[data-checked]:not([data-indeterminate]) .v-check-tick{stroke-dashoffset:0;transition:stroke-dashoffset .22s cubic-bezier(.23,1,.32,1) .05s}
+.v-check-ind[data-indeterminate] .v-check-dash{stroke-dashoffset:0;transition:stroke-dashoffset .18s cubic-bezier(.23,1,.32,1) .04s}
+.v-check-text{display:grid;gap:2px;min-width:0}
+.v-check-label{font-weight:500}
+.v-check-desc{font-size:calc(var(--fs)*.88);color:var(--color-muted);line-height:1.4}
+.v-check[data-disabled]{cursor:not-allowed;opacity:.5}
+.v-check:has(.v-check-box[data-readonly]){cursor:default}
+.v-check:has(.v-check-box[data-readonly]) .v-check-box{transform:none}
+.v-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.v-check[data-look=card]{display:flex;padding:12px 14px;border-radius:calc(48px*var(--round));background:var(--color-raised);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-text) 12%,transparent);transition:box-shadow .15s ease,background-color .15s ease,transform var(--bounce-dur) var(--bounce-ease)}
+.v-check[data-look=card] .v-check-text{order:-1;flex:1}
+@media(hover:hover) and (pointer:fine){.v-check[data-look=card]:not([data-disabled]):hover{background:color-mix(in srgb,var(--color-text) 4%,var(--color-raised))}}
+.v-check[data-look=card]:not([data-disabled]):active{transform:scale(.985)}
+.v-check[data-look=card]:has([data-checked]){box-shadow:inset 0 0 0 1.5px var(--color-text)}
+.v-check[data-look=card]:has(.v-check-box:focus-visible){outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.v-check[data-look=card] .v-check-box:focus-visible{outline:none}
+.v-check-group{display:grid;gap:8px}
+.v-check-items{display:grid;gap:10px}
+.v-check-group[data-look=grid] .v-check-items{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.v-check-items>.v-check[data-parent]{padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
+@media(prefers-reduced-motion:reduce){.v-check-box{animation:none!important}.v-check-tick,.v-check-dash{transition:none!important}}

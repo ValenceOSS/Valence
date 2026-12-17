@@ -1,0 +1,27 @@
+import { Badge } from '../Badge/Badge';
+import type { AgeRatingProps } from './AgeRating.types';
+import './age-rating.css';
+
+const PICTURES: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(import.meta.glob<string>('./ratings/*.png', { eager: true, import: 'default', query: '?url' })).map(([path, url]) => [path.replace(/^.*\/|\.png$/g, ''), url]),
+);
+
+const BOARD = { bbfc: 'BBFC', us: 'MPA', mpa: 'MPA', tv: 'TV Parental Guidelines', ifco: 'IFCO', acb: 'ACB', fsk: 'FSK', kijkwijzer: 'Kijkwijzer', icaa: 'ICAA' } as const;
+
+/** A title's age rating as the board that issued it publishes it, from the board's own artwork, or the rating written in an outline badge where there is no artwork for it. */
+const AgeRating = ({ rating, system = 'bbfc', size = 'md', className }: AgeRatingProps) => {
+  const board = system === 'us' ? 'mpa' : system;
+  const picture = PICTURES[`${board}-${rating.toLowerCase().replace(/[\s_]+/g, '-').replace(/^tv-/, '')}`];
+  const label = `Rated ${rating} by the ${BOARD[system]}`;
+  if (picture === undefined) {
+    return (
+      <span className={['v-age', className].filter(Boolean).join(' ')} data-size={size} role="img" aria-label={label}>
+        <Badge tone="outline" size={size === 'sm' ? 'sm' : 'md'}>{rating}</Badge>
+      </span>
+    );
+  }
+  return <img className={['v-age', className].filter(Boolean).join(' ')} data-size={size} src={picture} alt={label} draggable={false} />;
+};
+AgeRating.displayName = 'AgeRating';
+
+export { AgeRating };

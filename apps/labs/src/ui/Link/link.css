@@ -1,0 +1,21 @@
+.v-link{border-radius:4px;color:inherit;outline:none;-webkit-tap-highlight-color:transparent}
+.v-link:focus-visible{box-shadow:0 0 0 2px var(--color-ring)}
+.v-link[data-look=text]{color:var(--color-text)}
+.v-link:is([data-look=text],[data-look=muted]){--faint:color-mix(in oklab,currentColor 32%,transparent);--line:var(--color-text);position:relative;font-weight:550;text-decoration:underline 1.5px var(--faint);text-underline-offset:.28em;text-decoration-skip-ink:auto;transition:color .15s ease}
+.v-link:is([data-look=text],[data-look=muted])[data-text]::after{content:attr(data-text);position:absolute;inset:0;color:var(--line);-webkit-text-fill-color:transparent;white-space:nowrap;line-height:normal;text-decoration:underline 1.5px var(--line);text-underline-offset:.28em;text-decoration-skip-ink:auto;clip-path:inset(-.5em 100% -.5em 0);pointer-events:none;transition:clip-path .25s cubic-bezier(.23,1,.32,1)}
+[dir=rtl] .v-link[data-text]::after{clip-path:inset(-.5em 0 -.5em 100%)}
+.v-link[aria-current=page]::after{display:none}
+.v-link[data-look=muted]{--faint:transparent;color:var(--color-muted)}
+.v-link[aria-current=page]:is([data-look=text],[data-look=muted]){--faint:var(--line);color:var(--color-text)}
+.v-link-away{display:inline-block;width:1.05em;height:1.05em;margin-inline-start:.02em;vertical-align:-.08em;opacity:.6;transition:translate .2s cubic-bezier(.23,1,.32,1),opacity .15s ease}
+[dir=rtl] .v-link-away{scale:-1 1}
+.v-link:active{opacity:.75}
+@media(hover:hover) and (pointer:fine){
+  .v-link:is([data-look=text],[data-look=muted]):hover::after{clip-path:inset(-.5em 0 -.5em 0);transition:clip-path .38s cubic-bezier(.45,0,.2,1)}
+  .v-link[data-look=text]:hover{color:color-mix(in oklab,var(--color-text) 65%,transparent)}
+  .v-link[data-look=muted]:hover{color:var(--color-text)}
+  .v-link:hover .v-link-away{translate:1px -1px;opacity:1}
+  [dir=rtl] .v-link:hover .v-link-away{translate:-1px -1px}
+}
+@media(prefers-reduced-motion:reduce){.v-link::after,.v-link:hover::after{transition:none!important}.v-link-away{transition:opacity .15s ease}.v-link:hover .v-link-away{translate:none}}
+.v-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
