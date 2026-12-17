@@ -8,6 +8,7 @@ import type { RadioProps } from '@ValenceLabs/core/components/RadioGroup/RadioGr
 const Radio = ({ value, label, description, aside, picture, colour, disabled }: RadioProps) => {
   const look = useRadioLook();
   const descId = useId();
+  const labelId = useId();
   const described = description === undefined ? {} : { 'aria-describedby': descId };
   if (look === 'swatches') {
     return (
@@ -54,11 +55,19 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
   }
   return (
     <label className="v-radio" data-disabled={disabled || undefined}>
-      <BaseRadio.Root value={value} disabled={disabled} className="v-radio-dot" {...described}>
+      <BaseRadio.Root
+        value={value}
+        disabled={disabled}
+        className="v-radio-dot"
+        aria-labelledby={labelId}
+        {...described}
+      >
         <BaseRadio.Indicator className="v-radio-pip" keepMounted />
       </BaseRadio.Root>
       <span className="v-radio-text">
-        <span className="v-radio-label">{label}</span>
+        <span id={labelId} className="v-radio-label">
+          {label}
+        </span>
         {description === undefined ? null : (
           <span id={descId} className="v-radio-desc">
             {description}
