@@ -16,6 +16,7 @@ const SkinToneButton = () => {
       morph={false}
       className="v-ip-tone"
       label="Change skin tone"
+      aria-label="Change skin tone"
       onClick={() => next !== undefined && setTone(next.skinTone)}
     >
       <span className="v-ip-emoji" aria-hidden="true">
