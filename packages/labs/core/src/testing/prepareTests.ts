@@ -1,25 +1,14 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
+import { NothingIntersects } from './NothingIntersects';
+import { NothingResizes } from './NothingResizes';
 import { StillAnimation } from './StillAnimation';
-
-class NothingResizes implements ResizeObserver {
-  observe(): void {
-    return undefined;
-  }
-
-  unobserve(): void {
-    return undefined;
-  }
-
-  disconnect(): void {
-    return undefined;
-  }
-}
 
 /** Gives jsdom the browser parts the components reach for and it lacks, and clears the page after each test. */
 const prepareTests = (): void => {
   if (!('ResizeObserver' in globalThis)) globalThis.ResizeObserver = NothingResizes;
+  if (!('IntersectionObserver' in globalThis)) globalThis.IntersectionObserver = NothingIntersects;
   if (typeof Element.prototype.scrollIntoView !== 'function')
     Element.prototype.scrollIntoView = (): void => undefined;
   if (typeof Element.prototype.hasPointerCapture !== 'function') {

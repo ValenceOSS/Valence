@@ -112,6 +112,7 @@ const Select = (props: SelectProps | MultiSelectProps) => {
     'data-size': size,
     'data-shape': shape,
     'data-shadow': shadow || undefined,
+    'aria-label': props['aria-label'],
     ref: setTrigger,
     onPointerDown: () => {
       byPointer.current = true;

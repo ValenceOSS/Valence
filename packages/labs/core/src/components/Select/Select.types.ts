@@ -11,6 +11,7 @@ type SelectLook = {
   showDetail?: boolean | undefined;
   className?: string | undefined;
   children: ReactNode;
+  'aria-label'?: string | undefined;
 };
 
 type SelectProps = SelectLook &
