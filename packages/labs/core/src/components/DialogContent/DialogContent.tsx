@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const FADE_DISTANCE = 96;
 
@@ -23,12 +24,7 @@ const DialogContent = ({ children, step }: { children: ReactNode; step?: number 
     const before = was.current;
     const now = dialog.getBoundingClientRect().height;
     was.current = { step, height: now };
-    if (
-      before.step === step ||
-      before.height === 0 ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-      return;
+    if (before.step === step || before.height === 0 || reduced()) return;
     dialog.animate([{ height: `${before.height}px` }, { height: `${now}px` }], {
       duration: 280,
       easing: 'cubic-bezier(.23,1,.32,1)',

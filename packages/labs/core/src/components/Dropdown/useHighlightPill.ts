@@ -1,5 +1,6 @@
 import { useLayoutEffect, type RefObject } from 'react';
 
+/** Slides one pill under whichever item of a menu is highlighted, hiding it a moment after nothing is. */
 const useHighlightPill = (el: HTMLElement | null, pill: RefObject<HTMLElement | null>) => {
   useLayoutEffect(() => {
     const hl = pill.current;

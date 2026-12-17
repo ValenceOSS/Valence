@@ -7,6 +7,7 @@ import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
 import { BOUNCE } from './BOUNCE';
 import type { RailProps } from './Rail.types';
 import './rail.css';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const BATCH = 24;
 const LEAD_SCREENS = 2;
@@ -17,8 +18,6 @@ const STAGGER_CEILING = 420;
 const HEADING_LEAD = 60;
 const STILL = { duration: 180, easing: 'ease-out' };
 const SCROLL_FRACTION = 0.85;
-
-const stillNow = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** How far one turn moves the row: as many whole cards as fit, so every page lands on whole cards and the front of the next one shows past the edge. */
 const stepOf = (track: HTMLElement): number => {
@@ -34,7 +33,7 @@ const stepOf = (track: HTMLElement): number => {
 /** Plays a card into the row: rising from a little smaller on the app's bouncy spring, each just after the one before, or only fading in for someone who asked for less motion. */
 const arrive = (el: HTMLElement, index: number, heading: boolean) => {
   const delay = Math.min(index * STAGGER_STEP, STAGGER_CEILING);
-  if (stillNow()) {
+  if (reduced()) {
     el.animate([{ opacity: 0 }, { opacity: 1 }], { ...STILL, delay, fill: 'backwards' });
     return;
   }
@@ -94,7 +93,7 @@ const Rail = ({
     const sign = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
     track.scrollTo({
       left: sign * Math.max(0, page * stepOf(track)),
-      behavior: stillNow() ? 'auto' : 'smooth',
+      behavior: reduced() ? 'auto' : 'smooth',
     });
   };
 

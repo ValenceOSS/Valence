@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { cardTintOf } from './cardTintOf';
-import { lightsOfPixels } from './lightsOfPixels';
-import { READ_AT } from './READ_AT';
+import { cardTintOf } from '@ValenceCore/functions/cardTintOf';
+import { lightsOfPixels, READ_AT } from '@ValenceCore/pictures/lightsOfPixels';
 import type { MoodLight } from './MoodBackground.types';
 
 type Read = { lights: readonly MoodLight[]; tint: string | null };
@@ -24,7 +23,10 @@ const readPicture = (url: string): Promise<Read> => {
     if (context === null) return NOTHING;
     context.drawImage(picture, 0, 0, READ_AT, READ_AT);
     const lights = lightsOfPixels(context.getImageData(0, 0, READ_AT, READ_AT).data, READ_AT);
-    const read = { lights, tint: cardTintOf(lights) };
+    const read = {
+      lights,
+      tint: cardTintOf(lights.map((light) => ({ colour: light.color, at: light.at }))),
+    };
     READ.set(url, read);
     return read;
   });

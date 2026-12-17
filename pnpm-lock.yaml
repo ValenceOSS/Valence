@@ -1486,6 +1486,9 @@ importers:
       '@tiptap/starter-kit':
         specifier: 3.35.2
         version: 3.35.2
+      '@valence/core':
+        specifier: workspace:*
+        version: link:../../core
       frimousse:
         specifier: 0.4.0
         version: 0.4.0(react@19.3.0)(typescript@7.0.2)

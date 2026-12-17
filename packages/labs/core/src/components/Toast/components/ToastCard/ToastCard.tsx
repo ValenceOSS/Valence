@@ -6,6 +6,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import type { ToastData } from '@ValenceLabs/core/components/Toast/Toast.types';
 import { ToastMark } from '@ValenceLabs/core/components/Toast/components/ToastMark/ToastMark';
 import { useCountdown } from './useCountdown';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 /** One toast, drawn as Valence's notice card: its mark, what happened and a line more, tags, a way to dismiss it, and a footer holding the action and the count down to closing. */
 const ToastCard = ({
@@ -36,7 +37,7 @@ const ToastCard = ({
       before === 0 ||
       Math.abs(before - natural) < 1 ||
       box.hasAttribute('data-behind') ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
+      reduced()
     )
       return;
     const shown = box.getBoundingClientRect().height;

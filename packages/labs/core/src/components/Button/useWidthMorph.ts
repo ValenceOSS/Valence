@@ -1,7 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, type Ref } from 'react';
 import { assignRef } from '@ValenceLabs/core/functions/assignRef';
-
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 /** An element's laid-out width, ignoring any transform such as the shrink of a press. */
 const widthOf = (el: HTMLElement) =>

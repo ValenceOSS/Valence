@@ -6,6 +6,7 @@ import { useGlide } from './useGlide';
 import type { SidebarProps } from './Sidebar.types';
 import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
 import './sidebar.css';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 /** The app's side navigation, with a header and footer around its places: groups of places with a wash that follows the pointer, a rail it can tuck into, and edges that fade while it scrolls. */
 const Sidebar = ({
@@ -43,7 +44,7 @@ const Sidebar = ({
     scroller.current?.querySelector('[data-current]')?.scrollIntoView({
       block: 'nearest',
       inline: 'nearest',
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      behavior: reduced() ? 'auto' : 'smooth',
     });
   }, [value]);
   const go = (next: string) => {

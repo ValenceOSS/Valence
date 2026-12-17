@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 type Box = { x: number; y: number; w: number; h: number };
 
@@ -33,7 +34,7 @@ const useGlide = (frame: RefObject<HTMLElement | null>, key: string) => {
     }
     const now = boxOf(el, box);
     last.current = now;
-    if (was === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (was === null || reduced()) return;
     if (
       Math.abs(was.x - now.x) < 0.5 &&
       Math.abs(was.y - now.y) < 0.5 &&

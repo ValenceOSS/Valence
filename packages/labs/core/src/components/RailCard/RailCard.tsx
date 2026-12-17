@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom';
 import type { RailCardProps } from './RailCard.types';
 import './rail-card.css';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const HOVER_DELAY_MS = 180;
 const QUICK_DELAY_MS = 150;
@@ -47,7 +48,6 @@ const OPENED: {
 type Spot = { left: number; top: number; width: number; picture: number };
 type Anchor = Spot & { card: Spot };
 
-const stillNow = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /** Places the opened card centred over the one it grew from, larger by a third and a thin frame wider all round, its picture giving way on a screen too short for both it and the details. */
@@ -171,7 +171,7 @@ const RailCard = ({
       holderRef.current,
     ];
     if (isClosingRef.current) return;
-    if (panel === null || frame === null || picture === null || holder === null || stillNow()) {
+    if (panel === null || frame === null || picture === null || holder === null || reduced()) {
       setRaised(false);
       setAnchor(null);
       return;
@@ -271,7 +271,7 @@ const RailCard = ({
     };
     const top = place();
     const [frame, picture, details] = [frameRef.current, pictureRef.current, detailsRef.current];
-    if (!stillNow() && frame !== null && picture !== null) {
+    if (!reduced() && frame !== null && picture !== null) {
       const card = new DOMRectReadOnly(
         anchor.card.left,
         anchor.card.top,
@@ -300,19 +300,19 @@ const RailCard = ({
       });
     }
     details?.animate(
-      stillNow()
+      reduced()
         ? [{ opacity: 0 }, { opacity: 1 }]
         : [
             { opacity: 0, transform: 'translateY(6px)' },
             { opacity: 1, transform: 'translateY(0px)' },
           ],
-      stillNow() ? { duration: 120, fill: 'backwards' } : { ...DETAILS_RISE, fill: 'backwards' },
+      reduced() ? { duration: 120, fill: 'backwards' } : { ...DETAILS_RISE, fill: 'backwards' },
     );
     let placedAt = top;
     const watcher = new ResizeObserver(() => {
       const was = placedAt;
       placedAt = place();
-      if (!stillNow() && Math.abs(was - placedAt) > SLACK) {
+      if (!reduced() && Math.abs(was - placedAt) > SLACK) {
         panel.animate(
           [{ transform: `translateY(${was - placedAt}px)` }, { transform: 'translateY(0px)' }],
           { duration: SHIFTS_OVER_MS, easing: UNFOLDS_ALONG, composite: 'add' },

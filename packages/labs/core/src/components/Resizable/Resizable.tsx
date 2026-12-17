@@ -10,6 +10,7 @@ import type { ResizableProps, SpringRun } from './Resizable.types';
 import { rubberBand } from './rubberBand';
 import { runSpring } from './runSpring';
 import './resizable.css';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const STEP = 16;
 const PRESS_SLOP = 4;
@@ -20,8 +21,6 @@ const BEND_PER_SPEED = 0.012;
 const STILL_AFTER = 60;
 const SPRING_BACK = { stiffness: 380, damping: 30 };
 const BEND_SPRING = { stiffness: 520, damping: 14, mass: 0.6 };
-
-const stillPreferred = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** A panel whose edge is dragged to make it wider or narrower, stretching a little past its limits and springing back, with a line that bows after a fast pointer. */
 const Resizable = ({
@@ -83,7 +82,7 @@ const Resizable = ({
 
   const moveTo = (target: number) => {
     widthRun.current?.stop();
-    if (stillPreferred()) {
+    if (reduced()) {
       draw(target);
       return Promise.resolve(true);
     }
@@ -147,7 +146,7 @@ const Resizable = ({
       ((event.clientX - hold.lastX) / Math.max(1, event.timeStamp - hold.lastTime)) * 1000;
     hold.lastX = event.clientX;
     hold.lastTime = event.timeStamp;
-    if (stillPreferred()) return;
+    if (reduced()) return;
     bendTo(Math.max(-BEND_LIMIT, Math.min(BEND_LIMIT, speed * BEND_PER_SPEED)));
     clearTimeout(stillTimer.current);
     stillTimer.current = setTimeout(() => bendTo(0), STILL_AFTER);

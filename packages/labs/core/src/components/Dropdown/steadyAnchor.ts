@@ -4,9 +4,14 @@ const restingRect = (el: Element): DOMRect => {
   const r = el.getBoundingClientRect();
   const transform = getComputedStyle(el).transform;
   if (transform === 'none' || transform === '') return r;
-  const m = new DOMMatrixReadOnly(transform);
-  const sx = Math.hypot(m.a, m.b);
-  const sy = Math.hypot(m.c, m.d);
+  const n = (transform.slice(transform.indexOf('(') + 1).match(/-?[\d.]+(?:e-?\d+)?/gu) ?? []).map(
+    Number,
+  );
+  const [a = 1, b = 0, c = 0, d = 1] = transform.startsWith('matrix3d')
+    ? [n[0], n[1], n[4], n[5]]
+    : n;
+  const sx = Math.hypot(a, b);
+  const sy = Math.hypot(c, d);
   if (sx === 0 || sy === 0 || (sx === 1 && sy === 1)) return r;
   const w = r.width / sx;
   const h = r.height / sy;

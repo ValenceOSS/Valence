@@ -42,6 +42,7 @@ import { ReorderGrip } from '@ValenceLabs/core/components/DataTable/components/R
 import { RowOpener } from '@ValenceLabs/core/components/DataTable/components/RowOpener/RowOpener';
 import { SelectionBar } from '@ValenceLabs/core/components/DataTable/components/SelectionBar/SelectionBar';
 import './data-table.css';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const ROWS_A_PAGE = 25;
 const NEAR_THE_END = 240;
@@ -51,8 +52,6 @@ const DRAWN_BEYOND = 10;
 const FLIP = { duration: 280, easing: 'cubic-bezier(.23,1,.32,1)' };
 const PRESSABLE =
   'button,a,input,textarea,select,label,[role=menuitem],[role=checkbox],[role=switch],.v-table-resize';
-
-const stillPreferred = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const nameOf = <Row extends RowData>(column: Column<typeof dataTableFeatures, Row>) => {
   const meta = column.columnDef.meta;
@@ -424,7 +423,7 @@ const DataTable = <Row extends RowData>({
   useLayoutEffect(() => {
     const list = body.current;
     if (list === null || virtual) return;
-    const still = stillPreferred();
+    const still = reduced();
     const next = new Map<string, number>();
     let moved = false;
     for (const row of list.querySelectorAll<HTMLTableRowElement>('tr[data-id]')) {

@@ -4,6 +4,7 @@ import { liquidOutline } from './liquidOutline';
 import { useSwell } from './useSwell';
 import type { SliderProps } from './Slider.types';
 import './slider.css';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const GAP = 2;
 const BULGE = 3;
@@ -105,7 +106,7 @@ const Slider = (props: SliderProps) => {
       value: Math.round((min + at * span) / step) * step,
       left: Math.min(Math.max(at * r.width, half), Math.max(r.width - half, half)),
     });
-    if (segmented) swell.to(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1);
+    if (segmented) swell.to(reduced() ? 0 : 1);
   };
   const leave = () => {
     setPointed(null);

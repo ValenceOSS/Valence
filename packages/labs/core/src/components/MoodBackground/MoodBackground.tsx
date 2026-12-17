@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { channelsOf } from './channelsOf';
+import { channelsOf } from '@ValenceCore/functions/channelsOf';
 import { moodOrbShader } from './moodOrbShader';
 import type { MoodBackgroundProps, MoodLight } from './MoodBackground.types';
 import { HOUSE_LIGHTS } from './HOUSE_LIGHTS';
 import './mood.css';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const ACROSS = 6;
 const DOWN = 4;
@@ -103,7 +104,7 @@ const MoodBackground = ({ lights = [], drifting = false, className }: MoodBackgr
       'u_reach',
       'u_drift',
     ].map(at);
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reduced();
     const moving = drifting && !still;
     gl.uniform1f(reach ?? null, ORB_REACH);
     gl.uniform1f(drift ?? null, moving ? 1 : 0);
