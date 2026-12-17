@@ -27,7 +27,7 @@ const Link = ({
       className={['v-link', className].filter(Boolean).join(' ')}
       data-look={look}
       data-text={typeof children === 'string' ? children : undefined}
-      aria-label={label}
+      aria-label={label ?? rest['aria-label']}
       aria-current={current ? 'page' : undefined}
       {...(away ? { target: '_blank', rel: 'noopener noreferrer', 'data-away': '' } : {})}
       {...(download === undefined ? {} : { download: download === true ? '' : download })}

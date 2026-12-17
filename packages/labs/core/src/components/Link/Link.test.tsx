@@ -20,6 +20,15 @@ describe('Link', () => {
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
+  it('keeps a name given straight to it', () => {
+    render(
+      <Link href="/films/heat" aria-label="Heat, 1995">
+        Poster
+      </Link>,
+    );
+    expect(screen.getByRole('link', { name: 'Heat, 1995' })).toBeInTheDocument();
+  });
+
   it('marks where you are', () => {
     render(
       <Link href="/films" current>

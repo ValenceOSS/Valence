@@ -1,6 +1,7 @@
 import { FILMS } from './FILMS';
 import type { Film } from './Film.types';
 
+/** The film with the id given, or the first film where there is none. */
 const filmOf = (id: string): Film => FILMS.find((f) => f.id === id) ?? FILMS[0]!;
 
 export { filmOf };

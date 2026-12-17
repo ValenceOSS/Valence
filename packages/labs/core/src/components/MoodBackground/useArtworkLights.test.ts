@@ -9,7 +9,7 @@ const decodeWith = (outcome: Promise<void>) => {
 };
 
 afterEach(() => {
-  Reflect.deleteProperty(HTMLImageElement.prototype, 'decode');
+  HTMLImageElement.prototype.decode = () => Promise.resolve();
 });
 
 describe('useArtworkLights', () => {

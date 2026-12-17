@@ -5,6 +5,7 @@ const probe = () => {
   return el;
 };
 
+/** The hex a colour token resolves to on this page, in the scheme given, or the browser's own colour where it is not rgb. */
 const resolveHex = (token: string, scheme?: 'light' | 'dark') => {
   const el = probe();
   if (scheme) el.style.colorScheme = scheme;

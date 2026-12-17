@@ -9,6 +9,8 @@ import { StillAnimation } from './StillAnimation';
 const prepareTests = (): void => {
   if (!('ResizeObserver' in globalThis)) globalThis.ResizeObserver = NothingResizes;
   if (!('IntersectionObserver' in globalThis)) globalThis.IntersectionObserver = NothingIntersects;
+  if (typeof HTMLImageElement.prototype.decode !== 'function')
+    HTMLImageElement.prototype.decode = () => Promise.resolve();
   if (typeof Element.prototype.scrollIntoView !== 'function')
     Element.prototype.scrollIntoView = (): void => undefined;
   if (typeof Element.prototype.hasPointerCapture !== 'function') {
