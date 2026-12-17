@@ -124,6 +124,7 @@ const App = () => {
     if (first !== null && first.textContent === COMPONENTS.find((c) => c.slug === slug)?.name) first.dataset.same = '';
   }, [slug]);
   const item = COMPONENTS.find((c) => c.slug === slug);
+  useEffect(() => { document.title = item ? `${item.name} · Valence Labs` : 'Valence Labs: the components Valence is built on'; }, [item]);
   const Page = item ? PAGES[item.slug] : undefined;
   const foundations = COMPONENTS.filter((c) => c.group === 'Foundations');
   const screens = COMPONENTS.filter((c) => c.group === 'Screens');
