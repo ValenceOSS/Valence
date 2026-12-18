@@ -18,7 +18,6 @@ FROM node:24.21.0-bookworm-slim AS runtime
 WORKDIR /app
 RUN npm install --global serve@14.2.6
 COPY --from=build /build/apps/labs/dist ./dist
-# Every page of the site is after a # in the address, so serve needs no fallback to index.html.
 COPY apps/labs/serve.json ./serve.json
 
 ENV PORT=8080
