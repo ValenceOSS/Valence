@@ -1,6 +1,8 @@
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Link } from '@ValenceLabs/core/components/Link/Link';
 import type { Crumb } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs.types';
+import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 /** One crumb on the trail: a link when it has an address, a button otherwise, and plain text for where you are now. */
 const BreadcrumbsItem = ({
@@ -18,8 +20,15 @@ const BreadcrumbsItem = ({
   if (here) {
     const Solid = crumb.activeIcon ?? Icon;
     return (
-      <span className="v-crumb-here" data-size={size} aria-current="page">
-        {Solid ? <Solid className="v-ic" aria-hidden="true" /> : null}
+      <span
+        className={cn(
+          'inline-flex items-center gap-1.5 whitespace-nowrap text-text font-semibold',
+          size === 'sm' ? 'h-[30px] px-[11px] text-[13px]' : 'h-[26px] px-[9px] text-[12.5px]',
+        )}
+        data-size={size}
+        aria-current="page"
+      >
+        {Solid ? <Solid className="v-ic size-[15px]" aria-hidden="true" /> : null}
         <span>{crumb.label}</span>
       </span>
     );
@@ -29,8 +38,8 @@ const BreadcrumbsItem = ({
       <Link
         look="bare"
         href={crumb.href}
-        className="v-btn v-crumb"
-        data-variant="ghost"
+        className={cn(buttonStyles({ variant: 'subtle', size, shape: 'rounded' }), 'no-underline')}
+        data-variant="subtle"
         data-size={size}
         data-shape="rounded"
         onNavigate={() => onNavigate?.(crumb.value)}
@@ -41,13 +50,7 @@ const BreadcrumbsItem = ({
     );
   }
   return (
-    <Button
-      variant="ghost"
-      size={size}
-      icon={Icon}
-      className="v-crumb"
-      onClick={() => onNavigate?.(crumb.value)}
-    >
+    <Button variant="subtle" size={size} icon={Icon} onClick={() => onNavigate?.(crumb.value)}>
       {crumb.label}
     </Button>
   );

@@ -276,6 +276,9 @@
   cursor: pointer;
   transition: color 0.15s ease;
 }
+.v-side-item.v-btn {
+  color: var(--color-text);
+}
 .v-side-item:is([data-lit], [data-current]) {
   color: var(--color-text);
 }

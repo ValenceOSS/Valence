@@ -13,6 +13,9 @@ import type { FileInputProps } from './FileInput.types';
 import '@ValenceLabs/core/components/Button/button.css';
 import '@ValenceLabs/core/components/Input/input.css';
 import './file-input.css';
+import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
+import { ButtonSpinner } from '@ValenceLabs/core/components/Button/components/ButtonSpinner/ButtonSpinner';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 /** Where a file, several files or a folder are chosen: painted as a Button, as an Input showing the choice, or as an area to drop them on. */
 const FileInput = ({
@@ -284,7 +287,7 @@ const FileInput = ({
         {box}
         <label
           htmlFor={inputId}
-          className="v-btn v-file-browse"
+          className={cn(buttonStyles({ variant: 'primary', size, shape }), 'v-file-browse')}
           data-variant="primary"
           data-size={size}
           data-shape={shape}
@@ -293,11 +296,7 @@ const FileInput = ({
           aria-hidden="true"
         >
           <span>{browseText}</span>
-          {uploading ? (
-            <span className="v-btn-spin">
-              <Spinner label={uploadingText} />
-            </span>
-          ) : null}
+          {uploading ? <ButtonSpinner label={uploadingText} /> : null}
         </label>
       </span>
     );
@@ -306,7 +305,17 @@ const FileInput = ({
   return (
     <label
       ref={morph}
-      className={['v-btn', 'v-file-btn', className].filter(Boolean).join(' ')}
+      className={cn(
+        buttonStyles({
+          variant,
+          size,
+          shape,
+          shadow: Boolean(shadow),
+          iconOnly: children === undefined,
+        }),
+        'v-file-btn',
+        className,
+      )}
       data-variant={variant}
       data-size={size}
       data-shape={shape}
@@ -328,11 +337,7 @@ const FileInput = ({
       )}
       {progress === undefined ? null : <span className="v-file-pct">{percent(progress)}</span>}
       {progress === undefined ? null : bar(progress, uploadingText)}
-      {loading && progress === undefined ? (
-        <span className="v-btn-spin" aria-hidden="true">
-          <Spinner label={uploadingText} />
-        </span>
-      ) : null}
+      {loading && progress === undefined ? <ButtonSpinner label={uploadingText} /> : null}
     </label>
   );
 };

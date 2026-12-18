@@ -43,6 +43,7 @@ import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
 import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
+import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
 
 type Tool = {
   name: string;
@@ -118,7 +119,10 @@ const BLOCKS: readonly Tool[] = [
 ];
 
 const toolLook = (pressed: boolean) => ({
-  className: 'v-btn v-rt-tool',
+  className: cn(
+    buttonStyles({ variant: 'ghost', size: 'xs', shape: 'rounded', iconOnly: true }),
+    'v-rt-tool',
+  ),
   'data-variant': 'ghost',
   'data-size': 'xs',
   'data-shape': 'rounded',

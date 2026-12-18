@@ -33,7 +33,6 @@
   flex: 1;
 }
 .v-rt-tool[data-pressed] {
-  background: var(--color-wash-hover);
   color: var(--color-text);
 }
 .v-rt-tool[data-pressed] .v-ic {

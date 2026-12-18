@@ -162,7 +162,6 @@
 }
 .v-table-sorter {
   justify-content: flex-start;
-  color: inherit;
   font-weight: 500;
 }
 .v-table-th > .v-btn-group > .v-table-sorter:first-child {
@@ -399,7 +398,6 @@ th:focus-within .v-table-sort[data-idle] {
 }
 .v-table-grip {
   cursor: grab;
-  color: var(--color-muted);
 }
 .v-table-opener svg {
   transition: rotate 0.22s var(--ease-out);
@@ -529,6 +527,10 @@ th:focus-within .v-table-sort[data-idle] {
 }
 .v-table-grid .v-table-th > .v-btn-group > .v-table-sorter {
   padding-inline-start: 9px;
+}
+.v-table-th > .v-btn-group[data-split] > .v-table-sorter:not(:first-child) {
+  justify-content: center;
+  padding-inline-start: 0;
 }
 .v-table-sorter > .v-btn-text {
   flex: 1;

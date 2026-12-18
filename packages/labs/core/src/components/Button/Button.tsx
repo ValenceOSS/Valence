@@ -1,7 +1,6 @@
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { ChevronDown } from '@keyline-icons/react/fill';
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
@@ -22,7 +21,11 @@ import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputG
 import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { useWidthMorph } from './useWidthMorph';
 import { useHoldToConfirm } from './useHoldToConfirm';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import './button.css';
+import { buttonGroupStyles } from './buttonGroupStyles';
+import { buttonStyles } from './buttonStyles';
+import { ButtonSpinner } from './components/ButtonSpinner/ButtonSpinner';
 
 const partOf = <P,>(nodes: ReactNode, type: (p: P) => ReactNode): ReactElement<P> | undefined =>
   Children.toArray(nodes).find((c): c is ReactElement<P> => isValidElement(c) && c.type === type);
@@ -71,13 +74,24 @@ const Button = ({
     : withoutPart(children, ButtonMenu);
   const hasText = content.length > 0;
   const counted = count !== undefined && count > 0;
-  const look = (iconOnly: boolean) => ({
-    className: ['v-btn', className].filter(Boolean).join(' '),
+  const iconOnly = !hasText && Boolean(Icon);
+  const look = (onlyIcon: boolean) => ({
+    className: cn(
+      buttonStyles({
+        variant,
+        size,
+        shape,
+        shadow: Boolean(shadow),
+        iconOnly: onlyIcon,
+        avatar: Boolean(avatar),
+      }),
+      className,
+    ),
     'data-variant': variant,
     'data-size': size,
     'data-shape': shape,
     'data-shadow': shadow ? '' : undefined,
-    'data-icon-only': iconOnly ? '' : undefined,
+    'data-icon-only': onlyIcon ? '' : undefined,
     'data-avatar': avatar ? '' : undefined,
     'data-progress': progress === undefined ? undefined : '',
     'data-loading': loading ? '' : undefined,
@@ -90,69 +104,95 @@ const Button = ({
   const face = (
     <>
       {variant === 'dashed' ? (
-        <svg className="v-dash" aria-hidden="true">
+        <svg
+          data-slot="dash"
+          className="pointer-events-none absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] overflow-visible [&>rect]:h-[calc(100%-var(--sw))] [&>rect]:w-[calc(100%-var(--sw))] [&>rect]:fill-none [&>rect]:stroke-(--dash) [&>rect]:transition-[stroke] [&>rect]:duration-150 [&>rect]:ease-[ease] [&>rect]:[rx:calc(var(--radius)-var(--sw)/2)] [&>rect]:[stroke-dasharray:calc(var(--sw)*2.2)_calc(var(--sw)*2)] [&>rect]:[stroke-width:var(--sw)] [&>rect]:[x:calc(var(--sw)/2)] [&>rect]:[y:calc(var(--sw)/2)]"
+          aria-hidden="true"
+        >
           <rect />
         </svg>
       ) : null}
       {avatar ? (
-        <span className="v-btn-avatar" aria-hidden="true">
+        <span
+          className="flex flex-none [&>.v-avatar]:[--ring:transparent]! [&>.v-avatar]:[--size:calc(var(--h)-8px)]! [&>.v-avatar]:[font-size:calc(var(--size)*0.4)]!"
+          aria-hidden="true"
+        >
           <Avatar name={avatar.name} src={avatar.src ?? null} tooltip={false} />
         </span>
       ) : null}
       {Icon ? <Icon className="v-ic" aria-hidden="true" /> : null}
       {hasText && swap === undefined && hold === undefined ? (
-        <span className="v-btn-text">{content}</span>
+        <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge]:flex-1 has-[>.v-badge]:justify-between has-[>.v-badge]:gap-3">
+          {content}
+        </span>
       ) : null}
       {hasText && swap !== undefined ? (
-        <span className="v-btn-text v-btn-swap">
-          <span className="v-btn-swap-rest">{content}</span>
-          <span className="v-btn-swap-next" aria-hidden="true">
+        <span className="v-btn-text -my-0.5 inline-grid min-w-0 items-center gap-1.5 overflow-hidden py-0.5 *:[grid-area:1/1] *:inline-flex *:items-center *:justify-center *:gap-[inherit] *:transition-[translate,opacity,filter] *:duration-[0.16s] *:ease-(--ease-quint) motion-reduce:*:transition-opacity motion-reduce:*:duration-[0.12s] motion-reduce:*:ease-[ease] motion-reduce:*:translate-none! motion-reduce:*:filter-none!">
+          <span className="group-focus-visible/btn:-translate-y-full group-focus-visible/btn:opacity-0 group-focus-visible/btn:blur-[2px] group-focus-visible/btn:duration-[0.22s] group-active/btn:-translate-y-full group-active/btn:opacity-0 group-active/btn:blur-[2px] group-active/btn:duration-[0.22s] pointer-fine:group-hover/btn:-translate-y-full pointer-fine:group-hover/btn:opacity-0 pointer-fine:group-hover/btn:blur-[2px] pointer-fine:group-hover/btn:duration-[0.22s]">
+            {content}
+          </span>
+          <span
+            className="translate-y-full opacity-0 blur-[2px] group-focus-visible/btn:translate-y-0 group-focus-visible/btn:opacity-100 group-focus-visible/btn:filter-none group-focus-visible/btn:duration-[0.22s] group-active/btn:translate-y-0 group-active/btn:opacity-100 group-active/btn:filter-none group-active/btn:duration-[0.22s] pointer-fine:group-hover/btn:translate-y-0 pointer-fine:group-hover/btn:opacity-100 pointer-fine:group-hover/btn:filter-none pointer-fine:group-hover/btn:duration-[0.22s]"
+            aria-hidden="true"
+          >
             {swap}
           </span>
         </span>
       ) : null}
       {hasText && hold !== undefined ? (
-        <span className="v-btn-text v-btn-holds">
-          <span className="v-btn-hold-rest" aria-hidden={held.confirmed || undefined}>
+        <span className="v-btn-text -my-0.5 inline-grid min-w-0 items-center gap-1.5 overflow-hidden py-0.5 *:[grid-area:1/1] *:inline-flex *:items-center *:justify-center *:gap-[inherit] *:transition-[translate,opacity,filter] *:duration-[0.16s] *:ease-(--ease-quint) motion-reduce:*:transition-opacity motion-reduce:*:duration-[0.12s] motion-reduce:*:ease-[ease] motion-reduce:*:translate-none! motion-reduce:*:filter-none!">
+          <span
+            className="group-data-confirmed/btn:-translate-y-full group-data-confirmed/btn:opacity-0 group-data-confirmed/btn:blur-[2px]"
+            aria-hidden={held.confirmed || undefined}
+          >
             {content}
           </span>
-          <span className="v-btn-hold-done" aria-hidden={!held.confirmed || undefined}>
+          <span
+            className="translate-y-full opacity-0 blur-[2px] group-data-confirmed/btn:translate-y-0 group-data-confirmed/btn:opacity-100 group-data-confirmed/btn:filter-none"
+            aria-hidden={!held.confirmed || undefined}
+          >
             {hold.done ?? content}
           </span>
         </span>
       ) : null}
       {hold === undefined ? null : (
         <span
-          className="v-btn-hold-fill"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center gap-[inherit] bg-[color:var(--hold-fill,var(--color-error))] text-[color:var(--hold-on,var(--color-error-on))] transition-[clip-path] duration-[0.18s] ease-(--ease-out) [clip-path:inset(0_100%_0_0)] group-data-holding/btn:duration-[var(--hold-for,1.2s)] group-data-holding/btn:ease-linear group-data-holding/btn:[clip-path:inset(0_0_0_0)] rtl:[clip-path:inset(0_0_0_100%)]"
           aria-hidden="true"
           ref={(el) => el?.style.setProperty('--hold-for', `${held.duration}ms`)}
         >
-          <span className="v-btn-text">{content}</span>
+          <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge]:flex-1 has-[>.v-badge]:justify-between has-[>.v-badge]:gap-3">
+            {content}
+          </span>
         </span>
       )}
       {hold === undefined ? null : (
         <span className="sr-only">{hold.hint ?? 'Press and hold to confirm.'}</span>
       )}
       {progress === undefined ? null : (
-        <span className="v-btn-progress" aria-hidden="true">
+        <span
+          className="ms-1 inline-flex flex-none [&_.v-progress-track]:bg-[color-mix(in_oklab,currentColor_20%,transparent)] [&>.v-progress]:w-[calc(var(--fs)*3.8)] [&>.v-progress]:[--tone:currentColor]"
+          aria-hidden="true"
+        >
           <Progress label={progressLabel} value={progress} thin />
         </span>
       )}
       {counted ? (
-        <span className="v-btn-count" aria-hidden="true">
+        <span
+          className={cn(
+            'pointer-events-none absolute top-[calc(var(--h)*-0.06)] flex [direction:ltr] [&>.v-badge]:[box-shadow:0_0_0_2px_var(--ring,var(--color-surface))]',
+            iconOnly ? 'start-[calc(var(--h)*0.55)] end-auto' : 'end-[calc(var(--h)*-0.1)]',
+          )}
+          aria-hidden="true"
+        >
           <Badge size="count" tone="contrast" icon={null}>
             {count > countMax ? `${countMax}+` : count}
           </Badge>
         </span>
       ) : null}
-      {loading ? (
-        <span className="v-btn-spin" aria-hidden="true">
-          <Spinner label="Loading" />
-        </span>
-      ) : null}
+      {loading ? <ButtonSpinner label="Loading" /> : null}
     </>
   );
-  const iconOnly = !hasText && Boolean(Icon);
   const spoken =
     iconOnly && label !== undefined
       ? [
@@ -209,7 +249,7 @@ const Button = ({
   );
   if (!split) return named(action);
   return (
-    <div role="group" className="v-btn-group" data-split="" data-variant={variant}>
+    <div role="group" className={buttonGroupStyles()} data-split="" data-variant={variant}>
       {named(action)}
       <DropdownRoot>
         <DropdownTrigger

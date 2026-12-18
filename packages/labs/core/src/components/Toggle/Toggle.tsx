@@ -1,7 +1,8 @@
 import { Toggle as BaseToggle } from '@base-ui/react/toggle';
 import { useToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/useToggleGroup';
 import type { ToggleProps } from './Toggle.types';
-import '@ValenceLabs/core/components/Button/button.css';
+import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import '@ValenceLabs/core/components/ToggleGroup/toggle-group.css';
 
 /** A button that stays pressed until pressed again, alone or as one choice in a ToggleGroup. */
@@ -27,7 +28,17 @@ const Toggle = ({
   return (
     <BaseToggle
       {...rest}
-      className={[segment ? 'v-segment' : 'v-btn', className].filter(Boolean).join(' ')}
+      className={cn(
+        segment
+          ? 'v-segment'
+          : buttonStyles({
+              variant,
+              size: size ?? group?.size ?? 'md',
+              shape,
+              iconOnly: !hasText && Icon !== undefined,
+            }),
+        className,
+      )}
       data-variant={segment ? undefined : variant}
       data-size={size ?? group?.size ?? 'md'}
       data-shape={segment ? undefined : shape}

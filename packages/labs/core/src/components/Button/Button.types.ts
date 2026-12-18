@@ -8,6 +8,7 @@ type ButtonVariant =
   | 'outline'
   | 'dashed'
   | 'ghost'
+  | 'subtle'
   | 'link'
   | 'plain'
   | 'success'
