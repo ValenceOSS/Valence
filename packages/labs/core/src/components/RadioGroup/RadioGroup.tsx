@@ -5,7 +5,8 @@ import type { RadioGroupProps } from './RadioGroup.types';
 import { fieldLabelStyles } from '@ValenceLabs/core/components/Field/fieldLabelStyles';
 import { fieldNoteStyles } from '@ValenceLabs/core/components/Field/fieldNoteStyles';
 import { cn } from '@ValenceLabs/core/functions/cn';
-import './radio-group.css';
+import { radioGroupStyles } from './radioGroupStyles';
+import { radioItemsStyles } from './radioItemsStyles';
 
 /** One choice of a few, drawn as radio dots, whole rows, tiles side by side or colour swatches. */
 const RadioGroup = ({
@@ -35,7 +36,7 @@ const RadioGroup = ({
           setInner(v);
           onValueChange?.(v);
         }}
-        className={['v-radio-group', className].filter(Boolean).join(' ')}
+        className={cn(radioGroupStyles({ size }), className)}
         data-look={look}
         data-size={size}
         {...(label === undefined ? {} : { 'aria-labelledby': labelId })}
@@ -51,7 +52,7 @@ const RadioGroup = ({
             {description}
           </span>
         )}
-        <span className="v-radio-items">{children}</span>
+        <span className={radioItemsStyles({ look })}>{children}</span>
       </BaseRadioGroup>
     </RadioGroupContext.Provider>
   );
