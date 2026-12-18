@@ -2,7 +2,10 @@ import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { useId } from 'react';
 import { CheckboxTick } from '@ValenceLabs/core/components/Checkbox/components/CheckboxTick/CheckboxTick';
 import type { CheckboxProps } from './Checkbox.types';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import './checkbox.css';
+import { checkBoxStyles } from './checkBoxStyles';
+import { checkStyles } from './checkStyles';
 
 /** A labelled box to tick, for a choice that's part of a form, drawing its tick on as it's ticked and a dash when it stands for a mix. */
 const Checkbox = ({
@@ -15,9 +18,10 @@ const Checkbox = ({
   ...rest
 }: CheckboxProps) => {
   const descId = useId();
+  const described = description !== undefined;
   return (
     <label
-      className={['v-check', className].filter(Boolean).join(' ')}
+      className={cn(checkStyles({ size, look, described, mark: false }), className)}
       data-size={size}
       data-look={look}
       data-disabled={rest.disabled || undefined}
@@ -25,18 +29,30 @@ const Checkbox = ({
     >
       <BaseCheckbox.Root
         {...rest}
-        className="v-check-box"
+        className={checkBoxStyles({ shape: 'box', described })}
         {...(description === undefined ? {} : { 'aria-describedby': descId })}
       >
-        <BaseCheckbox.Indicator className="v-check-ind" keepMounted>
+        <BaseCheckbox.Indicator
+          className="group/ind grid size-full [&_svg]:size-full [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:[stroke-linecap:round] [&_svg]:[stroke-linejoin:round] [&_svg]:[stroke-width:2.2]"
+          keepMounted
+        >
           <CheckboxTick />
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>
       {label === undefined && description === undefined ? null : (
-        <span className={hideLabel ? 'v-check-text sr-only' : 'v-check-text'}>
-          {label === undefined ? null : <span className="v-check-label">{label}</span>}
+        <span
+          className={cn(
+            'grid min-w-0 gap-0.5',
+            look === 'card' && '-order-1 flex-1',
+            hideLabel && 'sr-only',
+          )}
+        >
+          {label === undefined ? null : <span className="font-medium">{label}</span>}
           {description === undefined ? null : (
-            <span id={descId} className="v-check-desc">
+            <span
+              id={descId}
+              className="text-[length:calc(var(--fs)*0.88)] leading-[1.4] text-muted"
+            >
               {description}
             </span>
           )}
