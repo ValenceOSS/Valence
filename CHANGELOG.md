@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.12.0](https://github.com/ValenceOSS/Valence/compare/v1.11.0...v1.12.0) (2026-12-18)
+
+
+### Added
+
+* child profiles, parental controls, screen time and profiles by face in the account menu ([#1093](https://github.com/ValenceOSS/Valence/issues/1093)) ([16e1391](https://github.com/ValenceOSS/Valence/commit/16e1391316c778f15a49e4e6e1d832e2de968423))
+* **labs:** add the ui labs site at apps/labs ([#1094](https://github.com/ValenceOSS/Valence/issues/1094)) ([c8273a7](https://github.com/ValenceOSS/Valence/commit/c8273a74f61bfc346ac61d72e898c61eac23261b))
+
+
+### Fixed
+
+* **labs:** serve the lab site's index at the root address ([#1102](https://github.com/ValenceOSS/Valence/issues/1102)) ([1d10f76](https://github.com/ValenceOSS/Valence/commit/1d10f76cc110c1d272b111d12c5afec7a5015289))
+* **repo:** unpack and pack the windows transcoder without unzip or 7z ([#1081](https://github.com/ValenceOSS/Valence/issues/1081)) ([ae64252](https://github.com/ValenceOSS/Valence/commit/ae6425225223aaea653a4d3e6ab2882fbafada8e))
+
+
+### Build
+
+* **labs:** give the lab site its own dockerfile for railway ([#1101](https://github.com/ValenceOSS/Valence/issues/1101)) ([40cb3ec](https://github.com/ValenceOSS/Valence/commit/40cb3ec7f03b47d7b4fa0499cb0da0367983b103))
+
 ## [1.11.0](https://github.com/ValenceOSS/Valence/compare/v1.10.0...v1.11.0) (2026-12-15)
 
 
