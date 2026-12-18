@@ -12,6 +12,13 @@ import '@ValenceLabs/core/components/Input/input.css';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 import '@ValenceLabs/core/components/Select/select.css';
 import './combobox.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dropdownEndStyles } from '@ValenceLabs/core/components/Dropdown/dropdownEndStyles';
+import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
+import { dropdownItemStyles } from '@ValenceLabs/core/components/Dropdown/dropdownItemStyles';
+import { dropdownLabelStyles } from '@ValenceLabs/core/components/Dropdown/dropdownLabelStyles';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
 
 type Row = ComboboxOption & { create?: boolean | undefined };
 
@@ -118,24 +125,29 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
       key={`${o.create ? '+' : ''}${o.value}`}
       value={o}
       disabled={o.disabled}
-      className="dd-item"
+      className={dropdownItemStyles()}
       data-create={o.create || undefined}
     >
       {o.create ? <Plus aria-hidden="true" /> : o.icon ? <o.icon aria-hidden="true" /> : null}
-      <span className="dd-label">{o.label}</span>
+      <span className={dropdownLabelStyles()}>{o.label}</span>
       {o.detail === undefined ? null : <span className="dd-detail">{o.detail}</span>}
-      <Base.ItemIndicator className="dd-end">
+      <Base.ItemIndicator className={dropdownEndStyles()}>
         <Check aria-hidden="true" />
       </Base.ItemIndicator>
     </Base.Item>
   );
   const popup = (
     <Base.Portal>
-      <Base.Positioner className="dd-pos" sideOffset={6} align="start" anchor={box}>
-        <Base.Popup ref={setEl} className="dd-popup v-select-popup v-cb-popup">
+      <Base.Positioner
+        className={dropdownPositionerStyles()}
+        sideOffset={6}
+        align="start"
+        anchor={box}
+      >
+        <Base.Popup ref={setEl} className={cn(dropdownPopupStyles(), 'v-select-popup v-cb-popup')}>
           <Base.Empty className="v-cb-empty">{emptyText}</Base.Empty>
           <Base.List className="v-cb-list">{(o: Row) => item(o)}</Base.List>
-          <span ref={pill} className="dd-hl" aria-hidden="true" />
+          <span ref={pill} className={dropdownHighlightStyles()} aria-hidden="true" />
         </Base.Popup>
       </Base.Positioner>
     </Base.Portal>

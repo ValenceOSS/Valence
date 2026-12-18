@@ -12,6 +12,10 @@ import type { MultiSelectProps, SelectProps } from './Select.types';
 import '@ValenceLabs/core/components/Input/input.css';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 import './select.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
 
 const face = (option: Option | undefined, showDetail: boolean) =>
   option === undefined ? null : (
@@ -148,14 +152,14 @@ const Select = (props: SelectProps | MultiSelectProps) => {
       <BaseSelect.Portal>
         <BaseSelect.Positioner
           anchor={steady}
-          className="dd-pos"
+          className={dropdownPositionerStyles()}
           sideOffset={6}
           align="start"
           alignItemWithTrigger={false}
         >
-          <BaseSelect.Popup ref={setEl} className="dd-popup v-select-popup">
+          <BaseSelect.Popup ref={setEl} className={cn(dropdownPopupStyles(), 'v-select-popup')}>
             <BaseSelect.List className="v-select-list">{children}</BaseSelect.List>
-            <span ref={pill} className="dd-hl" aria-hidden="true" />
+            <span ref={pill} className={dropdownHighlightStyles()} aria-hidden="true" />
           </BaseSelect.Popup>
         </BaseSelect.Positioner>
       </BaseSelect.Portal>

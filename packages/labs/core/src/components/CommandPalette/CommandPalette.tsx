@@ -12,6 +12,10 @@ import type {
 import { matches } from './matches';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 import './command-palette.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
+import { dropdownItemStyles } from '@ValenceLabs/core/components/Dropdown/dropdownItemStyles';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
 
 /** A search box over places to go and things to do, in a Dialog that opens at once and is driven from the keyboard, where arrows move through the results, Enter chooses one and Escape closes it. */
 const CommandPalette = ({
@@ -64,7 +68,7 @@ const CommandPalette = ({
           />
           <Kbd keys={[closeKey]} size="sm" />
         </div>
-        <div ref={setEl} className="dd-popup v-palette-list">
+        <div ref={setEl} className={cn(dropdownPopupStyles(), 'v-palette-list')}>
           <Autocomplete.Empty className="v-palette-empty">{emptyLabel}</Autocomplete.Empty>
           <Autocomplete.List className="v-palette-groups">
             {(group: CommandPaletteGroup & { value: string }) => (
@@ -80,7 +84,7 @@ const CommandPalette = ({
                         key={item.id}
                         value={item}
                         onClick={() => choose(item)}
-                        className="dd-item v-palette-item"
+                        className={cn(dropdownItemStyles(), 'v-palette-item')}
                       >
                         {Icon === undefined ? null : <Icon aria-hidden="true" />}
                         <span className="v-palette-words">
@@ -99,7 +103,7 @@ const CommandPalette = ({
               </Autocomplete.Group>
             )}
           </Autocomplete.List>
-          <span ref={pill} className="dd-hl" aria-hidden="true" />
+          <span ref={pill} className={dropdownHighlightStyles()} aria-hidden="true" />
         </div>
         <div className="v-dialog-foot v-palette-foot" aria-hidden="true">
           <span>

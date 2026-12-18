@@ -40,6 +40,9 @@ import '@ValenceLabs/core/components/Input/input.css';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 import './rich-text-input.css';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
 
 type Tool = {
   name: string;
@@ -270,14 +273,14 @@ const RichTextInput = ({
               </Popover.Trigger>
               <Popover.Portal>
                 <Popover.Positioner
-                  className="dd-pos"
+                  className={dropdownPositionerStyles()}
                   sideOffset={6}
                   align="start"
                   collisionAvoidance={{ side: 'flip', align: 'shift', fallbackAxisSide: 'none' }}
                 >
                   <Popover.Popup
                     ref={setPop}
-                    className="dd-popup v-rt-link-pop"
+                    className={cn(dropdownPopupStyles(), 'v-rt-link-pop')}
                     finalFocus={() => editor.view.dom}
                   >
                     <form

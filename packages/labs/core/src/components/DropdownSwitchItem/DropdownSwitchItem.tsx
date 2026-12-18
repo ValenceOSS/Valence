@@ -2,6 +2,8 @@ import { Menu } from '@base-ui/react/menu';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import { SwitchMark } from '@ValenceLabs/core/components/SwitchMark/SwitchMark';
+import { dropdownItemStyles } from '@ValenceLabs/core/components/Dropdown/dropdownItemStyles';
+import { dropdownLabelStyles } from '@ValenceLabs/core/components/Dropdown/dropdownLabelStyles';
 
 type DropdownSwitchItemProps = Omit<
   ComponentProps<typeof Menu.CheckboxItem>,
@@ -27,11 +29,11 @@ const DropdownSwitchItem = ({
         setInner(next);
         onCheckedChange?.(next, details);
       }}
-      className="dd-item"
+      className={dropdownItemStyles()}
       role="menuitemcheckbox"
     >
       {Icon ? <Icon aria-hidden="true" /> : null}
-      <span className="dd-label">{children}</span>
+      <span className={dropdownLabelStyles()}>{children}</span>
       <SwitchMark checked={on} />
     </Menu.CheckboxItem>
   );

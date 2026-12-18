@@ -20,6 +20,9 @@ import { STARTING_COLOUR } from './STARTING_COLOUR';
 import '@ValenceLabs/core/components/Input/input.css';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 import './colour-input.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
 
 /** Where a colour is chosen: an Input holding its hex code, with a swatch that opens a panel of shades, hues, ready colours and an eyedropper. */
 const ColourInput = ({
@@ -155,7 +158,7 @@ const ColourInput = ({
       </span>
       <Popover.Portal>
         <Popover.Positioner
-          className="dd-pos"
+          className={dropdownPositionerStyles()}
           sideOffset={6}
           align="start"
           anchor={box}
@@ -163,7 +166,7 @@ const ColourInput = ({
         >
           <Popover.Popup
             ref={setPop}
-            className="dd-popup v-colour-pop"
+            className={cn(dropdownPopupStyles(), 'v-colour-pop')}
             initialFocus={() => pop?.querySelector<HTMLElement>('[role=slider]') ?? null}
           >
             <ColourArea hsv={hsv} onChange={fromHsv} label="Shade" />
