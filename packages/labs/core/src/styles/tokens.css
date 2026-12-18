@@ -148,6 +148,13 @@
   --switch-overlay-off: rgb(255 255 255/0.25);
   --switch-overlay-knob: #111;
   --switch-overlay-desc: rgb(255 255 255/0.7);
+  --slider-knob-shadow: 0 1px 3px rgb(0 0 0/0.3), 0 2px 8px -2px rgb(0 0 0/0.3);
+  --slider-knob-lift: 0 1px 3px rgb(0 0 0/0.3);
+  --slider-overlay-off: rgb(255 255 255/0.25);
+  --slider-overlay-pointed: rgb(255 255 255/0.55);
+  --slider-line-edge: rgb(0 0 0/0.35);
+  --slider-line-over: rgb(10 10 10/0.85);
+  --slider-line-over-edge: rgb(255 255 255/0.3);
   --popover-shadow: drop-shadow(0 12px 24px rgb(0 0 0/0.16)) drop-shadow(0 2px 4px rgb(0 0 0/0.08));
   --focus-ring: 2px solid var(--color-ring);
   --focus-offset: 2px;

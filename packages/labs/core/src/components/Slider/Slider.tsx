@@ -3,7 +3,13 @@ import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import { liquidOutline } from './liquidOutline';
 import { useSwell } from './useSwell';
 import type { SliderProps } from './Slider.types';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import './slider.css';
+import { sliderFillStyles } from './sliderFillStyles';
+import { sliderKnobStyles } from './sliderKnobStyles';
+import { sliderStretchStyles } from './sliderStretchStyles';
+import { sliderStyles } from './sliderStyles';
+import { sliderTrackStyles } from './sliderTrackStyles';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const GAP = 2;
@@ -142,7 +148,7 @@ const Slider = (props: SliderProps) => {
 
   return (
     <BaseSlider.Root
-      className={['v-slider', className].filter(Boolean).join(' ')}
+      className={cn(sliderStyles({ slim: Boolean(slim), tone }), className)}
       data-tone={tone}
       data-slim={slim || undefined}
       data-reveal={revealHandle || undefined}
@@ -164,7 +170,7 @@ const Slider = (props: SliderProps) => {
       }}
     >
       <BaseSlider.Control
-        className="v-slider-control"
+        className="group/control v-slider-control relative flex h-[calc(var(--kh)+16px)] cursor-pointer touch-none items-center select-none group-data-disabled/slider:cursor-not-allowed group-data-disabled/slider:opacity-50"
         onPointerEnter={point}
         onPointerMove={point}
         onPointerLeave={leave}
@@ -172,15 +178,18 @@ const Slider = (props: SliderProps) => {
         {renderPreview === undefined || pointed === null ? null : (
           <span
             ref={previewRef}
-            className="v-slider-preview"
+            className="pointer-events-none absolute bottom-[calc(100%-2px)] z-2 animate-[v-slider-peek_0.18s_cubic-bezier(0.23,1,0.32,1)] [translate:-50%_0] group-data-dragging/slider:hidden motion-reduce:animate-none rtl:[translate:50%_0]"
             style={{ insetInlineStart: `${pointed.left}px` }}
             aria-hidden="true"
           >
             {renderPreview(pointed.value)}
           </span>
         )}
-        <BaseSlider.Track ref={trackRef} className="v-slider-track">
-          <BaseSlider.Indicator className="v-slider-fill" />
+        <BaseSlider.Track
+          ref={trackRef}
+          className={sliderTrackStyles({ segmented: Boolean(segmented) })}
+        >
+          <BaseSlider.Indicator className={sliderFillStyles({ segmented: Boolean(segmented) })} />
           {segmented
             ? segments.map(([from, to], i) => {
                 const before = i === 0 ? 0 : GAP / 2;
@@ -193,7 +202,7 @@ const Slider = (props: SliderProps) => {
                     ref={(el) => {
                       segmentRefs.current[i] = el;
                     }}
-                    className="v-slider-segment"
+                    className="pointer-events-none absolute top-1/2 overflow-hidden bg-(--off) [translate:0_-50%] transition-[background-color] duration-[0.24s] ease-[cubic-bezier(0.23,1,0.32,1)] data-pointed:bg-(--pointed) data-pointed:duration-[0.12s]"
                     data-pointed={pointedSegment === i || undefined}
                     style={{
                       insetInlineStart: `calc(${percent(from)} + ${before}px)`,
@@ -210,13 +219,13 @@ const Slider = (props: SliderProps) => {
                         return (
                           <span
                             key={`${s.from}-${s.to}`}
-                            className="v-slider-stretch"
+                            className={sliderStretchStyles({ inSegment: true })}
                             style={{ insetInlineStart: percent(a), width: percent(b - a) }}
                           />
                         );
                       })}
                     <span
-                      className="v-slider-segment-fill"
+                      className="absolute inset-y-0 bg-(--fill)"
                       style={{
                         insetInlineStart: percent(fillFrom),
                         width: percent(Math.max(fillTo - fillFrom, 0)),
@@ -228,7 +237,7 @@ const Slider = (props: SliderProps) => {
             : stretches.map((s) => (
                 <span
                   key={`${s.from}-${s.to}`}
-                  className="v-slider-stretch"
+                  className={sliderStretchStyles({ inSegment: false })}
                   style={{
                     insetInlineStart: percent(ratio(s.from)),
                     width: percent(ratio(s.to) - ratio(s.from)),
@@ -238,7 +247,7 @@ const Slider = (props: SliderProps) => {
               ))}
           {renderPreview === undefined ? null : (
             <span
-              className="v-slider-line"
+              className="pointer-events-none absolute top-1/2 -ms-px h-3.5 w-0.5 rounded-[999px] bg-(--fill) opacity-0 [box-shadow:0_0_0_1px_var(--slider-line-edge)] [translate:0_-50%] transition-[opacity,background-color] duration-100 ease-[ease] data-on:opacity-100 data-over-fill:bg-(--slider-line-over) data-over-fill:[box-shadow:0_0_0_1px_var(--slider-line-over-edge)] group-data-dragging/slider:opacity-0!"
               data-on={pointed !== null || undefined}
               data-over-fill={
                 (pointed !== null && pointed.ratio >= low && pointed.ratio <= high) || undefined
@@ -251,7 +260,7 @@ const Slider = (props: SliderProps) => {
             <BaseSlider.Thumb
               key={i}
               index={i}
-              className="v-slider-handle"
+              className="group/handle grid h-(--kh) w-(--kw) place-items-center [outline:none]"
               data-active={active === i || undefined}
               aria-label={props.range ? props.handleLabels[i] : ariaLabel}
               {...(valueLabel === undefined
@@ -259,7 +268,7 @@ const Slider = (props: SliderProps) => {
                 : { getAriaValueText: (_: string, v: number) => valueLabel(v) })}
             >
               <span
-                className="v-slider-knob"
+                className={sliderKnobStyles({ reveal: Boolean(revealHandle) })}
                 style={
                   stretch.index === i
                     ? { scale: `${stretch.by} 1`, transformOrigin: stretch.from }
@@ -267,7 +276,10 @@ const Slider = (props: SliderProps) => {
                 }
               />
               {valueLabel === undefined ? null : (
-                <span className="v-slider-value" aria-hidden="true">
+                <span
+                  className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 origin-bottom rounded-[7px] bg-primary px-[7px] py-[3px] font-sans text-[12px] leading-[1.2] font-semibold whitespace-nowrap text-on-primary tabular-nums opacity-0 [scale:0.85] [translate:-50%_0] transition-[opacity,scale] duration-[0.12s,0.18s] ease-[ease,cubic-bezier(0.23,1,0.32,1)] group-[:hover]/control:opacity-100 group-[:hover]/control:[scale:1] group-focus-visible/handle:opacity-100 group-focus-visible/handle:[scale:1] group-data-dragging/handle:opacity-100 group-data-dragging/handle:[scale:1] group-data-dragging/slider:group-not-data-active/handle:opacity-0! group-data-dragging/slider:group-not-data-active/handle:[scale:0.85]!"
+                  aria-hidden="true"
+                >
                   {valueLabel(h)}
                 </span>
               )}
