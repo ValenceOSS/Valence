@@ -1,3 +1,4 @@
+import { toastStyles } from '@ValenceLabs/core/components/Toast/toastStyles';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Toast, type ToastRootToastObject } from '@base-ui/react/toast';
 import { X } from '@keyline-icons/react';
@@ -58,7 +59,7 @@ const ToastCard = ({
           icon={X}
           label={data?.dismissLabel ?? 'Dismiss'}
           tooltip={false}
-          className="v-toast-close"
+          className="[&&.v-btn]:-mt-0.5 [&&.v-btn]:flex-none"
         />
       }
     />
@@ -83,16 +84,22 @@ const ToastCard = ({
         ref={setEl}
         toast={toast}
         swipeDirection={[swipe, swipe === 'up' ? 'up' : 'down']}
-        className="v-toast"
+        className={toastStyles()}
         data-compact=""
         data-tone={tone}
       >
-        <Toast.Content className="v-toast-pill">
+        <Toast.Content className="v-toast-pill relative isolate flex w-fit min-w-[min(22rem,100%)] max-w-full items-center gap-2.5 [padding:7px_7px_7px_15px] font-sans text-text before:absolute before:inset-0 before:-z-1 before:[border:1px_solid_var(--color-border)] before:[box-shadow:var(--toast-shadow)] before:[transform:scale(var(--frame,1))] before:[transform-origin:var(--origin,bottom_center)] before:[transition:transform_0.45s_var(--ease-drawer)] before:rounded-[999px] before:bg-(--color-raised) [.v-toast[data-tone=failed]_&]:before:[border-color:color-mix(in_oklab,var(--color-error)_35%,var(--color-border))] [&&>*]:[transition:opacity_0.25s_var(--ease-out)] [.v-toast:not([data-expanded])_&[data-behind]>*]:opacity-0 [.v-toast[data-expanded]_&>*]:[transition-delay:0.12s] [.v-toast[data-compact]:has(>.v-toast-pill[data-behind])_&]:h-full">
           <ToastMark key={tone} tone={tone} />
-          <p className="v-toast-line">
-            <Toast.Title render={<span />} className="v-toast-title" />
+          <p className="v-toast-line m-0 min-w-0 flex-1 text-[13px] leading-[20px] wrap-anywhere">
+            <Toast.Title
+              render={<span />}
+              className="m-0 text-[14px] leading-[20px] font-medium wrap-anywhere [.v-toast-line_&]:text-[13px]"
+            />
             {toast.description === undefined ? null : (
-              <span className="v-toast-detail"> · {toast.description}</span>
+              <span className="m-0 text-[13px] leading-[1.4] wrap-anywhere text-muted [&&]:empty:hidden [.v-toast-line_&]:text-[13px]">
+                {' '}
+                · {toast.description}
+              </span>
             )}
           </p>
           {act}
@@ -107,17 +114,20 @@ const ToastCard = ({
       ref={setEl}
       toast={toast}
       swipeDirection={[swipe, swipe === 'up' ? 'up' : 'down']}
-      className="v-toast"
+      className={toastStyles()}
       data-tone={tone}
     >
-      <Toast.Content ref={body} className="v-toast-body">
-        <div className="v-toast-face">
+      <Toast.Content
+        ref={body}
+        className="v-toast-body flex size-full min-h-0 flex-col overflow-hidden font-sans text-text [transition:opacity_0.25s_var(--ease-out)] *:shrink-0 [.v-toast:not([data-expanded])_&[data-behind]]:opacity-0 [.v-toast[data-expanded]_&]:[transition-delay:0.12s]"
+      >
+        <div className="relative flex items-start gap-3 rounded-(--r) bg-(--color-raised) [padding:12px_8px_12px_14px] [box-shadow:inset_0_0_0_1px_var(--color-border)]">
           <ToastMark key={tone} tone={tone} />
-          <div className="v-toast-words">
-            <Toast.Title className="v-toast-title" />
-            <Toast.Description className="v-toast-detail" />
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <Toast.Title className="m-0 text-[14px] leading-[20px] font-medium wrap-anywhere [.v-toast-line_&]:text-[13px]" />
+            <Toast.Description className="m-0 text-[13px] leading-[1.4] wrap-anywhere text-muted [&&]:empty:hidden [.v-toast-line_&]:text-[13px]" />
             {data?.tags === undefined || data.tags.length === 0 ? null : (
-              <div className="v-toast-tags">
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {data.tags.map((tag) => (
                   <Badge key={tag} tone="quiet" size="sm" icon={null}>
                     {tag}
@@ -129,11 +139,11 @@ const ToastCard = ({
           {dismiss}
         </div>
         {footed ? (
-          <div className="v-toast-foot">
+          <div className="flex min-h-10 items-center justify-between gap-3 [padding:2px_2px_0_12px] text-[13px]">
             {data.countdown === undefined ? (
               <span />
             ) : (
-              <p className="v-toast-count">
+              <p className="m-0 text-muted [&_span]:text-text [&_span]:tabular-nums [&_span[data-danger]]:text-(--color-error)">
                 {data.countdown.lead}{' '}
                 <span data-danger={tone === 'failed' || undefined}>{left}s</span>
               </p>

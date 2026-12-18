@@ -49,17 +49,27 @@ const DialogContent = ({ children, step }: { children: ReactNode; step?: number 
     };
   }, []);
   return (
-    <div ref={body} className="v-dialog-body">
-      <div ref={scroller} className="v-dialog-scroll">
+    <div
+      ref={body}
+      className="relative flex min-h-0 flex-1 [.v-dialog[data-size=cover]_&]:[padding:0_28px] [.v-dialog[data-size=cover]_&]:justify-center [.v-dialog[data-size=cover]_&]:text-center [.v-dialog[data-size=cover]_&]:text-[length:var(--text-base)] [.v-dialog[data-size=cover]_&]:leading-(--leading-normal) [.v-dialog[data-size=cover]_&]:text-muted"
+    >
+      <div
+        ref={scroller}
+        className="v-dialog-scroll min-h-0 flex-1 overflow-y-auto overscroll-none [padding:20px_24px]"
+      >
         <div
           key={step}
-          className="v-dialog-step"
+          className="data-heading:animate-[v-dialog-step_0.28s_cubic-bezier(0.23,1,0.32,1)] [&&[data-heading=back]]:[animation-name:v-dialog-step-back] motion-reduce:[&&&[data-heading]]:animate-[v-dialog-fade_0.2s_ease] [&&&&[data-heading]:dir(rtl)]:[animation-name:v-dialog-step-back] [&&&&&[data-heading=back]:dir(rtl)]:[animation-name:v-dialog-step] [.v-alert-dialog_.v-dialog-scroll>&]:grid [.v-alert-dialog_.v-dialog-scroll>&]:gap-4"
           data-heading={step === undefined ? undefined : heading}
         >
           {children}
         </div>
       </div>
-      <div ref={blur} className="v-dialog-blur" aria-hidden="true" />
+      <div
+        ref={blur}
+        className="pointer-events-none absolute [inset:auto_0_0] z-1 h-16 opacity-0 [backdrop-filter:blur(12px)] [mask-image:linear-gradient(to_top,var(--color-black),transparent)] [transition:opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] [.v-dialog[data-edged]_&]:bg-(--edge)"
+        aria-hidden="true"
+      />
     </div>
   );
 };

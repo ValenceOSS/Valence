@@ -1,6 +1,11 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { useCallback, useRef } from 'react';
 import type { DialogProps } from './Dialog.types';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dialogBackdropStyles } from './dialogBackdropStyles';
+import { dialogFaceStyles } from './dialogFaceStyles';
+import { dialogStyles } from './dialogStyles';
+import { dialogViewportStyles } from './dialogViewportStyles';
 import './dialog.css';
 
 /** A window over the page, framed twice like the app's panels, that fades and grows in and gives focus back where it came from when it closes. */
@@ -43,7 +48,7 @@ const Dialog = ({
     >
       <BaseDialog.Portal container={container}>
         <BaseDialog.Backdrop
-          className="v-dialog-backdrop"
+          className={dialogBackdropStyles()}
           data-instant={instant || undefined}
           data-contained={contained}
           forceRender={container !== undefined}
@@ -52,7 +57,7 @@ const Dialog = ({
           }
         />
         <BaseDialog.Viewport
-          className="v-dialog-viewport"
+          className={dialogViewportStyles()}
           data-instant={instant || undefined}
           data-contained={contained}
         >
@@ -61,12 +66,12 @@ const Dialog = ({
             initialFocus={focusFirst ? true : popup}
             aria-label={label}
             data-instant={instant || undefined}
-            className={['v-dialog', className].filter(Boolean).join(' ')}
+            className={cn(dialogStyles(), className)}
             data-size={size}
             data-edged={edge === undefined ? undefined : ''}
             data-contained={contained}
           >
-            <div className="v-dialog-face">{children}</div>
+            <div className={dialogFaceStyles()}>{children}</div>
           </BaseDialog.Popup>
         </BaseDialog.Viewport>
       </BaseDialog.Portal>

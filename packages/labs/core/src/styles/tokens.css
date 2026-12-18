@@ -15,6 +15,18 @@
   font-display: swap;
 }
 
+@utility bg-dialog-edged {
+  background:
+    linear-gradient(var(--color-panel-card), var(--color-panel-card)) padding-box,
+    linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--edge) 88%, white),
+        var(--edge) 60%,
+        color-mix(in oklab, var(--edge) 50%, transparent)
+      )
+      border-box;
+}
+
 @utility bg-hue {
   background-color: hsl(var(--hue) 100% 50%);
 }
@@ -178,6 +190,10 @@
   --colour-thumb-shadow: rgb(0 0 0/0.35);
   --colour-hue-edge: rgb(0 0 0/0.12);
   --colour-hue: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  --dialog-scrim: rgb(0 0 0/0.55);
+  --dialog-shadow: 0 2px 8px rgb(0 0 0/0.45), 0 20px 48px -16px rgb(0 0 0/0.75);
+  --drawer-shadow: 0 -2px 8px rgb(0 0 0/0.12), 0 -16px 48px rgb(0 0 0/0.35);
+  --toast-shadow: 0 2px 8px rgb(0 0 0/0.2), 0 16px 40px -12px rgb(0 0 0/0.5);
   --popover-shadow: drop-shadow(0 12px 24px rgb(0 0 0/0.16)) drop-shadow(0 2px 4px rgb(0 0 0/0.08));
   --focus-ring: 2px solid var(--color-ring);
   --focus-offset: 2px;

@@ -7,18 +7,46 @@ const ToastMark = ({ tone }: { tone: ToastTone }) => {
   switch (tone) {
     case 'working':
       return (
-        <span className="v-toast-mark v-toast-spin" data-tone={tone} aria-hidden="true">
+        <span
+          className="size-5 flex-none animate-[v-toast-mark_0.3s_var(--ease-out)] [.v-toast-pill_&]:size-4 inline-flex text-muted [&_.v-spinner]:[--size:100%]"
+          data-tone={tone}
+          aria-hidden="true"
+        >
           <Spinner label="Working" />
         </span>
       );
     case 'worked':
-      return <CircleCheck className="v-toast-mark" data-tone={tone} aria-hidden="true" />;
+      return (
+        <CircleCheck
+          className="size-5 flex-none animate-[v-toast-mark_0.3s_var(--ease-out)] [.v-toast-pill_&]:size-4 text-(--color-success)"
+          data-tone={tone}
+          aria-hidden="true"
+        />
+      );
     case 'failed':
-      return <CircleX className="v-toast-mark" data-tone={tone} aria-hidden="true" />;
+      return (
+        <CircleX
+          className="size-5 flex-none animate-[v-toast-mark_0.3s_var(--ease-out)] [.v-toast-pill_&]:size-4 text-(--color-error)"
+          data-tone={tone}
+          aria-hidden="true"
+        />
+      );
     case 'warning':
-      return <TriangleAlert className="v-toast-mark" data-tone={tone} aria-hidden="true" />;
+      return (
+        <TriangleAlert
+          className="size-5 flex-none animate-[v-toast-mark_0.3s_var(--ease-out)] [.v-toast-pill_&]:size-4 text-(--color-warning)"
+          data-tone={tone}
+          aria-hidden="true"
+        />
+      );
     case 'info':
-      return <Info className="v-toast-mark" data-tone={tone} aria-hidden="true" />;
+      return (
+        <Info
+          className="size-5 flex-none animate-[v-toast-mark_0.3s_var(--ease-out)] [.v-toast-pill_&]:size-4 text-muted"
+          data-tone={tone}
+          aria-hidden="true"
+        />
+      );
   }
 };
 ToastMark.displayName = 'ToastMark';
