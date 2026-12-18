@@ -43,7 +43,7 @@ const Link = ({
       {away && look !== 'bare' ? (
         <>
           <ArrowUpRight className="v-link-away" aria-hidden="true" />
-          {label === undefined ? <span className="v-sr">{` ${newTabText}`}</span> : null}
+          {label === undefined ? <span className="sr-only">{` ${newTabText}`}</span> : null}
         </>
       ) : null}
     </a>

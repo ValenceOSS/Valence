@@ -32,7 +32,7 @@ const PickerGrid = ({ kind, colour, chosen, onPick }: PickerGridProps) => {
         onEmojiSelect={({ emoji }) => onPick(emoji)}
       >
         <EmojiPicker.Search
-          className="v-sr"
+          className="sr-only"
           value={query}
           tabIndex={-1}
           aria-hidden="true"

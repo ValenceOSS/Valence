@@ -40,7 +40,7 @@ const StepperList = ({
                 {i + 1}
               </span>
               <Check className="v-stepper-tick" aria-hidden="true" />
-              {done ? <span className="v-sr">{doneText}</span> : null}
+              {done ? <span className="sr-only">{doneText}</span> : null}
             </span>
             <span className="v-stepper-words">
               <span className="v-stepper-label">{step.label}</span>

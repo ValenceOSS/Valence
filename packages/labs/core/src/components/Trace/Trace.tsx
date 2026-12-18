@@ -42,7 +42,7 @@ const Trace = ({ label, steps, look = 'log', statusText = SAID, className }: Tra
             <StepMark step={step} />
           </span>
           <span className="v-trace-label">{step.label}</span>
-          {said === '' ? null : <span className="v-sr">{`, ${said}`}</span>}
+          {said === '' ? null : <span className="sr-only">{`, ${said}`}</span>}
         </>
       );
       return (

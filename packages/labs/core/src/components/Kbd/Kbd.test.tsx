@@ -13,6 +13,6 @@ describe('Kbd', () => {
 
   it('says keys in words for readers', () => {
     render(<Kbd keys="esc" names={{ esc: 'Escape' }} />);
-    expect(screen.getByText('Escape')).toHaveClass('v-sr');
+    expect(screen.getByText('Escape')).toHaveClass('sr-only');
   });
 });

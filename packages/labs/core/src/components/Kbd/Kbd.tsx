@@ -55,7 +55,7 @@ const Kbd = ({
           </kbd>
         ))}
       </span>
-      <span className="v-sr">{shown.map((k) => names[k] ?? k).join(' ')}</span>
+      <span className="sr-only">{shown.map((k) => names[k] ?? k).join(' ')}</span>
     </kbd>
   );
 };

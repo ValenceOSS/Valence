@@ -40,7 +40,7 @@ const RadioGroup = ({
         {...(description === undefined ? {} : { 'aria-describedby': descId })}
       >
         {label === undefined ? null : (
-          <span id={labelId} className={hideLabel ? 'v-field-label v-sr' : 'v-field-label'}>
+          <span id={labelId} className={hideLabel ? 'v-field-label sr-only' : 'v-field-label'}>
             {label}
           </span>
         )}

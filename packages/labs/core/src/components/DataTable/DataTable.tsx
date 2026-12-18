@@ -896,7 +896,7 @@ const DataTable = <Row extends RowData>({
         </table>
       </div>
       {reordering ? (
-        <p aria-live="polite" className="v-sr">
+        <p aria-live="polite" className="sr-only">
           {announced}
         </p>
       ) : null}

@@ -33,7 +33,7 @@ const Checkbox = ({
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>
       {label === undefined && description === undefined ? null : (
-        <span className={hideLabel ? 'v-check-text v-sr' : 'v-check-text'}>
+        <span className={hideLabel ? 'v-check-text sr-only' : 'v-check-text'}>
           {label === undefined ? null : <span className="v-check-label">{label}</span>}
           {description === undefined ? null : (
             <span id={descId} className="v-check-desc">

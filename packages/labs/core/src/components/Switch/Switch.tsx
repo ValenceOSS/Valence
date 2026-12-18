@@ -28,7 +28,7 @@ const Switch = ({
     >
       {Icon === undefined ? null : <Icon className="v-switch-icon" aria-hidden="true" />}
       {label === undefined && description === undefined ? null : (
-        <span className={hideLabel ? 'v-switch-text v-sr' : 'v-switch-text'}>
+        <span className={hideLabel ? 'v-switch-text sr-only' : 'v-switch-text'}>
           {label === undefined ? null : <span className="v-switch-label">{label}</span>}
           {description === undefined ? null : (
             <span id={descId} className="v-switch-desc">

@@ -70,9 +70,9 @@ const StepperChecklist = ({
                 >
                   <CheckboxMark checked={isDone} shape="round" size="sm" />
                   <span className="v-checklist-label">{step.label}</span>
-                  <span className="v-sr">{isDone ? ', done' : ''}</span>
+                  <span className="sr-only">{isDone ? ', done' : ''}</span>
                 </Button>
-                <span id={`${id}-${step.value}`} className="v-sr">
+                <span id={`${id}-${step.value}`} className="sr-only">
                   {step.detail}
                 </span>
               </li>

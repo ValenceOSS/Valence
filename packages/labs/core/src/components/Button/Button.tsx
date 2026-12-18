@@ -131,7 +131,7 @@ const Button = ({
         </span>
       )}
       {hold === undefined ? null : (
-        <span className="v-sr">{hold.hint ?? 'Press and hold to confirm.'}</span>
+        <span className="sr-only">{hold.hint ?? 'Press and hold to confirm.'}</span>
       )}
       {progress === undefined ? null : (
         <span className="v-btn-progress" aria-hidden="true">
