@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @source '..';
+@source '../../../graphs/src';
 
 @font-face {
   font-family: 'Outfit';

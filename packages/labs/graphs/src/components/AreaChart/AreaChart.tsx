@@ -7,7 +7,9 @@ import { AreaClosed, LinePath } from '@visx/shape';
 import { useId, useRef, useState, type PointerEvent } from 'react';
 import { TooltipAt } from '@ValenceLabs/core/components/TooltipAt/TooltipAt';
 import type { ChartProps } from '@ValenceLabs/graphs/components/Chart/Chart.types';
-import '@ValenceLabs/graphs/components/Chart/chart.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { chartStyles } from '@ValenceLabs/graphs/components/Chart/chartStyles';
+import { chartAxisStyles } from '@ValenceLabs/graphs/components/Chart/chartAxisStyles';
 
 const EDGE = { top: 12, right: 8, bottom: 28, left: 44 };
 
@@ -28,7 +30,7 @@ const AreaChart = ({
   return (
     <figure
       ref={box}
-      className={['v-chart', className].filter(Boolean).join(' ')}
+      className={cn(chartStyles({ tone }), className)}
       data-tone={tone}
       style={{ height, margin: 0 }}
     >
@@ -59,7 +61,12 @@ const AreaChart = ({
                   </linearGradient>
                 </defs>
                 <Group left={EDGE.left} top={EDGE.top}>
-                  <GridRows scale={up} width={inner} numTicks={ticks} className="v-chart-grid" />
+                  <GridRows
+                    scale={up}
+                    width={inner}
+                    numTicks={ticks}
+                    className="[&_line]:[stroke:var(--color-border)]"
+                  />
                   <AreaClosed
                     data={[...data]}
                     x={(_, i) => at(i)}
@@ -78,8 +85,19 @@ const AreaChart = ({
                   />
                   {point === undefined || on === null ? null : (
                     <>
-                      <line className="v-chart-guide" x1={at(on)} x2={at(on)} y1={0} y2={tall} />
-                      <circle className="v-chart-dot" cx={at(on)} cy={up(point.value)} r={4.5} />
+                      <line
+                        className="[stroke:color-mix(in_oklab,var(--color-text)_30%,transparent)] [stroke-dasharray:3_3]"
+                        x1={at(on)}
+                        x2={at(on)}
+                        y1={0}
+                        y2={tall}
+                      />
+                      <circle
+                        className="[fill:var(--tone)] [stroke:var(--color-raised)] [stroke-width:2]"
+                        cx={at(on)}
+                        cy={up(point.value)}
+                        r={4.5}
+                      />
                     </>
                   )}
                   <AxisLeft
@@ -88,7 +106,7 @@ const AreaChart = ({
                     hideAxisLine
                     hideTicks
                     tickFormat={(v) => format(Number(v))}
-                    axisClassName="v-chart-axis"
+                    axisClassName={chartAxisStyles({ size: 'chart' })}
                     tickLabelProps={{ textAnchor: 'end', dx: -6, dy: 4 }}
                   />
                   <AxisBottom
@@ -97,7 +115,7 @@ const AreaChart = ({
                     hideAxisLine
                     hideTicks
                     numTicks={Math.min(data.length, Math.floor(inner / 64))}
-                    axisClassName="v-chart-axis"
+                    axisClassName={chartAxisStyles({ size: 'chart' })}
                     tickLabelProps={{ textAnchor: 'middle', dy: 6 }}
                   />
                   <rect

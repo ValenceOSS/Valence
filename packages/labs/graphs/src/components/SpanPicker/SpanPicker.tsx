@@ -2,7 +2,7 @@ import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { monotoneArea } from '@ValenceLabs/graphs/components/Chart/monotoneArea';
 import type { ChosenSpan } from '@ValenceLabs/graphs/components/Chart/Chart.types';
 import type { SpanPickerProps } from './SpanPicker.types';
-import '@ValenceLabs/graphs/components/Chart/chart.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 const TICKS = 6;
 const WIDE = 1000;
@@ -96,10 +96,15 @@ const SpanPicker = ({
   );
 
   return (
-    <div className={['v-span', className].filter(Boolean).join(' ')}>
-      <div ref={strip} className="v-span-strip" dir="ltr" onPointerDown={bringTo}>
+    <div className={cn('flex flex-col gap-1.5', className)}>
+      <div
+        ref={strip}
+        className="relative h-12 touch-none overflow-hidden rounded-[12px] bg-[color-mix(in_oklab,var(--color-border)_40%,transparent)] select-none"
+        dir="ltr"
+        onPointerDown={bringTo}
+      >
         <svg
-          className="v-span-shape"
+          className="absolute inset-[4px_0_0] h-[calc(100%-4px)] w-full [fill:color-mix(in_oklab,var(--color-muted)_30%,transparent)]"
           viewBox={`0 0 ${WIDE} ${TALL}`}
           preserveAspectRatio="none"
           aria-hidden="true"
@@ -116,7 +121,7 @@ const SpanPicker = ({
           aria-valuetext={
             tickOf === undefined ? undefined : `${tickOf(span.start)} to ${tickOf(span.end)}`
           }
-          className="v-span-window"
+          className="absolute inset-y-0.5 cursor-grab rounded-[10px] border-2 border-[color-mix(in_oklab,var(--color-muted)_70%,transparent)] bg-[color-mix(in_oklab,var(--color-text)_7%,transparent)] [outline:0] focus-visible:border-text active:cursor-grabbing"
           style={{ left: `${(span.start / last) * 100}%`, width: `${(length / last) * 100}%` }}
           onPointerDown={begin('move')}
           onPointerMove={follow}
@@ -126,7 +131,7 @@ const SpanPicker = ({
         >
           <span
             aria-hidden="true"
-            className="v-span-handle"
+            className="absolute top-1/2 h-6 w-1.5 cursor-ew-resize rounded-[999px] bg-muted [translate:0_-50%] transition-[background-color] duration-150 ease-(--ease-out) data-[edge=end]:[right:-4px] data-[edge=start]:[left:-4px] pointer-fine:hover:bg-text"
             data-edge="start"
             onPointerDown={begin('start')}
             onPointerMove={follow}
@@ -135,7 +140,7 @@ const SpanPicker = ({
           />
           <span
             aria-hidden="true"
-            className="v-span-handle"
+            className="absolute top-1/2 h-6 w-1.5 cursor-ew-resize rounded-[999px] bg-muted [translate:0_-50%] transition-[background-color] duration-150 ease-(--ease-out) data-[edge=end]:[right:-4px] data-[edge=start]:[left:-4px] pointer-fine:hover:bg-text"
             data-edge="end"
             onPointerDown={begin('end')}
             onPointerMove={follow}
@@ -145,7 +150,11 @@ const SpanPicker = ({
         </div>
       </div>
       {tickOf === undefined ? null : (
-        <div className="v-span-ticks" dir="ltr" aria-hidden="true">
+        <div
+          className="flex justify-between px-1 font-sans text-[11px] leading-none font-medium tracking-[0.08em] text-muted uppercase tabular-nums"
+          dir="ltr"
+          aria-hidden="true"
+        >
           {ticks.map((at) => (
             <span key={at}>{tickOf(at)}</span>
           ))}
