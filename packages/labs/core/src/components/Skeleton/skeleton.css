@@ -1,55 +1,9 @@
-.v-skeleton {
-  --base: color-mix(in oklab, var(--color-text) 8%, transparent);
-  --shine: color-mix(in oklab, var(--color-text) 14%, transparent);
-  display: block;
-  flex: none;
-  width: 100%;
-  height: 16px;
-  border-radius: calc(60px*var(--round));
-  background: linear-gradient(100deg, var(--base) 40%, var(--shine) 50%, var(--base) 60%)
-    var(--base);
-  background-size: 300% 100%;
-  background-attachment: fixed;
-  animation: v-skeleton-shine 1.8s linear infinite;
-}
-.v-skeleton[data-shape='soft'] {
-  border-radius: calc(56px*var(--round));
-}
-.v-skeleton[data-shape='round'] {
-  height: auto;
-  border-radius: 50%;
-  corner-shape: round;
-  aspect-ratio: 1;
-}
-.v-skeleton-lines {
-  display: grid;
-  width: 100%;
-}
-.v-skeleton-line {
-  display: flex;
-  align-items: center;
-  height: 1lh;
-}
-.v-skeleton[data-shape='text'] {
-  height: 0.7em;
-  min-height: 10px;
-  border-radius: 999px;
-}
-.v-skeleton-line[data-last] > .v-skeleton {
-  width: 62%;
-}
 @keyframes v-skeleton-shine {
   from {
     background-position: 150% 0;
   }
   to {
     background-position: -50% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .v-skeleton {
-    animation: v-skeleton-breathe 2.4s ease-in-out infinite;
-    background: var(--base);
   }
 }
 @keyframes v-skeleton-breathe {

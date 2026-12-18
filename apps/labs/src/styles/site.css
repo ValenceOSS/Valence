@@ -213,14 +213,16 @@
   width: 16px;
   height: 16px;
 }
-body {
-  background: var(--color-surface);
-  font-size: 16px;
-}
-h1,
-h2,
-h3 {
-  font-family: var(--font-sans);
+@layer base {
+  body {
+    background: var(--color-surface);
+    font-size: 16px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+  }
 }
 .site-nav {
   position: sticky;
