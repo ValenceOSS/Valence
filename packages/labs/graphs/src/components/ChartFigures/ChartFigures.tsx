@@ -11,7 +11,7 @@ const ChartFigures = ({
 }) => (
   <dl
     className={cn(
-      'm-0 grid gap-x-6 gap-y-3 max-[760px]:grid-cols-[repeat(2,minmax(0,1fr))]!',
+      'm-0 grid gap-x-6 gap-y-3 [@media(max-width:760px)]:grid-cols-[repeat(2,minmax(0,1fr))]!',
       className,
     )}
     style={{ gridTemplateColumns: `repeat(${figures.length}, minmax(0, 1fr))` }}
@@ -20,7 +20,7 @@ const ChartFigures = ({
       <div
         key={i}
         className={cn(
-          'flex min-w-0 flex-col gap-0.5 max-[760px]:items-start max-[760px]:text-start',
+          'flex min-w-0 flex-col gap-0.5 [@media(max-width:760px)]:items-start [@media(max-width:760px)]:text-start',
           figure.align === 'center' && 'items-center text-center',
           figure.align === 'end' && 'items-end text-end',
         )}
