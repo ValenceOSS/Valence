@@ -29,7 +29,7 @@ const ListRow = ({
       </div>
       {children === undefined ? null : (
         <div
-          className="v-list-control flex min-w-0 flex-[0_1_auto] items-center justify-end gap-2 @max-[520px]:has-[:not(.v-switch,.v-switch_*)]:flex-[1_1_100%] @max-[520px]:has-[:not(.v-switch,.v-switch_*)]:justify-stretch @max-[520px]:has-[:not(.v-switch,.v-switch_*)]:*:flex-1!"
+          className="v-list-control flex min-w-0 flex-[0_1_auto] items-center justify-end gap-2 [@container(max-width:520px)]:has-[:not(.v-switch,.v-switch_*)]:flex-[1_1_100%] [@container(max-width:520px)]:has-[:not(.v-switch,.v-switch_*)]:justify-stretch [@container(max-width:520px)]:has-[:not(.v-switch,.v-switch_*)]:*:flex-1!"
           role="group"
           aria-labelledby={named}
         >
