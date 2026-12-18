@@ -1,7 +1,10 @@
 import { Field as BaseField } from '@base-ui/react/field';
 import type { SchemaOutcome } from '@ValenceLabs/core/components/Form/StandardSchema';
 import type { FieldProps, ValidityKey } from './Field.types';
-import './field.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { fieldLabelStyles } from '@ValenceLabs/core/components/Field/fieldLabelStyles';
+import { fieldNoteStyles } from '@ValenceLabs/core/components/Field/fieldNoteStyles';
+import { fieldOptionalStyles } from '@ValenceLabs/core/components/Field/fieldOptionalStyles';
 
 const KEYS: readonly ValidityKey[] = [
   'valueMissing',
@@ -51,20 +54,29 @@ const Field = ({
       {...rest}
       {...(check === undefined ? {} : { validate: check })}
       invalid={invalid ?? (error === undefined ? undefined : true)}
-      className={['v-field', className].filter(Boolean).join(' ')}
+      className={cn('group/field v-field grid min-w-0 gap-1.5', className)}
     >
-      <div className="v-field-head" data-hidden={hideLabel || undefined}>
-        <BaseField.Label className="v-field-label">
+      <div
+        className="flex min-h-5 items-center gap-2 data-hidden:absolute data-hidden:size-px data-hidden:overflow-hidden data-hidden:[clip-path:inset(50%)] data-hidden:whitespace-nowrap"
+        data-hidden={hideLabel || undefined}
+      >
+        <BaseField.Label className={fieldLabelStyles()}>
           {label}
-          {optional === undefined ? null : <span className="v-label-optional">{optional}</span>}
+          {optional === undefined ? null : (
+            <span className={fieldOptionalStyles()}>{optional}</span>
+          )}
         </BaseField.Label>
-        {aside === undefined ? null : <span className="v-field-aside">{aside}</span>}
+        {aside === undefined ? null : (
+          <span className="ms-auto inline-flex items-center gap-1.5 text-[12.5px] text-muted">
+            {aside}
+          </span>
+        )}
       </div>
       {description === undefined ? null : (
-        <BaseField.Description className="v-field-note">{description}</BaseField.Description>
+        <BaseField.Description className={fieldNoteStyles()}>{description}</BaseField.Description>
       )}
       {children}
-      <div className="v-field-error-wrap">
+      <div className="-mt-1.5 grid grid-rows-[0fr] transition-[grid-template-rows,margin-top] duration-200 ease-(--ease-out) has-[[data-slot=error]:not([data-ending-style])]:mt-0 has-[[data-slot=error]:not([data-ending-style])]:grid-rows-[1fr] *:min-h-0 motion-reduce:[transition:none]">
         <BaseField.Validity>
           {(state) => {
             const own =
@@ -74,7 +86,8 @@ const Field = ({
             const text = error ?? (own === undefined ? undefined : messages?.[own]);
             return (
               <BaseField.Error
-                className="v-field-error"
+                className="flex items-start gap-1.5 overflow-hidden font-sans text-[13px] leading-[1.4] font-medium text-error-ink transition-[opacity,transform] duration-200 ease-(--ease-out) data-ending-style:opacity-0 data-ending-style:[transform:translateY(-4px)] data-starting-style:opacity-0 data-starting-style:[transform:translateY(-4px)] motion-reduce:data-ending-style:[transform:none]! motion-reduce:data-starting-style:[transform:none]! [&_ul]:m-0 [&_ul]:ps-4"
+                data-slot="error"
                 aria-live="polite"
                 {...(error === undefined ? {} : { match: true })}
                 {...(text === undefined ? {} : { children: text })}

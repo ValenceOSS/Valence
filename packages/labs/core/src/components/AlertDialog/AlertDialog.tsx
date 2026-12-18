@@ -6,7 +6,11 @@ import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import type { AlertDialogProps } from './AlertDialog.types';
 import '@ValenceLabs/core/components/Dialog/dialog.css';
-import './alert-dialog.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dialogBackdropStyles } from '@ValenceLabs/core/components/Dialog/dialogBackdropStyles';
+import { dialogFaceStyles } from '@ValenceLabs/core/components/Dialog/dialogFaceStyles';
+import { dialogStyles } from '@ValenceLabs/core/components/Dialog/dialogStyles';
+import { dialogViewportStyles } from '@ValenceLabs/core/components/Dialog/dialogViewportStyles';
 
 /** Asks before something that can't be undone, saying plainly what will happen, and stays open and busy while the work runs so nothing is confirmed twice. */
 const AlertDialog = ({
@@ -32,20 +36,28 @@ const AlertDialog = ({
       }}
     >
       <BaseAlertDialog.Portal>
-        <BaseAlertDialog.Backdrop className="v-dialog-backdrop" />
-        <BaseAlertDialog.Viewport className="v-dialog-viewport">
+        <BaseAlertDialog.Backdrop className={dialogBackdropStyles()} />
+        <BaseAlertDialog.Viewport className={dialogViewportStyles()}>
           <BaseAlertDialog.Popup
             ref={popup}
             initialFocus={wayOut}
-            className="v-dialog v-alert-dialog"
+            className={cn(
+              dialogStyles(),
+              'v-alert-dialog [&&]:w-[min(28rem,92vw)] [@media(max-width:639px)]:[&&]:w-auto [@media(max-width:639px)]:[&&]:h-auto [@media(max-width:639px)]:[&&]:max-h-none [@media(max-width:639px)]:[&&]:[margin:auto_12px_12px] [@media(max-width:639px)]:[&&]:p-1 [@media(max-width:639px)]:[&&]:[border:1px_solid_var(--color-border)] [@media(max-width:639px)]:[&&]:rounded-[calc(var(--r)+5px)]',
+            )}
             data-busy={busy || undefined}
           >
-            <div className="v-dialog-face">
+            <div
+              className={cn(
+                dialogFaceStyles(),
+                '[&&]:[--band:64px] [@media(max-width:639px)]:[&&]:rounded-(--r)',
+              )}
+            >
               <DialogHeader compact>
                 <DialogTitle>{title}</DialogTitle>
               </DialogHeader>
               <DialogContent>
-                <BaseAlertDialog.Description className="v-alert-detail">
+                <BaseAlertDialog.Description className="m-0 text-[13px] leading-[1.5] wrap-anywhere text-muted">
                   {detail}
                 </BaseAlertDialog.Description>
                 {children}

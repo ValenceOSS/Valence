@@ -7,7 +7,7 @@ import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/Dropdown
 import { BreadcrumbsItem } from '@ValenceLabs/core/components/Breadcrumbs/components/BreadcrumbsItem/BreadcrumbsItem';
 import { foldCrumbs } from './foldCrumbs';
 import type { BreadcrumbsProps } from './Breadcrumbs.types';
-import './breadcrumbs.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 /** The trail from the top of a place down to where you are, folding its middle into a menu when it runs long and scrolling to keep the end in view. */
 const Breadcrumbs = ({
@@ -28,18 +28,22 @@ const Breadcrumbs = ({
       el.scrollLeft = getComputedStyle(el).direction === 'rtl' ? -el.scrollWidth : el.scrollWidth;
   }, [last]);
   const step = (key: string, first: boolean, node: ReactNode) => (
-    <li key={key} className="v-crumbs-step">
-      {first ? null : <ChevronRight className="v-crumbs-sep" aria-hidden="true" />}
+    <li key={key} className="flex shrink-0 items-center gap-0.5">
+      {first ? null : (
+        <ChevronRight
+          className="size-3 shrink-0 text-muted opacity-70 rtl:[scale:-1_1]"
+          aria-hidden="true"
+        />
+      )}
       {node}
     </li>
   );
   return (
-    <nav
-      aria-label={label}
-      className={['v-crumbs', className].filter(Boolean).join(' ')}
-      data-size={size}
-    >
-      <ol ref={row} className="v-crumbs-row">
+    <nav aria-label={label} className={cn('min-w-0 font-sans', className)} data-size={size}>
+      <ol
+        ref={row}
+        className="m-0 flex list-none items-center gap-0.5 overflow-x-auto p-0 [scrollbar-width:none]"
+      >
         {lead.map((c) =>
           step(
             c.value,
@@ -52,13 +56,7 @@ const Breadcrumbs = ({
           : step(
               'folded',
               false,
-              <Button
-                variant="ghost"
-                size={size}
-                icon={MoreHorizontal}
-                label={moreLabel}
-                className="v-crumb"
-              >
+              <Button variant="subtle" size={size} icon={MoreHorizontal} label={moreLabel}>
                 <ButtonMenu align="start">
                   {folded.map((c) => (
                     <DropdownItem key={c.value} icon={c.icon} onClick={() => onNavigate?.(c.value)}>

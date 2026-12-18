@@ -5,7 +5,9 @@ import { openMorph } from '@ValenceLabs/core/animations/openMorph';
 import type { PreviewCardGroupProps } from '@ValenceLabs/core/components/PreviewCard/PreviewCard.types';
 import { PreviewCardGroupContext } from '@ValenceLabs/core/components/PreviewCard/PreviewCardGroupContext';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import '@ValenceLabs/core/components/PreviewCard/preview-card.css';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
+import { previewCardStyles } from '@ValenceLabs/core/components/PreviewCard/previewCardStyles';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 /** One card shared by the preview cards inside it, which glides to each one the pointer stops on and swaps its content rather than closing and opening again. */
 const PreviewCardGroup = ({
@@ -54,7 +56,10 @@ const PreviewCardGroup = ({
         {({ payload }) => (
           <BasePreviewCard.Portal>
             <BasePreviewCard.Positioner
-              className="v-preview-pos"
+              className={cn(
+                dropdownPositionerStyles(),
+                'h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) [transition:top_0.3s_var(--ease-out),left_0.3s_var(--ease-out),right_0.3s_var(--ease-out),bottom_0.3s_var(--ease-out),transform_0.3s_var(--ease-out)] motion-reduce:[transition:none]',
+              )}
               data-grouped=""
               side={side}
               align={align}
@@ -63,11 +68,21 @@ const PreviewCardGroup = ({
             >
               <BasePreviewCard.Popup
                 ref={setEl}
-                className={['v-preview', className].filter(Boolean).join(' ')}
+                className={cn(
+                  previewCardStyles({ look: list ? 'groupedList' : 'grouped' }),
+                  className,
+                )}
                 data-list={list || undefined}
                 data-grouped=""
               >
-                <BasePreviewCard.Viewport className="v-preview-viewport">
+                <BasePreviewCard.Viewport
+                  className={cn(
+                    'relative size-full overflow-clip [&>div]:box-border [&>div]:opacity-100 [&>div]:[transition:translate_0.3s_var(--ease-out),opacity_0.15s_var(--ease-out)] [&>div]:[translate:0] data-[activation-direction~=right]:[&_[data-current][data-starting-style]]:opacity-0 data-[activation-direction~=right]:[&_[data-current][data-starting-style]]:[translate:24px_0] data-[activation-direction~=left]:[&_[data-current][data-starting-style]]:opacity-0 data-[activation-direction~=left]:[&_[data-current][data-starting-style]]:[translate:-24px_0] data-[activation-direction~=right]:[&_[data-previous][data-ending-style]]:opacity-0 data-[activation-direction~=right]:[&_[data-previous][data-ending-style]]:[translate:-24px_0] data-[activation-direction~=left]:[&_[data-previous][data-ending-style]]:opacity-0 data-[activation-direction~=left]:[&_[data-previous][data-ending-style]]:[translate:24px_0] motion-reduce:[&>div]:[transition:opacity_0.15s_ease] motion-reduce:[&>div]:[translate:0]!',
+                    list
+                      ? '[&>div]:flex [&>div]:w-max [&>div]:min-w-[16rem] [&>div]:flex-col [&>div]:p-[5px]'
+                      : '[&>div]:w-(--popup-width) [&>div]:px-3.5 [&>div]:py-3',
+                  )}
+                >
                   {payload}
                 </BasePreviewCard.Viewport>
               </BasePreviewCard.Popup>

@@ -27,6 +27,6 @@ describe('PickerCell', () => {
         <PickerCell emoji={{ emoji: name, label: name, isActive: false }} aria-label={name} />
       </PickerLook>,
     );
-    expect(container.querySelector('svg.v-ip-glyph')).toBeInTheDocument();
+    expect(container.querySelector('svg')).toHaveStyle({ color: 'rgb(255, 0, 0)' });
   });
 });

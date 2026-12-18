@@ -84,7 +84,8 @@ const code = Mark.create({
   renderHTML: ({ HTMLAttributes }) => [
     'code',
     mergeAttributes(HTMLAttributes, {
-      class: 'v-rt-code',
+      class:
+        'rounded-[5px] bg-wash-hover px-[5px] py-px [font:500_0.86em_var(--font-mono,ui-monospace,monospace)]',
     }),
     0,
   ],
@@ -143,12 +144,23 @@ const messageExtensions = (limit: number): AnyExtension[] => [
       defaultProtocol: 'https',
       isAllowedUri: (url) => isWebAddress(url),
       shouldAutoLink: (url) => isWebAddress(url),
-      HTMLAttributes: { class: 'v-rt-link', rel: null, target: null },
+      HTMLAttributes: {
+        class: 'text-accent underline underline-offset-2',
+        rel: null,
+        target: null,
+      },
     },
   }),
   paired('bold', String.raw`\*\*`, '*', 'strong', 'b', null),
   paired('underline', '__', '_', 'u', 'u', null),
-  paired('spoiler', String.raw`\|\|`, '|', 'span', null, 'v-rt-spoiler'),
+  paired(
+    'spoiler',
+    String.raw`\|\|`,
+    '|',
+    'span',
+    null,
+    'rounded-[4px] bg-[color-mix(in_srgb,var(--color-text)_22%,transparent)] px-[3px] py-0 transition-[background-color] duration-200 ease-[ease]',
+  ),
   code,
   listItem,
   Extension.create({

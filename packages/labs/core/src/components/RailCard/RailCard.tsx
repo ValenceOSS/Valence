@@ -1,7 +1,7 @@
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { RailCardProps } from './RailCard.types';
-import './rail-card.css';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const HOVER_DELAY_MS = 180;
@@ -406,7 +406,7 @@ const RailCard = ({
   return (
     <div
       ref={holderRef}
-      className={['rc-holder', className].filter(Boolean).join(' ')}
+      className={cn('relative', className)}
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') waitForRest();
       }}
@@ -421,10 +421,14 @@ const RailCard = ({
         ? null
         : createPortal(
             <>
-              <div aria-hidden="true" className="rc-shade" data-raised={raised || undefined} />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none fixed inset-0 z-39 bg-(--rail-card-scrim) opacity-0 [backdrop-filter:blur(1.5px)] [transition:opacity_0.2s_var(--ease-out)] data-raised:opacity-100 starting:data-raised:opacity-0 motion-reduce:[backdrop-filter:none]"
+                data-raised={raised || undefined}
+              />
               <div
                 ref={panelRef}
-                className="rc-panel"
+                className="fixed z-40 flex max-h-[calc(100svh-24px)] flex-col p-1.5 font-sans text-text"
                 style={{ left: anchor.left, top: anchor.top, width: anchor.width }}
                 onPointerLeave={leave}
                 onWheel={(event) => {
@@ -435,20 +439,25 @@ const RailCard = ({
                 <span
                   ref={frameRef}
                   aria-hidden="true"
-                  className="rc-frame"
+                  className="pointer-events-none absolute inset-0 rounded-[18px] bg-(--color-raised) [box-shadow:var(--rail-card-shadow)]"
                   style={{ clipPath: AT_REST }}
                 />
                 <div
                   ref={pictureRef}
-                  className="rc-picture"
+                  className="relative w-full shrink-0 overflow-hidden rounded-[12px] bg-(--color-void) [box-shadow:var(--rail-card-picture-shadow)] [transform-origin:top_left] [color-scheme:dark] will-change-transform [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover"
                   style={{ height: anchor.picture, clipPath: PICTURE_AT_REST }}
                 >
                   <img src={picture} alt="" />
                   {pictureActions === undefined ? null : (
-                    <span className="rc-picture-corner">{pictureActions}</span>
+                    <span className="absolute [inset-block-end:10px] [inset-inline-end:10px]">
+                      {pictureActions}
+                    </span>
                   )}
                 </div>
-                <div ref={detailsRef} className="rc-details">
+                <div
+                  ref={detailsRef}
+                  className="relative flex min-h-0 flex-1 flex-col overflow-hidden [&_.mx-preview]:[padding:16px_10px_10px]! [&_.mx-preview-actions>.v-btn:first-child]:flex-[1_0_auto]!"
+                >
                   {details}
                 </div>
               </div>

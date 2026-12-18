@@ -1,8 +1,9 @@
 import { Toggle as BaseToggle } from '@base-ui/react/toggle';
 import { useToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/useToggleGroup';
 import type { ToggleProps } from './Toggle.types';
-import '@ValenceLabs/core/components/Button/button.css';
-import '@ValenceLabs/core/components/ToggleGroup/toggle-group.css';
+import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { segmentStyles } from '@ValenceLabs/core/components/ToggleGroup/segmentStyles';
 
 /** A button that stays pressed until pressed again, alone or as one choice in a ToggleGroup. */
 const Toggle = ({
@@ -27,7 +28,17 @@ const Toggle = ({
   return (
     <BaseToggle
       {...rest}
-      className={[segment ? 'v-segment' : 'v-btn', className].filter(Boolean).join(' ')}
+      className={cn(
+        segment
+          ? segmentStyles()
+          : buttonStyles({
+              variant,
+              size: size ?? group?.size ?? 'md',
+              shape,
+              iconOnly: !hasText && Icon !== undefined,
+            }),
+        className,
+      )}
       data-variant={segment ? undefined : variant}
       data-size={size ?? group?.size ?? 'md'}
       data-shape={segment ? undefined : shape}
@@ -43,8 +54,8 @@ const Toggle = ({
     >
       {Icon && Pressed ? (
         <>
-          <Icon className="v-ic v-ic-rest" aria-hidden="true" />
-          <Pressed className="v-ic v-ic-pressed" aria-hidden="true" />
+          <Icon className="v-ic [[data-pressed]>&]:hidden" aria-hidden="true" />
+          <Pressed className="v-ic hidden [[data-pressed]>&]:block" aria-hidden="true" />
         </>
       ) : Icon ? (
         <Icon className="v-ic" aria-hidden="true" />

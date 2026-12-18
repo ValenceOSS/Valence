@@ -16,6 +16,7 @@
     "@visx/responsive": "4.0.0",
     "@visx/scale": "4.0.0",
     "@visx/shape": "4.0.0",
+    "class-variance-authority": "0.7.1",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

@@ -1,6 +1,7 @@
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import type { AgeRatingProps } from './AgeRating.types';
-import './age-rating.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { ageRatingStyles } from './ageRatingStyles';
 
 const PICTURES: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(
@@ -34,7 +35,7 @@ const AgeRating = ({ rating, system = 'bbfc', size = 'md', className }: AgeRatin
   if (picture === undefined) {
     return (
       <span
-        className={['v-age', className].filter(Boolean).join(' ')}
+        className={cn(ageRatingStyles(), className)}
         data-size={size}
         role="img"
         aria-label={label}
@@ -47,7 +48,7 @@ const AgeRating = ({ rating, system = 'bbfc', size = 'md', className }: AgeRatin
   }
   return (
     <img
-      className={['v-age', className].filter(Boolean).join(' ')}
+      className={cn(ageRatingStyles({ picture: size }), className)}
       data-size={size}
       src={picture}
       alt={label}

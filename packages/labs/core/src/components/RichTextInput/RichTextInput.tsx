@@ -38,8 +38,12 @@ import type { RichTextInputProps } from './RichTextInput.types';
 import '@ValenceLabs/core/components/Button/button.css';
 import '@ValenceLabs/core/components/Input/input.css';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import './rich-text-input.css';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
+import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
+import { inputStyles } from '@ValenceLabs/core/components/Input/inputStyles';
 
 type Tool = {
   name: string;
@@ -115,7 +119,10 @@ const BLOCKS: readonly Tool[] = [
 ];
 
 const toolLook = (pressed: boolean) => ({
-  className: 'v-btn v-rt-tool',
+  className: cn(
+    buttonStyles({ variant: 'ghost', size: 'xs', shape: 'rounded', iconOnly: true }),
+    'data-pressed:text-text data-pressed:[&_.v-ic]:[transform:scale(1.06)]',
+  ),
   'data-variant': 'ghost',
   'data-size': 'xs',
   'data-shape': 'rounded',
@@ -146,7 +153,8 @@ const RichTextInput = ({
     immediatelyRender: true,
     editorProps: {
       attributes: {
-        class: 'v-rt-doc',
+        class:
+          'min-h-full [outline:none] whitespace-pre-wrap wrap-anywhere [&_p]:m-0 [&_blockquote]:[margin:2px_0] [&_blockquote]:ps-3 [&_blockquote]:[border-inline-start:3px_solid_color-mix(in_srgb,var(--color-text)_25%,transparent)] [&_blockquote]:text-muted [&_ul]:[margin:2px_0] [&_ul]:ps-[22px] [&_ul]:list-disc [&_ul_ul]:list-[circle] [&_li::marker]:text-muted',
         role: 'textbox',
         'aria-multiline': 'true',
         ...(ariaLabel === undefined ? {} : { 'aria-label': ariaLabel }),
@@ -220,7 +228,7 @@ const RichTextInput = ({
       key={t.name}
       render={
         <Toggle
-          className="v-rt-tool"
+          className="data-pressed:text-text data-pressed:[&_.v-ic]:[transform:scale(1.06)]"
           size="xs"
           icon={t.icon}
           label={`${t.label} (${t.keys})`}
@@ -234,7 +242,11 @@ const RichTextInput = ({
   );
   return (
     <div
-      className={['v-input', 'v-rt', className].filter(Boolean).join(' ')}
+      className={cn(
+        inputStyles(),
+        '[&&]:flex [&&]:flex-col [&&]:items-stretch [&&]:h-auto [&&]:p-0 [&&]:gap-0 [&&]:cursor-text data-focused:[outline:var(--focus-ring)] [&:has([data-invalid])]:[--edge:var(--color-error-mark)] data-full:[--edge:var(--color-error-mark)] [&&[data-disabled]]:opacity-[0.55] [&&[data-disabled]]:cursor-not-allowed [&&[data-readonly]]:cursor-default',
+        className,
+      )}
       data-size="md"
       data-focused={state.focused || undefined}
       data-empty={state.empty || undefined}
@@ -243,10 +255,13 @@ const RichTextInput = ({
       data-readonly={readOnly || undefined}
     >
       {readOnly ? null : (
-        <Toolbar.Root className="v-rt-bar" aria-label="Formatting">
-          <Toolbar.Group className="v-rt-group">{MARKS.map(tool)}</Toolbar.Group>
+        <Toolbar.Root
+          className="flex cursor-default items-center gap-0.5 overflow-x-auto [padding:5px_5px_4px] [scrollbar-width:none] [border-block-end:1px_solid_color-mix(in_srgb,var(--color-text)_9%,transparent)]"
+          aria-label="Formatting"
+        >
+          <Toolbar.Group className="flex gap-0.5">{MARKS.map(tool)}</Toolbar.Group>
           <Toolbar.Separator render={<Separator orientation="vertical" inset="menu" />} />
-          <Toolbar.Group className="v-rt-group">
+          <Toolbar.Group className="flex gap-0.5">
             {BLOCKS.map(tool)}
             <Popover.Root
               open={linkOpen}
@@ -270,18 +285,18 @@ const RichTextInput = ({
               </Popover.Trigger>
               <Popover.Portal>
                 <Popover.Positioner
-                  className="dd-pos"
+                  className={dropdownPositionerStyles()}
                   sideOffset={6}
                   align="start"
                   collisionAvoidance={{ side: 'flip', align: 'shift', fallbackAxisSide: 'none' }}
                 >
                   <Popover.Popup
                     ref={setPop}
-                    className="dd-popup v-rt-link-pop"
+                    className={cn(dropdownPopupStyles(), 'p-1.5')}
                     finalFocus={() => editor.view.dom}
                   >
                     <form
-                      className="v-rt-link-form"
+                      className="flex w-[300px] [&>.v-input-group]:flex-1"
                       onSubmit={(e) => {
                         e.preventDefault();
                         saveLink();
@@ -316,8 +331,8 @@ const RichTextInput = ({
               </Popover.Portal>
             </Popover.Root>
           </Toolbar.Group>
-          <span className="v-rt-spring" />
-          <Toolbar.Group className="v-rt-group">
+          <span className="flex-1" />
+          <Toolbar.Group className="flex gap-0.5">
             <Toolbar.Button
               {...toolLook(false)}
               aria-label="Undo (⌘Z)"
@@ -339,15 +354,18 @@ const RichTextInput = ({
           </Toolbar.Group>
         </Toolbar.Root>
       )}
-      <div className="v-rt-wrap">
+      <div className="relative grid">
         {state.empty && placeholder !== undefined ? (
-          <span className="v-rt-placeholder" aria-hidden="true">
+          <span
+            className="pointer-events-none absolute [inset:10px_var(--px)_auto] [font:400_var(--fs)/1.55_var(--font-sans)] text-muted"
+            aria-hidden="true"
+          >
             {placeholder}
           </span>
         ) : null}
         <EditorContent
           editor={editor}
-          className="v-rt-body"
+          className="overflow-y-auto [padding:10px_var(--px)_4px] [font:400_var(--fs)/1.55_var(--font-sans)] text-text"
           style={{ minHeight: `${lines * 1.55}em`, maxHeight: `${maxLines * 1.55}em` }}
           onKeyDown={(e) => {
             if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !off) {
@@ -359,7 +377,7 @@ const RichTextInput = ({
         />
       </div>
       <span
-        className="v-rt-count"
+        className="cursor-default self-end [padding:0_var(--px)_7px] text-[12px] text-muted tabular-nums transition-[color] duration-200 ease-[ease] data-near:text-[color:var(--color-warning-ink,var(--color-peach))] [&&[data-full]]:text-(--color-error-ink)"
         data-near={left <= limit * 0.1 || undefined}
         data-full={left <= 0 || undefined}
         aria-live="polite"

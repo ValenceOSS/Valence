@@ -3,7 +3,10 @@ import { RadioGroup } from '@base-ui/react/radio-group';
 import { Star } from '@keyline-icons/react/fill';
 import { useState } from 'react';
 import type { RatingProps } from './Rating.types';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import './rating.css';
+import { ratingStarStyles } from './ratingStarStyles';
+import { ratingStyles } from './ratingStyles';
 
 /** A rating out of five as a row of stars: a radio group to give one, or a fractional fill to show one, such as a 4.2 average. */
 const Rating = ({
@@ -25,25 +28,24 @@ const Rating = ({
   const [hover, setHover] = useState<number | null>(null);
   const [wave, setWave] = useState({ to: 0, times: 0 });
   const stars = Array.from({ length: max }, (_, i) => i + 1);
-  const cls = ['v-rating', className].filter(Boolean).join(' ');
   if (readOnly) {
     const shown = value ?? 0;
     return (
       <span
-        className={cls}
+        className={cn(ratingStyles({ size, readOnly: true }), className)}
         data-size={size}
         data-readonly=""
         role="img"
         aria-label={`${ariaLabel === undefined ? '' : `${ariaLabel}: `}${Number(shown.toFixed(1))} out of ${max}`}
       >
         {stars.map((n) => (
-          <span key={n} className="v-rating-star">
-            <Star className="v-rating-back" aria-hidden="true" />
+          <span key={n} className={ratingStarStyles({ readOnly: true })}>
+            <Star className="size-(--s) flex-none text-(--off)" aria-hidden="true" />
             <span
-              className="v-rating-clip"
+              className="absolute inset-y-0 start-0 flex items-center overflow-hidden text-(--on)"
               style={{ width: `${Math.round(Math.min(1, Math.max(0, shown - n + 1)) * 100)}%` }}
             >
-              <Star className="v-rating-front" aria-hidden="true" />
+              <Star className="size-(--s) flex-none" aria-hidden="true" />
             </span>
           </span>
         ))}
@@ -58,7 +60,7 @@ const Rating = ({
   const lit = hover ?? value ?? 0;
   return (
     <RadioGroup
-      className={cls}
+      className={cn(ratingStyles({ size, readOnly: false }), className)}
       data-size={size}
       data-previewing={hover !== null || undefined}
       value={value === null ? '' : String(value)}
@@ -76,7 +78,7 @@ const Rating = ({
         <Radio.Root
           key={n}
           value={String(n)}
-          className="v-rating-star"
+          className={ratingStarStyles({ readOnly: false })}
           aria-label={`${n} star${n === 1 ? '' : 's'}`}
           data-lit={n <= lit || undefined}
           data-chosen={(value !== null && n <= value) || undefined}
@@ -97,7 +99,7 @@ const Rating = ({
         >
           <span
             key={n <= wave.to ? `wave-${wave.times}` : 'still'}
-            className="v-rating-icon"
+            className="flex transition-[transform] duration-300 ease-(--bounce-ease) group-data-wave/star:animate-[v-rating-pop_0.4s_var(--bounce-ease)_both] group-active/star:duration-100 group-not-data-previewing/rating:group-active/star:[transform:scale(0.85)] group-data-previewing/rating:group-data-lit/star:[transform:translateY(-2px)_scale(1.08)] motion-reduce:transition-none motion-reduce:duration-0 motion-reduce:ease-[ease] motion-reduce:animate-none! motion-reduce:[transform:none]! [&>svg]:size-(--s) [&>svg]:flex-none"
             style={{
               animationDelay: `${(n - 1) * 45}ms`,
               transitionDelay: hover !== null && n <= lit ? `${(n - 1) * 22}ms` : '0ms',

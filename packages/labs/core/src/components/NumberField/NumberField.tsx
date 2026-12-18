@@ -5,6 +5,8 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { RollingText } from '@ValenceLabs/core/components/NumberField/components/RollingText/RollingText';
 import type { NumberFieldProps } from './NumberField.types';
 import './number-field.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { rollStyles } from './rollStyles';
 
 /** A number set a step at a time between a least and a most: minus and plus on either side, the value between them rolling to its new digits, optionally written as something else such as a duration, with a ring of how far along it is and ready values beneath. */
 const NumberField = ({
@@ -44,9 +46,15 @@ const NumberField = ({
     return [...all].filter((t) => t.length >= most - 1).slice(-6);
   }, [min, max, step, format]);
   return (
-    <div className={['v-num', className].filter(Boolean).join(' ')} data-size={size}>
+    <div
+      className={cn(
+        'v-num inline-flex flex-col items-center gap-3 font-sans [--num-size:26px] data-[size=lg]:[--num-size:34px]',
+        className,
+      )}
+      data-size={size}
+    >
       <BaseNumberField.Root
-        className="v-num-root"
+        className="contents"
         value={shown}
         min={min}
         max={max}
@@ -56,7 +64,10 @@ const NumberField = ({
           if (next !== null) set(next);
         }}
       >
-        <BaseNumberField.Group className="v-num-group" aria-label={label}>
+        <BaseNumberField.Group
+          className="flex items-center gap-2 rounded-[999px] bg-wash p-1.5 [corner-shape:round] has-[.v-num-input:focus-visible]:[box-shadow:0_0_0_2px_var(--color-ring)]"
+          aria-label={label}
+        >
           <BaseNumberField.Decrement
             render={
               <Button
@@ -69,17 +80,17 @@ const NumberField = ({
               />
             }
           />
-          <span className="v-num-middle">
+          <span className="flex min-w-[9ch] items-center justify-center gap-2.5 px-1">
             {ring ? (
               <span
-                className="v-num-ring"
+                className="flex-none size-[22px] rounded-[50%] [corner-shape:round] bg-[conic-gradient(var(--color-accent)_calc(var(--share)*1turn),color-mix(in_oklab,var(--color-text)_14%,transparent)_0)] [mask:radial-gradient(farthest-side,transparent_calc(100%-4px),var(--color-black)_calc(100%-3.5px))] transition-[--share] duration-[0.22s] ease-(--ease-out) motion-reduce:[transition:none]"
                 ref={(el) => el?.style.setProperty('--share', String(share))}
                 aria-hidden="true"
               />
             ) : null}
-            <span className="v-num-field">
+            <span className="relative grid place-items-center *:[grid-area:1/1]">
               <BaseNumberField.Input
-                className="v-num-input"
+                className="v-num-input absolute inset-0 w-full m-0 p-0 border-0 bg-transparent [outline:0] [font-family:inherit] [font-style:inherit] [line-height:inherit] text-(length:--num-size) font-semibold text-center text-transparent caret-transparent tabular-nums data-typing:static data-typing:w-[6ch] data-typing:text-text data-typing:caret-accent"
                 aria-label={label}
                 aria-valuetext={format === undefined ? undefined : text}
                 data-typing={typing || undefined}
@@ -90,7 +101,7 @@ const NumberField = ({
                 onBlur={() => setTyping(false)}
               />
               {widest.map((t) => (
-                <span key={t} className="v-roll v-num-sizer" aria-hidden="true">
+                <span key={t} className={cn(rollStyles(), 'invisible')} aria-hidden="true">
                   {t}
                 </span>
               ))}
@@ -113,7 +124,7 @@ const NumberField = ({
       </BaseNumberField.Root>
       {presets === undefined ? null : (
         <div
-          className="v-num-presets"
+          className="flex flex-wrap justify-center gap-1 [&_.v-btn[data-pressed]]:bg-wash [&_.v-btn[data-pressed]]:text-text"
           role="group"
           aria-label={`Ready values for ${label.toLowerCase()}`}
         >

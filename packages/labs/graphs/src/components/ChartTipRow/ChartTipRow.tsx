@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import '@ValenceLabs/graphs/components/Chart/chart.css';
 
 /** One reading in a chart's tip: what it is, marked in its line's colour, and its value at the end. */
 const ChartTipRow = ({
@@ -11,12 +10,14 @@ const ChartTipRow = ({
   colour?: string | undefined;
   children: ReactNode;
 }) => (
-  <div className="v-tip-row">
-    <span className="v-tip-key">
-      {colour === undefined ? null : <span className="v-tip-dot" style={{ background: colour }} />}
+  <div className="flex items-center justify-between gap-4 px-2 py-1">
+    <span className="flex items-center gap-2 text-muted">
+      {colour === undefined ? null : (
+        <span className="size-2 rounded-[50%]" style={{ background: colour }} />
+      )}
       {label}
     </span>
-    <span className="v-tip-value">{children}</span>
+    <span className="tabular-nums [unicode-bidi:plaintext]">{children}</span>
   </div>
 );
 ChartTipRow.displayName = 'ChartTipRow';

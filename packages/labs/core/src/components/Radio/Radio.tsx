@@ -2,7 +2,13 @@ import { Radio as BaseRadio } from '@base-ui/react/radio';
 import { Check } from '@keyline-icons/react';
 import { useId } from 'react';
 import { useRadioLook } from '@ValenceLabs/core/components/RadioGroup/useRadioLook';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { RadioProps } from '@ValenceLabs/core/components/RadioGroup/RadioGroup.types';
+import { radioCheckStyles } from './radioCheckStyles';
+import { radioDotStyles } from './radioDotStyles';
+import { radioItemStyles } from './radioItemStyles';
+import { radioStyles } from './radioStyles';
+import { radioSwatchStyles } from './radioSwatchStyles';
 
 /** One option of a RadioGroup, drawn in the group's look. */
 const Radio = ({ value, label, description, aside, picture, colour, disabled }: RadioProps) => {
@@ -15,12 +21,15 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
       <BaseRadio.Root
         value={value}
         disabled={disabled}
-        className="v-radio-swatch"
+        className={radioSwatchStyles()}
         aria-label={label}
         title={label}
         style={{ backgroundColor: colour ?? value }}
       >
-        <BaseRadio.Indicator className="v-radio-swatch-ring" keepMounted />
+        <BaseRadio.Indicator
+          className="v-radio-swatch-ring absolute -inset-1 rounded-[50%] opacity-0 [box-shadow:0_0_0_2px_var(--color-text)] [transform:scale(0.7)] transition-[transform,opacity] duration-[0.15s,0.15s] ease-[ease-out,ease] data-checked:opacity-100 data-checked:[transform:scale(1)] data-checked:duration-[0.35s,0.1s] data-checked:ease-[var(--bounce-ease),ease] motion-reduce:transition-[opacity]! motion-reduce:duration-[0.15s]! motion-reduce:ease-[ease]!"
+          keepMounted
+        />
       </BaseRadio.Root>
     );
   }
@@ -29,47 +38,68 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
       <BaseRadio.Root
         value={value}
         disabled={disabled}
-        className="v-radio-item"
+        className={radioItemStyles({ look })}
         data-look={look}
         {...described}
       >
         {picture === undefined ? null : (
-          <span className="v-radio-picture" aria-hidden="true">
+          <span
+            className="grid flex-none place-items-center [&>svg]:size-[22px]"
+            aria-hidden="true"
+          >
             {picture}
           </span>
         )}
-        <span className="v-radio-text">
-          <span className="v-radio-label">{label}</span>
+        <span className={cn('grid min-w-0 gap-0.5 text-start', look === 'rows' && 'flex-1')}>
+          <span className="font-medium">{label}</span>
           {description === undefined ? null : (
-            <span id={descId} className="v-radio-desc">
+            <span
+              id={descId}
+              className="text-[length:calc(var(--fs)*0.88)] leading-[1.4] text-muted"
+            >
               {description}
             </span>
           )}
         </span>
-        {aside === undefined ? null : <span className="v-radio-aside">{aside}</span>}
-        <BaseRadio.Indicator className="v-radio-check" keepMounted>
+        {aside === undefined ? null : (
+          <span
+            className={cn(
+              'text-[length:calc(var(--fs)*0.92)] text-muted tabular-nums',
+              look === 'tiles' && 'mt-auto',
+            )}
+          >
+            {aside}
+          </span>
+        )}
+        <BaseRadio.Indicator className={radioCheckStyles({ look })} keepMounted>
           <Check aria-hidden="true" />
         </BaseRadio.Indicator>
       </BaseRadio.Root>
     );
   }
   return (
-    <label className="v-radio" data-disabled={disabled || undefined}>
+    <label
+      className={radioStyles({ described: description !== undefined })}
+      data-disabled={disabled || undefined}
+    >
       <BaseRadio.Root
         value={value}
         disabled={disabled}
-        className="v-radio-dot"
+        className={radioDotStyles({ described: description !== undefined })}
         aria-labelledby={labelId}
         {...described}
       >
-        <BaseRadio.Indicator className="v-radio-pip" keepMounted />
+        <BaseRadio.Indicator
+          className="v-radio-pip size-[40%] rounded-[50%] bg-on-primary [transform:scale(0)] transition-[transform] duration-[0.15s] ease-[ease-out] data-checked:[transform:scale(1)] data-checked:duration-[0.35s] data-checked:ease-(--bounce-ease) motion-reduce:transition-[opacity]! motion-reduce:duration-[0.15s]! motion-reduce:ease-[ease]!"
+          keepMounted
+        />
       </BaseRadio.Root>
-      <span className="v-radio-text">
-        <span id={labelId} className="v-radio-label">
+      <span className="grid min-w-0 gap-0.5 text-start">
+        <span id={labelId} className="font-medium">
           {label}
         </span>
         {description === undefined ? null : (
-          <span id={descId} className="v-radio-desc">
+          <span id={descId} className="text-[length:calc(var(--fs)*0.88)] leading-[1.4] text-muted">
             {description}
           </span>
         )}

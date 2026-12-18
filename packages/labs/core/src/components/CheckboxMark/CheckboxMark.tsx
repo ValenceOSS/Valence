@@ -1,6 +1,8 @@
 import { CheckboxTick } from '@ValenceLabs/core/components/Checkbox/components/CheckboxTick/CheckboxTick';
 import type { CheckboxProps } from '@ValenceLabs/core/components/Checkbox/Checkbox.types';
 import '@ValenceLabs/core/components/Checkbox/checkbox.css';
+import { checkBoxStyles } from '@ValenceLabs/core/components/Checkbox/checkBoxStyles';
+import { checkStyles } from '@ValenceLabs/core/components/Checkbox/checkStyles';
 
 type CheckboxMarkProps = {
   checked: boolean;
@@ -12,9 +14,17 @@ type CheckboxMarkProps = {
 const CheckboxMark = ({ checked, size = 'md', shape = 'box' }: CheckboxMarkProps) => {
   const on = checked ? '' : undefined;
   return (
-    <span className="v-check v-check-mark" data-size={size} data-shape={shape} aria-hidden="true">
-      <span className="v-check-box" data-checked={on}>
-        <span className="v-check-ind" data-checked={on}>
+    <span
+      className={checkStyles({ size, look: 'plain', described: false, mark: true })}
+      data-size={size}
+      data-shape={shape}
+      aria-hidden="true"
+    >
+      <span className={checkBoxStyles({ shape, described: false })} data-checked={on}>
+        <span
+          className="group/ind grid size-full [&_svg]:size-full [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:[stroke-linecap:round] [&_svg]:[stroke-linejoin:round] [&_svg]:[stroke-width:2.2]"
+          data-checked={on}
+        >
           <CheckboxTick />
         </span>
       </span>

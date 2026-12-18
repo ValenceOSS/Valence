@@ -2,7 +2,8 @@ import { AreaClosed, LinePath } from '@visx/shape';
 import { scaleLinear } from '@visx/scale';
 import { useId } from 'react';
 import type { SparklineProps } from './Sparkline.types';
-import '@ValenceLabs/graphs/components/Chart/chart.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { chartStyles } from '@ValenceLabs/graphs/components/Chart/chartStyles';
 
 const WIDE = 100;
 const TALL = 32;
@@ -15,7 +16,7 @@ const Sparkline = ({ label, points, max, tone = 'accent', className }: Sparkline
   const shown = points.map((value, at) => ({ at, value }));
   return (
     <svg
-      className={['v-chart v-spark', className].filter(Boolean).join(' ')}
+      className={cn(chartStyles({ tone }), 'h-[28px] overflow-visible', className)}
       data-tone={tone}
       viewBox={`0 0 ${WIDE} ${TALL}`}
       preserveAspectRatio="none"

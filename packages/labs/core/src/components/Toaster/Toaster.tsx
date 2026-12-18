@@ -16,7 +16,7 @@ const Toasts = ({
   const { toasts, close } = Toast.useToastManager<ToastData>();
   return (
     <Toast.Viewport
-      className="v-toaster"
+      className="v-toaster [--gap:10px] [--dir:-1] fixed z-80 w-[min(26rem,calc(100vw_-_2rem))] [outline:0] data-[position=bottom-right]:bottom-6 data-[position=bottom-right]:[inset-inline-end:24px] data-[position=top-center]:top-6 data-[position=top-center]:[inset-inline-start:50%] data-[position=top-center]:[translate:-50%_0] data-[position=top-center]:[--dir:1] has-[.v-toast[data-compact]]:w-[min(30rem,calc(100vw_-_2rem))] [@media(max-width:639px)]:data-[position=bottom-right]:bottom-4 [@media(max-width:639px)]:data-[position=bottom-right]:[inset-inline-end:16px] [@media(max-width:639px)]:data-[position=top-center]:top-4 data-contained:absolute"
       data-position={position}
       data-contained={contained || undefined}
       aria-label={label}

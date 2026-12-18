@@ -1,6 +1,7 @@
 import { StepperBar } from '@ValenceLabs/core/components/Stepper/components/StepperBar/StepperBar';
 import { StepperList } from '@ValenceLabs/core/components/Stepper/components/StepperList/StepperList';
 import type { StepperProps } from './Stepper.types';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import './stepper.css';
 
 const stepOf = (n: number, total: number) => `Step ${n} of ${total}`;
@@ -22,7 +23,7 @@ const Stepper = ({
   return (
     <nav
       aria-label={label}
-      className={['v-stepper', className].filter(Boolean).join(' ')}
+      className={cn('group/stepper @container font-sans', className)}
       data-shape={shape}
     >
       {shape === 'list' ? null : <StepperBar steps={steps} at={at} stepText={stepText} />}

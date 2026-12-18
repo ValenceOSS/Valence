@@ -22,6 +22,9 @@ import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteady
 import { useHighlightPill } from '@ValenceLabs/core/components/Dropdown/useHighlightPill';
 import { eventKey } from '@ValenceLabs/core/components/Dropdown/eventKey';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
+import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
 
 type DropdownPopupProps = {
   children: ReactNode;
@@ -79,7 +82,7 @@ const DropdownPopup = ({ children, side, align, label }: DropdownPopupProps) => 
   return (
     <Menu.Portal>
       <Positioner
-        className="dd-pos"
+        className={dropdownPositionerStyles()}
         {...(point && !nested
           ? {}
           : {
@@ -106,13 +109,13 @@ const DropdownPopup = ({ children, side, align, label }: DropdownPopupProps) => 
             e.stopPropagation();
             hit.click();
           }}
-          className="dd-popup"
+          className={dropdownPopupStyles()}
           aria-label={label}
           data-popup-id={id}
           data-parent={nested ? parent : undefined}
         >
           <ParentPopup.Provider value={id}>{children}</ParentPopup.Provider>
-          <span ref={pill} className="dd-hl" aria-hidden="true" />
+          <span ref={pill} className={dropdownHighlightStyles()} aria-hidden="true" />
         </Menu.Popup>
       </Positioner>
     </Menu.Portal>

@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@source '..';
+@source '../../../graphs/src';
 
 @font-face {
   font-family: 'Outfit';
@@ -13,9 +15,29 @@
   font-display: swap;
 }
 
+@utility bg-dialog-edged {
+  background:
+    linear-gradient(var(--color-panel-card), var(--color-panel-card)) padding-box,
+    linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--edge) 88%, white),
+        var(--edge) 60%,
+        color-mix(in oklab, var(--edge) 50%, transparent)
+      )
+      border-box;
+}
+
+@utility text-avatar-ink {
+  color: oklch(from var(--avatar) clamp(0.18, (0.68 - l) * 999, 0.99) 0 0);
+}
+@utility bg-hue {
+  background-color: hsl(var(--hue) 100% 50%);
+}
+
 @theme static {
   --color-*: initial;
   --color-white: #ffffff;
+  --color-black: #000000;
   --color-mist: #f2f2f4;
   --color-fog: #d7d7d9;
   --color-stone: #848486;
@@ -135,6 +157,62 @@
   --shadow-raise:
     0 1px 2px light-dark(rgb(0 0 0/0.1), rgb(0 0 0/0.4)),
     0 8px 20px -6px light-dark(rgb(0 0 0/0.28), rgb(0 0 0/0.6));
+  --progress-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12'%3E%3Cpath d='M-8 6Q0 1 8 6T24 6T40 6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --opaque: #000;
+  --kbd-overlay-cap: rgb(255 255 255/0.14);
+  --kbd-overlay-edge: rgb(255 255 255/0.2);
+  --kbd-overlay-ink: rgb(255 255 255/0.85);
+  --kbd-overlay-outline-edge: rgb(255 255 255/0.4);
+  --kbd-overlay-ghost-cap: rgb(255 255 255/0.16);
+  --kbd-plain-overlay-ink: rgb(255 255 255/0.7);
+  --switch-knob-shadow: 0 1px 2px rgb(0 0 0/0.2), 0 2px 6px -2px rgb(0 0 0/0.25);
+  --switch-overlay-off: rgb(255 255 255/0.25);
+  --switch-overlay-knob: #111;
+  --switch-overlay-desc: rgb(255 255 255/0.7);
+  --slider-knob-shadow: 0 1px 3px rgb(0 0 0/0.3), 0 2px 8px -2px rgb(0 0 0/0.3);
+  --slider-knob-lift: 0 1px 3px rgb(0 0 0/0.3);
+  --slider-overlay-off: rgb(255 255 255/0.25);
+  --slider-overlay-pointed: rgb(255 255 255/0.55);
+  --slider-line-edge: rgb(0 0 0/0.35);
+  --slider-line-over: rgb(10 10 10/0.85);
+  --slider-line-over-edge: rgb(255 255 255/0.3);
+  --tooltip-shadow: 0 1px 2px rgb(0 0 0/0.12), 0 4px 12px rgb(0 0 0/0.16);
+  --tooltip-panel-shadow: 0 12px 24px rgb(0 0 0/0.16), 0 2px 4px rgb(0 0 0/0.08);
+  --badge-overlay: rgb(0 0 0/0.6);
+  --glass-fill: rgb(96 96 100/0.42);
+  --glass-fill-hover: rgb(128 128 132/0.5);
+  --glass-fill-pressed: rgb(160 160 164/0.55);
+  --glass-edge: rgb(255 255 255/0.08);
+  --glass-edge-pressed: rgb(255 255 255/0.18);
+  --glass-ring: rgb(255 255 255/0.8);
+  --glass-shadow: 0 1px 2px rgb(0 0 0/0.25), 0 8px 20px -8px rgb(0 0 0/0.5);
+  --dots-overlay-track: rgb(255 255 255/0.3);
+  --dots-overlay-rest: rgb(255 255 255/0.45);
+  --dots-overlay-rest-hover: rgb(255 255 255/0.8);
+  --colour-thumb-ring: rgb(0 0 0/0.25);
+  --colour-thumb-shadow: rgb(0 0 0/0.35);
+  --colour-hue-edge: rgb(0 0 0/0.12);
+  --colour-hue: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  --dialog-scrim: rgb(0 0 0/0.55);
+  --dialog-shadow: 0 2px 8px rgb(0 0 0/0.45), 0 20px 48px -16px rgb(0 0 0/0.75);
+  --drawer-shadow: 0 -2px 8px rgb(0 0 0/0.12), 0 -16px 48px rgb(0 0 0/0.35);
+  --toast-shadow: 0 2px 8px rgb(0 0 0/0.2), 0 16px 40px -12px rgb(0 0 0/0.5);
+  --rail-card-scrim: rgb(0 0 0/0.12);
+  --rail-card-shadow:
+    0 0 0 1px var(--color-border), 0 2px 8px rgb(0 0 0/0.45), 0 20px 48px -16px rgb(0 0 0/0.75);
+  --rail-card-picture-shadow: 0 2px 6px rgb(0 0 0/0.5), 0 18px 40px -20px rgb(0 0 0/0.8);
+  --checklist-shadow: 0 12px 32px -12px rgb(0 0 0/0.4);
+  --card-sheen: rgb(255 255 255/0.12);
+  --card-shell-shadow: inset 0 0 0 1px var(--color-border), 0 1px 2px rgb(0 0 0/0.12);
+  --card-raised-shadow: 0 1px 2px rgb(0 0 0/0.12), 0 12px 32px -16px rgb(0 0 0/0.45);
+  --card-raised-lift-shadow: 0 2px 4px rgb(0 0 0/0.14), 0 18px 40px -16px rgb(0 0 0/0.55);
+  --card-glass-shadow: 0 16px 40px -16px rgb(0 0 0/0.55), inset 0 1px 0 rgb(255 255 255/0.08);
+  --card-well-shadow: inset 0 1px 3px rgb(0 0 0/0.12);
+  --segment-mark-shadow:
+    0 1px 2px rgb(0 0 0/0.14),
+    0 2px 8px -2px color-mix(in oklab, var(--color-primary) 45%, transparent);
+  --side-shadow: 0 12px 32px -16px rgb(0 0 0/0.35);
+  --popover-shadow: drop-shadow(0 12px 24px rgb(0 0 0/0.16)) drop-shadow(0 2px 4px rgb(0 0 0/0.08));
   --focus-ring: 2px solid var(--color-ring);
   --focus-offset: 2px;
 }
@@ -154,45 +232,52 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 }
+@supports not (corner-shape: squircle) {
+  :root {
+    --round: 0.36;
+  }
+}
 
-@supports (corner-shape: squircle) {
-  *,
-  ::before,
-  ::after {
-    corner-shape: squircle;
-  }
-  :where(
-    .v-radio-dot,
-    .v-radio-pip,
-    .v-radio-check,
-    .v-radio-swatch,
-    .v-radio-swatch-ring,
-    .v-colour-thumb,
-    .v-otp-char,
-    .v-file-spin,
-    .v-side-count,
-    .v-dot-pip,
-    .v-dot-fill,
-    .v-badge[data-size='count'],
-    .v-badge[data-size='tally'],
-    .v-slider-knob,
-    .v-stepper-dot,
-    .v-switch-knob,
-    .v-colour[data-shape='pill'] .v-colour-swatch,
-    .dot,
-    .pg-ring,
-    .ci-chip,
-    .sb-avatar,
-    .sb-logo
-  ) {
-    corner-shape: round;
-  }
-  [class*='spin'],
-  [class*='spin']::before,
-  [class*='spin']::after,
-  .v-btn[data-loading]::after,
-  .v-slider-track::before,
-  .po-notes li[data-fresh]::before {
-    corner-shape: round;
+@layer base {
+  @supports (corner-shape: squircle) {
+    *,
+    ::before,
+    ::after {
+      corner-shape: squircle;
+    }
+    :where(
+      .v-radio-dot,
+      .v-radio-pip,
+      .v-radio-check,
+      .v-radio-swatch,
+      .v-radio-swatch-ring,
+      .v-colour-thumb,
+      .v-otp-char,
+      .v-file-spin,
+      .v-side-count,
+      .v-dot-pip,
+      .v-dot-fill,
+      .v-badge[data-size='count'],
+      .v-badge[data-size='tally'],
+      .v-slider-knob,
+      .v-stepper-dot,
+      .v-switch-knob,
+      .v-colour[data-shape='pill'] .v-colour-swatch,
+      .dot,
+      .pg-ring,
+      .ci-chip,
+      .sb-avatar,
+      .sb-logo
+    ) {
+      corner-shape: round;
+    }
+    [class*='spin'],
+    [class*='spin']::before,
+    [class*='spin']::after,
+    .v-btn[data-loading]::after,
+    .v-slider-track::before,
+    .po-notes li[data-fresh]::before {
+      corner-shape: round;
+    }
   }
 }

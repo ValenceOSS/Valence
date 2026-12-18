@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
-import '@ValenceLabs/core/components/Field/field.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { fieldLabelStyles } from '@ValenceLabs/core/components/Field/fieldLabelStyles';
+import { fieldOptionalStyles } from '@ValenceLabs/core/components/Field/fieldOptionalStyles';
 
 type LabelProps = ComponentProps<'label'> & {
   optional?: ReactNode | undefined;
@@ -10,11 +12,11 @@ type LabelProps = ComponentProps<'label'> & {
 const Label = ({ optional, disabled = false, className, children, ...rest }: LabelProps) => (
   <label
     {...rest}
-    className={['v-field-label', className].filter(Boolean).join(' ')}
+    className={cn(fieldLabelStyles(), className)}
     data-disabled={disabled || undefined}
   >
     {children}
-    {optional === undefined ? null : <span className="v-label-optional">{optional}</span>}
+    {optional === undefined ? null : <span className={fieldOptionalStyles()}>{optional}</span>}
   </label>
 );
 Label.displayName = 'Label';

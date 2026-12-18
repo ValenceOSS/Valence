@@ -6,7 +6,9 @@ import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteady
 import type { PreviewCardProps } from './PreviewCard.types';
 import { usePreviewCardGroup } from './usePreviewCardGroup';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import './preview-card.css';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
+import { previewCardStyles } from '@ValenceLabs/core/components/PreviewCard/previewCardStyles';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 /** Shows more about whatever the pointer has stopped on without anything being pressed, after a pause so crossing a row of things doesn't flash a card on each; inside a PreviewCardGroup it hands its detail to the group's one card. */
 const PreviewCard = ({
@@ -52,7 +54,7 @@ const PreviewCard = ({
         delay={group.delay}
         closeDelay={group.block ? 0 : 300}
         render={<span />}
-        className="v-preview-trigger"
+        className="inline-flex cursor-default items-center gap-2 data-block:block"
         data-block={group.block || undefined}
       >
         {children}
@@ -68,7 +70,7 @@ const PreviewCard = ({
         ref={(node: HTMLElement | null) => {
           anchor.current = node;
         }}
-        className="v-preview-trigger"
+        className="inline-flex cursor-default items-center gap-2 data-block:block"
         data-block={block || undefined}
       >
         {children}
@@ -76,7 +78,7 @@ const PreviewCard = ({
       <BasePreviewCard.Portal>
         <BasePreviewCard.Positioner
           anchor={steady}
-          className="v-preview-pos"
+          className={dropdownPositionerStyles()}
           side={side}
           align={align}
           sideOffset={8}
@@ -84,7 +86,10 @@ const PreviewCard = ({
         >
           <BasePreviewCard.Popup
             ref={setEl}
-            className={['v-preview', className].filter(Boolean).join(' ')}
+            className={cn(
+              previewCardStyles({ look: list ? 'list' : media ? 'media' : 'plain' }),
+              className,
+            )}
             data-list={list || undefined}
             data-media={media || undefined}
           >
