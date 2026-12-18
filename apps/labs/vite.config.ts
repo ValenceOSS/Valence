@@ -9,6 +9,7 @@ import { demoSource } from './scripts/demoSource';
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   server: { fs: { allow: ['../..'] } },
+  preview: { allowedHosts: true },
   plugins: [
     apiData(),
     demoSource(),

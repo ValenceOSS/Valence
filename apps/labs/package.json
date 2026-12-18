@@ -6,6 +6,7 @@
     "dev": "vite --port 5300",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "start": "vite preview --host 0.0.0.0 --port ${PORT:-4173} --strictPort",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
