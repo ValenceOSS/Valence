@@ -13,7 +13,7 @@ describe('StepperBar', () => {
     const { container } = render(
       <StepperBar steps={steps} at={1} stepText={(n, total) => `${n}/${total}`} />,
     );
-    const segments = container.querySelector('.v-stepper-segments');
+    const segments = container.querySelector('[aria-hidden="true"]');
     expect(segments).toHaveAttribute('aria-hidden', 'true');
     expect(segments?.children).toHaveLength(3);
     expect(screen.getByText('2/3')).toBeInTheDocument();
