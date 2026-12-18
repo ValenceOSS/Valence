@@ -132,7 +132,6 @@
   margin: 0;
 }
 .v-badge-spin {
-  --size: 11px;
   margin-right: -1px;
 }
 .v-badge[data-size='md'] .v-badge-spin {
