@@ -11,7 +11,7 @@ const RowOpener = ({ open, label, onToggle }: RowOpenerProps) => (
     label={label}
     tooltip={false}
     aria-expanded={open}
-    className="v-table-opener"
+    className="[&_svg]:[transition:rotate_0.22s_var(--ease-out)] motion-reduce:[&_svg]:[transition:none] data-open:[&_svg]:[rotate:90deg]"
     data-open={open ? '' : undefined}
     onClick={(event) => {
       event.stopPropagation();

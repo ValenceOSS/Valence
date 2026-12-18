@@ -11,8 +11,10 @@ import { DropdownTrigger } from '@ValenceLabs/core/components/DropdownTrigger/Dr
 import { Link } from '@ValenceLabs/core/components/Link/Link';
 import { useSlidingMark } from '@ValenceLabs/core/components/ToggleGroup/useSlidingMark';
 import type { TabNavItem, TabNavProps } from '@ValenceLabs/core/components/Tabs/Tabs.types';
-import '@ValenceLabs/core/components/ToggleGroup/toggle-group.css';
-import '@ValenceLabs/core/components/Tabs/tabs.css';
+import { segmentMarkStyles } from '@ValenceLabs/core/components/ToggleGroup/segmentMarkStyles';
+import { segmentStyles } from '@ValenceLabs/core/components/ToggleGroup/segmentStyles';
+import { toggleGroupStyles } from '@ValenceLabs/core/components/ToggleGroup/toggleGroupStyles';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 
 /** The places across the top of the app: a capsule whose mark follows the pointer and settles back on the current place, or a bar whose raised pill sits on the current place. A place can carry a badge and open a menu of its pages. */
@@ -90,7 +92,11 @@ const TabNav = ({
     <nav
       ref={root}
       aria-label={label}
-      className={['v-toggle-group v-tab-nav', className].filter(Boolean).join(' ')}
+      className={cn(
+        toggleGroupStyles(),
+        'v-tab-nav [backdrop-filter:blur(24px)_saturate(1.5)] [&:has([data-anchor])]:z-60 [&&[data-nav-look=bar]]:gap-0.5 [&&[data-nav-look=bar]]:overflow-visible [&&[data-nav-look=bar]]:rounded-none [&&[data-nav-look=bar]]:p-0 [&&[data-nav-look=bar]]:[background:none] [&&[data-nav-look=bar]]:[backdrop-filter:none] [&&[data-nav-look=bar]]:[box-shadow:none] [&&[data-nav-look=bar]]:[--h:36px] [&&[data-nav-look=bar]]:[--px:14px] [&&[data-nav-look=bar]]:[--fs:14px] [&&[data-nav-look=bar]]:[--pad:0px]',
+        className,
+      )}
       data-look="segmented"
       data-nav-look={look}
       onPointerLeave={() => setPointed(null)}
@@ -98,7 +104,14 @@ const TabNav = ({
         if (!event.currentTarget.contains(event.relatedTarget)) setPointed(null);
       }}
     >
-      <span ref={mark} className="v-segment-mark v-tab-nav-mark" aria-hidden="true" />
+      <span
+        ref={mark}
+        className={cn(
+          segmentMarkStyles(),
+          'bg-text [box-shadow:none] [transition:translate_0.34s_var(--bounce-ease),width_0.34s_var(--bounce-ease),opacity_0.15s_ease] [.v-tab-nav[data-nav-look=bar]_&]:rounded-[calc(var(--h)*var(--round))] [.v-tab-nav[data-nav-look=bar]_&]:bg-(--color-wash-hover) [.v-tab-nav[data-nav-look=bar]_&]:[box-shadow:inset_0_0_0_1px_var(--color-line),var(--shadow-raise)]',
+        )}
+        aria-hidden="true"
+      />
       {items.map((item) => {
         const {
           value: place,
@@ -113,7 +126,10 @@ const TabNav = ({
         const current = place === value;
         const Shown = current ? (ActiveIcon ?? Icon) : Icon;
         const props = {
-          className: 'v-segment v-tab-nav-item',
+          className: cn(
+            segmentStyles(),
+            'v-tab-nav-item [&.v-segment]:gap-0 [&.v-segment]:text-text [&.v-segment]:no-underline [&.v-segment]:[transition:color_0.18s_ease,scale_0.12s_ease] [&.v-segment[data-lit]]:text-(--color-surface) [.v-tab-nav[data-nav-look=bar]_&.v-segment]:gap-2 [.v-tab-nav[data-nav-look=bar]_&.v-segment]:rounded-[calc(var(--h)*var(--round))] [.v-tab-nav[data-nav-look=bar]_&.v-segment]:font-medium [.v-tab-nav[data-nav-look=bar]_&.v-segment]:text-muted [.v-tab-nav[data-nav-look=bar]_&.v-segment]:[transition:color_0.18s_ease,background-color_0.18s_ease,scale_0.12s_ease] [.v-tab-nav[data-nav-look=bar]_&.v-segment:is(:hover,[data-popup-open],[data-current])]:text-text [.v-tab-nav[data-nav-look=bar]_&.v-segment:not([data-current]):is(:hover,[data-popup-open])]:bg-wash',
+          ),
           'data-lit': lit === place || undefined,
           'data-current': current || undefined,
           onPointerEnter: () => setPointed(place),
@@ -121,13 +137,18 @@ const TabNav = ({
         const face = (
           <>
             {Shown ? (
-              <span className="v-tab-nav-ic" aria-hidden="true">
+              <span
+                className="inline-flex w-0 overflow-hidden opacity-0 [transition:width_0.3s_var(--bounce-ease),margin_0.3s_var(--bounce-ease),opacity_0.2s_ease] motion-reduce:[transition:opacity_0.15s_ease] [&&_.v-ic]:size-[18px] [&&_.v-ic]:shrink-0 [.v-tab-nav-item[data-current]_&]:me-[7px] [.v-tab-nav-item[data-current]_&]:w-[18px] [.v-tab-nav-item[data-current]_&]:opacity-100 [.v-tab-nav[data-nav-look=bar]_&&]:m-0 [.v-tab-nav[data-nav-look=bar]_&&]:w-[calc(var(--fs)*1.15)] [.v-tab-nav[data-nav-look=bar]_&&]:opacity-100 [.v-tab-nav[data-nav-look=bar]_&_.v-ic]:size-[calc(var(--fs)*1.15)]"
+                aria-hidden="true"
+              >
                 <Shown className="v-ic" />
               </span>
             ) : null}
             <span>{name}</span>
             {badge === undefined || badge === null ? null : (
-              <span className="v-tab-nav-badge">{badge}</span>
+              <span className="ms-2 inline-flex items-center [.v-tab-nav[data-nav-look=bar]_&]:ms-0 [.v-tab-nav[data-nav-look=bar]_&_.v-badge[data-size=tally]]:h-[18px] [.v-tab-nav[data-nav-look=bar]_&_.v-badge[data-size=tally]]:min-w-[18px] [.v-tab-nav[data-nav-look=bar]_&_.v-badge[data-size=tally]]:[padding:0_5px] [.v-tab-nav[data-nav-look=bar]_&_.v-badge[data-size=tally]]:text-[11px]">
+                {badge}
+              </span>
             )}
           </>
         );
@@ -153,7 +174,12 @@ const TabNav = ({
                 }}
               >
                 {face}
-                {bar ? null : <ChevronDown className="v-tab-nav-more" aria-hidden="true" />}
+                {bar ? null : (
+                  <ChevronDown
+                    className="ms-1 size-[13px] opacity-60 [transition:rotate_0.2s_cubic-bezier(0.23,1,0.32,1)] [.v-tab-nav-item[data-popup-open]_&]:[rotate:180deg]"
+                    aria-hidden="true"
+                  />
+                )}
               </DropdownTrigger>
               {popup(item)}
             </DropdownRoot>

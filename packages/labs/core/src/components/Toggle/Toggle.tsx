@@ -3,7 +3,7 @@ import { useToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/useTogg
 import type { ToggleProps } from './Toggle.types';
 import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
 import { cn } from '@ValenceLabs/core/functions/cn';
-import '@ValenceLabs/core/components/ToggleGroup/toggle-group.css';
+import { segmentStyles } from '@ValenceLabs/core/components/ToggleGroup/segmentStyles';
 
 /** A button that stays pressed until pressed again, alone or as one choice in a ToggleGroup. */
 const Toggle = ({
@@ -30,7 +30,7 @@ const Toggle = ({
       {...rest}
       className={cn(
         segment
-          ? 'v-segment'
+          ? segmentStyles()
           : buttonStyles({
               variant,
               size: size ?? group?.size ?? 'md',
@@ -54,8 +54,8 @@ const Toggle = ({
     >
       {Icon && Pressed ? (
         <>
-          <Icon className="v-ic v-ic-rest" aria-hidden="true" />
-          <Pressed className="v-ic v-ic-pressed" aria-hidden="true" />
+          <Icon className="v-ic [[data-pressed]>&]:hidden" aria-hidden="true" />
+          <Pressed className="v-ic hidden [[data-pressed]>&]:block" aria-hidden="true" />
         </>
       ) : Icon ? (
         <Icon className="v-ic" aria-hidden="true" />

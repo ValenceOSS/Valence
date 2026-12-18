@@ -1,3 +1,4 @@
+import { sideItemStyles } from './sideItemStyles';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Link } from '@ValenceLabs/core/components/Link/Link';
 import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
@@ -32,20 +33,36 @@ const SidebarItem = ({
       {lit ? (
         <span
           ref={washRef}
-          className="v-side-wash"
+          className="pointer-events-none absolute top-0 [left:0] -z-1 size-full rounded-(--r) bg-wash data-on-current:bg-(--color-wash-hover) [.v-side[data-layout=cards]_&]:rounded-[calc(40px*var(--round))]"
           data-on-current={current || undefined}
           aria-hidden="true"
         />
       ) : null}
       {current && tracked ? (
-        <span ref={tickRef} className="v-side-tick" aria-hidden="true" />
+        <span
+          ref={tickRef}
+          className="pointer-events-none absolute top-1/2 [left:-10.5px] z-1 h-5 w-0.5 [margin-top:-10px] rounded-[2px] bg-text [.v-side[data-placement=top]_&]:hidden"
+          aria-hidden="true"
+        />
       ) : null}
-      <Shown className="v-side-ic" aria-hidden="true" />
-      <span className="v-side-name">{label}</span>
+      <Shown
+        className="size-[17px] shrink-0 [.v-side[data-layout=cards]_&]:size-[18px]"
+        aria-hidden="true"
+      />
+      <span className="min-w-0 overflow-hidden text-ellipsis [.v-side[data-state=rail]_&]:hidden">
+        {label}
+      </span>
       {count > 0 ? (
-        <span className="v-side-count" aria-hidden="true">
+        <span
+          className="v-side-count ms-auto inline-flex flex-none [.v-side[data-state=rail]_&]:absolute [.v-side[data-state=rail]_&]:top-1.5 [.v-side[data-state=rail]_&]:[right:6px] [.v-side[data-placement=top]_&]:ms-0.5"
+          aria-hidden="true"
+        >
           {rail ? (
-            <Badge tone={urgent ? 'error' : 'quiet'} icon={null} className="v-side-dot" />
+            <Badge
+              tone={urgent ? 'error' : 'quiet'}
+              icon={null}
+              className="[&&.v-badge]:min-h-0 [&&.v-badge]:min-w-0 [&&.v-badge]:rounded-[50%] [&&.v-badge]:p-0 [&&.v-badge]:[corner-shape:round] [&&.v-badge]:[box-shadow:0_0_0_2px_var(--color-surface)] [&&.v-badge[data-tone=quiet]]:bg-muted"
+            />
           ) : (
             <Badge size="count" tone={urgent ? 'error' : 'quiet'} icon={null}>
               {countText(count)}
@@ -56,7 +73,7 @@ const SidebarItem = ({
     </>
   );
   const shared = {
-    className: 'v-side-item',
+    className: sideItemStyles(),
     'data-lit': lit || undefined,
     'data-current': current || undefined,
     'data-tone': tone,
@@ -65,7 +82,7 @@ const SidebarItem = ({
     onFocus: () => onPoint(value),
   };
   return (
-    <li className="v-side-li">
+    <li className="v-side-li flex [.v-side-list[data-card]_&]:relative [.v-side-list[data-card]_.v-side-li+&]:before:pointer-events-none [.v-side-list[data-card]_.v-side-li+&]:before:absolute [.v-side-list[data-card]_.v-side-li+&]:before:top-0 [.v-side-list[data-card]_.v-side-li+&]:before:z-1 [.v-side-list[data-card]_.v-side-li+&]:before:h-px [.v-side-list[data-card]_.v-side-li+&]:before:[inset-inline:44px_12px] [.v-side-list[data-card]_.v-side-li+&]:before:bg-(--color-border) [.v-side-list[data-card]_.v-side-li+&]:before:[transition:opacity_0.15s_ease] [.v-side-list[data-card]_.v-side-li+&]:before:content-[''] [.v-side-list[data-card]_&:has(>[data-lit])::before]:opacity-0 [.v-side-list[data-card]_.v-side-li:has(>[data-lit])+&::before]:opacity-0">
       <Tooltip label={label} side="inline-end" disabled={!rail}>
         {href === undefined ? (
           <Button
