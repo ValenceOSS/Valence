@@ -1,3 +1,4 @@
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useId, useRef, useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { CheckboxMark } from '@ValenceLabs/core/components/CheckboxMark/CheckboxMark';
@@ -31,22 +32,28 @@ const StepperChecklist = ({
   };
   return (
     <div
-      className={['v-checklist', className].filter(Boolean).join(' ')}
+      className={cn('relative flex items-start gap-3 font-sans text-text', className)}
       onPointerLeave={() => setNear(null)}
     >
-      <section ref={card} className="v-checklist-card" aria-label={label}>
-        <header className="v-checklist-head">
+      <section
+        ref={card}
+        className="w-[260px] rounded-[calc(28px*var(--round))] bg-(--color-raised) p-1.5 [border:1px_solid_var(--color-border)] [box-shadow:var(--checklist-shadow)]"
+        aria-label={label}
+      >
+        <header className="flex items-center gap-2.5 [padding:8px_10px_10px]">
           <span
-            className="v-checklist-ring"
+            className="size-4 flex-none rounded-[50%] [corner-shape:round] bg-[conic-gradient(var(--color-accent)_calc(var(--share)*1turn),color-mix(in_oklab,var(--color-text)_16%,transparent)_0)] [mask:radial-gradient(farthest-side,transparent_calc(100%_-_3px),var(--color-black)_calc(100%_-_2.5px))] [transition:--share_0.4s_var(--ease-out)] motion-reduce:[transition:opacity_0.15s_ease]"
             ref={(el) =>
               el?.style.setProperty('--share', String(finished / Math.max(steps.length, 1)))
             }
             aria-hidden="true"
           />
-          <span className="v-checklist-title">{label}</span>
-          <span className="v-checklist-count">{countText(finished, steps.length)}</span>
+          <span className="flex-1 text-[length:var(--text-sm)] font-semibold">{label}</span>
+          <span className="text-[length:var(--text-xs)] text-muted tabular-nums">
+            {countText(finished, steps.length)}
+          </span>
         </header>
-        <ol className="v-checklist-steps">
+        <ol className="m-0 flex list-none flex-col gap-0.5 p-0 [&_.v-checklist-row.v-btn]:flex [&_.v-checklist-row.v-btn]:w-full [&_.v-checklist-row.v-btn]:items-center [&_.v-checklist-row.v-btn]:justify-start [&_.v-checklist-row.v-btn]:gap-2.5 [&_.v-checklist-row.v-btn]:rounded-[calc(20px*var(--round))] [&_.v-checklist-row.v-btn]:[padding:8px_10px] [&_.v-checklist-row.v-btn]:text-start [&_.v-checklist-row.v-btn]:text-[length:var(--text-sm)] [&_.v-checklist-row.v-btn]:[transition:background-color_0.15s_var(--ease-out)] [&_.v-checklist-row.v-btn[data-near]]:bg-wash [&_.v-checklist-row.v-btn:focus-visible]:[outline:2px_solid_var(--color-ring)] [&_.v-checklist-row.v-btn:focus-visible]:-outline-offset-2">
           {steps.map((step, at) => {
             const isDone = done.includes(step.value);
             return (
@@ -69,7 +76,9 @@ const StepperChecklist = ({
                   onClick={() => onStart(step.value)}
                 >
                   <CheckboxMark checked={isDone} shape="round" size="sm" />
-                  <span className="v-checklist-label">{step.label}</span>
+                  <span className="[.v-checklist-row[data-done]_&]:text-muted [.v-checklist-row[data-done]_&]:line-through [.v-checklist-row[data-done]_&]:decoration-[color:color-mix(in_oklab,currentColor_50%,transparent)]">
+                    {step.label}
+                  </span>
                   <span className="sr-only">{isDone ? ', done' : ''}</span>
                 </Button>
                 <span id={`${id}-${step.value}`} className="sr-only">
@@ -81,7 +90,7 @@ const StepperChecklist = ({
         </ol>
       </section>
       <div
-        className="v-checklist-preview"
+        className="pointer-events-none absolute top-0 w-60 [inset-inline-start:272px] [translate:0_var(--at,0px)] [scale:0.97] opacity-0 [transform-origin:left_center] [transition:translate_0.2s_var(--ease-out),opacity_0.15s_var(--ease-out),scale_0.15s_var(--ease-out)] data-shown:pointer-events-auto data-shown:[scale:1] data-shown:opacity-100 [@media(max-width:640px)]:hidden motion-reduce:[transition:opacity_0.15s_ease] [&_b]:text-[length:var(--text-sm)] [&_b]:font-semibold [&_p]:[margin:0_0_4px] [&_p]:text-[length:var(--text-xs)] [&_p]:leading-(--leading-normal) [&_p]:text-muted"
         data-shown={shown !== undefined || undefined}
         aria-hidden="true"
         ref={(el) => {
@@ -90,9 +99,14 @@ const StepperChecklist = ({
         }}
       >
         {shown === undefined ? null : (
-          <div key={shown.value} className="v-checklist-preview-inner">
+          <div
+            key={shown.value}
+            className="flex animate-[v-preview-in_0.18s_var(--ease-out)] flex-col items-start gap-1.5 rounded-[calc(24px*var(--round))] bg-(--color-raised) p-2.5 [border:1px_solid_var(--color-border)] [box-shadow:var(--checklist-shadow)] motion-reduce:animate-none"
+          >
             {shown.picture === undefined ? null : (
-              <div className="v-checklist-picture">{shown.picture}</div>
+              <div className="mb-1 aspect-[16/8] w-full overflow-hidden rounded-[calc(16px*var(--round))]">
+                {shown.picture}
+              </div>
             )}
             <b>{shown.label}</b>
             <p>{shown.detail}</p>
