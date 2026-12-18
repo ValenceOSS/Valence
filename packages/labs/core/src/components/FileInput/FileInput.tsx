@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type DragEvent } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { useWidthMorph } from '@ValenceLabs/core/components/Button/useWidthMorph';
 import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
-import '@ValenceLabs/core/components/InputGroup/input-group.css';
+import { inputGroupStyles } from '@ValenceLabs/core/components/InputGroup/inputGroupStyles';
 import { accepts } from './accepts';
 import { filesOf } from './filesOf';
 import { sizeOf } from './sizeOf';
@@ -16,6 +16,8 @@ import './file-input.css';
 import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
 import { ButtonSpinner } from '@ValenceLabs/core/components/Button/components/ButtonSpinner/ButtonSpinner';
 import { cn } from '@ValenceLabs/core/functions/cn';
+import { inputStyles } from '@ValenceLabs/core/components/Input/inputStyles';
+import { inputIconStyles } from '@ValenceLabs/core/components/Input/inputIconStyles';
 
 /** Where a file, several files or a folder are chosen: painted as a Button, as an Input showing the choice, or as an area to drop them on. */
 const FileInput = ({
@@ -97,9 +99,12 @@ const FileInput = ({
       Math.floor(Math.min(1, Math.max(0, p)) * 100) / 100,
     );
   const bar = (p: number | undefined, label: string) => (
-    <span className="v-file-clip" aria-hidden={p === undefined && !loading ? true : undefined}>
+    <span
+      className="pointer-events-none absolute inset-0 -z-1 overflow-hidden rounded-[inherit]"
+      aria-hidden={p === undefined && !loading ? true : undefined}
+    >
       <span
-        className="v-file-bar"
+        className="v-file-bar absolute inset-0 overflow-hidden"
         role="progressbar"
         aria-label={label}
         aria-valuemin={0}
@@ -108,7 +113,7 @@ const FileInput = ({
         data-indeterminate={p === undefined || undefined}
       >
         <span
-          className="v-file-bar-fill"
+          className="absolute inset-0 origin-left [transform:scaleX(0)] bg-[color-mix(in_srgb,currentColor_14%,transparent)] transition-[transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [.v-file-drop_&]:bg-[color-mix(in_srgb,currentColor_8%,transparent)] [.v-file-bar[data-indeterminate]_&]:[transform:scaleX(0.35)] [.v-file-bar[data-indeterminate]_&]:animate-[v-file-slide_1.1s_cubic-bezier(0.77,0,0.175,1)_infinite] motion-reduce:[.v-file-bar[data-indeterminate]_&&]:animate-[v-file-pulse_1.2s_ease-in-out_infinite] motion-reduce:[.v-file-bar[data-indeterminate]_&&]:[transform:none] motion-reduce:[.v-file-bar[data-indeterminate]_&&]:[translate:none]"
           style={
             p === undefined ? undefined : { transform: `scaleX(${Math.min(1, Math.max(0, p))})` }
           }
@@ -123,7 +128,7 @@ const FileInput = ({
           ref={input}
           id={inputId}
           type="file"
-          className="v-file-native"
+          className="v-file-native pointer-events-none absolute inset-0 size-full cursor-[inherit] text-[0px] opacity-0 [.v-file-btn[data-loading]>&]:invisible"
           accept={accept}
           multiple={many}
           disabled={off}
@@ -164,7 +169,7 @@ const FileInput = ({
   };
   const list =
     files.length === 0 || look !== 'drop' ? null : (
-      <ul id={listId} className="v-file-list">
+      <ul id={listId} className="m-0 grid list-none gap-1 p-0">
         {files.map((f, i) => {
           const p = progressOf?.(f);
           const done = p !== undefined && p >= 1;
@@ -172,17 +177,22 @@ const FileInput = ({
           return (
             <li
               key={`${f.name}-${f.size}-${i}`}
-              className="v-file-row"
+              className="v-file-row relative isolate grid grid-cols-[16px_minmax(0,1fr)_auto_auto] items-center gap-2.5 py-1 pe-1 ps-3 rounded-[calc(36px*var(--round))] bg-wash text-[13.5px] animate-[rise_0.25s_ease-out_both] data-going:bg-wash [&>svg]:size-4 [&>svg]:text-muted"
               data-done={done || undefined}
               data-going={going || undefined}
             >
               {done ? (
-                <CircleCheck className="v-file-done" aria-hidden="true" />
+                <CircleCheck
+                  className="text-(--color-success-ink)! [.v-file-row[data-done]_&]:animate-[v-file-pop_0.3s_var(--bounce-ease)_both] motion-reduce:[.v-file-row[data-done]_&]:animate-none"
+                  aria-hidden="true"
+                />
               ) : (
                 <FileGlyph aria-hidden="true" />
               )}
-              <span className="v-file-name">{f.webkitRelativePath || f.name}</span>
-              <span className="v-file-size">{going ? percent(p) : sizeOf(f.size)}</span>
+              <span className="truncate">{f.webkitRelativePath || f.name}</span>
+              <span className="flex-none text-[length:calc(var(--fs)*0.88)] text-muted tabular-nums">
+                {going ? percent(p) : sizeOf(f.size)}
+              </span>
               <Button
                 size="xs"
                 variant="ghost"
@@ -199,27 +209,33 @@ const FileInput = ({
   if (look === 'drop') {
     const Icon = icon ?? CloudUpload;
     return (
-      <div className={['v-file-drop-wrap', className].filter(Boolean).join(' ')}>
+      <div className={cn('v-file-drop-wrap', className)}>
         <label
-          className="v-file-drop"
+          className="v-file-drop [--sw:2px] [--dash:color-mix(in_oklab,var(--color-text)_28%,transparent)] [--radius:calc(48px*var(--round))] relative isolate grid justify-items-center gap-2.5 px-5 py-7 rounded-(--radius) text-center text-muted [font:400_14px/1.45_var(--font-sans)] cursor-pointer [outline:2px_solid_transparent] transition-[background-color,color,transform,outline-color] duration-[0.2s,0.2s,var(--bounce-dur),0.15s] ease-[ease,ease,var(--bounce-ease),ease] has-[.v-file-native:focus-visible]:[outline:var(--focus-ring)] has-[.v-file-native:focus-visible]:outline-offset-(--focus-offset) pointer-fine:hover:[&:not([data-disabled])]:bg-wash pointer-fine:hover:[&:not([data-disabled])]:[--dash:color-mix(in_oklab,var(--color-text)_45%,transparent)] active:[&:not([data-disabled])]:[transform:scale(0.985)] active:[&:not([data-disabled])]:[transition-duration:0.15s,0.15s,0.1s,0.15s] data-over:bg-[color-mix(in_srgb,var(--color-accent)_8%,transparent)] data-over:[--dash:var(--color-accent)] data-over:[transform:scale(1.015)] data-over:text-text motion-reduce:[&&[data-over]]:[transform:none] data-disabled:opacity-50 data-disabled:cursor-not-allowed has-[.v-file-native[data-invalid]]:[--dash:var(--color-error-mark)] [&&[data-busy]]:cursor-progress [&&[data-busy]]:text-text"
           data-over={over || undefined}
           data-disabled={disabled || undefined}
           data-busy={uploading || undefined}
           aria-busy={uploading || undefined}
           {...drag}
         >
-          <svg className="v-file-dash" aria-hidden="true">
+          <svg
+            className="pointer-events-none absolute inset-0 size-full overflow-visible [&_rect]:[x:calc(var(--sw)/2)] [&_rect]:[y:calc(var(--sw)/2)] [&_rect]:[width:calc(100%_-_var(--sw))] [&_rect]:[height:calc(100%_-_var(--sw))] [&_rect]:[rx:calc(var(--radius)_-_var(--sw)/2)] [&_rect]:fill-none [&_rect]:stroke-(--dash) [&_rect]:[stroke-width:var(--sw)] [&_rect]:[stroke-dasharray:calc(var(--sw)*3)_calc(var(--sw)*2.5)] [&_rect]:transition-[stroke] [&_rect]:duration-200 [&_rect]:ease-[ease]"
+            aria-hidden="true"
+          >
             <rect />
           </svg>
           {control}
           {uploading ? (
-            <span className="v-file-spin" aria-hidden="true">
+            <span className="inline-flex [&_.v-spinner]:[--size:26px]" aria-hidden="true">
               <Spinner label={uploadingText} size="lg" progress={progress} />
             </span>
           ) : (
-            <Icon className="v-file-drop-ic" aria-hidden="true" />
+            <Icon
+              className="size-7 text-text transition-[transform] duration-(--bounce-dur) ease-(--bounce-ease) [.v-file-drop[data-over]_&]:[transform:translateY(-4px)_scale(1.12)] [.v-file-drop[data-over]_&]:text-accent motion-reduce:[.v-file-drop[data-over]_&&]:[transform:none]"
+              aria-hidden="true"
+            />
           )}
-          <span className="v-file-drop-text">
+          <span className="max-w-[42ch] [&_b]:font-semibold [&_b]:text-text">
             {uploading ? (
               <b>
                 {progress === undefined
@@ -242,9 +258,11 @@ const FileInput = ({
       files.length === 0 ? null : files.length === 1 ? files[0]?.name : `${files.length} files`;
     const box = (
       <span
-        className={['v-input', 'v-file-field', group === null ? null : className]
-          .filter(Boolean)
-          .join(' ')}
+        className={cn(
+          inputStyles(),
+          'v-file-field relative isolate [&&]:pe-[calc(var(--px)*0.45)] [&&]:gap-1 has-[.v-file-native:focus-visible]:[outline:var(--focus-ring)] data-over:[--edge:var(--color-accent)] data-over:bg-[color-mix(in_srgb,var(--color-accent)_6%,var(--color-raised))] has-[.v-file-native[data-invalid]]:[--edge:var(--color-error-mark)] [.v-file-split>&&]:flex-1! [.v-file-split>&&]:min-w-0!',
+          group === null ? null : className,
+        )}
         data-size={size}
         data-shape={shape}
         data-shadow={shadow || undefined}
@@ -253,16 +271,20 @@ const FileInput = ({
         aria-busy={uploading || undefined}
         {...drag}
       >
-        <label className="v-file-hit">
+        <label className="v-file-hit relative flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 [.v-file-field[data-busy]_&]:cursor-progress">
           {control}
-          <Icon className="v-input-icon" aria-hidden="true" />
-          <span className={shown === null ? 'v-file-placeholder' : 'v-file-chosen'} id={listId}>
+          <Icon className={inputIconStyles()} aria-hidden="true" />
+          <span className={cn('flex-1 truncate', shown === null && 'text-muted')} id={listId}>
             {shown ?? placeholder}
           </span>
           {progress !== undefined ? (
-            <span className="v-file-size">{percent(progress)}</span>
+            <span className="flex-none text-[length:calc(var(--fs)*0.88)] text-muted tabular-nums">
+              {percent(progress)}
+            </span>
           ) : shown === null || files.length > 1 || loading ? null : (
-            <span className="v-file-size">{sizeOf(files[0]?.size ?? 0)}</span>
+            <span className="flex-none text-[length:calc(var(--fs)*0.88)] text-muted tabular-nums">
+              {sizeOf(files[0]?.size ?? 0)}
+            </span>
           )}
         </label>
         {uploading ? (
@@ -279,7 +301,7 @@ const FileInput = ({
     return (
       <span
         role="group"
-        className={['v-input-group', 'v-file-split', className].filter(Boolean).join(' ')}
+        className={cn(inputGroupStyles(), 'v-file-split w-full', className)}
         data-size={size}
         data-shape={shape}
         data-shadow={shadow || undefined}
@@ -287,7 +309,10 @@ const FileInput = ({
         {box}
         <label
           htmlFor={inputId}
-          className={cn(buttonStyles({ variant: 'primary', size, shape }), 'v-file-browse')}
+          className={cn(
+            buttonStyles({ variant: 'primary', size, shape }),
+            'cursor-pointer data-disabled:cursor-not-allowed',
+          )}
           data-variant="primary"
           data-size={size}
           data-shape={shape}
@@ -313,7 +338,7 @@ const FileInput = ({
           shadow: Boolean(shadow),
           iconOnly: children === undefined,
         }),
-        'v-file-btn',
+        'v-file-btn relative isolate data-progress:cursor-progress has-[.v-file-native:focus-visible]:[outline:var(--focus-ring)] has-[.v-file-native:focus-visible]:outline-offset-(--focus-offset)',
         className,
       )}
       data-variant={variant}
@@ -335,7 +360,9 @@ const FileInput = ({
       ) : children === undefined ? null : (
         <span>{children}</span>
       )}
-      {progress === undefined ? null : <span className="v-file-pct">{percent(progress)}</span>}
+      {progress === undefined ? null : (
+        <span className="tabular-nums opacity-70">{percent(progress)}</span>
+      )}
       {progress === undefined ? null : bar(progress, uploadingText)}
       {loading && progress === undefined ? <ButtonSpinner label={uploadingText} /> : null}
     </label>

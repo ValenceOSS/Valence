@@ -6,7 +6,7 @@ import { PickedMark } from './PickedMark';
 describe('PickedMark', () => {
   it('draws an empty mark when nothing is picked', () => {
     const { container } = render(<PickedMark value={null} />);
-    expect(container.querySelector('.v-ip-none')).toBeInTheDocument();
+    expect(container.querySelector('span[aria-hidden="true"]')).toBeEmptyDOMElement();
   });
 
   it('draws a picked emoji', () => {

@@ -14,12 +14,15 @@ const SkinToneButton = () => {
       variant="ghost"
       size="sm"
       morph={false}
-      className="v-ip-tone"
+      className="[&&.v-btn]:flex-none"
       label="Change skin tone"
       aria-label="Change skin tone"
       onClick={() => next !== undefined && setTone(next.skinTone)}
     >
-      <span className="v-ip-emoji" aria-hidden="true">
+      <span
+        className="text-[20px] leading-none [.v-ip-emoji-grid_&]:text-[22px]"
+        aria-hidden="true"
+      >
         {tones[at]?.emoji}
       </span>
     </Button>

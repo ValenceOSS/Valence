@@ -15,6 +15,10 @@
   font-display: swap;
 }
 
+@utility bg-hue {
+  background-color: hsl(var(--hue) 100% 50%);
+}
+
 @theme static {
   --color-*: initial;
   --color-white: #ffffff;
@@ -170,6 +174,10 @@
   --dots-overlay-track: rgb(255 255 255/0.3);
   --dots-overlay-rest: rgb(255 255 255/0.45);
   --dots-overlay-rest-hover: rgb(255 255 255/0.8);
+  --colour-thumb-ring: rgb(0 0 0/0.25);
+  --colour-thumb-shadow: rgb(0 0 0/0.35);
+  --colour-hue-edge: rgb(0 0 0/0.12);
+  --colour-hue: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
   --popover-shadow: drop-shadow(0 12px 24px rgb(0 0 0/0.16)) drop-shadow(0 2px 4px rgb(0 0 0/0.08));
   --focus-ring: 2px solid var(--color-ring);
   --focus-offset: 2px;

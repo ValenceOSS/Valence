@@ -13,6 +13,8 @@ type FormProps = Omit<BaseFormProps, 'className'> & {
   className?: string | undefined;
 };
 
+const SHAKE = ['animate-[v-shake_0.32s_var(--ease-out)]', 'motion-reduce:animate-none'];
+
 const shake = (form: HTMLFormElement | null) =>
   window.setTimeout(() => {
     if (form === null) return;
@@ -20,10 +22,12 @@ const shake = (form: HTMLFormElement | null) =>
     form
       .querySelectorAll<HTMLElement>('.v-input:has([data-invalid]), .v-otp:has([data-invalid])')
       .forEach((box) => {
-        box.classList.remove('v-shake');
+        box.classList.remove(...SHAKE);
         void box.offsetWidth;
-        box.classList.add('v-shake');
-        box.addEventListener('animationend', () => box.classList.remove('v-shake'), { once: true });
+        box.classList.add(...SHAKE);
+        box.addEventListener('animationend', () => box.classList.remove(...SHAKE), {
+          once: true,
+        });
       });
   }, 60);
 

@@ -26,7 +26,7 @@ const PickerGrid = ({ kind, colour, chosen, onPick }: PickerGridProps) => {
     <PickerLook value={{ kind, colour, chosen }}>
       <EmojiPicker.Root
         key={kind}
-        className="v-ip-emojis"
+        className="flex min-h-0 flex-col gap-2.5"
         columns={8}
         {...(kind === 'icons' ? { resolveEmojiData: iconData } : {})}
         onEmojiSelect={({ emoji }) => onPick(emoji)}
@@ -38,7 +38,7 @@ const PickerGrid = ({ kind, colour, chosen, onPick }: PickerGridProps) => {
           aria-hidden="true"
           readOnly
         />
-        <div className="v-ip-searchrow">
+        <div className="flex items-center gap-1.5 [&&>.v-input]:min-w-0 [&&>.v-input]:flex-1 [&>:first-child]:min-w-0 [&>:first-child]:flex-1">
           <Input
             size="sm"
             shape="pill"
@@ -52,14 +52,14 @@ const PickerGrid = ({ kind, colour, chosen, onPick }: PickerGridProps) => {
           {kind === 'emoji' ? <SkinToneButton /> : null}
         </div>
         <EmojiPicker.Viewport
-          className="v-ip-grid v-ip-emoji-grid"
+          className="v-ip-emoji-grid -mx-1 px-1 min-h-24 flex-none h-[min(260px,calc(var(--available-height,600px)-160px))] max-h-none overflow-y-auto overscroll-contain [scrollbar-width:thin] [outline:0] rounded-[12px] focus-visible:[box-shadow:inset_0_0_0_2px_var(--color-ring)] [&_[frimousse-row]]:gap-0.5 [&_[frimousse-row]]:pb-0.5"
           tabIndex={0}
           aria-label={kind === 'icons' ? 'Icons' : 'Emoji'}
         >
-          <EmojiPicker.Loading className="v-ip-empty">
+          <EmojiPicker.Loading className="grid min-h-[120px] place-items-center [margin:12px_0] text-center text-[length:var(--text-sm)] text-muted">
             <Spinner label={`Loading ${noun}`} size="sm" />
           </EmojiPicker.Loading>
-          <EmojiPicker.Empty className="v-ip-empty">
+          <EmojiPicker.Empty className="grid min-h-[120px] place-items-center [margin:12px_0] text-center text-[length:var(--text-sm)] text-muted">
             {({ search }) => `Nothing matches “${search}”.`}
           </EmojiPicker.Empty>
           <EmojiPicker.List components={PARTS} />

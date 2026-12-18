@@ -19,10 +19,11 @@ import { BLACK } from './BLACK';
 import { STARTING_COLOUR } from './STARTING_COLOUR';
 import '@ValenceLabs/core/components/Input/input.css';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import './colour-input.css';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
 import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
+import { inputStyles } from '@ValenceLabs/core/components/Input/inputStyles';
+import { inputControlStyles } from '@ValenceLabs/core/components/Input/inputControlStyles';
 
 /** Where a colour is chosen: an Input holding its hex code, with a swatch that opens a panel of shades, hues, ready colours and an eyedropper. */
 const ColourInput = ({
@@ -114,21 +115,24 @@ const ColourInput = ({
     >
       <span
         ref={setBox}
-        className={['v-input', 'v-colour', className].filter(Boolean).join(' ')}
+        className={cn(inputStyles(), 'v-colour gap-1.5 ps-[calc(var(--h)*0.16)]', className)}
         data-size={size}
         data-shape={shape}
         data-shadow={shadow || undefined}
         data-readonly={readOnly || undefined}
       >
         <Popover.Trigger
-          className="v-colour-swatch"
+          className="min-w-auto m-0 p-0 border-0 bg-transparent appearance-none box-border [corner-shape:round] [outline:none] [font:inherit] [text-align:inherit] text-inherit flex-none size-[calc(var(--h)*0.62)] rounded-[calc(var(--h)*0.62*var(--round))] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--color-text)_18%,transparent)] cursor-pointer transition-[transform,background-color] duration-[var(--bounce-dur),0.15s] ease-[var(--bounce-ease),ease] [.v-colour[data-shape=pill]_&]:rounded-[999px] focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-2 active:[transform:scale(0.88)] active:[transition-duration:0.12s,0.15s] pointer-fine:hover:not-disabled:[transform:scale(1.08)] [&&:disabled]:cursor-default [&&:disabled]:[transform:none] [.v-colour.v-colour[data-readonly]_&]:cursor-default [.v-colour.v-colour[data-readonly]_&]:[transform:none]"
           disabled={disabled}
           aria-label={`Choose a colour, now ${value}`}
           style={{ backgroundColor: value }}
           {...(readOnly ? { tabIndex: -1 } : {})}
         />
         <BaseInput
-          className="v-input-control v-colour-text"
+          className={cn(
+            inputControlStyles(),
+            '[.v-colour_&]:[font-family:var(--font-mono,ui-monospace,monospace)] [.v-colour_&]:lowercase [.v-colour_&]:tabular-nums',
+          )}
           value={draft ?? value}
           placeholder={placeholder}
           disabled={disabled}
@@ -166,13 +170,16 @@ const ColourInput = ({
         >
           <Popover.Popup
             ref={setPop}
-            className={cn(dropdownPopupStyles(), 'v-colour-pop')}
+            className={cn(
+              dropdownPopupStyles(),
+              'grid w-[248px] gap-2.5 p-2.5 *:animate-[rise_0.25s_ease-out_both] *:[animation-delay:calc((sibling-index()-1)*30ms)] motion-reduce:*:[animation-name:fade]',
+            )}
             initialFocus={() => pop?.querySelector<HTMLElement>('[role=slider]') ?? null}
           >
             <ColourArea hsv={hsv} onChange={fromHsv} label="Shade" />
-            <div className="v-colour-row">
+            <div className="flex items-center gap-1.5">
               <Slider
-                className="v-colour-hue"
+                className="flex-1 min-w-0 [--bar:12px] [--kw:20px] [--kh:20px] [&_.v-slider-track::before]:[background:var(--colour-hue)] [&_.v-slider-track::before]:[box-shadow:inset_0_0_0_1px_var(--colour-hue-edge)] [&_.v-slider-fill]:hidden [&_.v-slider-control:hover_.v-slider-track::before]:[scale:1] [&_.v-slider-knob]:[box-shadow:0_0_0_2.5px_var(--color-white),0_0_0_3.5px_var(--colour-thumb-ring),0_2px_6px_var(--colour-thumb-shadow)] [&_.v-slider-knob]:bg-transparent"
                 aria-label="Hue"
                 max={359}
                 value={Math.round(hsv.h)}
@@ -194,7 +201,7 @@ const ColourInput = ({
                 size="sm"
                 label="Ready colours"
                 hideLabel
-                className="v-colour-presets"
+                className="[&_.v-radio-items]:p-0.5"
                 value={presetHexes.includes(value) ? value : null}
                 onValueChange={fromHex}
               >

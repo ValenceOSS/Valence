@@ -1,3 +1,4 @@
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
@@ -12,7 +13,6 @@ import type {
   IconPickerProps,
   PickedIcon,
 } from '@ValenceLabs/core/components/IconPicker/IconPicker.types';
-import '@ValenceLabs/core/components/IconPicker/icon-picker.css';
 import { PickedMark } from '@ValenceLabs/core/components/IconPicker/components/PickedMark/PickedMark';
 
 const COLOURS = [
@@ -52,14 +52,21 @@ const IconPicker = ({
       onOpenChange={setOpen}
       label={label}
       align="start"
-      className={['v-ip', className].filter(Boolean).join(' ')}
+      className={cn(
+        'w-[340px]! max-w-[calc(100vw-24px)]! [&_.v-popover-body]:flex! [&_.v-popover-body]:flex-col! [&_.v-popover-body]:min-h-0! [&_.v-popover-body]:overflow-hidden! [&_.v-popover-body]:p-2.5!',
+        className,
+      )}
       trigger={
-        <Button variant="secondary" className="v-ip-trigger" aria-label={label}>
+        <Button
+          variant="secondary"
+          className="[&&.v-btn]:size-10 [&&.v-btn]:p-0"
+          aria-label={label}
+        >
           <PickedMark value={value} />
         </Button>
       }
     >
-      <div className="v-ip-panel">
+      <div className="flex min-h-0 flex-1 flex-col gap-2.5">
         <Tabs
           value={tab}
           onValueChange={(next) => {
@@ -70,13 +77,13 @@ const IconPicker = ({
             <Tab value="icons">Icons</Tab>
             <Tab value="emoji">Emoji</Tab>
           </TabList>
-          <TabPanel value="icons" className="v-ip-tab">
+          <TabPanel value="icons" className="flex min-h-0 flex-col gap-2.5 pt-2.5">
             <RadioGroup
               look="swatches"
               size="sm"
               label="Colour"
               hideLabel
-              className="v-ip-colours"
+              className="py-0.5"
               value={colour}
               onValueChange={setColour}
             >
@@ -91,7 +98,7 @@ const IconPicker = ({
               onPick={(picked) => choose({ kind: 'icon', name: picked, colour })}
             />
           </TabPanel>
-          <TabPanel value="emoji" className="v-ip-tab">
+          <TabPanel value="emoji" className="flex min-h-0 flex-col gap-2.5 pt-2.5">
             <PickerGrid
               kind="emoji"
               colour={colour}
@@ -101,7 +108,7 @@ const IconPicker = ({
           </TabPanel>
         </Tabs>
         {keep === undefined && value === null ? null : (
-          <div className="v-ip-foot">
+          <div className="flex flex-wrap gap-2 pt-2.5 [border-block-start:1px_solid_var(--color-border)]">
             {keep === undefined ? null : (
               <Button variant="secondary" size="sm" onClick={() => choose(keep.value)}>
                 {keep.label}

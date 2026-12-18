@@ -1,7 +1,8 @@
 import type { ComponentProps } from 'react';
 import { InputGroupContext } from './InputGroupContext';
 import type { InputGroupState } from './InputGroupContext.types';
-import './input-group.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { inputGroupStyles } from './inputGroupStyles';
 
 type InputGroupProps = Partial<InputGroupState> & {
   shadow?: boolean | undefined;
@@ -20,7 +21,7 @@ const InputGroup = ({
     <div
       role="group"
       {...rest}
-      className={['v-input-group', className].filter(Boolean).join(' ')}
+      className={cn(inputGroupStyles(), className)}
       data-size={size}
       data-shape={shape}
       data-shadow={shadow || undefined}

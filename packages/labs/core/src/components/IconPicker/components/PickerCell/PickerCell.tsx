@@ -16,11 +16,14 @@ const PickerCell = ({ emoji, ...rest }: EmojiPickerListEmojiProps) => {
       size="sm"
       morph={false}
       tooltip={false}
-      className="v-ip-cell"
+      className="[&&.v-btn]:aspect-square [&&.v-btn]:h-auto [&&.v-btn]:w-full [&&.v-btn]:p-0 [&&.v-btn]:rounded-[50%] [&&.v-btn]:[corner-shape:round] [.v-ip-emoji-grid_&&.v-btn]:flex-[0_0_calc((100%-14px)/8)] [.v-ip-emoji-grid_&&.v-btn]:w-auto [.v-ip-emoji-grid_&&.v-btn]:min-w-0 [.v-ip-emoji-grid_&&.v-btn]:h-auto [&&&.v-btn[data-active]]:bg-wash"
       pressed={emoji.emoji === look.chosen}
     >
       {Glyph === undefined ? (
-        <span className="v-ip-emoji" aria-hidden="true">
+        <span
+          className="text-[20px] leading-none [.v-ip-emoji-grid_&]:text-[22px]"
+          aria-hidden="true"
+        >
           {emoji.emoji}
         </span>
       ) : (
