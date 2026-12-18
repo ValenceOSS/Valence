@@ -144,6 +144,10 @@
   --kbd-overlay-outline-edge: rgb(255 255 255/0.4);
   --kbd-overlay-ghost-cap: rgb(255 255 255/0.16);
   --kbd-plain-overlay-ink: rgb(255 255 255/0.7);
+  --switch-knob-shadow: 0 1px 2px rgb(0 0 0/0.2), 0 2px 6px -2px rgb(0 0 0/0.25);
+  --switch-overlay-off: rgb(255 255 255/0.25);
+  --switch-overlay-knob: #111;
+  --switch-overlay-desc: rgb(255 255 255/0.7);
   --popover-shadow: drop-shadow(0 12px 24px rgb(0 0 0/0.16)) drop-shadow(0 2px 4px rgb(0 0 0/0.08));
   --focus-ring: 2px solid var(--color-ring);
   --focus-offset: 2px;
