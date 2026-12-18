@@ -1,7 +1,8 @@
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group';
 import { useId } from 'react';
 import type { CheckboxGroupProps } from '@ValenceLabs/core/components/Checkbox/Checkbox.types';
-import '@ValenceLabs/core/components/Field/field.css';
+import { fieldLabelStyles } from '@ValenceLabs/core/components/Field/fieldLabelStyles';
+import { fieldNoteStyles } from '@ValenceLabs/core/components/Field/fieldNoteStyles';
 import '@ValenceLabs/core/components/Checkbox/checkbox.css';
 
 /** Checkboxes that choose several of a set, with a "select all" Checkbox (given parent) that ticks, clears or shows a mix of the rest. */
@@ -24,12 +25,12 @@ const CheckboxGroup = ({
       {...(description === undefined ? {} : { 'aria-describedby': descId })}
     >
       {label === undefined ? null : (
-        <span id={labelId} className="v-field-label">
+        <span id={labelId} className={fieldLabelStyles()}>
           {label}
         </span>
       )}
       {description === undefined ? null : (
-        <span id={descId} className="v-field-note">
+        <span id={descId} className={fieldNoteStyles()}>
           {description}
         </span>
       )}

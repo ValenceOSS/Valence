@@ -2,7 +2,9 @@ import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import { useId, useState } from 'react';
 import { RadioGroupContext } from './RadioGroupContext';
 import type { RadioGroupProps } from './RadioGroup.types';
-import '@ValenceLabs/core/components/Field/field.css';
+import { fieldLabelStyles } from '@ValenceLabs/core/components/Field/fieldLabelStyles';
+import { fieldNoteStyles } from '@ValenceLabs/core/components/Field/fieldNoteStyles';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import './radio-group.css';
 
 /** One choice of a few, drawn as radio dots, whole rows, tiles side by side or colour swatches. */
@@ -40,12 +42,12 @@ const RadioGroup = ({
         {...(description === undefined ? {} : { 'aria-describedby': descId })}
       >
         {label === undefined ? null : (
-          <span id={labelId} className={hideLabel ? 'v-field-label sr-only' : 'v-field-label'}>
+          <span id={labelId} className={cn(fieldLabelStyles(), hideLabel && 'sr-only')}>
             {label}
           </span>
         )}
         {description === undefined ? null : (
-          <span id={descId} className="v-field-note">
+          <span id={descId} className={fieldNoteStyles()}>
             {description}
           </span>
         )}
