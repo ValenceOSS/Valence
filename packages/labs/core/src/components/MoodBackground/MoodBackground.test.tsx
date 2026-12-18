@@ -10,6 +10,6 @@ describe('MoodBackground', () => {
 
   it('falls back to the house lights', () => {
     const { container } = render(<MoodBackground />);
-    expect(container.firstElementChild).toHaveClass('v-mood');
+    expect(container.querySelector('canvas')).toBeInTheDocument();
   });
 });
