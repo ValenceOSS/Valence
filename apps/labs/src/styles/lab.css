@@ -135,11 +135,13 @@ table:not(.v-table-grid) {
 :not(.v-table-grid) > * > tr > td:last-child {
   width: 110px;
 }
-td a {
-  text-decoration: none;
-}
-td a:hover {
-  text-decoration: underline;
+@layer base {
+  td a {
+    text-decoration: none;
+  }
+  td a:hover {
+    text-decoration: underline;
+  }
 }
 .note {
   color: var(--color-muted);
