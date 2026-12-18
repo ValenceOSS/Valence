@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
 import { OtpInput } from '@ValenceLabs/core/components/OtpInput/OtpInput';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
@@ -113,9 +114,9 @@ const OtpInputPage = () => {
             >
               <OtpInput name="code" required groupSize={3} />
             </Field>
-            <div className="v-form-actions">
+            <FormActions>
               <Button type="submit">Continue</Button>
-            </div>
+            </FormActions>
             {sent === null ? null : <p className="muted">Sent {sent}.</p>}
           </Form>
         </Demo>

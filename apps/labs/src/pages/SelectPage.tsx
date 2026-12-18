@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
 import { Select } from '@ValenceLabs/core/components/Select/Select';
@@ -207,9 +208,9 @@ const SelectPage = () => {
                 <SelectItem value="small">Smallest file</SelectItem>
               </Select>
             </Field>
-            <div className="v-form-actions">
+            <FormActions>
               <Button type="submit">Save</Button>
-            </div>
+            </FormActions>
             {sent === null ? null : <p className="muted">Saved: {sent}.</p>}
           </Form>
         </Demo>

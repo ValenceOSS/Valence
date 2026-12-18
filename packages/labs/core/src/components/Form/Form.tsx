@@ -2,7 +2,7 @@ import { Form as BaseForm } from '@base-ui/react/form';
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
 import { issueKey } from './issueKey';
 import type { SchemaOutcome, StandardSchema } from './StandardSchema';
-import './form.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 type BaseFormProps = ComponentProps<typeof BaseForm>;
 
@@ -66,7 +66,7 @@ const Form = ({ className, onSubmit, onFormSubmit, schema, errors, ...rest }: Fo
       {...rest}
       ref={ref}
       errors={merged}
-      className={['v-form', className].filter(Boolean).join(' ')}
+      className={cn('grid max-w-[420px] gap-[18px]', className)}
       {...(onSubmit === undefined ? {} : { onSubmit })}
       onFormSubmit={(values, details) => {
         if (schema === undefined) {

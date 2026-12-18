@@ -3,6 +3,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ColourInput } from '@ValenceLabs/core/components/ColourInput/ColourInput';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
 import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
@@ -90,9 +91,9 @@ const ColourInputPage = () => {
             <Field name="colour" label="Library colour">
               <ColourInput name="colour" defaultValue="#456af6" presets={PROFILE} />
             </Field>
-            <div className="v-form-actions">
+            <FormActions>
               <Button type="submit">Save</Button>
-            </div>
+            </FormActions>
             {sent === null ? null : <p className="muted">Sent {sent}.</p>}
           </Form>
         </Demo>
