@@ -1,0 +1,57 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { DropdownPopup } from '@ValenceLabs/core/components/DropdownPopup/DropdownPopup';
+import { DropdownRoot } from '@ValenceLabs/core/components/DropdownRoot/DropdownRoot';
+import { DropdownTrigger } from '@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger';
+import { DropdownItem } from './DropdownItem';
+
+const Menu = ({ children }: { children: ReactNode }) => (
+  <DropdownRoot>
+    <DropdownTrigger>Options</DropdownTrigger>
+    <DropdownPopup label="Options">{children}</DropdownPopup>
+  </DropdownRoot>
+);
+Menu.displayName = 'Menu';
+
+const open = () => userEvent.click(screen.getByRole('button', { name: 'Options' }));
+
+describe('DropdownItem', () => {
+  it('runs its action and closes the menu', async () => {
+    const onClick = vi.fn();
+    render(
+      <Menu>
+        <DropdownItem onClick={onClick}>Rename</DropdownItem>
+      </Menu>,
+    );
+    await open();
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Rename' }));
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('shows its shortcut', async () => {
+    render(
+      <Menu>
+        <DropdownItem shortcut="mod+r">Rename</DropdownItem>
+      </Menu>,
+    );
+    await open();
+    expect(await screen.findByRole('menuitem', { name: /Rename/u })).toHaveAttribute(
+      'aria-keyshortcuts',
+    );
+  });
+
+  it('goes somewhere when it has an address', async () => {
+    render(
+      <Menu>
+        <DropdownItem href="/settings">Settings</DropdownItem>
+      </Menu>,
+    );
+    await open();
+    expect(await screen.findByRole('menuitem', { name: 'Settings' })).toHaveAttribute(
+      'href',
+      '/settings',
+    );
+  });
+});

@@ -56,7 +56,7 @@ jobs:
           BASE: main
           EVENT: ${{ github.event_name }}
         run: |
-          testable='["@valence/i18n","@valence/contracts","@valence/core","@valence/plugin-sdk","@valence/lint","@valence/brand","@valence/transcoder","@valence/ui","@valence/client","@valence/server","@valence/requests","@valence/database","@valence/web","@valence/desktop","@valence/landing","@valence/metrics","@valence/docs","@valence/mobile","@valence/tv","@valence/kodi"]'
+          testable='["@valence/i18n","@valence/contracts","@valence/core","@valence/plugin-sdk","@valence/lint","@valence/brand","@valence/transcoder","@valence/ui","@valence/client","@valence/server","@valence/requests","@valence/database","@valence/web","@valence/desktop","@valence/landing","@valence/metrics","@valence/docs","@valence/mobile","@valence/tv","@valence/kodi","@valence/labs-core","@valence/labs-graphs","@valence/labs"]'
 
           if [ "$REF" = "$BASE" ] || [ "$EVENT" = "workflow_dispatch" ]; then
             {
@@ -135,8 +135,8 @@ jobs:
             echo "screens=$screens"
             echo "light=$(echo "$packages" | jq -c --argjson big "$big" '
               [.[] | select(. as $name | $big | index($name) | not)] as $light
-              | [ {group: "apps", packages: [$light[] | select(. as $name | ["@valence/landing","@valence/web","@valence/desktop","@valence/docs","@valence/metrics","@valence/client","@valence/requests","@valence/plugin-sdk","@valence/lint","@valence/brand","@valence/transcoder","@valence/kodi"] | index($name))]},
-                  {group: "core", packages: [$light[] | select(. as $name | ["@valence/ui","@valence/core","@valence/contracts","@valence/database","@valence/i18n","@valence/tv"] | index($name))]} ]
+              | [ {group: "apps", packages: [$light[] | select(. as $name | ["@valence/landing","@valence/web","@valence/desktop","@valence/docs","@valence/metrics","@valence/client","@valence/requests","@valence/plugin-sdk","@valence/lint","@valence/brand","@valence/transcoder","@valence/kodi","@valence/labs"] | index($name))]},
+                  {group: "core", packages: [$light[] | select(. as $name | ["@valence/ui","@valence/core","@valence/contracts","@valence/database","@valence/i18n","@valence/tv","@valence/labs-core","@valence/labs-graphs"] | index($name))]} ]
               | map(select(.packages | length > 0))')"
           } >> "$GITHUB_OUTPUT"
 

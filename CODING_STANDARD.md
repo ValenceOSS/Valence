@@ -187,6 +187,20 @@ different versions and a file can be typed against only one. For the same reason
 numbers and strings, never React Native's `TextStyle` — since each app's React Native describes
 those types a little differently and one version's will not fit another's.
 
+### Valence Labs: the design system that replaces ValenceUI
+
+`packages/labs/*` is the next design system, built in the open on the Valence Labs
+site (`apps/labs`). `packages/labs/core` holds the components and their behaviour,
+`packages/labs/graphs` the charts, which depend on `core` and nothing else, and
+`packages/labs/screens` the screens drawn from them. Once every screen has moved
+across, `packages/ui` is removed.
+
+Until then, a component may exist twice: once in `packages/ui`, where the app still
+draws it, and once in `packages/labs/core`, where its replacement is being built.
+That is the one duplication this rule allows, and it ends component by component as
+screens move. Anything else Labs needs that already lives in `packages/core`, such as
+colour reading or luminance, is imported from there, not copied.
+
 The dependency rules still apply: extraction must not create a
 cycle. If extracting would create one, the shared thing belongs further up the
 graph, usually in `contracts`.
@@ -211,14 +225,18 @@ component importing its own co-located types is not crossing a boundary.
 
 ### Alias map
 
-| Alias                 | Resolves to                                    |
-| --------------------- | ---------------------------------------------- |
-| `@ValenceUI/<Name>`   | `packages/ui/src/components/<Name>/<Name>.tsx` |
-| `@ValenceContracts/*` | `packages/contracts/src/*`                     |
-| `@ValenceCore/*`      | `packages/core/src/*`                          |
-| `@ValenceSDK/*`       | `packages/plugin-sdk/src/*`                    |
-| `@ValenceI18n/*`      | `packages/i18n/src/*`                          |
-| `@ValenceNative/*`    | `packages/native/src/*`                        |
+| Alias                    | Resolves to                                    |
+| ------------------------ | ---------------------------------------------- |
+| `@ValenceUI/<Name>`      | `packages/ui/src/components/<Name>/<Name>.tsx` |
+| `@ValenceContracts/*`    | `packages/contracts/src/*`                     |
+| `@ValenceCore/*`         | `packages/core/src/*`                          |
+| `@ValenceSDK/*`          | `packages/plugin-sdk/src/*`                    |
+| `@ValenceI18n/*`         | `packages/i18n/src/*`                          |
+| `@ValenceNative/*`       | `packages/native/src/*`                        |
+| `@ValenceLabs/core/*`    | `packages/labs/core/src/*`                     |
+| `@ValenceLabs/graphs/*`  | `packages/labs/graphs/src/*`                   |
+| `@ValenceLabs/screens/*` | `packages/labs/screens/src/*`                  |
+| `@ValenceLabsSite/*`     | `apps/labs/src/*`                              |
 
 ### How `@ValenceUI/Button` resolves without index files
 
@@ -568,7 +586,10 @@ browser and with assistive technology, and hand-rolling them produces something
 that looks right and is subtly wrong — a `div` with a bar in it instead of a
 meter, a button with `role="switch"` that a keyboard cannot toggle.
 
-**Only `packages/ui` imports Base UI.** An app that imports it directly has
+**Only `packages/ui` and `packages/labs/core` import Base UI.** Labs core is
+ValenceUI's replacement and has the same standing: it owns the raw elements the
+table above gives `packages/ui` (`Button`, `Input`, `TextArea`, `FileInput`,
+`Dialog`, `Link`), and oxlint holds it to that. An app that imports it directly has
 reached past the layer whose whole job is to be the one place a control is
 decided. If ValenceUI lacks the component, add it to ValenceUI.
 
@@ -807,6 +828,11 @@ translator, and the code refers to it by its handler. `pnpm i18n:write` sorts th
 file, updates every other language's file to match, and regenerates the type that
 makes a mistyped handler a compile error. `packages/i18n/README.md` describes the
 format and the helpers.
+
+Labs components (`packages/labs/core`, `packages/labs/graphs`) take every word from
+their caller and are not checked; the words are checked where they are written, in
+`packages/labs/screens`. The Valence Labs site, like the landing page and the docs,
+is outside the rule.
 
 - **One entry per string.** No two entries share a handler or a text. Words needed
   in two places use one entry, the same way rule 2 treats code.

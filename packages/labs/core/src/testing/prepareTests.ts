@@ -1,0 +1,42 @@
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach } from 'vitest';
+import { NothingIntersects } from './NothingIntersects';
+import { NothingResizes } from './NothingResizes';
+import { StillAnimation } from './StillAnimation';
+
+/** Gives jsdom the browser parts the components reach for and it lacks, and clears the page after each test. */
+const prepareTests = (): void => {
+  if (!('ResizeObserver' in globalThis)) globalThis.ResizeObserver = NothingResizes;
+  if (!('IntersectionObserver' in globalThis)) globalThis.IntersectionObserver = NothingIntersects;
+  if (typeof HTMLImageElement.prototype.decode !== 'function')
+    HTMLImageElement.prototype.decode = () => Promise.resolve();
+  if (typeof Element.prototype.scrollIntoView !== 'function')
+    Element.prototype.scrollIntoView = (): void => undefined;
+  if (typeof Element.prototype.hasPointerCapture !== 'function') {
+    Element.prototype.hasPointerCapture = () => false;
+    Element.prototype.setPointerCapture = () => undefined;
+    Element.prototype.releasePointerCapture = () => undefined;
+  }
+  if (typeof window.matchMedia !== 'function') {
+    window.matchMedia = (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      dispatchEvent: () => false,
+    });
+  }
+  if (typeof Element.prototype.animate !== 'function') {
+    Element.prototype.animate = (keyframes, options) =>
+      new StillAnimation(Array.isArray(keyframes) ? keyframes : [], options);
+    Element.prototype.getAnimations = () => [];
+  }
+  HTMLCanvasElement.prototype.getContext = () => null;
+  afterEach(cleanup);
+};
+
+export { prepareTests };

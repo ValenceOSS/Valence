@@ -22,7 +22,8 @@ reference, not a substitute for reading it.
 2. **No duplication across modules.** Needed twice means extracted and shared.
 3. **No `../` imports.** Use `@ValenceUI/*`, `@ValenceClient/*`, `@ValenceContracts/*`,
    `@ValenceCore/*`, `@ValenceSDK/*`, `@ValenceDatabase/*`, `@ValenceI18n/*`,
-   `@ValenceNative/*`. The one exception is `#dialect/*` inside `apps/server`,
+   `@ValenceNative/*`, `@ValenceLabs/core/*`, `@ValenceLabs/graphs/*`,
+   `@ValenceLabs/screens/*`, `@ValenceLabsSite/*`. The one exception is `#dialect/*` inside `apps/server`,
    `apps/requests` and `packages/database`, a package subpath import resolved by
    build condition to the package's postgres folder, or its mysql folder under
    the `mysql` condition.

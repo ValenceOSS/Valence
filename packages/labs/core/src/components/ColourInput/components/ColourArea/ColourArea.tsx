@@ -1,0 +1,80 @@
+import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
+import { clamp } from '@ValenceLabs/core/components/ColourInput/clamp';
+import { toHex } from '@ValenceLabs/core/components/ColourInput/toHex';
+import type { Hsv } from '@ValenceLabs/core/components/ColourInput/ColourInput.types';
+
+type ColourAreaProps = {
+  hsv: Hsv;
+  onChange: (next: Hsv) => void;
+  label: string;
+  disabled?: boolean | undefined;
+};
+
+/** The square of every shade of one hue: across for saturation, up for brightness, by pointer or arrow keys. */
+const ColourArea = ({ hsv, onChange, label, disabled }: ColourAreaProps) => {
+  const box = useRef<HTMLDivElement | null>(null);
+  const place = (e: PointerEvent<HTMLDivElement>) => {
+    const r = box.current?.getBoundingClientRect();
+    if (r === undefined) return;
+    onChange({
+      ...hsv,
+      s: clamp((e.clientX - r.left) / r.width),
+      v: clamp(1 - (e.clientY - r.top) / r.height),
+    });
+  };
+  const key = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 0.1 : 0.01;
+    const moves: Record<string, Partial<Hsv>> = {
+      ArrowLeft: { s: clamp(hsv.s - step) },
+      ArrowRight: { s: clamp(hsv.s + step) },
+      ArrowUp: { v: clamp(hsv.v + step) },
+      ArrowDown: { v: clamp(hsv.v - step) },
+      Home: { s: 0 },
+      End: { s: 1 },
+      PageUp: { v: 1 },
+      PageDown: { v: 0 },
+    };
+    const move = moves[e.key];
+    if (move === undefined) return;
+    e.preventDefault();
+    onChange({ ...hsv, ...move });
+  };
+  return (
+    <div
+      className="v-colour-area"
+      ref={(el) => {
+        box.current = el;
+        el?.style.setProperty('--hue', String(hsv.h));
+      }}
+      onPointerDown={(e) => {
+        if (disabled) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        e.currentTarget.querySelector<HTMLElement>('[role=slider]')?.focus();
+        place(e);
+      }}
+      onPointerMove={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) place(e);
+      }}
+    >
+      <span
+        className="v-colour-thumb"
+        role="slider"
+        tabIndex={disabled ? -1 : 0}
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(hsv.s * 100)}
+        aria-valuetext={`Saturation ${Math.round(hsv.s * 100)}%, brightness ${Math.round(hsv.v * 100)}%`}
+        onKeyDown={key}
+        style={{
+          left: `${hsv.s * 100}%`,
+          top: `${(1 - hsv.v) * 100}%`,
+          backgroundColor: toHex(hsv),
+        }}
+      />
+    </div>
+  );
+};
+ColourArea.displayName = 'ColourArea';
+
+export { ColourArea };

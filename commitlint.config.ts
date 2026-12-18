@@ -25,6 +25,7 @@ const config: UserConfig = {
       'always',
       [
         'web',
+        'labs',
         'landing',
         'metrics',
         'server',

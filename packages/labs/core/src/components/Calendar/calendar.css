@@ -1,0 +1,113 @@
+.v-cal {
+  --cell: 36px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  user-select: none;
+}
+.v-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.v-cal-pickers {
+  display: flex;
+  gap: 6px;
+}
+.v-cal-pickers .v-select-trigger {
+  min-width: 0;
+}
+.v-cal-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.v-cal-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.v-cal-weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: v-cal-in 0.2s var(--ease-out);
+}
+@keyframes v-cal-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+.v-cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, var(--cell));
+  gap: 2px;
+}
+.v-cal-weekday {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.v-cal-day.v-btn {
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border-radius: 10px;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v-cal-day.v-btn:not(:disabled):not([data-chosen]):hover {
+    background: var(--color-wash);
+  }
+}
+.v-cal-day.v-btn[data-outside] {
+  color: color-mix(in oklab, var(--color-muted) 60%, transparent);
+}
+.v-cal-day.v-btn[data-today]:not([data-chosen]) {
+  background: var(--color-wash);
+  font-weight: 600;
+}
+.v-cal-day.v-btn[data-chosen] {
+  background: var(--color-accent);
+  color: var(--color-accent-ink, var(--color-surface));
+  font-weight: 600;
+  animation: v-cal-pick 0.25s var(--ease-bounce);
+}
+@keyframes v-cal-pick {
+  from {
+    scale: 0.85;
+  }
+}
+.v-cal-day.v-btn:disabled {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+.v-cal-day.v-btn:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-cal-weeks,
+  .v-cal-day.v-btn[data-chosen] {
+    animation: none;
+  }
+}
+.v-cal-pickers .v-select:first-child {
+  min-width: 84px;
+}
+.v-cal-pickers .v-select:last-child {
+  min-width: 88px;
+}

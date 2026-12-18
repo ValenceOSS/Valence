@@ -1,0 +1,15 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { AgeRating } from './AgeRating';
+
+describe('AgeRating', () => {
+  it('draws a board rating from its artwork, named by the board', () => {
+    render(<AgeRating rating="15" system="bbfc" />);
+    expect(screen.getByRole('img', { name: /BBFC.*15|15.*BBFC/u })).toBeInTheDocument();
+  });
+
+  it('writes a rating with no artwork in a badge', () => {
+    render(<AgeRating rating="Unrated" system="mpa" />);
+    expect(screen.getByText('Unrated')).toBeInTheDocument();
+  });
+});

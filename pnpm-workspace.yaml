@@ -3,6 +3,7 @@ packages:
   - 'apps/mobile'
   - 'apps/docs'
   - 'apps/kodi'
+  - 'apps/labs'
   - 'apps/landing'
   - 'apps/metrics'
   - 'apps/web'
@@ -11,6 +12,7 @@ packages:
   - 'apps/transcoder'
   - 'apps/tv'
   - 'packages/*'
+  - 'packages/labs/*'
 
 autoInstallPeers: true
 saveExact: true
