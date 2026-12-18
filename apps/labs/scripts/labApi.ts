@@ -260,10 +260,10 @@ const partsIn = (dir: string, types: string): Part[] => {
   return out;
 };
 
-/** Reads every lab family's props, data attributes and Base UI parts from their source, keyed by family. */
-const labApi = (): Record<string, Part[]> => {
+/** Reads the named lab families' props, data attributes and Base UI parts from their source, keyed by family, every family by default. */
+const labApi = (folders: readonly string[] = Object.keys(FAMILIES)): Record<string, Part[]> => {
   const all: Record<string, Part[]> = {};
-  for (const folder of Object.keys(FAMILIES)) all[folder] = partsOf(folder);
+  for (const folder of folders) all[folder] = partsOf(folder);
   return all;
 };
 
