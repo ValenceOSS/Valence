@@ -5,7 +5,7 @@ import { openMorph } from '@ValenceLabs/core/animations/openMorph';
 import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteadyAnchor';
 import type { PopoverProps } from './Popover.types';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import './popover.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 /** A panel hung off the control that opened it, for something richer than a menu such as a form or a list with its own controls, which grows out of its trigger like a menu does and stays on screen wherever that trigger is. */
 const Popover = ({
@@ -67,7 +67,7 @@ const Popover = ({
       <BasePopover.Portal>
         <BasePopover.Positioner
           anchor={steady}
-          className="v-popover-pos"
+          className="z-55 outline-0 [filter:var(--popover-shadow)]"
           side={side}
           align={align}
           sideOffset={offset}
@@ -81,15 +81,29 @@ const Popover = ({
             }}
             initialFocus={popup}
             aria-label={title === undefined ? label : undefined}
-            className={['v-popover', className].filter(Boolean).join(' ')}
+            className={cn(
+              'v-popover flex max-h-[min(70vh,var(--available-height))] max-w-[min(24rem,calc(100vw-24px))] min-w-60 flex-col overflow-hidden',
+              'rounded-[calc(var(--item-r)+6px)] border border-border bg-raised font-sans text-[14px] leading-[1.4] text-text outline-0 will-change-[transform,clip-path] [--item-r:calc(34px*var(--round))]',
+              '*:animate-[rise_0.25s_ease-out_both] [&>*+*]:[animation-delay:30ms] motion-reduce:*:[animation-name:fade]',
+              className,
+            )}
           >
             {title === undefined ? null : (
-              <div className="v-popover-head">
-                <BasePopover.Title className="v-popover-title">{title}</BasePopover.Title>
+              <div className="flex shrink-0 items-center justify-between gap-2 pt-2.5 pe-2.5 pb-1 ps-3.5">
+                <BasePopover.Title className="m-0 text-[15px] font-semibold tracking-[-0.01em]">
+                  {title}
+                </BasePopover.Title>
                 {actions}
               </div>
             )}
-            <div className="v-popover-body">{children}</div>
+            <div
+              className={cn(
+                'v-popover-body min-h-0 overflow-y-auto overscroll-contain px-3.5 pt-3 pb-3.5',
+                title !== undefined && 'pt-2',
+              )}
+            >
+              {children}
+            </div>
           </BasePopover.Popup>
         </BasePopover.Positioner>
       </BasePopover.Portal>
