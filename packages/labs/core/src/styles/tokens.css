@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source '..';
 
 @font-face {
   font-family: 'Outfit';

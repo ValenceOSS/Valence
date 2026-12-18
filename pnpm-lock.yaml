@@ -1489,6 +1489,12 @@ importers:
       '@valence/core':
         specifier: workspace:*
         version: link:../../core
+      class-variance-authority:
+        specifier: 0.7.1
+        version: 0.7.1
+      clsx:
+        specifier: 2.1.1
+        version: 2.1.1
       frimousse:
         specifier: 0.4.0
         version: 0.4.0(react@19.3.0)(typescript@7.0.2)
@@ -1498,6 +1504,9 @@ importers:
       react-dom:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-merge:
+        specifier: 3.7.0
+        version: 3.7.0
     devDependencies:
       '@testing-library/jest-dom':
         specifier: 8.0.0
