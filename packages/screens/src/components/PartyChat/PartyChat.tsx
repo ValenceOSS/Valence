@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { PARTY_CHAT_LIMIT } from '@ValenceContracts/schemas/WatchParty';
@@ -29,15 +28,18 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
   }, [lines.length]);
 
   return (
-    <Card title={say('common.partyChat.chat')}>
+    <div className="flex flex-col gap-3">
+      <h3 className="sr-only">{say('common.partyChat.chat')}</h3>
       <div className="flex flex-col gap-3">
         {lines.length === 0 ? (
-          <p className="text-xs text-muted">{say('common.partyChat.nothingSaidYet')}</p>
+          <p className="m-0 py-6 text-center text-xs text-muted">
+            {say('common.partyChat.nothingSaidYet')}
+          </p>
         ) : (
           <ol
             ref={listRef}
             aria-live="polite"
-            className="flex max-h-56 flex-col gap-1.5 overflow-y-auto"
+            className="m-0 flex max-h-64 min-h-24 list-none flex-col gap-1.5 overflow-y-auto p-0"
           >
             {lines.map((line) => (
               <li
@@ -86,7 +88,7 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
           </Button>
         </form>
       </div>
-    </Card>
+    </div>
   );
 };
 

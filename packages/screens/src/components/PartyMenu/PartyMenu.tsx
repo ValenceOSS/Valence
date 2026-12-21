@@ -90,7 +90,7 @@ const PartyMenu = ({
       align="end"
       offset={PLAYER_MENU_OFFSET}
       label={say('common.partyMenu.watchParty')}
-      title={say('common.partyMenu.watchParty')}
+      {...(party === null ? { title: say('common.partyMenu.watchParty') } : {})}
       open={isOpen && !isDisabled}
       onOpenChange={show}
       className="max-w-[min(26rem,calc(100vw-24px))]"

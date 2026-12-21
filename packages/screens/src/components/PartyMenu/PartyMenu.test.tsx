@@ -140,6 +140,7 @@ describe('PartyMenu', () => {
 
     render(<PartyMenu party={party()} meConnectionId="dan" onLoosen={vi.fn()} />);
     await openIt(actor, /Watch party/);
+    await actor.click(screen.getByRole('tab', { name: 'Settings' }));
 
     expect(screen.getByRole('switch', { name: /scrub/ })).toBeInTheDocument();
   });
@@ -159,7 +160,7 @@ describe('PartyMenu', () => {
     render(<PartyMenu party={party()} meConnectionId="sam" invitation="https://valence.local/x" />);
     await openIt(actor, /Watch party/);
 
-    expect(screen.getByText('https://valence.local/x')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('https://valence.local/x')).toBeInTheDocument();
   });
 
   it('goes when the bar it hangs from goes, rather than floating over nothing', async () => {

@@ -102,7 +102,7 @@ const FaceCircle = ({
       className={cn(
         'relative isolate flex items-center justify-center overflow-hidden bg-wash font-semibold',
         !showsPicture && paint.ink === 'dark' ? 'text-ink' : 'text-mist',
-        shape === 'circle' ? 'rounded-full' : 'rounded-lg',
+        shape === 'circle' ? 'rounded-full [corner-shape:round]' : 'rounded-lg',
         isLifted && 'shadow-lg',
         className,
       )}

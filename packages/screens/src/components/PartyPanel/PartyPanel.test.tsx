@@ -201,7 +201,7 @@ describe('PartyPanel', () => {
 
     render(<PartyPanel party={drifted} meConnectionId="dan" />);
 
-    expect(screen.getByText(/4.0s behind/)).toBeInTheDocument();
+    expect(screen.getAllByText(/4.0s behind/).length).toBeGreaterThan(0);
   });
 
   it('says nothing about drift for somebody close enough for it not to matter', () => {
@@ -245,6 +245,7 @@ describe('PartyPanel', () => {
     const onLoosen = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="dan" onLoosen={onLoosen} />);
+    await actor.click(screen.getByRole('tab', { name: 'Settings' }));
     await actor.click(screen.getByRole('switch', { name: /scrub/ }));
 
     expect(onLoosen).toHaveBeenCalledWith({ everyoneMaySeek: false });
@@ -270,7 +271,7 @@ describe('PartyPanel', () => {
     );
 
     expect(
-      screen.getByText('https://valence.local/watch/a-film?party=party-1'),
+      screen.getByDisplayValue('https://valence.local/watch/a-film?party=party-1'),
     ).toBeInTheDocument();
   });
 
@@ -305,7 +306,7 @@ describe('PartyPanel', () => {
       <PartyPanel party={party()} meConnectionId="sam" invitation="https://valence.local/x" />,
     );
 
-    expect(screen.getByText('https://valence.local/x')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('https://valence.local/x')).toBeInTheDocument();
   });
 
   it('shows no link where there is none to give', () => {
@@ -342,14 +343,16 @@ describe('PartyPanel', () => {
     const onSetPassword = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="dan" onSetPassword={onSetPassword} />);
+    await actor.click(screen.getByRole('tab', { name: 'Settings' }));
     await actor.type(screen.getByLabelText('Password'), 'letmein');
     await actor.click(screen.getByRole('button', { name: 'Set' }));
 
     expect(onSetPassword).toHaveBeenCalledWith('letmein');
   });
 
-  it('will not set an empty password, which is not a password', () => {
+  it('will not set an empty password, which is not a password', async () => {
     render(<PartyPanel party={party()} meConnectionId="dan" onSetPassword={vi.fn()} />);
+    await userEvent.click(screen.getByRole('tab', { name: 'Settings' }));
 
     expect(screen.getByRole('button', { name: 'Set' })).toBeDisabled();
   });
@@ -365,6 +368,7 @@ describe('PartyPanel', () => {
         onSetPassword={onSetPassword}
       />,
     );
+    await actor.click(screen.getByRole('tab', { name: 'Settings' }));
     await actor.click(screen.getByRole('button', { name: 'Clear' }));
 
     expect(onSetPassword).toHaveBeenCalledWith(null);
@@ -382,7 +386,7 @@ describe('PartyPanel', () => {
     expect(screen.queryByLabelText('Password')).not.toBeInTheDocument();
   });
 
-  it('says a party is protected, which is what the host needs to know it worked', () => {
+  it('says a party is protected, which is what the host needs to know it worked', async () => {
     render(
       <PartyPanel
         party={party({ hasPassword: true })}
@@ -390,6 +394,7 @@ describe('PartyPanel', () => {
         onSetPassword={vi.fn()}
       />,
     );
+    await userEvent.click(screen.getByRole('tab', { name: 'Settings' }));
 
     expect(screen.getByText(/needs it to join/)).toBeInTheDocument();
   });
@@ -534,6 +539,20 @@ describe('PartyPanel', () => {
     expect(screen.queryByRole('button', { name: /Ask Kit/ })).not.toBeInTheDocument();
   });
 
+  it('keeps a guest with no chat to the one view, with nothing to switch between', () => {
+    render(<PartyPanel party={party()} meConnectionId="sam" />);
+
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.getByText('Dan')).toBeInTheDocument();
+  });
+
+  it('heads the panel with how many are in it and whether they are together', () => {
+    render(<PartyPanel party={party()} meConnectionId="dan" />);
+
+    expect(screen.getByRole('heading', { name: 'Watch party' })).toBeInTheDocument();
+    expect(screen.getAllByText('In sync').length).toBeGreaterThan(0);
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(PartyPanel.displayName).toBe('PartyPanel');
   });
@@ -546,6 +565,7 @@ describe('PartyPanel', () => {
       render(
         <PartyPanel party={party()} meConnectionId="dan" onLoosen={onLoosen} onWrite={vi.fn()} />,
       );
+      await actor.click(screen.getByRole('tab', { name: 'Settings' }));
       await actor.click(screen.getByRole('switch', { name: 'Everyone can chat' }));
 
       expect(onLoosen).toHaveBeenCalledWith({ chatIsOn: true });
@@ -569,6 +589,7 @@ describe('PartyPanel', () => {
           onWrite={onWrite}
         />,
       );
+      await actor.click(screen.getByRole('tab', { name: 'Chat' }));
 
       expect(screen.getByText('popcorn?')).toBeInTheDocument();
 
