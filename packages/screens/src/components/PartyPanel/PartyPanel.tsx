@@ -398,11 +398,11 @@ const PartyPanel = ({
         <AvatarTimeline
           label={say('screens.partyPanel.whereEverybodyIs')}
           durationSeconds={durationSeconds}
-          inSyncSeconds={TOGETHER_WITHIN_SECONDS}
           filledSeconds={whereTheRoomIs(timekeeper, atMs)}
           elapsed={formatDuration(Math.min(whereTheRoomIs(timekeeper, atMs), durationSeconds))}
           total={formatDuration(durationSeconds)}
           alsoHereLabel={(names) => say('screens.partyPanel.alsoHere', { names: sayList(names) })}
+          groupLabel={sayList}
           people={party.members.map((member) => {
             const position = formatDuration(
               Math.min(whereTheRoomIs(member, atMs), durationSeconds),
