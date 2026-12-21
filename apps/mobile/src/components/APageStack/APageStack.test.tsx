@@ -19,7 +19,11 @@ type AGestureEvent = {
 
 type ARecordedGesture = {
   testID: string;
-  onTouchesDown: (event: { handlerTag: number; changedTouches: ATouch[] }) => void;
+  onTouchesDown: (event: {
+    handlerTag: number;
+    changedTouches: ATouch[];
+    allTouches: ATouch[];
+  }) => void;
   onTouchesMove: (event: { handlerTag: number; allTouches: ATouch[] }) => void;
   onActivate: (event: AGestureEvent) => void;
   onUpdate: (event: AGestureEvent) => void;
@@ -135,7 +139,7 @@ const theGesture = (name: string): ARecordedGesture => {
  * @param to - Where it moved to.
  */
 const touch = (gesture: ARecordedGesture, from: ATouch, to: ATouch) => {
-  gesture.onTouchesDown({ handlerTag: 1, changedTouches: [from] });
+  gesture.onTouchesDown({ handlerTag: 1, changedTouches: [from], allTouches: [from] });
   gesture.onTouchesMove({ handlerTag: 1, allTouches: [to] });
 };
 

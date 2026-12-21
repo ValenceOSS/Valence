@@ -18,6 +18,8 @@ import { AGrabber } from '@ValenceMobile/components/APageStack/components/AGrabb
 import { AStackLayer } from '@ValenceMobile/components/APageStack/components/AStackLayer/AStackLayer';
 import { CARDS_ARE_SHEETS } from '@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS';
 import { PLACE } from '@ValenceMobile/components/APageStack/PLACE';
+import { SWIPING_BACK } from '@ValenceMobile/components/APageStack/SWIPING_BACK';
+import { shareOf } from '@ValenceMobile/components/APageStack/shareOf';
 import { howEachIsKept } from '@ValenceMobile/components/APageStack/howEachIsKept';
 import { stackAfter } from '@ValenceMobile/components/APageStack/stackAfter';
 import { TheAskingSheet } from '@ValenceMobile/components/TheAskingSheet/TheAskingSheet';
@@ -25,14 +27,6 @@ import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
 import type { ACardMotion } from '@ValenceMobile/components/APageStack/components/ACardLayer/ACardLayer.types';
 import type { ACardSwap, AKeeping, APageStackProps, AStackedPage } from './APageStack.types';
-
-const EDGE = 24;
-
-const STARTS_AFTER = 8;
-
-const GOES_BACK_PAST = 0.35;
-
-const GOES_BACK_FASTER_THAN = 0.5;
 
 const GOES_DOWN_PAST = 0.35;
 
@@ -156,19 +150,6 @@ const putBack = (top: SharedValue<number>, beneath: SharedValue<number> | null):
   if (beneath !== null) {
     springTo(beneath, PLACE.under, 0);
   }
-};
-
-/**
- * Where a share of the way a finger has moved lands, kept between none of it and all of it.
- *
- * @param moved - How far it moved.
- * @param across - How far all the way is.
- * @returns The share, from nought to one.
- */
-const shareOf = (moved: number, across: number): number => {
-  'worklet';
-
-  return across === 0 ? 0 : Math.min(Math.max(moved / across, 0), 1);
 };
 
 /**
@@ -522,7 +503,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       'worklet';
       const touch = event.changedTouches[0];
 
-      if (touch !== undefined) {
+      if (touch !== undefined && event.allTouches.length === 1) {
         fromX.set(touch.absoluteX);
         fromY.set(touch.absoluteY);
       }
@@ -535,7 +516,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
         return;
       }
 
-      if (!canSwipe.get() || fromX.get() >= EDGE) {
+      if (!canSwipe.get() || fromX.get() >= SWIPING_BACK.edge) {
         GestureStateManager.fail(event.handlerTag);
 
         return;
@@ -544,7 +525,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       const dx = touch.absoluteX - fromX.get();
       const dy = touch.absoluteY - fromY.get();
 
-      if (dx > STARTS_AFTER && Math.abs(dy) < dx) {
+      if (dx > SWIPING_BACK.startsAfter && Math.abs(dy) < dx) {
         GestureStateManager.activate(event.handlerTag);
       }
     },
@@ -596,8 +577,8 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       }
 
       const isGoing =
-        shareOf(event.translationX, width) > GOES_BACK_PAST ||
-        event.velocityX / MILLISECONDS_A_SECOND > GOES_BACK_FASTER_THAN;
+        shareOf(event.translationX, width) > SWIPING_BACK.goesPast ||
+        event.velocityX / MILLISECONDS_A_SECOND > SWIPING_BACK.goesFasterThan;
       const velocity = width === 0 ? 0 : event.velocityX / width;
 
       if (!isTopACard) {
@@ -633,7 +614,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       'worklet';
       const touch = event.changedTouches[0];
 
-      if (touch !== undefined) {
+      if (touch !== undefined && event.allTouches.length === 1) {
         fromX.set(touch.absoluteX);
         fromY.set(touch.absoluteY);
         lastDown.set(0);
@@ -657,7 +638,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
         canDrop.get() &&
         isTopAtItsTop.get() &&
         isStillGoingDown &&
-        dy > STARTS_AFTER &&
+        dy > SWIPING_BACK.startsAfter &&
         dy > Math.abs(dx) * 2
       ) {
         GestureStateManager.activate(event.handlerTag);
