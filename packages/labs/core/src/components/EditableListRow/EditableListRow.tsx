@@ -24,19 +24,26 @@ const EditableListRow = ({
   removeLabel = 'Remove',
   className,
 }: EditableListRowProps) => {
-  const { settled, afterRemove } = useContext(EditableListContext);
+  const { settled, afterRemove, leaves, goes } = useContext(EditableListContext);
   const [isFresh] = useState(settled);
   const [isLeaving, setIsLeaving] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    if (!isLeaving) {
+      return undefined;
+    }
+
+    leaves();
+
+    return () => {
       if (timerRef.current !== null) {
         clearTimeout(timerRef.current);
       }
-    },
-    [],
-  );
+
+      goes();
+    };
+  }, [isLeaving, leaves, goes]);
 
   const remove = () => {
     if (isLeaving) {
