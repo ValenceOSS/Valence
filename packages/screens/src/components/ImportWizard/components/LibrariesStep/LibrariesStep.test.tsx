@@ -127,9 +127,9 @@ const FILMS: Library = { ...SHOWS, id: 'valence-films', name: 'Our films', kind:
  */
 const chooseFor = async (index: number, option: string) => {
   await userEvent.click(
-    (await screen.findAllByRole('button', { name: 'Import into' }))[index] ?? document.body,
+    (await screen.findAllByRole('combobox', { name: 'Import into' }))[index] ?? document.body,
   );
-  await userEvent.click(screen.getByRole('menuitemradio', { name: new RegExp(`^${option}`) }));
+  await userEvent.click(await screen.findByRole('option', { name: new RegExp(`^${option}`) }));
 };
 
 beforeEach(() => {
@@ -236,12 +236,12 @@ describe('LibrariesStep', () => {
     render(<LibrariesStep source={SOURCE} onContinue={vi.fn()} onBack={vi.fn()} />);
 
     await userEvent.click(
-      (await screen.findAllByRole('button', { name: 'Import into' }))[1] ?? document.body,
+      (await screen.findAllByRole('combobox', { name: 'Import into' }))[1] ?? document.body,
     );
 
-    expect(screen.queryByRole('menuitemradio', { name: /^Our films/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: /^Our films/ })).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('menuitemradio', { name: /^Our shows/ }));
+    await userEvent.click(await screen.findByRole('option', { name: /^Our shows/ }));
 
     expect(linkImportLibrary).toHaveBeenCalledWith('den', {
       sourceLibraryId: 'tv',
@@ -249,7 +249,7 @@ describe('LibrariesStep', () => {
       libraryId: SHOWS.id,
     });
     expect(await screen.findAllByText('Already in Valence')).toHaveLength(1);
-    expect(screen.getByRole('button', { name: 'Import into' })).toHaveTextContent('Our shows');
+    expect(screen.getByRole('combobox', { name: 'Import into' })).toHaveTextContent('Our shows');
   });
 
   it('says why a folder could not be linked', async () => {
@@ -269,10 +269,10 @@ describe('LibrariesStep', () => {
     render(<LibrariesStep source={SOURCE} onContinue={vi.fn()} onBack={vi.fn()} />);
 
     await userEvent.click(
-      (await screen.findAllByRole('button', { name: 'Import into' }))[1] ?? document.body,
+      (await screen.findAllByRole('combobox', { name: 'Import into' }))[1] ?? document.body,
     );
 
-    expect(screen.getAllByRole('menuitemradio')).toHaveLength(2);
+    expect(await screen.findAllByRole('option')).toHaveLength(2);
   });
 
   it('says why the libraries could not be read', async () => {

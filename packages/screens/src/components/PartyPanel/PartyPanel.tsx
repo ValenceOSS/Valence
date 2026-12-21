@@ -1,7 +1,7 @@
-import { Icon } from '@ValenceUI/Icon';
 import {
   Clock as ClockIcon,
   Crown as CrownIcon,
+  MoreHorizontal as MoreHorizontalIcon,
   UserPlus as UserPlusIcon,
   UserX as UserXIcon,
 } from '@keyline-icons/react';
@@ -11,15 +11,21 @@ import {
   DoorOpen as DoorOpenFilledIcon,
 } from '@keyline-icons/react/fill';
 import { useEffect, useState } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { SharedTimeline } from '@ValenceLabs/core/components/SharedTimeline/SharedTimeline';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { SharedTimeline } from '@ValenceUI/SharedTimeline';
-import { Switch } from '@ValenceUI/Switch';
 import { PartyChat } from '@ValenceScreens/components/PartyChat/PartyChat';
-import { TextField } from '@ValenceUI/TextField';
 import { whereTheRoomIs } from '@ValenceCore/functions/whereTheRoomIs';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { TOGETHER_WITHIN_SECONDS } from '@ValenceCore/functions/whoIsHoldingUp';
@@ -32,19 +38,18 @@ import { secondsBehind } from '@ValenceClient/party/secondsBehind';
 import { whoCanBeAsked } from '@ValenceClient/party/whoCanBeAsked';
 import { memberActivity } from '@ValenceClient/party/memberActivity';
 import { sayActivity } from '@ValenceClient/party/sayActivity';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { cn } from '@ValenceUI/cn';
 import { askableGroups } from '@ValenceClient/party/askableGroups';
 import type { Askable } from '@ValenceClient/party/whoCanBeAsked';
 import type { PartyMember } from '@ValenceContracts/schemas/WatchParty';
 import type { PartyPanelProps } from './PartyPanel.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
+import { sayList } from '@ValenceI18n/sayList';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
 const ACTIVITY_DOTS = {
   doing: 'bg-success',
-  paused: 'bg-text-muted',
+  paused: 'bg-[color-mix(in_oklab,var(--color-text)_35%,transparent)]',
   notDoing: 'bg-warning',
 } as const;
 
@@ -223,10 +228,11 @@ const PartyPanel = ({
   const elsewhere = whoCanBeAsked(party, people);
 
   return (
-    <section className="flex w-96 max-w-[calc(100vw-3rem)] flex-col gap-2 text-text">
-      <PanelCard
+    <section className="flex w-[22rem] max-w-full flex-col gap-3 text-text">
+      <Card
+        look="well"
+        padding="none"
         title={sayCount('common.partyPanel.countInTheParty', party.members.length)}
-        isFlush
         actions={
           onLeave === undefined ? undefined : (
             <PanelCardAction icon={DoorOpenFilledIcon} onClick={onLeave}>
@@ -238,7 +244,7 @@ const PartyPanel = ({
         {timekeeper === undefined ||
         durationSeconds === undefined ||
         durationSeconds <= 0 ? null : (
-          <div className="border-b border-[var(--surface-line)] px-4 pb-3 pt-6">
+          <div className="border-b border-line px-4 pt-2 pb-3">
             <SharedTimeline
               label={say('screens.partyPanel.whereEverybodyIs')}
               durationSeconds={durationSeconds}
@@ -246,11 +252,14 @@ const PartyPanel = ({
               filledSeconds={whereTheRoomIs(timekeeper, atMs)}
               elapsed={formatDuration(Math.min(whereTheRoomIs(timekeeper, atMs), durationSeconds))}
               total={formatDuration(durationSeconds)}
+              alsoHereLabel={(names) =>
+                say('ui.sharedTimeline.alsoHere', { names: sayList(names) })
+              }
               {...(together === null
                 ? {}
                 : {
                     status: (
-                      <Badge size="sm" tone={together.isTogether ? 'success' : 'warning'}>
+                      <Badge size="sm" soft tone={together.isTogether ? 'success' : 'warning'}>
                         {together.text}
                       </Badge>
                     ),
@@ -282,9 +291,10 @@ const PartyPanel = ({
             />
           </div>
         )}
+
         {!party.isHeld || waitingFor.length === 0 ? null : (
-          <div className="border-b border-[var(--surface-line)] p-3">
-            <Callout
+          <div className="border-b border-line p-3">
+            <Alert
               tone="warning"
               icon={ClockIcon}
               title={
@@ -298,7 +308,7 @@ const PartyPanel = ({
           </div>
         )}
 
-        <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
+        <ul className="flex flex-col divide-y divide-line">
           {party.members.map((member) => {
             const drift = timekeeper === undefined ? null : describeDrift(member, timekeeper);
             const activity = memberActivity(member, party);
@@ -313,7 +323,10 @@ const PartyPanel = ({
               .join(' · ');
 
             return (
-              <li key={member.connectionId} className="flex items-center gap-3 px-4 py-2.5">
+              <li
+                key={member.connectionId}
+                className="flex items-center gap-3 px-4 py-2.5 [transition:opacity_0.2s_ease-out,translate_0.25s_var(--ease-out)] starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+              >
                 {faceOf(
                   member.name,
                   people.find((someone) => someone.id === member.profileId),
@@ -325,66 +338,67 @@ const PartyPanel = ({
                       ? say('common.partyPanel.nameYou', { name: member.name })
                       : member.name}
                   </span>
-                  <span className="truncate text-xs text-text-muted">{about}</span>
+                  <span className="truncate text-xs text-muted">{about}</span>
                 </span>
 
-                <span className="flex shrink-0 items-center gap-1.5 text-xs text-text-muted">
+                <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted">
                   <span
                     aria-hidden
-                    className={cn('size-1.5 rounded-full', ACTIVITY_DOTS[activity])}
+                    className={cn(
+                      'size-1.5 rounded-full [transition:background-color_0.2s_ease]',
+                      ACTIVITY_DOTS[activity],
+                    )}
                   />
                   {sayActivity(member, party, words)}
                 </span>
 
                 {me?.role === 'host' && member.connectionId !== meConnectionId && (
-                  <ActionMenu
+                  <Button
+                    variant="subtle"
+                    size="xs"
+                    icon={MoreHorizontalIcon}
                     label={say('common.actionsForName', { name: member.name })}
-                    size="sm"
-                    groups={[
-                      {
-                        items: [
-                          {
-                            id: 'role',
-                            label:
-                              member.role === 'coHost'
-                                ? say('common.partyPanel.makeAGuest')
-                                : say('common.partyPanel.makeACoHost'),
-                            icon: <Icon of={CrownIcon} size={15} />,
-                            onChoose: () => {
-                              onSetRole?.(
-                                member.connectionId,
-                                member.role === 'coHost' ? 'guest' : 'coHost',
-                              );
-                            },
-                          },
-                          ...(onRemove === undefined
-                            ? []
-                            : [
-                                {
-                                  id: 'remove',
-                                  label: say('common.partyPanel.removeNameFromTheParty', {
-                                    name: member.name,
-                                  }),
-                                  icon: <Icon of={UserXIcon} size={15} />,
-                                  isDestructive: true,
-                                  onChoose: () => {
-                                    onRemove(member.connectionId);
-                                  },
-                                },
-                              ]),
-                        ],
-                      },
-                    ]}
-                  />
+                    morph={false}
+                    className="-me-1.5"
+                  >
+                    <ButtonMenu>
+                      <DropdownItem
+                        icon={CrownIcon}
+                        onClick={() => {
+                          onSetRole?.(
+                            member.connectionId,
+                            member.role === 'coHost' ? 'guest' : 'coHost',
+                          );
+                        }}
+                      >
+                        {member.role === 'coHost'
+                          ? say('common.partyPanel.makeAGuest')
+                          : say('common.partyPanel.makeACoHost')}
+                      </DropdownItem>
+                      {onRemove === undefined ? null : (
+                        <DropdownItem
+                          icon={UserXIcon}
+                          tone="error"
+                          onClick={() => {
+                            onRemove(member.connectionId);
+                          }}
+                        >
+                          {say('common.partyPanel.removeNameFromTheParty', { name: member.name })}
+                        </DropdownItem>
+                      )}
+                    </ButtonMenu>
+                  </Button>
                 )}
               </li>
             );
           })}
         </ul>
-      </PanelCard>
+      </Card>
 
       {invitation === undefined ? null : (
-        <PanelCard
+        <Card
+          look="well"
+          padding="sm"
           title={say('common.partyPanel.ask')}
           actions={
             <PanelCardAction
@@ -400,30 +414,30 @@ const PartyPanel = ({
           }
         >
           <div className="flex flex-col gap-2">
-            <p className="text-xs leading-relaxed text-text-muted">{words.invitation}</p>
+            <p className="text-xs leading-relaxed text-muted">{words.invitation}</p>
 
-            <code className="min-w-0 select-all truncate rounded-md bg-[var(--surface-hover)] px-3 py-2 font-mono text-xs">
+            <code className="min-w-0 truncate rounded-[calc(12px*var(--round))] bg-wash px-3 py-2 font-mono text-xs select-all">
               {invitation}
             </code>
           </div>
-        </PanelCard>
+        </Card>
       )}
 
       {!mayAsk || onAsk === undefined || elsewhere.length === 0 ? null : (
-        <PanelCard title={say('common.partyPanel.askAlong')} isFlush>
-          <p className="px-4 pt-3 text-xs leading-relaxed text-text-muted">
+        <Card look="well" padding="none" title={say('common.partyPanel.askAlong')}>
+          <p className="px-4 pt-1 text-xs leading-relaxed text-muted">
             {say('common.partyPanel.askSomebodyAlongTheyAreTold')}
           </p>
 
           {askableGroups(elsewhere).map((group) => (
             <div key={group.server?.id ?? HERE}>
               {group.server === null ? null : (
-                <p className="mt-2 border-t border-[var(--surface-line)] px-4 pt-3 pb-1 text-xs font-medium text-text-muted">
+                <p className="mt-2 border-t border-line px-4 pt-3 pb-1 text-xs font-medium text-muted">
                   {say('common.partyPanel.membersFromServer', { server: group.server.name })}
                 </p>
               )}
 
-              <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
+              <ul className="flex flex-col divide-y divide-line">
                 {group.people.map((person) => (
                   <li key={person.id} className="flex items-center justify-between gap-2 px-4 py-2">
                     <span className="flex min-w-0 items-center gap-3">
@@ -434,12 +448,11 @@ const PartyPanel = ({
                     </span>
 
                     <Button
-                      variant="ghost"
-                      size="sm"
+                      variant={asked.includes(person.id) ? 'subtle' : 'secondary'}
+                      size="xs"
+                      icon={asked.includes(person.id) ? CircleCheckFilledIcon : UserPlusIcon}
                       disabled={asked.includes(person.id)}
-                      label={say('common.partyPanel.askNameAlong', { name: person.name })}
-                      hasTooltip={false}
-                      className="-me-2.5"
+                      aria-label={say('common.partyPanel.askNameAlong', { name: person.name })}
                       onClick={() => {
                         setAsked((already) => [...already, person.id]);
                         onAsk(person.id);
@@ -448,14 +461,13 @@ const PartyPanel = ({
                       {asked.includes(person.id)
                         ? say('common.partyPanel.asked')
                         : say('common.partyPanel.ask')}
-                      <Icon of={UserPlusIcon} size={14} />
                     </Button>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-        </PanelCard>
+        </Card>
       )}
 
       {!party.chatIsOn || onWrite === undefined ? null : (
@@ -463,96 +475,86 @@ const PartyPanel = ({
       )}
 
       {me?.role !== 'host' ? null : (
-        <PanelCard title={say('common.partyPanel.controls')} isFlush>
-          <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
-            {[
-              {
-                id: 'playPause',
-                label: say('common.partyPanel.everyoneCanPlayPause'),
-                isOn: party.everyoneMayPlayPause,
-                toggle: () => {
-                  onLoosen?.({ everyoneMayPlayPause: !party.everyoneMayPlayPause });
-                },
+        <List inset>
+          {[
+            {
+              id: 'playPause',
+              label: say('common.partyPanel.everyoneCanPlayPause'),
+              isOn: party.everyoneMayPlayPause,
+              toggle: () => {
+                onLoosen?.({ everyoneMayPlayPause: !party.everyoneMayPlayPause });
               },
-              {
-                id: 'scrub',
-                label: say('common.partyPanel.everyoneCanScrub'),
-                isOn: party.everyoneMaySeek,
-                toggle: () => {
-                  onLoosen?.({ everyoneMaySeek: !party.everyoneMaySeek });
-                },
+            },
+            {
+              id: 'scrub',
+              label: say('common.partyPanel.everyoneCanScrub'),
+              isOn: party.everyoneMaySeek,
+              toggle: () => {
+                onLoosen?.({ everyoneMaySeek: !party.everyoneMaySeek });
               },
-              ...(onWrite === undefined
-                ? []
-                : [
-                    {
-                      id: 'chat',
-                      label: say('common.partyChat.everyoneCanChat'),
-                      isOn: party.chatIsOn,
-                      toggle: () => {
-                        onLoosen?.({ chatIsOn: !party.chatIsOn });
-                      },
+            },
+            ...(onWrite === undefined
+              ? []
+              : [
+                  {
+                    id: 'chat',
+                    label: say('common.partyChat.everyoneCanChat'),
+                    isOn: party.chatIsOn,
+                    toggle: () => {
+                      onLoosen?.({ chatIsOn: !party.chatIsOn });
                     },
-                  ]),
-            ].map((control) => (
-              <li
-                key={control.id}
-                className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
-              >
-                <span>{control.label}</span>
-                <Switch
-                  label={control.label}
-                  isLabelHidden
-                  isOn={control.isOn}
-                  onToggle={control.toggle}
-                />
-              </li>
-            ))}
+                  },
+                ]),
+          ].map((control) => (
+            <ListRow key={control.id} title={control.label}>
+              <Switch
+                label={control.label}
+                hideLabel
+                checked={control.isOn}
+                onCheckedChange={control.toggle}
+              />
+            </ListRow>
+          ))}
+        </List>
+      )}
 
-            {onSetPassword === undefined ? null : (
-              <li className="flex flex-col gap-2 px-4 py-3">
-                <span className="flex flex-col">
-                  <span className="text-sm">{say('common.password')}</span>
-                  <span className="text-xs text-text-muted">
-                    {party.hasPassword
-                      ? say('common.partyPanel.thisPartyHasAPasswordAnybody')
-                      : say('common.partyPanel.aPasswordAsksAnybodyOpeningThe')}
-                  </span>
-                </span>
+      {me?.role !== 'host' || onSetPassword === undefined ? null : (
+        <form
+          className="flex flex-col gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
 
-                <span className="flex items-center gap-2">
-                  <TextField
-                    label={say('common.password')}
-                    isLabelHidden
-                    type="password"
-                    size="sm"
-                    value={password}
-                    placeholder={
-                      party.hasPassword
-                        ? say('common.partyPanel.setANewOne')
-                        : say('common.partyPanel.noPassword')
-                    }
-                    autoComplete="off"
-                    className="min-w-0 flex-1"
-                    onValueChange={setPassword}
-                  />
-
-                  <Button
-                    variant="glossy"
-                    size="sm"
-                    disabled={password.length === 0}
-                    onClick={() => {
-                      onSetPassword(password);
-                      setPassword('');
-                    }}
-                  >
-                    {say('common.partyPanel.set')}
-                  </Button>
-
+            if (password.length > 0) {
+              onSetPassword(password);
+              setPassword('');
+            }
+          }}
+        >
+          <Field
+            label={say('common.password')}
+            description={
+              party.hasPassword
+                ? say('common.partyPanel.thisPartyHasAPasswordAnybody')
+                : say('common.partyPanel.aPasswordAsksAnybodyOpeningThe')
+            }
+          >
+            <Input
+              type="password"
+              size="sm"
+              value={password}
+              placeholder={
+                party.hasPassword
+                  ? say('common.partyPanel.setANewOne')
+                  : say('common.partyPanel.noPassword')
+              }
+              autoComplete="off"
+              onValueChange={setPassword}
+              end={
+                <span className="flex items-center gap-1">
                   {party.hasPassword && (
                     <Button
                       variant="ghost"
-                      size="sm"
+                      size="xs"
                       onClick={() => {
                         onSetPassword(null);
                         setPassword('');
@@ -561,11 +563,19 @@ const PartyPanel = ({
                       {say('common.clear')}
                     </Button>
                   )}
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="xs"
+                    disabled={password.length === 0}
+                  >
+                    {say('common.partyPanel.set')}
+                  </Button>
                 </span>
-              </li>
-            )}
-          </ul>
-        </PanelCard>
+              }
+            />
+          </Field>
+        </form>
       )}
     </section>
   );

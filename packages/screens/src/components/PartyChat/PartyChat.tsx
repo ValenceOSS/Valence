@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { PARTY_CHAT_LIMIT } from '@ValenceContracts/schemas/WatchParty';
-import { PanelCard } from '@ValenceUI/PanelCard';
 import type { PartyChatProps } from './PartyChat.types';
 import { say } from '@ValenceI18n/say';
 
@@ -29,10 +29,10 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
   }, [lines.length]);
 
   return (
-    <PanelCard title={say('common.partyChat.chat')}>
+    <Card title={say('common.partyChat.chat')}>
       <div className="flex flex-col gap-3">
         {lines.length === 0 ? (
-          <p className="text-xs text-text-muted">{say('common.partyChat.nothingSaidYet')}</p>
+          <p className="text-xs text-muted">{say('common.partyChat.nothingSaidYet')}</p>
         ) : (
           <ol
             ref={listRef}
@@ -40,11 +40,14 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
             className="flex max-h-56 flex-col gap-1.5 overflow-y-auto"
           >
             {lines.map((line) => (
-              <li key={line.id} className="text-sm leading-snug break-words">
+              <li
+                key={line.id}
+                className="text-sm leading-snug break-words [transition:opacity_0.2s_ease-out,translate_0.2s_var(--ease-out)] starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+              >
                 <span
                   className={cn(
                     'me-1.5 font-semibold',
-                    line.byConnectionId === meConnectionId ? 'text-text-muted' : 'text-text',
+                    line.byConnectionId === meConnectionId ? 'text-muted' : 'text-text',
                   )}
                 >
                   {line.byConnectionId === meConnectionId
@@ -58,7 +61,7 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
         )}
 
         <form
-          className="flex items-end gap-2"
+          className="flex items-center gap-2"
           onSubmit={(event) => {
             event.preventDefault();
 
@@ -68,9 +71,8 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
             }
           }}
         >
-          <TextField
-            label={say('common.partyChat.saySomething')}
-            isLabelHidden
+          <Input
+            aria-label={say('common.partyChat.saySomething')}
             placeholder={say('common.partyChat.saySomething')}
             size="sm"
             value={draft}
@@ -79,12 +81,12 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
             onValueChange={setDraft}
           />
 
-          <Button type="submit" variant="glossy" size="sm" disabled={isEmpty}>
+          <Button type="submit" variant="primary" size="sm" disabled={isEmpty}>
             {say('screens.adminArea.sessionMessageDialog.send')}
           </Button>
         </form>
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 

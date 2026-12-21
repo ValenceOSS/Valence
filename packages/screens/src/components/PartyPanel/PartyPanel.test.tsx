@@ -223,7 +223,7 @@ describe('PartyPanel', () => {
 
     render(<PartyPanel party={party()} meConnectionId="dan" onSetRole={onSetRole} />);
     await actor.click(screen.getByRole('button', { name: 'Actions for Sam' }));
-    await actor.click(screen.getByRole('menuitem', { name: /Make co-host/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Make co-host/ }));
 
     expect(onSetRole).toHaveBeenCalledWith('sam', 'coHost');
   });
@@ -320,7 +320,7 @@ describe('PartyPanel', () => {
 
     render(<PartyPanel party={party()} meConnectionId="dan" onRemove={onRemove} />);
     await actor.click(screen.getByRole('button', { name: 'Actions for Sam' }));
-    await actor.click(screen.getByRole('menuitem', { name: /Remove Sam from the party/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Remove Sam from the party/ }));
 
     expect(onRemove).toHaveBeenCalledWith('sam');
   });

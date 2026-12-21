@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { PartyMenu } from './PartyMenu';
@@ -105,7 +105,9 @@ describe('PartyMenu', () => {
       />,
     );
 
-    expect(screen.queryByText('Dan (you)')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText('Dan (you)')).not.toBeInTheDocument();
+    });
   });
 
   it('does not open by itself on a party it joined', () => {
@@ -171,7 +173,9 @@ describe('PartyMenu', () => {
 
     rerender(<PartyMenu party={party()} meConnectionId="dan" isHidden />);
 
-    expect(screen.queryByText(/Sam/)).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText(/Sam/)).not.toBeInTheDocument();
+    });
   });
 
   it('tells the player it is open, so the bar waits rather than sliding away underneath', async () => {
@@ -191,7 +195,7 @@ describe('PartyMenu', () => {
     render(<PartyMenu party={party()} meConnectionId="dan" onRemove={onRemove} />);
     await openIt(actor, /Watch party/);
     await actor.click(screen.getByRole('button', { name: 'Actions for Sam' }));
-    await actor.click(screen.getByRole('menuitem', { name: /Remove Sam from the party/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Remove Sam from the party/ }));
 
     expect(onRemove).toHaveBeenCalledWith('sam');
   });

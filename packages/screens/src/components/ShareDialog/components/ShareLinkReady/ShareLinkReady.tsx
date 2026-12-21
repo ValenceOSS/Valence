@@ -1,7 +1,7 @@
-import { Copy as CopyIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
+import { Check as CheckIcon, Copy as CopyIcon } from '@keyline-icons/react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { say } from '@ValenceI18n/say';
 import type { ShareLinkReadyProps } from './ShareLinkReady.types';
 
@@ -13,15 +13,26 @@ import type { ShareLinkReadyProps } from './ShareLinkReady.types';
  * @param onCopy - Told to copy it.
  */
 const ShareLinkReady = ({ link, isCopied, onCopy }: ShareLinkReadyProps) => (
-  <div className="flex flex-col gap-3 px-1 pt-4">
-    <p className="font-body text-sm text-text-muted">
-      {say('screens.shareDialog.copyItNowThisIsThe')}
-    </p>
+  <div className="flex flex-col gap-3 pt-2">
+    <p className="text-sm text-muted">{say('screens.shareDialog.copyItNowThisIsThe')}</p>
 
-    <TextField label={say('common.shareLink')} value={link} onValueChange={() => undefined} />
+    <Field label={say('common.shareLink')}>
+      <Input
+        value={link}
+        readOnly
+        code
+        onFocus={(event) => {
+          event.currentTarget.select();
+        }}
+      />
+    </Field>
 
-    <Button variant="confirm" className="self-end" onClick={onCopy}>
-      <Icon of={CopyIcon} size={16} />
+    <Button
+      variant="primary"
+      className="self-end"
+      icon={isCopied ? CheckIcon : CopyIcon}
+      onClick={onCopy}
+    >
       {isCopied ? say('common.copied') : say('common.copyLink')}
     </Button>
   </div>

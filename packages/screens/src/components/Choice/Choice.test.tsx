@@ -21,13 +21,13 @@ describe('Choice', () => {
     );
 
     expect(screen.queryByText('Codec')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Codec' })).toHaveTextContent('HEVC');
+    expect(screen.getByRole('combobox', { name: 'Codec' })).toHaveTextContent('HEVC');
   });
 
   it('shows the answer in force rather than its identifier', () => {
     render(<Choice label="Codec" options={options} value="hevc" onSelect={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Codec' })).toHaveTextContent('HEVC');
+    expect(screen.getByRole('combobox', { name: 'Codec' })).toHaveTextContent('HEVC');
   });
 
   it('hands back what was chosen', async () => {
@@ -35,8 +35,8 @@ describe('Choice', () => {
 
     render(<Choice label="Codec" options={options} value="hevc" onSelect={onSelect} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Codec' }));
-    await userEvent.click(screen.getByRole('menuitemradio', { name: /^H\.264/ }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Codec' }));
+    await userEvent.click(await screen.findByRole('option', { name: /^H\.264/ }));
 
     expect(onSelect).toHaveBeenCalledWith('h264');
   });
@@ -44,10 +44,10 @@ describe('Choice', () => {
   it('marks the answer in force as the one selected', async () => {
     render(<Choice label="Codec" options={options} value="hevc" onSelect={vi.fn()} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Codec' }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Codec' }));
 
-    expect(screen.getByRole('menuitemradio', { name: /^HEVC/ })).toHaveAttribute(
-      'aria-checked',
+    expect(await screen.findByRole('option', { name: /^HEVC/ })).toHaveAttribute(
+      'aria-selected',
       'true',
     );
   });
@@ -55,15 +55,18 @@ describe('Choice', () => {
   it('says nothing where the value matches no option, rather than showing a blank name', () => {
     render(<Choice label="Codec" options={options} value="av1" onSelect={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Codec' })).toBeVisible();
+    expect(screen.getByRole('combobox', { name: 'Codec' })).toBeVisible();
   });
 
-  it('draws its selector in the colour of an input field, like every other dropdown', () => {
-    render(<Choice label="Codec" options={options} value="hevc" onSelect={vi.fn()} />);
+  it('keeps showing the answer in force when it is chosen again', async () => {
+    const onSelect = vi.fn();
 
-    expect(screen.getByRole('button', { name: 'Codec' })).toHaveClass(
-      'border',
-      'bg-[var(--surface-hover)]',
-    );
+    render(<Choice label="Codec" options={options} value="hevc" onSelect={onSelect} />);
+
+    await userEvent.click(screen.getByRole('combobox', { name: 'Codec' }));
+    await userEvent.click(await screen.findByRole('option', { name: /^HEVC/ }));
+
+    expect(onSelect).not.toHaveBeenCalledWith('h264');
+    expect(screen.getByRole('combobox', { name: 'Codec' })).toHaveTextContent('HEVC');
   });
 });

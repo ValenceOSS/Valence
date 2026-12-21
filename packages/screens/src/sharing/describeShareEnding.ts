@@ -4,17 +4,17 @@ import {
   Unlink as UnlinkIcon,
 } from '@keyline-icons/react';
 import { SHARE_ENDING_SAID } from '@ValenceContracts/schemas/Share';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import type { ShareEnding } from '@ValenceContracts/schemas/Share';
 import { say } from '@ValenceI18n/say';
 
 type EndingTold = {
   said: string;
   detail: string;
-  icon: IconGlyph;
+  icon: Glyph;
 };
 
-const TOLD: Record<ShareEnding, { detail: string; icon: IconGlyph }> = {
+const TOLD: Record<ShareEnding, { detail: string; icon: Glyph }> = {
   withdrawn: {
     detail: say('screens.sharing.describeShareEnding.somebodyStoppedItWorkingWhoeverSent'),
     icon: UnlinkIcon,
