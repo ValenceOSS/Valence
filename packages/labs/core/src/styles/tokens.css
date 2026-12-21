@@ -212,6 +212,11 @@
     0 1px 2px rgb(0 0 0/0.14),
     0 2px 8px -2px color-mix(in oklab, var(--color-primary) 45%, transparent);
   --side-shadow: 0 12px 32px -16px rgb(0 0 0/0.35);
+  --photo-ink: var(--color-white);
+  --photo-scrim: rgb(0 0 0/0.38);
+  --photo-mark-shadow: rgb(0 0 0/0.45);
+  --photo-check: rgb(0 0 0/0.18);
+  --photo-thumb-ring: rgb(255 255 255/0.92);
   --popover-shadow: drop-shadow(0 12px 24px rgb(0 0 0/0.16)) drop-shadow(0 2px 4px rgb(0 0 0/0.08));
   --focus-ring: 2px solid var(--color-ring);
   --focus-offset: 2px;

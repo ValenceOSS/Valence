@@ -58,6 +58,7 @@ const Dialog = ({
         />
         <BaseDialog.Viewport
           className={dialogViewportStyles()}
+          data-size={size === 'full' ? size : undefined}
           data-instant={instant || undefined}
           data-contained={contained}
         >

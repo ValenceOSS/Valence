@@ -1,0 +1,17 @@
+@keyframes v-photo-in {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+@keyframes v-photo-in-back {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+@keyframes v-photo-fade {
+  from {
+    opacity: 0;
+  }
+}
