@@ -11,6 +11,10 @@ const prepareTests = (): void => {
   if (!('IntersectionObserver' in globalThis)) globalThis.IntersectionObserver = NothingIntersects;
   if (typeof HTMLImageElement.prototype.decode !== 'function')
     HTMLImageElement.prototype.decode = () => Promise.resolve();
+  if (typeof Range.prototype.getClientRects !== 'function') {
+    Range.prototype.getClientRects = () => document.body.getClientRects();
+    Range.prototype.getBoundingClientRect = () => document.body.getBoundingClientRect();
+  }
   if (typeof Element.prototype.scrollIntoView !== 'function')
     Element.prototype.scrollIntoView = (): void => undefined;
   if (typeof Element.prototype.hasPointerCapture !== 'function') {
