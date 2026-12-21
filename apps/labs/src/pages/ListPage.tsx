@@ -1,6 +1,8 @@
-import { Bell, Globe, Moon, Subtitles } from '@keyline-icons/react';
+import { Bell, Globe, Moon, MoreHorizontal, Subtitles } from '@keyline-icons/react';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
+import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
@@ -59,7 +61,7 @@ Settings.displayName = 'Settings';
 const ListPage = () => (
   <Section
     title="List"
-    note="A List stacks rows with a hairline between them and nothing around them, so a panel reads as one thing rather than a column of cards. A ListRow says one setting in two lines and is answered on the right; when the list is narrow the control moves beneath the words rather than squeezing them a word wide, though a switch is small enough to stay beside them. The row itself isn't pressable, so there's one press target per row; marked puts a small dot after the title for a setting that wants attention. ListGroup is a setting answered in several fields, side by side where there's room, as a fieldset. ListFact, ListHeading and ListNote make an information card: facts quietly labelled at the start with values at the end, a heading line, and a note qualifying them."
+    note="A List stacks rows with a hairline between them and nothing around them, so a panel reads as one thing rather than a column of cards. A ListRow says one setting in two lines and is answered on the right; when the list is narrow the control moves beneath the words rather than squeezing them a word wide, though a switch is small enough to stay beside them, and inline keeps any control there for a short row such as a person in a list. media leads a row with something of its own, such as an Avatar. The row itself isn't pressable, so there's one press target per row; marked puts a small dot after the title for a setting that wants attention. ListGroup is a setting answered in several fields, side by side where there's room, as a fieldset. ListFact, ListHeading and ListNote make an information card: facts quietly labelled at the start with values at the end, a heading line, and a note qualifying them."
   >
     <Demo title="Settings in a card" wide>
       <Card title="Playback" className="ls-card">
@@ -91,6 +93,54 @@ const ListPage = () => (
             <Button size="sm" variant="secondary">
               Send a test
             </Button>
+          </ListRow>
+        </List>
+      </Card>
+    </Demo>
+    <Demo title="People, with an avatar leading and the controls kept inline" wide>
+      <Card title="Watch party" className="ls-narrow">
+        <List>
+          <ListRow
+            inline
+            media={<Avatar name="Marnie" colour="var(--color-accent)" tooltip={false} size="sm" />}
+            title="Marnie (you)"
+            description="Host · Keeping time"
+          >
+            <Badge tone="quiet" soft icon={null}>
+              Paused
+            </Badge>
+          </ListRow>
+          <ListRow
+            inline
+            media={<Avatar name="Kenji Mori" tooltip={false} size="sm" />}
+            title="Kenji Mori"
+            description="Guest · 8.7s behind"
+          >
+            <Badge tone="success" soft icon={null}>
+              Watching
+            </Badge>
+            <Button
+              variant="subtle"
+              size="xs"
+              icon={MoreHorizontal}
+              label="Actions for Kenji Mori"
+            />
+          </ListRow>
+          <ListRow
+            inline
+            media={<Avatar name="Omar Haddad" tooltip={false} size="sm" />}
+            title="Omar Haddad"
+            description="Guest"
+          >
+            <Badge tone="warning" soft icon={null}>
+              Not watching
+            </Badge>
+            <Button
+              variant="subtle"
+              size="xs"
+              icon={MoreHorizontal}
+              label="Actions for Omar Haddad"
+            />
           </ListRow>
         </List>
       </Card>

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { PartyPanel } from './PartyPanel';
@@ -201,7 +201,7 @@ describe('PartyPanel', () => {
 
     render(<PartyPanel party={drifted} meConnectionId="dan" />);
 
-    expect(screen.getByText(/4.0s behind/)).toBeInTheDocument();
+    expect(screen.getAllByText(/4.0s behind/).length).toBeGreaterThan(0);
   });
 
   it('says nothing about drift for somebody close enough for it not to matter', () => {
@@ -223,7 +223,7 @@ describe('PartyPanel', () => {
 
     render(<PartyPanel party={party()} meConnectionId="dan" onSetRole={onSetRole} />);
     await actor.click(screen.getByRole('button', { name: 'Actions for Sam' }));
-    await actor.click(screen.getByRole('menuitem', { name: /Make co-host/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Make co-host/ }));
 
     expect(onSetRole).toHaveBeenCalledWith('sam', 'coHost');
   });
@@ -245,19 +245,68 @@ describe('PartyPanel', () => {
     const onLoosen = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="dan" onLoosen={onLoosen} />);
+    await actor.click(screen.getByRole('tab', { name: 'Settings' }));
     await actor.click(screen.getByRole('switch', { name: /scrub/ }));
 
     expect(onLoosen).toHaveBeenCalledWith({ everyoneMaySeek: false });
   });
 
-  it('offers a way out', async () => {
+  it('asks before letting somebody go, so a stray press does not drop them out', async () => {
     const actor = userEvent.setup({ delay: null });
     const onLeave = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="sam" onLeave={onLeave} />);
     await actor.click(screen.getByRole('button', { name: 'Leave' }));
 
+    const asking = await screen.findByRole('alertdialog', { name: 'Leave the watch party?' });
+
+    expect(asking).toHaveTextContent('Everyone else keeps watching.');
+    expect(onLeave).not.toHaveBeenCalled();
+
+    await actor.click(within(asking).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    });
+
+    expect(onLeave).not.toHaveBeenCalled();
+
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+    const again = await screen.findByRole('alertdialog', { name: 'Leave the watch party?' });
+
+    await actor.click(within(again).getByRole('button', { name: 'Leave' }));
+
     expect(onLeave).toHaveBeenCalled();
+  });
+
+  it('tells the host who takes over if they leave', async () => {
+    const actor = userEvent.setup({ delay: null });
+
+    render(<PartyPanel party={party()} meConnectionId="dan" onLeave={vi.fn()} />);
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+
+    expect(await screen.findByRole('alertdialog')).toHaveTextContent('Sam becomes the host');
+  });
+
+  it('tells the last one there that leaving ends the party', async () => {
+    const actor = userEvent.setup({ delay: null });
+
+    render(
+      <PartyPanel party={party({ members: [member()] })} meConnectionId="dan" onLeave={vi.fn()} />,
+    );
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+
+    expect(await screen.findByRole('alertdialog')).toHaveTextContent('so the party ends');
+  });
+
+  it('speaks of leaving a listening party in a party for listening together', async () => {
+    const actor = userEvent.setup({ delay: null });
+
+    render(<PartyPanel party={party({ kind: 'listen' })} meConnectionId="sam" onLeave={vi.fn()} />);
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+
+    expect(
+      await screen.findByRole('alertdialog', { name: 'Leave the listening party?' }),
+    ).toHaveTextContent('Everyone else keeps listening.');
   });
 
   it('shows the link that puts somebody else in the party', () => {
@@ -270,7 +319,7 @@ describe('PartyPanel', () => {
     );
 
     expect(
-      screen.getByText('https://valence.local/watch/a-film?party=party-1'),
+      screen.getByDisplayValue('https://valence.local/watch/a-film?party=party-1'),
     ).toBeInTheDocument();
   });
 
@@ -300,12 +349,39 @@ describe('PartyPanel', () => {
     expect(onCopyInvitation).toHaveBeenCalledWith('https://valence.local/x');
   });
 
+  it('says the link was copied, then offers to copy it again a moment later', async () => {
+    vi.useFakeTimers();
+
+    render(
+      <PartyPanel
+        party={party()}
+        meConnectionId="dan"
+        invitation="https://valence.local/x"
+        onCopyInvitation={() => Promise.resolve()}
+      />,
+    );
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+      await Promise.resolve();
+    });
+
+    expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
   it('offers the link to a guest too, since anybody may bring somebody along', () => {
     render(
       <PartyPanel party={party()} meConnectionId="sam" invitation="https://valence.local/x" />,
     );
 
-    expect(screen.getByText('https://valence.local/x')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('https://valence.local/x')).toBeInTheDocument();
   });
 
   it('shows no link where there is none to give', () => {
@@ -320,7 +396,7 @@ describe('PartyPanel', () => {
 
     render(<PartyPanel party={party()} meConnectionId="dan" onRemove={onRemove} />);
     await actor.click(screen.getByRole('button', { name: 'Actions for Sam' }));
-    await actor.click(screen.getByRole('menuitem', { name: /Remove Sam from the party/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Remove Sam from the party/ }));
 
     expect(onRemove).toHaveBeenCalledWith('sam');
   });
@@ -342,14 +418,16 @@ describe('PartyPanel', () => {
     const onSetPassword = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="dan" onSetPassword={onSetPassword} />);
+    await actor.click(screen.getByRole('tab', { name: 'Settings' }));
     await actor.type(screen.getByLabelText('Password'), 'letmein');
     await actor.click(screen.getByRole('button', { name: 'Set' }));
 
     expect(onSetPassword).toHaveBeenCalledWith('letmein');
   });
 
-  it('will not set an empty password, which is not a password', () => {
+  it('will not set an empty password, which is not a password', async () => {
     render(<PartyPanel party={party()} meConnectionId="dan" onSetPassword={vi.fn()} />);
+    await userEvent.click(screen.getByRole('tab', { name: 'Settings' }));
 
     expect(screen.getByRole('button', { name: 'Set' })).toBeDisabled();
   });
@@ -365,6 +443,7 @@ describe('PartyPanel', () => {
         onSetPassword={onSetPassword}
       />,
     );
+    await actor.click(screen.getByRole('tab', { name: 'Settings' }));
     await actor.click(screen.getByRole('button', { name: 'Clear' }));
 
     expect(onSetPassword).toHaveBeenCalledWith(null);
@@ -382,7 +461,7 @@ describe('PartyPanel', () => {
     expect(screen.queryByLabelText('Password')).not.toBeInTheDocument();
   });
 
-  it('says a party is protected, which is what the host needs to know it worked', () => {
+  it('says a party is protected, which is what the host needs to know it worked', async () => {
     render(
       <PartyPanel
         party={party({ hasPassword: true })}
@@ -390,6 +469,7 @@ describe('PartyPanel', () => {
         onSetPassword={vi.fn()}
       />,
     );
+    await userEvent.click(screen.getByRole('tab', { name: 'Settings' }));
 
     expect(screen.getByText(/needs it to join/)).toBeInTheDocument();
   });
@@ -437,7 +517,22 @@ describe('PartyPanel', () => {
     expect(onAsk).toHaveBeenCalledWith('profile-kit');
   });
 
-  it('shows a household by its own picture rather than its owner profile’s', () => {
+  it('shows a household by its own picture rather than its owner profile’s', async () => {
+    vi.stubGlobal(
+      'Image',
+      class {
+        onload: (() => void) | null = null;
+
+        onerror: (() => void) | null = null;
+
+        set src(_address: string) {
+          queueMicrotask(() => {
+            this.onload?.();
+          });
+        }
+      },
+    );
+
     const { container } = render(
       <PartyPanel
         party={party()}
@@ -455,8 +550,12 @@ describe('PartyPanel', () => {
       />,
     );
 
-    expect(container.querySelector('img[src*="/household"]')).not.toBeNull();
+    await waitFor(() => {
+      expect(container.querySelector('img[src*="/household"]')).not.toBeNull();
+    });
     expect(container.querySelector('img[src*="profile-ones/avatar"]')).toBeNull();
+
+    vi.unstubAllGlobals();
   });
 
   it('heads the people from each linked server with where they are from, by their own name', () => {
@@ -534,6 +633,124 @@ describe('PartyPanel', () => {
     expect(screen.queryByRole('button', { name: /Ask Kit/ })).not.toBeInTheDocument();
   });
 
+  it('keeps a guest with no chat to the one view, with nothing to switch between', () => {
+    render(<PartyPanel party={party()} meConnectionId="sam" />);
+
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.getByText('Dan')).toBeInTheDocument();
+  });
+
+  it('heads the panel with how many are in it and whether they are together', () => {
+    render(<PartyPanel party={party()} meConnectionId="dan" />);
+
+    expect(screen.getByRole('heading', { name: 'Watch party' })).toBeInTheDocument();
+    expect(screen.getAllByText('In sync').length).toBeGreaterThan(0);
+  });
+
+  it('folds a long list of people away after the first few, and opens it on asking', async () => {
+    const actor = userEvent.setup({ delay: null });
+    const crowd = party({
+      members: Array.from({ length: 9 }, (_, index) =>
+        member({
+          connectionId: `c${index.toString()}`,
+          name: `Person ${index.toString()}`,
+          role: index === 0 ? 'host' : 'guest',
+        }),
+      ),
+      timekeeperId: 'c0',
+    });
+
+    render(<PartyPanel party={crowd} meConnectionId="c0" />);
+
+    const more = screen.getByRole('button', { name: /Show all/ });
+
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByText('Person 7').closest('[inert]')).not.toBeNull();
+
+    await actor.click(more);
+
+    expect(screen.getByRole('button', { name: 'Show fewer' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    expect(screen.getByText('Person 7').closest('[inert]')).toBeNull();
+  });
+
+  it('scrolls down with a long list as it opens, and back up as it closes', async () => {
+    const actor = userEvent.setup({ delay: null });
+    const crowd = party({
+      members: Array.from({ length: 9 }, (_, index) =>
+        member({
+          connectionId: `c${index.toString()}`,
+          name: `Person ${index.toString()}`,
+          role: index === 0 ? 'host' : 'guest',
+        }),
+      ),
+      timekeeperId: 'c0',
+    });
+    const scroller = document.createElement('div');
+    let scrolled = 0;
+    let clock = 0;
+    let areaBottom = 900;
+    let isClosing = false;
+
+    scroller.style.overflowY = 'auto';
+    document.body.append(scroller);
+    Object.defineProperty(scroller, 'scrollHeight', { value: 2000 });
+    Object.defineProperty(scroller, 'clientHeight', { value: 500 });
+    Object.defineProperty(scroller, 'scrollTop', {
+      get: () => scrolled,
+      set: (to: number) => {
+        scrolled = to;
+      },
+    });
+    vi.spyOn(scroller, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 500));
+    vi.spyOn(performance, 'now').mockImplementation(() => {
+      clock += 200;
+
+      return clock;
+    });
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((step) => {
+      if (isClosing) {
+        areaBottom = 600;
+      }
+
+      step(clock);
+
+      return 0;
+    });
+
+    render(<PartyPanel party={crowd} meConnectionId="c0" />, { container: scroller });
+
+    const toggle = screen.getByRole('button', { name: /Show all/ });
+    const area = toggle.parentElement;
+
+    if (area === null) {
+      throw new Error('The toggle sits in the fold.');
+    }
+
+    vi.spyOn(area, 'getBoundingClientRect').mockImplementation(
+      () => new DOMRect(0, 300 - scrolled, 400, areaBottom - 300),
+    );
+
+    await actor.click(toggle);
+
+    expect(scrolled).toBe(284);
+
+    isClosing = true;
+    await actor.click(screen.getByRole('button', { name: 'Show fewer' }));
+
+    expect(scrolled).toBe(-16);
+
+    scroller.remove();
+  });
+
+  it('shows a short list whole, with nothing to unfold', () => {
+    render(<PartyPanel party={party()} meConnectionId="dan" />);
+
+    expect(screen.queryByRole('button', { name: /Show all/ })).not.toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(PartyPanel.displayName).toBe('PartyPanel');
   });
@@ -546,6 +763,7 @@ describe('PartyPanel', () => {
       render(
         <PartyPanel party={party()} meConnectionId="dan" onLoosen={onLoosen} onWrite={vi.fn()} />,
       );
+      await actor.click(screen.getByRole('tab', { name: 'Settings' }));
       await actor.click(screen.getByRole('switch', { name: 'Everyone can chat' }));
 
       expect(onLoosen).toHaveBeenCalledWith({ chatIsOn: true });
@@ -569,6 +787,7 @@ describe('PartyPanel', () => {
           onWrite={onWrite}
         />,
       );
+      await actor.click(screen.getByRole('tab', { name: 'Chat' }));
 
       expect(screen.getByText('popcorn?')).toBeInTheDocument();
 

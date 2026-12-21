@@ -1,9 +1,13 @@
 import { watchPresence } from '@ValenceClient/presence/watchPresence';
-import { Icon } from '@ValenceUI/Icon';
-import { Button } from '@ValenceUI/Button';
-import { BookOpen as BookOpenIcon } from '@keyline-icons/react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import {
+  BookOpen as BookOpenIcon,
+  Film as FilmIcon,
+  Unlink as UnlinkIcon,
+} from '@keyline-icons/react';
 import { useEffect, useState } from 'react';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { openShare } from '@ValenceClient/sharing/fetchShares';
 import { Hero } from '@ValenceScreens/components/Hero/Hero';
 import { EpisodeRow } from '@ValenceScreens/components/ShowDialog/components/EpisodeRow/EpisodeRow';
@@ -94,16 +98,13 @@ const ShareArea = ({
     const told = closed === null ? null : describeShareEnding(closed);
 
     return (
-      <main className="flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center">
-        {told === null ? null : <Icon of={told.icon} size={40} tone="muted" />}
-
-        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-text">
-          {told?.said ?? say('error.common.thisLinkDoesNotWork')}
-        </h1>
-
-        <p className="max-w-[40ch] font-body text-sm text-text-muted">
-          {told?.detail ?? say('screens.shareArea.askWhoeverSentItForA')}
-        </p>
+      <main className="flex min-h-svh items-center justify-center px-6">
+        <EmptyState
+          size="page"
+          icon={told?.icon ?? UnlinkIcon}
+          title={told?.said ?? say('error.common.thisLinkDoesNotWork')}
+          detail={told?.detail ?? say('screens.shareArea.askWhoeverSentItForA')}
+        />
       </main>
     );
   }
@@ -111,7 +112,7 @@ const ShareArea = ({
   if (standing.kind !== 'opened') {
     return (
       <main className="flex min-h-svh items-center justify-center">
-        <Spinner label={say('screens.shareArea.openingWhatWasSharedWithYou', { name })} />
+        <Spinner size="lg" label={say('screens.shareArea.openingWhatWasSharedWithYou', { name })} />
       </main>
     );
   }
@@ -123,7 +124,7 @@ const ShareArea = ({
 
     return (
       <main className="flex min-h-svh flex-col items-center justify-center gap-6 px-6 py-12 text-center">
-        <span className="text-xs font-medium text-text-muted">
+        <span className="text-xs font-medium text-muted">
           {say('screens.shareArea.sharedWithYouOnName', { name })}
         </span>
 
@@ -131,7 +132,7 @@ const ShareArea = ({
           <img
             src={bookCoverUrl(book.id)}
             alt=""
-            className="aspect-[2/3] w-44 rounded-lg object-cover shadow-2xl sm:w-52"
+            className="aspect-[2/3] w-44 rounded-lg object-cover [box-shadow:var(--rail-card-picture-shadow)] sm:w-52"
           />
         ) : null}
 
@@ -141,24 +142,24 @@ const ShareArea = ({
           </h1>
 
           {book.authors === null || book.authors.length === 0 ? null : (
-            <p className="text-sm text-text-muted">{book.authors.join(', ')}</p>
+            <p className="text-sm text-muted">{book.authors.join(', ')}</p>
           )}
         </div>
 
         {onRead === undefined ? null : (
           <Button
-            variant="glossy"
+            variant="primary"
             size="lg"
+            icon={BookOpenIcon}
             onClick={() => {
               onRead(book);
             }}
           >
-            <Icon of={BookOpenIcon} size={18} />
             {say('common.read')}
           </Button>
         )}
 
-        <p className="max-w-[40ch] font-body text-xs text-text-muted">
+        <p className="max-w-[40ch] font-body text-xs text-muted">
           {say('screens.shareArea.whereYouAreUpToIs')}
         </p>
       </main>
@@ -170,19 +171,20 @@ const ShareArea = ({
 
   if (first === undefined) {
     return (
-      <main className="flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center">
-        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-text">{share.title}</h1>
-
-        <p className="font-body text-sm text-text-muted">
-          {say('screens.shareArea.thereIsNothingHereToWatch')}
-        </p>
+      <main className="flex min-h-svh items-center justify-center px-6">
+        <EmptyState
+          size="page"
+          icon={FilmIcon}
+          title={share.title}
+          detail={say('screens.shareArea.thereIsNothingHereToWatch')}
+        />
       </main>
     );
   }
 
   return (
     <main className="relative min-h-svh">
-      <span className="pointer-events-none absolute start-5 top-6 z-20 text-xs font-medium text-text-muted sm:start-10">
+      <span className="pointer-events-none absolute start-5 top-6 z-20 text-xs font-medium text-muted sm:start-10">
         {say('screens.shareArea.sharedWithYouOnName', { name })}
       </span>
 
@@ -199,9 +201,7 @@ const ShareArea = ({
         <section className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-16 pt-8 sm:px-8">
           {intoSeasons(share.items).map((season) => (
             <div key={String(season.seasonNumber)} className="flex flex-col gap-3">
-              <h2 className="text-sm font-medium text-text-muted">
-                {nameSeason(season.seasonNumber)}
-              </h2>
+              <h2 className="text-sm font-medium text-muted">{nameSeason(season.seasonNumber)}</h2>
 
               <ul className="flex flex-col gap-2">
                 {season.episodes.map((episode) => {

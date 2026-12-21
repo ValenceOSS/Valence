@@ -1,6 +1,5 @@
-import { Icon } from '@ValenceUI/Icon';
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import type { ChoiceProps } from './Choice.types';
 
 /**
@@ -27,21 +26,24 @@ import type { ChoiceProps } from './Choice.types';
  */
 const Choice = ({ label, options, value, onSelect, isLabelHidden = false }: ChoiceProps) => (
   <span className="flex items-center justify-between gap-4">
-    {isLabelHidden ? null : <span className="w-32 shrink-0 text-sm text-text-muted">{label}</span>}
-
-    <OptionMenu
-      label={label}
+    {isLabelHidden ? null : <span className="w-32 shrink-0 text-sm text-muted">{label}</span>}
+    <Select
+      aria-label={label}
+      size="sm"
+      value={value}
+      onValueChange={(next) => {
+        if (next !== null) {
+          onSelect(next);
+        }
+      }}
       className="min-w-0 flex-1"
-      groups={[{ name: label, options: [...options], selectedId: value, onSelect }]}
-      trigger={
-        <>
-          <span className="truncate">{options.find((one) => one.id === value)?.label ?? ''}</span>
-          <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
-        </>
-      }
-      triggerShape="field"
-      align="end"
-    />
+    >
+      {options.map((option) => (
+        <SelectItem key={option.id} value={option.id}>
+          {option.label}
+        </SelectItem>
+      ))}
+    </Select>
   </span>
 );
 

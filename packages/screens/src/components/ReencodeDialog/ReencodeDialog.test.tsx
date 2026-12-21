@@ -316,7 +316,7 @@ describe('ReencodeDialog', () => {
   it('names the codec the way a person writes it, not the way ffmpeg does', () => {
     render(<ReencodeDialog {...props} />);
 
-    expect(screen.getByRole('button', { name: 'Codec' })).toHaveTextContent('HEVC');
+    expect(screen.getByRole('combobox', { name: 'Codec' })).toHaveTextContent('HEVC');
   });
 
   it('weighs what was chosen', async () => {

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { PartyMenu } from './PartyMenu';
@@ -105,7 +105,9 @@ describe('PartyMenu', () => {
       />,
     );
 
-    expect(screen.queryByText('Dan (you)')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText('Dan (you)')).not.toBeInTheDocument();
+    });
   });
 
   it('does not open by itself on a party it joined', () => {
@@ -138,6 +140,7 @@ describe('PartyMenu', () => {
 
     render(<PartyMenu party={party()} meConnectionId="dan" onLoosen={vi.fn()} />);
     await openIt(actor, /Watch party/);
+    await actor.click(screen.getByRole('tab', { name: 'Settings' }));
 
     expect(screen.getByRole('switch', { name: /scrub/ })).toBeInTheDocument();
   });
@@ -157,7 +160,7 @@ describe('PartyMenu', () => {
     render(<PartyMenu party={party()} meConnectionId="sam" invitation="https://valence.local/x" />);
     await openIt(actor, /Watch party/);
 
-    expect(screen.getByText('https://valence.local/x')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('https://valence.local/x')).toBeInTheDocument();
   });
 
   it('goes when the bar it hangs from goes, rather than floating over nothing', async () => {
@@ -171,7 +174,9 @@ describe('PartyMenu', () => {
 
     rerender(<PartyMenu party={party()} meConnectionId="dan" isHidden />);
 
-    expect(screen.queryByText(/Sam/)).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText(/Sam/)).not.toBeInTheDocument();
+    });
   });
 
   it('tells the player it is open, so the bar waits rather than sliding away underneath', async () => {
@@ -191,9 +196,23 @@ describe('PartyMenu', () => {
     render(<PartyMenu party={party()} meConnectionId="dan" onRemove={onRemove} />);
     await openIt(actor, /Watch party/);
     await actor.click(screen.getByRole('button', { name: 'Actions for Sam' }));
-    await actor.click(screen.getByRole('menuitem', { name: /Remove Sam from the party/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Remove Sam from the party/ }));
 
     expect(onRemove).toHaveBeenCalledWith('sam');
+  });
+
+  it('lets somebody leave from the open menu once they say they mean it', async () => {
+    const actor = userEvent.setup();
+    const onLeave = vi.fn();
+
+    render(<PartyMenu party={party()} meConnectionId="sam" onLeave={onLeave} />);
+    await openIt(actor, /Watch party/);
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+
+    const asking = await screen.findByRole('alertdialog', { name: 'Leave the watch party?' });
+    await actor.click(within(asking).getByRole('button', { name: 'Leave' }));
+
+    expect(onLeave).toHaveBeenCalled();
   });
 
   it('sets a display name so devtools can identify it', () => {

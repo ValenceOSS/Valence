@@ -16,4 +16,10 @@ describe('reduced', () => {
     reduceMotion(false);
     expect(reduced()).toBe(false);
   });
+
+  it('is off where there is no way to ask, as on a server', () => {
+    vi.stubGlobal('matchMedia', undefined);
+    expect(reduced()).toBe(false);
+    vi.unstubAllGlobals();
+  });
 });

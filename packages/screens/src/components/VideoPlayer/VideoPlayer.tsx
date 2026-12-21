@@ -113,6 +113,8 @@ import { StreamStats } from './components/StreamStats/StreamStats';
 import { cn } from '@ValenceUI/cn';
 import { Toaster } from '@ValenceUI/Toaster';
 import { notify } from '@ValenceUI/notify';
+import { say as labsSay } from '@ValenceLabs/core/components/Toast/say';
+import { Toaster as LabsToaster } from '@ValenceLabs/core/components/Toaster/Toaster';
 import { useFollowTheRoom } from '@ValenceClient/party/useFollowTheRoom';
 import type { RoomPlayer } from '@ValenceClient/party/RoomPlayer';
 import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
@@ -536,14 +538,20 @@ const VideoPlayer = ({
   const frameSkewRef = useRef(0);
 
   const sayWhatTheRoomDid = useCallback((said: string) => {
-    notify.say(said, { where: PLAYER_TOASTS, isCompact: true, id: PARTY_NOTICE });
+    labsSay(said, {
+      where: PLAYER_TOASTS,
+      compact: true,
+      id: PARTY_NOTICE,
+      dismissLabel: say('common.dismiss'),
+    });
   }, []);
 
   const sayItWillNotStart = useCallback(() => {
-    notify.say(say('screens.videoPlayer.yourBrowserWillNotStartThis'), {
+    labsSay(say('screens.videoPlayer.yourBrowserWillNotStartThis'), {
       where: PLAYER_TOASTS,
-      isCompact: true,
+      compact: true,
       id: PARTY_NOTICE,
+      dismissLabel: say('common.dismiss'),
     });
   }, []);
 
@@ -625,7 +633,11 @@ const VideoPlayer = ({
 
   useEffect(() => {
     if (partyNotice !== null) {
-      notify.say(partyNotice, { where: PLAYER_TOASTS, isCompact: true });
+      labsSay(partyNotice, {
+        where: PLAYER_TOASTS,
+        compact: true,
+        dismissLabel: say('common.dismiss'),
+      });
     }
   }, [partyNotice]);
   const releaseRef = useRef<(() => Promise<void>) | null>(null);
@@ -3490,6 +3502,13 @@ const VideoPlayer = ({
         <StageCue cue={cue} isPlaying={isPlaying} />
 
         <Toaster id={PLAYER_TOASTS} position="top-center" />
+
+        <LabsToaster
+          where={PLAYER_TOASTS}
+          position="top-center"
+          contained
+          label={say('common.notifications')}
+        />
 
         {castState !== 'connected' ? null : (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-shade text-center">

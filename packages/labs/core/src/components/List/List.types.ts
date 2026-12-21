@@ -11,6 +11,8 @@ type ListRowProps = {
   title: string;
   description?: ReactNode | undefined;
   icon?: Glyph | undefined;
+  media?: ReactNode | undefined;
+  inline?: boolean | undefined;
   children?: ReactNode | undefined;
   marked?: boolean | undefined;
   className?: string | undefined;

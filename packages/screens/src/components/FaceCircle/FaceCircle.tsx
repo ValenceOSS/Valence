@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { FramedPicture } from '@ValenceUI/FramedPicture';
+import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { useFileAddress } from '@ValenceScreens/pictures/useFileAddress';
-import { useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
 import { framedPictureUrl } from '@ValenceContracts/functions/framedPictureUrl';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
@@ -55,7 +55,7 @@ const FaceCircle = ({
   const chosen = useFileAddress(pending);
   const [isMissing, setIsMissing] = useState(false);
   const [tries, setTries] = useState(0);
-  const isStill = useReducedMotionConfig() === true;
+  const isStill = reduced();
 
   useEffect(() => {
     setIsMissing(false);
@@ -100,9 +100,9 @@ const FaceCircle = ({
         ...(letter === null ? {} : { fontFamily: letter.family, fontWeight: letter.weight }),
       }}
       className={cn(
-        'relative isolate flex items-center justify-center overflow-hidden bg-subtle font-semibold',
-        !showsPicture && paint.ink === 'dark' ? 'text-letter-dark' : 'text-letter-light',
-        shape === 'circle' ? 'rounded-full' : 'rounded-lg',
+        'relative isolate flex items-center justify-center overflow-hidden bg-wash font-semibold',
+        !showsPicture && paint.ink === 'dark' ? 'text-ink' : 'text-mist',
+        shape === 'circle' ? 'rounded-full [corner-shape:round]' : 'rounded-lg',
         isLifted && 'shadow-lg',
         className,
       )}

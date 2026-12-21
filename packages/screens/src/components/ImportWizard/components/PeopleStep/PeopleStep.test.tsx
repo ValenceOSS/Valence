@@ -46,7 +46,9 @@ describe('PeopleStep', () => {
     await userEvent.click(await screen.findByRole('checkbox', { name: 'Fran' }));
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
-    expect(screen.getByRole('button', { name: 'Which of them is you?' })).toHaveTextContent('Lee');
+    expect(screen.getByRole('combobox', { name: 'Which of them is you?' })).toHaveTextContent(
+      'Lee',
+    );
     expect(screen.getByText('Disabled')).toBeVisible();
     expect(screen.getByText(/Plex doesn’t share this user’s watch data/)).toBeVisible();
     expect(onContinue).toHaveBeenCalledWith({ skipUserIds: ['4444'], meUserId: '1111' });
@@ -59,8 +61,8 @@ describe('PeopleStep', () => {
 
     await userEvent.click(await screen.findByRole('checkbox', { name: 'Fran' }));
     await userEvent.click(screen.getByRole('checkbox', { name: 'Fran' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Which of them is you?' }));
-    await userEvent.click(screen.getByRole('menuitemradio', { name: /None of them/ }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Which of them is you?' }));
+    await userEvent.click(await screen.findByRole('option', { name: /None of them/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(onContinue).toHaveBeenCalledWith({ skipUserIds: [], meUserId: null });

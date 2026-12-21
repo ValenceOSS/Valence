@@ -1,14 +1,20 @@
-import { Icon } from '@ValenceUI/Icon';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { X as XIcon } from '@keyline-icons/react';
 import { useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { BackdropScrim } from '@ValenceUI/BackdropScrim';
-import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
+import { useCopied } from '@ValenceLabs/core/functions/useCopied';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogCover } from '@ValenceLabs/core/components/DialogCover/DialogCover';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
-import { Choice } from '@ValenceScreens/components/Choice/Choice';
+import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
 import { ShareLinkReady } from '@ValenceScreens/components/ShareDialog/components/ShareLinkReady/ShareLinkReady';
 import { SHARE_CAPS } from '@ValenceClient/sharing/SHARE_CAPS';
 import { SHARE_LASTS } from '@ValenceClient/sharing/SHARE_LASTS';
@@ -17,6 +23,49 @@ import { createShare, shareAddress } from '@ValenceClient/sharing/fetchShares';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import type { ShareDialogProps } from './ShareDialog.types';
 import { say } from '@ValenceI18n/say';
+
+/**
+ * One setting of the share, chosen from a short list.
+ *
+ * @param label - What is being chosen.
+ * @param value - What is chosen now.
+ * @param options - What may be chosen.
+ * @param onSelect - Told what was chosen.
+ * @returns A row with the choice at its end.
+ */
+const ShareChoice = ({
+  label,
+  value,
+  options,
+  onSelect,
+}: {
+  label: string;
+  value: string;
+  options: readonly { id: string; label: string }[];
+  onSelect: (id: string) => void;
+}) => (
+  <ListRow title={label}>
+    <Select
+      aria-label={label}
+      size="sm"
+      value={value}
+      onValueChange={(next) => {
+        if (next !== null) {
+          onSelect(next);
+        }
+      }}
+      className="w-56"
+    >
+      {options.map((option) => (
+        <SelectItem key={option.id} value={option.id}>
+          {option.label}
+        </SelectItem>
+      ))}
+    </Select>
+  </ListRow>
+);
+
+ShareChoice.displayName = 'ShareChoice';
 
 /**
  * Hands out a link to something, and shows it once. The token is shown here and nowhere else ever
@@ -46,7 +95,7 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
   const [link, setLink] = useState<string | null>(null);
   const [isWorking, setIsWorking] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
-  const [isCopied, setIsCopied] = useState(false);
+  const { copied: isCopied, markCopied } = useCopied();
   const [isUnlettered, setIsUnlettered] = useState(false);
 
   useEffect(() => {
@@ -56,7 +105,6 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
 
     setLink(null);
     setRefusal(null);
-    setIsCopied(false);
     setIsUnlettered(false);
     setKind('item');
   }, [isOpen, subject]);
@@ -110,70 +158,54 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
   };
 
   return (
-    <Dialog label={say('common.share')} isOpen={isOpen} onClose={onClose}>
-      <DialogContent className="p-2.5 sm:p-3">
-        <div className="relative h-28 overflow-hidden rounded-xl sm:h-32">
-          {backdrop === null ? (
-            <div aria-hidden className="absolute inset-0 bg-surface-raised" />
-          ) : (
-            <img src={backdrop} alt="" className="absolute inset-0 h-full w-full object-cover" />
-          )}
+    <Dialog
+      label={say('common.share')}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      size="cover"
+    >
+      <DialogCover {...(backdrop === null ? {} : { src: backdrop })}>
+        {isLettered ? (
+          <TitleLogo
+            src={titleLogoUrl(media.id)}
+            alt=""
+            className="max-h-16 w-auto max-w-[60%] object-contain drop-shadow-lg"
+            onError={() => {
+              setIsUnlettered(true);
+            }}
+          />
+        ) : null}
+      </DialogCover>
 
-          <BackdropScrim />
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{named}</DialogTitle>
+        <DialogSubtitle>
+          {subject?.kind === 'book'
+            ? say('screens.shareDialog.onlyThisBookAndYouCan')
+            : say('screens.shareDialog.onlyWhatYouShareAndYou')}
+        </DialogSubtitle>
+      </DialogHeader>
 
-          <div className="absolute end-3 top-3">
-            <Button
-              isIconOnly
-              variant="overlay"
-              size="sm"
-              label={say('common.close')}
-              onClick={onClose}
-            >
-              <Icon of={XIcon} size={16} />
-            </Button>
-          </div>
-
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4">
-            <span className="text-[0.6875rem] font-medium text-on-scrim/75">
-              {say('common.share')}
-            </span>
-
-            <h2 className="max-w-[24ch] truncate text-xl font-semibold leading-tight tracking-[-0.02em] text-on-scrim">
-              {isLettered ? (
-                <TitleLogo
-                  src={titleLogoUrl(media.id)}
-                  alt={named}
-                  className="max-h-9 w-auto max-w-[min(50vw,11rem)] object-contain object-left"
-                  onError={() => {
-                    setIsUnlettered(true);
-                  }}
-                />
-              ) : (
-                named
-              )}
-            </h2>
-          </div>
-        </div>
-
+      <DialogContent>
         {link === null ? (
-          <div className="flex flex-col gap-3 pt-3">
-            <div className="valence-card-face grid grid-cols-[max-content_minmax(0,1fr)] gap-x-6 divide-y divide-[var(--surface-line)] px-3 py-1 [&>span]:col-span-2 [&>span]:grid [&>span]:grid-cols-subgrid [&>span]:items-center [&>span]:py-2">
+          <div className="flex flex-col gap-3 text-start">
+            <List>
               {subject?.kind === 'series' || subject?.kind === 'book' ? (
-                <span className="flex items-center justify-between gap-4">
-                  <span className="shrink-0 text-sm text-text-muted">
-                    {say('common.whatToShare')}
-                  </span>
-
-                  <span className="flex h-9 min-w-0 items-center truncate text-sm font-medium text-text">
+                <ListRow title={say('common.whatToShare')}>
+                  <span className="text-sm font-medium text-text">
                     {subject.kind === 'book'
                       ? say('screens.shareDialog.theWholeBook')
                       : say('common.theWholeProgramme')}
                   </span>
-                </span>
+                </ListRow>
               ) : null}
 
               {isEpisode ? (
-                <Choice
+                <ShareChoice
                   label={say('common.whatToShare')}
                   value={kind}
                   options={[
@@ -186,14 +218,14 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
                 />
               ) : null}
 
-              <Choice
+              <ShareChoice
                 label={say('common.lasts')}
                 value={lasts}
                 options={SHARE_LASTS}
                 onSelect={setLasts}
               />
 
-              <Choice
+              <ShareChoice
                 label={
                   subject?.kind === 'book'
                     ? say('screens.shareDialog.whoCanRead')
@@ -203,40 +235,35 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
                 options={SHARE_CAPS}
                 onSelect={setCap}
               />
-            </div>
+            </List>
 
-            {refusal === null ? null : <p className="px-1 text-sm text-danger">{refusal}</p>}
-
-            <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-              <p className="min-w-0 flex-1 basis-56 font-body text-xs text-text-muted">
-                {subject?.kind === 'book'
-                  ? say('screens.shareDialog.onlyThisBookAndYouCan')
-                  : say('screens.shareDialog.onlyWhatYouShareAndYou')}
-              </p>
-
-              <Button
-                variant="confirm"
-                isLoading={isWorking}
-                onClick={() => {
-                  void hand();
-                }}
-              >
-                {say('common.makeALink')}
-              </Button>
-            </div>
+            {refusal === null ? null : <Alert tone="error" title={refusal} />}
           </div>
         ) : (
-          <ShareLinkReady
-            link={link}
-            isCopied={isCopied}
-            onCopy={() => {
-              void navigator.clipboard.writeText(link).then(() => {
-                setIsCopied(true);
-              });
-            }}
-          />
+          <div className="text-start">
+            <ShareLinkReady
+              link={link}
+              isCopied={isCopied}
+              onCopy={() => {
+                void navigator.clipboard.writeText(link).then(markCopied);
+              }}
+            />
+          </div>
         )}
       </DialogContent>
+
+      {link === null ? (
+        <DialogFooter
+          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          confirm={{
+            label: say('common.makeALink'),
+            onChoose: () => {
+              void hand();
+            },
+            loading: isWorking,
+          }}
+        />
+      ) : null}
     </Dialog>
   );
 };

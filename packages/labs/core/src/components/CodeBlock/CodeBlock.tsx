@@ -1,7 +1,8 @@
 import { codeTokenStyles } from './codeTokenStyles';
+import { useCopied } from '@ValenceLabs/core/functions/useCopied';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { Check, Copy } from '@keyline-icons/react';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { linesOf } from './linesOf';
 import { tokensOf } from './tokensOf';
@@ -30,14 +31,11 @@ const CodeBlock = ({
     () => linesOf(language === 'tsx' ? tokensOf(code) : [{ kind: 'plain', text: code }]),
     [code, language],
   );
-  const [copied, setCopied] = useState(false);
+  const { copied, markCopied } = useCopied();
   const counted = numbers ?? lines.length > 1;
   const folded = foldAt !== undefined && !open && lines.length > foldAt;
   const take = () => {
-    void navigator.clipboard.writeText(code).then(() => {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
-    });
+    void navigator.clipboard.writeText(code).then(markCopied);
   };
   return (
     <div

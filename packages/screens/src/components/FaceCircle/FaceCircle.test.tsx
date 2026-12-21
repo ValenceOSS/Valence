@@ -1,6 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MotionConfig } from 'motion/react';
 import { FaceCircle } from './FaceCircle';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
@@ -121,21 +120,32 @@ describe('FaceCircle', () => {
   });
 
   it('holds a moving picture on its first frame for somebody who asked for less motion', () => {
+    const asking = vi.spyOn(window, 'matchMedia').mockReturnValue({
+      matches: true,
+      media: '(prefers-reduced-motion: reduce)',
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    });
+
     const { container } = render(
-      <MotionConfig reducedMotion="always">
-        <FaceCircle
-          name="Marques"
-          colour="#3a8ee8"
-          avatar={{ kind: 'photo', isVideo: true, frame: null, hasFramedPicture: false }}
-          source="/api/somewhere/else"
-        />
-      </MotionConfig>,
+      <FaceCircle
+        name="Marques"
+        colour="#3a8ee8"
+        avatar={{ kind: 'photo', isVideo: true, frame: null, hasFramedPicture: false }}
+        source="/api/somewhere/else"
+      />,
     );
     const video = container.querySelector('video');
 
     expect(video).not.toHaveAttribute('autoplay');
     expect(video).not.toHaveAttribute('loop');
     expect(video).toHaveAttribute('src', '/api/somewhere/else#t=0.001');
+
+    asking.mockRestore();
   });
 
   it('keeps the letter from a reader, so a face beside its name is not read out twice', () => {

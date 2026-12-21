@@ -6,6 +6,7 @@ type AvatarStatus = 'online' | 'away' | 'busy' | 'offline';
 
 type AvatarProps = {
   name: string;
+  label?: string | undefined;
   src?: string | null | undefined;
   initials?: string | undefined;
   colour?: string | undefined;

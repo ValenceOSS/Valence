@@ -6177,6 +6177,16 @@
     "context": "The label of a switch in the party panel."
   },
   {
+    "handler": "common.partyPanel.everyoneElseKeepsListening",
+    "text": "Everyone else keeps listening. You can come back with the invite link.",
+    "context": "Said when somebody leaves a listening party that others are still in."
+  },
+  {
+    "handler": "common.partyPanel.everyoneElseKeepsWatching",
+    "text": "Everyone else keeps watching. You can come back with the invite link.",
+    "context": "Said when somebody leaves a watch party that others are still in."
+  },
+  {
     "handler": "common.partyPanel.guest",
     "text": "Participante",
     "context": "Shown in the party panel."
@@ -6197,6 +6207,16 @@
     "context": "Text shown in the party panel."
   },
   {
+    "handler": "common.partyPanel.leaveTheListeningParty",
+    "text": "Leave the listening party?",
+    "context": "The question asked before somebody leaves a listening party, in case they pressed Leave by accident."
+  },
+  {
+    "handler": "common.partyPanel.leaveTheWatchParty",
+    "text": "Leave the watch party?",
+    "context": "The question asked before somebody leaves a watch party, in case they pressed Leave by accident."
+  },
+  {
     "handler": "common.partyPanel.listening",
     "text": "Ouvindo",
     "context": "Shown in the party panel."
@@ -6215,6 +6235,11 @@
     "handler": "common.partyPanel.membersFromServer",
     "text": "Members from {server}",
     "context": "Heading over the people from one linked server in a watch party's invite list. {server} is that server's name."
+  },
+  {
+    "handler": "common.partyPanel.nameBecomesTheHost",
+    "text": "{name} becomes the host and everyone else carries on. You can come back with the invite link.",
+    "context": "Said when the host leaves a party; {name} is the member who takes over as host."
   },
   {
     "handler": "common.partyPanel.nameYou",
@@ -6285,6 +6310,11 @@
     "handler": "common.partyPanel.waitingForPeopleToCatchUp.other",
     "text": "Aguardando {count} pessoas alcançarem",
     "context": "In a watch party, how many people the others are waiting for before playing on. Only shown for two or more; one person is named instead."
+  },
+  {
+    "handler": "common.partyPanel.youAreTheOnlyOneHere",
+    "text": "You’re the only one here, so the party ends.",
+    "context": "Said when the last person in a party is about to leave it."
   },
   {
     "handler": "common.partyPasswordDialog.join",
@@ -38065,12 +38095,12 @@
   },
   {
     "handler": "screens.partyPanel.nameAtPosition",
-    "text": "{name}, em {position}",
+    "text": "{name}, at {position}",
     "context": "The tooltip on a member's face on a party's timeline. {name} is who, {position} is where they are, as a clock such as 1:07:20."
   },
   {
     "handler": "screens.partyPanel.nameAtPositionDrift",
-    "text": "{name}, em {position}, {drift}",
+    "text": "{name}, at {position}, {drift}",
     "context": "The tooltip on a member's face on a party's timeline when they are out of step. {name} is who, {position} is where they are as a clock, {drift} is how far behind or ahead, such as \"4.0s behind\"."
   },
   {
@@ -38085,7 +38115,7 @@
   },
   {
     "handler": "screens.partyPanel.whereEverybodyIs",
-    "text": "A posição de cada participante na sessão",
+    "text": "Each member’s position in the party",
     "context": "Read by assistive technology: the bar in a watch or listening party showing each member's face at the point they have reached."
   },
   {

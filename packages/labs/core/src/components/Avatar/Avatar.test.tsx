@@ -9,6 +9,12 @@ describe('Avatar', () => {
     expect(screen.getByRole('img', { name: 'Ada Lovelace' })).toBeInTheDocument();
   });
 
+  it('can be read out and labelled as more than a name, while drawing the name’s initials', () => {
+    render(<Avatar name="Ada Lovelace" label="Ada Lovelace, at 12:04" />);
+    expect(screen.getByText('AL')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Ada Lovelace, at 12:04' })).toBeInTheDocument();
+  });
+
   it('takes its own initials and colour', () => {
     render(<Avatar name="Server" initials="S1" colour="#ff0000" />);
     expect(screen.getByText('S1')).toBeInTheDocument();

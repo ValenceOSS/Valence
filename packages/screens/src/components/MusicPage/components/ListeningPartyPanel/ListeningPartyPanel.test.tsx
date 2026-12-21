@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { aShell } from '@ValenceClient/testing/aShell';
@@ -79,7 +79,7 @@ describe('ListeningPartyPanel', () => {
     });
 
     expect(screen.getByText(/Dan/)).toBeInTheDocument();
-    expect(screen.getByText(/\/audio\?party=p1/)).toBeInTheDocument();
+    expect(screen.getByDisplayValue(/\/audio\?party=p1/)).toBeInTheDocument();
   });
 
   it('leaves the party', async () => {
@@ -99,6 +99,9 @@ describe('ListeningPartyPanel', () => {
     });
 
     await userEvent.click(screen.getByRole('button', { name: 'Leave' }));
+    await userEvent.click(
+      within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Leave' }),
+    );
 
     expect(leave).toHaveBeenCalled();
   });

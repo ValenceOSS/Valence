@@ -6,19 +6,22 @@ import { listRowStyles } from '@ValenceLabs/core/components/ListRow/listRowStyle
 import { listTitleStyles } from '@ValenceLabs/core/components/ListRow/listTitleStyles';
 import { listWordsStyles } from '@ValenceLabs/core/components/ListRow/listWordsStyles';
 
-/** One setting said in two lines and answered on the right, with the control moving beneath the words when there isn't room beside them. */
+/** One setting said in two lines and answered on the right, with the control moving beneath the words when there isn't room beside them, unless it's inline, or something such as an avatar leading. */
 const ListRow = ({
   title,
   description,
   icon: Icon,
+  media,
+  inline = false,
   children,
   marked = false,
   className,
 }: ListRowProps) => {
   const named = useId();
   return (
-    <div className={cn(listRowStyles(), className)} data-marked={marked ? '' : undefined}>
+    <div className={cn(listRowStyles({ inline }), className)} data-marked={marked ? '' : undefined}>
       {Icon === undefined ? null : <Icon aria-hidden="true" />}
+      {media === undefined ? null : <div className="flex shrink-0">{media}</div>}
       <div className={listWordsStyles()}>
         <p id={named} className={listTitleStyles()}>
           {title}
@@ -29,7 +32,11 @@ const ListRow = ({
       </div>
       {children === undefined ? null : (
         <div
-          className="flex min-w-0 flex-[0_1_auto] items-center justify-end gap-2 [@container(max-width:520px)]:has-[:not(.v-switch,.v-switch_*)]:flex-[1_1_100%] [@container(max-width:520px)]:has-[:not(.v-switch,.v-switch_*)]:justify-stretch [@container(max-width:520px)]:has-[:not(.v-switch,.v-switch_*)]:*:flex-1!"
+          className={cn(
+            'flex min-w-0 flex-[0_1_auto] items-center justify-end gap-2',
+            !inline &&
+              '[@container(max-width:520px)]:has-[:not(.v-switch,.v-switch_*)]:flex-[1_1_100%] [@container(max-width:520px)]:has-[:not(.v-switch,.v-switch_*)]:justify-stretch [@container(max-width:520px)]:has-[:not(.v-switch,.v-switch_*)]:*:flex-1!',
+          )}
           role="group"
           aria-labelledby={named}
         >

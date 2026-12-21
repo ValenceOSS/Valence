@@ -94,7 +94,7 @@ describe('handing out a link', () => {
     draw();
 
     expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
-    expect(screen.getByText('Share', { selector: 'span' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
   it('says plainly what the link lets somebody do', () => {
@@ -183,7 +183,7 @@ describe('sharing an episode', () => {
     drawProgramme();
 
     expect(screen.getByRole('heading', { name: 'The Bear' })).toBeInTheDocument();
-    expect(screen.getByText('Share', { selector: 'span' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
   it('shares the whole programme, without an episode being involved at all', async () => {
@@ -207,10 +207,8 @@ describe('sharing an episode', () => {
   it('shares the whole programme when that is what was chosen', async () => {
     draw(episode);
 
-    await userEvent.click(screen.getByRole('button', { name: /What to share/ }));
-    await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'The whole programme' }),
-    );
+    await userEvent.click(screen.getByRole('combobox', { name: /What to share/ }));
+    await userEvent.click(await screen.findByRole('option', { name: 'The whole programme' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create share link' }));
 
     await waitFor(() => {
