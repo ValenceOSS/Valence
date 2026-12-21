@@ -9,6 +9,8 @@ type PartyWords = {
   invitation: string;
   intro: string;
   start: string;
+  leaveQuestion: string;
+  othersCarryOn: string;
 };
 
 const PARTY_WORDS: Readonly<Record<PartyKind, PartyWords>> = {
@@ -20,6 +22,8 @@ const PARTY_WORDS: Readonly<Record<PartyKind, PartyWords>> = {
     invitation: say('common.partyPanel.anyoneHereCanWatchAlong'),
     intro: say('common.partyMenu.watchThisWithOtherPeopleHere'),
     start: say('common.partyMenu.startAWatchParty'),
+    leaveQuestion: say('common.partyPanel.leaveTheWatchParty'),
+    othersCarryOn: say('common.partyPanel.everyoneElseKeepsWatching'),
   },
   listen: {
     title: say('common.listeningParty'),
@@ -29,6 +33,8 @@ const PARTY_WORDS: Readonly<Record<PartyKind, PartyWords>> = {
     invitation: say('common.partyPanel.anyoneHereCanListenAlong'),
     intro: say('common.listeningPartyPanel.everybodyHearsWhatYouPlayWhere'),
     start: say('common.listeningPartyPanel.startAListeningParty'),
+    leaveQuestion: say('common.partyPanel.leaveTheListeningParty'),
+    othersCarryOn: say('common.partyPanel.everyoneElseKeepsListening'),
   },
 };
 

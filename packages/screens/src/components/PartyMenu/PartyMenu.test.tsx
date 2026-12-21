@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { PartyMenu } from './PartyMenu';
@@ -199,6 +199,20 @@ describe('PartyMenu', () => {
     await actor.click(await screen.findByRole('menuitem', { name: /Remove Sam from the party/ }));
 
     expect(onRemove).toHaveBeenCalledWith('sam');
+  });
+
+  it('lets somebody leave from the open menu once they say they mean it', async () => {
+    const actor = userEvent.setup();
+    const onLeave = vi.fn();
+
+    render(<PartyMenu party={party()} meConnectionId="sam" onLeave={onLeave} />);
+    await openIt(actor, /Watch party/);
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+
+    const asking = await screen.findByRole('alertdialog', { name: 'Leave the watch party?' });
+    await actor.click(within(asking).getByRole('button', { name: 'Leave' }));
+
+    expect(onLeave).toHaveBeenCalled();
   });
 
   it('sets a display name so devtools can identify it', () => {

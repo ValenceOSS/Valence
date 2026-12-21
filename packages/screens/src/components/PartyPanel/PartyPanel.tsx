@@ -12,6 +12,7 @@ import {
 } from '@keyline-icons/react/fill';
 import { useEffect, useState } from 'react';
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
@@ -218,6 +219,7 @@ const PartyPanel = ({
 }: PartyPanelProps) => {
   const { copied: hasCopied, markCopied } = useCopied();
   const [password, setPassword] = useState('');
+  const [isLeaving, setIsLeaving] = useState(false);
   const [asked, setAsked] = useState<readonly string[]>([]);
   const me = party.members.find((member) => member.connectionId === meConnectionId);
   const timekeeper = party.members.find((member) => member.connectionId === party.timekeeperId);
@@ -230,6 +232,14 @@ const PartyPanel = ({
   const elsewhere = whoCanBeAsked(party, people);
 
   const hasChat = party.chatIsOn && onWrite !== undefined;
+  const others = party.members.filter((member) => member.connectionId !== meConnectionId);
+  const [nextHost] = others;
+  const afterLeaving =
+    nextHost === undefined
+      ? say('common.partyPanel.youAreTheOnlyOneHere')
+      : me?.role === 'host'
+        ? say('common.partyPanel.nameBecomesTheHost', { name: nextHost.name })
+        : words.othersCarryOn;
   const isHost = me?.role === 'host';
   const mayInvite = mayAsk && onAsk !== undefined && elsewhere.length > 0;
 
@@ -237,9 +247,7 @@ const PartyPanel = ({
     <section className="flex w-[22rem] max-w-full flex-col gap-3 text-text">
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h2 className="m-0 text-[15px] font-semibold tracking-[-0.01em]">
-            {say('common.partyMenu.watchParty')}
-          </h2>
+          <h2 className="m-0 text-[15px] font-semibold tracking-[-0.01em]">{words.title}</h2>
           <p className="m-0 flex min-w-0 items-center gap-1.5 text-xs text-muted">
             <span className="shrink-0">
               {sayCount('common.partyPanel.countInTheParty', party.members.length)}
@@ -268,10 +276,28 @@ const PartyPanel = ({
             size="xs"
             icon={DoorOpenFilledIcon}
             morph={false}
-            onClick={onLeave}
+            onClick={() => {
+              setIsLeaving(true);
+            }}
           >
             {say('common.partyPanel.leave')}
           </Button>
+        )}
+
+        {onLeave === undefined ? null : (
+          <AlertDialog
+            open={isLeaving}
+            onOpenChange={setIsLeaving}
+            title={words.leaveQuestion}
+            detail={afterLeaving}
+            confirmLabel={say('common.partyPanel.leave')}
+            dismissLabel={say('common.cancel')}
+            destructive
+            onConfirm={() => {
+              setIsLeaving(false);
+              onLeave();
+            }}
+          />
         )}
       </header>
 
@@ -325,7 +351,7 @@ const PartyPanel = ({
 
       <Tabs defaultValue="people" className="flex min-h-0 flex-col gap-3">
         {!hasChat && !isHost ? null : (
-          <TabList label={say('common.partyMenu.watchParty')} look="segmented" size="sm" fill>
+          <TabList label={words.title} look="segmented" size="sm" fill>
             <Tab value="people">{say('common.people')}</Tab>
             {hasChat ? <Tab value="chat">{say('common.partyChat.chat')}</Tab> : null}
             {isHost ? <Tab value="settings">{say('common.settings')}</Tab> : null}

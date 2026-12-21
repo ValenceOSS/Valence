@@ -6167,6 +6167,16 @@
     "text": "Everyone can scrub",
     "context": "The label of a switch in the party panel."
   },
+  {
+    "handler": "common.partyPanel.everyoneElseKeepsListening",
+    "text": "Everyone else keeps listening. You can come back with the invite link.",
+    "context": "Said when somebody leaves a listening party that others are still in."
+  },
+  {
+    "handler": "common.partyPanel.everyoneElseKeepsWatching",
+    "text": "Everyone else keeps watching. You can come back with the invite link.",
+    "context": "Said when somebody leaves a watch party that others are still in."
+  },
   { "handler": "common.partyPanel.guest", "text": "Gæst", "context": "Shown in the party panel." },
   { "handler": "common.partyPanel.host", "text": "Vært", "context": "Shown in the party panel." },
   {
@@ -6178,6 +6188,16 @@
     "handler": "common.partyPanel.leave",
     "text": "Forlad",
     "context": "Text shown in the party panel."
+  },
+  {
+    "handler": "common.partyPanel.leaveTheListeningParty",
+    "text": "Leave the listening party?",
+    "context": "The question asked before somebody leaves a listening party, in case they pressed Leave by accident."
+  },
+  {
+    "handler": "common.partyPanel.leaveTheWatchParty",
+    "text": "Leave the watch party?",
+    "context": "The question asked before somebody leaves a watch party, in case they pressed Leave by accident."
   },
   {
     "handler": "common.partyPanel.listening",
@@ -6198,6 +6218,11 @@
     "handler": "common.partyPanel.membersFromServer",
     "text": "Members from {server}",
     "context": "Heading over the people from one linked server in a watch party's invite list. {server} is that server's name."
+  },
+  {
+    "handler": "common.partyPanel.nameBecomesTheHost",
+    "text": "{name} becomes the host and everyone else carries on. You can come back with the invite link.",
+    "context": "Said when the host leaves a party; {name} is the member who takes over as host."
   },
   {
     "handler": "common.partyPanel.nameYou",
@@ -6268,6 +6293,11 @@
     "handler": "common.partyPanel.waitingForPeopleToCatchUp.other",
     "text": "Venter på, at {count} personer indhenter",
     "context": "In a watch party, how many people the others are waiting for before playing on. Only shown for two or more; one person is named instead."
+  },
+  {
+    "handler": "common.partyPanel.youAreTheOnlyOneHere",
+    "text": "You’re the only one here, so the party ends.",
+    "context": "Said when the last person in a party is about to leave it."
   },
   {
     "handler": "common.partyPasswordDialog.join",

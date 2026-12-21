@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { PartyPanel } from './PartyPanel';
@@ -251,14 +251,62 @@ describe('PartyPanel', () => {
     expect(onLoosen).toHaveBeenCalledWith({ everyoneMaySeek: false });
   });
 
-  it('offers a way out', async () => {
+  it('asks before letting somebody go, so a stray press does not drop them out', async () => {
     const actor = userEvent.setup({ delay: null });
     const onLeave = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="sam" onLeave={onLeave} />);
     await actor.click(screen.getByRole('button', { name: 'Leave' }));
 
+    const asking = await screen.findByRole('alertdialog', { name: 'Leave the watch party?' });
+
+    expect(asking).toHaveTextContent('Everyone else keeps watching.');
+    expect(onLeave).not.toHaveBeenCalled();
+
+    await actor.click(within(asking).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    });
+
+    expect(onLeave).not.toHaveBeenCalled();
+
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+    const again = await screen.findByRole('alertdialog', { name: 'Leave the watch party?' });
+
+    await actor.click(within(again).getByRole('button', { name: 'Leave' }));
+
     expect(onLeave).toHaveBeenCalled();
+  });
+
+  it('tells the host who takes over if they leave', async () => {
+    const actor = userEvent.setup({ delay: null });
+
+    render(<PartyPanel party={party()} meConnectionId="dan" onLeave={vi.fn()} />);
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+
+    expect(await screen.findByRole('alertdialog')).toHaveTextContent('Sam becomes the host');
+  });
+
+  it('tells the last one there that leaving ends the party', async () => {
+    const actor = userEvent.setup({ delay: null });
+
+    render(
+      <PartyPanel party={party({ members: [member()] })} meConnectionId="dan" onLeave={vi.fn()} />,
+    );
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+
+    expect(await screen.findByRole('alertdialog')).toHaveTextContent('so the party ends');
+  });
+
+  it('speaks of leaving a listening party in a party for listening together', async () => {
+    const actor = userEvent.setup({ delay: null });
+
+    render(<PartyPanel party={party({ kind: 'listen' })} meConnectionId="sam" onLeave={vi.fn()} />);
+    await actor.click(screen.getByRole('button', { name: 'Leave' }));
+
+    expect(
+      await screen.findByRole('alertdialog', { name: 'Leave the listening party?' }),
+    ).toHaveTextContent('Everyone else keeps listening.');
   });
 
   it('shows the link that puts somebody else in the party', () => {
