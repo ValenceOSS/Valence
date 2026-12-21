@@ -260,8 +260,6 @@ const COUNTED_KEYS = [
   'server.webhooks.notice.librariesScanned',
   'server.webhooks.notice.libraryAdded',
   'server.webhooks.notice.titleEpisodes',
-  'tv.account.asksAfterEpisodes',
-  'tv.account.librariesShownOfTotal',
   'tv.askPage.courEpisodes',
   'tv.askPage.seasonEpisodes',
   'ui.countMark.plusCount',

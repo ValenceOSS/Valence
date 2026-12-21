@@ -1,6 +1,7 @@
 import { switchProfile } from '@ValenceClient/profiles/switchProfile';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLayoutEffect, useRef, useState } from 'react';
+import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
 import type { ComponentRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -55,15 +56,17 @@ import { useScrollMemory } from '@ValenceMobile/components/TheAccount/useScrollM
 import { AFaceChooser } from '@ValenceMobile/components/TheAccount/components/AFaceChooser/AFaceChooser';
 import { ACardGlow } from '@ValenceMobile/components/ACardGlow/ACardGlow';
 import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
+import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
 import { CARD_GOES_BACK } from '@ValenceMobile/components/APageStack/CARD_GOES_BACK';
 import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
 import { TheDownloads } from '@ValenceMobile/components/TheDownloads/TheDownloads';
+import { DOWNLOAD_KINDS } from '@ValenceMobile/components/TheDownloads/DOWNLOAD_KINDS';
 import { ARequestsList } from '@ValenceMobile/components/TheRequests/components/ARequestsList/ARequestsList';
 import { ANotificationsList } from '@ValenceMobile/components/TheNotifications/components/ANotificationsList/ANotificationsList';
 import { AnAccountPanel } from '@ValenceMobile/components/TheAccount/components/AnAccountPanel/AnAccountPanel';
 import { useAccountPanelHead } from '@ValenceMobile/components/TheAccount/useAccountPanelHead';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
+import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
 import type { TheAccountProps } from './TheAccount.types';
 import { say } from '@ValenceI18n/say';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
@@ -71,6 +74,8 @@ import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 
 const FACE = 132;
+
+const SHORT_FACE = 100;
 
 const LINES_FROM = 50;
 
@@ -92,8 +97,8 @@ const styles = StyleSheet.create({
  * own colour, their picture in a ring of glass that opens the quick face chooser, their name large
  * and how long they have been watching; then the account in see-through grouped lists, one line a
  * row — their own things first, saying how each stands, then their preferences, then the rest, and
- * the server in use with the ways out. Each part rises into place a moment after the one above it, and the light
- * behind comes up as it opens and again as a new face lands.
+ * the server in use with the ways out. Each part rises into place a moment after the one above it,
+ * and the light behind comes up as it opens and again as a new face lands.
  *
  * A part of the account opens in the same card rather than a new one: the face springs up into the
  * top right corner, the name gives way to the part's own, and the lists slide away to the left as
@@ -127,6 +132,7 @@ const TheAccount = ({
   onRead,
 }: TheAccountProps) => {
   const watching = useQuery(profileQueries.watching());
+  const face = (useIsShortScreen() ? SHORT_FACE : FACE) * useHowLargeToDraw();
   const server = useQuery(aboutQueries.server());
   const inbox = useQuery(notificationQueries.inbox());
   const requests = useQuery({
@@ -179,6 +185,11 @@ const TheAccount = ({
   }, [tuck, tucked]);
 
   const head = useAccountPanelHead(panel ?? 'profile');
+  const downloadKind = DOWNLOAD_KINDS.find((kind) => panel === `downloads:${kind}`);
+  const downloadedShow =
+    panel?.startsWith('downloads:shows:') === true
+      ? panel.slice('downloads:shows:'.length)
+      : undefined;
 
   /**
    * Opens a part of the account in this card, or goes back to the account itself: which way it
@@ -303,15 +314,15 @@ const TheAccount = ({
                   : { detail: say('common.watchingSince', { when: since }) })}
                 inRing={
                   <View style={isFaceAway ? styles.away : null}>
-                    <AFace profile={profile} side={FACE} isUnmarked />
+                    <AFace profile={profile} side={face} isUnmarked isBare />
                   </View>
                 }
                 ringMark={
                   profile.isKids && !isFaceAway ? (
-                    <AFaceMarks profile={profile} side={FACE} />
+                    <AFaceMarks profile={profile} side={face} />
                   ) : undefined
                 }
-                side={FACE}
+                side={face}
                 discRef={disc}
                 {...(panel === null && !mayChangeSettings
                   ? {}
@@ -348,7 +359,36 @@ const TheAccount = ({
               <ACardGlow lit={lit} headAt={headAt - pageAt} startsLit={hasMoved} />
             )}
             {panel === 'downloads' ? (
-              <TheDownloads isBare onWatch={onWatchHeld} onPlaying={onPlaying} />
+              <TheDownloads
+                isBare
+                onWatch={onWatchHeld}
+                onPlaying={onPlaying}
+                onOpenKind={(kind) => {
+                  onOpen(`downloads:${kind}`);
+                }}
+              />
+            ) : downloadKind !== undefined ? (
+              <TheDownloads
+                isBare
+                kind={downloadKind}
+                onWatch={onWatchHeld}
+                onPlaying={onPlaying}
+                {...(downloadKind === 'shows'
+                  ? {
+                      onOpenShow: (show: string) => {
+                        onOpen(`downloads:shows:${show}`);
+                      },
+                    }
+                  : {})}
+              />
+            ) : downloadedShow !== undefined ? (
+              <TheDownloads
+                isBare
+                kind="shows"
+                show={downloadedShow}
+                onWatch={onWatchHeld}
+                onPlaying={onPlaying}
+              />
             ) : panel === 'requests' && onAsk !== undefined ? (
               <ARequestsList onAsk={onAsk} />
             ) : panel === 'inbox' ? (
@@ -512,7 +552,7 @@ const TheAccount = ({
                   <AGroup title={say('common.server')} isSeeThrough lineFrom={LINES_FROM}>
                     <AnAccountRow
                       icon={Server}
-                      says={say('common.useADifferentServer')}
+                      says={say('common.changeServerButton')}
                       {...(address === null ? {} : { value: address })}
                       onPress={onElsewhere}
                     />

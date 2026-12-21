@@ -3,11 +3,12 @@ import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { RING_WIDTH } from '@ValenceMobile/components/AGlassRing/RING_WIDTH';
+import { glassOf } from '@ValenceNative/pictures/glassOf';
 import type { AGlassRingProps } from './AGlassRing.types';
 
 const styles = StyleSheet.create({
   disc: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  ring: { borderWidth: StyleSheet.hairlineWidth, padding: RING_WIDTH },
+  ring: { borderWidth: StyleSheet.hairlineWidth },
 });
 
 /**
@@ -15,21 +16,23 @@ const styles = StyleSheet.create({
  * edge, as a profile's face is shown large.
  *
  * @param side - How wide the disc is, the ring adding a little either side.
+ * @param band - How wide the band of glass is.
  * @param discRef - Given the disc, to measure where the face is on the screen.
  * @param children - The face.
  */
-const AGlassRing = ({ side, discRef, children }: AGlassRingProps) => {
+const AGlassRing = ({ side, band = RING_WIDTH, discRef, children }: AGlassRingProps) => {
   const colours = useTheColours();
-  const isDark = colours.surface === theColours.dark.surface;
+  const glass = glassOf(colours.surface === theColours.dark.surface);
 
   return (
     <View
       style={[
         styles.ring,
         {
-          backgroundColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.55)',
-          borderColor: isDark ? 'rgba(255, 255, 255, 0.32)' : 'rgba(255, 255, 255, 0.9)',
-          borderRadius: side / 2 + RING_WIDTH,
+          backgroundColor: glass.band,
+          borderColor: glass.edge,
+          borderRadius: side / 2 + band,
+          padding: band,
         },
       ]}
     >

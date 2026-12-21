@@ -1,6 +1,6 @@
 import { isStillThere } from '@ValenceServer/visibility/isStillThere';
 import { randomUUID } from 'node:crypto';
-import { and, desc, eq, isNotNull } from 'drizzle-orm';
+import { and, desc, eq, isNotNull, sql } from 'drizzle-orm';
 import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
@@ -77,7 +77,13 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
         .from(hidden)
         .leftJoin(mediaItem, and(eq(mediaItem.id, hidden.mediaItemId), isStillThere()))
         .leftJoin(series, eq(series.id, hidden.seriesId))
-        .leftJoin(library, eq(library.id, hidden.libraryId))
+        .leftJoin(
+          library,
+          eq(
+            library.id,
+            sql`coalesce(${hidden.libraryId}, ${mediaItem.libraryId}, ${series.libraryId})`,
+          ),
+        )
         .where(eq(hidden.profileId, profileId))
         .orderBy(desc(hidden.hiddenAt))
         .limit(LIMIT);
@@ -113,8 +119,8 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
                 : found.kind === 'series'
                   ? (covers.get(found.subjectId) ?? null)
                   : null,
-            libraryKind: found.kind === 'library' ? row.libraryKind : null,
-            libraryFlavour: found.kind === 'library' ? row.libraryFlavour : null,
+            libraryKind: row.libraryKind,
+            libraryFlavour: row.libraryFlavour,
           },
         ];
       });

@@ -9,12 +9,18 @@ import { TheParentalControls } from '@ValenceMobile/components/TheAccount/compon
 import { TheScreenTime } from '@ValenceMobile/components/TheAccount/components/TheScreenTime/TheScreenTime';
 import { TheManagedProfile } from '@ValenceMobile/components/TheAccount/components/TheManagedProfile/TheManagedProfile';
 import { TheDevices } from '@ValenceMobile/components/TheAccount/components/TheDevices/TheDevices';
+import { TheDevice } from '@ValenceMobile/components/TheAccount/components/TheDevice/TheDevice';
+import { SignInATelevision } from '@ValenceMobile/components/TheAccount/components/TheDevices/components/SignInATelevision/SignInATelevision';
 import { TheHidden } from '@ValenceMobile/components/TheAccount/components/TheHidden/TheHidden';
+import { TheHiddenKind } from '@ValenceMobile/components/TheAccount/components/TheHiddenKind/TheHiddenKind';
+import { LibraryKindSchema } from '@ValenceContracts/schemas/Library';
 import { TheHomeChoices } from '@ValenceMobile/components/TheAccount/components/TheHomeChoices/TheHomeChoices';
 import { TheHistory } from '@ValenceMobile/components/TheAccount/components/TheHistory/TheHistory';
 import { TheShares } from '@ValenceMobile/components/TheAccount/components/TheShares/TheShares';
 import { TheApiKeys } from '@ValenceMobile/components/TheAccount/components/TheApiKeys/TheApiKeys';
-import { TheAppPasswords } from '@ValenceMobile/components/TheAccount/components/TheAppPasswords/TheAppPasswords';
+import { AnAppPasswordPlugin } from '@ValenceMobile/components/TheAccount/components/AnAppPasswordPlugin/AnAppPasswordPlugin';
+import { ThePasskeys } from '@ValenceMobile/components/TheAccount/components/ThePasskeys/ThePasskeys';
+import { TheTwoFactor } from '@ValenceMobile/components/TheAccount/components/TheTwoFactor/TheTwoFactor';
 import { TheSecurity } from '@ValenceMobile/components/TheAccount/components/TheSecurity/TheSecurity';
 import { TheProfile } from '@ValenceMobile/components/TheAccount/components/TheProfile/TheProfile';
 import { TheSeasonalRows } from '@ValenceMobile/components/TheAccount/components/TheSeasonalRows/TheSeasonalRows';
@@ -29,8 +35,9 @@ import { say } from '@ValenceI18n/say';
 /**
  * What one part of the account holds, wherever it is drawn: its security and keys, the devices
  * signed in, the history, how the app looks on this phone, how playback behaves, what shows on the
- * home page, what is hidden, the share links, who the profile is, or a plugin's page. A plugin's page goes back by itself, saying why, when an
- * administrator turns the plugin off or removes it while it is open.
+ * home page, what is hidden, the share links, who the profile is, or a plugin's page. A plugin's
+ * page goes back by itself, saying why, when an administrator turns the plugin off or removes it
+ * while it is open.
  *
  * @param panel - Which part, by its panel id.
  * @param onBack - Told to go back, where a plugin's page is taken away or a profile is removed.
@@ -40,10 +47,14 @@ import { say } from '@ValenceI18n/say';
  */
 const AnAccountPanel = ({ panel, onBack, onOpen, onWatch, onRead }: AnAccountPanelProps) => {
   const [kind, profileId, part] = panel.split(':');
+  const hiddenKind = LibraryKindSchema.safeParse(profileId);
   const pluginPage = pluginPageOf(panel);
   const contributions = useQuery(pluginQueries.contributions());
   const pluginName =
     contributions.data?.pages.find((page) => page.pluginId === pluginPage?.pluginId)?.pluginName ??
+    say('common.thatPlugin');
+  const appPluginName = (pluginId: string) =>
+    contributions.data?.apps.find((app) => app.pluginId === pluginId)?.pluginName ??
     say('common.thatPlugin');
 
   usePluginWithdrawn(pluginPage?.pluginId ?? null, (change) => {
@@ -54,11 +65,19 @@ const AnAccountPanel = ({ panel, onBack, onOpen, onWatch, onRead }: AnAccountPan
   return pluginPage !== null ? (
     <APluginPage key={panel} pluginId={pluginPage.pluginId} pageId={pluginPage.pageId} />
   ) : panel === 'security' ? (
-    <>
-      <TheSecurity />
-      <TheApiKeys />
-      <TheAppPasswords />
-    </>
+    <TheSecurity
+      onOpen={(next) => {
+        onOpen(`security:${next}`);
+      }}
+    />
+  ) : panel === 'security:twoFactor' ? (
+    <TheTwoFactor />
+  ) : panel === 'security:passkeys' ? (
+    <ThePasskeys />
+  ) : panel === 'security:apiKeys' ? (
+    <TheApiKeys />
+  ) : kind === 'security' && profileId === 'appPasswords' && part !== undefined ? (
+    <AnAppPasswordPlugin key={part} pluginId={part} pluginName={appPluginName(part)} />
   ) : panel === 'profiles' ? (
     <TheProfiles
       onOpen={(chosen) => {
@@ -93,7 +112,15 @@ const AnAccountPanel = ({ panel, onBack, onOpen, onWatch, onRead }: AnAccountPan
       }}
     />
   ) : panel === 'devices' ? (
-    <TheDevices />
+    <TheDevices
+      onOpen={(next) => {
+        onOpen(`devices:${next}`);
+      }}
+    />
+  ) : panel === 'devices:television' ? (
+    <SignInATelevision />
+  ) : kind === 'devices' && profileId !== undefined ? (
+    <TheDevice key={profileId} deviceId={profileId} onGone={onBack} />
   ) : panel === 'history' ? (
     <TheHistory onWatch={onWatch} onRead={onRead} />
   ) : panel === 'appearance' ? (
@@ -109,7 +136,13 @@ const AnAccountPanel = ({ panel, onBack, onOpen, onWatch, onRead }: AnAccountPan
       <TheHomeChoices />
     </>
   ) : panel === 'hidden' ? (
-    <TheHidden />
+    <TheHidden
+      onOpen={(next) => {
+        onOpen(`hidden:${next}`);
+      }}
+    />
+  ) : kind === 'hidden' && hiddenKind.success ? (
+    <TheHiddenKind key={hiddenKind.data} kind={hiddenKind.data} />
   ) : panel === 'shares' ? (
     <TheShares />
   ) : (

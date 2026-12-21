@@ -20,6 +20,7 @@ import { CARDS_ARE_SHEETS } from '@ValenceMobile/components/APageStack/CARDS_ARE
 import { PLACE } from '@ValenceMobile/components/APageStack/PLACE';
 import { howEachIsKept } from '@ValenceMobile/components/APageStack/howEachIsKept';
 import { stackAfter } from '@ValenceMobile/components/APageStack/stackAfter';
+import { TheAskingSheet } from '@ValenceMobile/components/TheAskingSheet/TheAskingSheet';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
 import type { ACardMotion } from '@ValenceMobile/components/APageStack/components/ACardLayer/ACardLayer.types';
@@ -185,38 +186,39 @@ const named = (
 /**
  * The pages somebody has opened, one over another, moved between as an iPhone moves between them: a
  * page opened slides in from the right while the one beneath it drifts a little left and dims, and
- * going back runs the same the other way. The way back can also be dragged from the left edge, which
- * follows the finger, and goes back or springs home depending on how far and how fast it was let go.
- * A page that holds its edge — a book being read, whose pages are swiped — is left only by its own
- * way back, so a swipe meant to turn a page never closes the book.
+ * going back runs the same the other way. The way back can also be dragged from the left edge,
+ * which follows the finger, and goes back or springs home depending on how far and how fast it was
+ * let go. A page that holds its edge — a book being read, whose pages are swiped — is left only by
+ * its own way back, so a swipe meant to turn a page never closes the book.
  *
  * A page that rises — the music player — comes up from below instead, over a page that stays put,
- * once it has been drawn, so the work of drawing it is not done in the frames it should be moving in,
- * and can be dragged back down from anywhere on it that does not scroll or slide on its own.
+ * once it has been drawn, so the work of drawing it is not done in the frames it should be moving
+ * in, and can be dragged back down from anywhere on it that does not scroll or slide on its own.
  *
  * A page drawn as a card — a title — rises from below to stop just short of the status bar, its top
- * corners rounded, and below the clock even where the screen keeps no room at its top for it, as the
- * open inside of a folding phone does not, while the page it opened over shrinks back and dims beneath it, as a sheet does on
- * an iPhone; dragging it down follows the finger and lets the page beneath grow back with it. A card
- * swapped for another keeps its place, and its content slides across inside it: the new one in from
- * the right going deeper, the old one away to the right coming back. A small pill at its top says it
- * can be dragged down.
+ * corners rounded, and below the clock even where the screen keeps no room at its top for it, as
+ * the open inside of a folding phone does not, while the page it opened over shrinks back and dims
+ * beneath it, as a sheet does on an iPhone; dragging it down follows the finger and lets the page
+ * beneath grow back with it. A card swapped for another keeps its place, and its content slides
+ * across inside it: the new one in from the right going deeper, the old one away to the right
+ * coming back. A small pill at its top says it can be dragged down.
  *
- * A page swapped for another in its place — a title found already in the library, opened in place of
- * the page that would have asked for it — takes over where the one it replaced stood, sliding in if
- * that one still was, rather than starting again off to the side.
+ * A page swapped for another in its place — a title found already in the library, opened in place
+ * of the page that would have asked for it — takes over where the one it replaced stood, sliding in
+ * if that one still was, rather than starting again off to the side.
  *
  * Every page stays mounted beneath the one on top, so going back returns to it as it was left,
  * scrolled where it was scrolled; only the top one is told it is on top, so the rest can stop
  * playing. The page beneath the top one stays live, so a swipe can reveal it, and every page below
- * that is frozen and taken off the screen natively until it is gone back to, so it neither draws nor
- * renders again while it is covered. Fingers are followed and pages moved on the interface thread.
- * Where somebody has asked their phone for less motion, pages cross-fade instead of sliding.
+ * that is frozen and taken off the screen natively until it is gone back to, so it neither draws
+ * nor renders again while it is covered. Fingers are followed and pages moved on the interface
+ * thread. Where somebody has asked their phone for less motion, pages cross-fade instead of
+ * sliding.
  *
  * @param pages - The pages, bottom first; the first is what everything opens over.
  * @param onBack - Told somebody dragged the top page away.
- * @param onStepBack - Told somebody swiped a card back to the one it took the place of, which a card
- *   can be swiped back to only where this is given.
+ * @param onStepBack - Told somebody swiped a card back to the one it took the place of, which a
+ *   card can be swiped back to only where this is given.
  * @param cover - What covers everything while it is up, such as a film playing, drawn over a sheet
  *   where one is open so the sheet does not hide it.
  */
@@ -248,6 +250,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
     onBack: () => void;
   }>({ top: null, topPlace: null, beneathPlace: null, height: 0, onBack });
   const cardInsets = useMemo(() => ({ ...insets, top: 0 }), [insets]);
+  const sheetInsets = useMemo(() => ({ ...insets, top: 0, left: 0, right: 0 }), [insets]);
 
   if (held.pages !== pages) {
     const gone = held.pages.at(-1) ?? null;
@@ -704,14 +707,15 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
 
   /**
    * Draws a card's pages: the one it shows; the last few it took the place of, kept beneath it so
-   * going back finds them as they were left, the one it steps back to kept live for a swipe to reveal
-   * and the rest frozen and off the screen, while any further back are drawn afresh when gone back
-   * to, so a long run stays light; and while it is swapping one card's worth for another, the one
-   * leaving too.
+   * going back finds them as they were left, the one it steps back to kept live for a swipe to
+   * reveal and the rest frozen and off the screen, while any further back are drawn afresh when
+   * gone back to, so a long run stays light; and while it is swapping one card's worth for another,
+   * the one leaving too.
    *
    * @param page - The card's page now.
    * @param kept - How the card itself is kept.
-   * @param isInASheet - Whether it is drawn in the phone's own sheet.
+   * @param isInASheet - Whether it is drawn in the phone's own sheet, which a folding phone draws
+   *   across what it runs down its side, so a page in it keeps no room at its sides.
    * @returns Its layers.
    */
   const cardLayers = (page: AStackedPage, kept: AKeeping, isInASheet: boolean): ReactNode => {
@@ -771,7 +775,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
               width={width}
               swapping={swapping}
               peeling={peeling}
-              insets={cardInsets}
+              insets={isInASheet ? sheetInsets : cardInsets}
               isInASheet={isInASheet}
               onAtTop={cardHands.onAtTop}
               pullDown={cardHands.pullDown}
@@ -840,6 +844,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
             }}
           >
             <GestureHandlerRootView style={styles.whole}>
+              <TheAskingSheet />
               {cardLayers(shownSheet, keeping.get(shownSheet.key) ?? FROZEN, true)}
               <AGrabber />
               {overTheSheet.length === 0 && cover === undefined ? null : (
@@ -852,6 +857,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
                   onRequestClose={onBack}
                 >
                   <GestureHandlerRootView style={styles.whole}>
+                    <TheAskingSheet />
                     <GestureDetector gesture={swipeBackOverASheet}>
                       <View style={styles.whole} collapsable={false}>
                         <GestureDetector gesture={dragDownOverASheet}>

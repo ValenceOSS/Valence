@@ -99,7 +99,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
                     <span aria-hidden className="font-normal text-text-muted">
                       ·
                     </span>
-                    {say('screens.profileFace.needsAPin')}
+                    {say('screens.profileFace.pinSetupRequired')}
                     <Icon of={TriangleAlertFilledIcon} size={12} />
                   </span>
                 ) : null}

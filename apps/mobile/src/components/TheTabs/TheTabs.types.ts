@@ -1,9 +1,9 @@
 import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
 import type { ReactNode } from 'react';
-import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
 import type { ThePicture } from '@ValenceMobile/components/APicture/APicture.types';
 
 type ATabFace = {
+  id?: string;
   picture: ThePicture | null;
   backdrop: string;
   initial: string;
@@ -23,8 +23,6 @@ type TheTabsProps = {
   onSelect: (id: string) => void;
   children: ReactNode;
   above?: ReactNode;
-  onFaceAt?: (at: ARectOnScreen) => void;
-  isFaceArriving?: boolean;
   onBarHeight?: (height: number) => void;
 };
 

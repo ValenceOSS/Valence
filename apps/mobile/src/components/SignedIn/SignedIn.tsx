@@ -1,3 +1,5 @@
+import { AWayInLights } from '@ValenceMobile/components/AWayInLights/AWayInLights';
+import { AMarkAtTheTop } from '@ValenceMobile/components/AMarkAtTheTop/AMarkAtTheTop';
 import { AWhoIsWatching } from '@ValenceMobile/components/AWhoIsWatching/AWhoIsWatching';
 import { useProfileChoice } from '@ValenceClient/profiles/useProfileChoice';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
@@ -6,16 +8,10 @@ import { householdQueries } from '@ValenceClient/query/householdQueries';
 import { ASetUpTheHousehold } from '@ValenceMobile/components/ASetUpTheHousehold/ASetUpTheHousehold';
 import { AVideoRemoteBar } from '@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar';
 import { Calendar, CircleUser, Home, Search } from '@keyline-icons/react-native';
-import {
-  useCallback,
-  useContext,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import { THE_MARKS_PLACE } from '@ValenceMobile/components/ACarriedMark/THE_MARKS_PLACE';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
+import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
+import { THE_SPLASH_HOLDS_THE_MARK } from '@ValenceMobile/components/ASplash/THE_SPLASH_HOLDS_THE_MARK';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, BackHandler, StyleSheet, View } from 'react-native';
@@ -30,6 +26,7 @@ import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
+import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { thePictureFor } from '@ValenceMobile/components/AFace/thePictureFor';
 import { decideWhatFollows } from '@ValenceClient/playback/decideWhatFollows';
 import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
@@ -59,7 +56,6 @@ import { useListenAlong } from '@ValenceClient/party/useListenAlong';
 import { PARTY_NOTICE_LINGERS_MS } from '@ValenceClient/party/PARTY_NOTICE_LINGERS_MS';
 import type { PartyInvitation } from '@ValenceClient/party/readPartyInvitation';
 import { useFreshFromTheSocket } from '@ValenceClient/query/useFreshFromTheSocket';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { StillWatching } from '@ValenceMobile/components/StillWatching/StillWatching';
 import { TheMusicRemote } from '@ValenceMobile/components/TheMusicRemote/TheMusicRemote';
 import { TheVideoFollower } from '@ValenceMobile/components/TheVideoFollower/TheVideoFollower';
@@ -112,7 +108,6 @@ import type { APage, SignedInProps } from './SignedIn.types';
 import type { AStackedPage } from '@ValenceMobile/components/APageStack/APageStack.types';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import { say } from '@ValenceI18n/say';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
 import { switchProfile } from '@ValenceClient/profiles/switchProfile';
 import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
@@ -126,6 +121,8 @@ const COMES_OVER = 280;
 
 const COVER_COMES = FadeIn.duration(COMES_OVER).easing(Easing.out(Easing.cubic));
 
+const PICKER_GOES_OVER = 320;
+
 const A_SERVER = /^[a-z][a-z0-9+.-]*:\/\/[^/?#\s]+/iu;
 
 const styles = StyleSheet.create({
@@ -136,11 +133,10 @@ const styles = StyleSheet.create({
 });
 
 /**
- * Whether a page is drawn as a card — a film, a programme, a book, somebody in them, something to ask for,
- * or the account and the pages it opens — which opening
- * another card from replaces rather than stacks over, remembering it so the way back steps back to
- * it, while one drag down closes the whole run of them. Opening one the run has already shown steps
- * back to it.
+ * Whether a page is drawn as a card — a film, a programme, a book, somebody in them, something to
+ * ask for, or the account and the pages it opens — which opening another card from replaces rather
+ * than stacks over, remembering it so the way back steps back to it, while one drag down closes the
+ * whole run of them. Opening one the run has already shown steps back to it.
  *
  * @param page - The page.
  * @returns Whether it is a card.
@@ -195,11 +191,12 @@ const alreadyIn = (card: APage | undefined, page: APage): APage | undefined => {
  * address bar: a title, a programme, a person or something to ask for is laid over whatever opened
  * it, and going back takes the top one off.
  *
- * The library, search, the calendar and the account are tabs along the bottom, with no calendar for a
- * child's profile, the account opening as a card over whichever tab is showing; downloads, requests and the inbox open from it, requests
- * only for somebody this server lets ask. Anything opened from a tab covers the tabs until they go
- * back. Something asked for that has arrived opens in the library from its page, and a programme is
- * found by the series it became, since that is all a request knows of it.
+ * The library, search, the calendar and the account are tabs along the bottom, with no calendar for
+ * a child's profile, the account opening as a card over whichever tab is showing; downloads,
+ * requests and the inbox open from it, requests only for somebody this server lets ask. Anything
+ * opened from a tab covers the tabs until they go back. Something asked for that has arrived opens
+ * in the library from its page, and a programme is found by the series it became, since that is all
+ * a request knows of it.
  *
  * The player is laid over everything else rather than drawn instead of it, so what was open
  * underneath — the library, its answers and how far down it somebody had scrolled — is still there
@@ -246,12 +243,12 @@ const alreadyIn = (card: APage | undefined, page: APage): APage | undefined => {
  *
  * @param onElsewhere - Told that somebody wants to point this phone at a different server, once
  *   they are signed out of this one, or a few seconds have passed where it is slow to answer.
+ * @param litBy - Whose face they signed in with, whose colour lights the moment before who is
+ *   watching is known, as it lit the way in; nobody, for a phone that opened signed in, leaves it
+ *   unlit.
  * @param onOut - Told once they have signed out.
- * @param onFaceAt - Told where their face is shown once they are in, for it to fly to on the way
- *   in: the account tab, or their tile where the phone first asks who is watching.
- * @param isFaceArriving - Whether their face is still flying in, so the tab leaves its place empty.
  */
-const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: SignedInProps) => {
+const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   useEffect(() => {
     heldCookies.forget();
   }, []);
@@ -327,13 +324,53 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
   const lockedOut =
     screenTime.isLockedOut && screenTime.standing !== null ? screenTime.standing : null;
   const isLockedOut = lockedOut !== null;
-  const marksWay = useContext(THE_MARKS_PLACE);
   const isAppHidden =
     choice.state.kind !== 'chosen' || screenTime.isSettling || screenTime.isLockedOut;
   const isShutAway = isLockedOut || screenTime.isSettling;
   const isShut = useRef(isShutAway);
   const seen = useSharedValue(isAppHidden ? 0 : 1);
   const hiding = useAnimatedStyle(() => ({ opacity: 1 - seen.get() }));
+  const [leftFrom, setLeftFrom] = useState<readonly ViewerProfile[] | null>(null);
+  const isWaitingToBeIn = session.isPending || choice.state.kind !== 'chosen';
+  const [wasWaitingToBeIn, setWasWaitingToBeIn] = useState(isWaitingToBeIn);
+  const [isMarkLeaving, setIsMarkLeaving] = useState(false);
+
+  if (wasWaitingToBeIn !== isWaitingToBeIn) {
+    setWasWaitingToBeIn(isWaitingToBeIn);
+    setIsMarkLeaving(!isWaitingToBeIn && leftFrom === null);
+  }
+
+  useLayoutEffect(() => {
+    if (isMarkLeaving) {
+      if (!THE_SPLASH_HOLDS_THE_MARK.isHeld) {
+        THE_CARRIED.carry([MARK_TAG]);
+      }
+
+      setIsMarkLeaving(false);
+    }
+  }, [isMarkLeaving]);
+  const pickerShows = useSharedValue(1);
+  const pickerFading = useAnimatedStyle(() => ({ opacity: pickerShows.get() }));
+
+  useEffect(() => {
+    if (leftFrom === null) {
+      pickerShows.set(1);
+
+      return undefined;
+    }
+
+    pickerShows.set(
+      withTiming(0, { duration: PICKER_GOES_OVER, easing: Easing.out(Easing.cubic) }),
+    );
+
+    const gone = setTimeout(() => {
+      setLeftFrom(null);
+    }, PICKER_GOES_OVER);
+
+    return () => {
+      clearTimeout(gone);
+    };
+  }, [leftFrom, pickerShows]);
   const colours = useTheColours();
 
   useLayoutEffect(() => {
@@ -409,6 +446,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
         ? {}
         : {
             face: {
+              id: watcher.data.id,
               picture: thePictureFor(watcher.data),
               backdrop: watcher.data.colour,
               initial: profileInitial(watcher.data.name),
@@ -580,7 +618,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       return;
     }
 
-    marksWay.letGo();
+    THE_CARRIED.letGo(MARK_TAG);
     setPages([]);
     leaveTheParty();
     setListenInvitation(null);
@@ -590,7 +628,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     setWatchingHeld(null);
     setIsRunningLow(false);
     stopWatchingIt();
-  }, [isLockedOut, marksWay, leaveTheParty, stopWatchingIt]);
+  }, [isLockedOut, leaveTheParty, stopWatchingIt]);
 
   const goBack = useRef<() => boolean>(() => false);
 
@@ -675,14 +713,14 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
   const latest = useRef<(TheWaysOut & { onOut: () => void; onElsewhere: () => void }) | null>(null);
 
   const leave = useCallback(() => {
-    heldCookies.forget();
     void stopWakingThisPhone()
       .catch(() => undefined)
       .then(() => signOut())
-      .then(forgetThePictures)
       .then(() => {
         latest.current?.onOut();
-      });
+      })
+      .catch(() => undefined)
+      .then(forgetThePictures);
   }, []);
 
   const isLeaving = useRef(false);
@@ -839,31 +877,45 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     [ways, mayRequest, searchSide],
   );
 
-  if (session.isPending) {
-    return (
-      <Screen centres>
-        <ASpinner />
-      </Screen>
-    );
-  }
-
-  if (choice.state.kind === 'reading') {
-    return (
-      <Screen centres>
-        <ASpinner />
-      </Screen>
-    );
-  }
-
-  if (choice.state.kind === 'choosing') {
-    return (
+  /**
+   * Draws who is watching over everything, and goes on drawing it for a moment once somebody chose,
+   * fading it away over the library as the library comes in, so the one becomes the other rather
+   * than the picker vanishing. It is the same picker throughout, so the page it was on, a PIN as
+   * often as not, is the page that fades.
+   *
+   * @param profiles - The profiles it shows.
+   * @param isLeaving - Whether somebody has chosen and it is fading away.
+   * @returns The picker, as the top layer.
+   */
+  const picker = (profiles: readonly ViewerProfile[], isLeaving: boolean) => (
+    <Reanimated.View
+      key="picker"
+      style={[styles.over, pickerFading]}
+      pointerEvents={isLeaving ? 'none' : 'auto'}
+    >
       <AWhoIsWatching
-        profiles={choice.state.profiles}
-        onChosen={choice.chose}
+        profiles={profiles}
+        onChosen={() => {
+          if (!isLeaving) {
+            setLeftFrom(profiles);
+            choice.chose();
+          }
+        }}
         onSignOut={leave}
-        {...(onFaceAt === undefined ? {} : { onFaceAt })}
-        isFaceArriving={isFaceArriving}
       />
+    </Reanimated.View>
+  );
+
+  if (session.isPending || choice.state.kind === 'reading' || choice.state.kind === 'choosing') {
+    return (
+      <View style={styles.whole}>
+        {!session.isPending && choice.state.kind === 'choosing' ? (
+          picker(choice.state.profiles, false)
+        ) : litBy === null ? null : (
+          <AWayInLights profile={litBy} />
+        )}
+        <AMarkAtTheTop key="markAtTheTop" />
+      </View>
     );
   }
 
@@ -1079,8 +1131,6 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
 
           setPart(id);
         }}
-        {...(onFaceAt === undefined ? {} : { onFaceAt })}
-        isFaceArriving={isFaceArriving}
         onBarHeight={setTabsHigh}
         above={
           <View style={styles.above}>
@@ -1157,6 +1207,8 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
         />
       ) : null}
       <AnAnnouncement />
+      {leftFrom === null ? null : picker(leftFrom, true)}
+      {isMarkLeaving ? <AMarkAtTheTop key="markAtTheTop" /> : null}
     </View>
   );
 };

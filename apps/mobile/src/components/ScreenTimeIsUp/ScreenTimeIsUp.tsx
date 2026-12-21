@@ -3,7 +3,6 @@ import { StyleSheet, View } from 'react-native';
 import { Plus } from '@keyline-icons/react-native';
 import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
 import { useGivingMoreTime } from '@ValenceClient/screenTime/useGivingMoreTime';
-import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
 import { ADurationWheels } from '@ValenceMobile/components/ADurationWheels/ADurationWheels';
 import { AFace } from '@ValenceMobile/components/AFace/AFace';
@@ -12,7 +11,7 @@ import { AGlassRing } from '@ValenceMobile/components/AGlassRing/AGlassRing';
 import { AWayInLights } from '@ValenceMobile/components/AWayInLights/AWayInLights';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
+import { APinEntry } from '@ValenceMobile/components/APinEntry/APinEntry';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { ScreenTimeIsUpProps } from './ScreenTimeIsUp.types';
 import { say } from '@ValenceI18n/say';
@@ -30,11 +29,11 @@ const styles = StyleSheet.create({
 });
 
 /**
- * What covers the whole phone once the profile watching has used its screen time for the day, or
- * it is bedtime, lit in the profile's colours as choosing who is watching is, with their face in
- * its ring of glass as their own page shows it: the way to switch to somebody else, and — where
- * the account's owner has a PIN — a way for them to add time there and then, in a sheet with how
- * much on wheels of hours and minutes, as the profile's own screen time page adds it, and their PIN.
+ * What covers the whole phone once the profile watching has used its screen time for the day, or it
+ * is bedtime, lit in the profile's colours as choosing who is watching is, with their face in its
+ * ring of glass as their own page shows it: the way to switch to somebody else, and — where the
+ * account's owner has a PIN — a way for them to add time there and then, in a sheet with how much
+ * on wheels of hours and minutes, as the profile's own screen time page adds it, and their PIN.
  *
  * @param standing - Where the profile stands with its screen time.
  * @param watcher - Who is watching, for their face.
@@ -63,7 +62,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
           {watcher === null ? null : (
             <View>
               <AGlassRing side={FACE}>
-                <AFace profile={watcher} side={FACE} isUnmarked />
+                <AFace profile={watcher} side={FACE} isUnmarked isBare />
               </AGlassRing>
               {watcher.isKids === true ? (
                 <View pointerEvents="none" style={StyleSheet.absoluteFill}>
@@ -98,7 +97,6 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
               <Button
                 tone="ghost"
                 icon={Plus}
-                isIconAfter
                 isWide
                 onPress={() => {
                   setIsAsking(true);
@@ -123,35 +121,18 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
             onChange={giving.choose}
           />
 
-          <TextField
+          <APinEntry
             label={say('screens.screenTime.ownersPin')}
             value={giving.pin}
             onValueChange={giving.typePin}
-            placeholder={say('screens.screenTime.ownersPin')}
-            keyboard="code"
-            isSecret
-            onSubmit={() => {
-              void giving.give();
+            onFull={(pin) => {
+              void giving.give(pin);
             }}
-          />
-
-          {giving.problem === null ? null : (
-            <Words tone="danger" isCentred>
-              {giving.problem}
-            </Words>
-          )}
-
-          <Button
-            tone="bold"
-            isWide
+            error={giving.problem}
+            wrongs={giving.refusals}
+            isAccepted={false}
             isBusy={giving.isSending}
-            isDisabled={!giving.mayGive}
-            onPress={() => {
-              void giving.give();
-            }}
-          >
-            {say('phone.theScreenTime.addSomeTime', { time: hoursInWords(giving.minutes / 60) })}
-          </Button>
+          />
         </View>
       </ABottomSheet>
     </View>

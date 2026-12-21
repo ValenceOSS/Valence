@@ -14,9 +14,9 @@ import { Button } from '@ValenceTv/components/Button/Button';
 import { HistoryCard } from '@ValenceTv/components/HistoryCard/HistoryCard';
 import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
 import { useProgress } from '@ValenceTv/library/useProgress';
-import { useHandOff } from '@ValenceTv/navigation/useHandOff';
 import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
 import { HistoryChoices } from '@ValenceTv/screens/WatchHistory/components/HistoryChoices/HistoryChoices';
+import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { WatchedTitle } from '@ValenceClient/history/groupHistory';
 import type { WatchHistoryProps } from './WatchHistory.types';
@@ -24,6 +24,8 @@ import { say } from '@ValenceI18n/say';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const ACROSS = 3;
+
+const BETWEEN_CARDS = tokens.space.lg;
 
 /**
  * The picture a title in the history lights the page with: the programme's own for an episode.
@@ -46,19 +48,17 @@ const moodOf = (watched: WatchedTitle): string =>
  * @param onOpen - Told which film or programme's page to open.
  * @param onPlay - Told what to play, and from where.
  * @param onMood - Told the picture to light the page with, or nothing for the plain ground.
- * @param upTo - The tab this page belongs under, which pressing up from the top goes to.
  */
-const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) => {
+const WatchHistoryPage = ({ onOpen, onPlay, onMood }: WatchHistoryProps) => {
   const cache = useQueryClient();
   const history = useInfiniteQuery(viewingQueries.history());
   const { progress } = useProgress();
   const [chosen, setChosen] = useState<WatchedTitle | null>(null);
   const canForgetTitle = useServerHas('history.forgetTitle') === true;
-  const upToBar = useHandOff('up', chosen === null ? upTo : null);
   const room = useRoomToFill();
   const screen = useTheScreen();
   const cardWidth = Math.floor(
-    (screen.width - tokens.space.edge * 2 - tokens.space.md * (ACROSS - 1)) / ACROSS,
+    (screen.width - tokens.space.edge * 2 - BETWEEN_CARDS * (ACROSS - 1)) / ACROSS,
   );
   const watched = useMemo(() => groupHistory(history.data?.pages.flat() ?? []), [history.data]);
   const first = watched[0];
@@ -153,8 +153,8 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) =
               <Button
                 label={say('common.forgetEverything')}
                 icon={Bin}
-                variant="ghost"
-                onFocus={upToBar.arrive}
+                isIconAfter
+                variant="soft"
                 onPress={clearEverything}
               />
             </View>
@@ -179,7 +179,6 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) =
                   ? {}
                   : { watchedFraction: watchedFraction(known) })}
                 onFocus={(title) => {
-                  upToBar.leave();
                   onMood(moodOf(title));
                 }}
                 onPress={setChosen}
@@ -211,25 +210,29 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   inside: {
     paddingHorizontal: tokens.space.edge,
+    paddingTop: tokens.space.xl,
     paddingBottom: tokens.space.xl,
-    gap: tokens.space.lg,
+    gap: tokens.space.xl,
   },
-  row: { gap: tokens.space.md },
+  row: { gap: BETWEEN_CARDS },
   head: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    marginBottom: tokens.space.sm,
   },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
+    lineHeight: lineFor(tokens.type.title),
     fontWeight: '700',
   },
   note: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    lineHeight: lineFor(tokens.type.small),
     marginTop: tokens.space.md,
     textAlign: 'center',
   },
@@ -238,6 +241,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
   },
 });
 

@@ -2,12 +2,13 @@ import { useCallback, useMemo, useRef } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GRID_GAP } from '@ValenceMobile/components/APosterGrid/GRID_GAP';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { useGridCells } from '@ValenceMobile/hooks/useGridCells';
 import { AnArrival } from '@ValenceMobile/components/AnArrival/AnArrival';
 import { ACardArrival } from '@ValenceMobile/components/ACardArrival/ACardArrival';
 import { BackArrow } from '@ValenceMobile/components/BackArrow/BackArrow';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { ListRenderItemInfo, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import type { APosterGridProps } from './APosterGrid.types';
 
@@ -98,10 +99,10 @@ const APosterGrid = <Item,>({
 
   const spacing = useMemo(
     () => ({
-      gap: GRID_GAP,
-      paddingBottom: room.bottom + SCREEN_EDGE,
-      paddingHorizontal: SCREEN_EDGE,
-      paddingTop: room.top + (onBack === undefined ? SCREEN_EDGE : CLEAR_OF_THE_ARROW),
+      gap: GRID_GAP * DRAWN_LARGER,
+      paddingBottom: room.bottom + SCREEN_EDGE_DRAWN,
+      paddingHorizontal: SCREEN_EDGE_DRAWN,
+      paddingTop: room.top + (onBack === undefined ? SCREEN_EDGE_DRAWN : CLEAR_OF_THE_ARROW),
     }),
     [room.bottom, room.top, onBack],
   );

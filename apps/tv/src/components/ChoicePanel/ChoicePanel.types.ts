@@ -1,6 +1,11 @@
+import type { ReactNode } from 'react';
+import type { KeylineIcon } from '@ValenceTv/components/Icon/Icon.types';
+
 type Choice = {
   id: string;
   label: string;
+  icon?: KeylineIcon;
+  above?: ReactNode;
   detail?: string;
   isCurrent: boolean;
   isSet?: boolean;

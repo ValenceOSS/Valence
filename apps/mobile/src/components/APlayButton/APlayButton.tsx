@@ -7,6 +7,8 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
+import { WIDEST_BUTTON } from '@ValenceMobile/theme/WIDEST_BUTTON';
 import type { APlayButtonProps } from './APlayButton.types';
 import { say } from '@ValenceI18n/say';
 
@@ -49,6 +51,8 @@ const styles = StyleSheet.create({
   main: { flex: 1 },
   said: { fontFamily: FONTS.sans.bold, fontSize: 17 },
   split: { flexDirection: 'row', gap: 3 },
+  fromTheLeft: { alignSelf: 'flex-start' },
+  widest: { alignSelf: 'center', maxWidth: WIDEST_BUTTON / DRAWN_LARGER, width: '100%' },
   track: { borderRadius: 2, height: 4, overflow: 'hidden', width: TRACK },
   watched: { height: '100%' },
 });
@@ -65,7 +69,8 @@ const styles = StyleSheet.create({
  * with its own mark in place of the play mark; while what it started is going it holds a spinner
  * and cannot be pressed again. It can also only say how something is going, such as a requested
  * film downloading, with the bar showing how far it has got and the segment beside it doing
- * whatever else there is to do, such as cancelling it.
+ * whatever else there is to do, such as cancelling it. On a tablet it stops short of a
+ * phone-width, in the middle, rather than stretching across a page as wide as the screen.
  *
  * @param says - What pressing it does.
  * @param onPress - Told it was pressed, or nothing where it only says something, or where a menu
@@ -81,6 +86,8 @@ const styles = StyleSheet.create({
  * @param aside - What the segment joined to its end does, where it is not starting again.
  * @param isOnArtwork - Whether it sits over a picture rather than the page, where it is drawn white
  *   whatever the page's own ink, with its segment in a faint glass of white.
+ * @param isFromTheLeft - Whether, kept narrower on a tablet, it sits at the left, under words set
+ *   from the left, rather than in the middle.
  */
 const APlayButton = ({
   says,
@@ -94,6 +101,7 @@ const APlayButton = ({
   onShuffle,
   aside: given,
   isOnArtwork = false,
+  isFromTheLeft = false,
 }: APlayButtonProps) => {
   const colours = useTheColours();
   const fill = isOnArtwork ? ON_ARTWORK : colours.accent;
@@ -146,25 +154,32 @@ const APlayButton = ({
     </Button>
   );
 
-  return asides.length === 0 ? (
-    play
+  const drawn =
+    asides.length === 0 ? (
+      play
+    ) : (
+      <View style={styles.split}>
+        <View style={styles.main}>{play}</View>
+        {asides.map((each, at) => (
+          <Button key={each.label} tone="bare" label={each.label} onPress={each.onPress}>
+            <View
+              style={[
+                styles.again,
+                at < asides.length - 1 && styles.joined,
+                { backgroundColor: withAlpha(asideInk, isOnArtwork ? 0.22 : 0.12) },
+              ]}
+            >
+              <Icon of={each.icon} size={20} colour={asideInk} />
+            </View>
+          </Button>
+        ))}
+      </View>
+    );
+
+  return DRAWN_LARGER === 1 ? (
+    drawn
   ) : (
-    <View style={styles.split}>
-      <View style={styles.main}>{play}</View>
-      {asides.map((each, at) => (
-        <Button key={each.label} tone="bare" label={each.label} onPress={each.onPress}>
-          <View
-            style={[
-              styles.again,
-              at < asides.length - 1 && styles.joined,
-              { backgroundColor: withAlpha(asideInk, isOnArtwork ? 0.22 : 0.12) },
-            ]}
-          >
-            <Icon of={each.icon} size={20} colour={asideInk} />
-          </View>
-        </Button>
-      ))}
-    </View>
+    <View style={[styles.widest, isFromTheLeft && styles.fromTheLeft]}>{drawn}</View>
   );
 };
 

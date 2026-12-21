@@ -237,7 +237,7 @@ describe('TheAccount', () => {
     const onElsewhere = jest.fn();
     const drawn = await theAccount({ onOut, onElsewhere });
 
-    await userEvent.press(await drawn.findByText('Use a different server'));
+    await userEvent.press(await drawn.findByText('Change server'));
     await userEvent.press(drawn.getByText('Sign out'));
 
     expect(onElsewhere).toHaveBeenCalled();

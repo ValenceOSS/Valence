@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { ALoadingBarProps } from './ALoadingBar.types';
 
 const WIDE = 160;
@@ -58,7 +59,10 @@ const ALoadingBar = ({ colour, isStill }: ALoadingBarProps) => {
             backgroundColor: colour,
             transform: [
               {
-                translateX: along.interpolate({ inputRange: [0, 1], outputRange: [-PIECE, WIDE] }),
+                translateX: along.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [-PIECE * DRAWN_LARGER, WIDE * DRAWN_LARGER],
+                }),
               },
             ],
           },

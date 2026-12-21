@@ -1,9 +1,13 @@
-import { useState } from 'react';
-import { Pressable } from 'react-native';
+import { useContext, useEffect, useState } from 'react';
+import { Animated, Pressable, StyleSheet } from 'react-native';
+import { FadesFocus } from '@ValenceTv/components/Focusable/FadesFocus';
+import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
 import { LiftOnFocus } from '@ValenceTv/components/LiftOnFocus/LiftOnFocus';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { useFocusHints } from '@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints';
 import type { FocusableProps } from './Focusable.types';
+
+const FADES_OVER_MS = 180;
 
 /**
  * Something the remote can land on and press. Every control on the television is one of these, the
@@ -15,7 +19,10 @@ import type { FocusableProps } from './Focusable.types';
  * trails the remote. It also tells whatever is inside whether it is the one landed on, so a poster
  * can light its title and a row can show its outline. The system's focus engine decides where the
  * remote goes next; this only says what focus looks like here. Landing on it draws nothing again
- * unless what is inside is drawn differently for being landed on.
+ * unless what is inside is drawn differently for being landed on. Where the screens around it ask,
+ * as the way in does, that look fades in and out rather than snapping: what is inside is drawn both
+ * ways, one over the other, and the focused one faded on the native driver, since a colour cannot
+ * be.
  *
  * It asks to start with the remote only until it has had it once, since tvOS hands focus back to a
  * view that wants it every time that view is laid out again, pulling the remote off wherever it
@@ -64,6 +71,33 @@ const Focusable = ({
   const [isFocused, setIsFocused] = useState(false);
   const [hasHadFocus, setHasHadFocus] = useState(false);
   const isDrawnByFocus = typeof children === 'function';
+  const fades = useContext(FadesFocus);
+  const isStill = useKeepsStill();
+  const [lit] = useState(() => new Animated.Value(0));
+
+  useEffect(() => {
+    if (!fades) {
+      return undefined;
+    }
+
+    if (isStill) {
+      lit.setValue(isFocused ? 1 : 0);
+
+      return undefined;
+    }
+
+    const fading = Animated.timing(lit, {
+      toValue: isFocused ? 1 : 0,
+      duration: FADES_OVER_MS,
+      useNativeDriver: true,
+    });
+
+    fading.start();
+
+    return () => {
+      fading.stop();
+    };
+  }, [fades, isFocused, isStill, lit]);
   const { ref: pressableRef, hints } = useFocusHints(ref, hasPreferredFocus && !hasHadFocus, {
     ...(nextFocusRight === undefined ? {} : { right: nextFocusRight }),
     ...(nextFocusDown === undefined ? {} : { down: nextFocusDown }),
@@ -108,7 +142,23 @@ const Focusable = ({
           onBlur?.();
         }}
       >
-        {typeof children === 'function' ? children(isFocused) : children}
+        {typeof children !== 'function' ? (
+          children
+        ) : fades ? (
+          <>
+            {children(false)}
+            <Animated.View
+              pointerEvents="none"
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+              style={[StyleSheet.absoluteFill, { opacity: lit }]}
+            >
+              {children(true)}
+            </Animated.View>
+          </>
+        ) : (
+          children(isFocused)
+        )}
       </Pressable>
     </LiftOnFocus>
   );

@@ -58,10 +58,10 @@ describe('AProfileRow', () => {
 
     expect(
       screen.getByText(
-        `${say('screens.householdProfiles.child')} · ${say('screens.profileFace.needsAPin')}`,
+        `${say('screens.householdProfiles.child')} · ${say('screens.profileFace.pinSetupRequired')}`,
       ),
     ).toBeTruthy();
-    expect(screen.getByLabelText(say('screens.profileFace.needsAPin'))).toBeTruthy();
+    expect(screen.getByLabelText(say('screens.profileFace.pinSetupRequired'))).toBeTruthy();
   });
 
   it('sets a display name so devtools can identify it', () => {

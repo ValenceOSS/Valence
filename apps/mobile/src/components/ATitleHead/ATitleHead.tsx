@@ -10,6 +10,7 @@ import { SCROLLED_BY } from '@ValenceMobile/components/Screen/SCROLLED_BY';
 import { useSoundPreference } from '@ValenceMobile/hooks/useSoundPreference';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { useLogoGrows } from '@ValenceMobile/components/ATitleLogo/useLogoGrows';
 import type { ATitleHeadProps } from './ATitleHead.types';
 
 const TALL = 1.05;
@@ -73,6 +74,7 @@ const styles = StyleSheet.create({
 const ATitleHead = (props: ATitleHeadProps) => {
   const { title, ground } = props;
   const colours = useTheColours();
+  const logoGrows = useLogoGrows();
   const into = ground ?? colours.surface;
   const { width, height } = useWindowDimensions();
   const { isMuted, toggle } = useSoundPreference();
@@ -160,7 +162,7 @@ const ATitleHead = (props: ATitleHeadProps) => {
       <View
         style={[
           styles.logo,
-          { bottom: Math.max(high * (1 - INTO_THE_PAGE_FROM) - LOGO_HIGH / 2, 0) },
+          { bottom: Math.max(high * (1 - INTO_THE_PAGE_FROM) - (LOGO_HIGH * logoGrows) / 2, 0) },
         ]}
       >
         <ATitleLogo
@@ -168,7 +170,7 @@ const ATitleHead = (props: ATitleHeadProps) => {
             ? { mediaId: props.letteredBy }
             : { mediaId: null, uri: props.lettering })}
           title={title}
-          high={LOGO_HIGH}
+          high={LOGO_HIGH * logoGrows}
           widest={width * LOGO_AT_MOST}
           isOnArtwork
         />

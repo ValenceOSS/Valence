@@ -19,6 +19,7 @@ type HouseholdService = {
     photo: { body: Uint8Array; contentType: string },
     frame?: PhotoFrame | null,
   ) => Promise<PictureFault | null>;
+  colourEveryPictureFace: () => Promise<number>;
 };
 
 export type { HouseholdService };

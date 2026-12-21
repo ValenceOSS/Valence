@@ -230,9 +230,6 @@ jest.mock('@ValenceTv/components/TopBar/TopBar', () => ({
         'Go to Account': () => {
           onChoose('account');
         },
-        'Go to History': () => {
-          onChoose('history');
-        },
       }),
     ),
 }));
@@ -295,16 +292,18 @@ jest.mock('@ValenceTv/screens/Catalogue/Catalogue', () => ({
 
 jest.mock('@ValenceTv/screens/Account/Account', () => ({
   Account: ({
-    onRequests,
+    onHistory,
     onOpenRequest,
     onChangeServer,
+    isShown,
   }: {
-    onRequests: () => void;
+    onHistory: () => void;
     onOpenRequest: (request: MediaRequest) => void;
     onChangeServer: () => void;
+    isShown: boolean;
   }) =>
-    mockStandIn('Account', {
-      'All requests': onRequests,
+    mockStandIn(`Account, ${isShown ? 'shown' : 'hidden'}`, {
+      'Whole history': onHistory,
       'Open my request': () => {
         onOpenRequest(mockRequest);
       },
@@ -346,10 +345,6 @@ jest.mock('@ValenceTv/screens/ShowPage/ShowPage', () => ({
 
 jest.mock('@ValenceTv/screens/AskPage/AskPage', () => ({
   AskPage: ({ kind, id }: { kind: string; id: string }) => mockStandIn(`Ask for ${kind} ${id}`),
-}));
-
-jest.mock('@ValenceTv/screens/RequestsPage/RequestsPage', () => ({
-  RequestsPage: () => mockStandIn('Requests'),
 }));
 
 jest.mock('@ValenceTv/screens/Music/Music', () => ({ Music: () => mockStandIn('Music') }));
@@ -612,26 +607,42 @@ describe('SignedIn', () => {
     expect(drawn.getByText(`Film ${mockArrival.id}`)).toBeTruthy();
   });
 
-  it('opens every request, and one of this viewer’s own to ask about, from the profile', async () => {
+  it('opens one of this viewer’s own requests to ask about, from the profile', async () => {
     const drawn = await drawSignedIn();
 
     await userEvent.press(drawn.getByRole('button', { name: 'Go to Account' }));
-    await userEvent.press(drawn.getByRole('button', { name: 'All requests' }));
-
-    expect(drawn.getByText('Requests')).toBeTruthy();
-
-    await act(() => {
-      pressMenu();
-    });
     await userEvent.press(drawn.getByRole('button', { name: 'Open my request' }));
 
     expect(drawn.getByText('Ask for film 438631')).toBeTruthy();
   });
 
-  it('opens the watch history from the bar, playing and opening what is chosen in it', async () => {
+  it('tells the profile it is out of sight while a page is open over it or another part is chosen', async () => {
     const drawn = await drawSignedIn();
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Go to History' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Go to Account' }));
+
+    expect(drawn.getByText('Account, shown', { includeHiddenElements: true })).toBeTruthy();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Open my request' }));
+
+    expect(drawn.getByText('Account, hidden', { includeHiddenElements: true })).toBeTruthy();
+
+    await act(() => {
+      pressMenu();
+    });
+
+    expect(drawn.getByText('Account, shown', { includeHiddenElements: true })).toBeTruthy();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Go to Films' }));
+
+    expect(drawn.getByText('Account, hidden', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('opens the whole watch history from the profile, playing and opening what is chosen in it', async () => {
+    const drawn = await drawSignedIn();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Go to Account' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Whole history' }));
 
     expect(drawn.getByText('Watch history')).toBeTruthy();
 

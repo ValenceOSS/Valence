@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Linking, Platform, StyleSheet, Text } from 'react-native';
+import { Linking, StyleSheet, Text } from 'react-native';
 import { FONTS } from '@ValenceNative/theme/FONTS';
+import { MONOSPACE } from '@ValenceMobile/theme/MONOSPACE';
 import { readMessageLines } from '@ValenceCore/functions/readMessageLines';
 import type { ReactNode } from 'react';
 import type { Mark } from '@ValenceCore/functions/readMarks.types';
@@ -13,8 +14,7 @@ const styles = StyleSheet.create({
   strike: { textDecorationLine: 'line-through' },
   code: {
     backgroundColor: 'rgba(255, 255, 255, 0.12)',
-    // oxlint-disable-next-line valence/no-hard-coded-strings -- the names of fonts, not words
-    fontFamily: Platform.select({ ios: 'Menlo', default: 'monospace' }),
+    fontFamily: MONOSPACE,
   },
   hidden: { backgroundColor: 'rgba(255, 255, 255, 0.85)', color: 'transparent' },
   link: { textDecorationLine: 'underline' },

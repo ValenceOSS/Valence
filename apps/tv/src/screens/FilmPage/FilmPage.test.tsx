@@ -17,6 +17,7 @@ import { FilmPage } from '@ValenceTv/screens/FilmPage/FilmPage';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { layOutTheRoom } from '@ValenceTv/testing/layOutTheRoom';
 
 jest.mock('@ValenceClient/library/useLikeThis', () => ({ useLikeThis: jest.fn() }));
 jest.mock('@ValenceClient/library/fetchFavourites', () => ({
@@ -251,6 +252,7 @@ describe('FilmPage', () => {
     const drawn = await drawFilm(aCacheHolding({}));
 
     await userEvent.press(drawn.getByRole('button', { name: 'Rate it' }));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: '4 stars' }));
 
     await waitFor(() => {
@@ -313,6 +315,7 @@ describe('FilmPage', () => {
     );
 
     await userEvent.press(drawn.getByRole('button', { name: /^Choose version/ }));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: "Director's Cut" }));
     await userEvent.press(drawn.getByRole('button', { name: 'Play' }));
 
@@ -333,6 +336,7 @@ describe('FilmPage', () => {
     const drawn = await drawFilm(aCacheHolding({ film: { ...ARRIVAL, versions: [directors] } }));
 
     await userEvent.press(drawn.getByRole('button', { name: /^Choose version/ }));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: "Director's Cut" }));
     await userEvent.press(drawn.getByRole('button', { name: 'Hide' }));
 

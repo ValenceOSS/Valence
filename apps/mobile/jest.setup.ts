@@ -46,6 +46,8 @@ jest.mock('expo-network', () => ({
 
 jest.mock('expo-clipboard', () => ({
   setStringAsync: jest.fn(() => Promise.resolve(true)),
+  hasStringAsync: jest.fn(() => Promise.resolve(false)),
+  getStringAsync: jest.fn(() => Promise.resolve('')),
 }));
 
 jest.mock('expo-crypto', () => ({
@@ -188,7 +190,9 @@ jest.mock('expo-glass-tabs/build/minimize-context', () => ({
 jest.mock('expo-haptics', () => ({
   selectionAsync: jest.fn(() => Promise.resolve()),
   impactAsync: jest.fn(() => Promise.resolve()),
+  notificationAsync: jest.fn(() => Promise.resolve()),
   ImpactFeedbackStyle: { Light: 'light', Medium: 'medium', Heavy: 'heavy' },
+  NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
 }));
 
 jest.mock('expo-image', () => ({

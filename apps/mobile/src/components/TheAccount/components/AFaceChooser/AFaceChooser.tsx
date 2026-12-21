@@ -26,7 +26,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { AFaceSlot } from '@ValenceMobile/components/TheAccount/components/AFaceChooser/components/AFaceSlot/AFaceSlot';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { say } from '@ValenceI18n/say';
-import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
+import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
 import type { AFaceChooserProps } from './AFaceChooser.types';
 
 const SIDE = 104;
@@ -88,6 +88,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
   const rowWide = width - CARD_MARGIN * 2;
   const style = AVATAR_STYLES[chosen] ?? AVATAR_STYLES[0];
   const isOnColour = start.kind === 'drawn' && start.isOnColour === true;
+  const isShowingFlight = isFlying && !isStill;
   const drawnAs = (one: (typeof AVATAR_STYLES)[number]): Avatar => ({
     kind: 'drawn',
     style: one,
@@ -168,8 +169,19 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
   };
 
   const ghost = useAnimatedStyle(() => {
-    if (from === null || target === null) {
+    if (from === null) {
       return { opacity: 0 };
+    }
+
+    if (target === null) {
+      return {
+        borderRadius: from.width / 2,
+        height: from.height,
+        left: from.x,
+        opacity: 1,
+        top: from.y,
+        width: from.width,
+      };
     }
 
     const at = flight.get();
@@ -227,9 +239,9 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
         </>
       }
       over={
-        isFlying ? (
+        isShowingFlight ? (
           <Animated.View pointerEvents="none" style={[styles.ghost, ghost]}>
-            <AFace profile={{ ...profile, avatar: ghostFace }} side={target?.width ?? SIDE} />
+            <AFace profile={{ ...profile, avatar: ghostFace }} side={SIDE} isBare />
           </Animated.View>
         ) : null
       }
@@ -253,7 +265,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
               wide={SLOT}
               side={SIDE}
               profile={{ ...profile, avatar: drawnAs(one) }}
-              isHidden={isFlying && at === chosen}
+              isHidden={isShowingFlight && at === chosen}
             />
           ))}
         </Animated.ScrollView>

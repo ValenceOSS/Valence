@@ -203,12 +203,15 @@ const withOneTitle = () => {
 };
 
 afterEach(() => {
+  jest.useRealTimers();
   forgetPlatform();
 });
 
 describe('SignedIn', () => {
   it('shows the library once there is a session to read it with', async () => {
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     await waitFor(() => {
       expect(drawn.getByLabelText('What to show')).toBeTruthy();
@@ -218,14 +221,16 @@ describe('SignedIn', () => {
   it('asks nothing of the library before the session has answered', async () => {
     jest.mocked(fetchSession).mockReturnValue(new Promise(() => undefined));
 
-    await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    await render(around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />));
 
     expect(fetchLibraries).not.toHaveBeenCalled();
   });
 
   it('signs out and says so', async () => {
     const onOut = jest.fn();
-    const drawn = await render(around(<SignedIn onOut={onOut} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={onOut} onElsewhere={jest.fn()} />),
+    );
 
     await userEvent.press(await drawn.findByText('Account'));
     await userEvent.press(await drawn.findByText('Sign out'));
@@ -238,10 +243,12 @@ describe('SignedIn', () => {
 
   it('signs out before pointing the phone at a different server', async () => {
     const onElsewhere = jest.fn();
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={onElsewhere} />),
+    );
 
     await userEvent.press(await drawn.findByText('Account'));
-    await userEvent.press(await drawn.findByText('Use a different server'));
+    await userEvent.press(await drawn.findByText('Change server'));
 
     await waitFor(() => {
       expect(onElsewhere).toHaveBeenCalled();
@@ -252,10 +259,12 @@ describe('SignedIn', () => {
   it('points the phone at a different server even where the one it leaves cannot be reached', async () => {
     jest.mocked(signOut).mockRejectedValue(new Error('unreachable'));
     const onElsewhere = jest.fn();
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={onElsewhere} />),
+    );
 
     await userEvent.press(await drawn.findByText('Account'));
-    await userEvent.press(await drawn.findByText('Use a different server'));
+    await userEvent.press(await drawn.findByText('Change server'));
 
     await waitFor(() => {
       expect(onElsewhere).toHaveBeenCalled();
@@ -270,11 +279,13 @@ describe('SignedIn', () => {
       }),
     );
     const onElsewhere = jest.fn();
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={onElsewhere} />),
+    );
 
     await userEvent.press(await drawn.findByText('Account'));
-    await userEvent.press(await drawn.findByText('Use a different server'));
-    await userEvent.press(await drawn.findByText('Use a different server'));
+    await userEvent.press(await drawn.findByText('Change server'));
+    await userEvent.press(await drawn.findByText('Change server'));
     signedOut(true);
 
     await waitFor(() => {
@@ -286,11 +297,13 @@ describe('SignedIn', () => {
   it('points the phone at a different server after a few seconds where the one it leaves does not answer', async () => {
     jest.mocked(signOut).mockReturnValue(new Promise(() => undefined));
     const onElsewhere = jest.fn();
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={onElsewhere} />),
+    );
 
     await userEvent.press(await drawn.findByText('Account'));
     jest.useFakeTimers();
-    await userEvent.press(await drawn.findByText('Use a different server'));
+    await userEvent.press(await drawn.findByText('Change server'));
 
     expect(onElsewhere).not.toHaveBeenCalled();
 
@@ -314,11 +327,13 @@ describe('SignedIn', () => {
     let current = 'http://one.local:8420';
     installPlatform(aFakePlatform({ serverAddress: () => current }));
     const onElsewhere = jest.fn();
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={onElsewhere} />),
+    );
 
     await userEvent.press(await drawn.findByText('Account'));
     jest.useFakeTimers();
-    await userEvent.press(await drawn.findByText('Use a different server'));
+    await userEvent.press(await drawn.findByText('Change server'));
     await act(async () => {
       await jest.advanceTimersByTimeAsync(4000);
     });
@@ -337,7 +352,7 @@ describe('SignedIn', () => {
     expect(signOut).not.toHaveBeenCalled();
   });
 
-  it('forgets the pictures it kept before saying somebody has signed out', async () => {
+  it('forgets the pictures it kept once somebody has signed out, without holding them up', async () => {
     const happened: string[] = [];
     jest.spyOn(Image, 'clearDiskCache').mockImplementationOnce(
       () =>
@@ -351,20 +366,42 @@ describe('SignedIn', () => {
     const onOut = jest.fn(() => {
       happened.push('out');
     });
-    const drawn = await render(around(<SignedIn onOut={onOut} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={onOut} onElsewhere={jest.fn()} />),
+    );
 
     await userEvent.press(await drawn.findByText('Account'));
     await userEvent.press(await drawn.findByText('Sign out'));
 
     await waitFor(() => {
-      expect(happened).toEqual(['emptied', 'out']);
+      expect(happened).toEqual(['out', 'emptied']);
+    });
+  });
+
+  it('forgets the pictures it kept even where signing out fails', async () => {
+    jest.mocked(signOut).mockRejectedValue(new Error('unreachable'));
+    const emptied = jest.spyOn(Image, 'clearDiskCache');
+
+    emptied.mockClear();
+
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
+
+    await userEvent.press(await drawn.findByText('Account'));
+    await userEvent.press(await drawn.findByText('Sign out'));
+
+    await waitFor(() => {
+      expect(emptied).toHaveBeenCalled();
     });
   });
 
   it('opens the socket while somebody is signed in, and closes it once they are not', async () => {
     jest.mocked(allowRealtimeClientToStart).mockClear();
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     await waitFor(() => {
       expect(allowRealtimeClientToStart).toHaveBeenLastCalledWith(true);
@@ -378,7 +415,9 @@ describe('SignedIn', () => {
   it('keeps the title beneath the player, so coming out finds it as it was', async () => {
     withOneTitle();
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     await userEvent.press(await drawn.findByText('Films'));
     await userEvent.press(await drawn.findByLabelText('Arrival'));
@@ -403,7 +442,9 @@ describe('SignedIn', () => {
       text: 'http://192.168.1.20:8420/device?user_code=ABCD1234',
     });
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     await userEvent.press(await drawn.findByLabelText('Sign in to a TV'));
 
@@ -415,7 +456,9 @@ describe('SignedIn', () => {
   it('opens the title a tapped notification leads to', async () => {
     withOneTitle();
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
     const [[followTap] = []] = jest.mocked(useNotificationTaps).mock.calls.slice(-1);
 
     await act(() => {
@@ -430,7 +473,9 @@ describe('SignedIn', () => {
   it('opens the player over everything for the watch party a tapped invitation asks them into', async () => {
     withOneTitle();
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     expect(await drawn.findByLabelText('What to show')).toBeTruthy();
 
@@ -453,7 +498,9 @@ describe('SignedIn', () => {
 
     jest.mocked(fetchProfileList).mockResolvedValue({ profiles: [kept], chosenProfileId: kept.id });
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     expect(await drawn.findByLabelText('What to show')).toBeTruthy();
     await act(async () => {
@@ -475,7 +522,9 @@ describe('SignedIn', () => {
   it('opens a title when somebody presses its poster', async () => {
     withOneTitle();
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     await userEvent.press(await drawn.findByText('Films'));
     await userEvent.press(await drawn.findByLabelText('Arrival'));
@@ -488,7 +537,9 @@ describe('SignedIn', () => {
   it('plays the title they were looking at, not some other one', async () => {
     withOneTitle();
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     await userEvent.press(await drawn.findByText('Films'));
     await userEvent.press(await drawn.findByLabelText('Arrival'));
@@ -519,7 +570,9 @@ describe('SignedIn', () => {
   it('goes back to the library from a title', async () => {
     withOneTitle();
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     await userEvent.press(await drawn.findByText('Films'));
     await userEvent.press(await drawn.findByLabelText('Arrival'));
@@ -547,7 +600,9 @@ describe('SignedIn', () => {
     });
     withOneTitle();
 
-    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+    const drawn = await render(
+      around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+    );
 
     await userEvent.press(await drawn.findByText('Films'));
     await userEvent.press(await drawn.findByLabelText('Arrival'));
@@ -572,7 +627,7 @@ describe('SignedIn', () => {
     const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const drawn = await render(
       <QueryClientProvider client={cache}>
-        <SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />
+        <SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />
       </QueryClientProvider>,
     );
 
@@ -708,7 +763,9 @@ describe('SignedIn', () => {
         },
       });
 
-      const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+      const drawn = await render(
+        around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+      );
 
       await userEvent.press(await drawn.findByText('Shows'));
       await userEvent.press(await drawn.findByLabelText('Severance'));
@@ -911,7 +968,7 @@ describe('SignedIn', () => {
       const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
       const drawn = await render(
         <QueryClientProvider client={cache}>
-          <SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />
+          <SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />
         </QueryClientProvider>,
       );
 
@@ -987,7 +1044,9 @@ describe('SignedIn', () => {
       withOneTitle();
       jest.mocked(fetchScreenTime).mockResolvedValue(UP);
 
-      const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+      const drawn = await render(
+        around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+      );
 
       expect(await drawn.findByText('That’s it for today')).toBeTruthy();
 
@@ -1051,14 +1110,18 @@ describe('SignedIn', () => {
         leftSeconds: 0,
       });
 
-      const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+      const drawn = await render(
+        around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+      );
 
       expect(await drawn.findByText('That’s it for today')).toBeTruthy();
       expect(drawn.getByRole('button', { name: 'Switch profile' })).toBeTruthy();
     });
 
     it('covers nothing for a profile whose time is not counted', async () => {
-      const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />));
+      const drawn = await render(
+        around(<SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />),
+      );
 
       await waitFor(() => {
         expect(drawn.getByLabelText('What to show')).toBeTruthy();
@@ -1080,7 +1143,7 @@ describe('SignedIn', () => {
       const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
       const drawn = await render(
         <QueryClientProvider client={cache}>
-          <SignedIn onOut={jest.fn()} onElsewhere={jest.fn()} />
+          <SignedIn litBy={null} onOut={jest.fn()} onElsewhere={jest.fn()} />
         </QueryClientProvider>,
       );
 

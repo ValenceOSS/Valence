@@ -19,11 +19,10 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     justifyContent: 'center',
     overflow: 'hidden',
-    width: POSTER_WIDTH,
   },
   photo: { height: '100%', width: '100%' },
   said: { alignItems: 'center', gap: 2 },
-  whole: { gap: 10, width: POSTER_WIDTH },
+  whole: { gap: 10 },
 });
 
 /**
@@ -36,6 +35,7 @@ const styles = StyleSheet.create({
  */
 const TheCast = ({ cast, onLookAtPerson }: TheCastProps) => {
   const colours = useTheColours();
+  const wide = { width: POSTER_WIDTH };
 
   if (cast.length === 0) {
     return null;
@@ -45,10 +45,11 @@ const TheCast = ({ cast, onLookAtPerson }: TheCastProps) => {
     <AShelf title={say('common.cast')}>
       {cast.map((member) => {
         const face = (
-          <View style={styles.whole}>
+          <View style={[styles.whole, wide]}>
             <View
               style={[
                 styles.face,
+                wide,
                 { backgroundColor: colours.surfaceRaised, borderColor: colours.border },
               ]}
             >

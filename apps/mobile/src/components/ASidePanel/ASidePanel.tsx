@@ -8,6 +8,7 @@ import { SIDE_PANEL } from '@ValenceMobile/components/ASidePanel/SIDE_PANEL';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { ASidePanelProps } from './ASidePanel.types';
 
 const WIDE = 300;
@@ -83,7 +84,12 @@ const ASidePanel = ({ title, closeLabel, onClose, children }: ASidePanelProps) =
           {
             paddingRight: Math.max(room.right, SIDE_PANEL.edge),
             transform: [
-              { translateX: shown.interpolate({ inputRange: [0, 1], outputRange: [WIDE, 0] }) },
+              {
+                translateX: shown.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [WIDE * DRAWN_LARGER, 0],
+                }),
+              },
             ],
           },
         ]}

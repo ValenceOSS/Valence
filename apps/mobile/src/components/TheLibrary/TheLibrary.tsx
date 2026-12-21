@@ -1,3 +1,4 @@
+import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import { AWrittenName } from '@ValenceMobile/components/AWrittenName/AWrittenName';
@@ -55,6 +56,7 @@ import { useIsOnTop } from '@ValenceMobile/hooks/useIsOnTop';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
 import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { useTheSideStrip } from '@ValenceMobile/hooks/useTheSideStrip';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { theVeilFor } from '@ValenceMobile/components/TheLibrary/theVeilFor';
@@ -122,6 +124,12 @@ const PARTS_BELOW_BY = 12;
 
 const NO_COLLECTIONS: readonly Collection[] = [];
 
+const CLOCK_LINE = 48;
+
+const BESIDE_THE_CLOCK_HIGH = 40;
+
+const UNDER_THE_CLOCK_ROW = 12;
+
 const styles = StyleSheet.create({
   brand: {
     alignItems: 'baseline',
@@ -136,6 +144,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: SCREEN_EDGE,
   },
   topRow: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  besideTheClock: { height: BESIDE_THE_CLOCK_HIGH, left: SCREEN_EDGE, position: 'absolute' },
   edge: { bottom: 0, height: StyleSheet.hairlineWidth, left: 0, position: 'absolute', right: 0 },
   fixed: { left: 0, position: 'absolute', right: 0, top: 0 },
   lit: { flex: 1 },
@@ -162,6 +171,10 @@ const styles = StyleSheet.create({
  *
  * Programmes are read as their episodes gathered into programmes, as the web reads them, since
  * genre and year belong to the episodes and a programme is ordered by when its newest one arrived.
+ *
+ * On a folding phone whose clock and camera sit at the right of the top, the rest of that row is
+ * empty, so the mark, the name and the corner go up into it, level with the clock and stopping
+ * short of it.
  *
  * @param onWatch - Told to play something, and from where.
  * @param onLookAt - Told which title somebody wants to see more of.
@@ -307,6 +320,15 @@ const TheLibrary = ({
   const [scrolled, setScrolled] = useState<Readonly<Record<string, boolean>>>({});
   const isPast = scrolled[isAside ? side : part] === true;
   const room = useSafeAreaInsets();
+  const clockTakes = useWhereTheClockIs();
+  const isBrandBesideTheClock = clockTakes !== null;
+  const barTop = isBrandBesideTheClock
+    ? Math.min(
+        room.top + SCREEN_EDGE_DRAWN,
+        CLOCK_LINE + BESIDE_THE_CLOCK_HIGH / 2 + UNDER_THE_CLOCK_ROW,
+      )
+    : room.top + SCREEN_EDGE_DRAWN;
+  const lifted = room.top + SCREEN_EDGE_DRAWN - barTop;
   const strip = useTheSideStrip();
   const [arriving] = useState(() => new Animated.Value(0));
   const isOnTop = useIsOnTop();
@@ -433,7 +455,7 @@ const TheLibrary = ({
         {
           paddingLeft: strip?.side === 'left' ? strip.breadth : 0,
           paddingRight: strip?.side === 'right' ? strip.breadth : 0,
-          paddingTop: room.top + SCREEN_EDGE,
+          paddingTop: barTop,
         },
       ]}
       pointerEvents="box-none"
@@ -466,12 +488,24 @@ const TheLibrary = ({
         style={styles.bar}
         pointerEvents="box-none"
         onLayout={({ nativeEvent }) => {
-          setBarTall(nativeEvent.layout.height);
+          setBarTall(nativeEvent.layout.height - lifted);
         }}
       >
-        <View style={styles.topRow}>
+        <View
+          style={[
+            styles.topRow,
+            isBrandBesideTheClock && [
+              styles.besideTheClock,
+              {
+                right: clockTakes,
+                top: CLOCK_LINE - barTop - BESIDE_THE_CLOCK_HIGH / 2,
+              },
+            ],
+          ]}
+          pointerEvents="box-none"
+        >
           <View style={styles.brand}>
-            <ACarriedMark isHandedOn={false} isWaiting={isMarkWaiting} high={LOCKUP.markHigh} />
+            <ACarriedMark isWaiting={isMarkWaiting} high={LOCKUP.markHigh} />
             <AWrittenName key={brand.name ?? ''} name={brand.name ?? say('common.valence')} />
           </View>
           {corner}

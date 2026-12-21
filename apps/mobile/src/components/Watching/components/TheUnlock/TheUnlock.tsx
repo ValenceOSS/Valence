@@ -22,7 +22,8 @@ const styles = StyleSheet.create({
 
 /**
  * The one thing drawn while the controls are locked: a way to unlock them, shown when the picture
- * is tapped, so a film can be held, passed round or watched in bed without a stray thumb pausing it.
+ * is tapped, so a film can be held, passed round or watched in bed without a stray thumb pausing
+ * it.
  *
  * @param onUnlock - Told to unlock the controls.
  */
@@ -33,8 +34,8 @@ const TheUnlock = ({ onUnlock }: TheUnlockProps) => {
     <View style={[styles.place, { bottom: room.bottom + 28 }]} pointerEvents="box-none">
       <Button tone="bare" label={say('phone.watching.unlockTheControls')} onPress={onUnlock}>
         <View style={styles.pill}>
-          <Icon of={Lock} size={20} colour={PLAYER_LOOK.colours.text} />
           <Text style={PLAYER_LOOK.styles.action}>{say('phone.watching.unlockTheControls')}</Text>
+          <Icon of={Lock} size={20} colour={PLAYER_LOOK.colours.text} />
         </View>
       </Button>
     </View>

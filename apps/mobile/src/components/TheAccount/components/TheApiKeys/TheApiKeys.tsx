@@ -1,8 +1,10 @@
-import { Bin } from '@keyline-icons/react-native';
+import { Bin, Plus } from '@keyline-icons/react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
-import { ACopyable } from '@ValenceMobile/components/ACopyable/ACopyable';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
+import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
+import { ASecretToKeep } from '@ValenceMobile/components/ASecretToKeep/ASecretToKeep';
+import { AStepCard } from '@ValenceMobile/components/AStepCard/AStepCard';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { TextField } from '@ValenceMobile/components/TextField/TextField';
@@ -26,16 +28,15 @@ const NOT_ALLOWED = 403;
 
 const styles = StyleSheet.create({
   key: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 10 },
-  made: { borderRadius: 12, borderWidth: 1, gap: 6, padding: 12 },
   said: { flex: 1, gap: 2 },
   whole: { gap: 12, padding: 16 },
 });
 
 /**
  * The API keys on this account, as the web's security panel lists them: what each may do, when it
- * was last used, a switch to turn it off and on and a way to revoke it, and the making of a new one,
- * which is shown once — pressed to copy — and never again, since the server keeps only a hash of
- * it. Revoking asks first, since whatever uses the key stops working at once.
+ * was last used, a switch to turn it off and on and a way to revoke it, and the making of a new
+ * one, which is shown once — pressed to copy — and never again, since the server keeps only a hash
+ * of it. Revoking asks first, since whatever uses the key stops working at once.
  */
 const TheApiKeys = () => {
   const colours = useTheColours();
@@ -45,6 +46,7 @@ const TheApiKeys = () => {
   const [name, setName] = useState('');
   const [isMaking, setIsMaking] = useState(false);
   const [made, setMade] = useState<{ name: string; key: string } | null>(null);
+  const [hasMade, setHasMade] = useState(false);
 
   const read = useCallback(async () => {
     try {
@@ -75,6 +77,7 @@ const TheApiKeys = () => {
     })
       .then(async (key) => {
         if (key !== null) {
+          setHasMade(true);
           setMade({ name: key.name, key: key.key });
           setName('');
         }
@@ -86,42 +89,67 @@ const TheApiKeys = () => {
       });
   };
 
+  if (isReading || isNotAllowed || keys === null) {
+    return (
+      <AGroup>
+        <View style={styles.whole}>
+          {isReading ? (
+            <ASpinner colour={colours.textMuted} />
+          ) : isNotAllowed ? (
+            <Words tone="muted">{say('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}</Words>
+          ) : (
+            <Words tone="danger">{say('screens.apiKeyPanel.yourKeysCouldNotBeRead')}</Words>
+          )}
+        </View>
+      </AGroup>
+    );
+  }
+
   return (
-    <AGroup title={say('screens.accountArea.aPIKeys')}>
-      <View style={styles.whole}>
-        {isReading ? (
-          <ASpinner colour={colours.textMuted} />
-        ) : isNotAllowed ? (
-          <Words tone="muted">{say('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}</Words>
-        ) : keys === null ? (
-          <Words tone="danger">{say('screens.apiKeyPanel.yourKeysCouldNotBeRead')}</Words>
-        ) : (
-          <>
-            <Words size="small" tone="muted">
-              {say('screens.apiKeyPanel.aKeyLetsSomethingThatIs')}
-            </Words>
+    <>
+      {made === null ? null : (
+        <AStepCard key="made" isArrived={false}>
+          <ASecretToKeep
+            says={say('screens.apiKeyPanel.copyNameNowItWillNotBeShownAgain', { name: made.name })}
+            secrets={[{ name: say('common.aPIKey'), value: made.key }]}
+            onDone={() => {
+              setMade(null);
+            }}
+          />
+        </AStepCard>
+      )}
 
-            {made === null ? null : (
-              <View style={[styles.made, { borderColor: colours.highlight }]}>
-                <Words size="small" tone="accent">
-                  {say('screens.apiKeyPanel.copyNameNowItWillNotBeShownAgain', { name: made.name })}
-                </Words>
-                <ACopyable value={made.key} name={made.name} />
-              </View>
-            )}
+      {made === null ? (
+        <AStepCard key="making" isArrived={!hasMade}>
+          <AGroup>
+            <View style={styles.whole}>
+              <Words size="small" tone="muted">
+                {say('screens.apiKeyPanel.aKeyLetsSomethingThatIs')}
+              </Words>
 
-            <TextField
-              label={say('screens.apiKeyPanel.whatIsThisKeyFor')}
-              placeholder={say('screens.apiKeyPanel.homeAssistant')}
-              value={name}
-              onValueChange={setName}
-              onSubmit={make}
+              <TextField
+                label={say('screens.apiKeyPanel.whatIsThisKeyFor')}
+                placeholder={say('screens.apiKeyPanel.homeAssistant')}
+                value={name}
+                onValueChange={setName}
+                onSubmit={make}
+              />
+            </View>
+
+            <AnAccountRow
+              icon={Plus}
+              says={say('screens.apiKeyPanel.createKey')}
+              isBusy={isMaking}
+              isDisabled={name.trim() === ''}
+              onPress={make}
             />
+          </AGroup>
+        </AStepCard>
+      ) : null}
 
-            <Button isBusy={isMaking} isDisabled={name.trim() === ''} onPress={make}>
-              {say('screens.apiKeyPanel.createKey')}
-            </Button>
-
+      <AStepCard isArrived>
+        <AGroup>
+          <View style={styles.whole}>
             {keys.length === 0 ? (
               <Words size="small" tone="muted">
                 {say('screens.apiKeyPanel.noKeysYet')}
@@ -178,10 +206,10 @@ const TheApiKeys = () => {
                 </View>
               ))
             )}
-          </>
-        )}
-      </View>
-    </AGroup>
+          </View>
+        </AGroup>
+      </AStepCard>
+    </>
   );
 };
 

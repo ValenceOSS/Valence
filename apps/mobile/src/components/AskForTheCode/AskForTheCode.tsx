@@ -71,7 +71,7 @@ const AskForTheCode = ({ onIn, onBack }: AskForTheCodeProps) => {
   };
 
   return (
-    <Screen centres isSeeThrough>
+    <Screen centres isNarrow isSeeThrough>
       <View style={styles.mark}>
         <ACarriedMark high={MARK_HIGH} />
       </View>

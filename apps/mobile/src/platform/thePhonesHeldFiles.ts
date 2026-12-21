@@ -14,6 +14,8 @@ import { KEPT_TRICKPLAY_INDEX } from '@ValenceClient/downloads/KEPT_TRICKPLAY_IN
 import { keptTrickplayFrom } from '@ValenceClient/downloads/keptTrickplayFrom';
 import { trickplayToKeep } from '@ValenceClient/downloads/trickplayToKeep';
 import { HELD_RESUMES } from '@ValenceMobile/platform/HELD_RESUMES';
+import { heldStillOf } from '@ValenceMobile/platform/heldStillOf';
+import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
 import type { DownloadResumable } from 'expo-file-system/legacy';
@@ -65,10 +67,10 @@ const askTheServer = (path: string, how: RequestInit = {}): Promise<Response> =>
 
 /**
  * The files this phone keeps for watching without the server, as the desktop keeps them: each
- * fetched from what the server prepared, with its poster and its scrubbing thumbnails beside it, and
- * a list of them kept in the phone's store so they are known again after the app has closed.
- * Thumbnails the server had not made yet when a film arrived are asked for again once the app has
- * started.
+ * fetched from what the server prepared, with its poster, an episode's still and its scrubbing
+ * thumbnails beside it, and a list of them kept in the phone's store so they are known again after
+ * the app has closed. Thumbnails the server had not made yet when a film arrived, and stills of
+ * episodes kept before stills were, are asked for again once the app has started.
  *
  * A fetch can be paused and picked up again, and one the app closed partway through is picked up
  * where it stopped once the app has started. Each carries this phone's session, which the server
@@ -82,7 +84,8 @@ const askTheServer = (path: string, how: RequestInit = {}): Promise<Response> =>
  * fetch that failed is tried again the way a paused one carries on.
  *
  * @param store - Where the list of them is kept.
- * @param readAside - Reads what a paused fetch left to pick up from, which is kept out of the store.
+ * @param readAside - Reads what a paused fetch left to pick up from, which is kept out of the
+ *   store.
  * @param whenSettled - Runs what was left fetching once the app has started.
  * @param whenLeaving - Runs something whenever the app goes to the background.
  * @returns What the platform keeps files through.
@@ -137,6 +140,20 @@ const thePhonesHeldFiles = (
     ).catch(() => null);
 
     change(row.downloadId, { hasPoster: fetched !== null && fetched.status === 200 });
+  };
+
+  const fetchTheStill = async (row: HeldFile, cookie: string | null) => {
+    if (row.seriesId === null) {
+      return;
+    }
+
+    const fetched = await downloadAsync(
+      onThisServer(artworkUrl(row.mediaId, 'backdrop', { size: 'small' })),
+      heldStillOf(row.downloadId),
+      cookie === null ? {} : { headers: { Cookie: cookie } },
+    ).catch(() => null);
+
+    change(row.downloadId, { hasStill: fetched !== null && fetched.status === 200 });
   };
 
   const fetchTheTrickplay = async (row: HeldFile, cookie: string | null) => {
@@ -267,6 +284,7 @@ const thePhonesHeldFiles = (
     store.forget(`${HELD_RESUMES}${row.downloadId}`);
     change(row.downloadId, { state: 'here', bytesPerSecond: null, failure: null });
     await fetchThePoster(now, cookie);
+    await fetchTheStill(now, cookie);
     await fetchTheTrickplay(now, cookie);
   };
 
@@ -292,12 +310,19 @@ const thePhonesHeldFiles = (
 
   const leftFetching = rows.filter((row) => row.state === 'fetching').map((row) => row.downloadId);
   const leftWithoutThumbnails = rows.filter((row) => row.state === 'here' && !row.hasTrickplay);
+  const leftWithoutStills = rows.filter(
+    (row) => row.state === 'here' && row.seriesId !== null && !row.hasStill,
+  );
 
-  if (leftWithoutThumbnails.length > 0) {
+  if (leftWithoutThumbnails.length + leftWithoutStills.length > 0) {
     whenSettled(() => {
       void theCookiesThisPhoneHolds(onThisServer('/api/playback')).then(async (cookie) => {
         for (const row of leftWithoutThumbnails) {
           await fetchTheTrickplay(row, cookie);
+        }
+
+        for (const row of leftWithoutStills) {
+          await fetchTheStill(row, cookie);
         }
       });
     });
@@ -350,6 +375,7 @@ const thePhonesHeldFiles = (
         failure: null,
         keptAt: new Date().toISOString(),
         hasPoster: false,
+        hasStill: false,
         hasTrickplay: false,
       };
 
@@ -369,6 +395,7 @@ const thePhonesHeldFiles = (
       await transfer?.pauseAsync().catch(() => undefined);
       await deleteAsync(filmOf(downloadId), { idempotent: true }).catch(() => undefined);
       await deleteAsync(posterOf(downloadId), { idempotent: true }).catch(() => undefined);
+      await deleteAsync(heldStillOf(downloadId), { idempotent: true }).catch(() => undefined);
       await deleteAsync(trickplayOf(downloadId), { idempotent: true }).catch(() => undefined);
     },
 

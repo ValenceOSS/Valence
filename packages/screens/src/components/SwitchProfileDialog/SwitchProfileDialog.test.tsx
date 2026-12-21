@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
 import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
 import { letGoOfTheProfile } from '@ValenceClient/profiles/letGoOfTheProfile';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
@@ -8,6 +9,7 @@ import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { SwitchProfileDialog } from './SwitchProfileDialog';
 
 vi.mock('@ValenceClient/profiles/chooseProfile', () => ({ chooseProfile: vi.fn() }));
+vi.mock('@ValenceClient/profiles/checkThePassword', () => ({ checkThePassword: vi.fn() }));
 vi.mock('@ValenceClient/profiles/letGoOfTheProfile', () => ({
   letGoOfTheProfile: vi.fn(() => Promise.resolve()),
 }));
@@ -26,6 +28,25 @@ const typeAPin = async (onClose = vi.fn()) => {
   const actor = userEvent.setup();
 
   await actor.type(screen.getByLabelText('PIN'), '1234');
+
+  return actor;
+};
+
+/**
+ * Draws the dialog switching to a Sam whom parental controls need to have a PIN, and gives it the
+ * account's password.
+ *
+ * @param onClose - Told it was put away.
+ * @returns The user typing.
+ */
+const giveThePassword = async (onClose = vi.fn()) => {
+  const sam = aViewerProfile({ id: 'sam', name: 'Sam', isOwner: false, needsAPin: true });
+
+  render(<SwitchProfileDialog profile={sam} onClose={onClose} />, { wrapper: CacheScope });
+
+  const actor = userEvent.setup();
+
+  await actor.type(screen.getByLabelText('Password'), 'secret');
   await actor.click(screen.getByRole('button', { name: 'Continue' }));
 
   return actor;
@@ -33,6 +54,7 @@ const typeAPin = async (onClose = vi.fn()) => {
 
 beforeEach(() => {
   vi.mocked(chooseProfile).mockReset();
+  vi.mocked(checkThePassword).mockReset().mockResolvedValue(null);
   vi.mocked(letGoOfTheProfile).mockClear();
 });
 
@@ -69,28 +91,57 @@ describe('SwitchProfileDialog', () => {
     expect(letGoOfTheProfile).not.toHaveBeenCalled();
   });
 
-  it('asks for a new PIN, twice, where the profile turns out to need one', async () => {
+  it('asks for a new PIN where the profile turns out to need one, then for it again', async () => {
     vi.mocked(chooseProfile).mockResolvedValue({ kind: 'needsNewPin', reason: 'Choose one.' });
-    await typeAPin();
+    const actor = await typeAPin();
 
     expect(await screen.findByLabelText('New PIN')).toBeInTheDocument();
-    expect(screen.getByLabelText('Type the PIN again')).toBeInTheDocument();
     expect(screen.queryByLabelText('Password')).not.toBeInTheDocument();
+
+    await actor.type(screen.getByLabelText('New PIN'), '2468');
+
+    expect(await screen.findByLabelText('Type the PIN again')).toBeInTheDocument();
+  });
+
+  it('asks the account’s password first of a profile that needs a PIN, and nothing else yet', () => {
+    const sam = aViewerProfile({ id: 'sam', name: 'Sam', isOwner: false, needsAPin: true });
+
+    render(<SwitchProfileDialog profile={sam} onClose={vi.fn()} />, { wrapper: CacheScope });
+
+    expect(screen.getByLabelText('Password')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    expect(screen.queryByLabelText('New PIN')).not.toBeInTheDocument();
+  });
+
+  it('checks the password before asking for the new PIN', async () => {
+    await giveThePassword();
+
+    expect(await screen.findByLabelText('New PIN')).toBeInTheDocument();
+    expect(checkThePassword).toHaveBeenCalledWith('sam', 'secret');
+    expect(chooseProfile).not.toHaveBeenCalled();
+  });
+
+  it('says a wrong password under it at once, and asks for no new PIN', async () => {
+    vi.mocked(checkThePassword).mockResolvedValue('That password isn’t right.');
+    await giveThePassword();
+
+    expect(await screen.findByText('That password isn’t right.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Password')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.queryByLabelText('New PIN')).not.toBeInTheDocument();
   });
 
   it('asks the account’s password and a new PIN of a profile that needs one, and switches', async () => {
     const onClose = vi.fn();
-    const sam = aViewerProfile({ id: 'sam', name: 'Sam', isOwner: false, needsAPin: true });
 
-    vi.mocked(chooseProfile).mockResolvedValue({ kind: 'chosen', profile: sam });
-    render(<SwitchProfileDialog profile={sam} onClose={onClose} />, { wrapper: CacheScope });
+    vi.mocked(chooseProfile).mockResolvedValue({
+      kind: 'chosen',
+      profile: aViewerProfile({ id: 'sam', name: 'Sam', isOwner: false, hasPin: true }),
+    });
 
-    const actor = userEvent.setup();
+    const actor = await giveThePassword(onClose);
 
-    await actor.type(screen.getByLabelText('Password'), 'secret');
-    await actor.type(screen.getByLabelText('New PIN'), '2468');
-    await actor.type(screen.getByLabelText('Type the PIN again'), '2468');
-    await actor.click(screen.getByRole('button', { name: 'Continue' }));
+    await actor.type(await screen.findByLabelText('New PIN'), '2468');
+    await actor.type(await screen.findByLabelText('Type the PIN again'), '2468');
 
     await waitFor(() => {
       expect(onClose).toHaveBeenCalled();
@@ -98,21 +149,16 @@ describe('SwitchProfileDialog', () => {
     expect(chooseProfile).toHaveBeenCalledWith('sam', { password: 'secret', newPin: '2468' });
   });
 
-  it('shows a refused password under the password, not under the PIN typed again', async () => {
-    const sam = aViewerProfile({ id: 'sam', name: 'Sam', isOwner: false, needsAPin: true });
-
+  it('goes back to the password where it is refused with the new PIN, saying why under it', async () => {
     vi.mocked(chooseProfile).mockResolvedValue({
       kind: 'needsPassword',
       reason: 'That password isn’t right.',
     });
-    render(<SwitchProfileDialog profile={sam} onClose={vi.fn()} />, { wrapper: CacheScope });
 
-    const actor = userEvent.setup();
+    const actor = await giveThePassword();
 
-    await actor.type(screen.getByLabelText('Password'), 'wrong');
-    await actor.type(screen.getByLabelText('New PIN'), '2468');
-    await actor.type(screen.getByLabelText('Type the PIN again'), '2468');
-    await actor.click(screen.getByRole('button', { name: 'Continue' }));
+    await actor.type(await screen.findByLabelText('New PIN'), '2468');
+    await actor.type(await screen.findByLabelText('Type the PIN again'), '2468');
 
     expect(await screen.findByText('That password isn’t right.')).toBeInTheDocument();
     expect(screen.getByLabelText('Password')).toHaveAttribute('aria-invalid', 'true');
@@ -120,18 +166,14 @@ describe('SwitchProfileDialog', () => {
   });
 
   it('waits for the new PIN to be typed the same twice', async () => {
-    const sam = aViewerProfile({ id: 'sam', name: 'Sam', isOwner: false, needsAPin: true });
+    const actor = await giveThePassword();
 
-    render(<SwitchProfileDialog profile={sam} onClose={vi.fn()} />, { wrapper: CacheScope });
+    await actor.type(await screen.findByLabelText('New PIN'), '2468');
+    await actor.type(await screen.findByLabelText('Type the PIN again'), '2469');
 
-    const actor = userEvent.setup();
-
-    await actor.type(screen.getByLabelText('Password'), 'secret');
-    await actor.type(screen.getByLabelText('New PIN'), '2468');
-    await actor.type(screen.getByLabelText('Type the PIN again'), '2469');
-
-    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
-    expect(screen.getByText('Those PINs don’t match.')).toBeInTheDocument();
+    expect(await screen.findByText('Those PINs don’t match.')).toBeInTheDocument();
+    expect(screen.getByLabelText('New PIN')).toHaveValue('');
+    expect(chooseProfile).not.toHaveBeenCalled();
   });
 
   it('sets a display name so devtools can identify it', () => {

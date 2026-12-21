@@ -1,152 +1,157 @@
-import { useEffect, useState } from 'react';
-import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
 import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { LinearGradient } from 'expo-linear-gradient';
+import { DotField } from '@ValenceTv/components/DotField/DotField';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import bloom from '@ValenceTv/assets/orb.png';
-import dot from '@ValenceTv/assets/dot.png';
-import type { WayInBackdropProps } from './WayInBackdrop.types';
+import { glowOf } from '@ValenceNative/pictures/glowOf';
+import { HOUSE_BLOOMS } from '@ValenceNative/pictures/HOUSE_BLOOMS';
+import type { GlowLayer, WayInBackdropProps } from './WayInBackdrop.types';
 
-const HOUSE_LIGHTS = [
-  'rgb(56,68,150)',
-  'rgb(48,60,138)',
-  'rgb(44,54,124)',
-  'rgb(50,62,142)',
-  'rgb(40,50,118)',
-] as const;
+const CHANGES_OVER_MS = 1200;
 
-const COLUMNS = [0.08, 0.36, 0.64, 0.92] as const;
+const CROSSES_OVER_MS = 400;
 
-const ROWS = [
-  { y: 0.1, strength: 0.36 },
-  { y: 0.48, strength: 0.28 },
-  { y: 0.86, strength: 0.22 },
-] as const;
+const DOTS_REACH = 0.7;
 
-const DRIFTS_S = [34, 46, 58, 41, 52, 38, 61, 44, 49, 36, 55, 43] as const;
+const DOTS_FADE = 0.45;
 
-const REACH = { across: 0.48 * 2 * 0.7, down: 0.46 * 2 * 0.7 };
+const EASES_OUT = Easing.out(Easing.cubic);
 
-const WANDERS = 0.08;
-
-const BLOOMS = ROWS.flatMap((row, down) =>
-  COLUMNS.map((x, across) => {
-    const at = down * COLUMNS.length + across;
-
-    return { x, y: row.y, strength: row.strength, drift: DRIFTS_S[at] ?? 40, at };
-  }),
-);
+const EASES_IN_OUT = Easing.inOut(Easing.quad);
 
 /**
- * The ground behind every screen of the way in, as the web's sign-in page lights it: twelve soft
- * blooms of the house's blues laid out in rows, strongest along the top, each drifting slowly on a
- * cycle of its own, under a faint field of dots and fading into the page towards the foot. Once
- * somebody has picked their face, the blooms take on its colour.
+ * The lights behind every screen of the way in and behind the account page, as the phone lights
+ * its own: soft blooms of the
+ * house's blues while nobody is picked, giving way to the glow of whoever is — their own colour
+ * whatever their picture — in a slow crossfade, and from one person's colour to the next in a
+ * quicker one, so it keeps up with the remote moving along the faces. A field of fine dots lies over
+ * the top of it, fading out as it goes down, and it all fades into the page towards the foot.
  *
- * Each bloom is a feathered circle tinted its colour, so its edge melts without anything being
- * blurred, and every drift runs on the native driver, so none of it costs JavaScript a frame.
+ * Held once behind the whole way in rather than drawn again by each screen, so moving from one
+ * screen to the next carries the light across instead of cutting it. Each colour keeps its own layer
+ * for as long as it shows: a new one fades in over the others as they fade out, and they go once it
+ * is in, so the remote racing along the faces never shows a layer changing colour under its fade.
+ * For somebody who has asked for less motion every change is a cut.
  *
- * @param tint - The colour of whoever is signing in, where one has been picked.
+ * @param tint - The colour of whoever is picked, or nothing for the house's own.
  */
 const WayInBackdrop = ({ tint = null }: WayInBackdropProps) => {
   const screen = useTheScreen();
-  const [drifts] = useState(() => BLOOMS.map(() => new Animated.Value(0)));
   const isStill = useKeepsStill();
+  const [lit] = useState(() => new Animated.Value(tint === null ? 0 : 1));
+  const [layers, setLayers] = useState<GlowLayer[]>(() =>
+    tint === null ? [] : [{ key: 0, colour: tint, shows: new Animated.Value(1) }],
+  );
+  const nextKey = useRef(1);
+
+  const houseShows = useMemo(
+    () => lit.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
+    [lit],
+  );
 
   useEffect(() => {
+    if (tint !== null) {
+      setLayers((now) => {
+        if (now.at(-1)?.colour === tint) {
+          return now;
+        }
+
+        const key = nextKey.current;
+
+        nextKey.current += 1;
+
+        return [...now, { key, colour: tint, shows: new Animated.Value(now.length === 0 ? 1 : 0) }];
+      });
+    }
+
     if (isStill) {
+      lit.setValue(tint === null ? 0 : 1);
+
       return;
     }
 
-    const going = drifts.map((drifting, at) =>
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(drifting, {
-            toValue: 1,
-            duration: (BLOOMS[at]?.drift ?? 40) * 1000,
-            easing: Easing.inOut(Easing.sin),
-            useNativeDriver: true,
-          }),
-          Animated.timing(drifting, {
-            toValue: 0,
-            duration: (BLOOMS[at]?.drift ?? 40) * 1000,
-            easing: Easing.inOut(Easing.sin),
-            useNativeDriver: true,
-          }),
-        ]),
+    Animated.timing(lit, {
+      toValue: tint === null ? 0 : 1,
+      duration: CHANGES_OVER_MS,
+      easing: EASES_OUT,
+      useNativeDriver: true,
+    }).start();
+  }, [tint, lit, isStill]);
+
+  useEffect(() => {
+    const newest = layers.at(-1);
+
+    if (newest === undefined || layers.length === 1) {
+      return;
+    }
+
+    const leaveTheNewest = () => {
+      setLayers((now) => {
+        const from = now.indexOf(newest);
+
+        return from <= 0 ? now : now.slice(from);
+      });
+    };
+
+    if (isStill) {
+      newest.shows.setValue(1);
+      leaveTheNewest();
+
+      return;
+    }
+
+    const crossing = Animated.parallel(
+      layers.map((layer) =>
+        Animated.timing(layer.shows, {
+          toValue: layer === newest ? 1 : 0,
+          duration: CROSSES_OVER_MS,
+          easing: EASES_IN_OUT,
+          useNativeDriver: true,
+        }),
       ),
     );
 
-    for (const loop of going) {
-      loop.start();
-    }
-
-    return () => {
-      for (const loop of going) {
-        loop.stop();
+    crossing.start(({ finished }) => {
+      if (finished) {
+        leaveTheNewest();
       }
-    };
-  }, [drifts, isStill]);
-
-  const width = screen.width * REACH.across;
-  const height = screen.height * REACH.down;
+    });
+  }, [layers, isStill]);
 
   return (
     <View style={[StyleSheet.absoluteFill, styles.surface]} pointerEvents="none">
-      {BLOOMS.map((one) => {
-        const drifting = drifts[one.at] ?? new Animated.Value(0);
-        const swing = one.at % 2 === 0 ? 1 : -1;
+      <Animated.View
+        style={[
+          StyleSheet.absoluteFill,
+          { experimental_backgroundImage: HOUSE_BLOOMS, opacity: houseShows },
+        ]}
+      />
 
-        return (
-          <Animated.Image
-            key={`bloom-${one.at.toString()}`}
-            source={bloom}
-            resizeMode="stretch"
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: lit }]}>
+        {layers.map((layer) => (
+          <Animated.View
+            key={layer.key}
             style={[
-              styles.bloom,
+              StyleSheet.absoluteFill,
               {
-                width,
-                height,
-                left: screen.width * one.x - width / 2,
-                top: screen.height * one.y - height / 2,
-                opacity: one.strength,
-                tintColor: tint ?? HOUSE_LIGHTS[one.at % HOUSE_LIGHTS.length],
-                transform: [
-                  {
-                    translateX: drifting.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [
-                        -screen.width * WANDERS * swing,
-                        screen.width * WANDERS * swing,
-                      ],
-                    }),
-                  },
-                  {
-                    translateY: drifting.interpolate({
-                      inputRange: [0, 0.5, 1],
-                      outputRange: [
-                        -screen.height * WANDERS,
-                        screen.height * WANDERS * swing,
-                        screen.height * WANDERS,
-                      ],
-                    }),
-                  },
-                ],
+                experimental_backgroundImage: glowOf(layer.colour, true, true),
+                opacity: layer.shows,
               },
             ]}
           />
-        );
-      })}
-
-      <Image source={dot} resizeMode="repeat" style={StyleSheet.absoluteFill} />
+        ))}
+      </Animated.View>
 
       <LinearGradient
         colors={[withAlpha(tokens.colours.canvas, 0), tokens.colours.canvas]}
         locations={[0.38, 0.96]}
         style={StyleSheet.absoluteFill}
       />
+
+      <DotField high={screen.height * DOTS_REACH} fadesOver={screen.height * DOTS_FADE} />
     </View>
   );
 };
@@ -155,7 +160,6 @@ WayInBackdrop.displayName = 'WayInBackdrop';
 
 const styles = StyleSheet.create({
   surface: { backgroundColor: tokens.colours.canvas, overflow: 'hidden' },
-  bloom: { position: 'absolute' },
 });
 
 export { WayInBackdrop };

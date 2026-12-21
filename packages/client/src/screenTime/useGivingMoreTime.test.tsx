@@ -34,30 +34,14 @@ describe('useGivingMoreTime', () => {
     expect(result.current.minutes).toBe(15);
   });
 
-  it('keeps only the digits of a PIN, and no more than eight of them', () => {
+  it('keeps only the digits of a PIN, and no more than four of them', () => {
     const { result } = drawn();
 
     act(() => {
       result.current.typePin('12a3456789');
     });
 
-    expect(result.current.pin).toBe('12345678');
-  });
-
-  it('waits for something shaped like a PIN before it may be given', () => {
-    const { result } = drawn();
-
-    act(() => {
-      result.current.typePin('12');
-    });
-
-    expect(result.current.mayGive).toBe(false);
-
-    act(() => {
-      result.current.typePin('1234');
-    });
-
-    expect(result.current.mayGive).toBe(true);
+    expect(result.current.pin).toBe('1234');
   });
 
   it('asks for the time chosen with the PIN, and reads the standing again once it is given', async () => {

@@ -232,8 +232,14 @@ describe('TheFeatured', () => {
   });
 
   it('keeps a card to a little over half the height of a short window', async () => {
+    const card = await theCardIn(393, 700);
+
+    expect(card).toMatchObject({ width: 312, height: 406 });
+  });
+
+  it('draws a card less tall for its width on a window upright but nearly as wide as it is tall', async () => {
     const card = await theCardIn(393, 500);
 
-    expect(card).toMatchObject({ width: 223, height: 290 });
+    expect(card).toMatchObject({ width: 270, height: 311 });
   });
 });

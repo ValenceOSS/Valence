@@ -1,12 +1,3 @@
-type Tab =
-  | 'home'
-  | 'shows'
-  | 'films'
-  | 'music'
-  | 'books'
-  | 'live'
-  | 'history'
-  | 'search'
-  | 'account';
+type Tab = 'home' | 'shows' | 'films' | 'music' | 'books' | 'live' | 'search' | 'account';
 
 export type { Tab };

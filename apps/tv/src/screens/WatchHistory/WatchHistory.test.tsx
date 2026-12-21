@@ -8,6 +8,7 @@ import type { WatchedTitle } from '@ValenceClient/history/groupHistory';
 import type { Viewing } from '@ValenceContracts/schemas/Viewing';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
 import type { WatchHistoryProps } from './WatchHistory.types';
+import { layOutTheRoom } from '@ValenceTv/testing/layOutTheRoom';
 
 const mockForget = jest.fn<Promise<boolean>, [QueryClient, WatchedTitle, boolean]>();
 
@@ -78,7 +79,6 @@ const drawWith = async (
     onOpen: jest.fn(),
     onPlay: jest.fn(),
     onMood: jest.fn(),
-    upTo: null,
     ...change,
   };
   const drawn = await render(
@@ -159,6 +159,7 @@ describe('WatchHistory', () => {
     ]);
 
     await userEvent.press(drawn.getByText('Severance'));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: /^Resume from / }));
 
     expect(props.onPlay).toHaveBeenCalledWith(HIDE_AND_SEEK.mediaItemId, 1500);
@@ -173,6 +174,7 @@ describe('WatchHistory', () => {
     await act(async () => {
       await Promise.resolve();
     });
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: 'Remove from history' }));
 
     asked.mock.calls[0]?.[2]?.find((button) => button.style === 'destructive')?.onPress?.();

@@ -79,14 +79,15 @@ const styles = StyleSheet.create({
  * the chapter as a row of small pictures to drag through, as the folding phone's strip holds them
  * down its side.
  *
- * On a folding phone with a strip down the side of its screen, the controls live in that strip
- * instead of over the page — the way back, the contents, and every page of the chapter as a column
- * of small pictures to drag through — on a dark panel of their own, set off from the page by a
- * black seam, so the page has the rest of the screen to itself. Opened out to two
- * pages, the spread is kept centred on the fold, with a panel on its far side matching the strip,
- * so the pages meet where the phone bends and the page sits between two matching edges. That panel
- * holds what the other hand reaches for: a turn onwards, a bookmark, a lock
- * that holds the pages still, how the pages fill their leaves, and how far through the chapter is,
+ * On a folding phone with a strip down the side of its screen, which the phone runs its status
+ * down while a book is open though the rest of Valence keeps it along the top, the controls live
+ * in that strip instead of over the page — the way back, the contents, and every page of the
+ * chapter as a column of small pictures to drag through — on a dark panel of their own, set off
+ * from the page by a black seam, so the page has the rest of the screen to itself. Opened out to
+ * two pages, the spread is kept centred on the fold, with a panel on its far side matching the
+ * strip, so the pages meet where the phone bends and the page sits between two matching edges.
+ * That panel holds what the other hand reaches for: a turn onwards, a bookmark, a lock that holds
+ * the pages still, how the pages fill their leaves, and how far through the chapter is,
  * with the next chapter's first page once it is near.
  *
  * Two pages at once on an ordinary phone turns it on its side, as a film does; a folding phone is
@@ -308,7 +309,7 @@ const APageReader = ({
   if (strip !== null) {
     return (
       <View style={[styles.whole, { backgroundColor: '#000000' }]}>
-        <StatusBar style="light" />
+        <StatusBar style="light" verticalBarBehaviorIOS="automatic" />
         <View
           style={[
             styles.page,

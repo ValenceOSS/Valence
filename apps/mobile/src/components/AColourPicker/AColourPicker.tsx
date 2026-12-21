@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { GestureResponderEvent } from 'react-native';
 import { Canvas, LinearGradient, RoundedRect, vec } from '@shopify/react-native-skia';
 import { hexOfHsv } from '@ValenceCore/functions/hexOfHsv';
@@ -63,6 +64,10 @@ const along = (at: number, length: number): number =>
  */
 const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
   const colours = useTheColours();
+  const fieldDrawn = FIELD * DRAWN_LARGER;
+  const stripDrawn = STRIP * DRAWN_LARGER;
+  const thumbDrawn = THUMB * DRAWN_LARGER;
+  const roundedDrawn = ROUNDED * DRAWN_LARGER;
   const holdSheet = useContext(SHEET_HOLD);
   const [hsv, setHsv] = useState(() => hsvOf(value));
   const shown = HEX.test(value) ? value : hexOfHsv(hsv.hue, hsv.saturation, hsv.brightness);
@@ -112,7 +117,7 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
     <View
       style={styles.picker}
       onLayout={({ nativeEvent }) => {
-        setWidth(nativeEvent.layout.width - THUMB);
+        setWidth(nativeEvent.layout.width - thumbDrawn);
       }}
     >
       <View
@@ -124,24 +129,31 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
           move({
             ...hsv,
             saturation: along(nativeEvent.locationX, width),
-            brightness: 1 - along(nativeEvent.locationY, FIELD),
+            brightness: 1 - along(nativeEvent.locationY, fieldDrawn),
           });
         })}
       >
         {width === 0 ? null : (
-          <Canvas style={{ width, height: FIELD }} pointerEvents="none">
-            <RoundedRect x={0} y={0} width={width} height={FIELD} r={ROUNDED} color={pure} />
-            <RoundedRect x={0} y={0} width={width} height={FIELD} r={ROUNDED}>
+          <Canvas style={{ width, height: fieldDrawn }} pointerEvents="none">
+            <RoundedRect
+              x={0}
+              y={0}
+              width={width}
+              height={fieldDrawn}
+              r={roundedDrawn}
+              color={pure}
+            />
+            <RoundedRect x={0} y={0} width={width} height={fieldDrawn} r={roundedDrawn}>
               <LinearGradient
                 start={vec(0, 0)}
                 end={vec(width, 0)}
                 colors={['#ffffffff', '#ffffff00']}
               />
             </RoundedRect>
-            <RoundedRect x={0} y={0} width={width} height={FIELD} r={ROUNDED}>
+            <RoundedRect x={0} y={0} width={width} height={fieldDrawn} r={roundedDrawn}>
               <LinearGradient
                 start={vec(0, 0)}
-                end={vec(0, FIELD)}
+                end={vec(0, fieldDrawn)}
                 colors={['#00000000', '#000000ff']}
               />
             </RoundedRect>
@@ -155,7 +167,7 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
               backgroundColor: shown,
               borderColor: colours.surface,
               left: hsv.saturation * width,
-              top: (1 - hsv.brightness) * FIELD,
+              top: (1 - hsv.brightness) * fieldDrawn,
             },
           ]}
         />
@@ -171,8 +183,8 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
         })}
       >
         {width === 0 ? null : (
-          <Canvas style={{ width, height: STRIP }} pointerEvents="none">
-            <RoundedRect x={0} y={0} width={width} height={STRIP} r={STRIP / 2}>
+          <Canvas style={{ width, height: stripDrawn }} pointerEvents="none">
+            <RoundedRect x={0} y={0} width={width} height={stripDrawn} r={stripDrawn / 2}>
               <LinearGradient start={vec(0, 0)} end={vec(width, 0)} colors={HUES} />
             </RoundedRect>
           </Canvas>
@@ -185,7 +197,7 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
               backgroundColor: pure,
               borderColor: colours.surface,
               left: (hsv.hue / 360) * width,
-              top: STRIP / 2,
+              top: stripDrawn / 2,
             },
           ]}
         />

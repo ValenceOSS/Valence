@@ -9,6 +9,8 @@ import { drawingToShow } from '@ValenceClient/profiles/drawingToShow';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
 import { faceMarkOf } from '@ValenceNative/pictures/faceMarkOf';
+import { glassOf } from '@ValenceNative/pictures/glassOf';
+import { ringAround } from '@ValenceNative/pictures/ringAround';
 import { paintStyleOf } from '@ValenceNative/pictures/paintStyleOf';
 import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
 import { signedHeaders } from '@ValenceTv/platform/theSessionToken';
@@ -28,7 +30,8 @@ const GREY = '#808080';
 
 /**
  * What a profile looks like — their photograph, their drawn face, the picture of their orb or
- * sketch, or their initial on their colour.
+ * sketch, or their initial on their colour — in a round disc inside a ring of glass, as the phone
+ * draws a face. The ring turns white while the remote is on it.
  *
  * A drawn face is read from the drawing itself, which needs nobody signed in, and drawn as a vector,
  * as the phone draws one, since the image loader cannot read the server's vectors and left those
@@ -40,18 +43,11 @@ const GREY = '#808080';
  * needs a PIN before it can be chosen, whose face is drawn in grey.
  *
  * @param profile - Whose face to draw.
- * @param size - How wide it is.
- * @param isFocused - Whether the remote is on it, which rings it in white. Square with small corners, as the web draws a face. The ring lies over the picture rather than being the face's own border, since Android stops drawing what a rounded face clips once its border changes.
- * @param isRound - Whether it is drawn round, as it is in the bar along the top.
+ * @param size - How wide it is, ring and all.
+ * @param isFocused - Whether the remote is on it, which turns its ring white.
  * @param showsPin - Whether to mark whether it has a PIN, as the faces to choose between do.
  */
-const Face = ({
-  profile,
-  size,
-  isFocused = false,
-  isRound = false,
-  showsPin = false,
-}: FaceProps) => {
+const Face = ({ profile, size, isFocused = false, showsPin = false }: FaceProps) => {
   const { avatar } = profile;
   const found = facePictureOf(profile);
   const isOnColour = avatar.kind === 'drawn' && avatar.isOnColour === true;
@@ -67,7 +63,8 @@ const Face = ({
   const state = seen?.uri === uri ? seen.state : null;
   const isShowing = uri !== null && state === 'here';
   const colourTo = avatar.kind === 'initial' ? avatar.colourTo : null;
-  const corner = isRound ? size / 2 : tokens.radii.md;
+  const { band, disc } = ringAround(size);
+  const glass = glassOf(true);
 
   /**
    * Notes what became of the picture being read.
@@ -82,78 +79,86 @@ const Face = ({
 
   const face = (
     <View
+      testID="face-ring"
       style={[
-        styles.face,
-        { width: size, height: size, borderRadius: corner },
-        isShowing
-          ? {
-              backgroundColor: isOnColour
-                ? profile.colour
-                : withAlpha(tokens.colours.text, BEHIND_A_PICTURE),
-            }
-          : paintStyleOf(profile.colour, colourTo),
+        styles.ring,
+        {
+          backgroundColor: isFocused ? tokens.colours.text : glass.band,
+          borderColor: glass.edge,
+          borderRadius: size / 2,
+          height: size,
+          padding: band,
+          width: size,
+        },
       ]}
     >
-      {isShowing ? null : (
-        <Text
-          style={[
-            styles.initial,
-            {
-              fontFamily: FONT_FAMILIES.sans,
-              fontSize: size * 0.42,
-              color: LETTER_INKS[facePaint(profile.colour, colourTo).ink],
-            },
-          ]}
-        >
-          {profileInitial(profile.name)}
-        </Text>
-      )}
-
-      {uri === null || found === null || state === 'missing' ? null : found.isDrawn ? (
-        <FaceDrawing
-          uri={uri}
-          onLoad={() => {
-            tell('here');
-          }}
-          onMissing={() => {
-            tell('missing');
-          }}
-        />
-      ) : (
-        <Image
-          source={pictureSource(uri, signedHeaders())}
-          style={[StyleSheet.absoluteFill, { borderRadius: corner }]}
-          contentFit="cover"
-          onLoad={() => {
-            tell('here');
-          }}
-          onError={() => {
-            tell('missing');
-          }}
-        />
-      )}
-
-      {showsPin && profile.needsAPin === true ? (
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.greyed]} />
-      ) : null}
-
       <View
-        testID="face-ring"
-        pointerEvents="none"
         style={[
-          StyleSheet.absoluteFill,
-          styles.ring,
-          { borderRadius: corner },
-          isFocused && styles.focused,
+          styles.face,
+          { width: disc, height: disc, borderRadius: disc / 2 },
+          isShowing
+            ? {
+                backgroundColor: isOnColour
+                  ? profile.colour
+                  : withAlpha(tokens.colours.text, BEHIND_A_PICTURE),
+              }
+            : paintStyleOf(profile.colour, colourTo),
         ]}
-      />
+      >
+        {isShowing ? null : (
+          <Text
+            style={[
+              styles.initial,
+              {
+                fontFamily: FONT_FAMILIES.sans,
+                fontSize: disc * 0.42,
+                color: LETTER_INKS[facePaint(profile.colour, colourTo).ink],
+              },
+            ]}
+          >
+            {profileInitial(profile.name)}
+          </Text>
+        )}
+
+        {uri === null || found === null || state === 'missing' ? null : found.isDrawn ? (
+          <FaceDrawing
+            uri={uri}
+            onLoad={() => {
+              tell('here');
+            }}
+            onMissing={() => {
+              tell('missing');
+            }}
+          />
+        ) : (
+          <Image
+            source={pictureSource(uri, signedHeaders())}
+            style={[StyleSheet.absoluteFill, { borderRadius: disc / 2 }]}
+            contentFit="cover"
+            onLoad={() => {
+              tell('here');
+            }}
+            onError={() => {
+              tell('missing');
+            }}
+          />
+        )}
+
+        {showsPin && profile.needsAPin === true ? (
+          <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.greyed]} />
+        ) : null}
+      </View>
     </View>
   );
 
   const pin = !showsPin
     ? null
     : profile.needsAPin === true
-      ? { of: LockOff, colour: tokens.colours.warning, label: say('screens.profileFace.needsAPin') }
+      ? {
+          of: LockOff,
+          colour: tokens.colours.warning,
+          label: say('screens.profileFace.pinSetupRequired'),
+        }
       : profile.hasPin === true
         ? { of: Lock, colour: tokens.colours.muted, label: say('screens.whoIsWatching.hasAPin') }
         : null;
@@ -179,7 +184,7 @@ const Face = ({
     <View style={{ width: size, height: size }}>
       {face}
       {marks.map((one) => {
-        const { mark, glyph } = faceMarkOf(size, one.corner, LARGEST_MARK);
+        const { mark, glyph } = faceMarkOf(size, one.corner, LARGEST_MARK, true);
 
         return (
           <View
@@ -202,8 +207,7 @@ Face.displayName = 'Face';
 
 const styles = StyleSheet.create({
   face: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  ring: { borderWidth: 6, borderColor: 'transparent' },
-  focused: { borderColor: tokens.colours.text },
+  ring: { borderWidth: StyleSheet.hairlineWidth },
   initial: { fontFamily: FONT_FAMILIES.sans, fontWeight: '700' },
   mark: {
     backgroundColor: tokens.colours.raised,

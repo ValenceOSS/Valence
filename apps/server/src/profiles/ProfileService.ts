@@ -65,6 +65,7 @@ type ProfileService = {
     profileId: string,
     photo: { body: Uint8Array; contentType: string },
   ) => Promise<PictureFault | null>;
+  colourEveryPictureFace: () => Promise<number>;
 };
 
 export type { PinTry, ProfileRequest, ProfileService, ProfileStanding };

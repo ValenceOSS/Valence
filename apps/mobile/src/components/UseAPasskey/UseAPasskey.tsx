@@ -12,14 +12,16 @@ import { say } from '@ValenceI18n/say';
  * Signs somebody in with a passkey, through the Valence web page in the system's browser sheet.
  *
  * Closing the sheet says nothing, because somebody who changed their mind knows they did. Where the
- * phone reaches the server at an address passkeys cannot work at, such as an IP address, the button
- * is greyed out and says why, rather than opening a page that can only ask for a password.
+ * phone reaches the server at an address passkeys cannot work at, such as an IP address, there is
+ * no button at all, rather than one opening a page that can only ask for a password.
  *
  * @param label - What the button says.
  * @param onIn - Told once they are through.
- * @param profileId - The profile somebody already chose, which the page then asks for straight away.
+ * @param profileId - The profile somebody already chose, which the page then asks for straight
+ *   away.
+ * @param isWide - Whether the button runs the width of what holds it, beside another that does.
  */
-const UseAPasskey = ({ label, onIn, profileId }: UseAPasskeyProps) => {
+const UseAPasskey = ({ label, onIn, profileId, isWide = false }: UseAPasskeyProps) => {
   const [isTrying, setIsTrying] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
   const address = platformInUse().serverAddress();
@@ -42,6 +44,10 @@ const UseAPasskey = ({ label, onIn, profileId }: UseAPasskeyProps) => {
     setHasFailed(outcome === 'failed');
   };
 
+  if (unable !== null) {
+    return null;
+  }
+
   return (
     <>
       {hasFailed ? <Words tone="danger">{say('common.thatDidNotSignYouIn')}</Words> : null}
@@ -49,20 +55,14 @@ const UseAPasskey = ({ label, onIn, profileId }: UseAPasskeyProps) => {
       <Button
         tone="ghost"
         icon={KeyRound}
+        isWide={isWide}
         isBusy={isTrying}
-        isDisabled={unable !== null}
         onPress={() => {
           void tryIt();
         }}
       >
         {label}
       </Button>
-
-      {unable === null ? null : (
-        <Words size="small" tone="muted" isCentred>
-          {unable}
-        </Words>
-      )}
     </>
   );
 };

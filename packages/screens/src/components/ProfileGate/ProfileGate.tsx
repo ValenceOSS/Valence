@@ -857,7 +857,7 @@ const ProfileGate = ({
                 void askForADifferentServer();
               }}
             >
-              {say('common.useADifferentServer')}
+              {say('common.changeServerButton')}
             </Button>
           )}
         </motion.div>

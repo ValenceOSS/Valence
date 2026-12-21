@@ -37,7 +37,7 @@ describe('Phone', () => {
 
     const drawn = await render(<Phone />);
 
-    await userEvent.press(await drawn.findByText('Use a different server'));
+    await userEvent.press(await drawn.findByText('Change server'));
 
     await waitFor(() => {
       expect(drawn.getByText('Connect to your server')).toBeTruthy();

@@ -1,27 +1,23 @@
-import { Animated, View } from 'react-native';
+import { ACarried } from '@ValenceMobile/components/ACarried/ACarried';
 import { TheMark } from '@ValenceMobile/components/TheMark/TheMark';
-import { useTheCarriedMark } from '@ValenceMobile/components/ACarriedMark/useTheCarriedMark';
+import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
 import type { ACarriedMarkProps } from './ACarriedMark.types';
+import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
 
 /**
- * Valence's mark, arriving from wherever the last screen's mark was when that screen left, so that
- * from choosing a server to the corner of the library it reads as one mark moving rather than one
- * vanishing and another appearing.
+ * The server's mark where a screen shows it, carried there from wherever the screen before had it,
+ * so from opening the app to choosing a server, a face and a password and on into the library it
+ * reads as one mark moving.
  *
- * @param high - How tall it sits.
- * @param isHandedOn - Whether it goes on to the next screen when this one goes, which the
- *   library's does not.
- * @param isWaiting - Whether it holds off taking the mark up, while its screen is not to be seen.
+ * @param high - How tall it is on a phone, a step taller on a tablet as the words around it are.
+ * @param isWaiting - Whether it may not come here yet, for a screen still hidden behind something
+ *   else, which keeps it where it was until then.
  */
-const ACarriedMark = ({ high, isHandedOn = true, isWaiting = false }: ACarriedMarkProps) => {
-  const { placed, onPlaced, shown, following } = useTheCarriedMark(isHandedOn, isWaiting);
+const ACarriedMark = ({ high = 28, isWaiting = false }: ACarriedMarkProps) => {
+  const larger = useHowLargeToDraw();
 
   return (
-    <View ref={placed} collapsable={false} onLayout={onPlaced}>
-      <Animated.View style={[following, { opacity: shown }]}>
-        <TheMark {...(high === undefined ? {} : { high })} />
-      </Animated.View>
-    </View>
+    <ACarried tag={MARK_TAG} isReady={!isWaiting} draws={() => <TheMark high={high * larger} />} />
   );
 };
 

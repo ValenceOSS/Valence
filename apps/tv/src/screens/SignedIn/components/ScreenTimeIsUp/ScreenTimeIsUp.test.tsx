@@ -89,12 +89,12 @@ describe('ScreenTimeIsUp', () => {
 
     await userEvent.press(drawn.getByRole('button', { name: 'Add time' }));
 
-    expect(drawn.getByRole('button', { name: 'Add 15 min' })).toBeTruthy();
+    expect(drawn.getByText('Owner’s PIN')).toBeTruthy();
     expect(drawn.queryByRole('button', { name: 'Switch profile' })).toBeNull();
 
     await userEvent.press(drawn.getByRole('button', { name: 'Cancel' }));
 
     expect(drawn.getByRole('button', { name: 'Switch profile' })).toBeTruthy();
-    expect(drawn.queryByRole('button', { name: 'Add 15 min' })).toBeNull();
+    expect(drawn.queryByText('Owner’s PIN')).toBeNull();
   });
 });

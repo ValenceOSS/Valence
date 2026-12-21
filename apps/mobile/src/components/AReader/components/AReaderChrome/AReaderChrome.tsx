@@ -6,7 +6,7 @@ import { Animated, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
 import { AReaderControl } from '@ValenceMobile/components/AReader/components/AReaderChrome/components/AReaderControl/AReaderControl';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
@@ -50,6 +50,9 @@ const styles = StyleSheet.create({
  * keeps its bars sepia, and they slide away together — with the phone's clock — to leave only the
  * page, and back when asked. They keep clear of the island and the rounded corners whichever way
  * the phone is held.
+ *
+ * On a folding phone the clock stays in the strip down the side while the book is open, as the
+ * reader is drawn around it, rather than along the top where the rest of Valence keeps it.
  *
  * @param title - What is being read.
  * @param place - Which chapter or section is open, where there is more than one.
@@ -99,7 +102,12 @@ const AReaderChrome = ({
 
   return (
     <View style={[styles.whole, { backgroundColor: paper }]}>
-      <StatusBar hidden={!isShown} style={isDarkPage ? 'light' : 'dark'} animated />
+      <StatusBar
+        hidden={!isShown}
+        style={isDarkPage ? 'light' : 'dark'}
+        animated
+        verticalBarBehaviorIOS="automatic"
+      />
 
       {children}
 
@@ -110,8 +118,8 @@ const AReaderChrome = ({
           {
             backgroundColor: withAlpha(paper, isFrosted ? FROSTED_TINT : SOLID),
             paddingBottom: 8,
-            paddingLeft: Math.max(SCREEN_EDGE, room.left),
-            paddingRight: Math.max(SCREEN_EDGE, room.right),
+            paddingLeft: Math.max(SCREEN_EDGE_DRAWN, room.left),
+            paddingRight: Math.max(SCREEN_EDGE_DRAWN, room.right),
             paddingTop: room.top,
             transform: [
               {
@@ -171,8 +179,8 @@ const AReaderChrome = ({
           {
             backgroundColor: withAlpha(paper, isFrosted ? FROSTED_TINT : SOLID),
             paddingBottom: room.bottom + 8,
-            paddingLeft: Math.max(SCREEN_EDGE, room.left),
-            paddingRight: Math.max(SCREEN_EDGE, room.right),
+            paddingLeft: Math.max(SCREEN_EDGE_DRAWN, room.left),
+            paddingRight: Math.max(SCREEN_EDGE_DRAWN, room.right),
             paddingTop: 10,
             transform: [
               {

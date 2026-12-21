@@ -1,6 +1,7 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
+import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ButtonProps, ButtonSize, ButtonVariant } from './Button.types';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -79,7 +80,8 @@ const PLAY_ROUND = 23;
  * @param variant - Which of ValenceUI's variants it is.
  * @param size - How large; `play` is the web's play button, bolder and rounder.
  * @param isPill - Whether it is rounded fully, rather than at ValenceUI's corner.
- * @param isLoading - Whether it is busy, which also stops it being pressed.
+ * @param isLoading - Whether it is busy, a spinner over its words, which keep their room so it
+ *   stays the size it was, and which also stops it being pressed.
  * @param isDisabled - Whether it can be pressed.
  * @param isWide - Whether it fills its row.
  * @param minWidth - The narrowest it may be, for a play button that leads its row.
@@ -130,8 +132,14 @@ const Button = ({
       {(isFocused) => {
         const ink = isFocused ? (look.focusedInk ?? look.ink) : look.ink;
         const drawnIcon =
-          icon === undefined || isLoading ? null : (
-            <Icon of={icon} colour={ink} size={iconSize ?? Math.round(TEXT[size] * ICON_TO_TEXT)} />
+          icon === undefined ? null : (
+            <View style={isLoading && styles.hidden}>
+              <Icon
+                of={icon}
+                colour={ink}
+                size={iconSize ?? Math.round(TEXT[size] * ICON_TO_TEXT)}
+              />
+            </View>
           );
         const corner =
           isPill || isIconOnly
@@ -166,18 +174,17 @@ const Button = ({
                 isHeldOff && styles.heldOff,
               ]}
             >
-              {isLoading ? <ActivityIndicator color={ink} /> : null}
-
               {isIconAfter ? null : drawnIcon}
 
               {isIconOnly ? null : (
-                <View style={styles.words}>
+                <View style={[styles.words, isLoading && styles.hidden]}>
                   <Text
                     style={[
                       {
                         fontFamily: FONT_FAMILIES.sans,
                         color: ink,
                         fontSize: TEXT[size],
+                        lineHeight: lineFor(TEXT[size]),
                         fontWeight: WEIGHTS[size],
                       },
                       look.isUnderlined === true && isFocused && styles.underlined,
@@ -193,6 +200,12 @@ const Button = ({
               )}
 
               {isIconAfter ? drawnIcon : null}
+
+              {isLoading ? (
+                <View pointerEvents="none" style={styles.spinning}>
+                  <ActivityIndicator color={ink} />
+                </View>
+              ) : null}
             </View>
           </View>
         );
@@ -205,6 +218,16 @@ Button.displayName = 'Button';
 
 const styles = StyleSheet.create({
   wide: { alignSelf: 'stretch' },
+  hidden: { opacity: 0 },
+  spinning: {
+    alignItems: 'center',
+    bottom: 0,
+    justifyContent: 'center',
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
   ring: {
     borderWidth: tokens.FOCUS_RING,
     padding: RING_GAP,

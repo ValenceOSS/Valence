@@ -1,3 +1,5 @@
+import { ringAround } from '@ValenceNative/pictures/ringAround';
+
 const MARK_SHARE = 0.36;
 
 const SMALLEST_MARK = 18;
@@ -28,15 +30,22 @@ type FaceMarkPlace = {
  *   end, as a PIN's does.
  * @param largest - The largest the chip is drawn, which a television, read from across the room,
  *   sets higher than a phone.
+ * @param isRound - Whether the face is a circle in a ring, as the phone and television draw it, where the chip sits
+ *   over the picture's own edge at the corner's diagonal rather than out in the square's corner.
  * @returns The chip's place and shape, and how large to draw the glyph inside it.
  */
 const faceMarkOf = (
   side: number,
   corner: 'start' | 'end',
   largest: number = LARGEST_MARK,
+  isRound = false,
 ): { mark: FaceMarkPlace; glyph: number } => {
+  'worklet';
+
   const size = Math.min(largest, Math.max(SMALLEST_MARK, Math.round(side * MARK_SHARE)));
-  const overhang = -Math.round(side * OVERHANG_SHARE);
+  const overhang = isRound
+    ? Math.round(side / 2 - (ringAround(side).disc / 2) * Math.SQRT1_2 - size / 2)
+    : -Math.round(side * OVERHANG_SHARE);
   const shape = {
     position: 'absolute',
     width: size,

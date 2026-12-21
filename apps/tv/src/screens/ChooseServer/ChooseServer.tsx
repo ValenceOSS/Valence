@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Plus } from '@keyline-icons/react-native';
 import { readServerAddress } from '@ValenceClient/session/readServerAddress';
+import { theAddressesToTry } from '@ValenceClient/session/theAddressesToTry';
 import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
 import { useServerBrands } from '@ValenceClient/session/useServerBrands';
 import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
@@ -15,8 +16,8 @@ import { whichTv } from '@ValenceTv/native/whichTv';
 import type { TvKind } from '@ValenceTv/platform/TvKind';
 import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
 import { listenForValences } from '@ValenceTv/native/listenForValences';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { WayInBackdrop } from '@ValenceTv/components/WayInBackdrop/WayInBackdrop';
+import { Rising } from '@ValenceTv/components/Rising/Rising';
+import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { ServerCard } from '@ValenceTv/screens/ChooseServer/components/ServerCard/ServerCard';
 import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
@@ -27,8 +28,6 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const MARK = { width: 110, height: 80 };
 
-const STAGGER_MS = 70;
-
 const WHICH_SERVER: Record<TvKind, () => string> = {
   appleTv: () => say('tv.chooseServer.chooseTheServerThisAppleTV'),
   androidTv: () => say('tv.chooseServer.chooseTheServerThisAndroidTV'),
@@ -38,8 +37,6 @@ const WHICH_SERVER: Record<TvKind, () => string> = {
   xbox: () => say('tv.chooseServer.chooseTheServerThisXbox'),
   smartTv: () => say('tv.chooseServer.chooseTheServerThisTV'),
 };
-
-const WITH_A_SCHEME = /^[a-z][a-z0-9+.-]*:\/\//iu;
 
 /**
  * What the screen asks, naming the kind of television it asks on.
@@ -128,11 +125,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
       return;
     }
 
-    void tryAddress(
-      WITH_A_SCHEME.test(typed.trim())
-        ? [read.address]
-        : [read.address, read.address.replace(/^https:/, 'http:')],
-    );
+    void tryAddress(theAddressesToTry(typed));
   };
 
   const heard = new Set(nearby.map((one) => one.address));
@@ -142,18 +135,16 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
 
   return (
     <View style={styles.screen}>
-      <WayInBackdrop />
-
-      <FadeIn isFilling={false}>
+      <Rising>
         <View style={styles.top}>
           <LayersMark width={MARK.width} height={MARK.height} />
           <Text style={styles.title}>{say('common.whichValenceIsYours')}</Text>
           <Text style={styles.lead}>{whichServerFor(whichTv())}</Text>
         </View>
-      </FadeIn>
+      </Rising>
 
       {isTyping ? (
-        <FadeIn isFilling={false}>
+        <Rising>
           <View style={styles.typing}>
             <TextField
               label={say('common.serverAddress')}
@@ -189,7 +180,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
               </View>
             </View>
           </View>
-        </FadeIn>
+        </Rising>
       ) : (
         <>
           <ScrollView
@@ -199,7 +190,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
             showsHorizontalScrollIndicator={false}
           >
             {nearby.map((one, index) => (
-              <FadeIn key={one.address} isFilling={false} delayMs={STAGGER_MS * index}>
+              <Rising key={one.address} turn={1 + index}>
                 <ServerCard
                   name={nameWithoutItsPort(one.name, one.address)}
                   address={withoutScheme(one.address)}
@@ -212,15 +203,11 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                     onChosen(one.address);
                   }}
                 />
-              </FadeIn>
+              </Rising>
             ))}
 
             {used.map((address, index) => (
-              <FadeIn
-                key={address}
-                isFilling={false}
-                delayMs={STAGGER_MS * (nearby.length + index)}
-              >
+              <Rising key={address} turn={1 + nearby.length + index}>
                 <ServerCard
                   name={
                     names.has(address)
@@ -238,10 +225,10 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                     void tryAddress([address]);
                   }}
                 />
-              </FadeIn>
+              </Rising>
             ))}
 
-            <FadeIn isFilling={false} delayMs={STAGGER_MS * (nearby.length + used.length)}>
+            <Rising turn={1 + nearby.length + used.length}>
               <ServerCard
                 name={say('common.anotherAddress')}
                 address={say('tv.chooseServer.typeItIn')}
@@ -251,7 +238,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                   setIsTyping(true);
                 }}
               />
-            </FadeIn>
+            </Rising>
           </ScrollView>
 
           {problem === null ? null : (
@@ -289,9 +276,15 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
+    lineHeight: lineFor(tokens.type.hero),
     fontWeight: '700',
   },
-  lead: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  lead: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
+  },
   row: { flexGrow: 0 },
   rowInside: {
     flexGrow: 1,
@@ -311,6 +304,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    lineHeight: lineFor(tokens.type.small),
   },
   typing: { width: 820, alignSelf: 'center', gap: tokens.space.md },
   typingActions: { flexDirection: 'row', gap: tokens.space.md },
@@ -319,11 +313,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    lineHeight: lineFor(tokens.type.small),
   },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.danger,
     fontSize: tokens.type.small,
+    lineHeight: lineFor(tokens.type.small),
   },
   centred: { textAlign: 'center' },
 });

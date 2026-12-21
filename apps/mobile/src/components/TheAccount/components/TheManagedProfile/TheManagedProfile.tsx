@@ -21,6 +21,7 @@ import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheManagedProfileProps } from './TheManagedProfile.types';
 import { say } from '@ValenceI18n/say';
+import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
 
 const FACE = 120;
 
@@ -31,10 +32,10 @@ const styles = StyleSheet.create({
 
 /**
  * One of the account's profiles, as its owner changes it: its picture, in the editor that changes
- * one's own, opened from the picture or the button under it, its photo sent first where it is one,
- * its name and its colour, each saved as it is changed; its PIN set, changed or taken off; and, for any profile but the owner's, its parental
- * controls, and making it the owner or removing it, each asked about first, since neither is easily
- * undone.
+ * one's own, opened from the picture or the row under it, its photo sent first where it is one,
+ * its name and its colour, each saved as it is changed; its PIN set, changed or taken off; and,
+ * for any profile but the owner's, its parental controls, and making it the owner or removing it,
+ * each asked about first, since neither is easily undone.
  *
  * @param profileId - The profile.
  * @param onGone - Told it was removed, to go back to the rest.
@@ -209,21 +210,21 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
           }}
         >
           <AGlassRing side={FACE}>
-            <AFace profile={profile} picked={picked} side={FACE} isUnmarked />
+            <AFace profile={profile} picked={picked} side={FACE} isUnmarked isBare />
           </AGlassRing>
         </Button>
+      </View>
 
-        <Button
-          tone="quiet"
+      <AGroup>
+        <AnAccountRow
           icon={ImagePlus}
+          says={say('common.changePicture')}
           isBusy={isSending}
           onPress={() => {
             setIsEditing(true);
           }}
-        >
-          {say('common.changePicture')}
-        </Button>
-      </View>
+        />
+      </AGroup>
 
       <AGroup title={say('common.name')}>
         <View style={styles.row}>
@@ -239,19 +240,21 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
         </View>
       </AGroup>
 
-      <AColourGroup
-        value={colour ?? profile.colour}
-        onChoose={(chosen) => {
-          setColour(chosen);
-          void act({
-            path: `/${profile.id}`,
-            method: 'PATCH',
-            body: { name: profile.name, colour: chosen },
-          }).then(() => {
-            setColour(null);
-          });
-        }}
-      />
+      {isColouredByItsPicture(profile.avatar) ? null : (
+        <AColourGroup
+          value={colour ?? profile.colour}
+          onChoose={(chosen) => {
+            setColour(chosen);
+            void act({
+              path: `/${profile.id}`,
+              method: 'PATCH',
+              body: { name: profile.name, colour: chosen },
+            }).then(() => {
+              setColour(null);
+            });
+          }}
+        />
+      )}
 
       <AGroup title={say('common.access')}>
         {profile.isOwner || !hasParentalControls ? null : (

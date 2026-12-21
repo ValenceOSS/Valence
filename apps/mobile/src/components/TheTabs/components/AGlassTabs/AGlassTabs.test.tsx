@@ -31,7 +31,6 @@ const theTabs = (overrides: { onSelect?: () => void; scrolls?: readonly number[]
     value="library"
     onSelect={overrides.onSelect ?? jest.fn()}
     onMeasure={jest.fn()}
-    isFaceArriving={false}
   >
     <APage to={overrides.scrolls ?? []} />
   </AGlassTabs>

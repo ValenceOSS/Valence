@@ -265,6 +265,7 @@ describe('DownloadList', () => {
       failure: null,
       keptAt: '2026-01-01T00:20:00.000Z',
       hasPoster: false,
+      hasStill: false,
       hasTrickplay: false,
     };
     const files = aFakeHeldFiles([here]);
@@ -312,6 +313,7 @@ describe('DownloadList', () => {
       failure: null,
       keptAt: '2026-01-01T00:20:00.000Z',
       hasPoster: false,
+      hasStill: false,
       hasTrickplay: false,
     };
     const files = aFakeHeldFiles([kept]);

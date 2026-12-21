@@ -92,7 +92,7 @@ def _label_of(profile: object) -> str:
     """How a profile is listed among those to choose from, saying whether it has or needs a PIN."""
     name = read_text(profile, "name") or ""
     if read_flag(profile, "needsAPin"):
-        return say("kodi.profiles.nameNeedsAPin", {"name": name})
+        return say("kodi.profiles.namePinSetupRequired", {"name": name})
     if read_flag(profile, "hasPin"):
         return say("kodi.profiles.nameWithAPin", {"name": name})
     return name

@@ -6,6 +6,7 @@ type FlightProps = {
   from: Spot;
   to: Spot | null;
   onLanded: () => void;
+  landsAs?: { look: (size: number) => ReactNode; lift: number } | undefined;
   children: ReactNode;
 };
 

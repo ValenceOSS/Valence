@@ -4,6 +4,7 @@ import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { Plus as PlusIcon } from '@keyline-icons/react';
 import { PinField } from '@ValenceUI/PinField';
+import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
 import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { useGivingMoreTime } from '@ValenceClient/screenTime/useGivingMoreTime';
 import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
@@ -180,22 +181,17 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
 
                     <PinField
                       label={say('screens.screenTime.ownersPin')}
+                      digits={PIN_DIGITS}
                       value={giving.pin}
                       onValueChange={giving.typePin}
-                      className="items-center text-center"
+                      onFull={(pin) => {
+                        void giving.give(pin);
+                      }}
+                      wrongs={giving.refusals}
+                      isDisabled={giving.isSending}
                       hasFocusOnMount
                       {...(giving.problem === null ? {} : { error: giving.problem })}
                     />
-
-                    <Button
-                      type="submit"
-                      variant="confirm"
-                      size="lg"
-                      isLoading={giving.isSending}
-                      disabled={!giving.mayGive}
-                    >
-                      {say('screens.screenTime.giveTheTime')}
-                    </Button>
 
                     <Button
                       variant="ghost"

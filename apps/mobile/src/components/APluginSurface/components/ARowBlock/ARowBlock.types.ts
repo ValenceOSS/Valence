@@ -6,6 +6,7 @@ type ARowBlockProps = {
   pluginId: string;
   onAct: (action: SurfaceAction) => void;
   isActing: boolean;
+  isCarded?: boolean;
 };
 
 export type { ARowBlockProps };

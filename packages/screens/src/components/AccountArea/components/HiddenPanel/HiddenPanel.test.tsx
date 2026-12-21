@@ -109,7 +109,64 @@ describe('HiddenPanel', () => {
     draw();
 
     expect(await screen.findByRole('heading', { name: 'Libraries' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Films and series' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Single titles' })).toBeInTheDocument();
+  });
+
+  it('gives each kind of library the server holds a tab, opening on the first where nothing is hidden', async () => {
+    draw();
+
+    expect(await screen.findByRole('tab', { name: 'Movies', selected: true })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Shows', selected: false })).toBeInTheDocument();
+  });
+
+  it('opens on the first kind with something hidden', async () => {
+    fetchHidden.mockResolvedValue([
+      entry({ kind: 'series', subjectId: 'series-1', title: 'Curb', libraryKind: 'shows' }),
+    ]);
+
+    draw();
+
+    expect(await screen.findByRole('tab', { name: 'Shows', selected: true })).toBeInTheDocument();
+    expect(await screen.findByText('Curb')).toBeInTheDocument();
+  });
+
+  it('shows only the titles of the kind chosen', async () => {
+    const user = userEvent.setup();
+
+    fetchHidden.mockResolvedValue([
+      entry({ libraryKind: 'movies' }),
+      entry({ kind: 'series', subjectId: 'series-1', title: 'Curb', libraryKind: 'shows' }),
+    ]);
+
+    draw();
+
+    expect(await screen.findByText('Arrival')).toBeInTheDocument();
+    expect(screen.queryByText('Curb')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: 'Shows' }));
+
+    expect(await screen.findByText('Curb')).toBeInTheDocument();
+    expect(screen.queryByText('Arrival')).not.toBeInTheDocument();
+  });
+
+  it('puts a title of no known kind under the first kind shown', async () => {
+    fetchHidden.mockResolvedValue([entry({ libraryKind: 'holograms' })]);
+
+    draw();
+
+    expect(await screen.findByRole('tab', { name: 'Movies', selected: true })).toBeInTheDocument();
+    expect(screen.getByText('Arrival')).toBeInTheDocument();
+  });
+
+  it('draws no tabs where the server holds one kind', async () => {
+    fetchLibraries.mockResolvedValue([{ id: 'library-2', name: 'Films', kind: 'movies' }]);
+
+    draw();
+
+    expect(
+      await screen.findByRole('button', { name: 'Hide the Films library' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
   });
 
   it('names each thing that has been hidden', async () => {
@@ -261,7 +318,7 @@ describe('hiding a whole library', () => {
 
     draw();
 
-    expect(await screen.findByRole('heading', { name: 'Films and series' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Single titles' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Libraries' })).not.toBeInTheDocument();
   });
 });

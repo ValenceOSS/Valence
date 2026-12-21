@@ -14,6 +14,7 @@ import type {
 } from '@ValenceMobile/components/AFaceEditor/AFaceEditor.types';
 import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
+import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
 import { TheManagedProfile } from './TheManagedProfile';
 
 const mockChoice: AFaceChoice = {
@@ -268,12 +269,9 @@ describe('TheManagedProfile', () => {
       screen.getByText(say('screens.householdProfiles.pinForName', { name: 'Sam' })),
     ).toBeTruthy();
 
-    await fireEvent.changeText(screen.getByLabelText(say('screens.whoIsWatching.newPin')), '1357');
-    await fireEvent.changeText(
-      screen.getByLabelText(say('screens.whoIsWatching.typeThePinAgain')),
-      '1357',
-    );
-    await userEvent.press(screen.getByRole('button', { name: say('common.save') }));
+    await typeOnThePad('1357');
+    await screen.findByText(say('screens.whoIsWatching.typeThePinAgain'));
+    await typeOnThePad('1357');
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith({

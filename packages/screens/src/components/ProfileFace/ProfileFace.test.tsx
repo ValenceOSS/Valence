@@ -225,7 +225,7 @@ describe('ProfileFace', () => {
 
     rerender(<ProfileFace profile={{ ...PROFILE, hasPin: false, needsAPin: true }} showsPin />);
 
-    expect(screen.getByRole('img', { name: 'Needs a PIN' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'PIN setup required' })).toBeInTheDocument();
     expect(document.querySelector('[data-slot="marked-face"] > :first-child')).toHaveClass(
       'grayscale',
     );

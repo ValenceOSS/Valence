@@ -273,8 +273,7 @@ describe('HouseholdProfiles', () => {
     const dialog = await screen.findByRole('dialog', { name: 'PIN for Sam' });
 
     await actor.type(within(dialog).getByLabelText('New PIN'), '4321');
-    await actor.type(within(dialog).getByLabelText('Type the PIN again'), '4321');
-    await actor.click(within(dialog).getByRole('button', { name: 'Save' }));
+    await actor.type(await within(dialog).findByLabelText('Type the PIN again'), '4321');
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
@@ -303,8 +302,7 @@ describe('HouseholdProfiles', () => {
     expect(changed).not.toHaveBeenCalled();
 
     await actor.type(within(asking).getByLabelText('New PIN'), '4321');
-    await actor.type(within(asking).getByLabelText('Type the PIN again'), '4321');
-    await actor.click(within(asking).getByRole('button', { name: 'Save' }));
+    await actor.type(await within(asking).findByLabelText('Type the PIN again'), '4321');
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(
@@ -600,7 +598,7 @@ describe('HouseholdProfiles', () => {
     expect(added).toHaveBeenCalledWith({ name: 'Mum', colour: PROFILE_COLOURS[3] });
   });
 
-  it('asks an owner with no PIN for one before adding a kids’ profile, then adds it', async () => {
+  it('asks an owner with no PIN for one before adding a child profile, then adds it', async () => {
     holding([{ ...DAN, hasPin: false }, SAM]);
 
     const actor = draw();
@@ -615,8 +613,7 @@ describe('HouseholdProfiles', () => {
     expect(added).not.toHaveBeenCalled();
 
     await actor.type(within(asking).getByLabelText('New PIN'), '4321');
-    await actor.type(within(asking).getByLabelText('Type the PIN again'), '4321');
-    await actor.click(within(asking).getByRole('button', { name: 'Save' }));
+    await actor.type(await within(asking).findByLabelText('Type the PIN again'), '4321');
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({

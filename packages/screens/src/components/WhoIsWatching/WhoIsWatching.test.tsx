@@ -3,6 +3,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
+import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
 import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
@@ -10,8 +11,11 @@ import { WhoIsWatching } from './WhoIsWatching';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
 vi.mock('@ValenceClient/profiles/chooseProfile', () => ({ chooseProfile: vi.fn() }));
+vi.mock('@ValenceClient/profiles/checkThePassword', () => ({ checkThePassword: vi.fn() }));
 
 const chosen = vi.mocked(chooseProfile);
+
+const checked = vi.mocked(checkThePassword);
 
 const aProfile = (
   at: number,
@@ -59,6 +63,7 @@ const pinField = () => screen.getByLabelText('PIN');
 
 beforeEach(() => {
   chosen.mockReset();
+  checked.mockReset().mockResolvedValue(null);
 });
 
 describe('WhoIsWatching', () => {
@@ -107,7 +112,7 @@ describe('WhoIsWatching', () => {
     );
 
     expect(pinField()).toBeInTheDocument();
-    expect(screen.queryByText('Who’s watching?')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Dan’s profiles' })).not.toBeInTheDocument();
   });
 
   it('asks who is watching where the profile picked has no PIN', () => {
@@ -124,26 +129,32 @@ describe('WhoIsWatching', () => {
     expect(screen.queryByLabelText('PIN')).not.toBeInTheDocument();
   });
 
-  it('asks who is watching and shows a face for everybody on the account', () => {
+  it('shows a face for everybody on the account', () => {
     draw();
 
-    expect(screen.getByRole('heading', { name: 'Who’s watching?' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Dan/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Sam/ })).toBeInTheDocument();
   });
 
-  it('names the account signed in, so it is told apart from the sign-in screen', () => {
+  it('titles the faces by whose account it is, so it is told apart from the sign-in screen', () => {
+    renderInAnAddress(
+      <WhoIsWatching name="Valence" profiles={[DAN, SAM]} onChosen={vi.fn()} onSignOut={vi.fn()} />,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Dan’s profiles' })).toBeInTheDocument();
+  });
+
+  it('asks who is watching where none of the profiles is the owner’s', () => {
     renderInAnAddress(
       <WhoIsWatching
         name="Valence"
-        account="The Hoods"
-        profiles={[DAN, SAM]}
+        profiles={[SAM, aProfile(3, 'Alex')]}
         onChosen={vi.fn()}
         onSignOut={vi.fn()}
       />,
     );
 
-    expect(screen.getByText('Signed in as The Hoods')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Who’s watching?' })).toBeInTheDocument();
   });
 
   it('marks the faces that have a PIN, and only those', () => {
@@ -176,13 +187,30 @@ describe('WhoIsWatching', () => {
     expect(chosen).not.toHaveBeenCalled();
   });
 
-  it('will not send a PIN shorter than four digits', async () => {
+  it('waits for all four digits of a PIN before sending it', async () => {
+    chosen.mockResolvedValue({ kind: 'chosen', profile: DAN });
+
     const { actor } = draw();
 
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
     await actor.type(pinField(), '123');
 
-    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    expect(chosen).not.toHaveBeenCalled();
+
+    await actor.type(pinField(), '4');
+
+    await waitFor(() => {
+      expect(chosen).toHaveBeenCalledWith(DAN.id, { pin: '1234' });
+    });
+  });
+
+  it('takes no more digits than a PIN has', async () => {
+    const { actor } = draw();
+
+    await actor.click(screen.getByRole('button', { name: /Dan/ }));
+    await actor.type(pinField(), '123456');
+
+    expect(pinField()).toHaveValue('1234');
   });
 
   it('keeps only the digits of what is typed into a PIN', async () => {
@@ -201,7 +229,6 @@ describe('WhoIsWatching', () => {
 
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
     await actor.type(pinField(), '1234');
-    await actor.click(screen.getByRole('button', { name: 'Continue' }));
 
     await waitFor(() => {
       expect(onChosen).toHaveBeenCalledWith(DAN);
@@ -216,7 +243,6 @@ describe('WhoIsWatching', () => {
 
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
     await actor.type(pinField(), '9999');
-    await actor.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(await screen.findByText('That PIN isn’t right.')).toBeInTheDocument();
     expect(pinField()).toHaveValue('');
@@ -230,7 +256,6 @@ describe('WhoIsWatching', () => {
 
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
     await actor.type(pinField(), '9999');
-    await actor.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(await screen.findByText('Too many tries. Wait a minute.')).toBeInTheDocument();
   });
@@ -243,7 +268,7 @@ describe('WhoIsWatching', () => {
     await actor.click(screen.getByRole('button', { name: /Sam/ }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Valence couldn’t be reached.');
-    expect(screen.getByRole('heading', { name: 'Who’s watching?' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Dan’s profiles' })).toBeInTheDocument();
   });
 
   describe('a PIN the owner must choose', () => {
@@ -268,17 +293,26 @@ describe('WhoIsWatching', () => {
         screen.getByText('Others share this account, so your profile needs a PIN.'),
       ).toBeInTheDocument();
       expect(screen.getByLabelText('New PIN')).toBeInTheDocument();
-      expect(screen.getByLabelText('Type the PIN again')).toBeInTheDocument();
+      expect(screen.queryByLabelText('Type the PIN again')).not.toBeInTheDocument();
     });
 
-    it('says when the two do not match, and will not send them', async () => {
+    it('asks for it again once it is typed in full', async () => {
       const { actor } = await toTheNewPin();
 
       await actor.type(screen.getByLabelText('New PIN'), '1234');
-      await actor.type(screen.getByLabelText('Type the PIN again'), '1235');
 
-      expect(screen.getByText('Those PINs don’t match.')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
+      expect(await screen.findByLabelText('Type the PIN again')).toHaveValue('');
+    });
+
+    it('says when the two do not match, and asks for the first again without sending them', async () => {
+      const { actor } = await toTheNewPin();
+
+      await actor.type(screen.getByLabelText('New PIN'), '1234');
+      await actor.type(await screen.findByLabelText('Type the PIN again'), '1235');
+
+      expect(await screen.findByText('Those PINs don’t match.')).toBeInTheDocument();
+      expect(screen.getByLabelText('New PIN')).toHaveValue('');
+      expect(chosen).toHaveBeenCalledTimes(1);
     });
 
     it('sends the new PIN once both match', async () => {
@@ -287,8 +321,7 @@ describe('WhoIsWatching', () => {
       chosen.mockResolvedValueOnce({ kind: 'chosen', profile: SAM });
 
       await actor.type(screen.getByLabelText('New PIN'), '2468');
-      await actor.type(screen.getByLabelText('Type the PIN again'), '2468');
-      await actor.click(screen.getByRole('button', { name: 'Continue' }));
+      await actor.type(await screen.findByLabelText('Type the PIN again'), '2468');
 
       await waitFor(() => {
         expect(onChosen).toHaveBeenCalledWith(SAM);
@@ -308,7 +341,7 @@ describe('WhoIsWatching', () => {
         />,
       );
 
-      expect(screen.getByText('Needs a PIN')).toBeInTheDocument();
+      expect(screen.getByText('PIN setup required')).toBeInTheDocument();
     });
 
     it('reads its name first, and that it needs a PIN only once', () => {
@@ -322,11 +355,11 @@ describe('WhoIsWatching', () => {
       );
 
       expect(screen.getByRole('button', { name: /Sam/ })).toHaveAccessibleName(
-        /^Sam(?!.*Needs a PIN.*Needs a PIN).*Needs a PIN/u,
+        /^Sam(?!.*PIN setup required.*PIN setup required).*PIN setup required/u,
       );
     });
 
-    it('asks for the account’s password and a new PIN, saying why', async () => {
+    it('asks for the account’s password first, saying why', async () => {
       chosen.mockResolvedValueOnce({ kind: 'needsPassword', reason: 'This profile needs a PIN.' });
 
       const { actor } = draw();
@@ -334,8 +367,8 @@ describe('WhoIsWatching', () => {
       await actor.click(screen.getByRole('button', { name: /Sam/ }));
 
       expect(await screen.findByText('This profile needs a PIN.')).toBeInTheDocument();
-      expect(screen.getByLabelText('Password')).toBeInTheDocument();
-      expect(screen.getByLabelText('New PIN')).toBeInTheDocument();
+      expect(screen.getByLabelText('Password', { selector: 'input' })).toBeInTheDocument();
+      expect(screen.queryByLabelText('New PIN')).not.toBeInTheDocument();
     });
   });
 
@@ -344,29 +377,65 @@ describe('WhoIsWatching', () => {
       const drawn = draw();
 
       await drawn.actor.click(screen.getByRole('button', { name: /Dan/ }));
-      await drawn.actor.click(screen.getByRole('button', { name: 'Forgot the PIN?' }));
+      await drawn.actor.click(screen.getByRole('button', { name: 'Forgot PIN?' }));
 
       return drawn;
     };
 
-    it('asks for the account’s password and a new PIN', async () => {
+    it('asks for the account’s password before a new PIN', async () => {
       await toForgotten();
 
       expect(
         screen.getByText('Enter the account’s password, then choose a new PIN for Dan.'),
       ).toBeInTheDocument();
-      expect(screen.getByLabelText('Password')).toBeInTheDocument();
-      expect(screen.getByLabelText('New PIN')).toBeInTheDocument();
-      expect(screen.getByLabelText('Type the PIN again')).toBeInTheDocument();
+      expect(screen.getByLabelText('Password', { selector: 'input' })).toBeInTheDocument();
+      expect(screen.queryByLabelText('New PIN')).not.toBeInTheDocument();
     });
 
-    it('will not send a new PIN without the password', async () => {
-      const { actor } = await toForgotten();
-
-      await actor.type(screen.getByLabelText('New PIN'), '5678');
-      await actor.type(screen.getByLabelText('Type the PIN again'), '5678');
+    it('will not go on without the password', async () => {
+      await toForgotten();
 
       expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    });
+
+    it('checks the password first, and asks for the new PIN once it is right', async () => {
+      const { actor } = await toForgotten();
+
+      await actor.type(screen.getByLabelText('Password', { selector: 'input' }), 'hunter2');
+      await actor.click(screen.getByRole('button', { name: 'Continue' }));
+
+      expect(await screen.findByLabelText('New PIN')).toBeInTheDocument();
+      expect(checked).toHaveBeenCalledWith(DAN.id, 'hunter2');
+      expect(chosen).not.toHaveBeenCalled();
+    });
+
+    it('lets the faces be chosen again after going back while the password is checked', async () => {
+      checked.mockReturnValue(new Promise<string | null>(() => undefined));
+
+      const { actor } = await toForgotten();
+
+      await actor.type(screen.getByLabelText('Password', { selector: 'input' }), 'hunter2');
+      await actor.click(screen.getByRole('button', { name: 'Continue' }));
+      await actor.click(screen.getByRole('button', { name: 'Someone else' }));
+
+      expect(screen.getByRole('button', { name: /Dan/ })).toBeEnabled();
+    });
+
+    it('says a wrong password under it at once, and stays on the password', async () => {
+      checked.mockResolvedValue('Incorrect password.');
+
+      const { actor } = await toForgotten();
+
+      await actor.type(screen.getByLabelText('Password', { selector: 'input' }), 'wrong');
+      await actor.click(screen.getByRole('button', { name: 'Continue' }));
+
+      expect(await screen.findByText('Incorrect password.')).toBeInTheDocument();
+      expect(screen.getByLabelText('Password', { selector: 'input' })).toHaveAttribute(
+        'aria-invalid',
+        'true',
+      );
+      expect(screen.queryByLabelText('New PIN')).not.toBeInTheDocument();
+      expect(chosen).not.toHaveBeenCalled();
     });
 
     it('sends the password and the new PIN together', async () => {
@@ -374,10 +443,10 @@ describe('WhoIsWatching', () => {
 
       const { onChosen, actor } = await toForgotten();
 
-      await actor.type(screen.getByLabelText('Password'), 'hunter2');
-      await actor.type(screen.getByLabelText('New PIN'), '5678');
-      await actor.type(screen.getByLabelText('Type the PIN again'), '5678');
+      await actor.type(screen.getByLabelText('Password', { selector: 'input' }), 'hunter2');
       await actor.click(screen.getByRole('button', { name: 'Continue' }));
+      await actor.type(await screen.findByLabelText('New PIN'), '5678');
+      await actor.type(await screen.findByLabelText('Type the PIN again'), '5678');
 
       await waitFor(() => {
         expect(onChosen).toHaveBeenCalledWith(DAN);
@@ -385,15 +454,15 @@ describe('WhoIsWatching', () => {
       expect(chosen).toHaveBeenCalledWith(DAN.id, { password: 'hunter2', newPin: '5678' });
     });
 
-    it('says the password was wrong and asks for the PIN again', async () => {
+    it('says the password was wrong where only the new PIN could tell, and asks for the PIN again', async () => {
       chosen.mockResolvedValue({ kind: 'needsPin', reason: 'Incorrect password.' });
 
       const { actor } = await toForgotten();
 
-      await actor.type(screen.getByLabelText('Password'), 'wrong');
-      await actor.type(screen.getByLabelText('New PIN'), '5678');
-      await actor.type(screen.getByLabelText('Type the PIN again'), '5678');
+      await actor.type(screen.getByLabelText('Password', { selector: 'input' }), 'wrong');
       await actor.click(screen.getByRole('button', { name: 'Continue' }));
+      await actor.type(await screen.findByLabelText('New PIN'), '5678');
+      await actor.type(await screen.findByLabelText('Type the PIN again'), '5678');
 
       expect(await screen.findByText('Incorrect password.')).toBeInTheDocument();
       expect(pinField()).toBeInTheDocument();
@@ -407,7 +476,7 @@ describe('WhoIsWatching', () => {
     await actor.type(pinField(), '12');
     await actor.click(screen.getByRole('button', { name: 'Someone else' }));
 
-    expect(screen.getByRole('heading', { name: 'Who’s watching?' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Dan’s profiles' })).toBeInTheDocument();
     expect(screen.queryByLabelText('PIN')).not.toBeInTheDocument();
   });
 

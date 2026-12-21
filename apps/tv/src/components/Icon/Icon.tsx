@@ -1,9 +1,9 @@
 import { View } from 'react-native';
 import { Play as PlayOutline } from '@keyline-icons/react-native';
 import { Play } from '@keyline-icons/react-native/fill';
-import type { IconProps } from './Icon.types';
+import type { IconProps, KeylineIcon } from './Icon.types';
 
-const POINTS_RIGHT = new Set([Play, PlayOutline]);
+const POINTS_RIGHT = new Set<KeylineIcon>([Play, PlayOutline]);
 
 const NUDGED_BY = 0.05;
 

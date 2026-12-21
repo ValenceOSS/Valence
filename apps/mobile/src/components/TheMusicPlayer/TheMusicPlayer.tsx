@@ -41,7 +41,7 @@ import { AVolumeSlider } from '@ValenceMobile/components/AVolumeSlider/AVolumeSl
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { TheLyrics } from '@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/TheLyrics';
 import { TheEpisodePlayer } from '@ValenceMobile/components/TheMusicPlayer/components/TheEpisodePlayer/TheEpisodePlayer';
 import { ThePlaceInTheSong } from '@ValenceMobile/components/TheMusicPlayer/components/ThePlaceInTheSong/ThePlaceInTheSong';
@@ -121,8 +121,8 @@ const styles = StyleSheet.create({
 
 /**
  * The whole music player, laid out as Apple Music's is: the album's cover large, which opens the
- * album, the song and who it is by, and at the foot where the song has got to, the buttons, the phone's own volume
- * slider, and ways to send it elsewhere, read the words or see what comes next.
+ * album, the song and who it is by, and at the foot where the song has got to, the buttons, the
+ * phone's own volume slider, and ways to send it elsewhere, read the words or see what comes next.
  *
  * It is lit in the colours of the cover, as the web's music is, and the cover floats: settled back
  * a little while the song is paused, and forward again when it plays. A lossless file says so, and
@@ -133,10 +133,11 @@ const styles = StyleSheet.create({
  * it, and letting go far enough or fast enough finishes the turn and plays that song. Nothing is
  * redrawn when it lands, since the cover that slid in is the one that stays.
  *
- * Asking for the words or for what comes next folds the cover away into the corner beside the song's
- * name, and the words or the queue take its place until they are asked away again. Going from one
- * to the other slides the one leaving away towards its button and brings the other in from the
- * side of its own, fading between them — only fading, for somebody who has asked for less movement.
+ * Asking for the words or for what comes next folds the cover away into the corner beside the
+ * song's name, and the words or the queue take its place until they are asked away again. Going
+ * from one to the other slides the one leaving away towards its button and brings the other in from
+ * the side of its own, fading between them — only fading, for somebody who has asked for less
+ * movement.
  *
  * In somebody else's listening party the song and where it has got to are the host's: skipping,
  * shuffling and repeating are put away, and pausing and moving through the song are handed to them
@@ -177,7 +178,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   const [topHigh, setTopHigh] = useState(0);
   const isStill = usePrefersStillness();
   const track = state.current;
-  const across = width - SCREEN_EDGE * 2;
+  const across = width - SCREEN_EDGE_DRAWN * 2;
   const side = Math.max(Math.min(across, topHigh - TITLE_ROOM), SMALL);
   const cover =
     track === null || !track.album.hasArtwork

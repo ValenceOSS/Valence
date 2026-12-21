@@ -134,18 +134,27 @@ describe('TopBar', () => {
     expect(withLive.getByRole('button', { name: 'Live TV' })).toBeOnTheScreen();
   });
 
-  it('ends the parts with the watch history, opened as the remote lands on it', async () => {
-    const onChoose = jest.fn();
-    const drawn = await render(<TopBar {...aBar({ hasLive: true, onChoose })} />);
+  it('ends the parts with the last part there is, the watch history living in the account', async () => {
+    const drawn = await render(<TopBar {...aBar({ hasLive: true })} />);
     const buttons = drawn.getAllByRole('button');
-    const history = drawn.getByRole('button', { name: 'History' });
-    const live = drawn.getByRole('button', { name: 'Live TV' });
 
-    expect(buttons.indexOf(history)).toBe(buttons.indexOf(live) + 1);
+    expect(drawn.queryByRole('button', { name: 'History' })).toBeNull();
+    expect(buttons.indexOf(drawn.getByRole('button', { name: 'Ada’s profile' }))).toBe(
+      buttons.indexOf(drawn.getByRole('button', { name: 'Live TV' })) + 1,
+    );
+  });
 
-    await fireEvent(drawn.getByRole('button', { name: 'History' }), 'focus');
+  it('says the remote is in the bar while it is on the face', async () => {
+    const onTabFocus = jest.fn();
+    const drawn = await render(<TopBar {...aBar({ onTabFocus })} />);
 
-    expect(onChoose).toHaveBeenCalledWith('history');
+    await fireEvent(drawn.getByRole('button', { name: 'Ada’s profile' }), 'focus');
+
+    expect(onTabFocus).toHaveBeenLastCalledWith(true);
+
+    await fireEvent(drawn.getByRole('button', { name: 'Ada’s profile' }), 'blur');
+
+    expect(onTabFocus).toHaveBeenLastCalledWith(false);
   });
 
   it('has no face where nobody is watching', async () => {
@@ -210,10 +219,10 @@ describe('TopBar', () => {
   it('keeps the face and the mark hidden while they fly into place', async () => {
     const drawn = await render(<TopBar {...aBar({ isArriving: true })} />);
 
-    expect(drawn.getByText('A').parent?.parent).toHaveStyle({ opacity: 0 });
+    expect(drawn.getByTestId('face-ring').parent).toHaveStyle({ opacity: 0 });
 
     await drawn.rerender(<TopBar {...aBar({ isArriving: false })} />);
 
-    expect(drawn.getByText('A').parent?.parent).not.toHaveStyle({ opacity: 0 });
+    expect(drawn.getByTestId('face-ring').parent).not.toHaveStyle({ opacity: 0 });
   });
 });

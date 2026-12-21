@@ -230,7 +230,7 @@ const PartyPanel = ({ kind, watchParty, mediaId, people, onLeave, isPlaying }: P
                   label={say('common.partyPanel.askNameAlong', {
                     name: person.ownName ?? person.name,
                   })}
-                  face={<Face profile={faceOfAskable(person)} size={FACE_SIZE} isRound />}
+                  face={<Face profile={faceOfAskable(person)} size={FACE_SIZE} />}
                   {...(asked.includes(person.id) ? { detail: say('common.partyPanel.asked') } : {})}
                   isDisabled={asked.includes(person.id)}
                   onPress={() => {

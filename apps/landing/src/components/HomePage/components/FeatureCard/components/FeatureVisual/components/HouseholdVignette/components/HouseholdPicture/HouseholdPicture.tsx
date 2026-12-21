@@ -13,18 +13,14 @@ const FACES = [
 ] as const;
 
 /**
- * The app's own who-is-watching faces, at the size the app draws them; pointed at, one of them
- * lifts as the app's faces do under a pointer and the others step back.
+ * The app's own faces on a signed-in account, titled by whose account it is, at the size the app
+ * draws them; pointed at, one of them lifts as the app's faces do under a pointer and the others
+ * step back.
  */
 const HouseholdPicture = () => (
   <div className="flex w-full flex-col items-center gap-8">
-    <span className="flex flex-col items-center gap-1 text-center">
-      <span className="text-3xl font-semibold tracking-[-0.04em] text-text">
-        {say('common.whoIsWatching')}
-      </span>
-      <span className="text-sm text-text-muted">
-        {say('screens.whoIsWatching.signedInAsAccount', { account: 'The Okafors' })}
-      </span>
+    <span className="text-center text-3xl font-semibold tracking-[-0.04em] text-text">
+      {say('common.nameSProfiles', { name: FACES[0].name })}
     </span>
 
     <span className="flex items-start justify-center gap-8">

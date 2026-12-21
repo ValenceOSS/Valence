@@ -1,34 +1,46 @@
-import { ChevronLeft, LogOut } from '@keyline-icons/react-native';
+import { ChevronLeft, ChevronRight, LogOut } from '@keyline-icons/react-native';
 import type { ChoosingStep } from '@ValenceClient/profiles/ChoosingStep';
-import { Play as PlayFilled } from '@keyline-icons/react-native/fill';
-import { useState } from 'react';
+import * as Haptics from 'expo-haptics';
+import { useRef, useState } from 'react';
+import Animated from 'react-native-reanimated';
 import type { ReactNode } from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ACarriedMark } from '@ValenceMobile/components/ACarriedMark/ACarriedMark';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { StyleSheet, View } from 'react-native';
+import { MARK_AT_THE_TOP_HIGH } from '@ValenceMobile/components/AMarkAtTheTop/MARK_AT_THE_TOP_HIGH';
+import { Keyboard, StyleSheet, View } from 'react-native';
 import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
+import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
 import type { ProfileChoice } from '@ValenceClient/profiles/chooseProfile';
 import { AFace } from '@ValenceMobile/components/AFace/AFace';
 import { ARising } from '@ValenceMobile/components/ARising/ARising';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { TextField } from '@ValenceMobile/components/TextField/TextField';
+import { APinEntry } from '@ValenceMobile/components/APinEntry/APinEntry';
+import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { AWhoIsWatchingProps } from './AWhoIsWatching.types';
 import { say } from '@ValenceI18n/say';
-import { isAPin } from '@ValenceContracts/functions/isAPin';
+import { arrangeAroundTheOwner } from '@ValenceMobile/components/AWhoIsWatching/arrangeAroundTheOwner';
+import { sayWhoseProfiles } from '@ValenceClient/profiles/sayWhoseProfiles';
 import { AWayInLights } from '@ValenceMobile/components/AWayInLights/AWayInLights';
+import { AFaceRow } from '@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/AFaceRow';
+import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
+import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
+import { faceTag } from '@ValenceMobile/carrying/faceTag';
+import { STEP_GOES } from '@ValenceMobile/carrying/STEP_GOES';
+import { STEP_GOES_FOR } from '@ValenceMobile/carrying/STEP_GOES_FOR';
+import { STEP_MOVES } from '@ValenceMobile/carrying/STEP_MOVES';
+import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
 
-const MARK_HIGH = 40;
+const SHORT_FACE_SIDE = 96;
 
 const styles = StyleSheet.create({
+  asked: { alignItems: 'center', gap: 22 },
+  shortAsked: { gap: 12 },
   asking: { alignSelf: 'stretch', gap: 14 },
-  faces: { flexDirection: 'row', flexWrap: 'wrap', gap: 20, justifyContent: 'center' },
-  leftOut: { opacity: 0 },
-  markAtTheTop: { alignItems: 'center', left: 0, position: 'absolute', right: 0 },
   page: { flex: 1 },
+  stretched: { alignSelf: 'stretch' },
+  underTheMark: { height: MARK_AT_THE_TOP_HIGH },
   whole: { alignItems: 'center', gap: 28 },
 });
 
@@ -37,105 +49,230 @@ const styles = StyleSheet.create({
  * person shares: the account's faces, and then a profile's PIN where it has one, a new PIN for an
  * owner who needs one, or the account's password and a new PIN for anybody who forgot theirs.
  *
+ * A face carried in from the way in, or back from a PIN, lands on the same face in the row, so the
+ * row is laid out where it stays rather than rising, for the face to land where it settles.
+ *
  * @param profiles - The profiles on the account.
  * @param onChosen - Told once one is chosen.
  * @param onSignOut - Told to sign the account out of this phone.
- * @param onFaceAt - Told where the owner's face is, for the face picked on the way in to land on.
- * @param isFaceArriving - Whether that face is still flying in, so the owner's tile waits for it.
  */
-const AWhoIsWatching = ({
-  profiles,
-  onChosen,
-  onSignOut,
-  onFaceAt,
-  isFaceArriving = false,
-}: AWhoIsWatchingProps) => {
-  const room = useSafeAreaInsets();
+const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) => {
+  const { arranged, ownerAt } = arrangeAroundTheOwner(profiles);
+  const [middleId, setMiddleId] = useState<string | null>(null);
+  const middle = arranged.find((one) => one.id === middleId) ?? arranged[ownerAt] ?? null;
+  const middleAt = middle === null ? ownerAt : arranged.indexOf(middle);
+  const [isLanding, setIsLanding] = useState(() =>
+    arranged.some((one) => THE_CARRIED.now().flights.has(faceTag(one.id))),
+  );
 
   const [step, setStep] = useState<ChoosingStep>({ kind: 'faces' });
   const [pin, setPin] = useState('');
-  const [again, setAgain] = useState('');
+  const choosing = useChoosingAPin();
   const [password, setPassword] = useState('');
+  const [hasThePassword, setHasThePassword] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [isAsking, setIsAsking] = useState(false);
+  const [wrongs, setWrongs] = useState(0);
+  const asked = useRef(0);
+  const isShort = useIsShortScreen();
 
   const clear = () => {
     setPin('');
-    setAgain('');
+    choosing.reset();
     setPassword('');
+    setHasThePassword(false);
     setProblem(null);
   };
 
-  const settle = (profile: ViewerProfile, choice: ProfileChoice) => {
+  /**
+   * Carries a face from the faces to the page that asks for its PIN, where the faces are what is
+   * showing, as a face with a PIN is carried the moment it is chosen.
+   *
+   * @param profile - The profile whose PIN is asked for.
+   */
+  const carryFromTheFaces = (profile: ViewerProfile) => {
+    if (step.kind === 'faces') {
+      THE_CARRIED.carry([faceTag(profile.id)]);
+    }
+  };
+
+  const settle = (profile: ViewerProfile, choice: ProfileChoice, hadAPin: boolean) => {
     setIsAsking(false);
+
+    if (choice.kind !== 'chosen' && hadAPin) {
+      setWrongs((was) => was + 1);
+      choosing.reset();
+    }
 
     switch (choice.kind) {
       case 'chosen':
+        if (hadAPin) {
+          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        }
+
+        THE_CARRIED.carry([MARK_TAG, faceTag(profile.id)]);
         onChosen();
         break;
       case 'needsPin':
+        carryFromTheFaces(profile);
         setStep({ kind: 'pin', profile });
         setPin('');
         setProblem(choice.reason);
         break;
       case 'needsNewPin':
         clear();
+        carryFromTheFaces(profile);
         setStep({ kind: 'newPin', profile, why: choice.reason });
         break;
       case 'needsPassword':
         clear();
+        carryFromTheFaces(profile);
         setStep({ kind: 'forgot', profile, why: choice.reason });
         break;
       case 'waiting':
       case 'refused':
         setPin('');
         setProblem(choice.reason);
+
+        if (step.kind === 'forgot') {
+          setPassword('');
+          setHasThePassword(false);
+        }
         break;
     }
   };
 
+  /**
+   * Asks the server to open a profile with what was typed for it, and settles on its answer unless
+   * somebody has moved on from the step it was asked from by then.
+   *
+   * @param profile - The profile to open.
+   * @param proof - Its PIN, a new PIN or the account's password, where it needs one.
+   */
   const ask = async (profile: ViewerProfile, proof: Parameters<typeof chooseProfile>[1]) => {
+    asked.current += 1;
+
+    const asking = asked.current;
+
     setIsAsking(true);
     setProblem(null);
-    settle(profile, await chooseProfile(profile.id, proof));
+
+    const choice = await chooseProfile(profile.id, proof);
+
+    if (asking === asked.current) {
+      settle(profile, choice, proof?.pin !== undefined || proof?.newPin !== undefined);
+    }
   };
 
   /**
-   * Draws a step of the picker under Valence's mark, carried on from the screen before, and over the
-   * way in's lights, so the mark moves from the password to the picker and on to the library
-   * rather than vanishing, and the picker is lit as the wall and the password are.
+   * Checks the account's password before the new PIN is asked for, so a wrong one is said at once,
+   * unless somebody has moved on by the time it is answered.
+   *
+   * @param profile - Whose PIN was forgotten.
+   */
+  const takeThePassword = async (profile: ViewerProfile) => {
+    Keyboard.dismiss();
+    asked.current += 1;
+
+    const asking = asked.current;
+
+    setIsAsking(true);
+    setProblem(null);
+
+    const why = await checkThePassword(profile.id, password);
+
+    if (asking !== asked.current) {
+      return;
+    }
+
+    setIsAsking(false);
+
+    if (why === null) {
+      setHasThePassword(true);
+    } else {
+      setProblem(why);
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    }
+  };
+
+  /**
+   * Stops waiting on whatever was being asked, so an answer that comes after somebody moved on from
+   * the step it was asked from is ignored.
+   */
+  const stopAsking = () => {
+    asked.current += 1;
+    setIsAsking(false);
+  };
+
+  /**
+   * Draws a step of the picker over the way in's lights, so the picker is lit as the wall and the
+   * password are, leaving room at the top for Valence's mark, which whoever holds the picker draws
+   * over it.
    *
    * @param screen - The step.
-   * @returns It, under the mark.
+   * @returns It, lit.
    */
-  const withTheMark = (screen: ReactNode) => (
+  const lit = (screen: ReactNode) => (
     <View style={styles.page}>
-      <AWayInLights profile={step.kind === 'faces' ? null : step.profile} />
+      <AWayInLights profile={step.kind === 'faces' ? middle : step.profile} />
 
       {screen}
-
-      <View style={[styles.markAtTheTop, { top: room.top + SCREEN_EDGE }]} pointerEvents="none">
-        <ACarriedMark high={MARK_HIGH} />
-      </View>
     </View>
   );
 
+  /**
+   * Opens a profile, or asks for its PIN first where it has one, carrying its face from the row to
+   * the PIN.
+   *
+   * @param profile - The profile chosen.
+   */
+  const choose = (profile: ViewerProfile) => {
+    clear();
+
+    if (!profile.hasPin) {
+      void ask(profile, {});
+
+      return;
+    }
+
+    THE_CARRIED.carry([faceTag(profile.id)]);
+    setStep({ kind: 'pin', profile });
+  };
+
   if (step.kind === 'faces') {
-    return withTheMark(
-      <Screen scrolls centres isSeeThrough>
+    return lit(
+      <Screen
+        scrolls
+        centres
+        isNarrow
+        holdsStillWhileItFits
+        isSeeThrough
+        foot={
+          <ARising turn={2}>
+            <Button tone="ghost" icon={LogOut} isDisabled={isAsking} onPress={onSignOut}>
+              {say('common.signOut')}
+            </Button>
+          </ARising>
+        }
+      >
         <View style={styles.whole}>
-          <ARising>
+          <ARising key="faces-title">
             <Words size="title" isCentred>
-              {say('common.whoIsWatching')}
+              {sayWhoseProfiles(profiles)}
             </Words>
           </ARising>
 
-          <ARising turn={1}>
-            <View style={styles.faces}>
-              {profiles.map((profile) => (
+          <ARising key="faces-row" turn={1} isArrived={isLanding}>
+            <AFaceRow
+              profiles={arranged}
+              startAt={middleAt}
+              onCentred={(profile) => {
+                setMiddleId(profile.id);
+              }}
+              drawFace={(profile, { side, isCentred, bringIn }) => (
                 <Button
-                  key={profile.id}
                   tone="bare"
+                  dims
                   label={
                     profile.isKids
                       ? say('screens.profileFace.nameKidsProfile', { name: profile.name })
@@ -143,43 +280,36 @@ const AWhoIsWatching = ({
                   }
                   isDisabled={isAsking}
                   onPress={() => {
-                    clear();
+                    if (!isCentred) {
+                      bringIn();
 
-                    if (profile.hasPin) {
-                      setStep({ kind: 'pin', profile });
-                    } else {
-                      void ask(profile, {});
+                      return;
                     }
+
+                    choose(profile);
                   }}
                 >
-                  <View
-                    collapsable={false}
-                    onLayout={({ currentTarget }) => {
-                      if (!profile.isOwner || typeof currentTarget === 'number') {
-                        return;
-                      }
-
-                      currentTarget.measureInWindow((x, y, width) => {
-                        onFaceAt?.({ x, y, width, height: width }, true);
-                      });
-                    }}
-                  >
-                    <AFace
-                      profile={profile}
-                      showsPin
-                      {...(profile.isOwner && isFaceArriving ? { tileMotion: styles.leftOut } : {})}
-                    />
-                  </View>
+                  <AFace profile={profile} side={side} showsPin isCarried />
                 </Button>
-              ))}
-            </View>
+              )}
+            />
           </ARising>
 
           {problem === null ? null : <Words tone="danger">{problem}</Words>}
 
-          <ARising turn={2}>
-            <Button tone="ghost" icon={LogOut} isDisabled={isAsking} onPress={onSignOut}>
-              {say('common.signOut')}
+          <ARising key="faces-continue" turn={2}>
+            <Button
+              tone="bold"
+              icon={ChevronRight}
+              isBusy={isAsking}
+              isDisabled={middle === null}
+              onPress={() => {
+                if (middle !== null) {
+                  choose(middle);
+                }
+              }}
+            >
+              {say('common.continue')}
             </Button>
           </ARising>
         </View>
@@ -189,136 +319,185 @@ const AWhoIsWatching = ({
 
   const { profile } = step;
   const isSettingAPin = step.kind === 'newPin' || step.kind === 'forgot';
-  const canSend =
-    isAPin(pin) &&
-    (!isSettingAPin || pin === again) &&
-    (step.kind !== 'forgot' || password !== '') &&
-    !isAsking;
+  const asksThePassword = step.kind === 'forgot' && !hasThePassword;
+  const page = asksThePassword ? 'password' : step.kind;
+  const title = step.kind === 'newPin' ? say('screens.whoIsWatching.choosePin') : profile.name;
+  const description =
+    step.kind === 'newPin'
+      ? step.why
+      : asksThePassword
+        ? (step.why ??
+          say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name }))
+        : null;
 
-  const send = () => {
-    if (!canSend) {
+  /**
+   * Turns to setting a new PIN with the account's password, for somebody who forgot theirs.
+   */
+  const forgetThePin = () => {
+    stopAsking();
+    clear();
+    setStep({ kind: 'forgot', profile });
+  };
+
+  /**
+   * Sends a PIN once all four digits are in: the PIN to open the profile, or a new one once it has
+   * been typed twice alike.
+   *
+   * @param typed - The four digits.
+   */
+  const sendThe = (typed: string) => {
+    if (!isSettingAPin) {
+      void ask(profile, { pin: typed });
+
       return;
     }
 
-    void ask(
-      profile,
-      step.kind === 'pin'
-        ? { pin }
-        : step.kind === 'forgot'
-          ? { password, newPin: pin }
-          : { newPin: pin },
-    );
+    const newPin = choosing.full(typed);
+
+    if (newPin === null) {
+      return;
+    }
+
+    void ask(profile, step.kind === 'forgot' ? { password, newPin } : { newPin });
   };
 
-  return withTheMark(
-    <Screen scrolls centres isSeeThrough>
-      <View style={styles.whole}>
-        <AFace profile={profile} isLarge />
+  return lit(
+    <Screen scrolls centres isNarrow holdsStillWhileItFits isSeeThrough>
+      <View style={[styles.asked, isShort && styles.shortAsked]}>
+        <View style={styles.underTheMark} />
 
-        <ARising>
-          <Words size="title" isCentred>
-            {step.kind === 'newPin' ? say('screens.whoIsWatching.choosePin') : profile.name}
-          </Words>
-        </ARising>
+        <Animated.View layout={STEP_MOVES}>
+          <AFace
+            profile={profile}
+            isLarge
+            {...(isShort ? { side: SHORT_FACE_SIDE } : {})}
+            showsPin
+            isCarried
+          />
+        </Animated.View>
 
-        {step.kind === 'newPin' ? (
-          <Words tone="muted" isCentred>
-            {step.why}
-          </Words>
-        ) : step.kind === 'forgot' ? (
-          <Words tone="muted" isCentred>
-            {step.why ??
-              say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })}
-          </Words>
-        ) : null}
+        <Animated.View key={`title-${title}`} layout={STEP_MOVES} exiting={STEP_GOES}>
+          <ARising>
+            <Words size="title" isCentred>
+              {title}
+            </Words>
+          </ARising>
+        </Animated.View>
 
-        <ARising turn={1} stretches>
-          <View style={styles.asking}>
-            {step.kind === 'forgot' ? (
-              <TextField
-                label={say('common.password')}
-                value={password}
-                onValueChange={setPassword}
-                placeholder={say('common.password')}
-                isSecret
-                fills="password"
-              />
-            ) : null}
+        {description === null ? null : (
+          <Animated.View key={`description-${page}`} layout={STEP_MOVES} exiting={STEP_GOES}>
+            <ARising turn={1} after={STEP_GOES_FOR}>
+              <Words tone="muted" isCentred>
+                {description}
+              </Words>
+            </ARising>
+          </Animated.View>
+        )}
 
-            <TextField
-              label={
-                isSettingAPin
-                  ? say('screens.whoIsWatching.newPin')
-                  : say('screens.whoIsWatching.pin')
-              }
-              value={pin}
-              onValueChange={(typed) => {
-                setPin(typed.replace(/\D/gu, '').slice(0, 8));
-              }}
-              placeholder={
-                isSettingAPin
-                  ? say('screens.whoIsWatching.fourToEightDigits')
-                  : say('screens.whoIsWatching.pin')
-              }
-              keyboard="code"
-              isSecret
-              onSubmit={send}
-            />
+        <Animated.View
+          key={`asking-${page}`}
+          layout={STEP_MOVES}
+          exiting={STEP_GOES}
+          style={styles.stretched}
+        >
+          <ARising turn={2} after={STEP_GOES_FOR} stretches>
+            <View style={styles.asking}>
+              {asksThePassword ? (
+                <>
+                  <TextField
+                    label={say('common.password')}
+                    value={password}
+                    onValueChange={(typed) => {
+                      setProblem(null);
+                      setPassword(typed);
+                    }}
+                    placeholder={say('common.password')}
+                    isSecret
+                    fills="password"
+                    onSubmit={() => {
+                      if (password !== '' && !isAsking) {
+                        void takeThePassword(profile);
+                      }
+                    }}
+                  />
 
-            {isSettingAPin ? (
-              <TextField
-                label={say('screens.whoIsWatching.typeThePinAgain')}
-                value={again}
-                onValueChange={(typed) => {
-                  setAgain(typed.replace(/\D/gu, '').slice(0, 8));
-                }}
-                placeholder={say('screens.whoIsWatching.typeThePinAgain')}
-                keyboard="code"
-                isSecret
-                onSubmit={send}
-              />
-            ) : null}
+                  {problem === null ? null : (
+                    <Words tone="danger" isCentred>
+                      {problem}
+                    </Words>
+                  )}
 
-            {again !== '' && isSettingAPin && again !== pin ? (
-              <Words tone="danger">{say('screens.whoIsWatching.thosePinsDoNotMatch')}</Words>
-            ) : null}
+                  <Button
+                    tone="bold"
+                    icon={ChevronRight}
+                    isDisabled={password === ''}
+                    isBusy={isAsking}
+                    onPress={() => {
+                      void takeThePassword(profile);
+                    }}
+                  >
+                    {say('common.continue')}
+                  </Button>
+                </>
+              ) : (
+                <APinEntry
+                  label={
+                    !isSettingAPin
+                      ? say('screens.whoIsWatching.pin')
+                      : choosing.isAgain
+                        ? say('screens.whoIsWatching.typeThePinAgain')
+                        : say('screens.whoIsWatching.newPin')
+                  }
+                  value={isSettingAPin ? choosing.typed : pin}
+                  onValueChange={(typed) => {
+                    setProblem(null);
 
-            {problem === null ? null : <Words tone="danger">{problem}</Words>}
+                    if (isSettingAPin) {
+                      choosing.type(typed);
+                    } else {
+                      setPin(typed);
+                    }
+                  }}
+                  onFull={sendThe}
+                  error={
+                    problem ??
+                    (choosing.isMismatched
+                      ? say('screens.whoIsWatching.thosePinsDoNotMatch')
+                      : null)
+                  }
+                  wrongs={wrongs + choosing.misses}
+                  isAccepted={false}
+                  isBusy={isAsking}
+                  corner={
+                    isShort && step.kind === 'pin'
+                      ? { label: say('screens.whoIsWatching.forgotThePin'), onPress: forgetThePin }
+                      : undefined
+                  }
+                />
+              )}
 
-            <Button
-              tone="bold"
-              icon={PlayFilled}
-              isBusy={isAsking}
-              isDisabled={!canSend}
-              onPress={send}
-            >
-              {say('common.continue')}
-            </Button>
+              {step.kind === 'pin' && !isShort ? (
+                <Button tone="ghost" onPress={forgetThePin}>
+                  {say('screens.whoIsWatching.forgotThePin')}
+                </Button>
+              ) : null}
 
-            {step.kind === 'pin' ? (
               <Button
                 tone="ghost"
+                icon={ChevronLeft}
                 onPress={() => {
+                  stopAsking();
+                  THE_CARRIED.carry([faceTag(profile.id)]);
+                  setIsLanding(true);
                   clear();
-                  setStep({ kind: 'forgot', profile });
+                  setStep({ kind: 'faces' });
                 }}
               >
-                {say('screens.whoIsWatching.forgotThePin')}
+                {say('common.somebodyElse')}
               </Button>
-            ) : null}
-
-            <Button
-              tone="ghost"
-              icon={ChevronLeft}
-              onPress={() => {
-                clear();
-                setStep({ kind: 'faces' });
-              }}
-            >
-              {say('common.somebodyElse')}
-            </Button>
-          </View>
-        </ARising>
+            </View>
+          </ARising>
+        </Animated.View>
       </View>
     </Screen>,
   );

@@ -5,11 +5,11 @@ import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { askForMoreTime } from '@ValenceClient/screenTime/askForMoreTime';
 import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
 import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
-import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { chooseFromTheMenu } from '@ValenceMobile/testing/chooseFromTheMenu';
 import { theMenu } from '@ValenceMobile/testing/theMenu';
+import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
 import { say } from '@ValenceI18n/say';
 import { ScreenTimeIsUp } from './ScreenTimeIsUp';
 
@@ -44,9 +44,6 @@ const draw = (standing = UP, onSwitchProfile = jest.fn()) =>
   );
 
 type Drawn = Awaited<ReturnType<typeof draw>>;
-
-const ADD = (minutes: number) =>
-  say('phone.theScreenTime.addSomeTime', { time: hoursInWords(minutes / 60) });
 
 const toThePin = async (drawn: Drawn) => {
   await userEvent.press(drawn.getByRole('button', { name: 'Add time' }));
@@ -94,7 +91,7 @@ describe('ScreenTimeIsUp', () => {
     expect(drawn.queryByRole('button', { name: 'Add time' })).toBeNull();
   });
 
-  it('asks how much more, on wheels, and for the owner’s PIN', async () => {
+  it('asks how much more, on wheels, and for the owner’s PIN on the pad', async () => {
     const drawn = await draw();
 
     await toThePin(drawn);
@@ -104,8 +101,9 @@ describe('ScreenTimeIsUp', () => {
     ).toBeTruthy();
     expect(theMenu(say('screens.adminArea.addTriggerDialog.hours')).props.selection).toBe('0');
     expect(theMenu(say('screens.adminArea.addTriggerDialog.minutes')).props.selection).toBe('15');
-    expect(drawn.getByLabelText('Owner’s PIN')).toBeTruthy();
-    expect(drawn.getByRole('button', { name: ADD(15) })).toBeDisabled();
+    expect(drawn.getByText('Owner’s PIN')).toBeTruthy();
+    expect(drawn.getByRole('button', { name: '1' })).toBeEnabled();
+    expect(asking).not.toHaveBeenCalled();
   });
 
   it('gives the time chosen with the owner’s PIN', async () => {
@@ -115,12 +113,24 @@ describe('ScreenTimeIsUp', () => {
 
     await toThePin(drawn);
     await chooseFromTheMenu(say('screens.adminArea.addTriggerDialog.hours'), '1');
-    await userEvent.type(drawn.getByLabelText('Owner’s PIN'), '2468');
-    await userEvent.press(drawn.getByRole('button', { name: ADD(75) }));
+    await typeOnThePad('2468');
 
     await waitFor(() => {
       expect(asking).toHaveBeenCalledWith(75, '2468');
     });
+  });
+
+  it('sends nothing until all four digits of the PIN are in', async () => {
+    const drawn = await draw();
+
+    await toThePin(drawn);
+    await typeOnThePad('246');
+
+    await new Promise((resolve) => {
+      setTimeout(resolve, 300);
+    });
+
+    expect(asking).not.toHaveBeenCalled();
   });
 
   it('says why the time was refused', async () => {
@@ -129,8 +139,7 @@ describe('ScreenTimeIsUp', () => {
     const drawn = await draw();
 
     await toThePin(drawn);
-    await userEvent.type(drawn.getByLabelText('Owner’s PIN'), '1111');
-    await userEvent.press(drawn.getByRole('button', { name: ADD(15) }));
+    await typeOnThePad('1111');
 
     expect(await drawn.findByText('That PIN isn’t right.')).toBeTruthy();
   });
@@ -146,7 +155,7 @@ describe('ScreenTimeIsUp', () => {
     }
 
     await waitFor(() => {
-      expect(drawn.queryByLabelText('Owner’s PIN')).toBeNull();
+      expect(drawn.queryByText('Owner’s PIN')).toBeNull();
     });
     expect(drawn.getByRole('button', { name: 'Switch profile' })).toBeTruthy();
   });

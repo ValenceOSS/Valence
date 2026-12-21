@@ -5,7 +5,8 @@ import { durationWheels } from '@ValenceClient/screenTime/durationWheels';
 import { useGivingMoreTime } from '@ValenceClient/screenTime/useGivingMoreTime';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import { Button } from '@ValenceTv/components/Button/Button';
-import { TextField } from '@ValenceTv/components/TextField/TextField';
+import { PinPad } from '@ValenceTv/components/PinPad/PinPad';
+import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
 import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { MoreTimeProps } from './MoreTime.types';
@@ -18,8 +19,8 @@ const MOST_HOURS = 12;
  * How the account's owner adds screen time for the profile watching there and then, as the web and
  * the phone add it: how much, from a row of 15 min, 30 min and 1 h, or any length in fives on a
  * custom choice stepped up and down with the remote, its less under the first choice and its more
- * under the last so the remote goes down to whichever is nearer, and their PIN, typed with the remote's number
- * pad, where the remote starts. Menu puts it away again, as cancelling does.
+ * under the last so the remote goes down to whichever is nearer, and their PIN, pressed on a pad of
+ * digits where the remote starts and sent the moment its last digit is in. Menu puts it away again, as cancelling does.
  *
  * @param onCancel - Told the owner is not adding time after all.
  */
@@ -29,10 +30,6 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
   const { step, kept } = durationWheels(giving.minutes, MOST_HOURS);
 
   useMenuToClose(onCancel);
-
-  const give = () => {
-    void giving.give();
-  };
 
   return (
     <View style={styles.form}>
@@ -92,31 +89,23 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
         </View>
       ) : null}
 
-      <TextField
-        key={`pin-${giving.refusals.toString()}`}
-        label={say('screens.screenTime.ownersPin')}
+      <Text style={styles.note}>{say('screens.screenTime.ownersPin')}</Text>
+
+      <PinPad
         value={giving.pin}
-        onChange={giving.typePin}
-        onSubmit={give}
-        keyboardType="number-pad"
-        isSecret
+        digits={PIN_DIGITS}
+        onValueChange={giving.typePin}
+        onFull={(pin) => {
+          void giving.give(pin);
+        }}
+        isWrong={giving.problem !== null}
+        isDisabled={giving.isSending}
         hasPreferredFocus
       />
 
       {giving.problem === null ? null : <Text style={styles.problem}>{giving.problem}</Text>}
 
       <View style={styles.ways}>
-        <Button
-          label={say('phone.theScreenTime.addSomeTime', {
-            time: hoursInWords(giving.minutes / 60),
-          })}
-          variant="confirm"
-          isWide
-          isLoading={giving.isSending}
-          isDisabled={!giving.mayGive}
-          onPress={give}
-        />
-
         <Button label={say('common.cancel')} variant="soft" isWide onPress={onCancel} />
       </View>
     </View>

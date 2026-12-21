@@ -3,6 +3,7 @@ import { tracksOf } from '@ValenceClient/books/tracksOf';
 import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
 import { Listening } from '@ValenceTv/screens/Listening/Listening';
 import { aFakeAudiobookPlayer } from '@ValenceTv/testing/aFakeAudiobookPlayer';
+import { layOutTheRoom } from '@ValenceTv/testing/layOutTheRoom';
 
 let mockFake = aFakeAudiobookPlayer();
 
@@ -77,6 +78,7 @@ describe('Listening', () => {
     const { drawn } = await draw();
 
     await userEvent.press(drawn.getByRole('button', { name: '1×' }));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: '1.5×' }));
 
     expect(mockFake.player.read().speed).toBe(1.5);
@@ -90,6 +92,7 @@ describe('Listening', () => {
     const { drawn } = await draw();
 
     await userEvent.press(drawn.getByRole('button', { name: 'Sleep timer' }));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: 'End of this chapter' }));
 
     expect(mockFake.player.read().sleep.kind).toBe('endOfChapter');
@@ -102,6 +105,7 @@ describe('Listening', () => {
     const { drawn } = await draw();
 
     await userEvent.press(drawn.getByRole('button', { name: 'Chapters' }));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: 'The Passage, 5:00' }));
 
     expect(mockFake.player.read().bookPositionSeconds).toBe(900);
@@ -140,6 +144,7 @@ describe('Listening, with a sleep timer', () => {
     const { drawn } = await draw();
 
     await userEvent.press(drawn.getByRole('button', { name: 'Sleep timer' }));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: '15 minutes' }));
 
     expect(drawn.getByRole('button', { name: '15 min' })).toBeTruthy();

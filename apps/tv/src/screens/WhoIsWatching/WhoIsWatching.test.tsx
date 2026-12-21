@@ -1,5 +1,5 @@
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { render, userEvent, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, userEvent, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { rememberServerAddress } from '@ValenceClient/session/serverAddress';
@@ -50,7 +50,10 @@ const JO = aProfile('00000000-0000-4000-8000-000000000001', 'Jo');
 
 const SAM = aProfile('00000000-0000-4000-8000-000000000002', 'Sam');
 
-const aCacheHolding = (profiles: ViewerProfile[] | null): QueryClient => {
+const aCacheHolding = (
+  profiles: ViewerProfile[] | null,
+  message: { text: string; colour: string | null } | null = null,
+): QueryClient => {
   const cache = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
   });
@@ -59,7 +62,7 @@ const aCacheHolding = (profiles: ViewerProfile[] | null): QueryClient => {
     cache.setQueryData(sessionQueries.wayIn().queryKey, {
       profiles,
       splashscreen: null,
-      message: null,
+      message,
     });
   }
 
@@ -68,6 +71,7 @@ const aCacheHolding = (profiles: ViewerProfile[] | null): QueryClient => {
 
 type Told = {
   onChoose?: (profile: ViewerProfile, from: object) => void;
+  onLitBy?: (colour: string) => void;
   onSignedIn?: () => void;
   onChangeServer?: () => void;
 };
@@ -77,6 +81,7 @@ const drawWhoIsWatching = (cache: QueryClient, told: Told = {}) =>
     <QueryClientProvider client={cache}>
       <WhoIsWatching
         onChoose={told.onChoose ?? jest.fn()}
+        onLitBy={told.onLitBy ?? jest.fn()}
         onSignedIn={told.onSignedIn ?? jest.fn()}
         onChangeServer={told.onChangeServer ?? jest.fn()}
       />
@@ -107,12 +112,49 @@ describe('WhoIsWatching', () => {
     expect(drawn.queryByText('Couldn’t reach this Valence server.')).toBeNull();
   });
 
-  it('says so when the server cannot be reached', async () => {
-    jest.spyOn(global, 'fetch').mockRejectedValue(new Error('offline'));
+  it('says so when the server cannot be reached, and asks it again when told to', async () => {
+    const asked = jest.spyOn(global, 'fetch').mockRejectedValue(new Error('offline'));
 
     const drawn = await drawWhoIsWatching(aCacheHolding(null));
 
     expect(await drawn.findByText('Couldn’t reach this Valence server.')).toBeTruthy();
+
+    const before = asked.mock.calls.length;
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Try again' }));
+
+    await waitFor(() => {
+      expect(asked.mock.calls.length).toBeGreaterThan(before);
+    });
+  });
+
+  it('asks for a phone where the server keeps its household to those signed in', async () => {
+    jest.spyOn(global, 'fetch').mockResolvedValue(new Response('{}', { status: 401 }));
+
+    const drawn = await drawWhoIsWatching(aCacheHolding(null));
+
+    expect(await drawn.findByText('Sign in with your phone')).toBeTruthy();
+    expect(drawn.queryByText('Couldn’t reach this Valence server.')).toBeNull();
+    expect(drawn.queryByRole('button', { name: 'Try again' })).toBeNull();
+  });
+
+  it('says what the household wrote to greet people under the question', async () => {
+    const drawn = await drawWhoIsWatching(
+      aCacheHolding([JO], { text: 'Popcorn is in the cupboard', colour: '#f5d04c' }),
+    );
+
+    expect(drawn.getByText('Popcorn is in the cupboard')).toHaveStyle({ color: '#f5d04c' });
+  });
+
+  it('lights the screen with the colour of the face the remote is on', async () => {
+    const onLitBy = jest.fn();
+    const drawn = await drawWhoIsWatching(aCacheHolding([JO, { ...SAM, colour: '#e8503a' }]), {
+      onLitBy,
+    });
+
+    await fireEvent(drawn.getByRole('button', { name: 'Sam' }), 'focus');
+
+    expect(onLitBy).toHaveBeenLastCalledWith('#e8503a');
   });
 
   it('tells which face was picked, and where it and the mark were', async () => {
@@ -133,7 +175,7 @@ describe('WhoIsWatching', () => {
     const onChangeServer = jest.fn();
     const drawn = await drawWhoIsWatching(aCacheHolding([JO]), { onChangeServer });
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Use a different server' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Change server' }));
 
     expect(onChangeServer).toHaveBeenCalledTimes(1);
     expect(drawn.queryByText('Sign in with your phone')).toBeNull();

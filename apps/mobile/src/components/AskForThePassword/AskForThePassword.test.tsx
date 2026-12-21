@@ -67,7 +67,7 @@ describe('AskForThePassword', () => {
     );
 
     await userEvent.type(drawn.getByLabelText('Password'), 'hunter2');
-    await userEvent.press(drawn.getByText('Watch'));
+    await userEvent.press(drawn.getByText('Sign in'));
 
     await waitFor(() => {
       expect(signInAsProfile).toHaveBeenCalledWith(A_FACE.id, 'hunter2');
@@ -86,7 +86,7 @@ describe('AskForThePassword', () => {
     );
 
     await userEvent.type(drawn.getByLabelText('Password'), 'hunter2');
-    await userEvent.press(drawn.getByText('Watch'));
+    await userEvent.press(drawn.getByText('Sign in'));
 
     await waitFor(() => {
       expect(drawn.getByText('Incorrect password.')).toBeTruthy();
@@ -103,7 +103,7 @@ describe('AskForThePassword', () => {
     );
 
     await userEvent.type(drawn.getByLabelText('Password'), 'hunter2');
-    await userEvent.press(drawn.getByText('Watch'));
+    await userEvent.press(drawn.getByText('Sign in'));
 
     await waitFor(() => {
       expect(drawn.getByLabelText('Authenticator code')).toBeTruthy();
@@ -122,7 +122,7 @@ describe('AskForThePassword', () => {
     );
 
     await userEvent.type(drawn.getByLabelText('Password'), 'hunter2');
-    await userEvent.press(drawn.getByText('Watch'));
+    await userEvent.press(drawn.getByText('Sign in'));
 
     await waitFor(() => {
       expect(drawn.getByText('No.')).toBeTruthy();
@@ -143,12 +143,24 @@ describe('AskForThePassword', () => {
   });
 
   it('offers a passkey instead of the password', async () => {
+    installPlatform(aFakePlatform({ serverAddress: () => 'https://valence.example.com' }));
+
     const drawn = await render(
       <AskForThePassword profile={A_FACE} onIn={jest.fn()} onBack={jest.fn()} />,
       { wrapper: CacheScope },
     );
 
     expect(drawn.getByRole('button', { name: 'Use a passkey instead' })).toBeTruthy();
+  });
+
+  it('offers no passkey where the server is reached at an address passkeys cannot work at', async () => {
+    const drawn = await render(
+      <AskForThePassword profile={A_FACE} onIn={jest.fn()} onBack={jest.fn()} />,
+      { wrapper: CacheScope },
+    );
+
+    expect(drawn.queryByRole('button', { name: 'Use a passkey instead' })).toBeNull();
+    expect(drawn.getByText('Sign in')).toBeTruthy();
   });
 
   it('asks for a reset link for the face that was picked, back to the reset page on its server', async () => {

@@ -40,15 +40,33 @@ describe('heldCookies', () => {
     expect(theCookiesThisPhoneHolds).not.toHaveBeenCalled();
   });
 
-  it('holds nothing where the phone holds no cookies, so the next picture reads the jar again', async () => {
+  it('holds an empty jar as it holds a full one, so the next picture does not read it again', async () => {
     jest.mocked(theCookiesThisPhoneHolds).mockResolvedValue(null);
 
     expect(await heldCookies.ask(`${SERVER}/one`)).toBeNull();
-    expect(heldCookies.now(`${SERVER}/one`)).toBeUndefined();
+    expect(heldCookies.now(`${SERVER}/one`)).toBeNull();
 
     await heldCookies.ask(`${SERVER}/two`);
 
-    expect(theCookiesThisPhoneHolds).toHaveBeenCalledTimes(2);
+    expect(theCookiesThisPhoneHolds).toHaveBeenCalledTimes(1);
+  });
+
+  it('says where an empty jar has filled once it is read again', async () => {
+    jest.useFakeTimers({ now: 0 });
+    jest.mocked(theCookiesThisPhoneHolds).mockResolvedValue(null);
+
+    const told = jest.fn();
+    const stop = heldCookies.listen(told);
+
+    await heldCookies.ask(`${SERVER}/one`);
+    told.mockClear();
+    jest.mocked(theCookiesThisPhoneHolds).mockResolvedValue('valence.session_token=abc');
+    jest.setSystemTime(61_000);
+
+    expect(await heldCookies.ask(`${SERVER}/two`)).toBe('valence.session_token=abc');
+    expect(told).toHaveBeenCalledTimes(1);
+
+    stop();
   });
 
   it('reads the jar again once what it holds may have gone stale, and says where it changed', async () => {

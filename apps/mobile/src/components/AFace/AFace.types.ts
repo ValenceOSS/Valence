@@ -13,9 +13,11 @@ type AFaceProps = {
   isLarge?: boolean;
   isSmall?: boolean;
   side?: number;
-  tileMotion?: ComponentProps<typeof Animated.View>['style'];
+  isCarried?: boolean;
+  nameMotion?: ComponentProps<typeof Animated.View>['style'];
   isUnmarked?: boolean;
   showsPin?: boolean;
+  isBare?: boolean;
 };
 
 export type { AFaceProps };

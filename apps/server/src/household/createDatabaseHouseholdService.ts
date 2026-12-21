@@ -2,9 +2,14 @@ import { countAffected } from '@ValenceDatabase/countAffected';
 import { keepFace } from '@ValenceServer/pictures/keepFace';
 import { readFace } from '@ValenceServer/pictures/readFace';
 import { reframeFace } from '@ValenceServer/pictures/reframeFace';
+import {
+  FACES_COLOURED_AT_ONCE,
+  colourFromThePicture,
+} from '@ValenceServer/pictures/colourFromThePicture';
+import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
 import { MOVING_FACE_TYPES } from '@ValenceServer/pictures/MOVING_FACE_TYPES';
 import { extname } from 'node:path';
-import { eq } from 'drizzle-orm';
+import { and, eq, lt } from 'drizzle-orm';
 import { userProfile } from '#dialect/Schema';
 import { drawAvatar, isAvatarStyle } from '@ValenceServer/profiles/drawAvatar';
 import {
@@ -140,6 +145,36 @@ const createDatabaseHouseholdService = (
     return rows[0];
   };
 
+  /**
+   * Sets an account's own colour from its own picture, where it has one that gives its colour and
+   * can be read, unless the picture changed since the account was read; any other account keeps
+   * the colour it has.
+   *
+   * @param userId - The account.
+   * @param row - The account's face as read.
+   * @returns Whether its colour was set.
+   */
+  const colourFromItsPicture = (userId: string, row: HouseholdRow | undefined): Promise<boolean> =>
+    row === undefined
+      ? Promise.resolve(false)
+      : colourFromThePicture(
+          pictureDirectory,
+          { photoPath: row.photoPath, colour: row.colour, avatar: readAvatarChoice(row) },
+          async (colour, photoPath) =>
+            countAffected(
+              await db
+                .update(userProfile)
+                .set({ colour, updatedAt: new Date() })
+                .where(
+                  and(
+                    eq(userProfile.userId, userId),
+                    eq(userProfile.photoPath, photoPath),
+                    lt(userProfile.updatedAt, new Date(row.updatedAt.getTime() + 1)),
+                  ),
+                ),
+            ) > 0,
+        );
+
   return {
     read: async (userId) => {
       const row = await rowFor(userId);
@@ -185,6 +220,10 @@ const createDatabaseHouseholdService = (
         if (row?.photoPath !== null && row?.photoPath !== undefined) {
           await reframeFace(pictureDirectory, row.photoPath, request.avatar.frame);
         }
+      }
+
+      if (changed > 0) {
+        await colourFromItsPicture(userId, await rowFor(userId));
       }
 
       return changed > 0;
@@ -279,7 +318,22 @@ const createDatabaseHouseholdService = (
           .where(eq(userProfile.userId, userId)),
       );
 
-      return changed > 0 ? null : 'notYours';
+      if (changed === 0) {
+        return 'notYours';
+      }
+
+      await colourFromItsPicture(userId, await rowFor(userId));
+
+      return null;
+    },
+
+    colourEveryPictureFace: async () => {
+      const rows = await db.select({ userId: userProfile.userId, ...COLUMNS }).from(userProfile);
+      const coloured = await mapWithLimit(rows, FACES_COLOURED_AT_ONCE, (row) =>
+        colourFromItsPicture(row.userId, row),
+      );
+
+      return coloured.filter(Boolean).length;
     },
   };
 };

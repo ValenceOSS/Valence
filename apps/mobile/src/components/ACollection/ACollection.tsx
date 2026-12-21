@@ -11,7 +11,7 @@ import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHer
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
@@ -22,6 +22,7 @@ import type { ACollectionProps } from './ACollection.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 
 const COVER_WIDE = 132;
 
@@ -79,7 +80,7 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
   const { collection, entries } = asked.data;
   const arrangement = order ?? (collection.isOrdered ? 'position' : 'year');
   const cover = collectionCoverPath(collection);
-  const wide = howWideACell(width - SCREEN_EDGE * 2, ACROSS, GAP);
+  const wide = howWideACell(width - SCREEN_EDGE_DRAWN * 2, ACROSS, GAP * DRAWN_LARGER);
   const count = sayCount('common.count.titles', collection.entryCount);
 
   return (

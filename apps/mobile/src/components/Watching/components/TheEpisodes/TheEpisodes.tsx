@@ -21,7 +21,7 @@ const STILL_WIDE = 260;
 const styles = StyleSheet.create({
   card: { gap: 8, width: STILL_WIDE },
   cardTitle: { color: PLAYER_LOOK.colours.text, fontFamily: FONTS.sans.bold, fontSize: 15 },
-  heading: { ...PLAYER_LOOK.styles.heading, marginBottom: 14 },
+  heading: { marginBottom: 14 },
   seasons: { alignSelf: 'flex-start', marginBottom: 10 },
   now: {
     alignItems: 'center',
@@ -54,8 +54,8 @@ const styles = StyleSheet.create({
 
 /**
  * The programme's episodes while one of them plays: the system's own menu for its seasons, opening
- * on the season this one is in, and the episodes of that season as stills along a line, the one playing
- * marked, so the next one is found by looking rather than by reading a list of numbers.
+ * on the season this one is in, and the episodes of that season as stills along a line, the one
+ * playing marked, so the next one is found by looking rather than by reading a list of numbers.
  *
  * @param seasons - The programme's seasons and their episodes.
  * @param playing - The episode playing.
@@ -89,7 +89,7 @@ const TheEpisodes = ({ seasons, playing, onChoose, onClose }: TheEpisodesProps) 
             />
           </View>
         ) : (
-          <Text style={styles.heading}>{say('common.episodes')}</Text>
+          <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{say('common.episodes')}</Text>
         )}
 
         <ScrollView

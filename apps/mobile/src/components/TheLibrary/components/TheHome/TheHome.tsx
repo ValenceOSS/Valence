@@ -28,7 +28,7 @@ import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
 import { AnArrival } from '@ValenceMobile/components/AnArrival/AnArrival';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { THE_FIRST_SCREEN_IS_READY } from '@ValenceMobile/components/ASplash/THE_FIRST_SCREEN_IS_READY';
 import { TheFeatured } from '@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured';
 import { AHomeShelf } from '@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf';
@@ -71,8 +71,8 @@ const keyOfShelf = (shelf: AShelfOf): string =>
 
 /**
  * The library's front page, as the web's: a few things featured, then shelves — what somebody is
- * part way through, what is coming up, what was picked for them, what is new
- * and acclaimed, and a shelf for each genre and decade, more of them arriving as they scroll.
+ * part way through, what is coming up, what was picked for them, what is new and acclaimed, and a
+ * shelf for each genre and decade, more of them arriving as they scroll.
  *
  * Only the shelves in view are drawn, so the ones that keep arriving cost nothing until reached,
  * and a shelf is drawn again only when what it holds changes: which titles are flagged as new is
@@ -83,8 +83,8 @@ const keyOfShelf = (shelf: AShelfOf): string =>
  *
  * A kids’ profile is shown its own front page: nothing coming up, only its rows — the programmes it
  * watches most drawn round, what it is part way through, its favourite programmes, collections and
- * films for children — on posters, and a hero only until it has watched a minute of something. With nothing on
- * it, it is told to ask the owner rather than the server admin.
+ * films for children — on posters, and a hero only until it has watched a minute of something. With
+ * nothing on it, it is told to ask the owner rather than the server admin.
  *
  * Scrolling does as little as it can: what is told the page and the tabs is told as it scrolls, but
  * the page is drawn again only when the hero passes in or out of view or the page leaves its top.
@@ -306,9 +306,9 @@ const TheHomePage = ({
   const spacing = useMemo(
     () => ({
       gap: 26,
-      paddingBottom: room.bottom + SCREEN_EDGE,
-      paddingHorizontal: SCREEN_EDGE,
-      paddingTop: room.top + SCREEN_EDGE,
+      paddingBottom: room.bottom + SCREEN_EDGE_DRAWN,
+      paddingHorizontal: SCREEN_EDGE_DRAWN,
+      paddingTop: room.top + SCREEN_EDGE_DRAWN,
     }),
     [room.bottom, room.top],
   );

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 import { GlassTabBar, GlassTabButton } from 'expo-glass-tabs';
 import { setMinimized, useMinimizeState } from 'expo-glass-tabs/build/minimize-context';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
@@ -7,47 +6,48 @@ import { ATabFace } from '@ValenceMobile/components/TheTabs/components/ATabFace/
 import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { AGlassTabsProps } from './AGlassTabs.types';
 
 const EXPANDED_NEAR_THE_TOP = 24;
 
 const TURNS_AFTER = 3;
 
-const styles = StyleSheet.create({
-  leftOut: { opacity: 0 },
-});
+const AT_MOST = 420;
+
+const FADED_BY = 0.62;
+
+const FACE_SIDE = 24;
 
 /**
  * The tabs along the foot of the screen, drawn by expo-glass-tabs: a floating pill of liquid glass,
- * or a solid one where the phone has none, whose lens slides to the tab showing, which can be scrubbed
- * along with a finger and a tick at each tab, and which tucks in to its icons alone as a page scrolls
- * down and comes back out as it scrolls up or reaches its top, with the page blurring away beneath it.
+ * or a solid one where the phone has none, whose lens slides to the tab showing, which can be
+ * scrubbed along with a finger and a tick at each tab, and which tucks in to its icons alone as a
+ * page scrolls down and comes back out as it scrolls up or reaches its top, with the page blurring
+ * away beneath it. On a screen wider than a large phone it keeps to a large phone's width, in the
+ * middle, as the system's own bar does, rather than spreading its few tabs across the whole width.
  *
  * Behind it the page blurs away towards the foot of the screen as one blur faded out at its top,
  * rather than the library's own, which stacks thin blurs whose edges show as bands across whatever
  * sits just above the bar.
  *
+ * The library draws each tab's icon twice, faded and lit, and fades the lit one in over the other;
+ * a face is drawn in the faded one alone, which is always showing, since a face carried in from the
+ * screen somebody signed in on shows in one place only and would otherwise land in the lit one,
+ * unseen until its tab is chosen. What it draws keeps to the bar's own sizes, on a tablet too,
+ * since the bar itself is not drawn larger.
+ *
  * The pages report how far they have scrolled through `TABS_FOLLOW_SCROLLING` rather than through
- * the library's own hook, which only a Reanimated scroll view can use; the rule for when it tucks in
- * is the library's. Changing tab brings it back out.
+ * the library's own hook, which only a Reanimated scroll view can use; the rule for when it tucks
+ * in is the library's. Changing tab brings it back out.
  *
  * @param tabs - The parts there are.
  * @param value - Which one is showing.
  * @param onSelect - Told which one somebody chose, by a press or by letting go of a scrub.
  * @param onMeasure - Told how much of the foot of the screen the bar takes up, safe area and all.
- * @param onFaceAt - Told where on screen the tab drawn as a face shows it, for a face to fly to.
- * @param isFaceArriving - Whether a face is flying in to that tab, which leaves its place empty.
  * @param children - The part showing, which scrolls beneath it.
  */
-const AGlassTabs = ({
-  tabs,
-  value,
-  onSelect,
-  onMeasure,
-  onFaceAt,
-  isFaceArriving,
-  children,
-}: AGlassTabsProps) => {
+const AGlassTabs = ({ tabs, value, onSelect, onMeasure, children }: AGlassTabsProps) => {
   const colours = useTheColours();
   const minimized = useMinimizeState();
   const [lastScrolledTo] = useState(() => new Map([['at', 0]]));
@@ -74,6 +74,8 @@ const AGlassTabs = ({
     [lastScrolledTo, minimized],
   );
 
+  const faded = withAlpha(colours.text, FADED_BY);
+
   return (
     <>
       <TABS_FOLLOW_SCROLLING.Provider value={followScrolling}>
@@ -82,6 +84,7 @@ const AGlassTabs = ({
 
       <GlassTabBar
         hasEdgeBlur={false}
+        widest={AT_MOST}
         onIndexSelected={(index) => {
           const chosen = tabs[index];
 
@@ -91,7 +94,7 @@ const AGlassTabs = ({
         }}
         theme={{
           activeTint: colours.text,
-          inactiveTint: withAlpha(colours.text, 0.62),
+          inactiveTint: faded,
           highlight: withAlpha(colours.text, 0.14),
           glassTint: 'transparent',
           solidFallback: withAlpha(colours.surfaceRaised, 0.96),
@@ -114,24 +117,10 @@ const AGlassTabs = ({
               label: tab.label,
               renderIcon: ({ tint, size }) =>
                 tab.face === undefined ? (
-                  <Icon of={tab.icon} size={size} colour={tint} />
-                ) : (
-                  <View
-                    collapsable={false}
-                    style={isFaceArriving ? styles.leftOut : null}
-                    onLayout={({ currentTarget }) => {
-                      if (typeof currentTarget === 'number') {
-                        return;
-                      }
-
-                      currentTarget.measureInWindow((x, y, width, height) => {
-                        onFaceAt?.({ x, y, width, height });
-                      });
-                    }}
-                  >
-                    <ATabFace face={tab.face} isShowing={false} />
-                  </View>
-                ),
+                  <Icon of={tab.icon} size={size / DRAWN_LARGER} colour={tint} />
+                ) : tint === faded ? (
+                  <ATabFace face={tab.face} isShowing={false} side={FACE_SIDE} isCarried />
+                ) : null,
             }}
           />
         ))}

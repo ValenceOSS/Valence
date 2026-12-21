@@ -15,6 +15,7 @@ import { useLikeThis } from '@ValenceClient/library/useLikeThis';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { ShowDetail } from '@ValenceContracts/schemas/Show';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { layOutTheRoom } from '@ValenceTv/testing/layOutTheRoom';
 
 jest.mock('@ValenceClient/library/useLikeThis', () => ({ useLikeThis: jest.fn() }));
 jest.mock('@ValenceClient/session/auth', () => ({
@@ -350,6 +351,7 @@ describe('ShowPage', () => {
     const drawn = await drawShow(aCacheHolding({ ...SEVERANCE, seriesId: SERIES }));
 
     await userEvent.press(drawn.getByRole('button', { name: 'Rate it' }));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: '5 stars' }));
 
     expect(setRating).toHaveBeenCalledWith({ seriesId: SERIES }, 5);

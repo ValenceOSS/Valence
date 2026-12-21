@@ -6,6 +6,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import { glowOf } from '@ValenceNative/pictures/glowOf';
 import { ADotField } from '@ValenceMobile/components/ADotField/ADotField';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
@@ -40,8 +41,6 @@ const AGlow = ({ colour, high, lit, startsLit = false }: AGlowProps) => {
   const isStill = usePrefersStillness();
   const glow = useSharedValue(isStill || startsLit ? 1 : DIM_AT_FIRST);
   const litFirst = useRef(lit);
-  const strong = isDark ? 0.95 : 0.6;
-  const soft = isDark ? 0.5 : 0.3;
 
   useEffect(() => {
     if (isStill) {
@@ -68,7 +67,7 @@ const AGlow = ({ colour, high, lit, startsLit = false }: AGlowProps) => {
           StyleSheet.absoluteFill,
           comingUp,
           {
-            experimental_backgroundImage: `radial-gradient(circle at 82% 0%, ${withAlpha(colour, strong)} 0%, ${withAlpha(colour, soft)} 32%, ${withAlpha(colour, 0)} 70%), radial-gradient(circle at 8% 30%, ${withAlpha(colour, soft * 0.5)} 0%, ${withAlpha(colour, 0)} 55%)`,
+            experimental_backgroundImage: glowOf(colour, isDark),
           },
         ]}
       />

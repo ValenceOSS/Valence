@@ -10,37 +10,18 @@ describe('Button', () => {
     expect(drawn.getByText('Connect')).toBeTruthy();
   });
 
-  it('draws its icon before what it says, unless told to draw it after', async () => {
-    /**
-     * Whether the icon is drawn ahead of the words, in the order the button lays them out.
-     *
-     * @param drawn - The button, as drawn.
-     * @returns Whether the icon comes first.
-     */
-    const iconLeads = (drawn: Awaited<ReturnType<typeof render>>) => {
-      const laidOut = JSON.stringify(drawn.toJSON());
-
-      return laidOut.indexOf('RNSVG') < laidOut.lastIndexOf('Add time');
-    };
-
-    expect(
-      iconLeads(
+  it('draws its icon after what it says, as the web does', async () => {
+    const laidOut = JSON.stringify(
+      (
         await render(
           <Button icon={Plus} onPress={jest.fn()}>
             Add time
           </Button>,
-        ),
-      ),
-    ).toBe(true);
-    expect(
-      iconLeads(
-        await render(
-          <Button icon={Plus} isIconAfter onPress={jest.fn()}>
-            Add time
-          </Button>,
-        ),
-      ),
-    ).toBe(false);
+        )
+      ).toJSON(),
+    );
+
+    expect(laidOut.indexOf('RNSVG')).toBeGreaterThan(laidOut.lastIndexOf('Add time'));
   });
 
   it('does it when pressed', async () => {
@@ -52,14 +33,22 @@ describe('Button', () => {
     expect(onPress).toHaveBeenCalled();
   });
 
-  it('shows it is working instead of its words, so nobody presses twice', async () => {
+  it('shows it is working over its words, keeping their room, so nobody presses twice', async () => {
     const drawn = await render(
       <Button isBusy onPress={jest.fn()}>
         Connect
       </Button>,
     );
 
-    expect(drawn.queryByText('Connect')).toBeNull();
+    expect(drawn.getByLabelText('Reading')).toBeTruthy();
+    expect(drawn.getByText('Connect').parent).toHaveStyle({ opacity: 0 });
+  });
+
+  it('shows its words and no spinner while it is not working', async () => {
+    const drawn = await render(<Button onPress={jest.fn()}>Connect</Button>);
+
+    expect(drawn.queryByLabelText('Reading')).toBeNull();
+    expect(drawn.getByText('Connect').parent).not.toHaveStyle({ opacity: 0 });
   });
 
   it('cannot be pressed while it is working', async () => {

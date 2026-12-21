@@ -5,6 +5,11 @@ import { ViewerProfileSchema } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { say } from '@ValenceI18n/say';
 
+const ASKS_FOR_A_NEW_PIN = new Set([
+  'error.profiles.chooseANewPin',
+  'error.profiles.chooseAFourDigitPin',
+]);
+
 type ProfileChoice =
   | { kind: 'chosen'; profile: ViewerProfile }
   | { kind: 'needsPin'; reason: string | null }
@@ -25,7 +30,8 @@ type ProfileChoice =
  * @param proof.newPin - A PIN to set as it is chosen.
  * @param proof.password - The account's password, to set a forgotten PIN again.
  * @param isOnlyChecking - Whether to check the choice without making it.
- * @returns What came of it: chosen, where only checking, means it would be.
+ * @returns What came of it: chosen, where only checking, means it would be; a server that wants a
+ *   new PIN sent with the password, as one too old to check the password alone does, asks for it.
  */
 const chooseProfile = async (
   profileId: string,
@@ -68,7 +74,11 @@ const chooseProfile = async (
     return { kind: 'waiting', reason };
   }
 
-  if (refusal.success && refusal.data.needs === 'newPin') {
+  if (
+    refusal.success &&
+    (refusal.data.needs === 'newPin' ||
+      (refusal.data.code !== null && ASKS_FOR_A_NEW_PIN.has(refusal.data.code)))
+  ) {
     return { kind: 'needsNewPin', reason };
   }
 

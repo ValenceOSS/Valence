@@ -1,5 +1,6 @@
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { SignInATelevision } from '@ValenceMobile/components/TheAccount/components/TheDevices/components/SignInATelevision/SignInATelevision';
+import { say } from '@ValenceI18n/say';
 import type { ATelevisionToSignInProps } from './ATelevisionToSignIn.types';
 
 /**
@@ -11,7 +12,7 @@ import type { ATelevisionToSignInProps } from './ATelevisionToSignIn.types';
  * @param onBack - Told somebody is done with it.
  */
 const ATelevisionToSignIn = ({ code, askedFrom, onBack }: ATelevisionToSignInProps) => (
-  <Screen scrolls onBack={onBack}>
+  <Screen scrolls onBack={onBack} title={say('common.signInATelevision')}>
     <SignInATelevision startsWith={code} askedFrom={askedFrom} />
   </Screen>
 );

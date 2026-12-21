@@ -1,0 +1,3 @@
+const HISTORY_CARD_WIDTH = 480;
+
+export { HISTORY_CARD_WIDTH };

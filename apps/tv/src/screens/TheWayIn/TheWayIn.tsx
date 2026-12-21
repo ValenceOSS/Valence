@@ -1,3 +1,4 @@
+import { Server } from '@keyline-icons/react-native';
 import { ChooseProfile } from '@ValenceTv/screens/ChooseProfile/ChooseProfile';
 import { useProfileChoice } from '@ValenceClient/profiles/useProfileChoice';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
@@ -14,12 +15,15 @@ import { signOutHere } from '@ValenceTv/session/signOutHere';
 import { forgetWhatWasRead } from '@ValenceClient/session/forgetWhatWasRead';
 import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
 import { Face } from '@ValenceTv/components/Face/Face';
+import { FadesFocus } from '@ValenceTv/components/Focusable/FadesFocus';
 import { Flight } from '@ValenceTv/components/Flight/Flight';
+import { WayInBackdrop } from '@ValenceTv/components/WayInBackdrop/WayInBackdrop';
 import { Splash } from '@ValenceTv/components/Splash/Splash';
 import { ChooseServer } from '@ValenceTv/screens/ChooseServer/ChooseServer';
 import { EnterPassword } from '@ValenceTv/screens/EnterPassword/EnterPassword';
 import { WhoIsWatching } from '@ValenceTv/screens/WhoIsWatching/WhoIsWatching';
 import { SignedIn } from '@ValenceTv/screens/SignedIn/SignedIn';
+import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
@@ -33,7 +37,15 @@ const SPLASH_LINGERS_MS = 700;
 
 type Leg = { from: Spot; to: Spot | null };
 
-type Flights = { profile: ViewerProfile; face: Leg | null; mark: Leg | null };
+type Landing = { look: (size: number) => ReactNode; lift: number };
+
+type Flights = {
+  profile: ViewerProfile;
+  face: Leg | null;
+  mark: Leg | null;
+  isPickedFromARow: boolean;
+  landsAs: Landing | null;
+};
 
 type Step = { kind: 'faces' } | { kind: 'password'; profile: ViewerProfile };
 
@@ -41,8 +53,13 @@ type Step = { kind: 'faces' } | { kind: 'password'; profile: ViewerProfile };
  * The way in to Valence on a television: which server, who is watching, and their password or their
  * phone — and then everything else, once somebody is in.
  *
- * The face somebody picks, and Valence's mark with it, fly into place on the PIN screen, and on from
- * there into the bar once they are in, as they do on the web and the desktop app.
+ * The face somebody picks, and Valence's mark with it, fly into place on the password screen, and on
+ * from there into the bar once they are in, as they do on the web and the desktop app. On an account
+ * with profiles the account's face flies on to its place among them, and a profile picked there
+ * flies to its PIN, focused as it was picked and landing as it is drawn there.
+ *
+ * Landing on anything on the way in fades its focused look in and out, as the phone's way in moves
+ * gently; the library keeps the television's own instant highlight.
  *
  * Opening the app shows Valence's splash, carried on from the television's launch screen, until it
  * is known who is signed in, and for long enough not to flash past.
@@ -50,7 +67,8 @@ type Step = { kind: 'faces' } | { kind: 'password'; profile: ViewerProfile };
  * Nothing is drawn behind the question being asked. A television with no server has nothing to show,
  * and one with nobody signed in has no library to show them. Only a server that has never answered
  * is asked about again: one that answered once and then failed to, as on slow Wi-Fi waking from
- * standby, leaves everything as it was, the film playing included.
+ * standby, leaves everything as it was, the film playing included. Somebody let in whose session
+ * then cannot be read stays where they signed in, their face back in place, to try again.
  *
  * Somebody still signed in whose session token was not kept — the television's secure store can
  * refuse it — has it read back from the session, since the video player cannot sign its requests
@@ -62,6 +80,7 @@ const TheWayIn = () => {
   const isTurnedOff = useThisAppIsTurnedOff(server !== null);
   const [step, setStep] = useState<Step>({ kind: 'faces' });
   const [flights, setFlights] = useState<Flights | null>(null);
+  const [litBy, setLitBy] = useState<string | null>(null);
   const [hasLingered, setHasLingered] = useState(false);
   const [isSplashGone, setIsSplashGone] = useState(false);
 
@@ -79,13 +98,23 @@ const TheWayIn = () => {
     setIsSplashGone(true);
   }, []);
 
-  const takeOff = useCallback((profile: ViewerProfile, from: Leaving) => {
-    setFlights({
-      profile,
-      face: from.face === null ? null : { from: from.face, to: null },
-      mark: from.mark === null ? null : { from: from.mark, to: null },
-    });
-  }, []);
+  const takeOff = useCallback(
+    (
+      profile: ViewerProfile,
+      from: Leaving,
+      isPickedFromARow = false,
+      landsAs: Landing | null = null,
+    ) => {
+      setFlights({
+        profile,
+        face: from.face === null ? null : { from: from.face, to: null },
+        mark: from.mark === null ? null : { from: from.mark, to: null },
+        isPickedFromARow,
+        landsAs,
+      });
+    },
+    [],
+  );
 
   const landFace = useCallback((at: Spot) => {
     setFlights((was) =>
@@ -118,14 +147,24 @@ const TheWayIn = () => {
 
   const toFaces = useCallback(() => {
     setStep({ kind: 'faces' });
+    setLitBy(null);
   }, []);
 
-  const signedIn = useCallback(() => {
-    setStep({ kind: 'faces' });
-    void cache.invalidateQueries();
+  const signedIn = useCallback(async (): Promise<boolean> => {
+    await cache.invalidateQueries();
+
+    const who = cache.getQueryData(sessionQueries.who().queryKey);
+    const isIn = who !== undefined && who !== null;
+
+    if (!isIn) {
+      setFlights(null);
+    }
+
+    return isIn;
   }, [cache]);
 
   const changeServer = useCallback(() => {
+    setLitBy(null);
     void signOutHere().finally(() => {
       rememberServerAddress(null);
       cache.clear();
@@ -140,6 +179,12 @@ const TheWayIn = () => {
   useEffect(() => {
     if (isSignedIn && theSessionToken() === null) {
       void holdTheSession();
+    }
+  }, [isSignedIn]);
+
+  useEffect(() => {
+    if (isSignedIn) {
+      setStep({ kind: 'faces' });
     }
   }, [isSignedIn]);
 
@@ -162,7 +207,8 @@ const TheWayIn = () => {
           <Text style={styles.headline}>{say('common.thisAppIsTurnedOffHere')}</Text>
           <Text style={styles.reason}>{say('common.whoeverRunsThisServerHasTurned')}</Text>
           <Button
-            label={say('common.useADifferentServer')}
+            label={say('common.changeServerButton')}
+            icon={Server}
             variant="secondary"
             hasPreferredFocus
             onPress={changeServer}
@@ -205,13 +251,22 @@ const TheWayIn = () => {
         <ChooseProfile
           profiles={choice.state.profiles}
           onChosen={choice.chose}
+          onLitBy={setLitBy}
           onSignOut={() => {
+            setLitBy(null);
             void signOutHere().finally(() => {
               void forgetWhatWasRead(cache);
             });
           }}
           isArriving={flights !== null}
+          isMarkArriving={flights !== null && flights.mark !== null}
           onFaceAt={landFace}
+          onPicked={(profile, from) => {
+            takeOff(profile, { face: from, mark: null }, true, {
+              look: (size) => <Face profile={profile} size={size} showsPin />,
+              lift: 1,
+            });
+          }}
           onMarkAt={landMark}
         />
       );
@@ -237,7 +292,8 @@ const TheWayIn = () => {
           profile={profile}
           onSignedIn={(from) => {
             takeOff(profile, from);
-            signedIn();
+
+            return signedIn();
           }}
           onBack={toFaces}
           isArriving={flights !== null}
@@ -251,17 +307,43 @@ const TheWayIn = () => {
       <WhoIsWatching
         onChoose={(profile, from) => {
           takeOff(profile, from);
+          setLitBy(profile.colour);
           setStep({ kind: 'password', profile });
         }}
-        onSignedIn={signedIn}
+        onLitBy={setLitBy}
+        onSignedIn={() => {
+          void signedIn();
+        }}
         onChangeServer={changeServer}
       />
     );
   };
 
+  const owner =
+    session.data !== null && choice.state.kind === 'choosing'
+      ? (choice.state.profiles.find((profile) => profile.isOwner) ?? null)
+      : null;
+  const isOwnerFirst =
+    choice.state.kind === 'choosing' && choice.state.profiles[0]?.isOwner === true;
+  const landsAs =
+    owner === null
+      ? undefined
+      : {
+          look: (size: number) => (
+            <Face profile={owner} size={size} isFocused={isOwnerFirst} showsPin />
+          ),
+          lift: isOwnerFirst ? tokens.FOCUS_SCALE : 1,
+        };
+
+  const isInTheLibrary =
+    isSignedIn && choice.state.kind !== 'reading' && choice.state.kind !== 'choosing';
+  const isAskingForAServer = server === null || (session.isError && session.data === undefined);
+
   return (
     <View style={styles.whole}>
-      {page()}
+      {isInTheLibrary ? null : <WayInBackdrop tint={isAskingForAServer ? null : litBy} />}
+
+      <FadesFocus value={!isInTheLibrary}>{page()}</FadesFocus>
 
       {isSplashGone ? null : (
         <Splash
@@ -287,8 +369,14 @@ const TheWayIn = () => {
           from={flights.face.from}
           to={flights.face.to}
           onLanded={faceLanded}
+          landsAs={flights.landsAs ?? landsAs}
         >
-          <Face profile={flights.profile} size={flights.face.from.width} />
+          <Face
+            profile={flights.profile}
+            size={flights.face.from.width}
+            isFocused={flights.isPickedFromARow}
+            showsPin={flights.isPickedFromARow}
+          />
         </Flight>
       )}
     </View>
@@ -301,7 +389,6 @@ const styles = StyleSheet.create({
   whole: { flex: 1 },
   waiting: {
     flex: 1,
-    backgroundColor: tokens.colours.canvas,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -310,12 +397,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
+    lineHeight: lineFor(tokens.type.title),
     fontWeight: '700',
   },
   reason: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
     marginBottom: tokens.space.md,
     textAlign: 'center',
   },

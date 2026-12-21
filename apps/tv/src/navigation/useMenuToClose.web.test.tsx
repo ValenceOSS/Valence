@@ -30,4 +30,16 @@ describe('useMenuToClose in a browser', () => {
 
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it('closes the latest way after it is drawn again', () => {
+    const first = jest.fn();
+    const latest = jest.fn();
+    const drawn = render(<Panel onClose={first} />);
+
+    drawn.rerender(<Panel onClose={latest} />);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27 }));
+
+    expect(first).not.toHaveBeenCalled();
+    expect(latest).toHaveBeenCalledTimes(1);
+  });
 });

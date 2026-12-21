@@ -5,6 +5,7 @@ import { VALENCE_SERVICE_TYPE } from '@ValenceContracts/constants/VALENCE_SERVIC
 import { whicheverAnswers } from '@ValenceMobile/platform/whicheverAnswers';
 import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
 import { addressOfAHost } from '@ValenceCore/functions/addressOfAHost';
+import { NEARBY_HEARD } from '@ValenceMobile/hooks/NEARBY_HEARD';
 
 type Nearby = {
   start: (type: string) => void;
@@ -23,12 +24,14 @@ const NearbyChangeSchema = z.object({
  * Each is offered only once it has answered as a Valence, since an announcement says where
  * something claims to be rather than that it is there, and each address is asked only once however
  * often the network is heard from again. A build without the browser offers nothing, and the
- * address can still be typed.
+ * address can still be typed. What was last heard is offered again straight away when it is next
+ * asked for, while the network is listened to afresh, so a screen offering them is drawn whole at
+ * once rather than growing as they are heard.
  *
  * @returns The servers found, named as they announce themselves.
  */
 const useNearbyValences = (): NearbyValence[] => {
-  const [nearby, setNearby] = useState<NearbyValence[]>([]);
+  const [nearby, setNearby] = useState<NearbyValence[]>(() => [...NEARBY_HEARD.values()]);
 
   useEffect(() => {
     const browser = requireOptionalNativeModule<Nearby>('ValenceNearby');
@@ -69,7 +72,11 @@ const useNearbyValences = (): NearbyValence[] => {
         }),
       ).then((answering) => {
         if (!isGone && heardNow === heardLast) {
-          setNearby(answering.filter((one) => one !== null));
+          const answered = answering.filter((one) => one !== null);
+
+          NEARBY_HEARD.clear();
+          answered.forEach((one) => NEARBY_HEARD.set(one.address, one));
+          setNearby(answered);
         }
       });
     });

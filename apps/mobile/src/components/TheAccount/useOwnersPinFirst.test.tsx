@@ -1,11 +1,12 @@
 import { Alert, Text } from 'react-native';
-import { fireEvent, render, userEvent, waitFor } from '@testing-library/react-native';
+import { render, userEvent, waitFor } from '@testing-library/react-native';
 import { useQuery } from '@tanstack/react-query';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
+import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
 import { say } from '@ValenceI18n/say';
 import { useOwnersPinFirst } from './useOwnersPinFirst';
 
@@ -18,8 +19,6 @@ const OWNER = aProfile({ name: 'Dan', isOwner: true, hasPin: false });
 const KID = aProfile({ id: '00000000-0000-4000-8000-000000000003', name: 'Mia', isOwner: false });
 
 const WHY = say('screens.householdProfiles.chooseYourPinFirst');
-
-const PIN = say('screens.whoIsWatching.newPin');
 
 const AGAIN = say('screens.whoIsWatching.typeThePinAgain');
 
@@ -88,15 +87,15 @@ const makeTheChange = async (then: () => Promise<void>) => {
 };
 
 /**
- * Types the same PIN into both fields and saves it.
+ * Types the same PIN on the pad twice, as choosing one asks.
  *
  * @param drawn - What was drawn.
  * @param pin - The PIN.
  */
 const chooseAPin = async (drawn: Awaited<ReturnType<typeof makeTheChange>>, pin: string) => {
-  await fireEvent.changeText(drawn.getByLabelText(PIN), pin);
-  await fireEvent.changeText(drawn.getByLabelText(AGAIN), pin);
-  await userEvent.press(drawn.getByRole('button', { name: say('common.save') }));
+  await typeOnThePad(pin);
+  await drawn.findByText(AGAIN);
+  await typeOnThePad(pin);
 };
 
 beforeEach(() => {

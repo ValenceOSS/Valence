@@ -10,6 +10,7 @@ import type { AFaceChoice } from '@ValenceMobile/components/AFaceEditor/AFaceEdi
 import { AColourGroup } from '@ValenceMobile/components/AColourGroup/AColourGroup';
 import { AGlassRing } from '@ValenceMobile/components/AGlassRing/AGlassRing';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
+import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { TextField } from '@ValenceMobile/components/TextField/TextField';
 import { Words } from '@ValenceMobile/components/Words/Words';
@@ -17,6 +18,7 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { say } from '@ValenceI18n/say';
+import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
 
 const FACE = 120;
 
@@ -27,10 +29,10 @@ const styles = StyleSheet.create({
 
 /**
  * Who the profile is: its picture in a ring of glass, which opens the editor that changes it as the
- * button under it does, its name, and its colour. Each change is kept the moment it is made: a new picture or colour as soon as it is
- * chosen, its photo sent first where it is one, and the name once somebody is done typing it,
- * leaving the name as it was where the field is left empty. A change that is not kept says so and
- * leaves what was typed in the field to try again.
+ * button under it does, its name, and its colour. Each change is kept the moment it is made: a new
+ * picture or colour as soon as it is chosen, its photo sent first where it is one, and the name
+ * once somebody is done typing it, leaving the name as it was where the field is left empty. A
+ * change that is not kept says so and leaves what was typed in the field to try again.
  */
 const TheProfile = () => {
   const colours = useTheColours();
@@ -132,21 +134,21 @@ const TheProfile = () => {
           }}
         >
           <AGlassRing side={FACE}>
-            <AFace profile={profile} picked={picked} side={FACE} />
+            <AFace profile={profile} picked={picked} side={FACE} isBare />
           </AGlassRing>
         </Button>
+      </View>
 
-        <Button
-          tone="quiet"
+      <AGroup>
+        <AnAccountRow
           icon={ImagePlus}
+          says={say('common.changePicture')}
           isBusy={isSending}
           onPress={() => {
             setIsEditing(true);
           }}
-        >
-          {say('common.changePicture')}
-        </Button>
-      </View>
+        />
+      </AGroup>
 
       <AGroup title={say('common.name')}>
         <View style={styles.row}>
@@ -162,17 +164,19 @@ const TheProfile = () => {
         </View>
       </AGroup>
 
-      <AColourGroup
-        value={profile.colour}
-        onChoose={(colour) => {
-          setRefusal(null);
-          void change({ colour }).then((isKept) => {
-            if (!isKept) {
-              setRefusal(say('common.thoseChangesWereNotSaved'));
-            }
-          });
-        }}
-      />
+      {isColouredByItsPicture(profile.avatar) ? null : (
+        <AColourGroup
+          value={profile.colour}
+          onChoose={(colour) => {
+            setRefusal(null);
+            void change({ colour }).then((isKept) => {
+              if (!isKept) {
+                setRefusal(say('common.thoseChangesWereNotSaved'));
+              }
+            });
+          }}
+        />
+      )}
 
       {refusal === null ? null : <Words tone="danger">{refusal}</Words>}
 

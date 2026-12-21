@@ -24,10 +24,10 @@ const styles = StyleSheet.create({
     marginTop: 14,
     paddingVertical: 14,
   },
-  languageLabel: { ...PLAYER_LOOK.styles.label, flex: 1 },
+  languageLabel: { flex: 1 },
   list: { gap: 4, maxWidth: 560, paddingBottom: 24, paddingTop: 10 },
-  note: { ...PLAYER_LOOK.styles.label, paddingTop: 18 },
-  problem: { ...PLAYER_LOOK.styles.small, color: PLAYER_LOOK.colours.text, paddingTop: 12 },
+  note: { paddingTop: 18 },
+  problem: { color: PLAYER_LOOK.colours.text, paddingTop: 12 },
   row: {
     alignItems: 'center',
     borderRadius: 14,
@@ -90,7 +90,9 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
             }}
           >
             <View style={styles.language}>
-              <Text style={styles.languageLabel}>{say('common.language')}</Text>
+              <Text style={[PLAYER_LOOK.styles.label, styles.languageLabel]}>
+                {say('common.language')}
+              </Text>
               <Text style={PLAYER_LOOK.styles.labelChosen}>{languageName(search.language)}</Text>
               <Icon of={ChevronRight} size={20} colour={PLAYER_LOOK.colours.quiet} />
             </View>
@@ -98,7 +100,7 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
 
           {found.isError ? (
             <View>
-              <Text style={styles.note}>
+              <Text style={[PLAYER_LOOK.styles.label, styles.note]}>
                 {say('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
               </Text>
               <Button
@@ -108,7 +110,7 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
                   void found.refetch();
                 }}
               >
-                <Text style={[PLAYER_LOOK.styles.action, styles.note]}>
+                <Text style={[PLAYER_LOOK.styles.action, PLAYER_LOOK.styles.label, styles.note]}>
                   {say('common.tryAgain')}
                 </Text>
               </Button>
@@ -121,11 +123,11 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
               </Text>
             </View>
           ) : !found.data.isSetUp ? (
-            <Text style={styles.note}>
+            <Text style={[PLAYER_LOOK.styles.label, styles.note]}>
               {say('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}
             </Text>
           ) : found.data.subtitles.length === 0 ? (
-            <Text style={styles.note}>
+            <Text style={[PLAYER_LOOK.styles.label, styles.note]}>
               {say('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
             </Text>
           ) : (
@@ -171,7 +173,9 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
             </ScrollView>
           )}
 
-          {search.problem === null ? null : <Text style={styles.problem}>{search.problem}</Text>}
+          {search.problem === null ? null : (
+            <Text style={[PLAYER_LOOK.styles.small, styles.problem]}>{search.problem}</Text>
+          )}
         </View>
       )}
     </APlayerPanel>

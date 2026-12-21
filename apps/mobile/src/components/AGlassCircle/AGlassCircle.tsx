@@ -6,8 +6,11 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AGlassCircleProps } from './AGlassCircle.types';
+import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
 
 const ROUND = 40;
+
+const ICON = 24;
 
 const styles = StyleSheet.create({
   circle: {
@@ -25,7 +28,8 @@ const styles = StyleSheet.create({
  * A round button holding one icon, as the controls floating over a page are drawn: on liquid glass
  * where the phone has it, and on a dark disc where it does not, so it reads over artwork and over a
  * plain page alike. Given nothing to do, it only says something, such as that a page is still
- * finding what it plays, with a spinner in place of the icon while it is busy.
+ * finding what it plays, with a spinner in place of the icon while it is busy. On a tablet it is a
+ * step larger, as the words around it are.
  *
  * @param of - The icon.
  * @param label - What pressing it does, or what it says, for somebody who cannot see it.
@@ -36,15 +40,16 @@ const styles = StyleSheet.create({
  */
 const AGlassCircle = ({ of, label, onPress, ink, isBusy = false }: AGlassCircleProps) => {
   const colours = useTheColours();
+  const larger = useHowLargeToDraw();
   const glassInk = ink ?? colours.text;
   const inside = hasLiquidGlass() ? (
     <View style={styles.glass}>
-      <AGlass roundness={ROUND / 2} />
-      {isBusy ? <ASpinner colour={glassInk} /> : <Icon of={of} size={24} colour={glassInk} />}
+      <AGlass roundness={(ROUND / 2) * larger} />
+      {isBusy ? <ASpinner colour={glassInk} /> : <Icon of={of} size={ICON} colour={glassInk} />}
     </View>
   ) : (
     <View style={styles.circle}>
-      {isBusy ? <ASpinner colour="#ffffff" /> : <Icon of={of} size={24} colour="#ffffff" />}
+      {isBusy ? <ASpinner colour="#ffffff" /> : <Icon of={of} size={ICON} colour="#ffffff" />}
     </View>
   );
 

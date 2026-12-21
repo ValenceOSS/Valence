@@ -323,6 +323,7 @@ describe('theHeldLibrary', () => {
       failure: null,
       keptAt: '2026-08-22T00:00:00.000Z',
       hasPoster: true,
+      hasStill: false,
       hasTrickplay: false,
     };
 
@@ -517,6 +518,7 @@ describe('theHeldLibrary', () => {
       failure: null,
       keptAt: '2026-08-22T00:00:00.000Z',
       hasPoster: false,
+      hasStill: false,
       hasTrickplay: false,
     });
 
@@ -529,6 +531,7 @@ describe('theHeldLibrary', () => {
       failure: null,
       keptAt: '2026-08-22T00:00:00.000Z',
       hasPoster: false,
+      hasStill: false,
       hasTrickplay: false,
     });
 

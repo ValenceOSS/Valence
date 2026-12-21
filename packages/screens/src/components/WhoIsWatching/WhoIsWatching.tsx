@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import {
   ChevronLeft as ChevronLeftIcon,
@@ -10,6 +10,7 @@ import { cn } from '@ValenceUI/cn';
 import { Icon } from '@ValenceUI/Icon';
 import { PinField } from '@ValenceUI/PinField';
 import { TextField } from '@ValenceUI/TextField';
+import { Form } from '@ValenceUI/Form';
 import {
   liquidSpring,
   revealTransition,
@@ -18,6 +19,8 @@ import {
   stillTransition,
 } from '@ValenceUI/animations/reveal';
 import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
+import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
+import { sayWhoseProfiles } from '@ValenceClient/profiles/sayWhoseProfiles';
 import type { ProfileChoice } from '@ValenceClient/profiles/chooseProfile';
 import { lightsOfAColour } from '@ValenceScreens/library/lightsOfAColour';
 import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
@@ -27,7 +30,8 @@ import type { ChoosingStep } from '@ValenceClient/profiles/ChoosingStep';
 import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
 import type { WhoIsWatchingProps } from './WhoIsWatching.types';
 import { say } from '@ValenceI18n/say';
-import { isAPin } from '@ValenceContracts/functions/isAPin';
+import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
+import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
 
 const ARRIVING = '[html[data-face-arriving]_&]:opacity-0';
 
@@ -39,8 +43,6 @@ const ARRIVING = '[html[data-face-arriving]_&]:opacity-0';
  * device can sign the account out from here, without knowing anybody's PIN.
  *
  * @param name - What this server calls itself, shown as the mark above the faces.
- * @param account - What the account signed in here is called, said beneath the question so two
- *   screens asking it in a row are told apart.
  * @param profiles - The profiles on the account.
  * @param askingFor - A profile somebody already picked elsewhere, whose PIN is asked for first.
  * @param arriving - The profile whose face is flying in from the way in, which lands on its own face
@@ -50,7 +52,6 @@ const ARRIVING = '[html[data-face-arriving]_&]:opacity-0';
  */
 const WhoIsWatching = ({
   name,
-  account,
   profiles,
   askingFor,
   arriving,
@@ -65,21 +66,32 @@ const WhoIsWatching = ({
     return picked?.hasPin === true ? { kind: 'pin', profile: picked } : { kind: 'faces' };
   });
   const [pin, setPin] = useState('');
-  const [again, setAgain] = useState('');
+  const choosing = useChoosingAPin();
+  const [wrongs, setWrongs] = useState(0);
   const [password, setPassword] = useState('');
+  const [hasThePassword, setHasThePassword] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [isAsking, setIsAsking] = useState(false);
   const [round, setRound] = useState(0);
+  const passwordTurn = useRef(0);
 
   const clear = () => {
+    passwordTurn.current += 1;
+    setIsAsking(false);
     setPin('');
-    setAgain('');
+    choosing.reset();
     setPassword('');
+    setHasThePassword(false);
     setProblem(null);
   };
 
-  const settle = (profile: ViewerProfile, choice: ProfileChoice) => {
+  const settle = (profile: ViewerProfile, choice: ProfileChoice, hadAPin: boolean) => {
     setIsAsking(false);
+
+    if (choice.kind !== 'chosen' && hadAPin) {
+      setWrongs((made) => made + 1);
+      choosing.reset();
+    }
 
     switch (choice.kind) {
       case 'chosen':
@@ -102,6 +114,11 @@ const WhoIsWatching = ({
       case 'refused':
         setPin('');
         setProblem(choice.reason);
+
+        if (step.kind === 'forgot') {
+          setPassword('');
+          setHasThePassword(false);
+        }
         break;
     }
   };
@@ -109,11 +126,43 @@ const WhoIsWatching = ({
   const ask = async (profile: ViewerProfile, proof: Parameters<typeof chooseProfile>[1]) => {
     setIsAsking(true);
     setProblem(null);
-    settle(profile, await chooseProfile(profile.id, proof));
+    settle(
+      profile,
+      await chooseProfile(profile.id, proof),
+      proof?.pin !== undefined || proof?.newPin !== undefined,
+    );
+  };
+
+  /**
+   * Checks the account's password before the new PIN is asked for, so a wrong one is said at once.
+   *
+   * @param profile - Whose PIN was forgotten.
+   */
+  const takeThePassword = async (profile: ViewerProfile) => {
+    const turn = passwordTurn.current;
+
+    setIsAsking(true);
+    setProblem(null);
+
+    const why = await checkThePassword(profile.id, password);
+
+    if (turn !== passwordTurn.current) {
+      return;
+    }
+
+    setIsAsking(false);
+
+    if (why === null) {
+      setHasThePassword(true);
+    } else {
+      setProblem(why);
+    }
   };
 
   const pick = (profile: ViewerProfile) => {
     clear();
+    choosing.startAfresh();
+    setWrongs(0);
 
     if (profile.hasPin) {
       setStep({ kind: 'pin', profile });
@@ -126,9 +175,9 @@ const WhoIsWatching = ({
 
   const chosen = step.kind === 'faces' ? null : step.profile;
   const isSettingAPin = step.kind === 'newPin' || step.kind === 'forgot';
-  const pinsMatch = !isSettingAPin || pin === again;
-  const canSend =
-    isAPin(pin) && pinsMatch && (step.kind !== 'forgot' || password !== '') && !isAsking;
+  const asksThePassword = step.kind === 'forgot' && !hasThePassword;
+  const shown =
+    problem ?? (choosing.isMismatched ? say('screens.whoIsWatching.thosePinsDoNotMatch') : null);
 
   return (
     <main className="relative flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pb-28 pt-16">
@@ -149,18 +198,8 @@ const WhoIsWatching = ({
             transition={revealTransition(prefersReducedMotion, 'heavy')}
             className="text-[clamp(1.75rem,5vw,3rem)] font-semibold tracking-[-0.04em] text-text"
           >
-            {say('common.whoIsWatching')}
+            {sayWhoseProfiles(profiles)}
           </motion.h1>
-
-          {account === undefined ? null : (
-            <motion.p
-              variants={revealVariants(prefersReducedMotion)}
-              transition={revealTransition(prefersReducedMotion)}
-              className="-mt-9 text-sm text-text-muted"
-            >
-              {say('screens.whoIsWatching.signedInAsAccount', { account })}
-            </motion.p>
-          )}
 
           <motion.ul
             variants={staggerVariants}
@@ -192,7 +231,7 @@ const WhoIsWatching = ({
 
                     {profile.needsAPin === true ? (
                       <span aria-hidden className="text-xs text-text-muted">
-                        {say('screens.profileFace.needsAPin')}
+                        {say('screens.profileFace.pinSetupRequired')}
                       </span>
                     ) : null}
                   </span>
@@ -237,7 +276,12 @@ const WhoIsWatching = ({
             data-face-lands={chosen.id === arriving ? true : undefined}
             className={chosen.id === arriving ? ARRIVING : undefined}
           >
-            <ProfileFace profile={chosen} isLifted className="size-32 text-5xl sm:size-36" />
+            <ProfileFace
+              profile={chosen}
+              isLifted
+              showsPin
+              className="size-32 text-5xl sm:size-36"
+            />
           </motion.span>
 
           <motion.h1
@@ -251,92 +295,98 @@ const WhoIsWatching = ({
 
           {step.kind === 'newPin' ? (
             <p className="text-center text-sm text-text-muted">{step.why}</p>
-          ) : step.kind === 'forgot' ? (
+          ) : asksThePassword ? (
             <p className="text-center text-sm text-text-muted">
               {step.why ??
                 say('screens.whoIsWatching.enterThePasswordToChoose', { name: chosen.name })}
             </p>
           ) : null}
 
-          <motion.form
-            key={step.kind}
-            noValidate
+          <motion.div
+            key={asksThePassword ? 'password' : step.kind}
             initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.14, duration: 0.35, ease: [0.2, 0, 0, 1] }}
             className="flex w-full flex-col gap-4"
-            onSubmit={(event) => {
-              event.preventDefault();
-
-              if (!canSend) {
-                return;
-              }
-
-              void ask(
-                chosen,
-                step.kind === 'pin'
-                  ? { pin }
-                  : step.kind === 'forgot'
-                    ? { password, newPin: pin }
-                    : { newPin: pin },
-              );
-            }}
           >
-            {step.kind === 'forgot' ? (
-              <TextField
+            {asksThePassword ? (
+              <Form
                 label={say('common.password')}
-                type="password"
-                size="lg"
-                value={password}
-                onValueChange={setPassword}
-                autoComplete="current-password"
+                className="flex w-full flex-col gap-4"
+                onSubmit={(event) => {
+                  event.preventDefault();
+
+                  if (password !== '' && !isAsking) {
+                    void takeThePassword(chosen);
+                  }
+                }}
+              >
+                <TextField
+                  label={say('common.password')}
+                  type="password"
+                  size="lg"
+                  value={password}
+                  onValueChange={(typed) => {
+                    setProblem(null);
+                    setPassword(typed);
+                  }}
+                  autoComplete="current-password"
+                  hasFocusOnMount
+                  {...(problem === null ? {} : { error: problem })}
+                />
+
+                <Button
+                  type="submit"
+                  variant="confirm"
+                  size="lg"
+                  disabled={password === ''}
+                  isLoading={isAsking}
+                >
+                  {say('common.continue')}
+                  <Icon of={ChevronRightIcon} size={18} />
+                </Button>
+              </Form>
+            ) : (
+              <PinField
+                label={
+                  !isSettingAPin
+                    ? say('screens.whoIsWatching.pin')
+                    : choosing.isAgain
+                      ? say('screens.whoIsWatching.typeThePinAgain')
+                      : say('screens.whoIsWatching.newPin')
+                }
+                digits={PIN_DIGITS}
+                isNew={isSettingAPin}
+                value={isSettingAPin ? choosing.typed : pin}
+                onValueChange={(typed) => {
+                  setProblem(null);
+
+                  if (isSettingAPin) {
+                    choosing.type(typed);
+                  } else {
+                    setPin(typed);
+                  }
+                }}
+                onFull={(typed) => {
+                  if (!isSettingAPin) {
+                    void ask(chosen, { pin: typed });
+
+                    return;
+                  }
+
+                  const newPin = choosing.full(typed);
+
+                  if (newPin !== null) {
+                    void ask(chosen, step.kind === 'forgot' ? { password, newPin } : { newPin });
+                  }
+                }}
+                {...(shown === null ? {} : { error: shown })}
+                wrongs={wrongs + choosing.misses}
+                isDisabled={isAsking}
                 hasFocusOnMount
               />
-            ) : null}
-
-            <PinField
-              label={
-                isSettingAPin
-                  ? say('screens.whoIsWatching.newPin')
-                  : say('screens.whoIsWatching.pin')
-              }
-              {...(isSettingAPin
-                ? { description: say('screens.whoIsWatching.fourToEightDigits') }
-                : {})}
-              isNew={isSettingAPin}
-              value={pin}
-              onValueChange={setPin}
-              className="items-center text-center"
-              hasFocusOnMount={step.kind !== 'forgot'}
-              {...(problem === null || isSettingAPin ? {} : { error: problem })}
-            />
-
-            {isSettingAPin ? (
-              <PinField
-                label={say('screens.whoIsWatching.typeThePinAgain')}
-                isNew
-                value={again}
-                onValueChange={setAgain}
-                className="items-center text-center"
-                {...(again !== '' && !pinsMatch
-                  ? { error: say('screens.whoIsWatching.thosePinsDoNotMatch') }
-                  : problem === null
-                    ? {}
-                    : { error: problem })}
-              />
-            ) : null}
-
-            <Button
-              type="submit"
-              variant="confirm"
-              size="lg"
-              isLoading={isAsking}
-              disabled={!canSend}
-            >
-              {say('common.continue')}
-              <Icon of={ChevronRightIcon} size={18} />
-            </Button>
-          </motion.form>
+            )}
+          </motion.div>
 
           {step.kind === 'pin' ? (
             <Button

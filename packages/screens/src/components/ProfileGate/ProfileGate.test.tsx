@@ -795,7 +795,7 @@ describe('shown inside the desktop client', () => {
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
     await arrive();
 
-    expect(screen.getByRole('button', { name: 'Use a different server' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Change server' })).toBeInTheDocument();
 
     delete document.documentElement.dataset['valenceDesktop'];
   });
@@ -807,7 +807,7 @@ describe('shown inside the desktop client', () => {
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
     await arrive();
-    await userEvent.click(screen.getByRole('button', { name: 'Use a different server' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Change server' }));
 
     expect(heard).toHaveBeenCalledOnce();
 
@@ -819,7 +819,7 @@ describe('shown inside the desktop client', () => {
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
     await arrive();
 
-    expect(screen.queryByRole('button', { name: 'Use a different server' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Change server' })).toBeNull();
   });
 });
 

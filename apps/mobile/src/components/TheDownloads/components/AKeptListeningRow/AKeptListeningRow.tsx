@@ -19,12 +19,14 @@ import { say } from '@ValenceI18n/say';
 const styles = StyleSheet.create({
   act: { padding: 10 },
   row: { alignItems: 'center', flexDirection: 'row', gap: 6 },
+  whole: { gap: 6, paddingLeft: 16, paddingRight: 6, paddingVertical: 8 },
   words: { flex: 1, gap: 3 },
 });
 
 /**
- * One album, playlist, liked songs or audiobook this phone keeps, in the downloads list: how far it
- * has got, a way to play it, to pause or carry on fetching it, and, asked first, to take it off.
+ * One album, playlist, liked songs or audiobook this phone keeps, as a row of its group in the
+ * downloads list: how far it has got, a way to play it, to pause or carry on fetching it, and,
+ * asked first, to take it off.
  *
  * @param kept - What is kept.
  * @param standing - How far it has got.
@@ -75,7 +77,7 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
   };
 
   return (
-    <View style={{ gap: 6 }}>
+    <View style={styles.whole}>
       <View style={styles.row}>
         <View style={styles.words}>
           <Words lines={2}>{kept.title}</Words>
