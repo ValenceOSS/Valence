@@ -1,7 +1,6 @@
 import { Bin, FolderPlus, Share } from '@keyline-icons/react';
 import { useMemo, useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { SelectionBar } from '@ValenceLabs/core/components/DataTable/components/SelectionBar/SelectionBar';
 import { PhotoGrid } from '@ValenceLabs/core/components/PhotoGrid/PhotoGrid';
 import { PhotoTile } from '@ValenceLabs/core/components/PhotoTile/PhotoTile';
 import { PhotoViewer } from '@ValenceLabs/core/components/PhotoViewer/PhotoViewer';
@@ -25,19 +24,15 @@ const Library = () => {
   const [open, setOpen] = useState<number | null>(null);
   const order = useMemo(() => LIBRARY.photos.map((p) => p.id), []);
   return (
-    <div className="grid w-full gap-2">
-      <div className="flex min-h-10 items-center">
-        {selected.size === 0 ? (
-          <span className="ps-1.5 text-[13px] text-muted">
-            {LIBRARY.photos.length.toLocaleString()} photos and videos
-          </span>
-        ) : (
-          <SelectionBar
-            count={selected.size}
-            total={LIBRARY.photos.length}
-            onSelectAll={() => setSelected(new Set(order))}
-            onClear={() => setSelected(new Set())}
-          >
+    <div className="w-full">
+      <PhotoGrid
+        groups={LIBRARY.groups}
+        selected={selected}
+        onSelectedChange={setSelected}
+        onOpen={(photo) => setOpen(order.indexOf(photo.id))}
+        label="Library"
+        actions={
+          <>
             <Button variant="ghost" size="sm" icon={Share}>
               Share
             </Button>
@@ -47,15 +42,8 @@ const Library = () => {
             <Button variant="ghost" size="sm" icon={Bin}>
               Move to bin
             </Button>
-          </SelectionBar>
-        )}
-      </div>
-      <PhotoGrid
-        groups={LIBRARY.groups}
-        selected={selected}
-        onSelectedChange={setSelected}
-        onOpen={(photo) => setOpen(order.indexOf(photo.id))}
-        label="Library"
+          </>
+        }
       />
       <PhotoViewer
         photos={LIBRARY.photos}
@@ -77,7 +65,7 @@ const Tiles = () => {
   return (
     <div className="flex flex-wrap gap-2">
       {TILES.map((photo) => (
-        <div key={photo.id} className="size-40 overflow-hidden rounded-[calc(12px*var(--round))]">
+        <div key={photo.id} className="size-40">
           <PhotoTile
             photo={photo}
             selected={ticked.has(photo.id)}
@@ -101,7 +89,7 @@ const PhotoGridPage = () => (
   <>
     <Section
       title="PhotoGrid"
-      note="A whole photo library as one timeline. Each day gets its own heading, and its photos are laid in rows that fill the width while keeping every photo's shape, so nothing is cropped to a square. Only the rows in view are drawn, so hundreds of thousands of photos scroll as easily as fifty. The rail of years at the side jumps through time: point at it to see the month, press or drag to go there. Tick a photo from its corner, a whole day from its heading, a run with shift, or drag across several from one tick; once anything is ticked, a press ticks rather than opens. Escape clears the lot."
+      note="A whole photo library as a stream of moments: one card for each outing, saying where and when, with its lead photo large among the rest. A moment shows its first three rows and counts the rest on its last tile, which opens it out. Only the moments in view are drawn, so a library of any size scrolls as easily as a few days. The rail of months at the side jumps through time. Tick a photo from the checkbox on its corner, a whole moment from its Select button, a run with shift, or several by dragging across from one tick; once anything is ticked, a bar floats up with what can be done to them, a press ticks rather than opens, and Escape clears the lot."
     >
       <Demo title="A library" wide>
         <Library />
@@ -109,7 +97,7 @@ const PhotoGridPage = () => (
     </Section>
     <Section
       title="PhotoTile"
-      note="One photo in the grid. It fades in over a blurred stand-in drawn from a few bytes, so the grid never shows grey holes. Videos say how long they run, live photos and bursts are marked, favourites carry a heart, and a ticked photo draws back from its edges. On a touch screen, a long press ticks it."
+      note="One photo in a moment. It fades in over a blurred stand-in drawn from a few bytes, so a moment never shows grey holes. Its marks sit together on one glass pill: a heart for a favourite, live photos and bursts, and how long a video runs. A ticked photo sinks back into an accent ring on the bounce. On a touch screen, a long press ticks it."
     >
       <Demo title="Kinds of photo" wide>
         <Tiles />

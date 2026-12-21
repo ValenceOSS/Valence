@@ -1,49 +1,49 @@
-import { Check } from '@keyline-icons/react';
+import { X } from '@keyline-icons/react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { PhotoTile } from '@ValenceLabs/core/components/PhotoTile/PhotoTile';
-import { TimelineScrubber } from '@ValenceLabs/core/components/TimelineScrubber/TimelineScrubber';
+import { PhotoMoment } from '@ValenceLabs/core/components/PhotoMoment/PhotoMoment';
+import { TickRail } from '@ValenceLabs/core/components/TickRail/TickRail';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { PhotoGridProps } from './PhotoGrid.types';
-import { entriesOf } from './entriesOf';
-import { photoGridCheckStyles } from './photoGridCheckStyles';
+import { columnsFor } from './columnsFor';
+import { monthsOf } from './monthsOf';
 import { rangeOf } from './rangeOf';
-import { scrubMarksOf } from './scrubMarksOf';
+import './photo-grid.css';
 
 const EMPTY: ReadonlySet<string> = new Set();
-const NARROW = 640;
-const SMALLER_ON_A_PHONE = 0.62;
+const GUESS = 460;
+const BETWEEN = 16;
+const NARROW = 480;
 
-/** A whole photo library as one scrolling timeline: days under their own headings, each laid in rows that keep every photo's shape, drawn only as they come into view, with a rail of years beside it for jumping through time and ticks for choosing photos one at a time, by range, by day or by dragging across them. */
+/** A whole photo library as a stream of moments, one card for each outing, drawn only as they come into view, with a rail of months beside it for jumping through time and a bar that floats up with what can be done to the photos once any are ticked. */
 const PhotoGrid = ({
   groups,
   selected = EMPTY,
   onSelectedChange,
   onOpen,
-  rowHeight = 180,
-  gap = 4,
+  actions,
+  tile = 120,
   label = 'Photos',
   className,
 }: PhotoGridProps) => {
   const scroller = useRef<HTMLDivElement>(null);
-  const sheet = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ width: 0, height: 0 });
-  const [progress, setProgress] = useState(0);
-  const [pinned, setPinned] = useState<string | null>(null);
+  const [width, setWidth] = useState(0);
+  const [open, setOpen] = useState<ReadonlySet<string>>(EMPTY);
+  const [month, setMonth] = useState('');
   const latest = useRef(selected);
   const anchor = useRef<string | null>(null);
   const painting = useRef<boolean | null>(null);
-  latest.current = selected;
 
   useLayoutEffect(() => {
-    const [el, inner] = [scroller.current, sheet.current];
-    if (el === null || inner === null) return undefined;
-    const watch = new ResizeObserver(() =>
-      setBox({ width: inner.clientWidth, height: el.clientHeight }),
-    );
+    latest.current = selected;
+  }, [selected]);
+
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (el === null) return undefined;
+    const watch = new ResizeObserver(() => setWidth(el.clientWidth));
     watch.observe(el);
-    watch.observe(inner);
     return () => watch.disconnect();
   }, []);
 
@@ -59,32 +59,18 @@ const PhotoGrid = ({
     };
   }, []);
 
-  const target = box.width < NARROW ? Math.round(rowHeight * SMALLER_ON_A_PHONE) : rowHeight;
-  const entries = useMemo(
-    () => (box.width === 0 ? [] : entriesOf(groups, box.width, target, gap)),
-    [groups, box.width, target, gap],
-  );
-  const marks = useMemo(() => scrubMarksOf(entries, box.height), [entries, box.height]);
+  const columns = columnsFor(width - (width < NARROW ? 16 : 48), tile);
+  const months = useMemo(() => monthsOf(groups), [groups]);
   const order = useMemo(() => groups.flatMap((g) => g.photos.map((p) => p.id)), [groups]);
-  const starts = useMemo(() => {
-    let top = 0;
-    return entries.map((entry) => {
-      const at = top;
-      top += entry.size;
-      return at;
-    });
-  }, [entries]);
 
   const virtualiser = useVirtualizer({
-    count: entries.length,
+    count: groups.length,
     getScrollElement: () => scroller.current,
-    estimateSize: (n) => entries[n]?.size ?? 0,
-    overscan: 4,
+    estimateSize: () => GUESS,
+    getItemKey: (n) => groups[n]?.id ?? n,
+    gap: BETWEEN,
+    overscan: 2,
   });
-
-  useEffect(() => {
-    virtualiser.measure();
-  }, [entries, virtualiser]);
 
   const change = (ids: readonly string[], on: boolean) => {
     const next = new Set(latest.current);
@@ -103,30 +89,23 @@ const PhotoGrid = ({
   };
 
   const scrolled = () => {
-    const el = scroller.current;
-    if (el === null) return;
-    const room = el.scrollHeight - el.clientHeight;
-    setProgress(room <= 0 ? 0 : el.scrollTop / room);
-    let current: string | null = null;
-    for (let n = 0; n < entries.length; n += 1) {
-      if (starts[n]! > el.scrollTop) break;
-      const entry = entries[n]!;
-      if (entry.kind === 'head')
-        current = starts[n]! + entry.size <= el.scrollTop ? entry.group.title : null;
-    }
-    setPinned(current);
+    const top = scroller.current?.scrollTop ?? 0;
+    const first = virtualiser.getVirtualItems().find((item) => item.end > top + 24);
+    const group = first === undefined ? undefined : groups[first.index];
+    if (group !== undefined) setMonth(`${group.month} ${group.year}`);
   };
 
   const selecting = selected.size > 0;
+  const choosing = onSelectedChange !== undefined;
 
   return (
-    <div className={cn('relative h-[640px] min-h-0 font-sans text-text', className)}>
+    <div className={cn('relative flex h-[680px] min-h-0 gap-2 font-sans text-text', className)}>
       <div
         ref={scroller}
         role="region"
         aria-label={label}
         tabIndex={-1}
-        className="size-full overflow-y-auto overscroll-contain pe-16 [@media(max-width:639px)]:pe-12 [scrollbar-width:none] [outline:none] [&::-webkit-scrollbar]:hidden"
+        className="min-w-0 flex-1 overflow-y-auto overscroll-contain px-1 pt-1 pb-24 [outline:none] [scrollbar-width:thin]"
         onScroll={scrolled}
         onKeyDown={(event) => {
           if (event.key === 'Escape' && selecting) {
@@ -135,103 +114,83 @@ const PhotoGrid = ({
           }
         }}
       >
-        <div ref={sheet} className="relative w-full" style={{ height: virtualiser.getTotalSize() }}>
+        <div className="relative w-full" style={{ height: virtualiser.getTotalSize() }}>
           {virtualiser.getVirtualItems().map((item) => {
-            const entry = entries[item.index];
-            if (entry === undefined) return null;
-            if (entry.kind === 'head') {
-              const ids = entry.group.photos.map((p) => p.id);
-              const all = ids.every((id) => selected.has(id));
-              return (
-                <div
-                  key={item.key}
-                  className="group/head absolute inset-x-0 flex items-end gap-1.5 ps-1 pb-1.5"
-                  style={{ top: item.start, height: entry.size }}
-                  data-selecting={selecting || undefined}
-                >
-                  <h3 className="m-0 truncate text-[15px] leading-5 font-semibold">
-                    {entry.group.title}
-                  </h3>
-                  <Button
-                    variant="plain"
-                    morph={false}
-                    tooltip={false}
-                    pressed={all}
-                    aria-label={`Select all from ${entry.group.title}`}
-                    className={photoGridCheckStyles()}
-                    onClick={() => change(ids, !all)}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="grid size-5 place-items-center rounded-[999px] [corner-shape:round] text-on-primary [box-shadow:inset_0_0_0_1.5px_var(--color-muted)] [&_svg]:size-3 [&_svg]:opacity-0 [[aria-pressed=true]>&]:bg-accent [[aria-pressed=true]>&]:[box-shadow:none] [[aria-pressed=true]>&_svg]:opacity-100"
-                    >
-                      <Check />
-                    </span>
-                  </Button>
-                </div>
-              );
-            }
+            const group = groups[item.index];
+            if (group === undefined) return null;
             return (
               <div
                 key={item.key}
-                className="absolute inset-x-0"
-                style={{ top: item.start, height: entry.row.height }}
+                ref={virtualiser.measureElement}
+                data-index={item.index}
+                className="absolute inset-x-0 top-0"
+                style={{ transform: `translateY(${item.start}px)` }}
               >
-                {entry.row.tiles.map((tile) => (
-                  <div
-                    key={tile.photo.id}
-                    className="absolute top-0 overflow-hidden rounded-[calc(6px*var(--round))]"
-                    style={{
-                      insetInlineStart: tile.left,
-                      width: tile.width,
-                      height: entry.row.height,
-                    }}
-                  >
-                    <PhotoTile
-                      photo={tile.photo}
-                      selected={selected.has(tile.photo.id)}
-                      selecting={selecting}
-                      onOpen={() => onOpen?.(tile.photo)}
-                      onToggle={
-                        onSelectedChange === undefined
-                          ? undefined
-                          : (range) => toggle(tile.photo.id, range)
-                      }
-                      onPaintStart={() => {
-                        painting.current = !latest.current.has(tile.photo.id);
-                        anchor.current = tile.photo.id;
-                      }}
-                      onPaintOver={() => {
-                        if (
-                          painting.current !== null &&
-                          painting.current !== latest.current.has(tile.photo.id)
-                        )
-                          change([tile.photo.id], painting.current);
-                      }}
-                    />
-                  </div>
-                ))}
+                <PhotoMoment
+                  group={group}
+                  columns={columns}
+                  expanded={open.has(group.id)}
+                  onExpand={(expanded) =>
+                    setOpen((now) => {
+                      const next = new Set(now);
+                      if (expanded) next.add(group.id);
+                      else next.delete(group.id);
+                      return next;
+                    })
+                  }
+                  selected={selected}
+                  selecting={selecting}
+                  onOpen={onOpen}
+                  onToggle={choosing ? toggle : undefined}
+                  onToggleAll={choosing ? change : undefined}
+                  onPaintStart={(id) => {
+                    painting.current = !latest.current.has(id);
+                    anchor.current = id;
+                  }}
+                  onPaintOver={(id) => {
+                    if (painting.current !== null && painting.current !== latest.current.has(id))
+                      change([id], painting.current);
+                  }}
+                />
               </div>
             );
           })}
         </div>
       </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-2 flex h-11 items-center bg-[color-mix(in_oklab,var(--color-surface)_82%,transparent)] ps-8 text-[15px] font-semibold opacity-0 [backdrop-filter:blur(14px)] [transition:opacity_0.15s_ease] data-shown:opacity-100"
-        data-shown={pinned === null ? undefined : ''}
-      >
-        {pinned}
-      </div>
-      {marks.length > 1 ? (
-        <TimelineScrubber
-          marks={marks}
-          progress={progress}
-          onScrub={(at) => {
-            const el = scroller.current;
-            if (el !== null) el.scrollTop = at * (el.scrollHeight - el.clientHeight);
+      {months.length > 1 ? (
+        <TickRail
+          label="Months"
+          sections={months}
+          current={month || (months[0]?.id ?? '')}
+          className="self-center max-sm:hidden"
+          onSelect={(id) => {
+            const at = groups.findIndex((g) => `${g.month} ${g.year}` === id);
+            if (at === -1) return;
+            setMonth(id);
+            virtualiser.scrollToIndex(at, { align: 'start' });
           }}
         />
+      ) : null}
+      {selecting ? (
+        <div className="pointer-events-none absolute inset-x-0 bottom-4 z-5 flex justify-center px-3">
+          <div
+            role="toolbar"
+            aria-label={`${selected.size} selected`}
+            className="pointer-events-auto flex max-w-full animate-[v-photo-bar-in_0.36s_var(--bounce-ease)] items-center gap-1 rounded-[calc(40px*var(--round))] bg-(--color-raised) p-1.5 ps-4 [box-shadow:var(--dialog-shadow)] motion-reduce:animate-[v-photo-bar-fade_0.2s_ease]"
+          >
+            <span className="me-2 text-[14px] font-semibold whitespace-nowrap tabular-nums">
+              {selected.size.toLocaleString()} selected
+            </span>
+            <span className="flex min-w-0 items-center gap-1 overflow-x-auto">{actions}</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={X}
+              label="Clear selection"
+              onClick={() => change(order, false)}
+            />
+          </div>
+        </div>
       ) : null}
     </div>
   );

@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, Info, SearchMinus, SearchPlus, X } from '@ke
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { MoodBackground } from '@ValenceLabs/core/components/MoodBackground/MoodBackground';
 import type { PhotoViewerProps, Zoom } from './PhotoViewer.types';
 import { clampPan } from './clampPan';
 import { fitInside } from './fitInside';
@@ -16,7 +17,7 @@ const SWIPE_GOES_AT = 80;
 const STRIP_REACH = 30;
 const WHEEL_ZOOM = 0.01;
 const WIDE = 640;
-const MARGIN = { narrow: { x: 8, y: 8 }, wide: { x: 64, y: 72 } };
+const MARGIN = { narrow: { x: 12, y: 12 }, wide: { x: 80, y: 32 } };
 
 type Held = { x: number; y: number };
 
@@ -215,9 +216,13 @@ const PhotoViewer = ({
       label={label}
     >
       {shown === undefined ? null : (
-        <div className="relative flex h-full min-h-0 text-(--photo-ink)">
+        <div className="relative isolate flex h-full min-h-0 text-(--photo-ink) [--mood-ground:var(--color-void)]">
+          <MoodBackground
+            lights={(shown.tones ?? []).map((color) => ({ color }))}
+            className="h-full"
+          />
           <div className="relative flex min-w-0 flex-1 flex-col">
-            <div className="absolute inset-x-0 top-0 z-2 flex items-center justify-between gap-2 bg-[linear-gradient(to_bottom,var(--photo-scrim),transparent)] p-3">
+            <div className="relative z-2 flex flex-none items-center justify-between gap-2 p-3">
               <Button variant="glass" icon={X} label="Close" onClick={onClose} />
               <div className="flex items-center gap-2">
                 {actions?.(shown)}
@@ -263,7 +268,7 @@ const PhotoViewer = ({
               >
                 <img
                   ref={picture}
-                  className="block max-w-none bg-cover bg-center object-contain [will-change:transform] motion-reduce:[transition:none]!"
+                  className="block max-w-none rounded-[calc(40px*var(--round))] bg-cover bg-center object-contain [box-shadow:var(--rail-card-picture-shadow)] [will-change:transform] motion-reduce:[transition:none]!"
                   src={shown.large ?? shown.src}
                   alt={shown.alt}
                   width={shown.width}
@@ -302,7 +307,7 @@ const PhotoViewer = ({
             </div>
             <div
               ref={strip}
-              className="flex flex-none justify-center-safe gap-1.5 overflow-x-auto px-3 pt-1 pb-3 [scrollbar-width:none]"
+              className="mx-auto mb-3 flex max-w-[min(760px,calc(100%-24px))] flex-none justify-center-safe gap-1.5 overflow-x-auto rounded-[calc(36px*var(--round))] bg-(--glass-fill) p-1.5 [backdrop-filter:blur(18px)_saturate(1.6)] [scrollbar-width:none]"
             >
               {near.map(({ photo, n }) => (
                 <Button
@@ -332,7 +337,7 @@ const PhotoViewer = ({
             </div>
           </div>
           {info && details !== undefined ? (
-            <aside className="flex w-[340px] flex-none animate-[v-photo-fade_0.2s_ease] flex-col overflow-y-auto bg-(--color-raised) text-text [box-shadow:inset_1px_0_0_var(--color-border)] max-sm:absolute max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-3 max-sm:h-[55%] max-sm:w-full max-sm:rounded-t-[calc(28px*var(--round))]">
+            <aside className="relative z-2 my-3 me-3 flex w-[320px] flex-none animate-[v-photo-card-in_0.36s_var(--bounce-ease)] flex-col overflow-y-auto rounded-[calc(44px*var(--round))] bg-(--color-raised) text-text [box-shadow:var(--dialog-shadow)] motion-reduce:animate-[v-photo-fade_0.2s_ease] max-sm:absolute max-sm:inset-x-3 max-sm:bottom-0 max-sm:z-3 max-sm:h-[55%] max-sm:w-auto">
               {details(shown)}
             </aside>
           ) : null}

@@ -3,6 +3,7 @@ import type { Shot } from './Shot.types';
 const SHOTS: readonly Shot[] = [
   {
     file: 'photo-102.webp',
+    tones: ['#f0d3a0', '#d8a57e', '#c19e80'],
     width: 640,
     height: 427,
     alt: 'Raspberries on a sunlit ledge',
@@ -11,6 +12,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-103.webp',
+    tones: ['#7e8285', '#9c9583', '#71736e'],
     width: 640,
     height: 960,
     alt: 'Trainers on a grassy hillside',
@@ -19,6 +21,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-104.webp',
+    tones: ['#ccc1a3', '#dfd8bc', '#f7f6d2'],
     width: 640,
     height: 480,
     alt: 'A dreamcatcher against a pale sky',
@@ -27,6 +30,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-106.webp',
+    tones: ['#7e7c86', '#9399a8', '#a5b1b9'],
     width: 640,
     height: 640,
     alt: 'Pink blossom against a blue sky',
@@ -35,6 +39,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-107.webp',
+    tones: ['#82876e', '#979c7d', '#7c7f6a'],
     width: 640,
     height: 427,
     alt: 'A field of green wheat',
@@ -43,6 +48,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-108.webp',
+    tones: ['#fcfbfb', '#e4dcda', '#d4c9c7'],
     width: 640,
     height: 360,
     alt: 'Palm trees on a bright beach',
@@ -51,6 +57,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-109.webp',
+    tones: ['#d5bc97', '#c9a87b', '#9f7d4f'],
     width: 640,
     height: 853,
     alt: 'Long grass catching the sun',
@@ -59,6 +66,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-110.webp',
+    tones: ['#76582c', '#a57e3b', '#866535'],
     width: 640,
     height: 427,
     alt: 'Sunset over farmland',
@@ -67,6 +75,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-111.webp',
+    tones: ['#746c65', '#786861', '#7c6a67'],
     width: 640,
     height: 427,
     alt: 'A vintage car parked on a street',
@@ -75,6 +84,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-112.webp',
+    tones: ['#84745e', '#8d7d63', '#968362'],
     width: 640,
     height: 960,
     alt: 'Golden wheat heads',
@@ -83,6 +93,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-113.webp',
+    tones: ['#a8b6bb', '#7a8995', '#777d83'],
     width: 640,
     height: 480,
     alt: 'A steaming camping mug',
@@ -91,6 +102,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-114.webp',
+    tones: ['#707b74', '#8d9285', '#a4a393'],
     width: 640,
     height: 640,
     alt: 'Storm clouds over the hills',
@@ -99,6 +111,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-115.webp',
+    tones: ['#35333b', '#8a8688', '#89888b'],
     width: 640,
     height: 427,
     alt: 'Raindrops on a window',
@@ -107,6 +120,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-116.webp',
+    tones: ['#454647', '#6c6258', '#53534e'],
     width: 640,
     height: 360,
     alt: 'Cypress trees above a hillside villa',
@@ -115,6 +129,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-117.webp',
+    tones: ['#493621', '#6f5842', '#3c2e1f'],
     width: 640,
     height: 853,
     alt: 'Hands raised at a concert',
@@ -123,6 +138,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-118.webp',
+    tones: ['#857864', '#928670', '#7b6a55'],
     width: 640,
     height: 427,
     alt: 'Thistles above a valley',
@@ -131,6 +147,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-119.webp',
+    tones: ['#cfcfcf', '#dcdcdc', '#c7c7c7'],
     width: 640,
     height: 427,
     alt: 'A laptop on a white desk',
@@ -139,6 +156,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-120.webp',
+    tones: ['#232415', '#272a15', '#292d15'],
     width: 640,
     height: 960,
     alt: 'Stars over a wooden fence',
@@ -147,6 +165,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-121.webp',
+    tones: ['#4f4f4f', '#9c9c9c', '#808080'],
     width: 640,
     height: 480,
     alt: 'Misty mountains in black and white',
@@ -155,6 +174,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-122.webp',
+    tones: ['#233b3b', '#183233', '#183131'],
     width: 640,
     height: 640,
     alt: "St Paul's across the river at night",
@@ -163,6 +183,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-123.webp',
+    tones: ['#575963', '#5c5e69', '#55565e'],
     width: 640,
     height: 427,
     alt: 'Water beading on a surface',
@@ -171,6 +192,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-124.webp',
+    tones: ['#346568', '#498989', '#3c6b68'],
     width: 640,
     height: 360,
     alt: 'A red boat on turquoise water',
@@ -179,6 +201,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-125.webp',
+    tones: ['#a28d8a', '#a8908e', '#a48a88'],
     width: 640,
     height: 853,
     alt: 'Dry grass by a lake',
@@ -187,6 +210,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-126.webp',
+    tones: ['#797c84', '#7b7a7c', '#5f585d'],
     width: 640,
     height: 427,
     alt: 'Waves from above',
@@ -195,6 +219,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-127.webp',
+    tones: ['#757130', '#857e33', '#706b29'],
     width: 640,
     height: 427,
     alt: 'Moss on a forest floor',
@@ -203,6 +228,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-128.webp',
+    tones: ['#6f7061', '#707367', '#646a61'],
     width: 640,
     height: 960,
     alt: 'A lake beneath mountains',
@@ -211,6 +237,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-129.webp',
+    tones: ['#c8b28d', '#b89b6e', '#ac9168'],
     width: 640,
     height: 480,
     alt: 'Two people on a bench by the sea',
@@ -219,6 +246,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-130.webp',
+    tones: ['#d6d6d6', '#d7d7d7', '#d6d6d6'],
     width: 640,
     height: 640,
     alt: 'A gull over the sea',
@@ -227,6 +255,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-131.webp',
+    tones: ['#dedba8', '#dcdaa7', '#dbd7a4'],
     width: 640,
     height: 427,
     alt: 'Someone at the end of a pier in haze',
@@ -235,6 +264,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-132.webp',
+    tones: ['#7c583f', '#7b655b', '#5d4742'],
     width: 640,
     height: 360,
     alt: 'A puddle on a road at sunset',
@@ -243,6 +273,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-133.webp',
+    tones: ['#888862', '#aeaa87', '#998d5f'],
     width: 640,
     height: 853,
     alt: 'Two old cars by yellow doors',
@@ -251,6 +282,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-134.webp',
+    tones: ['#7b7862', '#6c6150', '#978e71'],
     width: 640,
     height: 427,
     alt: 'Under the arches of a bridge',
@@ -259,6 +291,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-135.webp',
+    tones: ['#5e6176', '#6d6f81', '#57556d'],
     width: 640,
     height: 427,
     alt: 'A grey sea under low cloud',
@@ -267,6 +300,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-136.webp',
+    tones: ['#67624c', '#665e44', '#645336'],
     width: 640,
     height: 960,
     alt: 'Sandstone towers in a forest',
@@ -275,6 +309,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-137.webp',
+    tones: ['#63442e', '#906d53', '#3d271a'],
     width: 640,
     height: 480,
     alt: 'Light at the end of a tunnel',
@@ -283,6 +318,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-139.webp',
+    tones: ['#74573e', '#926f4d', '#81603d'],
     width: 640,
     height: 640,
     alt: 'Conkers on a wooden table',
@@ -291,6 +327,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-140.webp',
+    tones: ['#b3b4a8', '#b5b2ae', '#bbbbaf'],
     width: 640,
     height: 427,
     alt: 'A bare tree in winter',
@@ -299,6 +336,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-141.webp',
+    tones: ['#728195', '#6b7789', '#6a666c'],
     width: 640,
     height: 360,
     alt: 'Golden hills under a clear sky',
@@ -307,6 +345,7 @@ const SHOTS: readonly Shot[] = [
   },
   {
     file: 'photo-142.webp',
+    tones: ['#858278', '#a39586', '#8d877a'],
     width: 640,
     height: 853,
     alt: 'A ch\u00e2teau at the end of a long drive',

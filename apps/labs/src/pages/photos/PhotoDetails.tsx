@@ -1,6 +1,8 @@
 import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
 import type { LibraryPhoto } from './LibraryPhoto.types';
 
+const LARGE = 1600;
+
 /** What the lab's viewer says about a photo in its details panel. */
 const PhotoDetails = ({ photo }: { photo: LibraryPhoto }) => (
   <div className="grid gap-4 p-5">
@@ -12,7 +14,7 @@ const PhotoDetails = ({ photo }: { photo: LibraryPhoto }) => (
       <ListFact label="Place">{photo.place}</ListFact>
       <ListFact label="Camera">{photo.camera}</ListFact>
       <ListFact label="Settings">{photo.settings}</ListFact>
-      <ListFact label="Size">{`${photo.width} × ${photo.height}`}</ListFact>
+      <ListFact label="Size">{`${LARGE} × ${Math.round((LARGE * photo.height) / photo.width)}`}</ListFact>
     </div>
   </div>
 );

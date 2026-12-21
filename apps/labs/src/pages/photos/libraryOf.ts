@@ -35,7 +35,7 @@ const libraryOf = (size: number): { groups: PhotoGroup[]; photos: LibraryPhoto[]
   let day = LAST_DAY;
   let n = 0;
   for (let outing = 0; photos.length < size; outing += 1) {
-    const count = 3 + ((outing * 7) % 11);
+    const count = 4 + ((outing * 7) % 23);
     const date = new Date(day);
     const year = String(date.getUTCFullYear());
     const title = `${dayTitle.format(date)}${year === '2025' ? '' : ` ${year}`}`;
@@ -54,6 +54,7 @@ const libraryOf = (size: number): { groups: PhotoGroup[]; photos: LibraryPhoto[]
           height: shot.height,
           alt: shot.alt,
           placeholder: shot.blur,
+          tones: shot.tones,
           kind,
           duration: kind === 'video' ? `0:${String(8 + (n % 50)).padStart(2, '0')}` : undefined,
           favourite: n % 9 === 0,
@@ -65,7 +66,14 @@ const libraryOf = (size: number): { groups: PhotoGroup[]; photos: LibraryPhoto[]
       },
     );
     photos.push(...shots);
-    groups.push({ id: `d${outing}`, title, month: monthName.format(date), year, photos: shots });
+    groups.push({
+      id: `d${outing}`,
+      title,
+      place: shots[0]?.place,
+      month: monthName.format(date),
+      year,
+      photos: shots,
+    });
     day -= (1 + ((outing * 3) % 6)) * DAY_MS;
   }
   return { groups, photos };

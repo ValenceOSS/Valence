@@ -9,6 +9,7 @@ type Photo = {
   kind?: 'photo' | 'video' | 'live' | 'burst' | undefined;
   duration?: string | undefined;
   favourite?: boolean | undefined;
+  tones?: readonly string[] | undefined;
 };
 
 type PhotoTileProps = {

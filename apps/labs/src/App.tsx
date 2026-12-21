@@ -176,7 +176,7 @@ const EXTRA: Readonly<Record<string, readonly string[]>> = {
   collapsible: ['Collapsible', 'Accordion'],
   stepper: ['Stepper'],
   slider: ['Slider'],
-  'photo-grid': ['PhotoGrid', 'PhotoTile', 'TimelineScrubber'],
+  'photo-grid': ['PhotoGrid', 'PhotoMoment', 'PhotoTile'],
 };
 
 const foldersOf = (slug: string) =>
