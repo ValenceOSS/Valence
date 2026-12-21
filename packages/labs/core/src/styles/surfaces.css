@@ -57,6 +57,10 @@
     0 2px 8px -2px color-mix(in oklab, var(--color-primary) 45%, transparent);
   --side-shadow: 0 12px 32px -16px rgb(0 0 0/0.35);
   --photo-ink: var(--color-white);
+  --player-ink: var(--color-white);
+  --player-ink-soft: rgb(255 255 255/0.72);
+  --player-scrim: linear-gradient(to top, rgb(0 0 0/0.85), rgb(0 0 0/0.45) 55%, transparent);
+  --player-scrim-top: linear-gradient(to bottom, rgb(0 0 0/0.6), transparent);
   --photo-scrim: rgb(0 0 0/0.38);
   --photo-mark-shadow: rgb(0 0 0/0.45);
   --photo-check: rgb(0 0 0/0.18);

@@ -1,0 +1,41 @@
+import type { ReactNode, Ref } from 'react';
+
+type MediaPlayerLive = {
+  startsAt: number;
+  endsAt: number;
+  now: number;
+};
+
+type MediaPlayerProps = {
+  label: string;
+  src?: string | undefined;
+  poster?: string | undefined;
+  videoRef?: Ref<HTMLVideoElement> | undefined;
+  detail?: string | undefined;
+  isLive?: boolean | undefined;
+  live?: MediaPlayerLive | null | undefined;
+  isWaiting?: boolean | undefined;
+  startsPlaying?: boolean | undefined;
+  actions?: ReactNode | undefined;
+  onEnded?: (() => void) | undefined;
+  playLabel?: string | undefined;
+  pauseLabel?: string | undefined;
+  muteLabel?: string | undefined;
+  unmuteLabel?: string | undefined;
+  volumeLabel?: string | undefined;
+  seekLabel?: string | undefined;
+  backLabel?: string | undefined;
+  aheadLabel?: string | undefined;
+  fullScreenLabel?: string | undefined;
+  leaveFullScreenLabel?: string | undefined;
+  liveLabel?: string | undefined;
+  loadingLabel?: string | undefined;
+  programmeLabel?: string | undefined;
+  showRemainingLabel?: string | undefined;
+  showPlayedLabel?: string | undefined;
+  timeLeftLabel?: ((minutes: number) => string) | undefined;
+  timeOf?: ((seconds: number) => string) | undefined;
+  className?: string | undefined;
+};
+
+export type { MediaPlayerLive, MediaPlayerProps };
