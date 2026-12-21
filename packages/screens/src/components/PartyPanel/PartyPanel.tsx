@@ -10,7 +10,7 @@ import {
   Copy as CopyFilledIcon,
   DoorOpen as DoorOpenFilledIcon,
 } from '@keyline-icons/react/fill';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
@@ -21,6 +21,7 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { scrollingParent } from '@ValenceLabs/core/functions/scrollingParent';
 import { AvatarTimeline } from '@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline';
 import type { AvatarSize } from '@ValenceLabs/core/components/Avatar/Avatar.types';
 import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
@@ -59,6 +60,10 @@ const ACTIVITY_DOTS = {
 const TICK_MS = 1000;
 
 const SHOWN_MEMBERS = 5;
+
+const FOLD_MS = 350;
+
+const FOLD_MARGIN_PX = 16;
 
 const HERE = 'here';
 
@@ -231,6 +236,42 @@ const PartyPanel = ({
   const [isLeaving, setIsLeaving] = useState(false);
   const [isAllMembers, setIsAllMembers] = useState(false);
   const foldId = useId();
+  const foldArea = useRef<HTMLDivElement>(null);
+  const followFold = (isOpening: boolean) => {
+    const area = foldArea.current;
+
+    if (area === null) {
+      return;
+    }
+
+    const scroller = scrollingParent(area);
+    const startBottom = area.getBoundingClientRect().bottom;
+    const startedAt = performance.now();
+    const step = () => {
+      const box = area.getBoundingClientRect();
+
+      if (isOpening) {
+        const view =
+          scroller === document.documentElement
+            ? { top: 0, bottom: window.innerHeight }
+            : scroller.getBoundingClientRect();
+        const below = box.bottom + FOLD_MARGIN_PX - view.bottom;
+        const roomAbove = box.top - FOLD_MARGIN_PX - view.top;
+
+        if (below > 0 && roomAbove > 0) {
+          scroller.scrollTop += Math.min(below, roomAbove);
+        }
+      } else {
+        scroller.scrollTop += box.bottom - startBottom;
+      }
+
+      if (performance.now() - startedAt < FOLD_MS) {
+        requestAnimationFrame(step);
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
   const [asked, setAsked] = useState<readonly string[]>([]);
   const me = party.members.find((member) => member.connectionId === meConnectionId);
   const timekeeper = party.members.find((member) => member.connectionId === party.timekeeperId);
@@ -454,7 +495,7 @@ const PartyPanel = ({
           <ul className="-mx-1.5 flex flex-col">{shownMembers.map(memberRow)}</ul>
 
           {foldedMembers.length === 0 ? null : (
-            <div className="-mt-3 flex flex-col">
+            <div ref={foldArea} className="-mt-3 flex flex-col">
               <div
                 id={foldId}
                 data-open={isAllMembers ? '' : undefined}
@@ -474,7 +515,8 @@ const PartyPanel = ({
                 aria-controls={foldId}
                 className="self-start [&&]:-ms-2"
                 onClick={() => {
-                  setIsAllMembers((was) => !was);
+                  followFold(!isAllMembers);
+                  setIsAllMembers(!isAllMembers);
                 }}
               >
                 {isAllMembers ? say('common.showFewer') : say('common.showAll')}

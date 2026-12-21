@@ -676,6 +676,75 @@ describe('PartyPanel', () => {
     expect(screen.getByText('Person 7').closest('[inert]')).toBeNull();
   });
 
+  it('scrolls down with a long list as it opens, and back up as it closes', async () => {
+    const actor = userEvent.setup({ delay: null });
+    const crowd = party({
+      members: Array.from({ length: 9 }, (_, index) =>
+        member({
+          connectionId: `c${index.toString()}`,
+          name: `Person ${index.toString()}`,
+          role: index === 0 ? 'host' : 'guest',
+        }),
+      ),
+      timekeeperId: 'c0',
+    });
+    const scroller = document.createElement('div');
+    let scrolled = 0;
+    let clock = 0;
+    let areaBottom = 900;
+    let isClosing = false;
+
+    scroller.style.overflowY = 'auto';
+    document.body.append(scroller);
+    Object.defineProperty(scroller, 'scrollHeight', { value: 2000 });
+    Object.defineProperty(scroller, 'clientHeight', { value: 500 });
+    Object.defineProperty(scroller, 'scrollTop', {
+      get: () => scrolled,
+      set: (to: number) => {
+        scrolled = to;
+      },
+    });
+    vi.spyOn(scroller, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 500));
+    vi.spyOn(performance, 'now').mockImplementation(() => {
+      clock += 200;
+
+      return clock;
+    });
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((step) => {
+      if (isClosing) {
+        areaBottom = 600;
+      }
+
+      step(clock);
+
+      return 0;
+    });
+
+    render(<PartyPanel party={crowd} meConnectionId="c0" />, { container: scroller });
+
+    const toggle = screen.getByRole('button', { name: /Show all/ });
+    const area = toggle.parentElement;
+
+    if (area === null) {
+      throw new Error('The toggle sits in the fold.');
+    }
+
+    vi.spyOn(area, 'getBoundingClientRect').mockImplementation(
+      () => new DOMRect(0, 300 - scrolled, 400, areaBottom - 300),
+    );
+
+    await actor.click(toggle);
+
+    expect(scrolled).toBe(284);
+
+    isClosing = true;
+    await actor.click(screen.getByRole('button', { name: 'Show fewer' }));
+
+    expect(scrolled).toBe(-16);
+
+    scroller.remove();
+  });
+
   it('shows a short list whole, with nothing to unfold', () => {
     render(<PartyPanel party={party()} meConnectionId="dan" />);
 
