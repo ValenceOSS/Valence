@@ -26,6 +26,7 @@ import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
 import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
 import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { cn } from '@ValenceLabs/core/functions/cn';
+import { useCopied } from '@ValenceLabs/core/functions/useCopied';
 import { PartyChat } from '@ValenceScreens/components/PartyChat/PartyChat';
 import { whereTheRoomIs } from '@ValenceCore/functions/whereTheRoomIs';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
@@ -215,7 +216,7 @@ const PartyPanel = ({
   invitation,
   onCopyInvitation,
 }: PartyPanelProps) => {
-  const [hasCopied, setHasCopied] = useState(false);
+  const { copied: hasCopied, markCopied } = useCopied();
   const [password, setPassword] = useState('');
   const [asked, setAsked] = useState<readonly string[]>([]);
   const me = party.members.find((member) => member.connectionId === meConnectionId);
@@ -439,9 +440,7 @@ const PartyPanel = ({
                     icon={hasCopied ? CircleCheckFilledIcon : CopyFilledIcon}
                     morph={false}
                     onClick={() => {
-                      void onCopyInvitation?.(invitation).then(() => {
-                        setHasCopied(true);
-                      });
+                      void onCopyInvitation?.(invitation).then(markCopied);
                     }}
                   >
                     {hasCopied ? say('common.copied') : say('common.copy')}

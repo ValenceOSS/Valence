@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useCopied } from '@ValenceLabs/core/functions/useCopied';
 import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
 import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
 import { DialogCover } from '@ValenceLabs/core/components/DialogCover/DialogCover';
@@ -93,7 +94,7 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
   const [link, setLink] = useState<string | null>(null);
   const [isWorking, setIsWorking] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
-  const [isCopied, setIsCopied] = useState(false);
+  const { copied: isCopied, markCopied } = useCopied();
   const [isUnlettered, setIsUnlettered] = useState(false);
 
   useEffect(() => {
@@ -103,7 +104,6 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
 
     setLink(null);
     setRefusal(null);
-    setIsCopied(false);
     setIsUnlettered(false);
     setKind('item');
   }, [isOpen, subject]);
@@ -248,9 +248,7 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
               link={link}
               isCopied={isCopied}
               onCopy={() => {
-                void navigator.clipboard.writeText(link).then(() => {
-                  setIsCopied(true);
-                });
+                void navigator.clipboard.writeText(link).then(markCopied);
               }}
             />
           </div>

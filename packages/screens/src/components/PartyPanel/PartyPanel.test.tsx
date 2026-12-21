@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { PartyPanel } from './PartyPanel';
@@ -299,6 +299,33 @@ describe('PartyPanel', () => {
     await actor.click(screen.getByRole('button', { name: 'Copy' }));
 
     expect(onCopyInvitation).toHaveBeenCalledWith('https://valence.local/x');
+  });
+
+  it('says the link was copied, then offers to copy it again a moment later', async () => {
+    vi.useFakeTimers();
+
+    render(
+      <PartyPanel
+        party={party()}
+        meConnectionId="dan"
+        invitation="https://valence.local/x"
+        onCopyInvitation={() => Promise.resolve()}
+      />,
+    );
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+      await Promise.resolve();
+    });
+
+    expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+    vi.useRealTimers();
   });
 
   it('offers the link to a guest too, since anybody may bring somebody along', () => {
