@@ -3,6 +3,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
 import { CheckboxGroup } from '@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
@@ -87,9 +88,9 @@ const CheckboxPage = () => {
             >
               <Checkbox name="terms" required label="I accept the terms of use" />
             </Field>
-            <div className="v-form-actions">
+            <FormActions>
               <Button type="submit">Create account</Button>
-            </div>
+            </FormActions>
             {sent === null ? null : <p className="muted">{sent}</p>}
           </Form>
         </Demo>

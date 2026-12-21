@@ -1,15 +1,21 @@
+import { dialogFootStyles } from './dialogFootStyles';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import type { DialogFooterProps } from '@ValenceLabs/core/components/Dialog/Dialog.types';
 
 /** The foot of a dialog: a note when something went wrong, something to lead with, and the buttons to dismiss or confirm. */
 const DialogFooter = ({ confirm, dismiss, lead, note, children }: DialogFooterProps) => (
-  <footer className="v-dialog-foot">
+  <footer className={dialogFootStyles()}>
     {note === undefined || note === '' ? null : (
-      <span role="alert" className="v-dialog-note">
+      <span
+        role="alert"
+        className="me-auto text-[14px] text-(--color-error-ink) [@media(max-width:639px)]:m-0"
+      >
         {note}
       </span>
     )}
-    {lead === undefined ? null : <span className="v-dialog-lead">{lead}</span>}
+    {lead === undefined ? null : (
+      <span className="me-auto [@media(max-width:639px)]:m-0">{lead}</span>
+    )}
     {dismiss === undefined ? null : (
       <Button
         variant="secondary"

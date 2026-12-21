@@ -16,7 +16,9 @@ describe('ListFact', () => {
       </ListFact>,
     );
     expect(
-      container.querySelector<HTMLElement>('.v-list-swatch')?.style.getPropertyValue('--swatch'),
+      container
+        .querySelector<HTMLElement>('[aria-hidden="true"]')
+        ?.style.getPropertyValue('--swatch'),
     ).toBe('#ff0000');
   });
 });

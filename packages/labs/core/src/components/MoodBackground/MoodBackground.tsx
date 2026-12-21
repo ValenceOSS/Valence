@@ -3,7 +3,7 @@ import { channelsOf } from '@ValenceCore/functions/channelsOf';
 import { moodOrbShader } from './moodOrbShader';
 import type { MoodBackgroundProps, MoodLight } from './MoodBackground.types';
 import { HOUSE_LIGHTS } from './HOUSE_LIGHTS';
-import './mood.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const ACROSS = 6;
@@ -169,9 +169,19 @@ const MoodBackground = ({ lights = [], drifting = false, className }: MoodBackgr
   }, [drifting]);
 
   return (
-    <div role="presentation" className={['v-mood', className].filter(Boolean).join(' ')}>
-      <canvas ref={canvasRef} className="v-mood-orbs" />
-      <span className="v-mood-fade" />
+    <div
+      role="presentation"
+      className={cn(
+        'pointer-events-none absolute inset-x-0 top-0 -z-1 h-[min(140vh,100%)] overflow-hidden [--bloom-strength:1]',
+        "[.light_&]:[--bloom-strength:0.9] [:root[data-theme='light']_&]:[--bloom-strength:0.9]",
+        className,
+      )}
+    >
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 block size-full opacity-(--bloom-strength)"
+      />
+      <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,transparent_38%,var(--mood-ground,var(--color-frame))_96%)]" />
     </div>
   );
 };

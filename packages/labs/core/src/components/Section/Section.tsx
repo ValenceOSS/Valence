@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import type { SectionProps } from './Section.types';
-import './section.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 /** A part of a page with a heading, laid flat on the page with no box of its own, so it's never a card and can't end up as a card inside one. */
 const Section = ({
@@ -14,23 +14,46 @@ const Section = ({
   className,
 }: SectionProps) => {
   const heading = useId();
+  const shelf = size === 'shelf';
   return (
     <section
       aria-labelledby={heading}
-      className={['v-section', className].filter(Boolean).join(' ')}
+      className={cn('flex min-w-0 flex-col gap-3 font-sans text-text', shelf && 'gap-4', className)}
       data-size={size}
     >
-      <header className="v-section-head" data-tabbed={tabs === undefined ? undefined : ''}>
-        <div className="v-section-headline">
-          <h2 id={heading} className="v-section-title">
+      <header
+        className={cn(
+          'grid gap-1 border-b border-b-border',
+          tabs !== undefined && 'gap-0.5',
+          shelf && 'border-b-0',
+        )}
+        data-tabbed={tabs === undefined ? undefined : ''}
+      >
+        <div
+          className={cn(
+            'flex min-h-8 flex-wrap items-center justify-between gap-2 pb-1.5',
+            (tabs !== undefined || shelf) && 'pb-0',
+          )}
+        >
+          <h2
+            id={heading}
+            className={cn(
+              'm-0 font-sans text-xs leading-4 font-medium tracking-normal text-muted',
+              shelf && 'text-[20px] leading-7 font-semibold tracking-[-0.01em] text-text',
+            )}
+          >
             {title}
           </h2>
-          {actions === undefined ? null : <div className="v-section-actions">{actions}</div>}
+          {actions === undefined ? null : (
+            <div className="flex flex-wrap items-center gap-2 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-0.5 [&_a]:whitespace-nowrap">
+              {actions}
+            </div>
+          )}
         </div>
-        {tabs === undefined ? null : <div className="v-section-tabs">{tabs}</div>}
+        {tabs === undefined ? null : <div className="-mb-px">{tabs}</div>}
       </header>
       {inset ? (
-        <Card look="well" padding="sm" className="v-section-well">
+        <Card look="well" padding="sm" className="min-h-0 flex-1">
           {children}
         </Card>
       ) : (

@@ -1,7 +1,10 @@
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area';
 import { useEffect, useRef } from 'react';
 import type { ScrollAreaProps } from './ScrollArea.types';
-import './scroll-area.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { scrollAreaBarStyles } from './scrollAreaBarStyles';
+import { scrollAreaThumbStyles } from './scrollAreaThumbStyles';
+import { scrollAreaViewportStyles } from './scrollAreaViewportStyles';
 
 /** A box that scrolls, fading an edge only where there's more beyond it, with Valence's own scrollbar; sideways it stays in view and a mouse wheel turns it. */
 const ScrollArea = ({
@@ -35,7 +38,10 @@ const ScrollArea = ({
   }, [sideways, disabled]);
   return (
     <BaseScrollArea.Root
-      className={['v-scroll', className].filter(Boolean).join(' ')}
+      className={cn(
+        'group/scroll relative flex min-h-0 min-w-0 flex-col [--fade:24px] data-disabled:pointer-events-none',
+        className,
+      )}
       data-direction={direction}
       data-disabled={disabled ? '' : undefined}
       ref={(el) => {
@@ -50,22 +56,27 @@ const ScrollArea = ({
     >
       <BaseScrollArea.Viewport
         ref={viewport}
-        className="v-scroll-viewport"
+        className={scrollAreaViewportStyles({ direction: sideways ? 'horizontal' : 'vertical' })}
         aria-label={label}
         role={label === undefined ? undefined : 'region'}
       >
-        <BaseScrollArea.Content
-          className={['v-scroll-content', contentClassName].filter(Boolean).join(' ')}
-        >
+        <BaseScrollArea.Content className={cn(sideways && 'min-w-fit', contentClassName)}>
           {children}
         </BaseScrollArea.Content>
       </BaseScrollArea.Viewport>
       <BaseScrollArea.Scrollbar
-        className="v-scroll-bar"
+        className={cn(
+          scrollAreaBarStyles({
+            orientation: sideways ? 'horizontal' : 'vertical',
+            disabled,
+          }),
+        )}
         orientation={sideways ? 'horizontal' : 'vertical'}
         keepMounted={sideways}
       >
-        <BaseScrollArea.Thumb className="v-scroll-thumb" />
+        <BaseScrollArea.Thumb
+          className={scrollAreaThumbStyles({ orientation: sideways ? 'horizontal' : 'vertical' })}
+        />
       </BaseScrollArea.Scrollbar>
     </BaseScrollArea.Root>
   );

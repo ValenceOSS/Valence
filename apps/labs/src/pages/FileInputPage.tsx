@@ -4,6 +4,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
 import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Row } from '@ValenceLabsSite/lab/Row';
@@ -240,9 +241,9 @@ const FileInputPage = () => {
                 placeholder="No image chosen"
               />
             </Field>
-            <div className="v-form-actions">
+            <FormActions>
               <Button type="submit">Upload</Button>
-            </div>
+            </FormActions>
             {sent === null ? null : <p className="muted">{sent}</p>}
           </Form>
         </Demo>

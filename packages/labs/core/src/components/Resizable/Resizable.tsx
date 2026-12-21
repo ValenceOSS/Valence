@@ -9,7 +9,9 @@ import {
 import type { ResizableProps, SpringRun } from './Resizable.types';
 import { rubberBand } from './rubberBand';
 import { runSpring } from './runSpring';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import './resizable.css';
+import { resizableEdgeStyles } from './resizableEdgeStyles';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const STEP = 16;
@@ -198,14 +200,20 @@ const Resizable = ({
   return (
     <div
       ref={panel}
-      className={['v-resizable', className].filter(Boolean).join(' ')}
+      className={cn(
+        'group/rz v-resizable relative min-h-0 w-(--panel-width) flex-none data-[phase=dragging]:cursor-col-resize data-[phase=dragging]:[&_*]:cursor-col-resize',
+        className,
+      )}
       data-edge={edge}
       data-phase={phase}
       data-folded={folded ? '' : undefined}
     >
-      <div className="v-resizable-inner" inert={folded}>
+      <div
+        className="h-full min-w-0 overflow-hidden rounded-[inherit] transition-opacity duration-200 ease-[ease] group-data-folded/rz:opacity-0"
+        inert={folded}
+      >
         <div
-          className="v-resizable-hold"
+          className="h-full"
           ref={(el) => {
             if (el === null) return;
             if (heldWidth === null) el.style.removeProperty('width');
@@ -217,7 +225,7 @@ const Resizable = ({
       </div>
       <div
         ref={handle}
-        className="v-resizable-edge"
+        className={resizableEdgeStyles({ edge, folded })}
         role="separator"
         aria-orientation="vertical"
         aria-label={label}
@@ -232,9 +240,12 @@ const Resizable = ({
         onPointerCancel={letGo}
         onKeyDown={press}
       >
-        <span className="v-resizable-grip" aria-hidden="true" />
+        <span
+          className="h-14 w-1.5 rounded-[999px] bg-[color-mix(in_oklab,var(--color-text)_40%,transparent)] opacity-0 transition-[opacity,transform] duration-[0.15s,0.2s] ease-(--ease-out) [box-shadow:0_0_0_2px_var(--color-surface)] [corner-shape:round] [transform:scaleY(0.8)] motion-reduce:transition-none motion-reduce:duration-0 motion-reduce:ease-[ease] pointer-fine:group-data-[phase=resting]/rz:group-hover/edge:opacity-100 pointer-fine:group-data-[phase=resting]/rz:group-hover/edge:[transform:none] group-data-[phase=resting]/rz:group-focus-visible/edge:bg-ring group-data-[phase=resting]/rz:group-focus-visible/edge:opacity-100 group-data-[phase=resting]/rz:group-focus-visible/edge:[transform:none]"
+          aria-hidden="true"
+        />
         <svg
-          className="v-resizable-line"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-32 w-6 -translate-1/2 overflow-visible text-muted opacity-0 group-data-[phase=dragging]/rz:opacity-100 group-data-[phase=dragging]/rz:transition-opacity group-data-[phase=dragging]/rz:duration-[0.12s] group-data-[phase=dragging]/rz:ease-[ease] group-data-[phase=settling]/rz:animate-[v-resizable-fade_0.6s_ease_0.25s_both] motion-reduce:group-data-[phase=settling]/rz:[animation-duration:0.01s] motion-reduce:group-data-[phase=settling]/rz:[animation-delay:0s] [&_path]:fill-none [&_path]:stroke-current [&_path]:stroke-4 [&_path]:transition-[stroke-width] [&_path]:duration-[0.25s] [&_path]:ease-(--ease-out) [&_path]:[stroke-linecap:round] motion-reduce:[&_path]:transition-none motion-reduce:[&_path]:duration-0 motion-reduce:[&_path]:ease-[ease] group-data-[phase=settling]/rz:[&_path]:stroke-2"
           viewBox="0 0 24 128"
           aria-hidden="true"
           onAnimationEnd={(event) => {

@@ -1,3 +1,4 @@
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { ChevronLeft, ChevronRight } from '@keyline-icons/react';
 import { Children, useEffect, useLayoutEffect, useRef, useState, type UIEvent } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
@@ -6,7 +7,6 @@ import { Link } from '@ValenceLabs/core/components/Link/Link';
 import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
 import { BOUNCE } from './BOUNCE';
 import type { RailProps } from './Rail.types';
-import './rail.css';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const BATCH = 24;
@@ -155,7 +155,11 @@ const Rail = ({
     href === undefined ? (
       title
     ) : (
-      <Link href={href} look="bare" className="v-rail-lead">
+      <Link
+        href={href}
+        look="bare"
+        className="inline-flex items-center gap-1 [&>svg]:size-5 [&>svg]:text-muted [&>svg]:[transition:translate_0.15s_var(--ease-out)] pointer-fine:[&:hover>svg]:[translate:2px_0] [&:dir(rtl)>svg]:[scale:-1_1]"
+      >
         {title}
         <ChevronRight aria-hidden="true" />
       </Link>
@@ -164,24 +168,40 @@ const Rail = ({
   return (
     <section
       aria-label={title}
-      className={['v-rail', className].filter(Boolean).join(' ')}
+      className={cn(
+        'v-rail @container flex min-w-0 flex-col gap-3 [--rail-gap:16px] [--rail-lane:0px] [--rail-per:5] data-[cards=wide]:[--rail-per:2] data-[cards=poster]:[--rail-per:3] data-[cards=person]:[--rail-per:4]',
+        className,
+      )}
       data-cards={cards}
       data-arrived={arrived || undefined}
     >
-      <header ref={headRef} className="v-rail-head" data-hidden={titleHidden || undefined}>
-        <div className="v-rail-named">
-          <div className="v-rail-titled">
-            <h2 className="v-rail-title" data-look={look}>
+      <header
+        ref={headRef}
+        className="relative z-1 flex items-end justify-between gap-4 px-(--rail-lane) [.v-rail:not([data-arrived])_&]:opacity-0 data-hidden:absolute data-hidden:size-px data-hidden:overflow-hidden data-hidden:[clip-path:inset(50%)] data-hidden:whitespace-nowrap"
+        data-hidden={titleHidden || undefined}
+      >
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2
+              className="m-0 flex items-baseline gap-2 [font:600_18px/1.3_var(--font-sans)] tracking-[-0.015em] text-text data-[look=section]:text-[14px] data-[look=section]:font-medium data-[look=section]:tracking-[0] data-[look=section]:text-muted"
+              data-look={look}
+            >
               {named}
               {count === undefined ? null : (
-                <span className="v-rail-count">{count.toLocaleString()}</span>
+                <span className="text-[14px] font-normal text-[color-mix(in_oklab,var(--color-muted)_70%,transparent)] tabular-nums">
+                  {count.toLocaleString()}
+                </span>
               )}
             </h2>
-            {tag === undefined ? null : <span className="v-rail-tag">{tag}</span>}
+            {tag === undefined ? null : (
+              <span className="rounded-[999px] [border:1px_solid_var(--color-border)] [padding:2px_8px] text-[12px] font-medium text-muted">
+                {tag}
+              </span>
+            )}
           </div>
-          {about === undefined ? null : <p className="v-rail-about">{about}</p>}
+          {about === undefined ? null : <p className="m-0 text-[14px] text-muted">{about}</p>}
         </div>
-        <div className="v-rail-end">
+        <div className="flex shrink-0 items-center gap-2 [&:dir(rtl)_.v-btn_svg]:[scale:-1_1]">
           {action}
           {!many || turns === 'dots' ? null : (
             <ButtonGroup label={`Turn ${title}`} variant="glass">
@@ -207,13 +227,17 @@ const Rail = ({
           )}
         </div>
       </header>
-      <ul ref={trackRef} className="v-rail-track" onScroll={onScroll}>
+      <ul
+        ref={trackRef}
+        className="v-rail-track flex list-none gap-(--rail-gap) overflow-x-auto overscroll-x-contain [margin:-24px_0] [padding:24px_var(--rail-lane)] [scroll-padding-inline:var(--rail-lane)] [scroll-snap-type:x_mandatory] [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden [&>li]:w-[calc((100%_-_(var(--rail-per)_-_1)_*_var(--rail-gap))_/_var(--rail-per))] [&>li]:min-w-0 [&>li]:shrink-0 [&>li]:snap-start [.v-rail:not([data-arrived])_&>li]:opacity-0 @min-[36rem]:[--rail-per:var(--per-md)] @min-[48rem]:[--rail-per:var(--per-lg)] @min-[72rem]:[--rail-per:var(--per-xl)] [.v-rail[data-cards=wide]_&]:[--per-md:3] [.v-rail[data-cards=wide]_&]:[--per-lg:4] [.v-rail[data-cards=wide]_&]:[--per-xl:5] [.v-rail[data-cards=poster]_&]:[--per-md:4] [.v-rail[data-cards=poster]_&]:[--per-lg:6] [.v-rail[data-cards=poster]_&]:[--per-xl:8] [.v-rail[data-cards=person]_&]:[--per-md:6] [.v-rail[data-cards=person]_&]:[--per-lg:8] [.v-rail[data-cards=person]_&]:[--per-xl:10]"
+        onScroll={onScroll}
+      >
         {shown.map((card, i) => (
           <li key={i}>{card}</li>
         ))}
       </ul>
       {!many || turns !== 'dots' ? null : (
-        <div className="v-rail-dots">
+        <div className="flex justify-center">
           <Pagination label={title} count={pages.count} page={pages.at} onPageChange={scrollTo} />
         </div>
       )}

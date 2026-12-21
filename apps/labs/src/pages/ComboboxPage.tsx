@@ -4,6 +4,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Combobox } from '@ValenceLabs/core/components/Combobox/Combobox';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
 
@@ -156,9 +157,9 @@ const ComboboxPage = () => {
             >
               <Combobox name="country" required options={LANGUAGES} placeholder="Type a language" />
             </Field>
-            <div className="v-form-actions">
+            <FormActions>
               <Button type="submit">Save</Button>
-            </div>
+            </FormActions>
             {sent === null ? null : <p className="muted">Saved: {sent}.</p>}
           </Form>
         </Demo>

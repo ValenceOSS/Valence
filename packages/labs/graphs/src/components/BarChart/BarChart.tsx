@@ -7,7 +7,9 @@ import { Bar } from '@visx/shape';
 import { useRef, useState } from 'react';
 import { TooltipAt } from '@ValenceLabs/core/components/TooltipAt/TooltipAt';
 import type { ChartProps } from '@ValenceLabs/graphs/components/Chart/Chart.types';
-import '@ValenceLabs/graphs/components/Chart/chart.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { chartStyles } from '@ValenceLabs/graphs/components/Chart/chartStyles';
+import { chartAxisStyles } from '@ValenceLabs/graphs/components/Chart/chartAxisStyles';
 
 const EDGE = { top: 12, right: 8, bottom: 28, left: 44 };
 
@@ -27,7 +29,7 @@ const BarChart = ({
   return (
     <figure
       ref={box}
-      className={['v-chart', className].filter(Boolean).join(' ')}
+      className={cn(chartStyles({ tone }), className)}
       data-tone={tone}
       style={{ height, margin: 0 }}
     >
@@ -50,14 +52,19 @@ const BarChart = ({
             <>
               <svg width={width} height={height} role="img" aria-label={label}>
                 <Group left={EDGE.left} top={EDGE.top}>
-                  <GridRows scale={up} width={inner} numTicks={ticks} className="v-chart-grid" />
+                  <GridRows
+                    scale={up}
+                    width={inner}
+                    numTicks={ticks}
+                    className="[&_line]:[stroke:var(--color-border)]"
+                  />
                   {data.map((d, i) => {
                     const x = across(d.label) ?? 0;
                     const y = up(d.value);
                     return (
                       <Bar
                         key={d.label}
-                        className="v-chart-bar"
+                        className="[fill:color-mix(in_oklab,var(--tone)_55%,transparent)] transition-[fill] duration-150 ease-(--ease-out) data-on:[fill:var(--tone)]"
                         data-on={on === i || undefined}
                         x={x}
                         y={y}
@@ -75,7 +82,7 @@ const BarChart = ({
                     hideAxisLine
                     hideTicks
                     tickFormat={(v) => format(Number(v))}
-                    axisClassName="v-chart-axis"
+                    axisClassName={chartAxisStyles({ size: 'chart' })}
                     tickLabelProps={{ textAnchor: 'end', dx: -6, dy: 4 }}
                   />
                   <AxisBottom
@@ -83,7 +90,7 @@ const BarChart = ({
                     top={tall}
                     hideAxisLine
                     hideTicks
-                    axisClassName="v-chart-axis"
+                    axisClassName={chartAxisStyles({ size: 'chart' })}
                     tickLabelProps={{ textAnchor: 'middle', dy: 6 }}
                   />
                 </Group>

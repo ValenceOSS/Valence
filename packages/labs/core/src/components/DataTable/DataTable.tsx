@@ -42,6 +42,7 @@ import { ReorderGrip } from '@ValenceLabs/core/components/DataTable/components/R
 import { RowOpener } from '@ValenceLabs/core/components/DataTable/components/RowOpener/RowOpener';
 import { SelectionBar } from '@ValenceLabs/core/components/DataTable/components/SelectionBar/SelectionBar';
 import './data-table.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
 
 const ROWS_A_PAGE = 25;
@@ -585,9 +586,27 @@ const DataTable = <Row extends RowData>({
   };
 
   const sortMark = (direction: false | 'asc' | 'desc') => {
-    if (direction === 'asc') return <ArrowUp className="v-table-sort" aria-hidden="true" />;
-    if (direction === 'desc') return <ArrowDown className="v-table-sort" aria-hidden="true" />;
-    return <ChevronsUpDown className="v-table-sort" data-idle="" aria-hidden="true" />;
+    if (direction === 'asc')
+      return (
+        <ArrowUp
+          className="v-table-sort size-3 flex-none data-idle:opacity-0 data-idle:[transition:opacity_0.15s_ease] pointer-fine:[th:hover_&[data-idle]]:opacity-45 [th:focus-within_&[data-idle]]:opacity-45"
+          aria-hidden="true"
+        />
+      );
+    if (direction === 'desc')
+      return (
+        <ArrowDown
+          className="v-table-sort size-3 flex-none data-idle:opacity-0 data-idle:[transition:opacity_0.15s_ease] pointer-fine:[th:hover_&[data-idle]]:opacity-45 [th:focus-within_&[data-idle]]:opacity-45"
+          aria-hidden="true"
+        />
+      );
+    return (
+      <ChevronsUpDown
+        className="v-table-sort size-3 flex-none data-idle:opacity-0 data-idle:[transition:opacity_0.15s_ease] pointer-fine:[th:hover_&[data-idle]]:opacity-45 [th:focus-within_&[data-idle]]:opacity-45"
+        data-idle=""
+        aria-hidden="true"
+      />
+    );
   };
 
   const pageCount =
@@ -605,13 +624,16 @@ const DataTable = <Row extends RowData>({
 
   return (
     <div
-      className={['v-table', className].filter(Boolean).join(' ')}
+      className={cn(
+        'v-table flex min-w-0 flex-col font-sans text-text [--surface:var(--color-raised)] [--line:var(--color-border)] [--pad:16px] [&:dir(rtl)]:[--ahead:left] [&:dir(rtl)]:[--behind:right] data-[look=framed]:overflow-hidden data-[look=framed]:[border:1px_solid_var(--line)] data-[look=framed]:rounded-[calc(64px*var(--round))] data-[look=framed]:bg-(--surface) data-[look=flush]:p-px data-[look=flush]:[--surface:var(--color-raised)] data-grabbing:cursor-grabbing! data-grabbing:select-none [&[data-grabbing]_*]:cursor-grabbing! [&[data-grabbing]_*]:select-none [&[data-look=flush]_.v-table-grid_th]:text-muted',
+        className,
+      )}
       data-look={look}
       data-pinned={startPinned.length + endPinned.length > 0 ? '' : undefined}
       data-grabbing={grabbed === null ? undefined : ''}
     >
       {hasBar ? (
-        <div className="v-table-bar">
+        <div className="flex min-h-14 flex-wrap items-center gap-2 [padding:10px_12px] [border-block-end:1px_solid_var(--line)] [.v-table[data-look=flush]_&]:px-0">
           {ticking ? (
             <SelectionBar
               count={selectedRows.length}
@@ -634,10 +656,12 @@ const DataTable = <Row extends RowData>({
                     setSearched(event.currentTarget.value);
                     setPage(0);
                   }}
-                  className="v-table-search"
+                  className="flex-[0_1_260px]"
                 />
               ) : null}
-              <span className="v-table-tools">{toolbar}</span>
+              <span className="flex flex-1 flex-wrap items-center justify-end gap-2">
+                {toolbar}
+              </span>
               {columnsMenu ? (
                 <Button variant="secondary" size="sm" icon={Columns2}>
                   Columns
@@ -663,7 +687,7 @@ const DataTable = <Row extends RowData>({
       ) : null}
       <div
         ref={box}
-        className="v-table-scroll"
+        className="relative overflow-auto overscroll-contain [--fade-l:0px] [--fade-r:0px] [--fade-t:0px] [--fade-b:0px] [--head:0px] [mask-image:linear-gradient(to_right,transparent,var(--color-black)_var(--fade-l),var(--color-black)_calc(100%_-_var(--fade-r)),transparent),linear-gradient(to_bottom,var(--color-black)_var(--head),transparent_var(--head),var(--color-black)_calc(var(--head)_+_var(--fade-t)),var(--color-black)_calc(100%_-_var(--fade-b)),transparent)] [mask-composite:intersect] data-[height=compact]:max-h-[28rem] data-[height=short]:max-h-[12.5rem] data-[height=fill]:max-h-[calc(100dvh_-_16rem)] [.v-table[data-look=flush]_&]:rounded-[calc(var(--r,1px)_-_1px)] [.v-table[data-look=flush]_&]:[corner-shape:inherit] [&[data-scrolled-across]_[data-pin=start][data-pin-edge]::after]:opacity-100 [&[data-more-across]_[data-pin=end][data-pin-edge]::after]:opacity-100"
         data-height={height}
         onScroll={(event) => {
           edges();
@@ -671,9 +695,13 @@ const DataTable = <Row extends RowData>({
           light(null);
         }}
       >
-        <span ref={glide} className="v-table-glide" aria-hidden="true" />
+        <span
+          ref={glide}
+          className="pointer-events-none absolute top-0 [left:0] z-0 h-0 rounded-none bg-wash opacity-0 [transition:transform_0.2s_var(--ease-out),height_0.2s_var(--ease-out),opacity_0.15s_ease] motion-reduce:[transition:none] motion-reduce:animate-none data-on:opacity-100 [&[data-last]]:[border-end-start-radius:calc(64px*var(--round)_-_1px)] [&[data-last]]:[border-end-end-radius:calc(64px*var(--round)_-_1px)] [.v-table[data-look=flush]_&[data-last]]:[border-end-start-radius:calc(var(--r,1px)_-_1px)] [.v-table[data-look=flush]_&[data-last]]:[border-end-end-radius:calc(var(--r,1px)_-_1px)] [.v-table[data-pinned]_&]:z-3"
+          aria-hidden="true"
+        />
         <table
-          className="v-table-grid"
+          className="v-table-grid table-fixed border-separate border-spacing-0 text-[14px] data-[widths=fit]:w-full data-[widths=fit]:table-auto [&_th]:[padding:1px_var(--pad)_0] [&_th]:[text-align:start] [&_th]:align-middle [&_th]:whitespace-nowrap [&_th]:overflow-hidden [&_th]:text-ellipsis [&_td]:[padding:0_var(--pad)] [&_td]:[text-align:start] [&_td]:align-middle [&_td]:whitespace-nowrap [&_td]:overflow-hidden [&_td]:text-ellipsis [&_td]:bg-clip-padding [&_th]:sticky [&_th]:top-0 [&_th]:z-4 [&_th]:h-10 [&_th]:[border-block-end:1px_solid_var(--line)] [&_th]:[background:var(--surface)] [&_th]:text-[12px] [&_th]:font-medium [&_th]:text-muted [&_td]:relative [&_td]:z-1 [&_td]:h-12 [&_td]:[border-block-end:1px_solid_color-mix(in_oklab,var(--color-text)_6%,transparent)] [&_td]:[--lit:transparent] [&_td]:[--tick:transparent] [&_td]:[box-shadow:inset_0_0_0_999px_var(--lit),inset_0_0_0_999px_var(--tick)] [&_td]:[transition:box-shadow_0.15s_ease] [&_tbody_tr:last-child_td]:[border-block-end:0] [&_td[data-end]]:[text-align:end] [&_th[data-end]]:[text-align:end] [&_td[data-end]]:tabular-nums [&_[data-line]]:[border-inline-start:1px_solid_var(--line)] [&_[data-added]]:px-0 [&_[data-added]]:[text-align:center] [&_[data-added]]:text-clip [&_tr[data-depth]:not([data-depth='0'])_td[data-first]]:ps-[calc(var(--pad)_+_22px)] [&_tr[data-depth='2']_td[data-first]]:ps-[calc(var(--pad)_+_44px)] [&_tr:not([data-depth='0'])_td]:h-auto [&_tr:not([data-depth='0'])_td]:text-muted [&_[data-pin]]:sticky [&_[data-pin]]:z-2 [&_[data-pin]]:[background:var(--surface)] [&_th[data-pin]]:z-5 [&_[data-pin-edge]::after]:pointer-events-none [&_[data-pin-edge]::after]:absolute [&_[data-pin-edge]::after]:top-0 [&_[data-pin-edge]::after]:bottom-0 [&_[data-pin-edge]::after]:w-3.5 [&_[data-pin-edge]::after]:opacity-0 [&_[data-pin-edge]::after]:[transition:opacity_0.2s_ease] [&_[data-pin-edge]::after]:[content:''] [&_[data-pin=start][data-pin-edge]::after]:[inset-inline-end:-14px] [&_[data-pin=start][data-pin-edge]::after]:[background:linear-gradient(to_var(--ahead,right),color-mix(in_oklab,var(--color-black)_22%,transparent),transparent)] [&_[data-pin=end][data-pin-edge]::after]:[inset-inline-start:-14px] [&_[data-pin=end][data-pin-edge]::after]:[background:linear-gradient(to_var(--behind,left),color-mix(in_oklab,var(--color-black)_22%,transparent),transparent)] [&_[data-pin-edge]]:overflow-visible [&_tr[data-pressable]]:cursor-pointer [&_tr[data-pressable]]:[outline:none] [&_tr[data-pressable]:focus-visible_td]:[box-shadow:inset_0_2px_0_var(--color-ring),inset_0_-2px_0_var(--color-ring)] [&_tr[data-pressable]:focus-visible_td:first-child]:[box-shadow:inset_2px_2px_0_var(--color-ring),inset_0_-2px_0_var(--color-ring)] [&_tr[data-pressable]:focus-visible_td:last-child]:[box-shadow:inset_-2px_2px_0_var(--color-ring),inset_0_-2px_0_var(--color-ring)] [&_tr[data-grabbed]_td]:[background:color-mix(in_oklab,var(--color-text)_7%,var(--surface))] [&_tr[data-grabbed]_td]:[box-shadow:0_1px_0_var(--line),0_-1px_0_var(--line)] [&_tr[data-grabbed]]:relative [&_tr[data-grabbed]]:z-6 [@media(max-width:640px)]:[&_[data-phones='hide']]:hidden [&_[data-added]_.v-check]:flex [&_[data-added]_.v-check]:items-center [&_[data-added]_.v-check]:justify-center [&_[data-added]_.v-check]:gap-0 [&_[data-added]_.v-check-box]:m-0 [&_[data-added]_.v-th]:justify-center [&_th[data-added]_.v-table-th]:justify-center [&_.v-check-box[data-unchecked]]:bg-transparent [&_[data-center]]:px-0 [&_[data-center]]:[text-align:center] [&_tr[data-selected]_td]:[--tick:color-mix(in_oklab,var(--color-primary)_9%,transparent)] [&_th[data-end]_.v-table-th]:justify-end [&_th[data-end]_.v-table-sorter:not([aria-haspopup])]:justify-end [&_th[data-end]_.v-table-sorter_.v-table-sort]:order-[-1] [&_th[data-end]_.v-table-sorter_.v-table-sort]:[margin-inline:0_auto] [&_.v-table-th>:is(.v-table-sorter,.v-btn-group)]:[margin-inline:-9px_-7px] [&_.v-table-th>.v-table-sorter]:[padding-inline:9px_7px] [&_.v-table-th>.v-btn-group>.v-table-sorter]:ps-[9px] [&_th[data-end]_.v-table-sorter>.v-btn-text]:justify-end"
           data-widths={widths}
           aria-label={label}
           aria-rowcount={virtual || onReachEnd !== undefined ? (totalRows ?? -1) : undefined}
@@ -713,13 +741,13 @@ const DataTable = <Row extends RowData>({
                       }
                       {...cellAttributes(header.column)}
                     >
-                      <div className="v-table-th">
+                      <div className="v-table-th flex min-w-0 items-center gap-0.5 [&>.v-table-sorter]:min-w-0 [&>.v-table-sorter]:flex-1 [&>.v-table-sorter]:[margin-inline:-8px] [&>.v-btn-group]:min-w-0 [&>.v-btn-group]:flex-1 [&>.v-btn-group]:[margin-inline:-8px] [&>.v-btn-group>.v-table-sorter:first-child]:min-w-0 [&>.v-btn-group>.v-table-sorter:first-child]:flex-1 [&>.v-btn-group>[aria-haspopup]]:text-inherit [&>.v-btn-group>[aria-haspopup]]:opacity-60 [&&>.v-btn-group>[data-marked]]:text-primary [&&>.v-btn-group>[data-marked]]:opacity-100 [&>.v-btn-group[data-split]>.v-table-sorter:not(:first-child)]:justify-center [&>.v-btn-group[data-split]>.v-table-sorter:not(:first-child)]:ps-0">
                         {header.isPlaceholder ? null : header.column.getCanSort() ? (
                           <Button
                             variant="ghost"
                             size="xs"
                             tooltip={false}
-                            className="v-table-sorter"
+                            className="v-table-sorter justify-start font-medium data-sorted:text-text [&_.v-table-sort]:ms-auto [&>.v-btn-text]:min-w-0 [&>.v-btn-text]:flex-1"
                             data-sorted={header.column.getIsSorted() === false ? undefined : ''}
                             onClick={header.column.getToggleSortingHandler()}
                           >
@@ -752,7 +780,7 @@ const DataTable = <Row extends RowData>({
                                 size="xs"
                                 icon={Filter}
                                 label={meta.filterLabel ?? `Filter ${name}`}
-                                className="v-table-filter"
+                                className="text-inherit opacity-55 data-filtered:text-primary data-filtered:opacity-100"
                                 data-filtered={filterValue === undefined ? undefined : ''}
                               >
                                 <ButtonMenu>{filterMenu(header.column, name)}</ButtonMenu>
@@ -763,7 +791,7 @@ const DataTable = <Row extends RowData>({
                       </div>
                       {header.column.getCanResize() ? (
                         <span
-                          className="v-table-resize"
+                          className="absolute top-2 bottom-2 [right:-4px] w-[9px] cursor-col-resize touch-none select-none [&::after]:absolute [&::after]:top-0 [&::after]:bottom-0 [&::after]:[left:4px] [&::after]:w-px [&::after]:bg-(--line) [&::after]:[transition:background-color_0.15s_ease,width_0.15s_ease,left_0.15s_ease] [&::after]:[content:''] pointer-fine:[&:hover::after]:[left:3px] pointer-fine:[&:hover::after]:w-[3px] pointer-fine:[&:hover::after]:rounded-[999px] pointer-fine:[&:hover::after]:bg-muted [&[data-resizing]::after]:[left:3px] [&[data-resizing]::after]:w-[3px] [&[data-resizing]::after]:rounded-[999px] [&[data-resizing]::after]:bg-primary"
                           role="separator"
                           aria-orientation="vertical"
                           aria-label={`Resize ${name}`}
@@ -797,7 +825,10 @@ const DataTable = <Row extends RowData>({
           >
             {drawnRows.length === 0 ? (
               <tr>
-                <td colSpan={columnCount} className="v-table-empty">
+                <td
+                  colSpan={columnCount}
+                  className="h-auto! [padding:28px_var(--pad)]! [text-align:center]! whitespace-normal! text-muted"
+                >
                   {empty}
                 </td>
               </tr>
@@ -807,7 +838,7 @@ const DataTable = <Row extends RowData>({
                   <tr aria-hidden="true">
                     <td
                       colSpan={columnCount}
-                      className="v-table-room"
+                      className="h-0 p-0! [border:0]!"
                       style={{ height: roomAbove }}
                     />
                   </tr>
@@ -862,7 +893,7 @@ const DataTable = <Row extends RowData>({
                           {...cellAttributes(cell.column)}
                         >
                           {row.depth > 0 ? (
-                            <div className="v-table-slide">
+                            <div className="grid grid-rows-[1fr] [transition:grid-template-rows_0.28s_var(--ease-out),opacity_0.22s_ease] starting:grid-rows-[0fr] starting:opacity-0 motion-reduce:[transition:none] motion-reduce:animate-none [&>div]:flex [&>div]:min-h-0 [&>div]:items-center [&>div]:overflow-hidden [&>div>*]:my-2.5 [&>div:not(:has(>*))]:py-3 [.v-table-grid_td[data-end]_&>div]:justify-end">
                               <div>{flexRender(cell.column.columnDef.cell, cell.getContext())}</div>
                             </div>
                           ) : (
@@ -877,14 +908,17 @@ const DataTable = <Row extends RowData>({
                   <tr aria-hidden="true">
                     <td
                       colSpan={columnCount}
-                      className="v-table-room"
+                      className="h-0 p-0! [border:0]!"
                       style={{ height: roomBelow }}
                     />
                   </tr>
                 ) : null}
                 {loadingMore ? (
                   <tr>
-                    <td colSpan={columnCount} className="v-table-more">
+                    <td
+                      colSpan={columnCount}
+                      className="[text-align:center]! text-[13px] text-muted [&>*]:align-middle [&_.v-spinner]:me-2"
+                    >
                       <Spinner label="Loading more" size="sm" />
                       <span>Loading more</span>
                     </td>
@@ -896,23 +930,23 @@ const DataTable = <Row extends RowData>({
         </table>
       </div>
       {reordering ? (
-        <p aria-live="polite" className="v-sr">
+        <p aria-live="polite" className="sr-only">
           {announced}
         </p>
       ) : null}
       {onReachEnd !== undefined || virtual ? (
-        <p className="v-table-foot v-table-count">
+        <p className="m-0 flex min-h-12 items-center justify-start [padding:6px_8px_6px_16px] [border-block-start:1px_solid_var(--line)] text-[12px] text-muted tabular-nums [&_.v-pagination]:flex-1">
           {drawnRows.length.toLocaleString()}
           {totalRows === undefined ? '' : ` of ${totalRows.toLocaleString()}`} rows
         </p>
       ) : growsOnScroll ? (
         holding >= rows.length ? null : (
-          <p className="v-table-foot v-table-count">
+          <p className="m-0 flex min-h-12 items-center justify-start [padding:6px_8px_6px_16px] [border-block-start:1px_solid_var(--line)] text-[12px] text-muted tabular-nums [&_.v-pagination]:flex-1">
             Showing {holding} of {rows.length}; scroll for more
           </p>
         )
       ) : pageCount <= 1 ? null : (
-        <div className="v-table-foot">
+        <div className="flex min-h-12 items-center justify-end m-0 [padding:6px_8px_6px_16px] [border-block-start:1px_solid_var(--line)] [&_.v-pagination]:flex-1">
           <Pagination
             look="arrows"
             label={label}

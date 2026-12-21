@@ -2,7 +2,7 @@ import { Form as BaseForm } from '@base-ui/react/form';
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
 import { issueKey } from './issueKey';
 import type { SchemaOutcome, StandardSchema } from './StandardSchema';
-import './form.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 type BaseFormProps = ComponentProps<typeof BaseForm>;
 
@@ -13,6 +13,8 @@ type FormProps = Omit<BaseFormProps, 'className'> & {
   className?: string | undefined;
 };
 
+const SHAKE = ['animate-[v-shake_0.32s_var(--ease-out)]', 'motion-reduce:animate-none'];
+
 const shake = (form: HTMLFormElement | null) =>
   window.setTimeout(() => {
     if (form === null) return;
@@ -20,10 +22,12 @@ const shake = (form: HTMLFormElement | null) =>
     form
       .querySelectorAll<HTMLElement>('.v-input:has([data-invalid]), .v-otp:has([data-invalid])')
       .forEach((box) => {
-        box.classList.remove('v-shake');
+        box.classList.remove(...SHAKE);
         void box.offsetWidth;
-        box.classList.add('v-shake');
-        box.addEventListener('animationend', () => box.classList.remove('v-shake'), { once: true });
+        box.classList.add(...SHAKE);
+        box.addEventListener('animationend', () => box.classList.remove(...SHAKE), {
+          once: true,
+        });
       });
   }, 60);
 
@@ -66,7 +70,7 @@ const Form = ({ className, onSubmit, onFormSubmit, schema, errors, ...rest }: Fo
       {...rest}
       ref={ref}
       errors={merged}
-      className={['v-form', className].filter(Boolean).join(' ')}
+      className={cn('grid max-w-[420px] gap-[18px]', className)}
       {...(onSubmit === undefined ? {} : { onSubmit })}
       onFormSubmit={(values, details) => {
         if (schema === undefined) {

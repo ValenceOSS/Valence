@@ -1,10 +1,13 @@
 import type { ListProps } from './List.types';
-import './list.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 /** Stacks rows with a hairline between them and nothing around them, so a panel of settings or facts reads as one continuous thing. */
 const List = ({ children, inset = false, className }: ListProps) => (
   <div
-    className={['v-list', className].filter(Boolean).join(' ')}
+    className={cn(
+      '@container flex flex-col font-sans text-text [&>.v-list-row+.v-list-row]:[border-top:1px_solid_var(--color-border)] data-inset:[&>.v-list-row]:px-4 data-inset:[&>.v-list-row:first-child]:pt-3.5 data-inset:[&>.v-list-row:last-child]:pb-3.5',
+      className,
+    )}
     data-inset={inset ? '' : undefined}
   >
     {children}

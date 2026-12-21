@@ -10,8 +10,19 @@ import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputG
 import type { ComboboxOption, ComboboxProps, MultiComboboxProps } from './Combobox.types';
 import '@ValenceLabs/core/components/Input/input.css';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import '@ValenceLabs/core/components/Select/select.css';
-import './combobox.css';
+import { comboboxButtonStyles } from './comboboxButtonStyles';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dropdownEndStyles } from '@ValenceLabs/core/components/Dropdown/dropdownEndStyles';
+import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
+import { dropdownItemStyles } from '@ValenceLabs/core/components/Dropdown/dropdownItemStyles';
+import { dropdownLabelStyles } from '@ValenceLabs/core/components/Dropdown/dropdownLabelStyles';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
+import { inputStyles } from '@ValenceLabs/core/components/Input/inputStyles';
+import { inputControlStyles } from '@ValenceLabs/core/components/Input/inputControlStyles';
+import { inputIconStyles } from '@ValenceLabs/core/components/Input/inputIconStyles';
+import { dropdownDetailStyles } from '@ValenceLabs/core/components/Dropdown/dropdownDetailStyles';
+import { selectPopupStyles } from '@ValenceLabs/core/components/Select/selectPopupStyles';
 
 type Row = ComboboxOption & { create?: boolean | undefined };
 
@@ -118,24 +129,43 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
       key={`${o.create ? '+' : ''}${o.value}`}
       value={o}
       disabled={o.disabled}
-      className="dd-item"
+      className={dropdownItemStyles()}
       data-create={o.create || undefined}
     >
       {o.create ? <Plus aria-hidden="true" /> : o.icon ? <o.icon aria-hidden="true" /> : null}
-      <span className="dd-label">{o.label}</span>
-      {o.detail === undefined ? null : <span className="dd-detail">{o.detail}</span>}
-      <Base.ItemIndicator className="dd-end">
+      <span
+        className={cn(
+          dropdownLabelStyles(),
+          '[.dd-item[data-create]_&]:font-medium [.dd-item[data-create]_&]:text-accent',
+        )}
+      >
+        {o.label}
+      </span>
+      {o.detail === undefined ? null : <span className={dropdownDetailStyles()}>{o.detail}</span>}
+      <Base.ItemIndicator className={dropdownEndStyles()}>
         <Check aria-hidden="true" />
       </Base.ItemIndicator>
     </Base.Item>
   );
   const popup = (
     <Base.Portal>
-      <Base.Positioner className="dd-pos" sideOffset={6} align="start" anchor={box}>
-        <Base.Popup ref={setEl} className="dd-popup v-select-popup v-cb-popup">
-          <Base.Empty className="v-cb-empty">{emptyText}</Base.Empty>
-          <Base.List className="v-cb-list">{(o: Row) => item(o)}</Base.List>
-          <span ref={pill} className="dd-hl" aria-hidden="true" />
+      <Base.Positioner
+        className={dropdownPositionerStyles()}
+        sideOffset={6}
+        align="start"
+        anchor={box}
+      >
+        <Base.Popup
+          ref={setEl}
+          className={cn(dropdownPopupStyles(), selectPopupStyles(), 'v-cb-popup')}
+        >
+          <Base.Empty className="not-empty:px-3 not-empty:py-2.5 not-empty:text-[13.5px] not-empty:text-muted">
+            {emptyText}
+          </Base.Empty>
+          <Base.List className="grid [outline:none] [.v-cb-popup:not([data-settled])_&>*]:animate-[rise_0.25s_ease-out_both] [.v-cb-popup:not([data-settled])_&>*]:[animation-delay:calc((sibling-index()-1)*30ms)]">
+            {(o: Row) => item(o)}
+          </Base.List>
+          <span ref={pill} className={dropdownHighlightStyles()} aria-hidden="true" />
         </Base.Popup>
       </Base.Positioner>
     </Base.Portal>
@@ -171,14 +201,22 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
       >
         <Base.Chips
           ref={setBox}
-          className={['v-inset-box', 'v-cb-chips', className].filter(Boolean).join(' ')}
+          className={cn(
+            'flex min-h-9 cursor-text flex-wrap items-center gap-1.5 rounded-[calc(36px*var(--round))] bg-field px-1.5 py-1 [box-shadow:inset_0_0_0_1px_var(--color-border)] [outline:2px_solid_transparent] outline-offset-(--focus-offset) transition-[outline-color] duration-150 ease-[ease] has-[.v-input-control:focus-visible]:[outline:var(--focus-ring)]',
+            '[--h:36px] [--fs:14px] [--px:6px] [--chip-x:calc(var(--h)-14px)] relative data-[size=sm]:[--h:30px] data-[size=sm]:[--fs:13px] data-[size=lg]:[--h:44px] data-[size=lg]:[--fs:16px] data-shadow:[box-shadow:inset_0_0_0_1px_var(--color-border),var(--shadow-raise)] [&&[data-disabled]]:bg-wash [&&[data-disabled]]:[box-shadow:none] [&&[data-disabled]]:cursor-not-allowed [&>.v-input-icon]:ms-1.5 [&>.v-input-icon]:me-0.5 data-anchor:z-60 data-anchor:relative',
+            className,
+          )}
           {...look}
         >
-          {Icon === undefined ? null : <Icon className="v-input-icon" aria-hidden="true" />}
+          {Icon === undefined ? null : <Icon className={inputIconStyles()} aria-hidden="true" />}
           <Base.Value>
             {(value: Row[]) =>
               value.map((o) => (
-                <Base.Chip key={o.value} className="v-chip" aria-label={o.label}>
+                <Base.Chip
+                  key={o.value}
+                  className="[&>.v-btn]:grid [&>.v-btn]:place-items-center [&>.v-btn]:size-(--chip-x) [&>.v-btn]:p-0 [&>.v-btn]:border-0 [&>.v-btn]:rounded-[calc(var(--chip-x)*var(--round))] [&>.v-btn]:text-muted [&>.v-btn]:cursor-pointer [&>.v-btn]:transition-[background-color,color,transform] [&>.v-btn]:duration-[0.15s,0.15s,var(--bounce-dur)] [&>.v-btn]:ease-[ease,ease,var(--bounce-ease)] [&>.v-btn_svg]:size-[13px] pointer-fine:[&>.v-btn:hover]:bg-wash pointer-fine:[&>.v-btn:hover]:text-text [&>.v-btn:active]:[transform:scale(0.85)] inline-flex items-center gap-0.5 h-[calc(var(--h)-10px)] ps-[9px] pe-0.5 rounded-[calc((var(--h)-10px)*var(--round))] bg-wash-hover text-text [font:500_calc(var(--fs)*0.93)/1_var(--font-sans)] [outline:none] transition-[box-shadow] duration-150 ease-[ease] focus-visible:[box-shadow:0_0_0_2px_var(--color-ring)] data-highlighted:[box-shadow:0_0_0_2px_var(--color-ring)]"
+                  aria-label={o.label}
+                >
                   {o.label}
                   <Base.ChipRemove
                     render={
@@ -186,7 +224,6 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
                         variant="plain"
                         morph={false}
                         tooltip={false}
-                        className="v-chip-remove"
                         aria-label={`Remove ${o.label}`}
                       />
                     }
@@ -197,9 +234,9 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
               ))
             }
           </Base.Value>
-          <span className="v-input" data-look="inset" data-size={size}>
+          <span className={inputStyles()} data-look="inset" data-size={size}>
             <Base.Input
-              className="v-input-control"
+              className={inputControlStyles()}
               placeholder={many.length === 0 ? placeholder : undefined}
               aria-label={props['aria-label']}
             />
@@ -222,25 +259,25 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
     >
       <Base.InputGroup
         ref={setBox}
-        className={['v-input', 'v-cb', className].filter(Boolean).join(' ')}
+        className={cn(inputStyles(), 'v-cb data-anchor:relative data-anchor:z-60', className)}
         {...look}
       >
         {current?.icon ? (
-          <current.icon className="v-input-icon" aria-hidden="true" />
+          <current.icon className={inputIconStyles()} aria-hidden="true" />
         ) : Icon === undefined ? null : (
-          <Icon className="v-input-icon" aria-hidden="true" />
+          <Icon className={inputIconStyles()} aria-hidden="true" />
         )}
         <Base.Input
-          className="v-input-control"
+          className={inputControlStyles()}
           placeholder={placeholder}
           aria-label={props['aria-label']}
         />
         {current === null || readOnly || disabled ? null : (
-          <Base.Clear className="v-cb-btn" aria-label="Clear">
+          <Base.Clear className={comboboxButtonStyles()} aria-label="Clear">
             <X aria-hidden="true" />
           </Base.Clear>
         )}
-        <Base.Trigger className="v-cb-btn v-select-chev" aria-label="Show options">
+        <Base.Trigger className={comboboxButtonStyles()} aria-label="Show options">
           <ChevronsUpDown aria-hidden="true" />
         </Base.Trigger>
       </Base.InputGroup>

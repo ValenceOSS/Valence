@@ -2,7 +2,9 @@ import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import type { TooltipProps } from './Tooltip.types';
 import { TooltipFace } from '@ValenceLabs/core/components/Tooltip/components/TooltipFace/TooltipFace';
 import { useTooltipGroup } from './useTooltipGroup';
-import './tooltip.css';
+import { tooltipArrowStyles } from '@ValenceLabs/core/components/Tooltip/tooltipArrowStyles';
+import { tooltipPositionerStyles } from '@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles';
+import { tooltipStyles } from '@ValenceLabs/core/components/Tooltip/tooltipStyles';
 
 /** Names a control for the pointer that has stopped on it, in a chip of the page's colours turned over that grows from the edge nearest the control. */
 const Tooltip = ({
@@ -34,13 +36,16 @@ const Tooltip = ({
       <BaseTooltip.Trigger delay={delay} closeDelay={0} render={children} />
       <BaseTooltip.Portal>
         <BaseTooltip.Positioner
-          className="v-tooltip-pos"
+          className={tooltipPositionerStyles({ grouped: false })}
           side={side}
           sideOffset={arrow ? 10 : 8}
           collisionPadding={8}
         >
-          <BaseTooltip.Popup className="v-tooltip" data-arrow={arrow || undefined}>
-            {arrow ? <BaseTooltip.Arrow className="v-tooltip-arrow" /> : null}
+          <BaseTooltip.Popup
+            className={tooltipStyles({ grouped: false })}
+            data-arrow={arrow || undefined}
+          >
+            {arrow ? <BaseTooltip.Arrow className={tooltipArrowStyles()} /> : null}
             <TooltipFace label={label} detail={detail} keys={keys} />
           </BaseTooltip.Popup>
         </BaseTooltip.Positioner>

@@ -3,7 +3,9 @@ import { useMemo, useRef, useState } from 'react';
 import { ToggleGroupContext } from './ToggleGroupContext';
 import type { ToggleGroupProps } from './ToggleGroup.types';
 import { useSlidingMark } from './useSlidingMark';
-import './toggle-group.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { segmentMarkStyles } from './segmentMarkStyles';
+import { toggleGroupStyles } from './toggleGroupStyles';
 
 const listOf = (v: string | readonly string[] | undefined): string[] =>
   v === undefined ? [] : typeof v === 'string' ? [v] : [...v];
@@ -35,7 +37,7 @@ const ToggleGroup = (props: ToggleGroupProps) => {
       <BaseToggleGroup
         ref={root}
         aria-label={label}
-        className={['v-toggle-group', className].filter(Boolean).join(' ')}
+        className={cn(toggleGroupStyles(), className)}
         data-look={look}
         data-size={size}
         data-fill={fill || undefined}
@@ -45,7 +47,7 @@ const ToggleGroup = (props: ToggleGroupProps) => {
         disabled={disabled}
       >
         {look === 'segmented' ? (
-          <span ref={mark} className="v-segment-mark" aria-hidden="true" />
+          <span ref={mark} className={segmentMarkStyles()} aria-hidden="true" />
         ) : null}
         {children}
       </BaseToggleGroup>

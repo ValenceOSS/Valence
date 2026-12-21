@@ -4,7 +4,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Calendar } from '@ValenceLabs/core/components/Calendar/Calendar';
 import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
 import type { DatePickerProps } from './DatePicker.types';
-import './date-picker.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
 
 /** A field that shows a chosen date, or asks for one, and opens a Calendar beside it to pick it, closing once a day is chosen. */
 const DatePicker = ({
@@ -28,13 +28,16 @@ const DatePicker = ({
       onOpenChange={setOpen}
       label={label}
       align="start"
-      className="v-datepicker-pop"
+      className="[&_.v-popover-body]:p-1.5"
       trigger={
         <Button
           variant="secondary"
           size={size}
           morph={false}
-          className={['v-datepicker', className].filter(Boolean).join(' ')}
+          className={cn(
+            'min-w-[220px] justify-start gap-2 [&>.v-btn-text]:flex [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-2',
+            className,
+          )}
           data-empty={chosen === null || undefined}
           aria-label={
             chosen === null
@@ -42,11 +45,14 @@ const DatePicker = ({
               : `${label}, ${new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(chosen)}`
           }
         >
-          <CalendarDays className="v-datepicker-icon" aria-hidden="true" />
-          <span className="v-datepicker-text">
+          <CalendarDays className="size-4 flex-none text-muted" aria-hidden="true" />
+          <span className="flex-1 text-start in-data-empty:text-muted">
             {chosen === null ? placeholder : new Intl.DateTimeFormat(locale, format).format(chosen)}
           </span>
-          <ChevronDown className="v-datepicker-chevron" aria-hidden="true" />
+          <ChevronDown
+            className="size-4 flex-none text-muted transition-[rotate] duration-200 ease-(--ease-out) in-data-popup-open:rotate-180"
+            aria-hidden="true"
+          />
         </Button>
       }
     >

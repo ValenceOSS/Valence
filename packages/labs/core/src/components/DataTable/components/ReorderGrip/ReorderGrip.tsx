@@ -21,7 +21,7 @@ const ReorderGrip = ({ label, onMove, onGrab }: ReorderGripProps) => {
       label={label}
       shortcut={['↑', '↓']}
       aria-keyshortcuts="ArrowUp ArrowDown"
-      className="v-table-grip"
+      className="cursor-grab"
       onPointerDown={onGrab}
       onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => {

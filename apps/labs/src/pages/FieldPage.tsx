@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
@@ -171,7 +172,7 @@ const FieldPage = () => {
             <Field name="confirm" label="Confirm password">
               <Input icon={Lock} type="password" required autoComplete="new-password" />
             </Field>
-            <div className="v-form-actions">
+            <FormActions>
               <Button
                 type="reset"
                 variant="ghost"
@@ -183,7 +184,7 @@ const FieldPage = () => {
                 Clear
               </Button>
               <Button type="submit">Create account</Button>
-            </div>
+            </FormActions>
             {sent === null ? null : <p className="muted">Created an account for {sent}.</p>}
           </Form>
         </Demo>

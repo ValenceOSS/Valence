@@ -1,5 +1,6 @@
 import { Menu } from '@base-ui/react/menu';
 import type { ReactNode } from 'react';
+import { dropdownGroupLabelStyles } from '@ValenceLabs/core/components/Dropdown/dropdownGroupLabelStyles';
 
 const DropdownGroup = ({
   label,
@@ -9,7 +10,9 @@ const DropdownGroup = ({
   children: ReactNode;
 }) => (
   <Menu.Group>
-    {label ? <Menu.GroupLabel className="dd-glabel">{label}</Menu.GroupLabel> : null}
+    {label ? (
+      <Menu.GroupLabel className={dropdownGroupLabelStyles()}>{label}</Menu.GroupLabel>
+    ) : null}
     {children}
   </Menu.Group>
 );

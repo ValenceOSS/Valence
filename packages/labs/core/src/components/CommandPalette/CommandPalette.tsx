@@ -11,7 +11,12 @@ import type {
 } from './CommandPalette.types';
 import { matches } from './matches';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import './command-palette.css';
+import { dialogFootStyles } from '@ValenceLabs/core/components/DialogFooter/dialogFootStyles';
+import { dialogHeadStyles } from '@ValenceLabs/core/components/DialogHeader/dialogHeadStyles';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
+import { dropdownItemStyles } from '@ValenceLabs/core/components/Dropdown/dropdownItemStyles';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
 
 /** A search box over places to go and things to do, in a Dialog that opens at once and is driven from the keyboard, where arrows move through the results, Enter chooses one and Escape closes it. */
 const CommandPalette = ({
@@ -43,7 +48,7 @@ const CommandPalette = ({
       instant
       focusFirst
       label={label}
-      className="v-palette"
+      className="v-palette [&&]:w-[min(40rem,92vw)] [&&]:max-h-[min(40rem,76vh)] [@media(max-width:639px)]:[&&]:max-h-dvh"
     >
       <Autocomplete.Root
         open
@@ -55,21 +60,34 @@ const CommandPalette = ({
         filter={searched ? null : matches}
         {...(searched ? { value: query ?? '', onValueChange: onQueryChange } : {})}
       >
-        <div className="v-dialog-head v-palette-search">
-          <Search className="v-palette-glass" aria-hidden="true" />
+        <div
+          className={cn(
+            dialogHeadStyles(),
+            '[&&]:min-h-16 [&&]:flex-row [&&]:items-center [&&]:justify-start [&&]:gap-3 [&&]:[padding:0_20px_0_24px]',
+          )}
+        >
+          <Search className="size-5 flex-none text-muted" aria-hidden="true" />
           <Autocomplete.Input
-            className="v-palette-input"
+            className="min-w-0 flex-1 h-full m-0 p-0 cursor-auto [border:0] bg-transparent appearance-none box-content [corner-shape:round] [outline:none] [font:500_16px/1_var(--font-sans)] text-text caret-accent [letter-spacing:inherit] [word-spacing:inherit] [text-transform:inherit] [text-indent:inherit] [text-shadow:inherit] [text-align:inherit] placeholder:font-normal placeholder:text-muted"
             placeholder={placeholder}
             aria-label={label}
           />
           <Kbd keys={[closeKey]} size="sm" />
         </div>
-        <div ref={setEl} className="dd-popup v-palette-list">
-          <Autocomplete.Empty className="v-palette-empty">{emptyLabel}</Autocomplete.Empty>
-          <Autocomplete.List className="v-palette-groups">
+        <div
+          ref={setEl}
+          className={cn(
+            dropdownPopupStyles(),
+            'min-w-0! min-h-0! flex-1! overflow-y-auto! overscroll-contain! p-2! [border:0]! rounded-none! [background:none]! [box-shadow:none]! [will-change:auto]! [&_.v-palette-groups>*]:animate-none! [&_.dd-hl]:rounded-[calc(28px*var(--round))]!',
+          )}
+        >
+          <Autocomplete.Empty className="not-empty:px-4 not-empty:py-10 not-empty:text-center not-empty:text-[14px] not-empty:text-muted">
+            {emptyLabel}
+          </Autocomplete.Empty>
+          <Autocomplete.List className="v-palette-groups grid gap-1">
             {(group: CommandPaletteGroup & { value: string }) => (
-              <Autocomplete.Group key={group.value} items={group.items} className="v-palette-group">
-                <Autocomplete.GroupLabel className="v-palette-heading">
+              <Autocomplete.Group key={group.value} items={group.items}>
+                <Autocomplete.GroupLabel className="[padding:10px_16px_6px] text-[12px] font-medium text-muted">
                   {group.value}
                 </Autocomplete.GroupLabel>
                 <Autocomplete.Collection>
@@ -80,13 +98,16 @@ const CommandPalette = ({
                         key={item.id}
                         value={item}
                         onClick={() => choose(item)}
-                        className="dd-item v-palette-item"
+                        className={cn(
+                          dropdownItemStyles(),
+                          'gap-3! rounded-[calc(28px*var(--round))]! [padding:9px_16px]!',
+                        )}
                       >
                         {Icon === undefined ? null : <Icon aria-hidden="true" />}
-                        <span className="v-palette-words">
-                          <span className="v-palette-name">{item.label}</span>
+                        <span className="grid min-w-0 flex-1 gap-0.5">
+                          <span className="truncate text-[14px] font-medium">{item.label}</span>
                           {item.detail === undefined ? null : (
-                            <span className="v-palette-detail">{item.detail}</span>
+                            <span className="truncate text-[13px] text-muted">{item.detail}</span>
                           )}
                         </span>
                         {item.shortcut === undefined ? null : (
@@ -99,9 +120,15 @@ const CommandPalette = ({
               </Autocomplete.Group>
             )}
           </Autocomplete.List>
-          <span ref={pill} className="dd-hl" aria-hidden="true" />
+          <span ref={pill} className={dropdownHighlightStyles()} aria-hidden="true" />
         </div>
-        <div className="v-dialog-foot v-palette-foot" aria-hidden="true">
+        <div
+          className={cn(
+            dialogFootStyles(),
+            '[&&]:min-h-11 [&&]:justify-start [&&]:gap-5 [&&]:[padding:0_24px] [&&]:text-[12px] [&&]:text-muted [&>span]:inline-flex [&>span]:items-center [&>span]:gap-2 [@media(max-width:639px)]:[&&]:flex-row',
+          )}
+          aria-hidden="true"
+        >
           <span>
             <Kbd keys={['↑', '↓']} size="sm" />
             {moveLabel}

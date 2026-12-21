@@ -1,8 +1,8 @@
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { TooltipAt } from '@ValenceLabs/core/components/TooltipAt/TooltipAt';
 import type { TickRailProps } from './TickRail.types';
-import './tick-rail.css';
 
 const ROW = 24;
 const REACH = 3;
@@ -48,10 +48,10 @@ const TickRail = ({ label, sections, current, onSelect, className }: TickRailPro
     sections.findIndex((s) => s.id === current),
   );
   return (
-    <nav className={['v-tickrail', className].filter(Boolean).join(' ')} aria-label={label}>
+    <nav className={cn('v-tickrail relative flex-none', className)} aria-label={label}>
       <div
         ref={rail}
-        className="v-tickrail-ticks"
+        className="v-tickrail-ticks flex w-9 flex-col [&>.v-tickrail-tick.v-btn]:m-0 [&>.v-tickrail-tick.v-btn]:flex [&>.v-tickrail-tick.v-btn]:h-6 [&>.v-tickrail-tick.v-btn]:w-full [&>.v-tickrail-tick.v-btn]:items-center [&>.v-tickrail-tick.v-btn]:justify-start [&>.v-tickrail-tick.v-btn]:[padding:0_0_0_4px] [&>.v-tickrail-tick.v-btn]:[border:0] [&>.v-tickrail-tick.v-btn]:[background:none] [&>.v-tickrail-tick.v-btn]:cursor-pointer [&>.v-tickrail-tick.v-btn]:[-webkit-tap-highlight-color:transparent] [&>.v-tickrail-tick.v-btn:dir(rtl)]:[padding:0_4px_0_0] [&>.v-tickrail-tick.v-btn:focus-visible]:[outline:0] [&>.v-tickrail-tick.v-btn:focus-visible]:[box-shadow:none]"
         data-pointing={pointer !== null || undefined}
         onPointerMove={follow}
         onPointerLeave={() => setPointer(null)}
@@ -79,7 +79,10 @@ const TickRail = ({ label, sections, current, onSelect, className }: TickRailPro
               onFocus={() => setFocused(at)}
               onBlur={() => setFocused(null)}
             >
-              <span className="v-tickrail-mark" style={{ width }} />
+              <span
+                className="block h-0.5 rounded-[2px] bg-[color-mix(in_oklab,var(--color-text)_34%,transparent)] [transition:width_0.2s_var(--ease-out),background-color_0.12s_var(--ease-out)] [.v-tickrail-ticks[data-pointing]_&]:[transition-duration:0.12s,0.12s] [.v-tickrail-tick[data-current]_&]:bg-accent pointer-fine:[.v-tickrail-tick:hover_&&]:bg-text pointer-fine:[.v-tickrail-tick[data-current]:hover_&&]:bg-accent [.v-tickrail-tick:focus-visible_&&]:bg-text [.v-tickrail-tick:focus-visible_&]:[box-shadow:0_0_0_2px_var(--color-surface),0_0_0_4px_var(--color-ring)] motion-reduce:[transition:background-color_0.12s_ease]"
+                style={{ width }}
+              />
             </Button>
           );
         })}
@@ -95,7 +98,7 @@ const TickRail = ({ label, sections, current, onSelect, className }: TickRailPro
         offset={8}
       >
         {shown === undefined ? null : (
-          <div className="v-tickrail-preview">
+          <div className="flex max-w-60 flex-col gap-0.5 [padding:6px_8px] [&_b]:text-[14px] [&_b]:font-semibold [&_span]:text-[13px] [&_span]:leading-[1.4] [&_span]:text-muted">
             <b>{shown.title}</b>
             {shown.detail === undefined ? null : <span>{shown.detail}</span>}
           </div>

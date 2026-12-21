@@ -8,7 +8,9 @@ import { TooltipAt } from '@ValenceLabs/core/components/TooltipAt/TooltipAt';
 import { monotoneArea } from '@ValenceLabs/graphs/components/Chart/monotoneArea';
 import { monotoneLine } from '@ValenceLabs/graphs/components/Chart/monotoneLine';
 import type { TrendChartProps } from './TrendChart.types';
-import '@ValenceLabs/graphs/components/Chart/chart.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { chartStyles } from '@ValenceLabs/graphs/components/Chart/chartStyles';
+import { chartAxisStyles } from '@ValenceLabs/graphs/components/Chart/chartAxisStyles';
 
 const EDGE = { top: 8, right: 52, bottom: 4, left: 0 };
 
@@ -30,17 +32,13 @@ const TrendChart = ({
   const box = useRef<HTMLElement>(null);
   const [on, setOn] = useState<number | null>(null);
   if (values.length === 0)
-    return <p className={['v-chart-empty', className].filter(Boolean).join(' ')}>{empty}</p>;
+    return <p className={cn('m-0 px-0 py-6 text-[13px] text-muted', className)}>{empty}</p>;
   const series = [
     { values, colour, main: true },
     ...lines.map((line) => ({ ...line, main: false })),
   ];
   return (
-    <figure
-      ref={box}
-      className={['v-chart v-trend', className].filter(Boolean).join(' ')}
-      style={{ height, margin: 0 }}
-    >
+    <figure ref={box} className={cn(chartStyles(), className)} style={{ height, margin: 0 }}>
       <ParentSize>
         {({ width }) => {
           const inner = Math.max(0, width - EDGE.left - EDGE.right);
@@ -77,7 +75,7 @@ const TrendChart = ({
                       scale={up}
                       width={inner}
                       tickValues={[...gridLines]}
-                      className="v-trend-grid"
+                      className="[&_line]:[stroke:var(--color-border)] [&_line]:[stroke-dasharray:3_4]"
                     />
                   )}
                   {series.map((one, which) => (
@@ -99,7 +97,7 @@ const TrendChart = ({
                   {on === null ? null : (
                     <>
                       <line
-                        className="v-trend-guide"
+                        className="[stroke:color-mix(in_oklab,var(--color-text)_28%,transparent)]"
                         x1={across(on)}
                         x2={across(on)}
                         y1={0}
@@ -127,7 +125,7 @@ const TrendChart = ({
                       hideAxisLine
                       hideTicks
                       tickFormat={(v) => tickOf(Number(v))}
-                      axisClassName="v-chart-axis"
+                      axisClassName={chartAxisStyles({ size: 'trend' })}
                       tickLabelProps={{ textAnchor: 'start', dx: 14, dy: 4 }}
                     />
                   )}

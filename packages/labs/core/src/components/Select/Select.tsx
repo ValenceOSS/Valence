@@ -11,15 +11,27 @@ import { optionsOf, type Option } from './optionsOf';
 import type { MultiSelectProps, SelectProps } from './Select.types';
 import '@ValenceLabs/core/components/Input/input.css';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import './select.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
+import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
+import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
+import { inputStyles } from '@ValenceLabs/core/components/Input/inputStyles';
+import { inputIconStyles } from '@ValenceLabs/core/components/Input/inputIconStyles';
+import { selectChevStyles } from './selectChevStyles';
+import { selectPopupStyles } from './selectPopupStyles';
+import { selectTriggerStyles } from './selectTriggerStyles';
 
 const face = (option: Option | undefined, showDetail: boolean) =>
   option === undefined ? null : (
     <>
-      {option.icon ? <option.icon className="v-select-ic" aria-hidden="true" /> : null}
-      <span className="v-select-text">{option.children}</span>
+      {option.icon ? (
+        <option.icon className="size-[calc(var(--fs)*1.15)] flex-none" aria-hidden="true" />
+      ) : null}
+      <span className="truncate">{option.children}</span>
       {showDetail && option.detail !== undefined ? (
-        <span className="v-select-detail">{option.detail}</span>
+        <span className="ms-auto flex-none text-[calc(var(--fs)*0.92)] text-muted">
+          {option.detail}
+        </span>
       ) : null}
     </>
   );
@@ -108,7 +120,7 @@ const Select = (props: SelectProps | MultiSelectProps) => {
     onOpenChange?.(next, details);
   };
   const look = {
-    className: ['v-input', 'v-select', className].filter(Boolean).join(' '),
+    className: cn(inputStyles(), selectTriggerStyles(), className),
     'data-size': size,
     'data-shape': shape,
     'data-shadow': shadow || undefined,
@@ -122,13 +134,13 @@ const Select = (props: SelectProps | MultiSelectProps) => {
     },
   };
   const value = (
-    <BaseSelect.Value className="v-select-value">
+    <BaseSelect.Value className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
       {(v: string | string[] | null) => {
         if (v === null || (Array.isArray(v) && v.length === 0))
-          return <span className="v-select-placeholder">{placeholder}</span>;
+          return <span className="text-muted">{placeholder}</span>;
         if (Array.isArray(v))
           return (
-            <span className="v-select-text">
+            <span className="truncate">
               {v.map((x) => byValue.get(x)?.children ?? x).join(', ')}
             </span>
           );
@@ -139,23 +151,25 @@ const Select = (props: SelectProps | MultiSelectProps) => {
   const body = (
     <>
       <BaseSelect.Trigger {...look}>
-        {Icon === undefined ? null : <Icon className="v-input-icon" aria-hidden="true" />}
+        {Icon === undefined ? null : <Icon className={inputIconStyles()} aria-hidden="true" />}
         {value}
-        <BaseSelect.Icon className="v-select-chev">
+        <BaseSelect.Icon className={selectChevStyles()}>
           <ChevronsUpDown aria-hidden="true" />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
         <BaseSelect.Positioner
           anchor={steady}
-          className="dd-pos"
+          className={dropdownPositionerStyles()}
           sideOffset={6}
           align="start"
           alignItemWithTrigger={false}
         >
-          <BaseSelect.Popup ref={setEl} className="dd-popup v-select-popup">
-            <BaseSelect.List className="v-select-list">{children}</BaseSelect.List>
-            <span ref={pill} className="dd-hl" aria-hidden="true" />
+          <BaseSelect.Popup ref={setEl} className={cn(dropdownPopupStyles(), selectPopupStyles())}>
+            <BaseSelect.List className="grid [outline:none] *:animate-[rise_0.25s_ease-out_both] *:[animation-delay:calc((sibling-index()-1)*30ms)] motion-reduce:*:[animation-name:fade] [.dd-popup>&]:animate-none">
+              {children}
+            </BaseSelect.List>
+            <span ref={pill} className={dropdownHighlightStyles()} aria-hidden="true" />
           </BaseSelect.Popup>
         </BaseSelect.Positioner>
       </BaseSelect.Portal>

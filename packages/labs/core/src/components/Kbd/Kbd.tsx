@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import type { KbdProps } from './Kbd.types';
 import { isApple } from './isApple';
 import { keysOf } from './keysOf';
-import './kbd.css';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { kbdKeyStyles } from './kbdKeyStyles';
 
 const NAMES: Readonly<Record<string, string>> = {
   '⌘': 'Command',
@@ -37,17 +38,33 @@ const Kbd = ({
   const shown = keysOf(keys).map((k) => (k === 'mod' ? (apple ? '⌘' : 'Ctrl') : k));
   return (
     <kbd
-      className={['v-kbd', className].filter(Boolean).join(' ')}
+      className={cn('inline-flex shrink-0 align-baseline [font:inherit]', className)}
       data-look={look}
       data-variant={variant}
       data-tone={tone}
       data-size={size}
     >
-      <span className="v-kbd-keys" aria-hidden="true">
+      <span
+        className={cn(
+          'inline-flex items-center gap-[3px]',
+          size === 'sm' && 'gap-[2px]',
+          look === 'plain' && 'gap-[0.12em]',
+        )}
+        aria-hidden="true"
+      >
         {shown.map((k, i) => (
           <kbd
             key={`${k}-${i}`}
-            className="v-kbd-key"
+            className={cn(
+              kbdKeyStyles({
+                size,
+                variant,
+                tone,
+                look,
+                wide: [...k].length > 1,
+                symbol: /^[^\p{L}\p{N}]$/u.test(k),
+              }),
+            )}
             data-wide={[...k].length > 1 || undefined}
             data-symbol={/^[^\p{L}\p{N}]$/u.test(k) || undefined}
           >
@@ -55,7 +72,7 @@ const Kbd = ({
           </kbd>
         ))}
       </span>
-      <span className="v-sr">{shown.map((k) => names[k] ?? k).join(' ')}</span>
+      <span className="sr-only">{shown.map((k) => names[k] ?? k).join(' ')}</span>
     </kbd>
   );
 };

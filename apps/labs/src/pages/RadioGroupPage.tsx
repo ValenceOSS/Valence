@@ -2,6 +2,7 @@ import { Monitor, Smartphone, Tv } from '@keyline-icons/react';
 import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
 import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
@@ -114,9 +115,9 @@ const RadioGroupPage = () => {
                 <Radio value="2" label="2×" />
               </RadioGroup>
             </Field>
-            <div className="v-form-actions">
+            <FormActions>
               <Button type="submit">Save</Button>
-            </div>
+            </FormActions>
             {sent === null ? null : <p className="muted">Sent {sent}.</p>}
           </Form>
         </Demo>

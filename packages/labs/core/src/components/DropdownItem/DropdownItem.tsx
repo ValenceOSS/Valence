@@ -1,9 +1,12 @@
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { Menu } from '@base-ui/react/menu';
 import type { ComponentProps, ReactNode } from 'react';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import { Kbd } from '@ValenceLabs/core/components/Kbd/Kbd';
 import { ariaShortcut } from './ariaShortcut';
 import { shortcutKey } from '@ValenceLabs/core/components/Dropdown/shortcutKey';
+import { dropdownItemStyles } from '@ValenceLabs/core/components/Dropdown/dropdownItemStyles';
+import { dropdownLabelStyles } from '@ValenceLabs/core/components/Dropdown/dropdownLabelStyles';
 
 type DropdownItemProps = Omit<
   ComponentProps<typeof Menu.Item>,
@@ -33,10 +36,15 @@ const DropdownItem = ({
   const face = (
     <>
       {Icon ? <Icon aria-hidden="true" /> : null}
-      <span className="dd-label">{children}</span>
-      {badge === undefined || badge === null ? null : <span className="dd-badge">{badge}</span>}
+      <span className={dropdownLabelStyles()}>{children}</span>
+      {badge === undefined || badge === null ? null : (
+        <span className="ms-4 inline-flex items-center">{badge}</span>
+      )}
       {shortcut ? (
-        <span className="dd-kbd" aria-hidden="true">
+        <span
+          className={cn('inline-flex', badge === undefined || badge === null ? 'ms-4' : 'ms-2')}
+          aria-hidden="true"
+        >
           <Kbd look="plain" keys={shortcut} />
         </span>
       ) : null}
@@ -48,7 +56,7 @@ const DropdownItem = ({
         href={href}
         closeOnClick
         onClick={rest.onClick}
-        className="dd-item"
+        className={dropdownItemStyles()}
         data-tone={tone}
         data-current={current || undefined}
         aria-current={current ? 'page' : undefined}
@@ -60,7 +68,7 @@ const DropdownItem = ({
   return (
     <Menu.Item
       {...rest}
-      className="dd-item"
+      className={dropdownItemStyles()}
       data-tone={tone}
       data-shortcut={shortcut ? shortcutKey(shortcut) : undefined}
       aria-keyshortcuts={shortcut ? ariaShortcut(shortcut) : undefined}
