@@ -95,7 +95,10 @@ describe('AddToCollectionDialog', () => {
       <AddToCollectionDialog subject={{ mediaItemId: 'film' }} title="Hope" onClose={vi.fn()} />,
     );
 
-    expect(await screen.findByRole('radio', { name: /Box set/ })).toBeDisabled();
+    expect(await screen.findByRole('radio', { name: /Box set/ })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     expect(screen.getByText('Already added')).toBeInTheDocument();
   });
 

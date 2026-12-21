@@ -1,4 +1,4 @@
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { CollectionCover } from '@ValenceScreens/components/CollectionCover/CollectionCover';
 import type { CollectionTileProps } from './CollectionTile.types';
 import { sayCount } from '@ValenceI18n/sayCount';
@@ -19,10 +19,10 @@ const LIFTS = [
 const CollectionTile = ({ collection, onOpen }: CollectionTileProps) => (
   <div className="group/tile min-w-0">
     <Button
-      variant="bare"
-      size="none"
-      hasTooltip={false}
-      className="flex w-full min-w-0 flex-col items-stretch gap-3 rounded-lg text-start"
+      variant="plain"
+      morph={false}
+      tooltip={false}
+      className="flex h-auto w-full min-w-0 flex-col items-stretch justify-start gap-3 rounded-lg text-start whitespace-normal [&>.v-btn-text]:contents"
       onClick={onOpen}
     >
       <span className={`block rounded-lg shadow-[var(--shadow-artwork)] ${LIFTS}`}>

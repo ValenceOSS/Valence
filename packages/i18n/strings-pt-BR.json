@@ -47025,6 +47025,11 @@
     "context": "Label (read aloud) of a small dot under a sideways-scrolling row of cards; pressing it scrolls to that page. {page} is a number, {title} the row's name."
   },
   {
+    "handler": "ui.rail.turnTitle",
+    "text": "Turn {title}",
+    "context": "Label (read aloud) of the pair of arrow buttons beside a sideways-scrolling row of cards, which turn it a page at a time. {title} is the row's name."
+  },
+  {
     "handler": "ui.richTextField.addLink",
     "text": "Add link",
     "context": "A button in the small panel a link button in a message editor’s formatting toolbar opens, where a link’s web address is typed, which makes the chosen words a link to the address, or adds the address as a link where nothing is chosen."

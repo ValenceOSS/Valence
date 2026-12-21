@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
@@ -37,19 +34,15 @@ const NewCollectionButton = ({ holds, onMade }: NewCollectionButtonProps) => {
 
   return (
     <>
-      <span className={JOINED_LOOKS.track}>
-        <Button
-          variant="bare"
-          size="none"
-          className={cn(JOINED_LOOKS.segment, 'inline-flex items-center')}
-          onClick={() => {
-            setIsMaking(true);
-          }}
-        >
-          <Icon of={PlusIcon} size={16} />
-          {say('common.newCollection')}
-        </Button>
-      </span>
+      <Button
+        variant="secondary"
+        icon={PlusIcon}
+        onClick={() => {
+          setIsMaking(true);
+        }}
+      >
+        {say('common.newCollection')}
+      </Button>
 
       <CollectionEditDialog
         isOpen={isMaking}

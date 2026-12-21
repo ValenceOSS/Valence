@@ -1,11 +1,13 @@
 import { useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import {
   MOST_SMART_ENTRIES,
   SONG_ORDERS,
@@ -144,20 +146,19 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked }: SmartRulesEditorPr
       {isSongs ? null : (
         <div className="flex items-center justify-between gap-3">
           <span className="text-sm font-medium text-text">{say('common.holds')}</span>
-          <SegmentedRow
+          <ToggleGroup
             label={say('common.holds')}
             size="sm"
-            items={[
-              { id: 'films', label: say('common.films') },
-              { id: 'series', label: say('common.shows') },
-            ]}
             value={draft.holds}
-            onSelect={(next) => {
+            onValueChange={(next) => {
               if (next === 'films' || next === 'series') {
                 onChange({ ...draft, holds: next });
               }
             }}
-          />
+          >
+            <Toggle value="films">{say('common.films')}</Toggle>
+            <Toggle value="series">{say('common.shows')}</Toggle>
+          </ToggleGroup>
         </div>
       )}
 
@@ -215,8 +216,7 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked }: SmartRulesEditorPr
           )}
 
           <div className="border-t border-line px-1.5 py-1.5">
-            <Button variant="ghost" size="sm" onClick={add}>
-              <Icon of={PlusIcon} size={16} />
+            <Button variant="ghost" size="sm" icon={PlusIcon} onClick={add}>
               {say('screens.smartRules.addARule')}
             </Button>
           </div>
@@ -224,26 +224,32 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked }: SmartRulesEditorPr
       </section>
 
       <div className="grid grid-cols-[minmax(0,1fr)_9rem] items-start gap-3">
-        <SelectField
-          label={say('common.order')}
-          size="sm"
-          options={
-            isSongs
-              ? SONG_ORDERS.map((order) => ({ id: order, label: nameSongOrder(order) }))
-              : TITLE_ORDERS.map((order) => ({ id: order, label: nameTitleOrder(order) }))
-          }
-          value={draft.order}
-          onSelect={(next) => {
-            onChange({ ...draft, order: next });
-          }}
-        />
+        <Field label={say('common.order')}>
+          <Select
+            size="sm"
+            value={draft.order}
+            onValueChange={(next) => {
+              if (next !== null) {
+                onChange({ ...draft, order: next });
+              }
+            }}
+          >
+            {isSongs
+              ? SONG_ORDERS.map((order) => (
+                  <SelectItem key={order} value={order}>
+                    {nameSongOrder(order)}
+                  </SelectItem>
+                ))
+              : TITLE_ORDERS.map((order) => (
+                  <SelectItem key={order} value={order}>
+                    {nameTitleOrder(order)}
+                  </SelectItem>
+                ))}
+          </Select>
+        </Field>
 
-        <TextField
+        <Field
           label={say('screens.smartRules.limit')}
-          size="sm"
-          inputMode="numeric"
-          placeholder={say('common.noLimit')}
-          value={draft.limit}
           {...(isLimitWrong
             ? {
                 error: say('screens.smartRules.aWholeNumberUpTo', {
@@ -251,10 +257,17 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked }: SmartRulesEditorPr
                 }),
               }
             : {})}
-          onValueChange={(next) => {
-            onChange({ ...draft, limit: next });
-          }}
-        />
+        >
+          <Input
+            size="sm"
+            inputMode="numeric"
+            placeholder={say('common.noLimit')}
+            value={draft.limit}
+            onValueChange={(next) => {
+              onChange({ ...draft, limit: next });
+            }}
+          />
+        </Field>
       </div>
     </div>
   );

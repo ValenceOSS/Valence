@@ -11865,6 +11865,7 @@ const ENGLISH = {
   'ui.rail.backAPageOfTitle': 'Back a page of {title}',
   'ui.rail.forwardAPageOfTitle': 'Forward a page of {title}',
   'ui.rail.pageOfTitle': 'Page {page} of {title}',
+  'ui.rail.turnTitle': 'Turn {title}',
   'ui.richTextField.addLink': 'Add link',
   'ui.richTextField.linkAddress': 'Link address',
   'ui.richTextField.linkAddressExample': 'https://example.org',

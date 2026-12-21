@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { createCollection, updateCollection } from '@ValenceClient/collections/fetchCollections';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
@@ -149,104 +152,101 @@ const CollectionEditDialog = ({
   };
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle title={title} />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      focusFirst
+    >
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        <TextField
-          label={say('common.name')}
-          value={name}
-          hasFocusOnMount
-          {...(problem === null ? {} : { error: problem })}
-          onValueChange={(next) => {
-            setName(next);
-            setProblem(null);
-          }}
-        />
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          <Field label={say('common.name')} {...(problem === null ? {} : { error: problem })}>
+            <Input
+              value={name}
+              onValueChange={(next) => {
+                setName(next);
+                setProblem(null);
+              }}
+            />
+          </Field>
 
-        <TextField
-          label={say('common.description')}
-          value={description}
-          placeholder={say('screens.collectionEditDialog.whatTheseHaveInCommon')}
-          onValueChange={setDescription}
-        />
+          <Field label={say('common.description')}>
+            <Input
+              value={description}
+              placeholder={say('screens.collectionEditDialog.whatTheseHaveInCommon')}
+              onValueChange={setDescription}
+            />
+          </Field>
 
-        {isNew && letsChooseSmart ? (
-          <div className="flex flex-col gap-1">
+          {isNew && letsChooseSmart ? (
             <Switch
               label={say('common.smartCollection')}
-              isOn={isSmartChosen}
-              onToggle={() => {
-                setIsSmartChosen((was) => !was);
-              }}
+              description={say('common.fillsItselfFromItsRules')}
+              checked={isSmartChosen}
+              onCheckedChange={setIsSmartChosen}
             />
+          ) : null}
+
+          {isSmart && isNew && mayManage ? (
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-sm font-medium text-text">
+                {say('screens.smartRules.whoSeesIt')}
+              </span>
+              <ToggleGroup
+                label={say('screens.smartRules.whoSeesIt')}
+                size="sm"
+                value={isForEveryone ? 'everyone' : 'me'}
+                onValueChange={(next) => {
+                  setIsForEveryone(next === 'everyone');
+                }}
+              >
+                <Toggle value="me">{say('screens.smartRules.justMe')}</Toggle>
+                <Toggle value="everyone">{say('common.everyone')}</Toggle>
+              </ToggleGroup>
+            </div>
+          ) : null}
+
+          {isMine ? (
+            <Switch
+              label={say('screens.smartRules.shareItWithEveryone')}
+              checked={isShared}
+              onCheckedChange={setIsShared}
+            />
+          ) : null}
+
+          {isSmart && !hasRulesItReads ? (
             <p className="text-[0.8125rem] text-text-muted">
-              {say('common.fillsItselfFromItsRules')}
+              {say('common.theseRulesComeFromANewerValence')}
             </p>
-          </div>
-        ) : null}
-
-        {isSmart && isNew && mayManage ? (
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-sm font-medium text-text">
-              {say('screens.smartRules.whoSeesIt')}
-            </span>
-            <SegmentedRow
-              label={say('screens.smartRules.whoSeesIt')}
-              size="sm"
-              items={[
-                { id: 'me', label: say('screens.smartRules.justMe') },
-                { id: 'everyone', label: say('common.everyone') },
-              ]}
-              value={isForEveryone ? 'everyone' : 'me'}
-              onSelect={(next) => {
-                setIsForEveryone(next === 'everyone');
-              }}
-            />
-          </div>
-        ) : null}
-
-        {isMine ? (
-          <Switch
-            label={say('screens.smartRules.shareItWithEveryone')}
-            isOn={isShared}
-            onToggle={() => {
-              setIsShared((was) => !was);
-            }}
-          />
-        ) : null}
-
-        {isSmart && !hasRulesItReads ? (
-          <p className="text-[0.8125rem] text-text-muted">
-            {say('common.theseRulesComeFromANewerValence')}
-          </p>
-        ) : isSmart ? (
-          <SmartRulesEditor of="titles" draft={rules} isChecked={isChecked} onChange={setRules} />
-        ) : (
-          <>
+          ) : isSmart ? (
+            <SmartRulesEditor of="titles" draft={rules} isChecked={isChecked} onChange={setRules} />
+          ) : (
             <Switch
               label={say('common.theOrderMatters')}
-              isOn={isOrdered}
-              onToggle={() => {
-                setIsOrdered((was) => !was);
-              }}
+              description={say('screens.collectionEditDialog.forASagaWatchedInOrder')}
+              checked={isOrdered}
+              onCheckedChange={setIsOrdered}
             />
-
-            <p className="-mt-2 text-[0.8125rem] text-text-muted">
-              {say('screens.collectionEditDialog.forASagaWatchedInOrder')}
-            </p>
-          </>
-        )}
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
         confirm={{
           label: isNew ? say('common.create') : say('common.save'),
           onChoose: () => {
             void save();
           },
-          isLoading: isSaving,
+          loading: isSaving,
         }}
       />
     </Dialog>

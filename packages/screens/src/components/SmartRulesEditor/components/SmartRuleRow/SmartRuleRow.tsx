@@ -1,9 +1,8 @@
 import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { MultiSelectField } from '@ValenceUI/MultiSelectField';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { blankRule } from '@ValenceClient/smart/blankRule';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 import { nameSmartRuleKind } from '@ValenceScreens/smart/nameSmartRuleKind';
@@ -40,23 +39,28 @@ const SmartRuleRow = ({
   onRemove,
 }: SmartRuleRowProps) => {
   const choice = (label: string, options: readonly { id: string; label: string }[]) => (
-    <SelectField
-      label={label}
-      isLabelHidden
+    <Select
+      aria-label={label}
       size="sm"
-      options={[...options]}
       value={rule.choice}
-      onSelect={(next) => {
-        onChange({ ...rule, choice: next });
+      onValueChange={(next) => {
+        if (next !== null) {
+          onChange({ ...rule, choice: next });
+        }
       }}
       className="w-40"
-    />
+    >
+      {options.map((option) => (
+        <SelectItem key={option.id} value={option.id}>
+          {option.label}
+        </SelectItem>
+      ))}
+    </Select>
   );
 
   const number = (field: 'first' | 'second', label: string) => (
-    <TextField
-      label={label}
-      isLabelHidden
+    <Input
+      aria-label={label}
       size="sm"
       inputMode="decimal"
       placeholder={label}
@@ -79,18 +83,23 @@ const SmartRuleRow = ({
   };
 
   const picker = (label: string, options: readonly { id: string; label: string }[]) => (
-    <MultiSelectField
-      label={label}
-      isLabelHidden
+    <Select
+      multiple
+      aria-label={label}
       size="sm"
       placeholder={label}
-      options={options}
-      value={rule.picked}
-      onChange={(next) => {
+      value={[...rule.picked]}
+      onValueChange={(next) => {
         onChange({ ...rule, picked: next });
       }}
       className="min-w-40 flex-1"
-    />
+    >
+      {options.map((option) => (
+        <SelectItem key={option.id} value={option.id}>
+          {option.label}
+        </SelectItem>
+      ))}
+    </Select>
   );
 
   const yesOrNo = [
@@ -208,13 +217,11 @@ const SmartRuleRow = ({
   return (
     <li className="flex flex-col gap-1.5 px-3 py-2.5">
       <div className="flex flex-wrap items-center gap-2">
-        <SelectField
-          label={say('screens.smartRules.rule')}
-          isLabelHidden
+        <Select
+          aria-label={say('screens.smartRules.rule')}
           size="sm"
-          options={kinds.map((kind) => ({ id: kind, label: nameSmartRuleKind(kind) }))}
           value={rule.kind}
-          onSelect={(next) => {
+          onValueChange={(next) => {
             const kind = kinds.find((one) => one === next);
 
             if (kind !== undefined && kind !== rule.kind) {
@@ -222,20 +229,24 @@ const SmartRuleRow = ({
             }
           }}
           className="w-44"
-        />
+        >
+          {kinds.map((kind) => (
+            <SelectItem key={kind} value={kind}>
+              {nameSmartRuleKind(kind)}
+            </SelectItem>
+          ))}
+        </Select>
 
         {controlsOf(rule)}
 
         <Button
-          isIconOnly
           variant="ghost"
           size="xs"
+          icon={XIcon}
           label={say('screens.smartRules.removeThisRule')}
           onClick={onRemove}
           className="ms-auto"
-        >
-          <Icon of={XIcon} size={14} />
-        </Button>
+        />
       </div>
 
       {note === null ? null : <p className="text-[0.8125rem] text-text-muted">{note}</p>}

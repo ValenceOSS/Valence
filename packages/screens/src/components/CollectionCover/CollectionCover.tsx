@@ -1,6 +1,6 @@
 import { Layers as LayersIcon } from '@keyline-icons/react';
 import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { collectionArtworkUrl } from '@ValenceClient/collections/fetchCollections';
 import type { CollectionCoverProps } from './CollectionCover.types';
