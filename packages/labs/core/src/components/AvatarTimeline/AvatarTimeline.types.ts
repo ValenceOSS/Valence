@@ -29,10 +29,11 @@ type TimelinePerson = {
   atSeconds: number;
   name: string;
   label: string;
-  face: ReactNode;
+  picture?: string | null | undefined;
+  colour?: string | undefined;
 };
 
-type SharedTimelineProps = {
+type AvatarTimelineProps = {
   label: string;
   durationSeconds: number;
   inSyncSeconds?: number | undefined;
@@ -45,4 +46,4 @@ type SharedTimelineProps = {
   className?: string | undefined;
 };
 
-export type { FaceGroup, FaceOnTimeline, PlacedFace, SharedTimelineProps, TimelinePerson };
+export type { FaceGroup, FaceOnTimeline, PlacedFace, AvatarTimelineProps, TimelinePerson };

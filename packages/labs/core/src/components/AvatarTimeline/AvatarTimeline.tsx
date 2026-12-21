@@ -1,12 +1,14 @@
 import { useState } from 'react';
+import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
 import { AvatarCount } from '@ValenceLabs/core/components/AvatarCount/AvatarCount';
 import { AvatarGroup } from '@ValenceLabs/core/components/AvatarGroup/AvatarGroup';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { useElementWidth } from '@ValenceLabs/core/functions/useElementWidth';
 import { FACE_SIZES } from './FACE_SIZES';
 import { placeFaces } from './placeFaces';
-import type { SharedTimelineProps } from './SharedTimeline.types';
+import type { AvatarTimelineProps } from './AvatarTimeline.types';
 
 const SECONDS_BETWEEN_REPORTS = 1;
 
@@ -51,14 +53,14 @@ const alsoHere = (names: readonly string[]): string =>
  * @param durationSeconds - How long the title is.
  * @param inSyncSeconds - How far apart two people may be and still count as together.
  * @param filledSeconds - How far the bar is filled.
- * @param people - Who is watching, where each has reached and the face drawn for them.
+ * @param people - Who is watching, where each has reached, and the picture and colour of their avatar.
  * @param elapsed - The time so far, as written beneath the start.
  * @param total - The title's length, as written beneath the end.
  * @param status - Anything said between the two times.
  * @param alsoHereLabel - What a folded group's count is read out as, given who it holds.
  * @param className - Extra classes for the caller's own layout.
  */
-const SharedTimeline = ({
+const AvatarTimeline = ({
   label,
   durationSeconds,
   inSyncSeconds = 0,
@@ -69,7 +71,7 @@ const SharedTimeline = ({
   status,
   alsoHereLabel = alsoHere,
   className,
-}: SharedTimelineProps) => {
+}: AvatarTimelineProps) => {
   const { ref: bar, width } = useElementWidth<HTMLDivElement>();
   const isMeasured = width !== null && width > 0;
   const [fanned, setFanned] = useState<string | null>(null);
@@ -115,7 +117,7 @@ const SharedTimeline = ({
     <div
       role="group"
       aria-label={label}
-      className={cn('v-shared-timeline flex flex-col gap-2', className)}
+      className={cn('v-avatar-timeline flex flex-col gap-2', className)}
     >
       <div
         className="pt-14"
@@ -127,10 +129,13 @@ const SharedTimeline = ({
           fan(null);
         }}
       >
-        <div ref={bar} className="relative h-1 w-full rounded-full bg-wash">
-          <span
-            className="absolute inset-0 origin-left rounded-full bg-primary [transition:scale_1s_linear] motion-reduce:transition-none"
-            style={{ scale: `${shareAlong(filledSeconds, durationSeconds).toString()} 1` }}
+        <div ref={bar} className="relative w-full">
+          <Progress
+            label={label}
+            value={Math.min(Math.max(filledSeconds, 0), durationSeconds)}
+            max={durationSeconds}
+            thin
+            full
           />
           {people.map((person, index) => {
             const place = placed[index];
@@ -168,9 +173,16 @@ const SharedTimeline = ({
                   <span
                     role="img"
                     aria-label={person.label}
-                    className="block rounded-full ring-2 ring-raised [corner-shape:round]"
+                    className="block rounded-full [box-shadow:0_0_0_2px_var(--color-raised)] [corner-shape:round]"
                   >
-                    {person.face}
+                    <span aria-hidden="true" className="block">
+                      <Avatar
+                        name={person.name}
+                        src={person.picture ?? null}
+                        colour={person.colour}
+                        tooltip={false}
+                      />
+                    </span>
                   </span>
                 </Tooltip>
               </span>
@@ -199,10 +211,7 @@ const SharedTimeline = ({
                     className="absolute bottom-3 -translate-x-1/2 opacity-100 [transition:left_1s_linear,opacity_var(--bounce-dur)_var(--bounce-ease)] starting:opacity-0 motion-reduce:transition-none"
                     style={{ left: `${left.toString()}px` }}
                   >
-                    <AvatarGroup
-                      label={label}
-                      className="[--ring:var(--color-raised)] [&_.v-avatar]:[--size:28px]"
-                    >
+                    <AvatarGroup label={label} className="[--ring:var(--color-raised)]">
                       {shown.map((person) => (
                         <Tooltip key={person.id} label={person.label}>
                           <span
@@ -210,7 +219,14 @@ const SharedTimeline = ({
                             aria-label={person.label}
                             className="block rounded-full [corner-shape:round]"
                           >
-                            {person.face}
+                            <span aria-hidden="true" className="block">
+                              <Avatar
+                                name={person.name}
+                                src={person.picture ?? null}
+                                colour={person.colour}
+                                tooltip={false}
+                              />
+                            </span>
                           </span>
                         </Tooltip>
                       ))}
@@ -235,6 +251,6 @@ const SharedTimeline = ({
   );
 };
 
-SharedTimeline.displayName = 'SharedTimeline';
+AvatarTimeline.displayName = 'AvatarTimeline';
 
-export { SharedTimeline };
+export { AvatarTimeline };

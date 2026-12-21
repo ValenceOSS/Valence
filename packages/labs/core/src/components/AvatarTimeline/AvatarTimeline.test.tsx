@@ -1,21 +1,19 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { SharedTimeline } from './SharedTimeline';
-
-const face = (initial: string) => <span>{initial}</span>;
+import { AvatarTimeline } from './AvatarTimeline';
 
 const TOGETHER = [
-  { id: 'dan', atSeconds: 600, name: 'Dan', label: 'Dan, at 10:00', face: face('D') },
-  { id: 'sam', atSeconds: 600, name: 'Sam', label: 'Sam, at 10:00', face: face('S') },
+  { id: 'dan', atSeconds: 600, name: 'Dan', label: 'Dan, at 10:00' },
+  { id: 'sam', atSeconds: 600, name: 'Sam', label: 'Sam, at 10:00' },
 ];
 
 const timeline = (
   people = [
-    { id: 'dan', atSeconds: 600, name: 'Dan', label: 'Dan, at 10:00', face: face('D') },
-    { id: 'sam', atSeconds: 1200, name: 'Sam', label: 'Sam, at 20:00', face: face('S') },
+    { id: 'dan', atSeconds: 600, name: 'Dan', label: 'Dan, at 10:00' },
+    { id: 'sam', atSeconds: 1200, name: 'Sam', label: 'Sam, at 20:00' },
   ],
 ) => (
-  <SharedTimeline
+  <AvatarTimeline
     label="Each member’s position in the party"
     durationSeconds={2400}
     filledSeconds={1200}
@@ -25,7 +23,7 @@ const timeline = (
   />
 );
 
-describe('SharedTimeline', () => {
+describe('AvatarTimeline', () => {
   it('names the bar for assistive technology', () => {
     render(timeline());
 
@@ -52,8 +50,8 @@ describe('SharedTimeline', () => {
   it('keeps somebody past the end, or before the start, on the bar', () => {
     render(
       timeline([
-        { id: 'early', atSeconds: -30, name: 'Early', label: 'Early', face: face('E') },
-        { id: 'late', atSeconds: 9000, name: 'Late', label: 'Late', face: face('L') },
+        { id: 'early', atSeconds: -30, name: 'Early', label: 'Early' },
+        { id: 'late', atSeconds: 9000, name: 'Late', label: 'Late' },
       ]),
     );
 
@@ -75,7 +73,6 @@ describe('SharedTimeline', () => {
           atSeconds: 600,
           name: `Person ${index.toString()}`,
           label: `Person ${index.toString()}`,
-          face: face('P'),
         })),
       ),
     );
@@ -95,12 +92,10 @@ describe('SharedTimeline', () => {
   it('first shows somebody at the start wholly on a measured bar, rather than gliding in', () => {
     const offsetWidth = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(300);
 
-    render(
-      timeline([{ id: 'dan', atSeconds: 0, name: 'Dan', label: 'Dan, at 0:00', face: face('D') }]),
-    );
+    render(timeline([{ id: 'dan', atSeconds: 0, name: 'Dan', label: 'Dan, at 0:00' }]));
 
     expect(screen.getByRole('img', { name: 'Dan, at 0:00' }).closest('span[style]')).toHaveStyle({
-      left: '14px',
+      left: '16px',
     });
 
     offsetWidth.mockRestore();
@@ -115,7 +110,7 @@ describe('SharedTimeline', () => {
 
   it('shows a status between the two times', () => {
     render(
-      <SharedTimeline
+      <AvatarTimeline
         label="Each member’s position in the party"
         durationSeconds={2400}
         filledSeconds={1200}
@@ -196,7 +191,7 @@ describe('SharedTimeline', () => {
     const offsetWidth = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(300);
 
     render(
-      <SharedTimeline
+      <AvatarTimeline
         label="Party"
         durationSeconds={2400}
         filledSeconds={600}
@@ -208,7 +203,6 @@ describe('SharedTimeline', () => {
           atSeconds: 600,
           name: `P${index.toString()}`,
           label: `P${index.toString()}`,
-          face: face('P'),
         }))}
       />,
     );
@@ -219,6 +213,6 @@ describe('SharedTimeline', () => {
   });
 
   it('sets a display name so devtools can identify it', () => {
-    expect(SharedTimeline.displayName).toBe('SharedTimeline');
+    expect(AvatarTimeline.displayName).toBe('AvatarTimeline');
   });
 });

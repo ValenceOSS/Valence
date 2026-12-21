@@ -1,20 +1,20 @@
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SharedTimelinePage } from './SharedTimelinePage';
+import { AvatarTimelinePage } from './AvatarTimelinePage';
 
 afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('SharedTimelinePage', () => {
+describe('AvatarTimelinePage', () => {
   it('draws its sections', () => {
-    render(<SharedTimelinePage />);
+    render(<AvatarTimelinePage />);
     expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(0);
   });
 
   it('moves the party along as it plays', () => {
     vi.useFakeTimers();
-    render(<SharedTimelinePage />);
+    render(<AvatarTimelinePage />);
     expect(screen.getAllByText('40:12').length).toBeGreaterThan(0);
     act(() => {
       vi.advanceTimersByTime(1000);
@@ -23,7 +23,7 @@ describe('SharedTimelinePage', () => {
   });
 
   it('writes a time past the hour with hours', () => {
-    render(<SharedTimelinePage />);
+    render(<AvatarTimelinePage />);
     expect(screen.getAllByText('1:56:00').length).toBeGreaterThan(0);
   });
 });

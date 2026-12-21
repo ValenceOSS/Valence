@@ -1,5 +1,5 @@
 import { FACE_SIZES } from './FACE_SIZES';
-import type { FaceGroup, FaceOnTimeline, PlacedFace } from './SharedTimeline.types';
+import type { FaceGroup, FaceOnTimeline, PlacedFace } from './AvatarTimeline.types';
 
 /**
  * Where each face sits on a timeline of a given width: people at about the same point gathered

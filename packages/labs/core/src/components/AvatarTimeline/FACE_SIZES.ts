@@ -1,8 +1,8 @@
 const FACE_SIZES = {
-  face: 28,
-  overlapStep: 18,
+  face: 32,
+  overlapStep: 20,
   fannedStep: 36,
-  together: 26,
+  together: 30,
   mostGathered: 6,
   lift: 10,
   fannedLift: 14,
