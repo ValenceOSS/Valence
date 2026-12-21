@@ -1,6 +1,7 @@
 import { useCallback, useContext, useMemo, useState } from 'react';
 import { SHEET_HOLD } from '@ValenceMobile/components/ASheet/SHEET_HOLD';
 import { PanResponder, StyleSheet, View } from 'react-native';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { LayoutChangeEvent } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { whereAlongTheLine } from './whereAlongTheLine';
@@ -193,7 +194,7 @@ const Slider = ({
           styles.thumb,
           {
             backgroundColor: colour,
-            left: Math.max(width - THUMB, 0) * howFar,
+            left: Math.max(width - THUMB * DRAWN_LARGER, 0) * howFar,
             transform: [{ scale: isHeld ? 1.3 : 1 }],
           },
         ]}

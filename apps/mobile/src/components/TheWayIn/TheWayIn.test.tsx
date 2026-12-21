@@ -116,18 +116,21 @@ describe('TheWayIn', () => {
   it('offers a way to point this phone somewhere else', async () => {
     answering({ profiles: [], splashscreen: null, message: null });
 
+    const onElsewhere = jest.fn();
     const drawn = await render(
       around(
         <TheWayIn
           onPicked={jest.fn()}
           onIn={jest.fn()}
-          onElsewhere={jest.fn()}
+          onElsewhere={onElsewhere}
           onDownloads={jest.fn()}
         />,
       ),
     );
 
-    expect(drawn.getByText('Use a different server')).toBeTruthy();
+    await userEvent.press(drawn.getByRole('button', { name: 'Change server' }));
+
+    expect(onElsewhere).toHaveBeenCalled();
   });
 
   it('tells whoever is listening whose face was picked', async () => {
@@ -151,10 +154,32 @@ describe('TheWayIn', () => {
 
     await userEvent.press(drawn.getByLabelText('Sign in as Dan'));
 
-    expect(onPicked).toHaveBeenCalledWith(A_FACE, expect.anything());
+    expect(onPicked).toHaveBeenCalledWith(A_FACE, 0);
+  });
+
+  it('tells whoever is listening how far down the wall was scrolled when a face was picked', async () => {
+    answering({ profiles: [A_FACE], splashscreen: null, message: null });
+
+    const onPicked = jest.fn();
+    const drawn = await render(
+      around(
+        <TheWayIn
+          onPicked={onPicked}
+          startsAt={240}
+          onIn={jest.fn()}
+          onElsewhere={jest.fn()}
+          onDownloads={jest.fn()}
+        />,
+      ),
+    );
+
+    await userEvent.press(await drawn.findByLabelText('Sign in as Dan'));
+
+    expect(onPicked).toHaveBeenCalledWith(A_FACE, 240);
   });
 
   it('offers a passkey without picking a face first', async () => {
+    installPlatform(aFakePlatform({ serverAddress: () => 'https://valence.example.com' }));
     answering({ profiles: [], splashscreen: null, message: null });
 
     const drawn = await render(
@@ -169,6 +194,24 @@ describe('TheWayIn', () => {
     );
 
     expect(drawn.getByRole('button', { name: 'Sign in with a passkey' })).toBeTruthy();
+  });
+
+  it('offers no passkey where the server is reached by an IP address', async () => {
+    answering({ profiles: [], splashscreen: null, message: null });
+
+    const drawn = await render(
+      around(
+        <TheWayIn
+          onPicked={jest.fn()}
+          onIn={jest.fn()}
+          onElsewhere={jest.fn()}
+          onDownloads={jest.fn()}
+        />,
+      ),
+    );
+
+    expect(drawn.queryByRole('button', { name: 'Sign in with a passkey' })).toBeNull();
+    expect(drawn.getByRole('button', { name: 'Change server' })).toBeTruthy();
   });
 
   it('offers the downloads where the server did not answer and the phone keeps only music', async () => {

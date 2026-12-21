@@ -33,7 +33,7 @@ const COULD_NOT = 'Couldn’t do that. Try again in a moment.';
 
 const refuseWith = (
   status: number,
-  body: { error: string; needs?: 'pin' | 'newPin' | 'newPinWithPassword' },
+  body: { error: string; code?: string; needs?: 'pin' | 'newPin' | 'newPinWithPassword' },
 ) => {
   fetchMock.mockResolvedValue(Response.json(body, { status }));
 };
@@ -119,6 +119,35 @@ describe('chooseProfile', () => {
     await expect(chooseProfile('kid')).resolves.toEqual({
       kind: 'needsNewPin',
       reason: 'Choose a PIN for this profile.',
+    });
+  });
+
+  it('asks for a new PIN where a server that does not say what it needs asks for one in so many words', async () => {
+    refuseWith(403, { error: 'Choose a new PIN.', code: 'error.profiles.chooseANewPin' });
+
+    await expect(chooseProfile('child', { password: 'secret' }, true)).resolves.toEqual({
+      kind: 'needsNewPin',
+      reason: 'Choose a new PIN.',
+    });
+  });
+
+  it('asks for a new PIN where a server wants one of four digits', async () => {
+    refuseWith(400, {
+      error: 'Choose a PIN of four digits.',
+      code: 'error.profiles.chooseAFourDigitPin',
+    });
+
+    await expect(chooseProfile('child', { password: 'secret', newPin: '123456' })).resolves.toEqual(
+      { kind: 'needsNewPin', reason: 'Choose a PIN of four digits.' },
+    );
+  });
+
+  it('refuses where a refusal names some other code', async () => {
+    refuseWith(403, { error: 'That password isn’t right.', code: 'error.profiles.wrongPassword' });
+
+    await expect(chooseProfile('child', { password: 'wrong' }, true)).resolves.toEqual({
+      kind: 'refused',
+      reason: 'That password isn’t right.',
     });
   });
 

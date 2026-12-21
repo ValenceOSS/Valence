@@ -206,7 +206,7 @@ describe('SignedIn', () => {
 
     renderTheApp();
 
-    expect(await screen.findByText('Who’s watching?')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Operator’s profiles' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Sam/ })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Sections' })).not.toBeInTheDocument();
   });
@@ -219,7 +219,7 @@ describe('SignedIn', () => {
 
     renderTheApp();
 
-    expect(await screen.findByText('Who’s watching?')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Operator’s profiles' })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Sections' })).not.toBeInTheDocument();
   });
 
@@ -229,7 +229,7 @@ describe('SignedIn', () => {
     renderTheApp();
 
     expect(await screen.findByRole('navigation', { name: 'Sections' })).toBeInTheDocument();
-    expect(screen.queryByText('Who’s watching?')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Operator’s profiles' })).not.toBeInTheDocument();
   });
 
   it('shows only that screen time is up, in place of the pages, once it is', async () => {

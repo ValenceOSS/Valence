@@ -60,13 +60,12 @@ describe('ScreenTimeIsUp', () => {
     expect(screen.getByText(/^Bedtime ends at /u)).toBeInTheDocument();
   });
 
-  it('gives more time with the owner’s PIN', async () => {
+  it('gives more time once the owner’s PIN is typed in full', async () => {
     const { readAgain, actor } = draw();
 
     await actor.click(screen.getByRole('button', { name: 'Add time' }));
     await actor.click(screen.getByRole('button', { name: '30 min' }));
     await actor.type(screen.getByLabelText('Owner’s PIN'), '1234');
-    await actor.click(screen.getByRole('button', { name: 'Give the time' }));
 
     await waitFor(() => {
       expect(readAgain).toHaveBeenCalledWith({ queryKey: ['screenTime'] });
@@ -85,7 +84,6 @@ describe('ScreenTimeIsUp', () => {
     await actor.click(await screen.findByRole('button', { name: 'Hours' }));
     await actor.click(await screen.findByRole('menuitemradio', { name: '2 h' }));
     await actor.type(screen.getByLabelText('Owner’s PIN'), '1234');
-    await actor.click(screen.getByRole('button', { name: 'Give the time' }));
 
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledWith(
@@ -143,7 +141,6 @@ describe('ScreenTimeIsUp', () => {
 
     await actor.click(screen.getByRole('button', { name: 'Add time' }));
     await actor.type(screen.getByLabelText('Owner’s PIN'), '9999');
-    await actor.click(screen.getByRole('button', { name: 'Give the time' }));
 
     expect(await screen.findByText('That isn’t the right PIN.')).toBeInTheDocument();
     expect(readAgain).not.toHaveBeenCalled();

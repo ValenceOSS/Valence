@@ -23,7 +23,7 @@ const aViewing = (
   isFinished,
 });
 
-const drawWith = (viewings: Viewing[], onOpen = jest.fn()) => {
+const drawWith = (viewings: Viewing[], onOpen = jest.fn(), onFocus = jest.fn()) => {
   const cache = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
   });
@@ -32,7 +32,7 @@ const drawWith = (viewings: Viewing[], onOpen = jest.fn()) => {
 
   return render(
     <QueryClientProvider client={cache}>
-      <YourHistory onOpen={onOpen} onFocus={jest.fn()} onLight={jest.fn()} />
+      <YourHistory onOpen={onOpen} onFocus={onFocus} isReady />
     </QueryClientProvider>,
   );
 };
@@ -41,7 +41,27 @@ describe('YourHistory', () => {
   it('draws nothing where nothing has been watched', async () => {
     const drawn = await drawWith([]);
 
-    expect(drawn.queryByText('Watch history')).toBeNull();
+    expect(drawn.toJSON()).toBeNull();
+  });
+
+  it('shows only the shape of its cards while the remote is passing', async () => {
+    const cache = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
+    });
+
+    cache.setQueryData(viewingQueries.history().queryKey, {
+      pages: [[aViewing('1', 'Arrival', null, true)]],
+      pageParams: [0],
+    });
+
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <YourHistory onOpen={jest.fn()} onFocus={jest.fn()} isReady={false} />
+      </QueryClientProvider>,
+    );
+
+    expect(drawn.queryByText('Arrival')).toBeNull();
+    expect(drawn.toJSON()).not.toBeNull();
   });
 
   it('names a film, and an episode by its programme, opening each, a programme by its series', async () => {
@@ -50,8 +70,6 @@ describe('YourHistory', () => {
       [aViewing('1', 'Arrival', null, true), aViewing('2', 'Half Loop', 'Severance')],
       onOpen,
     );
-
-    expect(drawn.getByText('Watch history')).toBeTruthy();
 
     await userEvent.press(drawn.getByText('Arrival'));
 
@@ -85,26 +103,13 @@ describe('YourHistory', () => {
     expect(drawn.queryByText(/^Half Loop · /u)).toBeNull();
   });
 
-  it('lights the page with the programme of the card the remote rests on', async () => {
-    const onLight = jest.fn();
-    const cache = new QueryClient({
-      defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
-    });
-
-    cache.setQueryData(viewingQueries.history().queryKey, {
-      pages: [[aViewing('2', 'Half Loop', 'Severance')]],
-      pageParams: [0],
-    });
-
-    const drawn = await render(
-      <QueryClientProvider client={cache}>
-        <YourHistory onOpen={jest.fn()} onFocus={jest.fn()} onLight={onLight} />
-      </QueryClientProvider>,
-    );
+  it('says when the remote comes onto the list', async () => {
+    const onFocus = jest.fn();
+    const drawn = await drawWith([aViewing('2', 'Half Loop', 'Severance')], jest.fn(), onFocus);
 
     await fireEvent(drawn.getByLabelText(/^Severance, /u), 'focus');
 
-    expect(onLight).toHaveBeenCalledWith('/api/media/media-2/image/backdrop?of=title&size=medium');
+    expect(onFocus).toHaveBeenCalled();
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -4,7 +4,7 @@ const FRESH_FOR_MS = 60_000;
 
 const ORIGIN = /^https?:\/\/[^/?#]*/iu;
 
-const held = new Map<string, { header: string; readAt: number }>();
+const held = new Map<string, { header: string | null; readAt: number }>();
 
 const asking = new Map<string, Promise<string | null>>();
 
@@ -36,7 +36,8 @@ const heldNow = (address: string): string | null | undefined => {
 
 /**
  * Reads the jar for the server an address is on, unless it was read lately, keeping the answer for
- * every picture after it and telling those already drawn where it changed.
+ * every picture after it, an empty jar as much as a full one, and telling those already drawn where
+ * it changed.
  *
  * @param address - Where something is about to be fetched from.
  * @returns The header to send, or nothing where the phone holds no cookies for that server.
@@ -72,13 +73,9 @@ const askTheJar = (address: string): Promise<string | null> => {
 
       const was = held.get(origin)?.header;
 
-      if (header === null) {
-        held.delete(origin);
-      } else {
-        held.set(origin, { header, readAt: Date.now() });
-      }
+      held.set(origin, { header, readAt: Date.now() });
 
-      if (was !== (header ?? undefined)) {
+      if (was !== header) {
         tellEveryone();
       }
 

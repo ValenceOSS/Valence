@@ -15,6 +15,7 @@ import type { ARowBlockProps } from './ARowBlock.types';
 const styles = StyleSheet.create({
   badge: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   picture: { borderRadius: 8, height: 44, width: 44 },
+  carded: { minHeight: 52, paddingHorizontal: 16, paddingVertical: 10 },
   row: { alignItems: 'center', flexDirection: 'row', gap: 12, minHeight: 48, paddingVertical: 6 },
   words: { flex: 1, gap: 2 },
 });
@@ -28,12 +29,14 @@ const styles = StyleSheet.create({
  * @param pluginId - The plugin, whose pictures it may show.
  * @param onAct - Told the row was pressed.
  * @param isActing - Whether a press is still being carried out.
+ * @param isCarded - Whether it sits in a card, inset from its edge and pressed as a whole, what it
+ *   does said at its end rather than on a button of its own.
  */
-const ARowBlock = ({ row, pluginId, onAct, isActing }: ARowBlockProps) => {
+const ARowBlock = ({ row, pluginId, onAct, isActing, isCarded = false }: ARowBlockProps) => {
   const colours = useTheColours();
   const action = row.action;
   const inner = (
-    <View style={styles.row}>
+    <View style={[styles.row, isCarded && styles.carded]}>
       {row.image === undefined ? (
         row.icon === undefined ? null : (
           <Icon of={glyphFor(Keyline, row.icon)} size={22} colour={colours.text} />
@@ -62,8 +65,11 @@ const ARowBlock = ({ row, pluginId, onAct, isActing }: ARowBlockProps) => {
         </View>
       )}
 
-      {action === undefined ? null : row.actionLabel === undefined ? (
-        <Icon of={ChevronRight} size={18} colour={colours.textMuted} />
+      {action === undefined ? null : row.actionLabel === undefined || isCarded ? (
+        <>
+          {row.actionLabel === undefined ? null : <Words tone="muted">{row.actionLabel}</Words>}
+          <Icon of={ChevronRight} size={18} colour={colours.textMuted} />
+        </>
       ) : (
         <Button
           tone="quiet"
@@ -79,12 +85,12 @@ const ARowBlock = ({ row, pluginId, onAct, isActing }: ARowBlockProps) => {
     </View>
   );
 
-  return action === undefined || row.actionLabel !== undefined ? (
+  return action === undefined || (row.actionLabel !== undefined && !isCarded) ? (
     inner
   ) : (
     <Button
       tone="bare"
-      label={row.label}
+      label={row.actionLabel === undefined ? row.label : `${row.actionLabel}, ${row.label}`}
       isDisabled={isActing}
       onPress={() => {
         onAct(action);

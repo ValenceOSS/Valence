@@ -333,6 +333,7 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
         failure: null,
         keptAt: already?.keptAt ?? needs.now(),
         hasPoster: already?.hasPoster ?? false,
+        hasStill: already?.hasStill ?? false,
         hasTrickplay: already?.hasTrickplay ?? false,
       };
 

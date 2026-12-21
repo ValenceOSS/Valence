@@ -209,7 +209,7 @@ const Desktop = () => {
                 setServer(null);
               }}
             >
-              {say('common.useADifferentServer')}
+              {say('common.changeServerButton')}
             </Button>
           }
         />

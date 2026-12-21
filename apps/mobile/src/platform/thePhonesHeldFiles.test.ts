@@ -342,6 +342,7 @@ describe('thePhonesHeldFiles', () => {
             failure: null,
             keptAt: '2026-09-24T00:00:00.000Z',
             hasPoster: false,
+            hasStill: false,
             hasTrickplay: false,
           },
         ],

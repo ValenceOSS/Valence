@@ -43,9 +43,9 @@ const styles = StyleSheet.create({
  * small spinner after its words, as the web's does.
  *
  * On a dark page, or on a card that says what colour it is, the coloured kinds sit on a fill that
- * answers what is beneath them — a faint light one on near black, a see-through dark one on a colour
- * of its own — so the word reads on anything, as the web's badges over artwork do. On a plain light
- * page they keep their soft tints.
+ * answers what is beneath them — a faint light one on near black, a see-through dark one on a
+ * colour of its own — so the word reads on anything, as the web's badges over artwork do. On a
+ * plain light page they keep their soft tints.
  *
  * @param children - What it says.
  * @param tone - How it is coloured.
@@ -101,12 +101,11 @@ const ABadge = ({ children, tone = 'plain', icon, isLarge = false }: ABadgeProps
   return (
     <View
       style={[
-        styles.badge,
-        isLarge && styles.large,
+        [styles.badge, isLarge && styles.large],
         { backgroundColor: drawn.background, borderColor: drawn.border },
       ]}
     >
-      <Text style={[styles.words, isLarge && styles.largeWords, { color: drawn.ink }]}>
+      <Text style={[[styles.words, isLarge && styles.largeWords], { color: drawn.ink }]}>
         {children}
       </Text>
       {icon !== undefined ? (

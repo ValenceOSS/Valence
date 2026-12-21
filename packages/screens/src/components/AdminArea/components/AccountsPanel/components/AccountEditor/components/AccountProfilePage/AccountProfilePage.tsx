@@ -16,6 +16,7 @@ import { NAME_MAX, PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfi
 import { setAccountAvatar } from '@ValenceClient/admin/fetchAccounts';
 import { notify } from '@ValenceUI/notify';
 import { ColourRail } from '@ValenceScreens/components/ColourRail/ColourRail';
+import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
 import { useSettlingColour } from '@ValenceScreens/profiles/useSettlingColour';
 import { say } from '@ValenceI18n/say';
 import type { AccountProfilePageProps } from './AccountProfilePage.types';
@@ -134,7 +135,8 @@ const AccountProfilePage = ({
               />
             </div>
 
-            {onChangeFace === null ? null : (
+            {onChangeFace === null ||
+            (account.face !== null && isColouredByItsPicture(account.face.avatar)) ? null : (
               <ColourRail
                 value={colour ?? faceColour ?? PROFILE_COLOURS[0]}
                 onChange={chooseColour}

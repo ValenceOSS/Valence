@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '@ValenceTv/components/Button/Button';
 import { QrCode } from '@ValenceTv/components/QrCode/QrCode';
+import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ScanToConnectProps } from './ScanToConnect.types';
 import { say } from '@ValenceI18n/say';
@@ -20,9 +21,15 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    lineHeight: lineFor(tokens.type.heading),
     fontWeight: '700',
   },
-  step: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  step: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
+  },
 });
 
 /**

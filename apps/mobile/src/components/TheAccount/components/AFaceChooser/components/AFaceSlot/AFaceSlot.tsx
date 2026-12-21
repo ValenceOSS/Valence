@@ -56,7 +56,7 @@ const AFaceSlot = ({ at, scrolled, wide, side, profile, isHidden }: AFaceSlotPro
           },
         ]}
       >
-        <AFace profile={profile} side={side} />
+        <AFace profile={profile} side={side} isBare />
       </Animated.View>
     </View>
   );

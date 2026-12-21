@@ -1,15 +1,18 @@
+import { RotateCcw, Server } from '@keyline-icons/react-native';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
+import { RequestFailed } from '@ValenceClient/query/RequestFailed';
 import { Face } from '@ValenceTv/components/Face/Face';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { WayInBackdrop } from '@ValenceTv/components/WayInBackdrop/WayInBackdrop';
+import { Rising } from '@ValenceTv/components/Rising/Rising';
 import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
 import { whereOnScreen } from '@ValenceTv/layout/whereOnScreen';
 import { useReportSpot } from '@ValenceTv/layout/useReportSpot';
 import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { Button } from '@ValenceTv/components/Button/Button';
+import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
+import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import { PhoneSignIn } from '@ValenceTv/components/PhoneSignIn/PhoneSignIn';
@@ -24,8 +27,6 @@ const FACE_SIZE = 200;
 
 const MARK = { width: 110, height: 80 };
 
-const STAGGER_MS = 70;
-
 const STAGGERED = 8;
 
 /**
@@ -34,29 +35,36 @@ const STAGGERED = 8;
  * rising into place one after another, and the server named at the foot of the screen. The buttons
  * beneath catch the remote across the whole width, so pressing down from any face reaches them.
  *
+ * Whatever the household wrote to greet people is said under the question, in its own colour.
+ *
  * Picking a face asks for its password, with signing in from a phone offered beside it. Where the
  * server keeps its household to itself there are no faces to pick, and the screen asks for a phone
- * straight away instead.
+ * straight away instead. A server that cannot be reached can be asked again.
  *
  * @param onChoose - Told which face was picked, and where it and Valence's mark were on the screen,
  *   for them to fly from.
+ * @param onLitBy - Told the colour of the face the remote is on, for the screen to be lit by.
  * @param onSignedIn - Told once somebody has signed in from a phone, where there are no faces.
  * @param onChangeServer - Told when somebody wants a different Valence.
  */
-const WhoIsWatching = ({ onChoose, onSignedIn, onChangeServer }: WhoIsWatchingProps) => {
+const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsWatchingProps) => {
   const isDemoServer = useIsDemoServer();
   const wayIn = useQuery(sessionQueries.wayIn());
   const profiles = wayIn.data?.profiles ?? [];
-  const isHidden = wayIn.isSuccess && profiles.length === 0;
+  const isKeptPrivate =
+    wayIn.error instanceof RequestFailed &&
+    (wayIn.error.status === 401 || wayIn.error.status === 403);
+  const isHidden = (wayIn.isSuccess && profiles.length === 0) || isKeptPrivate;
+  const isAway = wayIn.isError && !isKeptPrivate;
+  const message = isHidden || isAway ? null : (wayIn.data?.message ?? null);
+  const mayChangeServer = canChangeServer();
   const faces = useRef(new Map<string, View>());
   const { ref: holdMark, whereNow: whereMarkIs } = useReportSpot();
   const origin = theServersOrigin();
 
   return (
     <View style={styles.screen}>
-      <WayInBackdrop />
-
-      <FadeIn isFilling={false}>
+      <Rising>
         <View style={styles.top}>
           <View ref={holdMark} collapsable={false}>
             <LayersMark width={MARK.width} height={MARK.height} />
@@ -64,16 +72,23 @@ const WhoIsWatching = ({ onChoose, onSignedIn, onChangeServer }: WhoIsWatchingPr
           <Text style={styles.title}>
             {isHidden ? say('common.signInWithYourPhone') : say('common.whoIsWatching')}
           </Text>
+          {message === null ? null : (
+            <Text
+              style={[styles.message, message.colour === null ? null : { color: message.colour }]}
+            >
+              {message.text}
+            </Text>
+          )}
           {isDemoServer ? <Text style={styles.demo}>{say('common.demoMode')}</Text> : null}
         </View>
-      </FadeIn>
+      </Rising>
 
       {wayIn.isPending ? (
         <ActivityIndicator size="large" color={tokens.colours.text} />
-      ) : wayIn.isError ? (
-        <Text style={styles.problem}>{say('tv.whoIsWatching.thisValenceCouldNotBeReached')}</Text>
       ) : isHidden ? (
         <PhoneSignIn onSignedIn={onSignedIn} />
+      ) : isAway ? (
+        <Text style={styles.problem}>{say('tv.whoIsWatching.thisValenceCouldNotBeReached')}</Text>
       ) : (
         <FlatList
           horizontal
@@ -83,10 +98,13 @@ const WhoIsWatching = ({ onChoose, onSignedIn, onChangeServer }: WhoIsWatchingPr
           contentContainerStyle={styles.facesInside}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item, index }) => (
-            <FadeIn isFilling={false} delayMs={STAGGER_MS * Math.min(index, STAGGERED)}>
+            <Rising turn={1 + Math.min(index, STAGGERED)}>
               <Focusable
                 label={item.name}
                 hasPreferredFocus={index === 0}
+                onFocus={() => {
+                  onLitBy(item.colour);
+                }}
                 onPress={() => {
                   const face = faces.current.get(item.id);
 
@@ -116,21 +134,38 @@ const WhoIsWatching = ({ onChoose, onSignedIn, onChangeServer }: WhoIsWatchingPr
                   </View>
                 )}
               </Focusable>
-            </FadeIn>
+            </Rising>
           )}
         />
       )}
 
-      {canChangeServer() ? (
-        <FadeIn isFilling={false} delayMs={STAGGER_MS * STAGGERED}>
+      {isAway || mayChangeServer ? (
+        <Rising turn={1 + STAGGERED}>
           <FocusGuide isRemembering style={styles.actions}>
-            <Button
-              label={say('common.useADifferentServer')}
-              variant="ghost"
-              onPress={onChangeServer}
-            />
+            {isAway ? (
+              <Button
+                label={say('common.tryAgain')}
+                icon={RotateCcw}
+                isIconAfter
+                variant="secondary"
+                hasPreferredFocus
+                onPress={() => {
+                  void wayIn.refetch();
+                }}
+              />
+            ) : null}
+            {mayChangeServer ? (
+              <Button
+                label={say('common.changeServerButton')}
+                icon={Server}
+                isIconAfter
+                isPill
+                variant="soft"
+                onPress={onChangeServer}
+              />
+            ) : null}
           </FocusGuide>
-        </FadeIn>
+        </Rising>
       ) : null}
 
       <Text style={styles.footer}>
@@ -158,13 +193,23 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
+    lineHeight: lineFor(tokens.type.hero),
     fontWeight: '700',
     textAlign: 'center',
   },
+  message: {
+    fontFamily: FONT_FAMILIES.sans,
+    ...OVER_THE_LIGHTS,
+    fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
+    textAlign: 'center',
+    maxWidth: 1200,
+  },
   demo: {
     fontFamily: FONT_FAMILIES.sans,
-    color: tokens.colours.muted,
+    ...OVER_THE_LIGHTS,
     fontSize: tokens.type.small,
+    lineHeight: lineFor(tokens.type.small),
     fontWeight: '600',
     letterSpacing: 1,
     marginTop: tokens.space.sm,
@@ -173,8 +218,9 @@ const styles = StyleSheet.create({
   },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
-    color: tokens.colours.muted,
+    ...OVER_THE_LIGHTS,
     fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
     textAlign: 'center',
   },
   faces: { flexGrow: 0 },
@@ -186,7 +232,12 @@ const styles = StyleSheet.create({
     paddingVertical: 30,
   },
   person: { alignItems: 'center', gap: tokens.space.sm, width: FACE_SIZE + 20 },
-  name: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    ...OVER_THE_LIGHTS,
+    fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
+  },
   nameFocused: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontWeight: '600' },
   actions: { flexDirection: 'row', justifyContent: 'center', gap: tokens.space.md },
   footer: {
@@ -194,8 +245,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: tokens.space.lg,
     alignSelf: 'center',
-    color: tokens.colours.muted,
+    ...OVER_THE_LIGHTS,
     fontSize: tokens.type.small - 4,
+    lineHeight: lineFor(tokens.type.small - 4),
   },
 });
 

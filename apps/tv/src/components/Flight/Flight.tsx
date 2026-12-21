@@ -7,6 +7,10 @@ const FLIES_MS = 450;
 
 const GIVES_UP_MS = 1500;
 
+const LOOK_GOES_FROM = 0.4;
+
+const LOOK_ARRIVES_BY = 0.6;
+
 /**
  * Something flying from where it was to where it belongs on the next screen, as the web and the
  * desktop app move somebody's face and Valence's mark between the screens of the way in: from the
@@ -20,9 +24,13 @@ const GIVES_UP_MS = 1500;
  * @param from - Where it starts.
  * @param to - Where it lands, once that is known.
  * @param onLanded - Told when it has arrived, so what is waiting there can show itself.
+ * @param landsAs - How it looks where it lands, drawn at the size it is given, its size there before
+ *   focus lifts it by the lift given. It fades in over the flight as the look it set off with fades
+ *   out, the one a little behind the other so the picture never dims, and nothing changes as it is
+ *   swapped for what was waiting.
  * @param children - What flies, drawn at the size it starts from.
  */
-const Flight = ({ from, to, onLanded, children }: FlightProps) => {
+const Flight = ({ from, to, onLanded, landsAs, children }: FlightProps) => {
   const [flown] = useState(() => new Animated.Value(0));
   const isStill = useKeepsStill();
 
@@ -71,7 +79,40 @@ const Flight = ({ from, to, onLanded, children }: FlightProps) => {
         },
       ]}
     >
-      {children}
+      {landsAs === undefined ? (
+        children
+      ) : (
+        <Animated.View
+          style={{
+            opacity: flown.interpolate({
+              inputRange: [0, LOOK_GOES_FROM, 1],
+              outputRange: [1, 1, 0],
+            }),
+          }}
+        >
+          {children}
+        </Animated.View>
+      )}
+      {to === null || landsAs === undefined ? null : (
+        <Animated.View
+          style={[
+            styles.landing,
+            {
+              width: to.width / landsAs.lift,
+              height: to.height / landsAs.lift,
+              left: (from.width - to.width / landsAs.lift) / 2,
+              top: (from.height - to.height / landsAs.lift) / 2,
+              opacity: flown.interpolate({
+                inputRange: [0, LOOK_ARRIVES_BY, 1],
+                outputRange: [0, 1, 1],
+              }),
+              transform: [{ scale: (from.width * landsAs.lift) / to.width }],
+            },
+          ]}
+        >
+          {landsAs.look(to.width / landsAs.lift)}
+        </Animated.View>
+      )}
     </Animated.View>
   );
 };
@@ -80,6 +121,7 @@ Flight.displayName = 'Flight';
 
 const styles = StyleSheet.create({
   flying: { position: 'absolute' },
+  landing: { position: 'absolute' },
 });
 
 export { Flight };

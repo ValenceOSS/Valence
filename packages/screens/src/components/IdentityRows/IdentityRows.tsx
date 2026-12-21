@@ -10,6 +10,7 @@ import { NAME_MAX, PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfi
 import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
 import { KeptFaceEditor } from '@ValenceScreens/components/KeptFaceEditor/KeptFaceEditor';
 import { ColourRail } from '@ValenceScreens/components/ColourRail/ColourRail';
+import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
 import { useSettlingColour } from '@ValenceScreens/profiles/useSettlingColour';
 import { say } from '@ValenceI18n/say';
 import type { IdentityRowsProps } from './IdentityRows.types';
@@ -109,14 +110,16 @@ const IdentityRows = ({ onKept }: IdentityRowsProps) => {
         />
       </div>
 
-      <ColourRail
-        value={colour ?? profile?.colour ?? PROFILE_COLOURS[3]}
-        onChange={(next) => {
-          if (profile !== null) {
-            chooseColour(next);
-          }
-        }}
-      />
+      {profile !== null && isColouredByItsPicture(profile.avatar) ? null : (
+        <ColourRail
+          value={colour ?? profile?.colour ?? PROFILE_COLOURS[3]}
+          onChange={(next) => {
+            if (profile !== null) {
+              chooseColour(next);
+            }
+          }}
+        />
+      )}
 
       {profile === null ? null : (
         <KeptFaceEditor

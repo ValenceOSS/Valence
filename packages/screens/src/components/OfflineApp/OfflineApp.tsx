@@ -94,7 +94,7 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
                 }}
               >
                 <Icon of={ServerIcon} size={15} />
-                {say('screens.offlineApp.changeServer')}
+                {say('common.changeServerButton')}
               </Button>
             )}
 

@@ -23,6 +23,10 @@ beforeEach(() => {
   jest.mocked(isAValence).mockResolvedValue(true);
 });
 
+afterEach(() => {
+  jest.restoreAllMocks();
+});
+
 describe('ChooseServer', () => {
   it('asks which Valence this is and keeps looking while it has heard of none', async () => {
     const drawn = await render(<ChooseServer onChosen={jest.fn()} />);
@@ -102,7 +106,7 @@ describe('ChooseServer', () => {
     });
   });
 
-  it('falls back to plain http for an address typed without one, as a server at home often is', async () => {
+  it('tries plain http first for an address on this network, as a server at home has no certificate', async () => {
     jest
       .mocked(isAValence)
       .mockImplementation((address) => Promise.resolve(address.startsWith('http:')));
@@ -116,7 +120,25 @@ describe('ChooseServer', () => {
     await waitFor(() => {
       expect(onChosen).toHaveBeenCalledWith('http://10.0.2.2:8420');
     });
-    expect(isAValence).toHaveBeenCalledWith('https://10.0.2.2:8420');
+    expect(isAValence).toHaveBeenCalledTimes(1);
+  });
+
+  it('tries https first for a name somebody registered, falling back to plain http', async () => {
+    jest.spyOn(global, 'fetch').mockRejectedValue(new Error('offline'));
+    jest
+      .mocked(isAValence)
+      .mockImplementation((address) => Promise.resolve(address.startsWith('http:')));
+    const onChosen = jest.fn();
+    const drawn = await render(<ChooseServer onChosen={onChosen} />);
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Another address, Enter address' }));
+    await userEvent.type(drawn.getByPlaceholderText('192.168.1.10:8420'), 'valence.example');
+    await userEvent.press(drawn.getByRole('button', { name: 'Connect' }));
+
+    await waitFor(() => {
+      expect(onChosen).toHaveBeenCalledWith('http://valence.example');
+    });
+    expect(isAValence).toHaveBeenNthCalledWith(1, 'https://valence.example');
   });
 
   it('asks only the scheme typed, where one is', async () => {

@@ -77,7 +77,7 @@ describe('TheWhileWatching', () => {
     jest.mocked(useServerHas).mockImplementation((feature) => feature !== 'playback.skipsIntros');
     const drawn = await render(<TheWhileWatching />, { wrapper: CacheScope });
 
-    await drawn.findByText('Playback');
+    await drawn.findByText('Ask if you’re still watching');
 
     expect(drawn.queryByLabelText('Skip intros automatically')).toBeNull();
   });
@@ -86,7 +86,7 @@ describe('TheWhileWatching', () => {
     jest.mocked(useHasLinkedServers).mockReturnValue(false);
     const drawn = await render(<TheWhileWatching />, { wrapper: CacheScope });
 
-    await drawn.findByText('Playback');
+    await drawn.findByText('Ask if you’re still watching');
 
     expect(drawn.queryByLabelText('Prefer the best version')).toBeNull();
     expect(drawn.getByLabelText('Skip intros automatically')).toBeTruthy();
@@ -95,7 +95,7 @@ describe('TheWhileWatching', () => {
   it('leaves the seasonal rows to the home page', async () => {
     const drawn = await render(<TheWhileWatching />, { wrapper: CacheScope });
 
-    await drawn.findByText('Playback');
+    await drawn.findByText('Ask if you’re still watching');
 
     expect(drawn.queryByLabelText('Seasonal rows')).toBeNull();
   });

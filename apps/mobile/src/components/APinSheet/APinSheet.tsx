@@ -1,29 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Lock } from '@keyline-icons/react-native';
-import { isAPin } from '@ValenceContracts/functions/isAPin';
+import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
 import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
+import { APinEntry } from '@ValenceMobile/components/APinEntry/APinEntry';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { APinSheetProps } from './APinSheet.types';
 import { say } from '@ValenceI18n/say';
+
+const KEPT_FOR = 420;
 
 const styles = StyleSheet.create({
   whole: { gap: 12, paddingBottom: 12 },
 });
 
 /**
- * Keeps only the digits of what was typed, as many as a PIN may have.
- *
- * @param typed - What was typed.
- * @returns The digits.
- */
-const digitsOf = (typed: string): string => typed.replace(/\D/gu, '').slice(0, 8);
-
-/**
- * A sheet that asks for a new PIN twice, as choosing one on the faces does, and keeps it once both
- * match, saying why it was refused where it was.
+ * A sheet that asks for a new PIN twice on the pad, as choosing one on the faces does, and keeps it
+ * once both match, saying why it was refused where it was. A PIN kept swells its dots a moment
+ * before the sheet goes. Each time it opens it starts afresh, and an answer that comes after it was
+ * put away is ignored.
  *
  * @param isOpen - Whether it is showing.
  * @param title - What the PIN is for.
@@ -32,36 +26,81 @@ const digitsOf = (typed: string): string => typed.replace(/\D/gu, '').slice(0, 8
  * @param onSet - Keeps the PIN, saying why it was refused, or null where it was kept.
  */
 const APinSheet = ({ isOpen, title, why, onClose, onSet }: APinSheetProps) => {
-  const [pin, setPin] = useState('');
-  const [again, setAgain] = useState('');
+  const choosing = useChoosingAPin();
+  const { reset: startChoosingAgain } = choosing;
   const [problem, setProblem] = useState<string | null>(null);
   const [isSetting, setIsSetting] = useState(false);
-  const canSet = isAPin(pin) && pin === again && !isSetting;
+  const [isKept, setIsKept] = useState(false);
+  const [refusals, setRefusals] = useState(0);
+  const answering = useRef(0);
+  const keeping = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      return;
+    }
+
+    answering.current += 1;
+    startChoosingAgain();
+    setProblem(null);
+    setIsSetting(false);
+    setIsKept(false);
+    setRefusals(0);
+  }, [isOpen, startChoosingAgain]);
+
+  useEffect(
+    () => () => {
+      if (keeping.current !== null) {
+        clearTimeout(keeping.current);
+      }
+    },
+    [],
+  );
 
   const close = () => {
-    setPin('');
-    setAgain('');
+    if (keeping.current !== null) {
+      clearTimeout(keeping.current);
+      keeping.current = null;
+    }
+
+    choosing.reset();
     setProblem(null);
+    setIsKept(false);
     onClose();
   };
 
-  const set = () => {
-    if (!canSet) {
+  const set = (typed: string) => {
+    const pin = choosing.full(typed);
+
+    if (pin === null) {
       return;
     }
 
     setIsSetting(true);
     setProblem(null);
+
+    const asked = answering.current;
+
     void onSet(pin).then((refused) => {
+      if (asked !== answering.current) {
+        return;
+      }
+
       setIsSetting(false);
 
       if (refused !== null) {
+        choosing.reset();
         setProblem(refused);
+        setRefusals((made) => made + 1);
 
         return;
       }
 
-      close();
+      setIsKept(true);
+      keeping.current = setTimeout(() => {
+        keeping.current = null;
+        close();
+      }, KEPT_FOR);
     });
   };
 
@@ -70,39 +109,26 @@ const APinSheet = ({ isOpen, title, why, onClose, onSet }: APinSheetProps) => {
       <View style={styles.whole}>
         {why === undefined ? null : <Words tone="muted">{why}</Words>}
 
-        <TextField
-          label={say('screens.whoIsWatching.newPin')}
-          value={pin}
+        <APinEntry
+          label={
+            choosing.isAgain
+              ? say('screens.whoIsWatching.typeThePinAgain')
+              : say('screens.whoIsWatching.newPin')
+          }
+          value={choosing.typed}
           onValueChange={(typed) => {
-            setPin(digitsOf(typed));
+            setProblem(null);
+            choosing.type(typed);
           }}
-          placeholder={say('screens.whoIsWatching.fourToEightDigits')}
-          keyboard="code"
-          isSecret
-          onSubmit={set}
+          onFull={set}
+          error={
+            problem ??
+            (choosing.isMismatched ? say('screens.whoIsWatching.thosePinsDoNotMatch') : null)
+          }
+          wrongs={refusals + choosing.misses}
+          isAccepted={isKept}
+          isBusy={isSetting}
         />
-
-        <TextField
-          label={say('screens.whoIsWatching.typeThePinAgain')}
-          value={again}
-          onValueChange={(typed) => {
-            setAgain(digitsOf(typed));
-          }}
-          placeholder={say('screens.whoIsWatching.typeThePinAgain')}
-          keyboard="code"
-          isSecret
-          onSubmit={set}
-        />
-
-        {again !== '' && again !== pin ? (
-          <Words tone="danger">{say('screens.whoIsWatching.thosePinsDoNotMatch')}</Words>
-        ) : null}
-
-        {problem === null ? null : <Words tone="danger">{problem}</Words>}
-
-        <Button tone="bold" icon={Lock} isBusy={isSetting} isDisabled={!canSet} onPress={set}>
-          {say('common.save')}
-        </Button>
       </View>
     </ABottomSheet>
   );

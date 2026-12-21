@@ -1,12 +1,11 @@
+import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
 import type { CatalogueBrowse, CatalogueSearch } from '@ValenceContracts/schemas/CatalogueTitle';
 
 type SignedInProps = {
+  litBy: ViewerProfile | null;
   onOut: () => void;
   onElsewhere: () => void;
-  onFaceAt?: (at: ARectOnScreen, isATile?: boolean) => void;
-  isFaceArriving?: boolean;
 };
 
 type AKindOfPage =

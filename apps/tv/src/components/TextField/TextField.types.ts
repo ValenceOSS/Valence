@@ -2,7 +2,7 @@ type TextFieldProps = {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  onSubmit: () => void;
+  onSubmit?: () => void;
   isSecret?: boolean;
   placeholder?: string;
   hasPreferredFocus?: boolean;

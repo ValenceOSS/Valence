@@ -23,4 +23,10 @@ describe('buttonOfKey', () => {
     expect(buttonOfKey('Backspace', 8)).toBe('back');
     expect(buttonOfKey('', 8)).toBe('back');
   });
+
+  it('names the number keys by their digits, as Android TV does', () => {
+    expect(buttonOfKey('0', 48)).toBe('0');
+    expect(buttonOfKey('5', 53)).toBe('5');
+    expect(buttonOfKey('9', 57)).toBe('9');
+  });
 });

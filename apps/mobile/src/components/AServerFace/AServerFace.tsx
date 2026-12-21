@@ -5,8 +5,8 @@ import { AFace } from '@ValenceMobile/components/AFace/AFace';
 import type { AServerFaceProps } from './AServerFace.types';
 
 /**
- * What a server is shown by, this one or one linked to it, in a small circle: the picture its admin gave it, or else its
- * initial in its colour, as the web shows it.
+ * What a server is shown by, this one or one linked to it, in a small circle: the picture its admin
+ * gave it, or else its initial in its colour, as the web shows it.
  *
  * @param serverId - The server, or nothing for this one.
  * @param name - Its name, whose initial stands in for a picture.
@@ -30,6 +30,7 @@ const AServerFace = ({ serverId, name, colour, pictureAt, side }: AServerFacePro
         }}
         side={side}
         isUnmarked
+        isBare
       />
     </View>
   );

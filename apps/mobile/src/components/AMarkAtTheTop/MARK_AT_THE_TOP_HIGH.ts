@@ -1,0 +1,3 @@
+const MARK_AT_THE_TOP_HIGH = 40;
+
+export { MARK_AT_THE_TOP_HIGH };

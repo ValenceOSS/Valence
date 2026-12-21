@@ -1,9 +1,10 @@
 import { BackHandler, TVEventControl } from 'react-native';
-import { render, userEvent, waitFor } from '@testing-library/react-native';
+import { act, render, userEvent, waitFor } from '@testing-library/react-native';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { askForMoreTime } from '@ValenceClient/screenTime/askForMoreTime';
 import { MoreTime } from '@ValenceTv/screens/SignedIn/components/ScreenTimeIsUp/components/MoreTime/MoreTime';
 import { tokens } from '@ValenceTv/theme/tokens';
+import { pressThePin } from '@ValenceTv/testing/pressThePin';
 
 jest.mock('@ValenceClient/screenTime/askForMoreTime', () => ({ askForMoreTime: jest.fn() }));
 
@@ -11,16 +12,6 @@ const asking = jest.mocked(askForMoreTime);
 
 const draw = (onCancel = jest.fn()) =>
   render(<MoreTime onCancel={onCancel} />, { wrapper: CacheScope });
-
-type Drawn = Awaited<ReturnType<typeof draw>>;
-
-const typeThePin = async (words: string, drawn: Drawn) => {
-  const [, box] = drawn.getAllByLabelText('Owner’s PIN');
-
-  if (box !== undefined) {
-    await userEvent.type(box, words);
-  }
-};
 
 beforeEach(() => {
   asking.mockReset();
@@ -43,22 +34,34 @@ describe('MoreTime', () => {
     expect(drawn.getByRole('button', { name: 'Custom' })).toBeTruthy();
   });
 
+  it('asks for the owner’s PIN on a pad of digits', async () => {
+    const drawn = await draw();
+
+    expect(drawn.getByText('Owner’s PIN')).toBeTruthy();
+    expect(drawn.getByRole('button', { name: '1' })).toHaveProp('hasTVPreferredFocus', true);
+    expect(drawn.getByRole('button', { name: 'Delete' })).toBeTruthy();
+  });
+
   it('will not give the time before a whole PIN is typed', async () => {
     const drawn = await draw();
 
-    await typeThePin('12', drawn);
+    await pressThePin(drawn, '12');
+    await act(async () => {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 300);
+      });
+    });
 
-    expect(drawn.getByRole('button', { name: /^Add / })).toBeDisabled();
+    expect(asking).not.toHaveBeenCalled();
   });
 
-  it('gives the time chosen with the owner’s PIN', async () => {
+  it('gives the time chosen the moment the owner’s PIN is whole', async () => {
     asking.mockResolvedValue(null);
 
     const drawn = await draw();
 
     await userEvent.press(drawn.getByRole('button', { name: '1 h' }));
-    await typeThePin('2468', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: /^Add / }));
+    await pressThePin(drawn, '2468');
 
     await waitFor(() => {
       expect(asking).toHaveBeenCalledWith(60, '2468');
@@ -76,8 +79,7 @@ describe('MoreTime', () => {
     await userEvent.press(drawn.getByRole('button', { name: '5 minutes more' }));
     await userEvent.press(drawn.getByRole('button', { name: '5 minutes more' }));
     await userEvent.press(drawn.getByRole('button', { name: '5 minutes less' }));
-    await typeThePin('2468', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: 'Add 20 min' }));
+    await pressThePin(drawn, '2468');
 
     await waitFor(() => {
       expect(asking).toHaveBeenCalledWith(20, '2468');
@@ -89,8 +91,7 @@ describe('MoreTime', () => {
 
     const drawn = await draw();
 
-    await typeThePin('1111', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: /^Add / }));
+    await pressThePin(drawn, '1111');
 
     expect(await drawn.findByText('That PIN isn’t right.')).toBeTruthy();
   });

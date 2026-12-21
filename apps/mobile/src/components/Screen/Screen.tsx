@@ -21,6 +21,7 @@ import type { FlatList, GestureResponderEvent, ScrollViewInstance } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { FIELD_FOCUSED } from '@ValenceMobile/components/Screen/FIELD_FOCUSED';
 import { SCROLLED_BY } from '@ValenceMobile/components/Screen/SCROLLED_BY';
 import { BRINGS_INTO_VIEW } from '@ValenceMobile/components/Screen/BRINGS_INTO_VIEW';
@@ -29,6 +30,7 @@ import { CARD_SCROLL } from '@ValenceMobile/components/APageStack/CARD_SCROLL';
 import { IS_A_CARD } from '@ValenceMobile/components/APageStack/IS_A_CARD';
 import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
 import { TheTopBar } from '@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar';
+import { useNarrowSide } from '@ValenceMobile/components/Screen/useNarrowSide';
 import type { ScreenProps } from './Screen.types';
 
 const CLEAR_OF_THE_ARROW = 56;
@@ -71,7 +73,8 @@ const styles = StyleSheet.create({
  *
  * The insets are asked for rather than guessed with a fixed inset, because the notch, the status
  * bar and the home indicator are different sizes on every device and a guess is wrong on all but
- * the one it was measured against.
+ * the one it was measured against. That goes for the sides too, where a folding phone runs its
+ * status down one edge, so nothing on the page sits under it; a head still runs edge to edge.
  *
  * A page that scrolls makes room for the keyboard and, as it opens or as another field is chosen
  * while it is open, scrolls the field being typed in clear of it with room to spare beneath, so the
@@ -94,7 +97,8 @@ const styles = StyleSheet.create({
  * stretching once it has come to rest; a finger that drags it up to its top and keeps pulling
  * carries on by dragging the card.
  *
- * @param corner - What floats in the top right, across from the way back, staying put as it scrolls.
+ * @param corner - What floats in the top right, across from the way back, staying put as it
+ *   scrolls.
  * @param isSeeThrough - Whether it leaves its own colour off, because something behind it draws the
  *   ground — the lights the way in keeps lit from one of its screens to the next.
  * @param scrolls - Whether there is more of it than fits.
@@ -105,6 +109,10 @@ const styles = StyleSheet.create({
  * @param centres - Whether the little there is belongs in the middle, which a page that scrolls
  *   keeps until there is more of it than fits. One that does not scroll keeps the same room above
  *   and below, so what is in it sits in the true middle rather than below the way back.
+ * @param isNarrow - Whether all of it is narrow and in the middle, as a step of the way in is, so
+ *   it keeps the middle of the whole screen rather than making room down a side for what a folding
+ *   phone runs down it, which only reaches into a corner such a page leaves empty. On a screen
+ *   wider than a phone it keeps to about a phone's width, rather than stretching across it.
  * @param holdsStillWhileItFits - Whether a page that scrolls stays put, rather than bouncing under
  *   the finger, while all of it fits, scrolling only once there is more of it than the screen.
  * @param rows - A long run of rows for a page that scrolls, drawn after what is on it only as they
@@ -115,6 +123,9 @@ const styles = StyleSheet.create({
  *   place, and again as more of it is laid out until it can reach it.
  * @param onScrolledTo - Told how far the page is scrolled as it scrolls, for whatever keeps where
  *   each of its pages was left.
+ * @param startsAt - How far down a page that scrolls opens, for one somebody comes back to where
+ *   they left it: it goes there as it opens, and again as more of it is laid out or the room it
+ *   has changes, until it can reach it.
  */
 const Screen = ({
   children,
@@ -126,6 +137,7 @@ const Screen = ({
   isSeeThrough = false,
   scrolls = false,
   centres = false,
+  isNarrow = false,
   holdsStillWhileItFits = false,
   onBack,
   goesBackDown = false,
@@ -134,6 +146,7 @@ const Screen = ({
   afterRows,
   showing,
   onScrolledTo,
+  startsAt,
 }: ScreenProps) => {
   const colours = useTheColours();
   const room = useSafeAreaInsets();
@@ -150,15 +163,23 @@ const Screen = ({
   const ground = {
     backgroundColor: behind === undefined && !isSeeThrough ? colours.surface : 'transparent',
   };
+  const { height: screenTall } = useWindowDimensions();
+  const narrowSide = useNarrowSide();
+  const sides = isNarrow
+    ? { paddingLeft: narrowSide, paddingRight: narrowSide }
+    : { paddingLeft: SCREEN_EDGE_DRAWN + room.left, paddingRight: SCREEN_EDGE_DRAWN + room.right };
   const spacing = {
-    paddingBottom: room.bottom + SCREEN_EDGE + (foot === undefined ? 0 : ROOM_FOR_THE_FOOT),
+    paddingBottom: room.bottom + SCREEN_EDGE_DRAWN + (foot === undefined ? 0 : ROOM_FOR_THE_FOOT),
     paddingTop:
       room.top +
-      (onBack === undefined ? SCREEN_EDGE : isACard ? CLEAR_OF_THE_CROSS : CLEAR_OF_THE_ARROW),
+      (onBack === undefined
+        ? SCREEN_EDGE_DRAWN
+        : isACard
+          ? CLEAR_OF_THE_CROSS
+          : CLEAR_OF_THE_ARROW),
   };
 
   const scroller = useRef<ScrollViewInstance>(null);
-  const { height: screenTall } = useWindowDimensions();
   const goingTo = useRef<number | null>(null);
   const showingName = showing?.name;
   const showingAt = showing?.at ?? 0;
@@ -181,6 +202,23 @@ const Screen = ({
       clearTimeout(settled);
     };
   }, [showingName, showingAt]);
+  useLayoutEffect(() => {
+    if (startsAt === undefined || startsAt <= 0) {
+      return undefined;
+    }
+
+    goingTo.current = startsAt;
+    scroller.current?.scrollTo({ y: startsAt, animated: false });
+
+    const settled = setTimeout(() => {
+      goingTo.current = null;
+    }, SETTLES_WITHIN_MS);
+
+    return () => {
+      clearTimeout(settled);
+    };
+  }, [startsAt]);
+
   const bringIntoView = useCallback(
     (view: ComponentRef<typeof View>) => {
       const inner = scroller.current?.getInnerViewRef() ?? null;
@@ -388,7 +426,18 @@ const Screen = ({
 
   const atTheFoot =
     foot === undefined ? null : (
-      <View style={[styles.foot, { bottom: room.bottom + FOOT_ABOVE_THE_EDGE }]}>{foot}</View>
+      <View
+        style={[
+          styles.foot,
+          {
+            bottom: room.bottom + FOOT_ABOVE_THE_EDGE,
+            left: sides.paddingLeft,
+            right: sides.paddingRight,
+          },
+        ]}
+      >
+        {foot}
+      </View>
     );
 
   const scrolling = {
@@ -398,6 +447,7 @@ const Screen = ({
     automaticallyAdjustKeyboardInsets: true,
     alwaysBounceVertical: !holdsStillWhileItFits,
     keyboardShouldPersistTaps: 'handled',
+    ...(startsAt === undefined ? {} : { contentOffset: { x: 0, y: startsAt } }),
     keyboardDismissMode: 'interactive',
     ...(hasBar
       ? { onScroll: withBar }
@@ -407,7 +457,7 @@ const Screen = ({
           tellTabs === null
         ? {}
         : { onScroll: followAlone }),
-    ...(showing === undefined
+    ...(showing === undefined && startsAt === undefined
       ? {}
       : {
           onContentSizeChange: (_wide: number, tall: number) => {
@@ -421,6 +471,11 @@ const Screen = ({
 
             if (tall >= target + screenTall) {
               goingTo.current = null;
+            }
+          },
+          onLayout: () => {
+            if (goingTo.current !== null) {
+              scroller.current?.scrollTo({ y: goingTo.current, animated: false });
             }
           },
         }),
@@ -449,7 +504,11 @@ const Screen = ({
         keyExtractor={(at) => rows.keyOf(at)}
         renderItem={({ item: at }) => (
           <View
-            style={[styles.row, at > 0 && rows.apart !== undefined && { paddingTop: rows.apart }]}
+            style={[
+              styles.row,
+              sides,
+              at > 0 && rows.apart !== undefined && { paddingTop: rows.apart },
+            ]}
           >
             {rows.draw(at)}
           </View>
@@ -460,7 +519,7 @@ const Screen = ({
         ListHeaderComponent={
           <>
             {headOnTop}
-            <View style={styles.inside}>
+            <View style={[styles.inside, sides]}>
               {children}
               {rowCount > 0 ? <View /> : null}
             </View>
@@ -469,7 +528,7 @@ const Screen = ({
         ListFooterComponent={
           <>
             {afterRows === undefined ? null : (
-              <View style={styles.inside}>
+              <View style={[styles.inside, sides]}>
                 <View />
                 {afterRows}
               </View>
@@ -485,7 +544,7 @@ const Screen = ({
           {...scrolling}
           contentContainerStyle={
             head === undefined
-              ? [styles.inside, spacing, centres && styles.centredScrolling]
+              ? [styles.inside, sides, spacing, centres && styles.centredScrolling]
               : { paddingBottom: spacing.paddingBottom }
           }
         >
@@ -494,7 +553,7 @@ const Screen = ({
           ) : (
             <>
               {headOnTop}
-              <View style={styles.inside}>{children}</View>
+              <View style={[styles.inside, sides]}>{children}</View>
             </>
           )}
           {atTheFoot}
@@ -506,6 +565,7 @@ const Screen = ({
           styles.whole,
           ground,
           styles.inside,
+          sides,
           centres
             ? { paddingVertical: Math.max(spacing.paddingTop, spacing.paddingBottom) }
             : spacing,

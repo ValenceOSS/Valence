@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Extrapolation,
@@ -8,24 +9,29 @@ import Animated, {
 import { ACardGlow } from '@ValenceMobile/components/ACardGlow/ACardGlow';
 import { AGlassRing } from '@ValenceMobile/components/AGlassRing/AGlassRing';
 import { RING_WIDTH } from '@ValenceMobile/components/AGlassRing/RING_WIDTH';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { ARising } from '@ValenceMobile/components/ARising/ARising';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
+import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
 import type { ACardHeadProps } from './ACardHead.types';
 
 const SIDE = 112;
+
+const SHORT_SIDE = 88;
 
 const HEAD_TOP = 8;
 
 const CONTENT_STARTS = 72;
 
-const CORNER_CENTRE = 34;
+const ARROW_TOP = 14;
 
-const CORNER_FROM_EDGE = 32;
+const ARROW_LEFT = 12;
 
-const TUCKED_SIDE = 40;
+const ARROW_SIDE = 40;
 
 const TUCKED_LIFT = 14;
 
@@ -51,7 +57,8 @@ const styles = StyleSheet.create({
  * @param inRing - What the disc holds, such as a face; without it there is no disc.
  * @param ringMark - A mark drawn over the ring's edge, outside the disc so none of it is cut away,
  *   moving with the ring as it tucks.
- * @param side - How large the disc is.
+ * @param side - How large the disc is, smaller by default on a short screen, where the name is
+ *   drawn smaller too.
  * @param discRef - Given the disc, to find where it is on the screen.
  * @param onRing - Told the disc was pressed, where it can be.
  * @param ringLabel - What pressing the disc does, said to a screen reader.
@@ -70,7 +77,7 @@ const ACardHead = ({
   detail,
   inRing,
   ringMark,
-  side = SIDE,
+  side: sideAsked,
   discRef,
   onRing,
   ringLabel,
@@ -83,12 +90,21 @@ const ACardHead = ({
 }: ACardHeadProps) => {
   const colours = useTheColours();
   const { width } = useWindowDimensions();
+  const [across, setAcross] = useState<number | null>(null);
+  const isShort = useIsShortScreen();
+  const larger = useHowLargeToDraw();
+  const side = sideAsked ?? (isShort ? SHORT_SIDE : SIDE) * larger;
+  const tuckedSide = ARROW_SIDE * larger;
+  const nameSize = isShort ? 'title' : 'display';
   const untucked = useSharedValue(0);
   const away = tucked ?? untucked;
   const ringBox = side + RING_WIDTH * 2;
-  const toTheCorner = width / 2 - CORNER_FROM_EDGE;
-  const upToTheCorner = CORNER_CENTRE - (CONTENT_STARTS + HEAD_TOP - RING_RAISED + ringBox / 2);
-  const smallest = TUCKED_SIDE / ringBox;
+  const toTheCorner =
+    (across === null ? width : across + SCREEN_EDGE_DRAWN * 2) / 2 -
+    (ARROW_LEFT * larger + tuckedSide / 2);
+  const upToTheCorner =
+    ARROW_TOP + tuckedSide / 2 - (CONTENT_STARTS + HEAD_TOP - RING_RAISED + ringBox / 2);
+  const smallest = tuckedSide / ringBox;
 
   const room = useAnimatedStyle(() => ({
     height: interpolate(away.get(), [0, 1], [ringBox, 0], Extrapolation.CLAMP),
@@ -123,7 +139,11 @@ const ACardHead = ({
   );
 
   return (
-    <View>
+    <View
+      onLayout={(event) => {
+        setAcross(event.nativeEvent.layout.width);
+      }}
+    >
       {hasGlow ? <ACardGlow lit={lit} /> : null}
       <ARising>
         <View style={[styles.head, inRing === undefined ? null : styles.raised]}>
@@ -154,7 +174,7 @@ const ACardHead = ({
                 ownName,
               ]}
             >
-              <Words size="display" isCentred lines={1}>
+              <Words size={nameSize} isCentred lines={1} isShrunkToFit>
                 {title}
               </Words>
               {detail === undefined ? null : (
@@ -168,7 +188,7 @@ const ACardHead = ({
                 pointerEvents="none"
                 style={[styles.saying, isTucked ? null : styles.aside, otherName]}
               >
-                <Words size="display" isCentred lines={1}>
+                <Words size={nameSize} isCentred lines={1} isShrunkToFit>
                   {tuckedTitle}
                 </Words>
                 {tuckedDetail === undefined ? null : (

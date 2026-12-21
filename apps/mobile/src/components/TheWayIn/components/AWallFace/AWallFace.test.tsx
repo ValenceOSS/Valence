@@ -10,10 +10,10 @@ describe('AWallFace', () => {
   it('signs in as whoever is picked', async () => {
     installPlatform(aFakePlatform());
     const onPicked = jest.fn();
-    const drawn = await render(<AWallFace profile={DAN} arrivingFrom={null} onPicked={onPicked} />);
+    const drawn = await render(<AWallFace profile={DAN} isReturning={false} onPicked={onPicked} />);
 
     await userEvent.press(drawn.getByRole('button', { name: 'Sign in as Dan' }));
 
-    expect(onPicked).toHaveBeenCalledWith(DAN, expect.anything());
+    expect(onPicked).toHaveBeenCalledWith(DAN);
   });
 });

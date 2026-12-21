@@ -1,10 +1,9 @@
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
 
 type TheWayInProps = {
-  returningFrom?: { profileId: string; at: ARectOnScreen } | null;
-  onPicked: (profile: ViewerProfile, at: ARectOnScreen | null) => void;
-  onReturned?: () => void;
+  returningFrom?: string | null;
+  onPicked: (profile: ViewerProfile, scrolledTo: number) => void;
+  startsAt?: number;
   onIn: () => void;
   onElsewhere: () => void;
   onDownloads: () => void;

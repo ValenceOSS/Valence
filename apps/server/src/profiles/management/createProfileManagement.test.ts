@@ -352,6 +352,41 @@ describe('choosing who is watching', () => {
     await expect(household.chosen.chosenFor('session-1')).resolves.toBeNull();
   });
 
+  it('checks the account’s password on its own, before any new PIN is chosen', async () => {
+    const household = await aHousehold();
+
+    await household.management.setPin(household.asOwner, household.kid.id, '2468');
+
+    expect(
+      await household.management.choose(
+        household.unchosen,
+        household.kid.id,
+        { password: PASSWORD, isOnlyChecking: true },
+        DEVICE,
+      ),
+    ).toMatchObject({ kind: 'done' });
+    expect(
+      await secretMatches('2468', (await standing(household, household.kid.id))?.pinHash ?? ''),
+    ).toBe(true);
+    await expect(household.chosen.chosenFor('session-1')).resolves.toBeNull();
+  });
+
+  it('says at once that a password checked on its own is wrong', async () => {
+    const household = await aHousehold();
+
+    await household.management.setPin(household.asOwner, household.kid.id, '2468');
+
+    expect(
+      await household.management.choose(
+        household.unchosen,
+        household.kid.id,
+        { password: 'not-the-password', isOnlyChecking: true },
+        DEVICE,
+      ),
+    ).toMatchObject({ kind: 'refused', body: { code: 'common.thatIsNotYourPassword' } });
+    expect((await standing(household, household.kid.id))?.pinFailures).toBe(1);
+  });
+
   it('counts a wrong PIN, and asks again', async () => {
     const household = await aHousehold();
 
@@ -576,7 +611,7 @@ describe('choosing who is watching', () => {
     expect(answer).toMatchObject({
       kind: 'refused',
       status: 400,
-      body: { code: 'error.profiles.chooseANewPin' },
+      body: { code: 'error.profiles.chooseAFourDigitPin' },
     });
     expect(
       await secretMatches('2468', (await standing(household, household.kid.id))?.pinHash ?? ''),
@@ -1304,7 +1339,7 @@ describe('kids’ profiles', () => {
       ).resolves.toMatchObject({
         kind: 'refused',
         status: 403,
-        body: { code: 'error.profiles.thisProfileNeedsAPin', needs: 'newPinWithPassword' },
+        body: { code: 'error.profiles.anotherProfileNeedsAPinHere', needs: 'newPinWithPassword' },
       });
       await expect(
         household.management.choose(
@@ -1329,7 +1364,7 @@ describe('kids’ profiles', () => {
       ).resolves.toMatchObject({
         kind: 'refused',
         status: 403,
-        body: { code: 'error.profiles.thisProfileNeedsAPin', needs: 'pin' },
+        body: { code: 'error.profiles.anotherProfileNeedsAPinHere', needs: 'pin' },
       });
     });
 
@@ -1367,7 +1402,7 @@ describe('kids’ profiles', () => {
       ).resolves.toMatchObject({
         kind: 'refused',
         status: 409,
-        body: { code: 'error.profiles.parentalControlsNeedThisPin' },
+        body: { code: 'error.profiles.anotherProfileNeedsThisPin' },
       });
 
       await household.management.setControls(household.asOwner, household.kid.id, {

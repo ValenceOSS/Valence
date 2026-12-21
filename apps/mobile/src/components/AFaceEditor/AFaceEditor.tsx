@@ -12,6 +12,7 @@ import { AFloatingCard } from '@ValenceMobile/components/AFloatingCard/AFloating
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
 import { Words } from '@ValenceMobile/components/Words/Words';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type {
   Avatar,
   PhotoFilter,
@@ -47,8 +48,8 @@ type Mode = (typeof FACE_MODES)[number]['id'];
  * The profile picture editor, in a card floating over the blurred profile as the quick face chooser
  * is: which kind of face along the top, the face itself in a circle as it changes, and beneath it a
  * band of the chosen kind's choices that is the same height whichever kind is chosen, so the card
- * does not jump. It opens on the photo studio, as the web's
- * does. Nothing is changed until Use this picture is pressed.
+ * does not jump. It opens on the photo studio, as the web's does. Nothing is changed until Use this
+ * picture is pressed.
  *
  * @param isOpen - Whether the editor is out.
  * @param profile - The profile whose picture is being changed, as it stands in the draft.
@@ -149,7 +150,8 @@ const AFaceEditor = ({
               <AFace
                 profile={{ ...profile, colour, avatar }}
                 picked={mode === 'photo' && picked !== null && !picked.isVideo ? picked.uri : null}
-                side={PREVIEW}
+                side={PREVIEW * DRAWN_LARGER}
+                isBare
               />
             </View>
           ) : (
@@ -158,7 +160,7 @@ const AFaceEditor = ({
                 uri={framing}
                 frame={frame}
                 aspect={PICTURE_ASPECTS.face}
-                width={PREVIEW}
+                width={PREVIEW * DRAWN_LARGER}
                 roundness={ROUND}
                 tone={toneOfFilter(filter)}
                 onFrame={setFrame}

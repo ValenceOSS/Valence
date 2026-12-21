@@ -1,11 +1,11 @@
+import { Plus } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Reanimated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { describeTheBuild } from '@ValenceClient/about/describeTheBuild';
 import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import { ALoginMark } from '@ValenceMobile/components/ALoginMark/ALoginMark';
-import { useIsTheFirstMark } from '@ValenceMobile/components/ACarriedMark/useIsTheFirstMark';
-import { AMoodBackground } from '@ValenceMobile/components/AMoodBackground/AMoodBackground';
+import { ACarriedMark } from '@ValenceMobile/components/ACarriedMark/ACarriedMark';
+import { AWayInLights } from '@ValenceMobile/components/AWayInLights/AWayInLights';
 import { ARising } from '@ValenceMobile/components/ARising/ARising';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
@@ -18,7 +18,7 @@ import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
 import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
 import { useNearbyValences } from '@ValenceMobile/hooks/useNearbyValences';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { theAddressesToTry } from '@ValenceMobile/platform/theAddressesToTry';
+import { theAddressesToTry } from '@ValenceClient/session/theAddressesToTry';
 import { whicheverAnswers } from '@ValenceMobile/platform/whicheverAnswers';
 import type { WhereIsYourValenceProps } from './WhereIsYourValence.types';
 import { say } from '@ValenceI18n/say';
@@ -28,8 +28,6 @@ const SETTLES = LinearTransition.springify();
 const NOT_THERE = say('phone.whereIsYourValence.nothingAnsweredAtThatAddress');
 
 const MARK_HIGH = 40;
-
-const INTRODUCED_AFTER = 1100;
 
 const styles = StyleSheet.create({
   asking: { alignSelf: 'stretch', gap: 14 },
@@ -66,8 +64,6 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
   const [isTyping, setIsTyping] = useState(false);
   const build = describeTheBuild(theBuildInfo(), null);
   const nearby = useNearbyValences();
-  const isFirst = useIsTheFirstMark();
-  const after = isFirst ? INTRODUCED_AFTER : 0;
   const [recent] = useState(recentServerAddresses);
   const offered = new Set(nearby.map((one) => one.address));
   const usedBefore = recent.filter((address) => !offered.has(address));
@@ -107,7 +103,9 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
     <Screen
       scrolls
       centres
-      behind={<AMoodBackground />}
+      isNarrow
+      holdsStillWhileItFits
+      behind={<AWayInLights profile={null} />}
       {...(build === null
         ? {}
         : {
@@ -119,9 +117,9 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
           })}
     >
       <Reanimated.View style={styles.whole} layout={SETTLES}>
-        <ALoginMark high={MARK_HIGH} isIntroducing={isFirst} settlesAfter={INTRODUCED_AFTER} />
+        <ACarriedMark high={MARK_HIGH} />
 
-        <ARising after={after} turn={1}>
+        <ARising turn={1}>
           <View style={styles.said}>
             <Words size="title" isCentred>
               {say('phone.whereIsYourValence.whereIsYourValence')}
@@ -130,7 +128,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
         </ARising>
 
         {nearby.length === 0 ? null : (
-          <ARising after={after} turn={2} stretches>
+          <ARising turn={2} stretches>
             <View style={styles.asking}>
               <Words size="small" tone="muted">
                 {say('common.foundOnYourNetwork')}
@@ -151,7 +149,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
         )}
 
         {usedBefore.length === 0 ? null : (
-          <ARising after={after} turn={3} stretches>
+          <ARising turn={3} stretches>
             <View style={styles.asking}>
               <Words size="small" tone="muted">
                 {say('common.recentlyUsed')}
@@ -178,7 +176,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
           </ARising>
         )}
 
-        <ARising after={after} turn={4} stretches>
+        <ARising turn={4} stretches>
           {isTyping || !hasChoices || typed !== '' || nothingThere !== null || refusal !== null ? (
             <Reanimated.View
               key="box"
@@ -220,7 +218,8 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
           ) : (
             <Reanimated.View key="another" exiting={FadeOut}>
               <Button
-                tone="quiet"
+                tone="ghost"
+                icon={Plus}
                 onPress={() => {
                   setIsTyping(true);
                 }}

@@ -1,16 +1,30 @@
-import { render, userEvent, waitFor } from '@testing-library/react-native';
+import * as Haptics from 'expo-haptics';
+import { act, render, userEvent, waitFor } from '@testing-library/react-native';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
+import type { ProfileChoice } from '@ValenceClient/profiles/chooseProfile';
+import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
+import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
+import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
+import { faceTag } from '@ValenceMobile/carrying/faceTag';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
+import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
 import { AWhoIsWatching } from './AWhoIsWatching';
 
 jest.mock('@ValenceClient/profiles/chooseProfile', () => ({ chooseProfile: jest.fn() }));
 
+jest.mock('@ValenceClient/profiles/checkThePassword', () => ({ checkThePassword: jest.fn() }));
+
 const chosen = jest.mocked(chooseProfile);
 
+const checked = jest.mocked(checkThePassword);
+
 const DAN = aProfile({ hasPin: true });
+
+const OPEN_DAN = aProfile({ hasPin: false });
 
 const SAM = aProfile({
   id: '00000000-0000-4000-8000-000000000002',
@@ -18,8 +32,14 @@ const SAM = aProfile({
   isOwner: false,
 });
 
-const draw = (onChosen = jest.fn(), onSignOut = jest.fn()) =>
-  render(<AWhoIsWatching profiles={[DAN, SAM]} onChosen={onChosen} onSignOut={onSignOut} />, {
+const TITLE = 'Dan’s profiles';
+
+const draw = (
+  onChosen = jest.fn(),
+  onSignOut = jest.fn(),
+  profiles: ViewerProfile[] = [DAN, SAM],
+) =>
+  render(<AWhoIsWatching profiles={profiles} onChosen={onChosen} onSignOut={onSignOut} />, {
     wrapper: CacheScope,
   });
 
@@ -32,40 +52,93 @@ const toThePin = async (drawn: Drawn) => {
 beforeEach(() => {
   installPlatform(aFakePlatform({ serverAddress: () => 'http://one.local:8420' }));
   chosen.mockReset();
+  checked.mockReset();
+  jest.mocked(Haptics.notificationAsync).mockClear();
+  jest.spyOn(THE_CARRIED, 'carry').mockImplementation(() => undefined);
 });
 
 afterEach(() => {
   forgetPlatform();
+  jest.restoreAllMocks();
 });
 
 describe('AWhoIsWatching', () => {
-  it('asks who is watching and shows a face for everybody on the account', async () => {
+  it('asks whose profile is watching and shows a face for everybody on the account', async () => {
     const drawn = await draw();
 
-    expect(drawn.getByText('Who’s watching?')).toBeTruthy();
+    expect(drawn.getByText(TITLE)).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Dan' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Sam' })).toBeTruthy();
   });
 
-  it('names each face once', async () => {
+  it('names only the face in the middle, the owner’s to begin with', async () => {
     const drawn = await draw();
 
     expect(drawn.getAllByText('Dan')).toHaveLength(1);
-    expect(drawn.getAllByText('Sam')).toHaveLength(1);
+    expect(drawn.queryByText('Sam')).toBeNull();
   });
 
-  it('chooses a face without a PIN straight away', async () => {
-    chosen.mockResolvedValue({ kind: 'chosen', profile: SAM });
+  it('says beneath the face in the middle that it needs a PIN where it does', async () => {
+    const drawn = await draw(jest.fn(), jest.fn(), [{ ...OPEN_DAN, needsAPin: true }, SAM]);
+
+    expect(drawn.getByText('PIN setup required')).toBeTruthy();
+  });
+
+  it('says nothing of a PIN beneath a face in the middle that needs none', async () => {
+    const drawn = await draw();
+
+    expect(drawn.queryByText('PIN setup required')).toBeNull();
+  });
+
+  it('chooses the face in the middle without a PIN straight away', async () => {
+    chosen.mockResolvedValue({ kind: 'chosen', profile: OPEN_DAN });
 
     const onChosen = jest.fn();
-    const drawn = await draw(onChosen);
+    const drawn = await draw(onChosen, jest.fn(), [OPEN_DAN, SAM]);
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Sam' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Dan' }));
 
     await waitFor(() => {
       expect(onChosen).toHaveBeenCalled();
     });
-    expect(chosen).toHaveBeenCalledWith(SAM.id, {});
+    expect(chosen).toHaveBeenCalledWith(OPEN_DAN.id, {});
+  });
+
+  it('chooses the face in the middle when somebody presses continue', async () => {
+    chosen.mockResolvedValue({ kind: 'chosen', profile: OPEN_DAN });
+
+    const onChosen = jest.fn();
+    const drawn = await draw(onChosen, jest.fn(), [OPEN_DAN, SAM]);
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
+
+    await waitFor(() => {
+      expect(onChosen).toHaveBeenCalled();
+    });
+    expect(chosen).toHaveBeenCalledWith(OPEN_DAN.id, {});
+  });
+
+  it('carries both the mark and the face on to the next screen once a profile is chosen', async () => {
+    chosen.mockResolvedValue({ kind: 'chosen', profile: OPEN_DAN });
+
+    const onChosen = jest.fn();
+    const drawn = await draw(onChosen, jest.fn(), [OPEN_DAN, SAM]);
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
+
+    await waitFor(() => {
+      expect(onChosen).toHaveBeenCalled();
+    });
+    expect(THE_CARRIED.carry).toHaveBeenCalledWith([MARK_TAG, faceTag(OPEN_DAN.id)]);
+  });
+
+  it('brings a face to the middle when it is pressed beside it, rather than choosing it', async () => {
+    const drawn = await draw(jest.fn(), jest.fn(), [OPEN_DAN, SAM]);
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Sam' }));
+
+    expect(chosen).not.toHaveBeenCalled();
+    expect(drawn.getByText(TITLE)).toBeTruthy();
   });
 
   it('asks for the PIN of a face that has one before asking the server anything', async () => {
@@ -73,29 +146,35 @@ describe('AWhoIsWatching', () => {
 
     await toThePin(drawn);
 
-    expect(drawn.getByLabelText('PIN')).toBeTruthy();
+    expect(drawn.getByText('PIN')).toBeTruthy();
     expect(drawn.getByText('Dan')).toBeTruthy();
+    expect(drawn.getByRole('button', { name: '1' })).toBeTruthy();
     expect(chosen).not.toHaveBeenCalled();
+    expect(THE_CARRIED.carry).toHaveBeenCalledWith([faceTag(DAN.id)]);
   });
 
   it('will not send a PIN shorter than four digits', async () => {
     const drawn = await draw();
 
     await toThePin(drawn);
-    await userEvent.type(drawn.getByLabelText('PIN'), '123');
+    await typeOnThePad('123');
+    await act(async () => {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 300);
+      });
+    });
 
-    expect(drawn.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    expect(chosen).not.toHaveBeenCalled();
   });
 
-  it('sends the PIN typed, and lets the profile in once it is right', async () => {
+  it('sends the PIN once its fourth digit is in, and lets the profile in once it is right', async () => {
     chosen.mockResolvedValue({ kind: 'chosen', profile: DAN });
 
     const onChosen = jest.fn();
     const drawn = await draw(onChosen);
 
     await toThePin(drawn);
-    await userEvent.type(drawn.getByLabelText('PIN'), '1234');
-    await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
+    await typeOnThePad('1234');
 
     await waitFor(() => {
       expect(onChosen).toHaveBeenCalled();
@@ -103,76 +182,62 @@ describe('AWhoIsWatching', () => {
     expect(chosen).toHaveBeenCalledWith(DAN.id, { pin: '1234' });
   });
 
-  it('says the PIN was wrong, and empties it for another go', async () => {
+  it('says the PIN was wrong with a buzz, and empties it for another go', async () => {
     chosen.mockResolvedValue({ kind: 'needsPin', reason: 'That PIN isn’t right.' });
 
     const onChosen = jest.fn();
     const drawn = await draw(onChosen);
 
     await toThePin(drawn);
-    await userEvent.type(drawn.getByLabelText('PIN'), '9999');
-    await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
+    await typeOnThePad('9999');
+
+    expect(await drawn.findByText('That PIN isn’t right.')).toBeTruthy();
+    expect(Haptics.notificationAsync).toHaveBeenCalledWith(Haptics.NotificationFeedbackType.Error);
+
+    await typeOnThePad('5678');
 
     await waitFor(() => {
-      expect(drawn.getByText('That PIN isn’t right.')).toBeTruthy();
+      expect(chosen).toHaveBeenLastCalledWith(DAN.id, { pin: '5678' });
     });
-    expect(drawn.getByLabelText('PIN')).toHaveDisplayValue('');
     expect(onChosen).not.toHaveBeenCalled();
   });
 
-  it('marks a kids’ profile on the wall of faces', async () => {
-    const drawn = await render(
-      <AWhoIsWatching
-        profiles={[DAN, { ...SAM, isKids: true }]}
-        onChosen={jest.fn()}
-        onSignOut={jest.fn()}
-      />,
-      { wrapper: CacheScope },
-    );
+  it('marks a child profile on the row of faces', async () => {
+    const drawn = await draw(jest.fn(), jest.fn(), [DAN, { ...SAM, isKids: true }]);
 
     expect(drawn.getAllByLabelText('Child profile', { includeHiddenElements: true })).toHaveLength(
       1,
     );
   });
 
-  it('names a kids’ profile as one to a screen reader', async () => {
-    const drawn = await render(
-      <AWhoIsWatching
-        profiles={[DAN, { ...SAM, name: 'Kiddo', isKids: true }]}
-        onChosen={jest.fn()}
-        onSignOut={jest.fn()}
-      />,
-      { wrapper: CacheScope },
-    );
+  it('names a child profile as one to a screen reader', async () => {
+    const drawn = await draw(jest.fn(), jest.fn(), [DAN, { ...SAM, name: 'Mia', isKids: true }]);
 
-    expect(drawn.getByRole('button', { name: 'Kiddo, child profile' })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Mia, child profile' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Dan' })).toBeTruthy();
   });
 
-  it('says why a face was refused on the wall of faces', async () => {
+  it('says why a face was refused beneath the row of faces', async () => {
     chosen.mockResolvedValue({ kind: 'refused', reason: 'Valence couldn’t be reached.' });
 
-    const drawn = await draw();
+    const drawn = await draw(jest.fn(), jest.fn(), [OPEN_DAN, SAM]);
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Sam' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
 
-    await waitFor(() => {
-      expect(drawn.getByText('Valence couldn’t be reached.')).toBeTruthy();
-    });
-    expect(drawn.getByText('Who’s watching?')).toBeTruthy();
+    expect(await drawn.findByText('Valence couldn’t be reached.')).toBeTruthy();
+    expect(drawn.getByText(TITLE)).toBeTruthy();
   });
 
-  it('asks for the account’s password and a new PIN where the profile needs a PIN, saying why', async () => {
+  it('asks for the account’s password where the profile needs a PIN, saying why', async () => {
     chosen.mockResolvedValueOnce({ kind: 'needsPassword', reason: 'This profile needs a PIN.' });
 
-    const drawn = await draw();
+    const drawn = await draw(jest.fn(), jest.fn(), [OPEN_DAN, SAM]);
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Sam' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
 
-    await waitFor(() => {
-      expect(drawn.getByText('This profile needs a PIN.')).toBeTruthy();
-    });
+    expect(await drawn.findByText('This profile needs a PIN.')).toBeTruthy();
     expect(drawn.getByLabelText('Password')).toBeTruthy();
+    expect(drawn.queryByText('New PIN')).toBeNull();
   });
 
   describe('a PIN the owner must choose', () => {
@@ -182,13 +247,10 @@ describe('AWhoIsWatching', () => {
         reason: 'Others share this account, so your profile needs a PIN.',
       });
 
-      const drawn = await draw(onChosen);
+      const drawn = await draw(onChosen, jest.fn(), [OPEN_DAN, SAM]);
 
-      await userEvent.press(drawn.getByRole('button', { name: 'Sam' }));
-
-      await waitFor(() => {
-        expect(drawn.getByText('Choose a PIN')).toBeTruthy();
-      });
+      await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
+      await drawn.findByText('Choose a PIN');
 
       return drawn;
     };
@@ -199,34 +261,44 @@ describe('AWhoIsWatching', () => {
       expect(
         drawn.getByText('Others share this account, so your profile needs a PIN.'),
       ).toBeTruthy();
-      expect(drawn.getByLabelText('New PIN')).toBeTruthy();
-      expect(drawn.getByLabelText('Type the PIN again')).toBeTruthy();
+      expect(drawn.getByText('New PIN')).toBeTruthy();
+    });
+
+    it('asks for it again once it is typed in full', async () => {
+      const drawn = await toTheNewPin();
+
+      await typeOnThePad('2468');
+
+      expect(await drawn.findByText('Type the PIN again')).toBeTruthy();
+      expect(chosen).toHaveBeenCalledTimes(1);
     });
 
     it('says when the two do not match, and will not send them', async () => {
       const drawn = await toTheNewPin();
 
-      await userEvent.type(drawn.getByLabelText('New PIN'), '1234');
-      await userEvent.type(drawn.getByLabelText('Type the PIN again'), '1235');
+      await typeOnThePad('1234');
+      await drawn.findByText('Type the PIN again');
+      await typeOnThePad('1235');
 
-      expect(drawn.getByText('Those PINs don’t match.')).toBeTruthy();
-      expect(drawn.getByRole('button', { name: 'Continue' })).toBeDisabled();
+      expect(await drawn.findByText('Those PINs don’t match.')).toBeTruthy();
+      expect(drawn.getByText('New PIN')).toBeTruthy();
+      expect(chosen).toHaveBeenCalledTimes(1);
     });
 
     it('sends the new PIN once both match', async () => {
       const onChosen = jest.fn();
       const drawn = await toTheNewPin(onChosen);
 
-      chosen.mockResolvedValueOnce({ kind: 'chosen', profile: SAM });
+      chosen.mockResolvedValueOnce({ kind: 'chosen', profile: OPEN_DAN });
 
-      await userEvent.type(drawn.getByLabelText('New PIN'), '2468');
-      await userEvent.type(drawn.getByLabelText('Type the PIN again'), '2468');
-      await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
+      await typeOnThePad('2468');
+      await drawn.findByText('Type the PIN again');
+      await typeOnThePad('2468');
 
       await waitFor(() => {
         expect(onChosen).toHaveBeenCalled();
       });
-      expect(chosen).toHaveBeenLastCalledWith(SAM.id, { newPin: '2468' });
+      expect(chosen).toHaveBeenLastCalledWith(OPEN_DAN.id, { newPin: '2468' });
     });
   });
 
@@ -235,40 +307,72 @@ describe('AWhoIsWatching', () => {
       const drawn = await draw(onChosen);
 
       await toThePin(drawn);
-      await userEvent.press(drawn.getByRole('button', { name: 'Forgot the PIN?' }));
+      await userEvent.press(drawn.getByRole('button', { name: 'Forgot PIN?' }));
 
       return drawn;
     };
 
-    it('asks for the account’s password and a new PIN', async () => {
+    const givingThePassword = async (drawn: Drawn) => {
+      await userEvent.type(drawn.getByLabelText('Password'), 'hunter2');
+      await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
+    };
+
+    it('asks for the account’s password first', async () => {
       const drawn = await toForgotten();
 
       expect(
         drawn.getByText('Enter the account’s password, then choose a new PIN for Dan.'),
       ).toBeTruthy();
       expect(drawn.getByLabelText('Password')).toBeTruthy();
-      expect(drawn.getByLabelText('New PIN')).toBeTruthy();
+      expect(drawn.queryByText('New PIN')).toBeNull();
     });
 
-    it('will not send a new PIN without the password', async () => {
+    it('will not check an empty password', async () => {
       const drawn = await toForgotten();
 
-      await userEvent.type(drawn.getByLabelText('New PIN'), '5678');
-      await userEvent.type(drawn.getByLabelText('Type the PIN again'), '5678');
-
       expect(drawn.getByRole('button', { name: 'Continue' })).toBeDisabled();
+      expect(checked).not.toHaveBeenCalled();
+    });
+
+    it('checks the password, and only then asks for a new PIN', async () => {
+      checked.mockResolvedValue(null);
+
+      const drawn = await toForgotten();
+
+      await givingThePassword(drawn);
+
+      expect(await drawn.findByText('New PIN')).toBeTruthy();
+      expect(checked).toHaveBeenCalledWith(DAN.id, 'hunter2');
+      expect(chosen).not.toHaveBeenCalled();
+    });
+
+    it('says why a wrong password was refused under the field, and asks for no new PIN', async () => {
+      checked.mockResolvedValue('That password isn’t right.');
+
+      const drawn = await toForgotten();
+
+      await givingThePassword(drawn);
+
+      expect(await drawn.findByText('That password isn’t right.')).toBeTruthy();
+      expect(drawn.getByLabelText('Password')).toBeTruthy();
+      expect(drawn.queryByText('New PIN')).toBeNull();
+      expect(Haptics.notificationAsync).toHaveBeenCalledWith(
+        Haptics.NotificationFeedbackType.Error,
+      );
     });
 
     it('sends the password and the new PIN together', async () => {
+      checked.mockResolvedValue(null);
       chosen.mockResolvedValue({ kind: 'chosen', profile: DAN });
 
       const onChosen = jest.fn();
       const drawn = await toForgotten(onChosen);
 
-      await userEvent.type(drawn.getByLabelText('Password'), 'hunter2');
-      await userEvent.type(drawn.getByLabelText('New PIN'), '5678');
-      await userEvent.type(drawn.getByLabelText('Type the PIN again'), '5678');
-      await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
+      await givingThePassword(drawn);
+      await drawn.findByText('New PIN');
+      await typeOnThePad('5678');
+      await drawn.findByText('Type the PIN again');
+      await typeOnThePad('5678');
 
       await waitFor(() => {
         expect(onChosen).toHaveBeenCalled();
@@ -283,8 +387,35 @@ describe('AWhoIsWatching', () => {
     await toThePin(drawn);
     await userEvent.press(drawn.getByRole('button', { name: 'Someone else' }));
 
-    expect(drawn.getByText('Who’s watching?')).toBeTruthy();
-    expect(drawn.queryByLabelText('PIN')).toBeNull();
+    expect(drawn.getByText(TITLE)).toBeTruthy();
+    expect(drawn.queryByText('PIN')).toBeNull();
+  });
+
+  it('ignores an answer that comes after somebody went back to the faces', async () => {
+    let answer: (choice: ProfileChoice) => void = () => undefined;
+
+    chosen.mockReturnValue(
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+    );
+
+    const onChosen = jest.fn();
+    const drawn = await draw(onChosen);
+
+    await toThePin(drawn);
+    await typeOnThePad('1234');
+    await waitFor(() => {
+      expect(chosen).toHaveBeenCalled();
+    });
+    await userEvent.press(drawn.getByRole('button', { name: 'Someone else' }));
+    await act(async () => {
+      answer({ kind: 'chosen', profile: DAN });
+      await Promise.resolve();
+    });
+
+    expect(onChosen).not.toHaveBeenCalled();
+    expect(drawn.getByText(TITLE)).toBeTruthy();
   });
 
   it('sets a display name so devtools can identify it', () => {

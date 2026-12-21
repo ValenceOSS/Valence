@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   cards: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingBottom: 24, paddingTop: 16 },
-  heading: { ...PLAYER_LOOK.styles.heading, paddingRight: 60 },
+  heading: { paddingRight: 60 },
   name: {
     color: PLAYER_LOOK.colours.quiet,
     fontFamily: FONTS.sans.semibold,
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
  */
 const TheStats = ({ groups, onClose }: TheStatsProps) => (
   <APlayerPanel label={say('phone.watching.closeTheStats')} onClose={onClose}>
-    <Text style={styles.heading}>{say('common.statsForNerds')}</Text>
+    <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{say('common.statsForNerds')}</Text>
 
     <ScrollView contentContainerStyle={styles.cards} showsVerticalScrollIndicator={false}>
       {groups.map((group) => (

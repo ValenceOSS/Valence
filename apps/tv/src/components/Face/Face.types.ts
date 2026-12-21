@@ -9,7 +9,6 @@ type FaceProps = {
   };
   size: number;
   isFocused?: boolean;
-  isRound?: boolean;
   showsPin?: boolean;
 };
 

@@ -743,6 +743,13 @@
       "when": 1797382208910,
       "tag": "0105_profiles_can_be_for_kids",
       "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "5",
+      "when": 1797553929596,
+      "tag": "0106_pins_are_four_digits",
+      "breakpoints": true
     }
   ]
 }

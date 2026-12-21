@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { IconProps } from './Icon.types';
 
 /**
@@ -13,7 +14,7 @@ import type { IconProps } from './Icon.types';
  * from the set's filled build, as the browser client does it.
  *
  * @param of - The icon.
- * @param size - How large it is drawn.
+ * @param size - How large it is drawn on a phone, a step larger on a tablet, as everything is.
  * @param colour - What colour to draw it, since these are the one thing here that does not inherit.
  * @param label - What it means, where nothing beside it says; without one it is passed over by
  *   anybody who cannot see it, since the words beside it already said it.
@@ -21,11 +22,11 @@ import type { IconProps } from './Icon.types';
 const Icon = ({ of: Glyph, size = 24, colour, label }: IconProps) =>
   label === undefined ? (
     <View accessibilityElementsHidden>
-      <Glyph size={size} color={colour} />
+      <Glyph size={size * DRAWN_LARGER} color={colour} />
     </View>
   ) : (
     <View accessible accessibilityRole="image" accessibilityLabel={label}>
-      <Glyph size={size} color={colour} />
+      <Glyph size={size * DRAWN_LARGER} color={colour} />
     </View>
   );
 

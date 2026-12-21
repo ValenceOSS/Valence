@@ -13,7 +13,7 @@ import { AVolumeSlider } from '@ValenceMobile/components/AVolumeSlider/AVolumeSl
 import { AirPlayButton } from '@ValenceMobile/components/AirPlayButton/AirPlayButton';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { ThePlaceInTheSong } from '@ValenceMobile/components/TheMusicPlayer/components/ThePlaceInTheSong/ThePlaceInTheSong';
 import { Words } from '@ValenceMobile/components/Words/Words';
@@ -56,7 +56,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
   const artwork = shown.artworkUrl ?? null;
   const lights = usePictureLights(artwork);
   const isLive = shown.live !== undefined && shown.live !== null;
-  const side = width - SCREEN_EDGE * 2;
+  const side = width - SCREEN_EDGE_DRAWN * 2;
 
   return (
     <Screen onBack={onBack} goesBackDown behind={<AMoodBackground palette={lights} />}>

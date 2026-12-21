@@ -1,15 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Search } from '@keyline-icons/react-native';
-import {
-  BookOpen,
-  Broadcast,
-  Film,
-  Headphones,
-  History,
-  Home,
-  Tv,
-} from '@keyline-icons/react-native/fill';
+import { BookOpen, Broadcast, Film, Headphones, Home, Tv } from '@keyline-icons/react-native/fill';
 import { Face } from '@ValenceTv/components/Face/Face';
 import { Glass } from '@ValenceTv/components/Glass/Glass';
 import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
@@ -39,8 +31,6 @@ const BOOKS: TopTab = { id: 'books', label: say('common.books'), icon: BookOpen 
 
 const LIVE: TopTab = { id: 'live', label: say('common.liveTv'), icon: Broadcast };
 
-const HISTORY: TopTab = { id: 'history', label: say('common.history'), icon: History };
-
 const NAME_SIZE = tokens.type.heading;
 
 const MARK_HIGH = Math.round(NAME_SIZE * LOCKUP.capHeight);
@@ -54,7 +44,7 @@ const ROUND_SIZE = 60;
 /**
  * The bar that floats over the top of every part, as the television's own apps float theirs: a
  * capsule of Liquid Glass over whatever is behind it, holding the way to search, the parts there
- * are, ending with what has been watched, and the face of whoever is watching, which opens their
+ * are, and the face of whoever is watching, which opens their
  * profile. Valence's mark sits apart at the left.
  *
  * Landing on an item opens its part, search included, as the television's own tab bars do. The
@@ -65,7 +55,7 @@ const ROUND_SIZE = 60;
  * @param profile - Who is watching, whose face ends the capsule.
  * @param itemRef - Handed each of the capsule's items by name — a tab, search or the face — for
  *   anything below to send the remote straight up to the one it belongs under.
- * @param onTabFocus - Told when the remote comes onto a tab and when it leaves one.
+ * @param onTabFocus - Told when the remote comes onto a tab or the face and when it leaves one.
  * @param isArriving - Whether the face and the mark are still flying into place, and so not yet
  *   drawn here.
  * @param onFaceAt - Told where the face sits, for it to fly to as somebody signs in.
@@ -111,7 +101,6 @@ const TopBar = ({
       ...(hasMusic ? [MUSIC] : []),
       ...(hasBooks ? [BOOKS] : []),
       ...(hasLive ? [LIVE] : []),
-      HISTORY,
     ],
     [hasFilms, hasShows, hasMusic, hasBooks, hasLive],
   );
@@ -195,6 +184,10 @@ const TopBar = ({
               scale={1.08}
               onFocus={() => {
                 onChoose('account');
+                onTabFocus(true);
+              }}
+              onBlur={() => {
+                onTabFocus(false);
               }}
               onPress={() => {
                 onChoose('account');
@@ -207,7 +200,7 @@ const TopBar = ({
                   style={[styles.face, isArriving && styles.hidden]}
                   onLayout={faceLaidOut}
                 >
-                  <Face profile={profile} size={FACE_SIZE} isFocused={isFocused} isRound />
+                  <Face profile={profile} size={FACE_SIZE} isFocused={isFocused} />
                 </View>
               )}
             </Focusable>

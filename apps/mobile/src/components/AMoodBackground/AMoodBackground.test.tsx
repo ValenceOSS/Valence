@@ -98,13 +98,39 @@ describe('AMoodBackground', () => {
     timing.mockRestore();
   });
 
-  it('lights the first bloom in a colour it is given, and lets the house colours go', async () => {
+  it('lights the page in the glow of a colour it is given, and lets the house colours go', async () => {
     jest.mocked(usePrefersStillness).mockReturnValue(true);
     const drawn = await render(<AMoodBackground />);
 
     await drawn.rerender(<AMoodBackground lights={['#3366ff']} />);
 
-    expect(theBackgrounds()).toContain('rgba(51, 102, 255, 0.36)');
+    expect(theBackgrounds()).toContain('rgba(51, 102, 255, 0.6)');
+  });
+
+  it('crosses from one person’s colour to the next, keeping the first while it fades', async () => {
+    const timing = jest.spyOn(Animated, 'timing');
+    const drawn = await render(<AMoodBackground lights={['#3366ff']} />);
+
+    timing.mockClear();
+    await drawn.rerender(<AMoodBackground lights={['#ff3366']} />);
+
+    expect(theBackgrounds()).toContain('rgba(51, 102, 255, 0.6)');
+    expect(theBackgrounds()).toContain('rgba(255, 51, 102, 0.6)');
+    expect(timing).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ duration: 400 }),
+    );
+    timing.mockRestore();
+  });
+
+  it('changes from one person’s colour to the next at once for somebody who wants less motion', async () => {
+    jest.mocked(usePrefersStillness).mockReturnValue(true);
+    const drawn = await render(<AMoodBackground lights={['#3366ff']} />);
+
+    await drawn.rerender(<AMoodBackground lights={['#ff3366']} />);
+
+    expect(theBackgrounds()).not.toContain('rgba(51, 102, 255, 0.6)');
+    expect(theBackgrounds()).toContain('rgba(255, 51, 102, 0.6)');
   });
 
   it('does not build its fades again each time it is drawn', async () => {

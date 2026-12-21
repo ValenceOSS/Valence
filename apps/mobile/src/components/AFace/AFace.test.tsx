@@ -10,7 +10,7 @@ import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
-const FadedSchema = z.object({ opacity: z.number() });
+const GreyedSchema = z.object({ mixBlendMode: z.string() });
 
 const aProfile = (overrides: Partial<ViewerProfile> = {}): ViewerProfile => ({
   id: '176acd29-9b53-4193-831d-291bc7a9d4eb',
@@ -32,7 +32,7 @@ const aProfile = (overrides: Partial<ViewerProfile> = {}): ViewerProfile => ({
   ...overrides,
 });
 
-const PLACED = { position: 'absolute', left: -288, top: -48, width: 384, height: 192 } as const;
+const PLACED = { position: 'absolute', left: -255, top: -42.5, width: 340, height: 170 } as const;
 
 const thePicture = () => {
   const [picture] = theDrawnRoot().queryAll((node) => node.type === 'Image');
@@ -62,19 +62,19 @@ describe('AFace', () => {
   it('says under a face that it needs a PIN before it can be used', async () => {
     const drawn = await render(<AFace profile={{ ...aProfile(), needsAPin: true }} />);
 
-    expect(drawn.getByText('Needs a PIN')).toBeTruthy();
+    expect(drawn.getByText('PIN setup required')).toBeTruthy();
   });
 
   it('says nothing of a PIN under a face that needs none', async () => {
     const drawn = await render(<AFace profile={aProfile()} />);
 
-    expect(drawn.queryByText('Needs a PIN')).toBeNull();
+    expect(drawn.queryByText('PIN setup required')).toBeNull();
   });
 
-  it('marks a kids’ profile in the corner of its face, sized with it', async () => {
+  it('marks a child profile over the edge of its picture, sized with it', async () => {
     const drawn = await render(<AFace profile={aProfile({ isKids: true })} side={100} />);
 
-    expect(drawn.getByLabelText('Child profile').parent).toHaveStyle({ width: 36, left: -4 });
+    expect(drawn.getByLabelText('Child profile').parent).toHaveStyle({ width: 36, left: 1 });
   });
 
   it('marks a PIN, and a face that needs one, only where a profile is being chosen', async () => {
@@ -84,22 +84,33 @@ describe('AFace', () => {
 
     const chosen = await render(<AFace profile={aProfile({ hasPin: true })} side={100} showsPin />);
 
-    expect(chosen.getByLabelText('Has a PIN').parent).toHaveStyle({ right: -4 });
+    expect(chosen.getByLabelText('Has a PIN').parent).toHaveStyle({ right: 1 });
 
     const waiting = await render(
       <AFace profile={{ ...aProfile(), needsAPin: true }} side={100} showsPin />,
     );
 
-    expect(waiting.getByLabelText('Needs a PIN')).toBeTruthy();
+    expect(waiting.getByLabelText('PIN setup required')).toBeTruthy();
   });
 
-  it('fades a face that needs a PIN where a profile is being chosen', async () => {
+  it('draws a face that needs a PIN in grey where a profile is being chosen', async () => {
     const drawn = await render(<AFace profile={{ ...aProfile(), needsAPin: true }} showsPin />);
-    const faded = (drawn.root?.queryAll(() => true) ?? []).some(
-      (node) => FadedSchema.safeParse(StyleSheet.flatten(node.props.style)).data?.opacity === 0.4,
+    const greyed = (drawn.root?.queryAll(() => true) ?? []).some(
+      (node) =>
+        GreyedSchema.safeParse(StyleSheet.flatten(node.props.style)).data?.mixBlendMode ===
+        'saturation',
     );
 
-    expect(faded).toBe(true);
+    expect(greyed).toBe(true);
+  });
+
+  it('leaves a face that needs a PIN in colour where no profile is being chosen', async () => {
+    const drawn = await render(<AFace profile={{ ...aProfile(), needsAPin: true }} />);
+    const greyed = (drawn.root?.queryAll(() => true) ?? []).some(
+      (node) => GreyedSchema.safeParse(StyleSheet.flatten(node.props.style)).success,
+    );
+
+    expect(greyed).toBe(false);
   });
 
   it('marks no other profile', async () => {
@@ -108,7 +119,7 @@ describe('AFace', () => {
     expect(drawn.queryByLabelText('Child profile')).toBeNull();
   });
 
-  it('leaves the mark off a kids’ face whose holder draws it itself', async () => {
+  it('leaves the mark off a child’s face whose holder draws it itself', async () => {
     const drawn = await render(
       <AFace profile={aProfile({ isKids: true })} side={100} isUnmarked />,
     );
@@ -116,20 +127,10 @@ describe('AFace', () => {
     expect(drawn.queryByLabelText('Child profile')).toBeNull();
   });
 
-  it('moves the mark with the tile, for a face flying into its place', async () => {
-    const drawn = await render(
-      <AFace profile={aProfile({ isKids: true })} side={100} tileMotion={{ opacity: 0 }} />,
-    );
-
-    expect(
-      drawn.getByLabelText('Child profile', { includeHiddenElements: true }).parent?.parent,
-    ).toHaveStyle({ opacity: 0 });
-  });
-
   it('draws at the size it is given, its letter scaled with it and no name beneath', async () => {
     const drawn = await render(<AFace profile={aProfile()} side={180} />);
 
-    expect(drawn.getByText('D')).toHaveStyle({ fontSize: 72 });
+    expect(drawn.getByText('D')).toHaveStyle({ fontSize: 64 });
     expect(drawn.queryByText('Dan')).toBeNull();
   });
 

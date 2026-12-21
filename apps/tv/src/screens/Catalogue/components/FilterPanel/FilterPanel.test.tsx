@@ -1,5 +1,6 @@
 import { render, userEvent } from '@testing-library/react-native';
 import { FilterPanel } from '@ValenceTv/screens/Catalogue/components/FilterPanel/FilterPanel';
+import { layOutTheRoom } from '@ValenceTv/testing/layOutTheRoom';
 
 const GROUPS = [
   {
@@ -24,6 +25,8 @@ describe('FilterPanel', () => {
       />,
     );
 
+    await layOutTheRoom(drawn);
+
     expect(drawn.getByRole('button', { name: 'Genre, Drama' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Decade, Any' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Clear' })).toBeTruthy();
@@ -39,6 +42,8 @@ describe('FilterPanel', () => {
         onClose={jest.fn()}
       />,
     );
+
+    await layOutTheRoom(drawn);
 
     await userEvent.press(drawn.getByRole('button', { name: 'Genre, Drama' }));
     await userEvent.press(drawn.getByRole('button', { name: 'Comedy' }));
@@ -58,6 +63,8 @@ describe('FilterPanel', () => {
       />,
     );
 
+    await layOutTheRoom(drawn);
+
     await userEvent.press(drawn.getByRole('button', { name: 'Genre, Drama' }));
     await userEvent.press(drawn.getByRole('button', { name: 'Any' }));
 
@@ -75,6 +82,8 @@ describe('FilterPanel', () => {
       />,
     );
 
+    await layOutTheRoom(drawn);
+
     await userEvent.press(drawn.getByRole('button', { name: 'Clear' }));
 
     expect(onChange).toHaveBeenCalledWith(new Set());
@@ -82,6 +91,8 @@ describe('FilterPanel', () => {
     const empty = await render(
       <FilterPanel groups={GROUPS} selected={new Set()} onChange={jest.fn()} onClose={jest.fn()} />,
     );
+
+    await layOutTheRoom(empty);
 
     expect(empty.queryByRole('button', { name: 'Clear' })).toBeNull();
   });

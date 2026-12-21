@@ -117,6 +117,8 @@ const createMemoryHouseholdService = (
       );
     },
 
+    colourEveryPictureFace: () => Promise.resolve(0),
+
     savePhoto: async (userId, photo, frame) => {
       const wrong = await whatIsWrongWithThePicture(photo, HOUSEHOLD_LIMITS);
 

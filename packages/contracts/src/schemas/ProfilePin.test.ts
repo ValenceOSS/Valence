@@ -7,14 +7,13 @@ import {
 } from './ProfilePin';
 
 describe('PinSchema', () => {
-  it('reads four to eight digits', () => {
+  it('reads four digits', () => {
     expect(PinSchema.parse('1234')).toBe('1234');
-    expect(PinSchema.parse('12345678')).toBe('12345678');
   });
 
-  it('refuses fewer than four digits or more than eight', () => {
+  it('refuses fewer than four digits or more than four', () => {
     expect(PinSchema.safeParse('123').success).toBe(false);
-    expect(PinSchema.safeParse('123456789').success).toBe(false);
+    expect(PinSchema.safeParse('12345').success).toBe(false);
   });
 
   it('refuses anything that is not a digit', () => {

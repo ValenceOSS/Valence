@@ -3,7 +3,7 @@ import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 
 type EnterPasswordProps = {
   profile: ViewerProfile;
-  onSignedIn: (from: Leaving) => void;
+  onSignedIn: (from: Leaving) => Promise<boolean>;
   isArriving: boolean;
   onFaceAt: (at: Spot) => void;
   onMarkAt: (at: Spot) => void;

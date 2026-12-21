@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { AudioTile } from './AudioTile';
 import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
 
@@ -20,7 +21,7 @@ const styles = StyleSheet.create({
  * @returns The rows.
  */
 const tileRowsOf = (tiles: readonly AudioTile[], width: number): ScreenRows => {
-  const side = Math.floor((width - GAP * (ACROSS - 1)) / ACROSS);
+  const side = Math.floor((width - GAP * DRAWN_LARGER * (ACROSS - 1)) / ACROSS);
 
   return {
     count: Math.ceil(tiles.length / ACROSS),

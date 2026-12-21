@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { useSayingWhenDrawn } from '@ValenceMobile/carrying/useSayingWhenDrawn';
 import { Animated, View } from 'react-native';
 import { layersStylesOf } from '@ValenceNative/brand/layersStylesOf';
 import { useLayersStacking } from '@ValenceNative/motion/useLayersStacking';
@@ -28,12 +30,23 @@ const ALayersMark = ({
   loops = false,
   label,
 }: ALayersMarkProps) => {
+  const layersDrawn = useRef(0);
+  const { drawn } = useSayingWhenDrawn(base.toString());
+
   const styles = layersStylesOf(
     width,
     height,
     useLayersStacking({ arrives: isAnimated, loops }),
     ink,
   );
+
+  const drew = () => {
+    layersDrawn.current += 1;
+
+    if (layersDrawn.current === PICTURES.length) {
+      drawn();
+    }
+  };
 
   return (
     <View
@@ -52,6 +65,8 @@ const ALayersMark = ({
             source={picture}
             resizeMode="contain"
             style={styles.layers[at]}
+            onLoad={drew}
+            onError={drew}
           />
         ))}
       </View>

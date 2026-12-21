@@ -18,6 +18,7 @@ type APlayButtonProps = {
   onShuffle?: () => void;
   aside?: AnAside;
   isOnArtwork?: boolean;
+  isFromTheLeft?: boolean;
 };
 
 export type { AnAside, APlayButtonProps };

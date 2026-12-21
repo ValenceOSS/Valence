@@ -20,7 +20,6 @@ const styles = StyleSheet.create({
   bar: { borderTopWidth: StyleSheet.hairlineWidth, flexDirection: 'row', paddingTop: 8 },
   beforeTheBar: { paddingHorizontal: 12 },
   tab: { alignItems: 'center', gap: 3, paddingVertical: 2 },
-  leftOut: { opacity: 0 },
   whole: { flex: 1 },
 });
 
@@ -29,30 +28,21 @@ const styles = StyleSheet.create({
  *
  * On a phone with liquid glass, and on every Android phone, the tabs are a bar of our own floating
  * over the screen — laid on the glass where there is glass — and the screen runs on underneath with
- * room at its foot to scroll clear. The bar is expo-glass-tabs', which tucks in to its icons alone as
- * a page scrolls down and comes back out as it scrolls up, reaches its top or the tab changes. An older iPhone has a strip of our own beneath the screen. Anything kept above the tabs is given room the same way, so the screen
- * scrolls clear of that too, and is only spaced off the tabs while it shows anything.
+ * room at its foot to scroll clear. The bar is expo-glass-tabs', which tucks in to its icons alone
+ * as a page scrolls down and comes back out as it scrolls up, reaches its top or the tab changes.
+ * An older iPhone has a strip of our own beneath the screen. Anything kept above the tabs is given
+ * room the same way, so the screen scrolls clear of that too, and is only spaced off the tabs while
+ * it shows anything.
  *
  * @param tabs - The parts there are.
  * @param value - Which one is showing.
  * @param onSelect - Told which one somebody pressed.
  * @param children - The part showing.
  * @param above - What sits just above the tabs whichever part is showing — what music is playing.
- * @param onFaceAt - Told where on screen the tab drawn as a face shows it, for a face to fly to.
  * @param onBarHeight - Told how much of the foot of the screen the tabs take up, for what floats
  *   above them.
- * @param isFaceArriving - Whether a face is flying in to that tab, which leaves its place empty till then.
  */
-const TheTabs = ({
-  tabs,
-  value,
-  onSelect,
-  children,
-  above,
-  onFaceAt,
-  isFaceArriving = false,
-  onBarHeight,
-}: TheTabsProps) => {
+const TheTabs = ({ tabs, value, onSelect, children, above, onBarHeight }: TheTabsProps) => {
   const colours = useTheColours();
   const room = useSafeAreaInsets();
   const [barHeight, setBarHeight] = useState(room.bottom + A_GUESS_AT_THE_BAR);
@@ -77,14 +67,7 @@ const TheTabs = ({
     return (
       <View style={[styles.whole, { backgroundColor: colours.surface }]}>
         <TabBarMinimizeProvider>
-          <AGlassTabs
-            tabs={tabs}
-            value={value}
-            onSelect={onSelect}
-            onMeasure={setBarHeight}
-            isFaceArriving={isFaceArriving}
-            {...(onFaceAt === undefined ? {} : { onFaceAt })}
-          >
+          <AGlassTabs tabs={tabs} value={value} onSelect={onSelect} onMeasure={setBarHeight}>
             <SafeAreaInsetsContext.Provider value={roomOverTheBar}>
               {children}
             </SafeAreaInsetsContext.Provider>
@@ -153,21 +136,7 @@ const TheTabs = ({
                       colour={isShowing ? colours.accent : colours.textMuted}
                     />
                   ) : (
-                    <View
-                      collapsable={false}
-                      style={isFaceArriving ? styles.leftOut : null}
-                      onLayout={({ currentTarget }) => {
-                        if (typeof currentTarget === 'number') {
-                          return;
-                        }
-
-                        currentTarget.measureInWindow((x, y, width, height) => {
-                          onFaceAt?.({ x, y, width, height });
-                        });
-                      }}
-                    >
-                      <ATabFace face={tab.face} isShowing={isShowing} />
-                    </View>
+                    <ATabFace face={tab.face} isShowing={isShowing} isCarried />
                   )}
                   <Words size="small" tone={isShowing ? 'accent' : 'muted'}>
                     {tab.label}

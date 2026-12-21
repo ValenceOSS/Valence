@@ -70,7 +70,7 @@ const ProfileFace = ({
               side: '-end-[4%]',
               of: LockOffFilledIcon,
               tone: 'text-warning',
-              label: say('screens.profileFace.needsAPin'),
+              label: say('screens.profileFace.pinSetupRequired'),
             },
           ]
         : profile.hasPin

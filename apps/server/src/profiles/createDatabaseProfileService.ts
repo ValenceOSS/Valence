@@ -5,12 +5,17 @@ import { countAffected } from '@ValenceDatabase/countAffected';
 import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
 import { randomUUID } from 'node:crypto';
 import { extname } from 'node:path';
-import { and, asc, desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq, lt } from 'drizzle-orm';
 import { drawAvatar, isAvatarStyle } from './drawAvatar';
 import { extensionFor, whatIsWrongWithThePicture } from './whatIsWrongWithThePicture';
 import { keepFace } from '@ValenceServer/pictures/keepFace';
 import { readFace } from '@ValenceServer/pictures/readFace';
 import { reframeFace } from '@ValenceServer/pictures/reframeFace';
+import {
+  FACES_COLOURED_AT_ONCE,
+  colourFromThePicture,
+} from '@ValenceServer/pictures/colourFromThePicture';
+import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
 import { MOVING_FACE_TYPES } from '@ValenceServer/pictures/MOVING_FACE_TYPES';
 import { pickOneFaceEach } from './pickOneFaceEach';
 import { profileScreenTime, viewerProfile, user } from '#dialect/Schema';
@@ -234,6 +239,49 @@ const createDatabaseProfileService = (
   db: AnyValenceDatabase,
   photoDirectory: string,
 ): ProfileService => {
+  /**
+   * Sets a profile's colour from its picture, where its colour comes from its picture and the
+   * picture can be read, unless the picture changed since the profile was read; any other profile
+   * keeps the colour it has.
+   *
+   * @param row - The profile as read.
+   * @returns Whether its colour was set.
+   */
+  const colourFromItsPicture = (row: ProfileRow): Promise<boolean> =>
+    colourFromThePicture(
+      photoDirectory,
+      { photoPath: row.photoPath, colour: row.colour, avatar: readAvatarChoice(row) },
+      async (colour, photoPath) =>
+        countAffected(
+          await db
+            .update(viewerProfile)
+            .set({ colour, updatedAt: new Date() })
+            .where(
+              and(
+                eq(viewerProfile.id, row.id),
+                eq(viewerProfile.photoPath, photoPath),
+                lt(viewerProfile.updatedAt, new Date(row.updatedAt.getTime() + 1)),
+              ),
+            ),
+        ) > 0,
+    );
+
+  /**
+   * Sets a profile's colour from its picture as it is now, where its colour comes from its picture.
+   *
+   * @param profileId - The profile.
+   * @returns Whether its colour was set.
+   */
+  const recolour = async (profileId: string): Promise<boolean> => {
+    const [row] = await db
+      .select(COLUMNS)
+      .from(viewerProfile)
+      .where(eq(viewerProfile.id, profileId))
+      .limit(1);
+
+    return row === undefined ? false : colourFromItsPicture(row);
+  };
+
   const listFor = async (userId: string): Promise<ViewerProfile[]> => {
     const rows = await db
       .select(COLUMNS)
@@ -371,6 +419,10 @@ const createDatabaseProfileService = (
             toneOfFilter(request.avatar.filter),
           );
         }
+      }
+
+      if (changed > 0) {
+        await recolour(profileId);
       }
 
       return changed > 0;
@@ -616,8 +668,18 @@ const createDatabaseProfileService = (
         .update(viewerProfile)
         .set({ photoPath: name, avatarStyle: null, avatarSeed: null, updatedAt: new Date() })
         .where(eq(viewerProfile.id, profileId));
+      await recolour(profileId);
 
       return null;
+    },
+
+    colourEveryPictureFace: async () => {
+      const rows = await db.select(COLUMNS).from(viewerProfile);
+      const coloured = await mapWithLimit(rows, FACES_COLOURED_AT_ONCE, (row) =>
+        colourFromItsPicture(row),
+      );
+
+      return coloured.filter(Boolean).length;
     },
 
     moveTo: async (profileId, newOwnerId) => {

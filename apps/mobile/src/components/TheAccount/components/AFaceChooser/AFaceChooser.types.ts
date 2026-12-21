@@ -1,5 +1,5 @@
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
+import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
 
 type AFaceChooserProps = {
   profile: ViewerProfile;

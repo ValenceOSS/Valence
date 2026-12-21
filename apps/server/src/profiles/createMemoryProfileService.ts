@@ -153,6 +153,8 @@ const createMemoryProfileService = (
     belongsTo: (userId, profileId) =>
       Promise.resolve(find(profileId)?.userId === userId && userId !== ''),
 
+    colourEveryPictureFace: () => Promise.resolve(0),
+
     moveTo: (profileId, newOwnerId) => {
       const held = find(profileId);
 

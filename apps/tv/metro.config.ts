@@ -22,7 +22,12 @@ const REPO_ROOT = resolve(HERE, '..', '..');
 
 const THIS_FILE = join(HERE, 'metro.config.ts');
 
-const SINGLETONS = ['react', 'react-native', '@tanstack/react-query'];
+const SINGLETONS = [
+  'react',
+  'react-native',
+  '@tanstack/react-query',
+  '@keyline-icons/react-native',
+];
 
 const aliases = (): {
   wildcards: { prefix: string; target: string }[];

@@ -55,6 +55,7 @@ const APluginPage = ({ pluginId, pageId, onLookAt }: APluginPageProps) => {
         surface={page.surface}
         onAct={page.act}
         isActing={page.isActing}
+        isCarded
         {...(onLookAt === undefined ? {} : { onLookAt })}
       />
     </View>

@@ -4,6 +4,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { AQuickCardProps } from './AQuickCard.types';
 
 const HIGH = 56;
@@ -67,7 +68,9 @@ const AQuickCard = ({
             styles.art,
             {
               backgroundColor: colours.surfaceRaised,
-              ...(isRound ? { borderRadius: HIGH / 2, transform: [{ scale: 0.86 }] } : {}),
+              ...(isRound
+                ? { borderRadius: (HIGH / 2) * DRAWN_LARGER, transform: [{ scale: 0.86 }] }
+                : {}),
             },
           ]}
         >

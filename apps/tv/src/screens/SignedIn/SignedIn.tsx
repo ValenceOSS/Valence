@@ -43,6 +43,7 @@ import { ScreenTimeIsUp } from '@ValenceTv/screens/SignedIn/components/ScreenTim
 import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
 import { switchProfile } from '@ValenceClient/profiles/switchProfile';
 import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
+import { DIMMED } from '@ValenceTv/theme/DIMMED';
 import { UNDER_THE_BAR } from '@ValenceTv/theme/UNDER_THE_BAR';
 import { Hourglass } from '@keyline-icons/react-native';
 import { MoodBackdrop } from '@ValenceTv/components/MoodBackdrop/MoodBackdrop';
@@ -52,6 +53,7 @@ import { LiveGuide } from '@ValenceTv/screens/LiveGuide/LiveGuide';
 import { LivePlayer } from '@ValenceTv/screens/LivePlayer/LivePlayer';
 import { useHasLiveChannels } from '@ValenceClient/live/useHasLiveChannels';
 import { useHandOff } from '@ValenceTv/navigation/useHandOff';
+import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
 import { isBackHomeFirst } from '@ValenceTv/navigation/isBackHomeFirst';
 import { readOpeningLink } from '@ValenceTv/navigation/readOpeningLink';
@@ -71,8 +73,6 @@ import { Music } from '@ValenceTv/screens/Music/Music';
 import { MusicCollection } from '@ValenceTv/screens/MusicCollection/MusicCollection';
 import { NowPlaying } from '@ValenceTv/screens/NowPlaying/NowPlaying';
 import { PlayingTogether } from '@ValenceTv/screens/SignedIn/components/PlayingTogether/PlayingTogether';
-import { RequestsPage } from '@ValenceTv/screens/RequestsPage/RequestsPage';
-import { CalendarPage } from '@ValenceTv/screens/CalendarPage/CalendarPage';
 import { findAShow } from '@ValenceClient/library/findAShow';
 import { calendarQueries } from '@ValenceClient/query/calendarQueries';
 import { Search } from '@ValenceTv/screens/Search/Search';
@@ -98,7 +98,7 @@ import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
 const WATCHABLE = new Set(['movies', 'shows', 'anime']);
 
-const KEPT = ['films', 'shows', 'music', 'books', 'live', 'history', 'account'] as const;
+const KEPT = ['films', 'shows', 'music', 'books', 'live', 'account'] as const;
 
 type Moods = {
   home: string | null;
@@ -108,8 +108,6 @@ type Moods = {
   books: string | null;
   live: string | null;
   search: string | null;
-  history: string | null;
-  account: string | null;
 };
 
 /**
@@ -135,10 +133,9 @@ const bookMoodOf = (book: Book): string | null => (book.hasCover ? bookCoverUrl(
  *
  * Each page is lit by its own picture: the front page by the title its top is showing, Films and
  * Shows by the poster the remote has come to rest on, a title's page by that title, search by the
- * first poster on its shelves, the watch history by the title the remote rests on, the profile by
- * what was last watched, and the list of requests by
- * the newest one asked for — never by a face, which is too small a picture to blur into a wash and
- * comes out as its own shapes blown up across the screen. The light crossfades as the page changes.
+ * first poster on its shelves and the watch history by the title the remote rests on, while the
+ * profile is lit by its own colour — never by a face, which is too small a picture to blur into a
+ * wash and comes out as its own shapes blown up across the screen. The light crossfades as the page changes.
  * Menu goes back a page at a time, and from the parts themselves leaves the app as it does anywhere
  * else on the television. A card for an episode or a programme opens the programme; anything else
  * opens its own page; playing takes over the whole screen until it ends or Menu is pressed.
@@ -260,13 +257,14 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     books: null,
     live: null,
     search: null,
-    history: null,
-    account: null,
   });
   const [items, setItems] = useState<ReadonlyMap<Tab, View>>(new Map());
   const [playingChip, setPlayingChip] = useState<View | null>(null);
   const [heroPlay, setHeroPlay] = useState<View | null>(null);
-  const downFromBar = useHandOff('down', tab === 'home' ? heroPlay : null);
+  const [accountLanding, setAccountLanding] = useState<View | null>(null);
+  const [isBarCovered, setIsBarCovered] = useState(false);
+  const downTo = tab === 'home' ? heroPlay : tab === 'account' ? accountLanding : null;
+  const downFromBar = useHandOff('down', downTo);
 
   const tabFocus = useCallback(
     (isIn: boolean) => {
@@ -475,12 +473,8 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     [open],
   );
 
-  const openRequests = useCallback(() => {
-    open({ kind: 'requests', mood: null });
-  }, [open]);
-
-  const openCalendar = useCallback(() => {
-    open({ kind: 'calendar', mood: null });
+  const openHistory = useCallback(() => {
+    open({ kind: 'history', mood: null });
   }, [open]);
 
   const openRequest = useCallback(
@@ -639,20 +633,12 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     setMoods((was) => ({ ...was, search: path }));
   }, []);
 
-  const featureHistory = useCallback((path: string | null) => {
-    setMoods((was) => (was.history === path ? was : { ...was, history: path }));
-  }, []);
-
   const playFrom = useCallback(
     (mediaId: string, startSeconds: number) => {
       open({ kind: 'play', mediaId, startSeconds, carriedOn: 0 });
     },
     [open],
   );
-
-  const featureAccount = useCallback((path: string | null) => {
-    setMoods((was) => (was.account === path ? was : { ...was, account: path }));
-  }, []);
 
   const featureMusic = useCallback((path: string | null) => {
     setMoods((was) => ({ ...was, music: path }));
@@ -875,8 +861,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
 
   useRemote(hearPlayPause);
   const pageOnTop = opened.findLast((place) => place.kind !== 'play' && place.kind !== 'live');
-  const mood =
-    pageOnTop !== undefined ? pageOnTop.mood : tab === 'account' ? moods.account : moods[tab];
+  const mood = pageOnTop !== undefined ? pageOnTop.mood : tab === 'account' ? null : moods[tab];
 
   return (
     <View style={styles.screen}>
@@ -947,24 +932,21 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
                           cameBackTo={liveCameBack}
                           isCovered={top !== undefined || tab !== 'live'}
                         />
-                      ) : part === 'history' ? (
-                        <WatchHistory
-                          onOpen={openByMediaId}
-                          onPlay={playFrom}
-                          onMood={featureHistory}
-                          upTo={items.get('history') ?? null}
-                        />
                       ) : part === 'account' ? (
-                        <Account
-                          user={user}
-                          onChangeServer={onChangeServer}
-                          onRequests={openRequests}
-                          onCalendar={openCalendar}
-                          onOpenRequest={openRequest}
-                          onOpenNamed={openByMediaId}
-                          upTo={items.get('account') ?? null}
-                          onMood={featureAccount}
-                        />
+                        <FocusGuide sendsTo={accountLanding} style={styles.fill}>
+                          <Account
+                            user={user}
+                            onChangeServer={onChangeServer}
+                            onOpenCalendarEntry={openCalendarEntry}
+                            onHistory={openHistory}
+                            onOpenRequest={openRequest}
+                            onOpenNamed={openByMediaId}
+                            upTo={items.get('account') ?? null}
+                            onLanding={setAccountLanding}
+                            onCoverTheBar={setIsBarCovered}
+                            isShown={tab === 'account' && top === undefined}
+                          />
+                        </FocusGuide>
                       ) : (
                         <Catalogue
                           kind={part}
@@ -1013,8 +995,12 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
             hasBooks={hasBooks}
             hasLive={hasLive}
             rightOfTheBar={playingChip}
-            downFromTheBar={tab === 'home' ? heroPlay : null}
+            downFromTheBar={downTo}
           />
+
+          {isBarCovered && tab === 'account' ? (
+            <View pointerEvents="none" style={styles.barDimmed} />
+          ) : null}
         </FocusFence>
 
         {top?.kind === 'film' ? (
@@ -1124,15 +1110,9 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
           </View>
         ) : null}
 
-        {top?.kind === 'calendar' ? (
+        {top?.kind === 'history' ? (
           <View style={styles.over}>
-            <CalendarPage onOpen={openCalendarEntry} onLight={lightTheTop} />
-          </View>
-        ) : null}
-
-        {top?.kind === 'requests' ? (
-          <View style={styles.over}>
-            <RequestsPage onOpen={openRequest} onLight={lightTheTop} />
+            <WatchHistory onOpen={openByMediaId} onPlay={playFrom} onMood={lightTheTop} />
           </View>
         ) : null}
 
@@ -1250,6 +1230,7 @@ const styles = StyleSheet.create({
   parts: { flex: 1 },
   page: { flex: 1 },
   underTheBar: { flex: 1, paddingTop: UNDER_THE_BAR },
+  fill: { flex: 1 },
   layer: { ...StyleSheet.absoluteFill },
   away: { opacity: 0 },
   over: {
@@ -1260,6 +1241,14 @@ const styles = StyleSheet.create({
     left: 0,
   },
   dark: { backgroundColor: tokens.colours.canvas },
+  barDimmed: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    left: 0,
+    height: UNDER_THE_BAR,
+    backgroundColor: DIMMED,
+  },
   playing: { position: 'absolute', top: tokens.space.md, right: tokens.space.edge },
 });
 

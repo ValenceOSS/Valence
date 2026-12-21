@@ -12,6 +12,7 @@ import { Alert, FlatList, StyleSheet, View } from 'react-native';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { useQuery } from '@tanstack/react-query';
 import { AFilterChips } from '@ValenceMobile/components/AFilterChips/AFilterChips';
 import { ALivePlayer } from '@ValenceMobile/components/ALivePlayer/ALivePlayer';
@@ -57,8 +58,8 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The guide's programmes by the channel each is on, so a row finds its own without reading the whole
- * guide again.
+ * The guide's programmes by the channel each is on, so a row finds its own without reading the
+ * whole guide again.
  *
  * @param programmes - Every programme in the guide.
  * @returns Each channel's programmes.
@@ -268,7 +269,10 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
         ItemSeparatorComponent={Between}
         contentContainerStyle={[
           styles.list,
-          { paddingBottom: room.bottom + ROOM_FOR_THE_TABS, paddingTop: room.top + SCREEN_EDGE },
+          {
+            paddingBottom: room.bottom + ROOM_FOR_THE_TABS,
+            paddingTop: room.top + SCREEN_EDGE_DRAWN,
+          },
         ]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"

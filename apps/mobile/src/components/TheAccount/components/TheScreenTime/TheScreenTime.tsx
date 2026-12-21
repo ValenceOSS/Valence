@@ -16,7 +16,7 @@ import type { MoreTime, ScreenTimeRules } from '@ValenceContracts/schemas/Screen
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { AControlRow } from '@ValenceMobile/components/TheAccount/components/TheParentalControls/components/AControlRow/AControlRow';
+import { AControlRow } from '@ValenceMobile/components/AControlRow/AControlRow';
 import { AnAllowanceChoice } from '@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AnAllowanceChoice/AnAllowanceChoice';
 import { AChoiceRow } from '@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AChoiceRow/AChoiceRow';
 import { ATimeRow } from '@ValenceMobile/components/TheAccount/components/TheScreenTime/components/ATimeRow/ATimeRow';

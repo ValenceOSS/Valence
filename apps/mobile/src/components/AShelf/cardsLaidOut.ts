@@ -1,4 +1,4 @@
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { CARD_GAP } from '@ValenceMobile/components/AShelf/CARD_GAP';
 
 /**
@@ -15,7 +15,7 @@ const cardsLaidOut =
     index: number,
   ): { length: number; offset: number; index: number } => ({
     length: cardWidth,
-    offset: SCREEN_EDGE + index * (cardWidth + CARD_GAP),
+    offset: SCREEN_EDGE_DRAWN + index * (cardWidth + CARD_GAP),
     index,
   });
 

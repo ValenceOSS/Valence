@@ -321,6 +321,7 @@ import { createLiveRoutes } from '@ValenceServer/live/createLiveRoutes';
 import { createIptvOrgCatalogue } from '@ValenceServer/live/createIptvOrgCatalogue';
 import type { LiveTvOptions } from '@ValenceServer/live/LiveTvOptions';
 import { upgradeFaces } from '@ValenceServer/pictures/upgradeFaces';
+import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { upgradePictures } from '@ValenceServer/pictures/upgradePictures';
 import { CROPS } from '@ValenceServer/pictures/CROPS';
 import { forgetRawLocalCopies } from '@ValenceServer/images/forgetRawLocalCopies';
@@ -1635,13 +1636,16 @@ const upgradedFaces = await upgradeFaces(
     ).map((row) => ({
       photoPath: row.photoPath,
       frame: row.look?.kind === 'photo' ? row.look.frame : null,
+      tone: toneOfFilter(row.look?.kind === 'photo' ? row.look.filter : undefined),
     })),
     ...(
       await db
         .select({ photoPath: userProfile.photoPath, frame: userProfile.photoFrame })
         .from(userProfile)
-    ).map((row) => ({ photoPath: row.photoPath, frame: row.frame })),
-  ].flatMap((row) => (row.photoPath === null ? [] : [{ name: row.photoPath, frame: row.frame }])),
+    ).map((row) => ({ photoPath: row.photoPath, frame: row.frame, tone: null })),
+  ].flatMap((row) =>
+    row.photoPath === null ? [] : [{ name: row.photoPath, frame: row.frame, tone: row.tone }],
+  ),
   (name, reason) => {
     log.error(
       'server',
@@ -1649,6 +1653,24 @@ const upgradedFaces = await upgradeFaces(
     );
   },
 );
+
+void Promise.all([
+  profileService.colourEveryPictureFace(),
+  householdService.colourEveryPictureFace(),
+])
+  .then(([profiles, accounts]) => {
+    const coloured = profiles + accounts;
+
+    if (coloured > 0) {
+      log.info('server', `profiles: ${coloured.toString()} colour(s) taken from their pictures`);
+    }
+  })
+  .catch((error: Error) => {
+    log.warn(
+      'server',
+      `profiles: colours could not be taken from their pictures — ${error.message}`,
+    );
+  });
 
 if (upgradedFaces.moved + upgradedFaces.processed > 0) {
   log.info(

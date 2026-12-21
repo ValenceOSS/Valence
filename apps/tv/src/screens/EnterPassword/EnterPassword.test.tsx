@@ -6,6 +6,7 @@ import { verifyTotp } from '@ValenceClient/session/auth';
 import { holdTheSession } from '@ValenceTv/session/holdTheSession';
 import { EnterPassword } from '@ValenceTv/screens/EnterPassword/EnterPassword';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { Leaving } from '@ValenceTv/components/Flight/Flight.types';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
@@ -54,14 +55,16 @@ const JO: ViewerProfile = {
   updatedAt: '2026-09-19T00:00:00.000Z',
 };
 
-const drawEnterPassword = (told: { onSignedIn?: () => void; onBack?: () => void } = {}) =>
+const drawEnterPassword = (
+  told: { onSignedIn?: (from: Leaving) => Promise<boolean>; onBack?: () => void } = {},
+) =>
   render(
     <QueryClientProvider
       client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
     >
       <EnterPassword
         profile={JO}
-        onSignedIn={told.onSignedIn ?? jest.fn()}
+        onSignedIn={told.onSignedIn ?? jest.fn(() => Promise.resolve(true))}
         onBack={told.onBack ?? jest.fn()}
         isArriving={false}
         onFaceAt={jest.fn()}
@@ -95,16 +98,16 @@ describe('EnterPassword', () => {
 
     expect(drawn.getByText('Jo')).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Password' })).toBeTruthy();
-    expect(drawn.getByRole('button', { name: 'Watch' })).toBeDisabled();
+    expect(drawn.getByRole('button', { name: 'Sign in' })).toBeDisabled();
   });
 
   it('signs in with the password and says where the face and mark are to fly on from', async () => {
     jest.mocked(signInAsProfile).mockResolvedValue({ kind: 'signedIn' });
-    const onSignedIn = jest.fn();
+    const onSignedIn = jest.fn(() => Promise.resolve(true));
     const drawn = await drawEnterPassword({ onSignedIn });
 
     await typeInto('Password', 'hunter2', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: 'Watch' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Sign in' }));
 
     expect(signInAsProfile).toHaveBeenCalledWith(JO.id, 'hunter2');
     await waitFor(() => {
@@ -120,29 +123,55 @@ describe('EnterPassword', () => {
     jest
       .mocked(signInAsProfile)
       .mockResolvedValue({ kind: 'refused', reason: 'Incorrect password.' });
-    const onSignedIn = jest.fn();
+    const onSignedIn = jest.fn(() => Promise.resolve(true));
     const drawn = await drawEnterPassword({ onSignedIn });
 
     await typeInto('Password', 'wrong', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: 'Watch' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Sign in' }));
 
     expect(await drawn.findByText('Incorrect password.')).toBeTruthy();
     expect(onSignedIn).not.toHaveBeenCalled();
   });
 
-  it('asks for the code from an authenticator where the account wants one', async () => {
-    jest.mocked(signInAsProfile).mockResolvedValue({ kind: 'needsCode' });
-    jest.mocked(verifyTotp).mockResolvedValue(true);
-    const onSignedIn = jest.fn();
+  it('says the server could not be reached where who signed in cannot be read, and stops asking', async () => {
+    jest.mocked(signInAsProfile).mockResolvedValue({ kind: 'signedIn' });
+    const onSignedIn = jest.fn(() => Promise.resolve(false));
     const drawn = await drawEnterPassword({ onSignedIn });
 
     await typeInto('Password', 'hunter2', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: 'Watch' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Sign in' }));
+
+    expect(
+      await drawn.findByText('Couldn’t reach the server. Check that it’s running.'),
+    ).toBeTruthy();
+    expect(onSignedIn).toHaveBeenCalledTimes(1);
+    expect(drawn.getByRole('button', { name: 'Sign in' })).not.toBeDisabled();
+  });
+
+  it('asks nothing more while a password is being checked', async () => {
+    jest.mocked(signInAsProfile).mockReturnValue(new Promise(() => undefined));
+    const drawn = await drawEnterPassword();
+
+    await typeInto('Password', 'hunter2', drawn);
+    await userEvent.press(drawn.getByRole('button', { name: 'Sign in' }));
+
+    expect(drawn.getByRole('button', { name: 'Signing in…' })).toBeDisabled();
+    expect(signInAsProfile).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks for the code from an authenticator where the account wants one', async () => {
+    jest.mocked(signInAsProfile).mockResolvedValue({ kind: 'needsCode' });
+    jest.mocked(verifyTotp).mockResolvedValue(true);
+    const onSignedIn = jest.fn(() => Promise.resolve(true));
+    const drawn = await drawEnterPassword({ onSignedIn });
+
+    await typeInto('Password', 'hunter2', drawn);
+    await userEvent.press(drawn.getByRole('button', { name: 'Sign in' }));
 
     expect(await drawn.findByRole('button', { name: 'Authenticator code' })).toBeTruthy();
 
     await typeInto('Authenticator code', '123456', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: 'Watch' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
 
     expect(verifyTotp).toHaveBeenCalledWith('123456');
     await waitFor(() => {
@@ -155,7 +184,7 @@ describe('EnterPassword', () => {
     const drawn = await drawEnterPassword();
 
     await typeInto('Password', 'hunter2', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: 'Watch' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Sign in' }));
     await drawn.findByRole('button', { name: 'Authenticator code' });
 
     expect(drawn.queryByText('hunter2')).toBeNull();
@@ -168,12 +197,12 @@ describe('EnterPassword', () => {
     const drawn = await drawEnterPassword();
 
     await typeInto('Password', 'hunter2', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: 'Watch' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Sign in' }));
     await drawn.findByRole('button', { name: 'Authenticator code' });
     await typeInto('Authenticator code', '000000', drawn);
-    await userEvent.press(drawn.getByRole('button', { name: 'Watch' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Continue' }));
 
-    expect(await drawn.findByText('That code is incorrect.')).toBeTruthy();
+    expect(await drawn.findByText('That code isn’t valid. Try the next one.')).toBeTruthy();
   });
 
   it('offers signing in from a phone beside the password', async () => {

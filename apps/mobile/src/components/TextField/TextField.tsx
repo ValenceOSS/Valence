@@ -7,17 +7,22 @@ import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { TextFieldFills, TextFieldProps } from './TextField.types';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { theColours } from '@ValenceMobile/theme/theColours';
+import { withAlpha } from '@ValenceCore/functions/withAlpha';
+
+const EDGE_IN_THE_DARK = 0.4;
+
+const EDGE_IN_THE_LIGHT = 0.55;
 
 const styles = StyleSheet.create({
   action: { paddingHorizontal: 16, paddingVertical: 14 },
   divider: { alignSelf: 'stretch', marginVertical: 12, width: StyleSheet.hairlineWidth },
   field: {
-    borderRadius: 8,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 10,
+    borderWidth: 1,
     fontFamily: FONTS.sans.medium,
     fontSize: 16,
     paddingHorizontal: 14,
-    paddingVertical: 13,
+    paddingVertical: 15,
   },
   labelled: { gap: 8 },
   holding: { alignItems: 'center', flexDirection: 'row', padding: 0 },
@@ -71,7 +76,9 @@ const whatItFills = (
  * The only thing on a phone that owns typing.
  *
  * Named by its label rather than by a placeholder, because a placeholder disappears the moment
- * somebody starts typing and takes the only description of the field with it.
+ * somebody starts typing and takes the only description of the field with it. Its box is solid,
+ * whatever is drawn behind it, with an edge that stands out from the page as clearly as a control
+ * has to, so the place to type is plain to see.
  *
  * @param label - What the field is for.
  * @param value - What is in it.
@@ -117,8 +124,8 @@ const TextField = ({
   const colours = useTheColours();
   const isDark = colours.surface === theColours.dark.surface;
   const ground = {
-    backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(48, 60, 81, 0.05)',
-    borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colours.border,
+    backgroundColor: colours.surfaceRaised,
+    borderColor: withAlpha(colours.text, isDark ? EDGE_IN_THE_DARK : EDGE_IN_THE_LIGHT),
   };
 
   const typing = (

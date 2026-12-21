@@ -4,6 +4,7 @@ import { Image } from 'expo-image';
 import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
+import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ServerCardProps } from './ServerCard.types';
 import { say } from '@ValenceI18n/say';
@@ -158,10 +159,19 @@ const styles = StyleSheet.create({
   badgeFocused: { backgroundColor: 'rgba(0,0,0,0.07)' },
   logo: { width: LOGO, height: LOGO },
   words: { alignItems: 'center', gap: 6, alignSelf: 'stretch' },
-  name: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: '700' },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
+    fontWeight: '700',
+  },
   detail: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xs },
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: tokens.colours.success },
-  address: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small - 2 },
+  address: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.small - 2,
+    lineHeight: lineFor(tokens.type.small - 2),
+  },
 });
 
 export { ServerCard };

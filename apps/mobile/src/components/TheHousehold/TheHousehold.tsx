@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 import { useQueryClient, useQuery } from '@tanstack/react-query';
 import { StyleSheet, View } from 'react-native';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
@@ -9,7 +9,6 @@ import { TheDownloads } from '@ValenceMobile/components/TheDownloads/TheDownload
 import { TheListeningPlayer } from '@ValenceMobile/components/TheListeningPlayer/TheListeningPlayer';
 import { TheMusicPlayer } from '@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer';
 import { Watching } from '@ValenceMobile/components/Watching/Watching';
-import { AFaceFlight } from '@ValenceMobile/components/TheHousehold/components/AFaceFlight/AFaceFlight';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { TheServerIsAway } from '@ValenceMobile/components/TheServerIsAway/TheServerIsAway';
 import { useTheServer } from '@ValenceMobile/hooks/useTheServer';
@@ -17,14 +16,13 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheHouseholdProps } from './TheHousehold.types';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
+import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
+import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
+import { faceTag } from '@ValenceMobile/carrying/faceTag';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { AWayInLights } from '@ValenceMobile/components/AWayInLights/AWayInLights';
 
-const GIVES_UP_AFTER = 500;
-
 const styles = StyleSheet.create({
-  over: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
   whole: { flex: 1 },
 });
 
@@ -48,9 +46,11 @@ const styles = StyleSheet.create({
  *
  * The lights behind the way in are kept lit here, under the wall and the password alike, so that
  * picking a face turns them to its colour slowly rather than cutting from one screen's lights to
- * the next; and where the face was is kept, so it can fly to the password and back. Going back, the
- * password keeps its face on screen while the wall is drawn beneath it, and goes once the wall's
- * face has taken over, so there is never a frame with neither.
+ * the next. Each change of screen lifts the face and Valence's mark off the screen it leaves, in
+ * the same moment, so they fly to their places on the next: a face picked on the wall to the
+ * password and back, and on into the library or the profile picker once somebody is in. Between
+ * the wall and the password the face is lifted the moment it is pressed, and the next screen
+ * follows as soon as it is ready, so it is already on its way while that screen is drawn.
  *
  * @param onElsewhere - Told that somebody wants to point this phone at a different server.
  */
@@ -58,21 +58,13 @@ const TheHousehold = ({ onElsewhere }: TheHouseholdProps) => {
   const answers = useQueryClient();
   const session = useQuery(sessionQueries.who());
   const colours = useTheColours();
-  const [picked, setPicked] = useState<{
-    profile: ViewerProfile;
-    at: ARectOnScreen | null;
-  } | null>(null);
-  const [returning, setReturning] = useState<{ profileId: string; at: ARectOnScreen } | null>(null);
-  const [isGoingBack, setIsGoingBack] = useState(false);
+  const [picked, setPicked] = useState<ViewerProfile | null>(null);
+  const [cameInAs, setCameInAs] = useState<ViewerProfile | null>(null);
+  const [returning, setReturning] = useState<string | null>(null);
+  const [wallAt, setWallAt] = useState(0);
   const [isOffline, setIsOffline] = useState(false);
   const [watchingHeld, setWatchingHeld] = useState<HeldFile | null>(null);
   const [hearingHeld, setHearingHeld] = useState<'music' | 'book' | null>(null);
-  const [flight, setFlight] = useState<{
-    profile: ViewerProfile;
-    from: ARectOnScreen;
-    to: ARectOnScreen | null;
-    isOntoATile: boolean;
-  } | null>(null);
   const isSignedIn = session.data !== null && session.data !== undefined;
   const wasSignedIn = useRef(isSignedIn);
 
@@ -81,51 +73,18 @@ const TheHousehold = ({ onElsewhere }: TheHouseholdProps) => {
   useEffect(() => {
     if (wasSignedIn.current && !isSignedIn) {
       answers.removeQueries({ type: 'inactive' });
+      setCameInAs(null);
     }
 
     if (!wasSignedIn.current && isSignedIn) {
+      setCameInAs(picked);
       setPicked(null);
       setReturning(null);
+      setWallAt(0);
     }
 
     wasSignedIn.current = isSignedIn;
-  }, [isSignedIn, answers]);
-
-  const faceLandsAt = useCallback((at: ARectOnScreen, isATile = false) => {
-    setFlight((was) => (was === null ? null : { ...was, to: at, isOntoATile: isATile }));
-  }, []);
-
-  const faceLanded = useCallback(() => {
-    setFlight(null);
-  }, []);
-
-  const backOnTheWall = useCallback(() => {
-    setPicked(null);
-    setIsGoingBack(false);
-  }, []);
-
-  useEffect(() => {
-    if (!isGoingBack) {
-      return undefined;
-    }
-
-    const givingUp = setTimeout(backOnTheWall, GIVES_UP_AFTER);
-
-    return () => {
-      clearTimeout(givingUp);
-    };
-  }, [isGoingBack, backOnTheWall]);
-
-  const flying =
-    flight === null ? null : (
-      <AFaceFlight
-        profile={flight.profile}
-        from={flight.from}
-        to={flight.to}
-        isOntoATile={flight.isOntoATile}
-        onLanded={faceLanded}
-      />
-    );
+  }, [isSignedIn, answers, picked]);
 
   if (session.isPending && !isAway) {
     return (
@@ -137,17 +96,15 @@ const TheHousehold = ({ onElsewhere }: TheHouseholdProps) => {
 
   if (isSignedIn) {
     return (
-      <View style={styles.whole}>
+      <View style={[styles.whole, { backgroundColor: colours.surface }]}>
         <SignedIn
+          litBy={cameInAs ?? picked}
           onOut={() => {
             answers.setQueryData(sessionQueries.who().queryKey, null);
           }}
           onElsewhere={onElsewhere}
-          onFaceAt={faceLandsAt}
-          isFaceArriving={flight !== null}
         />
         <TheServerIsAway />
-        {flying}
       </View>
     );
   }
@@ -201,17 +158,22 @@ const TheHousehold = ({ onElsewhere }: TheHouseholdProps) => {
 
   return (
     <View style={[styles.whole, { backgroundColor: colours.surface }]}>
-      <AWayInLights profile={picked === null ? null : picked.profile} />
+      <AWayInLights profile={picked} />
 
-      {picked === null || isGoingBack ? (
+      {picked === null ? (
         <TheWayIn
           returningFrom={returning}
-          onPicked={(profile, at) => {
-            setReturning(null);
-            setPicked({ profile, at });
+          startsAt={wallAt}
+          onPicked={(profile, scrolledTo) => {
+            THE_CARRIED.carry([faceTag(profile.id), MARK_TAG]);
+            startTransition(() => {
+              setReturning(null);
+              setWallAt(scrolledTo);
+              setPicked(profile);
+            });
           }}
-          onReturned={backOnTheWall}
           onIn={() => {
+            THE_CARRIED.carry([MARK_TAG]);
             void answers.invalidateQueries();
           }}
           onElsewhere={onElsewhere}
@@ -219,38 +181,24 @@ const TheHousehold = ({ onElsewhere }: TheHouseholdProps) => {
             setIsOffline(true);
           }}
         />
-      ) : null}
-
-      {picked === null ? null : (
-        <View style={isGoingBack ? styles.over : styles.whole}>
+      ) : (
+        <View style={styles.whole}>
           <AskForThePassword
-            profile={picked.profile}
-            from={picked.at}
-            isGoing={flight !== null}
-            isLeaving={isGoingBack}
-            onIn={(at) => {
-              if (at !== null) {
-                setFlight({ profile: picked.profile, from: at, to: null, isOntoATile: false });
-              }
-
+            profile={picked}
+            onIn={() => {
+              THE_CARRIED.carry([faceTag(picked.id), MARK_TAG]);
               void answers.invalidateQueries();
             }}
-            onBack={(at) => {
-              if (at === null) {
-                setReturning(null);
+            onBack={() => {
+              THE_CARRIED.carry([faceTag(picked.id), MARK_TAG]);
+              startTransition(() => {
+                setReturning(picked.id);
                 setPicked(null);
-
-                return;
-              }
-
-              setReturning({ profileId: picked.profile.id, at });
-              setIsGoingBack(true);
+              });
             }}
           />
         </View>
       )}
-
-      {flying}
     </View>
   );
 };

@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { Eye as EyeIcon, EyeOff as EyeOffIcon, Folder as FolderIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
@@ -7,12 +8,16 @@ import { Icon } from '@ValenceUI/Icon';
 import { OriginMark } from '@ValenceUI/OriginMark';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { Spinner } from '@ValenceUI/Spinner';
+import { TabRow } from '@ValenceUI/TabRow';
+import { Tabs } from '@ValenceUI/Tabs';
 import { cn } from '@ValenceUI/cn';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { useHidden } from '@ValenceClient/library/useHidden';
 import { librariesToHide } from '@ValenceClient/library/librariesToHide';
+import { hiddenByKind } from '@ValenceClient/library/hiddenByKind';
+import { LIBRARY_KIND_NAMES } from '@ValenceClient/library/LIBRARY_KIND_NAMES';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { saidWhen } from '@ValenceClient/format/saidWhen';
 import { LibraryKindSchema } from '@ValenceContracts/schemas/Library';
@@ -27,9 +32,10 @@ const POSTER_ASPECT = 2 / 3;
 /**
  * What this viewer has hidden from themselves, and the way back. Each library stands as a tile with
  * its own icon and colour, those of each linked server under its name, and is hidden by pressing it,
- * asked first, then drawn dimmed with its eye shut until pressed again. The films and programmes
- * hidden stand as posters, each saying when, with Unhide over it on hover or focus, and always where
- * there is no hovering.
+ * asked first, then drawn dimmed with its eye shut until pressed again. The titles hidden one by one
+ * are sorted by the kind of media the server holds, a tab for each where it holds more than one,
+ * opening on the first with anything hidden, and stand as posters, each saying when, with Unhide
+ * over it on hover or focus, and always where there is no hovering.
  *
  * The list is the reason hiding is safe to offer at all. Something taken out of every row, every
  * search and the randomiser is otherwise gone with no way of remembering it existed, and a viewer
@@ -46,7 +52,13 @@ const HiddenPanel = () => {
   const shelves = librariesToHide(listed, hiding.entries);
   const librariesByOrigin = useLibrariesByOrigin();
   const places = librariesByOrigin(shelves);
-  const titles = hiding.entries.filter((entry) => entry.kind !== 'library');
+  const kinds = hiddenByKind(listed, hiding.entries);
+  const [showing, setShowing] = useState<string | null>(null);
+  const chosen =
+    kinds.find((one) => one.kind === showing) ??
+    kinds.find((one) => one.hidden.length > 0) ??
+    kinds[0];
+  const titles = chosen?.hidden ?? [];
 
   /**
    * What a library is, as far as anything says: the server's list while it is shown, and what was
@@ -143,7 +155,24 @@ const HiddenPanel = () => {
 
       <ConfirmHiding hiding={hiding} />
 
-      <PanelCard title={say('common.filmsAndSeries')} isFlush>
+      <PanelCard title={say('screens.householdProfiles.singleTitles')} isFlush>
+        {kinds.length < 2 || chosen === undefined ? null : (
+          <Tabs value={chosen.kind} onValueChange={setShowing}>
+            <TabRow
+              label={say('screens.householdProfiles.singleTitles')}
+              tone="underlined"
+              size="sm"
+              value={chosen.kind}
+              groups={[
+                {
+                  items: kinds.map(({ kind }) => ({ id: kind, label: LIBRARY_KIND_NAMES[kind] })),
+                },
+              ]}
+              className="px-4 pt-1"
+            />
+          </Tabs>
+        )}
+
         {asked.isError ? (
           <CouldNotRead
             said={say('screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead')}

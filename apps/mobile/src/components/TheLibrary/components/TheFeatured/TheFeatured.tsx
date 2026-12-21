@@ -2,7 +2,8 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { useQuery } from '@tanstack/react-query';
 import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { THE_SPLASH_LANDS } from '@ValenceMobile/components/ASplash/THE_SPLASH_LANDS';
-import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
+import { useHeroShape } from '@ValenceMobile/hooks/useHeroShape';
+import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
 import type { ComponentRef } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent, ScrollView } from 'react-native';
 import { showIdOf } from '@ValenceClient/library/showIdOf';
@@ -16,6 +17,7 @@ import { useTheSideStrip } from '@ValenceMobile/hooks/useTheSideStrip';
 import { useIsInTheForeground } from '@ValenceMobile/hooks/useIsInTheForeground';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { useClipPlayer } from '@ValenceMobile/components/APreview/useClipPlayer';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { VideoPlayer } from 'expo-video';
 import type { TheFeaturedProps } from './TheFeatured.types';
 
@@ -24,12 +26,6 @@ const GAP = 12;
 const PEEK = 20;
 
 const ASIDE = 0.9;
-
-const AT_MOST_OF_THE_HEIGHT = 0.58;
-
-const TALL_ON_A_PHONE = 1.3;
-
-const TALL_ON_A_WIDE_SCREEN = 0.62;
 
 const ASIDE_AND_DOWN_BY = 28;
 
@@ -102,8 +98,11 @@ const fillOn = (filled: Animated.Value, from: number, overMs: number): void => {
  * the clip ends, or after a while where there is none.
  *
  * Each card is a poster on a phone held upright and wider than tall on a wide screen, sized so it
- * never takes more than a little over half the height. On a folding phone the cards either side sit
- * a little lower, clear of the status in the strip down the side of its screen.
+ * never takes more than a little over half the height. On a screen upright but nearly as wide as it
+ * is tall, such as either screen of a folding phone, the height is all that holds it back, so it
+ * takes a little more of it and is drawn less tall for its width, to use more of the width. On a
+ * folding phone the cards either side sit a little lower, clear of the status in the strip down the
+ * side of its screen.
  *
  * Beneath them, the dots say which is showing and how long is left of it: through its clip while
  * one plays, and otherwise until it moves on by itself.
@@ -129,7 +128,8 @@ const TheFeaturedTitles = ({
   isInView: isScrolledTo = true,
 }: TheFeaturedProps) => {
   const isInView = useIsInTheForeground() && isScrolledTo;
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
+  const { tallness, highest } = useHeroShape();
   const hasStrip = useTheSideStrip() !== null;
   const isStill = usePrefersStillness();
   const clipPlayer = useClipPlayer();
@@ -150,13 +150,9 @@ const TheFeaturedTitles = ({
     [items, count, lead],
   );
   const pager = useRef<ComponentRef<typeof ScrollView>>(null);
-  const tallness = width > height ? TALL_ON_A_WIDE_SCREEN : TALL_ON_A_PHONE;
-  const across = Math.min(
-    width - (PEEK + GAP) * 2,
-    Math.round((height * AT_MOST_OF_THE_HEIGHT) / tallness),
-  );
+  const across = Math.min(width - (PEEK + GAP) * DRAWN_LARGER * 2, Math.round(highest / tallness));
   const aside = (width - across) / 2;
-  const step = across + GAP;
+  const step = across + GAP * DRAWN_LARGER;
   const cardHigh = Math.round(across * tallness);
   const cardSize = useRef({ across, high: cardHigh });
 

@@ -23,6 +23,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { Slider } from '@ValenceMobile/components/Slider/Slider';
 import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
 import { AFadingInPicture } from '@ValenceMobile/components/TheVideoRemote/components/AFadingInPicture/AFadingInPicture';
@@ -43,6 +44,7 @@ import { cardTintOf } from '@ValenceCore/functions/cardTintOf';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { ATintedGround } from '@ValenceMobile/components/ATintedGround/ATintedGround';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { useLogoGrows } from '@ValenceMobile/components/ATitleLogo/useLogoGrows';
 import type { ASetOfChoices } from '@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types';
 import type { VideoSetting } from '@ValenceContracts/schemas/VideoRemote';
 import type { VideoRemote } from '@ValenceClient/video/useVideoRemote';
@@ -182,6 +184,7 @@ const styles = StyleSheet.create({
 const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
   const room = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  const logoGrows = useLogoGrows();
   const remote = useVideoRemote();
   const { send, release } = remote;
   const [last, setLast] = useState<Shown | null>(() =>
@@ -461,8 +464,8 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
             <ATitleLogo
               mediaId={film?.metadata.hasLogo === true ? film.id : null}
               title={title}
-              high={LOGO_HIGH}
-              widest={(width - SCREEN_EDGE * 2) * 0.8}
+              high={LOGO_HIGH * logoGrows}
+              widest={(width - SCREEN_EDGE_DRAWN * 2) * 0.8}
               isOnArtwork
             />
             {facts.length === 0 ? null : (

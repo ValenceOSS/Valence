@@ -1,23 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { HOUSE_LIGHTS } from '@ValenceCore/tokens/houseLights';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { HOUSE_BLOOMS } from '@ValenceNative/pictures/HOUSE_BLOOMS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { glowOf } from '@ValenceNative/pictures/glowOf';
+import { theColours } from '@ValenceMobile/theme/theColours';
 import { APaletteLayer } from '@ValenceMobile/components/AMoodBackground/components/APaletteLayer/APaletteLayer';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import type { ALight, AMoodBackgroundProps } from './AMoodBackground.types';
 
-const BLOOMS = [
-  { at: '12% 8%', strength: 0.36 },
-  { at: '88% 14%', strength: 0.36 },
-  { at: '10% 48%', strength: 0.28 },
-  { at: '90% 52%', strength: 0.28 },
-  { at: '20% 86%', strength: 0.22 },
-  { at: '82% 90%', strength: 0.22 },
-] as const;
-
 const CHANGES_OVER = 1200;
+
+const CROSSES_OVER = 400;
+
+const GLOW_HIGH = 560;
+
+const GLOW_SHAPED_FOR = 440;
 
 const NO_LIGHTS: readonly string[] = [];
 
@@ -25,33 +24,24 @@ const NO_PALETTE: readonly ALight[] = [];
 
 const styles = StyleSheet.create({
   fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  glow: { left: 0, position: 'absolute', right: 0, top: 0 },
 });
-
-/**
- * One bloom of light, as a gradient.
- *
- * @param where - Which bloom.
- * @param colour - Its colour.
- * @returns The bloom.
- */
-const bloomOf = (where: (typeof BLOOMS)[number], colour: string): string =>
-  `radial-gradient(ellipse 80% 45% at ${where.at}, ${withAlpha(colour, where.strength)}, transparent 70%)`;
-
-const HOUSE_BLOOMS = BLOOMS.map((where, at) =>
-  bloomOf(where, HOUSE_LIGHTS[at % HOUSE_LIGHTS.length] ?? HOUSE_LIGHTS[0]),
-).join(', ');
 
 /**
  * The lights behind the way in, as the web's mood background draws them: soft blooms of colour
  * across the screen, fading into the page towards the foot. Unlike the web's they hold still, so
- * while nothing in it is changing the whole of it is kept as one picture — on Android as well as the
- * iPhone — and a page moving over it or beneath it costs one layer rather than a screenful of them. While its colours crossfade it is
- * drawn as it is rather than kept, since a picture of something fading has to be taken again on
- * every frame of the fade; each set of colours crossing is kept as a picture of its own instead.
+ * while nothing in it is changing the whole of it is kept as one picture — on Android as well as
+ * the iPhone — and a page moving over it or beneath it costs one layer rather than a screenful of
+ * them. While its colours crossfade it is drawn as it is rather than kept, since a picture of
+ * something fading has to be taken again on every frame of the fade; each set of colours crossing
+ * is kept as a picture of its own instead.
  *
  * With no lights of its own it is lit in the house colours. Given some — the colour of whoever
- * was picked — the first bloom takes on the first of them and the rest go dark, and the change is a
- * slow crossfade rather than a cut.
+ * was picked — the house colours give way to that person's glow, as strong as the one behind their
+ * profile once they are in, and the change is a slow crossfade rather than a cut; from one person's
+ * colour to the next it crosses quicker, so it keeps up with faces swiped past. On a screen wider
+ * than a phone the glow reaches further down as well as across, keeping the shape it has on a
+ * phone, so it fades out before its edge rather than being cut off along it.
  *
  * Given a palette instead — the colours read from a picture, as the home page reads its hero — each
  * colour blooms where it was read, as strongly as it is vivid, laid out as the web lays out its
@@ -75,9 +65,15 @@ const AMoodBackground = ({
   veil,
 }: AMoodBackgroundProps) => {
   const colours = useTheColours();
+  const { width } = useWindowDimensions();
+  const glowHigh = { height: GLOW_HIGH * Math.max(1, width / GLOW_SHAPED_FOR) };
+  const isDark = colours.surface === theColours.dark.surface;
   const isStill = usePrefersStillness();
   const [lit] = useState(() => new Animated.Value(lights.length === 0 ? 0 : 1));
   const [held, setHeld] = useState(lights[0] ?? null);
+  const [was, setWas] = useState<string | null>(null);
+  const [crossed] = useState(() => new Animated.Value(1));
+  const heldNow = useRef(lights[0] ?? null);
   const chosen = lights[0] ?? null;
   const paletteKey = palette.map((light) => light.colour).join('|');
   const [layers, setLayers] = useState<
@@ -104,7 +100,13 @@ const AMoodBackground = ({
     [lit, paletted],
   );
 
-  const heldBloom = useMemo(() => (held === null ? null : bloomOf(BLOOMS[0], held)), [held]);
+  const heldBloom = useMemo(() => (held === null ? null : glowOf(held, isDark)), [held, isDark]);
+  const wasBloom = useMemo(() => (was === null ? null : glowOf(was, isDark)), [was, isDark]);
+  const heldShows = useMemo(() => Animated.multiply(lit, crossed), [lit, crossed]);
+  const wasShows = useMemo(
+    () => Animated.multiply(lit, crossed.interpolate({ inputRange: [0, 1], outputRange: [1, 0] })),
+    [lit, crossed],
+  );
 
   useEffect(() => {
     const settling = setTimeout(
@@ -160,8 +162,22 @@ const AMoodBackground = ({
   }, [palette, paletteKey, paletted, isStill]);
 
   useEffect(() => {
+    const before = heldNow.current;
+
     if (chosen !== null) {
+      heldNow.current = chosen;
       setHeld(chosen);
+    }
+
+    if (chosen !== null && before !== null && before !== chosen && !isStill) {
+      setWas(before);
+      crossed.setValue(0);
+      Animated.timing(crossed, {
+        toValue: 1,
+        duration: CROSSES_OVER,
+        easing: EASINGS.inOutQuad,
+        useNativeDriver: true,
+      }).start();
     }
 
     if (isStill) {
@@ -176,7 +192,7 @@ const AMoodBackground = ({
       easing: EASINGS.outCubic,
       useNativeDriver: true,
     }).start();
-  }, [chosen, lit, isStill]);
+  }, [chosen, lit, crossed, isStill]);
 
   return (
     <View
@@ -194,11 +210,22 @@ const AMoodBackground = ({
         />
       ) : null}
 
+      {wasBloom === null ? null : (
+        <Animated.View
+          style={[
+            styles.glow,
+            glowHigh,
+            { experimental_backgroundImage: wasBloom, opacity: wasShows },
+          ]}
+        />
+      )}
+
       <Animated.View
         style={[
-          styles.fills,
+          styles.glow,
+          glowHigh,
           heldBloom === null ? null : { experimental_backgroundImage: heldBloom },
-          { opacity: lit },
+          { opacity: heldShows },
         ]}
       />
 

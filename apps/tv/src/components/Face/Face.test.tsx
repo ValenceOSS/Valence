@@ -69,8 +69,8 @@ describe('Face', () => {
   it('draws their initial on their colour where they have no picture', async () => {
     const drawn = await render(<Face profile={PROFILE} size={100} />);
 
-    expect(drawn.getByText('M')).toBeTruthy();
-    expect(drawn.toJSON()).toHaveStyle({ backgroundColor: '#3a8ee8', width: 100, height: 100 });
+    expect(drawn.getByText('M').parent).toHaveStyle({ backgroundColor: '#3a8ee8' });
+    expect(drawn.getByTestId('face-ring')).toHaveStyle({ width: 100, height: 100 });
     expect(drawn.queryByRole('image')).toBeNull();
   });
 
@@ -185,29 +185,42 @@ describe('Face', () => {
     expect(drawn.queryByRole('image')).toBeNull();
   });
 
-  it('is rounded into a circle where it is drawn round', async () => {
-    const drawn = await render(<Face profile={PROFILE} size={80} isRound />);
-
-    expect(drawn.toJSON()).toHaveStyle({ borderRadius: 40 });
-  });
-
-  it('is square with small corners otherwise', async () => {
+  it('is drawn round, in its ring', async () => {
     const drawn = await render(<Face profile={PROFILE} size={80} />);
 
-    expect(drawn.toJSON()).toHaveStyle({ borderRadius: tokens.radii.md });
+    expect(drawn.getByTestId('face-ring')).toHaveStyle({ borderRadius: 40, width: 80 });
   });
 
-  it('carries a child in its corner for a kids’ profile', async () => {
+  it('carries a pram in its corner for a child profile, tucked against the round face', async () => {
     const drawn = await render(<Face profile={{ ...PROFILE, isKids: true }} size={100} />);
 
     expect(drawn.getByRole('image', { name: 'Child profile' })).toHaveStyle({
       position: 'absolute',
       width: 36,
       height: 36,
-      left: -4,
-      bottom: -4,
+      left: 1,
+      bottom: 1,
     });
     expect(drawn.toJSON()).toHaveStyle({ width: 100, height: 100 });
+  });
+
+  it('marks a face with a PIN with a lock where PINs are shown, and nowhere else', async () => {
+    const shown = await render(<Face profile={{ ...PROFILE, hasPin: true }} size={100} showsPin />);
+
+    expect(shown.getByRole('image', { name: 'Has a PIN' })).toBeTruthy();
+
+    const hidden = await render(<Face profile={{ ...PROFILE, hasPin: true }} size={100} />);
+
+    expect(hidden.queryByRole('image', { name: 'Has a PIN' })).toBeNull();
+  });
+
+  it('marks a face that needs a PIN before it can be chosen, rather than one that has one', async () => {
+    const drawn = await render(
+      <Face profile={{ ...PROFILE, hasPin: true, needsAPin: true }} size={100} showsPin />,
+    );
+
+    expect(drawn.getByRole('image', { name: 'PIN setup required' })).toBeTruthy();
+    expect(drawn.queryByRole('image', { name: 'Has a PIN' })).toBeNull();
   });
 
   it('carries nothing in its corner for anybody else', async () => {
@@ -223,20 +236,24 @@ describe('Face', () => {
   it('is ringed in white while the remote is on it', async () => {
     const drawn = await render(<Face profile={PROFILE} size={80} isFocused />);
 
-    expect(drawn.getByTestId('face-ring')).toHaveStyle({
-      borderWidth: 6,
-      borderColor: tokens.colours.text,
-    });
+    expect(drawn.getByTestId('face-ring')).toHaveStyle({ backgroundColor: tokens.colours.text });
   });
 
   it('keeps the same frame whether the remote is on it or not, ringing it over the picture', async () => {
     const drawn = await render(<Face profile={PROFILE} size={80} />);
-    const before = drawn.toJSON();
+
+    expect(drawn.getByTestId('face-ring')).toHaveStyle({ width: 80, height: 80, padding: 4 });
+    expect(drawn.getByTestId('face-ring')).not.toHaveStyle({
+      backgroundColor: tokens.colours.text,
+    });
 
     await drawn.rerender(<Face profile={PROFILE} size={80} isFocused />);
 
-    expect(drawn.toJSON()).not.toHaveStyle({ borderWidth: 6 });
-    expect(drawn.getByTestId('face-ring')).toHaveStyle({ borderColor: tokens.colours.text });
-    expect(before).not.toHaveStyle({ borderWidth: 6 });
+    expect(drawn.getByTestId('face-ring')).toHaveStyle({
+      width: 80,
+      height: 80,
+      padding: 4,
+      backgroundColor: tokens.colours.text,
+    });
   });
 });

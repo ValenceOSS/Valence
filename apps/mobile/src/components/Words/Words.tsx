@@ -8,6 +8,8 @@ const ON_ARTWORK = '#ffffff';
 
 const ON_BRIGHT = '#000000';
 
+const SHRINKS_TO = 0.6;
+
 const styles = StyleSheet.create({
   body: { fontFamily: FONTS.sans.semibold, fontSize: 15 },
   centred: { textAlign: 'center' },
@@ -37,12 +39,14 @@ const styles = StyleSheet.create({
  *
  * Set in the web's face, Satoshi, for titles, prose and the quieter words around them alike, with
  * the wordmark alone in Plus Jakarta Sans — titles bold, headings semibold, and the display size, a
- * person's name on their own page, at its heaviest.
+ * person's name on their own page, at its heaviest. On a tablet every size is a step larger.
  *
  * @param children - What it says.
  * @param tone - How much it wants to be read.
  * @param size - How large it is.
  * @param lines - How many lines it may take before it is cut short.
+ * @param isShrunkToFit - Whether it is made smaller to fit those lines rather than cut short, as a
+ *   long title is.
  * @param isSelectable - Whether it can be held to select and copy, as a key or a code can.
  * @param isCentred - Whether its lines are centred, for words in the middle of a screen.
  * @param isProse - Whether it is running prose — a synopsis, a tagline — which is spaced a little
@@ -58,6 +62,7 @@ const Words = ({
   tone = 'plain',
   size = 'body',
   lines,
+  isShrunkToFit = false,
   isSelectable = false,
   isCentred = false,
   isProse = false,
@@ -110,6 +115,7 @@ const Words = ({
         isCentred && styles.centred,
       ]}
       {...(lines === undefined ? {} : { numberOfLines: lines })}
+      {...(isShrunkToFit ? { adjustsFontSizeToFit: true, minimumFontScale: SHRINKS_TO } : {})}
       selectable={isSelectable}
       {...(onLines === undefined
         ? {}

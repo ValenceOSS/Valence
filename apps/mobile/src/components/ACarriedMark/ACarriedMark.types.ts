@@ -1,6 +1,5 @@
 type ACarriedMarkProps = {
   high?: number;
-  isHandedOn?: boolean;
   isWaiting?: boolean;
 };
 

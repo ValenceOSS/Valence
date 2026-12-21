@@ -28,6 +28,7 @@ const aTap = (
         subtitle: null,
         body: null,
         categoryIdentifier: null,
+        image: null,
         sound: null,
         launchImageName: null,
         badge: null,

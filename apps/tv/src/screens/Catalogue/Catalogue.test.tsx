@@ -12,6 +12,7 @@ import {
 } from '@ValenceClient/library/browseArrangementPreference';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
 import { Catalogue } from '@ValenceTv/screens/Catalogue/Catalogue';
+import { layOutTheRoom } from '@ValenceTv/testing/layOutTheRoom';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 
 const LIBRARY = '00000000-0000-4000-8000-0000000000aa';
@@ -319,6 +320,7 @@ describe('Catalogue', () => {
     });
 
     await userEvent.press(drawn.getByRole('button', { name: 'Filters' }));
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: 'Genre, Any' }));
     await userEvent.press(drawn.getByRole('button', { name: 'Drama' }));
 

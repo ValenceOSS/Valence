@@ -22,7 +22,7 @@ import { AVolumeSlider } from '@ValenceMobile/components/AVolumeSlider/AVolumeSl
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { TheChoices } from '@ValenceMobile/components/TheListeningPlayer/components/TheChoices/TheChoices';
 import { ThePlaceInTheChapter } from '@ValenceMobile/components/TheListeningPlayer/components/ThePlaceInTheChapter/ThePlaceInTheChapter';
 import { Words } from '@ValenceMobile/components/Words/Words';
@@ -81,7 +81,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
   const lights = usePictureLights(
     book?.hasCover === true ? onThisServer(bookCoverUrl(book.id, 'small')) : null,
   );
-  const high = Math.max(Math.min(width - SCREEN_EDGE * 2, topHigh - 90), 0);
+  const high = Math.max(Math.min(width - SCREEN_EDGE_DRAWN * 2, topHigh - 90), 0);
 
   if (book === null) {
     return (

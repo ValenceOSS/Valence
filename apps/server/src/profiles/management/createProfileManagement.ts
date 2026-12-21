@@ -426,7 +426,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       if (target?.needsAPin === true && asked.password === undefined) {
         return refused(
           403,
-          'error.profiles.thisProfileNeedsAPin',
+          'error.profiles.anotherProfileNeedsAPinHere',
           {},
           asked.understands?.includes('newPinWithPassword') === true ? 'newPinWithPassword' : 'pin',
         );
@@ -435,8 +435,8 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       if (asked.password !== undefined) {
         const { password, newPin } = asked;
 
-        if (newPin === undefined && standing.pinHash !== null) {
-          return refused(400, 'error.profiles.chooseANewPin');
+        if (newPin === undefined && standing.pinHash !== null && asked.isOnlyChecking !== true) {
+          return refused(400, 'error.profiles.chooseAFourDigitPin');
         }
 
         const refusal = await tryOnce(
@@ -592,7 +592,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
         const limited = await limitedAmong(listed);
 
         if (limited.size > 0 && !limited.has(profileId)) {
-          return refused(409, 'error.profiles.parentalControlsNeedThisPin');
+          return refused(409, 'error.profiles.anotherProfileNeedsThisPin');
         }
       }
 

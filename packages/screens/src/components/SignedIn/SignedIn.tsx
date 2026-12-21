@@ -474,7 +474,6 @@ const SignedIn = ({ title }: SignedInProps) => {
           ) : choice.state.kind === 'reading' ? null : choice.state.kind === 'choosing' ? (
             <WhoIsWatching
               name={title}
-              account={setUp?.household.name ?? shell.user.name}
               profiles={choice.state.profiles}
               askingFor={choice.state.askingFor}
               arriving={faceLeaving?.profile.id ?? null}

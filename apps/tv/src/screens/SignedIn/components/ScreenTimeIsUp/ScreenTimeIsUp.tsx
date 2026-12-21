@@ -44,7 +44,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
       <View style={styles.side}>
         {watcher === null ? null : (
           <View style={styles.ring}>
-            <Face profile={watcher} size={FACE_SIZE} isRound />
+            <Face profile={watcher} size={FACE_SIZE} />
           </View>
         )}
 
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     paddingVertical: tokens.space.xl,
     backgroundColor: tokens.colours.canvas,
   },
-  side: { width: 860, alignItems: 'center', gap: tokens.space.lg },
+  side: { minWidth: 860, alignItems: 'center', gap: tokens.space.lg },
   ring: {
     padding: RING,
     borderRadius: FACE_SIZE / 2 + RING,

@@ -9,6 +9,7 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { Viewing } from '@ValenceContracts/schemas/Viewing';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
 import type { HistoryChoicesProps } from './HistoryChoices.types';
+import { layOutTheRoom } from '@ValenceTv/testing/layOutTheRoom';
 
 const mockMenu: { back: (() => void) | null } = { back: null };
 
@@ -65,6 +66,8 @@ const drawWith = async (change: Partial<HistoryChoicesProps>) => {
     </QueryClientProvider>,
   );
 
+  await layOutTheRoom(drawn);
+
   return { drawn, props };
 };
 
@@ -111,6 +114,7 @@ describe('HistoryChoices', () => {
     await act(async () => {
       await Promise.resolve();
     });
+    await layOutTheRoom(drawn);
 
     expect(drawn.queryByRole('button', { name: /^Resume from / })).toBeNull();
 
@@ -135,6 +139,7 @@ describe('HistoryChoices', () => {
     await act(async () => {
       await Promise.resolve();
     });
+    await layOutTheRoom(drawn);
 
     expect(drawn.getByRole('button', { name: 'Go to the show' })).toBeTruthy();
     expect(drawn.queryByRole('button', { name: /^Play the next episode/u })).toBeNull();
@@ -148,6 +153,7 @@ describe('HistoryChoices', () => {
     await act(async () => {
       await Promise.resolve();
     });
+    await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: 'Go to the show' }));
 
     expect(props.onOpen).toHaveBeenCalledWith({

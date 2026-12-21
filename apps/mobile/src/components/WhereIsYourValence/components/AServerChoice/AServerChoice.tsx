@@ -10,6 +10,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AServerChoiceProps } from './AServerChoice.types';
 import { say } from '@ValenceI18n/say';
+import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
 
 const MARK_HIGH = 24;
 
@@ -68,8 +69,8 @@ const styles = StyleSheet.create({
  * it is called by its address, the address is not said twice, though it is as tall as the rest.
  * Behind it, where the server has one, is the picture behind its sign-in screen, blurred, faded
  * onto black and darkened, with its words light whatever the phone's theme, so they read over any
- * picture, even one that is pure white. One with no logo, or whose logo
- * cannot be read, shows Valence's layers.
+ * picture, even one that is pure white. One with no logo, or whose logo cannot be read, shows
+ * Valence's layers.
  *
  * @param name - What it is called.
  * @param address - Where it answers.
@@ -79,6 +80,7 @@ const styles = StyleSheet.create({
  */
 const AServerChoice = ({ name, address, logo, backdrop = null, onChoose }: AServerChoiceProps) => {
   const colours = useTheColours();
+  const larger = useHowLargeToDraw();
   const shown = address.replace(/^https?:\/\//u, '');
   const [missing, setMissing] = useState<ReadonlySet<string>>(() => new Set());
   const isMissing = (picture: string) => () => {
@@ -116,8 +118,8 @@ const AServerChoice = ({ name, address, logo, backdrop = null, onChoose }: AServ
 
         {logo === null || missing.has(logo) ? (
           <ALayersMark
-            width={MARK_HIGH * WIDER_BY}
-            height={MARK_HIGH}
+            width={MARK_HIGH * WIDER_BY * larger}
+            height={MARK_HIGH * larger}
             ink={ink}
             label={say('common.valence')}
           />
@@ -125,7 +127,7 @@ const AServerChoice = ({ name, address, logo, backdrop = null, onChoose }: AServ
           <ARemotePicture
             uri={logo}
             fit="contain"
-            style={styles.logo}
+            style={[styles.logo, { width: MARK_HIGH * larger, height: MARK_HIGH * larger }]}
             label={say('common.logoOfName', { name })}
             onMissing={isMissing(logo)}
           />

@@ -18,6 +18,7 @@ import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
 import { useSoundPreference } from '@ValenceMobile/hooks/useSoundPreference';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
+import { useLogoGrows } from '@ValenceMobile/components/ATitleLogo/useLogoGrows';
 import type { AFeatureProps } from './AFeature.types';
 import { say } from '@ValenceI18n/say';
 
@@ -95,10 +96,10 @@ const styles = StyleSheet.create({
  * into place as it arrives, and a few seconds later a clip of it fading in over that, darkened and
  * blurred towards the foot where its logo, its facts with its age rating and a few lines about it
  * rise into view one after another, with one split button to play it or carry on, how far through
- * it is shown inside, and its icon to read more — its logo shorter and the lines about it left out, on a card too narrow
- * for them, as a folding phone's outside screen gives it. The lines about it fade away once they
- * have been read, and are then taken out while the phone animates what is above them settling down
- * into their place.
+ * it is shown inside, and its icon to read more — its logo shorter and the lines about it left out,
+ * on a card too narrow for them, as a folding phone's outside screen gives it. The lines about it
+ * fade away once they have been read, and are then taken out while the phone animates what is above
+ * them settling down into their place.
  *
  * The clip plays only while the title is the one showing, in the player the featured titles share,
  * silent unless somebody turned the sound on, which is remembered for the next. A card without the
@@ -113,7 +114,8 @@ const styles = StyleSheet.create({
  * @param height - How tall to draw it: a poster on a phone held upright, wider than tall on a wide
  *   screen.
  * @param isShowing - Whether it is the one in view.
- * @param clipPlayer - The player the featured titles share, or nothing where this card may not play.
+ * @param clipPlayer - The player the featured titles share, or nothing where this card may not
+ *   play.
  * @param resumeAt - Where somebody stopped in it, if they did.
  * @param onEnded - Told when its clip has played through.
  * @param onPlay - Told to play it.
@@ -136,6 +138,7 @@ const AFeature = ({
 }: AFeatureProps) => {
   const colours = useTheColours();
   const isNarrow = width < WORDS_FIT_FROM;
+  const logoGrows = useLogoGrows();
   const detail = useQuery(libraryQueries.detail(media.id));
   const [isPlaying, setIsPlaying] = useState(false);
   const [isTelling, setIsTelling] = useState(true);
@@ -285,7 +288,7 @@ const AFeature = ({
                 <ATitleLogo
                   mediaId={media.hasLogo ? media.id : null}
                   title={title}
-                  high={isNarrow ? NARROW_LOGO_HIGH : LOGO_HIGH}
+                  high={(isNarrow ? NARROW_LOGO_HIGH : LOGO_HIGH) * logoGrows}
                   widest={width * LOGO_AT_MOST}
                   isOnArtwork
                   isCentred={false}
@@ -338,6 +341,7 @@ const AFeature = ({
             <Animated.View style={[styles.buttons, risings[3]]}>
               <APlayButton
                 isOnArtwork
+                isFromTheLeft
                 says={
                   resumeAt === null
                     ? say('common.play')

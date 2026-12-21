@@ -11,12 +11,12 @@ import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
 import type { ProfileControls } from '@ValenceContracts/schemas/ProfileControls';
 import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { AServerHeading } from '@ValenceMobile/components/TheAccount/components/TheParentalControls/components/AServerHeading/AServerHeading';
+import { AServerHeading } from '@ValenceMobile/components/AServerHeading/AServerHeading';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { AControlRow } from '@ValenceMobile/components/TheAccount/components/TheParentalControls/components/AControlRow/AControlRow';
+import { AControlRow } from '@ValenceMobile/components/AControlRow/AControlRow';
 import { ALibraryReachSheet } from '@ValenceMobile/components/TheAccount/components/TheParentalControls/components/ALibraryReachSheet/ALibraryReachSheet';
-import { libraryGlyphOf } from '@ValenceMobile/components/TheAccount/components/TheParentalControls/libraryGlyphOf';
+import { libraryGlyphOf } from '@ValenceNative/library/libraryGlyphOf';
 import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
 import { useOwnersPinFirst } from '@ValenceMobile/components/TheAccount/useOwnersPinFirst';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
@@ -29,14 +29,14 @@ const styles = StyleSheet.create({
 
 /**
  * What one profile may watch and do, as the account's owner sets it: a child's profile or not, how
- * far it may watch in each library, its screen time, on a page of its own, explicit songs, single titles blocked or allowed, and asking for
- * things, joining watch parties and changing its own settings. Each change is kept as it is made,
- * once the owner's own profile has a PIN, since a limit a child can undo by choosing the owner's
- * profile is no limit.
+ * far it may watch in each library, its screen time, on a page of its own, explicit songs, single
+ * titles blocked or allowed, and asking for things, joining watch parties and changing its own
+ * settings. Each change is kept as it is made, once the owner's own profile has a PIN, since a
+ * limit a child can undo by choosing the owner's profile is no limit.
  *
  * @param profileId - The profile.
- * @param onOpen - Told to open its screen time, or the titles it is blocked from or allowed past its
- *   limits.
+ * @param onOpen - Told to open its screen time, or the titles it is blocked from or allowed past
+ *   its limits.
  */
 const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) => {
   const colours = useTheColours();

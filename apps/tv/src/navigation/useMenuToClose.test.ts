@@ -81,4 +81,59 @@ describe('useMenuToClose', () => {
 
     expect(remote.disable).not.toHaveBeenCalled();
   });
+
+  it('listens once while it is open, however often it is drawn again, and closes the latest way', async () => {
+    const remote = theRemote();
+    const first = jest.fn();
+    const latest = jest.fn();
+    const { rerender } = await renderHook(
+      ({ close }: { close: () => void }) => {
+        useMenuToClose(close);
+      },
+      { initialProps: { close: first } },
+    );
+
+    await rerender({ close: latest });
+    remote.held.press?.(PRESS);
+
+    expect(remote.listen).toHaveBeenCalledTimes(1);
+    expect(first).not.toHaveBeenCalled();
+    expect(latest).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets the last thing opened hear Menu first, even after the one beneath is drawn again', async () => {
+    jest.spyOn(TVEventControl, 'enableTVMenuKey').mockImplementation(() => undefined);
+    jest.spyOn(TVEventControl, 'disableTVMenuKey').mockImplementation(() => undefined);
+
+    const listening: Parameters<typeof BackHandler.addEventListener>[1][] = [];
+
+    jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_type, handler) => {
+      listening.push(handler);
+
+      return {
+        remove: () => {
+          listening.splice(listening.indexOf(handler), 1);
+        },
+      };
+    });
+
+    const beneath = jest.fn();
+    const onTop = jest.fn();
+    const under = await renderHook(
+      ({ close }: { close: () => void }) => {
+        useMenuToClose(close);
+      },
+      { initialProps: { close: beneath } },
+    );
+
+    await renderHook(() => {
+      useMenuToClose(onTop);
+    });
+    await under.rerender({ close: jest.fn() });
+
+    listening.at(-1)?.(PRESS);
+
+    expect(onTop).toHaveBeenCalledTimes(1);
+    expect(beneath).not.toHaveBeenCalled();
+  });
 });

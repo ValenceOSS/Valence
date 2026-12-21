@@ -81,6 +81,10 @@ const build = () => {
   const hiding = createMemoryHiddenService({
     rows: [],
     titles: { [ARRIVAL]: 'Arrival', [CURB]: 'Curb Your Enthusiasm', [SHOWS]: 'Shows' },
+    libraries: {
+      [ARRIVAL]: { kind: 'movies', flavour: null },
+      [SHOWS]: { kind: 'shows', flavour: 'anime' },
+    },
   });
 
   const app = createApp({
@@ -204,6 +208,42 @@ describe('the list somebody brings things back from', () => {
         subjectId: CURB,
         title: 'Curb Your Enthusiasm',
       }),
+    ]);
+  });
+
+  it('says what kind of library each thing hidden is in', async () => {
+    const me = await watching(context);
+
+    await me.ask(`/api/media/${ARRIVAL}/hidden`, 'PUT');
+    await me.ask(`/api/libraries/${SHOWS}/hidden`, 'PUT');
+
+    const listed = HiddenListSchema.parse(await (await me.ask('/api/hidden')).json());
+
+    expect(listed.hidden).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          subjectId: ARRIVAL,
+          libraryKind: 'movies',
+          libraryFlavour: null,
+        }),
+        expect.objectContaining({
+          subjectId: SHOWS,
+          libraryKind: 'shows',
+          libraryFlavour: 'anime',
+        }),
+      ]),
+    );
+  });
+
+  it('says nothing of a library it does not know the thing is in', async () => {
+    const me = await watching(context);
+
+    await me.ask(`/api/series/${CURB}/hidden`, 'PUT');
+
+    const listed = HiddenListSchema.parse(await (await me.ask('/api/hidden')).json());
+
+    expect(listed.hidden).toEqual([
+      expect.objectContaining({ subjectId: CURB, libraryKind: null, libraryFlavour: null }),
     ]);
   });
 

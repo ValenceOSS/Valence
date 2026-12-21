@@ -16,7 +16,9 @@ import { refetchWhenThePhoneWakes } from '@ValenceMobile/platform/refetchWhenThe
 import { ASplash } from '@ValenceMobile/components/ASplash/ASplash';
 import { THE_FIRST_SCREEN_IS_READY } from '@ValenceMobile/components/ASplash/THE_FIRST_SCREEN_IS_READY';
 import { TheFirstScreenWatch } from '@ValenceMobile/components/ASplash/components/TheFirstScreenWatch/TheFirstScreenWatch';
-import { TheFlyingMark } from '@ValenceMobile/components/TheFlyingMark/TheFlyingMark';
+import { TheCarrying } from '@ValenceMobile/components/TheCarrying/TheCarrying';
+import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
+import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
 import { TheStatusBar } from '@ValenceMobile/components/TheStatusBar/TheStatusBar';
 import { TheChosenAppearance } from '@ValenceMobile/components/TheChosenAppearance/TheChosenAppearance';
 import { TheHousehold } from '@ValenceMobile/components/TheHousehold/TheHousehold';
@@ -83,6 +85,7 @@ const Phone = () => {
   }, []);
 
   const lookElsewhere = useCallback(() => {
+    THE_CARRIED.carry([MARK_TAG]);
     rememberServerAddress(null);
     setIsAsking(true);
   }, []);
@@ -125,6 +128,7 @@ const Phone = () => {
               {address === null || isAsking ? (
                 <WhereIsYourValence
                   onChosen={(chosen) => {
+                    THE_CARRIED.carry([MARK_TAG]);
                     rememberServerAddress(chosen);
                     setAddress(chosen);
                     setIsAsking(false);
@@ -144,7 +148,7 @@ const Phone = () => {
                 isHomeReady={isHomeReady}
                 onReady={splashDone}
               />
-              <TheFlyingMark />
+              <TheCarrying />
             </THE_FIRST_SCREEN_IS_READY.Provider>
           </QueryClientProvider>
         ) : null}

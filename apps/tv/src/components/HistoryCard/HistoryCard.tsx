@@ -1,17 +1,17 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { describeWhen } from '@ValenceClient/history/describeWhen';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
+import { HISTORY_CARD_WIDTH } from '@ValenceTv/components/HistoryCard/HISTORY_CARD_WIDTH';
 import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
 import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
+import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { HistoryCardProps } from './HistoryCard.types';
 import { say } from '@ValenceI18n/say';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SHADOW_REACH = 12;
-
-const WIDE = 480;
 
 const styles = StyleSheet.create({
   picture: {
@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
   },
   when: {
     fontFamily: FONT_FAMILIES.sans,
-    color: tokens.colours.muted,
+    ...OVER_THE_LIGHTS,
     fontSize: tokens.type.small - 4,
   },
 });
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
  */
 const HistoryCard = ({
   watched,
-  width = WIDE,
+  width = HISTORY_CARD_WIDTH,
   watchedFraction,
   onPress,
   onFocus,

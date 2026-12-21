@@ -39,7 +39,7 @@ const AProfileRow = ({ profile, onPress }: AProfileRowProps) => {
   const colours = useTheColours();
   const marks = [
     ...marksOf(profile),
-    ...(profile.needsAPin === true ? [say('screens.profileFace.needsAPin')] : []),
+    ...(profile.needsAPin === true ? [say('screens.profileFace.pinSetupRequired')] : []),
   ];
 
   return (

@@ -10,6 +10,7 @@ import { colourOfTheNextProfile } from '@ValenceContracts/functions/colourOfTheN
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { say } from '@ValenceI18n/say';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
+import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
 import { Alert } from 'react-native';
 import { TheProfiles } from './TheProfiles';
 
@@ -178,12 +179,9 @@ describe('TheProfiles', () => {
     expect(changeProfiles).not.toHaveBeenCalled();
     expect(addProfile).not.toHaveBeenCalled();
 
-    await fireEvent.changeText(screen.getByLabelText(say('screens.whoIsWatching.newPin')), '2468');
-    await fireEvent.changeText(
-      screen.getByLabelText(say('screens.whoIsWatching.typeThePinAgain')),
-      '2468',
-    );
-    await userEvent.press(screen.getByRole('button', { name: say('common.save') }));
+    await typeOnThePad('2468');
+    await screen.findByText(say('screens.whoIsWatching.typeThePinAgain'));
+    await typeOnThePad('2468');
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith({

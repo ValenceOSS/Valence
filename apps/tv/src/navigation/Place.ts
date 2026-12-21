@@ -6,8 +6,7 @@ type Place =
   | { kind: 'show'; libraryId: string; showId: string; mood: string | null }
   | { kind: 'person'; personId: number; mood: string | null }
   | { kind: 'ask'; titleKind: 'film' | 'series'; id: string; mood: string | null }
-  | { kind: 'requests'; mood: string | null }
-  | { kind: 'calendar'; mood: string | null }
+  | { kind: 'history'; mood: string | null }
   | { kind: 'music'; view: ListenedView; mood: string | null }
   | { kind: 'nowPlaying'; mood: string | null }
   | { kind: 'book'; bookId: string; mood: string | null }

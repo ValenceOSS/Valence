@@ -10,6 +10,7 @@ import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
 import { APlaylistDetails } from '@ValenceMobile/components/APlaylistDetails/APlaylistDetails';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { TheAudioHome } from '@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheAudioHome/TheAudioHome';
 import { TheSongs } from '@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheSongs/TheSongs';
@@ -225,7 +226,7 @@ const TheMusic = ({
       scrolls
       isSeeThrough
       {...(onScrolled === undefined ? {} : { onScrolled })}
-      rows={tileRowsOf(part.tiles, width - SCREEN_EDGE * 2)}
+      rows={tileRowsOf(part.tiles, width - SCREEN_EDGE_DRAWN * 2)}
       afterRows={
         <>
           {part.below}

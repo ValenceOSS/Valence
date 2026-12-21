@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { heldCookies } from '@ValenceMobile/platform/heldCookies';
 import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import { isPictureHeld } from '@ValenceMobile/platform/isPictureHeld';
+import { useSayingWhenDrawn } from '@ValenceMobile/carrying/useSayingWhenDrawn';
 import type { ARemotePictureProps } from './ARemotePicture.types';
 
 const FADES_IN_OVER = 120;
@@ -19,7 +20,14 @@ const FADES_IN_OVER = 120;
  *
  * The cookies are read once for a server and held, so a picture drawn after the first is drawn at
  * once, straight from memory where it is there. Only where they have not been read yet does it hold
- * its place, as an empty box of the same size in the colour it was given, until they have.
+ * its place, as an empty box of the same size in the colour it was given, until they have. Once
+ * drawn, a picture is not fetched again when the cookies change, since it is the same picture: as
+ * somebody signs out, the jar is read again and found empty, and fetching every picture on the
+ * screen again without them would have those only a member may see refused, and drawn as missing,
+ * in the moment before the screen goes.
+ *
+ * Drawn as part of something carried between screens, it draws at once rather than fading in, and
+ * says when it has been drawn, so what is carried is only handed over once it shows.
  *
  * A picture the server finds on another site, such as the cover of an album nobody here has, is
  * asked after first, every few seconds, holding its place the same way while the server looks, so
@@ -49,6 +57,7 @@ const ARemotePicture = ({
   onLoad,
 }: ARemotePictureProps) => {
   const held = useSyncExternalStore(heldCookies.listen, () => heldCookies.now(uri));
+  const { isCarried, drawn } = useSayingWhenDrawn(uri);
   const [heldNoneFor, setHeldNoneFor] = useState<string | null>(null);
   const isKnown = held !== undefined;
 
@@ -74,7 +83,7 @@ const ARemotePicture = ({
 
   const cookie = isKnown ? held : heldNoneFor === uri ? null : undefined;
 
-  const source = useMemo(
+  const asked = useMemo(
     () =>
       cookie === undefined
         ? null
@@ -83,12 +92,17 @@ const ARemotePicture = ({
           : { uri, headers: { Cookie: cookie } },
     [uri, cookie],
   );
+  const [drawnWith, setDrawnWith] = useState<typeof asked>(null);
+  const source = drawnWith?.uri === uri ? drawnWith : asked;
 
   const lookedUp = useLookedUpPicture(source === null ? null : uri, {
     ...(cookie === null || cookie === undefined ? {} : { headers: { Cookie: cookie } }),
     isPictureWanted: false,
     isHeld: isPictureHeld,
-    ...(onMissing === undefined ? {} : { onGivenUp: onMissing }),
+    onGivenUp: () => {
+      drawn();
+      onMissing?.();
+    },
   });
 
   const drawnOn = useMemo(
@@ -108,12 +122,15 @@ const ARemotePicture = ({
       contentPosition={isTopKept ? 'top' : 'center'}
       {...(blur === undefined ? {} : { blurRadius: blur })}
       cachePolicy="memory-disk"
-      transition={FADES_IN_OVER}
+      transition={isCarried ? 0 : FADES_IN_OVER}
       {...(label === undefined ? {} : { accessible: true, accessibilityLabel: label })}
       onError={() => {
+        drawn();
         onMissing?.();
       }}
       onLoad={(event) => {
+        drawn();
+        setDrawnWith(source);
         onLoad?.({ width: event.source.width, height: event.source.height });
       }}
       accessibilityIgnoresInvertColors

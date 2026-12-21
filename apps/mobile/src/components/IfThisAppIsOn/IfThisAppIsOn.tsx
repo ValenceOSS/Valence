@@ -1,3 +1,4 @@
+import { Server } from '@keyline-icons/react-native';
 import { StyleSheet, View } from 'react-native';
 import { useThisAppIsTurnedOff } from '@ValenceClient/about/useThisAppIsTurnedOff';
 import { Button } from '@ValenceMobile/components/Button/Button';
@@ -33,8 +34,8 @@ const IfThisAppIsOn = ({ children, onElsewhere }: IfThisAppIsOnProps) => {
       <Words tone="muted" isCentred>
         {say('common.whoeverRunsThisServerHasTurned')}
       </Words>
-      <Button tone="quiet" onPress={onElsewhere}>
-        {say('common.useADifferentServer')}
+      <Button tone="quiet" icon={Server} onPress={onElsewhere}>
+        {say('common.changeServerButton')}
       </Button>
     </View>
   );

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { profileAvatarUrl, profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
-import { PICTURES_SEEN } from '@ValenceMobile/components/AFace/PICTURES_SEEN';
+import { PICTURES_SEEN } from '@ValenceMobile/platform/PICTURES_SEEN';
 import { thePictureFor } from '@ValenceMobile/components/AFace/thePictureFor';
 import { drawingToShow } from '@ValenceClient/profiles/drawingToShow';
 import { useSettledValue } from '@ValenceClient/profiles/useSettledValue';
@@ -21,13 +21,16 @@ import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPic
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { say } from '@ValenceI18n/say';
 import type { AFaceProps } from './AFace.types';
+import { wallFaceSide } from '@ValenceMobile/components/AFace/wallFaceSide';
+import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
 import { backdropOfAFace } from '@ValenceMobile/components/AFace/backdropOfAFace';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { FACE_ROUNDNESS } from '@ValenceMobile/components/AFace/FACE_ROUNDNESS';
+import { AGlassRing } from '@ValenceMobile/components/AGlassRing/AGlassRing';
+import { ringAround } from '@ValenceNative/pictures/ringAround';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 import { AFaceMarks } from '@ValenceMobile/components/AFaceMarks/AFaceMarks';
-
-const SIDE = 96;
+import { ACarried } from '@ValenceMobile/components/ACarried/ACarried';
+import { faceTag } from '@ValenceMobile/carrying/faceTag';
 
 const LARGE_SIDE = 136;
 
@@ -41,12 +44,8 @@ const GREY = '#808080';
 
 const styles = StyleSheet.create({
   face: { alignItems: 'center', gap: 8 },
-  initial: { fontSize: 38 },
-  largeInitial: { fontSize: 54 },
-  smallInitial: { fontSize: 24 },
   picture: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
   marked: { position: 'relative' },
-  waiting: { opacity: 0.4 },
   greyed: {
     bottom: 0,
     left: 0,
@@ -95,7 +94,8 @@ const placedIn = (
 
 /**
  * Draws what somebody looks like on the way in — their picture where they have one, and the first
- * letter of their name where they have not.
+ * letter of their name where they have not — as a circle in a ring of glass, the ring drawn inside
+ * the size asked for so a face takes the same room with it as without.
  *
  * A picture the server cannot produce falls back to the initial, the same way the browser client
  * does and for the same reason: a face says it has one whenever a filename is stored against it,
@@ -110,21 +110,29 @@ const placedIn = (
  * A photograph sits in its tile the way its owner framed it. A kids’ profile carries a pram in its
  * tile's bottom start corner and, on a screen where a profile is chosen, a lock in the end corner
  * says it has a PIN, or a struck-through one that it needs one, as the web marks them; the marks
- * move with the tile. A face that needs a PIN before it can be chosen is drawn faded and in grey, by
- * a grey laid over it that takes the colour out of whatever is beneath.
+ * move with the tile. A face that needs a PIN before it can be chosen is drawn in grey at full
+ * strength, by a grey laid over it that takes the colour out of whatever is beneath.
  *
  * @param profile - Whose face to draw.
  * @param picked - A photograph chosen on this phone and not yet sent, to show in its place.
- * @param isLarge - Whether it is the one face on the screen, drawn larger and without its name, for a
- *   screen that names them itself.
- * @param isSmall - Whether it is an avatar beside somebody's name, drawn small and without the name.
- * @param side - How wide to draw it, where neither of those sizes fits, without its name.
- * @param tileMotion - A movement for the picture alone, leaving its name where it is, for a face
- *   flying into its place.
+ * @param isLarge - Whether it is the one face on the screen, drawn larger and without its name, for
+ *   a screen that names them itself.
+ * @param isSmall - Whether it is an avatar beside somebody's name, drawn small and without the
+ *   name.
+ * @param side - How wide to draw it, where neither of those sizes fits, without its name. Each of
+ *   those sizes is larger on a tablet, a face with its name most of all, as its name is; one asked
+ *   for is drawn as asked.
+ * @param isCarried - Whether its picture is carried to the same face on the next screen, and in
+ *   from the same face on the screen before, its marks fading in on the way where it has them and
+ *   that face had not.
+ * @param nameMotion - A movement for its name, for a face whose name comes in as it lands rather
+ *   than waiting in its place while the picture flies there.
  * @param isUnmarked - Whether to leave off its marks, for a holder that clips the face and draws
  *   them itself outside it.
- * @param showsPin - Whether to mark its PIN and grey it while it needs one, for a screen where a
- *   profile is chosen.
+ * @param showsPin - Whether to mark its PIN and draw it in grey while it needs one, for a screen
+ *   where a profile is chosen.
+ * @param isBare - Whether to leave off its ring, for a holder that draws its own around it or shows
+ *   the face being framed.
  */
 const AFace = ({
   profile,
@@ -132,11 +140,14 @@ const AFace = ({
   isLarge = false,
   isSmall = false,
   side: sideAsked,
-  tileMotion,
+  isCarried = false,
+  nameMotion,
   isUnmarked = false,
   showsPin = false,
+  isBare = false,
 }: AFaceProps) => {
   const colours = useTheColours();
+  const larger = useHowLargeToDraw();
   const [told, setTold] = useState<{ uri: string; seen: 'here' | 'missing' } | null>(null);
   const [measured, setMeasured] = useState<{
     uri: string;
@@ -186,7 +197,12 @@ const AFace = ({
       setMeasured({ uri, size });
     }
   };
-  const side = sideAsked ?? (isLarge ? LARGE_SIDE : isSmall ? SMALL_SIDE : SIDE);
+  const side =
+    sideAsked ??
+    (isLarge ? LARGE_SIDE * larger : isSmall ? SMALL_SIDE * larger : wallFaceSide(larger));
+  const ring = ringAround(side);
+  const band = isBare ? 0 : ring.band;
+  const disc = isBare ? side : ring.disc;
   const isWaiting = showsPin && profile.needsAPin === true;
   const localTone =
     profile.avatar.kind === 'photo' && (picked !== null || !profile.avatar.hasFramedPicture)
@@ -200,11 +216,10 @@ const AFace = ({
   /**
    * Draws the face's tile.
    *
-   * @param motion - A movement for the tile, where it is not carried by what holds it.
    * @returns The tile.
    */
-  const tile = (motion: AFaceProps['tileMotion']) => (
-    <Animated.View
+  const tile = () => (
+    <View
       style={[
         styles.tile,
         isShowing
@@ -215,12 +230,10 @@ const AFace = ({
             }
           : paintStyleOf(profile.colour, avatar.kind === 'initial' ? avatar.colourTo : null),
         {
-          borderCurve: 'continuous',
-          borderRadius: Math.round(side * FACE_ROUNDNESS),
-          height: side,
-          width: side,
+          borderRadius: disc / 2,
+          height: disc,
+          width: disc,
         },
-        motion,
       ]}
     >
       {profile.avatar.kind === 'photo' && profile.avatar.isVideo && picked === null ? (
@@ -232,11 +245,8 @@ const AFace = ({
       {isShowing ? null : (
         <Text
           style={[
-            styles.initial,
-            isLarge && styles.largeInitial,
-            isSmall && styles.smallInitial,
-            sideAsked === undefined ? null : { fontSize: Math.round(sideAsked * LETTER_SHARE) },
             {
+              fontSize: Math.round(disc * LETTER_SHARE),
               color: LETTER_INKS[ink],
               fontFamily:
                 LETTER_FACES[
@@ -261,7 +271,7 @@ const AFace = ({
                   ? null
                   : profile.avatar.frame,
                 measured?.uri === picture.uri ? measured.size : null,
-                side,
+                disc,
               ),
             ]}
           >
@@ -293,32 +303,67 @@ const AFace = ({
       )}
 
       {isWaiting ? <View pointerEvents="none" style={styles.greyed} /> : null}
-    </Animated.View>
+    </View>
+  );
+
+  const ringed = isBare ? (
+    tile()
+  ) : (
+    <AGlassRing side={disc} band={band}>
+      {tile()}
+    </AGlassRing>
+  );
+
+  const drawn = isMarked ? (
+    <View style={[styles.marked, { height: side, width: side }]}>
+      {ringed}
+      <AFaceMarks profile={profile} side={side} showsPin={showsPin} />
+    </View>
+  ) : (
+    ringed
   );
 
   return (
     <View style={[styles.face, { width: side }]}>
-      <View>
-        {isMarked ? (
-          <Animated.View style={[styles.marked, { height: side, width: side }, tileMotion]}>
-            <View style={isWaiting ? styles.waiting : undefined}>{tile(undefined)}</View>
-            <AFaceMarks profile={profile} side={side} showsPin={showsPin} />
-          </Animated.View>
-        ) : (
-          tile(tileMotion)
-        )}
-      </View>
+      {isCarried ? (
+        <ACarried
+          tag={faceTag(profile.id)}
+          draws={() => (
+            <AFace
+              profile={profile}
+              picked={picked}
+              side={side}
+              isUnmarked={isUnmarked}
+              showsPin={showsPin}
+              isBare={isBare}
+            />
+          )}
+          adds={
+            isMarked && showsPin
+              ? (flying) => <AFaceMarks profile={profile} side={flying} showsPin={showsPin} />
+              : null
+          }
+        >
+          {drawn}
+        </ACarried>
+      ) : (
+        <View>{drawn}</View>
+      )}
 
       {isLarge || isSmall || sideAsked !== undefined ? null : (
-        <Words tone="muted" lines={1}>
-          {profile.name}
-        </Words>
+        <Animated.View style={nameMotion}>
+          <Words tone="muted" size={larger === 1 ? 'body' : 'lead'} lines={1}>
+            {profile.name}
+          </Words>
+        </Animated.View>
       )}
 
       {profile.needsAPin === true && !isLarge && !isSmall && sideAsked === undefined ? (
-        <Words size="small" tone="muted" lines={1}>
-          {say('screens.profileFace.needsAPin')}
-        </Words>
+        <Animated.View style={nameMotion}>
+          <Words size="small" tone="muted" lines={1}>
+            {say('screens.profileFace.pinSetupRequired')}
+          </Words>
+        </Animated.View>
       ) : null}
     </View>
   );

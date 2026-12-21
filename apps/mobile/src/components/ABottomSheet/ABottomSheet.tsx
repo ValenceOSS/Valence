@@ -21,7 +21,7 @@ import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
 import { theColours } from '@ValenceMobile/theme/theColours';
@@ -84,9 +84,9 @@ const styles = StyleSheet.create({
  * @param isTall - Whether it rises as far as it may whatever it holds, for something that scrolls.
  * @param tallest - How much of the screen it may rise to, as a share, where it should stop short of
  *   the usual.
- * @param isDraggedAnywhere - Whether a drag down anywhere on it puts it away, rather than only one by
- *   its top, for a sheet whose contents do not scroll: a touch nothing in it takes is the sheet's
- *   from the start, and one a button took is handed over once it turns into a drag down.
+ * @param isDraggedAnywhere - Whether a drag down anywhere on it puts it away, rather than only one
+ *   by its top, for a sheet whose contents do not scroll: a touch nothing in it takes is the
+ *   sheet's from the start, and one a button took is handed over once it turns into a drag down.
  * @param children - What it holds.
  */
 const ABottomSheet = ({
@@ -309,9 +309,9 @@ const ABottomSheet = ({
             {
               maxHeight: height * tallest,
               height: isTall ? height * tallest : undefined,
-              paddingBottom: Math.max(room.bottom, SCREEN_EDGE),
-              paddingLeft: Math.max(SCREEN_EDGE, room.left),
-              paddingRight: Math.max(SCREEN_EDGE, room.right),
+              paddingBottom: Math.max(room.bottom, SCREEN_EDGE_DRAWN),
+              paddingLeft: Math.max(SCREEN_EDGE_DRAWN, room.left),
+              paddingRight: Math.max(SCREEN_EDGE_DRAWN, room.right),
               transform: [{ translateY: lowered }],
             },
           ]}

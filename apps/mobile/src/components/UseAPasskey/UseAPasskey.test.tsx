@@ -77,16 +77,13 @@ describe('UseAPasskey', () => {
       forgetPlatform();
     });
 
-    it('is greyed out and says why where the server is reached by an IP address', async () => {
+    it('offers no button at all where the server is reached by an IP address', async () => {
       installPlatform(aFakePlatform({ serverAddress: () => 'http://192.168.1.40:8420' }));
 
       const drawn = await render(<UseAPasskey label="Sign in with a passkey" onIn={jest.fn()} />);
 
-      expect(drawn.getByRole('button', { name: 'Sign in with a passkey' })).toBeDisabled();
-      expect(drawn.getByText(/reached by an IP address/)).toBeTruthy();
-
-      await userEvent.press(drawn.getByRole('button', { name: 'Sign in with a passkey' }));
-
+      expect(drawn.queryByRole('button', { name: 'Sign in with a passkey' })).toBeNull();
+      expect(drawn.toJSON()).toBeNull();
       expect(signInThroughTheBrowser).not.toHaveBeenCalled();
     });
 

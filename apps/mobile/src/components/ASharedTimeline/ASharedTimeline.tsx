@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SIDE_PANEL } from '@ValenceMobile/components/ASidePanel/SIDE_PANEL';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import type { ASharedTimelineProps } from './ASharedTimeline.types';
 
 const FACE = 22;
@@ -68,7 +69,7 @@ const ASharedTimeline = ({
               {
                 backgroundColor: 'rgba(255, 255, 255, 0.24)',
                 borderColor: person.isTimekeeper ? '#ffffff' : 'transparent',
-                left: along(person.atSeconds) * Math.max(wide - FACE, 0),
+                left: along(person.atSeconds) * Math.max(wide - FACE * DRAWN_LARGER, 0),
               },
             ]}
           >
