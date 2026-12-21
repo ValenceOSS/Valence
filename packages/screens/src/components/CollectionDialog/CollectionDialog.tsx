@@ -44,7 +44,6 @@ import { CollectionCover } from '@ValenceScreens/components/CollectionCover/Coll
 import { CollectionEditDialog } from '@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog';
 import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
 import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
-import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
 import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
@@ -59,9 +58,9 @@ import { sayCount } from '@ValenceI18n/sayCount';
 
 const PICTURES = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
 
-const CARD_WIDTH = 136;
+const CARD_WIDTH = 148;
 
-const ROW_HEIGHT = 260;
+const ROW_HEIGHT = 280;
 /**
  * One collection in full: its cover, what it gathers, and every film and programme in it this viewer
  * may see, laid out as whoever made it placed them, by year, or by name.
@@ -150,13 +149,26 @@ const CollectionDialog = ({
         }
       }}
       size="stage"
+      className="data-[size=stage]:h-auto"
     >
+      {collection === null ? null : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-80 overflow-hidden opacity-60 [mask-image:linear-gradient(to_bottom,var(--color-black)_30%,transparent)] [transition:opacity_0.6s_var(--ease-out)] starting:opacity-0 motion-reduce:transition-none"
+        >
+          <CollectionCover
+            collection={collection}
+            className="absolute inset-0 aspect-auto size-full scale-125 rounded-none ring-0 blur-3xl"
+          />
+        </div>
+      )}
+
       <DialogContent>
         <div className="absolute end-4 top-4 z-10">
           <Button variant="glass" icon={XIcon} label={say('common.close')} onClick={onClose} />
         </div>
 
-        <DialogSections key={shown} className="flex flex-col gap-6 pb-6">
+        <div key={shown} className="relative flex flex-col gap-8 pb-6">
           {asked.isError ? (
             <ErrorState
               size="compact"
@@ -172,8 +184,8 @@ const CollectionDialog = ({
 
           {collection === null ? (
             asked.isError ? null : (
-              <div aria-hidden className="flex items-start gap-5">
-                <Skeleton shape="card" className="aspect-[2/3] w-32" />
+              <div aria-hidden className="flex items-center gap-6 pt-4">
+                <Skeleton shape="card" className="aspect-[2/3] w-36" />
                 <span className="flex flex-1 flex-col gap-3">
                   <Skeleton shape="soft" className="h-8 w-2/3" />
                   <Skeleton shape="soft" className="h-4 w-1/3" />
@@ -181,25 +193,28 @@ const CollectionDialog = ({
               </div>
             )
           ) : (
-            <DialogHeadline className="flex flex-wrap items-end gap-5 pe-12">
-              <DialogHeadlinePart as="span" className="block w-28 shrink-0 sm:w-36">
+            <DialogHeadline className="flex flex-col gap-6 pt-4 pe-12 sm:flex-row sm:items-center">
+              <DialogHeadlinePart
+                as="span"
+                className="block w-32 shrink-0 [box-shadow:var(--rail-card-picture-shadow)] sm:w-40"
+              >
                 <CollectionCover collection={collection} className="w-full" />
               </DialogHeadlinePart>
 
-              <span className="flex min-w-0 flex-1 flex-col gap-2">
-                <DialogHeadlinePart as="span" className="text-xs font-semibold text-text-muted">
+              <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <DialogHeadlinePart as="span" className="text-xs font-semibold text-muted">
                   {collection.isSmart ? say('common.smartCollection') : say('common.collection')}
                 </DialogHeadlinePart>
 
                 <DialogHeadlinePart
                   as="h2"
                   isTitle
-                  className="text-3xl font-semibold tracking-[-0.02em] text-text"
+                  className="text-3xl font-semibold tracking-[-0.02em] text-balance text-text"
                 >
                   {collection.name}
                 </DialogHeadlinePart>
 
-                <DialogHeadlinePart as="span" className="font-body text-sm text-text-muted">
+                <DialogHeadlinePart as="span" className="text-sm text-muted">
                   {collection.isSmart
                     ? `${sayCount('common.count.titles', collection.entryCount)} · ${say('common.fillsItselfFromItsRules')}`
                     : collection.isOrdered
@@ -209,8 +224,23 @@ const CollectionDialog = ({
                       : sayCount('common.count.titles', collection.entryCount)}
                 </DialogHeadlinePart>
 
+                {collection.description === null ? null : (
+                  <DialogHeadlinePart
+                    as="span"
+                    className="block max-w-prose pt-1 text-sm text-text"
+                  >
+                    <ReadMore
+                      lines={3}
+                      moreLabel={say('common.readMore')}
+                      lessLabel={say('common.readLess')}
+                    >
+                      {collection.description}
+                    </ReadMore>
+                  </DialogHeadlinePart>
+                )}
+
                 {mayLookAfter ? (
-                  <DialogHeadlinePart as="span" className="flex flex-wrap items-center gap-2 pt-1">
+                  <DialogHeadlinePart as="span" className="flex flex-wrap items-center gap-2 pt-2">
                     <FileInput
                       look="button"
                       accept={PICTURES}
@@ -295,7 +325,7 @@ const CollectionDialog = ({
                     </Button>
                   </DialogHeadlinePart>
                 ) : mayRemove ? (
-                  <DialogHeadlinePart as="span" className="flex flex-wrap items-center gap-2 pt-1">
+                  <DialogHeadlinePart as="span" className="flex flex-wrap items-center gap-2 pt-2">
                     <Button
                       variant="secondary"
                       size="sm"
@@ -320,36 +350,30 @@ const CollectionDialog = ({
             </DialogHeadline>
           )}
 
-          {collection?.description === null || collection?.description === undefined ? null : (
-            <ReadMore
-              lines={4}
-              moreLabel={say('common.readMore')}
-              lessLabel={say('common.readLess')}
-            >
-              {collection.description}
-            </ReadMore>
-          )}
-
           {detail === undefined || detail.entries.length === 0 ? null : (
-            <ToggleGroup
-              label={say('common.arrangeIt')}
-              size="sm"
-              className="self-start"
-              value={arrangement}
-              onValueChange={(id) => {
-                const chosen = CollectionOrderSchema.safeParse(id);
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+              <h3 className="text-sm font-medium text-text">
+                {sayCount('common.count.titles', detail.entries.length)}
+              </h3>
+              <ToggleGroup
+                label={say('common.arrangeIt')}
+                size="sm"
+                value={arrangement}
+                onValueChange={(id) => {
+                  const chosen = CollectionOrderSchema.safeParse(id);
 
-                if (chosen.success) {
-                  setOrder(chosen.data);
-                }
-              }}
-            >
-              {collection?.isOrdered === true ? (
-                <Toggle value="position">{say('common.itsOwnOrder')}</Toggle>
-              ) : null}
-              <Toggle value="year">{say('common.byYear')}</Toggle>
-              <Toggle value="title">{say('common.byName')}</Toggle>
-            </ToggleGroup>
+                  if (chosen.success) {
+                    setOrder(chosen.data);
+                  }
+                }}
+              >
+                {collection?.isOrdered === true ? (
+                  <Toggle value="position">{say('common.itsOwnOrder')}</Toggle>
+                ) : null}
+                <Toggle value="year">{say('common.byYear')}</Toggle>
+                <Toggle value="title">{say('common.byName')}</Toggle>
+              </ToggleGroup>
+            </div>
           )}
 
           {detail !== undefined && detail.entries.length === 0 ? (
@@ -428,7 +452,7 @@ const CollectionDialog = ({
               }}
             </VirtualGrid>
           )}
-        </DialogSections>
+        </div>
       </DialogContent>
 
       {mayLookAfter ? (

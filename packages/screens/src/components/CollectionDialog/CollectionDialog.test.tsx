@@ -129,6 +129,14 @@ describe('CollectionDialog', () => {
     expect(shownTitles()).toEqual(['Return', 'Hope', 'Empire']);
   });
 
+  it('heads the titles with how many there are, beside the ways to lay them out', async () => {
+    opened();
+
+    const heading = await screen.findByRole('heading', { name: '3 titles' });
+
+    expect(heading.parentElement).toContainElement(screen.getByRole('button', { name: 'By year' }));
+  });
+
   it('lays it out by year or by name instead', async () => {
     opened();
 
