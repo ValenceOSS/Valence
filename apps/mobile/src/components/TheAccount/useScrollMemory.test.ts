@@ -50,4 +50,14 @@ describe('useScrollMemory', () => {
 
     expect(result.current.leave('profile:sam', 'profiles', false)).toEqual({ at: 500, moves: 500 });
   });
+
+  it('says how far down a page was left, and the top of one never shown', async () => {
+    const { result } = await renderHook(() => useScrollMemory());
+
+    result.current.onScrolledTo(240);
+    result.current.leave('account', 'playback', true);
+
+    expect(result.current.keptAt('account')).toBe(240);
+    expect(result.current.keptAt('history')).toBe(0);
+  });
 });
