@@ -110,7 +110,7 @@ const SharedTimeline = ({
       className={cn('v-shared-timeline flex flex-col gap-2', className)}
     >
       <div
-        className="-mt-4 pt-16"
+        className="pt-14"
         data-fanned={fanned ?? ''}
         onPointerMove={(event) => {
           fan(groupUnder(event.clientX, event.clientY));
@@ -158,7 +158,7 @@ const SharedTimeline = ({
                   <span
                     role="img"
                     aria-label={person.label}
-                    className="block rounded-full ring-2 ring-raised"
+                    className="block rounded-full ring-2 ring-raised [corner-shape:round]"
                   >
                     {person.face}
                   </span>
