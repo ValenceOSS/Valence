@@ -5,3 +5,7 @@
 
 @source '../../../../packages/screens/src';
 @source '../../../../packages/labs/core/src';
+
+:root {
+  --round: calc(0.36 * var(--radius-scale) / 1.6);
+}
