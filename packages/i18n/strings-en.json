@@ -38052,6 +38052,11 @@
     "context": "The heading above the collections a film or programme belongs to, on its page; each collection is a button below it."
   },
   {
+    "handler": "screens.partyPanel.alsoHere",
+    "text": "Also here: {names}",
+    "context": "Shown on hover and read out for the count at the end of a crowded group of faces on the party timeline, which stands for the people whose faces do not fit. {names} is their names as a list."
+  },
+  {
     "handler": "screens.partyPanel.countOutOfStep.one",
     "text": "{count} out of sync",
     "context": "A badge on a watch or listening party when people in it are at different points. {count} is how many."
@@ -46996,11 +47001,6 @@
     "handler": "ui.selectionBar.count.selectAll.other",
     "text": "Select all {count}",
     "context": "A button beside how many rows of a table are ticked that ticks every row there is, those not shown yet too. {count} is how many there are in all."
-  },
-  {
-    "handler": "ui.sharedTimeline.alsoHere",
-    "text": "Also here: {names}",
-    "context": "Shown on hover and read out for the small count circle beside a face on a shared timeline, which stands for the other people at the same point whose faces are folded away. {names} is their names as a list."
   },
   {
     "handler": "ui.sidebarGroup.labelWaiting",

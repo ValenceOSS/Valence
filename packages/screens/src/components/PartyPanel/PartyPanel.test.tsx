@@ -517,7 +517,22 @@ describe('PartyPanel', () => {
     expect(onAsk).toHaveBeenCalledWith('profile-kit');
   });
 
-  it('shows a household by its own picture rather than its owner profile’s', () => {
+  it('shows a household by its own picture rather than its owner profile’s', async () => {
+    vi.stubGlobal(
+      'Image',
+      class {
+        onload: (() => void) | null = null;
+
+        onerror: (() => void) | null = null;
+
+        set src(_address: string) {
+          queueMicrotask(() => {
+            this.onload?.();
+          });
+        }
+      },
+    );
+
     const { container } = render(
       <PartyPanel
         party={party()}
@@ -535,8 +550,12 @@ describe('PartyPanel', () => {
       />,
     );
 
-    expect(container.querySelector('img[src*="/household"]')).not.toBeNull();
+    await waitFor(() => {
+      expect(container.querySelector('img[src*="/household"]')).not.toBeNull();
+    });
     expect(container.querySelector('img[src*="profile-ones/avatar"]')).toBeNull();
+
+    vi.unstubAllGlobals();
   });
 
   it('heads the people from each linked server with where they are from, by their own name', () => {

@@ -39040,6 +39040,11 @@
     "context": "The heading above the collections a film or programme belongs to, on its page; each collection is a button below it."
   },
   {
+    "handler": "screens.partyPanel.alsoHere",
+    "text": "Also here: {names}",
+    "context": "Shown on hover and read out for the count at the end of a crowded group of faces on the party timeline, which stands for the people whose faces do not fit. {names} is their names as a list."
+  },
+  {
     "handler": "screens.partyPanel.countOutOfStep.one",
     "text": "משתתף אחד לא מסונכרן",
     "context": "A badge on a watch or listening party when people in it are at different points. {count} is how many."
@@ -39056,12 +39061,12 @@
   },
   {
     "handler": "screens.partyPanel.nameAtPosition",
-    "text": "{name}, ב-{position}",
+    "text": "{name}, at {position}",
     "context": "The tooltip on a member's face on a party's timeline. {name} is who, {position} is where they are, as a clock such as 1:07:20."
   },
   {
     "handler": "screens.partyPanel.nameAtPositionDrift",
-    "text": "{name}, ב-{position}, {drift}",
+    "text": "{name}, at {position}, {drift}",
     "context": "The tooltip on a member's face on a party's timeline when they are out of step. {name} is who, {position} is where they are as a clock, {drift} is how far behind or ahead, such as \"4.0s behind\"."
   },
   {
@@ -39076,7 +39081,7 @@
   },
   {
     "handler": "screens.partyPanel.whereEverybodyIs",
-    "text": "המיקום של כל משתתף במסיבה",
+    "text": "Each member’s position in the party",
     "context": "Read by assistive technology: the bar in a watch or listening party showing each member's face at the point they have reached."
   },
   {
@@ -48159,11 +48164,6 @@
     "handler": "ui.selectionBar.count.selectAll.other",
     "text": "בחר הכול ({count})",
     "context": "A button beside how many rows of a table are ticked that ticks every row there is, those not shown yet too. {count} is how many there are in all."
-  },
-  {
-    "handler": "ui.sharedTimeline.alsoHere",
-    "text": "Also here: {names}",
-    "context": "Shown on hover and read out for the small count circle beside a face on a shared timeline, which stands for the other people at the same point whose faces are folded away. {names} is their names as a list."
   },
   {
     "handler": "ui.sidebarGroup.labelWaiting",

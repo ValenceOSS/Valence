@@ -20,7 +20,9 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { SharedTimeline } from '@ValenceLabs/core/components/SharedTimeline/SharedTimeline';
+import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { AvatarTimeline } from '@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline';
+import type { AvatarSize } from '@ValenceLabs/core/components/Avatar/Avatar.types';
 import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
 import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
 import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
@@ -32,7 +34,6 @@ import { PartyChat } from '@ValenceScreens/components/PartyChat/PartyChat';
 import { whereTheRoomIs } from '@ValenceCore/functions/whereTheRoomIs';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { TOGETHER_WITHIN_SECONDS } from '@ValenceCore/functions/whoIsHoldingUp';
-import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
 import { PROFILE_COLOURS, profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
 import { describeDrift } from '@ValenceClient/party/describeDrift';
 import { ROLE_NAMES } from '@ValenceClient/party/ROLE_NAMES';
@@ -48,7 +49,6 @@ import type { PartyPanelProps } from './PartyPanel.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { sayList } from '@ValenceI18n/sayList';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
 const ACTIVITY_DOTS = {
   doing: 'bg-success',
@@ -61,8 +61,6 @@ const TICK_MS = 1000;
 const SHOWN_MEMBERS = 5;
 
 const HERE = 'here';
-
-const NO_FACE = { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED } as const;
 
 /**
  * Whether the party is together, and if not who is out of step: the badge over its timeline.
@@ -108,28 +106,37 @@ const describeTogetherness = (
 };
 
 /**
- * Somebody's face as their profile draws it, or their initial where there is no profile to draw it
- * from, as for somebody from a linked server.
+ * The address of somebody's profile picture, or nothing where they have no profile here or their
+ * profile shows their initials.
+ *
+ * @param person - Their profile, where this server has one.
+ * @returns The address, or null.
+ */
+const pictureOf = (person: Askable | undefined) =>
+  person?.updatedAt === undefined || person.avatar === undefined || person.avatar.kind === 'initial'
+    ? null
+    : profileAvatarUrl({
+        id: person.id,
+        updatedAt: person.updatedAt,
+        pictureUrl: person.pictureUrl,
+      });
+
+/**
+ * Somebody's avatar, with their profile picture and colour where this server has a profile for them,
+ * and their initials otherwise, as for somebody from a linked server.
  *
  * @param name - What they are called.
  * @param person - Their profile, where this server has one.
- * @returns The face.
+ * @param size - How big to draw it.
+ * @returns The avatar.
  */
-const faceOf = (name: string, person: Askable | undefined) => (
-  <FaceCircle
+const faceOf = (name: string, person: Askable | undefined, size: AvatarSize = 'sm') => (
+  <Avatar
     name={name}
+    size={size}
+    tooltip={false}
     colour={person?.colour ?? PROFILE_COLOURS[0]}
-    avatar={person?.avatar ?? NO_FACE}
-    source={
-      person?.updatedAt === undefined
-        ? ''
-        : profileAvatarUrl({
-            id: person.id,
-            updatedAt: person.updatedAt,
-            pictureUrl: person.pictureUrl,
-          })
-    }
-    className="size-7 text-xs"
+    src={pictureOf(person)}
   />
 );
 
@@ -388,28 +395,27 @@ const PartyPanel = ({
       </header>
 
       {timekeeper === undefined || durationSeconds === undefined || durationSeconds <= 0 ? null : (
-        <SharedTimeline
+        <AvatarTimeline
           label={say('screens.partyPanel.whereEverybodyIs')}
           durationSeconds={durationSeconds}
           inSyncSeconds={TOGETHER_WITHIN_SECONDS}
           filledSeconds={whereTheRoomIs(timekeeper, atMs)}
           elapsed={formatDuration(Math.min(whereTheRoomIs(timekeeper, atMs), durationSeconds))}
           total={formatDuration(durationSeconds)}
-          alsoHereLabel={(names) => say('ui.sharedTimeline.alsoHere', { names: sayList(names) })}
+          alsoHereLabel={(names) => say('screens.partyPanel.alsoHere', { names: sayList(names) })}
           people={party.members.map((member) => {
             const position = formatDuration(
               Math.min(whereTheRoomIs(member, atMs), durationSeconds),
             );
             const drift = describeDrift(member, timekeeper);
+            const person = people.find((someone) => someone.id === member.profileId);
 
             return {
               id: member.connectionId,
               atSeconds: whereTheRoomIs(member, atMs),
               name: member.name,
-              face: faceOf(
-                member.name,
-                people.find((someone) => someone.id === member.profileId),
-              ),
+              picture: pictureOf(person),
+              colour: person?.colour ?? PROFILE_COLOURS[0],
               label:
                 drift === null
                   ? say('screens.partyPanel.nameAtPosition', { name: member.name, position })
