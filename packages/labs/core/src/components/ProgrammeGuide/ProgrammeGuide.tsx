@@ -1,0 +1,250 @@
+import { useEffect, useRef, useState } from 'react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { GuideChannelCell } from '@ValenceLabs/core/components/ProgrammeGuide/components/GuideChannelCell/GuideChannelCell';
+import { GuideProgrammeBlock } from '@ValenceLabs/core/components/ProgrammeGuide/components/GuideProgrammeBlock/GuideProgrammeBlock';
+import { alongTheGuide } from './alongTheGuide';
+import { GUIDE_SIZES } from './GUIDE_SIZES';
+import { minutesLeft } from './minutesLeft';
+import type { GuideProgramme, ProgrammeGuideProps } from './ProgrammeGuide.types';
+
+/**
+ * A clock time the reader's own way, such as 19:30.
+ *
+ * @param at - The moment, in milliseconds.
+ * @returns The time.
+ */
+const clockTime = (at: number): string =>
+  new Date(at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+
+/**
+ * A television's programme guide: the channels down the side, each with its number and logo and
+ * held in place as the hours scroll past, the times along the top held in place as the channels
+ * scroll, and the programmes as tiles along each row, pressed to watch the channel. A line with a
+ * dot at its head runs through every row at the time now. What is playing is filled in the primary
+ * colour with how far through it is; what is on says how long is left, what is to come when it
+ * starts, and what has finished is dimmed. It opens a little before now, and only the rows in view,
+ * and a few either side, are drawn, so thousands of channels open as quickly as ten.
+ *
+ * @param label - What the guide is, read out for it.
+ * @param channels - The channels, in order.
+ * @param programmes - What is on them.
+ * @param from - The start of the hours shown, in milliseconds.
+ * @param until - The end of the hours shown, in milliseconds.
+ * @param now - The time now, in milliseconds.
+ * @param playingId - The channel playing, if any.
+ * @param onChoose - Told which channel to watch.
+ * @param channelActions - Anything more to do with a channel, at the end of its cell.
+ * @param timeOf - How a clock time is written.
+ * @param timeLeftLabel - How the time left of what is on is said.
+ * @param watchLabel - What pressing a channel is read out as.
+ * @param noGuideLabel - What a channel the guide knows nothing of says.
+ * @param nowLabel - The button that scrolls back to now.
+ * @param className - Extra classes for the caller's own layout, such as its height.
+ */
+const ProgrammeGuide = ({
+  label,
+  channels,
+  programmes,
+  from,
+  until,
+  now,
+  playingId = null,
+  onChoose,
+  channelActions,
+  timeOf = clockTime,
+  timeLeftLabel = (minutes) => `${minutes.toString()} min left`,
+  watchLabel = (name) => `Watch ${name}`,
+  noGuideLabel = 'Live · no guide',
+  nowLabel = 'Now',
+  className,
+}: ProgrammeGuideProps) => {
+  const scroller = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState({ top: 0, height: 800 });
+  const along = (at: number) => alongTheGuide(at, from, until);
+  const hours = along(until);
+  const isNowShown = now >= from && now <= until;
+  const slots = Array.from(
+    { length: Math.ceil((until - from) / GUIDE_SIZES.slot) },
+    (_, index) => from + index * GUIDE_SIZES.slot,
+  );
+  const byChannel = new Map<string, GuideProgramme[]>();
+
+  for (const programme of programmes) {
+    byChannel.set(programme.channelId, [...(byChannel.get(programme.channelId) ?? []), programme]);
+  }
+
+  const first = Math.max(Math.floor(view.top / GUIDE_SIZES.row) - GUIDE_SIZES.rowsBeyond, 0);
+  const last = Math.min(
+    Math.ceil((view.top + view.height) / GUIDE_SIZES.row) + GUIDE_SIZES.rowsBeyond,
+    channels.length,
+  );
+  const backToNow = (behavior: ScrollBehavior) => {
+    scroller.current?.scrollTo({
+      left: Math.max(along(now - GUIDE_SIZES.looksBack), 0),
+      behavior,
+    });
+  };
+
+  useEffect(() => {
+    const element = scroller.current;
+
+    if (element === null) {
+      return;
+    }
+
+    setView({ top: element.scrollTop, height: element.clientHeight || 800 });
+    element.scrollLeft = Math.max(along(now - GUIDE_SIZES.looksBack), 0);
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- placed once, as the guide opens; the viewer scrolls it from there
+  }, []);
+
+  return (
+    <div
+      ref={scroller}
+      role="region"
+      aria-label={label}
+      tabIndex={-1}
+      onScroll={(event) => {
+        setView({
+          top: event.currentTarget.scrollTop,
+          height: event.currentTarget.clientHeight || 800,
+        });
+      }}
+      className={cn('v-programme-guide relative overflow-auto overscroll-contain', className)}
+    >
+      <div
+        className="relative"
+        style={{
+          width: `${(GUIDE_SIZES.channel + hours).toString()}px`,
+          height: `${(GUIDE_SIZES.ruler + channels.length * GUIDE_SIZES.row).toString()}px`,
+        }}
+      >
+        <div
+          className="sticky top-0 z-20 flex bg-surface text-xs font-medium text-muted"
+          style={{ height: `${GUIDE_SIZES.ruler.toString()}px` }}
+        >
+          <div
+            className="sticky start-0 z-20 flex shrink-0 items-center bg-surface ps-4"
+            style={{ width: `${GUIDE_SIZES.channel.toString()}px` }}
+          >
+            <Button
+              variant="secondary"
+              size="xs"
+              shape="pill"
+              morph={false}
+              onClick={() => {
+                backToNow('smooth');
+              }}
+            >
+              {nowLabel}
+            </Button>
+          </div>
+          <div className="relative h-full shrink-0" style={{ width: `${hours.toString()}px` }}>
+            {slots.map((slot) => (
+              <span
+                key={slot}
+                className="absolute inset-y-0 flex items-center ps-5 tabular-nums"
+                style={{ left: `${along(slot).toString()}px` }}
+              >
+                {timeOf(slot)}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {channels.slice(first, last).map((channel, offset) => {
+          const index = first + offset;
+          const isPlaying = channel.id === playingId;
+          const shown = byChannel.get(channel.id) ?? [];
+
+          return (
+            <div
+              key={channel.id}
+              role="group"
+              aria-label={channel.name}
+              className="absolute inset-x-0 flex"
+              style={{
+                top: `${(GUIDE_SIZES.ruler + index * GUIDE_SIZES.row).toString()}px`,
+                height: `${(GUIDE_SIZES.row - GUIDE_SIZES.gap).toString()}px`,
+              }}
+            >
+              <div
+                className="sticky start-0 z-10 shrink-0"
+                style={{ width: `${GUIDE_SIZES.channel.toString()}px` }}
+              >
+                <GuideChannelCell
+                  channel={channel}
+                  isPlaying={isPlaying}
+                  label={watchLabel(channel.name)}
+                  onPress={() => {
+                    onChoose(channel.id);
+                  }}
+                  actions={channelActions?.(channel)}
+                />
+              </div>
+              <div className="relative h-full shrink-0" style={{ width: `${hours.toString()}px` }}>
+                {shown.length === 0 ? (
+                  <GuideProgrammeBlock
+                    programme={null}
+                    left={along(isNowShown ? now : from) + GUIDE_SIZES.gap / 2}
+                    width={Math.max(hours - along(isNowShown ? now : from) - GUIDE_SIZES.gap, 0)}
+                    now={now}
+                    isPlaying={isPlaying}
+                    above=""
+                    label={noGuideLabel}
+                    onPress={() => {
+                      onChoose(channel.id);
+                    }}
+                  />
+                ) : (
+                  shown.map((programme) => {
+                    const isOn = programme.startsAt <= now && now < programme.endsAt;
+
+                    return (
+                      <GuideProgrammeBlock
+                        key={programme.id}
+                        programme={programme}
+                        left={along(programme.startsAt) + GUIDE_SIZES.gap / 2}
+                        width={Math.max(
+                          along(programme.endsAt) - along(programme.startsAt) - GUIDE_SIZES.gap,
+                          0,
+                        )}
+                        now={now}
+                        isPlaying={isPlaying && isOn}
+                        above={
+                          isOn
+                            ? timeLeftLabel(minutesLeft(now, programme.endsAt))
+                            : timeOf(programme.startsAt)
+                        }
+                        label={programme.title}
+                        onPress={() => {
+                          onChoose(channel.id);
+                        }}
+                      />
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          );
+        })}
+
+        {isNowShown ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 z-[5] w-0.5 -translate-x-1/2 bg-primary [transition:left_1s_linear] motion-reduce:transition-none"
+            style={{
+              top: `${(GUIDE_SIZES.ruler - 6).toString()}px`,
+              left: `${(GUIDE_SIZES.channel + along(now)).toString()}px`,
+            }}
+          >
+            <span className="absolute -top-1 left-1/2 size-3 -translate-x-1/2 rounded-full bg-primary [corner-shape:round]" />
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+};
+ProgrammeGuide.displayName = 'ProgrammeGuide';
+
+export { ProgrammeGuide };

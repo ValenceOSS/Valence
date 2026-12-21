@@ -1,0 +1,204 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ProgrammeGuide } from './ProgrammeGuide';
+import { GUIDE_SIZES } from './GUIDE_SIZES';
+
+const MINUTE_MS = 60_000;
+
+const FROM = 0;
+
+const NOW = 90 * MINUTE_MS;
+
+const CHANNELS = [
+  { id: 'one', number: 1, name: 'Harbour One' },
+  { id: 'two', number: 2, name: 'Northlight', logo: '/logos/northlight.png' },
+  { id: 'news', name: 'Parliament', isUnavailable: true },
+];
+
+const PROGRAMMES = [
+  {
+    id: 'a',
+    channelId: 'one',
+    title: 'Morning Tide',
+    startsAt: 60 * MINUTE_MS,
+    endsAt: 120 * MINUTE_MS,
+  },
+  {
+    id: 'b',
+    channelId: 'one',
+    title: 'The Long Field',
+    startsAt: 120 * MINUTE_MS,
+    endsAt: 210 * MINUTE_MS,
+  },
+  {
+    id: 'c',
+    channelId: 'two',
+    title: 'Late Desk',
+    startsAt: 30 * MINUTE_MS,
+    endsAt: 60 * MINUTE_MS,
+  },
+  {
+    id: 'd',
+    channelId: 'two',
+    title: 'Gotham Nights',
+    startsAt: 80 * MINUTE_MS,
+    endsAt: 102 * MINUTE_MS,
+  },
+];
+
+const guide = (props: Partial<Parameters<typeof ProgrammeGuide>[0]> = {}) => (
+  <ProgrammeGuide
+    label="Guide"
+    channels={CHANNELS}
+    programmes={PROGRAMMES}
+    from={FROM}
+    until={FROM + 4 * 60 * MINUTE_MS}
+    now={NOW}
+    onChoose={vi.fn()}
+    timeOf={(at) => `${(at / MINUTE_MS).toString()}m`}
+    {...props}
+  />
+);
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('ProgrammeGuide', () => {
+  it('is a region named for what it is', () => {
+    render(guide());
+
+    expect(screen.getByRole('region', { name: 'Guide' })).toBeInTheDocument();
+  });
+
+  it('puts each channel on a row with its number, its logo or its name', () => {
+    const { container } = render(guide());
+
+    const one = screen.getByRole('group', { name: 'Harbour One' });
+
+    expect(within(one).getByText('1')).toBeInTheDocument();
+    expect(within(one).getByText('Harbour One')).toBeInTheDocument();
+    expect(container.querySelector('img[src="/logos/northlight.png"]')).not.toBeNull();
+  });
+
+  it('says how long is left of what is on, and when the rest start', () => {
+    render(guide());
+
+    expect(screen.getByRole('button', { name: '30 min left, Morning Tide' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '120m, The Long Field' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '12 min left, Gotham Nights' })).toBeInTheDocument();
+  });
+
+  it('fills what is playing and dims what has finished', () => {
+    render(guide({ playingId: 'two' }));
+
+    expect(
+      screen.getByRole('button', { name: '12 min left, Gotham Nights' }).parentElement,
+    ).toHaveAttribute('data-playing', '');
+    expect(screen.getByRole('button', { name: '30m, Late Desk' }).parentElement).toHaveAttribute(
+      'data-over',
+      '',
+    );
+    expect(
+      screen.getByRole('group', { name: 'Northlight' }).querySelector('[data-playing]'),
+    ).not.toBeNull();
+  });
+
+  it('says a channel the guide knows nothing of is live without one', () => {
+    render(guide({ noGuideLabel: 'On air, no listings' }));
+
+    expect(
+      within(screen.getByRole('group', { name: 'Parliament' })).getByRole('button', {
+        name: 'On air, no listings',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('plays a channel pressed by its name or by any of its programmes', () => {
+    const onChoose = vi.fn();
+
+    render(guide({ onChoose, watchLabel: (name) => `Play ${name}` }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Play Northlight' }));
+    fireEvent.click(screen.getByRole('button', { name: '120m, The Long Field' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Live · no guide' }));
+
+    expect(onChoose.mock.calls).toEqual([['two'], ['one'], ['news']]);
+  });
+
+  it('holds anything more to do with a channel at the end of its cell', () => {
+    render(guide({ channelActions: (channel) => <span>Keep {channel.name}</span> }));
+
+    expect(screen.getByText('Keep Harbour One')).toBeInTheDocument();
+  });
+
+  it('marks the time now with a line through the rows', () => {
+    const { container } = render(guide());
+
+    expect(container.querySelector('.bg-primary.w-0\\.5')).toHaveStyle({
+      left: `${(GUIDE_SIZES.channel + 1.5 * GUIDE_SIZES.hour).toString()}px`,
+    });
+  });
+
+  it('marks no time when now is outside the hours shown', () => {
+    const { container } = render(guide({ now: 10 * 60 * MINUTE_MS }));
+
+    expect(container.querySelector('.bg-primary.w-0\\.5')).toBeNull();
+  });
+
+  it('opens a little before now, and scrolls back to now when asked', () => {
+    const scrollTo = vi.fn();
+
+    render(guide());
+
+    const region = screen.getByRole('region', { name: 'Guide' });
+
+    Object.defineProperty(region, 'scrollTo', { value: scrollTo });
+
+    expect(region.scrollLeft).toBe(((90 - 20) / 60) * GUIDE_SIZES.hour);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Now' }));
+
+    expect(scrollTo).toHaveBeenCalledWith({
+      left: ((90 - 20) / 60) * GUIDE_SIZES.hour,
+      behavior: 'smooth',
+    });
+  });
+
+  it('draws only the rows near the view', () => {
+    const many = Array.from({ length: 200 }, (_, index) => ({
+      id: `c${index.toString()}`,
+      name: `Channel ${index.toString()}`,
+    }));
+
+    render(guide({ channels: many, programmes: [] }));
+
+    expect(screen.queryByRole('group', { name: 'Channel 0' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Channel 150' })).not.toBeInTheDocument();
+
+    const region = screen.getByRole('region', { name: 'Guide' });
+
+    Object.defineProperty(region, 'scrollTop', { value: 150 * GUIDE_SIZES.row });
+    fireEvent.scroll(region);
+
+    expect(screen.queryByRole('group', { name: 'Channel 150' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Channel 0' })).not.toBeInTheDocument();
+  });
+
+  it('writes clock times the reader’s way unless told otherwise', () => {
+    render(guide({ timeOf: undefined }));
+
+    expect(
+      screen.getAllByText(
+        new Date(30 * MINUTE_MS).toLocaleTimeString(undefined, {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+      ).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('sets a display name so devtools can identify it', () => {
+    expect(ProgrammeGuide.displayName).toBe('ProgrammeGuide');
+  });
+});
