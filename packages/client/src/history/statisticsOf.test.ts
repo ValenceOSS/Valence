@@ -61,4 +61,16 @@ describe('statisticsOf', () => {
       statisticsOf({ ...NOTHING, music: { secondsListened: 0, plays: 3 } }, kinds('music')),
     ).toEqual([{ id: 'music', title: 'Music', line: '3 plays', time: null }]);
   });
+
+  it('counts what was watched even where its time rounds to nothing', () => {
+    expect(
+      statisticsOf(
+        {
+          ...NOTHING,
+          watching: { secondsWatched: 0, filmsFinished: 0, episodesFinished: 0, showsWatched: 2 },
+        },
+        kinds('movies'),
+      ),
+    ).toEqual([{ id: 'watching', title: 'Films and shows', line: '2 shows', time: null }]);
+  });
 });

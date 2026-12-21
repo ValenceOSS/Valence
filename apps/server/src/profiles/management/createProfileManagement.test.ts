@@ -1847,6 +1847,19 @@ describe('screen time', () => {
     expect((await household.screenTimeStore.rulesOf(household.kid.id))?.rules).toEqual(RULES);
   });
 
+  it('keeps screen time when another profile sets its PIN while the owner has none', async () => {
+    const household = await withOwnerPin();
+    const grown = await household.profiles.create(ACCOUNT, { name: 'Grown', colour: COLOUR });
+
+    await household.management.setScreenTime(household.asOwner, household.kid.id, RULES);
+    await household.profiles.setPin(household.owner.id, null);
+
+    await expect(
+      household.management.setPin(household.asOwner, grown.id, '1357'),
+    ).resolves.toMatchObject({ kind: 'done' });
+    expect((await household.screenTimeStore.rulesOf(household.kid.id))?.rules).toEqual(RULES);
+  });
+
   it('takes screen time off a profile handed the household, and off everyone where it has no PIN', async () => {
     const household = await withOwnerPin();
 

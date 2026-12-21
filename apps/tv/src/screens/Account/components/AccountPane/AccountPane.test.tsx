@@ -4,6 +4,7 @@ import { menuKeyClaims } from '@ValenceTv/navigation/menuKeyClaims';
 import { AccountPane } from '@ValenceTv/screens/Account/components/AccountPane/AccountPane';
 import { CoversTheBar } from '@ValenceTv/screens/Account/CoversTheBar';
 import { HoldsThePane } from '@ValenceTv/screens/Account/HoldsThePane';
+import { ShowsThePane } from '@ValenceTv/screens/Account/ShowsThePane';
 
 const PRESS = { type: 'hardwareBackPress', timeStamp: 0 };
 
@@ -105,5 +106,17 @@ describe('AccountPane', () => {
 
   it('sets a display name so devtools can identify it', () => {
     expect(AccountPane.displayName).toBe('AccountPane');
+  });
+
+  it('closes a list it has open once the page goes out of sight', async () => {
+    theRemote();
+
+    const onCloseList = jest.fn();
+
+    await render(
+      <ShowsThePane value={false}>{drawPane({ list: 'Off', onCloseList })}</ShowsThePane>,
+    );
+
+    expect(onCloseList).toHaveBeenCalled();
   });
 });

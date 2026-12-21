@@ -77,6 +77,7 @@ const WhoIsWatching = ({
 
   const clear = () => {
     passwordTurn.current += 1;
+    setIsAsking(false);
     setPin('');
     choosing.reset();
     setPassword('');

@@ -597,7 +597,10 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       }
 
       await profiles.setPin(profileId, pin === null ? null : await hashSecret(pin));
-      await keepScreenTimeBehindAPin(manager.accountId);
+
+      if (standing.isOwner && pin === null) {
+        await keepScreenTimeBehindAPin(manager.accountId);
+      }
       await needs.announce(manager.accountId);
 
       return { kind: 'done', body: null };

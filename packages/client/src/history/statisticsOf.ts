@@ -53,7 +53,12 @@ const statisticsOf = (summary: HistorySummary, kinds: ReadonlySet<LibraryKind>):
   const secondsHeard = kinds.has('audiobooks') ? books.secondsListened : 0;
 
   return [
-    ...([...kinds].some(isVideoKind) && watching.secondsWatched > 0
+    ...([...kinds].some(isVideoKind) &&
+    watching.secondsWatched +
+      watching.filmsFinished +
+      watching.episodesFinished +
+      watching.showsWatched >
+      0
       ? [
           {
             id: 'watching' as const,

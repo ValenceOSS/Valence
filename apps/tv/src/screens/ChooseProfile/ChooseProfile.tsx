@@ -96,6 +96,7 @@ const ChooseProfile = ({
 
   const clear = useCallback(() => {
     passwordTurn.current += 1;
+    setIsAsking(false);
     setPin('');
     reset();
     setPassword('');

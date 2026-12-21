@@ -1438,6 +1438,22 @@ button:disabled,
   animation: valence-spin 0.9s linear infinite;
 }
 
+.valence-caret {
+  animation: valence-caret 1.06s step-end 0.5s infinite;
+}
+
+@keyframes valence-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valence-caret {
+    animation: none;
+  }
+}
+
 @keyframes valence-spin {
   to {
     rotate: 360deg;

@@ -6,6 +6,7 @@ import { ClosesOnMenu } from '@ValenceTv/screens/Account/components/ClosesOnMenu
 import { ACCOUNT_LAYOUT } from '@ValenceTv/screens/Account/ACCOUNT_LAYOUT';
 import { CoversTheBar } from '@ValenceTv/screens/Account/CoversTheBar';
 import { HoldsThePane } from '@ValenceTv/screens/Account/HoldsThePane';
+import { ShowsThePane } from '@ValenceTv/screens/Account/ShowsThePane';
 import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -14,8 +15,8 @@ import type { AccountPaneProps } from './AccountPane.types';
 /**
  * Where one page of somebody's account is drawn, to the right of the list of pages: its name, and
  * beneath it what is on it, scrolling where it runs long. A list a page opens to choose from sits
- * over the whole account and dims the bar above it, as the player's settings do, and Menu closes
- * it.
+ * over the whole account and dims the bar above it, as the player's settings do; Menu closes it,
+ * and so does the page going out of sight.
  *
  * @param title - The page's name.
  * @param children - What is on the page.
@@ -27,6 +28,13 @@ const AccountPane = ({ title, children, list = null, onCloseList }: AccountPaneP
   const isOpen = list !== null;
   const coverTheBar = useContext(CoversTheBar);
   const holdThePane = useContext(HoldsThePane);
+  const isShown = useContext(ShowsThePane);
+
+  useEffect(() => {
+    if (isOpen && !isShown) {
+      onCloseList?.();
+    }
+  }, [isOpen, isShown, onCloseList]);
 
   useEffect(() => {
     if (!isOpen) {

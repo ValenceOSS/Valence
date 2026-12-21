@@ -389,6 +389,7 @@ const INPUT_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       render: () => (
         <PinField
           label="PIN"
+          digits={4}
           value="12"
           isNew
           description="Four digits, asked for when this profile is opened."
@@ -399,7 +400,13 @@ const INPUT_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
     {
       title: 'With an error',
       render: () => (
-        <PinField label="PIN" value="1234" error="That PIN is not right." onValueChange={nothing} />
+        <PinField
+          label="PIN"
+          digits={4}
+          value="1234"
+          error="That PIN is not right."
+          onValueChange={nothing}
+        />
       ),
     },
   ],

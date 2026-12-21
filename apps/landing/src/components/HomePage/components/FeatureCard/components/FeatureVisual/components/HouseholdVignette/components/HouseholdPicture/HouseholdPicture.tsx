@@ -14,8 +14,8 @@ const FACES = [
 
 /**
  * The app's own faces on a signed-in account, titled by whose account it is, at the size the app
- * draws them; pointed at, one of them
- * lifts as the app's faces do under a pointer and the others step back.
+ * draws them; pointed at, one of them lifts as the app's faces do under a pointer and the others
+ * step back.
  */
 const HouseholdPicture = () => (
   <div className="flex w-full flex-col items-center gap-8">

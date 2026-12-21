@@ -53,6 +53,7 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
 
   useEffect(() => {
     passwordTurn.current += 1;
+    setIsAsking(false);
     setAsking(firstAskOf(profile));
     setPin('');
     startAfresh();

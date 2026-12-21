@@ -126,7 +126,7 @@ const PinField = ({
                 <span className="size-2.5 rounded-full bg-text motion-safe:animate-in motion-safe:zoom-in-50" />
               ) : null}
               {at === value.length ? (
-                <span className="hidden h-5 w-px animate-pulse bg-text group-focus-within/pin:block motion-reduce:animate-none" />
+                <span className="valence-caret hidden h-5 w-px bg-text group-focus-within/pin:block" />
               ) : null}
             </span>
           ))}

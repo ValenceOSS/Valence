@@ -29,4 +29,9 @@ describe('buttonOfKey', () => {
     expect(buttonOfKey('5', 53)).toBe('5');
     expect(buttonOfKey('9', 57)).toBe('9');
   });
+
+  it('reads a number key by its code where the browser gives it no name', () => {
+    expect(buttonOfKey('Unidentified', 50)).toBe('2');
+    expect(buttonOfKey('Unidentified', 103)).toBe('7');
+  });
 });

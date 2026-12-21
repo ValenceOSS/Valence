@@ -409,6 +409,18 @@ describe('WhoIsWatching', () => {
       expect(chosen).not.toHaveBeenCalled();
     });
 
+    it('lets the faces be chosen again after going back while the password is checked', async () => {
+      checked.mockReturnValue(new Promise<string | null>(() => undefined));
+
+      const { actor } = await toForgotten();
+
+      await actor.type(screen.getByLabelText('Password', { selector: 'input' }), 'hunter2');
+      await actor.click(screen.getByRole('button', { name: 'Continue' }));
+      await actor.click(screen.getByRole('button', { name: 'Someone else' }));
+
+      expect(screen.getByRole('button', { name: /Dan/ })).toBeEnabled();
+    });
+
     it('says a wrong password under it at once, and stays on the password', async () => {
       checked.mockResolvedValue('Incorrect password.');
 
