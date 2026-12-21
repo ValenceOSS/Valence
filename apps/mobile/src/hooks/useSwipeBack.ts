@@ -13,8 +13,10 @@ const MILLISECONDS_A_SECOND = 1000;
 /**
  * A swipe from the left edge of what it is put on that goes back, as an iPhone's does: what is
  * shown follows the finger, and once let go carries on off at the speed it was going if it was
- * pulled far or fast enough, going back once it is off, or springs home if not. Whatever takes over
- * from it puts how far it was pulled back to nothing.
+ * pulled far or fast enough, going back once it is off, or springs home if not. It goes from where
+ * the first finger went down, and does not go back if by the time it is off there is nowhere to go
+ * back to, as when something else went back first. Whatever takes over from it puts how far it was
+ * pulled back to nothing.
  *
  * @param isOn - Whether there is somewhere to go back to.
  * @param wide - How wide what it is put on is.
@@ -38,7 +40,7 @@ const useSwipeBack = (isOn: boolean, wide: number, onBack: () => void) => {
       'worklet';
       const touch = event.changedTouches[0];
 
-      if (touch !== undefined) {
+      if (touch !== undefined && event.allTouches.length === 1) {
         fromX.set(touch.x);
         fromY.set(touch.y);
       }
@@ -79,7 +81,7 @@ const useSwipeBack = (isOn: boolean, wide: number, onBack: () => void) => {
         withSpring(isGoing ? wide : 0, { ...HOME, velocity: event.velocityX }, (isThere) => {
           'worklet';
 
-          if (isGoing && isThere === true) {
+          if (isGoing && isThere === true && canSwipe.get()) {
             scheduleOnRN(onBack);
           }
         }),

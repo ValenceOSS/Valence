@@ -503,7 +503,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       'worklet';
       const touch = event.changedTouches[0];
 
-      if (touch !== undefined) {
+      if (touch !== undefined && event.allTouches.length === 1) {
         fromX.set(touch.absoluteX);
         fromY.set(touch.absoluteY);
       }
@@ -614,7 +614,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       'worklet';
       const touch = event.changedTouches[0];
 
-      if (touch !== undefined) {
+      if (touch !== undefined && event.allTouches.length === 1) {
         fromX.set(touch.absoluteX);
         fromY.set(touch.absoluteY);
         lastDown.set(0);

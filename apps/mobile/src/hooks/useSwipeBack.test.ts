@@ -7,7 +7,11 @@ type AGestureEvent = { translationX: number; velocityX: number; canceled: boolea
 
 type ARecordedSwipe = {
   testID: string;
-  onTouchesDown: (event: { handlerTag: number; changedTouches: ATouch[] }) => void;
+  onTouchesDown: (event: {
+    handlerTag: number;
+    changedTouches: ATouch[];
+    allTouches: ATouch[];
+  }) => void;
   onTouchesMove: (event: { handlerTag: number; allTouches: ATouch[] }) => void;
   onUpdate: (event: AGestureEvent) => void;
   onDeactivate: (event: AGestureEvent) => void;
@@ -59,7 +63,7 @@ const theSwipe = (): ARecordedSwipe => {
  * @param to - Where it moved to.
  */
 const drag = (from: ATouch, to: ATouch) => {
-  theSwipe().onTouchesDown({ handlerTag: 1, changedTouches: [from] });
+  theSwipe().onTouchesDown({ handlerTag: 1, changedTouches: [from], allTouches: [from] });
   theSwipe().onTouchesMove({ handlerTag: 1, allTouches: [to] });
 };
 
@@ -93,6 +97,24 @@ describe('useSwipeBack', () => {
     drag({ x: 10, y: 300 }, { x: 22, y: 340 });
 
     expect(mockActivate).not.toHaveBeenCalled();
+  });
+
+  it('goes from where the first finger went down, whatever lands after it', async () => {
+    await renderHook(() => useSwipeBack(true, WIDE, jest.fn()));
+
+    const first = { x: 10, y: 300 };
+    const second = { x: 200, y: 400 };
+
+    theSwipe().onTouchesDown({ handlerTag: 1, changedTouches: [first], allTouches: [first] });
+    theSwipe().onTouchesDown({
+      handlerTag: 1,
+      changedTouches: [second],
+      allTouches: [first, second],
+    });
+    theSwipe().onTouchesMove({ handlerTag: 1, allTouches: [{ x: 30, y: 302 }, second] });
+
+    expect(mockFail).not.toHaveBeenCalled();
+    expect(mockActivate).toHaveBeenCalledWith(1);
   });
 
   it('takes no swipe where there is nowhere to go back to', async () => {
@@ -163,6 +185,25 @@ describe('useSwipeBack', () => {
 
     theSwipe().onUpdate({ ...LET_GO, translationX: 300 });
     theSwipe().onDeactivate({ ...LET_GO, translationX: 300, canceled: true });
+
+    expect(onBack).not.toHaveBeenCalled();
+  });
+
+  it('does not go back once something else has gone back first', async () => {
+    const onBack = jest.fn();
+    const { result, rerender } = await renderHook(
+      ({ isOn }: { isOn: boolean }) => useSwipeBack(isOn, WIDE, onBack),
+      { initialProps: { isOn: true } },
+    );
+
+    theSwipe().onUpdate({ ...LET_GO, translationX: 200 });
+    await rerender({ isOn: false });
+    theSwipe().onDeactivate({ ...LET_GO, translationX: 200 });
+
+    await waitFor(() => {
+      expect(result.current.pulled.get()).toBe(WIDE);
+    });
+    await new Promise(setImmediate);
 
     expect(onBack).not.toHaveBeenCalled();
   });

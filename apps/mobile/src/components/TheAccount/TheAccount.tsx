@@ -216,6 +216,7 @@ const TheAccount = ({
   const openHere = (next: string | null, isAhead: boolean = next !== null, isSwiped = false) => {
     const { at, moves } = memory.leave(panel ?? 'account', next ?? 'account', isAhead);
     const nextParent = next === null ? null : parentPanelOf(next);
+    const nextBeneathKept = memory.keptAt(nextParent ?? 'account');
 
     const tuckedTo = next === null ? 0 : 1;
     const isAtOnce =
@@ -225,12 +226,12 @@ const TheAccount = ({
     setIsForward(isAhead);
     setHeldBy(moves);
     setIsSwiped(isSwiped);
-    setBeneathKept(memory.keptAt(nextParent ?? 'account'));
     setHasMoved(true);
     setIsSwapping(true);
     requestAnimationFrame(() => {
       setTuck({ to: tuckedTo, isAtOnce });
       setShownAt(at);
+      setBeneathKept(nextBeneathKept);
       setPanel(next);
     });
     setTimeout(() => {
@@ -251,10 +252,10 @@ const TheAccount = ({
   });
 
   useLayoutEffect(() => {
-    if (isStill || !isSwapping) {
+    if (!isSwiped || !isSwapping) {
       pulled.set(0);
     }
-  }, [panel, isStill, isSwapping, pulled]);
+  }, [isSwiped, isSwapping, pulled]);
 
   const followed = useAnimatedStyle(() => ({ transform: [{ translateX: pulled.get() }] }));
   const under = useAnimatedStyle(() => ({
