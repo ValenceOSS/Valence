@@ -51,7 +51,6 @@ import {
 import { handOverToDevice } from '@ValenceScreens/playback/handOverToDevice';
 import { loadCastSender, castStateOf, castStream } from '@ValenceScreens/playback/castSender';
 import { followCastPosition } from '@ValenceScreens/playback/followCastPosition';
-import { applyVolumeBoost } from '@ValenceScreens/playback/volumeBoost';
 import { hasFinePointer } from '@ValenceUI/hasFinePointer';
 import { aLeaveWorthHiding } from '@ValenceScreens/playback/aLeaveWorthHiding';
 import { hasReachedTheEnd } from '@ValenceClient/playback/hasReachedTheEnd';
@@ -161,6 +160,8 @@ import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
 import { refusedByPolicy } from '@ValenceScreens/playback/refusedByPolicy';
 import type { PlaybackStartReason } from '@ValenceContracts/schemas/PlaybackStartReason';
 import { useKeepsTheScreenOn } from '@ValenceScreens/playback/useKeepsTheScreenOn';
+import { useVolumeBoost } from '@ValenceScreens/playback/useVolumeBoost';
+import { canBoostVolume } from '@ValenceClient/playback/canBoostVolume';
 import { waitForTheServer } from '@ValenceClient/session/waitForTheServer';
 import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
 import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
@@ -445,6 +446,7 @@ const VideoPlayer = ({
   );
   const [volume, setVolume] = useState(() => readPlaybackPreferences().volume);
   const [boost, setBoost] = useState(() => readPlaybackPreferences().boost);
+  const canBoost = canBoostVolume(navigator.userAgent);
   const [hdrBrightness, setHdrBrightness] = useState(() => readPlaybackPreferences().hdrBrightness);
   const hdrBrightnessRef = useRef(hdrBrightness);
   const isToneMappedHere =
@@ -584,6 +586,7 @@ const VideoPlayer = ({
   const hasStalled = state === 'playing' && (isBuffering || party?.isHeld === true);
 
   useKeepsTheScreenOn(state === 'playing' && isPlaying);
+  useVolumeBoost(videoRef, canBoost ? boost : 1);
 
   if (state === 'playing' && advisedFor !== media.id) {
     setAdvisedFor(media.id);
@@ -1663,6 +1666,7 @@ const VideoPlayer = ({
 
             return Promise.resolve();
           };
+          element.crossOrigin = directOrigin === null ? null : 'anonymous';
           element.src = outcome.session.delivery.url;
           setIsPlayingTheFile(true);
         } else {
@@ -2116,7 +2120,6 @@ const VideoPlayer = ({
     if (element !== null) {
       element.volume = gainFor(volume);
       element.muted = isMuted;
-      applyVolumeBoost(element, boost);
     }
 
     if (isSilencedByPolicyRef.current) {
@@ -3686,8 +3689,7 @@ const VideoPlayer = ({
             position={position}
             duration={duration}
             volume={volume}
-            boost={boost}
-            onBoostChange={setBoost}
+            {...(canBoost ? { boost, onBoostChange: setBoost } : {})}
             {...(isToneMappedHere
               ? { hdrBrightness, onHdrBrightnessChange: setHdrBrightness }
               : {})}

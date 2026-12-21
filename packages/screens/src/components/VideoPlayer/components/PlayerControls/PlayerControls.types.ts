@@ -24,7 +24,7 @@ type PlayerControlsProps = {
   position: number;
   duration: number;
   volume: number;
-  boost: number;
+  boost?: number;
   hdrBrightness?: number;
   isMuted: boolean;
   isFullscreen: boolean;
@@ -67,7 +67,7 @@ type PlayerControlsProps = {
   onCaptionStyleChange: (style: CaptionStyle) => void;
   onCaptionStyleReset: () => void;
   onVolumeChange: (volume: number) => void;
-  onBoostChange: (boost: number) => void;
+  onBoostChange?: (boost: number) => void;
   onHdrBrightnessChange?: (brightness: number) => void;
   onToggleMute: () => void;
   onToggleFullscreen: () => void;

@@ -1610,6 +1610,82 @@ describe('VideoPlayer', () => {
     expect(attachMock).not.toHaveBeenCalled();
   });
 
+  it('asks a linked server for its file without credentials, so a boost can still hear it', async () => {
+    startMock.mockResolvedValue({
+      kind: 'started',
+      session: {
+        ...startedSession,
+        mode: 'DirectPlay',
+        delivery: {
+          kind: 'direct',
+          url: 'https://films.example/api/federation/v1/direct/t/film.mkv',
+        },
+      },
+    });
+    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
+
+    await settled();
+
+    expect(document.querySelector('video')?.crossOrigin).toBe('anonymous');
+  });
+
+  it('asks this server for its own file as the page itself', async () => {
+    startMock.mockResolvedValue({
+      kind: 'started',
+      session: {
+        ...startedSession,
+        mode: 'DirectPlay',
+        delivery: { kind: 'direct', url: '/api/playback/media-1/file' },
+      },
+    });
+    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
+
+    await settled();
+
+    expect(document.querySelector('video')?.crossOrigin).toBeNull();
+  });
+
+  it('offers a volume boost in a browser that can give one', async () => {
+    const actor = userEvent.setup();
+
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36',
+    );
+    startMock.mockResolvedValue({ kind: 'started', session: startedSession });
+    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
+    await settled();
+
+    await actor.click(screen.getByRole('button', { name: 'Settings' }));
+
+    expect(await screen.findByRole('button', { name: /Volume boost/ })).toBeInTheDocument();
+  });
+
+  it('neither offers nor applies a volume boost in Safari, which would play it silent', async () => {
+    const actor = userEvent.setup();
+    const opened = vi.fn();
+
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15',
+    );
+    vi.stubGlobal('AudioContext', opened);
+    writePlaybackPreferences({ boost: 2 });
+
+    try {
+      startMock.mockResolvedValue({ kind: 'started', session: startedSession });
+      renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
+      await settled();
+
+      await actor.click(screen.getByRole('button', { name: 'Settings' }));
+      await screen.findByRole('button', { name: /Playback speed/ });
+
+      expect(screen.queryByRole('button', { name: /Volume boost/ })).not.toBeInTheDocument();
+      expect(opened).not.toHaveBeenCalled();
+    } finally {
+      writePlaybackPreferences({ boost: 1 });
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('asks again with the picture converted where a direct file will not decode', async () => {
     startMock.mockResolvedValue({
       kind: 'started',
