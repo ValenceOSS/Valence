@@ -82,11 +82,12 @@ describe('SharedTimeline', () => {
 
     expect(
       screen.getByRole('img', {
-        name: 'Also here: Person 1, Person 2, Person 3, Person 4, Person 5, Person 6, Person 7, and Person 8',
+        name: 'Also here: Person 3, Person 4, Person 5, Person 6, Person 7, and Person 8',
       }),
-    ).toHaveTextContent('+8');
+    ).toHaveTextContent('+6');
     expect(screen.queryByRole('img', { name: 'Person 3' })).not.toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Person 0' })).toBeInTheDocument();
+    expect(screen.getAllByRole('img', { name: 'Person 0' })).toHaveLength(1);
+    expect(screen.getByRole('img', { name: 'Person 2' })).toBeInTheDocument();
 
     offsetWidth.mockRestore();
   });
@@ -212,7 +213,7 @@ describe('SharedTimeline', () => {
       />,
     );
 
-    expect(screen.getByRole('img', { name: '7 more' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '5 more' })).toBeInTheDocument();
 
     offsetWidth.mockRestore();
   });

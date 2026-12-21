@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AvatarCount } from '@ValenceLabs/core/components/AvatarCount/AvatarCount';
+import { AvatarGroup } from '@ValenceLabs/core/components/AvatarGroup/AvatarGroup';
 import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { useElementWidth } from '@ValenceLabs/core/functions/useElementWidth';
@@ -8,6 +9,10 @@ import { placeFaces } from './placeFaces';
 import type { SharedTimelineProps } from './SharedTimeline.types';
 
 const SECONDS_BETWEEN_REPORTS = 1;
+
+const CROWD_FACES = 3;
+
+const CROWD_OVERLAP_PX = 8;
 
 const FACE_ABOVE_BAR_PX = 12;
 
@@ -82,6 +87,9 @@ const SharedTimeline = ({
     fanned,
     inSyncSeconds,
   );
+  const crowded = new Set(
+    isMeasured ? groups.filter((group) => group.more > 0).map((group) => group.key) : [],
+  );
   const groupUnder = (clientX: number, clientY: number): string | null => {
     const box = bar.current?.getBoundingClientRect();
 
@@ -131,13 +139,15 @@ const SharedTimeline = ({
                 ? `${(shareAlong(person.atSeconds, durationSeconds) * 100).toString()}%`
                 : `${place.x.toString()}px`;
             const offset = isMeasured ? (place?.offset ?? 0) : 0;
+            const isHidden =
+              place?.isFolded === true || (place !== undefined && crowded.has(place.group));
 
             return (
               <span
                 key={person.id}
-                data-folded={place?.isFolded === true ? '' : undefined}
+                data-folded={isHidden ? '' : undefined}
                 className="absolute bottom-3 opacity-100 data-folded:pointer-events-none data-folded:opacity-0 motion-reduce:transition-none!"
-                aria-hidden={place?.isFolded === true ? true : undefined}
+                aria-hidden={isHidden ? true : undefined}
                 style={{
                   zIndex: people.length - index,
                   left,
@@ -169,23 +179,51 @@ const SharedTimeline = ({
           {isMeasured &&
             groups
               .filter((group) => group.more > 0)
-              .map((group) => (
-                <span
-                  key={`${group.key}:more`}
-                  className="absolute bottom-3 -translate-x-1/2 opacity-100 [transition:left_1s_linear,opacity_var(--bounce-dur)_var(--bounce-ease)] starting:opacity-0 motion-reduce:transition-none [&_.v-avatar]:ring-2 [&_.v-avatar]:ring-raised [&_.v-avatar]:[--size:28px]"
-                  style={{ left: `${group.moreAt.toString()}px` }}
-                >
-                  <AvatarCount
-                    count={group.more}
-                    size="xs"
-                    label={alsoHereLabel(
-                      group.folded.map(
-                        (id) => people.find((person) => person.id === id)?.name ?? id,
-                      ),
-                    )}
-                  />
-                </span>
-              ))}
+              .map((group) => {
+                const crowd = [group.key, ...group.folded].flatMap((id) =>
+                  people.filter((person) => person.id === id),
+                );
+                const shown = crowd.slice(0, CROWD_FACES);
+                const rest = crowd.slice(CROWD_FACES);
+                const pieces = shown.length + (rest.length > 0 ? 1 : 0);
+                const across =
+                  FACE_SIZES.face + (pieces - 1) * (FACE_SIZES.face - CROWD_OVERLAP_PX);
+                const left = Math.min(
+                  Math.max(group.x, across / 2),
+                  Math.max(across / 2, width - across / 2),
+                );
+
+                return (
+                  <span
+                    key={`${group.key}:crowd`}
+                    className="absolute bottom-3 -translate-x-1/2 opacity-100 [transition:left_1s_linear,opacity_var(--bounce-dur)_var(--bounce-ease)] starting:opacity-0 motion-reduce:transition-none"
+                    style={{ left: `${left.toString()}px` }}
+                  >
+                    <AvatarGroup
+                      label={label}
+                      className="[--ring:var(--color-raised)] [&_.v-avatar]:[--size:28px]"
+                    >
+                      {shown.map((person) => (
+                        <Tooltip key={person.id} label={person.label}>
+                          <span
+                            role="img"
+                            aria-label={person.label}
+                            className="block rounded-full [corner-shape:round]"
+                          >
+                            {person.face}
+                          </span>
+                        </Tooltip>
+                      ))}
+                      {rest.length === 0 ? null : (
+                        <AvatarCount
+                          count={rest.length}
+                          label={alsoHereLabel(rest.map((person) => person.name))}
+                        />
+                      )}
+                    </AvatarGroup>
+                  </span>
+                );
+              })}
         </div>
       </div>
       <div className="flex items-center justify-between gap-2 text-xs text-muted tabular-nums">
