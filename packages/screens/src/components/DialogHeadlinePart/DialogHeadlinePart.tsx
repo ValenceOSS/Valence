@@ -1,38 +1,31 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { DialogHeadlinePartProps } from './DialogHeadlinePart.types';
 
-const ELEMENTS = { div: motion.div, h2: motion.h2, span: motion.span } as const;
-
 /**
- * One part of a dialog's headline, rising into place in its turn, or fading for somebody who asked
- * for less movement. The title arrives on the heavier spring a large thing uses, so a logo or a name
- * settles rather than snaps.
+ * One part of a dialog's headline, rising into place in its turn, or only fading for somebody who
+ * asked for less movement; the title takes longer, so it settles rather than snaps.
  *
  * @param children - What arrives.
  * @param as - Which element it is, so a title is still a heading.
- * @param isTitle - Whether this is the title, which arrives on the heavier spring.
+ * @param isTitle - Whether this is the title, which takes longer to arrive.
  * @param className - Extra classes for the caller's own layout.
  */
 const DialogHeadlinePart = ({
   children,
-  as = 'div',
+  as: Element = 'div',
   isTitle = false,
   className,
-}: DialogHeadlinePartProps) => {
-  const prefersReducedMotion = useReducedMotionConfig();
-  const Element = ELEMENTS[as];
-
-  return (
-    <Element
-      variants={revealVariants(prefersReducedMotion)}
-      transition={revealTransition(prefersReducedMotion, isTitle ? 'heavy' : 'light')}
-      className={className}
-    >
-      {children}
-    </Element>
-  );
-};
+}: DialogHeadlinePartProps) => (
+  <Element
+    data-title={isTitle || undefined}
+    className={cn(
+      '[transition:opacity_0.32s_var(--ease-out),translate_0.4s_var(--ease-out)] data-title:[transition-duration:0.4s,0.6s] starting:translate-y-[18px] starting:opacity-0 motion-reduce:[transition:opacity_0.18s_ease-out] motion-reduce:starting:translate-y-0',
+      className,
+    )}
+  >
+    {children}
+  </Element>
+);
 
 DialogHeadlinePart.displayName = 'DialogHeadlinePart';
 

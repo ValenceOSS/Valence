@@ -19,24 +19,18 @@ describe('PanelCardAction', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it('is a small secondary button', () => {
+  it('is a small secondary button with its icon beside the words', () => {
     render(
       <PanelCardAction icon={PlusIcon} onClick={vi.fn()}>
         Add user
       </PanelCardAction>,
     );
 
-    expect(screen.getByRole('button')).toHaveClass('bg-[var(--surface-hover)]', 'h-6');
-  });
+    const button = screen.getByRole('button');
 
-  it('draws its icon after the words', () => {
-    render(
-      <PanelCardAction icon={PlusIcon} onClick={vi.fn()}>
-        Add user
-      </PanelCardAction>,
-    );
-
-    expect(screen.getByRole('button').lastElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(button).toHaveAttribute('data-variant', 'secondary');
+    expect(button).toHaveAttribute('data-size', 'xs');
+    expect(button.querySelector('svg')).not.toBeNull();
   });
 
   it('cannot be pressed while its work is under way', () => {
@@ -46,7 +40,8 @@ describe('PanelCardAction', () => {
       </PanelCardAction>,
     );
 
-    expect(screen.getByRole('button')).toBeDisabled();
+    expect(screen.getByRole('button')).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('button')).toHaveAttribute('aria-busy', 'true');
   });
 
   it('cannot be pressed when disabled', () => {

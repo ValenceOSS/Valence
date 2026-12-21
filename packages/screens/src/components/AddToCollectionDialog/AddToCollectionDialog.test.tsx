@@ -17,7 +17,9 @@ const told = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));
 
 vi.mock('@ValenceClient/collections/fetchCollections', () => collections);
 
-vi.mock('@ValenceUI/notify', () => ({ notify: told }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: told.worked }));
+
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: told.failed }));
 
 /**
  * A collection with only what the dialog shows.
@@ -78,7 +80,7 @@ describe('AddToCollectionDialog', () => {
       expect(onClose).toHaveBeenCalled();
     });
     expect(collections.addToCollection).toHaveBeenCalledWith(SAGA.id, [{ mediaItemId: 'film' }]);
-    expect(told.worked).toHaveBeenCalledWith('Added Hope to Saga.');
+    expect(told.worked).toHaveBeenCalledWith('Added Hope to Saga.', expect.anything());
   });
 
   it('offers no smart collection, since those fill themselves', async () => {
@@ -113,7 +115,10 @@ describe('AddToCollectionDialog', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
 
     await waitFor(() => {
-      expect(told.failed).toHaveBeenCalledWith('Couldn’t add this to the collection. Try again.');
+      expect(told.failed).toHaveBeenCalledWith(
+        'Couldn’t add this to the collection. Try again.',
+        expect.anything(),
+      );
     });
   });
 

@@ -1,4 +1,4 @@
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { Volume as VolumeIcon, VolumeOff as VolumeOffIcon } from '@keyline-icons/react';
 import {
   CameraOff as CameraOffIcon,
@@ -8,8 +8,8 @@ import {
 } from '@keyline-icons/react/fill';
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { VideoSurface } from '@ValenceUI/VideoSurface';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { VideoSurface } from '@ValenceLabs/core/components/VideoSurface/VideoSurface';
 import { frameUrl } from '@ValenceClient/playback/frameUrl';
 import { readLightsQuietly } from '@ValenceScreens/library/readLightsQuietly';
 import { readPreviewState } from '@ValenceClient/playback/readPreviewState';
@@ -106,11 +106,11 @@ const MediaPreview = ({
 }: MediaPreviewProps) => {
   const controlLook = isRoomy
     ? ({
-        variant: 'ghost',
-        size: 'none',
+        variant: 'plain',
+        morph: false,
         className: glassSquare,
       } as const)
-    : ({ variant: 'overlay', isIconOnly: true } as const);
+    : ({ variant: 'glass', size: 'sm', morph: false } as const);
   const videoRef = useRef<HTMLVideoElement>(null);
   const startRef = useRef<(() => void) | null>(null);
   const isStill = useReducedMotionConfig() === true;
@@ -459,18 +459,18 @@ const MediaPreview = ({
           {!offersAStart ? null : (
             <Button
               {...controlLook}
+              icon={PlayFilledIcon}
               label={say('screens.mediaPreview.playThePreview')}
               onClick={() => {
                 startRef.current?.();
               }}
-            >
-              <Icon of={PlayFilledIcon} size={18} />
-            </Button>
+            />
           )}
 
           {!hasStarted ? null : (
             <Button
               {...controlLook}
+              icon={isPaused ? PlayFilledIcon : PauseFilledIcon}
               label={
                 isPaused
                   ? say('screens.mediaPreview.playThePreview')
@@ -489,19 +489,14 @@ const MediaPreview = ({
                   element.pause();
                 }
               }}
-            >
-              {isPaused ? (
-                <Icon of={PlayFilledIcon} size={18} />
-              ) : (
-                <Icon of={PauseFilledIcon} size={18} />
-              )}
-            </Button>
+            />
           )}
 
           {!hasSound || !hasStarted ? null : (
             <>
               <Button
                 {...controlLook}
+                icon={isMuted ? VolumeOffIcon : VolumeIcon}
                 label={
                   isMuted
                     ? say('screens.mediaPreview.turnSoundOn')
@@ -520,13 +515,7 @@ const MediaPreview = ({
                   setIsMuted(isSilenced);
                   saveSoundPreference(isSilenced ? 'muted' : 'audible');
                 }}
-              >
-                {isMuted ? (
-                  <Icon of={VolumeOffIcon} size={18} />
-                ) : (
-                  <Icon of={VolumeIcon} size={18} />
-                )}
-              </Button>
+              />
             </>
           )}
 

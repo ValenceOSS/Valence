@@ -1,7 +1,7 @@
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { Star as StarIcon } from '@keyline-icons/react/fill';
-import { AgeRating } from '@ValenceUI/AgeRating';
+import { TitleRating } from '@ValenceScreens/components/TitleRating/TitleRating';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import type { ReactNode } from 'react';
@@ -18,8 +18,8 @@ const SIZES = {
 
 const TONES = {
   inherit: '',
-  muted: 'text-text-muted',
-  scrim: 'text-on-scrim/80',
+  muted: 'text-muted',
+  scrim: 'text-mist/80',
 } as const;
 
 /**
@@ -113,7 +113,7 @@ const MediaFacts = ({
       : [
           {
             key: 'age',
-            said: <AgeRating certification={ageRating.certification} region={ageRating.region} />,
+            said: <TitleRating certification={ageRating.certification} region={ageRating.region} />,
           },
         ]),
   ];

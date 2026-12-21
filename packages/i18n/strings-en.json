@@ -39632,6 +39632,11 @@
     "context": "Shown in the rail card. {resumeSeconds} is filled in by the app."
   },
   {
+    "handler": "screens.railCard.serversThatHaveIt",
+    "text": "Servers that have it",
+    "context": "Read out for the row of server marks in the corner of a title card, one mark for each server that has the title."
+  },
+  {
     "handler": "screens.ratingPanel.fromCountRating.one",
     "text": "from {count} rating",
     "context": "Beside the household's average rating: how many people gave one. {count} is the number."

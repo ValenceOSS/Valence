@@ -27,7 +27,8 @@ import { ReadMore } from '@ValenceLabs/core/components/ReadMore/ReadMore';
 import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import {
   dropCollectionArtwork,
   dropFromCollection,
@@ -53,7 +54,7 @@ import { CollectionOrderSchema } from '@ValenceContracts/schemas/Collection';
 import type { CollectionOrder } from '@ValenceContracts/schemas/Collection';
 import type { CollectionDialogProps } from './CollectionDialog.types';
 import { say } from '@ValenceI18n/say';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
 import { sayCount } from '@ValenceI18n/sayCount';
 
 const PICTURES = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
@@ -241,13 +242,14 @@ const CollectionDialog = ({
                           refresh();
 
                           if (wrong === null) {
-                            notify.worked(
+                            worked(
                               say('screens.collectionDialog.nameHasNewArtwork', {
                                 name: collection.name,
                               }),
+                              { dismissLabel: say('common.dismiss') },
                             );
                           } else {
-                            notify.failed(wrong);
+                            failed(wrong, { dismissLabel: say('common.dismiss') });
                           }
                         });
                       }}
@@ -461,7 +463,9 @@ const CollectionDialog = ({
                 if (removed) {
                   onClose();
                 } else {
-                  notify.failed(say('screens.collectionDialog.thatCollectionCouldNotBeDeleted'));
+                  failed(say('screens.collectionDialog.thatCollectionCouldNotBeDeleted'), {
+                    dismissLabel: say('common.dismiss'),
+                  });
                 }
               });
             }}

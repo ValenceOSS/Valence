@@ -27,6 +27,18 @@ describe('DialogHeadlinePart', () => {
     expect(screen.getByText('2024').tagName).toBe('SPAN');
   });
 
+  it('marks the title, which takes longer to arrive', () => {
+    render(
+      <>
+        <DialogHeadlinePart isTitle>Heat</DialogHeadlinePart>
+        <DialogHeadlinePart>1995</DialogHeadlinePart>
+      </>,
+    );
+
+    expect(screen.getByText('Heat')).toHaveAttribute('data-title');
+    expect(screen.getByText('1995')).not.toHaveAttribute('data-title');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(DialogHeadlinePart.displayName).toBe('DialogHeadlinePart');
   });

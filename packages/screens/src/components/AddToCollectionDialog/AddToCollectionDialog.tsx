@@ -10,7 +10,8 @@ import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
 import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { addToCollection } from '@ValenceClient/collections/fetchCollections';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { CollectionEditDialog } from '@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog';
@@ -67,14 +68,16 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
     void cache.invalidateQueries({ queryKey: collectionQueries.key });
 
     if (!isAdded) {
-      notify.failed(say('screens.addToCollectionDialog.thatCouldNotBeAdded'));
+      failed(say('screens.addToCollectionDialog.thatCouldNotBeAdded'), {
+        dismissLabel: say('common.dismiss'),
+      });
 
       return;
     }
 
-    notify.worked(
-      say('screens.addToCollectionDialog.titleIsNowInName', { title, name: into.name }),
-    );
+    worked(say('screens.addToCollectionDialog.titleIsNowInName', { title, name: into.name }), {
+      dismissLabel: say('common.dismiss'),
+    });
     onClose();
   };
 
@@ -157,7 +160,9 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
           setIsMaking(false);
         }}
         onSaved={() => {
-          notify.worked(say('screens.addToCollectionDialog.titleIsInANewCollection', { title }));
+          worked(say('screens.addToCollectionDialog.titleIsInANewCollection', { title }), {
+            dismissLabel: say('common.dismiss'),
+          });
           onClose();
         }}
       />

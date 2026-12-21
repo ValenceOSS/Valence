@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
 import { Toaster } from '@ValenceUI/Toaster';
+import { Toaster as LabsToaster } from '@ValenceLabs/core/components/Toaster/Toaster';
 import { reloadWhenCodeIsGone } from '@ValenceUI/reloadWhenCodeIsGone';
 import { TooltipScope } from '@ValenceUI/TooltipScope';
 import { buildQueryClient } from '@ValenceClient/query/queryClient';
@@ -13,6 +14,7 @@ import { KeepTheLayout } from '@ValenceScreens/components/KeepTheLayout/KeepTheL
 import { startSpeaking } from '@ValenceClient/language/startSpeaking';
 import { fetchLanguagesInUse } from '@ValenceClient/language/fetchLanguagesInUse';
 import { directionOf } from '@ValenceI18n/directionOf';
+import { say } from '@ValenceI18n/say';
 import { answerOtherTabs } from '@ValenceClient/profiles/answerOtherTabs';
 import { settleThisLaunch } from '@ValenceClient/profiles/settleThisLaunch';
 import { loadWords } from 'virtual:valence-words';
@@ -86,6 +88,7 @@ createRoot(container).render(
         <TooltipScope>
           <RouterProvider router={router} />
           <Toaster />
+          <LabsToaster label={say('common.notifications')} />
           <KeepTheLayout />
         </TooltipScope>
       </DialogStackProvider>

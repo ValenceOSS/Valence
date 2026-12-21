@@ -9945,6 +9945,7 @@ const ENGLISH = {
   'screens.railCard.moreToDoWithTitle': 'More options for {title}',
   'screens.railCard.removeFromContinueWatching': 'Remove from Continue watching',
   'screens.railCard.resumeFromResumeSeconds': 'Resume from {resumeSeconds}',
+  'screens.railCard.serversThatHaveIt': 'Servers that have it',
   'screens.ratingPanel.fromCountRating.one': 'from {count} rating',
   'screens.ratingPanel.fromCountRating.other': 'from {count} ratings',
   'screens.ratingPanel.household': 'Household',

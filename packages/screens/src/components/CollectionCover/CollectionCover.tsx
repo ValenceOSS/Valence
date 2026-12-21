@@ -1,5 +1,5 @@
 import { Layers as LayersIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { collectionArtworkUrl } from '@ValenceClient/collections/fetchCollections';
