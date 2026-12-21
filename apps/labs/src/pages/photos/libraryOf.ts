@@ -49,6 +49,7 @@ const libraryOf = (size: number): { groups: PhotoGroup[]; photos: LibraryPhoto[]
         return {
           id: `p${n}`,
           src: `/photos/${shot.file}`,
+          large: `/photos/${shot.file.replace('.webp', '-w1600.webp')}`,
           width: shot.width,
           height: shot.height,
           alt: shot.alt,

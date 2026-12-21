@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { PhotoViewer } from './PhotoViewer';
 
 const PHOTOS = [
-  { id: 'a', src: '/a.webp', width: 640, height: 427, alt: 'Raspberries' },
+  { id: 'a', src: '/a.webp', large: '/a-big.webp', width: 640, height: 427, alt: 'Raspberries' },
   { id: 'b', src: '/b.webp', width: 427, height: 640, alt: 'A lake' },
 ];
 
@@ -18,7 +18,7 @@ describe('PhotoViewer', () => {
         onClose={() => undefined}
       />,
     );
-    expect(screen.getByRole('img', { name: 'Raspberries' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Raspberries' })).toHaveAttribute('src', '/a-big.webp');
     fireEvent.click(screen.getByRole('button', { name: 'Next photo' }));
     expect(onIndexChange).toHaveBeenCalledWith(1);
   });

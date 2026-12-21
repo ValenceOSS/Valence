@@ -8,6 +8,7 @@ describe('libraryOf', () => {
     expect(groups.flatMap((g) => g.photos)).toHaveLength(120);
     expect(groups[0]!.title).toBe('Saturday 20 December');
     expect(groups[0]!.month).toBe('December');
+    expect(photos[0]!.large).toMatch(/-w1600\.webp$/);
   });
 
   it('mixes in videos with how long they run', () => {

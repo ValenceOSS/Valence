@@ -98,7 +98,7 @@ const PhotoViewer = ({
   useEffect(() => {
     if (index === null) return;
     for (const near of [photos[index - 1], photos[index + 1]]) {
-      if (near !== undefined) new Image().src = near.src;
+      if (near !== undefined) new Image().src = near.large ?? near.src;
     }
     strip.current
       ?.querySelector('[data-current]')
@@ -264,7 +264,7 @@ const PhotoViewer = ({
                 <img
                   ref={picture}
                   className="block max-w-none bg-cover bg-center object-contain [will-change:transform] motion-reduce:[transition:none]!"
-                  src={shown.src}
+                  src={shown.large ?? shown.src}
                   alt={shown.alt}
                   width={shown.width}
                   height={shown.height}

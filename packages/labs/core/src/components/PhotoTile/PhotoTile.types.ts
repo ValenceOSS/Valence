@@ -1,6 +1,7 @@
 type Photo = {
   id: string;
   src: string;
+  large?: string | undefined;
   width: number;
   height: number;
   alt: string;
