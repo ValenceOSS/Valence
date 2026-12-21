@@ -1,7 +1,7 @@
 import { inkFor } from '@ValenceClient/library/inkFor';
 import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
 import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
-import type { MediaCardOrigin } from '@ValenceUI/MediaCard.types';
+import type { CardOrigin } from '@ValenceScreens/linking/CardOrigin';
 
 /**
  * The mark a card carries for something from a linked server, as a set of props to spread onto it:
@@ -12,7 +12,7 @@ import type { MediaCardOrigin } from '@ValenceUI/MediaCard.types';
 const useCardOrigin = () => {
   const originOf = useOriginOf();
 
-  return (libraryId: string): { origin?: MediaCardOrigin } => {
+  return (libraryId: string): { origin?: CardOrigin } => {
     const origin = originOf(libraryId);
 
     return origin === null

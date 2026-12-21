@@ -52,6 +52,7 @@ import { SkeletonPage } from '@ValenceLabsSite/pages/SkeletonPage';
 import { EmptyStatePage } from '@ValenceLabsSite/pages/EmptyStatePage';
 import { ErrorStatePage } from '@ValenceLabsSite/pages/ErrorStatePage';
 import { CardPage } from '@ValenceLabsSite/pages/CardPage';
+import { EditableListPage } from '@ValenceLabsSite/pages/EditableListPage';
 import { ListPage } from '@ValenceLabsSite/pages/ListPage';
 import { SectionPage } from '@ValenceLabsSite/pages/SectionPage';
 import { ScrollAreaPage } from '@ValenceLabsSite/pages/ScrollAreaPage';
@@ -134,6 +135,7 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   'error-state': ErrorStatePage,
   card: CardPage,
   list: ListPage,
+  'editable-list': EditableListPage,
   section: SectionPage,
   'scroll-area': ScrollAreaPage,
   collapsible: CollapsiblePage,

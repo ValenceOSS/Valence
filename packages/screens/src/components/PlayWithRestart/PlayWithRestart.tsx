@@ -1,7 +1,6 @@
 import { RotateCcw as RotateCcwIcon, Shuffle as ShuffleIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { say } from '@ValenceI18n/say';
 import { glassOnArtwork } from './glassOnArtwork';
 import type { PlayWithRestartProps } from './PlayWithRestart.types';
@@ -28,8 +27,8 @@ const PlayWithRestart = ({
   size = 'lg',
 }: PlayWithRestartProps) => {
   const square = cn(
-    'flex shrink-0 items-center justify-center rounded-s-[4px]',
-    size === 'lg' ? 'h-[3.25rem] w-14' : 'h-10 w-11',
+    'flex shrink-0 items-center justify-center p-0 [&&]:rounded-s-[4px]',
+    size === 'lg' ? 'h-[3.25rem] w-14 [&_.v-ic]:size-5' : 'h-10 w-11 [&_.v-ic]:size-[17px]',
     glassOnArtwork,
   );
   const end = size === 'lg' ? 'rounded-e-[0.875rem]' : 'rounded-e-[0.75rem]';
@@ -48,29 +47,27 @@ const PlayWithRestart = ({
 
       {onStartAgain === undefined ? null : (
         <Button
-          variant="ghost"
-          size="none"
+          variant="plain"
+          morph={false}
+          icon={RotateCcwIcon}
           label={say('common.startAgain')}
           className={cn(
             square,
             onShuffle === undefined && more === undefined ? end : 'rounded-e-[4px]',
           )}
           onClick={onStartAgain}
-        >
-          <Icon of={RotateCcwIcon} size={size === 'lg' ? 20 : 17} />
-        </Button>
+        />
       )}
 
       {onShuffle === undefined ? null : (
         <Button
-          variant="ghost"
-          size="none"
+          variant="plain"
+          morph={false}
+          icon={ShuffleIcon}
           label={say('common.shuffleEpisodes')}
           className={cn(square, more === undefined ? end : 'rounded-e-[4px]')}
           onClick={onShuffle}
-        >
-          <Icon of={ShuffleIcon} size={size === 'lg' ? 20 : 17} />
-        </Button>
+        />
       )}
 
       {more?.(cn(square, end))}

@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Rail } from '@ValenceUI/Rail';
-import { RevealItem } from '@ValenceUI/RevealItem';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { collectionsHolding } from '@ValenceClient/collections/collectionsHolding';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
@@ -29,23 +28,28 @@ const CollectionShelf = ({ holds, onOpen, className }: CollectionShelfProps) => 
     return null;
   }
 
+  const title = say('common.collections');
+
   return (
     <Rail
-      title={say('common.collections')}
+      title={title}
       count={collections.length}
-      sizesCards
-      cards="portrait"
+      cards="poster"
+      turnLabels={{
+        group: say('ui.rail.turnTitle', { title }),
+        back: say('ui.rail.backAPageOfTitle', { title }),
+        forward: say('ui.rail.forwardAPageOfTitle', { title }),
+      }}
       {...(className === undefined ? {} : { className })}
     >
-      {collections.map((collection, at) => (
-        <RevealItem key={collection.id} index={at} className="shrink-0 snap-start">
-          <CollectionTile
-            collection={collection}
-            onOpen={() => {
-              onOpen(collection.id);
-            }}
-          />
-        </RevealItem>
+      {collections.map((collection) => (
+        <CollectionTile
+          key={collection.id}
+          collection={collection}
+          onOpen={() => {
+            onOpen(collection.id);
+          }}
+        />
       ))}
     </Rail>
   );

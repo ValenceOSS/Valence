@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { ChoiceList } from '@ValenceUI/ChoiceList';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { addToCollection } from '@ValenceClient/collections/fetchCollections';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { CollectionEditDialog } from '@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog';
@@ -66,14 +68,16 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
     void cache.invalidateQueries({ queryKey: collectionQueries.key });
 
     if (!isAdded) {
-      notify.failed(say('screens.addToCollectionDialog.thatCouldNotBeAdded'));
+      failed(say('screens.addToCollectionDialog.thatCouldNotBeAdded'), {
+        dismissLabel: say('common.dismiss'),
+      });
 
       return;
     }
 
-    notify.worked(
-      say('screens.addToCollectionDialog.titleIsNowInName', { title, name: into.name }),
-    );
+    worked(say('screens.addToCollectionDialog.titleIsNowInName', { title, name: into.name }), {
+      dismissLabel: say('common.dismiss'),
+    });
     onClose();
   };
 
@@ -81,14 +85,20 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
     <>
       <Dialog
         label={say('screens.addToCollectionDialog.addTitleToACollection', { title })}
-        isOpen={isOpen && !isMaking}
-        onClose={onClose}
+        open={isOpen && !isMaking}
+        onOpenChange={(open) => {
+          if (!open) {
+            onClose();
+          }
+        }}
       >
-        <DialogTitle
-          title={say('screens.addToCollectionDialog.addTitleToACollection', { title })}
-        />
+        <DialogHeader>
+          <DialogTitle>
+            {say('screens.addToCollectionDialog.addTitleToACollection', { title })}
+          </DialogTitle>
+        </DialogHeader>
 
-        <DialogContent className="flex flex-col gap-4">
+        <DialogContent>
           {every.isPending ? (
             <Spinner size="sm" label={say('screens.addToCollectionDialog.readingTheCollections')} />
           ) : collections.length === 0 ? (
@@ -96,19 +106,25 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
               {say('screens.addToCollectionDialog.thereAreNoCollectionsYet')}
             </p>
           ) : (
-            <ChoiceList
+            <RadioGroup
               label={say('common.collections')}
+              hideLabel
+              look="rows"
               value={chosen}
-              onChoose={setChosen}
-              choices={collections.map((collection) => ({
-                id: collection.id,
-                title: collection.name,
-                detail: sayCount('common.count.titles', collection.entryCount),
-                ...(already.has(collection.id)
-                  ? { isDisabled: true, note: say('screens.addToCollectionDialog.alreadyInIt') }
-                  : {}),
-              }))}
-            />
+              onValueChange={setChosen}
+            >
+              {collections.map((collection) => (
+                <Radio
+                  key={collection.id}
+                  value={collection.id}
+                  label={collection.name}
+                  description={sayCount('common.count.titles', collection.entryCount)}
+                  {...(already.has(collection.id)
+                    ? { disabled: true, aside: say('screens.addToCollectionDialog.alreadyInIt') }
+                    : {})}
+                />
+              ))}
+            </RadioGroup>
           )}
         </DialogContent>
 
@@ -117,22 +133,22 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
             <Button
               variant="ghost"
               size="sm"
+              icon={PlusIcon}
               onClick={() => {
                 setIsMaking(true);
               }}
             >
-              <Icon of={PlusIcon} size={16} />
               {say('common.newCollection')}
             </Button>
           }
-          dismiss={{ onChoose: onClose }}
+          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
           confirm={{
             label: say('common.add'),
             onChoose: () => {
               void add();
             },
-            isLoading: isAdding,
-            isDisabled: chosen === null,
+            loading: isAdding,
+            disabled: chosen === null,
           }}
         />
       </Dialog>
@@ -144,7 +160,9 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
           setIsMaking(false);
         }}
         onSaved={() => {
-          notify.worked(say('screens.addToCollectionDialog.titleIsInANewCollection', { title }));
+          worked(say('screens.addToCollectionDialog.titleIsInANewCollection', { title }), {
+            dismissLabel: say('common.dismiss'),
+          });
           onClose();
         }}
       />

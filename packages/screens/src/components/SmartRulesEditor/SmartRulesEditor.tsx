@@ -1,11 +1,13 @@
 import { useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
+import { EditableList } from '@ValenceLabs/core/components/EditableList/EditableList';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import {
   MOST_SMART_ENTRIES,
   SONG_ORDERS,
@@ -100,8 +102,9 @@ const nameTitleOrder = (order: TitleOrder): string => {
  * @param draft - The rules as they are being edited.
  * @param onChange - Told the rules as they change.
  * @param isChecked - Whether somebody has tried to save, so unfinished rules say so.
+ * @param children - Rows of the collection's own settings, listed above what it holds.
  */
-const SmartRulesEditor = ({ of, draft, onChange, isChecked }: SmartRulesEditorProps) => {
+const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRulesEditorProps) => {
   const made = useRef(0);
   const isSongs = of === 'songs';
   const songGenres = useQuery({ ...musicQueries.genres(), enabled: isSongs });
@@ -141,121 +144,133 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked }: SmartRulesEditorPr
 
   return (
     <div className="flex flex-col gap-5">
-      {isSongs ? null : (
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-sm font-medium text-text">{say('common.holds')}</span>
-          <SegmentedRow
-            label={say('common.holds')}
-            size="sm"
-            items={[
-              { id: 'films', label: say('common.films') },
-              { id: 'series', label: say('common.shows') },
-            ]}
-            value={draft.holds}
-            onSelect={(next) => {
-              if (next === 'films' || next === 'series') {
-                onChange({ ...draft, holds: next });
-              }
-            }}
-          />
-        </div>
+      {isSongs && children === undefined ? null : (
+        <List>
+          {children}
+          {isSongs ? null : (
+            <ListRow title={say('common.holds')}>
+              <ToggleGroup
+                label={say('common.holds')}
+                size="sm"
+                value={draft.holds}
+                onValueChange={(next) => {
+                  if (next === 'films' || next === 'series') {
+                    onChange({ ...draft, holds: next });
+                  }
+                }}
+              >
+                <Toggle value="films">{say('common.films')}</Toggle>
+                <Toggle value="series">{say('common.shows')}</Toggle>
+              </ToggleGroup>
+            </ListRow>
+          )}
+        </List>
       )}
 
-      <section
-        aria-label={say('screens.adminArea.downloadsPanel.rules')}
-        className="flex flex-col gap-2"
-      >
-        <h3 className="text-sm font-medium text-text">
+      <section className="flex flex-col gap-2.5">
+        <h3 className="text-sm font-medium text-text" aria-hidden="true">
           {say('screens.adminArea.downloadsPanel.rules')}
         </h3>
 
-        <div className="overflow-hidden rounded-xl border border-line">
-          {draft.rules.length === 0 ? (
-            <p className="px-4 py-3 text-[0.8125rem] text-text-muted">
-              {isSongs
-                ? say('screens.smartRules.withNoRulesSongs')
-                : say('screens.smartRules.withNoRulesTitles')}
-            </p>
-          ) : (
-            <ul className="flex flex-col divide-y divide-line">
-              {draft.rules.map((rule) => {
-                const isComplete = (isSongs ? songRuleOf(rule) : titleRuleOf(rule)) !== null;
+        <EditableList
+          label={say('screens.adminArea.downloadsPanel.rules')}
+          addLabel={say('screens.smartRules.addARule')}
+          onAdd={add}
+          empty={
+            isSongs
+              ? say('screens.smartRules.withNoRulesSongs')
+              : say('screens.smartRules.withNoRulesTitles')
+          }
+        >
+          {draft.rules.map((rule) => {
+            const isComplete = (isSongs ? songRuleOf(rule) : titleRuleOf(rule)) !== null;
 
-                return (
-                  <SmartRuleRow
-                    key={rule.key}
-                    rule={rule}
-                    kinds={kinds.some((kind) => kind === rule.kind) ? kinds : [...kinds, rule.kind]}
-                    genres={genres}
-                    libraries={videoLibraries}
-                    note={
-                      !isSongs && rule.kind === 'runtime' && draft.holds === 'series'
-                        ? say('screens.smartRules.onlyFilmsHaveARuntime')
-                        : null
-                    }
-                    problem={
-                      isChecked && !isComplete ? say('screens.smartRules.finishThisRule') : null
-                    }
-                    onChange={(next) => {
-                      onChange({
-                        ...draft,
-                        rules: draft.rules.map((one) => (one.key === rule.key ? next : one)),
-                      });
-                    }}
-                    onRemove={() => {
-                      onChange({
-                        ...draft,
-                        rules: draft.rules.filter((one) => one.key !== rule.key),
-                      });
-                    }}
-                  />
-                );
-              })}
-            </ul>
-          )}
-
-          <div className="border-t border-line px-1.5 py-1.5">
-            <Button variant="ghost" size="sm" onClick={add}>
-              <Icon of={PlusIcon} size={16} />
-              {say('screens.smartRules.addARule')}
-            </Button>
-          </div>
-        </div>
+            return (
+              <SmartRuleRow
+                key={rule.key}
+                rule={rule}
+                kinds={kinds.some((kind) => kind === rule.kind) ? kinds : [...kinds, rule.kind]}
+                genres={genres}
+                libraries={videoLibraries}
+                note={
+                  !isSongs && rule.kind === 'runtime' && draft.holds === 'series'
+                    ? say('screens.smartRules.onlyFilmsHaveARuntime')
+                    : null
+                }
+                problem={isChecked && !isComplete ? say('screens.smartRules.finishThisRule') : null}
+                onChange={(next) => {
+                  onChange({
+                    ...draft,
+                    rules: draft.rules.map((one) => (one.key === rule.key ? next : one)),
+                  });
+                }}
+                onRemove={() => {
+                  onChange({
+                    ...draft,
+                    rules: draft.rules.filter((one) => one.key !== rule.key),
+                  });
+                }}
+              />
+            );
+          })}
+        </EditableList>
       </section>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_9rem] items-start gap-3">
-        <SelectField
-          label={say('common.order')}
-          size="sm"
-          options={
-            isSongs
-              ? SONG_ORDERS.map((order) => ({ id: order, label: nameSongOrder(order) }))
-              : TITLE_ORDERS.map((order) => ({ id: order, label: nameTitleOrder(order) }))
-          }
-          value={draft.order}
-          onSelect={(next) => {
-            onChange({ ...draft, order: next });
-          }}
-        />
+      <List>
+        <ListRow title={say('common.order')}>
+          <Select
+            size="sm"
+            aria-label={say('common.order')}
+            value={draft.order}
+            onValueChange={(next) => {
+              if (next !== null) {
+                onChange({ ...draft, order: next });
+              }
+            }}
+            className="w-60"
+          >
+            {isSongs
+              ? SONG_ORDERS.map((order) => (
+                  <SelectItem key={order} value={order}>
+                    {nameSongOrder(order)}
+                  </SelectItem>
+                ))
+              : TITLE_ORDERS.map((order) => (
+                  <SelectItem key={order} value={order}>
+                    {nameTitleOrder(order)}
+                  </SelectItem>
+                ))}
+          </Select>
+        </ListRow>
 
-        <TextField
-          label={say('screens.smartRules.limit')}
-          size="sm"
-          inputMode="numeric"
-          placeholder={say('common.noLimit')}
-          value={draft.limit}
+        <ListRow
+          title={say('screens.smartRules.limit')}
           {...(isLimitWrong
             ? {
-                error: say('screens.smartRules.aWholeNumberUpTo', {
-                  most: MOST_SMART_ENTRIES.toLocaleString(),
-                }),
+                description: (
+                  <span role="alert" className="text-error">
+                    {say('screens.smartRules.aWholeNumberUpTo', {
+                      most: MOST_SMART_ENTRIES.toLocaleString(),
+                    })}
+                  </span>
+                ),
               }
             : {})}
-          onValueChange={(next) => {
-            onChange({ ...draft, limit: next });
-          }}
-        />
-      </div>
+        >
+          <Input
+            size="sm"
+            inputMode="numeric"
+            aria-label={say('screens.smartRules.limit')}
+            aria-invalid={isLimitWrong}
+            placeholder={say('common.noLimit')}
+            value={draft.limit}
+            onValueChange={(next) => {
+              onChange({ ...draft, limit: next });
+            }}
+            className="w-32"
+          />
+        </ListRow>
+      </List>
     </div>
   );
 };

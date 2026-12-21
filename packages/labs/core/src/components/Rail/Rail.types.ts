@@ -12,6 +12,7 @@ type RailProps = {
   turns?: 'arrows' | 'dots' | undefined;
   look?: 'title' | 'section' | undefined;
   titleHidden?: boolean | undefined;
+  turnLabels?: { group: string; back: string; forward: string } | undefined;
   className?: string | undefined;
 };
 

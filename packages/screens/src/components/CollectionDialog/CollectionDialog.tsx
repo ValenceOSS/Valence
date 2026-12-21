@@ -14,19 +14,21 @@ import {
   ArrowRight as ArrowRightFilledIcon,
   Minus as MinusFilledIcon,
 } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { ReadMore } from '@ValenceUI/ReadMore';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { notify } from '@ValenceUI/notify';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
+import { ReadMore } from '@ValenceLabs/core/components/ReadMore/ReadMore';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import {
   dropCollectionArtwork,
   dropFromCollection,
@@ -42,7 +44,6 @@ import { CollectionCover } from '@ValenceScreens/components/CollectionCover/Coll
 import { CollectionEditDialog } from '@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog';
 import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
 import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
-import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
 import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
@@ -52,14 +53,14 @@ import { CollectionOrderSchema } from '@ValenceContracts/schemas/Collection';
 import type { CollectionOrder } from '@ValenceContracts/schemas/Collection';
 import type { CollectionDialogProps } from './CollectionDialog.types';
 import { say } from '@ValenceI18n/say';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
 import { sayCount } from '@ValenceI18n/sayCount';
 
 const PICTURES = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
 
-const CARD_WIDTH = 136;
+const CARD_WIDTH = 148;
 
-const ROW_HEIGHT = 260;
+const ROW_HEIGHT = 280;
 /**
  * One collection in full: its cover, what it gathers, and every film and programme in it this viewer
  * may see, laid out as whoever made it placed them, by year, or by name.
@@ -139,19 +140,42 @@ const CollectionDialog = ({
   };
 
   return (
-    <Dialog label={label} isOpen={collectionId !== null} onClose={onClose} size="stage">
-      <DialogContent className="p-0">
+    <Dialog
+      label={label}
+      open={collectionId !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      size="stage"
+      className="data-[size=stage]:h-auto"
+    >
+      {collection === null ? null : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-80 overflow-hidden opacity-60 [mask-image:linear-gradient(to_bottom,var(--color-black)_30%,transparent)] [transition:opacity_0.6s_var(--ease-out)] starting:opacity-0 motion-reduce:transition-none"
+        >
+          <CollectionCover
+            collection={collection}
+            className="absolute inset-0 aspect-auto size-full scale-125 rounded-none ring-0 blur-3xl"
+          />
+        </div>
+      )}
+
+      <DialogContent>
         <div className="absolute end-4 top-4 z-10">
-          <Button isIconOnly variant="overlay" label={say('common.close')} onClick={onClose}>
-            <Icon of={XIcon} size={18} />
-          </Button>
+          <Button variant="glass" icon={XIcon} label={say('common.close')} onClick={onClose} />
         </div>
 
-        <DialogSections key={shown} className="flex flex-col gap-6 p-5 pb-10 sm:p-8">
+        <div key={shown} className="relative flex flex-col gap-8 pb-6">
           {asked.isError ? (
-            <CouldNotRead
-              said={say('common.thisCollectionCouldNotBeRead')}
-              isTryingAgain={asked.isFetching}
+            <ErrorState
+              size="compact"
+              title={say('common.thisCollectionCouldNotBeRead')}
+              detail={say('ui.couldNotRead.theServerMayBeUnreachable')}
+              tryAgainLabel={say('common.tryAgain')}
+              tryingAgain={asked.isFetching}
               onTryAgain={() => {
                 void asked.refetch();
               }}
@@ -160,34 +184,37 @@ const CollectionDialog = ({
 
           {collection === null ? (
             asked.isError ? null : (
-              <div aria-hidden className="flex items-start gap-5">
-                <Skeleton className="aspect-[2/3] w-32" />
+              <div aria-hidden className="flex items-center gap-6 pt-4">
+                <Skeleton shape="card" className="aspect-[2/3] w-36" />
                 <span className="flex flex-1 flex-col gap-3">
-                  <Skeleton className="h-8 w-2/3" />
-                  <Skeleton className="h-4 w-1/3" />
+                  <Skeleton shape="soft" className="h-8 w-2/3" />
+                  <Skeleton shape="soft" className="h-4 w-1/3" />
                 </span>
               </div>
             )
           ) : (
-            <DialogHeadline className="flex flex-wrap items-end gap-5 pe-12">
-              <DialogHeadlinePart as="span" className="block w-28 shrink-0 sm:w-36">
+            <DialogHeadline className="flex flex-col gap-6 pt-4 pe-12 sm:flex-row sm:items-center">
+              <DialogHeadlinePart
+                as="span"
+                className="block w-32 shrink-0 [box-shadow:var(--rail-card-picture-shadow)] sm:w-40"
+              >
                 <CollectionCover collection={collection} className="w-full" />
               </DialogHeadlinePart>
 
-              <span className="flex min-w-0 flex-1 flex-col gap-2">
-                <DialogHeadlinePart as="span" className="text-xs font-semibold text-text-muted">
+              <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <DialogHeadlinePart as="span" className="text-xs font-semibold text-muted">
                   {collection.isSmart ? say('common.smartCollection') : say('common.collection')}
                 </DialogHeadlinePart>
 
                 <DialogHeadlinePart
                   as="h2"
                   isTitle
-                  className="text-3xl font-semibold tracking-[-0.02em] text-text"
+                  className="text-3xl font-semibold tracking-[-0.02em] text-balance text-text"
                 >
                   {collection.name}
                 </DialogHeadlinePart>
 
-                <DialogHeadlinePart as="span" className="font-body text-sm text-text-muted">
+                <DialogHeadlinePart as="span" className="text-sm text-muted">
                   {collection.isSmart
                     ? `${sayCount('common.count.titles', collection.entryCount)} · ${say('common.fillsItselfFromItsRules')}`
                     : collection.isOrdered
@@ -197,19 +224,38 @@ const CollectionDialog = ({
                       : sayCount('common.count.titles', collection.entryCount)}
                 </DialogHeadlinePart>
 
+                {collection.description === null ? null : (
+                  <DialogHeadlinePart
+                    as="span"
+                    className="block max-w-prose pt-1 text-sm text-text"
+                  >
+                    <ReadMore
+                      lines={3}
+                      moreLabel={say('common.readMore')}
+                      lessLabel={say('common.readLess')}
+                    >
+                      {collection.description}
+                    </ReadMore>
+                  </DialogHeadlinePart>
+                )}
+
                 {mayLookAfter ? (
-                  <DialogHeadlinePart as="span" className="flex flex-wrap items-center gap-2 pt-1">
-                    <FilePicker
-                      label={say('screens.collectionDialog.chooseArtwork')}
+                  <DialogHeadlinePart as="span" className="flex flex-wrap items-center gap-2 pt-2">
+                    <FileInput
+                      look="button"
                       accept={PICTURES}
                       variant="secondary"
                       size="sm"
-                      isLoading={isSendingArtwork}
-                      onPick={setFraming}
+                      icon={ImagePlusIcon}
+                      loading={isSendingArtwork}
+                      uploadingText={say('common.working')}
+                      value={[]}
+                      onFilesChange={(files) => {
+                        setFraming(files[0] ?? null);
+                      }}
                     >
-                      <Icon of={ImagePlusIcon} size={16} />
                       {say('screens.collectionDialog.chooseArtwork')}
-                    </FilePicker>
+                    </FileInput>
 
                     <FramePictureDialog
                       file={framing}
@@ -226,117 +272,114 @@ const CollectionDialog = ({
                           refresh();
 
                           if (wrong === null) {
-                            notify.worked(
+                            worked(
                               say('screens.collectionDialog.nameHasNewArtwork', {
                                 name: collection.name,
                               }),
+                              { dismissLabel: say('common.dismiss') },
                             );
                           } else {
-                            notify.failed(wrong);
+                            failed(wrong, { dismissLabel: say('common.dismiss') });
                           }
                         });
                       }}
                     />
 
-                    <ActionMenu
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      icon={MoreHorizontalIcon}
                       label={say('common.moreForName', { name: collection.name })}
-                      trigger={<Icon of={MoreHorizontalIcon} size={18} />}
-                      groups={[
-                        {
-                          items: [
-                            {
-                              id: 'edit',
-                              label: collection.isSmart
-                                ? say('common.editSmartCollection')
-                                : say('common.editDetails'),
-                              icon: <Icon of={SquarePenFilledIcon} size={16} />,
-                              onChoose: () => {
-                                setIsEditing(true);
-                              },
-                            },
-                            ...(collection.hasOwnArtwork
-                              ? [
-                                  {
-                                    id: 'artwork',
-                                    label: say('screens.collectionDialog.useThePostersInIt'),
-                                    icon: <Icon of={ImageFilledIcon} size={16} />,
-                                    onChoose: () => {
-                                      void dropCollectionArtwork(collection.id).then(refresh);
-                                    },
-                                  },
-                                ]
-                              : []),
-                            {
-                              id: 'delete',
-                              label: say('screens.collectionDialog.deleteCollection'),
-                              icon: <Icon of={BinFilledIcon} size={16} />,
-                              isDestructive: true,
-                              onChoose: () => {
-                                setIsRemoving(true);
-                              },
-                            },
-                          ],
-                        },
-                      ]}
-                    />
+                    >
+                      <ButtonMenu>
+                        <DropdownItem
+                          icon={SquarePenFilledIcon}
+                          onClick={() => {
+                            setIsEditing(true);
+                          }}
+                        >
+                          {collection.isSmart
+                            ? say('common.editSmartCollection')
+                            : say('common.editDetails')}
+                        </DropdownItem>
+                        {collection.hasOwnArtwork ? (
+                          <DropdownItem
+                            icon={ImageFilledIcon}
+                            onClick={() => {
+                              void dropCollectionArtwork(collection.id).then(refresh);
+                            }}
+                          >
+                            {say('screens.collectionDialog.useThePostersInIt')}
+                          </DropdownItem>
+                        ) : null}
+                        <DropdownItem
+                          icon={BinFilledIcon}
+                          tone="error"
+                          onClick={() => {
+                            setIsRemoving(true);
+                          }}
+                        >
+                          {say('screens.collectionDialog.deleteCollection')}
+                        </DropdownItem>
+                      </ButtonMenu>
+                    </Button>
                   </DialogHeadlinePart>
                 ) : mayRemove ? (
-                  <DialogHeadlinePart as="span" className="flex flex-wrap items-center gap-2 pt-1">
-                    <ActionMenu
+                  <DialogHeadlinePart as="span" className="flex flex-wrap items-center gap-2 pt-2">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      icon={MoreHorizontalIcon}
                       label={say('common.moreForName', { name: collection.name })}
-                      trigger={<Icon of={MoreHorizontalIcon} size={18} />}
-                      groups={[
-                        {
-                          items: [
-                            {
-                              id: 'delete',
-                              label: say('screens.collectionDialog.deleteCollection'),
-                              icon: <Icon of={BinFilledIcon} size={16} />,
-                              isDestructive: true,
-                              onChoose: () => {
-                                setIsRemoving(true);
-                              },
-                            },
-                          ],
-                        },
-                      ]}
-                    />
+                    >
+                      <ButtonMenu>
+                        <DropdownItem
+                          icon={BinFilledIcon}
+                          tone="error"
+                          onClick={() => {
+                            setIsRemoving(true);
+                          }}
+                        >
+                          {say('screens.collectionDialog.deleteCollection')}
+                        </DropdownItem>
+                      </ButtonMenu>
+                    </Button>
                   </DialogHeadlinePart>
                 ) : null}
               </span>
             </DialogHeadline>
           )}
 
-          {collection?.description === null || collection?.description === undefined ? null : (
-            <ReadMore lines={4}>{collection.description}</ReadMore>
-          )}
-
           {detail === undefined || detail.entries.length === 0 ? null : (
-            <SegmentedRow
-              label={say('common.arrangeIt')}
-              size="sm"
-              className="self-start"
-              value={arrangement}
-              items={[
-                ...(collection?.isOrdered === true
-                  ? [{ id: 'position', label: say('common.itsOwnOrder') }]
-                  : []),
-                { id: 'year', label: say('common.byYear') },
-                { id: 'title', label: say('common.byName') },
-              ]}
-              onSelect={(id) => {
-                const chosen = CollectionOrderSchema.safeParse(id);
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+              <h3 className="text-sm font-medium text-text">
+                {sayCount('common.count.titles', detail.entries.length)}
+              </h3>
+              <ToggleGroup
+                label={say('common.arrangeIt')}
+                size="sm"
+                value={arrangement}
+                onValueChange={(id) => {
+                  const chosen = CollectionOrderSchema.safeParse(id);
 
-                if (chosen.success) {
-                  setOrder(chosen.data);
-                }
-              }}
-            />
+                  if (chosen.success) {
+                    setOrder(chosen.data);
+                  }
+                }}
+              >
+                {collection?.isOrdered === true ? (
+                  <Toggle value="position">{say('common.itsOwnOrder')}</Toggle>
+                ) : null}
+                <Toggle value="year">{say('common.byYear')}</Toggle>
+                <Toggle value="title">{say('common.byName')}</Toggle>
+              </ToggleGroup>
+            </div>
           )}
 
           {detail !== undefined && detail.entries.length === 0 ? (
-            <NothingHere
-              of={LayersIcon}
+            <EmptyState
+              icon={LayersIcon}
+              size="section"
               title={say('common.nothingInThisCollectionYet')}
               {...(isSmart
                 ? { detail: say('common.noTitleKeepsItsRulesYet') }
@@ -409,7 +452,7 @@ const CollectionDialog = ({
               }}
             </VirtualGrid>
           )}
-        </DialogSections>
+        </div>
       </DialogContent>
 
       {mayLookAfter ? (
@@ -424,14 +467,17 @@ const CollectionDialog = ({
 
       {mayRemove ? (
         <>
-          <ConfirmDialog
-            isOpen={isRemoving}
+          <AlertDialog
+            open={isRemoving}
             title={say('common.deleteName', { name: collection.name })}
             detail={say('screens.collectionDialog.theFilmsAndProgrammesInIt')}
             confirmLabel={say('common.delete')}
-            isDestructive
-            onClose={() => {
-              setIsRemoving(false);
+            dismissLabel={say('common.cancel')}
+            destructive
+            onOpenChange={(open) => {
+              if (!open) {
+                setIsRemoving(false);
+              }
             }}
             onConfirm={() => {
               void removeCollection(collection.id).then((removed) => {
@@ -441,7 +487,9 @@ const CollectionDialog = ({
                 if (removed) {
                   onClose();
                 } else {
-                  notify.failed(say('screens.collectionDialog.thatCollectionCouldNotBeDeleted'));
+                  failed(say('screens.collectionDialog.thatCollectionCouldNotBeDeleted'), {
+                    dismissLabel: say('common.dismiss'),
+                  });
                 }
               });
             }}

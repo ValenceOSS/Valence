@@ -345,7 +345,10 @@ describe('RailCard', () => {
       />,
     );
 
-    expect(screen.getByRole('img', { name: '40% watched' })).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'Watched' })).toHaveAttribute(
+      'aria-valuenow',
+      '40',
+    );
     expect(screen.queryByRole('img', { name: 'Watched' })).not.toBeInTheDocument();
   });
 
@@ -692,10 +695,10 @@ describe('what the resting card offers, for a keyboard or a finger', () => {
 
     const panel = screen.getByRole('button', { name: 'More about Parasite' }).parentElement;
 
-    expect(panel?.style.width).toBe('246px');
+    expect(panel?.style.width).toBe('412px');
   });
 
-  it("opens a flat card's preview at the card's own width, grown a little", async () => {
+  it('opens a wide card no narrower than a preview can be watched at, either', async () => {
     shapedAs({ width: 200, height: 150 }, 112);
 
     const { container } = renderInAnAddress(
@@ -706,6 +709,6 @@ describe('what the resting card offers, for a keyboard or a finger', () => {
 
     const panel = screen.getByRole('button', { name: 'More about Parasite' }).parentElement;
 
-    expect(panel?.style.width).toBe('272px');
+    expect(panel?.style.width).toBe('412px');
   });
 });

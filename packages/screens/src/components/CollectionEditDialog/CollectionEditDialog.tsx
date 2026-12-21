@@ -1,12 +1,17 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { createCollection, updateCollection } from '@ValenceClient/collections/fetchCollections';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
@@ -148,105 +153,124 @@ const CollectionEditDialog = ({
     onClose();
   };
 
-  return (
-    <Dialog label={title} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle title={title} />
+  const settings = (
+    <>
+      {isNew && letsChooseSmart ? (
+        <ListRow
+          title={say('common.smartCollection')}
+          description={say('common.fillsItselfFromItsRules')}
+        >
+          <Switch
+            label={say('common.smartCollection')}
+            hideLabel
+            checked={isSmartChosen}
+            onCheckedChange={setIsSmartChosen}
+          />
+        </ListRow>
+      ) : null}
 
-      <DialogContent className="flex flex-col gap-4">
-        <TextField
-          label={say('common.name')}
-          value={name}
-          hasFocusOnMount
-          {...(problem === null ? {} : { error: problem })}
-          onValueChange={(next) => {
-            setName(next);
-            setProblem(null);
-          }}
-        />
+      {isSmart && isNew && mayManage ? (
+        <ListRow title={say('screens.smartRules.whoSeesIt')}>
+          <ToggleGroup
+            label={say('screens.smartRules.whoSeesIt')}
+            size="sm"
+            value={isForEveryone ? 'everyone' : 'me'}
+            onValueChange={(next) => {
+              setIsForEveryone(next === 'everyone');
+            }}
+          >
+            <Toggle value="me">{say('screens.smartRules.justMe')}</Toggle>
+            <Toggle value="everyone">{say('common.everyone')}</Toggle>
+          </ToggleGroup>
+        </ListRow>
+      ) : null}
 
-        <TextField
-          label={say('common.description')}
-          value={description}
-          placeholder={say('screens.collectionEditDialog.whatTheseHaveInCommon')}
-          onValueChange={setDescription}
-        />
-
-        {isNew && letsChooseSmart ? (
-          <div className="flex flex-col gap-1">
-            <Switch
-              label={say('common.smartCollection')}
-              isOn={isSmartChosen}
-              onToggle={() => {
-                setIsSmartChosen((was) => !was);
-              }}
-            />
-            <p className="text-[0.8125rem] text-text-muted">
-              {say('common.fillsItselfFromItsRules')}
-            </p>
-          </div>
-        ) : null}
-
-        {isSmart && isNew && mayManage ? (
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-sm font-medium text-text">
-              {say('screens.smartRules.whoSeesIt')}
-            </span>
-            <SegmentedRow
-              label={say('screens.smartRules.whoSeesIt')}
-              size="sm"
-              items={[
-                { id: 'me', label: say('screens.smartRules.justMe') },
-                { id: 'everyone', label: say('common.everyone') },
-              ]}
-              value={isForEveryone ? 'everyone' : 'me'}
-              onSelect={(next) => {
-                setIsForEveryone(next === 'everyone');
-              }}
-            />
-          </div>
-        ) : null}
-
-        {isMine ? (
+      {isMine ? (
+        <ListRow title={say('screens.smartRules.shareItWithEveryone')}>
           <Switch
             label={say('screens.smartRules.shareItWithEveryone')}
-            isOn={isShared}
-            onToggle={() => {
-              setIsShared((was) => !was);
-            }}
+            hideLabel
+            checked={isShared}
+            onCheckedChange={setIsShared}
           />
-        ) : null}
+        </ListRow>
+      ) : null}
+    </>
+  );
 
-        {isSmart && !hasRulesItReads ? (
-          <p className="text-[0.8125rem] text-text-muted">
-            {say('common.theseRulesComeFromANewerValence')}
-          </p>
-        ) : isSmart ? (
-          <SmartRulesEditor of="titles" draft={rules} isChecked={isChecked} onChange={setRules} />
-        ) : (
-          <>
-            <Switch
-              label={say('common.theOrderMatters')}
-              isOn={isOrdered}
-              onToggle={() => {
-                setIsOrdered((was) => !was);
+  return (
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      focusFirst
+    >
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
+
+      <DialogContent>
+        <div className="flex flex-col gap-5">
+          <Field label={say('common.name')} {...(problem === null ? {} : { error: problem })}>
+            <Input
+              value={name}
+              onValueChange={(next) => {
+                setName(next);
+                setProblem(null);
               }}
             />
+          </Field>
 
-            <p className="-mt-2 text-[0.8125rem] text-text-muted">
-              {say('screens.collectionEditDialog.forASagaWatchedInOrder')}
-            </p>
-          </>
-        )}
+          <Field label={say('common.description')}>
+            <Input
+              value={description}
+              placeholder={say('screens.collectionEditDialog.whatTheseHaveInCommon')}
+              onValueChange={setDescription}
+            />
+          </Field>
+
+          {isSmart && !hasRulesItReads ? (
+            <>
+              <List>{settings}</List>
+              <p className="text-[0.8125rem] text-muted">
+                {say('common.theseRulesComeFromANewerValence')}
+              </p>
+            </>
+          ) : isSmart ? (
+            <SmartRulesEditor of="titles" draft={rules} isChecked={isChecked} onChange={setRules}>
+              {settings}
+            </SmartRulesEditor>
+          ) : (
+            <List>
+              {settings}
+              <ListRow
+                title={say('common.theOrderMatters')}
+                description={say('screens.collectionEditDialog.forASagaWatchedInOrder')}
+              >
+                <Switch
+                  label={say('common.theOrderMatters')}
+                  hideLabel
+                  checked={isOrdered}
+                  onCheckedChange={setIsOrdered}
+                />
+              </ListRow>
+            </List>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
         confirm={{
           label: isNew ? say('common.create') : say('common.save'),
           onChoose: () => {
             void save();
           },
-          isLoading: isSaving,
+          loading: isSaving,
         }}
       />
     </Dialog>

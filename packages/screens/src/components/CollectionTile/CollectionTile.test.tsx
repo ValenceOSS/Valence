@@ -35,4 +35,15 @@ describe('CollectionTile', () => {
 
     expect(onOpen).toHaveBeenCalled();
   });
+
+  it('rings its cover, not its words, when the keyboard reaches it', () => {
+    render(<CollectionTile collection={SAGA} onOpen={vi.fn()} />);
+
+    const cover = screen.getByRole('img', { name: 'Saga' }).parentElement;
+
+    expect(cover?.className).toContain('group-focus-visible/press:[outline:var(--focus-ring)]');
+    expect(screen.getByRole('button', { name: /Saga/ }).className).toContain(
+      'focus-visible:[outline:none]',
+    );
+  });
 });

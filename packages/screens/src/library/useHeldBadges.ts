@@ -1,6 +1,5 @@
 import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
 import { IN_LIBRARY_BADGE } from '@ValenceScreens/library/IN_LIBRARY_BADGE';
-import type { MediaCardBadge } from '@ValenceUI/MediaCard.types';
 
 /**
  * What a card says of something the libraries hold, beside things to ask for: that it is in the
@@ -12,7 +11,7 @@ import type { MediaCardBadge } from '@ValenceUI/MediaCard.types';
 const useHeldBadges = () => {
   const originOf = useOriginOf();
 
-  return (libraryId: string): MediaCardBadge[] =>
+  return (libraryId: string): (typeof IN_LIBRARY_BADGE)[] =>
     originOf(libraryId) === null ? [IN_LIBRARY_BADGE] : [];
 };
 

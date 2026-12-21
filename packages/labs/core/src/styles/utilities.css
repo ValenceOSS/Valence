@@ -1,0 +1,18 @@
+@utility bg-dialog-edged {
+  background:
+    linear-gradient(var(--color-panel-card), var(--color-panel-card)) padding-box,
+    linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--edge) 88%, white),
+        var(--edge) 60%,
+        color-mix(in oklab, var(--edge) 50%, transparent)
+      )
+      border-box;
+}
+
+@utility text-avatar-ink {
+  color: oklch(from var(--avatar) clamp(0.18, (0.68 - l) * 999, 0.99) 0 0);
+}
+@utility bg-hue {
+  background-color: hsl(var(--hue) 100% 50%);
+}

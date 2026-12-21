@@ -1,19 +1,21 @@
-import { motion } from 'motion/react';
-import { staggerVariants } from '@ValenceUI/animations/reveal';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { DialogHeadlineProps } from './DialogHeadline.types';
 
 /**
- * The words laid over a dialog's artwork — what it is, its title, the line of facts beneath — which
- * arrive one after another as the dialog opens rather than all at once. Each of its parts is a
- * `DialogHeadlinePart`, which is what rises; this only sets them going in order.
+ * The words laid over a dialog's artwork, whose parts arrive one after another as the dialog opens.
  *
  * @param children - The parts, in the order they should arrive.
  * @param className - Extra classes for the caller's own layout.
  */
 const DialogHeadline = ({ children, className }: DialogHeadlineProps) => (
-  <motion.div variants={staggerVariants} initial="hidden" animate="shown" className={className}>
+  <div
+    className={cn(
+      '[&>*]:[transition-delay:40ms] [&>*:nth-child(2)]:[transition-delay:100ms] [&>*:nth-child(3)]:[transition-delay:160ms] [&>*:nth-child(n+4)]:[transition-delay:220ms]',
+      className,
+    )}
+  >
     {children}
-  </motion.div>
+  </div>
 );
 
 DialogHeadline.displayName = 'DialogHeadline';

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
 type PanelCardActionProps = {
   children: ReactNode;
-  icon: IconGlyph;
+  icon: Glyph;
   onClick: () => void;
   isLoading?: boolean;
   isDisabled?: boolean;

@@ -1,6 +1,6 @@
-import { AgeRating } from '@ValenceUI/AgeRating';
-import { Badge } from '@ValenceUI/Badge';
-import { cn } from '@ValenceUI/cn';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { TitleRating } from '@ValenceScreens/components/TitleRating/TitleRating';
 import { qualityBadges } from '@ValenceClient/library/qualityBadges';
 import { sayContains } from '@ValenceClient/library/sayContains';
 import type { TitleBadgesProps } from './TitleBadges.types';
@@ -34,11 +34,11 @@ const TitleBadges = ({ detail, isBrief = false, className }: TitleBadgesProps) =
     badges.length === 0 ? null : (
       <span className={cn('flex items-center gap-2', isBrief ? 'flex-nowrap' : 'flex-wrap')}>
         {certification === null || certification === '' || region === null ? null : (
-          <AgeRating certification={certification} region={region} />
+          <TitleRating certification={certification} region={region} />
         )}
 
         {badges.map((badge) => (
-          <Badge key={badge} tone="outline" className="bg-text/30 font-bold text-text">
+          <Badge key={badge} tone="outline">
             {badge}
           </Badge>
         ))}
@@ -48,7 +48,7 @@ const TitleBadges = ({ detail, isBrief = false, className }: TitleBadgesProps) =
   return (
     <span className={cn('flex flex-col items-start gap-2', className)}>
       {row}
-      {contains === null ? null : <span className="text-xs text-text-muted">{contains}</span>}
+      {contains === null ? null : <span className="text-xs text-muted">{contains}</span>}
     </span>
   );
 };

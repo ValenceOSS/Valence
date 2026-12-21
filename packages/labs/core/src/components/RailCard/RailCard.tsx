@@ -1,8 +1,11 @@
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { RailCardProps } from './RailCard.types';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { RailCardClose } from './RailCardClose';
+import { hasFinePointer } from '@ValenceLabs/core/functions/hasFinePointer';
 
 const HOVER_DELAY_MS = 180;
 const QUICK_DELAY_MS = 150;
@@ -47,8 +50,6 @@ const OPENED: {
 
 type Spot = { left: number; top: number; width: number; picture: number };
 type Anchor = Spot & { card: Spot };
-
-const finePointer = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /** Places the opened card centred over the one it grew from, larger by a third and a thin frame wider all round, its picture giving way on a screen too short for both it and the details. */
 const placeOver = (rect: DOMRect, picture: number): Anchor => {
@@ -144,6 +145,9 @@ const RailCard = ({
   children,
   picture,
   pictureActions,
+  preview,
+  onPress,
+  pressLabel,
   details,
   grows = true,
   className,
@@ -325,7 +329,7 @@ const RailCard = ({
 
   const open = useCallback(() => {
     const holder = holderRef.current;
-    if (holder === null || !grows || !finePointer() || shareInView(holder) < OPENS_FROM_SHARE)
+    if (holder === null || !grows || !hasFinePointer() || shareInView(holder) < OPENS_FROM_SHARE)
       return true;
     if (
       isClosingRef.current ||
@@ -428,7 +432,7 @@ const RailCard = ({
               />
               <div
                 ref={panelRef}
-                className="fixed z-40 flex max-h-[calc(100svh-24px)] flex-col p-1.5 font-sans text-text"
+                className="v-rail-card fixed z-40 flex max-h-[calc(100svh-24px)] flex-col p-1.5 font-sans text-text"
                 style={{ left: anchor.left, top: anchor.top, width: anchor.width }}
                 onPointerLeave={leave}
                 onWheel={(event) => {
@@ -442,12 +446,24 @@ const RailCard = ({
                   className="pointer-events-none absolute inset-0 rounded-[18px] bg-(--color-raised) [box-shadow:var(--rail-card-shadow)]"
                   style={{ clipPath: AT_REST }}
                 />
+                {onPress === undefined ? null : (
+                  <Button
+                    variant="plain"
+                    morph={false}
+                    tooltip={false}
+                    aria-label={pressLabel}
+                    onClick={onPress}
+                    className="absolute inset-0 z-0 h-auto rounded-[18px] p-0"
+                  />
+                )}
                 <div
                   ref={pictureRef}
-                  className="relative w-full shrink-0 overflow-hidden rounded-[12px] bg-(--color-void) [box-shadow:var(--rail-card-picture-shadow)] [transform-origin:top_left] [color-scheme:dark] will-change-transform [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover"
+                  data-pressable={onPress === undefined ? undefined : ''}
+                  className="relative w-full data-pressable:pointer-events-none data-pressable:[&_:is(button,a)]:pointer-events-auto shrink-0 overflow-hidden rounded-[12px] bg-(--color-void) [box-shadow:var(--rail-card-picture-shadow)] [transform-origin:top_left] [color-scheme:dark] will-change-transform [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover"
                   style={{ height: anchor.picture, clipPath: PICTURE_AT_REST }}
                 >
                   <img src={picture} alt="" />
+                  {preview}
                   {pictureActions === undefined ? null : (
                     <span className="absolute [inset-block-end:10px] [inset-inline-end:10px]">
                       {pictureActions}
@@ -456,9 +472,10 @@ const RailCard = ({
                 </div>
                 <div
                   ref={detailsRef}
-                  className="relative flex min-h-0 flex-1 flex-col overflow-hidden [&_.mx-preview]:[padding:16px_10px_10px]! [&_.mx-preview-actions>.v-btn:first-child]:flex-[1_0_auto]!"
+                  data-pressable={onPress === undefined ? undefined : ''}
+                  className="relative flex data-pressable:pointer-events-none data-pressable:[&_:is(button,a)]:pointer-events-auto min-h-0 flex-1 flex-col overflow-hidden [&_.mx-preview]:[padding:16px_10px_10px]! [&_.mx-preview-actions>.v-btn:first-child]:flex-[1_0_auto]!"
                 >
-                  {details}
+                  <RailCardClose.Provider value={close}>{details}</RailCardClose.Provider>
                 </div>
               </div>
             </>,

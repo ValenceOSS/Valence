@@ -22,16 +22,25 @@ const BOARD = {
 } as const;
 
 /** A title's age rating as the board that issued it publishes it, from the board's own artwork, or the rating written in an outline badge where there is no artwork for it. */
-const AgeRating = ({ rating, system = 'bbfc', size = 'md', className }: AgeRatingProps) => {
+const AgeRating = ({
+  rating,
+  system = 'bbfc',
+  size = 'md',
+  label: said,
+  className,
+}: AgeRatingProps) => {
   const board = system === 'us' ? 'mpa' : system;
   const picture =
-    PICTURES[
-      `${board}-${rating
-        .toLowerCase()
-        .replace(/[\s_]+/g, '-')
-        .replace(/^tv-/, '')}`
-    ];
-  const label = `Rated ${rating} by the ${BOARD[system]}`;
+    board === null
+      ? undefined
+      : PICTURES[
+          `${board}-${rating
+            .toLowerCase()
+            .replace(/[\s_]+/g, '-')
+            .replace(/^tv-/, '')}`
+        ];
+  const label =
+    said ?? (system === null ? `Rated ${rating}` : `Rated ${rating} by the ${BOARD[system]}`);
   if (picture === undefined) {
     return (
       <span

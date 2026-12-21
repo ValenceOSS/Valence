@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { inkFor } from '@ValenceClient/library/inkFor';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
-import type { MediaCardOrigin } from '@ValenceUI/MediaCard.types';
+import type { CardOrigin } from '@ValenceScreens/linking/CardOrigin';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -11,7 +11,7 @@ import { say } from '@ValenceI18n/say';
  *
  * @returns The mark, or null until this server says how it is shown, or where it is too old to.
  */
-const useHereMark = (): MediaCardOrigin | null => {
+const useHereMark = (): CardOrigin | null => {
   const here = useQuery(linkingQueries.here());
   const face = here.data ?? null;
 

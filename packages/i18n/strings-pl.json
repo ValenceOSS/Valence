@@ -41656,6 +41656,11 @@
     "context": "Shown in the rail card. {resumeSeconds} is filled in by the app."
   },
   {
+    "handler": "screens.railCard.serversThatHaveIt",
+    "text": "Servers that have it",
+    "context": "Read out for the row of server marks in the corner of a title card, one mark for each server that has the title."
+  },
+  {
     "handler": "screens.ratingPanel.fromCountRating.one",
     "text": "od {count} oceny",
     "context": "Beside the household's average rating: how many people gave one. {count} is the number."
@@ -49260,6 +49265,11 @@
     "handler": "ui.rail.pageOfTitle",
     "text": "Page {page} of {title}",
     "context": "Label (read aloud) of a small dot under a sideways-scrolling row of cards; pressing it scrolls to that page. {page} is a number, {title} the row's name."
+  },
+  {
+    "handler": "ui.rail.turnTitle",
+    "text": "Turn {title}",
+    "context": "Label (read aloud) of the pair of arrow buttons beside a sideways-scrolling row of cards, which turn it a page at a time. {title} is the row's name."
   },
   {
     "handler": "ui.richTextField.addLink",
