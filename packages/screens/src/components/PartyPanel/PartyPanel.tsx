@@ -10,7 +10,7 @@ import {
   Copy as CopyFilledIcon,
   DoorOpen as DoorOpenFilledIcon,
 } from '@keyline-icons/react/fill';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
@@ -57,6 +57,8 @@ const ACTIVITY_DOTS = {
 } as const;
 
 const TICK_MS = 1000;
+
+const SHOWN_MEMBERS = 5;
 
 const HERE = 'here';
 
@@ -220,6 +222,8 @@ const PartyPanel = ({
   const { copied: hasCopied, markCopied } = useCopied();
   const [password, setPassword] = useState('');
   const [isLeaving, setIsLeaving] = useState(false);
+  const [isAllMembers, setIsAllMembers] = useState(false);
+  const foldId = useId();
   const [asked, setAsked] = useState<readonly string[]>([]);
   const me = party.members.find((member) => member.connectionId === meConnectionId);
   const timekeeper = party.members.find((member) => member.connectionId === party.timekeeperId);
@@ -242,6 +246,88 @@ const PartyPanel = ({
         : words.othersCarryOn;
   const isHost = me?.role === 'host';
   const mayInvite = mayAsk && onAsk !== undefined && elsewhere.length > 0;
+  const memberRow = (member: PartyMember) => {
+    const drift = timekeeper === undefined ? null : describeDrift(member, timekeeper);
+    const activity = memberActivity(member, party);
+    const about = [
+      ROLE_NAMES[member.role],
+      member.connectionId === party.timekeeperId ? say('common.partyPanel.keepingTime') : null,
+      drift,
+    ]
+      .filter((part) => part !== null)
+      .join(' · ');
+
+    return (
+      <li
+        key={member.connectionId}
+        className="flex items-center gap-3 rounded-[calc(14px*var(--round))] px-1.5 py-1.5 [transition:opacity_0.2s_ease-out,translate_0.25s_var(--ease-out)] starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+      >
+        {faceOf(
+          member.name,
+          people.find((someone) => someone.id === member.profileId),
+        )}
+
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate text-sm font-medium">
+            {member.connectionId === meConnectionId
+              ? say('common.partyPanel.nameYou', { name: member.name })
+              : member.name}
+          </span>
+          <span className="truncate text-xs text-muted">{about}</span>
+        </span>
+
+        <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted">
+          <span
+            aria-hidden
+            className={cn(
+              'size-1.5 rounded-full [corner-shape:round] [transition:background-color_0.2s_ease]',
+              ACTIVITY_DOTS[activity],
+            )}
+          />
+          {sayActivity(member, party, words)}
+        </span>
+
+        {isHost && member.connectionId !== meConnectionId && (
+          <Button
+            variant="subtle"
+            size="xs"
+            icon={MoreHorizontalIcon}
+            label={say('common.actionsForName', { name: member.name })}
+            morph={false}
+          >
+            <ButtonMenu>
+              <DropdownItem
+                icon={CrownIcon}
+                onClick={() => {
+                  onSetRole?.(member.connectionId, member.role === 'coHost' ? 'guest' : 'coHost');
+                }}
+              >
+                {member.role === 'coHost'
+                  ? say('common.partyPanel.makeAGuest')
+                  : say('common.partyPanel.makeACoHost')}
+              </DropdownItem>
+              {onRemove === undefined ? null : (
+                <DropdownItem
+                  icon={UserXIcon}
+                  tone="error"
+                  onClick={() => {
+                    onRemove(member.connectionId);
+                  }}
+                >
+                  {say('common.partyPanel.removeNameFromTheParty', {
+                    name: member.name,
+                  })}
+                </DropdownItem>
+              )}
+            </ButtonMenu>
+          </Button>
+        )}
+      </li>
+    );
+  };
+  const isLongList = party.members.length > SHOWN_MEMBERS + 1;
+  const shownMembers = isLongList ? party.members.slice(0, SHOWN_MEMBERS) : party.members;
+  const foldedMembers = isLongList ? party.members.slice(SHOWN_MEMBERS) : [];
 
   return (
     <section className="flex w-[22rem] max-w-full flex-col gap-3 text-text">
@@ -359,92 +445,39 @@ const PartyPanel = ({
         )}
 
         <TabPanel value="people" className="flex flex-col gap-4">
-          <ul className="-mx-1.5 flex flex-col">
-            {party.members.map((member) => {
-              const drift = timekeeper === undefined ? null : describeDrift(member, timekeeper);
-              const activity = memberActivity(member, party);
-              const about = [
-                ROLE_NAMES[member.role],
-                member.connectionId === party.timekeeperId
-                  ? say('common.partyPanel.keepingTime')
-                  : null,
-                drift,
-              ]
-                .filter((part) => part !== null)
-                .join(' · ');
+          <ul className="-mx-1.5 flex flex-col">{shownMembers.map(memberRow)}</ul>
 
-              return (
-                <li
-                  key={member.connectionId}
-                  className="flex items-center gap-3 rounded-[calc(14px*var(--round))] px-1.5 py-1.5 [transition:opacity_0.2s_ease-out,translate_0.25s_var(--ease-out)] starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
-                >
-                  {faceOf(
-                    member.name,
-                    people.find((someone) => someone.id === member.profileId),
-                  )}
+          {foldedMembers.length === 0 ? null : (
+            <div className="-mt-3 flex flex-col">
+              <div
+                id={foldId}
+                data-open={isAllMembers ? '' : undefined}
+                inert={!isAllMembers}
+                className="grid grid-rows-[0fr] opacity-0 [transition:grid-template-rows_0.3s_var(--ease-out),opacity_0.2s_ease-out] data-open:grid-rows-[1fr] data-open:opacity-100 motion-reduce:transition-none"
+              >
+                <ul className="-mx-1.5 flex min-h-0 flex-col overflow-hidden">
+                  {foldedMembers.map(memberRow)}
+                </ul>
+              </div>
 
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-sm font-medium">
-                      {member.connectionId === meConnectionId
-                        ? say('common.partyPanel.nameYou', { name: member.name })
-                        : member.name}
-                    </span>
-                    <span className="truncate text-xs text-muted">{about}</span>
-                  </span>
-
-                  <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted">
-                    <span
-                      aria-hidden
-                      className={cn(
-                        'size-1.5 rounded-full [corner-shape:round] [transition:background-color_0.2s_ease]',
-                        ACTIVITY_DOTS[activity],
-                      )}
-                    />
-                    {sayActivity(member, party, words)}
-                  </span>
-
-                  {isHost && member.connectionId !== meConnectionId && (
-                    <Button
-                      variant="subtle"
-                      size="xs"
-                      icon={MoreHorizontalIcon}
-                      label={say('common.actionsForName', { name: member.name })}
-                      morph={false}
-                    >
-                      <ButtonMenu>
-                        <DropdownItem
-                          icon={CrownIcon}
-                          onClick={() => {
-                            onSetRole?.(
-                              member.connectionId,
-                              member.role === 'coHost' ? 'guest' : 'coHost',
-                            );
-                          }}
-                        >
-                          {member.role === 'coHost'
-                            ? say('common.partyPanel.makeAGuest')
-                            : say('common.partyPanel.makeACoHost')}
-                        </DropdownItem>
-                        {onRemove === undefined ? null : (
-                          <DropdownItem
-                            icon={UserXIcon}
-                            tone="error"
-                            onClick={() => {
-                              onRemove(member.connectionId);
-                            }}
-                          >
-                            {say('common.partyPanel.removeNameFromTheParty', {
-                              name: member.name,
-                            })}
-                          </DropdownItem>
-                        )}
-                      </ButtonMenu>
-                    </Button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+              <Button
+                variant="subtle"
+                size="xs"
+                morph={false}
+                aria-expanded={isAllMembers}
+                aria-controls={foldId}
+                className="self-start [&&]:-ms-2"
+                onClick={() => {
+                  setIsAllMembers((was) => !was);
+                }}
+              >
+                {isAllMembers ? say('common.showFewer') : say('common.showAll')}
+                {isAllMembers ? null : (
+                  <span className="text-muted tabular-nums">{party.members.length}</span>
+                )}
+              </Button>
+            </div>
+          )}
 
           {invitation === undefined ? null : (
             <Field

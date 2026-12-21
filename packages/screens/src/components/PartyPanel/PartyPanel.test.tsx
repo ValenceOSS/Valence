@@ -628,6 +628,41 @@ describe('PartyPanel', () => {
     expect(screen.getAllByText('In sync').length).toBeGreaterThan(0);
   });
 
+  it('folds a long list of people away after the first few, and opens it on asking', async () => {
+    const actor = userEvent.setup({ delay: null });
+    const crowd = party({
+      members: Array.from({ length: 9 }, (_, index) =>
+        member({
+          connectionId: `c${index.toString()}`,
+          name: `Person ${index.toString()}`,
+          role: index === 0 ? 'host' : 'guest',
+        }),
+      ),
+      timekeeperId: 'c0',
+    });
+
+    render(<PartyPanel party={crowd} meConnectionId="c0" />);
+
+    const more = screen.getByRole('button', { name: /Show all/ });
+
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByText('Person 7').closest('[inert]')).not.toBeNull();
+
+    await actor.click(more);
+
+    expect(screen.getByRole('button', { name: 'Show fewer' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    expect(screen.getByText('Person 7').closest('[inert]')).toBeNull();
+  });
+
+  it('shows a short list whole, with nothing to unfold', () => {
+    render(<PartyPanel party={party()} meConnectionId="dan" />);
+
+    expect(screen.queryByRole('button', { name: /Show all/ })).not.toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(PartyPanel.displayName).toBe('PartyPanel');
   });
