@@ -21,6 +21,7 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { scrollingParent } from '@ValenceLabs/core/functions/scrollingParent';
 import { AvatarTimeline } from '@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline';
 import type { AvatarSize } from '@ValenceLabs/core/components/Avatar/Avatar.types';
@@ -51,10 +52,10 @@ import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { sayList } from '@ValenceI18n/sayList';
 
-const ACTIVITY_DOTS = {
-  doing: 'bg-success',
-  paused: 'bg-[color-mix(in_oklab,var(--color-text)_35%,transparent)]',
-  notDoing: 'bg-warning',
+const ACTIVITY_TONES = {
+  doing: 'success',
+  paused: 'quiet',
+  notDoing: 'warning',
 } as const;
 
 const TICK_MS = 1000;
@@ -306,34 +307,24 @@ const PartyPanel = ({
       .join(' · ');
 
     return (
-      <li
+      <ListRow
         key={member.connectionId}
-        className="flex items-center gap-3 rounded-[calc(14px*var(--round))] px-1.5 py-1.5 [transition:opacity_0.2s_ease-out,translate_0.25s_var(--ease-out)] starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
-      >
-        {faceOf(
+        inline
+        media={faceOf(
           member.name,
           people.find((someone) => someone.id === member.profileId),
         )}
-
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-sm font-medium">
-            {member.connectionId === meConnectionId
-              ? say('common.partyPanel.nameYou', { name: member.name })
-              : member.name}
-          </span>
-          <span className="truncate text-xs text-muted">{about}</span>
-        </span>
-
-        <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted">
-          <span
-            aria-hidden
-            className={cn(
-              'size-1.5 rounded-full [corner-shape:round] [transition:background-color_0.2s_ease]',
-              ACTIVITY_DOTS[activity],
-            )}
-          />
+        title={
+          member.connectionId === meConnectionId
+            ? say('common.partyPanel.nameYou', { name: member.name })
+            : member.name
+        }
+        description={about}
+        className="[transition:opacity_0.2s_ease-out,translate_0.25s_var(--ease-out)] starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+      >
+        <Badge tone={ACTIVITY_TONES[activity]} soft icon={null}>
           {sayActivity(member, party, words)}
-        </span>
+        </Badge>
 
         {isHost && member.connectionId !== meConnectionId && (
           <Button
@@ -370,7 +361,7 @@ const PartyPanel = ({
             </ButtonMenu>
           </Button>
         )}
-      </li>
+      </ListRow>
     );
   };
   const isLongList = party.members.length > SHOWN_MEMBERS + 1;
@@ -492,7 +483,7 @@ const PartyPanel = ({
         )}
 
         <TabPanel value="people" className="flex flex-col gap-4">
-          <ul className="-mx-1.5 flex flex-col">{shownMembers.map(memberRow)}</ul>
+          <List>{shownMembers.map(memberRow)}</List>
 
           {foldedMembers.length === 0 ? null : (
             <div ref={foldArea} className="-mt-3 flex flex-col">
@@ -502,9 +493,9 @@ const PartyPanel = ({
                 inert={!isAllMembers}
                 className="grid grid-rows-[0fr] opacity-0 [transition:grid-template-rows_0.3s_var(--ease-out),opacity_0.2s_ease-out] data-open:grid-rows-[1fr] data-open:opacity-100 motion-reduce:transition-none"
               >
-                <ul className="-mx-1.5 flex min-h-0 flex-col overflow-hidden">
+                <List className="min-h-0 overflow-hidden [border-top:1px_solid_var(--color-border)]">
                   {foldedMembers.map(memberRow)}
-                </ul>
+                </List>
               </div>
 
               <Button
@@ -572,19 +563,14 @@ const PartyPanel = ({
                     </p>
                   )}
 
-                  <ul className="-mx-1.5 flex flex-col">
+                  <List>
                     {group.people.map((person) => (
-                      <li
+                      <ListRow
                         key={person.id}
-                        className="flex items-center justify-between gap-2 px-1.5 py-1.5"
+                        inline
+                        media={faceOf(person.ownName ?? person.name, person)}
+                        title={person.ownName ?? person.name}
                       >
-                        <span className="flex min-w-0 items-center gap-3">
-                          {faceOf(person.ownName ?? person.name, person)}
-                          <span className="min-w-0 truncate text-sm">
-                            {person.ownName ?? person.name}
-                          </span>
-                        </span>
-
                         <Button
                           variant={asked.includes(person.id) ? 'subtle' : 'secondary'}
                           size="xs"
@@ -601,9 +587,9 @@ const PartyPanel = ({
                             ? say('common.partyPanel.asked')
                             : say('common.partyPanel.ask')}
                         </Button>
-                      </li>
+                      </ListRow>
                     ))}
-                  </ul>
+                  </List>
                 </div>
               ))}
             </div>
