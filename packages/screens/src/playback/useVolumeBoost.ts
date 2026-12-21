@@ -8,8 +8,6 @@ const NO_BOOST = 1;
 
 const EASING_SECONDS = 0.03;
 
-type Stage = { input: AudioNode; boost: AudioParam };
-
 type Amplifier = { context: AudioContext; boost: AudioParam };
 
 type MaybeAudio = { AudioContext?: typeof AudioContext };
@@ -47,22 +45,19 @@ const openContext = (): AudioContext | null => {
 };
 
 /**
- * Builds what the element's sound passes through on its way to the speakers: the processor that folds
- * every channel into stereo, boosts and limits it, or a plain gain where the browser offers no
- * worklets, as none does to a page that isn't served securely.
+ * Builds the processor that folds every channel into stereo, boosts and limits it, where the browser
+ * offers worklets, which none does to a page that isn't served securely.
  *
  * @param context - The context to build in.
- * @returns Where the sound goes in, and the boost to turn.
+ * @returns The processor, already playing into the speakers, and its boost, or nothing.
  */
-const stageIn = async (context: AudioContext): Promise<Stage> => {
+const processorIn = async (
+  context: AudioContext,
+): Promise<{ processor: AudioWorkletNode; boost: AudioParam } | null> => {
   const worklets: MaybeWorklets = context;
 
   if (worklets.audioWorklet === undefined) {
-    const gain = context.createGain();
-
-    gain.connect(context.destination);
-
-    return { input: gain, boost: gain.gain };
+    return null;
   }
 
   await worklets.audioWorklet.addModule(volumeBoostWorkletAddress);
@@ -75,12 +70,12 @@ const stageIn = async (context: AudioContext): Promise<Stage> => {
   const boost = processor.parameters.get('boost');
 
   if (boost === undefined) {
-    throw new Error(`${VOLUME_BOOST_PROCESSOR} has no boost.`);
+    return null;
   }
 
   processor.connect(context.destination);
 
-  return { input: processor, boost };
+  return { processor, boost };
 };
 
 /**
@@ -99,11 +94,17 @@ const amplifierFor = async (element: HTMLMediaElement): Promise<Amplifier | null
   wake(context);
 
   try {
-    const stage = await stageIn(context);
+    const built = await processorIn(context);
 
-    context.createMediaElementSource(element).connect(stage.input);
+    if (built === null) {
+      void context.close().catch(() => undefined);
 
-    return { context, boost: stage.boost };
+      return null;
+    }
+
+    context.createMediaElementSource(element).connect(built.processor);
+
+    return { context, boost: built.boost };
   } catch {
     void context.close().catch(() => undefined);
 
@@ -129,13 +130,21 @@ const useVolumeBoost = (videoRef: RefObject<HTMLMediaElement | null>, boost: num
       return;
     }
 
-    amplifierRef.current ??= amplifierFor(element);
+    const attempt = amplifierRef.current ?? amplifierFor(element);
 
-    void amplifierRef.current.then((amplifier) => {
-      if (amplifier !== null) {
-        wake(amplifier.context);
-        amplifier.boost.setTargetAtTime(wanted, amplifier.context.currentTime, EASING_SECONDS);
+    amplifierRef.current = attempt;
+
+    void attempt.then((amplifier) => {
+      if (amplifier === null) {
+        if (amplifierRef.current === attempt) {
+          amplifierRef.current = null;
+        }
+
+        return;
       }
+
+      wake(amplifier.context);
+      amplifier.boost.setTargetAtTime(wanted, amplifier.context.currentTime, EASING_SECONDS);
     });
   }, [videoRef, boost]);
 

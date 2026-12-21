@@ -1645,19 +1645,25 @@ describe('VideoPlayer', () => {
     expect(document.querySelector('video')?.crossOrigin).toBeNull();
   });
 
-  it('offers a volume boost in a browser that can give one', async () => {
+  it('offers a volume boost in a browser that can give one, on a page served securely', async () => {
     const actor = userEvent.setup();
 
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36',
     );
-    startMock.mockResolvedValue({ kind: 'started', session: startedSession });
-    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
-    await settled();
+    vi.stubGlobal('isSecureContext', true);
 
-    await actor.click(screen.getByRole('button', { name: 'Settings' }));
+    try {
+      startMock.mockResolvedValue({ kind: 'started', session: startedSession });
+      renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
+      await settled();
 
-    expect(await screen.findByRole('button', { name: /Volume boost/ })).toBeInTheDocument();
+      await actor.click(screen.getByRole('button', { name: 'Settings' }));
+
+      expect(await screen.findByRole('button', { name: /Volume boost/ })).toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('neither offers nor applies a volume boost in Safari, which would play it silent', async () => {

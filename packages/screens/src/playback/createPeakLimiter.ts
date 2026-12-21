@@ -12,8 +12,8 @@ type PeakLimiter = (left: Float32Array, right: Float32Array, drive: number) => v
 
 /**
  * Makes a lookahead peak limiter for a stereo pair, which turns the sound down smoothly ahead of
- * any peak that would pass the ceiling, holds there long enough to ride out a bass wave, then eases
- * back.
+ * any peak that would pass its ceiling, holds there long enough to ride out a bass wave, then eases
+ * back, keeping boosted sound under −1 dBFS and sound at its own level under full scale only.
  *
  * @param sampleRate - The sample rate the limiter runs at.
  * @returns The limiter, which works on each block in place and delays the sound by its lookahead.
@@ -35,11 +35,13 @@ const createPeakLimiter = (sampleRate: number): PeakLimiter => {
   let at = 0;
 
   return (left, right, drive) => {
+    const ceiling = drive > UNTOUCHED ? CEILING : UNTOUCHED;
+
     for (let frame = 0; frame < left.length; frame += 1) {
       const inLeft = (left[frame] ?? 0) * drive;
       const inRight = (right[frame] ?? 0) * drive;
       const peak = Math.max(Math.abs(inLeft), Math.abs(inRight));
-      const allowed = peak > CEILING ? CEILING / peak : UNTOUCHED;
+      const allowed = peak > ceiling ? ceiling / peak : UNTOUCHED;
 
       while (
         lowestCount > 0 &&

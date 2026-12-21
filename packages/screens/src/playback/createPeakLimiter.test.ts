@@ -44,6 +44,20 @@ describe('createPeakLimiter', () => {
     expect(out[1000]).toBeCloseTo(0.4, 6);
   });
 
+  it('leaves full-scale sound untouched where nothing is boosted', () => {
+    const signal = sine(1000, 1, 0.1);
+    const out = limited(signal, 1);
+
+    expect(out[LOOKAHEAD + 1000]).toBe(signal[1000]);
+    expect(Math.max(...out.map(Math.abs))).toBeCloseTo(1, 6);
+  });
+
+  it('keeps sound folded past full scale from clipping where nothing is boosted', () => {
+    const out = limited(sine(1000, 1.5, 0.1), 1);
+
+    expect(Math.max(...out.map(Math.abs))).toBeLessThanOrEqual(1 + 1e-6);
+  });
+
   it('never lets a boosted peak past the ceiling', () => {
     const out = limited(sine(1000, 0.99, 0.2), 4);
 
@@ -53,11 +67,11 @@ describe('createPeakLimiter', () => {
   it('starts turning down before a sudden peak arrives, rather than clipping its front', () => {
     const signal = new Float32Array(2048).fill(0.1);
 
-    signal.fill(0.95, 1024);
+    signal.fill(0.9, 1024);
 
-    const out = limited(signal, 1);
+    const out = limited(signal, 2);
 
-    expect(out[1024 + LOOKAHEAD - 1]).toBeLessThan(0.1);
+    expect(out[1024 + LOOKAHEAD - 1]).toBeLessThan(0.2);
     expect(out[1024 + LOOKAHEAD]).toBeLessThanOrEqual(CEILING + 1e-6);
     expect(out[1024 + LOOKAHEAD]).toBeGreaterThan(CEILING - 0.01);
   });

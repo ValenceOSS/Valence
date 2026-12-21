@@ -28,8 +28,6 @@ class FakeContext {
 
   readonly routed = { connect: vi.fn() };
 
-  readonly gain = { connect: vi.fn(), gain: { setTargetAtTime: vi.fn() } };
-
   state = browser.startsHeldBack ? 'suspended' : 'running';
 
   readonly resume = vi.fn(() => Promise.resolve());
@@ -37,8 +35,6 @@ class FakeContext {
   readonly close = vi.fn(() => Promise.resolve());
 
   readonly createMediaElementSource = vi.fn(() => this.routed);
-
-  readonly createGain = vi.fn(() => this.gain);
 
   /**
    * Remembers every context made, for the test to look at.
@@ -162,22 +158,44 @@ describe('useVolumeBoost', () => {
     expect(processors[0]?.boost.setTargetAtTime).toHaveBeenLastCalledWith(1, 2, expect.any(Number));
   });
 
-  it('boosts through a plain gain where the browser offers no worklets', async () => {
+  it('leaves the video alone where the browser offers no worklets', async () => {
     browser.offersNoWorklets = true;
 
-    const video = aVideoOnThePage();
-
     renderHook(() => {
-      useVolumeBoost(video, 2);
+      useVolumeBoost(aVideoOnThePage(), 2);
     });
 
     await vi.waitFor(() => {
-      expect(contexts[0]?.gain.gain.setTargetAtTime).toHaveBeenCalledWith(2, 2, expect.any(Number));
+      expect(contexts[0]?.close).toHaveBeenCalled();
     });
 
-    expect(contexts[0]?.routed.connect).toHaveBeenCalledWith(contexts[0]?.gain);
-    expect(contexts[0]?.gain.connect).toHaveBeenCalledWith(contexts[0]?.destination);
-    expect(contexts[0]?.addModule).not.toHaveBeenCalled();
+    expect(contexts[0]?.createMediaElementSource).not.toHaveBeenCalled();
+  });
+
+  it('tries again on the next boost where the processor failed to load once', async () => {
+    browser.refusesWorklet = true;
+
+    const video = aVideoOnThePage();
+    const { rerender } = renderHook(
+      ({ boost }) => {
+        useVolumeBoost(video, boost);
+      },
+      { initialProps: { boost: 2 } },
+    );
+
+    await vi.waitFor(() => {
+      expect(contexts[0]?.close).toHaveBeenCalled();
+    });
+
+    browser.refusesWorklet = false;
+    rerender({ boost: 3 });
+
+    await vi.waitFor(() => {
+      expect(processors[0]?.boost.setTargetAtTime).toHaveBeenCalledWith(3, 2, expect.any(Number));
+    });
+
+    expect(contexts).toHaveLength(2);
+    expect(contexts[1]?.createMediaElementSource).toHaveBeenCalledWith(video.current);
   });
 
   it('leaves the video playing as it was where the processor will not load', async () => {

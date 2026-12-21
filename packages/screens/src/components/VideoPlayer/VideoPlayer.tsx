@@ -446,7 +446,7 @@ const VideoPlayer = ({
   );
   const [volume, setVolume] = useState(() => readPlaybackPreferences().volume);
   const [boost, setBoost] = useState(() => readPlaybackPreferences().boost);
-  const canBoost = canBoostVolume(navigator.userAgent);
+  const canBoost = canBoostVolume(navigator.userAgent, window.isSecureContext);
   const [hdrBrightness, setHdrBrightness] = useState(() => readPlaybackPreferences().hdrBrightness);
   const hdrBrightnessRef = useRef(hdrBrightness);
   const isToneMappedHere =
