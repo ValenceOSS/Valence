@@ -38052,11 +38052,6 @@
     "context": "The heading above the collections a film or programme belongs to, on its page; each collection is a button below it."
   },
   {
-    "handler": "screens.partyPanel.alsoHere",
-    "text": "Also here: {names}",
-    "context": "Shown on hover and read out for the count at the end of a crowded group of faces on the party timeline, which stands for the people whose faces do not fit. {names} is their names as a list."
-  },
-  {
     "handler": "screens.partyPanel.countOutOfStep.one",
     "text": "{count} ur synk",
     "context": "A badge on a watch or listening party when people in it are at different points. {count} is how many."

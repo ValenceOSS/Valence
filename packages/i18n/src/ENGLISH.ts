@@ -9576,7 +9576,6 @@ const ENGLISH = {
   'screens.pageReader.twoPages': 'Two',
   'screens.pageReader.width': 'Width',
   'screens.partOfCollections.partOf': 'Part of',
-  'screens.partyPanel.alsoHere': 'Also here: {names}',
   'screens.partyPanel.countOutOfStep.one': '{count} out of sync',
   'screens.partyPanel.countOutOfStep.other': '{count} out of sync',
   'screens.partyPanel.nameAtPosition': '{name}, at {position}',
