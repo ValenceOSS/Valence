@@ -1,0 +1,202 @@
+import { useState } from 'react';
+import { AvatarCount } from '@ValenceLabs/core/components/AvatarCount/AvatarCount';
+import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { useElementWidth } from '@ValenceLabs/core/functions/useElementWidth';
+import { FACE_SIZES } from './FACE_SIZES';
+import { placeFaces } from './placeFaces';
+import type { SharedTimelineProps } from './SharedTimeline.types';
+
+const SECONDS_BETWEEN_REPORTS = 1;
+
+const FACE_ABOVE_BAR_PX = 12;
+
+const REACHES_ABOVE_BAR_PX = FACE_ABOVE_BAR_PX + FACE_SIZES.face + FACE_SIZES.fannedLift + 4;
+
+const GLIDES = `left ${SECONDS_BETWEEN_REPORTS.toString()}s linear`;
+
+const SPRINGS = 'var(--bounce-dur) var(--bounce-ease)';
+
+/**
+ * Says how far along a title something is, as a share of the bar.
+ *
+ * @param seconds - Where it is.
+ * @param durationSeconds - How long the title is.
+ * @returns How far along, from 0 to 1.
+ */
+const shareAlong = (seconds: number, durationSeconds: number): number =>
+  Math.min(Math.max(seconds / Math.max(durationSeconds, 1), 0), 1);
+
+/**
+ * Names everybody a folded group holds, in the reader's own way of listing.
+ *
+ * @param names - Who is folded away.
+ * @returns The sentence read out for the count.
+ */
+const alsoHere = (names: readonly string[]): string =>
+  `Also here: ${new Intl.ListFormat('en', { type: 'conjunction' }).format(names)}`;
+
+/**
+ * A title's timeline with everybody watching it together on it: how far it has played, a face for
+ * each person at the point they have reached, gliding along as their places are reported, and the
+ * time so far and in all beneath. People at about the same point gather, overlapping, and the group
+ * a pointer rests over fans out so every face can be seen; a big group folds into a count.
+ *
+ * @param label - What the timeline is, read out for it.
+ * @param durationSeconds - How long the title is.
+ * @param inSyncSeconds - How far apart two people may be and still count as together.
+ * @param filledSeconds - How far the bar is filled.
+ * @param people - Who is watching, where each has reached and the face drawn for them.
+ * @param elapsed - The time so far, as written beneath the start.
+ * @param total - The title's length, as written beneath the end.
+ * @param status - Anything said between the two times.
+ * @param alsoHereLabel - What a folded group's count is read out as, given who it holds.
+ * @param className - Extra classes for the caller's own layout.
+ */
+const SharedTimeline = ({
+  label,
+  durationSeconds,
+  inSyncSeconds = 0,
+  filledSeconds,
+  people,
+  elapsed,
+  total,
+  status,
+  alsoHereLabel = alsoHere,
+  className,
+}: SharedTimelineProps) => {
+  const { ref: bar, width } = useElementWidth<HTMLDivElement>();
+  const isMeasured = width !== null && width > 0;
+  const [fanned, setFanned] = useState<string | null>(null);
+  const [settling, setSettling] = useState<string | null>(null);
+  const fan = (key: string | null) => {
+    if (key !== fanned) {
+      setSettling(key ?? fanned);
+      setFanned(key);
+    }
+  };
+  const { faces: placed, groups } = placeFaces(
+    people,
+    durationSeconds,
+    width ?? 0,
+    fanned,
+    inSyncSeconds,
+  );
+  const groupUnder = (clientX: number, clientY: number): string | null => {
+    const box = bar.current?.getBoundingClientRect();
+
+    if (box === undefined) {
+      return null;
+    }
+
+    const x = clientX - box.left;
+    const above = box.top - clientY;
+
+    if (above < -4 || above > REACHES_ABOVE_BAR_PX) {
+      return null;
+    }
+
+    return (
+      groups.find(
+        (group) => group.size > 1 && group.more === 0 && Math.abs(x - group.x) <= group.reach,
+      )?.key ?? null
+    );
+  };
+
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className={cn('v-shared-timeline flex flex-col gap-2', className)}
+    >
+      <div
+        className="-mt-4 pt-16"
+        data-fanned={fanned ?? ''}
+        onPointerMove={(event) => {
+          fan(groupUnder(event.clientX, event.clientY));
+        }}
+        onPointerLeave={() => {
+          fan(null);
+        }}
+      >
+        <div ref={bar} className="relative h-1 w-full rounded-full bg-wash">
+          <span
+            className="absolute inset-0 origin-left rounded-full bg-primary [transition:scale_1s_linear] motion-reduce:transition-none"
+            style={{ scale: `${shareAlong(filledSeconds, durationSeconds).toString()} 1` }}
+          />
+          {people.map((person, index) => {
+            const place = placed[index];
+            const left =
+              !isMeasured || place === undefined
+                ? `${(shareAlong(person.atSeconds, durationSeconds) * 100).toString()}%`
+                : `${place.x.toString()}px`;
+            const offset = isMeasured ? (place?.offset ?? 0) : 0;
+
+            return (
+              <span
+                key={person.id}
+                data-folded={place?.isFolded === true ? '' : undefined}
+                className="absolute bottom-3 opacity-100 data-folded:pointer-events-none data-folded:opacity-0 motion-reduce:transition-none!"
+                aria-hidden={place?.isFolded === true ? true : undefined}
+                style={{
+                  zIndex: people.length - index,
+                  left,
+                  translate: `calc(-50% + ${offset.toString()}px) ${(-(place?.lift ?? 0)).toString()}px`,
+                  transition: [
+                    place?.group === settling ? `left ${SPRINGS}` : GLIDES,
+                    `translate ${SPRINGS}`,
+                    `opacity ${SPRINGS}`,
+                  ].join(', '),
+                }}
+                onTransitionEnd={(event) => {
+                  if (event.propertyName === 'left' && place?.group === settling) {
+                    setSettling(null);
+                  }
+                }}
+              >
+                <Tooltip label={person.label}>
+                  <span
+                    role="img"
+                    aria-label={person.label}
+                    className="block rounded-full ring-2 ring-raised"
+                  >
+                    {person.face}
+                  </span>
+                </Tooltip>
+              </span>
+            );
+          })}
+          {isMeasured &&
+            groups
+              .filter((group) => group.more > 0)
+              .map((group) => (
+                <span
+                  key={`${group.key}:more`}
+                  className="absolute bottom-3 -translate-x-1/2 opacity-100 [transition:left_1s_linear,opacity_var(--bounce-dur)_var(--bounce-ease)] starting:opacity-0 motion-reduce:transition-none [&_.v-avatar]:ring-2 [&_.v-avatar]:ring-raised [&_.v-avatar]:[--size:28px]"
+                  style={{ left: `${group.moreAt.toString()}px` }}
+                >
+                  <AvatarCount
+                    count={group.more}
+                    size="xs"
+                    label={alsoHereLabel(
+                      group.folded.map(
+                        (id) => people.find((person) => person.id === id)?.name ?? id,
+                      ),
+                    )}
+                  />
+                </span>
+              ))}
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-2 text-xs text-muted tabular-nums">
+        <span>{elapsed}</span>
+        {status}
+        <span>{total}</span>
+      </div>
+    </div>
+  );
+};
+
+SharedTimeline.displayName = 'SharedTimeline';
+
+export { SharedTimeline };

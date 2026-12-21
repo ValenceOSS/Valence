@@ -53,6 +53,7 @@ import { EmptyStatePage } from '@ValenceLabsSite/pages/EmptyStatePage';
 import { ErrorStatePage } from '@ValenceLabsSite/pages/ErrorStatePage';
 import { CardPage } from '@ValenceLabsSite/pages/CardPage';
 import { EditableListPage } from '@ValenceLabsSite/pages/EditableListPage';
+import { SharedTimelinePage } from '@ValenceLabsSite/pages/SharedTimelinePage';
 import { ListPage } from '@ValenceLabsSite/pages/ListPage';
 import { SectionPage } from '@ValenceLabsSite/pages/SectionPage';
 import { ScrollAreaPage } from '@ValenceLabsSite/pages/ScrollAreaPage';
@@ -129,6 +130,7 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   alert: AlertPage,
   badge: BadgePage,
   progress: ProgressPage,
+  'shared-timeline': SharedTimelinePage,
   spinner: SpinnerPage,
   skeleton: SkeletonPage,
   'empty-state': EmptyStatePage,
