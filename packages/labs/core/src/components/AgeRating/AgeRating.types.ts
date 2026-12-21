@@ -11,8 +11,9 @@ type AgeRatingSystem =
 
 type AgeRatingProps = {
   rating: string;
-  system?: AgeRatingSystem | undefined;
+  system?: AgeRatingSystem | null | undefined;
   size?: 'sm' | 'md' | 'lg' | undefined;
+  label?: string | undefined;
   className?: string | undefined;
 };
 

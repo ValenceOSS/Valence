@@ -1,6 +1,17 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RailCard } from './RailCard';
+import { useRailCardClose } from './useRailCardClose';
+
+const Done = () => {
+  const close = useRailCardClose();
+
+  return (
+    <button type="button" onClick={close}>
+      Done with Heat
+    </button>
+  );
+};
 
 const media = (matching: string[]) =>
   vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
@@ -71,6 +82,52 @@ describe('RailCard', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     await settle();
     expect(screen.queryByText('Heat details')).not.toBeInTheDocument();
+  });
+
+  it('lays a preview over its opened picture', async () => {
+    media(['pointer: fine']);
+    placeCardsAt(100);
+    render(
+      <RailCard picture="/Heat.jpg" details={<p>Heat details</p>} preview={<p>Heat trailer</p>}>
+        <span data-rest="">Heat</span>
+      </RailCard>,
+    );
+    expect(screen.queryByText('Heat trailer')).not.toBeInTheDocument();
+    await rest();
+    expect(screen.getByText('Heat trailer')).toBeInTheDocument();
+  });
+
+  it('opens what it stands for from anywhere on the opened card', async () => {
+    media(['pointer: fine']);
+    placeCardsAt(100);
+    const onPress = vi.fn();
+    render(
+      <RailCard
+        picture="/Heat.jpg"
+        details={<p>Heat details</p>}
+        onPress={onPress}
+        pressLabel="More about Heat"
+      >
+        <span data-rest="">Heat</span>
+      </RailCard>,
+    );
+    await rest();
+    fireEvent.click(screen.getByRole('button', { name: 'More about Heat' }));
+    expect(onPress).toHaveBeenCalledOnce();
+  });
+
+  it('lets its details fold it away, as after a choice that takes the card off the row', async () => {
+    media(['pointer: fine']);
+    placeCardsAt(100);
+    render(
+      <RailCard picture="/Heat.jpg" details={<Done />}>
+        <span data-rest="">Heat</span>
+      </RailCard>,
+    );
+    await rest();
+    fireEvent.click(screen.getByRole('button', { name: 'Done with Heat' }));
+    await settle();
+    expect(screen.queryByRole('button', { name: 'Done with Heat' })).not.toBeInTheDocument();
   });
 
   it('opens and closes at once when less motion is asked for', async () => {
