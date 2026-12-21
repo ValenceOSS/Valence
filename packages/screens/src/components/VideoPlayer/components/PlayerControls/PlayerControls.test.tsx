@@ -36,7 +36,6 @@ const propsOf = (overrides: Partial<PlayerControlsProps> = {}): PlayerControlsPr
   position: 30,
   duration: 7200,
   volume: 1,
-  boost: 1,
   isMuted: false,
   isFullscreen: false,
   isShowingStats: false,
@@ -72,7 +71,6 @@ const propsOf = (overrides: Partial<PlayerControlsProps> = {}): PlayerControlsPr
   onCaptionStyleChange: vi.fn(),
   onCaptionStyleReset: vi.fn(),
   onVolumeChange: vi.fn(),
-  onBoostChange: vi.fn(),
   onToggleMute: vi.fn(),
   onToggleFullscreen: vi.fn(),
   onToggleStats: vi.fn(),
@@ -344,6 +342,28 @@ describe('PlayerControls', () => {
     expect(
       await screen.findByRole('button', { name: /Playback speed.*1\.5x/ }),
     ).toBeInTheDocument();
+  });
+
+  it('offers a volume boost and reports the one chosen as a number', async () => {
+    const user = userEvent.setup();
+    const onBoostChange = vi.fn();
+
+    draw({ boost: 1, onBoostChange });
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    await user.click(await screen.findByRole('button', { name: /Volume boost/ }));
+    await user.click(await screen.findByRole('menuitemradio', { name: '2x' }));
+
+    expect(onBoostChange).toHaveBeenCalledWith(2);
+  });
+
+  it('offers no volume boost where the player has none to give', async () => {
+    const user = userEvent.setup();
+
+    draw();
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    await screen.findByRole('button', { name: /Playback speed/ });
+
+    expect(screen.queryByRole('button', { name: /Volume boost/ })).not.toBeInTheDocument();
   });
 
   it('reports a change of speed as a number', async () => {

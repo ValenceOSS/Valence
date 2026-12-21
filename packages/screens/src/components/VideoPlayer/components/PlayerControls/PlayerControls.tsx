@@ -699,20 +699,24 @@ const PlayerControls = ({
                   label: describePlaybackRate(rate),
                 })),
               },
-              {
-                kind: 'choice' as const,
-                id: 'boost',
-                label: say('screens.videoPlayer.playerControls.volumeBoost'),
-                icon: <Icon of={VolumePlusIcon} size={18} />,
-                selectedId: boost.toString(),
-                onSelect: (id: string) => {
-                  onBoostChange(Number(id));
-                },
-                choices: BOOST_STEPS.map((step) => ({
-                  id: step.toString(),
-                  label: step === 1 ? say('common.off') : rateLabel(step),
-                })),
-              },
+              ...(boost === undefined || onBoostChange === undefined
+                ? []
+                : [
+                    {
+                      kind: 'choice' as const,
+                      id: 'boost',
+                      label: say('screens.videoPlayer.playerControls.volumeBoost'),
+                      icon: <Icon of={VolumePlusIcon} size={18} />,
+                      selectedId: boost.toString(),
+                      onSelect: (id: string) => {
+                        onBoostChange(Number(id));
+                      },
+                      choices: BOOST_STEPS.map((step) => ({
+                        id: step.toString(),
+                        label: step === 1 ? say('common.off') : rateLabel(step),
+                      })),
+                    },
+                  ]),
               ...(hdrBrightness === undefined || onHdrBrightnessChange === undefined
                 ? []
                 : [

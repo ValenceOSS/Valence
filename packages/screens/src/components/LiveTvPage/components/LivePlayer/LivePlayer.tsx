@@ -442,7 +442,6 @@ const LivePlayer = ({
             }
             duration={startsAt === null || endsAt === null ? 0 : (endsAt - startsAt) / 1000}
             volume={volume}
-            boost={1}
             isMuted={isMuted}
             isFullscreen={isFullscreen}
             isShowingStats={false}
@@ -486,7 +485,6 @@ const LivePlayer = ({
                 setIsMuted(element.muted);
               }
             }}
-            onBoostChange={() => undefined}
             onToggleMute={() => {
               const element = videoRef.current;
 
