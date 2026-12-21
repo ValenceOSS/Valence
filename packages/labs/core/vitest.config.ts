@@ -8,6 +8,10 @@ export default defineConfig({
     setupFiles: ['./vitest.setup.ts'],
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
     css: false,
-    coverage: { reporter: ['text', 'json-summary'] },
+    coverage: {
+      reporter: ['text', 'json-summary', 'json'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.types.ts', 'src/testing/**', 'src/assets.d.ts'],
+    },
   },
 });

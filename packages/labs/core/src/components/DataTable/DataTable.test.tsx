@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
@@ -104,5 +104,380 @@ describe('DataTable', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Actions for Arrival' }));
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Rename' }));
     expect(onClick).toHaveBeenCalledOnce();
+  });
+  it('moves a row with the arrow keys and says where it went', () => {
+    const onReorder = vi.fn();
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        getRowName={(r) => r.title}
+        onReorder={onReorder}
+      />,
+    );
+    const grip = screen.getByRole('button', { name: /Move Heat/u });
+    fireEvent.keyDown(grip, { key: 'ArrowDown' });
+    expect(onReorder).toHaveBeenLastCalledWith(['arrival', 'heat', 'alien']);
+    expect(
+      screen
+        .getAllByRole('row')
+        .slice(1)
+        .map((row) => row.dataset.id),
+    ).toEqual(['arrival', 'heat', 'alien']);
+    expect(screen.getByText('Moved to 2 of 3')).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole('button', { name: /Move Arrival/u }), { key: 'ArrowUp' });
+    expect(onReorder).toHaveBeenCalledOnce();
+    fireEvent.keyDown(grip, { key: 'Tab' });
+    expect(onReorder).toHaveBeenCalledOnce();
+  });
+
+  it('drags a row into place by its grip', () => {
+    const onReorder = vi.fn();
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        getRowName={(r) => r.title}
+        onReorder={onReorder}
+      />,
+    );
+    const at = (id: string, top: number) => {
+      const row = document.querySelector<HTMLElement>(`tr[data-id="${id}"]`)!;
+      row.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: top, width: 400, height: 40 });
+    };
+    at('heat', 0);
+    at('arrival', 40);
+    at('alien', 80);
+    fireEvent.pointerDown(screen.getByRole('button', { name: /Move Heat/u }), { button: 2 });
+    fireEvent.pointerDown(screen.getByRole('button', { name: /Move Heat/u }), { button: 0 });
+    act(() => {
+      window.dispatchEvent(new MouseEvent('pointermove', { clientY: 110 }));
+      window.dispatchEvent(new MouseEvent('pointermove', { clientY: 110 }));
+      window.dispatchEvent(new MouseEvent('pointerup'));
+    });
+    expect(onReorder).toHaveBeenCalledWith(['arrival', 'alien', 'heat']);
+    expect(screen.getByText('Moved to 3 of 3')).toBeInTheDocument();
+  });
+
+  it('opens nested rows from their opener or by choosing the row', async () => {
+    type Show = { id: string; title: string; year: number; seasons?: Show[] };
+    const shows: Show[] = [
+      {
+        id: 'sev',
+        title: 'Severance',
+        year: 2022,
+        seasons: [{ id: 's1', title: 'Season 1', year: 2022 }],
+      },
+      { id: 'dark', title: 'Dark', year: 2017 },
+    ];
+    const showColumns: DataTableColumn<Show>[] = [
+      { accessorKey: 'title', header: 'Title' },
+      { accessorKey: 'year', header: 'Year' },
+    ];
+    render(
+      <DataTable
+        label="Shows"
+        columns={showColumns}
+        rows={shows}
+        getRowId={(r) => r.id}
+        getRowName={(r) => r.title}
+        getSubRows={(r) => r.seasons}
+        expandsOnChoose
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Open Severance' }));
+    expect(screen.getByText('Season 1')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Close Severance' }));
+    expect(screen.queryByText('Season 1')).not.toBeInTheDocument();
+    const row = screen.getByText('Severance').closest('tr')!;
+    fireEvent.keyDown(row, { key: 'Enter' });
+    expect(screen.getByText('Season 1')).toBeInTheDocument();
+    fireEvent.click(row);
+    expect(screen.queryByText('Season 1')).not.toBeInTheDocument();
+  });
+
+  it('chooses a row from the keyboard but not from a control inside it', async () => {
+    const onChooseRow = vi.fn();
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        getRowName={(r) => r.title}
+        selectable
+        onChooseRow={onChooseRow}
+      />,
+    );
+    const row = screen.getByText('Alien').closest('tr')!;
+    fireEvent.keyDown(row, { key: ' ' });
+    expect(onChooseRow).toHaveBeenCalledWith(rows[2]);
+    fireEvent.keyDown(row, { key: 'a' });
+    await userEvent.click(screen.getByRole('checkbox', { name: /Alien/u }));
+    expect(onChooseRow).toHaveBeenCalledOnce();
+    fireEvent.focus(row);
+    expect(row).toHaveAttribute('data-lit');
+  });
+
+  it('filters a column from its header menu', async () => {
+    type Kind = { id: string; title: string; kind: string };
+    const kinds: Kind[] = [
+      { id: 'a', title: 'Heat', kind: 'film' },
+      { id: 'b', title: 'Dark', kind: 'show' },
+    ];
+    render(
+      <DataTable
+        label="Library"
+        columns={[
+          { accessorKey: 'title', header: 'Title' },
+          {
+            accessorKey: 'kind',
+            header: 'Kind',
+            meta: {
+              filterOptions: [
+                { id: 'film', label: 'Films' },
+                { id: 'show', label: 'Shows' },
+              ],
+            },
+          },
+          {
+            accessorKey: 'id',
+            header: 'Code',
+            enableSorting: false,
+            meta: { filterOptions: [{ id: 'a', label: 'A' }], filterLabel: 'Filter codes' },
+          },
+        ]}
+        rows={kinds}
+        getRowId={(r) => r.id}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Filter Kind' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Shows' }));
+    expect(titles()).toEqual(['Dark']);
+    await userEvent.click(screen.getByRole('button', { name: 'Filter Kind' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'All' }));
+    expect(titles()).toEqual(['Heat', 'Dark']);
+    await userEvent.click(screen.getByRole('button', { name: 'Filter codes' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'A' }));
+    expect(titles()).toEqual(['Heat']);
+  });
+
+  it('hides a column from the columns menu', async () => {
+    render(
+      <DataTable
+        label="Films"
+        columns={[
+          { accessorKey: 'title', header: 'Title' },
+          { accessorKey: 'year', header: 'Year', enableHiding: true },
+        ]}
+        rows={rows}
+        getRowId={(r) => r.id}
+        columnsMenu
+      />,
+    );
+    expect(screen.getByRole('columnheader', { name: /Year/u })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Columns' }));
+    await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Year' }));
+    expect(screen.queryByRole('columnheader', { name: /Year/u })).not.toBeInTheDocument();
+  });
+
+  it('pages through its rows and tells the page it moved to', async () => {
+    const onPageChange = vi.fn();
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        pageSize={2}
+        onPageChange={onPageChange}
+      />,
+    );
+    expect(screen.getByText('Rows 1–2 of 3')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(onPageChange).toHaveBeenCalledWith(1);
+    expect(titles()).toEqual(['Alien']);
+  });
+
+  it('counts pages from a total it is given, and one more while more rows can come', () => {
+    const { rerender } = render(
+      <DataTable label="Films" columns={columns} rows={rows} pageSize={2} totalRows={9} page={1} />,
+    );
+    expect(screen.getByText('Rows 3–4 of 9')).toBeInTheDocument();
+    rerender(<DataTable label="Films" columns={columns} rows={rows} pageSize={2} hasMoreRows />);
+    expect(screen.getByText('Rows 1–2')).toBeInTheDocument();
+  });
+
+  it('draws more rows as it is scrolled to the end', () => {
+    const many = Array.from({ length: 12 }, (_, n) => ({
+      id: `f${n}`,
+      title: `Film ${n}`,
+      year: 2000 + n,
+    }));
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={many}
+        getRowId={(r) => r.id}
+        pageSize={5}
+        growsOnScroll
+      />,
+    );
+    expect(screen.getByText('Showing 5 of 12; scroll for more')).toBeInTheDocument();
+    const scroller = screen.getByRole('table').parentElement!;
+    Object.defineProperty(scroller, 'scrollHeight', { value: 400, configurable: true });
+    Object.defineProperty(scroller, 'clientHeight', { value: 380, configurable: true });
+    fireEvent.scroll(scroller);
+    expect(screen.getByText('Showing 10 of 12; scroll for more')).toBeInTheDocument();
+  });
+
+  it('asks for more rows near the end and shows them loading', () => {
+    const onReachEnd = vi.fn();
+    const { rerender } = render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        totalRows={40}
+        hasMoreRows
+        onReachEnd={onReachEnd}
+      />,
+    );
+    expect(onReachEnd).toHaveBeenCalled();
+    expect(screen.getByText('3 of 40 rows')).toBeInTheDocument();
+    rerender(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        hasMoreRows
+        loadingMore
+        onReachEnd={onReachEnd}
+      />,
+    );
+    expect(screen.getAllByText('Loading more').length).toBeGreaterThan(0);
+    expect(screen.getByText('3 rows')).toBeInTheDocument();
+  });
+
+  it('draws a long list a window at a time', () => {
+    const many = Array.from({ length: 120 }, (_, n) => ({
+      id: `f${n}`,
+      title: `Film ${n}`,
+      year: 2000,
+    }));
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={many}
+        getRowId={(r) => r.id}
+        virtual
+        height="compact"
+      />,
+    );
+    expect(screen.getByText('Film 0')).toBeInTheDocument();
+    expect(screen.queryByText('Film 119')).not.toBeInTheDocument();
+  });
+
+  it('leaves sorting to whoever owns it', async () => {
+    const onSortingChange = vi.fn();
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        sorting={{ id: 'year', descending: true }}
+        onSortingChange={onSortingChange}
+      />,
+    );
+    expect(screen.getByRole('columnheader', { name: /Year/u })).toHaveAttribute(
+      'aria-sort',
+      'descending',
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Year/u }));
+    expect(onSortingChange).toHaveBeenCalledWith({ id: 'year', descending: false });
+    await userEvent.click(screen.getByRole('button', { name: /Title/u }));
+    expect(titles()).toEqual(['Heat', 'Arrival', 'Alien']);
+  });
+
+  it('pins columns to its edges and resizes the rest', () => {
+    render(
+      <DataTable
+        label="Films"
+        columns={[
+          {
+            accessorKey: 'title',
+            header: 'Title',
+            meta: { end: true, center: true, lineBefore: true, hidesOnPhones: true, fills: true },
+          },
+          { accessorKey: 'year', header: 'Year' },
+          { accessorKey: 'id', header: 'Code' },
+        ]}
+        rows={rows}
+        getRowId={(r) => r.id}
+        pinned={{ start: ['title'], end: ['id'] }}
+        resizable
+        widths="fit"
+        look="flush"
+      />,
+    );
+    expect(screen.getByRole('columnheader', { name: /Title/u })).toHaveAttribute(
+      'data-pin',
+      'start',
+    );
+    expect(screen.getByRole('columnheader', { name: /Code/u })).toHaveAttribute('data-pin', 'end');
+    const handle = screen.getByRole('separator', { name: 'Resize Year' });
+    fireEvent.doubleClick(handle);
+    fireEvent.pointerDown(handle);
+    const scroller = screen.getByRole('table').parentElement!;
+    Object.defineProperty(scroller, 'scrollLeft', { value: 40, configurable: true });
+    fireEvent.scroll(scroller);
+    expect(scroller).toHaveAttribute('data-scrolled-across');
+  });
+
+  it('lights the row under the pointer and lets go when it leaves', () => {
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        onChooseRow={() => undefined}
+      />,
+    );
+    const cell = screen.getByText('Arrival');
+    const body = cell.closest('tbody')!;
+    fireEvent.pointerMove(cell, { pointerType: 'mouse', clientX: 10, clientY: 10 });
+    expect(cell.closest('tr')).toHaveAttribute('data-lit');
+    fireEvent.pointerMove(cell, { pointerType: 'touch' });
+    fireEvent.pointerLeave(body);
+    expect(cell.closest('tr')).not.toHaveAttribute('data-lit');
+  });
+
+  it('ticks every row, then clears them', async () => {
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        getRowName={(r) => r.title}
+        selectable
+        pageSize={2}
+      />,
+    );
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select every row on this page' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Select all 3' }));
+    expect(screen.getByRole('toolbar', { name: '3 selected' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(screen.queryByRole('toolbar')).not.toBeInTheDocument();
   });
 });
