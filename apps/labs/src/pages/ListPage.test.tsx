@@ -7,4 +7,9 @@ describe('ListPage', () => {
     render(<ListPage />);
     expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(0);
   });
+
+  it('leads a row of people with their avatars', () => {
+    render(<ListPage />);
+    expect(screen.getByRole('img', { name: 'Kenji Mori' })).toBeInTheDocument();
+  });
 });
