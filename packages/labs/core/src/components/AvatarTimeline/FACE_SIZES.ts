@@ -1,11 +1,9 @@
 const FACE_SIZES = {
   face: 32,
-  overlapStep: 20,
-  fannedStep: 36,
+  step: 24,
   together: 30,
-  mostGathered: 6,
-  lift: 10,
-  fannedLift: 14,
+  mostShown: 4,
+  apart: 6,
 } as const;
 
 export { FACE_SIZES };

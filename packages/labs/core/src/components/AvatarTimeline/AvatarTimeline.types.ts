@@ -5,23 +5,10 @@ type FaceOnTimeline = {
   atSeconds: number;
 };
 
-type PlacedFace = {
-  id: string;
-  group: string;
-  x: number;
-  offset: number;
-  lift: number;
-  isFolded: boolean;
-};
-
-type FaceGroup = {
+type TimelineGroup = {
   key: string;
   x: number;
-  reach: number;
-  size: number;
-  more: number;
-  moreAt: number;
-  folded: string[];
+  ids: string[];
 };
 
 type TimelinePerson = {
@@ -36,14 +23,14 @@ type TimelinePerson = {
 type AvatarTimelineProps = {
   label: string;
   durationSeconds: number;
-  inSyncSeconds?: number | undefined;
   filledSeconds: number;
   people: readonly TimelinePerson[];
   elapsed: string;
   total: string;
   status?: ReactNode | undefined;
   alsoHereLabel?: ((names: readonly string[]) => string) | undefined;
+  groupLabel?: ((names: readonly string[]) => string) | undefined;
   className?: string | undefined;
 };
 
-export type { FaceGroup, FaceOnTimeline, PlacedFace, AvatarTimelineProps, TimelinePerson };
+export type { AvatarTimelineProps, FaceOnTimeline, TimelineGroup, TimelinePerson };

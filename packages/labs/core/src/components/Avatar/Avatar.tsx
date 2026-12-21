@@ -18,6 +18,7 @@ const STATUS_WORDS: Record<AvatarStatus, string> = {
 /** A person or server drawn as their picture, or their initials on their colour until it loads or where there's none, with an optional status dot and count, named on hover since the name itself isn't shown. */
 const Avatar = ({
   name,
+  label,
   src = null,
   initials,
   colour,
@@ -34,7 +35,7 @@ const Avatar = ({
   const statusWords = status === undefined ? undefined : (statusLabel ?? STATUS_WORDS[status]);
   const counted = count !== undefined && count > 0;
   const countWords = counted ? (countLabel ?? `${count} new`) : undefined;
-  const said = [name, statusWords, countWords].filter(Boolean).join(', ');
+  const said = [label ?? name, statusWords, countWords].filter(Boolean).join(', ');
   const face = (
     <BaseAvatar.Root
       className={cn(avatarStyles({ size, shape }), className)}

@@ -60,7 +60,6 @@ const Playing = () => {
     <AvatarTimeline
       label="Where everybody is"
       durationSeconds={LENGTH}
-      inSyncSeconds={3}
       filledSeconds={at}
       elapsed={clock(at)}
       total={clock(LENGTH)}
@@ -85,7 +84,7 @@ Playing.displayName = 'Playing';
 const AvatarTimelinePage = () => (
   <Section
     title="AvatarTimeline"
-    note="An AvatarTimeline is a title's progress bar, built from Progress and Avatar, with everybody watching it together on it, as in a watch party. Each person's face sits at the point they have reached and glides along with the reports of where they are, one a second. People at about the same point gather into an overlapping group; resting the pointer over a group fans it out with a little spring so every face can be seen, and it gathers again after. Somebody far from the rest is lifted a touch above the line. A group of more than six becomes an AvatarGroup: its first three faces and a count that names the rest. The time so far and the length sit beneath, with anything said between them. With less motion asked for, faces move at once rather than gliding."
+    note="An AvatarTimeline is a title's Progress bar with everybody watching it together on it, as in a watch party, each drawn as an Avatar at the point they have reached and gliding along with the reports of where they are, one a second. People at about the same point gather into an AvatarGroup, which spreads under the pointer like any other; past four, its last place is an AvatarCount naming the rest. The time so far and the length sit beneath, with anything said between them. With less motion asked for, faces move at once rather than gliding."
   >
     <Demo title="A party watching together" wide>
       <Playing />
