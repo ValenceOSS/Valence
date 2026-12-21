@@ -7,6 +7,8 @@ import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
@@ -151,6 +153,51 @@ const CollectionEditDialog = ({
     onClose();
   };
 
+  const settings = (
+    <>
+      {isNew && letsChooseSmart ? (
+        <ListRow
+          title={say('common.smartCollection')}
+          description={say('common.fillsItselfFromItsRules')}
+        >
+          <Switch
+            label={say('common.smartCollection')}
+            hideLabel
+            checked={isSmartChosen}
+            onCheckedChange={setIsSmartChosen}
+          />
+        </ListRow>
+      ) : null}
+
+      {isSmart && isNew && mayManage ? (
+        <ListRow title={say('screens.smartRules.whoSeesIt')}>
+          <ToggleGroup
+            label={say('screens.smartRules.whoSeesIt')}
+            size="sm"
+            value={isForEveryone ? 'everyone' : 'me'}
+            onValueChange={(next) => {
+              setIsForEveryone(next === 'everyone');
+            }}
+          >
+            <Toggle value="me">{say('screens.smartRules.justMe')}</Toggle>
+            <Toggle value="everyone">{say('common.everyone')}</Toggle>
+          </ToggleGroup>
+        </ListRow>
+      ) : null}
+
+      {isMine ? (
+        <ListRow title={say('screens.smartRules.shareItWithEveryone')}>
+          <Switch
+            label={say('screens.smartRules.shareItWithEveryone')}
+            hideLabel
+            checked={isShared}
+            onCheckedChange={setIsShared}
+          />
+        </ListRow>
+      ) : null}
+    </>
+  );
+
   return (
     <Dialog
       label={title}
@@ -167,7 +214,7 @@ const CollectionEditDialog = ({
       </DialogHeader>
 
       <DialogContent>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           <Field label={say('common.name')} {...(problem === null ? {} : { error: problem })}>
             <Input
               value={name}
@@ -186,55 +233,32 @@ const CollectionEditDialog = ({
             />
           </Field>
 
-          {isNew && letsChooseSmart ? (
-            <Switch
-              label={say('common.smartCollection')}
-              description={say('common.fillsItselfFromItsRules')}
-              checked={isSmartChosen}
-              onCheckedChange={setIsSmartChosen}
-            />
-          ) : null}
-
-          {isSmart && isNew && mayManage ? (
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-sm font-medium text-text">
-                {say('screens.smartRules.whoSeesIt')}
-              </span>
-              <ToggleGroup
-                label={say('screens.smartRules.whoSeesIt')}
-                size="sm"
-                value={isForEveryone ? 'everyone' : 'me'}
-                onValueChange={(next) => {
-                  setIsForEveryone(next === 'everyone');
-                }}
-              >
-                <Toggle value="me">{say('screens.smartRules.justMe')}</Toggle>
-                <Toggle value="everyone">{say('common.everyone')}</Toggle>
-              </ToggleGroup>
-            </div>
-          ) : null}
-
-          {isMine ? (
-            <Switch
-              label={say('screens.smartRules.shareItWithEveryone')}
-              checked={isShared}
-              onCheckedChange={setIsShared}
-            />
-          ) : null}
-
           {isSmart && !hasRulesItReads ? (
-            <p className="text-[0.8125rem] text-text-muted">
-              {say('common.theseRulesComeFromANewerValence')}
-            </p>
+            <>
+              <List>{settings}</List>
+              <p className="text-[0.8125rem] text-muted">
+                {say('common.theseRulesComeFromANewerValence')}
+              </p>
+            </>
           ) : isSmart ? (
-            <SmartRulesEditor of="titles" draft={rules} isChecked={isChecked} onChange={setRules} />
+            <SmartRulesEditor of="titles" draft={rules} isChecked={isChecked} onChange={setRules}>
+              {settings}
+            </SmartRulesEditor>
           ) : (
-            <Switch
-              label={say('common.theOrderMatters')}
-              description={say('screens.collectionEditDialog.forASagaWatchedInOrder')}
-              checked={isOrdered}
-              onCheckedChange={setIsOrdered}
-            />
+            <List>
+              {settings}
+              <ListRow
+                title={say('common.theOrderMatters')}
+                description={say('screens.collectionEditDialog.forASagaWatchedInOrder')}
+              >
+                <Switch
+                  label={say('common.theOrderMatters')}
+                  hideLabel
+                  checked={isOrdered}
+                  onCheckedChange={setIsOrdered}
+                />
+              </ListRow>
+            </List>
           )}
         </div>
       </DialogContent>

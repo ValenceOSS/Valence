@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { blankRule } from '@ValenceClient/smart/blankRule';
@@ -48,7 +48,9 @@ describe('SmartRuleRow', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Remove this rule' }));
 
-    expect(onRemove).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(onRemove).toHaveBeenCalled();
+    });
   });
 
   it('says what is worth knowing, and why it cannot be saved yet', () => {

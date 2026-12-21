@@ -1,5 +1,4 @@
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { EditableListRow } from '@ValenceLabs/core/components/EditableListRow/EditableListRow';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { Select } from '@ValenceLabs/core/components/Select/Select';
 import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
@@ -73,7 +72,7 @@ const SmartRuleRow = ({
   );
 
   const phrase = (sentence: ReactNode) => (
-    <span className="flex flex-wrap items-center gap-2 text-sm text-text-muted">{sentence}</span>
+    <span className="flex flex-wrap items-center gap-2 text-sm text-muted">{sentence}</span>
   );
 
   const counted = (field: 'first' | 'second') => {
@@ -215,7 +214,7 @@ const SmartRuleRow = ({
   };
 
   return (
-    <li className="flex flex-col gap-1.5 px-3 py-2.5">
+    <EditableListRow removeLabel={say('screens.smartRules.removeThisRule')} onRemove={onRemove}>
       <div className="flex flex-wrap items-center gap-2">
         <Select
           aria-label={say('screens.smartRules.rule')}
@@ -238,25 +237,16 @@ const SmartRuleRow = ({
         </Select>
 
         {controlsOf(rule)}
-
-        <Button
-          variant="ghost"
-          size="xs"
-          icon={XIcon}
-          label={say('screens.smartRules.removeThisRule')}
-          onClick={onRemove}
-          className="ms-auto"
-        />
       </div>
 
-      {note === null ? null : <p className="text-[0.8125rem] text-text-muted">{note}</p>}
+      {note === null ? null : <p className="text-[0.8125rem] text-muted">{note}</p>}
 
       {problem === null ? null : (
-        <p role="alert" className="text-[0.8125rem] text-danger">
+        <p role="alert" className="text-[0.8125rem] text-error">
           {problem}
         </p>
       )}
-    </li>
+    </EditableListRow>
   );
 };
 

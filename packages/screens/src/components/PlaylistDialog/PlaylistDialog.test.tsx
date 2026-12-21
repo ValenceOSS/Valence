@@ -143,8 +143,8 @@ describe('PlaylistDialog', () => {
     renderInAnAddress(<PlaylistDialog isOpen isSmart onClose={vi.fn()} />);
 
     await userEvent.type(screen.getByLabelText('Name'), 'Everything', { delay: null });
-    await userEvent.clear(screen.getByLabelText('Limit'));
-    await userEvent.type(screen.getByLabelText('Limit'), '5000', { delay: null });
+    await userEvent.clear(screen.getByRole('textbox', { name: 'Limit' }));
+    await userEvent.type(screen.getByRole('textbox', { name: 'Limit' }), '5000', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
     expect(
@@ -169,6 +169,9 @@ describe('PlaylistDialog', () => {
     expect(screen.getByRole('heading', { name: 'Edit smart playlist' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Remove this rule' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('button', { name: 'Remove this rule' })).not.toBeInTheDocument();
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
