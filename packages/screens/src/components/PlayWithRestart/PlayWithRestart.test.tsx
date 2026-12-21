@@ -78,7 +78,7 @@ describe('PlayWithRestart', () => {
     );
 
     expect(screen.getByRole('button', { name: 'More' })).toHaveClass(
-      'rounded-s-[4px]',
+      '[&&]:rounded-s-[4px]',
       'rounded-e-[0.75rem]',
     );
     expect(screen.getByRole('button', { name: 'Start again' })).toHaveClass('rounded-e-[4px]');

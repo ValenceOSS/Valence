@@ -27,7 +27,7 @@ const PlayWithRestart = ({
   size = 'lg',
 }: PlayWithRestartProps) => {
   const square = cn(
-    'flex shrink-0 items-center justify-center rounded-s-[4px] p-0',
+    'flex shrink-0 items-center justify-center p-0 [&&]:rounded-s-[4px]',
     size === 'lg' ? 'h-[3.25rem] w-14 [&_.v-ic]:size-5' : 'h-10 w-11 [&_.v-ic]:size-[17px]',
     glassOnArtwork,
   );

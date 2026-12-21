@@ -4,6 +4,7 @@ import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useRailCardClose } from '@ValenceLabs/core/components/RailCard/useRailCardClose';
 import { useQuery } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
@@ -165,7 +166,7 @@ const RailCardDetails = ({
                       morph={false}
                       icon={MoreHorizontalIcon}
                       label={say('screens.railCard.moreToDoWithTitle', { title: media.title })}
-                      className={shape}
+                      className={cn(shape, '[--h:40px]')}
                     >
                       <ButtonMenu>
                         {extras.map((extra) => (
@@ -189,7 +190,7 @@ const RailCardDetails = ({
                         morph={false}
                         icon={extra.icon}
                         label={extra.label}
-                        className={shape}
+                        className={cn(shape, '[--h:40px]')}
                         onClick={(event) => {
                           event.stopPropagation();
                           choose(extra);
@@ -210,6 +211,7 @@ const RailCardDetails = ({
             variant="primary"
             morph={false}
             icon={PlayFilledIcon}
+            className="[--h:40px]"
             {...(resumeSeconds === undefined || shownFraction === undefined
               ? {}
               : { progress: shownFraction * 100, progressLabel: say('common.watched') })}

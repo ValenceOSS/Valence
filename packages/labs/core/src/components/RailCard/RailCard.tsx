@@ -432,7 +432,7 @@ const RailCard = ({
               />
               <div
                 ref={panelRef}
-                className="fixed z-40 flex max-h-[calc(100svh-24px)] flex-col p-1.5 font-sans text-text"
+                className="v-rail-card fixed z-40 flex max-h-[calc(100svh-24px)] flex-col p-1.5 font-sans text-text"
                 style={{ left: anchor.left, top: anchor.top, width: anchor.width }}
                 onPointerLeave={leave}
                 onWheel={(event) => {
