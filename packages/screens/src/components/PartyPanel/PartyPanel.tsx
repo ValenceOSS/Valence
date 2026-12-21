@@ -12,6 +12,7 @@ import {
 } from '@keyline-icons/react/fill';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
@@ -549,8 +550,7 @@ const PartyPanel = ({
           )}
 
           {!mayInvite ? null : (
-            <div className="flex flex-col gap-1.5 border-t border-line pt-3">
-              <h3 className="m-0 text-sm font-medium">{say('common.partyPanel.askAlong')}</h3>
+            <Section title={say('common.partyPanel.askAlong')}>
               <p className="m-0 text-xs text-muted">
                 {say('common.partyPanel.askSomebodyAlongTheyAreTold')}
               </p>
@@ -592,7 +592,7 @@ const PartyPanel = ({
                   </List>
                 </div>
               ))}
-            </div>
+            </Section>
           )}
         </TabPanel>
 

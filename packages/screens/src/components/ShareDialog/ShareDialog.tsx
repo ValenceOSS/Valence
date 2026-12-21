@@ -7,6 +7,7 @@ import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFo
 import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
 import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Select } from '@ValenceLabs/core/components/Select/Select';
@@ -236,11 +237,7 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
               />
             </List>
 
-            {refusal === null ? null : (
-              <p role="alert" className="text-sm text-error">
-                {refusal}
-              </p>
-            )}
+            {refusal === null ? null : <Alert tone="error" title={refusal} />}
           </div>
         ) : (
           <div className="text-start">
