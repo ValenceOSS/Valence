@@ -38,7 +38,7 @@ const Kbd = ({
   const shown = keysOf(keys).map((k) => (k === 'mod' ? (apple ? '⌘' : 'Ctrl') : k));
   return (
     <kbd
-      className={cn('v-kbd inline-flex shrink-0 align-baseline [font:inherit]', className)}
+      className={cn('inline-flex shrink-0 align-baseline [font:inherit]', className)}
       data-look={look}
       data-variant={variant}
       data-tone={tone}

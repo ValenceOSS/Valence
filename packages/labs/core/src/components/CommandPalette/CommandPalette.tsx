@@ -78,7 +78,7 @@ const CommandPalette = ({
           ref={setEl}
           className={cn(
             dropdownPopupStyles(),
-            'v-palette-list min-w-0! min-h-0! flex-1! overflow-y-auto! overscroll-contain! p-2! [border:0]! rounded-none! [background:none]! [box-shadow:none]! [will-change:auto]! [&_.v-palette-groups>*]:animate-none! [&_.dd-hl]:rounded-[calc(28px*var(--round))]!',
+            'min-w-0! min-h-0! flex-1! overflow-y-auto! overscroll-contain! p-2! [border:0]! rounded-none! [background:none]! [box-shadow:none]! [will-change:auto]! [&_.v-palette-groups>*]:animate-none! [&_.dd-hl]:rounded-[calc(28px*var(--round))]!',
           )}
         >
           <Autocomplete.Empty className="not-empty:px-4 not-empty:py-10 not-empty:text-center not-empty:text-[14px] not-empty:text-muted">

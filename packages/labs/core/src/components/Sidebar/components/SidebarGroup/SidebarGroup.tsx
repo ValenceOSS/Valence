@@ -80,7 +80,7 @@ const SidebarGroup = ({
         <span>{label}</span>
         {!open && waiting > 0 ? (
           <span
-            className="v-side-count ms-auto inline-flex flex-none"
+            className="v-side-count [corner-shape:round] ms-auto inline-flex flex-none"
             role="img"
             aria-label={`${waiting} waiting`}
           >

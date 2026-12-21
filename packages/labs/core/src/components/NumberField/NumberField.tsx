@@ -48,7 +48,7 @@ const NumberField = ({
   return (
     <div
       className={cn(
-        'v-num inline-flex flex-col items-center gap-3 font-sans [--num-size:26px] data-[size=lg]:[--num-size:34px]',
+        'inline-flex flex-col items-center gap-3 font-sans [--num-size:26px] data-[size=lg]:[--num-size:34px]',
         className,
       )}
       data-size={size}

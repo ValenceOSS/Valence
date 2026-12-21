@@ -118,7 +118,6 @@ const Calendar = ({
           size="sm"
           icon={ChevronLeft}
           label="Previous month"
-          className="v-cal-step"
           onClick={() => step(-1)}
         />
         {pickers ? (
@@ -158,7 +157,6 @@ const Calendar = ({
           size="sm"
           icon={ChevronRight}
           label="Next month"
-          className="v-cal-step"
           onClick={() => step(1)}
         />
       </div>

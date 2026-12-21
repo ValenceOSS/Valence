@@ -45,7 +45,7 @@ const PaginationDots = ({
               >
                 <span
                   className={cn(
-                    'v-dot-pip block size-1.5 overflow-hidden rounded-[999px] bg-(--rest) transition-[width,background-color] duration-[0.25s,0.2s] ease-[cubic-bezier(0.23,1,0.32,1),ease] motion-reduce:transition-[background-color] motion-reduce:duration-200 motion-reduce:ease-[ease]',
+                    'v-dot-pip [corner-shape:round] block size-1.5 overflow-hidden rounded-[999px] bg-(--rest) transition-[width,background-color] duration-[0.25s,0.2s] ease-[cubic-bezier(0.23,1,0.32,1),ease] motion-reduce:transition-[background-color] motion-reduce:duration-200 motion-reduce:ease-[ease]',
                     here ? 'w-6 bg-(--lit)' : 'pointer-fine:group-hover/dot:bg-(--rest-hover)',
                     here && progress !== undefined && 'bg-(--track)',
                   )}
@@ -53,7 +53,7 @@ const PaginationDots = ({
                 >
                   {here && progress !== undefined ? (
                     <span
-                      className="v-dot-fill block size-full origin-left rounded-[999px] bg-(--lit) rtl:origin-right"
+                      className="v-dot-fill [corner-shape:round] block size-full origin-left rounded-[999px] bg-(--lit) rtl:origin-right"
                       style={{ scale: `${Math.min(1, Math.max(0, progress))} 1` }}
                     />
                   ) : null}

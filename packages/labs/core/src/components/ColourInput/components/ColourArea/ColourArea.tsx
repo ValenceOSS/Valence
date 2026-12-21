@@ -57,7 +57,7 @@ const ColourArea = ({ hsv, onChange, label, disabled }: ColourAreaProps) => {
       }}
     >
       <span
-        className="v-colour-thumb absolute size-[18px] rounded-[50%] [translate:-50%_-50%] [box-shadow:0_0_0_2.5px_var(--color-white),0_0_0_3.5px_var(--colour-thumb-ring),0_2px_6px_var(--colour-thumb-shadow)] [outline:none] transition-[scale] duration-150 ease-[ease] focus-visible:[scale:1.2] focus-visible:[box-shadow:0_0_0_2.5px_var(--color-white),0_0_0_5px_var(--color-ring),0_2px_6px_var(--colour-thumb-shadow)]"
+        className="v-colour-thumb [corner-shape:round] absolute size-[18px] rounded-[50%] [translate:-50%_-50%] [box-shadow:0_0_0_2.5px_var(--color-white),0_0_0_3.5px_var(--colour-thumb-ring),0_2px_6px_var(--colour-thumb-shadow)] [outline:none] transition-[scale] duration-150 ease-[ease] focus-visible:[scale:1.2] focus-visible:[box-shadow:0_0_0_2.5px_var(--color-white),0_0_0_5px_var(--color-ring),0_2px_6px_var(--colour-thumb-shadow)]"
         role="slider"
         tabIndex={disabled ? -1 : 0}
         aria-label={label}

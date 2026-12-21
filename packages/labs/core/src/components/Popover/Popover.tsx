@@ -82,7 +82,7 @@ const Popover = ({
             initialFocus={popup}
             aria-label={title === undefined ? label : undefined}
             className={cn(
-              'v-popover flex max-h-[min(70vh,var(--available-height))] max-w-[min(24rem,calc(100vw-24px))] min-w-60 flex-col overflow-hidden',
+              'flex max-h-[min(70vh,var(--available-height))] max-w-[min(24rem,calc(100vw-24px))] min-w-60 flex-col overflow-hidden',
               'rounded-[calc(var(--item-r)+6px)] border border-border bg-raised font-sans text-[14px] leading-[1.4] text-text outline-0 will-change-[transform,clip-path] [--item-r:calc(34px*var(--round))]',
               '*:animate-[rise_0.25s_ease-out_both] [&>*+*]:[animation-delay:30ms] motion-reduce:*:[animation-name:fade]',
               className,

@@ -72,7 +72,7 @@ const OtpInput = ({
               {i < value.length ? (
                 <span
                   key={`${i}-${value[i]}`}
-                  className="v-otp-char inline-block animate-[v-otp-in_0.28s_var(--bounce-ease)_both] motion-reduce:animate-none [.v-otp[data-mask]_&]:size-[calc(var(--fs)*0.6)] [.v-otp[data-mask]_&]:rounded-[50%] [.v-otp[data-mask]_&]:bg-current"
+                  className="v-otp-char [corner-shape:round] inline-block animate-[v-otp-in_0.28s_var(--bounce-ease)_both] motion-reduce:animate-none [.v-otp[data-mask]_&]:size-[calc(var(--fs)*0.6)] [.v-otp[data-mask]_&]:rounded-[50%] [.v-otp[data-mask]_&]:bg-current"
                 >
                   {mask ? '' : value[i]}
                 </span>

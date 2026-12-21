@@ -79,7 +79,7 @@ const Badge = ({
       {markOnly ? null : (
         <span
           className={cn(
-            'v-badge-words block [text-box:trim-both_cap_alphabetic]',
+            'block [text-box:trim-both_cap_alphabetic]',
             shine &&
               '-my-[3px] animate-[v-badge-shimmer_1.8s_linear_infinite] bg-[linear-gradient(90deg,var(--shine)_35%,color-mix(in_oklab,var(--shine)_35%,transparent)_50%,var(--shine)_65%)] bg-[length:250%_100%] bg-[position:0_0] bg-clip-text py-[3px] [-webkit-text-fill-color:transparent] motion-reduce:animate-none motion-reduce:[-webkit-text-fill-color:var(--shine)]',
           )}
@@ -89,11 +89,7 @@ const Badge = ({
       )}
       {working ? (
         <Spinner
-          className={cn(
-            'v-badge-spin',
-            markOnly ? 'm-0' : '[margin-right:-1px]',
-            size === 'md' && '[--size:13px]',
-          )}
+          className={cn(markOnly ? 'm-0' : '[margin-right:-1px]', size === 'md' && '[--size:13px]')}
           size="xs"
           label={markOnly ? (label ?? workingLabel) : workingLabel}
         />

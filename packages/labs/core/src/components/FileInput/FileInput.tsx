@@ -209,7 +209,7 @@ const FileInput = ({
   if (look === 'drop') {
     const Icon = icon ?? CloudUpload;
     return (
-      <div className={cn('v-file-drop-wrap', className)}>
+      <div className={className}>
         <label
           className="v-file-drop [--sw:2px] [--dash:color-mix(in_oklab,var(--color-text)_28%,transparent)] [--radius:calc(48px*var(--round))] relative isolate grid justify-items-center gap-2.5 px-5 py-7 rounded-(--radius) text-center text-muted [font:400_14px/1.45_var(--font-sans)] cursor-pointer [outline:2px_solid_transparent] transition-[background-color,color,transform,outline-color] duration-[0.2s,0.2s,var(--bounce-dur),0.15s] ease-[ease,ease,var(--bounce-ease),ease] has-[.v-file-native:focus-visible]:[outline:var(--focus-ring)] has-[.v-file-native:focus-visible]:outline-offset-(--focus-offset) pointer-fine:hover:[&:not([data-disabled])]:bg-wash pointer-fine:hover:[&:not([data-disabled])]:[--dash:color-mix(in_oklab,var(--color-text)_45%,transparent)] active:[&:not([data-disabled])]:[transform:scale(0.985)] active:[&:not([data-disabled])]:[transition-duration:0.15s,0.15s,0.1s,0.15s] data-over:bg-[color-mix(in_srgb,var(--color-accent)_8%,transparent)] data-over:[--dash:var(--color-accent)] data-over:[transform:scale(1.015)] data-over:text-text motion-reduce:[&&[data-over]]:[transform:none] data-disabled:opacity-50 data-disabled:cursor-not-allowed has-[.v-file-native[data-invalid]]:[--dash:var(--color-error-mark)] [&&[data-busy]]:cursor-progress [&&[data-busy]]:text-text"
           data-over={over || undefined}
@@ -271,7 +271,7 @@ const FileInput = ({
         aria-busy={uploading || undefined}
         {...drag}
       >
-        <label className="v-file-hit relative flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 [.v-file-field[data-busy]_&]:cursor-progress">
+        <label className="relative flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 [.v-file-field[data-busy]_&]:cursor-progress">
           {control}
           <Icon className={inputIconStyles()} aria-hidden="true" />
           <span className={cn('flex-1 truncate', shown === null && 'text-muted')} id={listId}>

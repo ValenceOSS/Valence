@@ -36,8 +36,10 @@ const badgeStyles = cva(
         xs: 'h-[18px] gap-[3px] px-1.5 text-[11px] leading-none',
         sm: 'h-6 gap-[5px] px-2 text-[12px] leading-none',
         md: 'h-7 gap-1.5 px-2.5 text-[13px] leading-none',
-        count: 'h-4 min-w-4 gap-[3px] px-[5px] text-[10px] leading-none font-semibold',
-        tally: 'h-5 min-w-5 gap-1 px-1.5 text-[12px] leading-none font-semibold',
+        count:
+          '[corner-shape:round] h-4 min-w-4 gap-[3px] px-[5px] text-[10px] leading-none font-semibold',
+        tally:
+          '[corner-shape:round] h-5 min-w-5 gap-1 px-1.5 text-[12px] leading-none font-semibold',
       },
     },
   },

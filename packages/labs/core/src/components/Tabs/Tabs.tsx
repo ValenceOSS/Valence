@@ -4,7 +4,7 @@ import type { TabsProps } from './Tabs.types';
 /** Holds a row of tabs and the panels they switch between, with one panel shown at a time. */
 const Tabs = ({ value, defaultValue, onValueChange, children, className }: TabsProps) => (
   <BaseTabs.Root
-    className={['v-tabs', className].filter(Boolean).join(' ')}
+    className={className}
     {...(value === undefined ? {} : { value })}
     {...(defaultValue === undefined ? {} : { defaultValue })}
     {...(onValueChange === undefined

@@ -54,7 +54,7 @@ const SidebarItem = ({
       </span>
       {count > 0 ? (
         <span
-          className="v-side-count ms-auto inline-flex flex-none [.v-side[data-state=rail]_&]:absolute [.v-side[data-state=rail]_&]:top-1.5 [.v-side[data-state=rail]_&]:[right:6px] [.v-side[data-placement=top]_&]:ms-0.5"
+          className="v-side-count [corner-shape:round] ms-auto inline-flex flex-none [.v-side[data-state=rail]_&]:absolute [.v-side[data-state=rail]_&]:top-1.5 [.v-side[data-state=rail]_&]:[right:6px] [.v-side[data-placement=top]_&]:ms-0.5"
           aria-hidden="true"
         >
           {rail ? (

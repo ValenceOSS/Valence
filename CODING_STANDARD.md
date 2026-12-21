@@ -201,6 +201,13 @@ That is the one duplication this rule allows, and it ends component by component
 screens move. Anything else Labs needs that already lives in `packages/core`, such as
 colour reading or luminance, is imported from there, not copied.
 
+Labs components are styled with Tailwind: classes on the element, or a
+`<name>Styles.ts` built with `cva` when there are variants or the classes are shared,
+merged with `cn`. A component keeps a stylesheet, imported same-folder from its own
+`.tsx`, only for what a class cannot express: `@keyframes` and `@property`. Colours,
+shadows and other raw values are tokens in `packages/labs/core/src/styles/tokens.css`,
+never literals in a class.
+
 The dependency rules still apply: extraction must not create a
 cycle. If extracting would create one, the shared thing belongs further up the
 graph, usually in `contracts`.

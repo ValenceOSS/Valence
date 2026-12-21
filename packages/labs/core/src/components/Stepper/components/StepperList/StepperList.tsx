@@ -47,7 +47,7 @@ const StepperList = ({
                 <span className="absolute inset-0 origin-top bg-[color-mix(in_oklab,var(--color-text)_50%,transparent)] [scale:1_0] transition-[scale] duration-[0.4s] ease-[cubic-bezier(0.23,1,0.32,1)] group-data-done/step:[scale:1_1] motion-reduce:transition-[opacity]! motion-reduce:duration-[0.2s]! motion-reduce:ease-[ease]!" />
               </span>
             )}
-            <span className="v-stepper-dot relative grid size-6 shrink-0 place-items-center rounded-[999px] text-[11px] font-[650] text-muted tabular-nums [box-shadow:inset_0_0_0_1px_var(--color-border)] transition-[background-color,color,box-shadow] duration-[0.3s,0.3s,0.3s] ease-[ease,ease,ease] group-data-current/step:bg-primary group-data-current/step:text-on-primary group-data-current/step:[box-shadow:none] group-data-done/step:bg-text group-data-done/step:text-surface group-data-done/step:[box-shadow:none]">
+            <span className="v-stepper-dot [corner-shape:round] relative grid size-6 shrink-0 place-items-center rounded-[999px] text-[11px] font-[650] text-muted tabular-nums [box-shadow:inset_0_0_0_1px_var(--color-border)] transition-[background-color,color,box-shadow] duration-[0.3s,0.3s,0.3s] ease-[ease,ease,ease] group-data-current/step:bg-primary group-data-current/step:text-on-primary group-data-current/step:[box-shadow:none] group-data-done/step:bg-text group-data-done/step:text-surface group-data-done/step:[box-shadow:none]">
               <span
                 className="[grid-area:1/1] transition-[opacity,scale] duration-[0.2s,0.3s] ease-[ease,var(--bounce-ease)] group-data-done/step:opacity-0 motion-reduce:transition-[opacity]! motion-reduce:duration-[0.2s]! motion-reduce:ease-[ease]!"
                 aria-hidden={done || undefined}

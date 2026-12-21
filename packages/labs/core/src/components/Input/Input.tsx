@@ -56,7 +56,7 @@ const Input = ({
         spellCheck={code ? false : props.spellCheck}
       />
       {unit === undefined ? null : (
-        <span id={unitId} className="v-input-unit flex-none text-muted tabular-nums">
+        <span id={unitId} className="flex-none text-muted tabular-nums">
           {unit}
         </span>
       )}

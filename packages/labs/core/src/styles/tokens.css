@@ -245,37 +245,12 @@
     ::after {
       corner-shape: squircle;
     }
-    :where(
-      .v-radio-dot,
-      .v-radio-pip,
-      .v-radio-check,
-      .v-radio-swatch,
-      .v-radio-swatch-ring,
-      .v-colour-thumb,
-      .v-otp-char,
-      .v-file-spin,
-      .v-side-count,
-      .v-dot-pip,
-      .v-dot-fill,
-      .v-badge[data-size='count'],
-      .v-badge[data-size='tally'],
-      .v-slider-knob,
-      .v-stepper-dot,
-      .v-switch-knob,
-      .v-colour[data-shape='pill'] .v-colour-swatch,
-      .dot,
-      .pg-ring,
-      .ci-chip,
-      .sb-avatar,
-      .sb-logo
-    ) {
+    :where(.dot, .pg-ring, .ci-chip, .sb-avatar, .sb-logo) {
       corner-shape: round;
     }
     [class*='spin'],
     [class*='spin']::before,
     [class*='spin']::after,
-    .v-btn[data-loading]::after,
-    .v-slider-track::before,
     .po-notes li[data-fresh]::before {
       corner-shape: round;
     }

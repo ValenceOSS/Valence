@@ -202,7 +202,7 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
         <Base.Chips
           ref={setBox}
           className={cn(
-            'v-inset-box flex min-h-9 cursor-text flex-wrap items-center gap-1.5 rounded-[calc(36px*var(--round))] bg-field px-1.5 py-1 [box-shadow:inset_0_0_0_1px_var(--color-border)] [outline:2px_solid_transparent] outline-offset-(--focus-offset) transition-[outline-color] duration-150 ease-[ease] has-[.v-input-control:focus-visible]:[outline:var(--focus-ring)]',
+            'flex min-h-9 cursor-text flex-wrap items-center gap-1.5 rounded-[calc(36px*var(--round))] bg-field px-1.5 py-1 [box-shadow:inset_0_0_0_1px_var(--color-border)] [outline:2px_solid_transparent] outline-offset-(--focus-offset) transition-[outline-color] duration-150 ease-[ease] has-[.v-input-control:focus-visible]:[outline:var(--focus-ring)]',
             '[--h:36px] [--fs:14px] [--px:6px] [--chip-x:calc(var(--h)-14px)] relative data-[size=sm]:[--h:30px] data-[size=sm]:[--fs:13px] data-[size=lg]:[--h:44px] data-[size=lg]:[--fs:16px] data-shadow:[box-shadow:inset_0_0_0_1px_var(--color-border),var(--shadow-raise)] [&&[data-disabled]]:bg-wash [&&[data-disabled]]:[box-shadow:none] [&&[data-disabled]]:cursor-not-allowed [&>.v-input-icon]:ms-1.5 [&>.v-input-icon]:me-0.5 data-anchor:z-60 data-anchor:relative',
             className,
           )}
