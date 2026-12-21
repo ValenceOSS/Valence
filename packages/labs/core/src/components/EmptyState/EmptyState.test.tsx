@@ -25,4 +25,26 @@ describe('EmptyState', () => {
     render(<EmptyState icon={Film} title="Could not load films" tone="error" />);
     expect(screen.getByRole('alert')).toHaveTextContent('Could not load films');
   });
+  it('offers a second way out and a footnote, at every size', async () => {
+    const onPress = vi.fn();
+    for (const size of ['compact', 'section', 'page'] as const) {
+      const { unmount } = render(
+        <EmptyState
+          icon={Film}
+          title="No films"
+          size={size}
+          footnote="Scans run nightly"
+          action={{ label: 'Scan now', onPress, icon: Film, loading: true }}
+          secondary={{ label: 'Add a folder', onPress }}
+        />,
+      );
+      expect(screen.getByText('Scans run nightly')).toBeInTheDocument();
+      unmount();
+    }
+    render(
+      <EmptyState icon={Film} title="No films" secondary={{ label: 'Add a folder', onPress }} />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Add a folder' }));
+    expect(onPress).toHaveBeenCalledOnce();
+  });
 });

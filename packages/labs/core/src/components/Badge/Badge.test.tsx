@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react';
+import { Star } from '@keyline-icons/react';
 import { describe, expect, it } from 'vitest';
+import type { BadgeSize, BadgeTone } from './Badge.types';
 import { Badge } from './Badge';
 
 describe('Badge', () => {
@@ -24,5 +26,53 @@ describe('Badge', () => {
     const badge = screen.getByText('Custom').closest<HTMLElement>('.v-badge');
     expect(badge).toHaveAttribute('data-tone', 'custom');
     expect(badge?.style.getPropertyValue('--tone')).toBe('#ff0000');
+  });
+  it('takes every tone and size, softly or shining', () => {
+    const tones: BadgeTone[] = [
+      'quiet',
+      'accent',
+      'success',
+      'warning',
+      'error',
+      'info',
+      'working',
+      'pending',
+      'ended',
+      'contrast',
+      'overlay',
+      'outline',
+      'dashed',
+    ];
+    const sizes: BadgeSize[] = ['xs', 'sm', 'md', 'count', 'tally'];
+    for (const tone of tones)
+      for (const size of sizes)
+        for (const soft of [false, true]) {
+          const { container, unmount } = render(
+            <Badge tone={tone} size={size} soft={soft} shine={soft}>
+              {tone}
+            </Badge>,
+          );
+          expect(container.firstElementChild).toHaveAttribute('data-size', size);
+          unmount();
+        }
+  });
+
+  it('shows a mark alone at either size, hidden from readers without a label', () => {
+    const { container, rerender } = render(<Badge tone="info" size="md" />);
+    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+    rerender(<Badge tone="info" size="sm" icon={Star} label="Starred" />);
+    expect(screen.getByRole('img', { name: 'Starred' })).toBeInTheDocument();
+    rerender(
+      <Badge tone="success" icon={null}>
+        Done
+      </Badge>,
+    );
+    expect(container.querySelector('svg')).toBeNull();
+    rerender(
+      <Badge colour="#00ff00" shine>
+        Custom
+      </Badge>,
+    );
+    expect(container.firstElementChild).toHaveAttribute('data-soft');
   });
 });
