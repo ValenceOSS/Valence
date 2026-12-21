@@ -40,7 +40,7 @@ type GuideProgrammeBlockProps = {
   width: number;
   now: number;
   isPlaying: boolean;
-  above: string;
+  meta: string;
   label: string;
   onPress: () => void;
 };

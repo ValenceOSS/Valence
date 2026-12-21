@@ -21,9 +21,9 @@ const clockTime = (at: number): string =>
  * A television's programme guide: the channels down the side, each with its number and logo and
  * held in place as the hours scroll past, the times along the top held in place as the channels
  * scroll, and the programmes as tiles along each row, pressed to watch the channel. A line with a
- * dot at its head runs through every row at the time now. What is playing is filled in the primary
- * colour with how far through it is; what is on says how long is left, what is to come when it
- * starts, and what has finished is dimmed. It opens a little before now, and only the rows in view,
+ * marker with the time at its head runs through every row at the time now. What is playing is filled in the primary
+ * colour with how far through it is; every programme says when it is on, what is on now how long
+ * is left too, and what has finished is dimmed. It opens a little before now, and only the rows in view,
  * and a few either side, are drawn, so thousands of channels open as quickly as ten.
  *
  * @param label - What the guide is, read out for it.
@@ -60,7 +60,7 @@ const ProgrammeGuide = ({
   className,
 }: ProgrammeGuideProps) => {
   const scroller = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState({ top: 0, height: 800 });
+  const [view, setView] = useState({ top: 0, left: 0, height: 800 });
   const along = (at: number) => alongTheGuide(at, from, until);
   const hours = along(until);
   const isNowShown = now >= from && now <= until;
@@ -93,10 +93,24 @@ const ProgrammeGuide = ({
       return;
     }
 
-    setView({ top: element.scrollTop, height: element.clientHeight || 800 });
     element.scrollLeft = Math.max(along(now - GUIDE_SIZES.looksBack), 0);
+    setView({
+      top: element.scrollTop,
+      left: element.scrollLeft,
+      height: element.clientHeight || 800,
+    });
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- placed once, as the guide opens; the viewer scrolls it from there
   }, []);
+
+  const rowTop = (index: number) => GUIDE_SIZES.ruler + index * GUIDE_SIZES.row;
+  const column = GUIDE_SIZES.inset + GUIDE_SIZES.channel + GUIDE_SIZES.gap;
+  const nowLine = isNowShown ? (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-accent [transition:left_1s_linear] motion-reduce:transition-none"
+      style={{ left: `${along(now).toString()}px` }}
+    />
+  ) : null;
 
   return (
     <div
@@ -107,25 +121,32 @@ const ProgrammeGuide = ({
       onScroll={(event) => {
         setView({
           top: event.currentTarget.scrollTop,
+          left: event.currentTarget.scrollLeft,
           height: event.currentTarget.clientHeight || 800,
         });
       }}
-      className={cn('v-programme-guide relative overflow-auto overscroll-contain', className)}
+      className={cn(
+        'v-programme-guide relative overflow-auto overscroll-contain rounded-[calc(64px*var(--round))] border border-border bg-raised [--guide-bg:var(--color-raised)] [scrollbar-width:thin]',
+        className,
+      )}
     >
       <div
         className="relative"
         style={{
-          width: `${(GUIDE_SIZES.channel + hours).toString()}px`,
-          height: `${(GUIDE_SIZES.ruler + channels.length * GUIDE_SIZES.row).toString()}px`,
+          width: `${(column + hours + GUIDE_SIZES.inset).toString()}px`,
+          height: `${(rowTop(channels.length) + GUIDE_SIZES.inset).toString()}px`,
         }}
       >
         <div
-          className="sticky top-0 z-20 flex bg-surface text-xs font-medium text-muted"
+          className="sticky top-0 z-30 flex bg-(--guide-bg) text-xs font-medium text-muted"
           style={{ height: `${GUIDE_SIZES.ruler.toString()}px` }}
         >
           <div
-            className="sticky start-0 z-20 flex shrink-0 items-center bg-surface ps-4"
-            style={{ width: `${GUIDE_SIZES.channel.toString()}px` }}
+            className="sticky start-0 z-20 flex shrink-0 items-center bg-(--guide-bg) after:pointer-events-none after:absolute after:inset-y-0 after:start-full after:w-3 after:[background:linear-gradient(to_right,var(--guide-bg),transparent)] rtl:after:[background:linear-gradient(to_left,var(--guide-bg),transparent)]"
+            style={{
+              width: `${column.toString()}px`,
+              paddingInlineStart: `${GUIDE_SIZES.inset.toString()}px`,
+            }}
           >
             <Button
               variant="secondary"
@@ -139,16 +160,34 @@ const ProgrammeGuide = ({
               {nowLabel}
             </Button>
           </div>
-          <div className="relative h-full shrink-0" style={{ width: `${hours.toString()}px` }}>
+          <div className="relative z-0 h-full shrink-0" style={{ width: `${hours.toString()}px` }}>
             {slots.map((slot) => (
               <span
                 key={slot}
-                className="absolute inset-y-0 flex items-center ps-5 tabular-nums"
+                data-under={along(slot) < view.left + GUIDE_SIZES.slotRoom ? '' : undefined}
+                className="absolute inset-y-0 flex items-center gap-2 tabular-nums [transition:opacity_0.15s_ease] data-under:opacity-0 motion-reduce:transition-none"
                 style={{ left: `${along(slot).toString()}px` }}
               >
+                <span aria-hidden="true" className="h-3 w-px bg-border" />
                 {timeOf(slot)}
               </span>
             ))}
+            {isNowShown ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 bottom-0 z-10 w-0.5 -translate-x-1/2 bg-accent [transition:left_1s_linear] motion-reduce:transition-none"
+                  style={{ left: `${along(now).toString()}px` }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1/2 z-10 -translate-1/2 rounded-[calc(20px*var(--round))] bg-accent px-2 py-1 text-[11px] leading-none font-semibold text-(--guide-on-accent) tabular-nums [box-shadow:var(--guide-playing-shadow)] [transition:left_1s_linear] motion-reduce:transition-none"
+                  style={{ left: `${along(now).toString()}px` }}
+                >
+                  {timeOf(now)}
+                </span>
+              </>
+            ) : null}
           </div>
         </div>
 
@@ -164,13 +203,18 @@ const ProgrammeGuide = ({
               aria-label={channel.name}
               className="absolute inset-x-0 flex"
               style={{
-                top: `${(GUIDE_SIZES.ruler + index * GUIDE_SIZES.row).toString()}px`,
-                height: `${(GUIDE_SIZES.row - GUIDE_SIZES.gap).toString()}px`,
+                top: `${rowTop(index).toString()}px`,
+                height: `${GUIDE_SIZES.row.toString()}px`,
               }}
             >
               <div
-                className="sticky start-0 z-10 shrink-0"
-                style={{ width: `${GUIDE_SIZES.channel.toString()}px` }}
+                className="sticky start-0 z-20 shrink-0 bg-(--guide-bg) after:pointer-events-none after:absolute after:inset-y-0 after:start-full after:w-3 after:[background:linear-gradient(to_right,var(--guide-bg),transparent)] rtl:after:[background:linear-gradient(to_left,var(--guide-bg),transparent)]"
+                style={{
+                  width: `${column.toString()}px`,
+                  paddingInlineStart: `${GUIDE_SIZES.inset.toString()}px`,
+                  paddingInlineEnd: `${GUIDE_SIZES.gap.toString()}px`,
+                  paddingBottom: `${GUIDE_SIZES.gap.toString()}px`,
+                }}
               >
                 <GuideChannelCell
                   channel={channel}
@@ -182,65 +226,62 @@ const ProgrammeGuide = ({
                   actions={channelActions?.(channel)}
                 />
               </div>
-              <div className="relative h-full shrink-0" style={{ width: `${hours.toString()}px` }}>
-                {shown.length === 0 ? (
-                  <GuideProgrammeBlock
-                    programme={null}
-                    left={along(isNowShown ? now : from) + GUIDE_SIZES.gap / 2}
-                    width={Math.max(hours - along(isNowShown ? now : from) - GUIDE_SIZES.gap, 0)}
-                    now={now}
-                    isPlaying={isPlaying}
-                    above=""
-                    label={noGuideLabel}
-                    onPress={() => {
-                      onChoose(channel.id);
-                    }}
-                  />
-                ) : (
-                  shown.map((programme) => {
-                    const isOn = programme.startsAt <= now && now < programme.endsAt;
+              <div
+                className="relative z-0 h-full shrink-0"
+                style={{ width: `${hours.toString()}px` }}
+              >
+                <div
+                  className="absolute inset-x-0 top-0"
+                  style={{ height: `${(GUIDE_SIZES.row - GUIDE_SIZES.gap).toString()}px` }}
+                >
+                  {shown.length === 0 ? (
+                    <GuideProgrammeBlock
+                      programme={null}
+                      left={along(isNowShown ? now : from)}
+                      width={Math.max(hours - along(isNowShown ? now : from), 0)}
+                      now={now}
+                      isPlaying={isPlaying}
+                      meta=""
+                      label={noGuideLabel}
+                      onPress={() => {
+                        onChoose(channel.id);
+                      }}
+                    />
+                  ) : (
+                    shown.map((programme) => {
+                      const isOn = programme.startsAt <= now && now < programme.endsAt;
+                      const when = `${timeOf(programme.startsAt)} – ${timeOf(programme.endsAt)}`;
 
-                    return (
-                      <GuideProgrammeBlock
-                        key={programme.id}
-                        programme={programme}
-                        left={along(programme.startsAt) + GUIDE_SIZES.gap / 2}
-                        width={Math.max(
-                          along(programme.endsAt) - along(programme.startsAt) - GUIDE_SIZES.gap,
-                          0,
-                        )}
-                        now={now}
-                        isPlaying={isPlaying && isOn}
-                        above={
-                          isOn
-                            ? timeLeftLabel(minutesLeft(now, programme.endsAt))
-                            : timeOf(programme.startsAt)
-                        }
-                        label={programme.title}
-                        onPress={() => {
-                          onChoose(channel.id);
-                        }}
-                      />
-                    );
-                  })
-                )}
+                      return (
+                        <GuideProgrammeBlock
+                          key={programme.id}
+                          programme={programme}
+                          left={along(programme.startsAt)}
+                          width={Math.max(
+                            along(programme.endsAt) - along(programme.startsAt) - GUIDE_SIZES.gap,
+                            0,
+                          )}
+                          now={now}
+                          isPlaying={isPlaying && isOn}
+                          meta={
+                            isOn
+                              ? `${when} · ${timeLeftLabel(minutesLeft(now, programme.endsAt))}`
+                              : when
+                          }
+                          label={programme.title}
+                          onPress={() => {
+                            onChoose(channel.id);
+                          }}
+                        />
+                      );
+                    })
+                  )}
+                </div>
+                {nowLine}
               </div>
             </div>
           );
         })}
-
-        {isNowShown ? (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 z-[5] w-0.5 -translate-x-1/2 bg-primary [transition:left_1s_linear] motion-reduce:transition-none"
-            style={{
-              top: `${(GUIDE_SIZES.ruler - 6).toString()}px`,
-              left: `${(GUIDE_SIZES.channel + along(now)).toString()}px`,
-            }}
-          >
-            <span className="absolute -top-1 left-1/2 size-3 -translate-x-1/2 rounded-full bg-primary [corner-shape:round]" />
-          </span>
-        ) : null}
       </div>
     </div>
   );

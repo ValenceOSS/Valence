@@ -15,16 +15,16 @@ describe('GuideProgrammeBlock', () => {
         width={200}
         now={2000}
         isPlaying={false}
-        above="19:30"
+        meta="19:30 – 20:30"
         label="Gotham Nights"
         onPress={onPress}
       />,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: '19:30, Gotham Nights' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Gotham Nights, 19:30 – 20:30' }));
 
     expect(onPress).toHaveBeenCalled();
-    expect(screen.getByText('19:30')).toBeInTheDocument();
+    expect(screen.getByText('19:30 – 20:30')).toBeInTheDocument();
   });
 
   it('shows how far through it is while it plays', () => {
@@ -35,7 +35,7 @@ describe('GuideProgrammeBlock', () => {
         width={200}
         now={250}
         isPlaying
-        above="1 min left"
+        meta="1 min left"
         label="Gotham Nights"
         onPress={vi.fn()}
       />,
@@ -52,7 +52,7 @@ describe('GuideProgrammeBlock', () => {
         width={200}
         now={0}
         isPlaying={false}
-        above=""
+        meta=""
         label="Live · no guide"
         onPress={vi.fn()}
       />,

@@ -84,21 +84,24 @@ describe('ProgrammeGuide', () => {
   it('says how long is left of what is on, and when the rest start', () => {
     render(guide());
 
-    expect(screen.getByRole('button', { name: '30 min left, Morning Tide' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '120m, The Long Field' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '12 min left, Gotham Nights' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Morning Tide, 60m – 120m · 30 min left' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'The Long Field, 120m – 210m' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Gotham Nights, 80m – 102m · 12 min left' }),
+    ).toBeInTheDocument();
   });
 
   it('fills what is playing and dims what has finished', () => {
     render(guide({ playingId: 'two' }));
 
     expect(
-      screen.getByRole('button', { name: '12 min left, Gotham Nights' }).parentElement,
+      screen.getByRole('button', { name: 'Gotham Nights, 80m – 102m · 12 min left' }).parentElement,
     ).toHaveAttribute('data-playing', '');
-    expect(screen.getByRole('button', { name: '30m, Late Desk' }).parentElement).toHaveAttribute(
-      'data-over',
-      '',
-    );
+    expect(
+      screen.getByRole('button', { name: 'Late Desk, 30m – 60m' }).parentElement,
+    ).toHaveAttribute('data-over', '');
     expect(
       screen.getByRole('group', { name: 'Northlight' }).querySelector('[data-playing]'),
     ).not.toBeNull();
@@ -120,7 +123,7 @@ describe('ProgrammeGuide', () => {
     render(guide({ onChoose, watchLabel: (name) => `Play ${name}` }));
 
     fireEvent.click(screen.getByRole('button', { name: 'Play Northlight' }));
-    fireEvent.click(screen.getByRole('button', { name: '120m, The Long Field' }));
+    fireEvent.click(screen.getByRole('button', { name: 'The Long Field, 120m – 210m' }));
     fireEvent.click(screen.getByRole('button', { name: 'Live · no guide' }));
 
     expect(onChoose.mock.calls).toEqual([['two'], ['one'], ['news']]);
@@ -132,18 +135,36 @@ describe('ProgrammeGuide', () => {
     expect(screen.getByText('Keep Harbour One')).toBeInTheDocument();
   });
 
-  it('marks the time now with a line through the rows', () => {
+  it('marks the time now with a line through the rows, and the time on the ruler', () => {
     const { container } = render(guide());
+    const lines = container.querySelectorAll('.bg-accent.w-0\\.5');
 
-    expect(container.querySelector('.bg-primary.w-0\\.5')).toHaveStyle({
-      left: `${(GUIDE_SIZES.channel + 1.5 * GUIDE_SIZES.hour).toString()}px`,
-    });
+    expect(lines.length).toBe(CHANNELS.length + 1);
+    expect(lines[0]).toHaveStyle({ left: `${(1.5 * GUIDE_SIZES.hour).toString()}px` });
+    expect(screen.getAllByText('90m').length).toBeGreaterThan(0);
   });
 
   it('marks no time when now is outside the hours shown', () => {
     const { container } = render(guide({ now: 10 * 60 * MINUTE_MS }));
 
-    expect(container.querySelector('.bg-primary.w-0\\.5')).toBeNull();
+    expect(container.querySelector('.bg-accent.w-0\\.5')).toBeNull();
+  });
+
+  it('fades a time on the ruler as it scrolls under the channels', () => {
+    render(guide());
+
+    const region = screen.getByRole('region', { name: 'Guide' });
+
+    expect(screen.getByText('0m').closest('[data-under]')).not.toBeNull();
+    expect(screen.getByText('180m').closest('[data-under]')).toBeNull();
+
+    Object.defineProperty(region, 'scrollLeft', {
+      value: 3 * GUIDE_SIZES.hour,
+      configurable: true,
+    });
+    fireEvent.scroll(region);
+
+    expect(screen.getByText('180m').closest('[data-under]')).not.toBeNull();
   });
 
   it('opens a little before now, and scrolls back to now when asked', () => {
