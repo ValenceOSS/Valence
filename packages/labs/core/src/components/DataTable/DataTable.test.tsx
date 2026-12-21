@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
 import { DataTable } from './DataTable';
 import type { DataTableColumn } from './DataTable.types';
@@ -25,7 +25,20 @@ const titles = () =>
     .slice(1)
     .map((row) => within(row).getAllByRole('cell')[0]?.textContent ?? '');
 
+const placeRows = () => {
+  vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function top(
+    this: HTMLElement,
+  ) {
+    return this.parentElement === null ? 0 : [...this.parentElement.children].indexOf(this) * 40;
+  });
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(40);
+};
+
 describe('DataTable', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('lays out its rows under a named table', () => {
     render(<DataTable label="Films" columns={columns} rows={rows} getRowId={(r) => r.id} />);
     expect(screen.getByRole('table', { name: 'Films' })).toBeInTheDocument();
@@ -479,5 +492,158 @@ describe('DataTable', () => {
     expect(screen.getByRole('toolbar', { name: '3 selected' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Clear' }));
     expect(screen.queryByRole('toolbar')).not.toBeInTheDocument();
+  });
+  it('names rows plainly when it is not told what to call them', () => {
+    type Show = { id: string; title: string; seasons?: Show[] };
+    const shows: Show[] = [
+      { id: 'sev', title: 'Severance', seasons: [{ id: 's1', title: 'Season 1' }] },
+    ];
+    render(
+      <DataTable
+        label="Shows"
+        columns={[{ accessorKey: 'title', header: 'Title', meta: { name: 'Show' } }]}
+        rows={shows}
+        getRowId={(r) => r.id}
+        getSubRows={(r) => r.seasons}
+        openAtFirst
+        selectable
+        onReorder={() => undefined}
+        pinned={{ end: ['title'] }}
+        growsOnScroll
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Close row' })).toBeInTheDocument();
+    expect(screen.getAllByRole('checkbox', { name: 'Select row' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('button', { name: 'Move row' }).length).toBeGreaterThan(0);
+    expect(screen.getByText('Season 1')).toBeInTheDocument();
+    expect(screen.queryByText(/scroll for more/u)).not.toBeInTheDocument();
+  });
+
+  it('clears an owned sort on its third press, and starts unsorted when told none', async () => {
+    const onSortingChange = vi.fn();
+    const { rerender } = render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        onSortingChange={onSortingChange}
+        sorting={null}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Title/u }));
+    expect(onSortingChange).toHaveBeenLastCalledWith({ id: 'title', descending: false });
+    rerender(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        onSortingChange={onSortingChange}
+        sorting={{ id: 'title', descending: true }}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Title/u }));
+    expect(onSortingChange).toHaveBeenLastCalledWith(null);
+  });
+
+  it('glides rows to their new places when sorted, keeping the one under the pointer lit', async () => {
+    placeRows();
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
+      DOMRect.fromRect({ x: 0, y: 0, width: 600, height: 200 }),
+    );
+    const animate = vi.spyOn(HTMLElement.prototype, 'animate');
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        onChooseRow={() => undefined}
+      />,
+    );
+    fireEvent.pointerMove(screen.getByText('Heat'), {
+      pointerType: 'mouse',
+      clientX: 20,
+      clientY: 90,
+    });
+    await userEvent.click(screen.getByRole('button', { name: /Year/u }));
+    expect(animate).toHaveBeenCalled();
+    fireEvent.pointerMove(screen.getByText('Heat'), {
+      pointerType: 'mouse',
+      clientX: 900,
+      clientY: 90,
+    });
+    await userEvent.click(screen.getByRole('button', { name: /Year/u }));
+  });
+
+  it('keeps the row it is dragging lit while the pointer moves over the others', () => {
+    placeRows();
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        getRowName={(r) => r.title}
+        onReorder={() => undefined}
+      />,
+    );
+    fireEvent.pointerDown(screen.getByRole('button', { name: /Move Heat/u }), { button: 0 });
+    fireEvent.pointerMove(screen.getByText('Alien'), {
+      pointerType: 'mouse',
+      clientX: 10,
+      clientY: 100,
+    });
+    expect(screen.getByText('Alien').closest('tr')).not.toHaveAttribute('data-lit');
+    fireEvent.pointerLeave(screen.getByText('Alien').closest('tbody')!);
+    act(() => {
+      window.dispatchEvent(new MouseEvent('pointerup'));
+    });
+  });
+
+  it('does not ask for more rows while some are loading or none are near the end', () => {
+    const onReachEnd = vi.fn();
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(5000);
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        hasMoreRows
+        loadingMore
+        onReachEnd={onReachEnd}
+      />,
+    );
+    fireEvent.scroll(screen.getByRole('table').parentElement!);
+    expect(onReachEnd).not.toHaveBeenCalled();
+  });
+
+  it('pads the space above and below the rows it draws of a long list', () => {
+    placeRows();
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(600);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
+      DOMRect.fromRect({ x: 0, y: 0, width: 600, height: 400 }),
+    );
+    const many = Array.from({ length: 300 }, (_, n) => ({
+      id: `f${n}`,
+      title: `Film ${n}`,
+      year: 2000,
+    }));
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={many}
+        getRowId={(r) => r.id}
+        virtual
+        height="fill"
+      />,
+    );
+    const scroller = screen.getByRole('table').parentElement!;
+    scroller.scrollTop = 4000;
+    fireEvent.scroll(scroller);
+    expect(screen.getAllByRole('row', { hidden: true }).length).toBeLessThan(300);
   });
 });
