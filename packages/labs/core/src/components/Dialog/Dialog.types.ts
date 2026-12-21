@@ -4,7 +4,7 @@ type DialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   children: ReactNode;
-  size?: 'default' | 'stage' | 'cover' | undefined;
+  size?: 'default' | 'stage' | 'cover' | 'full' | undefined;
   edge?: string | undefined;
   holdsOutsideClicks?: boolean | undefined;
   instant?: boolean | undefined;

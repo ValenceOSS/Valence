@@ -60,6 +60,9 @@ import { ResizablePage } from '@ValenceLabsSite/pages/ResizablePage';
 import { AvatarPage } from '@ValenceLabsSite/pages/AvatarPage';
 import { DataTablePage } from '@ValenceLabsSite/pages/DataTablePage';
 import { RailCardPage } from '@ValenceLabsSite/pages/RailCardPage';
+import { PhotoGridPage } from '@ValenceLabsSite/pages/PhotoGridPage';
+import { PhotoViewerPage } from '@ValenceLabsSite/pages/PhotoViewerPage';
+import { AlbumCardPage } from '@ValenceLabsSite/pages/AlbumCardPage';
 import { RailPage } from '@ValenceLabsSite/pages/RailPage';
 import { ShareBarPage } from '@ValenceLabsSite/pages/ShareBarPage';
 import { AreaChartPage } from '@ValenceLabsSite/pages/AreaChartPage';
@@ -144,6 +147,9 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   sparkline: SparklinePage,
   'share-bar': ShareBarPage,
   'rail-card': RailCardPage,
+  'photo-grid': PhotoGridPage,
+  'photo-viewer': PhotoViewerPage,
+  'album-card': AlbumCardPage,
   typography: TypographyPage,
   'text-area': TextAreaPage,
   'number-field': NumberFieldPage,
@@ -170,6 +176,7 @@ const EXTRA: Readonly<Record<string, readonly string[]>> = {
   collapsible: ['Collapsible', 'Accordion'],
   stepper: ['Stepper'],
   slider: ['Slider'],
+  'photo-grid': ['PhotoGrid', 'PhotoMoment', 'PhotoTile'],
 };
 
 const foldersOf = (slug: string) =>
