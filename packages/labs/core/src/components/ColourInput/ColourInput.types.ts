@@ -15,6 +15,6 @@ type ColourInputProps = {
   'aria-label'?: string;
 };
 
-type Hsv = { h: number; s: number; v: number };
+type Hsv = { hue: number; saturation: number; brightness: number };
 
 export type { ColourInputProps, Hsv };

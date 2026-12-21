@@ -1,6 +1,6 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { clamp } from '@ValenceLabs/core/components/ColourInput/clamp';
-import { toHex } from '@ValenceLabs/core/components/ColourInput/toHex';
+import { hexOfHsv } from '@ValenceCore/functions/hexOfHsv';
 import type { Hsv } from '@ValenceLabs/core/components/ColourInput/ColourInput.types';
 
 type ColourAreaProps = {
@@ -18,21 +18,21 @@ const ColourArea = ({ hsv, onChange, label, disabled }: ColourAreaProps) => {
     if (r === undefined) return;
     onChange({
       ...hsv,
-      s: clamp((e.clientX - r.left) / r.width),
-      v: clamp(1 - (e.clientY - r.top) / r.height),
+      saturation: clamp((e.clientX - r.left) / r.width),
+      brightness: clamp(1 - (e.clientY - r.top) / r.height),
     });
   };
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
     const step = e.shiftKey ? 0.1 : 0.01;
     const moves: Record<string, Partial<Hsv>> = {
-      ArrowLeft: { s: clamp(hsv.s - step) },
-      ArrowRight: { s: clamp(hsv.s + step) },
-      ArrowUp: { v: clamp(hsv.v + step) },
-      ArrowDown: { v: clamp(hsv.v - step) },
-      Home: { s: 0 },
-      End: { s: 1 },
-      PageUp: { v: 1 },
-      PageDown: { v: 0 },
+      ArrowLeft: { saturation: clamp(hsv.saturation - step) },
+      ArrowRight: { saturation: clamp(hsv.saturation + step) },
+      ArrowUp: { brightness: clamp(hsv.brightness + step) },
+      ArrowDown: { brightness: clamp(hsv.brightness - step) },
+      Home: { saturation: 0 },
+      End: { saturation: 1 },
+      PageUp: { brightness: 1 },
+      PageDown: { brightness: 0 },
     };
     const move = moves[e.key];
     if (move === undefined) return;
@@ -44,7 +44,7 @@ const ColourArea = ({ hsv, onChange, label, disabled }: ColourAreaProps) => {
       className="relative h-40 rounded-[calc(30px*var(--round))] bg-hue bg-[linear-gradient(to_top,var(--color-black),transparent),linear-gradient(to_right,var(--color-white),transparent)] touch-none cursor-crosshair"
       ref={(el) => {
         box.current = el;
-        el?.style.setProperty('--hue', String(hsv.h));
+        el?.style.setProperty('--hue', String(hsv.hue));
       }}
       onPointerDown={(e) => {
         if (disabled) return;
@@ -63,13 +63,13 @@ const ColourArea = ({ hsv, onChange, label, disabled }: ColourAreaProps) => {
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={Math.round(hsv.s * 100)}
-        aria-valuetext={`Saturation ${Math.round(hsv.s * 100)}%, brightness ${Math.round(hsv.v * 100)}%`}
+        aria-valuenow={Math.round(hsv.saturation * 100)}
+        aria-valuetext={`Saturation ${Math.round(hsv.saturation * 100)}%, brightness ${Math.round(hsv.brightness * 100)}%`}
         onKeyDown={key}
         style={{
-          left: `${hsv.s * 100}%`,
-          top: `${(1 - hsv.v) * 100}%`,
-          backgroundColor: toHex(hsv),
+          left: `${hsv.saturation * 100}%`,
+          top: `${(1 - hsv.brightness) * 100}%`,
+          backgroundColor: hexOfHsv(hsv.hue, hsv.saturation, hsv.brightness),
         }}
       />
     </div>

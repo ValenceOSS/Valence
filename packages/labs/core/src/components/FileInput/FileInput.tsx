@@ -7,8 +7,8 @@ import { useWidthMorph } from '@ValenceLabs/core/components/Button/useWidthMorph
 import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
 import { inputGroupStyles } from '@ValenceLabs/core/components/InputGroup/inputGroupStyles';
 import { accepts } from './accepts';
+import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { filesOf } from './filesOf';
-import { sizeOf } from './sizeOf';
 import type { FileInputProps } from './FileInput.types';
 import '@ValenceLabs/core/components/Button/button.css';
 import '@ValenceLabs/core/components/Input/input.css';
@@ -191,7 +191,7 @@ const FileInput = ({
               )}
               <span className="truncate">{f.webkitRelativePath || f.name}</span>
               <span className="flex-none text-[length:calc(var(--fs)*0.88)] text-muted tabular-nums">
-                {going ? percent(p) : sizeOf(f.size)}
+                {going ? percent(p) : formatBytes(f.size)}
               </span>
               <Button
                 size="xs"
@@ -283,7 +283,7 @@ const FileInput = ({
             </span>
           ) : shown === null || files.length > 1 || loading ? null : (
             <span className="flex-none text-[length:calc(var(--fs)*0.88)] text-muted tabular-nums">
-              {sizeOf(files[0]?.size ?? 0)}
+              {formatBytes(files[0]?.size ?? 0)}
             </span>
           )}
         </label>
