@@ -5,10 +5,11 @@ name: 'Deploy: Phone app to TestFlight'
 # Started by hand only, for now: a TestFlight build is something somebody decides to send rather
 # than something every push wants.
 #
-# It runs on the Macs the repository variable APPLE_RUNNER names by their label, such as
-# valence-apple for the maintainers' own, and on GitHub's macOS image where that is not set. A Mac
-# of our own needs Xcode 27.3 (27C47) at /Applications/Xcode_27.3.app, and fastlane and CocoaPods from
-# Homebrew, which the job checks for before it builds.
+# It runs on the Mac the repository variable FAST_MAC_RUNNER names by its label, valence-fast for
+# the faster of the maintainers' Macs, since the phone app is the bigger build, and on GitHub's
+# macOS image where that is not set. A Mac of our own needs Xcode 27.3 (27C47) at
+# /Applications/Xcode_27.3.app, and fastlane and CocoaPods from Homebrew, which the job checks for
+# before it builds.
 #
 # The build runs here rather than on Expo's cloud, so it never waits in their queue. EAS is still
 # asked for two things, both in a few seconds: the signing certificate and provisioning profile it
@@ -76,7 +77,7 @@ jobs:
   testflight:
     name: Build and send to TestFlight
     if: github.repository == 'ValenceOSS/Valence'
-    runs-on: ${{ vars.APPLE_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.FAST_MAC_RUNNER || 'macos-26' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

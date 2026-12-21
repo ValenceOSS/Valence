@@ -8,6 +8,10 @@ name: 'Build: Desktop app'
 # a release and when somebody starts it, and on nothing else: four runners, one of them a macOS one,
 # is not a cost every pull request should carry.
 #
+# The macOS row runs on the Mac the repository variable FAST_MAC_RUNNER names by its label,
+# valence-fast for the faster of the maintainers' Macs, and on GitHub's macOS image where that is not
+# set.
+#
 # It builds; it does not publish. release.yml takes what it produced and hangs it on the release, and
 # desktop-dev.yml hangs a dev channel build on the dev channel's.
 #
@@ -113,7 +117,7 @@ jobs:
       - id: chosen
         env:
           ASKED: ${{ github.event_name == 'workflow_dispatch' && format('{0},{1},{2}', inputs.windows && 'Windows' || '', inputs.macos && 'macOS' || '', inputs.linux && 'Linux' || '') || inputs.platforms }}
-          MAC_RUNNER: ${{ vars.DESKTOP_MAC_RUNNER || 'macos-26' }}
+          MAC_RUNNER: ${{ vars.FAST_MAC_RUNNER || 'macos-26' }}
         run: |
           include=$(jq -c --arg asked "$ASKED" --arg mac "$MAC_RUNNER" '
             ($asked | split(",") | map(select(. != ""))) as $wanted
