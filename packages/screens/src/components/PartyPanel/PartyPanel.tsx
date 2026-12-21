@@ -537,7 +537,7 @@ const PartyPanel = ({
 
         {!isHost ? null : (
           <TabPanel value="settings" className="flex flex-col gap-4">
-            <List inset>
+            <List>
               {[
                 {
                   id: 'playPause',
