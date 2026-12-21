@@ -16,6 +16,7 @@
     "@valence/core": "workspace:*",
     "@valence/labs-core": "workspace:*",
     "@valence/labs-graphs": "workspace:*",
+    "@valence/labs-screens": "workspace:*",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "4.6.7"

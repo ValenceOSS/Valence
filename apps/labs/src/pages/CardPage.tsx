@@ -14,6 +14,7 @@ import { CardStat } from '@ValenceLabs/graphs/components/CardStat/CardStat';
 import { ShareBar } from '@ValenceLabs/core/components/ShareBar/ShareBar';
 import { Select } from '@ValenceLabs/core/components/Select/Select';
 import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import '@ValenceLabs/screens/admin/admin.css';
 import './admin-lab.css';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { Tab } from '@ValenceLabs/core/components/Tab/Tab';

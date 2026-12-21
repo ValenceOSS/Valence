@@ -5,8 +5,9 @@ import { Section } from '@ValenceLabsSite/lab/Section';
 import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
 import { PreviewCardGroup } from '@ValenceLabs/core/components/PreviewCardGroup/PreviewCardGroup';
 import { FILMS } from '@ValenceLabsSite/pages/media/FILMS';
-import { TitlePreview } from '@ValenceLabsSite/pages/media/TitlePreview';
-import '@ValenceLabsSite/pages/media/media.css';
+import { TitlePreview } from '@ValenceLabs/screens/media/TitlePreview';
+import '@ValenceLabs/screens/media/media.css';
+import './media-lab.css';
 
 const Shelf = () => (
   <div className="mx-pc-shelf">

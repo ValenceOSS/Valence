@@ -12023,6 +12023,136 @@
     "context": "Asked in Kodi before the add-on signs out."
   },
   {
+    "handler": "labsScreens.admin.aboutGraphics",
+    "text": "About graphics",
+    "context": "The info button beside the graphics card figure in the admin overview, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.aboutMemory",
+    "text": "About memory",
+    "context": "The info button beside the memory figure in the admin overview, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.aboutNetwork",
+    "text": "About network",
+    "context": "The info button beside the network figure in the admin overview, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.aboutProcessor",
+    "text": "About CPU",
+    "context": "The info button beside the CPU figure in the admin overview, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.aboutStorage",
+    "text": "About storage",
+    "context": "The info button beside the disk figure in the admin overview, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.checkIt",
+    "text": "Check it",
+    "context": "The status of a sign-in from a new device in the admin overview’s recent activity, asking an administrator to look at it, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.count.streaming.one",
+    "text": "{count} streaming",
+    "context": "A badge in the admin header, in the Valence Labs screens. {count} is how many streams are playing now."
+  },
+  {
+    "handler": "labsScreens.admin.count.streaming.other",
+    "text": "{count} streaming",
+    "context": "A badge in the admin header, in the Valence Labs screens. {count} is how many streams are playing now."
+  },
+  {
+    "handler": "labsScreens.admin.diskReadsOverTheLastMinute",
+    "text": "Disk reads over the last minute",
+    "context": "What the small chart under the disk figure shows, for a screen reader, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.graphicsOverTheLastMinute",
+    "text": "Graphics usage over the last minute",
+    "context": "What the small chart under the graphics card figure shows, for a screen reader, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.listenedTo",
+    "text": "Listened to",
+    "context": "What somebody did, before the album’s name, in the admin overview’s recent activity, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.memoryOverTheLastMinute",
+    "text": "Memory usage over the last minute",
+    "context": "What the small chart under the memory figure shows, for a screen reader, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.mostStreamsAtOnce",
+    "text": "Most streams at once",
+    "context": "Under the largest number of streams playing at the same time in the chosen range, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.networkOverTheLastMinute",
+    "text": "Network traffic over the last minute",
+    "context": "What the small chart under the network figure shows, for a screen reader, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.peakAt",
+    "text": "Peak, {when}",
+    "context": "Under the highest server load in the chosen range, in the Valence Labs screens. {when} is the day and time it was reached."
+  },
+  {
+    "handler": "labsScreens.admin.recentActivity",
+    "text": "Recent activity",
+    "context": "The title of the admin overview’s table of what people did lately, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.searchPeopleTitlesAndSettings",
+    "text": "Search people, titles and settings",
+    "context": "The placeholder in the admin area’s search field, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.admin.serverLoadOverTime",
+    "text": "Server load over time",
+    "context": "What the server load chart shows, for a screen reader, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.castAndCrew",
+    "text": "Cast and crew",
+    "context": "The link beside the cast row on a title’s page that opens everybody who worked on it, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.count.filmsInYourLibrary.one",
+    "text": "{count} of their films is in your library.",
+    "context": "Under the row of one director’s films on the home screen, in the Valence Labs screens. {count} is how many of their films the library holds."
+  },
+  {
+    "handler": "labsScreens.count.filmsInYourLibrary.other",
+    "text": "{count} of their films are in your library.",
+    "context": "Under the row of one director’s films on the home screen, in the Valence Labs screens. {count} is how many of their films the library holds."
+  },
+  {
+    "handler": "labsScreens.directedByName",
+    "text": "Directed by {name}",
+    "context": "The title of a row of films by one director on the home screen, in the Valence Labs screens. {name} is the director."
+  },
+  {
+    "handler": "labsScreens.pausePreview",
+    "text": "Pause preview",
+    "context": "The button that pauses a title’s moving preview on its card, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.playPreview",
+    "text": "Play preview",
+    "context": "The button that plays a title’s paused preview again on its card, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.quickActions",
+    "text": "Quick actions",
+    "context": "The name of the row of small buttons at the end of the home screen’s header, in the Valence Labs screens."
+  },
+  {
+    "handler": "labsScreens.surpriseMe",
+    "text": "Surprise me",
+    "context": "The button that plays something picked at random from the library, in the Valence Labs screens."
+  },
+  {
     "handler": "native.captionTextStyle.avenirNextCondensed",
     "text": "Avenir Next Condensed",
     "context": "The name of a font installed on Apple devices, asked for by name to draw the Condensed caption font. Normally left as it is, since it names the font."
