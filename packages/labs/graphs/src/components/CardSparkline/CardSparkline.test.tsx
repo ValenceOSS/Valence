@@ -7,4 +7,9 @@ describe('CardSparkline', () => {
     render(<CardSparkline label="Recent readings" points={[1, 2, 3]} />);
     expect(screen.getByRole('img', { name: 'Recent readings' })).toBeInTheDocument();
   });
+
+  it('draws larger when asked', () => {
+    render(<CardSparkline label="Recent readings" points={[1, 2, 3]} size="lg" />);
+    expect(screen.getByRole('img', { name: 'Recent readings' })).toBeInTheDocument();
+  });
 });

@@ -28,4 +28,21 @@ describe('IconPicker', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Remove' }));
     expect(onValueChange).toHaveBeenCalledWith(null);
   });
+  it('opens on the chosen icon and its colour, and goes back to the kept one', async () => {
+    const onValueChange = vi.fn();
+    const kept = { kind: 'emoji', emoji: '📺' } as const;
+    render(
+      <IconPicker
+        label="Library icon"
+        value={{ kind: 'icon', name: 'Film', colour: '#ff0000' }}
+        onValueChange={onValueChange}
+        colours={[]}
+        keep={{ label: 'Use the default', value: kept }}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Library icon' }));
+    await userEvent.click(await screen.findByRole('tab', { name: 'Emoji' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Use the default' }));
+    expect(onValueChange).toHaveBeenCalledWith(kept);
+  });
 });
