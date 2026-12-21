@@ -11,9 +11,9 @@ import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
 import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
 import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
 import { ColourArea } from '@ValenceLabs/core/components/ColourInput/components/ColourArea/ColourArea';
+import { hexOfHsv } from '@ValenceCore/functions/hexOfHsv';
+import { hsvOf } from '@ValenceCore/functions/hsvOf';
 import { parseHex } from './parseHex';
-import { toHex } from './toHex';
-import { toHsv } from './toHsv';
 import type { Hsv, ColourInputProps } from './ColourInput.types';
 import { BLACK } from './BLACK';
 import { STARTING_COLOUR } from './STARTING_COLOUR';
@@ -47,7 +47,7 @@ const ColourInput = ({
   const shape = shapeProp ?? group?.shape ?? 'rounded';
   const [inner, setInner] = useState(() => parseHex(defaultValue) ?? BLACK);
   const value = parseHex(valueProp ?? inner) ?? BLACK;
-  const [hsv, setHsv] = useState<Hsv>(() => toHsv(value));
+  const [hsv, setHsv] = useState<Hsv>(() => hsvOf(value));
   const [draft, setDraft] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [box, setBox] = useState<HTMLSpanElement | null>(null);
@@ -57,7 +57,7 @@ const ColourInput = ({
   const [seenValue, setSeenValue] = useState(value);
   if (value !== seenValue) {
     setSeenValue(value);
-    if (toHex(hsv) !== value) setHsv(toHsv(value));
+    if (hexOfHsv(hsv.hue, hsv.saturation, hsv.brightness) !== value) setHsv(hsvOf(value));
   }
   const commit = (hex: string) => {
     setInner(hex);
@@ -65,10 +65,10 @@ const ColourInput = ({
   };
   const fromHsv = (next: Hsv) => {
     setHsv(next);
-    commit(toHex(next));
+    commit(hexOfHsv(next.hue, next.saturation, next.brightness));
   };
   const fromHex = (hex: string) => {
-    setHsv(toHsv(hex));
+    setHsv(hsvOf(hex));
     commit(hex);
   };
   useLayoutEffect(() => {
@@ -182,8 +182,8 @@ const ColourInput = ({
                 className="flex-1 min-w-0 [--bar:12px] [--kw:20px] [--kh:20px] [&_.v-slider-track::before]:[background:var(--colour-hue)] [&_.v-slider-track::before]:[box-shadow:inset_0_0_0_1px_var(--colour-hue-edge)] [&_.v-slider-fill]:hidden [&_.v-slider-control:hover_.v-slider-track::before]:[scale:1] [&_.v-slider-knob]:[box-shadow:0_0_0_2.5px_var(--color-white),0_0_0_3.5px_var(--colour-thumb-ring),0_2px_6px_var(--colour-thumb-shadow)] [&_.v-slider-knob]:bg-transparent"
                 aria-label="Hue"
                 max={359}
-                value={Math.round(hsv.h)}
-                onValueChange={(h) => fromHsv({ ...hsv, h })}
+                value={Math.round(hsv.hue)}
+                onValueChange={(hue) => fromHsv({ ...hsv, hue })}
               />
               {dropper === undefined ? null : (
                 <Button

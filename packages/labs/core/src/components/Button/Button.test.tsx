@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Play } from '@keyline-icons/react';
 import { describe, expect, it, vi } from 'vitest';
+import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
 import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { ButtonSplit } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
@@ -79,5 +80,32 @@ describe('Button', () => {
       </Button>,
     );
     expect(screen.getByText('99+')).toBeInTheDocument();
+  });
+  it('speaks its count and progress with its label when it is only an icon', () => {
+    const { rerender } = render(<Button icon={Play} label="Inbox" count={120} progress={42} />);
+    expect(screen.getByRole('button', { name: 'Inbox, 120 new, Watched 42%' })).toBeInTheDocument();
+    expect(screen.getByText('99+')).toBeInTheDocument();
+    rerender(<Button icon={Play} label="Inbox" count={3} countLabel="3 unread" tooltip={false} />);
+    expect(screen.getByRole('button', { name: 'Inbox, 3 unread' })).toBeInTheDocument();
+  });
+
+  it('shows a dashed outline, an avatar, and a second face to swap to', () => {
+    const { container } = render(
+      <InputGroup size="sm" shape="pill">
+        <Button variant="dashed" avatar={{ name: 'Ada' }} swap="Go" shadow loading>
+          Play
+        </Button>
+      </InputGroup>,
+    );
+    const button = screen.getByRole('button', { name: /Play/u });
+    expect(button).toHaveAttribute('data-size', 'sm');
+    expect(button).toHaveAttribute('data-swap');
+    expect(container.querySelector('[data-slot="dash"]')).toBeInTheDocument();
+  });
+
+  it('asks to be held down before it acts, and says so', () => {
+    render(<Button hold={{ onConfirm: vi.fn(), done: 'Deleted' }}>Delete</Button>);
+    expect(screen.getByText('Press and hold to confirm.')).toBeInTheDocument();
+    expect(screen.getByText('Deleted')).toBeInTheDocument();
   });
 });

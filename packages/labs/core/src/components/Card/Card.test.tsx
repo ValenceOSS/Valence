@@ -28,4 +28,25 @@ describe('Card', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open Heat' }));
     expect(onPress).toHaveBeenCalledOnce();
   });
+  it('takes every look and padding, with tabs, compact or highlighted', () => {
+    for (const look of ['shell', 'raised', 'glass', 'well', 'plain'] as const)
+      for (const padding of ['none', 'sm', 'md', 'lg'] as const) {
+        const { unmount } = render(
+          <Card
+            look={look}
+            padding={padding}
+            title="Storage"
+            tabs={<span>Tabs</span>}
+            compact
+            highlighted
+          >
+            Body
+          </Card>,
+        );
+        expect(screen.getByText('Tabs')).toBeInTheDocument();
+        unmount();
+      }
+    render(<Card label="Plain">Body</Card>);
+    expect(screen.getByText('Body')).toBeInTheDocument();
+  });
 });

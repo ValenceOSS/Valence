@@ -12,4 +12,9 @@ describe('ChartTipRow', () => {
     expect(screen.getByText('Plays')).toBeInTheDocument();
     expect(screen.getByText('12')).toBeInTheDocument();
   });
+
+  it('leaves out the swatch of a series with no colour', () => {
+    const { container } = render(<ChartTipRow label="Plays">12</ChartTipRow>);
+    expect(container.querySelector('.rounded-\\[50\\%\\]')).toBeNull();
+  });
 });

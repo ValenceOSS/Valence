@@ -9,10 +9,12 @@ describe('ChartFigures', () => {
         figures={[
           { label: 'Peak', value: '42 Mbps' },
           { label: 'Average', value: '18 Mbps', align: 'end' },
+          { label: 'Low', value: '3 Mbps', align: 'center' },
         ]}
       />,
     );
     expect(screen.getByText('Peak')).toBeInTheDocument();
     expect(screen.getByText('18 Mbps')).toBeInTheDocument();
+    expect(screen.getByText('Low').parentElement).toHaveAttribute('data-align', 'center');
   });
 });
