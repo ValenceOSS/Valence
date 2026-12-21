@@ -1,6 +1,7 @@
-import { HomeScreen } from '@ValenceLabsSite/pages/media/HomeScreen';
+import { HomeScreen } from '@ValenceLabs/screens/media/HomeScreen';
+import { HOME } from '@ValenceLabsSite/pages/media/HOME';
 
-const ScreenHomePage = () => <HomeScreen />;
+const ScreenHomePage = () => <HomeScreen {...HOME} />;
 ScreenHomePage.displayName = 'ScreenHomePage';
 
 export { ScreenHomePage };

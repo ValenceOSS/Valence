@@ -1,5 +1,5 @@
 import { art } from './art';
-import type { Film } from './Film.types';
+import type { Film } from '@ValenceLabs/screens/media/Film.types';
 
 const FILMS: readonly Film[] = [
   {
@@ -17,6 +17,7 @@ const FILMS: readonly Film[] = [
     poster: art('interstellar-poster-w640.webp'),
     backdrop: art('interstellar-backdrop-w1280.webp'),
     director: 'Christopher Nolan',
+    href: '#/screen-title',
     watched: 42,
     position: '1:11:20',
     left: '1h 37m left',
@@ -36,6 +37,9 @@ const FILMS: readonly Film[] = [
     poster: art('dune-part-two-poster-w640.webp'),
     backdrop: art('dune-part-two-backdrop-w1280.webp'),
     director: 'Denis Villeneuve',
+    directorAbout:
+      'Canadian director of Arrival, Sicario and both parts of Dune. 4 of his films are in your library.',
+    href: '#/screen-title',
     watched: 71,
     position: '1:58:04',
     left: '48m left',
@@ -55,6 +59,9 @@ const FILMS: readonly Film[] = [
     poster: art('blade-runner-2049-poster-w640.webp'),
     backdrop: art('blade-runner-2049-backdrop-w1280.webp'),
     director: 'Denis Villeneuve',
+    directorAbout:
+      'Canadian director of Arrival, Sicario and both parts of Dune. 4 of his films are in your library.',
+    href: '#/screen-title',
     watched: 18,
     position: '29:31',
     left: '2h 14m left',
@@ -74,6 +81,9 @@ const FILMS: readonly Film[] = [
     poster: art('arrival-poster-w640.webp'),
     backdrop: art('arrival-poster-w640.webp'),
     director: 'Denis Villeneuve',
+    directorAbout:
+      'Canadian director of Arrival, Sicario and both parts of Dune. 4 of his films are in your library.',
+    href: '#/screen-title',
   },
   {
     id: 'inception',
@@ -90,6 +100,7 @@ const FILMS: readonly Film[] = [
     poster: art('inception-poster-w640.webp'),
     backdrop: art('inception-poster-w640.webp'),
     director: 'Christopher Nolan',
+    href: '#/screen-title',
     watched: 63,
     position: '1:33:12',
     left: '55m left',
@@ -109,6 +120,7 @@ const FILMS: readonly Film[] = [
     poster: art('oppenheimer-poster-w640.webp'),
     backdrop: art('oppenheimer-poster-w640.webp'),
     director: 'Christopher Nolan',
+    href: '#/screen-title',
   },
   {
     id: 'parasite',
@@ -125,6 +137,7 @@ const FILMS: readonly Film[] = [
     poster: art('parasite-poster-w640.webp'),
     backdrop: art('parasite-poster-w640.webp'),
     director: 'Bong Joon-ho',
+    href: '#/screen-title',
   },
   {
     id: 'the-dark-knight',
@@ -141,6 +154,7 @@ const FILMS: readonly Film[] = [
     poster: art('the-dark-knight-poster-w640.webp'),
     backdrop: art('the-dark-knight-poster-w640.webp'),
     director: 'Christopher Nolan',
+    href: '#/screen-title',
     watched: 9,
     position: '13:44',
     left: '2h 18m left',
@@ -160,6 +174,7 @@ const FILMS: readonly Film[] = [
     poster: art('fight-club-poster-w640.webp'),
     backdrop: art('fight-club-poster-w640.webp'),
     director: 'David Fincher',
+    href: '#/screen-title',
   },
 ];
 

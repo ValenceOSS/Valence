@@ -15,10 +15,11 @@ import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import { AgeRating } from '@ValenceLabs/core/components/AgeRating/AgeRating';
 import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
-import { TitleBadges } from '@ValenceLabsSite/pages/media/TitleBadges';
-import { TitleGenres } from '@ValenceLabsSite/pages/media/TitleGenres';
-import { TitleMeta } from '@ValenceLabsSite/pages/media/TitleMeta';
-import '@ValenceLabsSite/pages/media/media.css';
+import { TitleBadges } from '@ValenceLabs/screens/media/TitleBadges';
+import { TitleGenres } from '@ValenceLabs/screens/media/TitleGenres';
+import { TitleMeta } from '@ValenceLabs/screens/media/TitleMeta';
+import '@ValenceLabs/screens/media/media.css';
+import './media-lab.css';
 
 const TONES: { tone: BadgeTone; words: string }[] = [
   { tone: 'quiet', words: '4K' },

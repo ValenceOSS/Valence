@@ -82,6 +82,8 @@ const COUNTED_KEYS = [
   'core.partsOfTimeLeft.days',
   'desktop.main.aDiscordActivity.withOthers',
   'error.live.count.allStreamsAreInUse',
+  'labsScreens.admin.count.streaming',
+  'labsScreens.count.filmsInYourLibrary',
   'phone.aShow.aChoiceOfEpisodes.downloadEpisodes',
   'requests.mediaRequests.albumsOut',
   'requests.mediaRequests.episodesOut',

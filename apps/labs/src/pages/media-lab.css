@@ -1,0 +1,54 @@
+.mx-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 340px;
+  padding: 18px;
+  border-radius: calc(48px*var(--round));
+  background: var(--color-void) center/cover no-repeat;
+  box-shadow: inset 0 -140px 120px -40px color-mix(in oklab, var(--color-void) 70%, transparent);
+}
+.mx-art-top {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.mx-art-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.mx-dock-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: calc(40px*var(--round));
+  background: var(--color-surface);
+}
+.mx-gap {
+  width: 1px;
+  height: 24px;
+  margin-inline: 6px;
+  background: var(--color-border);
+}
+.mx-facts {
+  display: grid;
+  gap: 18px;
+}
+.mx-facts-row {
+  display: grid;
+  gap: 8px;
+}
+.mx-facts-title {
+  font: 600 17px/1.2 var(--display);
+}
+.mx-pc-shelf {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}

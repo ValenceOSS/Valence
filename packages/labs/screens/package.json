@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@keyline-icons/react": "3.7.0",
     "@valence/core": "workspace:*",
     "@valence/i18n": "workspace:*",
     "@valence/labs-core": "workspace:*",
@@ -24,6 +25,7 @@
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.1.2",
     "jsdom": "30.0.1",
+    "vite": "8.3.0",
     "vitest": "5.1.2"
   }
 }

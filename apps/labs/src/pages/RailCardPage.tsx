@@ -5,12 +5,11 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { RailCard } from '@ValenceLabs/core/components/RailCard/RailCard';
 import { FILMS } from '@ValenceLabsSite/pages/media/FILMS';
 import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
-import { FilmCard } from '@ValenceLabsSite/pages/media/FilmCard';
-import { PosterTile } from '@ValenceLabsSite/pages/media/PosterTile';
-import { StillTile } from '@ValenceLabsSite/pages/media/StillTile';
-import { TitleDetails } from '@ValenceLabsSite/pages/media/TitleDetails';
+import { FilmCard } from '@ValenceLabs/screens/media/FilmCard';
+import { PosterTile } from '@ValenceLabs/screens/media/PosterTile';
+import { StillTile } from '@ValenceLabs/screens/media/StillTile';
+import { TitleDetails } from '@ValenceLabs/screens/media/TitleDetails';
 import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import '@ValenceLabsSite/pages/media/media.css';
 
 const WATCHING = FILMS.filter((f) => f.watched !== undefined);
 const dune = filmOf('dune-part-two');
