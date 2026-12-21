@@ -304,12 +304,13 @@ jobs:
   #
   # Both architectures on one Apple silicon runner: Intel is a cross-compile, and macOS runners cost
   # ten times a Linux one. The FFmpeg is valence-ffmpeg's portable build, statically linked, so the
-  # folder needs nothing else installed. It runs on the Macs APPLE_RUNNER names, which build it in
-  # under three minutes with no wait, and on GitHub's macOS image where that is not set.
+  # folder needs nothing else installed. It runs on the Mac SLOW_MAC_RUNNER names, which builds it
+  # in a few minutes with no wait and is always on, so a release never waits on a laptop, and on
+  # GitHub's macOS image where that is not set.
   transcoder-mac:
     name: 'Build: Transcoder for macOS'
     needs: [candidate, ci, verify-rust]
-    runs-on: ${{ vars.APPLE_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.SLOW_MAC_RUNNER || 'macos-26' }}
     permissions:
       contents: read
     env:
