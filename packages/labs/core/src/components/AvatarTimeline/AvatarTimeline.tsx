@@ -93,13 +93,16 @@ const AvatarTimeline = ({
           return (
             <span
               key={group.key}
-              className="absolute bottom-3 flex -translate-x-1/2 [--ring:color-mix(in_oklab,var(--color-text)_22%,transparent)] [&>.v-avatar]:[box-shadow:0_0_0_3px_var(--ring)] [&_.v-avatar-group>*]:[box-shadow:0_0_0_3px_var(--ring)] scale-100 opacity-100 [transition:left_1s_linear,opacity_var(--bounce-dur)_var(--bounce-ease),scale_var(--bounce-dur)_var(--bounce-ease)] starting:scale-90 starting:opacity-0 motion-reduce:transition-none"
+              className="absolute bottom-3 flex -translate-x-1/2 scale-100 opacity-100 [transition:left_1s_linear,opacity_var(--bounce-dur)_var(--bounce-ease),scale_var(--bounce-dur)_var(--bounce-ease)] starting:scale-90 starting:opacity-0 motion-reduce:transition-none"
               style={{ left: `${((group.x / across) * 100).toString()}%` }}
             >
               {members.length === 1 && only !== undefined ? (
                 face(only)
               ) : (
-                <AvatarGroup label={groupLabel(members.map((person) => person.name))}>
+                <AvatarGroup
+                  label={groupLabel(members.map((person) => person.name))}
+                  className="[--ring:var(--color-raised)]"
+                >
                   {shown.map(face)}
                   {rest.length === 0 ? null : (
                     <AvatarCount
