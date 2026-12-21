@@ -37,4 +37,10 @@ describe('Switch', () => {
     render(<Switch aria-label="Bare" />);
     expect(screen.getByRole('switch', { name: 'Bare' })).toBeInTheDocument();
   });
+
+  it('is named by its label alone and described by its description', () => {
+    render(<Switch label="Autoplay" description="Plays the next episode" />);
+    const control = screen.getByRole('switch', { name: 'Autoplay' });
+    expect(control).toHaveAccessibleDescription('Plays the next episode');
+  });
 });

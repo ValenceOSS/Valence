@@ -54,6 +54,21 @@ describe('Rail', () => {
     ).toBeInTheDocument();
   });
 
+  it('names its arrows in the words it is given', () => {
+    wide();
+    render(
+      <Rail
+        title="Films"
+        turnLabels={{ group: 'Tourner Films', back: 'Page précédente', forward: 'Page suivante' }}
+      >
+        <div>Heat</div>
+      </Rail>,
+    );
+    expect(screen.getByRole('group', { name: 'Tourner Films' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Page précédente' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Page suivante' })).toBeInTheDocument();
+  });
+
   it('links its title to everything in it', () => {
     render(
       <Rail title="Films" href="/films">

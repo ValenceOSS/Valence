@@ -42,6 +42,7 @@ const Switch = ({
           {description === undefined ? null : (
             <span
               id={descId}
+              aria-hidden="true"
               className={cn(
                 'text-[length:calc(var(--fs)*0.88)] leading-[1.4] text-muted',
                 tone === 'overlay' && 'text-[color:var(--switch-overlay-desc)]',

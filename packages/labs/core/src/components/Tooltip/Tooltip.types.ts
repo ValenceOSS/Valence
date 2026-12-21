@@ -1,3 +1,4 @@
+import type { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import type { ReactElement, ReactNode, RefObject } from 'react';
 
 type TooltipSide = 'top' | 'bottom' | 'inline-start' | 'inline-end';
@@ -38,10 +39,13 @@ type TooltipAtProps = {
   offset?: number | undefined;
 };
 
+type TooltipGroupState = { handle: BaseTooltip.Handle<TooltipWords>; delay: number };
+
 export type {
   TooltipAtProps,
   TooltipPoint,
   TooltipGroupProps,
+  TooltipGroupState,
   TooltipProps,
   TooltipScopeProps,
   TooltipSide,

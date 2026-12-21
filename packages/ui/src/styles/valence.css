@@ -358,7 +358,7 @@
   --color-primary-foreground: var(--color-surface);
   --color-secondary: var(--color-surface-raised);
   --color-secondary-foreground: var(--color-text);
-  --color-muted: var(--color-surface-raised);
+  --color-muted: var(--color-text-muted);
   --color-muted-foreground: var(--color-text-muted);
   --color-subtle: color-mix(in oklab, var(--color-text) 6%, transparent);
   --color-line: var(--surface-line);

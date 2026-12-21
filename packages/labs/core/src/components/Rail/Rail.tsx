@@ -61,6 +61,7 @@ const Rail = ({
   turns = 'arrows',
   look = 'title',
   titleHidden = false,
+  turnLabels,
   className,
 }: RailProps) => {
   const every = Children.toArray(children);
@@ -204,12 +205,12 @@ const Rail = ({
         <div className="flex shrink-0 items-center gap-2 [&:dir(rtl)_.v-btn_svg]:[scale:-1_1]">
           {action}
           {!many || turns === 'dots' ? null : (
-            <ButtonGroup label={`Turn ${title}`} variant="glass">
+            <ButtonGroup label={turnLabels?.group ?? `Turn ${title}`} variant="glass">
               <Button
                 variant="glass"
                 size="md"
                 icon={ChevronLeft}
-                label={`Back a page of ${title}`}
+                label={turnLabels?.back ?? `Back a page of ${title}`}
                 tooltip={false}
                 disabled={ends.start}
                 onClick={() => scrollTo(pages.at - 1)}
@@ -218,7 +219,7 @@ const Rail = ({
                 variant="glass"
                 size="md"
                 icon={ChevronRight}
-                label={`Forward a page of ${title}`}
+                label={turnLabels?.forward ?? `Forward a page of ${title}`}
                 tooltip={false}
                 disabled={ends.end}
                 onClick={() => scrollTo(pages.at + 1)}
