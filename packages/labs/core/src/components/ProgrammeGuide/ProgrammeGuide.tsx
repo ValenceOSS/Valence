@@ -18,13 +18,14 @@ const clockTime = (at: number): string =>
   new Date(at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 
 /**
- * A television's programme guide: the channels down the side, each with its logo, or its name where it has none, and its number and
- * held in place as the hours scroll past, the times along the top held in place as the channels
- * scroll, and the programmes as tiles along each row, pressed to watch the channel. A line with a
- * marker with the time at its head runs through every row at the time now. What is playing is filled in the primary
- * colour with how far through it is; every programme says when it is on, what is on now how long
- * is left too, and what has finished is dimmed. It opens a little before now, and only the rows in view,
- * and a few either side, are drawn, so thousands of channels open as quickly as ten.
+ * A television's programme guide: the channels down the side as their logos, or their names where
+ * they have none, held in place as the hours scroll past; the times along the top, held in place
+ * as the channels scroll; and the programmes as tiles along each row, pressed to watch the
+ * channel. A line, with the time at its head, runs through every row at the time now. What is
+ * playing is filled in the accent colour with how far through it is; every programme says when it
+ * is on, what is on now how long is left too, and what has finished is dimmed. It opens a little
+ * before now, and only the rows in view, and a few either side, are drawn, so thousands of
+ * channels open as quickly as ten.
  *
  * @param label - What the guide is, read out for it.
  * @param channels - The channels, in order.
@@ -34,11 +35,9 @@ const clockTime = (at: number): string =>
  * @param now - The time now, in milliseconds.
  * @param playingId - The channel playing, if any.
  * @param onChoose - Told which channel to watch.
- * @param channelActions - Anything more to do with a channel, at the end of its cell.
  * @param timeOf - How a clock time is written.
  * @param timeLeftLabel - How the time left of what is on is said.
  * @param watchLabel - What pressing a channel is read out as.
- * @param numberLabel - How a channel's number is written in the corner of its tile.
  * @param noGuideLabel - What a channel the guide knows nothing of says.
  * @param nowLabel - The button that scrolls back to now.
  * @param className - Extra classes for the caller's own layout, such as its height.
@@ -52,11 +51,9 @@ const ProgrammeGuide = ({
   now,
   playingId = null,
   onChoose,
-  channelActions,
   timeOf = clockTime,
   timeLeftLabel = (minutes) => `${minutes.toString()} min left`,
   watchLabel = (name) => `Watch ${name}`,
-  numberLabel = (number) => number,
   noGuideLabel = 'Live · no guide',
   nowLabel = 'Now',
   className,
@@ -227,15 +224,9 @@ const ProgrammeGuide = ({
                   channel={channel}
                   isPlaying={isPlaying}
                   label={watchLabel(channel.name)}
-                  numberLabel={
-                    channel.number === null || channel.number === undefined
-                      ? ''
-                      : numberLabel(String(channel.number))
-                  }
                   onPress={() => {
                     onChoose(channel.id);
                   }}
-                  actions={channelActions?.(channel)}
                 />
               </div>
               <div

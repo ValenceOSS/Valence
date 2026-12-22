@@ -10,8 +10,8 @@ const FROM = 0;
 const NOW = 90 * MINUTE_MS;
 
 const CHANNELS = [
-  { id: 'one', number: 1, name: 'Harbour One' },
-  { id: 'two', number: 2, name: 'Northlight', logo: '/logos/northlight.png' },
+  { id: 'one', name: 'Harbour One' },
+  { id: 'two', name: 'Northlight', logo: '/logos/northlight.png' },
   { id: 'news', name: 'Parliament', isUnavailable: true },
 ];
 
@@ -71,12 +71,11 @@ describe('ProgrammeGuide', () => {
     expect(screen.getByRole('region', { name: 'Guide' })).toBeInTheDocument();
   });
 
-  it('puts each channel on a row with its number, its logo or its name', () => {
+  it('puts each channel on a row as its logo, or its name', () => {
     const { container } = render(guide());
 
     const one = screen.getByRole('group', { name: 'Harbour One' });
 
-    expect(within(one).getByText('1')).toBeInTheDocument();
     expect(within(one).getByText('Harbour One')).toBeInTheDocument();
     expect(container.querySelectorAll('img[src="/logos/northlight.png"]').length).toBe(1);
   });
@@ -127,12 +126,6 @@ describe('ProgrammeGuide', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Live · no guide' }));
 
     expect(onChoose.mock.calls).toEqual([['two'], ['one'], ['news']]);
-  });
-
-  it('holds anything more to do with a channel at the end of its cell', () => {
-    render(guide({ channelActions: (channel) => <span>Keep {channel.name}</span> }));
-
-    expect(screen.getByText('Keep Harbour One')).toBeInTheDocument();
   });
 
   it('marks the time now with a line through the rows, and the time on the ruler', () => {

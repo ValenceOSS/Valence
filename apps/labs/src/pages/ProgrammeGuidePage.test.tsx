@@ -20,18 +20,6 @@ describe('ProgrammeGuidePage', () => {
     ).not.toBeNull();
   });
 
-  it('keeps a channel and lets it go again', () => {
-    render(<ProgrammeGuidePage />);
-    fireEvent.click(screen.getAllByRole('button', { name: 'Keep Kestrel' })[0] ?? document.body);
-    expect(screen.getAllByRole('button', { name: 'Stop keeping Kestrel' }).length).toBeGreaterThan(
-      0,
-    );
-    fireEvent.click(
-      screen.getAllByRole('button', { name: 'Stop keeping Kestrel' })[0] ?? document.body,
-    );
-    expect(screen.getAllByRole('button', { name: 'Keep Kestrel' }).length).toBeGreaterThan(0);
-  });
-
   it('keeps the time moving', () => {
     vi.useFakeTimers();
     render(<ProgrammeGuidePage />);
