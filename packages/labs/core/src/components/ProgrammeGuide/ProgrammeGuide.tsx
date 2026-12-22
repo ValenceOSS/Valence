@@ -42,6 +42,7 @@ const clockTime = (at: number): string =>
  * @param noGuideLabel - What a channel the guide knows nothing of says.
  * @param nowLabel - The button that scrolls back to now, shown at the ruler's end, pointing the
  *   way, once now is out of view.
+ * @param empty - What shows under the ruler when there are no channels, such as why.
  * @param inViewId - The channel kept in view: its row is brought to the middle as the guide opens,
  *   and scrolled to when it changes, unless it can already be seen.
  * @param corner - What sits in the corner above the channels, such as ways to find and narrow them.
@@ -62,6 +63,7 @@ const ProgrammeGuide = ({
   noGuideLabel = 'Live · no guide',
   nowLabel = 'Now',
   corner,
+  empty,
   inViewId,
   className,
 }: ProgrammeGuideProps) => {
@@ -323,6 +325,14 @@ const ProgrammeGuide = ({
           })}
         </div>
       </div>
+      {channels.length === 0 && empty !== undefined && empty !== null ? (
+        <div
+          className="absolute inset-x-0 bottom-0 flex items-center justify-center overflow-y-auto p-6"
+          style={{ top: `${GUIDE_SIZES.ruler.toString()}px` }}
+        >
+          {empty}
+        </div>
+      ) : null}
       {isNowShown && (isNowBehind || isNowAhead) ? (
         <span
           className="absolute end-3 z-40 flex -translate-y-1/2 rounded-full [box-shadow:var(--segment-mark-shadow)]"

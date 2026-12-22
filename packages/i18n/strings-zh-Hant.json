@@ -35852,6 +35852,11 @@
     "context": "Under the heading on the live TV page when there are no channels, saying how to add some."
   },
   {
+    "handler": "screens.liveTvPage.noFavouriteChannels",
+    "text": "No favourite channels yet",
+    "context": "Title shown in the live TV guide when it is narrowed to favourites and none have been added."
+  },
+  {
     "handler": "screens.liveTvPage.noFavouritesYet",
     "text": "你尚未新增任何收藏頻道。為頻道加上星號，即可在此找到它。",
     "context": "Shown in the live TV guide when the favourites filter is on and nothing is kept."

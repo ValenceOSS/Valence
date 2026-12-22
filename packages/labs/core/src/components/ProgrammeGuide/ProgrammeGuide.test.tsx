@@ -235,6 +235,13 @@ describe('ProgrammeGuide', () => {
     Reflect.deleteProperty(HTMLElement.prototype, 'scrollTo');
   });
 
+  it('says why under its ruler when there are no channels, keeping its corner', () => {
+    render(guide({ channels: [], corner: <span>Find</span>, empty: <p>Nothing matches</p> }));
+
+    expect(screen.getByText('Nothing matches')).toBeInTheDocument();
+    expect(screen.getByText('Find')).toBeInTheDocument();
+  });
+
   it('draws only the rows near the view', () => {
     const many = Array.from({ length: 200 }, (_, index) => ({
       id: `c${index.toString()}`,

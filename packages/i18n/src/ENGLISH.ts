@@ -9075,6 +9075,7 @@ const ENGLISH = {
   'screens.liveTvPage.nextTimeTitle': 'Next at {time}: {title}',
   'screens.liveTvPage.noChannelsAndHowToAddThem':
     'An admin can add a stream, a playlist or a tuner under Server → Live TV.',
+  'screens.liveTvPage.noFavouriteChannels': 'No favourite channels yet',
   'screens.liveTvPage.noFavouritesYet':
     'You haven’t added any favourite channels yet. Star one to find it here.',
   'screens.liveTvPage.noLiveChannelsYet': 'No live TV channels yet',
