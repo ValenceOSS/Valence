@@ -121,106 +121,108 @@ const LiveTvPage = () => {
   }
 
   return (
-    <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col gap-2 px-2 pb-2">
-      <h1 className="sr-only">{say('common.live')}</h1>
-      <LivePlayer
-        channel={chosen}
-        onNow={onNow}
-        upNext={upNext}
-        now={now}
-        onToggleFavourite={() => {
-          toggleFavourite(chosen);
-        }}
-        recording={recording}
-        isWaiting={!isStarted}
-        onStart={() => {
-          setIsStarted(true);
-        }}
-        {...(chosen.archiveDays === null
-          ? {}
-          : {
-              onCatchUp: () => {
-                setIsCatchingUp(true);
-              },
-            })}
-        className="aspect-auto h-[clamp(13rem,52%,44rem)] w-full shrink-0 rounded-[calc(40px*var(--round))]"
-      />
+    <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col px-2 pb-2">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(40px*var(--round))] bg-raised">
+        <h1 className="sr-only">{say('common.live')}</h1>
+        <LivePlayer
+          channel={chosen}
+          onNow={onNow}
+          upNext={upNext}
+          now={now}
+          onToggleFavourite={() => {
+            toggleFavourite(chosen);
+          }}
+          recording={recording}
+          isWaiting={!isStarted}
+          onStart={() => {
+            setIsStarted(true);
+          }}
+          {...(chosen.archiveDays === null
+            ? {}
+            : {
+                onCatchUp: () => {
+                  setIsCatchingUp(true);
+                },
+              })}
+          className="aspect-auto h-[clamp(13rem,52%,44rem)] w-full shrink-0 rounded-none"
+        />
 
-      <section
-        aria-label={say('screens.liveTvPage.guide')}
-        className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(40px*var(--round))] bg-raised"
-      >
-        <div className="flex shrink-0 items-center gap-2 px-4 pt-3 pb-1">
-          <Input
-            size="sm"
-            shape="pill"
-            icon={SearchIcon}
-            className="w-64 flex-none"
-            aria-label={say('screens.liveTvPage.findAChannel')}
-            placeholder={say('screens.liveTvPage.findAChannel')}
-            value={search}
-            onValueChange={setSearch}
-          />
-          <Select
-            size="sm"
-            shape="pill"
-            className="w-auto flex-none"
-            aria-label={say('screens.liveTvPage.whichChannels')}
-            value={showing}
-            onValueChange={(next) => {
-              setShowing(next ?? ALL);
-            }}
-          >
-            <SelectItem value={ALL}>{say('screens.liveTvPage.allChannels')}</SelectItem>
-            <SelectItem value={ON_AIR}>{say('screens.liveTvPage.onAirNow')}</SelectItem>
-            <SelectItem value={FAVOURITES}>{say('common.favourites')}</SelectItem>
-            {groups.length === 0 ? null : (
-              <SelectGroup label={say('screens.liveTvPage.groups')}>
-                {groups.map((group) => (
-                  <SelectItem key={group} value={group}>
-                    {group}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            )}
-          </Select>
-        </div>
-        {shown.length === 0 ? (
-          <p className="flex flex-1 items-center justify-center p-10 text-center text-sm text-muted">
-            {showing === FAVOURITES
-              ? say('screens.liveTvPage.noFavouritesYet')
-              : say('common.nothingHereMatchesThat')}
-          </p>
-        ) : (
-          <ProgrammeGuide
-            label={say('screens.liveTvPage.guide')}
-            channels={shown.map((channel) => ({
-              id: channel.id,
-              name: channelTagsOf(channel.name).name,
-              logo: channel.hasLogo ? liveChannelLogoUrl(channel.id) : null,
-              isUnavailable: channel.health !== null && UNAVAILABLE.has(channel.health),
-            }))}
-            programmes={guide.data.programmes.map((programme) => ({
-              id: `${programme.channelId}-${programme.startsAt}`,
-              channelId: programme.channelId,
-              title: programme.title,
-              startsAt: Date.parse(programme.startsAt),
-              endsAt: Date.parse(programme.endsAt),
-            }))}
-            from={from}
-            until={until}
-            now={now}
-            playingId={isStarted ? chosen.id : null}
-            onChoose={watchFromTheGuide}
-            timeOf={(at) => liveClockTime(new Date(at).toISOString())}
-            timeLeftLabel={(minutes) => say('screens.liveTvPage.minutesLeft', { minutes })}
-            watchLabel={(name) => say('screens.liveTvPage.watchName', { name })}
-            noGuideLabel={say('screens.liveTvPage.liveNowNoGuide')}
-            nowLabel={say('screens.liveTvPage.now')}
-            className="min-h-0 flex-1"
-          />
-        )}
-      </section>
+        <section
+          aria-label={say('screens.liveTvPage.guide')}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          <div className="flex shrink-0 items-center gap-2 px-4 pt-4 pb-1">
+            <Input
+              size="sm"
+              shape="pill"
+              icon={SearchIcon}
+              className="w-64 flex-none"
+              aria-label={say('screens.liveTvPage.findAChannel')}
+              placeholder={say('screens.liveTvPage.findAChannel')}
+              value={search}
+              onValueChange={setSearch}
+            />
+            <Select
+              size="sm"
+              shape="pill"
+              className="w-auto flex-none"
+              aria-label={say('screens.liveTvPage.whichChannels')}
+              value={showing}
+              onValueChange={(next) => {
+                setShowing(next ?? ALL);
+              }}
+            >
+              <SelectItem value={ALL}>{say('screens.liveTvPage.allChannels')}</SelectItem>
+              <SelectItem value={ON_AIR}>{say('screens.liveTvPage.onAirNow')}</SelectItem>
+              <SelectItem value={FAVOURITES}>{say('common.favourites')}</SelectItem>
+              {groups.length === 0 ? null : (
+                <SelectGroup label={say('screens.liveTvPage.groups')}>
+                  {groups.map((group) => (
+                    <SelectItem key={group} value={group}>
+                      {group}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              )}
+            </Select>
+          </div>
+          {shown.length === 0 ? (
+            <p className="flex flex-1 items-center justify-center p-10 text-center text-sm text-muted">
+              {showing === FAVOURITES
+                ? say('screens.liveTvPage.noFavouritesYet')
+                : say('common.nothingHereMatchesThat')}
+            </p>
+          ) : (
+            <ProgrammeGuide
+              label={say('screens.liveTvPage.guide')}
+              channels={shown.map((channel) => ({
+                id: channel.id,
+                name: channelTagsOf(channel.name).name,
+                logo: channel.hasLogo ? liveChannelLogoUrl(channel.id) : null,
+                isUnavailable: channel.health !== null && UNAVAILABLE.has(channel.health),
+              }))}
+              programmes={guide.data.programmes.map((programme) => ({
+                id: `${programme.channelId}-${programme.startsAt}`,
+                channelId: programme.channelId,
+                title: programme.title,
+                startsAt: Date.parse(programme.startsAt),
+                endsAt: Date.parse(programme.endsAt),
+              }))}
+              from={from}
+              until={until}
+              now={now}
+              playingId={isStarted ? chosen.id : null}
+              onChoose={watchFromTheGuide}
+              timeOf={(at) => liveClockTime(new Date(at).toISOString())}
+              timeLeftLabel={(minutes) => say('screens.liveTvPage.minutesLeft', { minutes })}
+              watchLabel={(name) => say('screens.liveTvPage.watchName', { name })}
+              noGuideLabel={say('screens.liveTvPage.liveNowNoGuide')}
+              nowLabel={say('screens.liveTvPage.now')}
+              className="min-h-0 flex-1"
+            />
+          )}
+        </section>
+      </div>
 
       {chosen.archiveDays === null ? null : (
         <Drawer open={isCatchingUp} onOpenChange={setIsCatchingUp}>
