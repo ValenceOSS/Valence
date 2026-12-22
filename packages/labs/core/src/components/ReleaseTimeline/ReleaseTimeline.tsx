@@ -1,11 +1,16 @@
+import { CalendarDays } from '@keyline-icons/react';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Calendar } from '@ValenceLabs/core/components/Calendar/Calendar';
+import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
 import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { TimelineBar } from '@ValenceLabs/core/components/ReleaseTimeline/components/TimelineBar/TimelineBar';
 import { TimelineShowCell } from '@ValenceLabs/core/components/ReleaseTimeline/components/TimelineShowCell/TimelineShowCell';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { dayPartsOf } from './dayPartsOf';
+import { dateOfDay } from './dateOfDay';
+import { dayOfDate } from './dayOfDate';
 import { daysBetween } from './daysBetween';
 import { rowsInView } from './rowsInView';
 import { TIMELINE_SIZES } from './TIMELINE_SIZES';
@@ -32,7 +37,10 @@ import type { ReleaseTimelineProps, TimelineScale } from './ReleaseTimeline.type
  * @param weeksLabel - The choice of a week at a glance.
  * @param monthsLabel - The choice of a month at a glance.
  * @param locale - Whose way to write the days, or the reader's own.
- * @param corner - What sits in the corner above the shows, such as what they are.
+ * @param corner - What sits at the end of the corner above the shows, such as buttons narrowing them.
+ * @param focus - The day it opens at, and turns to whenever it changes; today unless said.
+ * @param onPick - Told the day picked from its calendar, or today when turned back to it.
+ * @param pickLabel - What its calendar button is called.
  * @param className - Extra classes for the caller's own layout, such as its height.
  */
 const ReleaseTimeline = ({
@@ -43,7 +51,10 @@ const ReleaseTimeline = ({
   today,
   onOpen,
   defaultScale = 'weeks',
+  focus,
+  onPick,
   todayLabel = 'Today',
+  pickLabel = 'Go to a date',
   scaleLabel = 'Scale',
   weeksLabel = 'Weeks',
   monthsLabel = 'Months',
@@ -54,6 +65,7 @@ const ReleaseTimeline = ({
   const scroller = useRef<HTMLDivElement>(null);
   const kept = useRef<number | null>(null);
   const [scale, setScale] = useState<TimelineScale>(defaultScale);
+  const [picking, setPicking] = useState(false);
   const [band, setBand] = useState({ first: 0, last: 0 });
   const { days, parts, indexOf, monthStarts } = useMemo(() => {
     const between = daysBetween(from, until);
@@ -119,7 +131,7 @@ const ReleaseTimeline = ({
         size="xs"
         morph={false}
         onClick={() => {
-          scroller.current?.scrollTo({ left: leftOfToday, behavior: 'smooth' });
+          turnTo(today);
         }}
       >
         {todayLabel}
@@ -140,7 +152,47 @@ const ReleaseTimeline = ({
       </ToggleGroup>
     </div>
   );
-  const leftOfToday = Math.max(((todayAt ?? 0) - TIMELINE_SIZES.looksBack[scale]) * dayWidth, 0);
+  const leftOf = (date: string) =>
+    Math.max(((indexOf.get(date) ?? todayAt ?? 0) - TIMELINE_SIZES.looksBack[scale]) * dayWidth, 0);
+  const aimedAt = focus ?? today;
+  const turnTo = (date: string) => {
+    if (indexOf.has(date)) {
+      scroller.current?.scrollTo({ left: leftOf(date), behavior: 'smooth' });
+    }
+
+    onPick?.(date);
+  };
+  const picker = (
+    <Popover
+      open={picking}
+      onOpenChange={setPicking}
+      label={pickLabel}
+      align="end"
+      className="[&_.v-popover-body]:p-1.5"
+      trigger={
+        <Button
+          variant="ghost"
+          size="xs"
+          shape="pill"
+          morph={false}
+          icon={CalendarDays}
+          label={pickLabel}
+        />
+      }
+    >
+      <Calendar
+        label={pickLabel}
+        locale={locale}
+        defaultValue={dateOfDay(aimedAt)}
+        pickers
+        onValueChange={(date) => {
+          setPicking(false);
+          turnTo(dayOfDate(date));
+        }}
+      />
+    </Popover>
+  );
+  const placed = useRef(from);
 
   useLayoutEffect(() => {
     const element = scroller.current;
@@ -149,11 +201,21 @@ const ReleaseTimeline = ({
       return;
     }
 
-    element.scrollLeft = kept.current === null ? leftOfToday : kept.current * dayWidth;
+    element.scrollLeft = kept.current === null ? leftOf(aimedAt) : kept.current * dayWidth;
 
     follow(element);
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- placed as it opens and as the scale changes; the viewer scrolls it from there
   }, [scale]);
+
+  useLayoutEffect(() => {
+    if (placed.current === from || scroller.current === null) {
+      return;
+    }
+
+    placed.current = from;
+    scroller.current.scrollLeft = leftOf(aimedAt);
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- turned to its focus only when the days it spans move
+  }, [from]);
 
   return (
     <div
@@ -242,14 +304,17 @@ const ReleaseTimeline = ({
             style={{ height: `${ruler.toString()}px` }}
           >
             <div
-              className="sticky start-0 z-20 flex shrink-0 flex-col justify-between gap-1 border-e border-border bg-(--timeline-bg) py-2 pe-3 text-xs font-medium text-muted"
+              className="sticky start-0 z-20 flex shrink-0 items-end justify-between gap-1 border-e border-border bg-(--timeline-bg) py-2 pe-3 text-xs font-medium text-muted"
               style={{
                 width: `${TIMELINE_SIZES.side.toString()}px`,
                 paddingInlineStart: `${(TIMELINE_SIZES.inset + 6).toString()}px`,
               }}
             >
-              <div className="flex min-h-6 items-center">{corner}</div>
               {scaleBar}
+              <div className="flex items-center gap-1">
+                {picker}
+                {corner}
+              </div>
             </div>
             <div
               className="relative h-full shrink-0"

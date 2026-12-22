@@ -33415,6 +33415,11 @@
     "context": "A day on the release calendar's month view with more on it than fits; pressing it opens that day's week. {count} is a number above 1."
   },
   {
+    "handler": "screens.calendarPage.goToADate",
+    "text": "Go to a date",
+    "context": "The button on the release calendar that opens a month to pick a day from, turning the timeline to that day."
+  },
+  {
     "handler": "screens.calendarPage.months",
     "text": "Months",
     "context": "On the release calendar's timeline, the choice to show the days a month at a glance, only Mondays named."

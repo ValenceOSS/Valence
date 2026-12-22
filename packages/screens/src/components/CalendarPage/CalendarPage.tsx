@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { ReleaseTimeline } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
@@ -35,11 +35,16 @@ const CalendarPage = () => {
   const { may } = useWhatIMayDo();
   const [choice, setChoice] = useState<CalendarChoice>(EVERYTHING);
   const today = localDayOf();
-  const { from, until } = calendarWindow(today);
+  const [focus, setFocus] = useState(today);
+  const { from, until } = calendarWindow(focus);
   const maySeeEveryone = SEES_EVERY_REQUEST.some(may);
   const who = maySeeEveryone ? choice.who : 'mine';
   const isKids = useIsWatchingKids();
-  const asked = useQuery({ ...calendarQueries.releases(from, until, who), enabled: !isKids });
+  const asked = useQuery({
+    ...calendarQueries.releases(from, until, who),
+    enabled: !isKids,
+    placeholderData: keepPreviousData,
+  });
   const rows = useMemo(
     () => calendarTimelineRows(filterCalendar(asked.data ?? [], choice), today),
     [asked.data, choice, today],
@@ -101,18 +106,22 @@ const CalendarPage = () => {
           scaleLabel={say('screens.calendarPage.timescale')}
           weeksLabel={say('screens.calendarPage.weeks')}
           monthsLabel={say('screens.calendarPage.months')}
+          focus={focus}
+          onPick={(day) => {
+            if (day < from || day > until) {
+              setFocus(day);
+            }
+          }}
+          pickLabel={say('screens.calendarPage.goToADate')}
           corner={
-            <div className="flex w-full items-center gap-1">
-              <h1 className="me-auto ps-1.5 text-sm font-semibold text-text">
-                {say('common.calendar')}
-              </h1>
+            <>
               <CalendarFilters
                 choice={choice}
-                maySeeEveryone={maySeeEveryone}
                 onChoose={setChoice}
+                maySeeEveryone={maySeeEveryone}
               />
               <CalendarSubscribe />
-            </div>
+            </>
           }
           className="min-h-0 flex-1"
         />

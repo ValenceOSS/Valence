@@ -98,6 +98,46 @@ describe('ReleaseTimeline', () => {
     expect(scrollTo).toHaveBeenLastCalledWith({ left: 18 * 44, behavior: 'smooth' });
   });
 
+  it('turns to a day picked from its calendar, and says which', async () => {
+    const scrollTo = vi.fn();
+    Element.prototype.scrollTo = scrollTo;
+    const onPick = vi.fn();
+    draw({ onPick });
+    await userEvent.click(screen.getByRole('button', { name: 'Go to a date' }));
+    await userEvent.click(await screen.findByRole('button', { name: /29 December 2026/u }));
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 25 * 44, behavior: 'smooth' });
+    expect(onPick).toHaveBeenCalledWith('2026-12-29');
+  });
+
+  it('says a day picked beyond the days it spans without turning', async () => {
+    const scrollTo = vi.fn();
+    Element.prototype.scrollTo = scrollTo;
+    const onPick = vi.fn();
+    draw({ onPick, focus: '2026-12-22' });
+    await userEvent.click(screen.getByRole('button', { name: 'Go to a date' }));
+    await userEvent.click(await screen.findByRole('button', { name: /next month/iu }));
+    await userEvent.click(await screen.findByRole('button', { name: /15 January 2027/u }));
+    expect(onPick).toHaveBeenCalledWith('2027-01-15');
+  });
+
+  it('turns to its focus when the days it spans move', () => {
+    const { rerender } = draw({ focus: '2026-12-22' });
+    const region = screen.getByRole('region', { name: 'Releases' });
+    rerender(
+      <ReleaseTimeline
+        label="Releases"
+        rows={ROWS}
+        from="2027-03-01"
+        until="2027-06-30"
+        today="2026-12-22"
+        focus="2027-04-10"
+        onOpen={() => {}}
+        locale="en-GB"
+      />,
+    );
+    expect(region.scrollLeft).toBe((40 - 3) * 44);
+  });
+
   it('runs the side column the whole height, below the last show too', () => {
     const { container } = draw();
     const side = container.querySelector('[data-side]');

@@ -85,12 +85,39 @@ describe('CalendarPage', () => {
     expect(fetchReleaseCalendar).toHaveBeenCalledWith('2026-09-07', '2027-01-05', 'mine');
   });
 
+  it('reads the weeks around a day picked beyond what it has read', async () => {
+    const user = userEvent.setup();
+
+    renderInAnAddress(<CalendarPage />);
+
+    await user.click(await screen.findByRole('button', { name: 'Go to a date' }));
+
+    for (const _ of [1, 2, 3]) {
+      await user.click(screen.getByRole('button', { name: 'Next month' }));
+    }
+
+    await user.click(screen.getByRole('button', { name: /20 January 2027/u }));
+
+    expect(fetchReleaseCalendar).toHaveBeenLastCalledWith('2026-12-23', '2027-04-22', 'mine');
+    expect(screen.getByRole('region', { name: 'Calendar' })).toBeInTheDocument();
+  });
+
+  it('keeps what it has read for a day picked within it', async () => {
+    const user = userEvent.setup();
+
+    renderInAnAddress(<CalendarPage />);
+
+    await user.click(await screen.findByRole('button', { name: 'Go to a date' }));
+    await user.click(screen.getByRole('button', { name: /20 October 2026/u }));
+
+    expect(fetchReleaseCalendar).toHaveBeenCalledTimes(1);
+  });
+
   it('lays each show and film out as a row of the timeline', async () => {
     renderInAnAddress(<CalendarPage />);
 
     expect(await screen.findByRole('group', { name: 'A Show' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'A Film' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Calendar' })).toBeInTheDocument();
   });
 
   it('draws the timeline with no rows where nothing comes out', async () => {

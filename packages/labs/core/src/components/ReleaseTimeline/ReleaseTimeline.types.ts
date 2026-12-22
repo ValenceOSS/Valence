@@ -28,7 +28,10 @@ type ReleaseTimelineProps = {
   today: string;
   onOpen: (rowId: string) => void;
   defaultScale?: TimelineScale | undefined;
+  focus?: string | undefined;
+  onPick?: ((date: string) => void) | undefined;
   todayLabel?: string | undefined;
+  pickLabel?: string | undefined;
   scaleLabel?: string | undefined;
   weeksLabel?: string | undefined;
   monthsLabel?: string | undefined;

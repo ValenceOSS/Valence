@@ -8216,6 +8216,7 @@ const ENGLISH = {
   'screens.calendar.describeCalendarFilters.whoseRequests': 'Whose requests',
   'screens.calendarPage.calendarMonth.countMore.one': '{count} more',
   'screens.calendarPage.calendarMonth.countMore.other': '{count} more',
+  'screens.calendarPage.goToADate': 'Go to a date',
   'screens.calendarPage.months': 'Months',
   'screens.calendarPage.narrowTheCalendar': 'Filter calendar',
   'screens.calendarPage.readingTheCalendar': 'Loading calendar',
