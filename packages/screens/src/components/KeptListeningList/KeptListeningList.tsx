@@ -1,6 +1,7 @@
 import { Bin as BinIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
@@ -75,46 +76,43 @@ const KeptListeningList = () => {
                 />
               )}
 
-              {standing.filesHere === 0 ? null : (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  shape="pill"
-                  label={say('common.playTitle', { title: kept.title })}
-                  onClick={() => {
-                    play(kept);
-                  }}
-                  icon={PlayFilledIcon}
-                />
-              )}
+              <ButtonGroup label={kept.title}>
+                {standing.filesHere === 0 ? null : (
+                  <Button
+                    size="sm"
+                    label={say('common.playTitle', { title: kept.title })}
+                    onClick={() => {
+                      play(kept);
+                    }}
+                    icon={PlayFilledIcon}
+                  />
+                )}
 
-              {description.next === 'remove' ? null : (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  shape="pill"
-                  label={
-                    description.next === 'pause'
-                      ? say('common.pauseTitle', { title: kept.title })
-                      : say('common.carryOnFetchingTitle', { title: kept.title })
-                  }
-                  onClick={() => {
-                    void theKeptListening().pause(kept.kind, kept.id, description.next === 'pause');
-                  }}
-                  icon={description.next === 'pause' ? PauseFilledIcon : PlayFilledIcon}
-                />
-              )}
+                {description.next === 'remove' ? null : (
+                  <Button
+                    size="sm"
+                    label={
+                      description.next === 'pause'
+                        ? say('common.pauseTitle', { title: kept.title })
+                        : say('common.carryOnFetchingTitle', { title: kept.title })
+                    }
+                    onClick={() => {
+                      void theKeptListening().pause(kept.kind, kept.id, description.next === 'pause');
+                    }}
+                    icon={description.next === 'pause' ? PauseFilledIcon : PlayFilledIcon}
+                  />
+                )}
 
-              <Button
-                variant="ghost"
-                size="sm"
-                shape="pill"
-                label={say('common.removeTitleFromThisDevice', { title: kept.title })}
-                onClick={() => {
-                  void theKeptListening().drop(kept.kind, kept.id);
-                }}
-                icon={BinIcon}
-              />
+                <Button
+                  variant="error"
+                  size="sm"
+                  label={say('common.removeTitleFromThisDevice', { title: kept.title })}
+                  onClick={() => {
+                    void theKeptListening().drop(kept.kind, kept.id);
+                  }}
+                  icon={BinIcon}
+                />
+              </ButtonGroup>
             </ListRow>
           );
         })}

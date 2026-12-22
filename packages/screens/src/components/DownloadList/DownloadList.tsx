@@ -253,6 +253,7 @@ const DownloadList = () => {
               />
             )}
             <Button
+              variant="error"
               size="sm"
               icon={BinIcon}
               label={deleteLabelOf(download)}
@@ -327,9 +328,8 @@ const DownloadList = () => {
                 ].join(' · ')}
               >
                 <Button
-                  variant="ghost"
+                  variant="error"
                   size="sm"
-                  shape="pill"
                   icon={BinIcon}
                   label={say('common.removeTitleFromThisDevice', { title: file.title })}
                   onClick={() => {
