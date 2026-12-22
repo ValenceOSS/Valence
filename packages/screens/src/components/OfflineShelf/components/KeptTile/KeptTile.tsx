@@ -43,11 +43,11 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
         morph={false}
         tooltip={false}
         disabled={file.state !== 'here'}
-        className="group/press flex h-auto w-full min-w-0 flex-col items-stretch justify-start gap-3 rounded-lg p-0 text-start whitespace-normal focus-visible:[outline:none] [&>.v-btn-text]:contents"
+        className="group/press flex h-auto w-full min-w-0 flex-col items-stretch justify-start gap-3 rounded-[calc(28px*var(--round))] p-0 text-start whitespace-normal focus-visible:[outline:none] [&>.v-btn-text]:contents"
         onClick={onWatch}
       >
         <span
-          className={`relative block overflow-hidden rounded-lg bg-wash shadow-[var(--shadow-artwork)] group-focus-visible/press:[outline:var(--focus-ring)] group-focus-visible/press:outline-offset-[-2px] ${LIFTS}`}
+          className={`relative block overflow-hidden rounded-[calc(28px*var(--round))] bg-wash shadow-[var(--shadow-artwork)] group-focus-visible/press:[outline:var(--focus-ring)] group-focus-visible/press:outline-offset-[-2px] ${LIFTS}`}
         >
           {isMissing ? (
             <span className="block aspect-[2/3]" />
