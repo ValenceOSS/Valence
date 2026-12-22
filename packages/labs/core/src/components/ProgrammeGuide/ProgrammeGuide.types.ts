@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 type GuideChannel = {
   id: string;
   name: string;
@@ -27,6 +29,7 @@ type ProgrammeGuideProps = {
   watchLabel?: ((name: string) => string) | undefined;
   noGuideLabel?: string | undefined;
   nowLabel?: string | undefined;
+  corner?: ReactNode | undefined;
   className?: string | undefined;
 };
 

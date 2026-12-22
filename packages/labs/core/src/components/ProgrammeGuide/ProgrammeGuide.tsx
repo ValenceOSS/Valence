@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from '@keyline-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { cn } from '@ValenceLabs/core/functions/cn';
@@ -39,7 +40,9 @@ const clockTime = (at: number): string =>
  * @param timeLeftLabel - How the time left of what is on is said.
  * @param watchLabel - What pressing a channel is read out as.
  * @param noGuideLabel - What a channel the guide knows nothing of says.
- * @param nowLabel - The button that scrolls back to now.
+ * @param nowLabel - The button that scrolls back to now, shown at the ruler's end, pointing the
+ *   way, once now is out of view.
+ * @param corner - What sits in the corner above the channels, such as ways to find and narrow them.
  * @param className - Extra classes for the caller's own layout, such as its height.
  */
 const ProgrammeGuide = ({
@@ -56,10 +59,11 @@ const ProgrammeGuide = ({
   watchLabel = (name) => `Watch ${name}`,
   noGuideLabel = 'Live · no guide',
   nowLabel = 'Now',
+  corner,
   className,
 }: ProgrammeGuideProps) => {
   const scroller = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState({ top: 0, left: 0, height: 800 });
+  const [view, setView] = useState({ top: 0, left: 0, height: 800, width: 1200 });
   const along = (at: number) => alongTheGuide(at, from, until);
   const hours = along(until);
   const isNowShown = now >= from && now <= until;
@@ -97,12 +101,17 @@ const ProgrammeGuide = ({
       top: element.scrollTop,
       left: element.scrollLeft,
       height: element.clientHeight || 800,
+      width: element.clientWidth || 1200,
     });
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- placed once, as the guide opens; the viewer scrolls it from there
   }, []);
 
-  const rowTop = (index: number) => GUIDE_SIZES.ruler + index * GUIDE_SIZES.row;
   const column = GUIDE_SIZES.inset + GUIDE_SIZES.channel + GUIDE_SIZES.gap;
+  const nowAt = along(now);
+  const isNowBehind = nowAt < view.left;
+  const isNowAhead = nowAt > view.left + view.width - column;
+  const isMarkShown = isNowShown && nowAt - view.left >= GUIDE_SIZES.slotRoom / 2;
+  const rowTop = (index: number) => GUIDE_SIZES.ruler + index * GUIDE_SIZES.row;
   const nowLine = isNowShown ? (
     <span
       aria-hidden="true"
@@ -113,179 +122,196 @@ const ProgrammeGuide = ({
 
   return (
     <div
-      ref={scroller}
-      role="region"
-      aria-label={label}
-      tabIndex={-1}
-      onScroll={(event) => {
-        setView({
-          top: event.currentTarget.scrollTop,
-          left: event.currentTarget.scrollLeft,
-          height: event.currentTarget.clientHeight || 800,
-        });
-      }}
       className={cn(
-        'v-programme-guide relative overflow-auto overscroll-contain bg-raised [--guide-bg:var(--color-raised)] [scrollbar-width:thin]',
+        'v-programme-guide relative isolate flex min-h-0 flex-col overflow-hidden bg-raised [--guide-bg:var(--color-raised)]',
         className,
       )}
     >
       <div
-        className="relative"
-        style={{
-          width: `${(column + hours + GUIDE_SIZES.inset).toString()}px`,
-          height: `${(rowTop(channels.length) + GUIDE_SIZES.inset).toString()}px`,
+        ref={scroller}
+        role="region"
+        aria-label={label}
+        tabIndex={-1}
+        onScroll={(event) => {
+          setView({
+            top: event.currentTarget.scrollTop,
+            left: event.currentTarget.scrollLeft,
+            height: event.currentTarget.clientHeight || 800,
+            width: event.currentTarget.clientWidth || 1200,
+          });
         }}
+        className="relative min-h-0 flex-1 overflow-auto overscroll-contain [scrollbar-width:thin]"
       >
         <div
-          className="sticky top-0 z-30 flex bg-(--guide-bg) text-xs font-medium text-muted"
-          style={{ height: `${GUIDE_SIZES.ruler.toString()}px` }}
+          className="relative"
+          style={{
+            width: `${(column + hours + GUIDE_SIZES.inset).toString()}px`,
+            height: `${(rowTop(channels.length) + GUIDE_SIZES.inset).toString()}px`,
+          }}
         >
           <div
-            className="sticky start-0 z-20 flex shrink-0 items-center bg-(--guide-bg)"
-            style={{
-              width: `${column.toString()}px`,
-              paddingInlineStart: `${GUIDE_SIZES.inset.toString()}px`,
-            }}
+            className="sticky top-0 z-30 flex bg-(--guide-bg) text-xs font-medium text-muted"
+            style={{ height: `${GUIDE_SIZES.ruler.toString()}px` }}
           >
-            <Button
-              variant="secondary"
-              size="xs"
-              shape="pill"
-              morph={false}
-              onClick={() => {
-                backToNow('smooth');
-              }}
-            >
-              {nowLabel}
-            </Button>
-          </div>
-          <div className="relative z-0 h-full shrink-0" style={{ width: `${hours.toString()}px` }}>
-            {slots.map((slot) => (
-              <span
-                key={slot}
-                data-under={
-                  along(slot) < view.left + GUIDE_SIZES.slotRoom ||
-                  (isNowShown && Math.abs(along(slot) - along(now)) < GUIDE_SIZES.slotRoom)
-                    ? ''
-                    : undefined
-                }
-                className="absolute inset-y-0 flex items-center gap-2 tabular-nums [transition:opacity_0.15s_ease] data-under:opacity-0 motion-reduce:transition-none"
-                style={{ left: `${along(slot).toString()}px` }}
-              >
-                <span aria-hidden="true" className="h-3 w-px bg-border" />
-                {timeOf(slot)}
-              </span>
-            ))}
-            {isNowShown ? (
-              <>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 bottom-0 z-10 w-0.5 -translate-x-1/2 bg-primary [transition:left_1s_linear] motion-reduce:transition-none"
-                  style={{ left: `${along(now).toString()}px` }}
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1/2 z-10 -translate-1/2 rounded-[calc(20px*var(--round))] bg-primary px-2 py-1 text-[11px] leading-none font-semibold text-on-primary tabular-nums [box-shadow:var(--segment-mark-shadow)] [transition:left_1s_linear] motion-reduce:transition-none"
-                  style={{ left: `${along(now).toString()}px` }}
-                >
-                  {timeOf(now)}
-                </span>
-              </>
-            ) : null}
-          </div>
-        </div>
-
-        {channels.slice(first, last).map((channel, offset) => {
-          const index = first + offset;
-          const isPlaying = channel.id === playingId;
-          const shown = byChannel.get(channel.id) ?? [];
-
-          return (
             <div
-              key={channel.id}
-              role="group"
-              aria-label={channel.name}
-              className="absolute inset-x-0 flex"
+              className="sticky start-0 z-20 flex shrink-0 items-center bg-(--guide-bg)"
               style={{
-                top: `${rowTop(index).toString()}px`,
-                height: `${GUIDE_SIZES.row.toString()}px`,
+                width: `${column.toString()}px`,
+                paddingInlineStart: `${GUIDE_SIZES.inset.toString()}px`,
               }}
             >
+              {corner}
+            </div>
+            <div
+              className="relative z-0 h-full shrink-0"
+              style={{ width: `${hours.toString()}px` }}
+            >
+              {slots.map((slot) => (
+                <span
+                  key={slot}
+                  data-under={
+                    along(slot) < view.left + GUIDE_SIZES.slotRoom ||
+                    (isMarkShown && Math.abs(along(slot) - nowAt) < GUIDE_SIZES.slotRoom)
+                      ? ''
+                      : undefined
+                  }
+                  className="absolute inset-y-0 flex items-center gap-2 tabular-nums [transition:opacity_0.15s_ease] data-under:opacity-0 motion-reduce:transition-none"
+                  style={{ left: `${along(slot).toString()}px` }}
+                >
+                  <span aria-hidden="true" className="h-3 w-px bg-border" />
+                  {timeOf(slot)}
+                </span>
+              ))}
+              {isMarkShown ? (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 bottom-0 z-10 w-0.5 -translate-x-1/2 bg-primary [transition:left_1s_linear] motion-reduce:transition-none"
+                    style={{ left: `${along(now).toString()}px` }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1/2 z-10 -translate-1/2 rounded-[calc(20px*var(--round))] bg-primary px-2 py-1 text-[11px] leading-none font-semibold text-on-primary tabular-nums [box-shadow:var(--segment-mark-shadow)] [transition:left_1s_linear] motion-reduce:transition-none"
+                    style={{ left: `${along(now).toString()}px` }}
+                  >
+                    {timeOf(now)}
+                  </span>
+                </>
+              ) : null}
+            </div>
+          </div>
+
+          {channels.slice(first, last).map((channel, offset) => {
+            const index = first + offset;
+            const isPlaying = channel.id === playingId;
+            const shown = byChannel.get(channel.id) ?? [];
+
+            return (
               <div
-                className="sticky start-0 z-20 shrink-0 bg-(--guide-bg)"
+                key={channel.id}
+                role="group"
+                aria-label={channel.name}
+                className="absolute inset-x-0 flex"
                 style={{
-                  width: `${column.toString()}px`,
-                  paddingInlineStart: `${GUIDE_SIZES.inset.toString()}px`,
-                  paddingInlineEnd: `${GUIDE_SIZES.gap.toString()}px`,
-                  paddingBottom: `${GUIDE_SIZES.gap.toString()}px`,
+                  top: `${rowTop(index).toString()}px`,
+                  height: `${GUIDE_SIZES.row.toString()}px`,
                 }}
               >
-                <GuideChannelCell
-                  channel={channel}
-                  isPlaying={isPlaying}
-                  label={watchLabel(channel.name)}
-                  onPress={() => {
-                    onChoose(channel.id);
-                  }}
-                />
-              </div>
-              <div
-                className="relative z-0 h-full shrink-0"
-                style={{ width: `${hours.toString()}px` }}
-              >
                 <div
-                  className="absolute inset-x-0 top-0"
-                  style={{ height: `${(GUIDE_SIZES.row - GUIDE_SIZES.gap).toString()}px` }}
+                  className="sticky start-0 z-20 shrink-0 bg-(--guide-bg)"
+                  style={{
+                    width: `${column.toString()}px`,
+                    paddingInlineStart: `${GUIDE_SIZES.inset.toString()}px`,
+                    paddingInlineEnd: `${GUIDE_SIZES.gap.toString()}px`,
+                    paddingBottom: `${GUIDE_SIZES.gap.toString()}px`,
+                  }}
                 >
-                  {shown.length === 0 ? (
-                    <GuideProgrammeBlock
-                      programme={null}
-                      left={along(isNowShown ? now : from)}
-                      width={Math.max(hours - along(isNowShown ? now : from), 0)}
-                      now={now}
-                      isPlaying={isPlaying}
-                      meta=""
-                      label={noGuideLabel}
-                      onPress={() => {
-                        onChoose(channel.id);
-                      }}
-                    />
-                  ) : (
-                    shown.map((programme) => {
-                      const isOn = programme.startsAt <= now && now < programme.endsAt;
-                      const when = `${timeOf(programme.startsAt)} – ${timeOf(programme.endsAt)}`;
-
-                      return (
-                        <GuideProgrammeBlock
-                          key={programme.id}
-                          programme={programme}
-                          left={along(programme.startsAt)}
-                          width={Math.max(
-                            along(programme.endsAt) - along(programme.startsAt) - GUIDE_SIZES.gap,
-                            0,
-                          )}
-                          now={now}
-                          isPlaying={isPlaying && isOn}
-                          meta={
-                            isOn
-                              ? `${when} · ${timeLeftLabel(minutesLeft(now, programme.endsAt))}`
-                              : when
-                          }
-                          label={programme.title}
-                          onPress={() => {
-                            onChoose(channel.id);
-                          }}
-                        />
-                      );
-                    })
-                  )}
+                  <GuideChannelCell
+                    channel={channel}
+                    isPlaying={isPlaying}
+                    label={watchLabel(channel.name)}
+                    onPress={() => {
+                      onChoose(channel.id);
+                    }}
+                  />
                 </div>
-                {nowLine}
+                <div
+                  className="relative z-0 h-full shrink-0"
+                  style={{ width: `${hours.toString()}px` }}
+                >
+                  <div
+                    className="absolute inset-x-0 top-0"
+                    style={{ height: `${(GUIDE_SIZES.row - GUIDE_SIZES.gap).toString()}px` }}
+                  >
+                    {shown.length === 0 ? (
+                      <GuideProgrammeBlock
+                        programme={null}
+                        left={along(isNowShown ? now : from)}
+                        width={Math.max(hours - along(isNowShown ? now : from), 0)}
+                        now={now}
+                        isPlaying={isPlaying}
+                        meta=""
+                        label={noGuideLabel}
+                        onPress={() => {
+                          onChoose(channel.id);
+                        }}
+                      />
+                    ) : (
+                      shown.map((programme) => {
+                        const isOn = programme.startsAt <= now && now < programme.endsAt;
+                        const when = `${timeOf(programme.startsAt)} – ${timeOf(programme.endsAt)}`;
+
+                        return (
+                          <GuideProgrammeBlock
+                            key={programme.id}
+                            programme={programme}
+                            left={along(programme.startsAt)}
+                            width={Math.max(
+                              along(programme.endsAt) - along(programme.startsAt) - GUIDE_SIZES.gap,
+                              0,
+                            )}
+                            now={now}
+                            isPlaying={isPlaying && isOn}
+                            meta={
+                              isOn
+                                ? `${when} · ${timeLeftLabel(minutesLeft(now, programme.endsAt))}`
+                                : when
+                            }
+                            label={programme.title}
+                            onPress={() => {
+                              onChoose(channel.id);
+                            }}
+                          />
+                        );
+                      })
+                    )}
+                  </div>
+                  {nowLine}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
+      {isNowShown && (isNowBehind || isNowAhead) ? (
+        <span
+          className="absolute end-3 z-40 flex -translate-y-1/2 rounded-full [box-shadow:var(--segment-mark-shadow)]"
+          style={{ top: `${(GUIDE_SIZES.ruler / 2).toString()}px` }}
+        >
+          <Button
+            variant="secondary"
+            size="xs"
+            shape="pill"
+            icon={isNowBehind ? ArrowLeft : ArrowRight}
+            morph={false}
+            onClick={() => {
+              backToNow('smooth');
+            }}
+          >
+            {nowLabel}
+          </Button>
+        </span>
+      ) : null}
     </div>
   );
 };

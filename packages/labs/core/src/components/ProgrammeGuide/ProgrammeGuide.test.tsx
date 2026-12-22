@@ -162,7 +162,7 @@ describe('ProgrammeGuide', () => {
     expect(screen.getByText('180m').closest('[data-under]')).not.toBeNull();
   });
 
-  it('opens a little before now, and scrolls back to now when asked', () => {
+  it('opens a little before now, and offers a way back to now once it is out of view', () => {
     const scrollTo = vi.fn();
 
     render(guide());
@@ -172,6 +172,10 @@ describe('ProgrammeGuide', () => {
     Object.defineProperty(region, 'scrollTo', { value: scrollTo });
 
     expect(region.scrollLeft).toBe(((90 - 20) / 60) * GUIDE_SIZES.hour);
+    expect(screen.queryByRole('button', { name: 'Now' })).toBeNull();
+
+    region.scrollLeft = 4 * GUIDE_SIZES.hour;
+    fireEvent.scroll(region);
 
     fireEvent.click(screen.getByRole('button', { name: 'Now' }));
 
@@ -179,6 +183,18 @@ describe('ProgrammeGuide', () => {
       left: ((90 - 20) / 60) * GUIDE_SIZES.hour,
       behavior: 'smooth',
     });
+  });
+
+  it('points the way back to now when it lies ahead, and holds what the caller puts in its corner', () => {
+    render(guide({ now: FROM + 230 * MINUTE_MS, corner: <span>Find</span> }));
+
+    const region = screen.getByRole('region', { name: 'Guide' });
+
+    region.scrollLeft = 0;
+    fireEvent.scroll(region);
+
+    expect(screen.getByRole('button', { name: 'Now' })).toBeInTheDocument();
+    expect(screen.getByText('Find')).toBeInTheDocument();
   });
 
   it('draws only the rows near the view', () => {

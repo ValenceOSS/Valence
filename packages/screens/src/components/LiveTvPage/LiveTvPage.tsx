@@ -1,15 +1,10 @@
-import { Search as SearchIcon } from '@keyline-icons/react';
 import { Tv as EmptyTvIcon } from '@keyline-icons/react/fill';
 import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Drawer } from '@ValenceLabs/core/components/Drawer/Drawer';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { ProgrammeGuide } from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectGroup } from '@ValenceLabs/core/components/SelectGroup/SelectGroup';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
@@ -24,13 +19,14 @@ import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
 import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
 import { CatchUpList } from '@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList';
+import { GuideTools } from '@ValenceScreens/components/LiveTvPage/components/GuideTools/GuideTools';
 import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
 import { readLastChannel, saveLastChannel } from '@ValenceScreens/live/lastChannelPreference';
 import { groupsOf } from '@ValenceClient/live/groupsOf';
 import { say } from '@ValenceI18n/say';
 import type { LiveHealth, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
-const { all: ALL, favourites: FAVOURITES, onAir: ON_AIR } = LIVE_SHOWING;
+const { all: ALL, favourites: FAVOURITES } = LIVE_SHOWING;
 
 const UNAVAILABLE = new Set<LiveHealth>(['refused', 'gone', 'unreachable', 'notAStream']);
 
@@ -120,6 +116,16 @@ const LiveTvPage = () => {
     );
   }
 
+  const tools = (
+    <GuideTools
+      search={search}
+      onSearch={setSearch}
+      showing={showing}
+      onShow={setShowing}
+      groups={groups}
+    />
+  );
+
   return (
     <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col px-2 pb-2">
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(40px*var(--round))] bg-raised">
@@ -151,47 +157,15 @@ const LiveTvPage = () => {
           aria-label={say('screens.liveTvPage.guide')}
           className="flex min-h-0 flex-1 flex-col"
         >
-          <div className="flex shrink-0 items-center gap-2 px-3 pt-3 pb-0.5">
-            <Input
-              size="xs"
-              shape="pill"
-              icon={SearchIcon}
-              className="w-56 flex-none"
-              aria-label={say('screens.liveTvPage.findAChannel')}
-              placeholder={say('screens.liveTvPage.findAChannel')}
-              value={search}
-              onValueChange={setSearch}
-            />
-            <Select
-              size="xs"
-              shape="pill"
-              className="w-auto flex-none"
-              aria-label={say('screens.liveTvPage.whichChannels')}
-              value={showing}
-              onValueChange={(next) => {
-                setShowing(next ?? ALL);
-              }}
-            >
-              <SelectItem value={ALL}>{say('screens.liveTvPage.allChannels')}</SelectItem>
-              <SelectItem value={ON_AIR}>{say('screens.liveTvPage.onAirNow')}</SelectItem>
-              <SelectItem value={FAVOURITES}>{say('common.favourites')}</SelectItem>
-              {groups.length === 0 ? null : (
-                <SelectGroup label={say('screens.liveTvPage.groups')}>
-                  {groups.map((group) => (
-                    <SelectItem key={group} value={group}>
-                      {group}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              )}
-            </Select>
-          </div>
           {shown.length === 0 ? (
-            <p className="flex flex-1 items-center justify-center p-10 text-center text-sm text-muted">
-              {showing === FAVOURITES
-                ? say('screens.liveTvPage.noFavouritesYet')
-                : say('common.nothingHereMatchesThat')}
-            </p>
+            <div className="flex flex-1 flex-col">
+              <div className="flex shrink-0 items-center px-3 pt-2">{tools}</div>
+              <p className="flex flex-1 items-center justify-center p-10 text-center text-sm text-muted">
+                {showing === FAVOURITES
+                  ? say('screens.liveTvPage.noFavouritesYet')
+                  : say('common.nothingHereMatchesThat')}
+              </p>
+            </div>
           ) : (
             <ProgrammeGuide
               label={say('screens.liveTvPage.guide')}
@@ -218,6 +192,7 @@ const LiveTvPage = () => {
               watchLabel={(name) => say('screens.liveTvPage.watchName', { name })}
               noGuideLabel={say('screens.liveTvPage.liveNowNoGuide')}
               nowLabel={say('screens.liveTvPage.now')}
+              corner={tools}
               className="min-h-0 flex-1"
             />
           )}
