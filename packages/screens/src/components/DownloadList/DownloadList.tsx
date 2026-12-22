@@ -248,9 +248,8 @@ const DownloadList = () => {
             />
           ) : (
             <Button
-              variant="ghost"
+              variant="secondary"
               size="sm"
-              shape="pill"
               icon={download.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
               aria-label={
                 download.state === 'paused'
