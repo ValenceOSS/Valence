@@ -1,7 +1,7 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
 import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
 import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
@@ -26,33 +26,34 @@ const DownloadsPanel = () => {
   return (
     <>
       {isKeepable ? (
-        <PanelCard isFlush>
-          <SettingList isInset>
-            <SettingRow
+        <Card look="well" padding="sm">
+          <List inset>
+            <ListRow
+              inline
               title={say('screens.downloadsDialog.goOffline')}
               description={say('screens.downloadsDialog.showOnlyWhatIsOnThis')}
             >
               <Switch
-                isOn={isByChoice}
+                checked={isByChoice}
                 label={say('screens.downloadsDialog.goOffline')}
-                isLabelHidden
-                onToggle={() => {
-                  goOffline(!isByChoice);
+                hideLabel
+                onCheckedChange={(isOn) => {
+                  goOffline(isOn);
                 }}
               />
-            </SettingRow>
-          </SettingList>
-        </PanelCard>
+            </ListRow>
+          </List>
+        </Card>
       ) : null}
 
-      <PanelCard isFlush>
+      <Card look="well" padding="sm">
         <DownloadList />
-      </PanelCard>
+      </Card>
 
       {isKeepable && listening.here.length > 0 ? (
-        <PanelCard isFlush>
+        <Card look="well" padding="sm">
           <KeptListeningList />
-        </PanelCard>
+        </Card>
       ) : null}
     </>
   );

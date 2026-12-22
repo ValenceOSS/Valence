@@ -128,7 +128,7 @@ describe('DownloadOptions', () => {
 
     const original = screen.getByRole('radio', { name: /Original/ });
 
-    expect(original).toBeDisabled();
+    expect(original).toHaveAttribute('aria-disabled', 'true');
     expect(original).toHaveTextContent('Above your limit');
     expect(original).not.toHaveTextContent('Converted');
     expect(screen.getByRole('radio', { name: /1080p/ })).toBeEnabled();

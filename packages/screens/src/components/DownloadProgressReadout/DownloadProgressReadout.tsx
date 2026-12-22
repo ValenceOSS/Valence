@@ -1,5 +1,4 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { describeDownloadHold } from '@ValenceClient/requests/describeDownloadHold';
 import { describeDownloadProgress } from '@ValenceScreens/components/RequestsPage/components/RequestsList/describeDownloadProgress';
 import type { DownloadProgressReadoutProps } from './DownloadProgressReadout.types';
@@ -18,7 +17,7 @@ const DownloadProgressReadout = ({ progress, className }: DownloadProgressReadou
 
   return (
     <span className={cn('text-xs tabular-nums', className)}>
-      <FormattedNumber value={Math.floor(progress.progress * 100)} suffix="%" />
+      {`${new Intl.NumberFormat().format(Math.floor(progress.progress * 100))}%`}
       {hold === null ? null : <> · {hold}</>}
       {facts === null ? null : <> · {facts}</>}
     </span>

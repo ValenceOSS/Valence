@@ -1,10 +1,9 @@
 import { Bin as BinIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { startListening } from '@ValenceClient/books/startListening';
 import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
 import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
@@ -42,12 +41,12 @@ const KeptListeningList = () => {
   };
 
   return (
-    <section className="flex flex-col">
-      <header className="px-5 pb-2 pt-5">
-        <h3 className="text-xs font-medium text-text-muted">{say('common.musicAndAudiobooks')}</h3>
+    <section className="flex flex-col gap-1">
+      <header className="px-4 pt-1">
+        <h3 className="text-xs font-medium text-muted">{say('common.musicAndAudiobooks')}</h3>
       </header>
 
-      <SettingList isInset>
+      <List inset>
         {shelf.here.map((kept) => {
           const standing = standingOfKeptListening(
             shelf,
@@ -57,8 +56,9 @@ const KeptListeningList = () => {
           const description = describeKeptListening(standing);
 
           return (
-            <SettingRow
+            <ListRow
               key={`${kept.kind}-${kept.id}`}
+              inline
               title={kept.title}
               description={[
                 kept.byline,
@@ -69,7 +69,8 @@ const KeptListeningList = () => {
                 .join(' · ')}
             >
               {standing.state === 'here' ? null : (
-                <ProgressBar
+                <Progress
+                  thin
                   value={standing.filesInAll === 0 ? 0 : standing.filesHere / standing.filesInAll}
                   max={1}
                   label={say('common.howFarTitleHasDownloaded', { title: kept.title })}
@@ -81,21 +82,20 @@ const KeptListeningList = () => {
                 <Button
                   variant="ghost"
                   size="sm"
-                  isIconOnly
+                  shape="pill"
                   label={say('common.playTitle', { title: kept.title })}
                   onClick={() => {
                     play(kept);
                   }}
-                >
-                  <Icon of={PlayFilledIcon} size={16} />
-                </Button>
+                  icon={PlayFilledIcon}
+                />
               )}
 
               {description.next === 'remove' ? null : (
                 <Button
                   variant="ghost"
                   size="sm"
-                  isIconOnly
+                  shape="pill"
                   label={
                     description.next === 'pause'
                       ? say('common.pauseTitle', { title: kept.title })
@@ -104,29 +104,24 @@ const KeptListeningList = () => {
                   onClick={() => {
                     void theKeptListening().pause(kept.kind, kept.id, description.next === 'pause');
                   }}
-                >
-                  <Icon
-                    of={description.next === 'pause' ? PauseFilledIcon : PlayFilledIcon}
-                    size={16}
-                  />
-                </Button>
+                  icon={description.next === 'pause' ? PauseFilledIcon : PlayFilledIcon}
+                />
               )}
 
               <Button
                 variant="ghost"
                 size="sm"
-                isIconOnly
+                shape="pill"
                 label={say('common.removeTitleFromThisDevice', { title: kept.title })}
                 onClick={() => {
                   void theKeptListening().drop(kept.kind, kept.id);
                 }}
-              >
-                <Icon of={BinIcon} size={16} />
-              </Button>
-            </SettingRow>
+                icon={BinIcon}
+              />
+            </ListRow>
           );
         })}
-      </SettingList>
+      </List>
     </section>
   );
 };

@@ -41853,6 +41853,11 @@
     "context": "How many of a programme's episodes are on this device, beside its name on the offline shelf. {here} and {total} are numbers."
   },
   {
+    "handler": "screens.offlineShelf.howMuchOfTitleIsWatched",
+    "text": "How much of {title} you’ve watched",
+    "context": "Label of the thin bar on a poster on the offline shelf showing how far through it somebody got."
+  },
+  {
     "handler": "screens.offlineShelf.itIsRemovedFromThisDevice",
     "text": "أُزيل من هذا الجهاز. يمكنك تنزيله مجددًا عند توفّر Valence.",
     "context": "The detail of a confirm dialog in the offline shelf."
