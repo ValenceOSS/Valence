@@ -9056,6 +9056,7 @@ const ENGLISH = {
   'screens.liveTvPage.guideShiftHours': '{sign}{hours} h',
   'screens.liveTvPage.guideShiftHoursMinutes': '{sign}{hours} h {minutes} min',
   'screens.liveTvPage.guideShiftMinutes': '{sign}{minutes} min',
+  'screens.liveTvPage.howFarThrough': 'How far through the programme',
   'screens.liveTvPage.itIsNotBroadcastingNow':
     'This channel isn’t broadcasting right now. Some, like event channels, only come on for a programme.',
   'screens.liveTvPage.itsDescriptionCannotBeRead':
@@ -9067,13 +9068,13 @@ const ENGLISH = {
   'screens.liveTvPage.keepName': 'Add {name} to favourites',
   'screens.liveTvPage.likelyOnlyPlaysInCountry':
     'Most likely only plays in {country}. A live TV proxy in that country can play it.',
-  'screens.liveTvPage.list': 'List',
   'screens.liveTvPage.liveNowNoGuide': 'Live now · no guide',
   'screens.liveTvPage.moveTheGuide': 'Move the guide',
   'screens.liveTvPage.nameCatchUp': '{name} – Catch up',
   'screens.liveTvPage.nextTimeTitle': 'Next at {time}: {title}',
   'screens.liveTvPage.noChannelsAndHowToAddThem':
     'An admin can add a stream, a playlist or a tuner under Server → Live TV.',
+  'screens.liveTvPage.noFavouriteChannels': 'No favourite channels yet',
   'screens.liveTvPage.noFavouritesYet':
     'You haven’t added any favourite channels yet. Star one to find it here.',
   'screens.liveTvPage.noLiveChannelsYet': 'No live TV channels yet',
@@ -9084,7 +9085,6 @@ const ENGLISH = {
   'screens.liveTvPage.onAir': 'On air',
   'screens.liveTvPage.onAirNow': 'On air now',
   'screens.liveTvPage.onNow': 'On now',
-  'screens.liveTvPage.showChannelsAs': 'Show channels as',
   'screens.liveTvPage.stopKeepingName': 'Remove {name} from favourites',
   'screens.liveTvPage.thatChannelCouldNotBePlayed': 'That channel couldn’t be played.',
   'screens.liveTvPage.thatCouldNotBeKept': 'Couldn’t change your favourite channels.',

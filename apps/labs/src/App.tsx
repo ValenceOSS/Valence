@@ -54,6 +54,8 @@ import { ErrorStatePage } from '@ValenceLabsSite/pages/ErrorStatePage';
 import { CardPage } from '@ValenceLabsSite/pages/CardPage';
 import { EditableListPage } from '@ValenceLabsSite/pages/EditableListPage';
 import { AvatarTimelinePage } from '@ValenceLabsSite/pages/AvatarTimelinePage';
+import { MediaPlayerPage } from '@ValenceLabsSite/pages/MediaPlayerPage';
+import { ProgrammeGuidePage } from '@ValenceLabsSite/pages/ProgrammeGuidePage';
 import { ListPage } from '@ValenceLabsSite/pages/ListPage';
 import { SectionPage } from '@ValenceLabsSite/pages/SectionPage';
 import { ScrollAreaPage } from '@ValenceLabsSite/pages/ScrollAreaPage';
@@ -131,6 +133,8 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   badge: BadgePage,
   progress: ProgressPage,
   'avatar-timeline': AvatarTimelinePage,
+  'programme-guide': ProgrammeGuidePage,
+  'media-player': MediaPlayerPage,
   spinner: SpinnerPage,
   skeleton: SkeletonPage,
   'empty-state': EmptyStatePage,

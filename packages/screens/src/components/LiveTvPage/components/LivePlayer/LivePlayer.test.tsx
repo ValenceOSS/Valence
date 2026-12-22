@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { LIVE_LEFT } from '@ValenceClient/live/LIVE_LEFT';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
+import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
 
@@ -34,7 +36,6 @@ const drawn = (recording: typeof RECORDING | null) => (
   <LivePlayer
     channel={CHANNEL}
     onNow={null}
-    upNext={null}
     now={NOW}
     onToggleFavourite={vi.fn()}
     recording={recording}
@@ -43,6 +44,7 @@ const drawn = (recording: typeof RECORDING | null) => (
 
 describe('LivePlayer', () => {
   beforeEach(() => {
+    LIVE_LEFT.leaving = null;
     watchLiveChannel.mockReset();
     watchLiveRecording.mockReset();
     attachShaka.mockReset();
@@ -54,19 +56,53 @@ describe('LivePlayer', () => {
     attachShaka.mockResolvedValue({ detach: () => Promise.resolve() });
   });
 
-  it('plays an earlier programme from its start, saying when it was on', async () => {
+  it('says over the picture what is on, its hours and what follows, and opens catch-up', () => {
+    const programme = (title: string, from: number, to: number) => ({
+      channelId: CHANNEL.id,
+      startsAt: new Date(2026, 11, 4, from).toISOString(),
+      endsAt: new Date(2026, 11, 4, to).toISOString(),
+      title,
+      subtitle: null,
+      description: null,
+      category: null,
+    });
+    const onNow = programme('Afternoon Live', 14, 16);
+    const upNext = programme('Evening News', 16, 17);
+    const onCatchUp = vi.fn();
+
+    render(
+      <LivePlayer
+        channel={CHANNEL}
+        onNow={onNow}
+        upNext={upNext}
+        now={NOW}
+        onToggleFavourite={vi.fn()}
+        onCatchUp={onCatchUp}
+      />,
+    );
+
+    expect(screen.getByRole('region', { name: 'Afternoon Live' })).toBeInTheDocument();
+    const said = [
+      channelTagsOf(CHANNEL.name).name,
+      `${liveClockTime(onNow.startsAt)} – ${liveClockTime(onNow.endsAt)}`,
+      `Next at ${liveClockTime(upNext.startsAt)}: Evening News`,
+    ].join(' · ');
+
+    expect(
+      screen.getAllByText(said).filter((node) => node.closest('[hidden]') === null),
+    ).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Catch up' }));
+    expect(onCatchUp).toHaveBeenCalledOnce();
+  });
+
+  it('plays an earlier programme from its start, named by it', async () => {
     render(drawn(RECORDING));
 
     await waitFor(() => {
       expect(watchLiveRecording).toHaveBeenCalledWith(CHANNEL.id, RECORDING, null);
     });
     expect(watchLiveChannel).not.toHaveBeenCalled();
-    expect(screen.getByRole('heading', { name: 'Breakfast' })).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        `Today, ${liveClockTime(RECORDING.startsAt)} – ${liveClockTime(RECORDING.endsAt)}`,
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Breakfast' })).toBeInTheDocument();
   });
 
   it('names what it played before when it goes back to live', async () => {
@@ -87,7 +123,7 @@ describe('LivePlayer', () => {
     });
   });
 
-  it('says why a recording could not be played', async () => {
+  it('says why a recording could not be played, and tries again when asked', async () => {
     watchLiveRecording.mockResolvedValue({
       value: null,
       refusal: {
@@ -100,6 +136,12 @@ describe('LivePlayer', () => {
     expect(
       await screen.findByText('This provider’s only stream is in use on another channel.'),
     ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+    await waitFor(() => {
+      expect(watchLiveRecording).toHaveBeenCalledTimes(2);
+    });
   });
 
   it('tunes in again when a stream that was playing is lost, handing it over', async () => {
@@ -145,30 +187,6 @@ describe('LivePlayer', () => {
       startsAt: RECORDING.startsAt,
       endsAt: RECORDING.endsAt,
     });
-  });
-
-  it('waits to be started, taking no stream until somebody asks to watch', async () => {
-    const onStart = vi.fn();
-
-    render(
-      <LivePlayer
-        channel={CHANNEL}
-        onNow={null}
-        upNext={null}
-        now={NOW}
-        onToggleFavourite={vi.fn()}
-        isWaiting
-        onStart={onStart}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: `Watch ${CHANNEL.name}` }));
-
-    expect(onStart).toHaveBeenCalled();
-    await act(async () => {
-      await Promise.resolve();
-    });
-    expect(watchLiveChannel).not.toHaveBeenCalled();
   });
 
   it('tunes in again when a stream that was playing stops for too long', async () => {

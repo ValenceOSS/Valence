@@ -3,13 +3,12 @@ import type { LiveChannel, LiveProgramme, LiveRecording } from '@ValenceContract
 type LivePlayerProps = {
   channel: LiveChannel;
   onNow: LiveProgramme | null;
-  upNext: LiveProgramme | null;
+  upNext?: LiveProgramme | null | undefined;
   now: number;
   onToggleFavourite: () => void;
-  hasProxy?: boolean;
   recording?: LiveRecording | null;
-  isWaiting?: boolean;
-  onStart?: () => void;
+  onCatchUp?: (() => void) | undefined;
+  className?: string | undefined;
 };
 
 export type { LivePlayerProps };

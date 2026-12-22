@@ -35798,6 +35798,11 @@
     "context": "How far a live TV guide is moved, under an hour. {sign} is + or −; {minutes} a number. Example: −30 min."
   },
   {
+    "handler": "screens.liveTvPage.howFarThrough",
+    "text": "How far through the programme",
+    "context": "Accessible name of the bar in the live TV player showing how much of the programme on now has passed."
+  },
+  {
     "handler": "screens.liveTvPage.itIsNotBroadcastingNow",
     "text": "Αυτό το κανάλι δεν μεταδίδει αυτή τη στιγμή. Ορισμένα, όπως τα κανάλια εκδηλώσεων, ανοίγουν μόνο για μια εκπομπή.",
     "context": "Why a live TV channel would not play: its stream exists but its pictures are missing (404), as an event channel’s are between events."
@@ -35833,11 +35838,6 @@
     "context": "Tooltip on a geo-blocked live TV channel. {country} is a country’s name."
   },
   {
-    "handler": "screens.liveTvPage.list",
-    "text": "Λίστα",
-    "context": "Option: show live TV channels as a table."
-  },
-  {
     "handler": "screens.liveTvPage.liveNowNoGuide",
     "text": "Μεταδίδεται τώρα · χωρίς οδηγό",
     "context": "Shown along a live TV channel’s row in the guide, from the time now onwards, when nothing is known of what is on it."
@@ -35861,6 +35861,11 @@
     "handler": "screens.liveTvPage.noChannelsAndHowToAddThem",
     "text": "Ένας διαχειριστής μπορεί να προσθέσει ροή, λίστα ή tuner στο Διακομιστής → Live TV.",
     "context": "Under the heading on the live TV page when there are no channels, saying how to add some."
+  },
+  {
+    "handler": "screens.liveTvPage.noFavouriteChannels",
+    "text": "No favourite channels yet",
+    "context": "Title shown in the live TV guide when it is narrowed to favourites and none have been added."
   },
   {
     "handler": "screens.liveTvPage.noFavouritesYet",
@@ -35906,11 +35911,6 @@
     "handler": "screens.liveTvPage.onNow",
     "text": "Παίζει τώρα",
     "context": "Label of the progress bar showing how far through the current programme a live channel is."
-  },
-  {
-    "handler": "screens.liveTvPage.showChannelsAs",
-    "text": "Εμφάνισε τα κανάλια ως",
-    "context": "Label of the choice between a list and a timeline guide on the live TV page."
   },
   {
     "handler": "screens.liveTvPage.stopKeepingName",

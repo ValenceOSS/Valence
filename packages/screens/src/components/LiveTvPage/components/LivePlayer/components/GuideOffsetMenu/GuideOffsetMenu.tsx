@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Clock as ClockIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 import { saveGuideOffset } from '@ValenceClient/live/saveGuideOffset';
 import { LIVE_GUIDE_OFFSET_SCOPES } from '@ValenceContracts/schemas/LiveGuideOffset';
 import type { LiveGuideOffsetScope } from '@ValenceContracts/schemas/LiveGuideOffset';
@@ -10,8 +15,6 @@ import type { GuideOffsetMenuProps } from './GuideOffsetMenu.types';
 import { say } from '@ValenceI18n/say';
 
 const STEPS = [-60, -30, 30, 60] as const;
-
-const RESET = 'reset';
 
 /**
  * Words for a number of minutes a guide is moved by, such as "+1 h 30 min" or "−30 min".
@@ -56,38 +59,58 @@ const GuideOffsetMenu = ({ channel }: GuideOffsetMenuProps) => {
   };
 
   return (
-    <OptionMenu
+    <Button
+      variant="ghost"
+      size="lg"
+      shape="pill"
+      icon={ClockIcon}
       label={say('screens.liveTvPage.guideIsWrong')}
-      triggerShape="icon"
-      align="end"
-      trigger={<Icon of={ClockIcon} size={16} />}
-      groups={[
-        {
-          name:
+    >
+      <ButtonMenu>
+        <DropdownGroup
+          label={
             now === 0
               ? say('screens.liveTvPage.moveTheGuide')
-              : say('screens.liveTvPage.guideMovedBy', { shift: describeShift(now) }),
-          options: [
-            ...STEPS.map((step) => ({ id: step.toString(), label: describeShift(step) })),
-            ...(now === 0
-              ? []
-              : [{ id: RESET, label: say('screens.jobRunner.describeJobGroup.reset') }]),
-          ],
-          selectedId: '',
-          onSelect: (id) => {
-            move(id === RESET ? 0 : now + Number(id));
-          },
-        },
-        {
-          name: say('screens.liveTvPage.correct'),
-          options: LIVE_GUIDE_OFFSET_SCOPES.map((one) => ({ id: one, label: scopeNames[one] })),
-          selectedId: scope,
-          onSelect: (id) => {
-            setScope(LIVE_GUIDE_OFFSET_SCOPES.find((one) => one === id) ?? 'channel');
-          },
-        },
-      ]}
-    />
+              : say('screens.liveTvPage.guideMovedBy', { shift: describeShift(now) })
+          }
+        >
+          {STEPS.map((step) => (
+            <DropdownItem
+              key={step}
+              onClick={() => {
+                move(now + step);
+              }}
+            >
+              {describeShift(step)}
+            </DropdownItem>
+          ))}
+          {now === 0 ? null : (
+            <DropdownItem
+              onClick={() => {
+                move(0);
+              }}
+            >
+              {say('screens.jobRunner.describeJobGroup.reset')}
+            </DropdownItem>
+          )}
+        </DropdownGroup>
+        <Separator inset="menu" />
+        <DropdownGroup label={say('screens.liveTvPage.correct')}>
+          <DropdownRadioGroup
+            value={scope}
+            onValueChange={(next: string) => {
+              setScope(LIVE_GUIDE_OFFSET_SCOPES.find((one) => one === next) ?? 'channel');
+            }}
+          >
+            {LIVE_GUIDE_OFFSET_SCOPES.map((one) => (
+              <DropdownRadioItem key={one} value={one}>
+                {scopeNames[one]}
+              </DropdownRadioItem>
+            ))}
+          </DropdownRadioGroup>
+        </DropdownGroup>
+      </ButtonMenu>
+    </Button>
   );
 };
 

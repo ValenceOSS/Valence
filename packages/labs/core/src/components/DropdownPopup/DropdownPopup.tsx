@@ -31,9 +31,10 @@ type DropdownPopupProps = {
   side?: 'top' | 'bottom' | 'inline-start' | 'inline-end' | undefined;
   align?: 'start' | 'center' | 'end' | undefined;
   label?: string | undefined;
+  maxHeight?: number | undefined;
 };
 
-const DropdownPopup = ({ children, side, align, label }: DropdownPopupProps) => {
+const DropdownPopup = ({ children, side, align, label, maxHeight }: DropdownPopupProps) => {
   const { open, trigger, nested, point } = useDropdown();
   const id = useId();
   const parent = useContext(ParentPopup);
@@ -110,6 +111,12 @@ const DropdownPopup = ({ children, side, align, label }: DropdownPopupProps) => 
             hit.click();
           }}
           className={dropdownPopupStyles()}
+          style={{
+            maxHeight:
+              maxHeight === undefined
+                ? 'var(--available-height)'
+                : `min(${maxHeight.toString()}px, var(--available-height))`,
+          }}
           aria-label={label}
           data-popup-id={id}
           data-parent={nested ? parent : undefined}

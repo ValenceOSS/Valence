@@ -24,6 +24,14 @@
 .demo[data-wide] .demo-body {
   justify-items: stretch;
 }
+.demo[data-flush] .demo-stage {
+  min-height: 0;
+  padding: 0;
+}
+.demo[data-flush] .demo-body {
+  gap: 0;
+  justify-items: stretch;
+}
 .lab-note {
   margin: 12px 0 0;
   font-size: 13px;

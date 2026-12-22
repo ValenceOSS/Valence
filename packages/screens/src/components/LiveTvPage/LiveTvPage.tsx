@@ -1,11 +1,16 @@
+import { Search as SearchIcon, Star as StarIcon } from '@keyline-icons/react';
 import { Tv as EmptyTvIcon } from '@keyline-icons/react/fill';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { useRef, useState } from 'react';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { Drawer } from '@ValenceLabs/core/components/Drawer/Drawer';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { ProgrammeGuide } from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
+import { liveChannelLogoUrl } from '@ValenceClient/live/liveChannelLogoUrl';
+import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { useKeepLiveChannel } from '@ValenceClient/live/useKeepLiveChannel';
 import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile';
@@ -15,38 +20,34 @@ import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
 import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
 import { CatchUpList } from '@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList';
-import { LiveGuideGrid } from '@ValenceScreens/components/LiveTvPage/components/LiveGuideGrid/LiveGuideGrid';
+import { GuideTools } from '@ValenceScreens/components/LiveTvPage/components/GuideTools/GuideTools';
 import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
 import { readLastChannel, saveLastChannel } from '@ValenceScreens/live/lastChannelPreference';
 import { groupsOf } from '@ValenceClient/live/groupsOf';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { LiveChannelTable } from '@ValenceScreens/components/LiveTvPage/components/LiveChannelTable/LiveChannelTable';
-import { readLiveView, saveLiveView } from '@ValenceScreens/live/liveViewPreference';
-import { PanelCard } from '@ValenceUI/PanelCard';
 import { say } from '@ValenceI18n/say';
-import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
+import type { LiveHealth, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
-const { all: ALL, favourites: FAVOURITES, onAir: ON_AIR } = LIVE_SHOWING;
+const { all: ALL, favourites: FAVOURITES } = LIVE_SHOWING;
+
+const UNAVAILABLE = new Set<LiveHealth>(['refused', 'gone', 'unreachable', 'notAStream']);
 
 /**
  * Says a channel could not be kept as a favourite.
  */
 const failedToKeep = () => {
-  notify.failed(say('screens.liveTvPage.thatCouldNotBeKept'));
+  failed(say('screens.liveTvPage.thatCouldNotBeKept'));
 };
 
 /**
- * Live TV: the channel playing at the top, with what is on it and what is next, and below it every
- * channel — as a table of what is on, genre and state, or as a timeline guide, remembered on the
- * device — the guide of every channel over the next few hours, which can be searched loosely — `cb` finds CBBC,
+ * Live TV, filling the window: the channel playing across the top, with what is on it and what is
+ * next over the picture, and below it the
+ * guide of every channel over the next few hours, which can be searched loosely — `cb` finds CBBC,
  * best matches first — narrowed to favourites or to one group of channels, and from which any
  * channel is played. The channel last watched on this
  * device is chosen to begin with, or else the first favourite, or else the first channel, but waits
  * to be started rather than playing, so a page opened or reloaded takes none of a provider's streams
- * until somebody asks to watch. A channel whose provider keeps its earlier programmes is marked in
- * the list and the guide, with a way to its earlier programmes that does not play it live first;
- * they are listed under the player to catch up on, and choosing another channel goes back to live.
+ * until somebody asks to watch. A channel whose provider keeps its earlier programmes has them in a
+ * drawer opened from the player to catch up on, and choosing another channel goes back to live.
  * A kids' profile, which live TV is kept from, is told so calmly instead.
  */
 const LiveTvPage = () => {
@@ -57,9 +58,7 @@ const LiveTvPage = () => {
   const [chosenId, setChosenId] = useState<string | null>(readLastChannel);
   const [showing, setShowing] = useState<string>(ALL);
   const [search, setSearch] = useState('');
-  const [view, setView] = useState(readLiveView);
-  const [isStarted, setIsStarted] = useState(false);
-  const catchUpList = useRef<HTMLDivElement | null>(null);
+  const [isCatchingUp, setIsCatchingUp] = useState(false);
   const [caughtUp, setCaughtUp] = useState<{
     channelId: string;
     recording: LiveRecording;
@@ -79,20 +78,9 @@ const LiveTvPage = () => {
   const recording =
     caughtUp !== null && caughtUp.channelId === chosen?.id ? caughtUp.recording : null;
   const toggleFavourite = useKeepLiveChannel(failedToKeep);
-  const watchFromTheList = (channelId: string) => {
+  const watchFromTheGuide = (channelId: string) => {
     setChosenId(channelId);
     saveLastChannel(channelId);
-    setIsStarted(true);
-    (thePageScroller() ?? window).scrollTo({ top: 0, behavior: 'smooth' });
-  };
-  const catchUpFromTheList = (channelId: string) => {
-    setChosenId(channelId);
-    saveLastChannel(channelId);
-    setCaughtUp(null);
-    setIsStarted(false);
-    requestAnimationFrame(() => {
-      catchUpList.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
   };
 
   if (isKids) {
@@ -101,9 +89,10 @@ const LiveTvPage = () => {
 
   if (guide.isError) {
     return (
-      <CouldNotRead
-        said={say('common.thatCouldNotBeRead')}
-        isTryingAgain={guide.isFetching}
+      <ErrorState
+        size="page"
+        title={say('common.thatCouldNotBeRead')}
+        tryingAgain={guide.isFetching}
         onTryAgain={() => {
           void guide.refetch();
         }}
@@ -112,23 +101,34 @@ const LiveTvPage = () => {
   }
 
   if (guide.isPending) {
-    return <Spinner isCentered label={say('common.reading')} />;
+    return <Spinner center="page" label={say('common.reading')} />;
   }
 
   if (chosen === null) {
     return (
-      <NothingHere
-        of={EmptyTvIcon}
+      <EmptyState
+        icon={EmptyTvIcon}
+        size="page"
         title={say('screens.liveTvPage.noLiveChannelsYet')}
         detail={say('screens.liveTvPage.noChannelsAndHowToAddThem')}
-        fills
       />
     );
   }
 
+  const tools = (
+    <GuideTools
+      search={search}
+      onSearch={setSearch}
+      showing={showing}
+      onShow={setShowing}
+      groups={groups}
+    />
+  );
+
   return (
-    <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-6 px-4 pb-16 pt-6 lg:px-8">
-      <div className="mx-auto w-full max-w-5xl">
+    <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col px-2 pb-2">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(40px*var(--round))] bg-raised">
+        <h1 className="sr-only">{say('common.live')}</h1>
         <LivePlayer
           channel={chosen}
           onNow={onNow}
@@ -137,114 +137,94 @@ const LiveTvPage = () => {
           onToggleFavourite={() => {
             toggleFavourite(chosen);
           }}
-          hasProxy={guide.data.hasProxy}
           recording={recording}
-          isWaiting={!isStarted}
-          onStart={() => {
-            setIsStarted(true);
-          }}
+          {...(chosen.archiveDays === null
+            ? {}
+            : {
+                onCatchUp: () => {
+                  setIsCatchingUp(true);
+                },
+              })}
+          className="aspect-auto h-[clamp(13rem,52%,44rem)] w-full shrink-0 rounded-none bg-raised"
         />
-        {chosen.archiveDays === null ? null : (
-          <div ref={catchUpList} className="mt-6">
+
+        <section
+          aria-label={say('screens.liveTvPage.guide')}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          <ProgrammeGuide
+            label={say('screens.liveTvPage.guide')}
+            channels={shown.map((channel) => ({
+              id: channel.id,
+              name: channelTagsOf(channel.name).name,
+              logo: channel.hasLogo ? liveChannelLogoUrl(channel.id) : null,
+              isUnavailable: channel.health !== null && UNAVAILABLE.has(channel.health),
+            }))}
+            programmes={guide.data.programmes.map((programme) => ({
+              id: `${programme.channelId}-${programme.startsAt}`,
+              channelId: programme.channelId,
+              title: programme.title,
+              startsAt: Date.parse(programme.startsAt),
+              endsAt: Date.parse(programme.endsAt),
+            }))}
+            from={from}
+            until={until}
+            now={now}
+            playingId={chosen.id}
+            inViewId={chosen.id}
+            onChoose={watchFromTheGuide}
+            timeOf={(at) => liveClockTime(new Date(at).toISOString())}
+            timeLeftLabel={(minutes) => say('screens.podcasts.minutesLeft', { minutes })}
+            watchLabel={(name) => say('screens.liveTvPage.watchName', { name })}
+            noGuideLabel={say('screens.liveTvPage.liveNowNoGuide')}
+            nowLabel={say('screens.adminArea.overviewPanel.loadFigures.now')}
+            corner={tools}
+            empty={
+              <EmptyState
+                size="section"
+                icon={showing === FAVOURITES ? StarIcon : SearchIcon}
+                title={
+                  showing === FAVOURITES
+                    ? say('screens.liveTvPage.noFavouriteChannels')
+                    : say('common.nothingHereMatchesThat')
+                }
+                {...(showing === FAVOURITES
+                  ? { detail: say('screens.liveTvPage.noFavouritesYet') }
+                  : {})}
+                action={{
+                  label: say('common.clear'),
+                  onPress: () => {
+                    setSearch('');
+                    setShowing(ALL);
+                  },
+                }}
+              />
+            }
+            className="min-h-0 flex-1"
+          />
+        </section>
+      </div>
+
+      {chosen.archiveDays === null ? null : (
+        <Drawer open={isCatchingUp} onOpenChange={setIsCatchingUp}>
+          <div className="p-6">
             <CatchUpList
               channel={chosen}
               now={now}
               playing={recording}
               onPlay={(next) => {
                 setCaughtUp({ channelId: chosen.id, recording: next });
-                setIsStarted(true);
-                (thePageScroller() ?? window).scrollTo({ top: 0, behavior: 'smooth' });
+                setIsCatchingUp(false);
               }}
               onBackToLive={() => {
                 setCaughtUp(null);
+                setIsCatchingUp(false);
               }}
             />
           </div>
-        )}
-      </div>
-
-      <div className="rounded-2xl bg-[var(--frame-panel)] [--card-shell:var(--frame-card)]">
-        <PanelCard
-          title={say('screens.liveTvPage.guide')}
-          isFlush
-          actions={
-            <>
-              <SegmentedRow
-                label={say('screens.liveTvPage.showChannelsAs')}
-                size="sm"
-                items={[
-                  { id: 'list', label: say('screens.liveTvPage.list') },
-                  { id: 'guide', label: say('screens.liveTvPage.guide') },
-                ]}
-                value={view}
-                onSelect={(next) => {
-                  const chosen = next === 'guide' ? 'guide' : 'list';
-
-                  setView(chosen);
-                  saveLiveView(chosen);
-                }}
-              />
-              <ScopedField
-                className="w-full sm:w-96"
-                label={say('screens.liveTvPage.findAChannel')}
-                isLabelHidden
-                placeholder={say('screens.liveTvPage.findAChannel')}
-                value={search}
-                onValueChange={setSearch}
-                choices={[
-                  {
-                    label: say('screens.liveTvPage.whichChannels'),
-                    options: [
-                      { id: ALL, label: say('screens.liveTvPage.allChannels') },
-                      { id: ON_AIR, label: say('screens.liveTvPage.onAirNow') },
-                      { id: FAVOURITES, label: say('common.favourites') },
-                      ...groups.map((group) => ({
-                        id: group,
-                        label: group,
-                        group: say('screens.liveTvPage.groups'),
-                      })),
-                    ],
-                    value: showing,
-                    onChange: setShowing,
-                  },
-                ]}
-              />
-            </>
-          }
-        >
-          {shown.length === 0 ? (
-            <p className="py-10 text-center text-sm text-text-muted">
-              {showing === FAVOURITES
-                ? say('screens.liveTvPage.noFavouritesYet')
-                : say('common.nothingHereMatchesThat')}
-            </p>
-          ) : view === 'list' ? (
-            <LiveChannelTable
-              channels={shown}
-              programmes={guide.data.programmes}
-              now={now}
-              chosenId={chosen.id}
-              onChoose={watchFromTheList}
-              onCatchUp={catchUpFromTheList}
-              onToggleFavourite={toggleFavourite}
-              hasProxy={guide.data.hasProxy}
-            />
-          ) : (
-            <LiveGuideGrid
-              channels={shown}
-              programmes={guide.data.programmes}
-              from={from}
-              until={until}
-              now={now}
-              chosenId={chosen.id}
-              onChoose={watchFromTheList}
-              onCatchUp={catchUpFromTheList}
-              onToggleFavourite={toggleFavourite}
-            />
-          )}
-        </PanelCard>
-      </div>
-    </div>
+        </Drawer>
+      )}
+    </main>
   );
 };
 

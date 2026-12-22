@@ -4,6 +4,7 @@ type ButtonMenuProps = {
   children: ReactNode;
   side?: 'top' | 'bottom' | undefined;
   align?: 'start' | 'center' | 'end' | undefined;
+  maxHeight?: number | undefined;
 };
 
 const ButtonMenu = ({ children }: ButtonMenuProps) => <>{children}</>;

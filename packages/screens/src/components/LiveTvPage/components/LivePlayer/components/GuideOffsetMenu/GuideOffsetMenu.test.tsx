@@ -36,8 +36,7 @@ describe('GuideOffsetMenu', () => {
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Every channel from this source' }),
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Guide is wrong?' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: '−1 h' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: '−1 h' }));
 
     expect(fetchMock).toHaveBeenCalledWith(
       `/api/live/channels/${CHANNEL.id}/guide-offset`,
@@ -52,7 +51,7 @@ describe('GuideOffsetMenu', () => {
     renderInAnAddress(<GuideOffsetMenu channel={CHANNEL} />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Guide is wrong?' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Reset' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Reset' }));
 
     expect(fetchMock).toHaveBeenCalledWith(
       `/api/live/channels/${CHANNEL.id}/guide-offset`,

@@ -12,4 +12,13 @@ describe('Demo', () => {
     expect(screen.getByText('Primary')).toBeInTheDocument();
     expect(screen.getAllByText('Save').length).toBeGreaterThan(0);
   });
+
+  it('runs an example to the edges of its card when it is flush', () => {
+    const { container } = render(
+      <Demo title="Guide" flush>
+        <span>Guide</span>
+      </Demo>,
+    );
+    expect(container.querySelector('.demo')).toHaveAttribute('data-flush', '');
+  });
 });
