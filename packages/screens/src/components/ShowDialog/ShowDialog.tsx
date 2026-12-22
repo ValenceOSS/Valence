@@ -21,6 +21,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotionConfig } from 'motion/react';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
@@ -754,7 +755,7 @@ const ShowDialog = ({
 
                   {(onMarkWatched === undefined || shownEpisodes.length === 0) &&
                   chooseFrom.length < 2 ? null : (
-                    <span className="flex items-center gap-2">
+                    <ButtonGroup label={say('common.season')} variant="secondary">
                       {onMarkWatched === undefined || shownEpisodes.length === 0 ? null : (
                         <Button
                           variant="secondary"
@@ -781,7 +782,7 @@ const ShowDialog = ({
                           onChange={setChosenSeason}
                         />
                       )}
-                    </span>
+                    </ButtonGroup>
                   )}
                 </span>
               </header>
