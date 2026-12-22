@@ -1957,6 +1957,10 @@ const ENGLISH = {
   'common.wholeLibraries': 'Whole libraries',
   'common.wholeSeries': 'Whole series',
   'common.whoMayWatchThis': 'Who can watch this',
+  'common.whosOnScreen': 'Who’s on screen',
+  'common.whosOnScreen.nobodyInThisScene': 'Nobody recognised in this scene',
+  'common.whosOnScreen.showWhenPaused':
+    'Shows the cast in the scene and the song playing, when you pause or from a button in the player.',
   'common.why': 'Why',
   'common.wide': 'Wide',
   'common.windows': 'Windows',
@@ -5042,6 +5046,8 @@ const ENGLISH = {
   'screens.adminArea.describeQueueKind.comparingEpisodeAudio': 'Comparing episode audio',
   'screens.adminArea.describeQueueKind.drawingScrubPreviews': 'Generating scrub previews',
   'screens.adminArea.describeQueueKind.encodingVersions': 'Encoding other qualities',
+  'screens.adminArea.describeQueueKind.listeningForSongs': 'Listening for songs',
+  'screens.adminArea.describeQueueKind.lookingForFaces': 'Looking for the cast',
   'screens.adminArea.describeQueueKind.lookingForTheCredits': 'Looking for the credits',
   'screens.adminArea.describeQueueKind.makingAPreview': 'Generating a preview',
   'screens.adminArea.describeQueueKind.preparingADownload': 'Preparing a download',
@@ -6349,6 +6355,14 @@ const ENGLISH = {
   'screens.adminArea.onlineServicesCard.youTubeKeyCouldNotBeSaved':
     'Couldn’t save the YouTube key.',
   'screens.adminArea.onlineServicesCard.youTubeKeySaved': 'YouTube key saved.',
+  'screens.adminArea.onScreenCard.couldNotBeSaved': 'Couldn’t save the Who’s on screen settings.',
+  'screens.adminArea.onScreenCard.findSongs': 'Recognise songs',
+  'screens.adminArea.onScreenCard.findSongsDescription':
+    'Listens for the songs on each title’s soundtrack, using your music library and Deezer’s previews. Sends the title’s name to Deezer.',
+  'screens.adminArea.onScreenCard.findTheCast': 'Recognise the cast',
+  'screens.adminArea.onScreenCard.findTheCastDescription':
+    'Compares faces in films and episodes with the cast’s photos from TMDB, on this server. Uses a lot of processor time: about a minute or more for each title. Downloads two recognition models (about 39 MB) the first time.',
+  'screens.adminArea.onScreenCard.saved': 'Who’s on screen settings saved.',
   'screens.adminArea.orphanedEditsDialog.attachToATitle': 'Attach to a title',
   'screens.adminArea.orphanedEditsDialog.count.movedEditsToName.one':
     'Moved {count} edit to {name}',
@@ -10958,6 +10972,7 @@ const ENGLISH = {
     'Finds new, changed and removed files.',
   'server.jobs.jobDefinitions.findsSubtitlesInTheHouseholdsLanguages':
     'Finds subtitles in the household’s languages for new films and episodes, and swaps in better ones as they turn up. Only runs with automatic fetching on under System › Subtitles.',
+  'server.jobs.jobDefinitions.findWhoIsOnScreen': 'Find who’s on screen',
   'server.jobs.jobDefinitions.forgetsJobRunsOlderThan30': 'Deletes job runs older than 30 days.',
   'server.jobs.jobDefinitions.forgetsServerLoadSamplesOlderThan':
     'Deletes server load samples older than a week.',
@@ -10976,6 +10991,8 @@ const ENGLISH = {
     'Updates the list of titles other Valence servers share with this one, so you can browse them here.',
   'server.jobs.jobDefinitions.looksAgainForAlbumCoversAndArtistPhotos':
     'Scans every music library in full, looking again for album covers, album details, artist photographs and banners that are missing.',
+  'server.jobs.jobDefinitions.looksThroughEachFilmForItsCast':
+    'Looks through films and episodes for their cast’s faces and the songs on their soundtracks, newest first. Does nothing unless Who’s on screen is turned on.',
   'server.jobs.jobDefinitions.makeArtworkAhead': 'Make card artwork ahead',
   'server.jobs.jobDefinitions.makesEveryCardPictureAhead':
     'Makes the small copy of every poster, backdrop and logo ahead of time, so cards load them at once.',
@@ -11062,6 +11079,8 @@ const ENGLISH = {
   'server.jobs.phase.subtitlesBeingWritten.other': '{count} titles being written',
   'server.jobs.phase.subtitlesFetched.one': '{count} subtitle fetched',
   'server.jobs.phase.subtitlesFetched.other': '{count} subtitles fetched',
+  'server.jobs.phase.titlesLookedThrough.one': '{count} title looked through',
+  'server.jobs.phase.titlesLookedThrough.other': '{count} titles looked through',
   'server.jobs.phase.trickplay': 'trickplay',
   'server.jobs.phase.unreachable': 'unreachable',
   'server.keys.trustedKeys.idIsAlreadySetBy': '{id} is already set by VALENCE_PLUGIN_TRUSTED_KEYS.',

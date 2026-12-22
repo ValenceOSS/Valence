@@ -273,9 +273,8 @@ async fn model_at(models: &Path, model: WhisperModel) -> Result<PathBuf, String>
         .map_err(|failure| failure.to_string())?;
 
     let partial = models.join(format!("{file}.partial"));
-    let mut response = reqwest::get(format!("{MODEL_SOURCE}/{file}"))
+    let mut response = crate::published_model::ask_for(&format!("{MODEL_SOURCE}/{file}"))
         .await
-        .and_then(reqwest::Response::error_for_status)
         .map_err(|failure| format!("the {} model could not be fetched: {failure}", model.name()))?;
     let mut written = tokio::fs::File::create(&partial)
         .await

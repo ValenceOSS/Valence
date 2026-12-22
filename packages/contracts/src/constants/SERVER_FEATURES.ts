@@ -25,6 +25,7 @@ const SERVER_FEATURES = [
   'home.leavesOut',
   'home.leavesOutSections',
   'profiles.parentalControls',
+  'playback.onScreen',
 ] as const;
 
 export { SERVER_FEATURES };

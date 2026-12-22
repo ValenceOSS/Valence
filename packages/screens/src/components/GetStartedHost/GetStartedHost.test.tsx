@@ -43,6 +43,7 @@ const aWatcher = (isOwner: boolean): ViewerProfile => ({
   prefersBestCopy: false,
   showsSeasonalRows: true,
   skipsIntros: false,
+  showsOnScreen: true,
   language: null,
   isOwner,
   hasPin: false,

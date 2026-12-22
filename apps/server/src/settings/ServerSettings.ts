@@ -86,6 +86,8 @@ const ServerSettingsSchema = z.object({
   reencodesAwaitingReviewCap: z.number().int().positive().max(50).default(5),
   requestReleaseTypes: ReleaseTypesSchema.default([...DEFAULT_RELEASE_TYPES]),
   controlsConnectedApps: z.boolean().default(false),
+  findsFaces: z.boolean().default(false),
+  findsSongs: z.boolean().default(false),
   roundness: RoundnessSchema.default('default'),
   language: SpokenLanguageSchema.nullable().catch(null).default(null),
   hiddenAlerts: z.array(z.string()).default([]),

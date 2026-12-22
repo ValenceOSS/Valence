@@ -253,6 +253,7 @@ const COUNTED_KEYS = [
   'server.jobs.phase.checked',
   'server.jobs.phase.subtitlesBeingWritten',
   'server.jobs.phase.subtitlesFetched',
+  'server.jobs.phase.titlesLookedThrough',
   'server.main.animeLookedUp',
   'server.main.count.foundAlbumsOfAll',
   'server.main.editedTitlesChecked',

@@ -18,6 +18,8 @@ type PlayerProps = {
     shuffled?: readonly string[],
   ) => void;
   watchParty?: WatchPartyState;
+  onOpenPerson?: (personId: number, atSeconds: number) => void;
+  onOpenAlbum?: (albumId: string, atSeconds: number) => void;
 };
 
 type StoppedBy = { problem: PlaybackProblem; cause: string | null };

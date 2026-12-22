@@ -149,6 +149,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
       prefersBestCopy,
       showsSeasonalRows,
       skipsIntros,
+      showsOnScreen,
       language,
     } = context.req.valid('json');
 
@@ -165,6 +166,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
         ...(prefersBestCopy === undefined ? {} : { prefersBestCopy }),
         ...(showsSeasonalRows === undefined ? {} : { showsSeasonalRows }),
         ...(skipsIntros === undefined ? {} : { skipsIntros }),
+        ...(showsOnScreen === undefined ? {} : { showsOnScreen }),
         ...(language === undefined ? {} : { language }),
       },
     );

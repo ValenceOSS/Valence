@@ -8683,6 +8683,21 @@
     "context": "The label of a dialog companion, used in the decide for somebody and in the media detail dialog."
   },
   {
+    "handler": "common.whosOnScreen",
+    "text": "Who’s on screen",
+    "context": "The name of the feature that says which of the cast are in the scene playing and which song is on: a player button, the panel it opens, a setting and an admin page's card."
+  },
+  {
+    "handler": "common.whosOnScreen.nobodyInThisScene",
+    "text": "Nobody recognised in this scene",
+    "context": "Shown in the Who’s on screen panel of a player when none of the cast is recognised at this moment and no song is playing."
+  },
+  {
+    "handler": "common.whosOnScreen.showWhenPaused",
+    "text": "Shows the cast in the scene and the song playing when you pause.",
+    "context": "The description of the Who’s on screen setting on somebody's own playback settings."
+  },
+  {
     "handler": "common.why",
     "text": "Zergatik",
     "context": "Shown, used in the encoding panel in the admin area and in the refuse request dialog in the admin area."
@@ -20198,6 +20213,16 @@
     "context": "Shown in the admin area (from `describeQueueKind`): the media service encodes lower-quality versions of a file ahead of time."
   },
   {
+    "handler": "screens.adminArea.describeQueueKind.listeningForSongs",
+    "text": "Listening for songs",
+    "context": "Shown in the admin area (from `describeQueueKind`): the media service listens through a film for the songs on its soundtrack."
+  },
+  {
+    "handler": "screens.adminArea.describeQueueKind.lookingForFaces",
+    "text": "Looking for the cast",
+    "context": "Shown in the admin area (from `describeQueueKind`): the media service looks through a film for its cast's faces."
+  },
+  {
     "handler": "screens.adminArea.describeQueueKind.lookingForTheCredits",
     "text": "Kredituak bilatzen",
     "context": "Shown in the admin area (from `describeQueueKind`): the media service reads a film's frames to find where its credits start."
@@ -25181,6 +25206,36 @@
     "handler": "screens.adminArea.onlineServicesCard.youTubeKeySaved",
     "text": "YouTube key saved.",
     "context": "Shown when the YouTube key is saved in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.onScreenCard.couldNotBeSaved",
+    "text": "Who’s on screen could not be saved",
+    "context": "Shown in the admin area when a Who’s on screen switch could not be saved."
+  },
+  {
+    "handler": "screens.adminArea.onScreenCard.findSongs",
+    "text": "Recognise songs",
+    "context": "The label of a switch in the admin area: whether the server finds which songs play in films and episodes."
+  },
+  {
+    "handler": "screens.adminArea.onScreenCard.findSongsDescription",
+    "text": "Listens for the songs on each title’s soundtrack, using your music library and Deezer’s previews. Sends the title’s name to Deezer.",
+    "context": "The description of the Recognise songs switch in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.onScreenCard.findTheCast",
+    "text": "Recognise the cast",
+    "context": "The label of a switch in the admin area: whether the server finds which of the cast are in each scene."
+  },
+  {
+    "handler": "screens.adminArea.onScreenCard.findTheCastDescription",
+    "text": "Compares faces in films and episodes with the cast’s photos from TMDB, on this server. Uses a lot of processor time: about a minute or more for each title. Downloads two recognition models (about 37 MB) the first time.",
+    "context": "The description of the Recognise the cast switch in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.onScreenCard.saved",
+    "text": "Who’s on screen saved",
+    "context": "Shown in the admin area once a Who’s on screen switch is saved."
   },
   {
     "handler": "screens.adminArea.orphanedEditsDialog.attachToATitle",
@@ -43498,6 +43553,11 @@
     "context": "What the job that fetches subtitles does, in the admin’s list of jobs."
   },
   {
+    "handler": "server.jobs.jobDefinitions.findWhoIsOnScreen",
+    "text": "Find who’s on screen",
+    "context": "The name of the background job that finds which of the cast are in each scene and which songs play in films and episodes."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.forgetsJobRunsOlderThan30",
     "text": "30 egun baino zaharragoak diren lan-exekuzioak ezabatzen ditu.",
     "context": "The description in the jobs on the server (from `jobDefinitions`)."
@@ -43546,6 +43606,11 @@
     "handler": "server.jobs.jobDefinitions.looksAgainForAlbumCoversAndArtistPhotos",
     "text": "Scans every music library in full, looking again for album covers, album details, artist photographs and banners that are missing.",
     "context": "The description in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.looksThroughEachFilmForItsCast",
+    "text": "Looks through films and episodes for their cast’s faces and the songs on their soundtracks, newest first. Does nothing unless Who’s on screen is turned on.",
+    "context": "The description of the Find who’s on screen background job."
   },
   {
     "handler": "server.jobs.jobDefinitions.makeArtworkAhead",
@@ -43906,6 +43971,16 @@
     "handler": "server.jobs.phase.subtitlesFetched.other",
     "text": "{count} azpititulu deskargatu dira",
     "context": "Where the job that fetches subtitles got to."
+  },
+  {
+    "handler": "server.jobs.phase.titlesLookedThrough.one",
+    "text": "{count} title looked through",
+    "context": "What the Find who’s on screen job reports when it finishes, for one title. {count} is the number."
+  },
+  {
+    "handler": "server.jobs.phase.titlesLookedThrough.other",
+    "text": "{count} titles looked through",
+    "context": "What the Find who’s on screen job reports when it finishes, for several titles. {count} is the number."
   },
   {
     "handler": "server.jobs.phase.trickplay",

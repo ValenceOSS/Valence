@@ -750,6 +750,13 @@
       "when": 1797553929596,
       "tag": "0106_pins_are_four_digits",
       "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "5",
+      "when": 1797906483450,
+      "tag": "0107_who_is_on_screen",
+      "breakpoints": true
     }
   ]
 }

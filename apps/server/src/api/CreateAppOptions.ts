@@ -113,6 +113,7 @@ import type { Logger, LogStore } from '@ValenceServer/logging/Logger';
 import type { JobHistoryStore } from '@ValenceServer/jobs/createJobHistoryStore';
 import type { ResourceHistoryStore } from '@ValenceServer/logging/createResourceHistoryStore';
 import type { HistoryService } from '@ValenceServer/history/HistoryService';
+import type { OnScreenService } from '@ValenceServer/onScreen/createOnScreenService';
 import type { LikenessService } from '@ValenceServer/likeness/createLikenessService';
 import type { StatisticsService } from '@ValenceServer/statistics/StatisticsService';
 import type { AuditService } from '@ValenceServer/audit/AuditService';
@@ -164,6 +165,7 @@ type CreateAppOptions = {
   permissions?: PermissionService;
   history?: HistoryService;
   likeness?: LikenessService;
+  onScreen?: OnScreenService;
   statistics?: StatisticsService;
   audit?: AuditService;
   backups?: BackupService;

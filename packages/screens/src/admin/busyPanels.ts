@@ -7,6 +7,8 @@ const PANEL_OF_KIND: Readonly<Record<string, AdminPanelId>> = {
   fingerprint: 'media',
   creditFrames: 'media',
   keyframes: 'media',
+  faces: 'media',
+  songs: 'media',
   renditions: 'encoding',
 };
 

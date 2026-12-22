@@ -6,6 +6,8 @@ const QUEUE_KIND_LABELS: Record<string, string> = {
   fingerprint: say('screens.adminArea.describeQueueKind.comparingEpisodeAudio'),
   creditFrames: say('screens.adminArea.describeQueueKind.lookingForTheCredits'),
   keyframes: say('screens.adminArea.describeQueueKind.readingKeyframes'),
+  faces: say('screens.adminArea.describeQueueKind.lookingForFaces'),
+  songs: say('screens.adminArea.describeQueueKind.listeningForSongs'),
   renditions: say('screens.adminArea.describeQueueKind.encodingVersions'),
   downloads: say('screens.adminArea.describeQueueKind.preparingADownload'),
 };

@@ -70,6 +70,7 @@ const createMemoryProfileService = (
       prefersBestCopy: false,
       showsSeasonalRows: true,
       skipsIntros: false,
+      showsOnScreen: true,
       language: null,
       isOwner: listFor(userId).length === 0,
       hasPin: false,
@@ -125,6 +126,7 @@ const createMemoryProfileService = (
         prefersBestCopy: request.prefersBestCopy ?? held.profile.prefersBestCopy,
         showsSeasonalRows: request.showsSeasonalRows ?? held.profile.showsSeasonalRows,
         skipsIntros: request.skipsIntros ?? held.profile.skipsIntros,
+        showsOnScreen: request.showsOnScreen ?? held.profile.showsOnScreen,
         language: request.language === undefined ? held.profile.language : request.language,
         updatedAt: stamp(),
       };

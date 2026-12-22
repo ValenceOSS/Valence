@@ -122,6 +122,11 @@ import type { DrawnPicture, PoppedOut } from '@ValenceScreens/playback/popOutWit
 import type { CastState } from '@ValenceScreens/playback/castPlayback.types';
 import { describePlaying } from './describePlaying';
 import { PausedScreen } from './components/PausedScreen/PausedScreen';
+import { OnScreenMenu } from './components/OnScreenMenu/OnScreenMenu';
+import { OnScreenStrip } from './components/OnScreenStrip/OnScreenStrip';
+import { PLAYER_TOASTS } from '@ValenceScreens/components/VideoPlayer/PLAYER_TOASTS';
+import { onScreenAt } from '@ValenceClient/playback/onScreenAt';
+import { useOnScreen } from '@ValenceClient/playback/useOnScreen';
 import { StageCue } from './components/StageCue/StageCue';
 import { TrickplayFrame } from './components/TrickplayFrame/TrickplayFrame';
 import type { StageCueProps } from './components/StageCue/StageCue.types';
@@ -212,8 +217,6 @@ const SKIPS_SETTLE_MILLISECONDS = 300;
 const LADDER_READ_EVERY_MILLISECONDS = 2000;
 
 const STALL_BEFORE_SAYING_SO_MS = 400;
-
-const PLAYER_TOASTS = 'player';
 
 const ASK_FOR_FRAMES_AGAIN_EVERY_MS = 10_000;
 
@@ -371,6 +374,7 @@ const VideoPlayer = ({
   partyNotice = null,
   renderPartyMenu,
   keptDownloadId,
+  onScreen,
 }: VideoPlayerProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const pictureRef = useRef<HTMLCanvasElement>(null);
@@ -2996,6 +3000,19 @@ const VideoPlayer = ({
 
   const isBarUp = (!isIdle && !isResting) || isShowingStats || isMenuOpen || state === 'failed';
   const isBarUpRef = useRef(isBarUp);
+  const foundOnScreen = useOnScreen(media.id, onScreen !== undefined);
+  const onScreenNow = foundOnScreen === null ? null : onScreenAt(foundOnScreen, position);
+  const onScreenWays =
+    onScreen === undefined
+      ? null
+      : {
+          onOpenPerson: (personId: number) => {
+            onScreen.onOpenPerson(personId, position);
+          },
+          onOpenAlbum: (albumId: string) => {
+            onScreen.onOpenAlbum(albumId, position);
+          },
+        };
 
   useEffect(() => {
     if (!isImmersive) {
@@ -3345,6 +3362,18 @@ const VideoPlayer = ({
     </header>
   );
 
+  const pausedOn =
+    onScreenNow !== null &&
+    (onScreenNow.people.length > 0 || onScreenNow.song !== null) &&
+    !isPlaying &&
+    state === 'playing' &&
+    isBarUp &&
+    !isMenuOpen &&
+    !isShowingStats &&
+    nextOffer === null
+      ? onScreenNow
+      : null;
+
   return (
     <section
       className={isImmersive ? 'relative flex h-full flex-col' : 'flex flex-col gap-3'}
@@ -3482,6 +3511,7 @@ const VideoPlayer = ({
             offsetSeconds={subtitleOffset}
             style={captionStyle}
             isLifted={isBarUp}
+            isOverCards={pausedOn !== null}
           />
         )}
 
@@ -3641,6 +3671,12 @@ const VideoPlayer = ({
           )}
 
           <AnimatePresence>
+            {pausedOn === null || onScreenWays === null ? null : (
+              <OnScreenStrip now={pausedOn} {...onScreenWays} />
+            )}
+          </AnimatePresence>
+
+          <AnimatePresence>
             {nextOffer === null || following === null || isMenuOpen ? null : (
               <NextEpisodeCard
                 key={following.id}
@@ -3696,6 +3732,18 @@ const VideoPlayer = ({
                     isPlaying,
                     onOpenChange: setIsMenuOpen,
                   }),
+                })}
+            {...(onScreenWays === null || onScreenNow === null
+              ? {}
+              : {
+                  onScreenMenu: (
+                    <OnScreenMenu
+                      now={onScreenNow}
+                      {...onScreenWays}
+                      onOpenChange={setIsMenuOpen}
+                      isDisabled={state !== 'playing'}
+                    />
+                  ),
                 })}
             title={media.title}
             playingId={media.id}

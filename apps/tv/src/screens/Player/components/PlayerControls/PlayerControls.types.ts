@@ -1,4 +1,5 @@
 import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
+import type { Moment } from '@ValenceClient/playback/onScreenAt';
 import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
 import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
 
@@ -20,6 +21,7 @@ type PlayerControlsProps = {
   onScrubBlur: () => void;
   onScrubPress: () => void;
   onSettings: () => void;
+  onScreen?: { now: Moment; isPausedOnIt: boolean; onOpen: () => void } | null;
   onNext: (() => void) | null;
   shuffle?: { isOn: boolean; onToggle: () => void } | null;
   onTouched: () => void;

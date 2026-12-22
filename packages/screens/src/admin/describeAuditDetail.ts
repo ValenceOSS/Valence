@@ -25,6 +25,8 @@ const NAMED_SETTINGS: Readonly<Record<string, string>> = {
   usesShortSegments: say('screens.adminArea.settingsPanel.shortSegments'),
   playsEpisodesGapless: say('screens.adminArea.settingsPanel.gaplessEpisodes'),
   fetchesMusicDetails: say('screens.adminArea.settingsPanel.fetchMusicDetailsFromTheWeb'),
+  findsFaces: say('screens.adminArea.onScreenCard.findTheCast'),
+  findsSongs: say('screens.adminArea.onScreenCard.findSongs'),
   controlsConnectedApps: say('screens.adminArea.arrAppsPanel.connectedApps'),
   roundness: say('screens.adminArea.settingsPanel.roundness'),
   language: say('screens.adminArea.settingsPanel.serverLanguage'),

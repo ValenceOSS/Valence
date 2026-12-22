@@ -20,6 +20,7 @@ import {
   uniqueIndex,
   varchar,
 } from 'drizzle-orm/mysql-core';
+import type { HeldAppearances, HeldSongs } from '@ValenceServer/onScreen/HeldOnScreen';
 import type { AnyMySqlColumn } from 'drizzle-orm/mysql-core';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
@@ -255,6 +256,7 @@ const viewerProfile = mysqlTable(
     prefersBestCopy: boolean('prefersBestCopy').notNull().default(false),
     showsSeasonalRows: boolean('showsSeasonalRows').notNull().default(true),
     skipsIntros: boolean('skipsIntros').notNull().default(false),
+    showsOnScreen: boolean('showsOnScreen').notNull().default(true),
     language: varchar('language', { length: 16 }),
     isOwner: boolean('isOwner').notNull().default(false),
     pinHash: mediumtext('pinHash'),
@@ -878,6 +880,18 @@ const mediaSegment = mysqlTable(
     index('media_segment_item_idx').on(table.mediaItemId),
   ],
 );
+
+const mediaOnScreen = mysqlTable('media_on_screen', {
+  mediaItemId: identifier('mediaItemId')
+    .primaryKey()
+    .references(() => mediaItem.id, { onDelete: 'cascade' }),
+  faces: jsonColumn('faces').$type<HeldAppearances>(),
+  facesOf: varchar('facesOf', { length: 255 }),
+  facesAgainAfter: moment('facesAgainAfter'),
+  songs: jsonColumn('songs').$type<HeldSongs>(),
+  songsOf: varchar('songsOf', { length: 255 }),
+  songsAgainAfter: moment('songsAgainAfter'),
+});
 
 const mediaOverride = mysqlTable(
   'media_override',
@@ -2823,6 +2837,7 @@ export {
   valenceSchema,
   library,
   mediaLeftOut,
+  mediaOnScreen,
   mediaOverride,
   mediaPreviewOverride,
   mediaArtworkChoice,

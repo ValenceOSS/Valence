@@ -30,6 +30,7 @@ vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
           prefersBestCopy: false,
           showsSeasonalRows: true,
           skipsIntros: false,
+          showsOnScreen: true,
           language: null,
           isOwner: true,
           hasPin: false,

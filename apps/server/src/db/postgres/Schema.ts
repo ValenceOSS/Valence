@@ -20,6 +20,7 @@ import {
   timestamp,
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
+import type { HeldAppearances, HeldSongs } from '@ValenceServer/onScreen/HeldOnScreen';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
@@ -247,6 +248,7 @@ const viewerProfile = pgTable(
     prefersBestCopy: boolean('prefersBestCopy').notNull().default(false),
     showsSeasonalRows: boolean('showsSeasonalRows').notNull().default(true),
     skipsIntros: boolean('skipsIntros').notNull().default(false),
+    showsOnScreen: boolean('showsOnScreen').notNull().default(true),
     language: text('language'),
     isOwner: boolean('isOwner').notNull().default(false),
     pinHash: text('pinHash'),
@@ -904,6 +906,18 @@ const mediaSegment = pgTable(
     index('media_segment_item_idx').on(table.mediaItemId),
   ],
 );
+
+const mediaOnScreen = pgTable('media_on_screen', {
+  mediaItemId: text('mediaItemId')
+    .primaryKey()
+    .references(() => mediaItem.id, { onDelete: 'cascade' }),
+  faces: jsonb('faces').$type<HeldAppearances>(),
+  facesOf: text('facesOf'),
+  facesAgainAfter: timestamp('facesAgainAfter'),
+  songs: jsonb('songs').$type<HeldSongs>(),
+  songsOf: text('songsOf'),
+  songsAgainAfter: timestamp('songsAgainAfter'),
+});
 
 const mediaOverride = pgTable(
   'media_override',
@@ -2827,6 +2841,7 @@ export {
   valenceSchema,
   library,
   mediaLeftOut,
+  mediaOnScreen,
   mediaOverride,
   mediaPreviewOverride,
   mediaArtworkChoice,

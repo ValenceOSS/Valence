@@ -327,6 +327,8 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           fetchesMusicDetails: current.fetchesMusicDetails,
           requestReleaseTypes: current.requestReleaseTypes,
           controlsConnectedApps: current.controlsConnectedApps,
+          findsFaces: current.findsFaces,
+          findsSongs: current.findsSongs,
           roundness: current.roundness,
           language: current.language,
           hiddenAlerts: current.hiddenAlerts,
@@ -445,6 +447,8 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       ...(patch.controlsConnectedApps === undefined
         ? {}
         : { controlsConnectedApps: patch.controlsConnectedApps }),
+      ...(patch.findsFaces === undefined ? {} : { findsFaces: patch.findsFaces }),
+      ...(patch.findsSongs === undefined ? {} : { findsSongs: patch.findsSongs }),
       ...(patch.roundness === undefined ? {} : { roundness: patch.roundness }),
       ...(patch.language === undefined ? {} : { language: patch.language }),
       ...(patch.hiddenAlerts === undefined
@@ -525,6 +529,8 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
         fetchesMusicDetails: updated.fetchesMusicDetails,
         requestReleaseTypes: updated.requestReleaseTypes,
         controlsConnectedApps: updated.controlsConnectedApps,
+        findsFaces: updated.findsFaces,
+        findsSongs: updated.findsSongs,
         roundness: updated.roundness,
         language: updated.language,
         hiddenAlerts: updated.hiddenAlerts,

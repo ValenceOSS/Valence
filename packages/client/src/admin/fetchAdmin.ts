@@ -91,6 +91,8 @@ const AdminOverviewSchema = z.object({
     fetchesMusicDetails: z.boolean().default(false),
     requestReleaseTypes: ReleaseTypesSchema.default([...DEFAULT_RELEASE_TYPES]),
     controlsConnectedApps: z.boolean().default(false),
+    findsFaces: z.boolean().default(false),
+    findsSongs: z.boolean().default(false),
     roundness: RoundnessSchema.optional(),
     language: SpokenLanguageSchema.nullable().optional(),
     hiddenAlerts: z.array(z.string()).default([]),
@@ -1246,6 +1248,26 @@ const saveControlsConnectedApps = async (controlsConnectedApps: boolean): Promis
   return response !== null && response.ok;
 };
 
+/**
+ * Turns finding who is on screen, or which songs play, on or off.
+ *
+ * @param finding - Which of the two to change, and to what.
+ * @returns Whether it was written.
+ */
+const saveOnScreenFinding = async (finding: {
+  findsFaces?: boolean;
+  findsSongs?: boolean;
+}): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(finding),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
 const saveRequestReleaseTypes = async (
   requestReleaseTypes: readonly ReleaseType[],
 ): Promise<boolean> => {
@@ -1557,6 +1579,7 @@ export {
   saveTelemetryEnabled,
   saveUsesPushRelay,
   saveControlsConnectedApps,
+  saveOnScreenFinding,
   saveRequestReleaseTypes,
   saveAudioDbKey,
   saveLastFmKey,

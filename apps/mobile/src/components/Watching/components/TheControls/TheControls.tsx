@@ -2,6 +2,7 @@ import { Shuffle } from '@keyline-icons/react-native';
 import {
   Info,
   ListVideo,
+  UserSearch,
   Lock,
   Pause,
   PictureInPicture,
@@ -13,7 +14,7 @@ import {
   X,
 } from '@keyline-icons/react-native/fill';
 import { useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
@@ -26,6 +27,7 @@ import { ABrightness } from '@ValenceMobile/components/Watching/components/ABrig
 import { APlayerAction } from '@ValenceMobile/components/Watching/components/APlayerAction/APlayerAction';
 import { ASkipStep } from '@ValenceMobile/components/Watching/components/ASkipStep/ASkipStep';
 import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
+import { TheOnScreenStrip } from '@ValenceMobile/components/Watching/components/TheOnScreenStrip/TheOnScreenStrip';
 import { chapterAt } from '@ValenceClient/playback/chapterAt';
 import { nameOfChapter } from '@ValenceClient/playback/nameOfChapter';
 import { timelineMarks } from '@ValenceClient/playback/timelineMarks';
@@ -40,6 +42,8 @@ const A_STEP = 10;
 
 const FRAME_WIDE = 224;
 
+const BRIGHTNESS_WIDE = 52;
+
 const NO_BADGES: readonly string[] = [];
 
 const { colours, edge, icon: ICON, middle: MIDDLE, slot: SLOT } = PLAYER_LOOK;
@@ -49,9 +53,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     gap: 10,
-    justifyContent: 'center',
-    marginTop: 10,
   },
+  actionsAcross: { alignItems: 'center', marginTop: 10 },
+  actionsFit: { flexGrow: 0, maxWidth: '100%' },
   elapsed: {
     color: colours.text,
     fontFamily: FONTS.sans.semibold,
@@ -118,6 +122,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   playNudge: { marginLeft: 5 },
+  scene: { alignItems: 'flex-start', position: 'absolute' },
   slider: { flex: 1 },
   title: { color: colours.text, flexShrink: 1, fontFamily: FONTS.sans.bold, fontSize: 18 },
   whole: {
@@ -174,6 +179,9 @@ const styles = StyleSheet.create({
  * @param onStats - Told they want the stats for nerds.
  * @param onEpisodes - Told they want another episode, where this is one.
  * @param onNext - Told they want the next episode now, where there is one.
+ * @param onOnScreen - Told they want to know who is on screen, where that is known.
+ * @param onScreen - Who is on screen and when, shown under the title while it is paused, and what
+ *   pressing one of them does.
  * @param shuffle - Whether the episodes that follow are picked at random, and who to tell when it is
  *   pressed, where they may choose.
  * @param onParty - Told they want the watch party, where one can be had.
@@ -206,6 +214,8 @@ const TheControls = ({
   onStats,
   onEpisodes,
   onNext,
+  onOnScreen,
+  onScreen,
   shuffle,
   onParty,
   onCast,
@@ -357,6 +367,19 @@ const TheControls = ({
         </View>
       </View>
 
+      {onScreen === undefined ||
+      isPlaying ||
+      wait?.isShown === true ||
+      scrubbingTo !== null ||
+      headTall === 0 ? null : (
+        <View
+          style={[styles.scene, { left: left + BRIGHTNESS_WIDE, right, top: headTall + 8 }]}
+          pointerEvents="box-none"
+        >
+          <TheOnScreenStrip at={at} {...onScreen} />
+        </View>
+      )}
+
       <View
         style={[styles.brightness, { left: left - 8, top: headTall, bottom: footTall }]}
         pointerEvents="box-none"
@@ -437,23 +460,42 @@ const TheControls = ({
           <Text style={styles.clock}>{asAClock(Math.max(runsFor - (scrubbingTo ?? at), 0))}</Text>
         </View>
 
-        <View style={styles.actions} pointerEvents="box-none">
-          {onEpisodes === undefined ? null : (
-            <APlayerAction icon={ListVideo} label={say('common.episodes')} onPress={onEpisodes} />
-          )}
+        <View style={styles.actionsAcross} pointerEvents="box-none">
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.actionsFit}
+            contentContainerStyle={styles.actions}
+          >
+            {onEpisodes === undefined ? null : (
+              <APlayerAction icon={ListVideo} label={say('common.episodes')} onPress={onEpisodes} />
+            )}
 
-          {shuffle === undefined ? null : (
-            <APlayerAction
-              icon={Shuffle}
-              label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
-              isChosen={shuffle.isOn}
-              onPress={shuffle.onToggle}
-            />
-          )}
+            {shuffle === undefined ? null : (
+              <APlayerAction
+                icon={Shuffle}
+                label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
+                isChosen={shuffle.isOn}
+                onPress={shuffle.onToggle}
+              />
+            )}
 
-          {onNext === undefined ? null : (
-            <APlayerAction icon={SkipForward} label={say('common.nextEpisode')} onPress={onNext} />
-          )}
+            {onOnScreen === undefined ? null : (
+              <APlayerAction
+                icon={UserSearch}
+                label={say('common.whosOnScreen')}
+                onPress={onOnScreen}
+              />
+            )}
+
+            {onNext === undefined ? null : (
+              <APlayerAction
+                icon={SkipForward}
+                label={say('common.nextEpisode')}
+                onPress={onNext}
+              />
+            )}
+          </ScrollView>
         </View>
       </View>
     </Animated.View>

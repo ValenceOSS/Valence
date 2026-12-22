@@ -15,6 +15,8 @@ type WatchingProps = {
   willCarryOn?: boolean;
   kept?: HeldFile;
   watchParty?: WatchPartyState;
+  onLookAtPerson?: (personId: number) => void;
+  onAlbum?: (albumId: string) => void;
 };
 
 type StoppedBy = { problem: PlaybackProblem; cause: string | null };

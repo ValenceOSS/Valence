@@ -32,6 +32,8 @@ const styles = StyleSheet.create({
  * @param mediaId - What to watch.
  * @param startSeconds - Where this account had got to, used outside a party.
  * @param onDone - Told they have stopped watching.
+ * @param onLookAtPerson - Told whose page to open, once they have left the film for it.
+ * @param onAlbum - Told which album to open, once they have left the film for it.
  * @param onPartyMovesTo - Told the party has moved on to another title, to watch it with them.
  */
 const WatchingTogether = ({
@@ -41,6 +43,8 @@ const WatchingTogether = ({
   startSeconds = 0,
   onDone,
   onPartyMovesTo,
+  onLookAtPerson,
+  onAlbum,
   ...rest
 }: WatchingTogetherProps) => {
   const colours = useTheColours();
@@ -64,11 +68,13 @@ const WatchingTogether = ({
       invitedTo === null &&
       partyMediaId === null,
   );
-  const stop = () => {
+  const leaveTheParty = () => {
     if (invitedTo !== null || watchParty.party?.kind === 'watch') {
       watchParty.leave();
     }
-
+  };
+  const stop = () => {
+    leaveTheParty();
     onDone();
   };
 
@@ -99,6 +105,22 @@ const WatchingTogether = ({
       mediaId={mediaId}
       startSeconds={beginning.atSeconds}
       onDone={stop}
+      {...(onLookAtPerson === undefined
+        ? {}
+        : {
+            onLookAtPerson: (personId: number) => {
+              leaveTheParty();
+              onLookAtPerson(personId);
+            },
+          })}
+      {...(onAlbum === undefined
+        ? {}
+        : {
+            onAlbum: (albumId: string) => {
+              leaveTheParty();
+              onAlbum(albumId);
+            },
+          })}
       watchParty={watchParty}
     />
   );

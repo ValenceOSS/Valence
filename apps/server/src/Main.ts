@@ -142,7 +142,7 @@ import { saying } from '@ValenceI18n/saying';
 import { SaidError } from '@ValenceI18n/SaidError';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { fileURLToPath } from 'node:url';
-import { dirname, join, relative } from 'node:path';
+import { dirname, isAbsolute, join, relative } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { createTitleEditStore } from '@ValenceServer/metadata/createTitleEditStore';
 import { createTitleListService } from '@ValenceServer/metadata/createTitleListService';
@@ -533,6 +533,13 @@ import { createEmbeddedSubtitleService } from '@ValenceServer/subtitles/createEm
 import { createLayeredSubtitleService } from '@ValenceServer/subtitles/createLayeredSubtitleService';
 import { createGeneratedSubtitleService } from '@ValenceServer/subtitles/createGeneratedSubtitleService';
 import { createSubtitleWritingSweep } from '@ValenceServer/subtitles/createSubtitleWritingSweep';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+import { createFaceFinder } from '@ValenceServer/onScreen/createFaceFinder';
+import { createOnScreenService } from '@ValenceServer/onScreen/createOnScreenService';
+import { createOnScreenStore } from '@ValenceServer/onScreen/createOnScreenStore';
+import { createOnScreenSweep } from '@ValenceServer/onScreen/createOnScreenSweep';
+import { createSongFinder } from '@ValenceServer/onScreen/createSongFinder';
+import { findSoundtrack } from '@ValenceServer/onScreen/findSoundtrack';
 import { newestTitles } from '@ValenceServer/subtitles/newestTitles';
 import { createPlaybackService } from '@ValenceServer/playback/createPlaybackService';
 import { createJobQueue } from '@ValenceServer/jobs/createJobQueue';
@@ -600,6 +607,7 @@ import {
   PRE_TRANSCODE_JOB,
   FETCH_SUBTITLES_JOB,
   WRITE_SUBTITLES_JOB,
+  FIND_ON_SCREEN_JOB,
   IMPORT_PLAN_JOB,
   IMPORT_RUN_JOB,
   ImportJobSchema,
@@ -875,6 +883,8 @@ const settings = createDatabaseSettingsStore({
     playsEpisodesGapless: true,
     requestReleaseTypes: [...DEFAULT_RELEASE_TYPES],
     controlsConnectedApps: false,
+    findsFaces: false,
+    findsSongs: false,
     fetchesMusicDetails: false,
     audioDbKey: '',
     omdbKey: '',
@@ -4344,6 +4354,22 @@ const jobs = createJobQueue({
           1,
         );
       },
+      [FIND_ON_SCREEN_JOB]: async (jobId) => {
+        const looked = await onScreenSweep.run({
+          correlationId: jobId,
+          isCancelled: () => jobs.isCancelled(jobId),
+          onProgress: (done, total) => {
+            jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', done), done, total);
+          },
+        });
+
+        jobs.reportProgress(
+          jobId,
+          sayingCount('server.jobs.phase.titlesLookedThrough', looked),
+          1,
+          1,
+        );
+      },
       [PRE_TRANSCODE_JOB]: async (jobId) => {
         const ticked = await preTranscodingService.tick();
 
@@ -6638,6 +6664,56 @@ const images = createImageCache({
   },
 });
 
+const onScreenStore = createOnScreenStore(db);
+
+const wantsOnScreen = async () => {
+  const { findsFaces, findsSongs } = await settings.read();
+
+  return { faces: findsFaces, songs: findsSongs };
+};
+
+const onScreenService = createOnScreenService({
+  store: onScreenStore,
+  wants: wantsOnScreen,
+  findSongs: musicPlaylists.findSongs,
+  listTracks: musicLibrary.listTracks,
+});
+
+const onScreenSweep = createOnScreenSweep({
+  store: onScreenStore,
+  wants: wantsOnScreen,
+  findFaces: createFaceFinder({ transcoder, readPhoto: (url) => images.read(url) }),
+  findSongs: createSongFinder({
+    transcoder,
+    soundtrackOf: (title) => findSoundtrack(musicWeb, title),
+    fileOf: async (songs) => {
+      const everybody = { kind: 'server' } as const;
+      const ids = await musicPlaylists.findSongs(everybody, songs);
+
+      return Promise.all(
+        ids.map(async (id) =>
+          id === null ? null : ((await musicLibrary.readTrackFile(everybody, id))?.path ?? null),
+        ),
+      ).then((paths) => paths.map((path) => (path === null || !isAbsolute(path) ? null : path)));
+    },
+    readPreview: (url) => musicWeb.bytes(url),
+    audioStreamIndexOf: async (mediaId) =>
+      (await soundToListenTo(mediaId))?.audioStreamIndex ?? null,
+  }),
+  isThere,
+  onProblem: (path, reason) => {
+    log.warn('scanner', `on screen ${path}: ${reason.message}`);
+
+    const jobRunId = jobIdInScope();
+
+    if (jobRunId !== null) {
+      void jobHistory
+        .recordIssue({ jobRunId, path, reason: reasonOfMediaServiceFailure(reason) })
+        .catch(() => {});
+    }
+  },
+});
+
 const RAW_COPIES_LET_GO = join(env.IMAGE_CACHE_DIR, '.raw-local-copies-let-go');
 
 if (!(await isThere(RAW_COPIES_LET_GO))) {
@@ -7587,6 +7663,7 @@ const app = createApp({
   progress: createDatabaseWatchProgressService(db),
   history: historyService,
   likeness: likenessService,
+  onScreen: onScreenService,
   statistics: statisticsService,
   audit: auditService,
   backups: backupService,

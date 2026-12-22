@@ -250,6 +250,21 @@ Every player draws what it knows about a title along its timeline. Intros, recap
 
 Where a file marks chapters, the timeline is broken where each one starts, and the chapter under the pointer, finger or cursor is named above it as you scrub, by the name the file gives it or by its number where it gives none. In the web and desktop players, the **Chapters** button beside the episode list lists every chapter with where it starts and picks out the one playing now; choose one to jump to it. A file with a single chapter, or none, shows none of this. Chapters are read from the file during a scan, and are also served at `GET /api/media/{id}/chapters`.
 
+### Who’s on screen
+
+Pause a film or episode to see who is in the scene, with the name of the character each of them plays, and the song that is playing. Choose somebody to open their page, or a song to open its album. The **Who’s on screen** button in the player lists the same people and song while it plays, on the web, desktop, phone and television. On the web, desktop and phone, a song in your music library can also go straight into a playlist from there.
+
+The button only appears on titles Valence has looked through and found somebody or something in. To turn it off for your profile, use **Who’s on screen** under **My account**, **Playback**.
+
+An administrator turns it on from the admin area, under **Encoding**. It is off until then, and has two switches:
+
+- **Recognise the cast** compares the faces in each title with the photos TMDB has of its cast. This is the heavier of the two: it reads through the whole picture, which can take a while for each title on an older computer. Turning it on downloads two face recognition models, about 39 MB, once.
+- **Recognise songs** listens to each title for the songs on its soundtrack. It looks the soundtrack up on Deezer by the title’s name, and compares it with the songs in your music library, or with Deezer’s 30-second preview of a song you do not have. A song only heard outside its preview is missed.
+
+Everything is recognised on your own server, and no picture or sound from your files leaves it. The [**Find who’s on screen**](/use/jobs-and-logs) job works through your library each night, one title at a time, and what it finds is kept until the file changes. Turning a switch off hides what was found without losing it.
+
+It does not find everybody. Somebody turned away, far off, in the dark or under heavy make-up may be missed, and voice parts are left out, so an animated title usually shows nobody.
+
 ### Resume, progress and the next episode
 
 Your position is saved while you watch, on a timer and again when you stop, for the profile you are watching as. Because progress belongs to a profile, two people on one account do not overwrite each other.

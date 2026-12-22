@@ -39,6 +39,10 @@ type VideoPlayerProps = {
     onOpenChange: (isOpen: boolean) => void;
   }) => ReactNode;
   keptDownloadId?: string;
+  onScreen?: {
+    onOpenPerson: (personId: number, atSeconds: number) => void;
+    onOpenAlbum: (albumId: string, atSeconds: number) => void;
+  };
 };
 
 type PlayerState = 'starting' | 'playing' | 'reconnecting' | 'failed';

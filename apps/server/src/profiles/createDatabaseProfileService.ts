@@ -57,6 +57,7 @@ type ProfileRow = {
   prefersBestCopy: boolean;
   showsSeasonalRows: boolean;
   skipsIntros: boolean;
+  showsOnScreen: boolean;
   language: string | null;
   isOwner: boolean;
   pinHash: string | null;
@@ -148,6 +149,7 @@ const toProfile = (row: ProfileRow): ViewerProfile => ({
   prefersBestCopy: row.prefersBestCopy,
   showsSeasonalRows: row.showsSeasonalRows,
   skipsIntros: row.skipsIntros,
+  showsOnScreen: row.showsOnScreen,
   language: SpokenLanguageSchema.nullable().catch(null).parse(row.language),
   isOwner: row.isOwner,
   hasPin: row.pinHash !== null,
@@ -214,6 +216,7 @@ const COLUMNS = {
   prefersBestCopy: viewerProfile.prefersBestCopy,
   showsSeasonalRows: viewerProfile.showsSeasonalRows,
   skipsIntros: viewerProfile.skipsIntros,
+  showsOnScreen: viewerProfile.showsOnScreen,
   language: viewerProfile.language,
   isOwner: viewerProfile.isOwner,
   pinHash: viewerProfile.pinHash,
@@ -363,6 +366,7 @@ const createDatabaseProfileService = (
         prefersBestCopy: false,
         showsSeasonalRows: true,
         skipsIntros: false,
+        showsOnScreen: true,
         language: null,
         isOwner: created.isOwner,
         hasPin: false,
@@ -395,6 +399,9 @@ const createDatabaseProfileService = (
               ? {}
               : { showsSeasonalRows: request.showsSeasonalRows }),
             ...(request.skipsIntros === undefined ? {} : { skipsIntros: request.skipsIntros }),
+            ...(request.showsOnScreen === undefined
+              ? {}
+              : { showsOnScreen: request.showsOnScreen }),
             ...(request.language === undefined ? {} : { language: request.language }),
             name: request.name,
             colour: request.colour,
