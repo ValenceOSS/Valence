@@ -186,6 +186,7 @@ const LiveTvPage = () => {
               until={until}
               now={now}
               playingId={isStarted ? chosen.id : null}
+              inViewId={chosen.id}
               onChoose={watchFromTheGuide}
               timeOf={(at) => liveClockTime(new Date(at).toISOString())}
               timeLeftLabel={(minutes) => say('screens.liveTvPage.minutesLeft', { minutes })}

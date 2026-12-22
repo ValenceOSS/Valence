@@ -18,8 +18,8 @@ import type { GuideToolsProps } from './GuideTools.types';
 const { all: ALL, favourites: FAVOURITES, onAir: ON_AIR } = LIVE_SHOWING;
 
 /**
- * The live TV guide's own tools, in its corner above the channels: a search that opens over the
- * ruler as a field, finds channels loosely as it is typed and closes when cleared, and a filter
+ * The live TV guide's own tools, in its corner above the channels: a search that opens out of its
+ * button over the ruler as a field, and folds back into it, finds channels loosely as it is typed and closes when cleared, and a filter
  * narrowing the guide to channels on air, favourites or one group. Each is marked while it narrows
  * the guide.
  *
@@ -95,14 +95,19 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
           </DropdownRadioGroup>
         </ButtonMenu>
       </Button>
-      {isSearching ? (
+      <span
+        data-open={isSearching ? '' : undefined}
+        aria-hidden={isSearching ? undefined : true}
+        inert={!isSearching}
+        className="pointer-events-none invisible absolute start-0 top-1/2 z-50 flex w-72 -translate-y-1/2 [clip-path:inset(0_calc(100%-1.75rem)_0_0_round_999px)] opacity-0 [transition:clip-path_0.2s_cubic-bezier(0.23,1,0.32,1),opacity_0.12s_ease-out,visibility_0s_linear_0.2s] data-open:pointer-events-auto data-open:visible data-open:[clip-path:inset(0_0_0_0_round_999px)] data-open:opacity-100 data-open:[transition:clip-path_0.26s_cubic-bezier(0.23,1,0.32,1),opacity_0.12s_ease-out,visibility_0s] motion-reduce:[transition:opacity_0.12s_ease-out,visibility_0s_linear_0.12s] motion-reduce:data-open:[clip-path:none]"
+      >
         <Input
           ref={field}
           size="xs"
           shape="pill"
           shadow
           icon={SearchIcon}
-          className="absolute start-0 top-1/2 z-50 w-72 flex-none -translate-y-1/2"
+          className="w-full"
           aria-label={say('screens.liveTvPage.findAChannel')}
           placeholder={say('screens.liveTvPage.findAChannel')}
           value={search}
@@ -128,7 +133,7 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
             />
           }
         />
-      ) : null}
+      </span>
     </div>
   );
 };
