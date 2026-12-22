@@ -37710,6 +37710,11 @@
     "context": "How far a live TV guide is moved, under an hour. {sign} is + or −; {minutes} a number. Example: −30 min."
   },
   {
+    "handler": "screens.liveTvPage.howFarThrough",
+    "text": "How far through the programme",
+    "context": "Accessible name of the bar in the live TV player showing how much of the programme on now has passed."
+  },
+  {
     "handler": "screens.liveTvPage.itIsNotBroadcastingNow",
     "text": "Tento kanál teraz nevysiela. Niektoré, napríklad eventové kanály, sa zapnú len na program.",
     "context": "Why a live TV channel would not play: its stream exists but its pictures are missing (404), as an event channel’s are between events."
@@ -37745,14 +37750,14 @@
     "context": "Tooltip on a geo-blocked live TV channel. {country} is a country’s name."
   },
   {
-    "handler": "screens.liveTvPage.list",
-    "text": "Zoznam",
-    "context": "Option: show live TV channels as a table."
-  },
-  {
     "handler": "screens.liveTvPage.liveNowNoGuide",
     "text": "Živé teraz · bez programu",
     "context": "Shown along a live TV channel’s row in the guide, from the time now onwards, when nothing is known of what is on it."
+  },
+  {
+    "handler": "screens.liveTvPage.minutesLeft",
+    "text": "{minutes} min left",
+    "context": "How long is left of the programme on a live TV channel, in the player and the guide. {minutes} is a whole number of minutes."
   },
   {
     "handler": "screens.liveTvPage.moveTheGuide",
@@ -37800,6 +37805,11 @@
     "context": "Badge on a live TV channel whose stream was gone or did not answer when last checked."
   },
   {
+    "handler": "screens.liveTvPage.now",
+    "text": "Now",
+    "context": "Button at the corner of the live TV guide that scrolls it back to the time now."
+  },
+  {
     "handler": "screens.liveTvPage.offAir",
     "text": "Mimo vysielania",
     "context": "Badge on a live TV channel that was not broadcasting when last checked."
@@ -37818,11 +37828,6 @@
     "handler": "screens.liveTvPage.onNow",
     "text": "Teraz",
     "context": "Label of the progress bar showing how far through the current programme a live channel is."
-  },
-  {
-    "handler": "screens.liveTvPage.showChannelsAs",
-    "text": "Zobraz kanály ako",
-    "context": "Label of the choice between a list and a timeline guide on the live TV page."
   },
   {
     "handler": "screens.liveTvPage.stopKeepingName",

@@ -9056,6 +9056,7 @@ const ENGLISH = {
   'screens.liveTvPage.guideShiftHours': '{sign}{hours} h',
   'screens.liveTvPage.guideShiftHoursMinutes': '{sign}{hours} h {minutes} min',
   'screens.liveTvPage.guideShiftMinutes': '{sign}{minutes} min',
+  'screens.liveTvPage.howFarThrough': 'How far through the programme',
   'screens.liveTvPage.itIsNotBroadcastingNow':
     'This channel isn’t broadcasting right now. Some, like event channels, only come on for a programme.',
   'screens.liveTvPage.itsDescriptionCannotBeRead':
@@ -9067,8 +9068,8 @@ const ENGLISH = {
   'screens.liveTvPage.keepName': 'Add {name} to favourites',
   'screens.liveTvPage.likelyOnlyPlaysInCountry':
     'Most likely only plays in {country}. A live TV proxy in that country can play it.',
-  'screens.liveTvPage.list': 'List',
   'screens.liveTvPage.liveNowNoGuide': 'Live now · no guide',
+  'screens.liveTvPage.minutesLeft': '{minutes} min left',
   'screens.liveTvPage.moveTheGuide': 'Move the guide',
   'screens.liveTvPage.nameCatchUp': '{name} – Catch up',
   'screens.liveTvPage.nextTimeTitle': 'Next at {time}: {title}',
@@ -9080,11 +9081,11 @@ const ENGLISH = {
   'screens.liveTvPage.notAllDay': 'Not 24/7',
   'screens.liveTvPage.nothingToCatchUpOnYet': 'Nothing to catch up on yet.',
   'screens.liveTvPage.notWorking': 'Not working',
+  'screens.liveTvPage.now': 'Now',
   'screens.liveTvPage.offAir': 'Off air',
   'screens.liveTvPage.onAir': 'On air',
   'screens.liveTvPage.onAirNow': 'On air now',
   'screens.liveTvPage.onNow': 'On now',
-  'screens.liveTvPage.showChannelsAs': 'Show channels as',
   'screens.liveTvPage.stopKeepingName': 'Remove {name} from favourites',
   'screens.liveTvPage.thatChannelCouldNotBePlayed': 'That channel couldn’t be played.',
   'screens.liveTvPage.thatCouldNotBeKept': 'Couldn’t change your favourite channels.',

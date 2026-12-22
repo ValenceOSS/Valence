@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
@@ -25,59 +24,58 @@ const CatchUpList = ({ channel, now, playing, onPlay, onBackToLive }: CatchUpLis
   const recordings = useQuery(liveQueries.recordings(channel.id));
 
   return (
-    <PanelCard
+    <Section
       title={say('screens.liveTvPage.catchUp')}
+      size="quiet"
       actions={
         playing === null ? null : (
-          <Button variant="secondary" size="sm" onClick={onBackToLive}>
+          <Button variant="secondary" size="sm" shape="pill" onClick={onBackToLive}>
             {say('screens.liveTvPage.backToLive')}
           </Button>
         )
       }
     >
       {recordings.isError ? (
-        <CouldNotRead
-          said={say('common.thatCouldNotBeRead')}
-          isTryingAgain={recordings.isFetching}
+        <ErrorState
+          size="compact"
+          title={say('common.thatCouldNotBeRead')}
+          tryingAgain={recordings.isFetching}
           onTryAgain={() => {
             void recordings.refetch();
           }}
         />
       ) : recordings.isPending ? (
-        <Spinner isCentered size="sm" label={say('common.reading')} />
+        <Spinner size="sm" center="area" label={say('common.reading')} />
       ) : recordings.data.length === 0 ? (
-        <p className="py-6 text-center text-sm text-text-muted">
+        <p className="py-6 text-center text-sm text-muted">
           {say('screens.liveTvPage.nothingToCatchUpOnYet')}
         </p>
       ) : (
-        <div className="flex max-h-80 flex-col gap-4 overflow-y-auto">
+        <div className="flex max-h-80 flex-col gap-4 overflow-y-auto [scrollbar-width:thin]">
           {groupRecordingsByDay(recordings.data, now).map((group) => (
             <section key={group.day} className="flex flex-col gap-1">
-              <h3 className="px-2 text-xs font-medium text-text-muted">{group.day}</h3>
+              <h3 className="px-3 text-xs font-medium text-muted">{group.day}</h3>
               {group.recordings.map((recording) => {
                 const isPlaying = playing?.startsAt === recording.startsAt;
 
                 return (
                   <Button
                     key={recording.startsAt}
-                    variant="row"
-                    size="none"
+                    variant="ghost"
+                    pressed={isPlaying}
                     aria-current={isPlaying ? 'true' : undefined}
-                    className={cn(
-                      'items-start gap-3 px-3 py-2 text-sm font-normal',
-                      isPlaying ? 'bg-[var(--surface-hover)]' : null,
-                    )}
+                    className="h-auto items-start justify-start gap-3 rounded-[calc(24px*var(--round))] px-3 py-2 text-start text-sm font-normal"
                     onClick={() => {
                       onPlay(recording);
                     }}
                   >
-                    <span className="shrink-0 tabular-nums text-text-muted">
+                    <span className="shrink-0 text-muted tabular-nums">
                       {`${liveClockTime(recording.startsAt)} – ${liveClockTime(recording.endsAt)}`}
                     </span>
                     <span className="flex min-w-0 flex-col gap-0.5">
                       <span className="truncate text-text">{recording.title}</span>
                       {recording.description === null ? null : (
-                        <span className="line-clamp-2 whitespace-normal text-xs text-text-muted">
+                        <span className="line-clamp-2 text-xs whitespace-normal text-muted">
                           {recording.description}
                         </span>
                       )}
@@ -89,7 +87,7 @@ const CatchUpList = ({ channel, now, playing, onPlay, onBackToLive }: CatchUpLis
           ))}
         </div>
       )}
-    </PanelCard>
+    </Section>
   );
 };
 

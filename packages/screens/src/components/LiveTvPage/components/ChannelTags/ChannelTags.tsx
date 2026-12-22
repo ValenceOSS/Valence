@@ -1,6 +1,6 @@
-import { Badge } from '@ValenceUI/Badge';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { cn } from '@ValenceUI/cn';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
 import { regionName } from '@ValenceScreens/live/regionName';
 import { say } from '@ValenceI18n/say';
@@ -51,7 +51,7 @@ const ChannelTags = ({ channel, hasProxy = false, className }: ChannelTagsProps)
       {trouble === null ? null : (
         <Badge
           size="sm"
-          tone={trouble === 'offAir' ? 'quiet' : trouble === 'refused' ? 'warning' : 'danger'}
+          tone={trouble === 'offAir' ? 'quiet' : trouble === 'refused' ? 'warning' : 'error'}
         >
           {trouble === 'offAir'
             ? say('screens.liveTvPage.offAir')

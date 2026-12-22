@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
 
 vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
@@ -34,7 +33,6 @@ const drawn = (recording: typeof RECORDING | null) => (
   <LivePlayer
     channel={CHANNEL}
     onNow={null}
-    upNext={null}
     now={NOW}
     onToggleFavourite={vi.fn()}
     recording={recording}
@@ -54,19 +52,14 @@ describe('LivePlayer', () => {
     attachShaka.mockResolvedValue({ detach: () => Promise.resolve() });
   });
 
-  it('plays an earlier programme from its start, saying when it was on', async () => {
+  it('plays an earlier programme from its start, named by it', async () => {
     render(drawn(RECORDING));
 
     await waitFor(() => {
       expect(watchLiveRecording).toHaveBeenCalledWith(CHANNEL.id, RECORDING, null);
     });
     expect(watchLiveChannel).not.toHaveBeenCalled();
-    expect(screen.getByRole('heading', { name: 'Breakfast' })).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        `Today, ${liveClockTime(RECORDING.startsAt)} – ${liveClockTime(RECORDING.endsAt)}`,
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Breakfast' })).toBeInTheDocument();
   });
 
   it('names what it played before when it goes back to live', async () => {
@@ -154,7 +147,6 @@ describe('LivePlayer', () => {
       <LivePlayer
         channel={CHANNEL}
         onNow={null}
-        upNext={null}
         now={NOW}
         onToggleFavourite={vi.fn()}
         isWaiting
