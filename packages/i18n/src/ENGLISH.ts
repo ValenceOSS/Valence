@@ -2673,6 +2673,8 @@ const ENGLISH = {
   'error.profiles.kidsProfilesGoUpToAge':
     'A child profile can only be allowed titles up to age {age}.',
   'error.profiles.notOnAKidsProfile': 'This isn’t on a child profile.',
+  'error.profiles.onlyAChildHasPluginsKeptAway':
+    'Plugins can only be chosen for a child’s profile.',
   'error.profiles.onlyTheOwnerCanDoThat': 'Only the account’s owner can do that.',
   'error.profiles.screenTimeIsNotKeptHere': 'This server doesn’t keep screen time.',
   'error.profiles.thatPinIsWrong': 'That isn’t the right PIN.',
@@ -8698,6 +8700,7 @@ const ENGLISH = {
   'screens.householdProfiles.letNameAskForThings': 'Let {name} ask for things',
   'screens.householdProfiles.letNameChangeTheirOwnSettings': 'Let {name} change their own settings',
   'screens.householdProfiles.letNameJoinWatchParties': 'Let {name} join watch parties',
+  'screens.householdProfiles.letNameUsePlugin': 'Let {name} use {plugin}',
   'screens.householdProfiles.limitNamesScreenTime': 'Limit {name}’s screen time',
   'screens.householdProfiles.makeNameAKidsProfile': 'Make {name} a child profile',
   'screens.householdProfiles.makeNameTheOwner': 'Make {name} the owner?',
@@ -8740,6 +8743,8 @@ const ENGLISH = {
     'The profiles on this account couldn’t be read.',
   'screens.householdProfiles.theProfilesOnThisAccount':
     'The profiles on this account. Changes here apply at once, and the owner can change them too.',
+  'screens.householdProfiles.theseSayTheySuitChildren':
+    'These plugins say they are suitable for children. {name} can’t use any others.',
   'screens.householdProfiles.turningItOffLiftsEveryLimit':
     'A simpler home for a child. Turning it off lifts every limit below.',
   'screens.householdProfiles.usedAndBedtimeUntil': '{used} used · bedtime until {until}',
@@ -9720,6 +9725,8 @@ const ENGLISH = {
     'A download client. It downloads on the plugin’s own service, and Valence copies the finished files into a folder here.',
   'screens.pluginsPanel.installReviewDialog.aSourceThatPlaysFilmsStraight':
     'A source. Shows a Play button on films it can play, so they play without being downloaded first.',
+  'screens.pluginsPanel.installReviewDialog.childrenCanUseIt':
+    'Its author says so. Child profiles can use it once it is installed, unless a parent turns it off in their parental controls.',
   'screens.pluginsPanel.installReviewDialog.installAnyway': 'Install anyway',
   'screens.pluginsPanel.installReviewDialog.installAPlugin': 'Install a plugin',
   'screens.pluginsPanel.installReviewDialog.installedName': 'Installed {name}.',
@@ -9733,6 +9740,7 @@ const ENGLISH = {
   'screens.pluginsPanel.installReviewDialog.nothingBeyondDrawingItsOwnPages':
     'No permissions beyond showing its own pages. It can’t access your library, your users or the internet.',
   'screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust': 'Signed by a key you trust',
+  'screens.pluginsPanel.installReviewDialog.suitableForChildren': 'Suitable for children',
   'screens.pluginsPanel.installReviewDialog.thisReplacesVersionReplacesVersionKeepingIts':
     'This replaces version {replacesVersion} and keeps its settings and saved data.',
   'screens.pluginsPanel.installReviewDialog.valenceCannotVouchForThisPlugin':

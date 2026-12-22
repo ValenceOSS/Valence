@@ -5,6 +5,7 @@ type PluginViewer = {
   accountId: string;
   profileId: string;
   isAdmin: boolean;
+  isChild: boolean;
   grants: ReadonlySet<GrantedPermission>;
   reads: Viewer;
 };

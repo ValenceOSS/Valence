@@ -351,6 +351,27 @@ describe('an administrator managing somebody’s profiles', () => {
     ).toBe(404);
   });
 
+  it('chooses plugins only for a child’s profile, from those suitable for children', async () => {
+    const context = build();
+    const { administrator, household, base } = await anAdministratorAndAHousehold(context);
+    const pluginsOf = `${base}/${household.kidId}/plugins`;
+
+    expect((await ask(context, administrator.cookie, 'GET', pluginsOf)).status).toBe(409);
+
+    await context.profiles.setControls(household.kidId, { isKids: true });
+
+    expect(await (await ask(context, administrator.cookie, 'GET', pluginsOf)).json()).toEqual({
+      plugins: [],
+    });
+    expect(
+      (
+        await ask(context, administrator.cookie, 'PUT', `${pluginsOf}/unknown`, {
+          isAllowed: false,
+        })
+      ).status,
+    ).toBe(404);
+  });
+
   it('has no profile of another account to manage under this one', async () => {
     const context = build();
     const { administrator, base } = await anAdministratorAndAHousehold(context);

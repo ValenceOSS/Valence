@@ -65,6 +65,8 @@ There is deliberately no permission for the file system, for sessions, for other
 
 A plugin never acts for anyone at random. When someone uses a plugin's page or panel, the plugin acts only for that person's profile, and reads only the titles that profile may see, its locked libraries and limits included. Scheduled work and events act only for profiles that connected an account to the plugin or opened one of its pages, and read the library as one of them, with every locked library still locked. A read that names nobody is refused unless the plugin asks to read every library. An event about a profile reaches the plugin only if that profile is one of them; seeing a panel doesn't count. Requests are made as that person and are bound by the request rights their account already has. A notification a plugin sends reaches the one profile it is for.
 
+A child profile is out of reach of every plugin, unless its author declares it [suitable for children](/plugins/manifest#child-profiles) and the parent leaves it on. Such a plugin gains no permission by it, is told only that the profile is a child's, and can connect no outside account for them.
+
 ## Network rules
 
 `valence.http.fetch` is the only way a plugin reaches the internet, and it is strict.

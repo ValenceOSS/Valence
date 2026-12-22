@@ -130,7 +130,9 @@ const build = (locked: readonly string[] = []) => {
   const host = createPluginHost({
     readProfile: (profileId) =>
       Promise.resolve(
-        profileId === 'p1' ? { id: 'p1', name: 'Sam', accountId: 'account-1' } : null,
+        profileId === 'p1'
+          ? { id: 'p1', name: 'Sam', accountId: 'account-1', isChild: false }
+          : null,
       ),
     lockedLibraries: () => Promise.resolve(locked),
     media: fake.library,

@@ -27,6 +27,7 @@ import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
 import { ServerFace } from '@ValenceScreens/components/ServerFace/ServerFace';
 import { LibraryReachList } from '@ValenceScreens/components/LibraryReachList/LibraryReachList';
+import { ChildPlugins } from './components/ChildPlugins/ChildPlugins';
 import { TitlesRow } from './components/TitlesRow/TitlesRow';
 import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
@@ -37,7 +38,7 @@ import { sayCount } from '@ValenceI18n/sayCount';
 /**
  * Everything an owner decides for one profile in one place: whether it is a kids' one, and what
  * turning that on does, which libraries it sees and up to what age, explicit songs, the single titles
- * blocked or allowed, each kind opened in a sheet of its own, what it may do, and its screen time as it stands with a way into it. Each
+ * blocked or allowed, each kind opened in a sheet of its own, what it may do, the plugins a child may use, and its screen time as it stands with a way into it. Each
  * change is kept as it is made, and the account's own limits still apply on top.
  *
  * @param profile - Whose controls, or nobody while it is closed.
@@ -371,6 +372,10 @@ const ProfileControlsDialog = ({
               )}
             </SettingList>
           </PanelCard>
+
+          {profile.isKids ? (
+            <ChildPlugins profile={profile} accountId={accountId} onChanging={onChanging} />
+          ) : null}
 
           <PanelCard
             title={say('screens.householdProfiles.screenTime')}

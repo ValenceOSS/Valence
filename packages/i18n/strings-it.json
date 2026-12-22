@@ -11389,6 +11389,11 @@
     "context": "An error the server answers with (HTTP 403) when a kids' profile asks for something kept from kids, such as podcasts."
   },
   {
+    "handler": "error.profiles.onlyAChildHasPluginsKeptAway",
+    "text": "Plugins can only be chosen for a child’s profile.",
+    "context": "An error the server answers with (HTTP 409) when somebody tries to choose which plugins a profile may use and it is not a child's (from `createProfileManagement`)."
+  },
+  {
     "handler": "error.profiles.onlyTheOwnerCanDoThat",
     "text": "Solo il titolare dell’account può farlo.",
     "context": "An error the server answers with (HTTP 403) when a profile other than the account owner's tries to change the account, its other profiles or its sign-in (from `createProfileGate`)."
@@ -34389,6 +34394,11 @@
     "context": "In the parental controls dialog: the label, for screen readers, of the switch for watch parties. {name} is the profile's name."
   },
   {
+    "handler": "screens.householdProfiles.letNameUsePlugin",
+    "text": "Let {name} use {plugin}",
+    "context": "In a child's parental controls: the label, for screen readers, of the switch for one plugin. {name} is the profile's name and {plugin} the plugin's."
+  },
+  {
     "handler": "screens.householdProfiles.limitNamesScreenTime",
     "text": "Limit {name}’s screen time",
     "context": "Read out for the switch that turns screen time on or off for a profile, in its screen-time dialog. {name} is the profile's name."
@@ -34557,6 +34567,11 @@
     "handler": "screens.householdProfiles.theProfilesOnThisAccount",
     "text": "I profili di questo account. Le modifiche qui si applicano subito, e anche il titolare può modificarli.",
     "context": "The text above the list of an account's profiles in the admin area's account editor."
+  },
+  {
+    "handler": "screens.householdProfiles.theseSayTheySuitChildren",
+    "text": "These plugins say they are suitable for children. {name} can’t use any others.",
+    "context": "In a child's parental controls, above the plugins the owner can turn on and off for them. {name} is the profile's name."
   },
   {
     "handler": "screens.householdProfiles.turningItOffLiftsEveryLimit",
@@ -38665,6 +38680,11 @@
     "context": "What a source a plugin adds does, under its name, in the dialog shown before installing a plugin."
   },
   {
+    "handler": "screens.pluginsPanel.installReviewDialog.childrenCanUseIt",
+    "text": "Its author says so. Child profiles can use it once it is installed, unless a parent turns it off in their parental controls.",
+    "context": "When installing a plugin that says it is suitable for children: what that means."
+  },
+  {
     "handler": "screens.pluginsPanel.installReviewDialog.installAnyway",
     "text": "Installa comunque",
     "context": "Shown in the install review dialog in the plugins panel."
@@ -38713,6 +38733,11 @@
     "handler": "screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust",
     "text": "Firmato da una chiave di cui ti fidi",
     "context": "The admin area's Plugins panel: the heading of a note before installing a plugin a trusted key signed (from `InstallReviewDialog`)."
+  },
+  {
+    "handler": "screens.pluginsPanel.installReviewDialog.suitableForChildren",
+    "text": "Suitable for children",
+    "context": "When installing a plugin that says it is suitable for children: the title of a note about it."
   },
   {
     "handler": "screens.pluginsPanel.installReviewDialog.thisReplacesVersionReplacesVersionKeepingIts",

@@ -25,6 +25,26 @@ const A_RECORD = {
 };
 
 describe('createMemoryPluginStore', () => {
+  it('keeps which plugins are turned off for a child, until turned on again or removed', async () => {
+    const store = createMemoryPluginStore();
+
+    await store.save(A_RECORD);
+    await store.keepFromChild('store-test', 'p1', true);
+    await store.keepFromChild('store-test', 'p1', true);
+
+    expect(await store.keptFromChild('p1')).toEqual(['store-test']);
+    expect(await store.keptFromChild('p2')).toEqual([]);
+
+    await store.keepFromChild('store-test', 'p1', false);
+
+    expect(await store.keptFromChild('p1')).toEqual([]);
+
+    await store.keepFromChild('store-test', 'p1', true);
+    await store.remove('store-test');
+
+    expect(await store.keptFromChild('p1')).toEqual([]);
+  });
+
   it('keeps app passwords by login and by hash, one login and one secret each, and forgets them with the plugin', async () => {
     const store = createMemoryPluginStore();
     const credential = {

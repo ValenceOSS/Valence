@@ -225,6 +225,29 @@ describe('createDatabasePluginStore', () => {
   );
 
   it(
+    'keeps which plugins are turned off for a child, until turned on again or removed',
+    async () => {
+      const store = createDatabasePluginStore(await aDatabaseWithAProfile());
+
+      await store.save(A_RECORD);
+      await store.keepFromChild('store-test', 'p1', true);
+      await store.keepFromChild('store-test', 'p1', true);
+
+      expect(await store.keptFromChild('p1')).toEqual(['store-test']);
+
+      await store.keepFromChild('store-test', 'p1', false);
+
+      expect(await store.keptFromChild('p1')).toEqual([]);
+
+      await store.keepFromChild('store-test', 'p1', true);
+      await store.remove('store-test');
+
+      expect(await store.keptFromChild('p1')).toEqual([]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
     'remembers a profile once however often it is seen',
     async () => {
       const db = await aDatabaseWithAProfile();

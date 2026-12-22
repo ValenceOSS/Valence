@@ -21,6 +21,7 @@ type KidsHomeRowsInput = {
   collections: { id: string; name: string; items: MediaSummary[] }[];
   shows?: MediaSummary[];
   films?: MediaSummary[];
+  fromPlugins?: { id: string; title: string; items: MediaSummary[] }[];
 };
 
 /**
@@ -49,7 +50,7 @@ const fromTheirSeason = (
  * The few calm rows a kids’ front page is browsed by: the programmes they watch most, drawn round
  * and large so they are found by their look, then carrying on, each favourite programme's
  * episodes from the season they are on, the collections, then the best of the programmes they may
- * see and the best of the films.
+ * see and the best of the films, and last the rows of any plugin that may serve them.
  *
  * @param input - What each row was asked to hold.
  * @returns The rows to draw, in the order they should appear.
@@ -61,6 +62,7 @@ const kidsHomeRows = ({
   collections,
   shows = [],
   films = [],
+  fromPlugins = [],
 }: KidsHomeRowsInput): Rail[] => {
   const kinds = [
     ...homeRow(THEIR_SHOWS, say('common.shows'), collapseToShows(eachOnce(shows))),
@@ -93,6 +95,7 @@ const kidsHomeRows = ({
     }),
     ...collections.flatMap(({ id, name, items }) => homeRow(`collection:${id}`, name, items)),
     ...kinds,
+    ...fromPlugins.flatMap(({ id, title, items }) => homeRow(id, title, items, false, 1)),
   ];
 };
 

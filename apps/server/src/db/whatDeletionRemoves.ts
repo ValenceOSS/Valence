@@ -780,6 +780,13 @@ const WHAT_DELETION_REMOVES: readonly OwnedThing[] = [
     fate: 'goesWithIt',
     rule: 'isPersonal',
   },
+  {
+    table: 'plugin_kept_from_child',
+    column: 'profileId',
+    owner: 'profile',
+    fate: 'goesWithIt',
+    rule: 'isPersonal',
+  },
 ];
 
 export type { Fate, OwnedThing, Owner, Rule };

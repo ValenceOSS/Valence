@@ -1,3 +1,3 @@
-const PLUGIN_API_VERSION = '1.6.0';
+const PLUGIN_API_VERSION = '1.7.0';
 
 export { PLUGIN_API_VERSION };

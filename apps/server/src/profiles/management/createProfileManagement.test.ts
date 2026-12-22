@@ -39,6 +39,13 @@ const FILM = { kind: 'item', subjectId: 'arrival' } as const;
 
 const SHOW = { kind: 'series', subjectId: 'a-show' } as const;
 
+const GENTLE = {
+  id: 'gentle',
+  name: 'Gentle picks',
+  description: 'Calm things to watch.',
+  isAllowed: true,
+};
+
 const DEVICE: ChoosingDevice = {
   device: { deviceId: null, identity: identifyDevice({ userAgent: 'Valence TV' }) },
   address: '192.0.2.1',
@@ -127,6 +134,10 @@ const aHousehold = async (
     tell: () => undefined,
     now: () => clock.now,
   });
+  const childPlugins = {
+    pluginsForChild: vi.fn(() => Promise.resolve([GENTLE])),
+    allowForChild: vi.fn((pluginId: string) => Promise.resolve(pluginId === GENTLE.id)),
+  };
   const management = createProfileManagement({
     screenTime: { store: screenTimeStore, clock: screenTimeClock },
     profiles,
@@ -155,6 +166,7 @@ const aHousehold = async (
     onPinLocked: (accountId, profileName, failures) => {
       locked.push({ accountId, profileName, failures });
     },
+    plugins: () => childPlugins,
     onRemoved: (profileId) => {
       removed.push(profileId);
     },
@@ -178,6 +190,7 @@ const aHousehold = async (
 
   return {
     management,
+    childPlugins,
     screenTimeStore,
     local,
     profiles: held,
@@ -1975,5 +1988,61 @@ describe('screen time', () => {
     expect((await household.screenTimeStore.rulesOf(household.kid.id))?.lateUntil).toEqual(
       new Date(NOW + 30 * 60_000),
     );
+  });
+});
+
+describe('the plugins a child may use', () => {
+  it('lets the owner and an administrator turn one off for a child', async () => {
+    const household = await aHousehold();
+
+    await household.profiles.setControls(household.kid.id, { isKids: true });
+
+    expect(await household.management.plugins(household.asOwner, household.kid.id)).toEqual({
+      kind: 'done',
+      body: { plugins: [GENTLE] },
+    });
+
+    for (const manager of [household.asOwner, household.asAdministrator]) {
+      expect(
+        await household.management.allowPlugin(manager, household.kid.id, GENTLE.id, false),
+      ).toEqual({ kind: 'done', body: null });
+    }
+
+    expect(household.childPlugins.allowForChild).toHaveBeenCalledWith(
+      GENTLE.id,
+      household.kid.id,
+      false,
+    );
+  });
+
+  it('refuses a plugin that does not say it is suitable for children', async () => {
+    const household = await aHousehold();
+
+    await household.profiles.setControls(household.kid.id, { isKids: true });
+
+    expect(
+      await household.management.allowPlugin(household.asOwner, household.kid.id, 'silent', true),
+    ).toMatchObject({ kind: 'refused', status: 404 });
+  });
+
+  it('is only for a child’s profile, and never for the child to change', async () => {
+    const household = await aHousehold();
+
+    expect(await household.management.plugins(household.asOwner, household.kid.id)).toMatchObject({
+      kind: 'refused',
+      status: 409,
+      body: { code: 'error.profiles.onlyAChildHasPluginsKeptAway' },
+    });
+
+    await household.profiles.setControls(household.kid.id, { isKids: true });
+
+    expect(await household.management.plugins(household.asKid, household.kid.id)).toMatchObject({
+      kind: 'refused',
+      status: 403,
+    });
+    expect(
+      await household.management.allowPlugin(household.asKid, household.kid.id, GENTLE.id, true),
+    ).toMatchObject({ kind: 'refused', status: 403 });
+    expect(household.childPlugins.allowForChild).not.toHaveBeenCalled();
   });
 });

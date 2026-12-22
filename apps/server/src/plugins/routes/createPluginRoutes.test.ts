@@ -129,6 +129,7 @@ describe('createPluginRoutes', () => {
       profileId: 'sam',
       accountId: 'account-1',
       isAdmin: false,
+      isChild: false,
       reads: SAMS_VIEW,
       app: { id: credential.id, label: credential.label, profileName: 'Sam Smith' },
     });

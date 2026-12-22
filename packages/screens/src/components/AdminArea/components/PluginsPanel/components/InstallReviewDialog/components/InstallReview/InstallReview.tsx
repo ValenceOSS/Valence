@@ -92,6 +92,15 @@ const InstallReview = ({
 
         <PluginPermissionList permissions={preview.plugin.permissions} />
 
+        {preview.plugin.isSuitableForChildren ? (
+          <Callout
+            title={say('screens.pluginsPanel.installReviewDialog.suitableForChildren')}
+            tone="quiet"
+          >
+            {say('screens.pluginsPanel.installReviewDialog.childrenCanUseIt')}
+          </Callout>
+        ) : null}
+
         {preview.plugin.downloadClients.length === 0 &&
         preview.plugin.sources.length === 0 ? null : (
           <section className="flex flex-col gap-2">

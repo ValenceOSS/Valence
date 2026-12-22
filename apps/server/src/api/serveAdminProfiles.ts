@@ -454,6 +454,51 @@ const serveAdminProfiles = (app: OpenAPIHono, context: AppContext): void => {
       : context.json(answer.body, answer.status);
   });
 
+  app.openapi(accountProfileRoutes.plugins, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.plugins(
+      asked.manager,
+      context.req.valid('param').profileId,
+    );
+
+    return answer.kind === 'done'
+      ? context.json(answer.body, 200)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(accountProfileRoutes.allowPlugin, async (context) => {
+    const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const { userId: owner, profileId: changing, pluginId } = context.req.valid('param');
+    const named = await nameOfProfile(owner, changing);
+    const answer = await asked.management.allowPlugin(
+      asked.manager,
+      changing,
+      pluginId,
+      context.req.valid('json').isAllowed,
+    );
+
+    if (answer.kind === 'done') {
+      await recordAudit(context, 'profile.changed', named, {
+        account: await nameOfAccount(owner),
+        fields: 'plugins',
+      });
+    }
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
   app.openapi(accountProfileRoutes.screenTime, async (context) => {
     const asked = await asAdministrator(context.req.raw.headers, context.req.valid('param').userId);
 

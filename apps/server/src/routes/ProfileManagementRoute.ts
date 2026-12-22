@@ -1,4 +1,5 @@
 import { ProfileControlsChangeSchema } from '@ValenceContracts/schemas/ProfileControls';
+import { AllowPluginSchema, ProfilePluginsSchema } from '@ValenceContracts/schemas/ProfilePlugins';
 import { createRoute, z } from '@hono/zod-openapi';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import {
@@ -255,6 +256,31 @@ const profileManagementRoutes = <Shape extends z.ZodRawShape>(
       summary: 'Forget a single title allowed or denied a profile, leaving its age caps to decide',
       request: { params: title },
       responses: { 204: { description: 'Forgotten' }, ...refusals },
+    }),
+    plugins: createRoute({
+      method: 'get',
+      path: `${base}/{profileId}/plugins`,
+      tags: [tag],
+      summary: 'The plugins suitable for children, and which of them a child’s profile may use',
+      request: { params: one },
+      responses: {
+        200: {
+          description: 'Each plugin that says it is suitable for children',
+          content: { 'application/json': { schema: ProfilePluginsSchema } },
+        },
+        ...refusals,
+      },
+    }),
+    allowPlugin: createRoute({
+      method: 'put',
+      path: `${base}/{profileId}/plugins/{pluginId}`,
+      tags: [tag],
+      summary: 'Let a child’s profile use a plugin suitable for children, or turn it off for them',
+      request: {
+        params: z.object({ ...shape, profileId: z.string().uuid(), pluginId: z.string().min(1) }),
+        body: { content: { 'application/json': { schema: AllowPluginSchema } } },
+      },
+      responses: { 204: { description: 'Changed' }, ...refusals },
     }),
     screenTime: createRoute({
       method: 'get',
