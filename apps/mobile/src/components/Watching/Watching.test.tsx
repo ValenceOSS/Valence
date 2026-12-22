@@ -2227,6 +2227,23 @@ describe('Watching', () => {
       expect(fetchSegments).not.toHaveBeenCalled();
     });
 
+    it('does not offer to find subtitles, even to somebody who may', async () => {
+      aPhoneKeeping();
+      jest
+        .mocked(fetchMyPermissions)
+        .mockResolvedValue({ permissions: ['media.subtitles'], isAdministrator: false });
+
+      const drawn = await render(
+        around(<Watching mediaId={KEPT.mediaId} kept={KEPT} onDone={jest.fn()} />),
+      );
+
+      await userEvent.press(await drawn.findByLabelText('Settings'));
+
+      expect(fetchMyPermissions).toHaveBeenCalled();
+      expect(await drawn.findByRole('button', { name: /^Playback speed/u })).toBeTruthy();
+      expect(drawn.queryByRole('button', { name: 'Subtitles' })).toBeNull();
+    });
+
     it('scrubs with the thumbnails kept beside it', async () => {
       const trickplayFor = aPhoneKeeping();
 

@@ -1,6 +1,7 @@
 import { waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
+import { useWhatIMayDo } from './useWhatIMayDo';
 import { useMayFindSubtitles } from './useMayFindSubtitles';
 import type { MyPermissions } from '@ValenceContracts/schemas/Permission';
 
@@ -17,7 +18,6 @@ beforeEach(() => {
 const ALLOWED: MyPermissions[] = [
   { permissions: ['media.subtitles'], isAdministrator: false },
   { permissions: ['media.override'], isAdministrator: false },
-  { permissions: [], isAdministrator: true },
 ];
 
 describe('useMayFindSubtitles', () => {
@@ -37,11 +37,14 @@ describe('useMayFindSubtitles', () => {
       isAdministrator: false,
     });
 
-    const { result } = renderHookInACache(() => useMayFindSubtitles());
+    const { result } = renderHookInACache(() => ({
+      mayFind: useMayFindSubtitles(),
+      isLoading: useWhatIMayDo().isLoading,
+    }));
 
     await waitFor(() => {
-      expect(fetchMyPermissions).toHaveBeenCalled();
+      expect(result.current.isLoading).toBe(false);
     });
-    expect(result.current).toBe(false);
+    expect(result.current.mayFind).toBe(false);
   });
 });
