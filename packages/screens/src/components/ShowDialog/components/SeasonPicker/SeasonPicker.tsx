@@ -3,6 +3,7 @@ import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
 import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
 import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import type { SeasonPickerProps } from './SeasonPicker.types';
@@ -34,19 +35,20 @@ const SeasonPicker = ({ seasons, value, onChange }: SeasonPickerProps) => {
         className="flex-none transition-[rotate] duration-200 ease-(--ease-out) in-data-popup-open:rotate-180 motion-reduce:transition-none"
       />
       <ButtonMenu align="end">
-        <DropdownRadioGroup value={idOf(value)} onValueChange={choose}>
-          {seasons.map((one) => (
-            <DropdownRadioItem
-              key={idOf(one.seasonNumber)}
-              value={idOf(one.seasonNumber)}
-              closeOnClick
-            >
-              {one.isHeld
-                ? nameSeason(one.seasonNumber)
-                : `${nameSeason(one.seasonNumber)} · ${say('common.notInTheLibrary')}`}
-            </DropdownRadioItem>
-          ))}
-        </DropdownRadioGroup>
+        <DropdownGroup label={say('common.season')}>
+          <DropdownRadioGroup value={idOf(value)} onValueChange={choose}>
+            {seasons.map((one) => (
+              <DropdownRadioItem
+                key={idOf(one.seasonNumber)}
+                value={idOf(one.seasonNumber)}
+                {...(one.isHeld ? {} : { detail: say('common.notInTheLibrary') })}
+                closeOnClick
+              >
+                {nameSeason(one.seasonNumber)}
+              </DropdownRadioItem>
+            ))}
+          </DropdownRadioGroup>
+        </DropdownGroup>
       </ButtonMenu>
     </Button>
   );
