@@ -1,7 +1,7 @@
 const GUIDE_SIZES = {
   hour: 360,
   row: 80,
-  channel: 160,
+  channel: 120,
   ruler: 48,
   gap: 6,
   inset: 16,

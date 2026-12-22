@@ -2,10 +2,10 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import type { GuideChannelCellProps } from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types';
 
 /**
- * A channel at the start of a guide's row, pressed to watch it: a dark tile with the channel's
- * logo large in its middle, or a tile like the programmes beside it with its name written large
- * where it has no logo. The one playing is ringed in the accent colour, and one that won't play
- * is dimmed.
+ * A channel at the start of a guide's row, as an entry in a list rather than a tile: its logo, or
+ * its name where it has none, on the guide's own background, pressed to watch it. A wash shows
+ * under it while the pointer is over it, the one playing is marked by a bar in the accent colour
+ * at its leading edge, and one that won't play is dimmed.
  *
  * @param channel - The channel.
  * @param isPlaying - Whether it is the one playing.
@@ -18,22 +18,23 @@ const GuideChannelCell = ({ channel, isPlaying, label, onPress }: GuideChannelCe
   return (
     <div
       data-playing={isPlaying ? '' : undefined}
-      data-logo={logo === null ? undefined : ''}
       data-unavailable={channel.isUnavailable === true ? '' : undefined}
-      className="group/channel relative flex h-full items-center overflow-clip rounded-[calc(44px*var(--round))] bg-wash text-text [box-shadow:var(--guide-edge)] [transition:background-color_0.2s_ease,box-shadow_0.2s_ease] has-[button:hover]:bg-wash-hover data-logo:bg-(--guide-logo-plate) data-logo:text-(--guide-logo-ink) data-playing:[box-shadow:inset_0_0_0_2px_var(--color-accent),var(--guide-playing-shadow)] motion-reduce:transition-none"
+      className="group/channel relative flex h-full items-center rounded-[calc(36px*var(--round))] text-text [transition:background-color_0.2s_ease] has-[button:hover]:bg-wash motion-reduce:transition-none"
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute start-0 top-1/2 h-7 w-[3px] -translate-y-1/2 scale-y-0 rounded-full bg-accent opacity-0 [transition:scale_0.26s_var(--bounce-ease),opacity_0.15s_ease] group-data-playing/channel:scale-y-100 group-data-playing/channel:opacity-100 motion-reduce:transition-none"
+      />
       <Button
         variant="plain"
         morph={false}
         tooltip={false}
         aria-label={label}
         onClick={onPress}
-        className="relative flex h-full min-w-0 flex-1 items-center justify-center rounded-[calc(44px*var(--round))] px-5 py-4 group-data-unavailable/channel:opacity-50"
+        className="relative flex h-full min-w-0 flex-1 items-center justify-center rounded-[calc(36px*var(--round))] px-4 py-5 group-data-unavailable/channel:opacity-50"
       >
         {logo === null ? (
-          <span className="min-w-0 truncate text-center text-[15px] font-semibold">
-            {channel.name}
-          </span>
+          <span className="min-w-0 truncate text-center text-sm font-semibold">{channel.name}</span>
         ) : (
           <img
             src={logo}

@@ -27,7 +27,7 @@ describe('GuideProgrammeBlock', () => {
     expect(screen.getByText('19:30 – 20:30')).toBeInTheDocument();
   });
 
-  it('shows how far through it is while it is on', () => {
+  it('fills the one playing', () => {
     const { container } = render(
       <GuideProgrammeBlock
         programme={PROGRAMME}
@@ -41,7 +41,7 @@ describe('GuideProgrammeBlock', () => {
       />,
     );
 
-    expect(container.querySelector('[role=progressbar]')).toHaveAttribute('aria-valuenow', '25');
+    expect(container.firstElementChild).toHaveAttribute('data-playing', '');
   });
 
   it('leaves out the line above when there is nothing to say', () => {

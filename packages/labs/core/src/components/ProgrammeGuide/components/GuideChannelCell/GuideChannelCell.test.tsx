@@ -32,7 +32,6 @@ describe('GuideChannelCell', () => {
     );
 
     expect(container.querySelectorAll('img[src="/n.png"]').length).toBe(1);
-    expect(container.firstElementChild).toHaveAttribute('data-logo', '');
     expect(screen.queryByText('Northlight')).not.toBeInTheDocument();
     expect(container.firstElementChild).toHaveAttribute('data-playing', '');
     expect(container.firstElementChild).toHaveAttribute('data-unavailable', '');

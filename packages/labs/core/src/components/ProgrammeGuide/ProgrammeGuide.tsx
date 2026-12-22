@@ -141,7 +141,7 @@ const ProgrammeGuide = ({
           style={{ height: `${GUIDE_SIZES.ruler.toString()}px` }}
         >
           <div
-            className="sticky start-0 z-20 flex shrink-0 items-center bg-(--guide-bg) after:pointer-events-none after:absolute after:inset-y-0 after:start-full after:w-3 after:[background:linear-gradient(to_right,var(--guide-bg),transparent)] rtl:after:[background:linear-gradient(to_left,var(--guide-bg),transparent)]"
+            className="sticky start-0 z-20 flex shrink-0 items-center bg-(--guide-bg)"
             style={{
               width: `${column.toString()}px`,
               paddingInlineStart: `${GUIDE_SIZES.inset.toString()}px`,
@@ -212,7 +212,7 @@ const ProgrammeGuide = ({
               }}
             >
               <div
-                className="sticky start-0 z-20 shrink-0 bg-(--guide-bg) after:pointer-events-none after:absolute after:inset-y-0 after:start-full after:w-3 after:[background:linear-gradient(to_right,var(--guide-bg),transparent)] rtl:after:[background:linear-gradient(to_left,var(--guide-bg),transparent)]"
+                className="sticky start-0 z-20 shrink-0 bg-(--guide-bg)"
                 style={{
                   width: `${column.toString()}px`,
                   paddingInlineStart: `${GUIDE_SIZES.inset.toString()}px`,
