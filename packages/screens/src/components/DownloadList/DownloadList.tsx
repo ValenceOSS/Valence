@@ -6,7 +6,6 @@ import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
@@ -159,7 +158,8 @@ const DownloadList = () => {
 
   if (downloads.length === 0 && keptOnly.length === 0) {
     return (
-      <EmptyState
+      <ErrorState
+        quiet
         size="compact"
         icon={DownloadIcon}
         title={say('screens.downloadList.nothingPreparedYetAskForSomething')}
