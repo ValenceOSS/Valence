@@ -1,10 +1,11 @@
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
 import { say } from '@ValenceI18n/say';
 import type { SplashProblemProps } from './SplashProblem.types';
 
 /**
  * The splash screen saying the app can't go on: a page that stopped working, an address that leads
- * nowhere, or a server that can't be reached, said over the whole screen with a way to try again.
+ * nowhere, or a server that can't be reached, rising in the mark's place with a way to try again.
  *
  * @param title - What went wrong.
  * @param detail - Why, or what to do about it.
@@ -25,19 +26,27 @@ const SplashProblem = ({
   tryAgainLabel = say('common.tryAgain'),
   tryAgainIcon,
 }: SplashProblemProps) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-surface p-6">
-    <ErrorState
-      size="page"
-      title={title}
-      detail={detail}
-      icon={icon}
-      action={action}
-      onTryAgain={onTryAgain}
-      tryingAgain={tryingAgain}
-      tryAgainLabel={tryAgainLabel}
-      tryAgainIcon={tryAgainIcon}
-    />
-  </div>
+  <SplashScreenWithBrand
+    label={title}
+    failure={{ title, detail }}
+    isTryingAgain={tryingAgain}
+    onTryAgain={onTryAgain}
+    hasMark={true}
+    marksPlace="valence-mark"
+    failureView={
+      <ErrorState
+        size="page"
+        title={title}
+        detail={detail}
+        icon={icon}
+        action={action}
+        onTryAgain={onTryAgain}
+        tryingAgain={tryingAgain}
+        tryAgainLabel={tryAgainLabel}
+        tryAgainIcon={tryAgainIcon}
+      />
+    }
+  />
 );
 
 SplashProblem.displayName = 'SplashProblem';

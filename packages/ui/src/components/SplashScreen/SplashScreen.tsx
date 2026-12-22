@@ -75,6 +75,8 @@ const NAME_HOLDS_MILLISECONDS = 600;
  *   running arc into a tick and then fades it.
  * @param failure - Why what was being waited for could not be had, which turns the mark into a
  *   cross and says so beneath it rather than leaving the screen turning.
+ * @param failureView - What says the failure in the mark's place, where the screen draws it itself
+ *   rather than beneath the mark; the mark steps aside and it rises into place.
  * @param onTryAgain - Called to ask again, offered beside a failure.
  * @param isTryingAgain - Whether it is asking again now, which turns the mark back to running.
  * @param marksPlace - The name the mark travels under, where it goes on to somewhere else.
@@ -91,6 +93,7 @@ const SplashScreen = ({
   mark,
   isReady = false,
   failure = null,
+  failureView,
   onTryAgain,
   isTryingAgain = false,
   marksPlace,
@@ -118,6 +121,7 @@ const SplashScreen = ({
   const hasFailed = failure !== null && !isTryingAgain;
   const ringStatus = hasFailed ? 'failed' : isReady ? 'done' : 'running';
   const isNameShown = isReady && !hasFailed;
+  const isFailureDrawn = hasFailed && failureView !== undefined;
 
   useEffect(() => {
     if (!isReady || hasFailed) {
@@ -236,23 +240,42 @@ const SplashScreen = ({
         }
         className="absolute inset-0 flex items-center justify-center bg-surface"
       >
-        {!hasMark ? null : (
-          <motion.span
-            {...(marksPlace === undefined ? {} : { layoutId: marksPlace })}
-            initial={
-              isCarryingOn ? false : { opacity: 0, y: prefersReducedMotion === true ? 0 : 10 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              opacity: { duration: 0.22, ease: 'easeOut' },
-              y: { duration: 0.22, ease: 'easeOut' },
-              layout: prefersReducedMotion === true ? stillTransition : liquidSpring,
-            }}
-            className="flex items-center justify-center"
-          >
-            {finalMark}
-          </motion.span>
-        )}
+        <AnimatePresence>
+          {!hasMark || isFailureDrawn ? null : (
+            <motion.span
+              key="mark"
+              {...(marksPlace === undefined ? {} : { layoutId: marksPlace })}
+              initial={
+                isCarryingOn ? false : { opacity: 0, y: prefersReducedMotion === true ? 0 : 10 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: prefersReducedMotion === true ? 0 : -10 }}
+              transition={{
+                opacity: { duration: 0.22, ease: 'easeOut' },
+                y: { duration: 0.22, ease: 'easeOut' },
+                layout: prefersReducedMotion === true ? stillTransition : liquidSpring,
+              }}
+              className="flex items-center justify-center"
+            >
+              {finalMark}
+            </motion.span>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {!isFailureDrawn ? null : (
+            <motion.div
+              key="failure-view"
+              initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1], delay: 0.12 }}
+              className="absolute inset-0 flex items-center justify-center p-6"
+            >
+              {failureView}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {!hasMark ? null : (
           <motion.span
@@ -291,7 +314,7 @@ const SplashScreen = ({
         </AnimatePresence>
 
         <AnimatePresence>
-          {failure === null || isRingFull ? null : (
+          {failure === null || isRingFull || failureView !== undefined ? null : (
             <motion.span
               key="spinner"
               exit={{ opacity: 0 }}

@@ -1,7 +1,12 @@
-import { render, screen } from '@testing-library/react';
+import { render as draw, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { SplashProblem } from './SplashProblem';
+
+const render = (ui: ReactNode) =>
+  draw(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>);
 
 describe('SplashProblem', () => {
   it('says what went wrong and why over the whole screen', () => {
@@ -13,8 +18,8 @@ describe('SplashProblem', () => {
       />,
     );
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Valence isn’t reachable');
-    expect(screen.getByRole('alert')).toHaveTextContent('Check it’s on.');
+    expect(screen.getByText('Valence isn’t reachable')).toBeInTheDocument();
+    expect(screen.getByText('Check it’s on.')).toBeInTheDocument();
   });
 
   it('tries again when asked', async () => {

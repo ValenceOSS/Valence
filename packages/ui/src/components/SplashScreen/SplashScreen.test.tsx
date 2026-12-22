@@ -129,4 +129,34 @@ describe('SplashScreen', () => {
       screen.getAllByText('Valence').some((node) => node.closest('.font-wordmark') !== null),
     ).toBe(true);
   });
+
+  it('steps the mark aside for a failure it is given to draw, and draws that in its place', async () => {
+    render(
+      <SplashScreen
+        name="Valence"
+        failure={{ title: 'Page not found', detail: 'It may have moved.' }}
+        failureView={<p>Drawn failure</p>}
+        mark={<span>Our mark</span>}
+      />,
+    );
+
+    expect(screen.getByText('Drawn failure')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText('Our mark')).not.toBeInTheDocument();
+    });
+  });
+
+  it('brings the mark back while it tries again', () => {
+    render(
+      <SplashScreen
+        name="Valence"
+        failure={{ title: 'Page not found', detail: 'It may have moved.' }}
+        failureView={<p>Drawn failure</p>}
+        isTryingAgain
+        mark={<span>Our mark</span>}
+      />,
+    );
+
+    expect(screen.getByText('Our mark')).toBeInTheDocument();
+  });
 });
