@@ -1,8 +1,12 @@
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bin as BinIcon, Download as DownloadIcon, Inbox as InboxIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
+import { Download as DownloadIcon, Inbox as InboxIcon } from '@keyline-icons/react';
+import {
+  Bin as BinIcon,
+  Pause as PauseFilledIcon,
+  Play as PlayFilledIcon,
+} from '@keyline-icons/react/fill';
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { Button } from '@ValenceLabs/core/components/Button/Button';

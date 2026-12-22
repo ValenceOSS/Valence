@@ -1,5 +1,8 @@
-import { Bin as BinIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
+import {
+  Bin as BinIcon,
+  Pause as PauseFilledIcon,
+  Play as PlayFilledIcon,
+} from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
 import { List } from '@ValenceLabs/core/components/List/List';
