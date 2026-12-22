@@ -14,8 +14,6 @@ import { rememberLiveLeft } from '@ValenceClient/live/rememberLiveLeft';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
 import { attachShaka } from '@ValenceScreens/playback/attachShaka';
-import { readLightsQuietly } from '@ValenceScreens/library/readLightsQuietly';
-import { setLiveLights } from '@ValenceScreens/library/liveLights';
 import { say } from '@ValenceI18n/say';
 import { recoverTheLiveStream } from '@ValenceClient/live/recoverTheLiveStream';
 import { seekInARecording } from '@ValenceClient/live/seekInARecording';
@@ -26,17 +24,15 @@ import type { LivePlayerProps } from './LivePlayer.types';
 
 const GIVES_UP_AFTER_MS = 20_000;
 
-const LOOKS_EVERY_MS = 200;
-
 const NETWORK = 1;
 
 const MANIFEST = 4;
 
 /**
  * Plays one channel live, through the server, in the shared media player in its live form, with
- * how far through the programme on now it is in place of a timeline, and the page lit in the colours of the picture as it plays. A channel counts as
- * playing once pictures arrive, and one that sends none in a while says it could not be played
- * rather than staying black. Changing
+ * how far through the programme on now it is in place of a timeline. A channel counts as playing
+ * once pictures arrive, and one that sends none in a while says it could not be played rather
+ * than staying black. Changing
  * channel stops the last one and starts the next. A channel that is a web page is shown in a frame
  * with its own player and controls in place of Valence's.
  *
@@ -292,41 +288,26 @@ const LivePlayer = ({
     };
   }, [channel.id, recording, asked, tunedAgain, isWaiting]);
 
-  useEffect(() => {
-    let isReading = false;
-    let isDisposed = false;
-
-    const look = () => {
-      const element = videoRef.current;
-
-      if (element === null || element.readyState <= 1 || element.paused || isReading) {
-        return;
-      }
-
-      isReading = true;
-
-      void readLightsQuietly(element).then((found) => {
-        isReading = false;
-
-        if (!isDisposed && found.length > 0) {
-          setLiveLights(found);
-        }
-      });
-    };
-    const timer = setInterval(look, LOOKS_EVERY_MS);
-
-    return () => {
-      isDisposed = true;
-      clearInterval(timer);
-      setLiveLights([]);
-    };
-  }, []);
-
   const shown = recording ?? onNow;
   const startsAt = shown === null ? null : Date.parse(shown.startsAt);
   const endsAt = shown === null ? null : Date.parse(shown.endsAt);
   const name = channelTagsOf(channel.name).name;
   const watchName = say('screens.liveTvPage.watchName', { name: channel.name });
+  const detail =
+    shown === null
+      ? null
+      : [
+          name,
+          `${liveClockTime(shown.startsAt)} – ${liveClockTime(shown.endsAt)}`,
+          upNext === null || recording !== null
+            ? null
+            : say('screens.liveTvPage.nextTimeTitle', {
+                time: liveClockTime(upNext.startsAt),
+                title: upNext.title,
+              }),
+        ]
+          .filter((part) => part !== null)
+          .join(' · ');
   const seekTo = (seconds: number) => {
     const element = videoRef.current;
 
@@ -355,22 +336,7 @@ const LivePlayer = ({
   return (
     <MediaPlayer
       label={shown?.title ?? name}
-      {...(shown === null
-        ? {}
-        : {
-            detail: [
-              name,
-              `${liveClockTime(shown.startsAt)} – ${liveClockTime(shown.endsAt)}`,
-              upNext === null || recording !== null
-                ? null
-                : say('screens.liveTvPage.nextTimeTitle', {
-                    time: liveClockTime(upNext.startsAt),
-                    title: upNext.title,
-                  }),
-            ]
-              .filter((part) => part !== null)
-              .join(' · '),
-          })}
+      {...(detail === null ? {} : { detail })}
       videoRef={videoRef}
       isLive={recording === null}
       live={
@@ -388,16 +354,23 @@ const LivePlayer = ({
       }
       cover={
         isWaiting ? (
-          <Button
-            variant="primary"
-            size="lg"
-            shape="pill"
-            icon={PlayIcon}
-            label={watchName}
-            onClick={onStart}
-          >
-            {watchName}
-          </Button>
+          <div className="flex max-w-2xl flex-col items-center gap-2">
+            <p className="text-3xl leading-tight font-semibold text-balance">
+              {shown?.title ?? name}
+            </p>
+            {detail === null ? null : <p className="text-sm text-(--player-ink-soft)">{detail}</p>}
+            <Button
+              variant="primary"
+              size="lg"
+              shape="pill"
+              icon={PlayIcon}
+              label={watchName}
+              onClick={onStart}
+              className="mt-4"
+            >
+              {watchName}
+            </Button>
+          </div>
         ) : state === 'failed' ? (
           <span className="flex max-w-md flex-col gap-1 text-sm">
             <span className="font-medium">

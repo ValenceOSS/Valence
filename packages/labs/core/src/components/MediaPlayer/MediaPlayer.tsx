@@ -41,8 +41,8 @@ import type { MediaPlayerProps } from './MediaPlayer.types';
  * @param live - The programme on, to show how far through it is.
  * @param isWaiting - Whether the caller is still getting it ready.
  * @param isDisabled - Whether it cannot be played or moved through yet, such as while tuning in.
- * @param cover - Something over the picture in place of the controls, such as a button to start
- *   watching or why it could not be played.
+ * @param cover - Something over the picture in place of its title and controls, such as what is on
+ *   with a button to start watching, or why it could not be played.
  * @param embedSrc - A page to frame in place of the picture, for something only another site's
  *   player can play; that player brings its own controls.
  * @param timeline - Where it is and how long it is, and what to do to move through it, for a
@@ -93,6 +93,7 @@ const MediaPlayer = ({
   const frame = useRef<HTMLDivElement>(null);
   const resting = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasPicture, setHasPicture] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
   const [ownPosition, setPosition] = useState(0);
   const [ownDuration, setDuration] = useState(0);
@@ -105,6 +106,7 @@ const MediaPlayer = ({
   const duration = timeline?.duration ?? ownDuration;
   const isShowingControls = !isPlaying || !isResting;
   const isEmbedded = embedSrc !== null && embedSrc !== undefined;
+  const isCovered = cover !== null && cover !== undefined;
 
   const wake = () => {
     setIsResting(false);
@@ -264,7 +266,13 @@ const MediaPlayer = ({
         className={cn('absolute inset-0 h-full object-contain', isEmbedded ? 'hidden' : '')}
         onTimeUpdate={setPosition}
         onDurationChange={setDuration}
-        onPlayingChange={setIsPlaying}
+        onPlayingChange={(playing) => {
+          setIsPlaying(playing);
+
+          if (playing) {
+            setHasPicture(true);
+          }
+        }}
         onBufferingChange={setIsBuffering}
         {...(onEnded === undefined ? {} : { onEnded })}
       />
@@ -273,11 +281,14 @@ const MediaPlayer = ({
         <EmbeddedVideo label={label} src={embedSrc} className="absolute inset-0 z-30 size-full" />
       ) : null}
 
-      {cover === undefined || cover === null ? null : (
-        <div className="absolute inset-0 z-20 flex items-center justify-center p-6 text-center [background:var(--player-cover)]">
+      {isCovered ? (
+        <div
+          data-over-picture={hasPicture ? '' : undefined}
+          className="absolute inset-0 z-20 flex items-center justify-center p-6 text-center data-over-picture:[background:var(--player-cover)]"
+        >
           {cover}
         </div>
-      )}
+      ) : null}
 
       <Button
         variant="plain"
@@ -300,7 +311,10 @@ const MediaPlayer = ({
         />
       ) : null}
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col px-6 pt-5 pb-12 [background:var(--player-scrim-top)] [transition:opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] group-data-resting/player:opacity-0 motion-reduce:transition-none">
+      <div
+        hidden={isCovered}
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col px-6 pt-5 pb-12 [background:var(--player-scrim-top)] [transition:opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] group-data-resting/player:opacity-0 motion-reduce:transition-none"
+      >
         <p className="truncate text-lg leading-6 font-semibold">{label}</p>
         {detail === undefined ? null : (
           <p className="truncate text-sm text-(--player-ink-soft)">{detail}</p>

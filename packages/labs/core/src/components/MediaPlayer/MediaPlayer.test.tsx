@@ -275,6 +275,8 @@ describe('MediaPlayer', () => {
     render(<MediaPlayer label="Northlight" isLive isDisabled cover={<span>Tuning in</span>} />);
 
     expect(screen.getByText('Tuning in')).toBeInTheDocument();
+    expect(screen.getByText('Northlight', { selector: 'p' }).parentElement).not.toBeVisible();
+    expect(screen.getByText('Tuning in').parentElement).not.toHaveAttribute('data-over-picture');
     fireEvent.keyDown(screen.getByRole('region', { name: 'Northlight' }), { key: ' ' });
     expect(played).not.toHaveBeenCalled();
   });

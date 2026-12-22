@@ -81,15 +81,15 @@ describe('LivePlayer', () => {
     );
 
     expect(screen.getByRole('region', { name: 'Afternoon Live' })).toBeInTheDocument();
+    const said = [
+      channelTagsOf(CHANNEL.name).name,
+      `${liveClockTime(onNow.startsAt)} – ${liveClockTime(onNow.endsAt)}`,
+      `Next at ${liveClockTime(upNext.startsAt)}: Evening News`,
+    ].join(' · ');
+
     expect(
-      screen.getByText(
-        [
-          channelTagsOf(CHANNEL.name).name,
-          `${liveClockTime(onNow.startsAt)} – ${liveClockTime(onNow.endsAt)}`,
-          `Next at ${liveClockTime(upNext.startsAt)}: Evening News`,
-        ].join(' · '),
-      ),
-    ).toBeInTheDocument();
+      screen.getAllByText(said).filter((node) => node.closest('[hidden]') === null),
+    ).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Catch up' }));
     expect(onCatchUp).toHaveBeenCalledOnce();
   });

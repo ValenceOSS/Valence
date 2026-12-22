@@ -144,7 +144,7 @@ const LiveTvPage = () => {
                   setIsCatchingUp(true);
                 },
               })}
-          className="aspect-auto h-[clamp(13rem,52%,44rem)] w-full shrink-0 rounded-none"
+          className="aspect-auto h-[clamp(13rem,52%,44rem)] w-full shrink-0 rounded-none bg-raised"
         />
 
         <section
