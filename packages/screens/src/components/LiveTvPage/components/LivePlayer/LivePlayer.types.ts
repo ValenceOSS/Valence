@@ -7,8 +7,6 @@ type LivePlayerProps = {
   now: number;
   onToggleFavourite: () => void;
   recording?: LiveRecording | null;
-  isWaiting?: boolean;
-  onStart?: () => void;
   onCatchUp?: (() => void) | undefined;
   className?: string | undefined;
 };

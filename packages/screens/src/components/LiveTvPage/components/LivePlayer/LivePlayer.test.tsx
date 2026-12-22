@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { LIVE_LEFT } from '@ValenceClient/live/LIVE_LEFT';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
 import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
@@ -43,6 +44,7 @@ const drawn = (recording: typeof RECORDING | null) => (
 
 describe('LivePlayer', () => {
   beforeEach(() => {
+    LIVE_LEFT.leaving = null;
     watchLiveChannel.mockReset();
     watchLiveRecording.mockReset();
     attachShaka.mockReset();
@@ -75,7 +77,6 @@ describe('LivePlayer', () => {
         upNext={upNext}
         now={NOW}
         onToggleFavourite={vi.fn()}
-        isWaiting
         onCatchUp={onCatchUp}
       />,
     );
@@ -122,7 +123,7 @@ describe('LivePlayer', () => {
     });
   });
 
-  it('says why a recording could not be played', async () => {
+  it('says why a recording could not be played, and tries again when asked', async () => {
     watchLiveRecording.mockResolvedValue({
       value: null,
       refusal: {
@@ -135,6 +136,12 @@ describe('LivePlayer', () => {
     expect(
       await screen.findByText('This provider’s only stream is in use on another channel.'),
     ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+    await waitFor(() => {
+      expect(watchLiveRecording).toHaveBeenCalledTimes(2);
+    });
   });
 
   it('tunes in again when a stream that was playing is lost, handing it over', async () => {
@@ -180,29 +187,6 @@ describe('LivePlayer', () => {
       startsAt: RECORDING.startsAt,
       endsAt: RECORDING.endsAt,
     });
-  });
-
-  it('waits to be started, taking no stream until somebody asks to watch', async () => {
-    const onStart = vi.fn();
-
-    render(
-      <LivePlayer
-        channel={CHANNEL}
-        onNow={null}
-        now={NOW}
-        onToggleFavourite={vi.fn()}
-        isWaiting
-        onStart={onStart}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: `Watch ${CHANNEL.name}` }));
-
-    expect(onStart).toHaveBeenCalled();
-    await act(async () => {
-      await Promise.resolve();
-    });
-    expect(watchLiveChannel).not.toHaveBeenCalled();
   });
 
   it('tunes in again when a stream that was playing stops for too long', async () => {

@@ -58,7 +58,6 @@ const LiveTvPage = () => {
   const [chosenId, setChosenId] = useState<string | null>(readLastChannel);
   const [showing, setShowing] = useState<string>(ALL);
   const [search, setSearch] = useState('');
-  const [isStarted, setIsStarted] = useState(false);
   const [isCatchingUp, setIsCatchingUp] = useState(false);
   const [caughtUp, setCaughtUp] = useState<{
     channelId: string;
@@ -82,7 +81,6 @@ const LiveTvPage = () => {
   const watchFromTheGuide = (channelId: string) => {
     setChosenId(channelId);
     saveLastChannel(channelId);
-    setIsStarted(true);
   };
 
   if (isKids) {
@@ -140,10 +138,6 @@ const LiveTvPage = () => {
             toggleFavourite(chosen);
           }}
           recording={recording}
-          isWaiting={!isStarted}
-          onStart={() => {
-            setIsStarted(true);
-          }}
           {...(chosen.archiveDays === null
             ? {}
             : {
@@ -176,7 +170,7 @@ const LiveTvPage = () => {
             from={from}
             until={until}
             now={now}
-            playingId={isStarted ? chosen.id : null}
+            playingId={chosen.id}
             inViewId={chosen.id}
             onChoose={watchFromTheGuide}
             timeOf={(at) => liveClockTime(new Date(at).toISOString())}
@@ -220,7 +214,6 @@ const LiveTvPage = () => {
               playing={recording}
               onPlay={(next) => {
                 setCaughtUp({ channelId: chosen.id, recording: next });
-                setIsStarted(true);
                 setIsCatchingUp(false);
               }}
               onBackToLive={() => {

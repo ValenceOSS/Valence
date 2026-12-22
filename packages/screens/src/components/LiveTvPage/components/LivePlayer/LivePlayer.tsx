@@ -2,9 +2,10 @@ import { GuideOffsetMenu } from './components/GuideOffsetMenu/GuideOffsetMenu';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { History as HistoryIcon, Star as StarIcon } from '@keyline-icons/react';
-import { Play as PlayIcon, Star as StarFilledIcon } from '@keyline-icons/react/fill';
+import { Star as StarFilledIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { cn } from '@ValenceLabs/core/functions/cn';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { MediaPlayer } from '@ValenceLabs/core/components/MediaPlayer/MediaPlayer';
 import { MEDIA_PLAYER_TIMES } from '@ValenceLabs/core/components/MediaPlayer/MEDIA_PLAYER_TIMES';
 import { watchLiveChannel } from '@ValenceClient/live/watchLiveChannel';
@@ -47,9 +48,6 @@ const MANIFEST = 4;
  * @param now - The time now, in milliseconds.
  * @param onToggleFavourite - Told to keep the channel, or stop.
  * @param recording - The earlier programme being caught up on, or nothing to play the channel live.
- * @param isWaiting - Whether it waits to be started rather than starting, so a page opened or
- *   reloaded does not take one of the provider's streams until somebody asks to watch.
- * @param onStart - Told when it is started from waiting.
  * @param onCatchUp - Told to show the channel's earlier programmes, for one that keeps them.
  * @param className - Extra classes for the page's own layout.
  */
@@ -60,8 +58,6 @@ const LivePlayer = ({
   now,
   onToggleFavourite,
   recording = null,
-  isWaiting = false,
-  onStart,
   onCatchUp,
   className,
 }: LivePlayerProps) => {
@@ -112,10 +108,6 @@ const LivePlayer = ({
   }, [channel.id, recording]);
 
   useEffect(() => {
-    if (isWaiting) {
-      return undefined;
-    }
-
     const element = videoRef.current;
     const life: {
       isGone: boolean;
@@ -268,7 +260,14 @@ const LivePlayer = ({
       }
 
       life.detach = attached.detach;
-      void element.play().catch(() => undefined);
+      void element
+        .play()
+        .catch(() => {
+          element.muted = true;
+
+          return element.play();
+        })
+        .catch(() => undefined);
 
       if (resumeAt.current > 0) {
         element.currentTime = resumeAt.current;
@@ -286,13 +285,12 @@ const LivePlayer = ({
       element?.removeEventListener('timeupdate', noticeTime);
       void life.detach?.();
     };
-  }, [channel.id, recording, asked, tunedAgain, isWaiting]);
+  }, [channel.id, recording, asked, tunedAgain]);
 
   const shown = recording ?? onNow;
   const startsAt = shown === null ? null : Date.parse(shown.startsAt);
   const endsAt = shown === null ? null : Date.parse(shown.endsAt);
   const name = channelTagsOf(channel.name).name;
-  const watchName = say('screens.liveTvPage.watchName', { name: channel.name });
   const detail =
     shown === null
       ? null
@@ -344,8 +342,8 @@ const LivePlayer = ({
           ? null
           : { startsAt, endsAt, now }
       }
-      isWaiting={!isWaiting && state === 'starting'}
-      isDisabled={isWaiting || state !== 'playing'}
+      isWaiting={state === 'starting'}
+      isDisabled={state !== 'playing'}
       embedSrc={embedUrl}
       timeline={
         recording === null || startsAt === null || endsAt === null
@@ -353,31 +351,17 @@ const LivePlayer = ({
           : { position: from + played, duration: (endsAt - startsAt) / 1000, onSeek: seekTo }
       }
       cover={
-        isWaiting ? (
-          <div className="flex max-w-2xl flex-col items-center gap-2">
-            <p className="text-3xl leading-tight font-semibold text-balance">
-              {shown?.title ?? name}
-            </p>
-            {detail === null ? null : <p className="text-sm text-(--player-ink-soft)">{detail}</p>}
-            <Button
-              variant="primary"
-              size="lg"
-              shape="pill"
-              icon={PlayIcon}
-              label={watchName}
-              onClick={onStart}
-              className="mt-4"
-            >
-              {watchName}
-            </Button>
-          </div>
-        ) : state === 'failed' ? (
-          <span className="flex max-w-md flex-col gap-1 text-sm">
-            <span className="font-medium">
-              {say('screens.liveTvPage.thatChannelCouldNotBePlayed')}
-            </span>
-            {why === null ? null : <span className="text-(--player-ink-soft)">{why}</span>}
-          </span>
+        state === 'failed' ? (
+          <ErrorState
+            size="section"
+            title={say('screens.liveTvPage.thatChannelCouldNotBePlayed')}
+            {...(why === null ? {} : { detail: why })}
+            tryAgainLabel={say('common.tryAgain')}
+            onTryAgain={() => {
+              setState('starting');
+              setTunedAgain((times) => times + 1);
+            }}
+          />
         ) : null
       }
       actions={
