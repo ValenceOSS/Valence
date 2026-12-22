@@ -10,6 +10,7 @@ import { TooltipScope } from '@ValenceUI/TooltipScope';
 import { buildQueryClient } from '@ValenceClient/query/queryClient';
 import { installBrowserPlatform } from '@ValenceWeb/platform/installBrowserPlatform';
 import { buildRouter } from '@ValenceScreens/routes/buildRouter';
+import { CrashBoundary } from '@ValenceScreens/components/CrashBoundary/CrashBoundary';
 import { KeepTheLayout } from '@ValenceScreens/components/KeepTheLayout/KeepTheLayout';
 import { startSpeaking } from '@ValenceClient/language/startSpeaking';
 import { fetchLanguagesInUse } from '@ValenceClient/language/fetchLanguagesInUse';
@@ -86,7 +87,9 @@ createRoot(container).render(
     <QueryClientProvider client={answers}>
       <DialogStackProvider>
         <TooltipScope>
-          <RouterProvider router={router} />
+          <CrashBoundary>
+            <RouterProvider router={router} />
+          </CrashBoundary>
           <Toaster />
           <LabsToaster label={say('common.notifications')} />
           <KeepTheLayout />

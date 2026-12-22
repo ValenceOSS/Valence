@@ -1,41 +1,28 @@
 import { Component } from 'react';
-import { z } from 'zod';
-import { ProblemNotice } from '@ValenceScreens/components/ProblemNotice/ProblemNotice';
+import { PageProblem } from '@ValenceScreens/components/PageProblem/PageProblem';
 import type { CrashBoundaryProps, CrashBoundaryState } from './CrashBoundary.types';
-
-const ThrownSchema = z.object({ message: z.string() });
 
 class CrashBoundary extends Component<CrashBoundaryProps, CrashBoundaryState> {
   static displayName = 'CrashBoundary';
 
-  override state: CrashBoundaryState = { hasFailed: false, message: null };
+  override state: CrashBoundaryState = { thrown: null };
 
   /**
-   * Notes that the part it holds threw while drawing, and what it said, so the next draw says the
-   * part stopped working in its own place and the rest of the page carries on.
+   * Notes what the app threw while drawing, outside any page that catches its own, so the next draw
+   * is the splash screen saying it stopped working rather than a blank window.
    *
-   * @param thrown - What the part threw.
-   * @returns The state saying it failed.
+   * @param thrown - What was thrown.
+   * @returns The state holding it.
    */
   static getDerivedStateFromError(thrown: Error): CrashBoundaryState {
-    const said = ThrownSchema.safeParse(thrown);
-
-    return { hasFailed: true, message: said.success ? said.data.message : null };
+    return { thrown };
   }
 
   override render() {
-    if (!this.state.hasFailed) {
-      return this.props.children;
-    }
-
-    return (
-      <ProblemNotice
-        message={this.state.message}
-        size={this.props.size}
-        onTryAgain={() => {
-          this.setState({ hasFailed: false, message: null });
-        }}
-      />
+    return this.state.thrown === null ? (
+      this.props.children
+    ) : (
+      <PageProblem error={this.state.thrown} />
     );
   }
 }

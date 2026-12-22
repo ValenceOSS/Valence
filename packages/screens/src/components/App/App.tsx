@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Outlet } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { SplashProblem } from '@ValenceScreens/components/SplashProblem/SplashProblem';
 import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
 import { SetupWizard } from '@ValenceScreens/components/SetupWizard/SetupWizard';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
@@ -37,18 +37,14 @@ const App = () => {
 
     if (hasFailed) {
       return (
-        <div className="flex min-h-dvh w-full items-center justify-center p-6">
-          <ErrorState
-            size="page"
-            title={say('common.valenceIsNotReachable')}
-            detail={say('common.theServerDidNotRespondCheck')}
-            tryAgainLabel={say('common.tryAgain')}
-            tryingAgain={server.isFetching}
-            onTryAgain={() => {
-              void server.refetch();
-            }}
-          />
-        </div>
+        <SplashProblem
+          title={say('common.valenceIsNotReachable')}
+          detail={say('common.theServerDidNotRespondCheck')}
+          tryingAgain={server.isFetching}
+          onTryAgain={() => {
+            void server.refetch();
+          }}
+        />
       );
     }
 

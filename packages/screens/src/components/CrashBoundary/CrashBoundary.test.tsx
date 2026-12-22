@@ -1,20 +1,22 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CrashBoundary } from './CrashBoundary';
 
-const state = { breaks: true };
-
-const Fragile = () => {
-  if (state.breaks) {
+const Fragile = ({ breaks }: { breaks: boolean }) => {
+  if (breaks) {
     throw new Error('Cannot read properties of undefined');
   }
 
-  return <p>Drawn again</p>;
+  return <p>Drawn</p>;
 };
 
+const withClient = (ui: ReactNode) => (
+  <QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>
+);
+
 beforeEach(() => {
-  state.breaks = true;
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
@@ -23,43 +25,29 @@ afterEach(() => {
 });
 
 describe('CrashBoundary', () => {
-  it('draws what it holds while nothing goes wrong', () => {
-    state.breaks = false;
-
+  it('draws the app while nothing goes wrong', () => {
     render(
-      <CrashBoundary size="section">
-        <Fragile />
-      </CrashBoundary>,
+      withClient(
+        <CrashBoundary>
+          <Fragile breaks={false} />
+        </CrashBoundary>,
+      ),
     );
 
-    expect(screen.getByText('Drawn again')).toBeInTheDocument();
+    expect(screen.getByText('Drawn')).toBeInTheDocument();
   });
 
-  it('says the part stopped working in its place and keeps the rest', () => {
+  it('says on the splash screen that it stopped working, rather than a blank window', () => {
     render(
-      <>
-        <p>Still here</p>
-        <CrashBoundary size="section">
-          <Fragile />
-        </CrashBoundary>
-      </>,
+      withClient(
+        <CrashBoundary>
+          <Fragile breaks />
+        </CrashBoundary>,
+      ),
     );
 
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-    expect(screen.getByText('Still here')).toBeInTheDocument();
-  });
-
-  it('draws it again when asked to try again', async () => {
-    render(
-      <CrashBoundary size="section">
-        <Fragile />
-      </CrashBoundary>,
-    );
-
-    state.breaks = false;
-    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
-
-    expect(screen.getByText('Drawn again')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('This page stopped working');
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

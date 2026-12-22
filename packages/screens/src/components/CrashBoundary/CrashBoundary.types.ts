@@ -2,12 +2,10 @@ import type { ReactNode } from 'react';
 
 type CrashBoundaryProps = {
   children: ReactNode;
-  size: 'compact' | 'section' | 'page';
 };
 
 type CrashBoundaryState = {
-  hasFailed: boolean;
-  message: string | null;
+  thrown: Error | null;
 };
 
 export type { CrashBoundaryProps, CrashBoundaryState };
