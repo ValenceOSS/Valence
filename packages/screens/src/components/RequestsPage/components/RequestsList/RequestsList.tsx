@@ -247,8 +247,8 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                     <Badge
                       size="sm"
                       tone={STATUS_BADGE_TONES[badge.tone]}
-                      shine={STATUS_BADGE_TONES[badge.tone] === 'working'}
-                      soft={STATUS_BADGE_TONES[badge.tone] === 'working'}
+
+                      soft
                     >
                       {badge.label}
                     </Badge>

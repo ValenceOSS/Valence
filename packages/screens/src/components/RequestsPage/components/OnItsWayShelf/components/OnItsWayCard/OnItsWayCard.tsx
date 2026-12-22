@@ -58,8 +58,8 @@ const OnItsWayCard = ({ request, going, overlayOf, onAsk }: OnItsWayCardProps) =
           <Badge
             size="xs"
             tone={status.tone}
-            shine={status.tone === 'working'}
-            soft={status.tone === 'working'}
+
+            soft
           >
             {status.label}
           </Badge>
