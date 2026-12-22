@@ -9528,6 +9528,7 @@ const ENGLISH = {
     'Downloads are saved here while Valence is reachable. Once the server is back, download something from its page and it’ll be available the next time you’re offline.',
   'screens.offlineShelf.fetchingTitle': 'Downloading {title}',
   'screens.offlineShelf.hereOfTotal': '{here} of {total} downloaded',
+  'screens.offlineShelf.howMuchOfTitleIsWatched': 'How much of {title} you’ve watched',
   'screens.offlineShelf.itIsRemovedFromThisDevice':
     'It’s removed from this device. You can download it again once Valence is reachable.',
   'screens.offlineShelf.nothingIsOnThisDevice': 'No downloads on this device',

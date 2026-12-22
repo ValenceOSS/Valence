@@ -1,15 +1,22 @@
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Icon } from '@ValenceUI/Icon';
-import { Bin as BinIcon, Download as DownloadIcon, Inbox as InboxIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { Download as DownloadIcon, Inbox as InboxIcon } from '@keyline-icons/react';
+import {
+  Bin as BinIcon,
+  Pause as PauseFilledIcon,
+  Play as PlayFilledIcon,
+} from '@keyline-icons/react/fill';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { describeTimeToGo } from '@ValenceCore/functions/describeTimeToGo';
 import { forgetDownload, setDownloadPaused } from '@ValenceClient/downloads/fetchDownloads';
@@ -144,24 +151,32 @@ const DownloadList = () => {
 
   if (asked.isError) {
     return (
-      <div className="px-5 py-4">
-        <CouldNotRead
-          said={say('screens.downloadList.yourDownloadsCouldNotBeRead')}
-          isTryingAgain={asked.isFetching}
+      <Card look="well" padding="sm" className="flex flex-1 flex-col">
+        <ErrorState
+          size="compact"
+          className="flex-1"
+          title={say('screens.downloadList.yourDownloadsCouldNotBeRead')}
+          tryAgainLabel={say('common.tryAgain')}
+          tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
-      </div>
+      </Card>
     );
   }
 
   if (downloads.length === 0 && keptOnly.length === 0) {
     return (
-      <p className="flex items-center gap-2 px-5 py-6 font-body text-sm text-text-muted">
-        <Icon of={DownloadIcon} size={18} />
-        {say('screens.downloadList.nothingPreparedYetAskForSomething')}
-      </p>
+      <Card look="well" padding="sm" className="flex flex-1 flex-col">
+        <ErrorState
+          quiet
+          size="compact"
+          className="flex-1"
+          icon={DownloadIcon}
+          title={say('screens.downloadList.nothingPreparedYetAskForSomething')}
+        />
+      </Card>
     );
   }
 
@@ -183,156 +198,155 @@ const DownloadList = () => {
     (download) => download.state === 'queued' || download.state === 'preparing',
   );
 
+  const deleteLabelOf = (download: Download) =>
+    onThisDevice.has(download.id)
+      ? say('screens.downloadList.deleteTitleFromThisDeviceAnd', { title: download.title })
+      : say('screens.downloadList.stopKeepingTitleOnTheServer', { title: download.title });
+
+  const rowsOf = (items: Download[]) => (
+    <List inset>
+      {items.map((download) => (
+        <ListRow
+          key={download.id}
+          inline
+          title={download.title}
+          media={
+            <DownloadPoster
+              downloadId={download.id}
+              mediaId={download.mediaId}
+              isEpisode={download.seriesId !== null}
+              hasKeptPoster={onThisDevice.get(download.id)?.hasPoster === true}
+            />
+          }
+          description={[
+            ...factsOfADownload(download, onThisDevice.get(download.id) ?? null),
+            describeRow(download, onThisDevice.get(download.id) ?? null, isKeepable),
+          ].join(' · ')}
+        >
+          {download.state !== 'preparing' ? null : (
+            <Progress
+              thin
+              value={download.progress}
+              max={1}
+              label={say('screens.downloadList.preparingTitle', { title: download.title })}
+              className="w-28"
+            />
+          )}
+
+          {download.state !== 'ready' || !isKeepable ? null : (
+            <KeepingControls download={download} held={onThisDevice.get(download.id) ?? null} />
+          )}
+
+          <ButtonGroup label={download.title}>
+            {download.state === 'ready' || download.state === 'failed' ? null : (
+              <Button
+                size="sm"
+                icon={download.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
+                label={
+                  download.state === 'paused'
+                    ? say('screens.downloadList.carryOnPreparingTitle', { title: download.title })
+                    : say('screens.downloadList.stopPreparingTitleForNow', {
+                        title: download.title,
+                      })
+                }
+                onClick={() => {
+                  void setDownloadPaused(download.id, download.state !== 'paused').then(async () =>
+                    cache.invalidateQueries({ queryKey: downloadQueries.key }),
+                  );
+                }}
+              />
+            )}
+            <Button
+              variant="error"
+              size="sm"
+              icon={BinIcon}
+              label={deleteLabelOf(download)}
+              onClick={() => {
+                setDeleting({ id: download.id, title: download.title });
+              }}
+            />
+          </ButtonGroup>
+        </ListRow>
+      ))}
+    </List>
+  );
+
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-6">
       {isAnyPreparing ? (
-        <p className="flex items-start gap-2 px-5 pt-4 font-body text-sm text-text-muted">
-          <Icon of={InboxIcon} size={16} className="mt-0.5 shrink-0" />
-          {isKeepable
-            ? say('screens.downloadList.theServerPreparesTheseByItself2')
-            : say('screens.downloadList.theServerPreparesTheseByItself')}
-        </p>
+        <Alert
+          tone="quiet"
+          icon={InboxIcon}
+          title={
+            isKeepable
+              ? say('screens.downloadList.theServerPreparesTheseByItself2')
+              : say('screens.downloadList.theServerPreparesTheseByItself')
+          }
+        />
       ) : null}
 
-      {groupBySeries(downloads).map((group) => (
-        <section key={group.title ?? group.items[0]?.id} className="flex flex-col">
-          {group.title === null ? null : (
-            <header className="flex items-baseline justify-between gap-3 px-5 pb-2 pt-5">
-              <h3 className="text-xs font-medium text-text-muted">{group.title}</h3>
-
-              <span className="font-body text-xs text-text-muted">
+      {groupBySeries(downloads).map((group) =>
+        group.title === null ? (
+          <Card key={group.items[0]?.id} look="well" padding="sm">
+            {rowsOf(group.items)}
+          </Card>
+        ) : (
+          <Section
+            key={group.title}
+            inset
+            title={group.title}
+            actions={
+              <span className="text-xs text-muted tabular-nums">
                 {say('screens.downloadList.readyOfTotal', {
                   ready: group.items.filter((one) => one.state === 'ready').length.toString(),
                   total: group.items.length.toString(),
                 })}
               </span>
-            </header>
-          )}
+            }
+          >
+            {rowsOf(group.items)}
+          </Section>
+        ),
+      )}
 
-          <SettingList isInset>
-            {group.items.map((download) => (
-              <SettingRow
-                key={download.id}
-                title={download.title}
-                icon={
+      {keptOnly.length === 0 ? null : (
+        <Card look="well" padding="sm">
+          <List inset>
+            {keptOnly.map((file) => (
+              <ListRow
+                key={file.downloadId}
+                inline
+                title={file.title}
+                media={
                   <DownloadPoster
-                    downloadId={download.id}
-                    mediaId={download.mediaId}
-                    isEpisode={download.seriesId !== null}
-                    hasKeptPoster={onThisDevice.get(download.id)?.hasPoster === true}
+                    downloadId={file.downloadId}
+                    mediaId={file.mediaId}
+                    isEpisode={file.seriesId !== null}
+                    hasKeptPoster={file.hasPoster}
                   />
                 }
                 description={[
-                  ...factsOfADownload(download, onThisDevice.get(download.id) ?? null),
-                  describeRow(download, onThisDevice.get(download.id) ?? null, isKeepable),
+                  ...(file.seriesTitle === null ? [] : [file.seriesTitle]),
+                  ...factsOfADownload(null, file),
+                  describeHeld(file),
                 ].join(' · ')}
               >
-                {download.state !== 'preparing' ? null : (
-                  <ProgressBar
-                    value={download.progress}
-                    max={1}
-                    label={say('screens.downloadList.preparingTitle', { title: download.title })}
-                    className="w-28"
-                  />
-                )}
-
-                {download.state !== 'ready' || !isKeepable ? null : (
-                  <KeepingControls
-                    download={download}
-                    held={onThisDevice.get(download.id) ?? null}
-                  />
-                )}
-
-                {download.state === 'ready' || download.state === 'failed' ? null : (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    isIconOnly
-                    label={
-                      download.state === 'paused'
-                        ? say('screens.downloadList.carryOnPreparingTitle', {
-                            title: download.title,
-                          })
-                        : say('screens.downloadList.stopPreparingTitleForNow', {
-                            title: download.title,
-                          })
-                    }
-                    onClick={() => {
-                      void setDownloadPaused(download.id, download.state !== 'paused').then(
-                        async () => cache.invalidateQueries({ queryKey: downloadQueries.key }),
-                      );
-                    }}
-                  >
-                    {download.state === 'paused' ? (
-                      <Icon of={PlayFilledIcon} size={16} />
-                    ) : (
-                      <Icon of={PauseFilledIcon} size={16} />
-                    )}
-                  </Button>
-                )}
-
                 <Button
-                  variant="ghost"
+                  variant="error"
                   size="sm"
-                  isIconOnly
-                  label={
-                    onThisDevice.has(download.id)
-                      ? say('screens.downloadList.deleteTitleFromThisDeviceAnd', {
-                          title: download.title,
-                        })
-                      : say('screens.downloadList.stopKeepingTitleOnTheServer', {
-                          title: download.title,
-                        })
-                  }
+                  icon={BinIcon}
+                  label={say('common.removeTitleFromThisDevice', { title: file.title })}
                   onClick={() => {
-                    setDeleting({ id: download.id, title: download.title });
+                    setDeleting({ id: file.downloadId, title: file.title });
                   }}
-                >
-                  <Icon of={BinIcon} size={16} />
-                </Button>
-              </SettingRow>
-            ))}
-          </SettingList>
-        </section>
-      ))}
-
-      {keptOnly.length === 0 ? null : (
-        <SettingList isInset>
-          {keptOnly.map((file) => (
-            <SettingRow
-              key={file.downloadId}
-              title={file.title}
-              icon={
-                <DownloadPoster
-                  downloadId={file.downloadId}
-                  mediaId={file.mediaId}
-                  isEpisode={file.seriesId !== null}
-                  hasKeptPoster={file.hasPoster}
                 />
-              }
-              description={[
-                ...(file.seriesTitle === null ? [] : [file.seriesTitle]),
-                ...factsOfADownload(null, file),
-                describeHeld(file),
-              ].join(' · ')}
-            >
-              <Button
-                variant="ghost"
-                size="sm"
-                isIconOnly
-                label={say('common.removeTitleFromThisDevice', { title: file.title })}
-                onClick={() => {
-                  setDeleting({ id: file.downloadId, title: file.title });
-                }}
-              >
-                <Icon of={BinIcon} size={16} />
-              </Button>
-            </SettingRow>
-          ))}
-        </SettingList>
+              </ListRow>
+            ))}
+          </List>
+        </Card>
       )}
 
-      <ConfirmDialog
+      <AlertDialog
         title={
           deleting === null
             ? say('common.deleteIt')
@@ -346,11 +360,14 @@ const DownloadList = () => {
               : say('screens.downloadList.theServerStopsKeepingItsCopy')
         }
         confirmLabel={say('common.delete')}
-        isDestructive
-        isBusy={isDeleting}
-        isOpen={deleting !== null}
-        onClose={() => {
-          setDeleting(null);
+        dismissLabel={say('common.cancel')}
+        destructive
+        busy={isDeleting}
+        open={deleting !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setDeleting(null);
+          }
         }}
         onConfirm={() => {
           if (deleting !== null) {
