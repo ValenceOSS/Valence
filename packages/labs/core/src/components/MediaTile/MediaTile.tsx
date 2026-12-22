@@ -115,7 +115,13 @@ const MediaTile = ({
             className="pointer-events-none absolute start-2 top-2 flex flex-wrap gap-1"
           >
             {badges.map((badge) => (
-              <Badge key={badge.label} size="xs" tone={badge.tone} icon={badge.icon ?? null}>
+              <Badge
+                key={badge.label}
+                size="xs"
+                tone={badge.tone}
+                icon={badge.icon ?? null}
+                shine={badge.tone === 'working'}
+              >
                 {badge.label}
               </Badge>
             ))}

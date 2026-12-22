@@ -80,6 +80,20 @@ describe('MediaTile', () => {
     expect(screen.getByRole('progressbar', { name: '40% downloaded' })).toBeInTheDocument();
   });
 
+  it('shines a fact that is still under way, and only that one', () => {
+    const { container } = render(
+      <MediaTile
+        title="Dune"
+        badges={[
+          { label: 'Downloading', tone: 'working' },
+          { label: 'Requested', tone: 'info' },
+        ]}
+        onPress={() => {}}
+      />,
+    );
+    expect(container.querySelectorAll('[data-shine]')).toHaveLength(1);
+  });
+
   it('has a display name', () => {
     expect(MediaTile.displayName).toBe('MediaTile');
   });

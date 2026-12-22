@@ -42,7 +42,7 @@ import { say } from '@ValenceI18n/say';
 import { catalogueTitleOfRequest } from '@ValenceClient/requests/catalogueTitleOfRequest';
 
 const ONE_ACROSS = 100_000;
-const ROW_HEIGHT = 128;
+const ROW_HEIGHT = 176;
 
 /**
  * The requests on this server, newest first, with where each has got to — waiting on approval,
@@ -175,7 +175,49 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
           const cost = describeDownloadCost(spent.bytes, spent.seconds);
 
           return (
-            <Card key={request.id} padding="sm">
+            <Card
+              key={request.id}
+              padding="sm"
+              title={
+                request.year === null
+                  ? request.title
+                  : `${request.title} (${request.year.toString()})`
+              }
+              actions={
+                <>
+                  {isAskedByMe(request, asMe) &&
+                  request.state !== 'filed' &&
+                  request.state !== 'available' ? (
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => {
+                        setCancelling(request);
+                      }}
+                    >
+                      {say('common.cancel')}
+                    </Button>
+                  ) : null}
+                  <Button
+                    variant="secondary"
+                    size="xs"
+                    onClick={() => {
+                      if (request.state === 'available' && request.mediaId !== null) {
+                        onOpen(request.kind, request.mediaId);
+
+                        return;
+                      }
+
+                      onAsk(askingOf(catalogueTitleOfRequest(request)));
+                    }}
+                  >
+                    {request.state === 'available' && request.mediaId !== null
+                      ? say('common.open')
+                      : say('common.details')}
+                  </Button>
+                </>
+              }
+            >
               <div className="flex flex-wrap items-start gap-4">
                 {isMusicRequest(request.kind) ? (
                   <MusicArtwork
@@ -199,14 +241,14 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
 
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <span className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium text-text">
-                      {request.title}
-                      {request.year === null ? '' : ` (${request.year.toString()})`}
-                    </span>
                     <Badge size="sm" tone="quiet">
                       {REQUEST_KIND_NAMES[request.kind]}
                     </Badge>
-                    <Badge size="sm" tone={STATUS_BADGE_TONES[badge.tone]}>
+                    <Badge
+                      size="sm"
+                      tone={STATUS_BADGE_TONES[badge.tone]}
+                      shine={STATUS_BADGE_TONES[badge.tone] === 'working'}
+                    >
                       {badge.label}
                     </Badge>
                   </span>
@@ -246,39 +288,6 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                     />
                   )}
                 </div>
-
-                <span className="flex shrink-0 flex-wrap gap-2">
-                  {isAskedByMe(request, asMe) &&
-                  request.state !== 'filed' &&
-                  request.state !== 'available' ? (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        setCancelling(request);
-                      }}
-                    >
-                      {say('common.cancel')}
-                    </Button>
-                  ) : null}
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => {
-                      if (request.state === 'available' && request.mediaId !== null) {
-                        onOpen(request.kind, request.mediaId);
-
-                        return;
-                      }
-
-                      onAsk(askingOf(catalogueTitleOfRequest(request)));
-                    }}
-                  >
-                    {request.state === 'available' && request.mediaId !== null
-                      ? say('common.open')
-                      : say('common.details')}
-                  </Button>
-                </span>
               </div>
             </Card>
           );
