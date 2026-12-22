@@ -6,6 +6,12 @@ type MediaPlayerLive = {
   now: number;
 };
 
+type MediaPlayerTimeline = {
+  position: number;
+  duration: number;
+  onSeek: (seconds: number) => void;
+};
+
 type MediaPlayerProps = {
   label: string;
   src?: string | undefined;
@@ -15,6 +21,10 @@ type MediaPlayerProps = {
   isLive?: boolean | undefined;
   live?: MediaPlayerLive | null | undefined;
   isWaiting?: boolean | undefined;
+  isDisabled?: boolean | undefined;
+  cover?: ReactNode | undefined;
+  embedSrc?: string | null | undefined;
+  timeline?: MediaPlayerTimeline | null | undefined;
   startsPlaying?: boolean | undefined;
   actions?: ReactNode | undefined;
   onEnded?: (() => void) | undefined;
@@ -38,4 +48,4 @@ type MediaPlayerProps = {
   className?: string | undefined;
 };
 
-export type { MediaPlayerLive, MediaPlayerProps };
+export type { MediaPlayerLive, MediaPlayerProps, MediaPlayerTimeline };

@@ -10,6 +10,7 @@ import {
 } from '@keyline-icons/react';
 import { Pause, Play } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { EmbeddedVideo } from '@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { minutesLeft } from '@ValenceLabs/core/components/ProgrammeGuide/minutesLeft';
 import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
@@ -39,6 +40,13 @@ import type { MediaPlayerProps } from './MediaPlayer.types';
  * @param isLive - Whether it is live, with no bar to move through it.
  * @param live - The programme on, to show how far through it is.
  * @param isWaiting - Whether the caller is still getting it ready.
+ * @param isDisabled - Whether it cannot be played or moved through yet, such as while tuning in.
+ * @param cover - Something over the picture in place of the controls, such as a button to start
+ *   watching or why it could not be played.
+ * @param embedSrc - A page to frame in place of the picture, for something only another site's
+ *   player can play; that player brings its own controls.
+ * @param timeline - Where it is and how long it is, and what to do to move through it, for a
+ *   caller whose position is not the picture's own, such as a recording fetched part by part.
  * @param startsPlaying - Whether to play as soon as it can.
  * @param actions - Anything more, at the end of the controls.
  * @param onEnded - Told when it reaches its end.
@@ -55,6 +63,10 @@ const MediaPlayer = ({
   isLive = false,
   live = null,
   isWaiting = false,
+  isDisabled = false,
+  cover,
+  embedSrc,
+  timeline,
   startsPlaying = false,
   actions,
   onEnded,
@@ -82,14 +94,17 @@ const MediaPlayer = ({
   const resting = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
-  const [position, setPosition] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [ownPosition, setPosition] = useState(0);
+  const [ownDuration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [isResting, setIsResting] = useState(false);
   const [isShowingRemaining, setIsShowingRemaining] = useState(false);
+  const position = timeline?.position ?? ownPosition;
+  const duration = timeline?.duration ?? ownDuration;
   const isShowingControls = !isPlaying || !isResting;
+  const isEmbedded = embedSrc !== null && embedSrc !== undefined;
 
   const wake = () => {
     setIsResting(false);
@@ -106,7 +121,7 @@ const MediaPlayer = ({
   const togglePlay = () => {
     const element = video.current;
 
-    if (element === null) {
+    if (element === null || isDisabled) {
       return;
     }
 
@@ -120,11 +135,17 @@ const MediaPlayer = ({
   const seekTo = (seconds: number) => {
     const element = video.current;
 
-    if (element === null || isLive) {
+    if (element === null || isLive || isDisabled) {
       return;
     }
 
     const to = Math.min(Math.max(seconds, 0), duration || seconds);
+
+    if (timeline !== null && timeline !== undefined) {
+      timeline.onSeek(to);
+
+      return;
+    }
 
     element.currentTime = to;
     setPosition(to);
@@ -240,13 +261,23 @@ const MediaPlayer = ({
         {...(src === undefined ? {} : { src })}
         {...(poster === undefined ? {} : { poster })}
         videoRef={video}
-        className="absolute inset-0 h-full object-contain"
+        className={cn('absolute inset-0 h-full object-contain', isEmbedded ? 'hidden' : '')}
         onTimeUpdate={setPosition}
         onDurationChange={setDuration}
         onPlayingChange={setIsPlaying}
         onBufferingChange={setIsBuffering}
         {...(onEnded === undefined ? {} : { onEnded })}
       />
+
+      {isEmbedded ? (
+        <EmbeddedVideo label={label} src={embedSrc} className="absolute inset-0 z-30 size-full" />
+      ) : null}
+
+      {cover === undefined || cover === null ? null : (
+        <div className="absolute inset-0 z-20 flex items-center justify-center p-6 text-center [background:var(--player-cover)]">
+          {cover}
+        </div>
+      )}
 
       <Button
         variant="plain"

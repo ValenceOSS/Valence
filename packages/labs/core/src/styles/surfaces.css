@@ -58,6 +58,7 @@
   --side-shadow: 0 12px 32px -16px rgb(0 0 0/0.35);
   --photo-ink: var(--color-white);
   --player-ink: var(--color-white);
+  --player-cover: rgb(0 0 0/0.6);
   --guide-on-accent: var(--color-white);
   --guide-on-accent-soft: rgb(255 255 255/0.78);
   --guide-playing-shadow:

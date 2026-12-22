@@ -333,6 +333,7 @@ export default defineConfig({
         'packages/labs/core/src/components/Link/Link.tsx',
         'packages/labs/core/src/components/FileInput/FileInput.tsx',
         'packages/labs/core/src/components/TextArea/TextArea.tsx',
+        'packages/labs/core/src/components/EmbeddedVideo/EmbeddedVideo.tsx',
       ],
       rules: { 'valence/banned-syntax': ['error', ...TYPE_BANS] },
     },

@@ -271,6 +271,39 @@ describe('MediaPlayer', () => {
     expect(screen.getByText('Record')).toBeInTheDocument();
   });
 
+  it('covers the picture with what the caller says, and holds still while disabled', () => {
+    render(<MediaPlayer label="Northlight" isLive isDisabled cover={<span>Tuning in</span>} />);
+
+    expect(screen.getByText('Tuning in')).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole('region', { name: 'Northlight' }), { key: ' ' });
+    expect(played).not.toHaveBeenCalled();
+  });
+
+  it('frames a page in place of the picture for a channel only another player can play', () => {
+    render(<MediaPlayer label="Northlight" isLive embedSrc="https://example.test/live" />);
+
+    expect(screen.getByTitle('Northlight')).toHaveAttribute('src', 'https://example.test/live');
+    expect(pictureOf()).toHaveClass('hidden');
+  });
+
+  it('follows a timeline the caller keeps, and asks them to move through it', () => {
+    const onSeek = vi.fn();
+
+    render(
+      <MediaPlayer
+        label="Gotham Nights"
+        src="/gotham.mp4"
+        timeline={{ position: 600, duration: 3600, onSeek }}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Show the time left' })).toHaveTextContent(
+      '10:00 / 1:00:00',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Back 10 seconds' }));
+    expect(onSeek).toHaveBeenCalledWith(590);
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(MediaPlayer.displayName).toBe('MediaPlayer');
   });
