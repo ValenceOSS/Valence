@@ -121,6 +121,7 @@ const MediaTile = ({
                 tone={badge.tone}
                 icon={badge.icon ?? null}
                 shine={badge.tone === 'working'}
+                soft={badge.tone === 'working'}
               >
                 {badge.label}
               </Badge>

@@ -55,7 +55,12 @@ const OnItsWayCard = ({ request, going, overlayOf, onAsk }: OnItsWayCardProps) =
         logo={logoUrl}
         overlay={overlay}
         foot={
-          <Badge size="xs" tone={status.tone} shine={status.tone === 'working'}>
+          <Badge
+            size="xs"
+            tone={status.tone}
+            shine={status.tone === 'working'}
+            soft={status.tone === 'working'}
+          >
             {status.label}
           </Badge>
         }
