@@ -13,10 +13,10 @@ afterEach(() => {
 });
 
 describe('PageNotFound', () => {
-  it('says the page could not be found', () => {
+  it('says the page could not be found', async () => {
     render(<PageNotFound />);
 
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
   });
 
   it('goes back to where somebody came from', async () => {
@@ -25,15 +25,15 @@ describe('PageNotFound', () => {
 
     render(<PageNotFound />);
 
-    await user.click(screen.getByRole('button', { name: 'Go back' }));
+    await user.click(await screen.findByRole('button', { name: 'Go back' }));
 
     expect(back).toHaveBeenCalledTimes(1);
   });
 
-  it('offers the way to the start as well', () => {
+  it('offers the way to the start as well', async () => {
     render(<PageNotFound />);
 
-    expect(screen.getByRole('button', { name: 'Go to home page' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Go to home page' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

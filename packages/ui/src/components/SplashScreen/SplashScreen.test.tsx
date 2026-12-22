@@ -130,7 +130,7 @@ describe('SplashScreen', () => {
     ).toBe(true);
   });
 
-  it('steps the mark aside for a failure it is given to draw, and draws that in its place', async () => {
+  it('holds the mark a moment, then steps it aside for a failure it is given to draw in its place', async () => {
     render(
       <SplashScreen
         name="Valence"
@@ -140,7 +140,8 @@ describe('SplashScreen', () => {
       />,
     );
 
-    expect(screen.getByText('Drawn failure')).toBeInTheDocument();
+    expect(screen.getByText('Our mark')).toBeInTheDocument();
+    expect(await screen.findByText('Drawn failure')).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.queryByText('Our mark')).not.toBeInTheDocument();
     });

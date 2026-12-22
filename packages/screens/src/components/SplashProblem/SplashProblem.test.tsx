@@ -9,7 +9,7 @@ const render = (ui: ReactNode) =>
   draw(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>);
 
 describe('SplashProblem', () => {
-  it('says what went wrong and why over the whole screen', () => {
+  it('says what went wrong and why over the whole screen', async () => {
     render(
       <SplashProblem
         title="Valence isn’t reachable"
@@ -18,15 +18,15 @@ describe('SplashProblem', () => {
       />,
     );
 
-    expect(screen.getByText('Valence isn’t reachable')).toBeInTheDocument();
-    expect(screen.getByText('Check it’s on.')).toBeInTheDocument();
+    expect(await screen.findByText('Valence isn’t reachable')).toBeInTheDocument();
+    expect(await screen.findByText('Check it’s on.')).toBeInTheDocument();
   });
 
   it('tries again when asked', async () => {
     const onTryAgain = vi.fn();
 
     render(<SplashProblem title="Stopped" detail="Try again." onTryAgain={onTryAgain} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Try again' }));
 
     expect(onTryAgain).toHaveBeenCalledOnce();
   });
@@ -42,7 +42,7 @@ describe('SplashProblem', () => {
         onTryAgain={() => {}}
       />,
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Go to home page' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Go to home page' }));
 
     expect(onPress).toHaveBeenCalledOnce();
   });

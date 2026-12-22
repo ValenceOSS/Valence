@@ -39,6 +39,8 @@ const SHORT_NAME_LENGTH = 10;
 
 const NAME_HOLDS_MILLISECONDS = 600;
 
+const MARK_HOLDS_BEFORE_FAILURE_MILLISECONDS = 650;
+
 /**
  * Holds the screen with the platform's own mark while the application works out what it is showing
  * — whether setup is done, who is signed in, and what was being watched. Its own mark, since this
@@ -76,7 +78,8 @@ const NAME_HOLDS_MILLISECONDS = 600;
  * @param failure - Why what was being waited for could not be had, which turns the mark into a
  *   cross and says so beneath it rather than leaving the screen turning.
  * @param failureView - What says the failure in the mark's place, where the screen draws it itself
- *   rather than beneath the mark; the mark steps aside and it rises into place.
+ *   rather than beneath the mark; the mark is held a moment first, then steps aside as it rises
+ *   into place, so the screen is seen turning from waiting to failing.
  * @param onTryAgain - Called to ask again, offered beside a failure.
  * @param isTryingAgain - Whether it is asking again now, which turns the mark back to running.
  * @param marksPlace - The name the mark travels under, where it goes on to somewhere else.
@@ -111,7 +114,7 @@ const SplashScreen = ({
 
     return splashIntro.startedAt;
   });
-  const [isCarryingOn] = useState(() => Date.now() - startedAt > 50);
+  const [isCarryingOn] = useState(() => failureView === undefined && Date.now() - startedAt > 50);
   const [hadLanded] = useState(() => Date.now() - startedAt >= NAME_AT_MILLISECONDS);
   const [hasNameOpened, setHasNameOpened] = useState(false);
   const [isRingFull, setIsRingFull] = useState(false);
@@ -121,7 +124,21 @@ const SplashScreen = ({
   const hasFailed = failure !== null && !isTryingAgain;
   const ringStatus = hasFailed ? 'failed' : isReady ? 'done' : 'running';
   const isNameShown = isReady && !hasFailed;
-  const isFailureDrawn = hasFailed && failureView !== undefined;
+  const [hasMarkHeld, setHasMarkHeld] = useState(false);
+  const isFailureDrawn = hasFailed && failureView !== undefined && hasMarkHeld;
+
+  useEffect(() => {
+    const held = setTimeout(
+      () => {
+        setHasMarkHeld(true);
+      },
+      prefersReducedMotion === true ? 0 : MARK_HOLDS_BEFORE_FAILURE_MILLISECONDS,
+    );
+
+    return () => {
+      clearTimeout(held);
+    };
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (!isReady || hasFailed) {
