@@ -5,6 +5,7 @@ type TheTopBarProps = {
   scrolled: Animated.Value;
   from: number;
   isPast: boolean;
+  clockTakes?: number | null;
 };
 
 export type { TheTopBarProps };

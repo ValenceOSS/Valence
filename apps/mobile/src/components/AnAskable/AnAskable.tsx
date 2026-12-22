@@ -476,6 +476,7 @@ const AnAskable = ({
                 <ABookHead
                   title={title.title}
                   cover={title.posterUrl === null ? null : pictureOnThisServer(title.posterUrl)}
+                  isSquare={false}
                   {...(tint === null ? {} : { ground: tint })}
                 />
               ),

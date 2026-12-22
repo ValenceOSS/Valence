@@ -9,6 +9,8 @@ import type { AMusicTileProps } from './AMusicTile.types';
 
 const SIDE = 148;
 
+const BOOK_TALL = 3 / 2;
+
 const styles = StyleSheet.create({
   art: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   said: { gap: 2 },
@@ -27,6 +29,8 @@ const styles = StyleSheet.create({
  * @param albumIds - The albums whose covers make up its cover instead, four in a grid, for a list of
  *   songs from many albums.
  * @param isRound - Whether the cover is round, as an artist's is.
+ * @param isTall - Whether the cover is a book's shape, half as tall again as it is wide, as an
+ *   audiobook's is in a library that says so.
  * @param side - How wide it is, for a grid that fills its columns rather than a shelf.
  * @param standIn - What is drawn where there is no cover, where a note would not say what it is.
  * @param corner - A short word over the top left corner of a square cover, with what it means in
@@ -40,6 +44,7 @@ const AMusicTile = ({
   artwork,
   albumIds,
   isRound = false,
+  isTall = false,
   side = SIDE,
   standIn = MusicNote,
   corner = null,
@@ -62,7 +67,7 @@ const AMusicTile = ({
             {
               backgroundColor: colours.surfaceRaised,
               borderRadius: isRound ? side / 2 : 12,
-              height: side,
+              height: isTall ? side * BOOK_TALL : side,
               width: side,
             },
           ]}

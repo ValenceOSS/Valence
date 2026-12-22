@@ -906,6 +906,8 @@ const ENGLISH = {
   'common.count.seasons.other': '{count} seasons',
   'common.count.seconds.one': '{count} second',
   'common.count.seconds.other': '{count} seconds',
+  'common.count.secondsShort.one': '{count} sec',
+  'common.count.secondsShort.other': '{count} sec',
   'common.count.selected.one': '{count} selected',
   'common.count.selected.other': '{count} selected',
   'common.count.sessions.one': '{count} session',
@@ -2890,8 +2892,10 @@ const ENGLISH = {
   'phone.aDevicesSheet.chromecast': 'Chromecast',
   'phone.aDevicesSheet.noOtherValenceIsOpenOn':
     'Valence isn’t open on any other device with this profile. Open Valence on a computer, TV or another phone and it’ll appear here.',
+  'phone.aDevicesSheet.thisIPad': 'This iPad',
   'phone.aDevicesSheet.thisIPhone': 'This iPhone',
   'phone.aDevicesSheet.thisPhone': 'This phone',
+  'phone.aDevicesSheet.thisTablet': 'This tablet',
   'phone.aFaceEditor.chooseAPhotoOrGIF': 'Choose a photo or GIF',
   'phone.anAlbum.thatAlbumCouldNotBeRead': 'Couldn’t load that album.',
   'phone.anArtist.anArtistStory.itIsAddedToYourLibrary':
@@ -3146,6 +3150,7 @@ const ENGLISH = {
   'phone.theSeasons.newSeasons': 'New seasons',
   'phone.theServerIsAway.tryingAgainEveryFewSeconds': 'Trying again every few seconds.',
   'phone.theServerIsAway.tryNow': 'Try now',
+  'phone.theStars.notRated': 'Not rated',
   'phone.theStars.personalRating': 'Personal rating',
   'phone.theVideoRemote.aRemoteChoice.labelValue': '{label}, {value}',
   'phone.theWayIn.aWallFace.signInAsName': 'Sign in as {name}',

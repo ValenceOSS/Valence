@@ -6,7 +6,7 @@ import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { describeOnShelf } from '@ValenceScreens/components/BookRow/describeOnShelf';
 import { gatherSeries } from '@ValenceClient/books/gatherSeries';
 import { placeInSeries } from '@ValenceClient/books/placeInSeries';
-import { useAudiobookCoverShape } from '@ValenceScreens/books/useAudiobookCoverShape';
+import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
 import type { BookRowProps } from './BookRow.types';
 import { sayCount } from '@ValenceI18n/sayCount';

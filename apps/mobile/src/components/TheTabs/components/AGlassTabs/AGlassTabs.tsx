@@ -7,13 +7,12 @@ import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FO
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
+import { TABS_AT_MOST } from '@ValenceMobile/components/TheTabs/TABS_AT_MOST';
 import type { AGlassTabsProps } from './AGlassTabs.types';
 
 const EXPANDED_NEAR_THE_TOP = 24;
 
 const TURNS_AFTER = 3;
-
-const AT_MOST = 420;
 
 const FADED_BY = 0.62;
 
@@ -84,7 +83,7 @@ const AGlassTabs = ({ tabs, value, onSelect, onMeasure, children }: AGlassTabsPr
 
       <GlassTabBar
         hasEdgeBlur={false}
-        widest={AT_MOST}
+        widest={TABS_AT_MOST}
         onIndexSelected={(index) => {
           const chosen = tabs[index];
 

@@ -3,7 +3,10 @@ import { tracksOf } from '@ValenceClient/books/tracksOf';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
 import { aFakeAudiobookPlayer } from '@ValenceMobile/testing/aFakeAudiobookPlayer';
+import { holdAWindowOf } from '@ValenceMobile/testing/holdAWindowOf';
 import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
+import { say } from '@ValenceI18n/say';
+import { sayCount } from '@ValenceI18n/sayCount';
 import { TheListeningPlayer } from './TheListeningPlayer';
 
 jest.mock('@ValenceMobile/hooks/usePictureLights', () => {
@@ -30,6 +33,10 @@ const openTheBook = (): void => {
 
 beforeEach(() => {
   mockFake = aFakeAudiobookPlayer();
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
 });
 
 describe('TheListeningPlayer', () => {
@@ -100,5 +107,38 @@ describe('TheListeningPlayer', () => {
     await userEvent.press(drawn.getByRole('button', { name: 'Chapters' }));
 
     expect(drawn.getByRole('button', { name: 'The Institute' })).toBeTruthy();
+  });
+
+  it('lists every chapter beside the player while held wide, with no button to open them', async () => {
+    holdAWindowOf(1194, 834);
+    openTheBook();
+
+    const drawn = await render(<TheListeningPlayer onBack={jest.fn()} />, { wrapper: CacheScope });
+
+    expect(drawn.getByText(say('common.chapters'))).toBeTruthy();
+    expect(drawn.getByText(sayCount('common.count.chapters', 3), { exact: false })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'The Institute' })).toBeTruthy();
+    expect(drawn.queryByRole('button', { name: say('common.chapters') })).toBeNull();
+  });
+
+  it('draws the ways to the chapter before and the next only once while held wide', async () => {
+    holdAWindowOf(1194, 834);
+    openTheBook();
+
+    const drawn = await render(<TheListeningPlayer onBack={jest.fn()} />, { wrapper: CacheScope });
+
+    expect(drawn.getAllByRole('button', { name: say('common.chapterBefore') })).toHaveLength(1);
+    expect(drawn.getAllByRole('button', { name: say('common.nextChapter') })).toHaveLength(1);
+  });
+
+  it('offers the chapters from a button while held upright, with no list beside the player', async () => {
+    holdAWindowOf(393, 852);
+    openTheBook();
+
+    const drawn = await render(<TheListeningPlayer onBack={jest.fn()} />, { wrapper: CacheScope });
+
+    expect(drawn.getByRole('button', { name: say('common.chapters') })).toBeTruthy();
+    expect(drawn.queryByText(sayCount('common.count.chapters', 3), { exact: false })).toBeNull();
+    expect(drawn.queryByRole('button', { name: 'The Institute' })).toBeNull();
   });
 });

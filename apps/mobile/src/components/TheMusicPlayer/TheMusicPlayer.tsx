@@ -17,7 +17,7 @@ import {
   SkipForward as SkipForwardFilled,
 } from '@keyline-icons/react-native/fill';
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { Animated, PanResponder, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Animated, PanResponder, StyleSheet, View, useWindowDimensions } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
@@ -41,12 +41,14 @@ import { AVolumeSlider } from '@ValenceMobile/components/AVolumeSlider/AVolumeSl
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
+import { PLAYERS_APART } from '@ValenceMobile/audio/PLAYERS_APART';
+import { playerColumns } from '@ValenceMobile/audio/playerColumns';
 import { TheLyrics } from '@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/TheLyrics';
 import { TheEpisodePlayer } from '@ValenceMobile/components/TheMusicPlayer/components/TheEpisodePlayer/TheEpisodePlayer';
 import { ThePlaceInTheSong } from '@ValenceMobile/components/TheMusicPlayer/components/ThePlaceInTheSong/ThePlaceInTheSong';
 import { TheUpNext } from '@ValenceMobile/components/TheMusicPlayer/components/TheUpNext/TheUpNext';
 import { Words } from '@ValenceMobile/components/Words/Words';
+import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
 import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
 import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
 import { usePictureTint } from '@ValenceMobile/hooks/usePictureTint';
@@ -62,6 +64,9 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { shuffleModeOf } from '@ValenceClient/music/shuffleModeOf';
 import { AShuffleMark } from '@ValenceMobile/components/AShuffleMark/AShuffleMark';
+import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
+import { CLOCK_ROW_HIGH } from '@ValenceMobile/platform/CLOCK_ROW_HIGH';
+import { BESIDE_THE_ARROW } from '@ValenceMobile/audio/BESIDE_THE_ARROW';
 import type { TheMusicPlayerProps } from './TheMusicPlayer.types';
 import { say } from '@ValenceI18n/say';
 
@@ -71,9 +76,11 @@ const SHUFFLE_LABELS = {
   smart: say('common.stopShuffling'),
 } as const;
 
-const RESTING = 0.86;
+const RESTING = 0.95;
 
 const SMALL = 64;
+
+const SHADOW_ROOM = 32;
 
 const TITLE_ROOM = 64;
 
@@ -91,6 +98,12 @@ const BREATHES = { ...SPRINGS.heavy, useNativeDriver: true } as const;
 
 const FOLDS = { ...SPRINGS.liquid, overshootClamping: true, useNativeDriver: true } as const;
 
+const NEIGHBOURS_WAIT = 0.02;
+
+const HEAD_GAP = 20;
+
+const NAME_GAP = 12;
+
 const styles = StyleSheet.create({
   art: {
     alignItems: 'center',
@@ -100,6 +113,11 @@ const styles = StyleSheet.create({
   },
   badge: { borderRadius: 6, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 2 },
   beside: { flex: 1 },
+  besideWithWays: { gap: 20 },
+  column: { gap: 20 },
+  upright: { alignSelf: 'center', flex: 1 },
+  split: { flex: 1 },
+  sideBySide: { flexDirection: 'row', gap: PLAYERS_APART },
   controls: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
   cover: { left: 0, position: 'absolute', top: 0, transformOrigin: 'top left' },
   floating: {
@@ -112,10 +130,11 @@ const styles = StyleSheet.create({
   extras: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-around' },
   fills: { height: '100%', width: '100%' },
   foot: { gap: 14 },
-  head: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  head: { alignItems: 'center', flexDirection: 'row', gap: NAME_GAP },
   reach: { padding: 10 },
   said: { flex: 1, gap: 2 },
-  top: { flex: 1, gap: 20 },
+  top: { flex: 1, gap: HEAD_GAP },
+  clips: { left: 0, overflow: 'hidden', position: 'absolute' },
   whole: { flex: 1 },
 });
 
@@ -134,10 +153,24 @@ const styles = StyleSheet.create({
  * redrawn when it lands, since the cover that slid in is the one that stays.
  *
  * Asking for the words or for what comes next folds the cover away into the corner beside the
- * song's name, and the words or the queue take its place until they are asked away again. Going
- * from one to the other slides the one leaving away towards its button and brings the other in from
- * the side of its own, fading between them — only fading, for somebody who has asked for less
- * movement.
+ * song's name, and the words or the queue take its place until they are asked away again. The
+ * song's name rises with the cover as it folds, and drops back as it unfolds, moved by the same
+ * spring on the phone's own thread so the two keep together.
+ *
+ * A screen held wide, as a tablet's on its side, has room for both, so the player keeps to a column
+ * of its own and the words — or what comes next, for a song with no words — stand beside it from
+ * the start, the two buttons choosing between them, with the row of round buttons beneath the words
+ * rather than the player so the cover has the room. On a folding phone whose clock sits in the top
+ * row, the cover rises level with the way back, clear of it to its right, while the words or the
+ * queue start beneath the clock. Held upright, the player keeps to the middle rather than
+ * stretching edge to edge. Going from one to the other slides the one leaving away towards its
+ * button and brings the other in from the side of its own, fading between them — only fading, for
+ * somebody who has asked for less movement.
+ *
+ * On a screen as short as a folded Duo's, the words or the queue take the foot too, all but the row
+ * of buttons that brought them, so that more than a line or two of them shows. A song with no words
+ * to show greys the words' button out, as Apple Music's does, unless they are already out, so they
+ * can still be put away.
  *
  * In somebody else's listening party the song and where it has got to are the host's: skipping,
  * shuffling and repeating are put away, and pausing and moving through the song are handed to them
@@ -151,7 +184,9 @@ const styles = StyleSheet.create({
  */
 const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlayerProps) => {
   const colours = useTheColours();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const isShort = useIsShortScreen();
+  const clockTakes = useWhereTheClockIs();
   const { player, state } = useTheMusic();
   const whatIsPlaying = useWhatIsPlaying(state);
   const isPlaying = whatIsPlaying?.isPlaying ?? state.isPlaying;
@@ -178,8 +213,27 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   const [topHigh, setTopHigh] = useState(0);
   const isStill = usePrefersStillness();
   const track = state.current;
-  const across = width - SCREEN_EDGE_DRAWN * 2;
-  const side = Math.max(Math.min(across, topHigh - TITLE_ROOM), SMALL);
+  const { isSideBySide, across } = playerColumns(width, height);
+  const isBesideTheArrow = isSideBySide && clockTakes !== null;
+  const travel = isSideBySide ? across / RESTING : width;
+  const words = useQuery({
+    ...musicQueries.lyrics(track?.id ?? ''),
+    enabled: track?.hasLyrics === true,
+  });
+  const hasWords =
+    track?.hasLyrics === true && (words.isPending || (words.data?.lines.length ?? 0) > 0);
+  const opened = !isSideBySide || beside !== 'nothing' ? beside : hasWords ? 'lyrics' : 'queue';
+  const side = Math.max(
+    Math.min(
+      isBesideTheArrow
+        ? across - BESIDE_THE_ARROW.clearOf * 2
+        : isSideBySide
+          ? across - SHADOW_ROOM * 2
+          : across,
+      topHigh - TITLE_ROOM,
+    ),
+    SMALL,
+  );
   const cover =
     track === null || !track.album.hasArtwork
       ? null
@@ -200,8 +254,9 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   const [shown, setShown] = useState({ id: track?.id ?? null, cover });
   const [leaving, setLeaving] = useState<{ id: string; cover: string | null } | null>(null);
   const leavingId = leaving?.id ?? null;
-  const isFolded = beside !== 'nothing';
-  const [besideShown, setBesideShown] = useState(beside);
+  const isFolded = !isSideBySide && beside !== 'nothing';
+  const isOnlyTheButtons = isFolded && isShort;
+  const [besideShown, setBesideShown] = useState(opened);
   const [besideLeaving, setBesideLeaving] = useState<'queue' | 'lyrics' | null>(null);
   const [switching] = useState(() => new Animated.Value(1));
   const [position] = useState(() => new Animated.Value(at));
@@ -256,7 +311,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   useEffect(() => {
     latest.set('now', {
       at,
-      page: width * (isPlaying ? 1 : RESTING),
+      page: travel * (isPlaying ? 1 : RESTING),
       hasBefore: before !== null && !isFollowing,
       hasAfter: after !== null && !isFollowing,
       turn: (towards) => {
@@ -357,13 +412,38 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
     [folding, across, side],
   );
   const slides = useMemo(() => {
-    const placed = (index: number) => Animated.multiply(Animated.subtract(index, position), width);
+    const placed = (index: number) => Animated.multiply(Animated.subtract(index, position), travel);
 
     return { before: placed(at - 1), current: placed(at), after: placed(at + 1) };
-  }, [position, width, at]);
+  }, [position, travel, at]);
   const coverScale = useMemo(
     () => folding.interpolate({ inputRange: [0, 1], outputRange: [1, SMALL / side] }),
     [folding, side],
+  );
+  const neighboursShow = useMemo(
+    () =>
+      folding.interpolate({
+        inputRange: [0, NEIGHBOURS_WAIT],
+        outputRange: [1, 0],
+        extrapolate: 'clamp',
+      }),
+    [folding],
+  );
+  const headRises = useMemo(
+    () =>
+      folding.interpolate({
+        inputRange: [0, 1],
+        outputRange: isFolded ? [side + HEAD_GAP, 0] : [0, -(side + HEAD_GAP)],
+      }),
+    [folding, isFolded, side],
+  );
+  const nameMoves = useMemo(
+    () =>
+      folding.interpolate({
+        inputRange: [0, 1],
+        outputRange: isFolded ? [-(SMALL + NAME_GAP), 0] : [0, SMALL + NAME_GAP],
+      }),
+    [folding, isFolded],
   );
   const swappedAway = useMemo(
     () => swapping.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
@@ -371,12 +451,12 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   );
   const { seek } = controls;
 
-  if (besideShown !== beside) {
-    if (besideShown !== 'nothing' && beside !== 'nothing') {
+  if (besideShown !== opened) {
+    if (besideShown !== 'nothing' && opened !== 'nothing') {
       setBesideLeaving(besideShown);
     }
 
-    setBesideShown(beside);
+    setBesideShown(opened);
   }
 
   if (track !== null && shown.id !== track.id) {
@@ -534,8 +614,32 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
     />
   );
 
+  const besidePanels = (
+    <>
+      {[...(besideLeaving === null ? [] : [besideLeaving]), besideShown].map((which) => {
+        const isLeaving = which === besideLeaving;
+
+        return (
+          <Animated.View
+            key={which}
+            pointerEvents={isLeaving ? 'none' : 'auto'}
+            style={[
+              isLeaving ? StyleSheet.absoluteFill : styles.beside,
+              {
+                opacity: isLeaving ? switchedAway : switching,
+                transform: [{ translateX: isLeaving ? switchLeaves : switchArrives }],
+              },
+            ]}
+          >
+            {which === 'queue' ? <TheUpNext /> : <TheLyrics trackId={track.id} onSeek={seek} />}
+          </Animated.View>
+        );
+      })}
+    </>
+  );
+
   const naming = (
-    <View style={styles.said}>
+    <Animated.View style={[styles.said, { transform: [{ translateX: nameMoves }] }]}>
       <Words size="heading" lines={isFolded ? 1 : 2}>
         {track.title}
       </Words>
@@ -556,6 +660,55 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
           {track.artists.map((artist) => artist.name).join(', ')}
         </Words>
       </Button>
+    </Animated.View>
+  );
+
+  const ways = (
+    <View style={styles.extras}>
+      <ARoundAction
+        icon={Mic}
+        says={say('common.lyrics')}
+        isChosen={opened === 'lyrics'}
+        isLit={opened === 'lyrics'}
+        isDisabled={!hasWords && opened !== 'lyrics'}
+        onPress={() => {
+          setBeside((was) => (isSideBySide || was !== 'lyrics' ? 'lyrics' : 'nothing'));
+        }}
+      />
+
+      <ARoundAction drawn={<AirPlayButton isBare />} says={say('phone.theMusicPlayer.airPlay')} />
+
+      <ARoundAction
+        icon={LaptopSmartphone}
+        says={say('common.devices')}
+        isChosen={state.remote !== null}
+        isLit={state.remote !== null}
+        onPress={() => {
+          setIsChoosingDevice(true);
+        }}
+      />
+
+      {watchParty === undefined ? null : (
+        <ARoundAction
+          icon={Users}
+          says={say('phone.theMusicPlayer.party')}
+          isChosen={listening !== null}
+          isLit={listening !== null}
+          onPress={() => {
+            setIsPartying(true);
+          }}
+        />
+      )}
+
+      <ARoundAction
+        icon={ListMusic}
+        says={say('common.queue')}
+        isChosen={opened === 'queue'}
+        isLit={opened === 'queue'}
+        onPress={() => {
+          setBeside((was) => (isSideBySide || was !== 'queue' ? 'queue' : 'nothing'));
+        }}
+      />
     </View>
   );
 
@@ -564,281 +717,251 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
       <Screen
         onBack={onBack}
         goesBackDown
+        risesBesideTheArrow={isBesideTheArrow}
         behind={
           tint === null ? <AMoodBackground palette={lights} /> : <ATintedGround tint={tint} />
         }
       >
-        <View
-          style={styles.top}
-          onLayout={({ nativeEvent }) => {
-            setTopHigh(nativeEvent.layout.height);
-          }}
-        >
-          {isFolded ? (
-            <>
-              <View style={styles.head}>
-                <Button
-                  tone="bare"
-                  label={say('phone.theMusicPlayer.showTheCover')}
-                  onPress={() => {
-                    setBeside('nothing');
-                  }}
-                >
-                  <View style={{ height: SMALL, width: SMALL }} />
-                </Button>
-                {naming}
-                {liking}
-              </View>
-              <Animated.View style={[styles.beside, { opacity: besideComesIn }]}>
-                {[...(besideLeaving === null ? [] : [besideLeaving]), besideShown].map((which) => {
-                  const isLeaving = which === besideLeaving;
-
-                  return (
-                    <Animated.View
-                      key={which}
-                      pointerEvents={isLeaving ? 'none' : 'auto'}
-                      style={[
-                        isLeaving ? StyleSheet.absoluteFill : styles.beside,
-                        {
-                          opacity: isLeaving ? switchedAway : switching,
-                          transform: [{ translateX: isLeaving ? switchLeaves : switchArrives }],
-                        },
-                      ]}
-                    >
-                      {which === 'queue' ? (
-                        <TheUpNext />
-                      ) : (
-                        <TheLyrics trackId={track.id} onSeek={seek} />
-                      )}
-                    </Animated.View>
-                  );
-                })}
-              </Animated.View>
-            </>
-          ) : (
-            <>
-              <View {...turning.panHandlers}>
-                <Button
-                  tone="bare"
-                  label={say('common.openTitle', { title: track.album.title })}
-                  onPress={() => {
-                    onAlbum(track.album.id);
-                  }}
-                >
-                  <View style={{ height: side }} />
-                </Button>
-              </View>
-              <View style={styles.head}>
-                {naming}
-                {liking}
-              </View>
-            </>
-          )}
-
-          {topHigh === 0 ? null : (
-            <Animated.View
-              pointerEvents="none"
-              style={[
-                styles.cover,
-                {
-                  transform: [{ translateX: coverAcross }, { scale: coverScale }],
-                },
-              ]}
+        <View style={[styles.split, isSideBySide && styles.sideBySide]}>
+          <View style={[styles.column, !isSideBySide && styles.upright, { width: across }]}>
+            <View
+              style={styles.top}
+              onLayout={({ nativeEvent }) => {
+                if (!isFolded || topHigh === 0) {
+                  setTopHigh(nativeEvent.layout.height);
+                }
+              }}
             >
-              <Animated.View style={{ transform: [{ scale: breathing }] }}>
-                {leaving === null || !isFolded ? null : (
-                  <Animated.View
-                    key="leaving"
-                    style={[StyleSheet.absoluteFill, { opacity: swappedAway }]}
+              {isFolded ? null : (
+                <View {...turning.panHandlers}>
+                  <Button
+                    tone="bare"
+                    label={say('common.openTitle', { title: track.album.title })}
+                    onPress={() => {
+                      onAlbum(track.album.id);
+                    }}
                   >
-                    {drawCover(leaving.cover)}
-                  </Animated.View>
-                )}
-                {isFolded || before === null ? null : (
-                  <Animated.View
-                    key={`at-${before.place.toString()}`}
-                    style={[
-                      StyleSheet.absoluteFill,
-                      { transform: [{ translateX: slides.before }] },
-                    ]}
+                    <View style={{ height: side }} />
+                  </Button>
+                </View>
+              )}
+              <Animated.View style={[styles.head, { transform: [{ translateY: headRises }] }]}>
+                {isFolded ? (
+                  <Button
+                    tone="bare"
+                    label={say('phone.theMusicPlayer.showTheCover')}
+                    onPress={() => {
+                      setBeside('nothing');
+                    }}
                   >
-                    {drawCover(before.cover)}
-                  </Animated.View>
-                )}
-                <Animated.View
-                  key={`at-${at.toString()}`}
+                    <View style={{ height: SMALL, width: SMALL }} />
+                  </Button>
+                ) : null}
+                {naming}
+                {liking}
+              </Animated.View>
+              {isFolded ? (
+                <Animated.View style={[styles.beside, { opacity: besideComesIn }]}>
+                  {besidePanels}
+                </Animated.View>
+              ) : null}
+
+              {topHigh === 0 ? null : (
+                <View
+                  pointerEvents="none"
                   style={
-                    isFolded
-                      ? { opacity: swapping }
-                      : { transform: [{ translateX: slides.current }] }
+                    isSideBySide
+                      ? [
+                          styles.clips,
+                          { height: side + SHADOW_ROOM * 2, top: -SHADOW_ROOM, width: across },
+                        ]
+                      : StyleSheet.absoluteFill
                   }
                 >
-                  {drawCover(cover)}
-                </Animated.View>
-                {isFolded || after === null ? null : (
                   <Animated.View
-                    key={`at-${after.place.toString()}`}
-                    style={[StyleSheet.absoluteFill, { transform: [{ translateX: slides.after }] }]}
+                    style={[
+                      styles.cover,
+                      {
+                        top: isSideBySide ? SHADOW_ROOM : 0,
+                        transform: [{ translateX: coverAcross }, { scale: coverScale }],
+                      },
+                    ]}
                   >
-                    {drawCover(after.cover)}
+                    <Animated.View style={{ transform: [{ scale: breathing }] }}>
+                      {leaving === null || !isFolded ? null : (
+                        <Animated.View
+                          key="leaving"
+                          style={[StyleSheet.absoluteFill, { opacity: swappedAway }]}
+                        >
+                          {drawCover(leaving.cover)}
+                        </Animated.View>
+                      )}
+                      {before === null ? null : (
+                        <Animated.View
+                          key={`at-${before.place.toString()}`}
+                          style={[
+                            StyleSheet.absoluteFill,
+                            { opacity: neighboursShow, transform: [{ translateX: slides.before }] },
+                          ]}
+                        >
+                          {drawCover(before.cover)}
+                        </Animated.View>
+                      )}
+                      <Animated.View
+                        key={`at-${at.toString()}`}
+                        style={
+                          isFolded
+                            ? { opacity: swapping }
+                            : { transform: [{ translateX: slides.current }] }
+                        }
+                      >
+                        {drawCover(cover)}
+                      </Animated.View>
+                      {after === null ? null : (
+                        <Animated.View
+                          key={`at-${after.place.toString()}`}
+                          style={[
+                            StyleSheet.absoluteFill,
+                            { opacity: neighboursShow, transform: [{ translateX: slides.after }] },
+                          ]}
+                        >
+                          {drawCover(after.cover)}
+                        </Animated.View>
+                      )}
+                    </Animated.View>
                   </Animated.View>
-                )}
-              </Animated.View>
-            </Animated.View>
-          )}
-        </View>
+                </View>
+              )}
+            </View>
 
-        <View style={styles.foot}>
-          <ThePlaceInTheSong title={track.title} onSeek={seek} isFixed={!controls.maySeek}>
-            <Button
-              tone="bare"
-              label={say('common.quality')}
-              isDisabled={state.remote !== null}
-              onPress={() => {
-                setIsChoosingQuality(true);
-              }}
-            >
-              <View style={[styles.badge, { borderColor: withAlpha(colours.text, 0.35) }]}>
-                <Words size="small" tone="muted">
-                  {state.remote === null
-                    ? (sounds ??
-                      describeAudioQuality(state.playingQuality ?? state.quality, track).label)
-                    : describeAudioQuality(whatIsPlaying?.quality ?? state.quality, track).label}
+            <View style={styles.foot}>
+              {isOnlyTheButtons ? null : (
+                <>
+                  <ThePlaceInTheSong title={track.title} onSeek={seek} isFixed={!controls.maySeek}>
+                    <Button
+                      tone="bare"
+                      label={say('common.quality')}
+                      isDisabled={state.remote !== null}
+                      onPress={() => {
+                        setIsChoosingQuality(true);
+                      }}
+                    >
+                      <View style={[styles.badge, { borderColor: withAlpha(colours.text, 0.35) }]}>
+                        <Words size="small" tone="muted">
+                          {state.remote === null
+                            ? (sounds ??
+                              describeAudioQuality(state.playingQuality ?? state.quality, track)
+                                .label)
+                            : describeAudioQuality(whatIsPlaying?.quality ?? state.quality, track)
+                                .label}
+                        </Words>
+                      </View>
+                    </Button>
+                  </ThePlaceInTheSong>
+
+                  <View style={styles.controls}>
+                    <Button
+                      tone="bare"
+                      label={SHUFFLE_LABELS[shuffling]}
+                      isChosen={shuffling !== 'off'}
+                      isDisabled={isFollowing}
+                      onPress={() => player.cycleShuffle()}
+                    >
+                      <AShuffleMark mode={shuffling} size={20} />
+                    </Button>
+
+                    <Button
+                      tone="bare"
+                      label={say('common.previous')}
+                      isDisabled={isFollowing}
+                      onPress={() => player.previous()}
+                    >
+                      <View style={styles.reach}>
+                        <Icon of={SkipBackFilled} size={32} colour={colours.text} />
+                      </View>
+                    </Button>
+
+                    <Button
+                      tone="bare"
+                      label={isPlaying ? say('common.pause') : say('common.play')}
+                      isDisabled={!controls.mayPlayPause}
+                      onPress={controls.playPause}
+                    >
+                      <View style={styles.reach}>
+                        <Icon
+                          of={isPlaying ? PauseFilled : PlayFilled}
+                          size={52}
+                          colour={colours.text}
+                        />
+                      </View>
+                    </Button>
+
+                    <Button
+                      tone="bare"
+                      label={say('common.next')}
+                      isDisabled={isFollowing}
+                      onPress={() => player.next()}
+                    >
+                      <View style={styles.reach}>
+                        <Icon of={SkipForwardFilled} size={32} colour={colours.text} />
+                      </View>
+                    </Button>
+
+                    <Button
+                      tone="bare"
+                      label={
+                        repeat === 'off'
+                          ? say('common.repeatEverything')
+                          : repeat === 'all'
+                            ? say('common.repeatThisSong')
+                            : say('common.stopRepeating')
+                      }
+                      isChosen={repeat !== 'off'}
+                      isDisabled={isFollowing}
+                      onPress={() => player.cycleRepeat()}
+                    >
+                      <ALitCircle
+                        of={repeat === 'one' ? Repeat1 : Repeat}
+                        size={20}
+                        isLit={repeat !== 'off'}
+                      />
+                    </Button>
+                  </View>
+
+                  <AVolumeSlider />
+                </>
+              )}
+
+              {isSideBySide ? null : ways}
+
+              {state.remote === null ? null : (
+                <Words size="small" tone="muted" isCentred>
+                  {say('common.playingOnLabel', { label: state.remote.label })}
                 </Words>
-              </View>
-            </Button>
-          </ThePlaceInTheSong>
+              )}
 
-          <View style={styles.controls}>
-            <Button
-              tone="bare"
-              label={SHUFFLE_LABELS[shuffling]}
-              isChosen={shuffling !== 'off'}
-              isDisabled={isFollowing}
-              onPress={() => player.cycleShuffle()}
-            >
-              <AShuffleMark mode={shuffling} size={20} />
-            </Button>
+              {state.problem === null ? null : <Words tone="danger">{state.problem}</Words>}
 
-            <Button
-              tone="bare"
-              label={say('common.previous')}
-              isDisabled={isFollowing}
-              onPress={() => player.previous()}
-            >
-              <View style={styles.reach}>
-                <Icon of={SkipBackFilled} size={32} colour={colours.text} />
-              </View>
-            </Button>
-
-            <Button
-              tone="bare"
-              label={isPlaying ? say('common.pause') : say('common.play')}
-              isDisabled={!controls.mayPlayPause}
-              onPress={controls.playPause}
-            >
-              <View style={styles.reach}>
-                <Icon of={isPlaying ? PauseFilled : PlayFilled} size={52} colour={colours.text} />
-              </View>
-            </Button>
-
-            <Button
-              tone="bare"
-              label={say('common.next')}
-              isDisabled={isFollowing}
-              onPress={() => player.next()}
-            >
-              <View style={styles.reach}>
-                <Icon of={SkipForwardFilled} size={32} colour={colours.text} />
-              </View>
-            </Button>
-
-            <Button
-              tone="bare"
-              label={
-                repeat === 'off'
-                  ? say('common.repeatEverything')
-                  : repeat === 'all'
-                    ? say('common.repeatThisSong')
-                    : say('common.stopRepeating')
-              }
-              isChosen={repeat !== 'off'}
-              isDisabled={isFollowing}
-              onPress={() => player.cycleRepeat()}
-            >
-              <ALitCircle
-                of={repeat === 'one' ? Repeat1 : Repeat}
-                size={20}
-                isLit={repeat !== 'off'}
-              />
-            </Button>
-          </View>
-
-          <AVolumeSlider />
-
-          <View style={styles.extras}>
-            <ARoundAction
-              icon={Mic}
-              says={say('common.lyrics')}
-              isChosen={beside === 'lyrics'}
-              isLit={beside === 'lyrics'}
-              onPress={() => {
-                setBeside((was) => (was === 'lyrics' ? 'nothing' : 'lyrics'));
-              }}
-            />
-
-            <ARoundAction
-              drawn={<AirPlayButton isBare />}
-              says={say('phone.theMusicPlayer.airPlay')}
-            />
-
-            <ARoundAction
-              icon={LaptopSmartphone}
-              says={say('common.devices')}
-              isChosen={state.remote !== null}
-              isLit={state.remote !== null}
-              onPress={() => {
-                setIsChoosingDevice(true);
-              }}
-            />
-
-            {watchParty === undefined ? null : (
-              <ARoundAction
-                icon={Users}
-                says={say('phone.theMusicPlayer.party')}
-                isChosen={listening !== null}
-                isLit={listening !== null}
-                onPress={() => {
-                  setIsPartying(true);
+              <ADevicesSheet
+                isOpen={isChoosingDevice}
+                onClose={() => {
+                  setIsChoosingDevice(false);
                 }}
               />
-            )}
-
-            <ARoundAction
-              icon={ListMusic}
-              says={say('common.queue')}
-              isChosen={beside === 'queue'}
-              isLit={beside === 'queue'}
-              onPress={() => {
-                setBeside((was) => (was === 'queue' ? 'nothing' : 'queue'));
-              }}
-            />
+            </View>
           </View>
-
-          {state.remote === null ? null : (
-            <Words size="small" tone="muted" isCentred>
-              {say('common.playingOnLabel', { label: state.remote.label })}
-            </Words>
-          )}
-
-          {state.problem === null ? null : <Words tone="danger">{state.problem}</Words>}
-
-          <ADevicesSheet
-            isOpen={isChoosingDevice}
-            onClose={() => {
-              setIsChoosingDevice(false);
-            }}
-          />
+          {isSideBySide ? (
+            <View
+              style={[
+                styles.beside,
+                styles.besideWithWays,
+                isBesideTheArrow && { paddingTop: CLOCK_ROW_HIGH + BESIDE_THE_ARROW.underTheClock },
+              ]}
+            >
+              <View style={styles.beside}>{besidePanels}</View>
+              {ways}
+            </View>
+          ) : null}
         </View>
       </Screen>
 

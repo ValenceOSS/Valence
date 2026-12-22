@@ -7,6 +7,9 @@ import {
   useRef,
   useState,
 } from 'react';
+import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
+import { CLOCK_LINE } from '@ValenceMobile/platform/CLOCK_LINE';
+import { CLOCK_ROW_HIGH } from '@ValenceMobile/platform/CLOCK_ROW_HIGH';
 import type { ComponentRef } from 'react';
 import {
   Animated,
@@ -35,6 +38,8 @@ import type { ScreenProps } from './Screen.types';
 
 const CLEAR_OF_THE_ARROW = 56;
 
+const UNDER_THE_CLOCK_ARROW = 36;
+
 const CLEAR_OF_THE_CROSS = 72;
 
 const ROOM_FOR_THE_FOOT = 36;
@@ -58,6 +63,7 @@ const SPEED_OVER = 100;
 const NO_ROWS: readonly number[] = [];
 
 const styles = StyleSheet.create({
+  aside: { justifyContent: 'center', position: 'absolute' },
   centred: { flex: 1, gap: 16, justifyContent: 'center' },
   centredScrolling: { flexGrow: 1, justifyContent: 'center' },
   corner: { position: 'absolute', right: 12 },
@@ -75,6 +81,9 @@ const styles = StyleSheet.create({
  * bar and the home indicator are different sizes on every device and a guess is wrong on all but
  * the one it was measured against. That goes for the sides too, where a folding phone runs its
  * status down one edge, so nothing on the page sits under it; a head still runs edge to edge.
+ * Where a folding phone keeps its clock at the right of the top row instead, the way back goes up
+ * into the empty rest of that row, level with the clock, with the bar's title beside it, and the
+ * page starts that much higher.
  *
  * A page that scrolls makes room for the keyboard and, as it opens or as another field is chosen
  * while it is open, scrolls the field being typed in clear of it with room to spare beneath, so the
@@ -103,6 +112,8 @@ const styles = StyleSheet.create({
  *   ground — the lights the way in keeps lit from one of its screens to the next.
  * @param scrolls - Whether there is more of it than fits.
  * @param goesBackDown - Whether the way back points down, for a page that rose from below.
+ * @param risesBesideTheArrow - Whether the page starts level with a way back in the clock's row,
+ *   for a page that keeps clear of it on its own.
  * @param onScrolled - Told whether the page has been scrolled from its top, for whatever sits over
  *   it and changes once it has. Under the tabs, the tabs are told how far it has scrolled too, so
  *   they can tuck in as it goes down and come out again as it comes back up.
@@ -118,6 +129,8 @@ const styles = StyleSheet.create({
  * @param rows - A long run of rows for a page that scrolls, drawn after what is on it only as they
  *   come near the screen, each the same width as the rest of the page.
  * @param afterRows - What follows those rows.
+ * @param aside - A column held still down the left, as wide as it says and that far from the rest,
+ *   while everything else scrolls beside it.
  * @param showing - Which of several pages drawn in turn on the one screen is showing, as a card's
  *   parts are, and how far down it is to be shown: the screen goes there as one takes another's
  *   place, and again as more of it is laid out until it can reach it.
@@ -141,15 +154,18 @@ const Screen = ({
   holdsStillWhileItFits = false,
   onBack,
   goesBackDown = false,
+  risesBesideTheArrow = false,
   onScrolled,
   rows,
   afterRows,
+  aside,
   showing,
   onScrolledTo,
   startsAt,
 }: ScreenProps) => {
   const colours = useTheColours();
   const room = useSafeAreaInsets();
+  const clockTakes = useWhereTheClockIs();
   const isACard = useContext(IS_A_CARD);
   const tellCard = useContext(CARD_SCROLL);
   const tellTabs = useContext(TABS_FOLLOW_SCROLLING);
@@ -167,16 +183,24 @@ const Screen = ({
   const narrowSide = useNarrowSide();
   const sides = isNarrow
     ? { paddingLeft: narrowSide, paddingRight: narrowSide }
-    : { paddingLeft: SCREEN_EDGE_DRAWN + room.left, paddingRight: SCREEN_EDGE_DRAWN + room.right };
+    : {
+        paddingLeft:
+          SCREEN_EDGE_DRAWN + room.left + (aside === undefined ? 0 : aside.wide + aside.apart),
+        paddingRight: SCREEN_EDGE_DRAWN + room.right,
+      };
+  const isArrowBesideTheClock = clockTakes !== null && onBack !== undefined && !isACard;
   const spacing = {
     paddingBottom: room.bottom + SCREEN_EDGE_DRAWN + (foot === undefined ? 0 : ROOM_FOR_THE_FOOT),
-    paddingTop:
-      room.top +
-      (onBack === undefined
-        ? SCREEN_EDGE_DRAWN
-        : isACard
-          ? CLEAR_OF_THE_CROSS
-          : CLEAR_OF_THE_ARROW),
+    paddingTop: isArrowBesideTheClock
+      ? risesBesideTheArrow
+        ? CLOCK_LINE - CLOCK_ROW_HIGH / 2
+        : Math.max(room.top + SCREEN_EDGE_DRAWN, CLOCK_LINE + UNDER_THE_CLOCK_ARROW)
+      : room.top +
+        (onBack === undefined
+          ? SCREEN_EDGE_DRAWN
+          : isACard
+            ? CLEAR_OF_THE_CROSS
+            : CLEAR_OF_THE_ARROW),
   };
 
   const scroller = useRef<ScrollViewInstance>(null);
@@ -577,7 +601,7 @@ const Screen = ({
       </View>
     );
 
-  if (onBack === undefined && behind === undefined) {
+  if (onBack === undefined && behind === undefined && aside === undefined) {
     return page;
   }
 
@@ -585,10 +609,38 @@ const Screen = ({
     <View style={[styles.whole, isSeeThrough ? null : { backgroundColor: colours.surface }]}>
       {behind}
       {page}
+      {aside === undefined ? null : (
+        <View
+          pointerEvents="box-none"
+          style={[
+            styles.aside,
+            {
+              bottom: spacing.paddingBottom,
+              left: SCREEN_EDGE_DRAWN + room.left,
+              top: spacing.paddingTop,
+              width: aside.wide,
+            },
+          ]}
+        >
+          {aside.drawn}
+        </View>
+      )}
       {hasBar ? (
-        <TheTopBar title={title} scrolled={scrolled} from={barFrom} isPast={isPast} />
+        <TheTopBar
+          title={title}
+          scrolled={scrolled}
+          from={barFrom}
+          isPast={isPast}
+          clockTakes={isArrowBesideTheClock ? clockTakes : null}
+        />
       ) : null}
-      {onBack === undefined ? null : <BackArrow onBack={onBack} pointsDown={goesBackDown} />}
+      {onBack === undefined ? null : (
+        <BackArrow
+          onBack={onBack}
+          pointsDown={goesBackDown}
+          isBesideTheClock={isArrowBesideTheClock}
+        />
+      )}
       {corner === undefined ? null : (
         <View style={[styles.corner, { top: isACard ? CORNER_ON_A_CARD : room.top + 4 }]}>
           {corner}

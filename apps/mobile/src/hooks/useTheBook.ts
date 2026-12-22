@@ -1,5 +1,5 @@
 import { useAudiobookPlayer } from '@ValenceClient/books/useAudiobookPlayer';
-import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
+import { useThePhonesAudiobookPlayer } from '@ValenceMobile/hooks/useThePhonesAudiobookPlayer';
 import type {
   AudiobookPlayer,
   AudiobookPlayerState,
@@ -15,6 +15,6 @@ import type {
 const useTheBook = ({ followsPosition = false }: { followsPosition?: boolean } = {}): {
   player: AudiobookPlayer;
   state: AudiobookPlayerState;
-} => useAudiobookPlayer(thePhonesAudiobookPlayer(), { followsPosition });
+} => useAudiobookPlayer(useThePhonesAudiobookPlayer(), { followsPosition });
 
 export { useTheBook };

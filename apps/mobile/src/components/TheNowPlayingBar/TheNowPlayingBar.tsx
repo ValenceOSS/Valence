@@ -1,4 +1,6 @@
 import { BookOpen, LaptopSmartphone, Volume } from '@keyline-icons/react-native';
+import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
+import { useThePhonesAudiobookPlayer } from '@ValenceMobile/hooks/useThePhonesAudiobookPlayer';
 import {
   FastForward as FastForwardFilled,
   Pause as PauseFilled,
@@ -30,8 +32,6 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import { useTheBook } from '@ValenceMobile/hooks/useTheBook';
 import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
@@ -112,7 +112,9 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
   const colours = useTheColours();
   const { player, state } = useTheMusic();
   const book = useTheBook();
-  const heard = useWhatIsHeard(thePhonesAudiobookPlayer(), thePhonesMusicPlayer());
+  const bookPlayer = useThePhonesAudiobookPlayer();
+  const musicPlayer = useThePhonesMusicPlayer();
+  const heard = useWhatIsHeard(bookPlayer, musicPlayer);
   const shown = useWhatIsPlaying(state);
   const isPlaying = shown?.isPlaying ?? state.isPlaying;
   const track = state.current;

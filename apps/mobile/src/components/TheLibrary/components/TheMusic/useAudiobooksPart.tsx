@@ -1,5 +1,6 @@
 import { BookOpen } from '@keyline-icons/react-native';
 import { useQuery } from '@tanstack/react-query';
+import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { isToHear } from '@ValenceClient/books/isToHear';
 import { placeInSeries } from '@ValenceClient/books/placeInSeries';
@@ -50,7 +51,8 @@ const headingOf = ({ kind, about }: AudiobookShelf): string => {
  * to next — the next in their series, what is coming, books like those they finished, series like
  * theirs and more from the narrators and authors they like, a book not in the library opening the
  * page for asking for it — as shelves, above every audiobook on the server as tiles for the page to
- * lay out and draw only as they come near.
+ * lay out and draw only as they come near. Their covers are a book's shape where every audiobook
+ * library says so, and square otherwise.
  *
  * @param onBook - Told to open an audiobook.
  * @param onAsk - Told to ask for a book the library does not have.
@@ -68,10 +70,12 @@ const useAudiobooksPart = (
   const every = useEveryBook();
   const books = stillListening(listening.data ?? []);
   const heard = every.books.filter(isToHear);
+  const isTall = useAudiobookCoverShape(heard) === 'poster';
 
   const aBook = (book: Book, detail: string | null, side?: number) => (
     <AMusicTile
       {...(side === undefined ? {} : { side })}
+      isTall={isTall}
       title={book.title}
       detail={detail}
       artwork={book.hasCover ? onThisServer(bookCoverUrl(book.id)) : null}
@@ -88,6 +92,7 @@ const useAudiobooksPart = (
 
     return (
       <AMusicTile
+        isTall={isTall}
         title={book.title}
         detail={book.author}
         artwork={book.coverUrl}

@@ -16,6 +16,8 @@ import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { AirPlayButton } from '@ValenceMobile/components/AirPlayButton/AirPlayButton';
 import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
+import { playersReplaced } from '@ValenceClient/players/playersReplaced';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
@@ -88,7 +90,11 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
   const { player, state } = useTheMusic();
   const shown = useWhatIsPlaying(state);
   const devices = useQuery({ ...musicQueries.devices(), enabled: isOpen });
-  const castable = theCastableMusic();
+  const castable = useSyncExternalStore(
+    playersReplaced.subscribe,
+    theCastableMusic,
+    theCastableMusic,
+  );
   const castingTo = useSyncExternalStore(castable.subscribe, castable.castingTo);
   const castState = useCastState();
   const isACastAround =
@@ -100,8 +106,12 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
   const others = everyOther.filter((device) => device.clientId !== playingOn);
   const thisPhone =
     Platform.OS === 'ios'
-      ? say('phone.aDevicesSheet.thisIPhone')
-      : say('phone.aDevicesSheet.thisPhone');
+      ? Platform.isPad
+        ? say('phone.aDevicesSheet.thisIPad')
+        : say('phone.aDevicesSheet.thisIPhone')
+      : DRAWN_LARGER > 1
+        ? say('phone.aDevicesSheet.thisTablet')
+        : say('phone.aDevicesSheet.thisPhone');
   const track = state.current;
   const nowPlaying =
     track === null

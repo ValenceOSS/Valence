@@ -3706,6 +3706,16 @@
     "context": "A number of seconds, such as how far a double tap skips."
   },
   {
+    "handler": "common.count.secondsShort.one",
+    "text": "{count} sec",
+    "context": "A number of seconds, written short, as in 20 sec, for something that lasts under a minute."
+  },
+  {
+    "handler": "common.count.secondsShort.other",
+    "text": "{count} sec",
+    "context": "A number of seconds, written short, as in 20 sec, for something that lasts under a minute."
+  },
+  {
     "handler": "common.count.selected.one",
     "text": "{count} ausgewählt",
     "context": "How many rows of an admin table are ticked, beside what can be done to them all. {count} is the number."
@@ -12224,6 +12234,11 @@
     "context": "Text shown in the devices sheet of the phone app."
   },
   {
+    "handler": "phone.aDevicesSheet.thisIPad",
+    "text": "This iPad",
+    "context": "The name of the iPad in the sheet that picks where music plays, as \"This iPhone\" names an iPhone."
+  },
+  {
     "handler": "phone.aDevicesSheet.thisIPhone",
     "text": "Dieses iPhone",
     "context": "The detail in the devices sheet of the phone app."
@@ -12232,6 +12247,11 @@
     "handler": "phone.aDevicesSheet.thisPhone",
     "text": "Dieses Handy",
     "context": "The name of the Android phone in the sheet that picks where music plays, as \"This iPhone\" names an iPhone."
+  },
+  {
+    "handler": "phone.aDevicesSheet.thisTablet",
+    "text": "This tablet",
+    "context": "The name of the Android tablet in the sheet that picks where music plays, as \"This iPhone\" names an iPhone."
   },
   {
     "handler": "phone.aFaceEditor.chooseAPhotoOrGIF",
@@ -13272,6 +13292,11 @@
     "handler": "phone.theServerIsAway.tryNow",
     "text": "Jetzt versuchen",
     "context": "The label of a button in the server is away of the phone app."
+  },
+  {
+    "handler": "phone.theStars.notRated",
+    "text": "Not rated",
+    "context": "What a screen reader says of somebody's own star rating on the phone app before they have given one."
   },
   {
     "handler": "phone.theStars.personalRating",

@@ -31,6 +31,6 @@ describe('describeListeningPlace', () => {
   });
 
   it('never says nothing is left of a book not finished', () => {
-    expect(describeListeningPlace(heard(3 * 3600))).toBe('Part 1 · 1 min left');
+    expect(describeListeningPlace(heard(3 * 3600))).toBe('Part 1 · 1 sec left');
   });
 });

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
 
 type ABookAboutProps = {
@@ -7,6 +8,7 @@ type ABookAboutProps = {
   overview: string | null;
   subjects?: readonly string[];
   onAsk?: (kind: MediaRequestKind, id: string) => void;
+  rating?: ReactNode;
 };
 
 export type { ABookAboutProps };

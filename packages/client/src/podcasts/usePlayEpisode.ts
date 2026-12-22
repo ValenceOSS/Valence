@@ -9,25 +9,20 @@ import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
  * @returns What plays an episode.
  */
 const usePlayEpisode = () => {
-  const player = theMusicPlayer();
-
-  return useCallback(
-    (episode: PodcastEpisode) => {
-      player.playEpisode(
-        {
-          key: episode.key,
-          showKey: episode.showKey,
-          title: episode.title,
-          showTitle: episode.showTitle,
-          artworkUrl: episode.artworkUrl,
-          audioUrl: episode.audioUrl,
-          durationSeconds: episode.durationSeconds,
-        },
-        episode.isFinished ? 0 : episode.positionSeconds,
-      );
-    },
-    [player],
-  );
+  return useCallback((episode: PodcastEpisode) => {
+    theMusicPlayer().playEpisode(
+      {
+        key: episode.key,
+        showKey: episode.showKey,
+        title: episode.title,
+        showTitle: episode.showTitle,
+        artworkUrl: episode.artworkUrl,
+        audioUrl: episode.audioUrl,
+        durationSeconds: episode.durationSeconds,
+      },
+      episode.isFinished ? 0 : episode.positionSeconds,
+    );
+  }, []);
 };
 
 export { usePlayEpisode };

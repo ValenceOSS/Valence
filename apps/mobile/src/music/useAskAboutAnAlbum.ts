@@ -1,8 +1,8 @@
 import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
+import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
 import { fetchAlbum } from '@ValenceClient/music/fetchMusic';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
 import { askWhichPlaylist } from '@ValenceMobile/music/askWhichPlaylist';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
 import { say } from '@ValenceI18n/say';
 
@@ -16,7 +16,7 @@ import { say } from '@ValenceI18n/say';
 const useAskAboutAnAlbum = (
   onPlaylist?: (playlistId: string) => void,
 ): ((album: { id: string; title: string }) => void) => {
-  const player = thePhonesMusicPlayer();
+  const player = useThePhonesMusicPlayer();
   const playlists = useMyPlaylists();
 
   return (album) => {

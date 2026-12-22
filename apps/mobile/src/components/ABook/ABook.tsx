@@ -6,17 +6,16 @@ import {
   Headphones as HeadphonesFilled,
 } from '@keyline-icons/react-native/fill';
 import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
 import { chaptersOf } from '@ValenceClient/books/createAudiobookPlayer';
 import { describeLength } from '@ValenceClient/books/describeLength';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { listenLabel } from '@ValenceClient/books/listenLabel';
-import { startAtChapter } from '@ValenceClient/books/startAtChapter';
 import { startListening } from '@ValenceClient/books/startListening';
 import { stillListening } from '@ValenceClient/books/stillListening';
 import { tracksOf } from '@ValenceClient/books/tracksOf';
-import { useChapterPlaying } from '@ValenceClient/books/useChapterPlaying';
+import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { AShareSheet } from '@ValenceMobile/components/AShareSheet/AShareSheet';
@@ -24,6 +23,8 @@ import { ADownloadToListen } from '@ValenceMobile/components/ADownloadToListen/A
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { ABookHead } from '@ValenceMobile/components/ABookHead/ABookHead';
+import { ABookCover } from '@ValenceMobile/components/ABookCover/ABookCover';
+import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { AHairline } from '@ValenceMobile/components/AHairline/AHairline';
 import { ABookAbout } from '@ValenceMobile/components/ABookAbout/ABookAbout';
 import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
@@ -34,13 +35,13 @@ import { usePictureTint } from '@ValenceMobile/hooks/usePictureTint';
 import { GROUND } from '@ValenceMobile/theme/GROUND';
 import { TheStars } from '@ValenceMobile/components/TheStars/TheStars';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheBook } from '@ValenceMobile/hooks/useTheBook';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
+import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
 import type { ShareSubject } from '@ValenceClient/sharing/newShareFor.types';
 import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import type { ReadingProgress } from '@ValenceContracts/schemas/Book';
-import { AChapterToHear } from './components/AChapterToHear/AChapterToHear';
+import { TheChaptersToHear } from './components/TheChaptersToHear/TheChaptersToHear';
 import type { ABookProps } from './ABook.types';
 import { say } from '@ValenceI18n/say';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
@@ -48,12 +49,29 @@ import { sayCount } from '@ValenceI18n/sayCount';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPanels';
 
+const SIDE = 340;
+
+const BETWEEN = 48;
+
+const REST_AT_LEAST = 420;
+
+const COVER_TALL_AT_MOST = 0.4;
+
+const SHORT_COVER_SHARE = 0.38;
+
 const styles = StyleSheet.create({
   actions: { flexDirection: 'row', justifyContent: 'space-evenly' },
   chapter: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 10 },
   chapters: { gap: 2 },
+  about: { gap: 16 },
   doing: { gap: 16 },
+  going: { gap: 10 },
   headline: { alignItems: 'center', gap: 8 },
+  short: { alignItems: 'center', flexDirection: 'row', gap: 20 },
+  shortSaid: { flex: 1, gap: 6 },
+  named: { alignItems: 'center', gap: 24 },
+  said: { alignItems: 'center', gap: 6 },
+  side: { gap: 24 },
   title: { flex: 1, gap: 2 },
 });
 
@@ -100,6 +118,11 @@ const howFarInto = (read: ReadingProgress | undefined, pageCount: number | null)
  * listed as an album's songs are, with how long each lasts and the one playing marked, and any can
  * be listened to from its start.
  *
+ * On a screen wide enough, as a tablet's is, the cover, what the book is and the ways in are held
+ * still in a column of their own while its chapters, what it is about and its stars scroll beside
+ * it. On a screen too short for the cover to head the page, as a folded Duo's, the cover stands
+ * beside what the book is instead. Its download sits with its other round actions.
+ *
  * @param bookId - Which book.
  * @param onRead - Told to open it, at a chapter somebody picked or where they left off.
  * @param onListen - Told once the book has started playing, to show the player.
@@ -120,8 +143,12 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
   const heard = useQuery({ ...bookQueries.listeningPlace(bookId), enabled: hasAudio });
   const listening = useQuery({ ...bookQueries.listening(), enabled: hasAudio });
   const [sharing, setSharing] = useState<ShareSubject | null>(null);
-  const hearing = useTheBook();
-  const chapterPlaying = useChapterPlaying(thePhonesAudiobookPlayer());
+  const heardShape = useAudiobookCoverShape(
+    read.data === undefined || read.data === null ? [] : [read.data.book],
+  );
+  const { width, height } = useWindowDimensions();
+  const isSideBySide = width - SCREEN_EDGE_DRAWN * 2 >= SIDE + BETWEEN + REST_AT_LEAST;
+  const isShort = useIsShortScreen();
 
   if (read.isPending) {
     return (
@@ -151,12 +178,12 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
   const partway = stillListening(listening.data ?? []).find((one) => one.book.id === bookId);
   const tracks = tracksOf(chapters);
   const toHear = chaptersOf(tracks);
-  const isThisBook = hearing.state.book?.id === bookId;
   const listenToIt = () => {
     void startListening(detail, thePhonesAudiobookPlayer()).then(onListen);
   };
-  const facts = [
-    book.authors === null || book.authors.length === 0 ? null : book.authors.join(', '),
+  const byline =
+    book.authors === null || book.authors.length === 0 ? null : book.authors.join(', ');
+  const details = [
     book.year === null ? null : book.year.toString(),
     ordered.length > 1 ? sayCount('common.count.chapters', ordered.length) : null,
     tracks.length === 0
@@ -166,9 +193,281 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
       ? sayCount('common.count.chapters', toHear.length)
       : null,
   ].filter((fact) => fact !== null);
+  const facts = byline === null ? details : [byline, ...details];
+  const places = [
+    where === null ? null : isFinished ? say('common.finished') : describeReadingPlace(where),
+    partway === undefined ? null : partway.detail,
+  ].filter((place) => place !== null);
 
   const cover = book.hasCover ? onThisServer(bookCoverUrl(book.id)) : null;
   const isReadable = ordered.length > 0;
+  const isSquare = !isReadable && hasAudio && heardShape === 'square';
+  const coverTall = height * COVER_TALL_AT_MOST;
+
+  const primary = isReadable ? (
+    <APlayButton
+      icon={BookOpenFilled}
+      says={
+        isStarted
+          ? say('common.continueReading')
+          : isFinished
+            ? say('common.readAgain')
+            : say('common.read')
+      }
+      watched={isStarted ? (where.fraction ?? null) : null}
+      onPress={() => {
+        onRead(book.id, null, isFinished);
+      }}
+      {...(isStarted
+        ? {
+            onStartAgain: () => {
+              onRead(book.id, null, true);
+            },
+          }
+        : {})}
+    />
+  ) : hasAudio ? (
+    <APlayButton icon={HeadphonesFilled} says={listenLabel(heard.data)} onPress={listenToIt} />
+  ) : (
+    <Words tone="muted" isCentred>
+      {say('common.nothingInThisBookYetScanning')}
+    </Words>
+  );
+
+  const listenAction =
+    isReadable && hasAudio ? (
+      <ARoundAction icon={Headphones} says={listenLabel(heard.data)} onPress={listenToIt} />
+    ) : null;
+
+  const shareAction = mayShare ? (
+    <ARoundAction
+      icon={Share}
+      says={say('common.share')}
+      onPress={() => {
+        setSharing({ kind: 'book', book });
+      }}
+    />
+  ) : null;
+
+  const downloadAction = hasAudio ? (
+    <ADownloadToListen
+      isRound
+      kind="audiobook"
+      id={book.id}
+      title={book.title}
+      tracks={[]}
+      toKeep={() => ({ kind: 'audiobook', detail })}
+    />
+  ) : null;
+
+  const headline = (
+    <ARising>
+      <View style={styles.headline}>
+        {facts.length === 0 ? null : (
+          <Words size="lead" tone="muted" isCentred>
+            {facts.join(' · ')}
+          </Words>
+        )}
+        {places.map((place) => (
+          <Words key={place} tone="muted" isCentred>
+            {place}
+          </Words>
+        ))}
+      </View>
+    </ARising>
+  );
+
+  const shortHead = (
+    <ARising>
+      <View style={styles.short}>
+        <ABookCover
+          title={book.title}
+          cover={cover}
+          wide={(width - SCREEN_EDGE_DRAWN * 2) * SHORT_COVER_SHARE}
+          isSquare={isSquare}
+        />
+        <View style={styles.shortSaid}>
+          <Words size="heading" lines={3}>
+            {book.title}
+          </Words>
+          {facts.length === 0 ? null : <Words tone="muted">{facts.join(' · ')}</Words>}
+          {places.map((place) => (
+            <Words key={place} size="small" tone="muted">
+              {place}
+            </Words>
+          ))}
+        </View>
+      </View>
+    </ARising>
+  );
+
+  const doing = (
+    <ARising turn={1}>
+      <View style={styles.doing}>
+        {primary}
+        <View style={styles.actions}>
+          {listenAction}
+          {shareAction}
+          {downloadAction}
+        </View>
+      </View>
+    </ARising>
+  );
+
+  const hasChapters = ordered.length > 1 || toHear.length > 1;
+
+  const chapterLists = (
+    <>
+      {ordered.length > 1 ? (
+        <View style={styles.chapters}>
+          <Words size="heading">{say('common.chapters')}</Words>
+          {ordered.map((chapter) => {
+            const note = [
+              chapter.pageCount === null ? null : sayCount('common.count.pages', chapter.pageCount),
+              howFarInto(held.get(chapter.id), chapter.pageCount),
+            ]
+              .filter((part) => part !== null)
+              .join(' · ');
+
+            return (
+              <Button
+                key={chapter.id}
+                tone="bare"
+                label={say('common.readTitle', { title: chapter.title })}
+                onPress={() => {
+                  onRead(book.id, chapter.id, false);
+                }}
+              >
+                <View style={styles.chapter}>
+                  <View style={styles.title}>
+                    <Words lines={1}>{`${chapter.number.toString()}. ${chapter.title}`}</Words>
+                    {note === '' ? null : (
+                      <Words size="small" tone="muted">
+                        {note}
+                      </Words>
+                    )}
+                  </View>
+                </View>
+              </Button>
+            );
+          })}
+        </View>
+      ) : null}
+      {toHear.length > 1 ? (
+        <View style={styles.chapters}>
+          <Words size="heading">
+            {ordered.length > 1 ? say('phone.aBook.audiobookChapters') : say('common.chapters')}
+          </Words>
+          <TheChaptersToHear
+            book={book}
+            tracks={tracks}
+            saved={heard.data ?? null}
+            onListen={onListen}
+          />
+        </View>
+      ) : null}
+    </>
+  );
+
+  const about = (
+    <ABookAbout
+      bookId={book.id}
+      title={book.title}
+      author={book.authors?.[0] ?? null}
+      overview={book.overview}
+      rating={<TheStars subject={{ bookId: book.id }} isInline />}
+      {...(onAskAbout === undefined ? {} : { onAsk: onAskAbout })}
+    />
+  );
+
+  const afterAbout = <APluginPanels on="book" subjectId={bookId} />;
+
+  const rest = (
+    <>
+      {chapterLists}
+      {hasChapters ? <AHairline /> : null}
+      <View style={styles.about}>
+        <Words size="heading">{say('common.about')}</Words>
+        {about}
+      </View>
+      {afterAbout}
+    </>
+  );
+
+  const sharingSheet = (
+    <AShareSheet
+      subject={sharing}
+      onClose={() => {
+        setSharing(null);
+      }}
+    />
+  );
+
+  if (isSideBySide) {
+    return (
+      <GROUND.Provider value={tint}>
+        <Screen
+          scrolls
+          title={book.title}
+          onBack={onBack}
+          aside={{
+            apart: BETWEEN,
+            wide: SIDE,
+            drawn: (
+              <View style={styles.side}>
+                <ARising>
+                  <View style={styles.named}>
+                    <ABookCover
+                      title={book.title}
+                      cover={cover}
+                      wide={Math.min(SIDE, isSquare ? coverTall : (coverTall * 2) / 3)}
+                      isSquare={isSquare}
+                    />
+                    <View style={styles.said}>
+                      <Words size="title" lines={3} isCentred>
+                        {book.title}
+                      </Words>
+                      {byline === null ? null : (
+                        <Words size="lead" lines={2} isCentred>
+                          {byline}
+                        </Words>
+                      )}
+                      {details.length === 0 ? null : (
+                        <Words size="small" tone="muted" isCentred>
+                          {details.join(' · ')}
+                        </Words>
+                      )}
+                    </View>
+                  </View>
+                </ARising>
+                <ARising turn={1}>
+                  <View style={styles.going}>
+                    {primary}
+                    {places.map((place) => (
+                      <Words key={place} size="small" tone="muted" isCentred>
+                        {place}
+                      </Words>
+                    ))}
+                  </View>
+                </ARising>
+                <ARising turn={2}>
+                  <View style={styles.actions}>
+                    {listenAction}
+                    {shareAction}
+                    {downloadAction}
+                  </View>
+                </ARising>
+              </View>
+            ),
+          }}
+          {...(tint === null ? {} : { behind: <ATintedGround tint={tint} /> })}
+        >
+          {rest}
+          {sharingSheet}
+        </Screen>
+      </GROUND.Provider>
+    );
+  }
 
   return (
     <GROUND.Provider value={tint}>
@@ -176,178 +475,25 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
         scrolls
         title={book.title}
         onBack={onBack}
-        head={
-          <ABookHead
-            title={book.title}
-            cover={cover}
-            {...(tint === null ? {} : { ground: tint })}
-          />
-        }
+        {...(isShort
+          ? {}
+          : {
+              head: (
+                <ABookHead
+                  title={book.title}
+                  cover={cover}
+                  isSquare={isSquare}
+                  {...(tint === null ? {} : { ground: tint })}
+                />
+              ),
+            })}
         {...(tint === null ? {} : { behind: <ATintedGround tint={tint} /> })}
       >
-        <ARising>
-          <View style={styles.headline}>
-            {facts.length === 0 ? null : (
-              <Words size="lead" tone="muted" isCentred>
-                {facts.join(' · ')}
-              </Words>
-            )}
-            {where === null ? null : (
-              <Words tone="muted" isCentred>
-                {isFinished ? say('common.finished') : describeReadingPlace(where)}
-              </Words>
-            )}
-            {partway === undefined ? null : (
-              <Words tone="muted" isCentred>
-                {partway.detail}
-              </Words>
-            )}
-          </View>
-        </ARising>
-
-        <ARising turn={1}>
-          <View style={styles.doing}>
-            {isReadable ? (
-              <APlayButton
-                icon={BookOpenFilled}
-                says={
-                  isStarted
-                    ? say('common.continueReading')
-                    : isFinished
-                      ? say('common.readAgain')
-                      : say('common.read')
-                }
-                watched={isStarted ? (where.fraction ?? null) : null}
-                onPress={() => {
-                  onRead(book.id, null, isFinished);
-                }}
-                {...(isStarted
-                  ? {
-                      onStartAgain: () => {
-                        onRead(book.id, null, true);
-                      },
-                    }
-                  : {})}
-              />
-            ) : hasAudio ? (
-              <APlayButton
-                icon={HeadphonesFilled}
-                says={listenLabel(heard.data)}
-                onPress={listenToIt}
-              />
-            ) : (
-              <Words tone="muted" isCentred>
-                {say('common.nothingInThisBookYetScanning')}
-              </Words>
-            )}
-
-            <View style={styles.actions}>
-              {isReadable && hasAudio ? (
-                <ARoundAction
-                  icon={Headphones}
-                  says={listenLabel(heard.data)}
-                  onPress={listenToIt}
-                />
-              ) : null}
-              {mayShare ? (
-                <ARoundAction
-                  icon={Share}
-                  says={say('common.share')}
-                  onPress={() => {
-                    setSharing({ kind: 'book', book });
-                  }}
-                />
-              ) : null}
-            </View>
-
-            {hasAudio ? (
-              <ADownloadToListen
-                kind="audiobook"
-                id={book.id}
-                title={book.title}
-                tracks={[]}
-                toKeep={() => ({ kind: 'audiobook', detail })}
-              />
-            ) : null}
-          </View>
-        </ARising>
-
+        {isShort ? shortHead : headline}
+        {doing}
         <AHairline />
-
-        <ABookAbout
-          bookId={book.id}
-          title={book.title}
-          author={book.authors?.[0] ?? null}
-          overview={book.overview}
-          {...(onAskAbout === undefined ? {} : { onAsk: onAskAbout })}
-        />
-
-        <TheStars subject={{ bookId: book.id }} />
-
-        {ordered.length > 1 ? (
-          <View style={styles.chapters}>
-            <Words size="heading">{say('common.chapters')}</Words>
-            {ordered.map((chapter) => {
-              const note = [
-                chapter.pageCount === null
-                  ? null
-                  : sayCount('common.count.pages', chapter.pageCount),
-                howFarInto(held.get(chapter.id), chapter.pageCount),
-              ]
-                .filter((part) => part !== null)
-                .join(' · ');
-
-              return (
-                <Button
-                  key={chapter.id}
-                  tone="bare"
-                  label={say('common.readTitle', { title: chapter.title })}
-                  onPress={() => {
-                    onRead(book.id, chapter.id, false);
-                  }}
-                >
-                  <View style={styles.chapter}>
-                    <View style={styles.title}>
-                      <Words lines={1}>{`${chapter.number.toString()}. ${chapter.title}`}</Words>
-                      {note === '' ? null : (
-                        <Words size="small" tone="muted">
-                          {note}
-                        </Words>
-                      )}
-                    </View>
-                  </View>
-                </Button>
-              );
-            })}
-          </View>
-        ) : null}
-        {toHear.length > 1 ? (
-          <View style={styles.chapters}>
-            <Words size="heading">
-              {ordered.length > 1 ? say('phone.aBook.audiobookChapters') : say('common.chapters')}
-            </Words>
-            {toHear.map((chapter, at) => (
-              <AChapterToHear
-                key={`${at.toString()}:${chapter.title}`}
-                title={chapter.title}
-                at={at}
-                lasts={chapter.bookEndSeconds - chapter.bookStartSeconds}
-                isCurrent={isThisBook && at === chapterPlaying}
-                onListen={(from) => {
-                  startAtChapter(thePhonesAudiobookPlayer(), book, tracks, from);
-                  onListen();
-                }}
-              />
-            ))}
-          </View>
-        ) : null}
-        <APluginPanels on="book" subjectId={bookId} />
-        <AShareSheet
-          subject={sharing}
-          onClose={() => {
-            setSharing(null);
-          }}
-        />
+        {rest}
+        {sharingSheet}
       </Screen>
     </GROUND.Provider>
   );

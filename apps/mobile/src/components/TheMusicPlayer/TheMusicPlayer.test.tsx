@@ -1,4 +1,5 @@
 import { act, render, userEvent } from '@testing-library/react-native';
+import { Dimensions } from 'react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
@@ -9,6 +10,7 @@ import { aWatchPartyStateWith } from '@ValenceClient/testing/aWatchPartyStateWit
 import { setListeningParty } from '@ValenceClient/party/listeningParty';
 import { TheMusicPlayer } from './TheMusicPlayer';
 import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
+import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
 
 jest.mock('@ValenceMobile/hooks/usePictureLights', () => {
   const { usePictureLights: actual } = jest.requireActual<{
@@ -18,12 +20,22 @@ jest.mock('@ValenceMobile/hooks/usePictureLights', () => {
   return { usePictureLights: jest.fn(actual) };
 });
 
+jest.mock('@ValenceMobile/hooks/useIsShortScreen', () => ({
+  useIsShortScreen: jest.fn(() => false),
+}));
+
+const UPRIGHT = Dimensions.get('window');
+
+const WIDE = { width: 1194, height: 834, scale: 2, fontScale: 2 };
+
 beforeEach(() => {
   installPlatform(aFakePlatform());
+  jest.mocked(useIsShortScreen).mockReturnValue(false);
 });
 
 afterEach(() => {
   setListeningParty(null);
+  Dimensions.set({ window: UPRIGHT, screen: UPRIGHT });
 });
 
 const aPlayer = (onArtist = jest.fn(), onAlbum = jest.fn()) => (
@@ -139,5 +151,86 @@ describe('TheMusicPlayer', () => {
     await userEvent.press(drawn.getByLabelText('Start a listening party'));
 
     expect(watchParty.open).toHaveBeenCalledWith(aTrack(1).id, 'listen', undefined);
+  });
+
+  it('greys the lyrics out for a song that has none', async () => {
+    await act(() => {
+      thePhonesMusicPlayer().stop();
+      thePhonesMusicPlayer().play([aTrack(1)], 0);
+    });
+    const drawn = await render(aPlayer(), { wrapper: CacheScope });
+
+    expect(drawn.getByRole('button', { name: 'Lyrics' }).props.accessibilityState).toMatchObject({
+      disabled: true,
+    });
+  });
+
+  it('lets the lyrics be opened for a song that has some', async () => {
+    const asked = jest
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(() => new Promise<Response>(() => undefined));
+
+    await act(() => {
+      thePhonesMusicPlayer().stop();
+      thePhonesMusicPlayer().play([aTrack(1, { hasLyrics: true })], 0);
+    });
+    try {
+      const drawn = await render(aPlayer(), { wrapper: CacheScope });
+
+      expect(drawn.getByRole('button', { name: 'Lyrics' }).props.accessibilityState).toMatchObject({
+        disabled: false,
+      });
+    } finally {
+      asked.mockRestore();
+    }
+  });
+
+  it('gives a short screen’s foot to the queue, all but the round buttons, until the cover is asked back', async () => {
+    jest.mocked(useIsShortScreen).mockReturnValue(true);
+    await act(() => {
+      thePhonesMusicPlayer().stop();
+      thePhonesMusicPlayer().play([aTrack(1), aTrack(2)], 0, { isOrdered: true });
+    });
+    const drawn = await render(aPlayer(), { wrapper: CacheScope });
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Queue' }));
+
+    expect(drawn.queryByRole('button', { name: /^(Play|Pause)$/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: 'Shuffle' })).toBeNull();
+    expect(drawn.queryByRole('button', { name: 'Repeat all' })).toBeNull();
+    expect(drawn.getByRole('button', { name: 'Lyrics' })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Queue' })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Devices' })).toBeTruthy();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Show the cover' }));
+
+    expect(drawn.getByRole('button', { name: /^(Play|Pause)$/u })).toBeTruthy();
+  });
+
+  it('keeps the play button beside the queue on a screen that is not short', async () => {
+    await act(() => {
+      thePhonesMusicPlayer().stop();
+      thePhonesMusicPlayer().play([aTrack(1), aTrack(2)], 0, { isOrdered: true });
+    });
+    const drawn = await render(aPlayer(), { wrapper: CacheScope });
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Queue' }));
+
+    expect(drawn.getByRole('button', { name: /^(Play|Pause)$/u })).toBeTruthy();
+  });
+
+  it('stands the queue beside the player from the start and draws the round buttons once when held wide', async () => {
+    Dimensions.set({ window: WIDE, screen: WIDE });
+    await act(() => {
+      thePhonesMusicPlayer().stop();
+      thePhonesMusicPlayer().play([aTrack(1), aTrack(2)], 0, { isOrdered: true });
+    });
+    const drawn = await render(aPlayer(), { wrapper: CacheScope });
+
+    expect(drawn.getAllByRole('button', { name: 'Queue' })).toHaveLength(1);
+    expect(drawn.getByRole('button', { name: 'Queue' }).props.accessibilityState).toMatchObject({
+      selected: true,
+    });
+    expect(drawn.getByRole('button', { name: 'Clear Up Next' })).toBeTruthy();
   });
 });

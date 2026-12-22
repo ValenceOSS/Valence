@@ -22,6 +22,8 @@ const STAR = 26;
 
 const SMALL_STAR = 18;
 
+const INLINE_STAR = 20;
+
 const WAVE_STEP = 70;
 
 const styles = StyleSheet.create({
@@ -42,6 +44,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 2 },
   star: { padding: 3 },
   whole: { alignSelf: 'stretch', gap: 20 },
+  inline: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 20 },
   count: { fontFamily: FONTS.sans.regular, fontSize: 14 },
 });
 
@@ -52,8 +55,9 @@ const styles = StyleSheet.create({
  * average with the average and how many rated it.
  *
  * @param subject - What is being rated: a title, a programme or a book.
+ * @param isInline - Whether it sits in a line beside another rating, smaller and with no headings.
  */
-const TheStars = ({ subject }: TheStarsProps) => {
+const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
   const colours = useTheColours();
   const watching = useWatchingProfile();
   const given = useStars(watching, subject);
@@ -64,13 +68,34 @@ const TheStars = ({ subject }: TheStarsProps) => {
   const [wave, setWave] = useState({ to: 0, times: 0 });
 
   return (
-    <View style={styles.whole}>
+    <View style={isInline ? styles.inline : styles.whole}>
       <View style={styles.group}>
-        <Text style={[styles.label, { color: colours.text }]}>
-          {say('phone.theStars.personalRating')}
-        </Text>
+        {isInline ? null : (
+          <Text style={[styles.label, { color: colours.text }]}>
+            {say('phone.theStars.personalRating')}
+          </Text>
+        )}
 
-        <View style={[styles.row, styles.personal]}>
+        <View
+          style={[styles.row, styles.personal]}
+          accessible
+          accessibilityRole="adjustable"
+          accessibilityLabel={say('phone.theStars.personalRating')}
+          accessibilityValue={{
+            text:
+              given === null
+                ? say('phone.theStars.notRated')
+                : sayCount('common.count.stars', given),
+          }}
+          accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+          onAccessibilityAction={({ nativeEvent }) => {
+            const now = given ?? 0;
+            const next =
+              nativeEvent.actionName === 'increment' ? Math.min(now + 1, OUT_OF.length) : now - 1;
+
+            rate(subject, next < 1 ? null : next);
+          }}
+        >
           {OUT_OF.map((stars) => (
             <Button
               key={stars}
@@ -93,7 +118,7 @@ const TheStars = ({ subject }: TheStarsProps) => {
                   isLit={given !== null && stars <= given}
                   wave={stars <= wave.to ? wave.times : 0}
                   delay={(stars - 1) * WAVE_STEP}
-                  size={STAR}
+                  size={isInline ? INLINE_STAR : STAR}
                   litColour={STAR_LIT}
                   restColour={colours.textMuted}
                 />
@@ -105,9 +130,11 @@ const TheStars = ({ subject }: TheStarsProps) => {
 
       {average === null || count === 0 ? null : (
         <View style={styles.group}>
-          <Text style={[styles.label, { color: colours.text }]}>
-            {say('screens.ratingPanel.household')}
-          </Text>
+          {isInline ? null : (
+            <Text style={[styles.label, { color: colours.text }]}>
+              {say('screens.ratingPanel.household')}
+            </Text>
+          )}
 
           <View style={styles.household}>
             <View accessibilityLabel={`${average.toFixed(1)} / 5`}>

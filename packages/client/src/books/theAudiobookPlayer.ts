@@ -4,6 +4,7 @@ import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
 import { heardLast } from '@ValenceClient/books/heardLast';
+import { playersReplaced } from '@ValenceClient/players/playersReplaced';
 import { listeningKept } from '@ValenceClient/books/listeningKept';
 import { takeTurns } from '@ValenceClient/books/takeTurns';
 import { watchNowListening } from '@ValenceClient/books/watchNowListening';
@@ -80,7 +81,8 @@ const theAudiobookPlayer = (): AudiobookPlayer => {
 
 /**
  * Forgets the client's audiobook player, closing whatever it was playing, so somebody signing out
- * leaves nothing talking and a test starts from nothing.
+ * leaves nothing talking and a test starts from nothing, and tells whatever reads it to read the
+ * next one instead.
  */
 const forgetTheAudiobookPlayer = (): void => {
   stopTakingTurns?.();
@@ -92,6 +94,7 @@ const forgetTheAudiobookPlayer = (): void => {
   releaseTheAudio?.();
   releaseTheAudio = null;
   heardLast.forget();
+  playersReplaced.tell();
 };
 
 /**

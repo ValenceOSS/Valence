@@ -12,12 +12,11 @@ import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
  * @returns What plays a station.
  */
 const usePlayStation = () => {
-  const player = theMusicPlayer();
   const cache = useQueryClient();
 
   return useCallback(
     (station: RadioStation) => {
-      player.playStation({
+      theMusicPlayer().playStation({
         key: station.key,
         name: station.name,
         logoUrl: station.logoUrl,
@@ -29,7 +28,7 @@ const usePlayStation = () => {
         cache.invalidateQueries({ queryKey: radioQueries.mine().queryKey }),
       );
     },
-    [player, cache],
+    [cache],
   );
 };
 

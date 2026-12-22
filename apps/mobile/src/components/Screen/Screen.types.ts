@@ -7,6 +7,12 @@ type ScreenRows = {
   apart?: number;
 };
 
+type ScreenAside = {
+  drawn: ReactNode;
+  wide: number;
+  apart: number;
+};
+
 type ScreenProps = {
   children: ReactNode;
   head?: ReactNode;
@@ -21,12 +27,14 @@ type ScreenProps = {
   holdsStillWhileItFits?: boolean;
   onBack?: () => void;
   goesBackDown?: boolean;
+  risesBesideTheArrow?: boolean;
   onScrolled?: (isScrolled: boolean) => void;
   showing?: { name: string; at: number };
   onScrolledTo?: (y: number) => void;
   startsAt?: number;
   rows?: ScreenRows;
   afterRows?: ReactNode;
+  aside?: ScreenAside;
 };
 
-export type { ScreenProps, ScreenRows };
+export type { ScreenAside, ScreenProps, ScreenRows };

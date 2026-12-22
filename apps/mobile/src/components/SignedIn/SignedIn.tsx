@@ -80,6 +80,8 @@ import { TheLibrary } from '@ValenceMobile/components/TheLibrary/TheLibrary';
 import { TheCalendar } from '@ValenceMobile/components/TheCalendar/TheCalendar';
 import { TheSearch } from '@ValenceMobile/components/TheSearch/TheSearch';
 import { TheTabs } from '@ValenceMobile/components/TheTabs/TheTabs';
+import { TheVideoRemoteBeside } from '@ValenceMobile/components/SignedIn/components/TheVideoRemoteBeside/TheVideoRemoteBeside';
+import { useBesideTheTabs } from '@ValenceMobile/hooks/useBesideTheTabs';
 import { UnderThePlayer } from '@ValenceMobile/components/SignedIn/components/UnderThePlayer/UnderThePlayer';
 import { CARDS_ARE_SHEETS } from '@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS';
 import { APageStack } from '@ValenceMobile/components/APageStack/APageStack';
@@ -133,10 +135,11 @@ const styles = StyleSheet.create({
 });
 
 /**
- * Whether a page is drawn as a card — a film, a programme, a book, somebody in them, something to
- * ask for, or the account and the pages it opens — which opening another card from replaces rather
- * than stacks over, remembering it so the way back steps back to it, while one drag down closes the
- * whole run of them. Opening one the run has already shown steps back to it.
+ * Whether a page is drawn as a card — a film, a programme, somebody in them, something to ask for,
+ * or the account and the pages it opens — which opening another card from replaces rather than
+ * stacks over, remembering it so the way back steps back to it, while one drag down closes the
+ * whole run of them. Opening one the run has already shown steps back to it. A book is a page, as
+ * an album is, so the player it opens rises over it rather than over a card.
  *
  * @param page - The page.
  * @returns Whether it is a card.
@@ -146,7 +149,6 @@ const isACard = (page: APage): boolean =>
   page.kind === 'show' ||
   page.kind === 'series' ||
   page.kind === 'asking' ||
-  page.kind === 'book' ||
   page.kind === 'person' ||
   page.kind === 'me' ||
   page.kind === 'inbox' ||
@@ -308,6 +310,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   const [carriedOn, setCarriedOn] = useState(0);
   const inbox = useQuery(notificationQueries.inbox());
   const [tabsHigh, setTabsHigh] = useState(0);
+  const beside = useBesideTheTabs();
   const settingUp = useQuery(householdQueries.onboarding());
   const asksWhoIsWatching = useServerHas('profiles.chosenPerSession') !== false;
   const choice = useProfileChoice(asksWhoIsWatching ? (session.data?.id ?? null) : null);
@@ -1134,13 +1137,14 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
         onBarHeight={setTabsHigh}
         above={
           <View style={styles.above}>
-            <AVideoRemoteBar onOpen={toTheVideoRemote} />
-            <TheNowPlayingBar onOpen={openWhatIsHeard} isRoomOnly />
+            {beside === null ? <AVideoRemoteBar onOpen={toTheVideoRemote} /> : null}
+            {beside === null ? <TheNowPlayingBar onOpen={openWhatIsHeard} isRoomOnly /> : null}
           </View>
         }
       >
         {showing}
       </TheTabs>
+      {beside === null ? null : <TheVideoRemoteBeside beside={beside} onOpen={toTheVideoRemote} />}
     </>
   );
 
@@ -1172,6 +1176,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
           <TheFloatingPlayer
             isShown={pages.length === 0 || MUSIC_PAGES.has(pages.at(-1)?.kind ?? 'playing')}
             liftedBy={pages.length === 0 ? tabsHigh : 0}
+            beside={beside}
             onOpen={openWhatIsHeard}
           />
         </IS_SHUT_AWAY.Provider>

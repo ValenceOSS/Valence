@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
+import { useThePhonesAudiobookPlayer } from '@ValenceMobile/hooks/useThePhonesAudiobookPlayer';
 import { Animated, LayoutAnimation, PanResponder, Platform, StyleSheet, View } from 'react-native';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import * as Haptics from 'expo-haptics';
@@ -8,14 +10,12 @@ import { useWhatIsHeard } from '@ValenceClient/books/useWhatIsHeard';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { dismissDevice } from '@ValenceClient/video/controlledDevice';
 import { useVideoRemote } from '@ValenceClient/video/useVideoRemote';
-import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
 import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
 import { AMiniProgress } from '@ValenceMobile/components/AMiniProgress/AMiniProgress';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
@@ -81,19 +81,23 @@ type Kept = { device: ControlledDevice; watching: VideoNowWatching | null };
  * controls nothing.
  *
  * What the phone itself is playing comes first, so while music or a book has the bar beneath, this
- * shrinks to a pill naming the television, which still opens the remote. It eases in and out, and
+ * shrinks to a pill naming the television, which still opens the remote; beside the tabs it has a
+ * place of its own and stays whole. It eases in and out, and
  * changes between the two, rather than jumping. Swiping it down puts the remote away without
  * stopping the film, and the television is then left alone until it has properly stopped; a screen
  * reader offers the same as an action.
  *
  * @param onOpen - Told to open the whole remote.
+ * @param isBeside - Whether it sits beside the tabs rather than above them.
  */
-const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
+const AVideoRemoteBar = ({ onOpen, isBeside = false }: AVideoRemoteBarProps) => {
   const colours = useTheColours();
   const isStill = usePrefersStillness();
   const { device, watching, positionSeconds, send } = useVideoRemote();
-  const heard = useWhatIsHeard(thePhonesAudiobookPlayer(), thePhonesMusicPlayer());
-  const shape: Shape | null = device === null ? null : heard === null ? 'bar' : 'pill';
+  const bookPlayer = useThePhonesAudiobookPlayer();
+  const musicPlayer = useThePhonesMusicPlayer();
+  const heard = useWhatIsHeard(bookPlayer, musicPlayer);
+  const shape: Shape | null = device === null ? null : heard === null || isBeside ? 'bar' : 'pill';
   const [drawn, setDrawn] = useState<Shape | null>(shape);
   const [kept, setKept] = useState<Kept | null>(device === null ? null : { device, watching });
   const [slid] = useState(() => new Animated.Value(0));
