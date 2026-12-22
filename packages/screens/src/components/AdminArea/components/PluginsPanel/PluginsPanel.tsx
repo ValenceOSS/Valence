@@ -146,10 +146,13 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
         <Spinner center="area" label={say('screens.adminArea.pluginsPanel.readingThePlugins')} />
       ) : installed.data.plugins.length === 0 ? (
         <ErrorState
+          quiet
           size="compact"
+          icon={EmptyPuzzleIcon}
           title={say('screens.adminArea.pluginsPanel.noPluginsYet')}
           detail={say('screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis')}
           tryAgainLabel={say('screens.adminArea.pluginsPanel.browseAvailablePlugins')}
+          tryAgainIcon={EmptyPuzzleIcon}
           onTryAgain={() => {
             setTab('available');
           }}
