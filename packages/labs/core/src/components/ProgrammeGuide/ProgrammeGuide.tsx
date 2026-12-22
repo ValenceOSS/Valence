@@ -153,7 +153,7 @@ const ProgrammeGuide = ({
   return (
     <div
       className={cn(
-        'v-programme-guide relative isolate flex min-h-0 flex-col overflow-hidden bg-raised [--guide-bg:var(--color-raised)]',
+        'v-programme-guide @container relative isolate flex min-h-0 flex-col overflow-hidden bg-raised [--guide-bg:var(--color-raised)]',
         className,
       )}
     >
