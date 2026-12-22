@@ -23,7 +23,7 @@ const DownloadPoster = ({ downloadId, mediaId, isEpisode, hasKeptPoster }: Downl
     : artworkUrl(mediaId, 'poster', { isOfTitle: isEpisode, size: 'small' });
 
   return (
-    <span className="w-10 shrink-0 overflow-hidden rounded-[calc(6px*var(--round))] bg-wash">
+    <span className="w-10 shrink-0 overflow-hidden rounded-[calc(8px*var(--round))] bg-wash">
       {isMissing ? (
         <span className="block aspect-[2/3]" />
       ) : (

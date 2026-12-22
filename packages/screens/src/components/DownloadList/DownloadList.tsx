@@ -1,11 +1,12 @@
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bin as BinIcon, Download as DownloadIcon, Inbox as InboxIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
@@ -145,27 +146,32 @@ const DownloadList = () => {
 
   if (asked.isError) {
     return (
-      <ErrorState
-        size="compact"
-        title={say('screens.downloadList.yourDownloadsCouldNotBeRead')}
-        tryAgainLabel={say('common.tryAgain')}
-        tryingAgain={asked.isFetching}
-        onTryAgain={() => {
-          void asked.refetch();
-        }}
-      />
+      <Card look="well" padding="sm" className="flex flex-1 flex-col">
+        <ErrorState
+          size="compact"
+          className="flex-1"
+          title={say('screens.downloadList.yourDownloadsCouldNotBeRead')}
+          tryAgainLabel={say('common.tryAgain')}
+          tryingAgain={asked.isFetching}
+          onTryAgain={() => {
+            void asked.refetch();
+          }}
+        />
+      </Card>
     );
   }
 
   if (downloads.length === 0 && keptOnly.length === 0) {
     return (
-      <ErrorState
-        quiet
-        size="compact"
-        className="flex-1"
-        icon={DownloadIcon}
-        title={say('screens.downloadList.nothingPreparedYetAskForSomething')}
-      />
+      <Card look="well" padding="sm" className="flex flex-1 flex-col">
+        <ErrorState
+          quiet
+          size="compact"
+          className="flex-1"
+          icon={DownloadIcon}
+          title={say('screens.downloadList.nothingPreparedYetAskForSomething')}
+        />
+      </Card>
     );
   }
 
@@ -268,7 +274,7 @@ const DownloadList = () => {
   );
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       {isAnyPreparing ? (
         <Alert
           tone="quiet"
@@ -283,10 +289,13 @@ const DownloadList = () => {
 
       {groupBySeries(downloads).map((group) =>
         group.title === null ? (
-          <Fragment key={group.items[0]?.id}>{rowsOf(group.items)}</Fragment>
+          <Card key={group.items[0]?.id} look="well" padding="sm">
+            {rowsOf(group.items)}
+          </Card>
         ) : (
           <Section
             key={group.title}
+            inset
             title={group.title}
             actions={
               <span className="text-xs text-muted tabular-nums">
@@ -303,39 +312,41 @@ const DownloadList = () => {
       )}
 
       {keptOnly.length === 0 ? null : (
-        <List inset>
-          {keptOnly.map((file) => (
-            <ListRow
-              key={file.downloadId}
-              inline
-              title={file.title}
-              media={
-                <DownloadPoster
-                  downloadId={file.downloadId}
-                  mediaId={file.mediaId}
-                  isEpisode={file.seriesId !== null}
-                  hasKeptPoster={file.hasPoster}
+        <Card look="well" padding="sm">
+          <List inset>
+            {keptOnly.map((file) => (
+              <ListRow
+                key={file.downloadId}
+                inline
+                title={file.title}
+                media={
+                  <DownloadPoster
+                    downloadId={file.downloadId}
+                    mediaId={file.mediaId}
+                    isEpisode={file.seriesId !== null}
+                    hasKeptPoster={file.hasPoster}
+                  />
+                }
+                description={[
+                  ...(file.seriesTitle === null ? [] : [file.seriesTitle]),
+                  ...factsOfADownload(null, file),
+                  describeHeld(file),
+                ].join(' · ')}
+              >
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  shape="pill"
+                  icon={BinIcon}
+                  label={say('common.removeTitleFromThisDevice', { title: file.title })}
+                  onClick={() => {
+                    setDeleting({ id: file.downloadId, title: file.title });
+                  }}
                 />
-              }
-              description={[
-                ...(file.seriesTitle === null ? [] : [file.seriesTitle]),
-                ...factsOfADownload(null, file),
-                describeHeld(file),
-              ].join(' · ')}
-            >
-              <Button
-                variant="ghost"
-                size="sm"
-                shape="pill"
-                icon={BinIcon}
-                label={say('common.removeTitleFromThisDevice', { title: file.title })}
-                onClick={() => {
-                  setDeleting({ id: file.downloadId, title: file.title });
-                }}
-              />
-            </ListRow>
-          ))}
-        </List>
+              </ListRow>
+            ))}
+          </List>
+        </Card>
       )}
 
       <AlertDialog

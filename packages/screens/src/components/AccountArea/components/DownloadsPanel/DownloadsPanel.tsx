@@ -46,15 +46,9 @@ const DownloadsPanel = () => {
         </Card>
       ) : null}
 
-      <Card look="well" padding="sm" className="flex min-h-0 flex-1 flex-col">
-        <DownloadList />
-      </Card>
+      <DownloadList />
 
-      {isKeepable && listening.here.length > 0 ? (
-        <Card look="well" padding="sm">
-          <KeptListeningList />
-        </Card>
-      ) : null}
+      {isKeepable && listening.here.length > 0 ? <KeptListeningList /> : null}
     </>
   );
 };

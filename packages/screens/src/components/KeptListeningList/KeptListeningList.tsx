@@ -4,6 +4,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
 import { startListening } from '@ValenceClient/books/startListening';
 import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
 import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
@@ -41,11 +42,7 @@ const KeptListeningList = () => {
   };
 
   return (
-    <section className="flex flex-col gap-1">
-      <header className="px-4 pt-1">
-        <h3 className="text-xs font-medium text-muted">{say('common.musicAndAudiobooks')}</h3>
-      </header>
-
+    <Section inset title={say('common.musicAndAudiobooks')}>
       <List inset>
         {shelf.here.map((kept) => {
           const standing = standingOfKeptListening(
@@ -122,7 +119,7 @@ const KeptListeningList = () => {
           );
         })}
       </List>
-    </section>
+    </Section>
   );
 };
 
