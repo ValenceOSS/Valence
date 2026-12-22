@@ -1,39 +1,40 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { LiveTvPage } from '@ValenceScreens/components/LiveTvPage/LiveTvPage';
+import { SHOWCASE_TUNING } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_TUNING';
 import { showcaseStillAt } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/showcaseStillAt';
 
 const HAVE_ENOUGH_DATA = 4;
 
 /**
- * The app's live TV page, its player holding a still of what is on as though it were playing, since the
- * landing has no stream to play and the player would otherwise say the channel sent nothing.
+ * The app's live TV page, its player holding a still of what is on as though it were playing, since
+ * the landing has no stream to play and the player would otherwise say the channel sent nothing.
+ * The still goes up as the player asks for its channel, once it is listening for pictures.
  */
 const LiveFeature = () => {
   const page = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const element = page.current;
-    const still = showcaseStillAt(Date.now());
-
-    if (element === null || still === null) {
-      return;
-    }
-
+  useLayoutEffect(() => {
     const showStill = () => {
-      element.querySelectorAll('video').forEach((video) => {
-        if (video.poster === '') {
+      const still = showcaseStillAt(Date.now());
+
+      page.current?.querySelectorAll('video').forEach((video) => {
+        if (still !== null) {
           video.poster = still;
-          Object.defineProperty(video, 'readyState', { value: HAVE_ENOUGH_DATA });
-          video.dispatchEvent(new Event('playing'));
         }
+
+        Object.defineProperty(video, 'readyState', {
+          configurable: true,
+          value: HAVE_ENOUGH_DATA,
+        });
+        video.dispatchEvent(new Event('playing'));
       });
     };
-    const watching = new MutationObserver(showStill);
 
-    showStill();
-    watching.observe(element, { childList: true, subtree: true });
+    window.addEventListener(SHOWCASE_TUNING, showStill);
 
-    return () => watching.disconnect();
+    return () => {
+      window.removeEventListener(SHOWCASE_TUNING, showStill);
+    };
   }, []);
 
   return (

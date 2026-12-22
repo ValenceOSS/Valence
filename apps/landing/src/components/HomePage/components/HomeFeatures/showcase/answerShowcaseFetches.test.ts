@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { answerShowcaseFetches } from './answerShowcaseFetches';
+import { SHOWCASE_TUNING } from './SHOWCASE_TUNING';
 
 const original = window.fetch;
 
@@ -40,8 +41,14 @@ describe('answerShowcaseFetches', () => {
   });
 
   it('leaves a preview or a channel being tuned to waiting, so their stills show', async () => {
+    const heard = vi.fn();
+
+    window.addEventListener(SHOWCASE_TUNING, heard);
     expect(await isAnswered('/api/media/one/preview')).toBe(false);
+    expect(heard).not.toHaveBeenCalled();
     expect(await isAnswered('/api/live/channels/one/watch')).toBe(false);
+    expect(heard).toHaveBeenCalledTimes(1);
+    window.removeEventListener(SHOWCASE_TUNING, heard);
   });
 
   it('passes on whatever is not for the server', async () => {

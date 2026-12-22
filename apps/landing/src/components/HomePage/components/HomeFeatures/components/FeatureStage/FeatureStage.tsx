@@ -4,20 +4,22 @@ import { cn } from '@ValenceUI/cn';
 import { DesktopShot } from '@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot';
 import { FeatureStill } from '@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/FeatureStill/FeatureStill';
 import { HOME_FEATURES } from '@ValenceLanding/components/HomePage/components/HomeFeatures/HOME_FEATURES';
+import type { ComponentType } from 'react';
+import type { RunningAppProps } from '@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/RunningApp/RunningApp.types';
 import type { FeatureStageProps } from './FeatureStage.types';
 
-const RunningApp = lazy(async () => {
-  const { RunningApp: Loaded } =
-    await import('@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/RunningApp/RunningApp');
-
-  return { default: Loaded };
-});
+const RunningApp = lazy<ComponentType<RunningAppProps>>(() =>
+  import('@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/RunningApp/RunningApp').then(
+    (module) => ({ default: module.RunningApp }),
+    () => ({ default: FeatureStill }),
+  ),
+);
 
 /**
  * One Mac window on dithered colours, showing the app's own page for a kind of thing Valence does,
  * as a picture or, where there is the room and the power for it, as the app itself, whose picture
- * holds its place until it has been fetched; as the kind changes the colours and the page fade across while
- * the window and its bar stay put.
+ * holds its place until it has been fetched and stays if it never is; as the kind changes the
+ * colours fade across while the window and its bar stay put.
  *
  * @param shown - The kind shown.
  * @param isAlone - Whether the window only ever shows this kind.

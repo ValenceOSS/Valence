@@ -6,7 +6,7 @@ const TONES = {
   back: 'bg-[var(--home-back)] [--brand-tile:var(--home-card)]',
   grey: cn(
     ON_GREY,
-    'bg-[var(--home-features)] [--brand-tile:color-mix(in_oklab,var(--home-back)_55%,transparent)]',
+    'bg-[var(--home-features)] [--brand-tile:color-mix(in_oklab,var(--color-on-scrim)_8%,transparent)]',
   ),
   light:
     'bg-[var(--home-light)] text-[var(--home-ink)] [--brand-tile:color-mix(in_oklab,var(--home-ink)_6%,transparent)] [--color-border:color-mix(in_oklab,var(--home-ink)_16%,transparent)] [--color-text-muted:color-mix(in_oklab,var(--home-ink)_60%,transparent)] [--color-text:var(--home-ink)] [--surface-active:color-mix(in_oklab,var(--home-ink)_14%,transparent)] [--surface-hover:color-mix(in_oklab,var(--home-ink)_8%,transparent)] [--surface-line:color-mix(in_oklab,var(--home-ink)_12%,transparent)]',

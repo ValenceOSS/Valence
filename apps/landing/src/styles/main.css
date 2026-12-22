@@ -22,13 +22,37 @@
   --color-phone-edge: #0b0b0d;
   --color-phone-glass: #16233f;
   --color-phone-floor: #0a0d16;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-loose: 2;
 }
 
 .landing-app-face {
   --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Clash Grotesk', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --sans: var(--font-sans);
+  --display: var(--font-display);
+  --round: calc(0.36 * var(--radius-scale) / 1.6);
   font-family: var(--font-body);
+}
+
+@supports (corner-shape: squircle) {
+  .landing-app-face {
+    --round: calc(0.5 * var(--radius-scale) / 1.6);
+  }
+
+  @layer base {
+    .landing-app-face :where([class^='v-'], [class*=' v-'], [class^='v-'] *, [class*=' v-'] *) {
+      corner-shape: squircle;
+    }
+
+    .landing-app-face
+      :where(.v-dot-pip, .v-dot-fill, .v-spinner, .v-spinner *, .v-radio-dot, .v-radio-pip) {
+      corner-shape: round;
+    }
+  }
 }
 
 .landing-app-face [class*='bg-[var(--frame-panel)]'] {
