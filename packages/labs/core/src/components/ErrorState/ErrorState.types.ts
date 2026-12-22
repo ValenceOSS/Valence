@@ -1,9 +1,11 @@
+import type { EmptyStateAction } from '@ValenceLabs/core/components/EmptyState/EmptyState.types';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
 type ErrorStateProps = {
   title: string;
   detail?: string | undefined;
   code?: string | undefined;
+  action?: EmptyStateAction | undefined;
   onTryAgain?: (() => void) | undefined;
   tryingAgain?: boolean | undefined;
   tryAgainLabel?: string | undefined;

@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Outlet } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { SplashProblem } from '@ValenceScreens/components/SplashProblem/SplashProblem';
 import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
 import { SetupWizard } from '@ValenceScreens/components/SetupWizard/SetupWizard';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
@@ -34,24 +35,20 @@ const App = () => {
   if (server.isPending || server.isError || status === null) {
     const hasFailed = server.isError || server.failureCount > 0;
 
-    return (
-      <SplashScreenWithBrand
-        failure={
-          hasFailed
-            ? {
-                title: say('common.valenceIsNotReachable'),
-                detail: say('common.theServerDidNotRespondCheck'),
-              }
-            : null
-        }
-        isTryingAgain={hasFailed && server.isFetching && server.isError}
-        onTryAgain={() => {
-          void server.refetch();
-        }}
-        hasMark={true}
-        marksPlace="valence-mark"
-      />
-    );
+    if (hasFailed) {
+      return (
+        <SplashProblem
+          title={say('common.valenceIsNotReachable')}
+          detail={say('common.theServerDidNotRespondCheck')}
+          tryingAgain={server.isFetching}
+          onTryAgain={() => {
+            void server.refetch();
+          }}
+        />
+      );
+    }
+
+    return <SplashScreenWithBrand failure={null} hasMark={true} marksPlace="valence-mark" />;
   }
 
   if (setup === 'running') {
