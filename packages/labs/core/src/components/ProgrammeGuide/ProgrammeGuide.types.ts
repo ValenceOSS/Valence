@@ -48,10 +48,16 @@ type GuideChannelCellProps = {
   onPress: () => void;
 };
 
+type LogoTone = 'dark' | 'light' | null;
+
+type LogoCanvas = Pick<CanvasRenderingContext2D, 'drawImage' | 'getImageData'>;
+
 export type {
   GuideChannel,
   GuideChannelCellProps,
   GuideProgramme,
   GuideProgrammeBlockProps,
   ProgrammeGuideProps,
+  LogoCanvas,
+  LogoTone,
 };

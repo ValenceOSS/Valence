@@ -64,10 +64,8 @@
   --guide-playing-shadow:
     0 1px 2px rgb(0 0 0/0.14),
     0 4px 14px -4px color-mix(in oklab, var(--color-accent) 55%, transparent);
-  --guide-logo-plate: var(--color-coal);
-  --guide-logo-ink: var(--color-white);
-  --guide-logo-ink-soft: rgb(255 255 255/0.6);
-  --guide-logo-shadow: drop-shadow(0 1px 2px rgb(0 0 0/0.35));
+  --guide-logo-plate-dark: light-dark(transparent, rgb(255 255 255/0.92));
+  --guide-logo-plate-light: light-dark(rgb(24 24 27/0.92), transparent);
   --guide-edge: inset 0 0 0 1px color-mix(in oklab, var(--color-text) 6%, transparent);
   --player-ink-soft: rgb(255 255 255/0.72);
   --player-scrim: linear-gradient(to top, rgb(0 0 0/0.85), rgb(0 0 0/0.45) 55%, transparent);

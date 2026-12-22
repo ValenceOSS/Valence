@@ -1,9 +1,15 @@
+import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { GuideChannelCellProps } from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types';
+import { toneOfLogo } from '@ValenceLabs/core/components/ProgrammeGuide/toneOfLogo';
+import type {
+  GuideChannelCellProps,
+  LogoTone,
+} from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types';
 
 /**
  * A channel at the start of a guide's row, as an entry in a list rather than a tile: its logo, or
- * its name where it has none, on the guide's own background, pressed to watch it. A wash shows
+ * its name where it has none or the logo won't load, on the guide's own background, pressed to
+ * watch it. A logo too dark or too light to be seen on the guide is set on a plate of the other. A wash shows
  * under it while the pointer is over it, the one playing is marked by a bar in the accent colour
  * at its leading edge, and one that won't play is dimmed.
  *
@@ -13,7 +19,10 @@ import type { GuideChannelCellProps } from '@ValenceLabs/core/components/Program
  * @param onPress - Told it was pressed.
  */
 const GuideChannelCell = ({ channel, isPlaying, label, onPress }: GuideChannelCellProps) => {
-  const logo = channel.logo === null || channel.logo === undefined ? null : channel.logo;
+  const [read, setRead] = useState<{ logo: string; tone: LogoTone | 'missing' } | null>(null);
+  const given = channel.logo === null || channel.logo === undefined ? null : channel.logo;
+  const tone = read !== null && read.logo === given ? read.tone : null;
+  const logo = tone === 'missing' ? null : given;
 
   return (
     <div
@@ -36,11 +45,22 @@ const GuideChannelCell = ({ channel, isPlaying, label, onPress }: GuideChannelCe
         {logo === null ? (
           <span className="min-w-0 truncate text-center text-sm font-semibold">{channel.name}</span>
         ) : (
-          <img
-            src={logo}
-            alt=""
-            className="size-full min-w-0 object-contain [filter:var(--guide-logo-shadow)]"
-          />
+          <span
+            data-tone={tone ?? undefined}
+            className="flex size-full min-w-0 items-center justify-center rounded-[calc(20px*var(--round))] data-[tone=dark]:bg-(--guide-logo-plate-dark) data-[tone=dark]:px-2 data-[tone=dark]:py-1.5 data-[tone=light]:bg-(--guide-logo-plate-light) data-[tone=light]:px-2 data-[tone=light]:py-1.5"
+          >
+            <img
+              src={logo}
+              alt=""
+              className="size-full min-w-0 object-contain"
+              onLoad={(event) => {
+                setRead({ logo, tone: toneOfLogo(event.currentTarget) });
+              }}
+              onError={() => {
+                setRead({ logo, tone: 'missing' });
+              }}
+            />
+          </span>
         )}
       </Button>
     </div>
