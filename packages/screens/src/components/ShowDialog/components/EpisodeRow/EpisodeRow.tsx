@@ -1,4 +1,4 @@
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import {
   Info as InfoIcon,
@@ -9,9 +9,10 @@ import {
   CircleCheck as CircleCheckFilledIcon,
   Play as PlayFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { WatchedBar } from '@ValenceUI/WatchedBar';
 import type { EpisodeRowProps } from './EpisodeRow.types';
 import { say } from '@ValenceI18n/say';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
@@ -39,26 +40,29 @@ const EpisodeRow = ({
 }: EpisodeRowProps) => (
   <div
     data-episode={episode.id}
-    className="group/episode relative z-10 flex flex-wrap items-center gap-x-3 gap-y-2 py-3"
+    className="group/episode relative flex flex-wrap items-center gap-x-3 gap-y-2 py-3"
   >
-    <Button
-      variant="bare"
-      size="none"
-      aria-label={
-        resumeSeconds === undefined
-          ? say('common.playTitle', { title: episode.title })
-          : say('common.resumeTitleFromResumeSeconds', {
-              title: episode.title,
-              resumeSeconds: formatDuration(resumeSeconds),
-            })
-      }
-      onClick={() => {
-        onPlay(episode, resumeSeconds ?? 0);
-      }}
-      className="flex min-w-[min(100%,24rem)] flex-1 basis-96 items-center gap-4 text-start"
-    >
+    <div className="relative flex min-w-[min(100%,24rem)] flex-1 basis-96 items-center gap-4 text-start">
+      <Button
+        variant="plain"
+        morph={false}
+        tooltip={false}
+        aria-label={
+          resumeSeconds === undefined
+            ? say('common.playTitle', { title: episode.title })
+            : say('common.resumeTitleFromResumeSeconds', {
+                title: episode.title,
+                resumeSeconds: formatDuration(resumeSeconds),
+              })
+        }
+        onClick={() => {
+          onPlay(episode, resumeSeconds ?? 0);
+        }}
+        className="absolute inset-0 z-10 rounded-[calc(20px*var(--round))]"
+      />
+
       <span className="flex w-28 shrink-0 flex-col gap-1.5 sm:w-36">
-        <span className="relative aspect-video w-full overflow-hidden rounded-lg bg-surface-raised ring-1 ring-line">
+        <span className="relative aspect-video w-full overflow-hidden rounded-[calc(20px*var(--round))] bg-wash ring-1 ring-border">
           {!episode.hasBackdrop ? null : (
             <img
               src={artworkUrl(episode.id, 'backdrop', { size: 'small' })}
@@ -68,7 +72,7 @@ const EpisodeRow = ({
             />
           )}
 
-          <span className="absolute inset-0 flex items-center justify-center bg-shade/40 opacity-0 transition-opacity group-hover/episode:opacity-100">
+          <span className="absolute inset-0 flex items-center justify-center bg-void/40 opacity-0 transition-opacity group-hover/episode:opacity-100">
             <Icon of={PlayFilledIcon} size={20} tone="scrim" />
           </span>
 
@@ -84,7 +88,15 @@ const EpisodeRow = ({
         </span>
 
         {watchedFraction === undefined || watchedFraction <= 0 || watchedFraction >= 1 ? null : (
-          <WatchedBar watched={watchedFraction} />
+          <Progress
+            thin
+            full
+            value={watchedFraction}
+            max={1}
+            label={say('ui.watchedBar.valueWatched', {
+              value: Math.round(watchedFraction * 100).toString(),
+            })}
+          />
         )}
       </span>
 
@@ -92,7 +104,7 @@ const EpisodeRow = ({
         <span className="truncate text-sm font-medium text-text">
           {numberedEpisodeTitle(episode.title, episode.episodeNumber, episode.episodeNumberEnd)}
         </span>
-        <span className="font-body text-xs text-text-muted">
+        <span className="text-xs text-muted">
           {formatDuration(episode.durationSeconds)}
           {airs === undefined || airs === '' ? '' : ` · ${airs}`}
           {resumeSeconds === undefined
@@ -100,48 +112,38 @@ const EpisodeRow = ({
             : ` · ${say('common.durationIn', { duration: formatDuration(resumeSeconds) })}`}
         </span>
       </span>
-    </Button>
+    </div>
 
     {onMarkWatched === undefined && onInspect === undefined ? null : (
-      <span className="ms-auto flex shrink-0 items-center">
-        {onMarkWatched === undefined ? null : (
-          <Button
-            variant={(watchedFraction ?? 0) >= 1 ? 'secondary' : 'confirm'}
-            size="md"
-            isIconOnly
-            {...(onInspect === undefined ? {} : { joins: 'next' as const })}
-            label={
-              (watchedFraction ?? 0) >= 1
-                ? say('common.markTitleAsUnwatched', { title: episode.title })
-                : say('common.markTitleAsWatched', { title: episode.title })
-            }
-            isActive={(watchedFraction ?? 0) >= 1}
-            onClick={() => {
-              onMarkWatched(episode, (watchedFraction ?? 0) < 1);
-            }}
-          >
-            <Icon
-              of={(watchedFraction ?? 0) >= 1 ? CircleCheckFilledIcon : CircleCheckIcon}
-              size={16}
+      <span className="relative z-20 ms-auto flex shrink-0 items-center">
+        <ButtonGroup label={say('common.aboutTitle', { title: episode.title })}>
+          {onMarkWatched === undefined ? null : (
+            <Button
+              variant={(watchedFraction ?? 0) >= 1 ? 'secondary' : 'primary'}
+              icon={(watchedFraction ?? 0) >= 1 ? CircleCheckFilledIcon : CircleCheckIcon}
+              label={
+                (watchedFraction ?? 0) >= 1
+                  ? say('common.markTitleAsUnwatched', { title: episode.title })
+                  : say('common.markTitleAsWatched', { title: episode.title })
+              }
+              pressed={(watchedFraction ?? 0) >= 1}
+              onClick={() => {
+                onMarkWatched(episode, (watchedFraction ?? 0) < 1);
+              }}
             />
-          </Button>
-        )}
+          )}
 
-        {onInspect === undefined ? null : (
-          <Button
-            variant="secondary"
-            size="md"
-            isIconOnly
-            {...(onMarkWatched === undefined ? {} : { joins: 'previous' as const })}
-            className={onMarkWatched === undefined ? '' : 'border-s-0'}
-            label={say('common.aboutTitle', { title: episode.title })}
-            onClick={() => {
-              onInspect(episode);
-            }}
-          >
-            <Icon of={InfoIcon} size={16} />
-          </Button>
-        )}
+          {onInspect === undefined ? null : (
+            <Button
+              variant="secondary"
+              icon={InfoIcon}
+              label={say('common.aboutTitle', { title: episode.title })}
+              onClick={() => {
+                onInspect(episode);
+              }}
+            />
+          )}
+        </ButtonGroup>
       </span>
     )}
   </div>

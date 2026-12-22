@@ -510,7 +510,7 @@ const AskableDialog = ({
           {
             id: 'trailer',
             label: say('common.watchTheTrailer'),
-            icon: <Icon of={SquarePlayIcon} size={20} />,
+            icon: SquarePlayIcon,
             onChoose: () => {
               setIsWatchingTrailer(true);
             },
@@ -521,7 +521,7 @@ const AskableDialog = ({
           {
             id: 'sources',
             label: say('common.sources'),
-            icon: <Icon of={ListVideoIcon} size={20} />,
+            icon: ListVideoIcon,
             onChoose: streaming.openPicker,
           },
         ]
@@ -531,7 +531,7 @@ const AskableDialog = ({
           {
             id: 'request',
             label: requestAction.label,
-            icon: <Icon of={PlusIcon} size={20} />,
+            icon: PlusIcon,
             isDisabled: requestAction.isDisabled === true || requestAction.isLoading === true,
             onChoose: () => {
               requestAction.onChoose?.();
@@ -544,7 +544,7 @@ const AskableDialog = ({
           {
             id: 'request-here',
             label: say('common.requestHere'),
-            icon: <Icon of={PlusIcon} size={20} />,
+            icon: PlusIcon,
             isDisabled: !isReady || isAsking,
             onChoose: () => {
               ask(askingFor(title, seasons, releaseTypes, followsNew, bookFormats, isWholeSeries));
@@ -579,7 +579,7 @@ const AskableDialog = ({
           .map((server) => ({
             id: `ask-${server.id}`,
             label: say('common.askName', { name: server.name }),
-            icon: <Icon of={SendIcon} size={20} />,
+            icon: SendIcon,
             isDisabled: !isReady || askingElsewhere === server.id,
             onChoose: () => {
               setAskingElsewhere(server.id);
@@ -607,7 +607,7 @@ const AskableDialog = ({
           {
             id: 'cancel',
             label: say('common.cancelRequest'),
-            icon: <Icon of={CircleXIcon} size={20} />,
+            icon: CircleXIcon,
             onChoose: () => {
               setIsCancelling(true);
             },
@@ -699,7 +699,7 @@ const AskableDialog = ({
           <RoundActions
             label={say('screens.askableDialog.moreToDoWithThis')}
             actions={actions}
-            isCompact
+
             className="md:ms-auto"
           />
         )}

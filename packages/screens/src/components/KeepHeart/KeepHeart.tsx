@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { Heart as HeartIcon } from '@keyline-icons/react';
 import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { KeepHeartProps } from './KeepHeart.types';
 
 /**

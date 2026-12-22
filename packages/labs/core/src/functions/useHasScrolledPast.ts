@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { scrollerAbove } from '@ValenceUI/scrollerAbove';
+import { scrollerAbove } from '@ValenceLabs/core/functions/scrollerAbove';
 
 /**
  * Whether something has been scrolled up out of sight, for anything that should appear only once it

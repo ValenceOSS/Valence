@@ -4,7 +4,7 @@ import { ChevronUp as ChevronUpIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
-import { useHasScrolledPast } from '@ValenceUI/useHasScrolledPast';
+import { useHasScrolledPast } from '@ValenceLabs/core/functions/useHasScrolledPast';
 import { usePortalContainer } from '@ValenceUI/usePortalContainer';
 import type { BackToTopProps } from './BackToTop.types';
 import { say } from '@ValenceI18n/say';

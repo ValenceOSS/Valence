@@ -12,8 +12,12 @@ import {
   Info as InfoIcon,
   Share as ShareIcon,
   X as XIcon,
+  Heart as HeartIcon,
 } from '@keyline-icons/react';
-import { BookOpen as BookOpenFilledIcon } from '@keyline-icons/react/fill';
+import {
+  BookOpen as BookOpenFilledIcon,
+  Heart as HeartFilledIcon,
+} from '@keyline-icons/react/fill';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
@@ -23,14 +27,13 @@ import { Icon } from '@ValenceUI/Icon';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { Skeleton } from '@ValenceUI/Skeleton';
 import { ReadMore } from '@ValenceUI/ReadMore';
-import { useHasScrolledPast } from '@ValenceUI/useHasScrolledPast';
+import { useHasScrolledPast } from '@ValenceLabs/core/functions/useHasScrolledPast';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { RatingPanel } from '@ValenceScreens/components/RatingPanel/RatingPanel';
 import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
 import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
 import { listenLabel } from '@ValenceClient/books/listenLabel';
-import { KeepHeart } from '@ValenceScreens/components/KeepHeart/KeepHeart';
 import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
 import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
 import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
@@ -51,7 +54,7 @@ import { PutAsideDialog } from './components/PutAsideDialog/PutAsideDialog';
 import { useBookStandings } from '@ValenceClient/books/useBookStandings';
 import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import type { Book } from '@ValenceContracts/schemas/Book';
-import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
+import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundActions.types';
 import type { BookDialogProps } from './BookDialog.types';
 import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
 import { fullerOverview } from '@ValenceClient/books/fullerOverview';
@@ -164,7 +167,7 @@ const BookDialog = ({
   const [isPuttingAside, setIsPuttingAside] = useState(false);
   const standing = bookId === null ? undefined : standings.get(bookId);
   const isHeardBook = book?.hasAudio === true;
-  const standingAction: ActionBarAction | null =
+  const standingAction: RoundAction | null =
     book === null
       ? null
       : {
@@ -177,7 +180,7 @@ const BookDialog = ({
               : standing?.status === 'paused'
                 ? say('screens.bookDialog.didNotFinish')
                 : say('screens.bookDialog.markAs'),
-          icon: <Icon of={StandingIcon} size={18} />,
+          icon: StandingIcon,
           isChosen: standing !== undefined && standing.status !== 'dismissed',
           onChoose: () => {
             void leave(book.id, { status: 'finished' });
@@ -230,15 +233,14 @@ const BookDialog = ({
                 ]),
           ],
         };
-  const actions: ActionBarAction[] =
+  const actions: RoundAction[] =
     book === null
       ? []
       : [
           {
             id: 'keep',
-            isPinned: true,
             label: isKept ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep'),
-            icon: <KeepHeart isKept={isKept} size={18} />,
+            icon: isKept ? HeartFilledIcon : HeartIcon,
             onChoose: () => {
               onToggleKept(book);
             },
@@ -247,9 +249,8 @@ const BookDialog = ({
             ? [
                 {
                   id: 'listen',
-                  isPinned: true,
                   label: listenLabel(heard.data),
-                  icon: <Icon of={HeadphonesIcon} size={18} />,
+                  icon: HeadphonesIcon,
                   onChoose: listen,
                 },
               ]
@@ -261,9 +262,8 @@ const BookDialog = ({
             : [
                 {
                   id: 'share',
-                  isPinned: true,
                   label: say('common.share'),
-                  icon: <Icon of={ShareIcon} size={18} />,
+                  icon: ShareIcon,
                   onChoose: () => {
                     onShare(book);
                   },
@@ -467,7 +467,7 @@ const BookDialog = ({
                       <RoundActions
                         label={say('screens.bookDialog.moreToDoWithThisBook')}
                         actions={actions}
-                        isCompact
+
                         className="md:ms-auto"
                       />
                     </DialogHeadlinePart>

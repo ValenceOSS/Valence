@@ -1,7 +1,8 @@
 import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import type { SeasonPickerProps } from './SeasonPicker.types';
 import { say } from '@ValenceI18n/say';
 
@@ -22,29 +23,24 @@ const SeasonPicker = ({ seasons, value, onChange }: SeasonPickerProps) => {
   };
 
   return (
-    <OptionMenu
-      label={say('common.season')}
-      triggerShape="segment"
-      align="end"
-      trigger={
-        <>
-          {nameSeason(value)}
-          <Icon of={ChevronDownIcon} size={14} tone="muted" className="shrink-0" />
-        </>
-      }
-      groups={[
-        {
-          name: say('common.season'),
-          options: seasons.map((one) => ({
-            id: idOf(one.seasonNumber),
-            label: nameSeason(one.seasonNumber),
-            ...(one.isHeld ? {} : { detail: say('common.notInTheLibrary') }),
-          })),
-          selectedId: idOf(value),
-          onSelect: choose,
-        },
-      ]}
-    />
+    <Button variant="secondary" aria-label={say('common.season')}>
+      {nameSeason(value)}
+      <ButtonMenu align="end">
+        <DropdownRadioGroup value={idOf(value)} onValueChange={choose}>
+          {seasons.map((one) => (
+            <DropdownRadioItem
+              key={idOf(one.seasonNumber)}
+              value={idOf(one.seasonNumber)}
+              closeOnClick
+            >
+              {one.isHeld
+                ? nameSeason(one.seasonNumber)
+                : `${nameSeason(one.seasonNumber)} · ${say('common.notInTheLibrary')}`}
+            </DropdownRadioItem>
+          ))}
+        </DropdownRadioGroup>
+      </ButtonMenu>
+    </Button>
   );
 };
 

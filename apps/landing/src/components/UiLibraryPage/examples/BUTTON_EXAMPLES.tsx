@@ -1,6 +1,6 @@
 import { Download, Heart, Play, Share } from '@keyline-icons/react';
 import { ActionBar } from '@ValenceUI/ActionBar';
-import { BackToTop } from '@ValenceUI/BackToTop';
+import { BackToTop } from '@ValenceScreens/components/BackToTop/BackToTop';
 import { Button } from '@ValenceUI/Button';
 import { HistoryArrows } from '@ValenceUI/HistoryArrows';
 import { SidebarToggle } from '@ValenceUI/SidebarToggle';

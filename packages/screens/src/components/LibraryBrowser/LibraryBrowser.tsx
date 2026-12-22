@@ -7,7 +7,7 @@ import { Button } from '@ValenceUI/Button';
 import { VirtualStack } from '@ValenceUI/VirtualStack';
 import { NothingHere } from '@ValenceUI/NothingHere';
 import { freshFlags } from '@ValenceClient/library/freshFlags';
-import { BackToTop } from '@ValenceUI/BackToTop';
+import { BackToTop } from '@ValenceScreens/components/BackToTop/BackToTop';
 import { ComingUp } from '@ValenceScreens/components/ComingUp/ComingUp';
 import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
 import { Spinner } from '@ValenceUI/Spinner';
