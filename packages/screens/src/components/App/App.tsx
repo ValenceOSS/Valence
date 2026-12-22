@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Outlet } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
 import { SetupWizard } from '@ValenceScreens/components/SetupWizard/SetupWizard';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
@@ -34,24 +35,24 @@ const App = () => {
   if (server.isPending || server.isError || status === null) {
     const hasFailed = server.isError || server.failureCount > 0;
 
-    return (
-      <SplashScreenWithBrand
-        failure={
-          hasFailed
-            ? {
-                title: say('common.valenceIsNotReachable'),
-                detail: say('common.theServerDidNotRespondCheck'),
-              }
-            : null
-        }
-        isTryingAgain={hasFailed && server.isFetching && server.isError}
-        onTryAgain={() => {
-          void server.refetch();
-        }}
-        hasMark={true}
-        marksPlace="valence-mark"
-      />
-    );
+    if (hasFailed) {
+      return (
+        <div className="flex min-h-dvh w-full items-center justify-center p-6">
+          <ErrorState
+            size="page"
+            title={say('common.valenceIsNotReachable')}
+            detail={say('common.theServerDidNotRespondCheck')}
+            tryAgainLabel={say('common.tryAgain')}
+            tryingAgain={server.isFetching}
+            onTryAgain={() => {
+              void server.refetch();
+            }}
+          />
+        </div>
+      );
+    }
+
+    return <SplashScreenWithBrand failure={null} hasMark={true} marksPlace="valence-mark" />;
   }
 
   if (setup === 'running') {

@@ -1,6 +1,5 @@
-import { Compass as CompassIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { ProblemCard } from '@ValenceScreens/components/ProblemCard/ProblemCard';
+import { ArrowLeft as ArrowLeftIcon, Compass as CompassIcon } from '@keyline-icons/react/fill';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -8,32 +7,25 @@ import { say } from '@ValenceI18n/say';
  * is said, with a way back to where somebody came from and a way to the start.
  */
 const PageNotFound = () => (
-  <ProblemCard
-    icon={CompassIcon}
-    headline={say('screens.pageProblem.describeProblem.thisPageCouldNotBeFound')}
-    reason={say('screens.pageProblem.describeProblem.itMayHaveBeenMovedOr')}
-    actions={
-      <>
-        <Button
-          variant="glossy"
-          onClick={() => {
-            window.history.back();
-          }}
-        >
-          {say('common.goBack')}
-        </Button>
-
-        <Button
-          variant="confirm"
-          onClick={() => {
-            window.location.assign('/');
-          }}
-        >
-          {say('screens.pageProblem.goToTheStart')}
-        </Button>
-      </>
-    }
-  />
+  <div className="flex min-h-dvh w-full items-center justify-center p-6">
+    <ErrorState
+      size="page"
+      icon={CompassIcon}
+      title={say('screens.pageProblem.describeProblem.thisPageCouldNotBeFound')}
+      detail={say('screens.pageProblem.describeProblem.itMayHaveBeenMovedOr')}
+      action={{
+        label: say('screens.pageProblem.goToTheStart'),
+        onPress: () => {
+          window.location.assign('/');
+        },
+      }}
+      tryAgainLabel={say('common.goBack')}
+      tryAgainIcon={ArrowLeftIcon}
+      onTryAgain={() => {
+        window.history.back();
+      }}
+    />
+  </div>
 );
 
 PageNotFound.displayName = 'PageNotFound';
