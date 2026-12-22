@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { ReleaseTimeline } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline';
@@ -40,7 +40,11 @@ const CalendarPage = () => {
   const who = maySeeEveryone ? choice.who : 'mine';
   const isKids = useIsWatchingKids();
   const asked = useQuery({ ...calendarQueries.releases(from, until, who), enabled: !isKids });
-  const rows = calendarTimelineRows(filterCalendar(asked.data ?? [], choice), today);
+  const rows = useMemo(
+    () => calendarTimelineRows(filterCalendar(asked.data ?? [], choice), today),
+    [asked.data, choice, today],
+  );
+  const timelineRows = useMemo(() => rows.map(({ row }) => row), [rows]);
 
   const open = (entry: CalendarEntry) => {
     switch (entry.opens.kind) {
@@ -82,7 +86,7 @@ const CalendarPage = () => {
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(40px*var(--round))] bg-raised">
         <ReleaseTimeline
           label={say('common.calendar')}
-          rows={rows.map(({ row }) => row)}
+          rows={timelineRows}
           from={from}
           until={until}
           today={today}

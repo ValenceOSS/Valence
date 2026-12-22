@@ -1,12 +1,13 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { TimelineBar } from '@ValenceLabs/core/components/ReleaseTimeline/components/TimelineBar/TimelineBar';
 import { TimelineShowCell } from '@ValenceLabs/core/components/ReleaseTimeline/components/TimelineShowCell/TimelineShowCell';
 import { cn } from '@ValenceLabs/core/functions/cn';
-import { dayParts } from './dayParts';
+import { dayPartsOf } from './dayPartsOf';
 import { daysBetween } from './daysBetween';
+import { rowsInView } from './rowsInView';
 import { TIMELINE_SIZES } from './TIMELINE_SIZES';
 import type { ReleaseTimelineProps, TimelineScale } from './ReleaseTimeline.types';
 
@@ -53,21 +54,64 @@ const ReleaseTimeline = ({
   const scroller = useRef<HTMLDivElement>(null);
   const kept = useRef<number | null>(null);
   const [scale, setScale] = useState<TimelineScale>(defaultScale);
-  const [view, setView] = useState({ top: 0, height: 800 });
-  const days = daysBetween(from, until);
-  const parts = days.map((date) => dayParts(date, locale));
-  const indexOf = new Map(days.map((date, index) => [date, index]));
+  const [band, setBand] = useState({ first: 0, last: 0 });
+  const { days, parts, indexOf, monthStarts } = useMemo(() => {
+    const between = daysBetween(from, until);
+
+    return {
+      days: between,
+      parts: dayPartsOf(between, locale),
+      indexOf: new Map(between.map((date, index) => [date, index])),
+      monthStarts: between.flatMap((date, index) =>
+        index === 0 || date.endsWith('-01') ? [index] : [],
+      ),
+    };
+  }, [from, until, locale]);
+  const runs = useMemo(
+    () =>
+      rows.map((row) => {
+        const shown = row.releases.flatMap((release) => {
+          const at = indexOf.get(release.date);
+
+          return at === undefined ? [] : [{ id: release.id, at, isOut: release.date <= today }];
+        });
+
+        return {
+          row,
+          shown,
+          start: Math.min(...shown.map((release) => release.at)),
+          end: Math.max(...shown.map((release) => release.at)),
+          isOver: row.releases.every((release) => release.date < today),
+          label: [
+            row.title,
+            row.releases
+              .flatMap((release) => {
+                const at = indexOf.get(release.date);
+
+                return at === undefined
+                  ? []
+                  : [`${release.label}, ${parts[at]?.whole ?? release.date}`];
+              })
+              .join('; '),
+          ].join(': '),
+        };
+      }),
+    [rows, indexOf, parts, today],
+  );
   const dayWidth = TIMELINE_SIZES.day[scale];
   const ruler = TIMELINE_SIZES.months + TIMELINE_SIZES.days;
   const todayAt = indexOf.get(today);
-  const first = Math.max(Math.floor(view.top / TIMELINE_SIZES.row) - TIMELINE_SIZES.rowsBeyond, 0);
-  const last = Math.min(
-    Math.ceil((view.top + view.height) / TIMELINE_SIZES.row) + TIMELINE_SIZES.rowsBeyond,
-    rows.length,
-  );
-  const monthStarts = days.flatMap((date, index) =>
-    index === 0 || date.endsWith('-01') ? [index] : [],
-  );
+  const first = Math.min(band.first, rows.length);
+  const last = Math.min(band.last, rows.length);
+  const follow = (element: HTMLDivElement) => {
+    const next = rowsInView(
+      element.scrollTop,
+      element.clientHeight || 800,
+      Number.MAX_SAFE_INTEGER,
+    );
+
+    setBand((now) => (now.first === next.first && now.last === next.last ? now : next));
+  };
   const scaleBar = (
     <div className="flex items-center gap-1.5">
       <Button
@@ -107,7 +151,7 @@ const ReleaseTimeline = ({
 
     element.scrollLeft = kept.current === null ? leftOfToday : kept.current * dayWidth;
 
-    setView({ top: element.scrollTop, height: element.clientHeight || 800 });
+    follow(element);
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- placed as it opens and as the scale changes; the viewer scrolls it from there
   }, [scale]);
 
@@ -124,10 +168,7 @@ const ReleaseTimeline = ({
         aria-label={label}
         tabIndex={-1}
         onScroll={(event) => {
-          setView({
-            top: event.currentTarget.scrollTop,
-            height: event.currentTarget.clientHeight || 800,
-          });
+          follow(event.currentTarget);
         }}
         className="relative min-h-0 flex-1 overflow-auto overscroll-contain [scrollbar-width:thin]"
       >
@@ -277,15 +318,8 @@ const ReleaseTimeline = ({
             </div>
           </div>
 
-          {rows.slice(first, last).map((row, offset) => {
+          {runs.slice(first, last).map(({ row, shown, start, end, isOver, label }, offset) => {
             const index = first + offset;
-            const shown = row.releases.flatMap((release) => {
-              const at = indexOf.get(release.date);
-
-              return at === undefined ? [] : [{ ...release, at }];
-            });
-            const start = Math.min(...shown.map((release) => release.at));
-            const end = Math.max(...shown.map((release) => release.at));
             const left = start * dayWidth + 3;
             const open = () => {
               onOpen(row.id);
@@ -324,18 +358,10 @@ const ReleaseTimeline = ({
                       dots={shown.map((release) => ({
                         id: release.id,
                         left: (release.at + 0.5) * dayWidth - left,
-                        isOut: release.date <= today,
+                        isOut: release.isOut,
                       }))}
-                      isOver={shown.every((release) => release.date < today)}
-                      label={[
-                        row.title,
-                        shown
-                          .map(
-                            (release) =>
-                              `${release.label}, ${parts[release.at]?.whole ?? release.date}`,
-                          )
-                          .join('; '),
-                      ].join(': ')}
+                      isOver={isOver}
+                      label={label}
                       onPress={open}
                     />
                   )}
