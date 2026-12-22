@@ -96,7 +96,7 @@ describe('CalendarPage', () => {
       await user.click(screen.getByRole('button', { name: 'Next month' }));
     }
 
-    await user.click(screen.getByRole('button', { name: /20 January 2027/u }));
+    await user.click(screen.getByRole('button', { name: /20 January 2027|January 20, 2027/u }));
 
     expect(fetchReleaseCalendar).toHaveBeenLastCalledWith('2026-12-23', '2027-04-22', 'mine');
     expect(screen.getByRole('region', { name: 'Calendar' })).toBeInTheDocument();
@@ -108,7 +108,7 @@ describe('CalendarPage', () => {
     renderInAnAddress(<CalendarPage />);
 
     await user.click(await screen.findByRole('button', { name: 'Go to a date' }));
-    await user.click(screen.getByRole('button', { name: /20 October 2026/u }));
+    await user.click(screen.getByRole('button', { name: /20 October 2026|October 20, 2026/u }));
 
     expect(fetchReleaseCalendar).toHaveBeenCalledTimes(1);
   });
