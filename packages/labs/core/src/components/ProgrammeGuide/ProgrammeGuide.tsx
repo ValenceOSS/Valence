@@ -18,7 +18,7 @@ const clockTime = (at: number): string =>
   new Date(at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 
 /**
- * A television's programme guide: the channels down the side, each with its number and logo and
+ * A television's programme guide: the channels down the side, each with its logo, or its name where it has none, and its number and
  * held in place as the hours scroll past, the times along the top held in place as the channels
  * scroll, and the programmes as tiles along each row, pressed to watch the channel. A line with a
  * marker with the time at its head runs through every row at the time now. What is playing is filled in the primary
@@ -38,6 +38,7 @@ const clockTime = (at: number): string =>
  * @param timeOf - How a clock time is written.
  * @param timeLeftLabel - How the time left of what is on is said.
  * @param watchLabel - What pressing a channel is read out as.
+ * @param numberLabel - How a channel's number is written in the corner of its tile.
  * @param noGuideLabel - What a channel the guide knows nothing of says.
  * @param nowLabel - The button that scrolls back to now.
  * @param className - Extra classes for the caller's own layout, such as its height.
@@ -55,6 +56,7 @@ const ProgrammeGuide = ({
   timeOf = clockTime,
   timeLeftLabel = (minutes) => `${minutes.toString()} min left`,
   watchLabel = (name) => `Watch ${name}`,
+  numberLabel = (number) => number,
   noGuideLabel = 'Live · no guide',
   nowLabel = 'Now',
   className,
@@ -107,7 +109,7 @@ const ProgrammeGuide = ({
   const nowLine = isNowShown ? (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-accent [transition:left_1s_linear] motion-reduce:transition-none"
+      className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-primary [transition:left_1s_linear] motion-reduce:transition-none"
       style={{ left: `${along(now).toString()}px` }}
     />
   ) : null;
@@ -164,7 +166,12 @@ const ProgrammeGuide = ({
             {slots.map((slot) => (
               <span
                 key={slot}
-                data-under={along(slot) < view.left + GUIDE_SIZES.slotRoom ? '' : undefined}
+                data-under={
+                  along(slot) < view.left + GUIDE_SIZES.slotRoom ||
+                  (isNowShown && Math.abs(along(slot) - along(now)) < GUIDE_SIZES.slotRoom)
+                    ? ''
+                    : undefined
+                }
                 className="absolute inset-y-0 flex items-center gap-2 tabular-nums [transition:opacity_0.15s_ease] data-under:opacity-0 motion-reduce:transition-none"
                 style={{ left: `${along(slot).toString()}px` }}
               >
@@ -176,12 +183,12 @@ const ProgrammeGuide = ({
               <>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 bottom-0 z-10 w-0.5 -translate-x-1/2 bg-accent [transition:left_1s_linear] motion-reduce:transition-none"
+                  className="pointer-events-none absolute top-1/2 bottom-0 z-10 w-0.5 -translate-x-1/2 bg-primary [transition:left_1s_linear] motion-reduce:transition-none"
                   style={{ left: `${along(now).toString()}px` }}
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute top-1/2 z-10 -translate-1/2 rounded-[calc(20px*var(--round))] bg-accent px-2 py-1 text-[11px] leading-none font-semibold text-(--guide-on-accent) tabular-nums [box-shadow:var(--guide-playing-shadow)] [transition:left_1s_linear] motion-reduce:transition-none"
+                  className="absolute top-1/2 z-10 -translate-1/2 rounded-[calc(20px*var(--round))] bg-primary px-2 py-1 text-[11px] leading-none font-semibold text-on-primary tabular-nums [box-shadow:var(--segment-mark-shadow)] [transition:left_1s_linear] motion-reduce:transition-none"
                   style={{ left: `${along(now).toString()}px` }}
                 >
                   {timeOf(now)}
@@ -220,6 +227,11 @@ const ProgrammeGuide = ({
                   channel={channel}
                   isPlaying={isPlaying}
                   label={watchLabel(channel.name)}
+                  numberLabel={
+                    channel.number === null || channel.number === undefined
+                      ? ''
+                      : numberLabel(String(channel.number))
+                  }
                   onPress={() => {
                     onChoose(channel.id);
                   }}

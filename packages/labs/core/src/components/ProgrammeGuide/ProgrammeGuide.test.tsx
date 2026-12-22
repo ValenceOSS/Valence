@@ -78,7 +78,7 @@ describe('ProgrammeGuide', () => {
 
     expect(within(one).getByText('1')).toBeInTheDocument();
     expect(within(one).getByText('Harbour One')).toBeInTheDocument();
-    expect(container.querySelector('img[src="/logos/northlight.png"]')).not.toBeNull();
+    expect(container.querySelectorAll('img[src="/logos/northlight.png"]').length).toBe(1);
   });
 
   it('says how long is left of what is on, and when the rest start', () => {
@@ -137,7 +137,7 @@ describe('ProgrammeGuide', () => {
 
   it('marks the time now with a line through the rows, and the time on the ruler', () => {
     const { container } = render(guide());
-    const lines = container.querySelectorAll('.bg-accent.w-0\\.5');
+    const lines = container.querySelectorAll('.bg-primary.w-0\\.5');
 
     expect(lines.length).toBe(CHANNELS.length + 1);
     expect(lines[0]).toHaveStyle({ left: `${(1.5 * GUIDE_SIZES.hour).toString()}px` });
@@ -147,7 +147,7 @@ describe('ProgrammeGuide', () => {
   it('marks no time when now is outside the hours shown', () => {
     const { container } = render(guide({ now: 10 * 60 * MINUTE_MS }));
 
-    expect(container.querySelector('.bg-accent.w-0\\.5')).toBeNull();
+    expect(container.querySelector('.bg-primary.w-0\\.5')).toBeNull();
   });
 
   it('fades a time on the ruler as it scrolls under the channels', () => {
@@ -157,6 +157,8 @@ describe('ProgrammeGuide', () => {
 
     expect(screen.getByText('0m').closest('[data-under]')).not.toBeNull();
     expect(screen.getByText('180m').closest('[data-under]')).toBeNull();
+    expect(screen.getByText('120m').closest('[data-under]')).toBeNull();
+    expect(screen.getAllByText('90m')[0]?.closest('[data-under]')).not.toBeNull();
 
     Object.defineProperty(region, 'scrollLeft', {
       value: 3 * GUIDE_SIZES.hour,

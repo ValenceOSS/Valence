@@ -11,6 +11,17 @@ const HOUR_MS = 60 * 60 * 1000;
 
 const TICK_MS = 15_000;
 
+const WITH_LOGOS = new Set([
+  'harbour-one',
+  'northlight',
+  'kestrel',
+  'atlas-history',
+  'brightside',
+  'cinema-plus',
+  'field-sport',
+  'world-24',
+]);
+
 /**
  * The lab's guide, opened at the time now and kept moving, with a channel playing that can be
  * changed by pressing another, and a star at the end of each channel to keep it.
@@ -27,6 +38,7 @@ const Guide = ({ isFew = false }: { isFew?: boolean }) => {
     id: channel.id,
     number: channel.number,
     name: channel.name,
+    logo: WITH_LOGOS.has(channel.id) ? `/channels/${channel.id}.png` : null,
     isUnavailable: channel.id === 'parliament',
   }));
 
@@ -78,7 +90,7 @@ Guide.displayName = 'Guide';
 const ProgrammeGuidePage = () => (
   <Section
     title="ProgrammeGuide"
-    note="A ProgrammeGuide is a television's guide: the channels down the side with their numbers and logos, held in place as the hours scroll, the times along the top held as the channels scroll, and the programmes as tiles along each row, pressed to watch. A line with a dot at its head marks the time now. What is playing is filled in the primary colour with how much is left and how far through it is along its top; what is on says how long is left, what is to come when it starts, and what has finished is dimmed. A channel with no guide says it is live without one. It opens a little before now, and only the rows near the view are drawn, so a list of thousands opens as quickly as ten. The words come from the caller, in English unless told otherwise."
+    note="A ProgrammeGuide is a television's guide: the channels down the side with their logos, or a monogram where they have none, their names and numbers, held in place as the hours scroll, the times along the top held as the channels scroll, and the programmes as tiles along each row, pressed to watch. A line with a dot at its head marks the time now. What is playing is filled in the primary colour with how much is left and how far through it is along its top; what is on says how long is left, what is to come when it starts, and what has finished is dimmed. A channel with no guide says it is live without one. It opens a little before now, and only the rows near the view are drawn, so a list of thousands opens as quickly as ten. The words come from the caller, in English unless told otherwise."
   >
     <Demo title="Every channel, one playing" wide>
       <Guide />

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { GuideChannelCell } from './GuideChannelCell';
 
 describe('GuideChannelCell', () => {
-  it('shows the channel’s number and name, and is pressed to watch it', () => {
+  it('writes a channel without a logo by name, with its number, and is pressed to watch it', () => {
     const onPress = vi.fn();
 
     render(
@@ -11,6 +11,7 @@ describe('GuideChannelCell', () => {
         channel={{ id: 'one', number: 1, name: 'Harbour One' }}
         isPlaying={false}
         label="Watch Harbour One"
+        numberLabel="1"
         onPress={onPress}
       />,
     );
@@ -19,20 +20,23 @@ describe('GuideChannelCell', () => {
 
     expect(onPress).toHaveBeenCalled();
     expect(screen.getByText('1')).toBeInTheDocument();
+    expect(screen.getByText('Harbour One')).toBeInTheDocument();
   });
 
-  it('shows a logo in place of the name, and marks playing and unavailable channels', () => {
+  it('draws a channel with a logo as the logo, and marks playing and unavailable channels', () => {
     const { container } = render(
       <GuideChannelCell
         channel={{ id: 'two', name: 'Northlight', logo: '/n.png', isUnavailable: true }}
         isPlaying
         label="Watch Northlight"
+        numberLabel=""
         onPress={vi.fn()}
         actions={<span>Keep</span>}
       />,
     );
 
-    expect(container.querySelector('img[src="/n.png"]')).not.toBeNull();
+    expect(container.querySelectorAll('img[src="/n.png"]').length).toBe(1);
+    expect(container.firstElementChild).toHaveAttribute('data-logo', '');
     expect(screen.queryByText('Northlight')).not.toBeInTheDocument();
     expect(container.firstElementChild).toHaveAttribute('data-playing', '');
     expect(container.firstElementChild).toHaveAttribute('data-unavailable', '');
