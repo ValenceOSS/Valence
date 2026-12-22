@@ -161,6 +161,8 @@ const ASSET_TYPES: Readonly<Record<string, string>> = {
   webp: 'image/webp',
 };
 
+type KeptHomeRow = { items: string[]; at: number; isChild: boolean };
+
 /**
  * Everything the server does with plugins, in one place the routes and the job queue talk to:
  * what is installed and what the catalogue offers; previewing a package before it is installed,
@@ -642,11 +644,16 @@ const createPluginService = ({
           event.profileId !== null &&
           people.get(event.profileId)?.isChild === true;
 
-        if (!isForThem(event, new Set(usedBy), accountsUsing, hearsEverybody && !isAChilds)) {
+        const asHeard =
+          event.topic === 'requests.available' && !isAChilds
+            ? { ...event, profileId: null }
+            : event;
+
+        if (!isForThem(asHeard, new Set(usedBy), accountsUsing, hearsEverybody && !isAChilds)) {
           continue;
         }
 
-        deliver(record.id, isAChilds ? asAChilds(event) : event, 0);
+        deliver(record.id, isAChilds ? asAChilds(event) : asHeard, 0);
       }
     };
 
@@ -729,7 +736,28 @@ const createPluginService = ({
     clearTimeout(timer);
   };
 
-  const homeRowAnswers = new Map<string, Map<string, { items: string[]; at: number }>>();
+  const homeRowAnswers = new Map<string, Map<string, KeptHomeRow>>();
+
+  /**
+   * What a plugin last answered for one person's row, where it was answered for them as they are
+   * now: an answer worked out for a grown-up is not shown to a child, nor the other way about.
+   *
+   * @param pluginId - The plugin.
+   * @param rowId - Its row.
+   * @param profileId - Whose row it is.
+   * @param isChild - Whether that profile is a child's.
+   * @returns The answer, or nothing where there is none to show.
+   */
+  const homeRowKept = (
+    pluginId: string,
+    rowId: string,
+    profileId: string,
+    isChild: boolean,
+  ): KeptHomeRow | undefined => {
+    const kept = homeRowAnswers.get(pluginId)?.get(homeRowKey(rowId, profileId));
+
+    return kept?.isChild === isChild ? kept : undefined;
+  };
 
   const homeRowsAsked = new Map<string, Promise<void>>();
 
@@ -763,6 +791,7 @@ const createPluginService = ({
 
     const generation = homeRowGenerations.get(pluginId) ?? 0;
     const version = homeRowVersions.get(slot) ?? 0;
+    let isChild = false;
     const keep = (items: string[]): void => {
       if (
         (homeRowGenerations.get(pluginId) ?? 0) !== generation ||
@@ -773,10 +802,11 @@ const createPluginService = ({
 
       homeRowAnswers.set(
         pluginId,
-        (homeRowAnswers.get(pluginId) ?? new Map<string, { items: string[]; at: number }>()).set(
-          key,
-          { items, at: now() },
-        ),
+        (homeRowAnswers.get(pluginId) ?? new Map<string, KeptHomeRow>()).set(key, {
+          items,
+          at: now(),
+          isChild,
+        }),
       );
     };
     const asked = (homeRowLines.get(pluginId) ?? Promise.resolve())
@@ -796,10 +826,12 @@ const createPluginService = ({
           return;
         }
 
+        isChild = person.isChild;
+
         const answer = await runtime.invoke(
           { record: found.record, code: found.code },
           'row',
-          { id: rowId, profileId, isChild: person.isChild },
+          { id: rowId, profileId, isChild },
           { kind: 'background', profileId, isHomeRow: true },
         );
         const read = HomeRowAnswerSchema.safeParse(JSON.parse(answer));
@@ -1068,7 +1100,7 @@ const createPluginService = ({
     if (upgrading.has(pluginId)) {
       const record = await store.read(pluginId);
 
-      return record === null
+      return record === null || !(await servesFor(viewer))(record)
         ? null
         : {
             surface: serviceNotice(
@@ -1182,7 +1214,13 @@ const createPluginService = ({
       viewer.isChild &&
       (act.action.id === RESERVED_ACTIONS.connect || act.action.id === RESERVED_ACTIONS.disconnect)
     ) {
-      return { surface: await render(), navigate: null };
+      return {
+        surface: serviceNotice(
+          say('server.plugins.thatAccountWasNotConnected'),
+          say('server.service.pluginService.aChildCannotConnectAnAccount'),
+        ),
+        navigate: null,
+      };
     }
 
     if (act.action.id === RESERVED_ACTIONS.connect && typeof provider === 'string') {
@@ -1693,9 +1731,9 @@ const createPluginService = ({
       }
 
       const profileId = viewer.reads.profileId;
-      const chosen = await store.homeRowsOf(profileId);
+      const picked = viewer.isChild ? [] : await store.homeRowsOf(profileId);
 
-      if (chosen.length === 0) {
+      if (!viewer.isChild && picked.length === 0) {
         return [];
       }
 
@@ -1703,6 +1741,11 @@ const createPluginService = ({
       const plugins = new Map(
         (await store.manifests()).filter(serves).map((each) => [each.id, each]),
       );
+      const chosen = viewer.isChild
+        ? [...plugins.values()].flatMap(({ id, manifest }) =>
+            manifest.contributes.rows.map((row) => ({ pluginId: id, rowId: row.id })),
+          )
+        : picked;
       const drawn = chosen.flatMap(({ pluginId, rowId }) => {
         const plugin = plugins.get(pluginId);
         const declared = plugin?.isEnabled
@@ -1713,7 +1756,7 @@ const createPluginService = ({
           return [];
         }
 
-        const kept = homeRowAnswers.get(pluginId)?.get(homeRowKey(rowId, profileId));
+        const kept = homeRowKept(pluginId, rowId, profileId, viewer.isChild);
 
         if (kept === undefined || now() - kept.at > HOME_ROW_LIMITS.freshMinutes * 60_000) {
           void askForHomeRow(pluginId, rowId, profileId);
@@ -1746,16 +1789,15 @@ const createPluginService = ({
         return items.length === 0 ? [] : [{ ...row, items }];
       });
     },
-    homeRowChoices: async (viewer: Pick<PluginViewer, 'reads' | 'isChild' | 'profileId'>) => {
-      if (viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
+    homeRowChoices: async (viewer: Pick<PluginViewer, 'reads' | 'isChild'>) => {
+      if (viewer.isChild || viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
         return [];
       }
 
       const chosen = await store.homeRowsOf(viewer.reads.profileId);
-      const serves = await servesFor(viewer);
 
       return (await store.manifests())
-        .filter((plugin) => plugin.isEnabled && serves(plugin))
+        .filter((plugin) => plugin.isEnabled)
         .flatMap((plugin) =>
           plugin.manifest.contributes.rows.map((row) => ({
             pluginId: plugin.id,
@@ -1769,10 +1811,10 @@ const createPluginService = ({
     chooseHomeRow: async (
       pluginId: string,
       rowId: string,
-      viewer: Pick<PluginViewer, 'reads' | 'isChild' | 'profileId'>,
+      viewer: Pick<PluginViewer, 'reads' | 'isChild'>,
       isChosen: boolean,
     ): Promise<boolean> => {
-      if (viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
+      if (viewer.isChild || viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
         return false;
       }
 
@@ -1794,7 +1836,6 @@ const createPluginService = ({
       if (
         plugin === undefined ||
         !plugin.isEnabled ||
-        !(await servesFor(viewer))(plugin) ||
         !plugin.manifest.contributes.rows.some((row) => row.id === rowId)
       ) {
         return false;
@@ -1802,7 +1843,7 @@ const createPluginService = ({
 
       await store.chooseHomeRow(pluginId, profileId, rowId, true);
 
-      const kept = homeRowAnswers.get(pluginId)?.get(homeRowKey(rowId, profileId));
+      const kept = homeRowKept(pluginId, rowId, profileId, false);
 
       if (kept === undefined || now() - kept.at > HOME_ROW_LIMITS.freshMinutes * 60_000) {
         let timer: NodeJS.Timeout | undefined;

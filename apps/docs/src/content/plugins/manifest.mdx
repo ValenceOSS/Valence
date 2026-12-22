@@ -74,15 +74,16 @@ Valence 1.12.0 offers API `1.7.0`, Valence 1.11.0 offers 1.6, Valence 1.10.0 off
 
 ## Child profiles
 
-To a plugin, a [child profile](/use/parental-controls-and-screen-time#child-profiles) does not exist. Its pages, panels, themes and rows aren't shown there, no event about the child reaches it, and it can't act for the child.
+To a plugin, a [child profile](/use/parental-controls-and-screen-time#child-profiles) does not exist. Its pages, panels, themes and rows aren't shown there, no event about the child reaches it except [`profile.removed`](/plugins/schedules-and-events#events), and it can't act for the child.
 
 Set `"suitableForChildren": true` to say that everything your plugin shows and does is fit for a child. Valence then serves child profiles with it, unless a parent turns it off for one of them. The administrator is told about it before installing.
 
 What your plugin gets is narrower than for anybody else:
 
 - **It is told who is a child, and little more.** `viewer.isChild`, `job.isChild`, a row's `isChild` and `isChild` on an event say so. An event about a child carries no `accountId` and no `client`, and `profiles.list()` gives a child's `name` as an empty string.
-- **It hears about a child only once that child has opened one of its pages**, even where it [hears everybody](/plugins/permissions#viewing).
-- **It connects no outside account for a child.** Connecting does nothing and `accounts.connection` gives `null`, even for an account connected before the profile became a child's. No app password can be made or used for one.
+- **It hears about a child only once that profile has opened one of its pages**, even where it [hears everybody](/plugins/permissions#viewing). A profile that used your plugin before it became a child's counts. A child kept from its settings, as every child profile is until a parent says otherwise, has no account pages to open.
+- **Its home rows show without being chosen.** The parent's switch decides, not the child.
+- **It connects no outside account for a child.** Pressing connect says so and `accounts.connection` gives `null`, even for an account connected before the profile became a child's. No app password can be made or used for one.
 - **It can't search the catalogue for a child.** Asking for something is still held to whether the profile may request.
 - **It gains no permission.** A child sees only what its libraries, age limits and blocked titles allow, and so does a plugin acting for it.
 

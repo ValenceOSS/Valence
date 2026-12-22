@@ -138,6 +138,29 @@ const VIEWER: PluginViewer = {
 
 const HOME = { kind: 'page', id: 'home', subject: null } as const;
 
+/**
+ * A film as a home row draws it, named by its id.
+ *
+ * @param id - The film.
+ * @returns Its card.
+ */
+const aCard = (id: string): MediaSummary => ({
+  id,
+  libraryId: 'films',
+  title: id,
+  year: 2016,
+  durationSeconds: 6960,
+  width: 1920,
+  height: 1080,
+  videoCodec: 'h264',
+  videoRange: 'SDR',
+  addedAt: '2026-01-01T00:00:00.000Z',
+  hasPoster: false,
+  hasBackdrop: false,
+  hasLogo: false,
+  seriesId: null,
+});
+
 const build = (
   announce: (change: PluginChange) => void = vi.fn(),
   extra: Partial<
@@ -154,6 +177,7 @@ const build = (
       | 'apiVersion'
       | 'cancelJobs'
       | 'eventRetryAfterMs'
+      | 'summariesOf'
     >
   > = {},
 ) => {
@@ -1536,23 +1560,6 @@ describe('rows on the home page', () => {
   rows: { hot: async ({ profileId }) => ({ items: ['m2', 'm1', profileId] }) },
 };`;
 
-  const aCard = (id: string): MediaSummary => ({
-    id,
-    libraryId: 'films',
-    title: id,
-    year: 2016,
-    durationSeconds: 6960,
-    width: 1920,
-    height: 1080,
-    videoCodec: 'h264',
-    videoRange: 'SDR',
-    addedAt: '2026-01-01T00:00:00.000Z',
-    hasPoster: false,
-    hasBackdrop: false,
-    hasLogo: false,
-    seriesId: null,
-  });
-
   it('shows a row only once somebody chooses it, from what the plugin last said, never waiting on it', async () => {
     const summariesOf = vi.fn((_viewer: Viewer, ids: readonly string[]) =>
       Promise.resolve(
@@ -2210,7 +2217,7 @@ describe('serving a child', () => {
       contributes: {
         pages: [{ id: 'home', title: 'Home', placement: 'account' }],
         nodes: [{ id: 'manage', title: 'Manage' }],
-        events: ['playback.paused'],
+        events: ['playback.paused', 'requests.available'],
         jobs: [{ id: 'import', title: 'Import' }],
         rows: [{ id: 'calm', title: 'Calm' }],
         sources: [{ id: 'files', title: 'Files', kinds: ['film'] }],
@@ -2234,12 +2241,17 @@ describe('serving a child', () => {
     import: async ({ valence, job }) => {${REMEMBERS}job.profileId + ' ' + job.isChild]);
     },
   },
-  rows: { calm: async () => ({ items: [] }) },
+  rows: { calm: async ({ isChild }) => ({ items: [isChild ? 'gentle-film' : 'any-film'] }) },
 };`;
 
   const serving = async () => {
     const store = createMemoryPluginStore();
-    const service = build(vi.fn(), { store, apiVersion: '1.7.0' });
+    const service = build(vi.fn(), {
+      store,
+      apiVersion: '1.7.0',
+      summariesOf: (_viewer, ids) =>
+        Promise.resolve(new Map(ids.map((id) => [id, aCard(id)] as const))),
+    });
 
     for (const manifest of [manifestOf('gentle', true), manifestOf('silent', false)]) {
       const done = await installOver(
@@ -2261,8 +2273,8 @@ describe('serving a child', () => {
 
     expect(offered.pages.map((page) => page.pluginId)).toEqual(['gentle']);
     expect(offered).toMatchObject({ apps: [], downloadClients: [], nodes: [], sources: [] });
-    expect((await service.homeRowChoices(CHILD)).map((row) => row.pluginId)).toEqual(['gentle']);
-    expect(await service.chooseHomeRow('silent', 'calm', CHILD, true)).toBe(false);
+    expect(await service.homeRowChoices(CHILD)).toEqual([]);
+    expect(await service.chooseHomeRow('gentle', 'calm', CHILD, true)).toBe(false);
     expect(await service.asset('silent', 'a.png', CHILD)).toBeNull();
     expect(await service.asset('gentle', 'a.png', CHILD)).not.toBeNull();
     expect(await service.render('silent', HOME, CHILD)).toBeNull();
@@ -2305,7 +2317,12 @@ describe('serving a child', () => {
         action: { id: 'valence.accounts.connect', payload: { provider: 'anilist' } },
         fields: {},
       }),
-    ).toMatchObject({ navigate: null });
+    ).toEqual({
+      navigate: null,
+      surface: {
+        blocks: [expect.objectContaining({ title: 'The account wasn’t connected' })],
+      },
+    });
     expect(
       await service.connect('gentle', 'anilist', { ticket: null, viewer: CHILD, returnTo: '/' }),
     ).toHaveProperty('problem');
@@ -2338,6 +2355,61 @@ describe('serving a child', () => {
           pausedBy('profile-9'),
         ]);
         expect(await store.readValue('silent', 'told')).toEqual([pausedBy('profile-9')]);
+      },
+      { timeout: 20_000 },
+    );
+
+    service.stop();
+  }, 60_000);
+
+  it('fills a child’s home with the rows of plugins that may serve them, answered for a child', async () => {
+    const { service } = await serving();
+    const asked = async (viewer: PluginViewer) =>
+      (await service.homeRows(viewer)).map((row) => [row.pluginId, row.items[0]?.id]);
+
+    await vi.waitFor(
+      async () => {
+        expect(await asked(CHILD)).toEqual([['gentle', 'gentle-film']]);
+      },
+      { timeout: 20_000 },
+    );
+
+    expect(await asked({ ...CHILD, isChild: false })).toEqual([]);
+
+    await service.allowForChild('gentle', 'child-1', false);
+
+    expect(await asked(CHILD)).toEqual([]);
+
+    service.stop();
+  }, 60_000);
+
+  it('never ties a child to their account when what they asked for arrives', async () => {
+    const { service, store } = await serving();
+    const arrivedFor = (profileId: string) => ({
+      topic: 'requests.available' as const,
+      occurredAt: '2026-10-31T12:00:00.000Z',
+      accountId: 'a1',
+      profileId,
+      mediaId: 'item-1',
+      positionSeconds: null,
+      durationSeconds: null,
+      requestId: 'request-1',
+    });
+
+    await store.rememberProfile('gentle', 'child-1');
+    await store.rememberProfile('gentle', 'profile-1');
+    await store.rememberProfile('silent', 'profile-1');
+    service.tellOf([arrivedFor('child-1'), arrivedFor('profile-1')]);
+
+    await vi.waitFor(
+      async () => {
+        expect(await store.readValue('gentle', 'told')).toEqual([
+          { ...arrivedFor('child-1'), accountId: null, isChild: true },
+          { ...arrivedFor('profile-1'), profileId: null },
+        ]);
+        expect(await store.readValue('silent', 'told')).toEqual([
+          { ...arrivedFor('profile-1'), profileId: null },
+        ]);
       },
       { timeout: 20_000 },
     );

@@ -11381,6 +11381,8 @@ const ENGLISH = {
     'The plugin {name} is turned off or has been removed.',
   'server.service.contributionCalls.nameSentALinkToHost':
     '{name} sent a link to {host}, which it isn’t allowed to download from.',
+  'server.service.pluginService.aChildCannotConnectAnAccount':
+    'A child profile can’t connect an outside account.',
   'server.service.pluginService.anAdministratorHasNotGivenName':
     'An administrator hasn’t set the {service} client ID for {plugin} yet.',
   'server.service.pluginService.anUnsignedPackageCannotReplaceOfficial':

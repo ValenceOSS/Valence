@@ -45021,6 +45021,11 @@
     "context": "A problem on the server when a plugin hands over a link to a host outside the ones its links permission lists (from `createContributionCalls`). {name} is the plugin's name, {host} the host."
   },
   {
+    "handler": "server.service.pluginService.aChildCannotConnectAnAccount",
+    "text": "A child profile can’t connect an outside account.",
+    "context": "Shown in place of a plugin’s page when a child presses one of its connect buttons, under “The account wasn’t connected”."
+  },
+  {
     "handler": "server.service.pluginService.anAdministratorHasNotGivenName",
     "text": "Een beheerder heeft de {service}-client-ID voor {plugin} nog niet ingesteld.",
     "context": "The problem in the service on the server (from `createPluginService`). {plugin} is filled in by the app; {service} is filled in by the app."

@@ -255,7 +255,11 @@ describe('the plugin routes', () => {
 
       expect((await offered()).pages).toHaveLength(pages);
       expect((await request('/api/plugins/route-test/pages/home')).status).toBe(status);
-      expect((await request('/api/plugins/route-test/accounts/anilist/connect')).status).toBe(404);
+
+      const connecting = await request('/api/plugins/route-test/accounts/anilist/connect');
+
+      expect(connecting.status).toBe(422);
+      expect(await connecting.text()).toContain('No such plugin');
       expect((await request('/api/plugins/route-test/app-passwords')).status).toBe(404);
 
       await service.allowForChild('route-test', childId, false);

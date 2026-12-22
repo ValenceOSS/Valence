@@ -108,7 +108,7 @@ Who an event reaches follows who it is about:
 
 - **An event about a profile** reaches your plugin only if that profile connected an account to it or opened one of its pages.
 - **A plugin that hears everybody**, with [`viewing` and `household`](/plugins/permissions#viewing), hears every playback and session event, whoever it is about, guests included, and while it handles one may read and change that person's viewing, and nothing else of theirs.
-- **An event about a child** reaches your plugin only if it is [suitable for children](/plugins/manifest#child-profiles) and that child opened one of its pages, even where it hears everybody. It has `isChild` set to `true`, and neither `accountId` nor `client`.
+- **An event about a child** reaches your plugin only if it is [suitable for children](/plugins/manifest#child-profiles) and that profile opened one of its pages, even where it hears everybody. It has `isChild` set to `true`, and neither `accountId` nor `client`.
 - **A guest's** playback and session events, and anything about somebody Valence can't name, reach only a plugin that hears everybody.
 - **`requests.available`** names an account but no profile, and reaches your plugin only if someone on that account uses it.
 - **An event about nobody**, such as `library.scanned`, reaches every plugin that listed it.
