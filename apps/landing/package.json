@@ -10,7 +10,8 @@
     "start": "serve dist -c ../serve.json -l ${PORT:-3000}",
     "test": "vitest run",
     "test:shard": "vitest run --shard=$VITEST_SHARD",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
+    "stills": "tsx scripts/drawStills.ts"
   },
   "dependencies": {
     "@keyline-icons/react": "3.7.0",
@@ -24,6 +25,7 @@
     "@valence/contracts": "workspace:*",
     "@valence/core": "workspace:*",
     "@valence/i18n": "workspace:*",
+    "@valence/labs-core": "workspace:*",
     "@valence/screens": "workspace:*",
     "@valence/ui": "workspace:*",
     "motion": "14.14.0",
@@ -47,6 +49,8 @@
     "@vitejs/plugin-react": "6.1.1",
     "@vitest/coverage-v8": "5.1.2",
     "jsdom": "30.0.1",
+    "playwright-core": "1.60.0",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.13",
     "typescript6": "npm:@typescript/typescript6@6.0.2",

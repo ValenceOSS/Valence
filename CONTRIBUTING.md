@@ -75,6 +75,17 @@ pnpm fixtures:sync --tier 1
 Tests requiring an absent tier skip with a message naming the command; they
 never silently pass.
 
+Changed a screen the website shows? Phones and tablets are shown pictures of the
+app on its home page, not the app itself. Draw them again, and before each
+release, then commit what changed:
+
+```bash
+pnpm --filter @valence/landing stills
+```
+
+It needs Chromium, which `pnpm --filter @valence/landing exec playwright-core install chromium`
+fetches.
+
 `pnpm install` reports an unmet peer and it is expected:
 
 ```

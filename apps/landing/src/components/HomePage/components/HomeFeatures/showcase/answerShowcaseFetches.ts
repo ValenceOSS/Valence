@@ -1,8 +1,11 @@
 import { answerShowcase } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/answerShowcase';
 
+const TUNING = /^\/api\/live\/channels\/[^/]+\/watch$/u;
+
 /**
  * Has the page's requests to the app's server answered by the landing's still server, passing every
- * other request on as before. A film's preview is never answered, so its still picture shows.
+ * other request on as before. A film's preview and a
+ * channel being tuned to are never answered, so their still pictures show.
  */
 const answerShowcaseFetches = (): void => {
   const passOn = window.fetch.bind(window);
@@ -17,7 +20,7 @@ const answerShowcaseFetches = (): void => {
       return passOn(input, init);
     }
 
-    if (asked.pathname.endsWith('/preview')) {
+    if (asked.pathname.endsWith('/preview') || TUNING.test(asked.pathname)) {
       return new Promise<Response>(() => {});
     }
 

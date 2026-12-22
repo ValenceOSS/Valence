@@ -1,7 +1,11 @@
 @import '@valence/ui/src/styles/valence.css';
 @import '@valence/ui/src/styles/showcase.css';
 @import '@valence/ui/src/styles/site.css';
+@import '@valence/labs-core/src/styles/palette.css';
+@import '@valence/labs-core/src/styles/surfaces.css';
+@import '@valence/labs-core/src/styles/utilities.css';
 @source '../../../../packages/screens/src';
+@source '../../../../packages/labs/core/src';
 
 @font-face {
   font-family: 'Outfit';

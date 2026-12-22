@@ -561,6 +561,9 @@ importers:
       '@valence/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@valence/labs-core':
+        specifier: workspace:*
+        version: link:../../packages/labs/core
       '@valence/screens':
         specifier: workspace:*
         version: link:../../packages/screens
@@ -625,6 +628,12 @@ importers:
       jsdom:
         specifier: 30.0.1
         version: 30.0.1(@noble/hashes@2.4.0)
+      playwright-core:
+        specifier: 1.60.0
+        version: 1.60.0
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@24.13.4)
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -28597,7 +28606,7 @@ snapshots:
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
-      semver: 7.8.5
+      semver: 7.8.6
     optionalDependencies:
       '@img/sharp-darwin-arm64': 0.35.5
       '@img/sharp-darwin-x64': 0.35.5
