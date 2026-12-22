@@ -83,6 +83,7 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
 
   return (
     <Section
+      inset
       title={say('screens.pluginsPanel.trustedKeysCard.trustedSigningKeys')}
       actions={
         <Button
@@ -98,7 +99,7 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
         </Button>
       }
     >
-      <div className="flex flex-col gap-3 px-1">
+      <div className="flex flex-col gap-3 p-2">
         <p className="text-sm text-muted">
           {say('screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese')}
         </p>

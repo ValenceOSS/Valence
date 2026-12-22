@@ -137,6 +137,7 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
         }}
       >
         <Section
+          inset
           title={say('common.plugins')}
           actions={
             <FileInput
