@@ -99,15 +99,14 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
         data-open={isSearching ? '' : undefined}
         aria-hidden={isSearching ? undefined : true}
         inert={!isSearching}
-        className="pointer-events-none invisible absolute inset-y-0 start-0 z-50 flex w-[100cqw] items-center gap-2 border-b border-border bg-(--guide-bg) ps-3 pe-2 [clip-path:inset(0_calc(100%-4.5rem)_0_0)] opacity-0 [transition:clip-path_0.2s_cubic-bezier(0.23,1,0.32,1),opacity_0.12s_ease-out,visibility_0s_linear_0.2s] data-open:pointer-events-auto data-open:visible data-open:[clip-path:inset(0)] data-open:opacity-100 data-open:[transition:clip-path_0.28s_cubic-bezier(0.23,1,0.32,1),opacity_0.12s_ease-out,visibility_0s] motion-reduce:[clip-path:none] motion-reduce:[transition:opacity_0.12s_ease-out,visibility_0s_linear_0.12s]"
+        className="pointer-events-none invisible absolute inset-y-0 start-0 z-50 flex w-[100cqw] items-center gap-2 bg-(--guide-bg) ps-3 pe-2 [clip-path:inset(0_calc(100%-4.5rem)_0_0)] opacity-0 [transition:clip-path_0.2s_cubic-bezier(0.23,1,0.32,1),opacity_0.12s_ease-out,visibility_0s_linear_0.2s] data-open:pointer-events-auto data-open:visible data-open:[clip-path:inset(0)] data-open:opacity-100 data-open:[transition:clip-path_0.28s_cubic-bezier(0.23,1,0.32,1),opacity_0.12s_ease-out,visibility_0s] motion-reduce:[clip-path:none] motion-reduce:[transition:opacity_0.12s_ease-out,visibility_0s_linear_0.12s]"
       >
         <Input
           ref={field}
           size="xs"
           shape="pill"
-          shadow
           icon={SearchIcon}
-          className="w-full"
+          className="w-72 max-w-full flex-none"
           aria-label={say('screens.liveTvPage.findAChannel')}
           placeholder={say('screens.liveTvPage.findAChannel')}
           value={search}
