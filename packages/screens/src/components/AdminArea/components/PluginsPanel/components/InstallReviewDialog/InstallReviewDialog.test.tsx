@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { anInstallPreview } from '@ValenceClient/testing/anInstallPreview';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
+import { say } from '@ValenceI18n/say';
 import { InstallReviewDialog } from './InstallReviewDialog';
 
 const installPlugin = vi.hoisted(() => vi.fn());
@@ -120,6 +121,27 @@ describe('InstallReviewDialog', () => {
     expect(screen.getByRole('heading', { name: 'It adds' })).toBeInTheDocument();
     expect(screen.getByText('Example downloads')).toBeInTheDocument();
     expect(screen.getByText('Example streams')).toBeInTheDocument();
+  });
+
+  it('says when a plugin calls itself suitable for children, and not otherwise', () => {
+    const preview = anInstallPreview();
+    const title = say('screens.pluginsPanel.installReviewDialog.suitableForChildren');
+    const { unmount } = renderInAnAddress(
+      <InstallReviewDialog preview={preview} onClose={vi.fn()} onInstalled={vi.fn()} />,
+    );
+
+    expect(screen.queryByText(title)).not.toBeInTheDocument();
+    unmount();
+
+    renderInAnAddress(
+      <InstallReviewDialog
+        preview={{ ...preview, plugin: { ...preview.plugin, isSuitableForChildren: true } }}
+        onClose={vi.fn()}
+        onInstalled={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText(title)).toBeInTheDocument();
   });
 
   it('says nothing of what a plugin adds where it adds neither', () => {

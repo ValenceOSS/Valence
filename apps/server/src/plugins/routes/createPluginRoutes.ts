@@ -280,6 +280,7 @@ const createPluginRoutes = ({
             profileId: person.id,
             accountId: person.accountId,
             isAdmin: false,
+            isChild: false,
             reads: viewer,
             ...(signedIn.kind === 'person'
               ? {

@@ -18,6 +18,7 @@ const PREVIEW: InstallPreview = {
     homepage: null,
     iconUrl: null,
     trust: 'unsigned',
+    isSuitableForChildren: false,
     permissions: [
       { kind: 'network', hosts: ['lyrics.example'] },
       { kind: 'library', access: 'read' },

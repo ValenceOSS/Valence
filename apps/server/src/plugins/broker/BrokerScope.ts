@@ -6,6 +6,7 @@ type BrokerScope =
       profileId: string;
       accountId: string;
       isAdmin: boolean;
+      isChild: boolean;
       reads: Viewer;
       app?: { id: string; label: string; profileName: string };
     }

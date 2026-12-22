@@ -2449,6 +2449,20 @@ const pluginHomeRow = pgTable(
   (table) => [primaryKey({ columns: [table.pluginId, table.profileId, table.rowId] })],
 );
 
+const pluginKeptFromChild = pgTable(
+  'plugin_kept_from_child',
+  {
+    pluginId: text('pluginId')
+      .notNull()
+      .references(() => pluginInstallation.id, { onDelete: 'cascade' }),
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    turnedOffAt: timestamp('turnedOffAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.pluginId, table.profileId] })],
+);
+
 const collection = pgTable(
   'collection',
   {
@@ -2818,6 +2832,7 @@ export {
   pluginCredential,
   pluginProfile,
   pluginHomeRow,
+  pluginKeptFromChild,
   pluginSecret,
   accountActivity,
   watchHistory,

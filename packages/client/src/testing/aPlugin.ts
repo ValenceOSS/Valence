@@ -16,6 +16,7 @@ const aPlugin = (overrides: Partial<InstalledPlugin> = {}): InstalledPlugin => (
   iconUrl: null,
   trust: 'official',
   permissions: [{ kind: 'network', hosts: ['graphql.anilist.co'] }],
+  isSuitableForChildren: false,
   pages: [{ id: 'tracking', title: 'Anime tracking', placement: 'account' }],
   panels: [],
   themes: [],

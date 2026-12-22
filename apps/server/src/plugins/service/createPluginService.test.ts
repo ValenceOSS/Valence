@@ -126,6 +126,7 @@ const VIEWER: PluginViewer = {
   accountId: 'account-1',
   profileId: 'profile-1',
   isAdmin: false,
+  isChild: false,
   grants: new Set(),
   reads: {
     kind: 'account',
@@ -136,6 +137,29 @@ const VIEWER: PluginViewer = {
 };
 
 const HOME = { kind: 'page', id: 'home', subject: null } as const;
+
+/**
+ * A film as a home row draws it, named by its id.
+ *
+ * @param id - The film.
+ * @returns Its card.
+ */
+const aCard = (id: string): MediaSummary => ({
+  id,
+  libraryId: 'films',
+  title: id,
+  year: 2016,
+  durationSeconds: 6960,
+  width: 1920,
+  height: 1080,
+  videoCodec: 'h264',
+  videoRange: 'SDR',
+  addedAt: '2026-01-01T00:00:00.000Z',
+  hasPoster: false,
+  hasBackdrop: false,
+  hasLogo: false,
+  seriesId: null,
+});
 
 const build = (
   announce: (change: PluginChange) => void = vi.fn(),
@@ -153,6 +177,7 @@ const build = (
       | 'apiVersion'
       | 'cancelJobs'
       | 'eventRetryAfterMs'
+      | 'summariesOf'
     >
   > = {},
 ) => {
@@ -395,9 +420,9 @@ describe('a plugin from upload to use, through its own process', () => {
     const service = await installed();
 
     expect(
-      (await service.contributions({ isAdmin: false, grants: new Set() })).pages.map(
-        (page) => page.pageId,
-      ),
+      (
+        await service.contributions({ isAdmin: false, isChild: false, grants: new Set() })
+      ).pages.map((page) => page.pageId),
     ).toEqual(['home', 'bad']);
     expect(await service.uninstall('counter')).toBe(true);
     expect(await service.render('counter', HOME, VIEWER)).toBeNull();
@@ -545,7 +570,10 @@ describe('a plugin from upload to use, through its own process', () => {
       contentType: 'image/png',
     });
     expect(
-      await service.image('gallery', 'https://anilist.co/a.png', { profileId: 'someone-else' }),
+      await service.image('gallery', 'https://anilist.co/a.png', {
+        isChild: false,
+        profileId: 'someone-else',
+      }),
     ).toBeNull();
     expect(await service.image('gallery', 'https://anilist.co/elsewhere.png', VIEWER)).toBeNull();
 
@@ -1532,23 +1560,6 @@ describe('rows on the home page', () => {
   rows: { hot: async ({ profileId }) => ({ items: ['m2', 'm1', profileId] }) },
 };`;
 
-  const aCard = (id: string): MediaSummary => ({
-    id,
-    libraryId: 'films',
-    title: id,
-    year: 2016,
-    durationSeconds: 6960,
-    width: 1920,
-    height: 1080,
-    videoCodec: 'h264',
-    videoRange: 'SDR',
-    addedAt: '2026-01-01T00:00:00.000Z',
-    hasPoster: false,
-    hasBackdrop: false,
-    hasLogo: false,
-    seriesId: null,
-  });
-
   it('shows a row only once somebody chooses it, from what the plugin last said, never waiting on it', async () => {
     const summariesOf = vi.fn((_viewer: Viewer, ids: readonly string[]) =>
       Promise.resolve(
@@ -1959,14 +1970,16 @@ describe('installing and updating', () => {
       }),
     );
 
-    expect(await service.asset('counter', 'banner.png')).toMatchObject({
+    expect(await service.asset('counter', 'banner.png', VIEWER)).toMatchObject({
       contentType: 'image/png',
     });
 
     await service.change('counter', { isEnabled: false });
 
-    expect(await service.asset('counter', 'banner.png')).toBeNull();
-    expect(await service.asset('counter', 'icon.png')).toMatchObject({ contentType: 'image/png' });
+    expect(await service.asset('counter', 'banner.png', VIEWER)).toBeNull();
+    expect(await service.asset('counter', 'icon.png', VIEWER)).toMatchObject({
+      contentType: 'image/png',
+    });
 
     service.stop();
   }, 30_000);
@@ -2173,4 +2186,254 @@ describe('installing and updating', () => {
 
     service.stop();
   }, 30_000);
+});
+
+describe('serving a child', () => {
+  const CHILD: PluginViewer = {
+    ...VIEWER,
+    profileId: 'child-1',
+    isChild: true,
+    reads: {
+      kind: 'account',
+      accountId: 'account-1',
+      profileId: 'child-1',
+      isAdministrator: false,
+    },
+  };
+
+  const manifestOf = (id: string, suitableForChildren: boolean) =>
+    PluginManifestSchema.parse({
+      ...MANIFEST,
+      id,
+      apiVersion: '^1.7',
+      suitableForChildren,
+      permissions: [
+        ...MANIFEST.permissions,
+        { kind: 'viewing', access: 'read', household: true },
+        { kind: 'links', hosts: ['files.example.test'] },
+        { kind: 'library', access: 'read' },
+        { kind: 'routes' },
+      ],
+      contributes: {
+        pages: [{ id: 'home', title: 'Home', placement: 'account' }],
+        nodes: [{ id: 'manage', title: 'Manage' }],
+        events: ['playback.paused', 'requests.available'],
+        jobs: [{ id: 'import', title: 'Import' }],
+        rows: [{ id: 'calm', title: 'Calm' }],
+        sources: [{ id: 'files', title: 'Files', kinds: ['film'] }],
+        routes: [{ id: 'rest', title: 'Apps', methods: ['GET'], signIn: [{ kind: 'basic' }] }],
+      },
+    });
+
+  const REMEMBERS = `
+    const kept = (await valence.storage.get('told')) ?? [];
+    await valence.storage.set('told', [...kept, `;
+
+  const SERVES = `globalThis.valencePlugin = {
+  pages: {
+    home: {
+      render: async ({ viewer }) => ({ blocks: [{ type: 'text', text: 'child: ' + viewer.isChild }] }),
+    },
+  },
+  events: async (event, { valence }) => {${REMEMBERS}event]);
+  },
+  jobs: {
+    import: async ({ valence, job }) => {${REMEMBERS}job.profileId + ' ' + job.isChild]);
+    },
+  },
+  rows: { calm: async ({ isChild }) => ({ items: [isChild ? 'gentle-film' : 'any-film'] }) },
+};`;
+
+  const serving = async () => {
+    const store = createMemoryPluginStore();
+    const service = build(vi.fn(), {
+      store,
+      apiVersion: '1.7.0',
+      summariesOf: (_viewer, ids) =>
+        Promise.resolve(new Map(ids.map((id) => [id, aCard(id)] as const))),
+    });
+
+    for (const manifest of [manifestOf('gentle', true), manifestOf('silent', false)]) {
+      const done = await installOver(
+        service,
+        packPlugin({ format: 1, manifest, code: SERVES, assets: { 'a.png': 'AAAA' } }),
+      );
+
+      if ('refused' in done) {
+        throw new Error(done.refused.message);
+      }
+    }
+
+    return { service, store };
+  };
+
+  it('offers a child only plugins that say they are suitable, and nothing for grown-ups', async () => {
+    const { service } = await serving();
+    const offered = await service.contributions(CHILD);
+
+    expect(offered.pages.map((page) => page.pluginId)).toEqual(['gentle']);
+    expect(offered).toMatchObject({ apps: [], downloadClients: [], nodes: [], sources: [] });
+    expect(await service.homeRowChoices(CHILD)).toEqual([]);
+    expect(await service.chooseHomeRow('gentle', 'calm', CHILD, true)).toBe(false);
+    expect(await service.asset('silent', 'a.png', CHILD)).toBeNull();
+    expect(await service.asset('gentle', 'a.png', CHILD)).not.toBeNull();
+    expect(await service.render('silent', HOME, CHILD)).toBeNull();
+
+    service.stop();
+  }, 60_000);
+
+  it('tells a plugin its viewer is a child, until it is turned off for them', async () => {
+    const { service } = await serving();
+
+    expect((await service.render('gentle', HOME, CHILD))?.surface).toEqual({
+      blocks: [{ type: 'text', text: 'child: true' }],
+    });
+    expect((await service.render('gentle', HOME, VIEWER))?.surface).toEqual({
+      blocks: [{ type: 'text', text: 'child: false' }],
+    });
+    expect(await service.pluginsForChild('child-1')).toEqual([
+      {
+        id: 'gentle',
+        name: MANIFEST.name,
+        description: MANIFEST.description,
+        isAllowed: true,
+      },
+    ]);
+    expect(await service.allowForChild('silent', 'child-1', true)).toBe(false);
+    expect(await service.allowForChild('gentle', 'child-1', false)).toBe(true);
+    expect(await service.pluginsForChild('child-1')).toMatchObject([{ isAllowed: false }]);
+    expect(await service.render('gentle', HOME, CHILD)).toBeNull();
+    expect((await service.contributions(CHILD)).pages).toEqual([]);
+    expect((await service.contributions({ ...CHILD, profileId: 'child-2' })).pages).toHaveLength(1);
+
+    service.stop();
+  }, 60_000);
+
+  it('connects no outside account and makes no app password for a child', async () => {
+    const { service } = await serving();
+
+    expect(
+      await service.act('gentle', HOME, CHILD, {
+        action: { id: 'valence.accounts.connect', payload: { provider: 'anilist' } },
+        fields: {},
+      }),
+    ).toEqual({
+      navigate: null,
+      surface: {
+        blocks: [expect.objectContaining({ title: 'The account wasn’t connected' })],
+      },
+    });
+    expect(
+      await service.connect('gentle', 'anilist', { ticket: null, viewer: CHILD, returnTo: '/' }),
+    ).toHaveProperty('problem');
+    expect(await service.makeAppPassword('gentle', 'child-1', 'Phone')).toBe('unknown');
+
+    service.stop();
+  }, 60_000);
+
+  it('tells of a child’s viewing only once they have used it, without their account or app', async () => {
+    const { service, store } = await serving();
+    const pausedBy = (profileId: string) => ({
+      topic: 'playback.paused' as const,
+      occurredAt: '2026-10-31T12:00:00.000Z',
+      accountId: 'account-1',
+      profileId,
+      mediaId: 'item-1',
+      positionSeconds: 70,
+      durationSeconds: 1000,
+      client: { kind: 'browser' as const, label: 'Chrome on Mac' },
+    });
+
+    await store.rememberProfile('gentle', 'child-1');
+    await store.rememberProfile('silent', 'child-1');
+    service.tellOf([pausedBy('child-2'), pausedBy('child-1'), pausedBy('profile-9')]);
+
+    await vi.waitFor(
+      async () => {
+        expect(await store.readValue('gentle', 'told')).toEqual([
+          { ...pausedBy('child-1'), accountId: null, client: null, isChild: true },
+          pausedBy('profile-9'),
+        ]);
+        expect(await store.readValue('silent', 'told')).toEqual([pausedBy('profile-9')]);
+      },
+      { timeout: 20_000 },
+    );
+
+    service.stop();
+  }, 60_000);
+
+  it('fills a child’s home with the rows of plugins that may serve them, answered for a child', async () => {
+    const { service } = await serving();
+    const asked = async (viewer: PluginViewer) =>
+      (await service.homeRows(viewer)).map((row) => [row.pluginId, row.items[0]?.id]);
+
+    await vi.waitFor(
+      async () => {
+        expect(await asked(CHILD)).toEqual([['gentle', 'gentle-film']]);
+      },
+      { timeout: 20_000 },
+    );
+
+    expect(await asked({ ...CHILD, isChild: false })).toEqual([]);
+
+    await service.allowForChild('gentle', 'child-1', false);
+
+    expect(await asked(CHILD)).toEqual([]);
+
+    service.stop();
+  }, 60_000);
+
+  it('never ties a child to their account when what they asked for arrives', async () => {
+    const { service, store } = await serving();
+    const arrivedFor = (profileId: string) => ({
+      topic: 'requests.available' as const,
+      occurredAt: '2026-10-31T12:00:00.000Z',
+      accountId: 'a1',
+      profileId,
+      mediaId: 'item-1',
+      positionSeconds: null,
+      durationSeconds: null,
+      requestId: 'request-1',
+    });
+
+    await store.rememberProfile('gentle', 'child-1');
+    await store.rememberProfile('gentle', 'profile-1');
+    await store.rememberProfile('silent', 'profile-1');
+    service.tellOf([arrivedFor('child-1'), arrivedFor('profile-1')]);
+
+    await vi.waitFor(
+      async () => {
+        expect(await store.readValue('gentle', 'told')).toEqual([
+          { ...arrivedFor('child-1'), accountId: null, isChild: true },
+          { ...arrivedFor('profile-1'), profileId: null },
+        ]);
+        expect(await store.readValue('silent', 'told')).toEqual([
+          { ...arrivedFor('profile-1'), profileId: null },
+        ]);
+      },
+      { timeout: 20_000 },
+    );
+
+    service.stop();
+  }, 60_000);
+
+  it('runs a job for a child only where the plugin may serve them', async () => {
+    const { service, store } = await serving();
+    const job = (pluginId: string) => ({
+      pluginId,
+      kind: 'import',
+      payload: {},
+      profileId: 'child-1',
+    });
+
+    await service.runJob('j1', job('silent'), 1);
+    await service.runJob('j2', job('gentle'), 1);
+    await service.allowForChild('gentle', 'child-1', false);
+    await service.runJob('j3', job('gentle'), 1);
+
+    expect(await store.readValue('silent', 'told')).toBeNull();
+    expect(await store.readValue('gentle', 'told')).toEqual(['child-1 true']);
+
+    service.stop();
+  }, 60_000);
 });

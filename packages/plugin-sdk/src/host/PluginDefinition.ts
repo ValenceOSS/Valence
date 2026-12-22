@@ -19,7 +19,7 @@ import type { Stored, ValenceHost } from './ValenceHost';
 import type { PanelPlace } from '@ValenceSDK/manifest/PanelPlace';
 import type { HomeRowAnswerSchema } from '@ValenceSDK/rows/HomeRowAnswerSchema';
 
-type Viewer = { profileId: string; isAdmin: boolean; nodes: string[] };
+type Viewer = { profileId: string; isAdmin: boolean; isChild: boolean; nodes: string[] };
 
 type SurfaceContext = {
   valence: ValenceHost;
@@ -40,6 +40,7 @@ type PluginEvent = {
   occurredAt: string;
   accountId?: string | null;
   profileId: string | null;
+  isChild?: boolean;
   mediaId: string | null;
   positionSeconds: number | null;
   durationSeconds: number | null;
@@ -49,7 +50,7 @@ type PluginEvent = {
 
 type JobContext = {
   valence: ValenceHost;
-  job: { id: string; kind: string; attempt: number; profileId: string | null };
+  job: { id: string; kind: string; attempt: number; profileId: string | null; isChild: boolean };
 };
 
 type JobHandler = (context: JobContext, payload: Stored) => Promise<void>;
@@ -57,6 +58,7 @@ type JobHandler = (context: JobContext, payload: Stored) => Promise<void>;
 type HomeRowHandler = (context: {
   valence: ValenceHost;
   profileId: string;
+  isChild: boolean;
 }) => Promise<z.input<typeof HomeRowAnswerSchema>>;
 
 type WebhookRequest = {

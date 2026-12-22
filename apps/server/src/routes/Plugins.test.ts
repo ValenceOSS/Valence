@@ -14,6 +14,7 @@ import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMe
 import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
 import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
 import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
+import { createMemoryProfileService } from '@ValenceServer/profiles/createMemoryProfileService';
 import { createMemoryPluginStore } from '@ValenceServer/plugins/store/createMemoryPluginStore';
 import { createPluginService } from '@ValenceServer/plugins/service/createPluginService';
 import { aPluginHostForTest } from '@ValenceServer/plugins/broker/aPluginHostForTest';
@@ -118,7 +119,15 @@ const ROUTES_PACKAGE = packPlugin({
 
 const signedInWith = async (
   granted: readonly Permission[],
-  { plugin = PACKAGE, apiVersion = '1.0.0' }: { plugin?: Uint8Array; apiVersion?: string } = {},
+  {
+    plugin = PACKAGE,
+    apiVersion = '1.0.0',
+    profiles,
+  }: {
+    plugin?: Uint8Array;
+    apiVersion?: string;
+    profiles?: ReturnType<typeof createMemoryProfileService>;
+  } = {},
 ) => {
   const { auth, settings, store } = createMemoryAuth();
   const permissions = createMemoryPermissionService();
@@ -142,6 +151,7 @@ const signedInWith = async (
     auth,
     settings,
     permissions,
+    ...(profiles === undefined ? {} : { profiles }),
     plugins: () => service,
     countUsers: () => Promise.resolve(1),
     promoteToAdmin: () => Promise.resolve(null),
@@ -208,6 +218,58 @@ describe('the plugin routes', () => {
       403,
     );
   });
+
+  it('gives a child only what a plugin suitable for children adds, until it is turned off', async () => {
+    const suitable = packPlugin({
+      format: 1,
+      manifest: PluginManifestSchema.parse({
+        ...MANIFEST,
+        apiVersion: '^1.7',
+        suitableForChildren: true,
+      }),
+      code: CODE,
+      assets: {},
+    });
+
+    for (const { plugin, status, pages } of [
+      { plugin: PACKAGE, status: 404, pages: 0 },
+      { plugin: suitable, status: 200, pages: 2 },
+    ]) {
+      const profiles = createMemoryProfileService();
+      const { request, install, service } = await signedInWith(['administrator'], {
+        profiles,
+        plugin,
+        apiVersion: '1.7.0',
+      });
+
+      expect((await install()).status).toBe(201);
+
+      await request('/api/profiles');
+
+      const childId = profiles.state[0]?.profile.id ?? '';
+
+      await profiles.setControls(childId, { isKids: true });
+
+      const offered = async () =>
+        PluginContributionsSchema.parse(await (await request('/api/plugins/contributions')).json());
+
+      expect((await offered()).pages).toHaveLength(pages);
+      expect((await request('/api/plugins/route-test/pages/home')).status).toBe(status);
+
+      const connecting = await request('/api/plugins/route-test/accounts/anilist/connect');
+
+      expect(connecting.status).toBe(422);
+      expect(await connecting.text()).toContain('No such plugin');
+      expect((await request('/api/plugins/route-test/app-passwords')).status).toBe(404);
+
+      await service.allowForChild('route-test', childId, false);
+
+      expect((await offered()).pages).toHaveLength(0);
+      expect((await request('/api/plugins/route-test/pages/home')).status).toBe(404);
+
+      service.stop();
+    }
+  }, 60_000);
 
   it('answers home rows only to someone signed in, and changes nothing without a profile or a row', async () => {
     const { request } = await signedInWith([]);

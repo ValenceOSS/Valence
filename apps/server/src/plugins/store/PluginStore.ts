@@ -93,6 +93,8 @@ type PluginStore = {
     isChosen: boolean,
   ) => Promise<void>;
   homeRowsOf: (profileId: string) => Promise<{ pluginId: string; rowId: string }[]>;
+  keptFromChild: (profileId: string) => Promise<string[]>;
+  keepFromChild: (pluginId: string, profileId: string, isKept: boolean) => Promise<void>;
   manifests: () => Promise<{ id: string; isEnabled: boolean; manifest: PluginManifest }[]>;
 };
 

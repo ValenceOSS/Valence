@@ -58,7 +58,7 @@ type SurfaceHandler = {
 
 type SurfaceContext = {
   valence: ValenceHost;
-  viewer: { profileId: string; isAdmin: boolean; nodes: string[] };
+  viewer: { profileId: string; isAdmin: boolean; isChild: boolean; nodes: string[] };
   subject: {
     kind: 'title' | 'series' | 'album' | 'artist' | 'playlist' | 'book';
     id: string;
@@ -66,7 +66,7 @@ type SurfaceContext = {
 };
 ```
 
-- `viewer` is the person looking at it. Profile-scoped methods called from a page or panel may act only for `viewer.profileId`. `viewer.nodes` lists which of your [permission nodes](/plugins/permissions#your-own-permission-nodes) they hold.
+- `viewer` is the person looking at it. `viewer.isChild` says whether it is a [child profile](/plugins/manifest#child-profiles), new in plugin API 1.7. Profile-scoped methods called from a page or panel may act only for `viewer.profileId`. `viewer.nodes` lists which of your [permission nodes](/plugins/permissions#your-own-permission-nodes) they hold.
 - `subject` is what a panel is sitting on, and `null` on a page.
 - `render` returns a [surface](/plugins/building-blocks).
 - `act` receives the pressed action and the current value of every field on the surface. Return a surface to show it straight away, or nothing to have Valence call `render` again.
@@ -81,6 +81,7 @@ type PluginEvent = {
   occurredAt: string;
   accountId?: string | null;
   profileId: string | null;
+  isChild?: boolean;
   mediaId: string | null;
   positionSeconds: number | null;
   durationSeconds: number | null;
@@ -222,11 +223,11 @@ Waits up to 5,000 milliseconds before carrying on, for a service that is asked a
 
 ### profiles
 
-| Method            | Returns                                   | Permission |
-| ----------------- | ----------------------------------------- | ---------- |
-| `profiles.list()` | `Promise<{ id: string; name: string }[]>` | None       |
+| Method            | Returns                                                     | Permission |
+| ----------------- | ----------------------------------------------------------- | ---------- |
+| `profiles.list()` | `Promise<{ id: string; name: string; isChild: boolean }[]>` | None       |
 
-The profiles the plugin may act for: those that connected an account to it or opened one of its pages. Scheduled work usually starts here.
+The profiles the plugin may act for: those that connected an account to it or opened one of its pages. Scheduled work usually starts here. A child is listed only to a plugin that is [suitable for children](/plugins/manifest#child-profiles), with an empty `name`.
 
 ### library
 

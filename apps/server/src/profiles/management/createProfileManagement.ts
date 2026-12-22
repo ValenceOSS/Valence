@@ -29,6 +29,8 @@ import type { ChosenProfiles } from '@ValenceServer/profiles/ChosenProfiles';
 import type { ProfileRequest, ProfileService } from '@ValenceServer/profiles/ProfileService';
 import type { ProfileLimits } from '@ValenceServer/profiles/limits/ProfileLimits';
 import type { Acting } from '@ValenceServer/profiles/acting/Acting';
+import type { PluginService } from '@ValenceServer/plugins/service/createPluginService';
+import type { ProfilePlugin } from '@ValenceContracts/schemas/ProfilePlugins';
 import { lockAfter } from './lockAfter';
 import type { ProfileAnswer } from './ProfileAnswer';
 import type { ProfileManager } from './ProfileManager';
@@ -47,6 +49,7 @@ type ProfileManagementNeeds = {
   onRemoved?: (profileId: string) => void;
   serverNameOf?: (serverId: string) => Promise<string | null>;
   screenTime?: ScreenTimeNeeds;
+  plugins?: () => ChildPlugins | undefined;
   now?: () => number;
 };
 
@@ -54,6 +57,8 @@ type ScreenTimeNeeds = {
   store: ScreenTimeStore;
   clock: Pick<ScreenTimeClock, 'standingNow' | 'changed' | 'today' | 'mayStart' | 'giveTime'>;
 };
+
+type ChildPlugins = Pick<PluginService, 'pluginsForChild' | 'allowForChild'>;
 
 type ChoosingDevice = {
   device: RequestDevice;
@@ -156,6 +161,28 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
     }
 
     return standing.isOwner ? refused(409, 'error.profiles.theOwnerHasNoLimits') : null;
+  };
+
+  /**
+   * Finds a child's profile for the owner or an administrator to choose plugins for, or the refusal
+   * to answer with: nobody else may, and only a child has plugins kept from it.
+   *
+   * @param manager - Who is asking.
+   * @param profileId - Which profile.
+   * @returns The child's profile, or the refusal.
+   */
+  const childOf = async (manager: ProfileManager, profileId: string) => {
+    const refusal = onlyTheOwner(manager);
+
+    if (refusal !== null) {
+      return refusal;
+    }
+
+    const standing = await findOn(manager.accountId, profileId);
+
+    return 'kind' in standing || standing.isKids
+      ? standing
+      : refused(409, 'error.profiles.onlyAChildHasPluginsKeptAway');
   };
 
   /**
@@ -989,6 +1016,43 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       }
 
       await limits.clearTitleException(profileId, { kind, subjectId });
+
+      return { kind: 'done', body: null };
+    },
+
+    plugins: async (
+      manager: ProfileManager,
+      profileId: string,
+    ): Promise<ProfileAnswer<{ plugins: ProfilePlugin[] }>> => {
+      const child = await childOf(manager, profileId);
+
+      if ('kind' in child) {
+        return child;
+      }
+
+      return {
+        kind: 'done',
+        body: { plugins: (await needs.plugins?.()?.pluginsForChild(child.id)) ?? [] },
+      };
+    },
+
+    allowPlugin: async (
+      manager: ProfileManager,
+      profileId: string,
+      pluginId: string,
+      isAllowed: boolean,
+    ): Promise<ProfileAnswer<null>> => {
+      const child = await childOf(manager, profileId);
+
+      if ('kind' in child) {
+        return child;
+      }
+
+      if ((await needs.plugins?.()?.allowForChild(pluginId, child.id, isAllowed)) !== true) {
+        return refused(404, 'error.plugins.thereIsNoSuchPluginOr');
+      }
+
+      await needs.announce(manager.accountId);
 
       return { kind: 'done', body: null };
     },

@@ -40,6 +40,7 @@ const PluginManifestSchema = z
       .string()
       .regex(/^[a-z0-9-]+\.(png|jpg|webp)$/)
       .optional(),
+    suitableForChildren: z.boolean().optional(),
     permissions: z.array(PermissionSchema).max(16).default([]),
     contributes: ContributionsSchema.default({
       pages: [],
@@ -296,6 +297,16 @@ const PluginManifestSchema = z
 
     const before14 = major < 1 || (major === 1 && minor < 4);
     const before16 = major < 1 || (major === 1 && minor < 6);
+    const before17 = major < 1 || (major === 1 && minor < 7);
+
+    if (manifest.suitableForChildren === true && before17) {
+      context.addIssue({
+        code: 'custom',
+        path: ['apiVersion'],
+        message:
+          'Being suitable for children needs apiVersion ^1.7, since older servers keep every plugin away from them',
+      });
+    }
 
     if (
       manifest.contributes.downloadClients.some((offered) => offered.protocol === 'soulseek') &&

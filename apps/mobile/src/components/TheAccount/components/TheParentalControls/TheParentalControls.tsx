@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Ban, CircleCheck, Hourglass } from '@keyline-icons/react-native';
 import { StyleSheet, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { reachInWords } from '@ValenceClient/profiles/reachInWords';
 import { useManageProfiles } from '@ValenceClient/profiles/useManageProfiles';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
@@ -30,8 +31,8 @@ const styles = StyleSheet.create({
 /**
  * What one profile may watch and do, as the account's owner sets it: a child's profile or not, how
  * far it may watch in each library, its screen time, on a page of its own, explicit songs, single
- * titles blocked or allowed, and asking for things, joining watch parties and changing its own
- * settings. Each change is kept as it is made, once the owner's own profile has a PIN, since a
+ * titles blocked or allowed, asking for things, joining watch parties and changing its own
+ * settings, and the plugins a child may use. Each change is kept as it is made, once the owner's own profile has a PIN, since a
  * limit a child can undo by choosing the owner's profile is no limit.
  *
  * @param profileId - The profile.
@@ -45,13 +46,19 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
   const list = useQuery(profileQueries.list());
   const shelves = useQuery(profileQueries.libraries(profileId));
   const titles = useQuery(profileQueries.titles(profileId));
+  const hasChildPlugins = useServerHas('profiles.childPlugins') === true;
   const screenTime = useQuery(screenTimeQueries.ofProfile(profileId));
   const faces = useQuery(linkingQueries.faces());
   const here = useQuery(linkingQueries.here());
   const [shown, setShown] = useState<Partial<ProfileControls>>({});
   const [problem, setProblem] = useState<string | null>(null);
   const [choosingId, setChoosingId] = useState<string | null>(null);
+  const [allowing, setAllowing] = useState<{ id: string; isAllowed: boolean } | null>(null);
   const profile = list.data?.profiles.find((one) => one.id === profileId) ?? null;
+  const plugins = useQuery({
+    ...profileQueries.plugins(profileId),
+    enabled: hasChildPlugins && profile?.isKids === true,
+  });
 
   if (profile === null) {
     return list.isError ? (
@@ -80,6 +87,18 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
       setShown((now) => ({ ...now, [key]: isOn }));
       await act({ path: `/${profile.id}/controls`, method: 'PATCH', body: { [key]: isOn } });
       setShown((now) => Object.fromEntries(Object.entries(now).filter(([held]) => held !== key)));
+    });
+  };
+
+  const allow = (id: string, isAllowed: boolean) => {
+    first(async () => {
+      setAllowing({ id, isAllowed });
+      await act({
+        path: `/${profile.id}/plugins/${encodeURIComponent(id)}`,
+        method: 'PUT',
+        body: { isAllowed },
+      });
+      setAllowing(null);
     });
   };
 
@@ -279,6 +298,31 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
           say('screens.householdProfiles.letNameChangeTheirOwnSettings', { name }),
         )}
       </AGroup>
+
+      {!profile.isKids || plugins.data === undefined || plugins.data.length === 0 ? null : (
+        <>
+          <AGroup title={say('common.plugins')}>
+            {plugins.data.map((plugin) => (
+              <AControlRow
+                key={plugin.id}
+                title={plugin.name}
+                detail={plugin.description}
+                label={say('screens.householdProfiles.letNameUsePlugin', {
+                  name,
+                  plugin: plugin.name,
+                })}
+                isOn={allowing?.id === plugin.id ? allowing.isAllowed : plugin.isAllowed}
+                onToggle={(isOn) => {
+                  allow(plugin.id, isOn);
+                }}
+              />
+            ))}
+          </AGroup>
+          <Words size="small" tone="muted">
+            {say('screens.householdProfiles.theseSayTheySuitChildren', { name })}
+          </Words>
+        </>
+      )}
 
       {problem === null ? null : <Words tone="danger">{problem}</Words>}
 

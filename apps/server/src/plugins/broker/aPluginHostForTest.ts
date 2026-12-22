@@ -21,7 +21,11 @@ const aPluginHostForTest = (): PluginHost => ({
   ),
   profiles: {
     read: vi.fn((id: string) =>
-      Promise.resolve(id === 'gone' ? null : { id, name: `Profile ${id}`, accountId: 'a1' }),
+      Promise.resolve(
+        id === 'gone'
+          ? null
+          : { id, name: `Profile ${id}`, accountId: 'a1', isChild: id.startsWith('child') },
+      ),
     ),
   },
   library: {
