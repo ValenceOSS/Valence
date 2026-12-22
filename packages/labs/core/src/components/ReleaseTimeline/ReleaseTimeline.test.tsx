@@ -108,4 +108,10 @@ describe('ReleaseTimeline', () => {
   it('sets a display name so devtools can identify it', () => {
     expect(ReleaseTimeline.displayName).toBe('ReleaseTimeline');
   });
+  it('rules each row off and lights the whole of it together', () => {
+    draw();
+    const row = screen.getByRole('group', { name: 'Far Off' });
+    expect(row).toHaveClass('group/row', 'border-b');
+    expect(row.querySelector('[data-row-wash]')).toHaveClass('group-hover/row:opacity-100');
+  });
 });

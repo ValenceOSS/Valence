@@ -10,7 +10,7 @@ import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
 /**
  * The release calendar's entries as the rows of its timeline: one for each show or film, the
  * soonest to start first, named with what of it comes out, and showing its poster and where its
- * next release stands, or its last where all of them are out.
+ * latest release that is out stands, or its next where none is yet.
  *
  * @param entries - What comes out in the days shown.
  * @param today - Today, as YYYY-MM-DD.
@@ -23,7 +23,12 @@ const calendarTimelineRows = (
   timelineRowsOf(entries).flatMap((run) => {
     const next = run.entries.find((entry) => entry.date >= today) ?? run.entries.at(-1);
 
-    if (next === undefined) {
+    const latest = run.entries.findLast(
+      (entry) => entry.date <= today && entry.state !== 'notOutYet',
+    );
+    const standing = latest ?? next;
+
+    if (next === undefined || standing === undefined) {
       return [];
     }
 
@@ -36,8 +41,8 @@ const calendarTimelineRows = (
           detail: describeCalendarRun(run.entries),
           poster: posterOfCalendarEntry(next),
           state: {
-            label: describeCalendarState(next.state).label,
-            tone: CALENDAR_STATE_TONES[next.state],
+            label: describeCalendarState(standing.state).label,
+            tone: CALENDAR_STATE_TONES[standing.state],
           },
           releases: run.entries.map((entry) => ({
             id: entry.id,

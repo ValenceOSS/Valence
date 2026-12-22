@@ -330,7 +330,7 @@ const ReleaseTimeline = ({
                 key={row.id}
                 role="group"
                 aria-label={row.title}
-                className="absolute inset-x-0 flex"
+                className="group/row absolute inset-x-0 flex border-b border-border/60"
                 style={{
                   top: `${(ruler + index * TIMELINE_SIZES.row).toString()}px`,
                   height: `${TIMELINE_SIZES.row.toString()}px`,
@@ -350,6 +350,11 @@ const ReleaseTimeline = ({
                   className="relative z-10 h-full shrink-0"
                   style={{ width: `${(days.length * dayWidth).toString()}px` }}
                 >
+                  <div
+                    aria-hidden="true"
+                    data-row-wash=""
+                    className="pointer-events-none absolute inset-0 bg-wash-hover opacity-0 [transition:opacity_0.2s_ease] group-hover/row:opacity-100 motion-reduce:transition-none"
+                  />
                   {shown.length === 0 ? null : (
                     <TimelineBar
                       tone={row.state?.tone ?? 'quiet'}

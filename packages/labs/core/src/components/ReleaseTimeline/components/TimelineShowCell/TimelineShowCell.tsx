@@ -11,7 +11,7 @@ import type { TimelineShowCellProps } from '@ValenceLabs/core/components/Release
  * @param onPress - Told it was pressed.
  */
 const TimelineShowCell = ({ row, onPress }: TimelineShowCellProps) => (
-  <div className="group/show relative flex h-full items-center gap-3 rounded-[calc(24px*var(--round))] pe-2 ps-1.5 text-text [transition:background-color_0.2s_ease] has-[button:hover]:bg-wash-hover motion-reduce:transition-none">
+  <div className="group/show relative flex h-full items-center gap-3 rounded-[calc(24px*var(--round))] pe-2 ps-1.5 text-text [transition:background-color_0.2s_ease] group-hover/row:bg-wash-hover motion-reduce:transition-none">
     <Button
       variant="plain"
       morph={false}
@@ -37,7 +37,7 @@ const TimelineShowCell = ({ row, onPress }: TimelineShowCellProps) => (
       )}
     </span>
     {row.state === undefined ? null : (
-      <span aria-hidden="true" className="pointer-events-none shrink-0">
+      <span aria-hidden="true" className="pointer-events-none flex shrink-0 items-center">
         <Badge size="xs" soft tone={row.state.tone}>
           {row.state.label}
         </Badge>
