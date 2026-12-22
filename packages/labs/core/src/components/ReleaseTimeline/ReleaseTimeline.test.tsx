@@ -138,6 +138,11 @@ describe('ReleaseTimeline', () => {
     expect(region.scrollLeft).toBe((40 - 3) * 44);
   });
 
+  it('sets the months apart from the days on a band of their own', () => {
+    const { container } = draw();
+    expect(container.querySelector('[data-months]')).toHaveClass('bg-wash', 'border-b');
+  });
+
   it('runs the side column the whole height, below the last show too', () => {
     const { container } = draw();
     const side = container.querySelector('[data-side]');

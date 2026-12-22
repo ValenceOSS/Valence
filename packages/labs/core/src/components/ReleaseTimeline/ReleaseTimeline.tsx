@@ -320,13 +320,19 @@ const ReleaseTimeline = ({
               className="relative h-full shrink-0"
               style={{ width: `${(days.length * dayWidth).toString()}px` }}
             >
+              <div
+                aria-hidden="true"
+                data-months=""
+                className="absolute inset-x-0 top-0 border-b border-border bg-wash"
+                style={{ height: `${TIMELINE_SIZES.months.toString()}px` }}
+              />
               {monthStarts.map((start, at) => {
                 const end = monthStarts[at + 1] ?? days.length;
 
                 return (
                   <div
                     key={days[start]}
-                    className="absolute top-0 flex items-center text-xs font-medium text-text"
+                    className="absolute top-0 flex items-center border-s border-border text-xs font-medium text-text first:border-s-0"
                     style={{
                       left: `${(start * dayWidth).toString()}px`,
                       width: `${((end - start) * dayWidth).toString()}px`,
