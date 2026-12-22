@@ -18,7 +18,7 @@ import type { PlayWithRestartProps } from './PlayWithRestart.types';
  * @param more - Draws the square at the end, such as a menu of what else can be done, given the
  *   classes that shape it to the end of the control.
  * @param size - How large it is drawn: large under a title's artwork, smaller in a card, or
- *   set apart beside the labs play button a title page draws, as the labs glass buttons.
+ *   joined by a hairline to the labs play button a title page draws, each a rounded labs glass button.
  */
 const PlayWithRestart = ({
   children,
@@ -29,7 +29,7 @@ const PlayWithRestart = ({
 }: PlayWithRestartProps) => {
   if (size === 'pill') {
     return (
-      <div className="flex w-full items-center gap-2.5">
+      <div className="flex w-full items-center gap-[3px]">
         <div className="min-w-0 flex-1 [&>*]:w-full">{children}</div>
 
         {onStartAgain === undefined ? null : (

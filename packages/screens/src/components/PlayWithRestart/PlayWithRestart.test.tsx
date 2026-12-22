@@ -58,7 +58,7 @@ describe('PlayWithRestart', () => {
     expect(shuffle.className).toContain('rounded-e-[0.875rem]');
   });
 
-  it('sets its segments apart as glass buttons beside the play button of a title page', () => {
+  it('joins its rounded glass segments to the play button of a title page by a hairline', () => {
     render(
       <PlayWithRestart size="pill" onStartAgain={vi.fn()} onShuffle={vi.fn()}>
         <span>Resume</span>
