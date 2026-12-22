@@ -1,12 +1,12 @@
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { User as UserIcon } from '@keyline-icons/react';
+import { ChevronDown as ChevronDownIcon, User as UserIcon } from '@keyline-icons/react';
 import { useEffect, useState } from 'react';
 import { ReadMore } from '@ValenceLabs/core/components/ReadMore/ReadMore';
 import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
 import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
 import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Trace } from '@ValenceLabs/core/components/Trace/Trace';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { hasAnythingToShow } from '@ValenceContracts/schemas/Person';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
@@ -32,7 +32,8 @@ import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePar
 import type { PersonCredits } from '@ValenceContracts/schemas/Person';
 import type { PersonDialogProps } from './PersonDialog.types';
 import { say } from '@ValenceI18n/say';
-import { describeCredit } from '@ValenceClient/people/describeCredit';
+import { CreditRow } from './components/CreditRow/CreditRow';
+import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
 import { opensFromTheTimeline } from '@ValenceClient/people/opensFromTheTimeline';
 import { describePersonFacts } from '@ValenceClient/people/describePersonFacts';
 
@@ -41,6 +42,7 @@ const NOTHING: PersonCredits = { films: [], shows: [], episodes: [] };
 const NO_WORK: readonly CatalogueTitle[] = [];
 
 const NO_CREDITS: readonly PersonCredit[] = [];
+const TIMELINE_AT_FIRST = 6;
 
 /**
  * Everything Valence knows about somebody in its cast, and everything of theirs this server can play.
@@ -77,6 +79,7 @@ const PersonDialog = ({
   const heldBadgesOf = useHeldBadges();
   const kinds = useRequestableKinds();
   const [lastOpened, setLastOpened] = useState<number | null>(null);
+  const [isTimelineWhole, setIsTimelineWhole] = useState(false);
 
   const asked = useQuery(libraryQueries.person(personId));
   const theirs = useQuery(libraryQueries.credits(personId));
@@ -98,6 +101,7 @@ const PersonDialog = ({
   useEffect(() => {
     if (personId !== null) {
       setLastOpened(personId);
+      setIsTimelineWhole(false);
     }
   }, [personId]);
 
@@ -128,13 +132,7 @@ const PersonDialog = ({
           : say('screens.personDialog.moreShows'),
     },
   ].filter((row) => kinds.has(row.kind));
-  const timelineSays = {
-    done: say('common.inTheLibrary'),
-    waiting: say('common.notInTheLibrary'),
-    running: '',
-    failed: '',
-    note: '',
-  };
+  const timelineShown = isTimelineWhole ? timeline : timeline.slice(0, TIMELINE_AT_FIRST);
   const isEmpty =
     !isLoading && !couldNotRead && !hasAnythingToShow(person, credits) && notHeld.length === 0;
 
@@ -359,27 +357,37 @@ const PersonDialog = ({
 
               {timeline.length === 0 ? null : (
                 <DialogSection heading={say('common.timeline')}>
-                  <Trace
+                  <SlidingList
                     label={say('common.timeline')}
-                    look="joined"
-                    shownAtFirst={6}
-                    moreText={say('common.showMore')}
-                    statusText={timelineSays}
-                    steps={timeline.map((credit) => ({
-                      id: `${credit.kind}:${credit.id}`,
-                      label: credit.title,
-                      description: describeCredit(credit),
-                      status: credit.standing.status === 'library' ? 'done' : 'waiting',
-                      ...(credit.year === null ? {} : { aside: credit.year.toString() }),
-                      ...(onAsk === undefined || !opensFromTheTimeline(credit, kinds)
-                        ? {}
-                        : {
-                            onSelect: () => {
-                              onAsk(askingOf(credit));
-                            },
-                          }),
-                    }))}
+                    items={timelineShown}
+                    keyOf={(credit) => `${credit.kind}:${credit.id}`}
+                    renderItem={(credit) => (
+                      <CreditRow
+                        credit={credit}
+                        {...(onAsk === undefined || !opensFromTheTimeline(credit, kinds)
+                          ? {}
+                          : {
+                              onSelect: () => {
+                                onAsk(askingOf(credit));
+                              },
+                            })}
+                      />
+                    )}
                   />
+
+                  {isTimelineWhole || timeline.length <= TIMELINE_AT_FIRST ? null : (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      icon={ChevronDownIcon}
+                      onClick={() => {
+                        setIsTimelineWhole(true);
+                      }}
+                      className="self-start"
+                    >
+                      {say('common.showMore')}
+                    </Button>
+                  )}
                 </DialogSection>
               )}
             </DialogSections>
