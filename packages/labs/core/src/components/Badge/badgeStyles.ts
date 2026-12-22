@@ -21,7 +21,7 @@ const badgeStyles = cva(
           '[--ink:var(--color-error-ink)] [--on:var(--color-error-on)] [--tone:var(--color-error)] bg-(--tone) text-(--on)',
         info: '[--ink:var(--color-info-ink)] [--on:var(--color-info-on)] [--tone:var(--color-info)] bg-(--tone) text-(--on)',
         working:
-          '[--ink:var(--color-info-ink)] [--on:var(--color-info-on)] [--tone:var(--color-info)] bg-(--tone) text-(--on)',
+          '[--ink:var(--color-attention-ink)] [--on:var(--color-attention-on)] [--tone:var(--color-attention)] bg-(--tone) text-(--on)',
         contrast: '[--on:var(--color-text)] [--tone:var(--color-muted)] bg-text text-surface',
         overlay:
           '[--on:var(--color-text)] [--tone:var(--color-muted)] bg-(--badge-overlay) text-white backdrop-blur-[12px]',
