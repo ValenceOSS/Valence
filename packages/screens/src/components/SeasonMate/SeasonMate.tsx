@@ -57,7 +57,6 @@ const SeasonMate = ({ episode, watched, namesItsShow = false, onSelect }: Season
           }
         : {})}
       onPress={onSelect}
-      className="w-56 shrink-0 snap-start sm:w-60"
     />
   );
 };
