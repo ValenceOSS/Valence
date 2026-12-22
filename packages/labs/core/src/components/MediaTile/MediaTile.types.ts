@@ -29,7 +29,7 @@ type MediaTileProps = {
   foot?: ReactNode | undefined;
   meter?: MediaTileMeter | undefined;
   label?: string | undefined;
-  onPress: () => void;
+  onPress?: (() => void) | undefined;
   href?: string | undefined;
   className?: string | undefined;
 };

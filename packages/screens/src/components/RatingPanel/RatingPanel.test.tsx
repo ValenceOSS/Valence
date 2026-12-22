@@ -51,7 +51,7 @@ describe('RatingPanel', () => {
     );
 
     expect(
-      await screen.findByRole('radio', { name: 'Arrival: 4 of 5', checked: true }),
+      await screen.findByRole('radio', { name: '4 stars', checked: true }),
     ).toBeInTheDocument();
   });
 
@@ -74,9 +74,7 @@ describe('RatingPanel', () => {
       expect(fetchRatings).toHaveBeenCalled();
     });
 
-    expect(
-      screen.queryByRole('radio', { name: 'Arrival: 5 of 5', checked: true }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: '5 stars', checked: true })).not.toBeInTheDocument();
   });
 
   it('reports the rating that was pressed', async () => {
@@ -84,7 +82,7 @@ describe('RatingPanel', () => {
 
     renderInAShell(<RatingPanel subject={{ mediaId: MEDIA_ID }} title="Arrival" onRate={onRate} />);
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Arrival: 4 of 5' }));
+    await userEvent.click(await screen.findByRole('radio', { name: '4 stars' }));
 
     expect(onRate).toHaveBeenCalledWith(4);
   });
@@ -96,7 +94,7 @@ describe('RatingPanel', () => {
 
     renderInAShell(<RatingPanel subject={{ mediaId: MEDIA_ID }} title="Arrival" onRate={onRate} />);
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Arrival: 4 of 5' }));
+    await userEvent.click(await screen.findByRole('radio', { name: '4 stars' }));
 
     expect(onRate).toHaveBeenCalledWith(null);
   });

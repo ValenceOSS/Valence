@@ -17,7 +17,7 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { StatusMark } from '@ValenceUI/StatusMark';
 import { StatusRing } from '@ValenceUI/StatusRing';
 import { StepTrail } from '@ValenceUI/StepTrail';
-import { TomatoMark } from '@ValenceUI/TomatoMark';
+import { TomatoMark } from '@ValenceScreens/components/TomatoMark/TomatoMark';
 import { ToneMark } from '@ValenceUI/ToneMark';
 import { WatchedBar } from '@ValenceUI/WatchedBar';
 import { ROLE_COLOURS } from '@ValenceUI/tokens/roleColours';

@@ -199,7 +199,6 @@
         "./packages/ui/src/components/DiscordStatusCard/DiscordStatusCard.types.ts"
       ],
       "@ValenceUI/TimeField": ["./packages/ui/src/components/TimeField/TimeField.tsx"],
-      "@ValenceUI/TomatoMark": ["./packages/ui/src/components/TomatoMark/TomatoMark.tsx"],
       "@ValenceUI/ToneMark": ["./packages/ui/src/components/ToneMark/ToneMark.tsx"],
       "@ValenceUI/ToneMark.types": ["./packages/ui/src/components/ToneMark/ToneMark.types.ts"],
       "@ValenceUI/AgeRating.types": ["./packages/ui/src/components/AgeRating/AgeRating.types.ts"],

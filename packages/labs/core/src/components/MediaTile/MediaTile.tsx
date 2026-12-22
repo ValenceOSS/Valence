@@ -25,7 +25,7 @@ import type { MediaTileProps } from './MediaTile.types';
  * @param foot - Something along the picture's foot, such as where it comes from and stands.
  * @param meter - How far along it is, as a bar across the bottom of the picture.
  * @param label - What it is read out as, where its title, line and facts do not say enough.
- * @param onPress - Told it was pressed.
+ * @param onPress - Told it was pressed; with neither this nor an address, the tile stands still.
  * @param href - Where it goes, making it a link that can be opened elsewhere.
  * @param className - Extra classes for the caller's layout.
  */
@@ -61,7 +61,7 @@ const MediaTile = ({
         className,
       )}
     >
-      {href === undefined ? (
+      {href === undefined && onPress === undefined ? null : href === undefined ? (
         <Button
           variant="plain"
           morph={false}

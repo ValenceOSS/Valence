@@ -1,11 +1,11 @@
-import { Fragment, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { CircleCheck as CircleCheckIcon, Plus as PlusIcon } from '@keyline-icons/react';
-import { CircleCheck as CircleCheckFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { RAIL } from '@ValenceUI/tokens/rail';
+import { Plus as PlusIcon } from '@keyline-icons/react';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
 import { SEASON_STANDING_NAMES } from '@ValenceClient/requests/SEASON_STANDING_NAMES';
@@ -13,57 +13,12 @@ import { isSeasonHeld } from '@ValenceClient/requests/isSeasonHeld';
 import { theSeasonsTicked } from '@ValenceClient/requests/theSeasonsTicked';
 import { tickASeason } from '@ValenceClient/requests/tickASeason';
 import { tickEverySeason } from '@ValenceClient/requests/tickEverySeason';
-import type { ReactNode } from 'react';
 import type { SeasonChooserProps } from './SeasonChooser.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
 const COVER =
-  'flex aspect-[2/3] w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-raised ring-1 ring-line';
-
-/**
- * One row of the seasons to ask for: a cover, what it is and what it holds, and a tick.
- *
- * @param cover - The season's poster, or what stands in for one.
- * @param name - What the row is.
- * @param label - What its tick is called, read out.
- * @param says - What it holds and where it stands.
- * @param isOn - Whether it is ticked.
- * @param isLocked - Whether the tick cannot be changed.
- * @param onToggle - Told to tick it or untick it.
- * @returns The row.
- */
-const rowOf = (
-  cover: ReactNode,
-  name: string,
-  label: string,
-  says: string,
-  isOn: boolean,
-  isLocked: boolean,
-  onToggle: () => void,
-) => (
-  <li className="flex items-center gap-4 border-t border-[var(--surface-line)] py-3 first:border-t-0">
-    <span className={COVER}>{cover}</span>
-
-    <span className="flex min-w-0 flex-1 flex-col gap-1">
-      <span className="truncate text-sm font-medium text-text">{name}</span>
-      <span className="text-xs text-text-muted">{says}</span>
-    </span>
-
-    <Button
-      variant={isOn ? 'confirm' : 'secondary'}
-      size="md"
-      isIconOnly
-      label={label}
-      role="switch"
-      aria-checked={isOn}
-      disabled={isLocked}
-      onClick={onToggle}
-    >
-      <Icon of={isOn ? CircleCheckFilledIcon : CircleCheckIcon} size={16} />
-    </Button>
-  </li>
-);
+  'flex aspect-[2/3] w-12 shrink-0 items-center justify-center overflow-hidden rounded-[calc(20px*var(--round))] bg-wash ring-1 ring-border';
 
 /**
  * Which of a series' seasons to ask for, drawn as a programme's episodes are: a heading with a way
@@ -135,88 +90,99 @@ const SeasonChooser = ({
   return (
     <div className="flex flex-col gap-3">
       <header className="flex items-center justify-between gap-3">
-        <h3 className={RAIL.title}>{say('screens.seasonChooser.seasons')}</h3>
+        <h3 className="text-lg font-semibold text-text">{say('screens.seasonChooser.seasons')}</h3>
 
         {rows.length === 0 ? null : (
-          <Button
-            variant="soft"
-            size="md"
-            isPill
-            role="switch"
-            aria-checked={isEveryOne}
-            onClick={() => {
+          <Switch
+            label={say('common.everySeason')}
+            checked={isEveryOne}
+            onCheckedChange={() => {
               choose(tickEverySeason(seasons, rows, !isEveryOne));
             }}
-          >
-            <Icon of={isEveryOne ? CircleCheckFilledIcon : CircleCheckIcon} size={16} />
-            {say('common.everySeason')}
-          </Button>
+          />
         )}
       </header>
 
       {listed.data === undefined ? (
         <Spinner
-          isCentered
+          center="area"
           label={say('screens.seasonChooser.askingTheCatalogueForItsSeasons')}
           size="sm"
         />
       ) : rows.length === 0 ? (
-        <p className="text-sm text-text-muted">
+        <p className="text-sm text-muted">
           {say('screens.seasonChooser.theCatalogueListsNoSeasonsFor')}
         </p>
       ) : (
         <>
-          <ul aria-label={say('screens.seasonChooser.whichSeasons')} className="flex flex-col">
-            {rows.map((row) => {
-              const name = row.name ?? nameSeason(row.season);
-              const isAsked = alreadyAsked.includes(row.season);
+          <div role="group" aria-label={say('screens.seasonChooser.whichSeasons')}>
+            <List>
+              {rows.map((row) => {
+                const name = row.name ?? nameSeason(row.season);
+                const isAsked = alreadyAsked.includes(row.season);
 
-              return (
-                <Fragment key={row.season}>
-                  {rowOf(
-                    row.posterUrl === null || row.posterUrl === undefined ? (
-                      <span className="text-lg font-semibold text-text-muted">
-                        {row.season.toString()}
-                      </span>
-                    ) : (
-                      <img
-                        src={row.posterUrl}
-                        alt=""
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                    ),
-                    name,
-                    name,
-                    [
+                return (
+                  <ListRow
+                    key={row.season}
+                    title={name}
+                    description={[
                       sayCount('common.count.episodes', row.episodeCount),
                       row.firstAired?.slice(0, 4) ?? null,
                       SEASON_STANDING_NAMES[row.standing],
                     ]
                       .filter((part) => part !== null)
-                      .join(' · '),
-                    isAsked || ticked.includes(row.season),
-                    isAsked || isSeasonHeld(row),
-                    () => {
-                      choose(tickASeason(seasons, rows, row.season));
-                    },
-                  )}
-                </Fragment>
-              );
-            })}
+                      .join(' · ')}
+                    media={
+                      <span className={COVER}>
+                        {row.posterUrl === null || row.posterUrl === undefined ? (
+                          <span className="text-lg font-semibold text-muted">
+                            {row.season.toString()}
+                          </span>
+                        ) : (
+                          <img
+                            src={row.posterUrl}
+                            alt=""
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        )}
+                      </span>
+                    }
+                  >
+                    <Switch
+                      label={name}
+                      hideLabel
+                      checked={isAsked || ticked.includes(row.season)}
+                      disabled={isAsked || isSeasonHeld(row)}
+                      onCheckedChange={() => {
+                        choose(tickASeason(seasons, rows, row.season));
+                      }}
+                    />
+                  </ListRow>
+                );
+              })}
 
-            {rowOf(
-              <Icon of={PlusIcon} size={22} tone="muted" />,
-              say('phone.theSeasons.newSeasons'),
-              say('common.getNewSeasonsAsTheyCome'),
-              say('phone.theSeasons.fetchedAsEachOneAirs'),
-              isFollowing,
-              isFollowedAlready,
-              followNewOnes,
-            )}
-          </ul>
+              <ListRow
+                title={say('phone.theSeasons.newSeasons')}
+                description={say('phone.theSeasons.fetchedAsEachOneAirs')}
+                media={
+                  <span className={COVER}>
+                    <Icon of={PlusIcon} size={22} tone="muted" />
+                  </span>
+                }
+              >
+                <Switch
+                  label={say('common.getNewSeasonsAsTheyCome')}
+                  hideLabel
+                  checked={isFollowing}
+                  disabled={isFollowedAlready}
+                  onCheckedChange={followNewOnes}
+                />
+              </ListRow>
+            </List>
+          </div>
 
-          <p className="text-xs text-text-muted">
+          <p className="text-xs text-muted">
             {isEveryOne
               ? say('common.everySeason')
               : ticked.length === 0
