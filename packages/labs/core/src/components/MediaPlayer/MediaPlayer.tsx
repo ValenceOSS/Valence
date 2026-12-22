@@ -238,6 +238,24 @@ const MediaPlayer = ({
   }, [volume, isMuted]);
 
   useEffect(() => {
+    const element = video.current;
+
+    if (element === null) {
+      return undefined;
+    }
+
+    const follow = () => {
+      setIsMuted(element.muted);
+    };
+
+    element.addEventListener('volumechange', follow);
+
+    return () => {
+      element.removeEventListener('volumechange', follow);
+    };
+  }, []);
+
+  useEffect(() => {
     if (startsPlaying && !isWaiting) {
       void video.current?.play().catch(() => undefined);
     }

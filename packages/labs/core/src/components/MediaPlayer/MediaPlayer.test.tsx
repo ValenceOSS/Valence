@@ -53,6 +53,21 @@ const lengthen = (seconds: number) => {
 };
 
 describe('MediaPlayer', () => {
+  it('shows itself muted when its video is muted from outside, such as to start playing', () => {
+    render(<MediaPlayer label="Clip" src="clip.mp4" />);
+
+    const video = document.querySelector('video');
+
+    if (video === null) {
+      throw new Error('no video');
+    }
+
+    video.muted = true;
+    fireEvent(video, new Event('volumechange'));
+
+    expect(screen.getByRole('button', { name: 'Unmute' })).toBeInTheDocument();
+  });
+
   it('names itself and shows what is playing', () => {
     render(<MediaPlayer label="Arrival" detail="2016 · 1h 56m" src="/arrival.mp4" />);
 
