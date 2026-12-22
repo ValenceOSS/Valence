@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cropLogo } from '@ValenceLabs/core/components/ProgrammeGuide/cropLogo';
 import { readLogo } from '@ValenceLabs/core/components/ProgrammeGuide/readLogo';
 import type {
   GuideChannelCellProps,
@@ -23,11 +24,13 @@ const GuideChannelCell = ({ channel, isPlaying, label, onPress }: GuideChannelCe
   const [read, setRead] = useState<{
     logo: string;
     reading: LogoReading | 'missing' | null;
+    cropped: string | null;
   } | null>(null);
   const given = channel.logo === null || channel.logo === undefined ? null : channel.logo;
   const reading = read !== null && read.logo === given ? read.reading : null;
   const logo = reading === 'missing' ? null : given;
   const tone = reading === null || reading === 'missing' ? null : reading.tone;
+  const shown = read !== null && read.logo === given ? read.cropped : null;
 
   return (
     <div
@@ -56,20 +59,27 @@ const GuideChannelCell = ({ channel, isPlaying, label, onPress }: GuideChannelCe
           >
             <img
               key={logo}
-              src={logo}
+              src={shown ?? logo}
               alt=""
               className="size-full min-w-0 object-contain"
               onLoad={(event) => {
-                const next = readLogo(event.currentTarget);
-
-                if (next?.crop !== null && next?.crop !== undefined) {
-                  event.currentTarget.style.setProperty('object-view-box', next.crop);
+                if (shown !== null) {
+                  return;
                 }
 
-                setRead({ logo, reading: next });
+                const next = readLogo(event.currentTarget);
+
+                setRead({
+                  logo,
+                  reading: next,
+                  cropped:
+                    next?.crop === null || next === null
+                      ? null
+                      : cropLogo(event.currentTarget, next.crop),
+                });
               }}
               onError={() => {
-                setRead({ logo, reading: 'missing' });
+                setRead({ logo, reading: 'missing', cropped: null });
               }}
             />
           </span>

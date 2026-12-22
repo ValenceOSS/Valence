@@ -22,8 +22,21 @@ const painted =
 
 describe('readLogo', () => {
   it('calls a logo of dark pixels dark and one of light pixels light, with nothing to crop', () => {
-    expect(readLogo(new Image(), painted([20, 20, 20, 255]))).toEqual({ tone: 'dark', crop: null });
-    expect(readLogo(new Image(), painted([250, 250, 250, 255]))).toEqual({
+    expect(
+      readLogo(
+        new Image(),
+        painted([20, 20, 20, 255], (x) => x > 0),
+      ),
+    ).toEqual({
+      tone: 'dark',
+      crop: null,
+    });
+    expect(
+      readLogo(
+        new Image(),
+        painted([250, 250, 250, 255], (x) => x > 0),
+      ),
+    ).toEqual({
       tone: 'light',
       crop: null,
     });
@@ -35,7 +48,24 @@ describe('readLogo', () => {
         new Image(),
         painted([120, 160, 200, 255], (x, y) => x >= 16 && x < 48 && y >= 24 && y < 40),
       ),
-    ).toEqual({ tone: null, crop: 'inset(38% 25% 38% 25%)' });
+    ).toEqual({ tone: null, crop: { x: 15 / 64, y: 23 / 64, width: 34 / 64, height: 18 / 64 } });
+  });
+
+  it('takes a solid ground matching the corner as margin, and reads only what is drawn on it', () => {
+    const data = new Uint8ClampedArray(SIZE * SIZE * 4);
+
+    for (let at = 0; at < data.length; at += 4) {
+      const x = (at / 4) % SIZE;
+
+      data.set(x >= 8 && x < 56 ? [250, 250, 250, 255] : [0, 0, 0, 255], at);
+    }
+
+    expect(
+      readLogo(new Image(), () => ({
+        drawImage: vi.fn(),
+        getImageData: () => ({ data, width: SIZE, height: SIZE, colorSpace: 'srgb' as const }),
+      })),
+    ).toEqual({ tone: 'light', crop: { x: 7 / 64, y: 0, width: 50 / 64, height: 1 } });
   });
 
   it('gives up quietly on a logo with nothing opaque, or one that cannot be read', () => {
