@@ -58,6 +58,7 @@ import { MediaPlayerPage } from '@ValenceLabsSite/pages/MediaPlayerPage';
 import { ProgrammeGuidePage } from '@ValenceLabsSite/pages/ProgrammeGuidePage';
 import { ReleaseTimelinePage } from '@ValenceLabsSite/pages/ReleaseTimelinePage';
 import { MediaTilePage } from '@ValenceLabsSite/pages/MediaTilePage';
+import { FilterMenuPage } from '@ValenceLabsSite/pages/FilterMenuPage';
 import { ListPage } from '@ValenceLabsSite/pages/ListPage';
 import { SectionPage } from '@ValenceLabsSite/pages/SectionPage';
 import { ScrollAreaPage } from '@ValenceLabsSite/pages/ScrollAreaPage';
@@ -138,6 +139,7 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   'programme-guide': ProgrammeGuidePage,
   'release-timeline': ReleaseTimelinePage,
   'media-tile': MediaTilePage,
+  'filter-menu': FilterMenuPage,
   'media-player': MediaPlayerPage,
   spinner: SpinnerPage,
   skeleton: SkeletonPage,

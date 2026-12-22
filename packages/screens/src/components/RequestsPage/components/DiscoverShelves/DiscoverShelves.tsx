@@ -3,8 +3,8 @@ import { useQueries, useQuery } from '@tanstack/react-query';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
 import { DiscoverHero } from '@ValenceScreens/components/RequestsPage/components/DiscoverHero/DiscoverHero';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { discoverHeroTitles } from '@ValenceClient/requests/discoverHeroTitles';
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
@@ -13,9 +13,6 @@ import { AskableMusicShelf } from '@ValenceScreens/components/RequestsPage/compo
 import { OnItsWayShelf } from '@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/OnItsWayShelf';
 import { StudiosRail } from '@ValenceScreens/components/RequestsPage/components/StudiosRail/StudiosRail';
 import { TitleShelf } from '@ValenceScreens/components/RequestsPage/components/TitleShelf/TitleShelf';
-import { Reveal } from '@ValenceUI/Reveal';
-import { RAIL } from '@ValenceUI/tokens/rail';
-import { SHELF_STEP } from '@ValenceScreens/components/RequestsPage/SHELF_STEP';
 import type { CatalogueShelf } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { DiscoverShelvesProps } from './DiscoverShelves.types';
 import { say } from '@ValenceI18n/say';
@@ -92,9 +89,10 @@ const DiscoverShelves = ({
 
   if (discovered.isError) {
     return (
-      <CouldNotRead
-        said={say('common.whatThereIsToAskForCouldNotBeRead')}
-        isTryingAgain={discovered.isFetching}
+      <ErrorState
+        size="section"
+        title={say('common.whatThereIsToAskForCouldNotBeRead')}
+        tryingAgain={discovered.isFetching}
         onTryAgain={() => {
           void discovered.refetch();
         }}
@@ -103,7 +101,7 @@ const DiscoverShelves = ({
   }
 
   if (discovered.data === undefined) {
-    return <Spinner isPageCentered label={say('common.readingWhatThereIsToAsk')} />;
+    return <Spinner center="page" label={say('common.readingWhatThereIsToAsk')} />;
   }
 
   const { shelves, studios } = discovered.data;
@@ -115,38 +113,26 @@ const DiscoverShelves = ({
 
   return (
     <div className="flex flex-col gap-10">
-      {featured.length === 0 ? null : (
-        <div className={RAIL.inset}>
-          <DiscoverHero titles={featured} onAsk={onAsk} />
-        </div>
-      )}
+      {featured.length === 0 ? null : <DiscoverHero titles={featured} onAsk={onAsk} />}
 
       <OnItsWayShelf onAsk={onAsk} onOpenAll={onOpenRequests} />
 
       {films.length > 0 || studios.length === 0 ? null : (
-        <Reveal delay={0}>
-          <StudiosRail studios={studios} onOpen={onBrowseStudio} />
-        </Reveal>
+        <StudiosRail studios={studios} onOpen={onBrowseStudio} />
       )}
 
       {films.map((shelf, at) => (
         <Fragment key={shelf.id}>
-          <Reveal delay={(at + 1) * SHELF_STEP}>
-            <TitleShelf shelf={shelf} onAsk={onAsk} onBrowse={onBrowse} />
-          </Reveal>
+          <TitleShelf shelf={shelf} onAsk={onAsk} onBrowse={onBrowse} />
 
           {at !== studiosAfter || studios.length === 0 ? null : (
-            <Reveal delay={(at + 1) * SHELF_STEP}>
-              <StudiosRail studios={studios} onOpen={onBrowseStudio} />
-            </Reveal>
+            <StudiosRail studios={studios} onOpen={onBrowseStudio} />
           )}
         </Fragment>
       ))}
 
-      {music.map((shelf, at) => (
-        <Reveal key={shelf.id} delay={(films.length + 1 + at) * SHELF_STEP}>
-          <AskableMusicShelf shelf={shelf} onAsk={onAsk} />
-        </Reveal>
+      {music.map((shelf) => (
+        <AskableMusicShelf key={shelf.id} shelf={shelf} onAsk={onAsk} />
       ))}
     </div>
   );

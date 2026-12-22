@@ -221,7 +221,7 @@ const Button = ({
             ref={morph}
             {...look(iconOnly)}
             disabled={disabled || loading}
-            aria-label={spoken}
+            aria-label={spoken ?? rest['aria-label']}
             data-pressed={pressed ? '' : undefined}
           >
             {face}
