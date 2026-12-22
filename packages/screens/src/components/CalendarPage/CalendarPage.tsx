@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Calendar as CalendarIcon } from '@keyline-icons/react';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { ReleaseTimeline } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
@@ -110,14 +109,6 @@ const CalendarPage = () => {
               />
               <CalendarSubscribe />
             </div>
-          }
-          empty={
-            <ErrorState
-              quiet
-              icon={CalendarIcon}
-              title={say('common.nothingComesOutOnTheseDays')}
-              detail={say('common.episodesAndRequestsAppearHere')}
-            />
           }
           className="min-h-0 flex-1"
         />

@@ -98,13 +98,6 @@ describe('ReleaseTimeline', () => {
     expect(scrollTo).toHaveBeenLastCalledWith({ left: 18 * 44, behavior: 'smooth' });
   });
 
-  it('shows what it is given under the ruler when there are no shows', () => {
-    draw({ rows: [], empty: <p>No releases on these dates</p> });
-    const said = screen.getByText('No releases on these dates');
-    expect(said).toBeInTheDocument();
-    expect(said.closest('[data-empty]')).toHaveClass('z-40', 'backdrop-blur-md');
-  });
-
   it('runs the side column the whole height, below the last show too', () => {
     const { container } = draw();
     const side = container.querySelector('[data-side]');

@@ -34,7 +34,6 @@ type ReleaseTimelineProps = {
   monthsLabel?: string | undefined;
   locale?: string | undefined;
   corner?: ReactNode | undefined;
-  empty?: ReactNode | undefined;
   className?: string | undefined;
 };
 

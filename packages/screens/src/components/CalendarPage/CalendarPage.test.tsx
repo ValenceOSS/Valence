@@ -93,12 +93,14 @@ describe('CalendarPage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Calendar' })).toBeInTheDocument();
   });
 
-  it('says nothing comes out where nothing does', async () => {
+  it('draws the timeline with no rows where nothing comes out', async () => {
     fetchReleaseCalendar.mockResolvedValue([]);
 
     renderInAnAddress(<CalendarPage />);
 
-    expect(await screen.findByText('No releases on these dates')).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Calendar' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'A Show' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'A Film' })).toBeNull();
   });
 
   it('opens the show an episode is of', async () => {

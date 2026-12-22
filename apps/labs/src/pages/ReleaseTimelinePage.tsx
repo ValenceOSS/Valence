@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { Calendar } from '@keyline-icons/react';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { ReleaseTimeline } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline';
 import type { TimelineRow } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types';
 
@@ -145,14 +143,6 @@ const Timeline = ({ isEmpty = false }: { isEmpty?: boolean }) => {
         today={dayFrom(now, 0)}
         onOpen={setOpened}
         corner="Shows and films"
-        empty={
-          <ErrorState
-            quiet
-            icon={Calendar}
-            title="No releases on these dates"
-            detail="Episodes of shows in your library, and films and shows you’ve asked for, appear here once they have a release date."
-          />
-        }
         className="h-[640px]"
       />
       {opened === null ? null : <p className="px-4 py-2 text-xs text-muted">Opened {opened}</p>}

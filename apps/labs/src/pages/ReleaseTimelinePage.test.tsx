@@ -14,9 +14,9 @@ describe('ReleaseTimelinePage', () => {
     expect(screen.getByText('Opened Arrival')).toBeInTheDocument();
   });
 
-  it('says why when nothing comes out', () => {
+  it('draws an empty timeline when nothing comes out', () => {
     render(<ReleaseTimelinePage />);
-    expect(screen.getByText('No releases on these dates')).toBeInTheDocument();
+    expect(screen.getAllByRole('region', { name: 'Releases' })[1]).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

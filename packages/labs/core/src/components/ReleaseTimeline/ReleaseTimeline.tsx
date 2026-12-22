@@ -32,7 +32,6 @@ import type { ReleaseTimelineProps, TimelineScale } from './ReleaseTimeline.type
  * @param monthsLabel - The choice of a month at a glance.
  * @param locale - Whose way to write the days, or the reader's own.
  * @param corner - What sits in the corner above the shows, such as what they are.
- * @param empty - What shows under the ruler when there are no shows, such as why.
  * @param className - Extra classes for the caller's own layout, such as its height.
  */
 const ReleaseTimeline = ({
@@ -49,7 +48,6 @@ const ReleaseTimeline = ({
   monthsLabel = 'Months',
   locale,
   corner,
-  empty,
   className,
 }: ReleaseTimelineProps) => {
   const scroller = useRef<HTMLDivElement>(null);
@@ -347,15 +345,6 @@ const ReleaseTimeline = ({
           })}
         </div>
       </div>
-      {rows.length === 0 && empty !== undefined && empty !== null ? (
-        <div
-          data-empty=""
-          className="absolute inset-x-0 bottom-0 z-40 flex items-center justify-center overflow-y-auto bg-raised/60 p-6 backdrop-blur-md"
-          style={{ top: `${ruler.toString()}px` }}
-        >
-          {empty}
-        </div>
-      ) : null}
     </div>
   );
 };
