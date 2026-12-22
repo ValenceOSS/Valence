@@ -161,6 +161,7 @@ const DownloadList = () => {
       <ErrorState
         quiet
         size="compact"
+        className="flex-1"
         icon={DownloadIcon}
         title={say('screens.downloadList.nothingPreparedYetAskForSomething')}
       />
