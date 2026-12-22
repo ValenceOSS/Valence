@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { Logo } from '@ValenceUI/Logo';
 import { liquidSpring, stillTransition, openSpring } from '@ValenceUI/animations/reveal';
@@ -7,6 +7,7 @@ import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
 import { layoutBoxOf } from '@ValenceUI/layoutBoxOf';
+import { splashHandover } from './splashHandover';
 import { splashIntro } from './splashIntro';
 import type { SplashScreenProps } from './SplashScreen.types';
 import { say } from '@ValenceI18n/say';
@@ -40,6 +41,40 @@ const SHORT_NAME_LENGTH = 10;
 const NAME_HOLDS_MILLISECONDS = 600;
 
 const MARK_HOLDS_BEFORE_FAILURE_MILLISECONDS = 650;
+
+/**
+ * Listens for a splash screen arriving or going, so a waiting one can step out for a failing one.
+ *
+ * @param listener - Told when one arrives or goes.
+ * @returns A way to stop listening.
+ */
+const listenForSplashes = (listener: () => void) => {
+  splashHandover.listeners.add(listener);
+
+  return () => {
+    splashHandover.listeners.delete(listener);
+  };
+};
+
+/**
+ * Says whether a splash screen saying a failure is up.
+ *
+ * @returns Whether one is.
+ */
+const isAFailureUp = () => splashHandover.failing > 0;
+
+/**
+ * Counts a splash screen in or out of those waiting or failing, and tells the others.
+ *
+ * @param kind - Whether it is waiting or saying a failure.
+ * @param change - One in, or one out.
+ */
+const countSplash = (kind: 'failing' | 'waiting', change: 1 | -1) => {
+  splashHandover[kind] += change;
+  splashHandover.listeners.forEach((listener) => {
+    listener();
+  });
+};
 
 /**
  * Holds the screen with the platform's own mark while the application works out what it is showing
@@ -79,7 +114,9 @@ const MARK_HOLDS_BEFORE_FAILURE_MILLISECONDS = 650;
  *   cross and says so beneath it rather than leaving the screen turning.
  * @param failureView - What says the failure in the mark's place, where the screen draws it itself
  *   rather than beneath the mark; the mark is held a moment first, then steps aside as it rises
- *   into place, so the screen is seen turning from waiting to failing.
+ *   into place, so the screen is seen turning from waiting to failing. A splash screen still
+ *   waiting steps out for it on the spot, since it carries on from the same frame; where none is up,
+ *   it fades in over the page.
  * @param onTryAgain - Called to ask again, offered beside a failure.
  * @param isTryingAgain - Whether it is asking again now, which turns the mark back to running.
  * @param marksPlace - The name the mark travels under, where it goes on to somewhere else.
@@ -114,7 +151,33 @@ const SplashScreen = ({
 
     return splashIntro.startedAt;
   });
-  const [isCarryingOn] = useState(() => failureView === undefined && Date.now() - startedAt > 50);
+  const isFailureSplash = failureView !== undefined;
+  const [tookOver] = useState(() => splashHandover.waiting > 0);
+  const [nameWidthAtHandover] = useState(() => {
+    const open = tookOver ? document.querySelector('[data-splash-name]') : null;
+
+    return open instanceof HTMLElement ? open.getBoundingClientRect().width : 0;
+  });
+  const [isCarryingOn] = useState(
+    () => (!isFailureSplash || tookOver) && Date.now() - startedAt > 50,
+  );
+  const fadesIn = isFailureSplash && !tookOver && prefersReducedMotion !== true;
+  const hasSteppedOut =
+    useSyncExternalStore(listenForSplashes, isAFailureUp, isAFailureUp) && !isFailureSplash;
+
+  useEffect(() => {
+    if (!isFailureSplash && isLeaving) {
+      return undefined;
+    }
+
+    const kind = isFailureSplash ? 'failing' : 'waiting';
+
+    countSplash(kind, 1);
+
+    return () => {
+      countSplash(kind, -1);
+    };
+  }, [isFailureSplash, isLeaving]);
   const [hadLanded] = useState(() => Date.now() - startedAt >= NAME_AT_MILLISECONDS);
   const [hasNameOpened, setHasNameOpened] = useState(false);
   const [isRingFull, setIsRingFull] = useState(false);
@@ -124,6 +187,7 @@ const SplashScreen = ({
   const hasFailed = failure !== null && !isTryingAgain;
   const ringStatus = hasFailed ? 'failed' : isReady ? 'done' : 'running';
   const isNameShown = isReady && !hasFailed;
+
   const [hasMarkHeld, setHasMarkHeld] = useState(false);
   const isFailureDrawn = hasFailed && failureView !== undefined && hasMarkHeld;
 
@@ -216,6 +280,10 @@ const SplashScreen = ({
     };
   }, [isLeaving, prefersReducedMotion, onLeft]);
 
+  if (hasSteppedOut) {
+    return null;
+  }
+
   return (
     <div
       role="status"
@@ -226,12 +294,19 @@ const SplashScreen = ({
       <motion.div
         aria-hidden
         className="absolute inset-0 bg-[var(--frame-back)]"
+        initial={fadesIn ? { opacity: 0 } : false}
         animate={{ opacity: isLeaving ? 0 : 1 }}
         transition={{ duration: FADES_MILLISECONDS / 1000, ease: 'easeOut' }}
       />
 
       <motion.div
-        initial={prefersReducedMotion === true || hadLanded ? false : { clipPath: EDGE_TO_EDGE }}
+        initial={
+          fadesIn
+            ? { clipPath: EDGE_TO_EDGE, opacity: 0 }
+            : prefersReducedMotion === true || hadLanded
+              ? false
+              : { clipPath: EDGE_TO_EDGE }
+        }
         animate={
           !isLeaving || landing === null
             ? { clipPath: isNameShown || isLeaving ? INSET : EDGE_TO_EDGE, opacity: 1 }
@@ -253,7 +328,11 @@ const SplashScreen = ({
                 }
               : isLeaving && landing?.clip === null
                 ? { duration: FADES_MILLISECONDS / 1000, ease: 'easeOut' }
-                : { duration: CARD_OPENS_SECONDS, ease: [0.22, 1, 0.36, 1] }
+                : {
+                    duration: CARD_OPENS_SECONDS,
+                    ease: [0.22, 1, 0.36, 1],
+                    opacity: { duration: FADES_MILLISECONDS / 1000, ease: 'easeOut' },
+                  }
         }
         className="absolute inset-0 flex items-center justify-center bg-surface"
       >
@@ -302,7 +381,8 @@ const SplashScreen = ({
               hasNameOpened ? 'text-ellipsis' : '',
               name.length > SHORT_NAME_LENGTH ? 'text-4xl sm:text-6xl' : 'text-6xl',
             )}
-            initial={{ width: 0 }}
+            data-splash-name=""
+            initial={{ width: nameWidthAtHandover }}
             animate={{ width: isNameShown ? 'auto' : 0 }}
             transition={prefersReducedMotion === true ? { duration: 0 } : openSpring}
             onAnimationComplete={() => {

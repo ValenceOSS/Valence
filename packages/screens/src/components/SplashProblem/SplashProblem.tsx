@@ -32,7 +32,6 @@ const SplashProblem = ({
     isTryingAgain={tryingAgain}
     onTryAgain={onTryAgain}
     hasMark={true}
-    marksPlace="valence-mark"
     failureView={
       <ErrorState
         size="page"

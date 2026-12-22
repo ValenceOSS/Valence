@@ -160,4 +160,22 @@ describe('SplashScreen', () => {
 
     expect(screen.getByText('Our mark')).toBeInTheDocument();
   });
+
+  it('steps a waiting splash screen out for one saying a failure, which carries on in its place', () => {
+    render(
+      <>
+        <SplashScreen name="Valence" label="Waiting" mark={<span>Waiting mark</span>} />
+        <SplashScreen
+          name="Valence"
+          label="Failing"
+          failure={{ title: 'Page not found', detail: 'It may have moved.' }}
+          failureView={<p>Drawn failure</p>}
+          mark={<span>Failing mark</span>}
+        />
+      </>,
+    );
+
+    expect(screen.queryByText('Waiting mark')).not.toBeInTheDocument();
+    expect(screen.getByText('Failing mark')).toBeInTheDocument();
+  });
 });
