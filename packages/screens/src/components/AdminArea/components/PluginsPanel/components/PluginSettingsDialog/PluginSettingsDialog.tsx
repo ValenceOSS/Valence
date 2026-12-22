@@ -74,6 +74,7 @@ const PluginSettingsDialog = ({
 
           <Form
             aria-label={say('common.nameSettings', { name: plugin.name })}
+            className="contents"
             onSubmit={(event) => {
               event.preventDefault();
 

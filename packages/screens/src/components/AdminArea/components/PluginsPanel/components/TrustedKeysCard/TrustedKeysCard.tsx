@@ -7,7 +7,6 @@ import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
 import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
 import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
 import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
@@ -156,13 +155,11 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
       >
         <DialogHeader closeLabel={say('common.close')}>
           <DialogTitle>{say('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}</DialogTitle>
-          <DialogSubtitle>
-            {say('screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese')}
-          </DialogSubtitle>
         </DialogHeader>
         <Form
           aria-label={say('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}
           noValidate
+          className="contents"
           onSubmit={(event) => {
             event.preventDefault();
             setIsChecked(true);
@@ -186,6 +183,9 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
         >
           <DialogContent>
             <div className="flex flex-col gap-4">
+              <p className="text-sm text-muted">
+                {say('screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese')}
+              </p>
               <Field
                 label={say('screens.pluginsPanel.trustedKeysCard.keyId')}
                 {...(idProblem === null ? {} : { error: idProblem })}
