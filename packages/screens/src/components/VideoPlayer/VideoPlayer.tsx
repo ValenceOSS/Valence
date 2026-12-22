@@ -1,5 +1,6 @@
 import { useQualityLimit } from '@ValenceClient/streams/useQualityLimit';
 import { manifestToLoad } from '@ValenceScreens/playback/manifestToLoad';
+import { useMayFindSubtitles } from '@ValenceClient/session/useMayFindSubtitles';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { Icon } from '@ValenceUI/Icon';
 import { AnimatePresence, motion, useDragControls } from 'motion/react';
@@ -479,9 +480,9 @@ const VideoPlayer = ({
   const [playbackRate, setPlaybackRate] = useState(1);
   const [subtitleTracks, setSubtitleTracks] = useState<SubtitleTrack[]>([]);
   const [isFindingSubtitles, setIsFindingSubtitles] = useState(false);
-  const { may, mayAdminister } = useWhatIMayDo();
+  const { mayAdminister } = useWhatIMayDo();
   const { maxQuality: qualityLimit } = useQualityLimit();
-  const mayFindSubtitles = mayAdminister || may('media.subtitles') || may('media.override');
+  const mayFindSubtitles = useMayFindSubtitles();
   const [selectedSubtitleId, setSelectedSubtitleId] = useState(SUBTITLES_OFF);
   const defaultedForRef = useRef<string | null>(null);
   const [captionStyle, setCaptionStyle] = useState(readCaptionStyle);

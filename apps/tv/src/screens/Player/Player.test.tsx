@@ -1,3 +1,5 @@
+import type { Permission } from '@ValenceContracts/schemas/Permission';
+import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -359,6 +361,7 @@ type Setup = {
   features?: ServerFeature[] | 'unanswered';
   nextDetail?: typeof DETAIL;
   shuffled?: readonly string[];
+  permissions?: Permission[];
 };
 
 const draw = async (setup: Setup = {}) => {
@@ -398,6 +401,13 @@ const draw = async (setup: Setup = {}) => {
 
   for (const [trackId, cues] of Object.entries(setup.styledCues ?? {})) {
     cache.setQueryData(playbackQueries.styledCues(MEDIA_ID, trackId).queryKey, cues);
+  }
+
+  if (setup.permissions !== undefined) {
+    cache.setQueryData(sessionQueries.permissions().queryKey, {
+      permissions: setup.permissions,
+      isAdministrator: false,
+    });
   }
 
   if (setup.viewer !== undefined) {
@@ -1512,6 +1522,20 @@ describe('Player', () => {
 
       expect(drawn.getByRole('button', { name: 'Caption settings, 100%' })).toBeTruthy();
     });
+
+    it.each([
+      { permissions: ['media.subtitles' as const], isOffered: true },
+      { permissions: [], isOffered: false },
+    ])(
+      'offer to find subtitles only to somebody who may: %j',
+      async ({ permissions, isOffered }) => {
+        const { drawn } = await draw({ tracks: [aTrackOfWords('en', 'English')], permissions });
+        await userEvent.press(drawn.getByRole('button', { name: 'Settings' }));
+        await userEvent.press(drawn.getByRole('button', { name: 'Subtitles, Off' }));
+
+        expect(drawn.queryByRole('button', { name: 'Find subtitles…' }) !== null).toBe(isOffered);
+      },
+    );
 
     it('offer no timing or caption settings while no subtitles are read', async () => {
       const { drawn } = await draw({ tracks: [aTrackOfWords('en', 'English')] });

@@ -46,6 +46,7 @@ import type { StartedSession, StartOutcome } from '@ValenceClient/playback/start
 import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
 import type { ReactNode } from 'react';
 import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
+import { fetchMyPermissions } from '@ValenceClient/session/fetchMyPermissions';
 import { isTheServerUp } from '@ValenceClient/session/isTheServerUp';
 import { reportWhatStopped } from '@ValenceClient/playback/reportWhatStopped';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -78,6 +79,7 @@ jest.mock('@ValenceClient/playback/fetchChapters', () => ({
   fetchChapters: () => Promise.resolve([]),
 }));
 jest.mock('@ValenceClient/session/isTheServerUp', () => ({ isTheServerUp: jest.fn() }));
+jest.mock('@ValenceClient/session/fetchMyPermissions', () => ({ fetchMyPermissions: jest.fn() }));
 jest.mock('@ValenceClient/playback/reportWhatStopped', () => ({ reportWhatStopped: jest.fn() }));
 jest.mock('@ValenceClient/playback/watchProgress', () => ({
   REPORT_EVERY_MILLISECONDS: 10_000,
@@ -163,6 +165,10 @@ beforeEach(() => {
   jest.mocked(stopWatching).mockReset().mockResolvedValue();
   jest.mocked(heartbeatPlaybackSession).mockReset().mockResolvedValue('alive');
   jest.mocked(isTheServerUp).mockReset().mockResolvedValue(true);
+  jest
+    .mocked(fetchMyPermissions)
+    .mockReset()
+    .mockResolvedValue({ permissions: [], isAdministrator: false });
   jest.mocked(reportWhatStopped).mockReset();
   jest.mocked(reportWatchProgress).mockReset().mockResolvedValue(true);
   jest.mocked(fetchSubtitleTracks).mockReset().mockResolvedValue([]);
@@ -1181,6 +1187,37 @@ describe('Watching', () => {
     expect(play).not.toHaveBeenCalled();
 
     play.mockRestore();
+  });
+
+  it('offers to find subtitles to somebody who holds only that permission, though there are none', async () => {
+    jest
+      .mocked(startPlaybackSession)
+      .mockResolvedValue(started({ kind: 'hls', manifestUrl: '/master.m3u8', dashUrl: null }));
+    jest
+      .mocked(fetchMyPermissions)
+      .mockResolvedValue({ permissions: ['media.subtitles'], isAdministrator: false });
+
+    const drawn = await render(around(<Watching mediaId="a-film" onDone={jest.fn()} />));
+
+    await userEvent.press(await drawn.findByLabelText('Settings'));
+    await userEvent.press(await drawn.findByRole('button', { name: 'Subtitles' }));
+
+    expect(await drawn.findByRole('button', { name: 'Find subtitles' })).toBeTruthy();
+  });
+
+  it('does not offer to find subtitles to somebody who may not', async () => {
+    jest
+      .mocked(startPlaybackSession)
+      .mockResolvedValue(started({ kind: 'hls', manifestUrl: '/master.m3u8', dashUrl: null }));
+    jest.mocked(fetchSubtitleTracks).mockResolvedValue([aTrack('english')]);
+
+    const drawn = await render(around(<Watching mediaId="a-film" onDone={jest.fn()} />));
+
+    await userEvent.press(await drawn.findByLabelText('Settings'));
+    await userEvent.press(await drawn.findByRole('button', { name: 'Subtitles' }));
+
+    expect(await drawn.findByRole('button', { name: 'English' })).toBeTruthy();
+    expect(drawn.queryByRole('button', { name: 'Find subtitles' })).toBeNull();
   });
 
   it('asks for no lines while subtitles are off', async () => {

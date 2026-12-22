@@ -66,7 +66,7 @@ import { VolumeIndicator } from '@ValenceTv/screens/Player/components/VolumeIndi
 import { StreamStats } from '@ValenceTv/screens/Player/components/StreamStats/StreamStats';
 import { TrackMenu } from '@ValenceTv/screens/Player/components/TrackMenu/TrackMenu';
 import { SubtitleSearch } from '@ValenceTv/screens/Player/components/SubtitleSearch/SubtitleSearch';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useMayFindSubtitles } from '@ValenceClient/session/useMayFindSubtitles';
 import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useQualityLimit } from '@ValenceClient/streams/useQualityLimit';
@@ -233,7 +233,7 @@ const Player = ({
   watchParty,
 }: PlayerProps) => {
   const cache = useQueryClient();
-  const mayFindSubtitles = useWhatIMayDo().may('media.override');
+  const mayFindSubtitles = useMayFindSubtitles();
   const { maxQuality: qualityLimit } = useQualityLimit();
   const screenTimeNote = useScreenTimeNote();
   const detail = useQuery(libraryQueries.detail(mediaId));
