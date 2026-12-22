@@ -100,7 +100,11 @@ const KeptListeningList = () => {
                         : say('common.carryOnFetchingTitle', { title: kept.title })
                     }
                     onClick={() => {
-                      void theKeptListening().pause(kept.kind, kept.id, description.next === 'pause');
+                      void theKeptListening().pause(
+                        kept.kind,
+                        kept.id,
+                        description.next === 'pause',
+                      );
                     }}
                     icon={description.next === 'pause' ? PauseFilledIcon : PlayFilledIcon}
                   />
