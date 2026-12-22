@@ -6,6 +6,7 @@ const FITTED_SECTIONS: ReadonlySet<string> = new Set([
   'favourites',
   'requests',
   'live',
+  'calendar',
 ]);
 
 export { FITTED_SECTIONS };

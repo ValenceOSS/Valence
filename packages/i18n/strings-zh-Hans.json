@@ -32516,6 +32516,16 @@
     "context": "A day on the release calendar's month view with more on it than fits; pressing it opens that day's week. {count} is a number above 1."
   },
   {
+    "handler": "screens.calendarPage.goToADate",
+    "text": "Go to a date",
+    "context": "The button on the release calendar that opens a month to pick a day from, turning the timeline to that day."
+  },
+  {
+    "handler": "screens.calendarPage.months",
+    "text": "Months",
+    "context": "On the release calendar's timeline, the choice to show the days a month at a glance, only Mondays named."
+  },
+  {
     "handler": "screens.calendarPage.narrowTheCalendar",
     "text": "筛选日历",
     "context": "The name of the release calendar's filter menu."
@@ -32529,6 +32539,21 @@
     "handler": "screens.calendarPage.theCalendarCouldNotBeRead",
     "text": "无法加载日历",
     "context": "The release calendar, when the server could not be asked what comes out."
+  },
+  {
+    "handler": "screens.calendarPage.timescale",
+    "text": "Timescale",
+    "context": "The name, read by assistive technology, of the choice between showing the release calendar's timeline a week or a month at a glance."
+  },
+  {
+    "handler": "screens.calendarPage.weeks",
+    "text": "Weeks",
+    "context": "On the release calendar's timeline, the choice to show the days a week at a glance, each day named."
+  },
+  {
+    "handler": "screens.calendarPage.yours",
+    "text": "Yours",
+    "context": "In the release calendar's filter menu, under whose requests to show: only the requests of the person looking, as against everyone's."
   },
   {
     "handler": "screens.chartArtwork.topSize",

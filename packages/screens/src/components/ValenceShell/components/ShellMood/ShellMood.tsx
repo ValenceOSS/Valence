@@ -4,8 +4,8 @@ import type { ShellMoodProps } from './ShellMood.types';
 
 /**
  * The lights behind the shell, in the colours of the film at the front of the home page, and the
- * house's own everywhere else. Music and live TV have none, so their top bar stays flat: each fills
- * the window with its own surface beneath the bar.
+ * house's own everywhere else. Music, live TV and the calendar have none, so their top bar stays
+ * flat: each fills the window with its own surface beneath the bar.
  *
  * It reads the lights itself rather than being handed them, so that they changing, as they do
  * several times a second while a trailer plays, redraws the lights and nothing else.
@@ -15,7 +15,7 @@ import type { ShellMoodProps } from './ShellMood.types';
 const ShellMood = ({ section }: ShellMoodProps) => {
   const homeLights = useHomeLights();
 
-  if (section === 'music' || section === 'live') {
+  if (section === 'music' || section === 'live' || section === 'calendar') {
     return null;
   }
 

@@ -222,6 +222,7 @@ const Button = ({
             {...look(iconOnly)}
             disabled={disabled || loading}
             aria-label={spoken}
+            data-pressed={pressed ? '' : undefined}
           >
             {face}
           </DropdownTrigger>,

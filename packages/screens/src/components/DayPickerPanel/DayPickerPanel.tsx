@@ -7,7 +7,7 @@ import { addDays } from '@ValenceCore/functions/addDays';
 import { nameTheMonth } from '@ValenceClient/calendar/nameTheMonth';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
-import { CalendarDayGrid } from '@ValenceScreens/components/CalendarPage/components/CalendarDayGrid/CalendarDayGrid';
+import { CalendarDayGrid } from '@ValenceScreens/components/DayPickerPanel/components/CalendarDayGrid/CalendarDayGrid';
 import { say } from '@ValenceI18n/say';
 import type { DayPickerPanelProps } from './DayPickerPanel.types';
 

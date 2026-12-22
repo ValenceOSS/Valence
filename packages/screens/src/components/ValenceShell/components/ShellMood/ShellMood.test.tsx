@@ -49,6 +49,14 @@ describe('ShellMood', () => {
     expect(firstBloomOf(container)).toBeUndefined();
   });
 
+  it('leaves the calendar unlit, since it fills the window with its own surface', () => {
+    setHomeLights(HOME);
+
+    const { container } = render(<ShellMood section="calendar" />);
+
+    expect(firstBloomOf(container)).toBeUndefined();
+  });
+
   it('follows the home page’s lights as they change, without being drawn again from above', () => {
     const { container } = render(<ShellMood section="home" />);
 
