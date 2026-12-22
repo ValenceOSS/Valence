@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
+import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
+import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
 
 vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
@@ -50,6 +52,46 @@ describe('LivePlayer', () => {
       refusal: null,
     });
     attachShaka.mockResolvedValue({ detach: () => Promise.resolve() });
+  });
+
+  it('says over the picture what is on, its hours and what follows, and opens catch-up', () => {
+    const programme = (title: string, from: number, to: number) => ({
+      channelId: CHANNEL.id,
+      startsAt: new Date(2026, 11, 4, from).toISOString(),
+      endsAt: new Date(2026, 11, 4, to).toISOString(),
+      title,
+      subtitle: null,
+      description: null,
+      category: null,
+    });
+    const onNow = programme('Afternoon Live', 14, 16);
+    const upNext = programme('Evening News', 16, 17);
+    const onCatchUp = vi.fn();
+
+    render(
+      <LivePlayer
+        channel={CHANNEL}
+        onNow={onNow}
+        upNext={upNext}
+        now={NOW}
+        onToggleFavourite={vi.fn()}
+        isWaiting
+        onCatchUp={onCatchUp}
+      />,
+    );
+
+    expect(screen.getByRole('region', { name: 'Afternoon Live' })).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        [
+          channelTagsOf(CHANNEL.name).name,
+          `${liveClockTime(onNow.startsAt)} – ${liveClockTime(onNow.endsAt)}`,
+          `Next at ${liveClockTime(upNext.startsAt)}: Evening News`,
+        ].join(' · '),
+      ),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Catch up' }));
+    expect(onCatchUp).toHaveBeenCalledOnce();
   });
 
   it('plays an earlier programme from its start, named by it', async () => {

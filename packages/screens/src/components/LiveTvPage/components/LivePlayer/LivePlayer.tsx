@@ -1,7 +1,7 @@
 import { GuideOffsetMenu } from './components/GuideOffsetMenu/GuideOffsetMenu';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Star as StarIcon } from '@keyline-icons/react';
+import { History as HistoryIcon, Star as StarIcon } from '@keyline-icons/react';
 import { Play as PlayIcon, Star as StarFilledIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { cn } from '@ValenceLabs/core/functions/cn';
@@ -47,22 +47,26 @@ const MANIFEST = 4;
  *
  * @param channel - The channel.
  * @param onNow - What is on it now, where the guide knows.
+ * @param upNext - What follows, where the guide knows.
  * @param now - The time now, in milliseconds.
  * @param onToggleFavourite - Told to keep the channel, or stop.
  * @param recording - The earlier programme being caught up on, or nothing to play the channel live.
  * @param isWaiting - Whether it waits to be started rather than starting, so a page opened or
  *   reloaded does not take one of the provider's streams until somebody asks to watch.
  * @param onStart - Told when it is started from waiting.
+ * @param onCatchUp - Told to show the channel's earlier programmes, for one that keeps them.
  * @param className - Extra classes for the page's own layout.
  */
 const LivePlayer = ({
   channel,
   onNow,
+  upNext = null,
   now,
   onToggleFavourite,
   recording = null,
   isWaiting = false,
   onStart,
+  onCatchUp,
   className,
 }: LivePlayerProps) => {
   const { mayAdminister } = useWhatIMayDo();
@@ -351,11 +355,22 @@ const LivePlayer = ({
   return (
     <MediaPlayer
       label={shown?.title ?? name}
-      detail={
-        shown === null
-          ? name
-          : `${name} · ${liveClockTime(shown.startsAt)} – ${liveClockTime(shown.endsAt)}`
-      }
+      {...(shown === null
+        ? {}
+        : {
+            detail: [
+              name,
+              `${liveClockTime(shown.startsAt)} – ${liveClockTime(shown.endsAt)}`,
+              upNext === null || recording !== null
+                ? null
+                : say('screens.liveTvPage.nextTimeTitle', {
+                    time: liveClockTime(upNext.startsAt),
+                    title: upNext.title,
+                  }),
+            ]
+              .filter((part) => part !== null)
+              .join(' · '),
+          })}
       videoRef={videoRef}
       isLive={recording === null}
       live={
@@ -394,6 +409,16 @@ const LivePlayer = ({
       }
       actions={
         <>
+          {onCatchUp === undefined ? null : (
+            <Button
+              variant="ghost"
+              size="lg"
+              shape="pill"
+              icon={HistoryIcon}
+              label={say('screens.liveTvPage.catchUp')}
+              onClick={onCatchUp}
+            />
+          )}
           {mayAdminister ? <GuideOffsetMenu channel={channel} /> : null}
           <Button
             variant="ghost"

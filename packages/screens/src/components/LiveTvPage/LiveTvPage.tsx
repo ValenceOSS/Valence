@@ -3,6 +3,7 @@ import { Tv as EmptyTvIcon } from '@keyline-icons/react/fill';
 import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { Drawer } from '@ValenceLabs/core/components/Drawer/Drawer';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { ProgrammeGuide } from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide';
@@ -24,7 +25,6 @@ import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
 import { CatchUpList } from '@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList';
 import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
-import { LiveProgrammeDetails } from '@ValenceScreens/components/LiveTvPage/components/LiveProgrammeDetails/LiveProgrammeDetails';
 import { readLastChannel, saveLastChannel } from '@ValenceScreens/live/lastChannelPreference';
 import { groupsOf } from '@ValenceClient/live/groupsOf';
 import { say } from '@ValenceI18n/say';
@@ -42,14 +42,15 @@ const failedToKeep = () => {
 };
 
 /**
- * Live TV: the channel playing at the top, with what is on it and what is next, and below it the
+ * Live TV, filling the window: the channel playing across the top, with what is on it and what is
+ * next over the picture, and below it the
  * guide of every channel over the next few hours, which can be searched loosely — `cb` finds CBBC,
  * best matches first — narrowed to favourites or to one group of channels, and from which any
  * channel is played. The channel last watched on this
  * device is chosen to begin with, or else the first favourite, or else the first channel, but waits
  * to be started rather than playing, so a page opened or reloaded takes none of a provider's streams
- * until somebody asks to watch. A channel whose provider keeps its earlier programmes has them
- * listed under the player to catch up on, and choosing another channel goes back to live.
+ * until somebody asks to watch. A channel whose provider keeps its earlier programmes has them in a
+ * drawer opened from the player to catch up on, and choosing another channel goes back to live.
  * A kids' profile, which live TV is kept from, is told so calmly instead.
  */
 const LiveTvPage = () => {
@@ -61,6 +62,7 @@ const LiveTvPage = () => {
   const [showing, setShowing] = useState<string>(ALL);
   const [search, setSearch] = useState('');
   const [isStarted, setIsStarted] = useState(false);
+  const [isCatchingUp, setIsCatchingUp] = useState(false);
   const [caughtUp, setCaughtUp] = useState<{
     channelId: string;
     recording: LiveRecording;
@@ -118,67 +120,42 @@ const LiveTvPage = () => {
     );
   }
 
-  const panel =
-    'min-h-0 min-w-0 overflow-hidden rounded-[calc(40px*var(--round))] border border-border bg-raised';
-
   return (
-    <main className="flex flex-col gap-2 px-2 pb-2 lg:h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] lg:min-h-[40rem]">
-      <div className="flex shrink-0 flex-col gap-2 lg:h-[clamp(18rem,52%,36rem)] lg:flex-row">
-        <LivePlayer
-          channel={chosen}
-          onNow={onNow}
-          now={now}
-          onToggleFavourite={() => {
-            toggleFavourite(chosen);
-          }}
-          recording={recording}
-          isWaiting={!isStarted}
-          onStart={() => {
-            setIsStarted(true);
-          }}
-          className="shrink-0 rounded-[calc(40px*var(--round))] lg:h-full lg:w-auto lg:max-w-[70%]"
-        />
-        <aside
-          className={`${panel} flex flex-1 flex-col gap-6 overflow-y-auto p-6 [scrollbar-width:thin]`}
-        >
-          <LiveProgrammeDetails
-            channel={chosen}
-            onNow={onNow}
-            upNext={upNext}
-            now={now}
-            hasProxy={guide.data.hasProxy}
-            recording={recording}
-          />
-          {chosen.archiveDays === null ? null : (
-            <CatchUpList
-              channel={chosen}
-              now={now}
-              playing={recording}
-              onPlay={(next) => {
-                setCaughtUp({ channelId: chosen.id, recording: next });
-                setIsStarted(true);
-              }}
-              onBackToLive={() => {
-                setCaughtUp(null);
-              }}
-            />
-          )}
-        </aside>
-      </div>
+    <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col gap-2 px-2 pb-2">
+      <h1 className="sr-only">{say('common.live')}</h1>
+      <LivePlayer
+        channel={chosen}
+        onNow={onNow}
+        upNext={upNext}
+        now={now}
+        onToggleFavourite={() => {
+          toggleFavourite(chosen);
+        }}
+        recording={recording}
+        isWaiting={!isStarted}
+        onStart={() => {
+          setIsStarted(true);
+        }}
+        {...(chosen.archiveDays === null
+          ? {}
+          : {
+              onCatchUp: () => {
+                setIsCatchingUp(true);
+              },
+            })}
+        className="aspect-auto h-[clamp(13rem,52%,44rem)] w-full shrink-0 rounded-[calc(40px*var(--round))]"
+      />
 
       <section
         aria-label={say('screens.liveTvPage.guide')}
-        className={`${panel} flex h-[75svh] flex-col lg:h-auto lg:flex-1`}
+        className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(40px*var(--round))] bg-raised"
       >
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-4 py-3">
-          <h2 className="me-auto text-base font-semibold text-text">
-            {say('screens.liveTvPage.guide')}
-          </h2>
+        <div className="flex shrink-0 items-center gap-2 px-4 pt-3 pb-1">
           <Input
             size="sm"
             shape="pill"
             icon={SearchIcon}
-            className="w-full sm:w-72"
+            className="w-64 flex-none"
             aria-label={say('screens.liveTvPage.findAChannel')}
             placeholder={say('screens.liveTvPage.findAChannel')}
             value={search}
@@ -187,6 +164,7 @@ const LiveTvPage = () => {
           <Select
             size="sm"
             shape="pill"
+            className="w-auto flex-none"
             aria-label={say('screens.liveTvPage.whichChannels')}
             value={showing}
             onValueChange={(next) => {
@@ -243,6 +221,27 @@ const LiveTvPage = () => {
           />
         )}
       </section>
+
+      {chosen.archiveDays === null ? null : (
+        <Drawer open={isCatchingUp} onOpenChange={setIsCatchingUp}>
+          <div className="p-6">
+            <CatchUpList
+              channel={chosen}
+              now={now}
+              playing={recording}
+              onPlay={(next) => {
+                setCaughtUp({ channelId: chosen.id, recording: next });
+                setIsStarted(true);
+                setIsCatchingUp(false);
+              }}
+              onBackToLive={() => {
+                setCaughtUp(null);
+                setIsCatchingUp(false);
+              }}
+            />
+          </div>
+        </Drawer>
+      )}
     </main>
   );
 };
