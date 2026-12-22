@@ -42,6 +42,8 @@ const clockTime = (at: number): string =>
  * @param noGuideLabel - What a channel the guide knows nothing of says.
  * @param nowLabel - The button that scrolls back to now, shown at the ruler's end, pointing the
  *   way, once now is out of view.
+ * @param inViewId - The channel kept in view: its row is brought to the middle as the guide opens,
+ *   and scrolled to when it changes, unless it can already be seen.
  * @param corner - What sits in the corner above the channels, such as ways to find and narrow them.
  * @param className - Extra classes for the caller's own layout, such as its height.
  */
@@ -60,6 +62,7 @@ const ProgrammeGuide = ({
   noGuideLabel = 'Live · no guide',
   nowLabel = 'Now',
   corner,
+  inViewId,
   className,
 }: ProgrammeGuideProps) => {
   const scroller = useRef<HTMLDivElement>(null);
@@ -108,9 +111,36 @@ const ProgrammeGuide = ({
 
   const column = GUIDE_SIZES.inset + GUIDE_SIZES.channel + GUIDE_SIZES.gap;
   const nowAt = along(now);
+  const hasSettled = useRef(false);
   const isNowBehind = nowAt < view.left;
   const isNowAhead = nowAt > view.left + view.width - column;
   const isMarkShown = isNowShown && nowAt - view.left >= GUIDE_SIZES.slotRoom / 2;
+  useEffect(() => {
+    const element = scroller.current;
+    const index = channels.findIndex((channel) => channel.id === inViewId);
+
+    if (element === null || index === -1) {
+      return;
+    }
+
+    const top = GUIDE_SIZES.ruler + index * GUIDE_SIZES.row;
+    const height = element.clientHeight || 800;
+    const isSeen =
+      top >= element.scrollTop + GUIDE_SIZES.ruler &&
+      top + GUIDE_SIZES.row <= element.scrollTop + height;
+
+    if (hasSettled.current && isSeen) {
+      return;
+    }
+
+    element.scrollTo({
+      top: Math.max(top - (height + GUIDE_SIZES.ruler - GUIDE_SIZES.row) / 2, 0),
+      behavior: hasSettled.current ? 'smooth' : 'instant',
+    });
+    hasSettled.current = true;
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- follows the channel kept in view, not every redraw of the list
+  }, [inViewId]);
+
   const rowTop = (index: number) => GUIDE_SIZES.ruler + index * GUIDE_SIZES.row;
   const nowLine = isNowShown ? (
     <span

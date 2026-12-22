@@ -197,6 +197,44 @@ describe('ProgrammeGuide', () => {
     expect(screen.getByText('Find')).toBeInTheDocument();
   });
 
+  it('brings the channel kept in view to the middle, and follows it only when it is out of sight', () => {
+    const many = Array.from({ length: 40 }, (_, index) => ({
+      id: `c${index.toString()}`,
+      name: `Channel ${index.toString()}`,
+    }));
+    const scrollTo = vi.fn();
+
+    Object.defineProperty(HTMLElement.prototype, 'scrollTo', {
+      value: scrollTo,
+      configurable: true,
+    });
+
+    const { rerender } = render(guide({ channels: many, programmes: [], inViewId: 'c20' }));
+    const middle = (index: number) =>
+      Math.max(
+        GUIDE_SIZES.ruler +
+          index * GUIDE_SIZES.row -
+          (800 + GUIDE_SIZES.ruler - GUIDE_SIZES.row) / 2,
+        0,
+      );
+
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: middle(20), behavior: 'instant' });
+
+    const region = screen.getByRole('region', { name: 'Guide' });
+
+    region.scrollTop = middle(20);
+    rerender(guide({ channels: many, programmes: [], inViewId: 'c21' }));
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+
+    rerender(guide({ channels: many, programmes: [], inViewId: 'c39' }));
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: middle(39), behavior: 'smooth' });
+
+    rerender(guide({ channels: many, programmes: [], inViewId: 'gone' }));
+    expect(scrollTo).toHaveBeenCalledTimes(2);
+
+    Reflect.deleteProperty(HTMLElement.prototype, 'scrollTo');
+  });
+
   it('draws only the rows near the view', () => {
     const many = Array.from({ length: 200 }, (_, index) => ({
       id: `c${index.toString()}`,

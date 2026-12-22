@@ -30,6 +30,7 @@ type ProgrammeGuideProps = {
   noGuideLabel?: string | undefined;
   nowLabel?: string | undefined;
   corner?: ReactNode | undefined;
+  inViewId?: string | null | undefined;
   className?: string | undefined;
 };
 

@@ -226,7 +226,12 @@ const Button = ({
             {face}
           </DropdownTrigger>,
         )}
-        <DropdownPopup side={menu.props.side} align={menu.props.align} label={label}>
+        <DropdownPopup
+          side={menu.props.side}
+          align={menu.props.align}
+          label={label}
+          maxHeight={menu.props.maxHeight}
+        >
           {menu.props.children}
         </DropdownPopup>
       </DropdownRoot>
