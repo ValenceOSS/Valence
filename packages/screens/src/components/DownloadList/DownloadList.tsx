@@ -1,5 +1,5 @@
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bin as BinIcon, Download as DownloadIcon, Inbox as InboxIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
@@ -10,6 +10,7 @@ import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { describeTimeToGo } from '@ValenceCore/functions/describeTimeToGo';
 import { forgetDownload, setDownloadPaused } from '@ValenceClient/downloads/fetchDownloads';
@@ -186,6 +187,86 @@ const DownloadList = () => {
     (download) => download.state === 'queued' || download.state === 'preparing',
   );
 
+  const rowsOf = (items: Download[]) => (
+    <List inset>
+      {items.map((download) => (
+        <ListRow
+          key={download.id}
+          inline
+          title={download.title}
+          media={
+            <DownloadPoster
+              downloadId={download.id}
+              mediaId={download.mediaId}
+              isEpisode={download.seriesId !== null}
+              hasKeptPoster={onThisDevice.get(download.id)?.hasPoster === true}
+            />
+          }
+          description={[
+            ...factsOfADownload(download, onThisDevice.get(download.id) ?? null),
+            describeRow(download, onThisDevice.get(download.id) ?? null, isKeepable),
+          ].join(' · ')}
+        >
+          {download.state !== 'preparing' ? null : (
+            <Progress
+              thin
+              value={download.progress}
+              max={1}
+              label={say('screens.downloadList.preparingTitle', { title: download.title })}
+              className="w-28"
+            />
+          )}
+
+          {download.state !== 'ready' || !isKeepable ? null : (
+            <KeepingControls download={download} held={onThisDevice.get(download.id) ?? null} />
+          )}
+
+          {download.state === 'ready' || download.state === 'failed' ? null : (
+            <Button
+              variant="ghost"
+              size="sm"
+              shape="pill"
+              icon={download.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
+              label={
+                download.state === 'paused'
+                  ? say('screens.downloadList.carryOnPreparingTitle', {
+                      title: download.title,
+                    })
+                  : say('screens.downloadList.stopPreparingTitleForNow', {
+                      title: download.title,
+                    })
+              }
+              onClick={() => {
+                void setDownloadPaused(download.id, download.state !== 'paused').then(async () =>
+                  cache.invalidateQueries({ queryKey: downloadQueries.key }),
+                );
+              }}
+            />
+          )}
+
+          <Button
+            variant="ghost"
+            size="sm"
+            shape="pill"
+            icon={BinIcon}
+            label={
+              onThisDevice.has(download.id)
+                ? say('screens.downloadList.deleteTitleFromThisDeviceAnd', {
+                    title: download.title,
+                  })
+                : say('screens.downloadList.stopKeepingTitleOnTheServer', {
+                    title: download.title,
+                  })
+            }
+            onClick={() => {
+              setDeleting({ id: download.id, title: download.title });
+            }}
+          />
+        </ListRow>
+      ))}
+    </List>
+  );
+
   return (
     <div className="flex flex-col gap-4">
       {isAnyPreparing ? (
@@ -200,103 +281,26 @@ const DownloadList = () => {
         />
       ) : null}
 
-      {groupBySeries(downloads).map((group) => (
-        <section key={group.title ?? group.items[0]?.id} className="flex flex-col gap-1">
-          {group.title === null ? null : (
-            <header className="flex items-baseline justify-between gap-3 px-4 pt-1">
-              <h3 className="text-xs font-medium text-muted">{group.title}</h3>
-
+      {groupBySeries(downloads).map((group) =>
+        group.title === null ? (
+          <Fragment key={group.items[0]?.id}>{rowsOf(group.items)}</Fragment>
+        ) : (
+          <Section
+            key={group.title}
+            title={group.title}
+            actions={
               <span className="text-xs text-muted tabular-nums">
                 {say('screens.downloadList.readyOfTotal', {
                   ready: group.items.filter((one) => one.state === 'ready').length.toString(),
                   total: group.items.length.toString(),
                 })}
               </span>
-            </header>
-          )}
-
-          <List inset>
-            {group.items.map((download) => (
-              <ListRow
-                key={download.id}
-                inline
-                title={download.title}
-                media={
-                  <DownloadPoster
-                    downloadId={download.id}
-                    mediaId={download.mediaId}
-                    isEpisode={download.seriesId !== null}
-                    hasKeptPoster={onThisDevice.get(download.id)?.hasPoster === true}
-                  />
-                }
-                description={[
-                  ...factsOfADownload(download, onThisDevice.get(download.id) ?? null),
-                  describeRow(download, onThisDevice.get(download.id) ?? null, isKeepable),
-                ].join(' · ')}
-              >
-                {download.state !== 'preparing' ? null : (
-                  <Progress
-                    thin
-                    value={download.progress}
-                    max={1}
-                    label={say('screens.downloadList.preparingTitle', { title: download.title })}
-                    className="w-28"
-                  />
-                )}
-
-                {download.state !== 'ready' || !isKeepable ? null : (
-                  <KeepingControls
-                    download={download}
-                    held={onThisDevice.get(download.id) ?? null}
-                  />
-                )}
-
-                {download.state === 'ready' || download.state === 'failed' ? null : (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    shape="pill"
-                    icon={download.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
-                    label={
-                      download.state === 'paused'
-                        ? say('screens.downloadList.carryOnPreparingTitle', {
-                            title: download.title,
-                          })
-                        : say('screens.downloadList.stopPreparingTitleForNow', {
-                            title: download.title,
-                          })
-                    }
-                    onClick={() => {
-                      void setDownloadPaused(download.id, download.state !== 'paused').then(
-                        async () => cache.invalidateQueries({ queryKey: downloadQueries.key }),
-                      );
-                    }}
-                  />
-                )}
-
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  shape="pill"
-                  icon={BinIcon}
-                  label={
-                    onThisDevice.has(download.id)
-                      ? say('screens.downloadList.deleteTitleFromThisDeviceAnd', {
-                          title: download.title,
-                        })
-                      : say('screens.downloadList.stopKeepingTitleOnTheServer', {
-                          title: download.title,
-                        })
-                  }
-                  onClick={() => {
-                    setDeleting({ id: download.id, title: download.title });
-                  }}
-                />
-              </ListRow>
-            ))}
-          </List>
-        </section>
-      ))}
+            }
+          >
+            {rowsOf(group.items)}
+          </Section>
+        ),
+      )}
 
       {keptOnly.length === 0 ? null : (
         <List inset>
