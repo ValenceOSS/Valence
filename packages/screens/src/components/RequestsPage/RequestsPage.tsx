@@ -1,10 +1,7 @@
 import { PageCard } from '@ValenceScreens/components/PageCard/PageCard';
 import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
 import { useQuery } from '@tanstack/react-query';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { RAIL } from '@ValenceUI/tokens/rail';
-import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
+import { motion, useReducedMotionConfig } from 'motion/react';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { placeOfArrival } from '@ValenceScreens/requests/placeOfArrival';
@@ -16,14 +13,14 @@ import { requestsViewsFor } from '@ValenceScreens/requests/requestsViewsFor';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { useShell } from '@ValenceClient/shell/useShell';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { Inbox as InboxIcon } from '@keyline-icons/react';
 import { CatalogueBrowser } from './components/CatalogueBrowser/CatalogueBrowser';
 import { DiscoverShelves } from './components/DiscoverShelves/DiscoverShelves';
 import { BooksDiscover } from './components/BooksDiscover/BooksDiscover';
 import { RequestsList } from './components/RequestsList/RequestsList';
 import { DiscoverResults } from './components/DiscoverResults/DiscoverResults';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { readDiscoverSearch } from '@ValenceScreens/requests/readDiscoverSearch';
 import { readDiscoverFound } from '@ValenceScreens/requests/readDiscoverFound';
 import { viewOfDiscoverFound } from '@ValenceScreens/requests/viewOfDiscoverFound';
@@ -66,16 +63,17 @@ const RequestsPage = () => {
 
   if (held !== undefined && !held.includes('requests.ask') && !held.includes('requests.askMusic')) {
     return (
-      <main className={RAIL.lane}>
-        <NothingHere
-          of={InboxIcon}
+      <main className="flex flex-1 flex-col px-4 sm:px-6">
+        <ErrorState
+          quiet
+          size="page"
+          icon={InboxIcon}
           title={say('screens.requestsPage.requestingIsOff')}
           detail={
             watcher?.mayRequest === false
               ? say('screens.requestsPage.theOwnerCanAllowIt')
               : say('screens.requestsPage.anAdministratorCanAllowIt')
           }
-          fills
         />
       </main>
     );
@@ -91,107 +89,101 @@ const RequestsPage = () => {
         </div>
       }
     >
-      <AnimatePresence>
-        <motion.div
-          key={place.requestsView ?? 'discover'}
-          variants={staggerVariants}
-          initial="hidden"
-          animate="shown"
-        >
-          <motion.div
-            variants={revealVariants(prefersReducedMotion)}
-            transition={revealTransition(prefersReducedMotion)}
-            className={cn(
-              showing === 'discover' && finding === null && found === null ? '' : RAIL.inset,
-              'flex flex-col gap-6',
-            )}
-          >
-            {found !== null ? (
-              <>
-                <span className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-2xl font-semibold tracking-tight text-text">
-                    {describeCatalogueSearch(found)}
-                  </h2>
+      <motion.div
+        key={place.requestsView ?? 'discover'}
+        initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={
+          prefersReducedMotion === true
+            ? { duration: 0.2 }
+            : { type: 'spring', duration: 0.45, bounce: 0.15 }
+        }
+        className="flex flex-col gap-6 px-[var(--rail-lane)]"
+      >
+        {found !== null ? (
+          <>
+            <span className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-2xl font-semibold tracking-tight text-text">
+                {describeCatalogueSearch(found)}
+              </h2>
 
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      go({ requestsView: viewOfDiscoverSearch(found.query) });
-                    }}
-                  >
-                    {say('screens.requestsPage.backToResults')}
-                  </Button>
-                </span>
-
-                <CatalogueGrid browsing={found} onAsk={ask} />
-              </>
-            ) : showing === 'discover' && finding !== null ? (
-              <>
-                <span className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-2xl font-semibold tracking-tight text-text">
-                    {say('screens.requestsPage.resultsForQuery', { query: finding })}
-                  </h2>
-
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      go({ requestsView: null });
-                    }}
-                  >
-                    {say('screens.requestsPage.backToExplore')}
-                  </Button>
-                </span>
-
-                <DiscoverResults
-                  query={finding}
-                  onAsk={ask}
-                  onSeeAll={(searching) => {
-                    go({ requestsView: viewOfDiscoverFound(searching) });
-                  }}
-                />
-              </>
-            ) : showing === 'discover' ? (
-              <DiscoverShelves
-                onAsk={ask}
-                onBrowse={(next) => {
-                  go({ requestsView: viewOfBrowsing(next) });
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  go({ requestsView: viewOfDiscoverSearch(found.query) });
                 }}
-                onOpenRequests={() => {
-                  go({ requestsView: 'mine' });
-                }}
-                onBrowseStudio={(studioId) => {
-                  go({
-                    requestsView: viewOfBrowsing({
-                      kind: 'film',
-                      list: 'popular',
-                      studio: studioId,
-                    }),
-                  });
-                }}
-              />
-            ) : browsing !== null && (!isKnown || kinds.has(browsing.kind)) ? (
-              <>
-                <h2 className="text-2xl font-semibold tracking-tight text-text">
-                  {describeBrowsing(browsing, studioName)}
-                </h2>
+              >
+                {say('screens.requestsPage.backToResults')}
+              </Button>
+            </span>
 
-                <CatalogueBrowser key={browsing.kind} browsing={browsing} onAsk={ask} />
-              </>
-            ) : showing === 'books' ? (
-              <BooksDiscover onAsk={ask} />
-            ) : (
-              <RequestsList
-                onAsk={ask}
-                onOpen={(kind, mediaId) => {
-                  go(placeOfArrival(kind, mediaId));
+            <CatalogueGrid browsing={found} onAsk={ask} />
+          </>
+        ) : showing === 'discover' && finding !== null ? (
+          <>
+            <span className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-2xl font-semibold tracking-tight text-text">
+                {say('screens.requestsPage.resultsForQuery', { query: finding })}
+              </h2>
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  go({ requestsView: null });
                 }}
-              />
-            )}
-          </motion.div>
-        </motion.div>
-      </AnimatePresence>
+              >
+                {say('screens.requestsPage.backToExplore')}
+              </Button>
+            </span>
+
+            <DiscoverResults
+              query={finding}
+              onAsk={ask}
+              onSeeAll={(searching) => {
+                go({ requestsView: viewOfDiscoverFound(searching) });
+              }}
+            />
+          </>
+        ) : showing === 'discover' ? (
+          <DiscoverShelves
+            onAsk={ask}
+            onBrowse={(next) => {
+              go({ requestsView: viewOfBrowsing(next) });
+            }}
+            onOpenRequests={() => {
+              go({ requestsView: 'mine' });
+            }}
+            onBrowseStudio={(studioId) => {
+              go({
+                requestsView: viewOfBrowsing({
+                  kind: 'film',
+                  list: 'popular',
+                  studio: studioId,
+                }),
+              });
+            }}
+          />
+        ) : browsing !== null && (!isKnown || kinds.has(browsing.kind)) ? (
+          <>
+            <h2 className="text-2xl font-semibold tracking-tight text-text">
+              {describeBrowsing(browsing, studioName)}
+            </h2>
+
+            <CatalogueBrowser key={browsing.kind} browsing={browsing} onAsk={ask} />
+          </>
+        ) : showing === 'books' ? (
+          <BooksDiscover onAsk={ask} />
+        ) : (
+          <RequestsList
+            onAsk={ask}
+            onOpen={(kind, mediaId) => {
+              go(placeOfArrival(kind, mediaId));
+            }}
+          />
+        )}
+      </motion.div>
     </PageCard>
   );
 };

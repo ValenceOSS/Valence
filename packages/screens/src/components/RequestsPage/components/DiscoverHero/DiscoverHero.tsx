@@ -7,10 +7,9 @@ import {
   Clock as ClockIcon,
   Plus as PlusIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PageDots } from '@ValenceUI/PageDots';
-import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
@@ -18,6 +17,10 @@ import type { DiscoverHeroProps } from './DiscoverHero.types';
 import { say } from '@ValenceI18n/say';
 
 const ROTATE_AFTER_MILLISECONDS = 9000;
+
+const LINES = { hidden: {}, shown: { transition: { staggerChildren: 0.06 } } };
+
+const RISE = { type: 'spring', duration: 0.5, bounce: 0.2 } as const;
 
 const LOGO_BOX =
   'max-h-[calc(22*var(--app-svh,1svh))] w-auto max-w-[min(76vw,36rem)] object-contain object-left';
@@ -37,6 +40,14 @@ const DiscoverHero = ({
   rotateAfterMilliseconds = ROTATE_AFTER_MILLISECONDS,
 }: DiscoverHeroProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
+  const line = {
+    hidden: { opacity: 0, y: prefersReducedMotion === true ? 0 : 14 },
+    shown: {
+      opacity: 1,
+      y: 0,
+      transition: prefersReducedMotion === true ? { duration: 0.2 } : RISE,
+    },
+  };
   const [at, setAt] = useState(0);
   const [unlettered, setUnlettered] = useState<ReadonlySet<string>>(new Set());
   const described = useQueries({
@@ -74,7 +85,7 @@ const DiscoverHero = ({
   ].filter((fact) => fact !== null);
 
   return (
-    <section className="relative flex h-[min(calc(64*var(--app-svh,1svh)),44rem)] min-h-[26rem] flex-col justify-end overflow-hidden rounded-[20px] shadow-[var(--shadow-cast)] ring-1 ring-line">
+    <section className="relative flex h-[min(calc(64*var(--app-svh,1svh)),44rem)] min-h-[26rem] flex-col justify-end overflow-hidden rounded-[calc(28px*var(--round))] bg-wash ring-1 ring-border">
       <AnimatePresence initial={false} mode="popLayout">
         <motion.img
           key={key}
@@ -88,32 +99,28 @@ const DiscoverHero = ({
         />
       </AnimatePresence>
 
-      <div className="valence-artwork-scrim pointer-events-none absolute inset-0" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-void/85 via-void/35 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-void/60 via-transparent to-transparent" />
 
       <motion.div
         key={key}
-        variants={staggerVariants}
+        variants={LINES}
         initial="hidden"
         animate="shown"
         className="relative flex flex-col gap-4 self-start px-6 pb-10 pt-24 sm:px-12 sm:pb-14"
       >
-        <motion.span
-          variants={revealVariants(prefersReducedMotion)}
-          transition={revealTransition(prefersReducedMotion)}
-          className="text-sm font-medium text-on-scrim/80"
-        >
+        <motion.span variants={line} className="text-sm font-medium text-cloud/80">
           {featured.kind === 'film'
             ? say('screens.requestsPage.discoverHero.trendingFilmThisWeek')
             : say('screens.requestsPage.discoverHero.trendingSeriesThisWeek')}
         </motion.span>
 
         <motion.h1
-          variants={revealVariants(prefersReducedMotion)}
-          transition={revealTransition(prefersReducedMotion, 'heavy')}
+          variants={line}
           className={
             logo !== null && !unlettered.has(key)
               ? 'flex'
-              : 'max-w-[16ch] text-[clamp(2.75rem,5.5vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-on-scrim'
+              : 'max-w-[16ch] text-[clamp(2.75rem,5.5vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-cloud'
           }
         >
           {logo !== null && !unlettered.has(key) ? (
@@ -131,9 +138,8 @@ const DiscoverHero = ({
         </motion.h1>
 
         <motion.p
-          variants={revealVariants(prefersReducedMotion)}
-          transition={revealTransition(prefersReducedMotion)}
-          className="flex flex-wrap items-center gap-2 text-base text-on-scrim/90"
+          variants={line}
+          className="flex flex-wrap items-center gap-2 text-base text-cloud/90"
         >
           {facts.map((fact, index) => (
             <span key={fact} className="flex items-center gap-2">
@@ -142,61 +148,60 @@ const DiscoverHero = ({
             </span>
           ))}
           {status === 'askable' ? null : (
-            <span className="ms-2 flex items-center gap-1.5 rounded-full bg-overlay px-2.5 py-0.5 text-sm backdrop-blur">
-              <Icon of={status === 'library' ? CircleCheckIcon : ClockIcon} size={14} />
+            <Badge
+              tone="overlay"
+              icon={status === 'library' ? CircleCheckIcon : ClockIcon}
+              className="ms-2"
+            >
               {status === 'library' ? say('common.inTheLibrary') : say('common.requested')}
-            </span>
+            </Badge>
           )}
         </motion.p>
 
         {featured.overview === null ? null : (
           <motion.p
-            variants={revealVariants(prefersReducedMotion)}
-            transition={revealTransition(prefersReducedMotion)}
-            className="line-clamp-3 max-w-[56ch] text-lg leading-relaxed text-on-scrim/90 drop-shadow-[var(--shadow-legible-tight)]"
+            variants={line}
+            className="line-clamp-3 max-w-[56ch] text-lg leading-relaxed text-cloud/90 drop-shadow-[var(--shadow-legible-tight)]"
           >
             {featured.overview}
           </motion.p>
         )}
 
-        <motion.div
-          variants={revealVariants(prefersReducedMotion)}
-          transition={revealTransition(prefersReducedMotion)}
-          className="flex flex-wrap items-center gap-3 pt-3"
-        >
+        <motion.div variants={line} className="flex flex-wrap items-center gap-3 pt-3">
           {status === 'askable' ? (
             <Button
-              variant="confirm"
-              size="xl"
+              variant="primary"
+              size="lg"
+              icon={PlusIcon}
               onClick={() => {
                 onAsk(askingOf(featured));
               }}
             >
-              <Icon of={PlusIcon} size={18} />
               {say('common.request')}
             </Button>
           ) : null}
           <Button
-            variant="overlay"
-            size="xl"
+            variant="glass"
+            size="lg"
+            icon={InfoIcon}
             onClick={() => {
               onAsk(askingOf(featured));
             }}
           >
-            <Icon of={InfoIcon} size={18} />
             {say('common.moreInfo')}
           </Button>
         </motion.div>
       </motion.div>
 
       {shown.length < 2 ? null : (
-        <PageDots
+        <Pagination
+          look="dots"
           count={shown.length}
-          selectedIndex={at % shown.length}
-          labels={shown.map((one) => one.title)}
+          page={at % shown.length}
+          names={shown.map((one) => one.title)}
           label={say('screens.requestsPage.discoverHero.trendingTitles')}
           tone="overlay"
-          onSelect={setAt}
+          onPageChange={setAt}
           className="mb-8 me-6 self-end sm:absolute sm:bottom-14 sm:end-12 sm:mb-0 sm:me-0"
         />
       )}
