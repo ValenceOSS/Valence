@@ -69,10 +69,10 @@ const ProgrammeGuidePage = () => (
     title="ProgrammeGuide"
     note="A ProgrammeGuide is a television's guide: the channels down the side as their logos, or their names where they have none, held in place as the hours scroll; the times along the top, held as the channels scroll; and the programmes as tiles along each row, pressed to watch. A line with the time at its head marks the time now. What is playing is filled in the accent colour with how far through it is along its top, its channel is ringed, every programme says when it is on and what is on now how long is left, and what has finished is dimmed. A channel with no guide says it is live without one. It opens a little before now, and only the rows near the view are drawn, so a list of thousands opens as quickly as ten. The words come from the caller, in English unless told otherwise."
   >
-    <Demo title="Every channel, one playing" wide>
+    <Demo title="Every channel, one playing" flush>
       <Guide />
     </Demo>
-    <Demo title="A few channels" wide>
+    <Demo title="A few channels" flush>
       <Guide isFew />
     </Demo>
   </Section>

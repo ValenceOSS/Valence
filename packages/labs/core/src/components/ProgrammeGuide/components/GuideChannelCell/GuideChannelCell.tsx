@@ -28,15 +28,17 @@ const GuideChannelCell = ({ channel, isPlaying, label, onPress }: GuideChannelCe
         tooltip={false}
         aria-label={label}
         onClick={onPress}
-        className="relative flex h-full min-w-0 flex-1 items-center justify-center rounded-[calc(44px*var(--round))] px-3 group-data-unavailable/channel:opacity-50"
+        className="relative flex h-full min-w-0 flex-1 items-center justify-center rounded-[calc(44px*var(--round))] px-5 py-4 group-data-unavailable/channel:opacity-50"
       >
         {logo === null ? (
-          <span className="min-w-0 truncate text-base font-semibold">{channel.name}</span>
+          <span className="min-w-0 truncate text-center text-[15px] font-semibold">
+            {channel.name}
+          </span>
         ) : (
           <img
             src={logo}
             alt=""
-            className="max-h-12 max-w-[82%] min-w-0 object-contain [filter:var(--guide-logo-shadow)]"
+            className="size-full min-w-0 object-contain [filter:var(--guide-logo-shadow)]"
           />
         )}
       </Button>

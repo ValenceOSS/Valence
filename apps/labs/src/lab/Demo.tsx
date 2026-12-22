@@ -31,12 +31,14 @@ const Demo = ({
   title,
   children,
   wide,
+  flush,
   art,
   code,
 }: {
   title: string;
   children: ReactNode;
   wide?: boolean | undefined;
+  flush?: boolean | undefined;
   art?: boolean | undefined;
   code?: string | undefined;
 }) => {
@@ -100,7 +102,12 @@ const Demo = ({
     </>
   );
   return (
-    <div className="demo" id={anchor} data-wide={wide ? '' : undefined}>
+    <div
+      className="demo"
+      id={anchor}
+      data-wide={wide ? '' : undefined}
+      data-flush={flush ? '' : undefined}
+    >
       <Card look="shell" title={title} actions={actions} padding="none">
         <div className="demo-stage">{preview}</div>
         {code === undefined ? null : (

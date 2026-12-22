@@ -125,7 +125,7 @@ const ProgrammeGuide = ({
         });
       }}
       className={cn(
-        'v-programme-guide relative overflow-auto overscroll-contain rounded-[calc(64px*var(--round))] border border-border bg-raised [--guide-bg:var(--color-raised)] [scrollbar-width:thin]',
+        'v-programme-guide relative overflow-auto overscroll-contain bg-raised [--guide-bg:var(--color-raised)] [scrollbar-width:thin]',
         className,
       )}
     >
