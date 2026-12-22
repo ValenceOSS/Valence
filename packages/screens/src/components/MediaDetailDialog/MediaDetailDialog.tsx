@@ -517,352 +517,349 @@ const MediaDetailDialog = ({
         }
       }}
       size="stage"
+      className="[&_.v-dialog-scroll]:p-3 sm:[&_.v-dialog-scroll]:p-4"
       edge={tint ?? undefined}
     >
       <DialogContent>
-        <div className="p-3 sm:p-4">
-          <ScrolledTitle
-            title={shown.title}
-            artwork={shown.hasPoster ? artworkUrl(shown.id, 'poster', { size: 'small' }) : null}
-            detail={
-              <>
-                <MediaFacts media={shown} hasRuntime size="xs" tone="muted" />
-                <TitleBadges detail={detail} isBrief className="hidden flex-nowrap sm:flex" />
-              </>
-            }
-            isShowing={hasScrolledPast}
-            tint={tint}
-          >
-            <Button
-              variant="primary"
-              size="sm"
-              icon={XIcon}
-              label={say('common.close')}
-              onClick={onClose}
-            />
-          </ScrolledTitle>
+        <ScrolledTitle
+          title={shown.title}
+          artwork={shown.hasPoster ? artworkUrl(shown.id, 'poster', { size: 'small' }) : null}
+          detail={
+            <>
+              <MediaFacts media={shown} hasRuntime size="xs" tone="muted" />
+              <TitleBadges detail={detail} isBrief className="hidden flex-nowrap sm:flex" />
+            </>
+          }
+          isShowing={hasScrolledPast}
+          tint={tint}
+        >
+          <Button
+            variant="primary"
+            size="sm"
+            icon={XIcon}
+            label={say('common.close')}
+            onClick={onClose}
+          />
+        </ScrolledTitle>
 
-          <TintedGround tint={tint}>
-            <DialogArrival key={shown.id}>
-              <TitleHero
-                ref={topRef}
-                preview={
-                  <MediaPreview
-                    mediaId={shown.id}
-                    backdropUrl={shown.hasBackdrop ? artworkUrl(shown.id, 'backdrop') : null}
-                    durationSeconds={shown.durationSeconds}
-                    hasSound
-                    controlsAtTop
-                    closing={
-                      onBack === undefined ? (
-                        <ArtworkCloseButton onClose={onClose} />
-                      ) : (
-                        <ArtworkBackButton
-                          label={
-                            backLabel === undefined
-                              ? say('common.back')
-                              : say('common.backToName', { name: backLabel })
-                          }
-                          onBack={onBack}
-                        />
-                      )
-                    }
-                    isRoomy
-                    repeats={false}
-                    fills
-                  />
-                }
-              >
-                <DialogHeadline className="flex flex-col items-start gap-8">
-                  <DialogHeadlinePart
-                    as="h2"
-                    isTitle
-                    className={
-                      isLettered
-                        ? 'flex'
-                        : 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
-                    }
-                  >
-                    {isLettered ? (
-                      <TitleLogo
-                        src={titleLogoUrl(shown.id)}
-                        alt={shown.seriesTitle ?? shown.title}
-                        className={LOGO_BOX}
-                        onError={() => {
-                          setUnlettered(shown.id);
-                        }}
+        <TintedGround tint={tint}>
+          <DialogArrival key={shown.id}>
+            <TitleHero
+              ref={topRef}
+              preview={
+                <MediaPreview
+                  mediaId={shown.id}
+                  backdropUrl={shown.hasBackdrop ? artworkUrl(shown.id, 'backdrop') : null}
+                  durationSeconds={shown.durationSeconds}
+                  hasSound
+                  controlsAtTop
+                  closing={
+                    onBack === undefined ? (
+                      <ArtworkCloseButton onClose={onClose} />
+                    ) : (
+                      <ArtworkBackButton
+                        label={
+                          backLabel === undefined
+                            ? say('common.back')
+                            : say('common.backToName', { name: backLabel })
+                        }
+                        onBack={onBack}
                       />
-                    ) : (
-                      (shown.seriesTitle ?? shown.title)
-                    )}
-                  </DialogHeadlinePart>
-
-                  <DialogHeadlinePart className="flex w-full flex-wrap items-center gap-3">
-                    <div className="w-full md:w-[24rem]">{play}</div>
-
-                    <RoundActions
-                      label={say('screens.mediaDetailDialog.moreToDoWithThis')}
-                      actions={actions}
-                      className="md:ms-auto"
-                    />
-                  </DialogHeadlinePart>
-                </DialogHeadline>
-              </TitleHero>
-
-              <span ref={pastTheArtwork} aria-hidden className="block h-px" />
-
-              <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
-                <div className="flex min-w-0 flex-col gap-4">
-                  {(shown.seriesTitle ?? '').trim() === '' ||
-                  showIdOf(shown) === null ||
-                  onOpenShow === undefined ? null : (
-                    <DialogHeadlinePart as="span" className="-mb-3">
-                      {hrefOf === null ? (
-                        <Button
-                          variant="link"
-                          size="sm"
-                          onClick={() => {
-                            onOpenShow(shown);
-                          }}
-                        >
-                          {shown.seriesTitle}
-                        </Button>
-                      ) : (
-                        <Link
-                          href={hrefOf({ ...NOTHING_OPEN, show: showIdOf(shown) ?? '' })}
-                          look="bare"
-                          onNavigate={() => {
-                            onOpenShow(shown);
-                          }}
-                          className="text-sm font-medium"
-                        >
-                          {shown.seriesTitle}
-                        </Link>
-                      )}
-                    </DialogHeadlinePart>
-                  )}
-
-                  {shown.seriesTitle === null || shown.seriesTitle === undefined ? null : (
-                    <DialogHeadlinePart as="span" className="text-lg font-semibold text-text">
-                      {shown.title}
-                    </DialogHeadlinePart>
-                  )}
-
-                  <DialogHeadlinePart className="flex flex-col gap-2.5">
-                    <MediaFacts
-                      media={detail === null ? shown : { ...shown, sizeBytes: detail.sizeBytes }}
-                      hasRuntime
-                      hasSize
-                      size="base"
-                      tone="muted"
-                    />
-                    <TitleBadges detail={detail} />
-                  </DialogHeadlinePart>
-
-                  <DialogHeadlinePart>
-                    {isLoading ? (
-                      <Skeleton shape="text" lines={3} />
-                    ) : overview === null ? (
-                      <p className="flex items-center gap-2 text-sm text-text-muted">
-                        <Icon of={InfoIcon} size={16} />
-                        {say('screens.mediaDetailDialog.noSynopsisYetConfigureAMetadata')}
-                      </p>
-                    ) : (
-                      <p className="max-w-[65ch] text-base leading-relaxed text-text">{overview}</p>
-                    )}
-                  </DialogHeadlinePart>
-                </div>
-
-                <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
-                  {cast.length === 0 ? null : (
-                    <p>
-                      <span className="text-text-muted">{say('common.cast')}: </span>
-                      <span className="text-text">
-                        {cast
-                          .slice(0, 3)
-                          .map((member) => member.name)
-                          .join(', ')}
-                      </span>
-                    </p>
-                  )}
-
-                  {genres.length === 0 ? null : (
-                    <p>
-                      <span className="text-text-muted">{say('common.genres')}: </span>
-                      <span className="text-text">{genres.join(', ')}</span>
-                    </p>
-                  )}
-
-                  {filmCopies.length < 2 && origin === null && alsoOn.length === 0 ? null : (
-                    <div className="flex items-center gap-2.5 text-muted">
-                      {fromMarks.length === 0 ? null : (
-                        <AvatarGroup label={fromSays} size="xs" className="shrink-0">
-                          {fromMarks.map((mark) => (
-                            <Avatar
-                              key={mark.label}
-                              name={mark.label}
-                              initials={mark.initial}
-                              colour={mark.colour}
-                              src={mark.pictureUrl ?? null}
-                              size="xs"
-                            />
-                          ))}
-                        </AvatarGroup>
-                      )}
-                      <span className="min-w-0">{fromSays}</span>
-                    </div>
-                  )}
-
-                  {onRate === undefined || isKids ? null : (
-                    <RatingPanel
-                      subject={{ mediaId: shown.id }}
-                      title={shown.title}
-                      isBare
-                      onRate={(given) => {
-                        onRate(shown, given);
+                    )
+                  }
+                  isRoomy
+                  repeats={false}
+                  fills
+                />
+              }
+            >
+              <DialogHeadline className="flex flex-col items-start gap-8">
+                <DialogHeadlinePart
+                  as="h2"
+                  isTitle
+                  className={
+                    isLettered
+                      ? 'flex'
+                      : 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
+                  }
+                >
+                  {isLettered ? (
+                    <TitleLogo
+                      src={titleLogoUrl(shown.id)}
+                      alt={shown.seriesTitle ?? shown.title}
+                      className={LOGO_BOX}
+                      onError={() => {
+                        setUnlettered(shown.id);
                       }}
                     />
+                  ) : (
+                    (shown.seriesTitle ?? shown.title)
                   )}
                 </DialogHeadlinePart>
-              </DialogHeadline>
 
-              <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
-                {origin === null || origin.isReachable ? null : (
-                  <Alert
-                    tone="warning"
-                    title={say('common.nameCannotBeReachedRightNow', { name: origin.name })}
+                <DialogHeadlinePart className="flex w-full flex-wrap items-center gap-3">
+                  <div className="w-full md:w-[24rem]">{play}</div>
+
+                  <RoundActions
+                    label={say('screens.mediaDetailDialog.moreToDoWithThis')}
+                    actions={actions}
+                    className="md:ms-auto"
                   />
+                </DialogHeadlinePart>
+              </DialogHeadline>
+            </TitleHero>
+
+            <span ref={pastTheArtwork} aria-hidden className="block h-px" />
+
+            <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+              <div className="flex min-w-0 flex-col gap-4">
+                {(shown.seriesTitle ?? '').trim() === '' ||
+                showIdOf(shown) === null ||
+                onOpenShow === undefined ? null : (
+                  <DialogHeadlinePart as="span" className="-mb-3">
+                    {hrefOf === null ? (
+                      <Button
+                        variant="link"
+                        size="sm"
+                        onClick={() => {
+                          onOpenShow(shown);
+                        }}
+                      >
+                        {shown.seriesTitle}
+                      </Button>
+                    ) : (
+                      <Link
+                        href={hrefOf({ ...NOTHING_OPEN, show: showIdOf(shown) ?? '' })}
+                        look="bare"
+                        onNavigate={() => {
+                          onOpenShow(shown);
+                        }}
+                        className="text-sm font-medium"
+                      >
+                        {shown.seriesTitle}
+                      </Link>
+                    )}
+                  </DialogHeadlinePart>
                 )}
 
-                {media !== null && asked.isError ? (
-                  <ErrorState
-                    title={say('screens.mediaDetailDialog.theRestOfThisCouldNotBeRead')}
-                    size="compact"
-                    tryingAgain={asked.isFetching}
-                    onTryAgain={() => {
-                      void asked.refetch();
+                {shown.seriesTitle === null || shown.seriesTitle === undefined ? null : (
+                  <DialogHeadlinePart as="span" className="text-lg font-semibold text-text">
+                    {shown.title}
+                  </DialogHeadlinePart>
+                )}
+
+                <DialogHeadlinePart className="flex flex-col gap-2.5">
+                  <MediaFacts
+                    media={detail === null ? shown : { ...shown, sizeBytes: detail.sizeBytes }}
+                    hasRuntime
+                    hasSize
+                    size="base"
+                    tone="muted"
+                  />
+                  <TitleBadges detail={detail} />
+                </DialogHeadlinePart>
+
+                <DialogHeadlinePart>
+                  {isLoading ? (
+                    <Skeleton shape="text" lines={3} />
+                  ) : overview === null ? (
+                    <p className="flex items-center gap-2 text-sm text-text-muted">
+                      <Icon of={InfoIcon} size={16} />
+                      {say('screens.mediaDetailDialog.noSynopsisYetConfigureAMetadata')}
+                    </p>
+                  ) : (
+                    <p className="max-w-[65ch] text-base leading-relaxed text-text">{overview}</p>
+                  )}
+                </DialogHeadlinePart>
+              </div>
+
+              <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
+                {cast.length === 0 ? null : (
+                  <p>
+                    <span className="text-text-muted">{say('common.cast')}: </span>
+                    <span className="text-text">
+                      {cast
+                        .slice(0, 3)
+                        .map((member) => member.name)
+                        .join(', ')}
+                    </span>
+                  </p>
+                )}
+
+                {genres.length === 0 ? null : (
+                  <p>
+                    <span className="text-text-muted">{say('common.genres')}: </span>
+                    <span className="text-text">{genres.join(', ')}</span>
+                  </p>
+                )}
+
+                {filmCopies.length < 2 && origin === null && alsoOn.length === 0 ? null : (
+                  <div className="flex items-center gap-2.5 text-muted">
+                    {fromMarks.length === 0 ? null : (
+                      <AvatarGroup label={fromSays} size="xs" className="shrink-0">
+                        {fromMarks.map((mark) => (
+                          <Avatar
+                            key={mark.label}
+                            name={mark.label}
+                            initials={mark.initial}
+                            colour={mark.colour}
+                            src={mark.pictureUrl ?? null}
+                            size="xs"
+                          />
+                        ))}
+                      </AvatarGroup>
+                    )}
+                    <span className="min-w-0">{fromSays}</span>
+                  </div>
+                )}
+
+                {onRate === undefined || isKids ? null : (
+                  <RatingPanel
+                    subject={{ mediaId: shown.id }}
+                    title={shown.title}
+                    isBare
+                    onRate={(given) => {
+                      onRate(shown, given);
                     }}
                   />
-                ) : null}
-
-                {isKids ? null : (
-                  <TitleDetails
-                    seriesTitle={metadata?.seriesTitle}
-                    releaseDate={metadata?.releaseDate}
-                    status={metadata?.status}
-                    budget={metadata?.budget}
-                    revenue={metadata?.revenue}
-                    rottenTomatoes={metadata?.rottenTomatoes}
-                  />
                 )}
+              </DialogHeadlinePart>
+            </DialogHeadline>
 
-                <PartOfCollections subject={media === null ? null : subjectOfMedia(shown)} />
+            <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
+              {origin === null || origin.isReachable ? null : (
+                <Alert
+                  tone="warning"
+                  title={say('common.nameCannotBeReachedRightNow', { name: origin.name })}
+                />
+              )}
 
-                <PluginPanels on="title" subjectId={shown.id} />
+              {media !== null && asked.isError ? (
+                <ErrorState
+                  title={say('screens.mediaDetailDialog.theRestOfThisCouldNotBeRead')}
+                  size="compact"
+                  tryingAgain={asked.isFetching}
+                  onTryAgain={() => {
+                    void asked.refetch();
+                  }}
+                />
+              ) : null}
 
-                {isKids ? null : (
-                  <DialogSection
-                    {...(isLoading || cast.length === 0 ? { heading: say('common.cast') } : {})}
+              {isKids ? null : (
+                <TitleDetails
+                  seriesTitle={metadata?.seriesTitle}
+                  releaseDate={metadata?.releaseDate}
+                  status={metadata?.status}
+                  budget={metadata?.budget}
+                  revenue={metadata?.revenue}
+                  rottenTomatoes={metadata?.rottenTomatoes}
+                />
+              )}
+
+              <PartOfCollections subject={media === null ? null : subjectOfMedia(shown)} />
+
+              <PluginPanels on="title" subjectId={shown.id} />
+
+              {isKids ? null : (
+                <DialogSection
+                  {...(isLoading || cast.length === 0 ? { heading: say('common.cast') } : {})}
+                >
+                  {isLoading ? (
+                    <>
+                      <div aria-hidden className="flex gap-4">
+                        {Array.from({ length: CAST_PLACEHOLDERS }, (_, index) => index).map(
+                          (index) => (
+                            <Skeleton key={index} shape="card" className="aspect-[2/3] flex-1" />
+                          ),
+                        )}
+                      </div>
+                    </>
+                  ) : cast.length === 0 ? (
+                    <>
+                      <p className="flex items-center gap-2 text-sm text-text-muted">
+                        <Icon of={InfoIcon} size={16} />
+                        {say('screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata')}
+                      </p>
+                    </>
+                  ) : (
+                    <CastGrid
+                      members={cast}
+                      {...(onOpenPerson === undefined ? {} : { onOpenPerson })}
+                    />
+                  )}
+                </DialogSection>
+              )}
+
+              {extras.length === 0 ? null : (
+                <Rail title={say('common.extras')} cards="wide">
+                  {extras.map((extra) => (
+                    <MediaTile
+                      key={extra.id}
+                      shape="wide"
+                      title={extra.title}
+                      label={extra.title}
+                      subtitle={<MediaFacts media={extra} hasRuntime />}
+                      {...(extra.extraKind === null || extra.extraKind === undefined
+                        ? {}
+                        : {
+                            badges: [{ label: EXTRA_KIND_LABELS[extra.extraKind], tone: 'quiet' }],
+                          })}
+                      picture={
+                        extra.hasBackdrop
+                          ? artworkUrl(extra.id, 'backdrop', { size: 'medium' })
+                          : null
+                      }
+                      onPress={() => {
+                        onPlay(extra, 0);
+                      }}
+                    />
+                  ))}
+                </Rail>
+              )}
+
+              {shownSiblings.length === 0 ? null : (
+                <DialogSection>
+                  <Rail
+                    title={
+                      season === null
+                        ? say('screens.mediaDetailDialog.moreFromThisSeries')
+                        : say('screens.mediaDetailDialog.moreFromSeasonSeason', {
+                            season: season.toString(),
+                          })
+                    }
+                    look="title"
+                    cards="wide"
                   >
-                    {isLoading ? (
-                      <>
-                        <div aria-hidden className="flex gap-4">
-                          {Array.from({ length: CAST_PLACEHOLDERS }, (_, index) => index).map(
-                            (index) => (
-                              <Skeleton key={index} shape="card" className="aspect-[2/3] flex-1" />
-                            ),
-                          )}
-                        </div>
-                      </>
-                    ) : cast.length === 0 ? (
-                      <>
-                        <p className="flex items-center gap-2 text-sm text-text-muted">
-                          <Icon of={InfoIcon} size={16} />
-                          {say('screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata')}
-                        </p>
-                      </>
-                    ) : (
-                      <CastGrid
-                        members={cast}
-                        {...(onOpenPerson === undefined ? {} : { onOpenPerson })}
-                      />
-                    )}
-                  </DialogSection>
-                )}
-
-                {extras.length === 0 ? null : (
-                  <Rail title={say('common.extras')} cards="wide">
-                    {extras.map((extra) => (
-                      <MediaTile
-                        key={extra.id}
-                        shape="wide"
-                        title={extra.title}
-                        label={extra.title}
-                        subtitle={<MediaFacts media={extra} hasRuntime />}
-                        {...(extra.extraKind === null || extra.extraKind === undefined
-                          ? {}
-                          : {
-                              badges: [
-                                { label: EXTRA_KIND_LABELS[extra.extraKind], tone: 'quiet' },
-                              ],
-                            })}
-                        picture={
-                          extra.hasBackdrop
-                            ? artworkUrl(extra.id, 'backdrop', { size: 'medium' })
-                            : null
-                        }
-                        onPress={() => {
-                          onPlay(extra, 0);
+                    {shownSiblings.map((sibling) => (
+                      <SeasonMate
+                        key={sibling.id}
+                        episode={sibling}
+                        watched={watchedFractionFor?.(sibling.id)}
+                        onSelect={() => {
+                          onSelectSibling?.(sibling);
                         }}
                       />
                     ))}
                   </Rail>
-                )}
+                </DialogSection>
+              )}
 
-                {shownSiblings.length === 0 ? null : (
-                  <DialogSection>
-                    <Rail
-                      title={
-                        season === null
-                          ? say('screens.mediaDetailDialog.moreFromThisSeries')
-                          : say('screens.mediaDetailDialog.moreFromSeasonSeason', {
-                              season: season.toString(),
-                            })
-                      }
-                      look="title"
-                      cards="wide"
-                    >
-                      {shownSiblings.map((sibling) => (
-                        <SeasonMate
-                          key={sibling.id}
-                          episode={sibling}
-                          watched={watchedFractionFor?.(sibling.id)}
-                          onSelect={() => {
-                            onSelectSibling?.(sibling);
-                          }}
-                        />
-                      ))}
-                    </Rail>
-                  </DialogSection>
-                )}
-
-                {onInspect === undefined ||
-                onOpenShow === undefined ||
-                (shown.extraKind ?? null) !== null ? null : (
-                  <LikeThisShelf
-                    mediaId={shown.id}
-                    kind={isAFilm ? 'film' : 'series'}
-                    externalId={shown.externalId}
-                    {...(onAsk === undefined ? {} : { onAsk })}
-                    onPlay={onPlay}
-                    onInspect={onInspect}
-                    onOpenShow={onOpenShow}
-                  />
-                )}
-              </DialogSections>
-            </DialogArrival>
-          </TintedGround>
-        </div>
+              {onInspect === undefined ||
+              onOpenShow === undefined ||
+              (shown.extraKind ?? null) !== null ? null : (
+                <LikeThisShelf
+                  mediaId={shown.id}
+                  kind={isAFilm ? 'film' : 'series'}
+                  externalId={shown.externalId}
+                  {...(onAsk === undefined ? {} : { onAsk })}
+                  onPlay={onPlay}
+                  onInspect={onInspect}
+                  onOpenShow={onOpenShow}
+                />
+              )}
+            </DialogSections>
+          </DialogArrival>
+        </TintedGround>
       </DialogContent>
 
       <DownloadDialog

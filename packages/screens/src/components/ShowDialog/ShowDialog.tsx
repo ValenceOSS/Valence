@@ -547,352 +547,351 @@ const ShowDialog = ({
         }
       }}
       size="stage"
+      className="[&_.v-dialog-scroll]:p-3 sm:[&_.v-dialog-scroll]:p-4"
       edge={tint ?? undefined}
     >
       <DialogContent>
-        <div className="p-3 sm:p-4">
-          <ScrolledTitle
-            title={shown.title}
-            artwork={artworkUrl(shown.coverMediaId, 'backdrop', { isOfTitle: true })}
-            detail={
-              <>
-                {sayCount('common.count.episodes', shown.episodeCount)}
+        <ScrolledTitle
+          title={shown.title}
+          artwork={artworkUrl(shown.coverMediaId, 'backdrop', { isOfTitle: true })}
+          detail={
+            <>
+              {sayCount('common.count.episodes', shown.episodeCount)}
+              {detail?.status === undefined ||
+              detail.status === null ||
+              detail.status === '' ? null : (
+                <ShowStatusBadge status={detail.status} />
+              )}
+            </>
+          }
+          isShowing={hasScrolledPast}
+          tint={tint}
+        >
+          <Button
+            variant="primary"
+            size="sm"
+            icon={XIcon}
+            label={say('common.close')}
+            onClick={onClose}
+          />
+        </ScrolledTitle>
+
+        <TintedGround tint={tint}>
+          <TitleHero
+            ref={topRef}
+            preview={
+              <MediaPreview
+                mediaId={shown.coverMediaId}
+                backdropUrl={artworkUrl(shown.coverMediaId, 'backdrop', { isOfTitle: true })}
+                durationSeconds={0}
+                controlsAtTop
+                closing={
+                  onBack === undefined ? (
+                    <ArtworkCloseButton onClose={onClose} />
+                  ) : (
+                    <ArtworkBackButton
+                      label={
+                        backLabel === undefined
+                          ? say('common.back')
+                          : say('common.backToName', { name: backLabel })
+                      }
+                      onBack={onBack}
+                    />
+                  )
+                }
+                isRoomy
+                fills
+              />
+            }
+          >
+            <DialogHeadline className="flex flex-col items-start gap-8">
+              <DialogHeadlinePart
+                as="h2"
+                isTitle
+                className={
+                  lettered === null || unlettered === lettered.id
+                    ? 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
+                    : 'flex'
+                }
+              >
+                {lettered === null || unlettered === lettered.id ? (
+                  shown.title
+                ) : (
+                  <TitleLogo
+                    src={titleLogoUrl(lettered.id)}
+                    alt={shown.title}
+                    className="max-h-[20svh] w-auto max-w-[min(70vw,30rem)] object-contain object-left"
+                    onError={() => {
+                      setUnlettered(lettered.id);
+                    }}
+                  />
+                )}
+              </DialogHeadlinePart>
+
+              <DialogHeadlinePart className="flex w-full flex-wrap items-center gap-3">
+                <div className="w-full md:w-[24rem]">{play}</div>
+
+                <RoundActions
+                  label={say('screens.bookDialog.moreToDoWithThisBook')}
+                  actions={actions}
+                  className="md:ms-auto"
+                />
+              </DialogHeadlinePart>
+            </DialogHeadline>
+          </TitleHero>
+
+          <span ref={pastTheArtwork} aria-hidden className="block h-px" />
+
+          <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+            <div className="flex min-w-0 flex-col gap-4">
+              <DialogHeadlinePart className="flex flex-wrap items-center gap-3">
+                <span className="text-base text-muted">
+                  {shown.seasonCount === 1
+                    ? sayCount('common.count.episodes', shown.episodeCount)
+                    : [
+                        sayCount('common.count.seasons', shown.seasonCount),
+                        sayCount('common.count.episodes', shown.episodeCount),
+                      ].join(' · ')}
+                </span>
+
+                {detail === null ||
+                detail.certification === null ||
+                detail.certification === undefined ||
+                detail.certification === '' ? null : (
+                  <TitleRating
+                    certification={detail.certification}
+                    region={detail.certificationRegion ?? ''}
+                  />
+                )}
+
+                {showQualityBadges(
+                  (detail?.seasons ?? []).flatMap((season) => season.episodes),
+                ).map((badge) => (
+                  <Badge
+                    key={badge.label}
+                    tone={badge.isMixed ? 'warning' : 'quiet'}
+                    soft
+                    icon={null}
+                  >
+                    {badge.isMixed && !badge.label.includes(' / ')
+                      ? say('screens.showDialog.onSomeEpisodes', { label: badge.label })
+                      : badge.label}
+                  </Badge>
+                ))}
+
+                {isSeenThrough ? (
+                  <Badge tone="success" size="sm" soft>
+                    {say('common.watched')}
+                  </Badge>
+                ) : null}
+
                 {detail?.status === undefined ||
                 detail.status === null ||
                 detail.status === '' ? null : (
                   <ShowStatusBadge status={detail.status} />
                 )}
-              </>
-            }
-            isShowing={hasScrolledPast}
-            tint={tint}
-          >
-            <Button
-              variant="primary"
-              size="sm"
-              icon={XIcon}
-              label={say('common.close')}
-              onClick={onClose}
-            />
-          </ScrolledTitle>
+              </DialogHeadlinePart>
 
-          <TintedGround tint={tint}>
-            <TitleHero
-              ref={topRef}
-              preview={
-                <MediaPreview
-                  mediaId={shown.coverMediaId}
-                  backdropUrl={artworkUrl(shown.coverMediaId, 'backdrop', { isOfTitle: true })}
-                  durationSeconds={0}
-                  controlsAtTop
-                  closing={
-                    onBack === undefined ? (
-                      <ArtworkCloseButton onClose={onClose} />
+              {detail?.nextEpisode === undefined || detail.nextEpisode === null ? null : (
+                <DialogHeadlinePart className="text-sm text-muted">
+                  {say('common.nextSSeasonNumberEEpisodeNumberAirDate', {
+                    seasonNumber: detail.nextEpisode.seasonNumber.toString(),
+                    episodeNumber: detail.nextEpisode.episodeNumber.toString(),
+                    airDate: describeAirDate(detail.nextEpisode.airDate, today),
+                  })}
+                </DialogHeadlinePart>
+              )}
+
+              {(detail?.overview ?? '') === '' ? null : (
+                <DialogHeadlinePart>
+                  <p className="max-w-[65ch] text-base leading-relaxed text-text">
+                    {detail?.overview}
+                  </p>
+                </DialogHeadlinePart>
+              )}
+            </div>
+
+            <DialogHeadlinePart className="flex flex-col gap-4 text-sm leading-relaxed">
+              {(shown.genres ?? []).length === 0 ? null : (
+                <p>
+                  <span className="text-muted">{say('common.genres')}: </span>
+                  <span className="text-text">{(shown.genres ?? []).slice(0, 3).join(', ')}</span>
+                </p>
+              )}
+
+              {onRate === undefined || isKids || (shown.seriesId ?? null) === null ? null : (
+                <RatingPanel
+                  subject={{ seriesId: shown.seriesId ?? '' }}
+                  title={shown.title}
+                  isBare
+                  onRate={(given) => {
+                    onRate(shown, given);
+                  }}
+                />
+              )}
+            </DialogHeadlinePart>
+          </DialogHeadline>
+
+          <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
+            <DialogSection>
+              <header className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-lg font-semibold text-text">{say('common.episodes')}</h3>
+
+                <span className="flex flex-wrap items-center gap-2">
+                  {!mayJoin || onTheWay.length === 0 ? null : (
+                    <Button variant="secondary" loading={isJoining} onClick={join}>
+                      {say('common.iWantThisToo')}
+                    </Button>
+                  )}
+
+                  {askForTheRest === null ? null : (
+                    <Button variant="primary" onClick={askForTheRest}>
+                      {isWholeSeasonToAskFor(inOrder, onTheWay, seasonShown)
+                        ? say('screens.missingEpisodeDialog.requestSeason')
+                        : say('screens.showDialog.requestTheRest')}
+                    </Button>
+                  )}
+
+                  {(onMarkWatched === undefined || shownEpisodes.length === 0) &&
+                  chooseFrom.length < 2 ? null : (
+                    <span className="flex items-center gap-2">
+                      {onMarkWatched === undefined || shownEpisodes.length === 0 ? null : (
+                        <Button
+                          variant="secondary"
+                          icon={isSeasonWatched ? CircleCheckFilledIcon : CircleCheckIcon}
+                          pressed={isSeasonWatched}
+                          onClick={() => {
+                            onMarkWatched(shownEpisodes, !isSeasonWatched);
+                          }}
+                        >
+                          {isSeasonWatched
+                            ? chooseFrom.length < 2
+                              ? say('screens.showDialog.markAllUnwatched')
+                              : say('common.markSeasonUnwatched')
+                            : chooseFrom.length < 2
+                              ? say('screens.showDialog.markAllWatched')
+                              : say('common.markSeasonWatched')}
+                        </Button>
+                      )}
+
+                      {chooseFrom.length < 2 ? null : (
+                        <SeasonPicker
+                          seasons={chooseFrom}
+                          value={showing}
+                          onChange={setChosenSeason}
+                        />
+                      )}
+                    </span>
+                  )}
+                </span>
+              </header>
+
+              {show !== null && asked.isError ? (
+                <ErrorState
+                  title={say('screens.showDialog.theEpisodesCouldNotBeRead')}
+                  size="compact"
+                  tryingAgain={asked.isFetching}
+                  onTryAgain={() => {
+                    void asked.refetch();
+                  }}
+                />
+              ) : isLoading ? (
+                <Spinner
+                  center="area"
+                  label={say('screens.showDialog.readingTheEpisodes')}
+                  size="sm"
+                />
+              ) : inOrder.length === 0 ? (
+                <p className="text-sm text-muted">
+                  {say('screens.showDialog.nothingHereYetEpisodesAppearAs')}
+                </p>
+              ) : (
+                <SlidingList
+                  label={say('common.episodes')}
+                  items={inOrder}
+                  keyOf={(row) => row.key}
+                  renderItem={({ at, episode, listed, airs }) =>
+                    episode === null ? (
+                      <MissingRow
+                        showTitle={shown.title}
+                        onTheWay={episodeOnTheWayOf(onTheWay, seasonShown, at)}
+                        seasonNumber={seasonShown}
+                        logoMediaId={lettered?.id ?? null}
+                        castMediaId={shownEpisodes[0]?.id ?? shown.coverMediaId}
+                        genres={shown.genres ?? []}
+                        {...(onOpenPerson === undefined ? {} : { onOpenPerson })}
+                        episodeNumber={at}
+                        {...(airs === '' ? {} : { airs })}
+                        {...(listed === null ? {} : { title: listed.title })}
+                        {...(listed?.stillUrl === null || listed?.stillUrl === undefined
+                          ? {}
+                          : { stillUrl: listed.stillUrl })}
+                        {...(listed === null ? {} : { overview: listed.overview ?? null })}
+                        {...(onRequestMore === undefined ||
+                        detail === null ||
+                        (detail.tmdbId ?? null) === null
+                          ? {}
+                          : {
+                              onRequest: () => {
+                                onRequestMore(detail.tmdbId ?? 0, seasonShown ?? undefined);
+                              },
+                            })}
+                      />
                     ) : (
-                      <ArtworkBackButton
-                        label={
-                          backLabel === undefined
-                            ? say('common.back')
-                            : say('common.backToName', { name: backLabel })
-                        }
-                        onBack={onBack}
+                      <EpisodeRow
+                        episode={episode}
+                        onPlay={onPlay}
+                        {...(airs === '' ? {} : { airs })}
+                        {...(onInspect === undefined ? {} : { onInspect })}
+                        {...(onMarkWatched === undefined
+                          ? {}
+                          : {
+                              onMarkWatched: (one: MediaSummary, isWatched: boolean) => {
+                                onMarkWatched([one], isWatched);
+                              },
+                            })}
+                        {...(watchedFractionFor?.(episode.id) === undefined
+                          ? {}
+                          : { watchedFraction: watchedFractionFor(episode.id) ?? 0 })}
+                        {...(resumeFor === undefined || resumeFor(episode.id) === null
+                          ? {}
+                          : { resumeSeconds: Math.floor(resumeFor(episode.id) ?? 0) })}
                       />
                     )
                   }
-                  isRoomy
-                  fills
                 />
+              )}
+            </DialogSection>
+
+            <PartOfCollections
+              subject={
+                show === null || (shown.seriesId ?? null) === null
+                  ? null
+                  : { seriesId: shown.seriesId ?? '' }
               }
-            >
-              <DialogHeadline className="flex flex-col items-start gap-8">
-                <DialogHeadlinePart
-                  as="h2"
-                  isTitle
-                  className={
-                    lettered === null || unlettered === lettered.id
-                      ? 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
-                      : 'flex'
-                  }
-                >
-                  {lettered === null || unlettered === lettered.id ? (
-                    shown.title
-                  ) : (
-                    <TitleLogo
-                      src={titleLogoUrl(lettered.id)}
-                      alt={shown.title}
-                      className="max-h-[20svh] w-auto max-w-[min(70vw,30rem)] object-contain object-left"
-                      onError={() => {
-                        setUnlettered(lettered.id);
-                      }}
-                    />
-                  )}
-                </DialogHeadlinePart>
+            />
 
-                <DialogHeadlinePart className="flex w-full flex-wrap items-center gap-3">
-                  <div className="w-full md:w-[24rem]">{play}</div>
-
-                  <RoundActions
-                    label={say('screens.bookDialog.moreToDoWithThisBook')}
-                    actions={actions}
-                    className="md:ms-auto"
-                  />
-                </DialogHeadlinePart>
-              </DialogHeadline>
-            </TitleHero>
-
-            <span ref={pastTheArtwork} aria-hidden className="block h-px" />
-
-            <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
-              <div className="flex min-w-0 flex-col gap-4">
-                <DialogHeadlinePart className="flex flex-wrap items-center gap-3">
-                  <span className="text-base text-muted">
-                    {shown.seasonCount === 1
-                      ? sayCount('common.count.episodes', shown.episodeCount)
-                      : [
-                          sayCount('common.count.seasons', shown.seasonCount),
-                          sayCount('common.count.episodes', shown.episodeCount),
-                        ].join(' · ')}
-                  </span>
-
-                  {detail === null ||
-                  detail.certification === null ||
-                  detail.certification === undefined ||
-                  detail.certification === '' ? null : (
-                    <TitleRating
-                      certification={detail.certification}
-                      region={detail.certificationRegion ?? ''}
-                    />
-                  )}
-
-                  {showQualityBadges(
-                    (detail?.seasons ?? []).flatMap((season) => season.episodes),
-                  ).map((badge) => (
-                    <Badge
-                      key={badge.label}
-                      tone={badge.isMixed ? 'warning' : 'quiet'}
-                      soft
-                      icon={null}
-                    >
-                      {badge.isMixed && !badge.label.includes(' / ')
-                        ? say('screens.showDialog.onSomeEpisodes', { label: badge.label })
-                        : badge.label}
-                    </Badge>
-                  ))}
-
-                  {isSeenThrough ? (
-                    <Badge tone="success" size="sm" soft>
-                      {say('common.watched')}
-                    </Badge>
-                  ) : null}
-
-                  {detail?.status === undefined ||
-                  detail.status === null ||
-                  detail.status === '' ? null : (
-                    <ShowStatusBadge status={detail.status} />
-                  )}
-                </DialogHeadlinePart>
-
-                {detail?.nextEpisode === undefined || detail.nextEpisode === null ? null : (
-                  <DialogHeadlinePart className="text-sm text-muted">
-                    {say('common.nextSSeasonNumberEEpisodeNumberAirDate', {
-                      seasonNumber: detail.nextEpisode.seasonNumber.toString(),
-                      episodeNumber: detail.nextEpisode.episodeNumber.toString(),
-                      airDate: describeAirDate(detail.nextEpisode.airDate, today),
-                    })}
-                  </DialogHeadlinePart>
-                )}
-
-                {(detail?.overview ?? '') === '' ? null : (
-                  <DialogHeadlinePart>
-                    <p className="max-w-[65ch] text-base leading-relaxed text-text">
-                      {detail?.overview}
-                    </p>
-                  </DialogHeadlinePart>
-                )}
-              </div>
-
-              <DialogHeadlinePart className="flex flex-col gap-4 text-sm leading-relaxed">
-                {(shown.genres ?? []).length === 0 ? null : (
-                  <p>
-                    <span className="text-muted">{say('common.genres')}: </span>
-                    <span className="text-text">{(shown.genres ?? []).slice(0, 3).join(', ')}</span>
-                  </p>
-                )}
-
-                {onRate === undefined || isKids || (shown.seriesId ?? null) === null ? null : (
-                  <RatingPanel
-                    subject={{ seriesId: shown.seriesId ?? '' }}
-                    title={shown.title}
-                    isBare
-                    onRate={(given) => {
-                      onRate(shown, given);
-                    }}
-                  />
-                )}
-              </DialogHeadlinePart>
-            </DialogHeadline>
-
-            <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
-              <DialogSection>
-                <header className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-lg font-semibold text-text">{say('common.episodes')}</h3>
-
-                  <span className="flex flex-wrap items-center gap-2">
-                    {!mayJoin || onTheWay.length === 0 ? null : (
-                      <Button variant="secondary" loading={isJoining} onClick={join}>
-                        {say('common.iWantThisToo')}
-                      </Button>
-                    )}
-
-                    {askForTheRest === null ? null : (
-                      <Button variant="primary" onClick={askForTheRest}>
-                        {isWholeSeasonToAskFor(inOrder, onTheWay, seasonShown)
-                          ? say('screens.missingEpisodeDialog.requestSeason')
-                          : say('screens.showDialog.requestTheRest')}
-                      </Button>
-                    )}
-
-                    {(onMarkWatched === undefined || shownEpisodes.length === 0) &&
-                    chooseFrom.length < 2 ? null : (
-                      <span className="flex items-center gap-2">
-                        {onMarkWatched === undefined || shownEpisodes.length === 0 ? null : (
-                          <Button
-                            variant="secondary"
-                            icon={isSeasonWatched ? CircleCheckFilledIcon : CircleCheckIcon}
-                            pressed={isSeasonWatched}
-                            onClick={() => {
-                              onMarkWatched(shownEpisodes, !isSeasonWatched);
-                            }}
-                          >
-                            {isSeasonWatched
-                              ? chooseFrom.length < 2
-                                ? say('screens.showDialog.markAllUnwatched')
-                                : say('common.markSeasonUnwatched')
-                              : chooseFrom.length < 2
-                                ? say('screens.showDialog.markAllWatched')
-                                : say('common.markSeasonWatched')}
-                          </Button>
-                        )}
-
-                        {chooseFrom.length < 2 ? null : (
-                          <SeasonPicker
-                            seasons={chooseFrom}
-                            value={showing}
-                            onChange={setChosenSeason}
-                          />
-                        )}
-                      </span>
-                    )}
-                  </span>
-                </header>
-
-                {show !== null && asked.isError ? (
-                  <ErrorState
-                    title={say('screens.showDialog.theEpisodesCouldNotBeRead')}
-                    size="compact"
-                    tryingAgain={asked.isFetching}
-                    onTryAgain={() => {
-                      void asked.refetch();
-                    }}
-                  />
-                ) : isLoading ? (
-                  <Spinner
-                    center="area"
-                    label={say('screens.showDialog.readingTheEpisodes')}
-                    size="sm"
-                  />
-                ) : inOrder.length === 0 ? (
-                  <p className="text-sm text-muted">
-                    {say('screens.showDialog.nothingHereYetEpisodesAppearAs')}
-                  </p>
-                ) : (
-                  <SlidingList
-                    label={say('common.episodes')}
-                    items={inOrder}
-                    keyOf={(row) => row.key}
-                    renderItem={({ at, episode, listed, airs }) =>
-                      episode === null ? (
-                        <MissingRow
-                          showTitle={shown.title}
-                          onTheWay={episodeOnTheWayOf(onTheWay, seasonShown, at)}
-                          seasonNumber={seasonShown}
-                          logoMediaId={lettered?.id ?? null}
-                          castMediaId={shownEpisodes[0]?.id ?? shown.coverMediaId}
-                          genres={shown.genres ?? []}
-                          {...(onOpenPerson === undefined ? {} : { onOpenPerson })}
-                          episodeNumber={at}
-                          {...(airs === '' ? {} : { airs })}
-                          {...(listed === null ? {} : { title: listed.title })}
-                          {...(listed?.stillUrl === null || listed?.stillUrl === undefined
-                            ? {}
-                            : { stillUrl: listed.stillUrl })}
-                          {...(listed === null ? {} : { overview: listed.overview ?? null })}
-                          {...(onRequestMore === undefined ||
-                          detail === null ||
-                          (detail.tmdbId ?? null) === null
-                            ? {}
-                            : {
-                                onRequest: () => {
-                                  onRequestMore(detail.tmdbId ?? 0, seasonShown ?? undefined);
-                                },
-                              })}
-                        />
-                      ) : (
-                        <EpisodeRow
-                          episode={episode}
-                          onPlay={onPlay}
-                          {...(airs === '' ? {} : { airs })}
-                          {...(onInspect === undefined ? {} : { onInspect })}
-                          {...(onMarkWatched === undefined
-                            ? {}
-                            : {
-                                onMarkWatched: (one: MediaSummary, isWatched: boolean) => {
-                                  onMarkWatched([one], isWatched);
-                                },
-                              })}
-                          {...(watchedFractionFor?.(episode.id) === undefined
-                            ? {}
-                            : { watchedFraction: watchedFractionFor(episode.id) ?? 0 })}
-                          {...(resumeFor === undefined || resumeFor(episode.id) === null
-                            ? {}
-                            : { resumeSeconds: Math.floor(resumeFor(episode.id) ?? 0) })}
-                        />
-                      )
-                    }
-                  />
-                )}
-              </DialogSection>
-
-              <PartOfCollections
-                subject={
-                  show === null || (shown.seriesId ?? null) === null
+            {onInspect === undefined || onOpenShow === undefined ? null : (
+              <LikeThisShelf
+                mediaId={show === null ? null : shown.coverMediaId}
+                kind="series"
+                externalId={
+                  detail?.tmdbId === undefined || detail.tmdbId === null
                     ? null
-                    : { seriesId: shown.seriesId ?? '' }
+                    : detail.tmdbId.toString()
                 }
+                {...(onAsk === undefined ? {} : { onAsk })}
+                onPlay={onPlay}
+                onInspect={onInspect}
+                onOpenShow={onOpenShow}
               />
+            )}
 
-              {onInspect === undefined || onOpenShow === undefined ? null : (
-                <LikeThisShelf
-                  mediaId={show === null ? null : shown.coverMediaId}
-                  kind="series"
-                  externalId={
-                    detail?.tmdbId === undefined || detail.tmdbId === null
-                      ? null
-                      : detail.tmdbId.toString()
-                  }
-                  {...(onAsk === undefined ? {} : { onAsk })}
-                  onPlay={onPlay}
-                  onInspect={onInspect}
-                  onOpenShow={onOpenShow}
-                />
-              )}
-
-              {(shown.seriesId ?? null) === null ? null : (
-                <PluginPanels on="series" subjectId={shown.seriesId ?? ''} />
-              )}
-            </DialogSections>
-          </TintedGround>
-        </div>
+            {(shown.seriesId ?? null) === null ? null : (
+              <PluginPanels on="series" subjectId={shown.seriesId ?? ''} />
+            )}
+          </DialogSections>
+        </TintedGround>
       </DialogContent>
 
       <DownloadDialog

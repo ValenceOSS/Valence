@@ -7,14 +7,14 @@ const seasonsUpTo = (last: number) =>
   Array.from({ length: last }, (_, at) => ({ seasonNumber: at + 1, isHeld: true }));
 
 describe('SeasonPicker', () => {
-  it('lists the seasons in a menu, however few there are, and tells the one chosen', async () => {
+  it('lists the seasons in a picker, however few there are, and tells the one chosen', async () => {
     const onChange = vi.fn();
     const user = userEvent.setup();
 
     render(<SeasonPicker seasons={seasonsUpTo(4)} value={1} onChange={onChange} />);
 
-    await user.click(screen.getByRole('button', { name: 'Season' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: /Season 3/ }));
+    await user.click(screen.getByRole('combobox', { name: 'Season' }));
+    await user.click(await screen.findByRole('option', { name: /Season 3/ }));
 
     expect(onChange).toHaveBeenCalledWith(3);
   });
@@ -27,8 +27,8 @@ describe('SeasonPicker', () => {
 
     expect(screen.queryByRole('button', { name: 'Season 9' })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Season' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: /Season 9/ }));
+    await user.click(screen.getByRole('combobox', { name: 'Season' }));
+    await user.click(await screen.findByRole('option', { name: /Season 9/ }));
 
     expect(onChange).toHaveBeenCalledWith(9);
   });
@@ -36,7 +36,7 @@ describe('SeasonPicker', () => {
   it('says which season is being read on the menu itself', () => {
     render(<SeasonPicker seasons={seasonsUpTo(10)} value={7} onChange={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Season' })).toHaveTextContent('Season 7');
+    expect(screen.getByRole('combobox', { name: 'Season' })).toHaveTextContent('Season 7');
   });
 
   it('says a season the library does not hold is not held', async () => {
@@ -50,11 +50,11 @@ describe('SeasonPicker', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: 'Season' }));
+    await user.click(screen.getByRole('combobox', { name: 'Season' }));
 
-    expect(
-      await screen.findByRole('menuitemradio', { name: 'Season 10 · Not in any library' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: /Season 10/ })).toHaveTextContent(
+      'Not in any library',
+    );
   });
 
   it('names the specials by their own name, and chooses them as null', async () => {
@@ -70,8 +70,8 @@ describe('SeasonPicker', () => {
 
     const user = userEvent.setup();
 
-    await user.click(screen.getByRole('button', { name: 'Season' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: /Other/ }));
+    await user.click(screen.getByRole('combobox', { name: 'Season' }));
+    await user.click(await screen.findByRole('option', { name: /Other/ }));
 
     expect(onChange).toHaveBeenCalledWith(null);
   });

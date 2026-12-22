@@ -1,8 +1,6 @@
 import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import type { SeasonPickerProps } from './SeasonPicker.types';
 import { say } from '@ValenceI18n/say';
 
@@ -23,24 +21,25 @@ const SeasonPicker = ({ seasons, value, onChange }: SeasonPickerProps) => {
   };
 
   return (
-    <Button variant="secondary" aria-label={say('common.season')}>
-      {nameSeason(value)}
-      <ButtonMenu align="end">
-        <DropdownRadioGroup value={idOf(value)} onValueChange={choose}>
-          {seasons.map((one) => (
-            <DropdownRadioItem
-              key={idOf(one.seasonNumber)}
-              value={idOf(one.seasonNumber)}
-              closeOnClick
-            >
-              {one.isHeld
-                ? nameSeason(one.seasonNumber)
-                : `${nameSeason(one.seasonNumber)} · ${say('common.notInTheLibrary')}`}
-            </DropdownRadioItem>
-          ))}
-        </DropdownRadioGroup>
-      </ButtonMenu>
-    </Button>
+    <Select
+      aria-label={say('common.season')}
+      value={idOf(value)}
+      onValueChange={(next) => {
+        if (next !== null) {
+          choose(next);
+        }
+      }}
+    >
+      {seasons.map((one) => (
+        <SelectItem
+          key={idOf(one.seasonNumber)}
+          value={idOf(one.seasonNumber)}
+          {...(one.isHeld ? {} : { detail: say('common.notInTheLibrary') })}
+        >
+          {nameSeason(one.seasonNumber)}
+        </SelectItem>
+      ))}
+    </Select>
   );
 };
 

@@ -148,248 +148,243 @@ const PersonDialog = ({
         }
       }}
       size="stage"
+      className="[&_.v-dialog-scroll]:p-3 sm:[&_.v-dialog-scroll]:p-4"
       edge={tint ?? undefined}
     >
       <DialogContent>
-        <div className="p-3 sm:p-4">
-          <TintedGround tint={tint}>
-            {onBack === undefined ? (
-              <div className="absolute end-4 top-4 z-10 sm:end-6 sm:top-6">
-                <ArtworkCloseButton onClose={onClose} />
-              </div>
-            ) : (
-              <div className="absolute end-4 top-4 z-10 sm:end-6 sm:top-6">
-                <ArtworkBackButton
-                  label={
-                    backLabel === undefined
-                      ? say('common.back')
-                      : say('common.backToName', { name: backLabel })
-                  }
-                  onBack={onBack}
-                />
-              </div>
-            )}
+        <TintedGround tint={tint}>
+          {onBack === undefined ? (
+            <div className="absolute end-4 top-4 z-10 sm:end-6 sm:top-6">
+              <ArtworkCloseButton onClose={onClose} />
+            </div>
+          ) : (
+            <div className="absolute end-4 top-4 z-10 sm:end-6 sm:top-6">
+              <ArtworkBackButton
+                label={
+                  backLabel === undefined
+                    ? say('common.back')
+                    : say('common.backToName', { name: backLabel })
+                }
+                onBack={onBack}
+              />
+            </div>
+          )}
 
-            <div
-              key={personId ?? 'nobody'}
-              className="grid gap-8 px-1 pb-8 pt-1 sm:px-2 sm:pt-2 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] md:gap-12"
-            >
-              <DialogHeadline className="flex flex-col gap-4 md:sticky md:top-0 md:self-start">
+          <div
+            key={personId ?? 'nobody'}
+            className="grid gap-8 px-1 pb-8 pt-1 sm:px-2 sm:pt-2 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] md:gap-12"
+          >
+            <DialogHeadline className="flex flex-col gap-4 md:sticky md:top-0 md:self-start">
+              <DialogHeadlinePart
+                as="span"
+                className="mx-auto flex aspect-[3/4] w-full max-w-64 items-center justify-center overflow-hidden rounded-[calc(28px*var(--round))] bg-wash ring-1 ring-border md:max-w-none"
+              >
+                {person?.portraitUrl === null || person?.portraitUrl === undefined ? (
+                  <Icon of={UserIcon} size={64} tone="muted" />
+                ) : (
+                  <PersonPortraits
+                    portraits={
+                      person.portraits === null ||
+                      person.portraits === undefined ||
+                      person.portraits.length === 0
+                        ? [person.portraitUrl]
+                        : person.portraits
+                    }
+                  />
+                )}
+              </DialogHeadlinePart>
+
+              <span className="flex min-w-0 flex-col gap-2 text-center md:text-start">
                 <DialogHeadlinePart
-                  as="span"
-                  className="mx-auto flex aspect-[3/4] w-full max-w-64 items-center justify-center overflow-hidden rounded-[calc(28px*var(--round))] bg-wash ring-1 ring-border md:max-w-none"
+                  as="h2"
+                  isTitle
+                  className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1] tracking-[-0.03em] text-text"
                 >
-                  {person?.portraitUrl === null || person?.portraitUrl === undefined ? (
-                    <Icon of={UserIcon} size={64} tone="muted" />
-                  ) : (
-                    <PersonPortraits
-                      portraits={
-                        person.portraits === null ||
-                        person.portraits === undefined ||
-                        person.portraits.length === 0
-                          ? [person.portraitUrl]
-                          : person.portraits
-                      }
-                    />
-                  )}
+                  {person?.name ?? say('screens.personDialog.somebodyInTheCast')}
                 </DialogHeadlinePart>
 
-                <span className="flex min-w-0 flex-col gap-2 text-center md:text-start">
-                  <DialogHeadlinePart
-                    as="h2"
-                    isTitle
-                    className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1] tracking-[-0.03em] text-text"
-                  >
-                    {person?.name ?? say('screens.personDialog.somebodyInTheCast')}
+                {role === null || role === undefined || role === '' ? null : (
+                  <DialogHeadlinePart as="span" className="text-base text-muted">
+                    {say('screens.personDialog.asRole', { role })}
                   </DialogHeadlinePart>
+                )}
+              </span>
 
-                  {role === null || role === undefined || role === '' ? null : (
-                    <DialogHeadlinePart as="span" className="text-base text-muted">
-                      {say('screens.personDialog.asRole', { role })}
-                    </DialogHeadlinePart>
+              {facts.length === 0 &&
+              (person?.instagram === null || person?.instagram === undefined) ? null : (
+                <DialogHeadlinePart className="flex flex-col gap-4">
+                  <h3 className="text-base font-semibold text-text">
+                    {say('screens.personDialog.personalInfo')}
+                  </h3>
+
+                  {person?.instagram === null || person?.instagram === undefined ? null : (
+                    <Link
+                      href={`https://www.instagram.com/${person.instagram}`}
+                      className="text-sm"
+                    >
+                      {say('screens.personDialog.instagram')}
+                    </Link>
                   )}
-                </span>
 
-                {facts.length === 0 &&
-                (person?.instagram === null || person?.instagram === undefined) ? null : (
-                  <DialogHeadlinePart className="flex flex-col gap-4">
-                    <h3 className="text-base font-semibold text-text">
-                      {say('screens.personDialog.personalInfo')}
-                    </h3>
+                  <dl className="flex flex-col gap-3">
+                    {facts.map((fact) => (
+                      <div key={fact.label} className="flex flex-col gap-0.5">
+                        <dt className="text-xs text-muted">{fact.label}</dt>
+                        <dd className="text-sm text-text">{fact.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </DialogHeadlinePart>
+              )}
+            </DialogHeadline>
 
-                    {person?.instagram === null || person?.instagram === undefined ? null : (
-                      <Link
-                        href={`https://www.instagram.com/${person.instagram}`}
-                        className="text-sm"
+            <DialogSections isOpen className="flex min-w-0 flex-col gap-10">
+              {isLoading ? (
+                <div aria-hidden>
+                  <Skeleton shape="text" lines={3} />
+                </div>
+              ) : null}
+
+              {isLoading || couldNotRead ? null : (
+                <div className="md:pe-14">
+                  <DialogSection heading={say('screens.personDialog.biography')}>
+                    {person?.biography === null || person?.biography === undefined ? (
+                      <p className="text-sm text-muted">
+                        {say('screens.personDialog.noBiographyProvided')}
+                      </p>
+                    ) : (
+                      <ReadMore
+                        lines={6}
+                        moreLabel={say('common.readMore')}
+                        lessLabel={say('common.readLess')}
                       >
-                        {say('screens.personDialog.instagram')}
-                      </Link>
+                        {person.biography}
+                      </ReadMore>
                     )}
+                  </DialogSection>
+                </div>
+              )}
 
-                    <dl className="flex flex-col gap-3">
-                      {facts.map((fact) => (
-                        <div key={fact.label} className="flex flex-col gap-0.5">
-                          <dt className="text-xs text-muted">{fact.label}</dt>
-                          <dd className="text-sm text-text">{fact.value}</dd>
-                        </div>
+              {couldNotRead ? (
+                <ErrorState
+                  title={say('common.anythingAboutThemCouldNotBeRead')}
+                  size="compact"
+                  tryingAgain={asked.isFetching || theirs.isFetching}
+                  onTryAgain={() => {
+                    void asked.refetch();
+                    void theirs.refetch();
+                  }}
+                />
+              ) : null}
+
+              {isEmpty ? (
+                <p className="text-sm text-muted">
+                  {say('screens.personDialog.nothingIsKnownAboutThemAnd')}
+                </p>
+              ) : null}
+
+              {credits.films.length === 0 ? null : (
+                <DialogSection>
+                  <Rail title={say('common.films')} cards="poster" look="title">
+                    {credits.films.map((media) => (
+                      <RailCard
+                        key={media.id}
+                        {...(onAsk === undefined ? {} : { badges: heldBadgesOf(media.libraryId) })}
+                        growsOnHover={false}
+                        shape="poster"
+                        media={media}
+                        onPlay={onPlay}
+                        onInspect={onInspect}
+                      />
+                    ))}
+                  </Rail>
+                </DialogSection>
+              )}
+
+              {credits.shows.length === 0 ? null : (
+                <DialogSection>
+                  <Rail title={say('common.programmes')} cards="poster" look="title">
+                    {credits.shows.map((media) => (
+                      <RailCard
+                        key={media.id}
+                        {...(onAsk === undefined ? {} : { badges: heldBadgesOf(media.libraryId) })}
+                        growsOnHover={false}
+                        isSeries
+                        shape="poster"
+                        media={media}
+                        onPlay={onPlay}
+                        onInspect={onInspect}
+                        {...(onOpenShow === undefined ? {} : { onOpenShow })}
+                      />
+                    ))}
+                  </Rail>
+                </DialogSection>
+              )}
+
+              {credits.episodes.length === 0 ? null : (
+                <DialogSection>
+                  <Rail title={say('common.episodes')} cards="wide" look="title">
+                    {credits.episodes.map((episode) => (
+                      <SeasonMate
+                        key={episode.id}
+                        episode={episode}
+                        namesItsShow
+                        onSelect={() => {
+                          onInspect(episode);
+                        }}
+                      />
+                    ))}
+                  </Rail>
+                </DialogSection>
+              )}
+
+              {moreRows.map(({ kind, heading }) => {
+                const titles = notHeld.filter((title) => title.kind === kind);
+
+                return titles.length === 0 || onAsk === undefined ? null : (
+                  <DialogSection key={kind}>
+                    <Rail title={heading} cards="poster" look="title">
+                      {titles.map((title) => (
+                        <CatalogueTile
+                          key={`${title.kind}:${title.id}`}
+                          title={title}
+                          subtitle={title.year?.toString() ?? ''}
+                          onAsk={onAsk}
+                        />
                       ))}
-                    </dl>
-                  </DialogHeadlinePart>
-                )}
-              </DialogHeadline>
+                    </Rail>
+                  </DialogSection>
+                );
+              })}
 
-              <DialogSections isOpen className="flex min-w-0 flex-col gap-10">
-                {isLoading ? (
-                  <div aria-hidden>
-                    <Skeleton shape="text" lines={3} />
-                  </div>
-                ) : null}
-
-                {isLoading || couldNotRead ? null : (
-                  <div className="md:pe-14">
-                    <DialogSection heading={say('screens.personDialog.biography')}>
-                      {person?.biography === null || person?.biography === undefined ? (
-                        <p className="text-sm text-muted">
-                          {say('screens.personDialog.noBiographyProvided')}
-                        </p>
-                      ) : (
-                        <ReadMore
-                          lines={6}
-                          moreLabel={say('common.readMore')}
-                          lessLabel={say('common.readLess')}
-                        >
-                          {person.biography}
-                        </ReadMore>
-                      )}
-                    </DialogSection>
-                  </div>
-                )}
-
-                {couldNotRead ? (
-                  <ErrorState
-                    title={say('common.anythingAboutThemCouldNotBeRead')}
-                    size="compact"
-                    tryingAgain={asked.isFetching || theirs.isFetching}
-                    onTryAgain={() => {
-                      void asked.refetch();
-                      void theirs.refetch();
-                    }}
+              {timeline.length === 0 ? null : (
+                <DialogSection heading={say('common.timeline')}>
+                  <Trace
+                    label={say('common.timeline')}
+                    look="joined"
+                    shownAtFirst={6}
+                    moreText={say('common.showMore')}
+                    statusText={timelineSays}
+                    steps={timeline.map((credit) => ({
+                      id: `${credit.kind}:${credit.id}`,
+                      label: credit.title,
+                      description: describeCredit(credit),
+                      status: credit.standing.status === 'library' ? 'done' : 'waiting',
+                      ...(credit.year === null ? {} : { aside: credit.year.toString() }),
+                      ...(onAsk === undefined || !opensFromTheTimeline(credit, kinds)
+                        ? {}
+                        : {
+                            onSelect: () => {
+                              onAsk(askingOf(credit));
+                            },
+                          }),
+                    }))}
                   />
-                ) : null}
-
-                {isEmpty ? (
-                  <p className="text-sm text-muted">
-                    {say('screens.personDialog.nothingIsKnownAboutThemAnd')}
-                  </p>
-                ) : null}
-
-                {credits.films.length === 0 ? null : (
-                  <DialogSection>
-                    <Rail title={say('common.films')} cards="poster" look="title">
-                      {credits.films.map((media) => (
-                        <RailCard
-                          key={media.id}
-                          {...(onAsk === undefined
-                            ? {}
-                            : { badges: heldBadgesOf(media.libraryId) })}
-                          growsOnHover={false}
-                          shape="poster"
-                          media={media}
-                          onPlay={onPlay}
-                          onInspect={onInspect}
-                        />
-                      ))}
-                    </Rail>
-                  </DialogSection>
-                )}
-
-                {credits.shows.length === 0 ? null : (
-                  <DialogSection>
-                    <Rail title={say('common.programmes')} cards="poster" look="title">
-                      {credits.shows.map((media) => (
-                        <RailCard
-                          key={media.id}
-                          {...(onAsk === undefined
-                            ? {}
-                            : { badges: heldBadgesOf(media.libraryId) })}
-                          growsOnHover={false}
-                          isSeries
-                          shape="poster"
-                          media={media}
-                          onPlay={onPlay}
-                          onInspect={onInspect}
-                          {...(onOpenShow === undefined ? {} : { onOpenShow })}
-                        />
-                      ))}
-                    </Rail>
-                  </DialogSection>
-                )}
-
-                {credits.episodes.length === 0 ? null : (
-                  <DialogSection>
-                    <Rail title={say('common.episodes')} cards="wide" look="title">
-                      {credits.episodes.map((episode) => (
-                        <SeasonMate
-                          key={episode.id}
-                          episode={episode}
-                          namesItsShow
-                          onSelect={() => {
-                            onInspect(episode);
-                          }}
-                        />
-                      ))}
-                    </Rail>
-                  </DialogSection>
-                )}
-
-                {moreRows.map(({ kind, heading }) => {
-                  const titles = notHeld.filter((title) => title.kind === kind);
-
-                  return titles.length === 0 || onAsk === undefined ? null : (
-                    <DialogSection key={kind}>
-                      <Rail title={heading} cards="poster" look="title">
-                        {titles.map((title) => (
-                          <CatalogueTile
-                            key={`${title.kind}:${title.id}`}
-                            title={title}
-                            subtitle={title.year?.toString() ?? ''}
-                            onAsk={onAsk}
-                          />
-                        ))}
-                      </Rail>
-                    </DialogSection>
-                  );
-                })}
-
-                {timeline.length === 0 ? null : (
-                  <DialogSection heading={say('common.timeline')}>
-                    <Trace
-                      label={say('common.timeline')}
-                      look="joined"
-                      shownAtFirst={6}
-                      moreText={say('common.showMore')}
-                      statusText={timelineSays}
-                      steps={timeline.map((credit) => ({
-                        id: `${credit.kind}:${credit.id}`,
-                        label: credit.title,
-                        description: describeCredit(credit),
-                        status: credit.standing.status === 'library' ? 'done' : 'waiting',
-                        ...(credit.year === null ? {} : { aside: credit.year.toString() }),
-                        ...(onAsk === undefined || !opensFromTheTimeline(credit, kinds)
-                          ? {}
-                          : {
-                              onSelect: () => {
-                                onAsk(askingOf(credit));
-                              },
-                            }),
-                      }))}
-                    />
-                  </DialogSection>
-                )}
-              </DialogSections>
-            </div>
-          </TintedGround>
-        </div>
+                </DialogSection>
+              )}
+            </DialogSections>
+          </div>
+        </TintedGround>
       </DialogContent>
     </Dialog>
   );
