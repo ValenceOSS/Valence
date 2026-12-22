@@ -349,7 +349,8 @@ const ReleaseTimeline = ({
       </div>
       {rows.length === 0 && empty !== undefined && empty !== null ? (
         <div
-          className="absolute inset-x-0 bottom-0 flex items-center justify-center overflow-y-auto p-6"
+          data-empty=""
+          className="absolute inset-x-0 bottom-0 z-40 flex items-center justify-center overflow-y-auto bg-raised/60 p-6 backdrop-blur-md"
           style={{ top: `${ruler.toString()}px` }}
         >
           {empty}
