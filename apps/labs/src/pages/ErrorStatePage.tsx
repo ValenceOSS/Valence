@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
-import { Download, Puzzle } from '@keyline-icons/react';
+import { ArrowLeft, Compass, Download, Puzzle } from '@keyline-icons/react';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 
 const useRetry = () => {
@@ -30,6 +30,20 @@ const ErrorStatePage = () => {
             code="ERR_CONNECTION_REFUSED · 503"
             onTryAgain={page.retry}
             tryingAgain={page.trying}
+          />
+        </div>
+      </Demo>
+      <Demo title="Page not found, with a way elsewhere" wide>
+        <div className="es-frame es-page">
+          <ErrorState
+            size="page"
+            icon={Compass}
+            title="Page not found"
+            detail="It may have been moved or deleted."
+            action={{ label: 'Go to home page', onPress: () => {} }}
+            tryAgainLabel="Go back"
+            tryAgainIcon={ArrowLeft}
+            onTryAgain={() => {}}
           />
         </div>
       </Demo>
