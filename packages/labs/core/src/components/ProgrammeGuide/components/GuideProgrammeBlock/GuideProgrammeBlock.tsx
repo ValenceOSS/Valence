@@ -39,7 +39,7 @@ const GuideProgrammeBlock = ({
       data-playing={isPlaying ? '' : undefined}
       data-on={isOn && !isPlaying ? '' : undefined}
       data-over={isOver ? '' : undefined}
-      className="group/programme absolute inset-y-0 flex min-w-0 flex-col items-start justify-center gap-1.5 overflow-clip rounded-[calc(44px*var(--round))] bg-wash text-text [box-shadow:var(--guide-edge)] [transition:background-color_0.2s_ease,opacity_0.2s_ease] has-[button:hover]:bg-wash-hover data-on:bg-wash-hover data-on:has-[button:hover]:bg-[color-mix(in_oklab,var(--color-text)_20%,transparent)] data-over:opacity-50 data-playing:bg-accent data-playing:text-(--guide-on-accent) data-playing:[box-shadow:var(--guide-playing-shadow)] data-playing:[color-scheme:dark] data-playing:has-[button:hover]:bg-accent motion-reduce:transition-none"
+      className="group/programme absolute inset-y-0 flex min-w-0 flex-col items-start justify-center gap-0.5 overflow-clip rounded-[calc(32px*var(--round))] bg-wash text-text [box-shadow:var(--guide-edge)] [transition:background-color_0.2s_ease,opacity_0.2s_ease] has-[button:hover]:bg-wash-hover data-on:bg-wash-hover data-on:has-[button:hover]:bg-[color-mix(in_oklab,var(--color-text)_20%,transparent)] data-over:opacity-50 data-playing:bg-accent data-playing:text-(--guide-on-accent) data-playing:[box-shadow:var(--guide-playing-shadow)] data-playing:[color-scheme:dark] data-playing:has-[button:hover]:bg-accent motion-reduce:transition-none"
       style={{ left: `${left.toString()}px`, width: `${width.toString()}px` }}
     >
       <Button
@@ -48,11 +48,11 @@ const GuideProgrammeBlock = ({
         tooltip={false}
         aria-label={[label, meta].filter(Boolean).join(', ')}
         onClick={onPress}
-        className="absolute inset-0 z-0 rounded-[calc(44px*var(--round))]"
+        className="absolute inset-0 z-0 rounded-[calc(32px*var(--round))]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none sticky max-w-full min-w-0 truncate px-4 text-[15px] leading-5 font-medium group-data-playing/programme:font-semibold"
+        className="pointer-events-none sticky max-w-full min-w-0 truncate px-3 text-[13px] leading-5 font-medium group-data-playing/programme:font-semibold"
         style={stuck}
       >
         {label}
@@ -60,7 +60,7 @@ const GuideProgrammeBlock = ({
       {meta === '' ? null : (
         <span
           aria-hidden="true"
-          className="pointer-events-none sticky max-w-full min-w-0 truncate px-4 text-xs text-muted tabular-nums group-data-playing/programme:text-(--guide-on-accent-soft)"
+          className="pointer-events-none sticky max-w-full min-w-0 truncate px-3 text-[11px] text-muted tabular-nums group-data-playing/programme:text-(--guide-on-accent-soft)"
           style={stuck}
         >
           {meta}

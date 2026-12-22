@@ -151,19 +151,19 @@ const LiveTvPage = () => {
           aria-label={say('screens.liveTvPage.guide')}
           className="flex min-h-0 flex-1 flex-col"
         >
-          <div className="flex shrink-0 items-center gap-2 px-4 pt-4 pb-1">
+          <div className="flex shrink-0 items-center gap-2 px-3 pt-3 pb-0.5">
             <Input
-              size="sm"
+              size="xs"
               shape="pill"
               icon={SearchIcon}
-              className="w-64 flex-none"
+              className="w-56 flex-none"
               aria-label={say('screens.liveTvPage.findAChannel')}
               placeholder={say('screens.liveTvPage.findAChannel')}
               value={search}
               onValueChange={setSearch}
             />
             <Select
-              size="sm"
+              size="xs"
               shape="pill"
               className="w-auto flex-none"
               aria-label={say('screens.liveTvPage.whichChannels')}

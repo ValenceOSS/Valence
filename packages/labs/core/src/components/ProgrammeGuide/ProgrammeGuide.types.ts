@@ -50,6 +50,11 @@ type GuideChannelCellProps = {
 
 type LogoTone = 'dark' | 'light' | null;
 
+type LogoReading = {
+  tone: LogoTone;
+  crop: string | null;
+};
+
 type LogoCanvas = Pick<CanvasRenderingContext2D, 'drawImage' | 'getImageData'>;
 
 export type {
@@ -59,5 +64,6 @@ export type {
   GuideProgrammeBlockProps,
   ProgrammeGuideProps,
   LogoCanvas,
+  LogoReading,
   LogoTone,
 };
