@@ -25546,6 +25546,11 @@
     "context": "Tab of plugins in the catalogue not yet installed. {count} is how many."
   },
   {
+    "handler": "screens.adminArea.pluginsPanel.browseAvailablePlugins",
+    "text": "See available plugins",
+    "context": "Button on the empty Installed tab of the admin plugins page that switches to the Available tab."
+  },
+  {
     "handler": "screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts",
     "text": "請選擇 .vplugin 檔案；若有 .sig 檔案，也請一併選擇。",
     "context": "Shown in the plugins panel in the admin area."

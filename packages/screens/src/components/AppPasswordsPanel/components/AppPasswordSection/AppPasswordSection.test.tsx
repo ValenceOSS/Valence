@@ -50,7 +50,7 @@ describe('AppPasswordSection', () => {
 
     expect(await screen.findByText('No app passwords yet.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Music apps' })).toBeInTheDocument();
-    expect(screen.getByText(ADDRESS)).toBeInTheDocument();
+    expect(screen.getByDisplayValue(ADDRESS)).toBeInTheDocument();
     expect(screen.getByText(/It answers Music apps\./u)).toBeInTheDocument();
     expect(fetchAppPasswords).toHaveBeenCalledWith('music');
   });

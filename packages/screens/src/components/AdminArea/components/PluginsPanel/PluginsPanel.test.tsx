@@ -23,7 +23,8 @@ vi.mock('@ValenceClient/plugins/uploadPluginPackage', () => ({ uploadPluginPacka
 vi.mock('@ValenceClient/plugins/changePlugin', () => ({ changePlugin }));
 vi.mock('@ValenceClient/plugins/removePlugin', () => ({ removePlugin }));
 vi.mock('@ValenceClient/plugins/rollbackPlugin', () => ({ rollbackPlugin }));
-vi.mock('@ValenceUI/notify', () => ({ notify: told }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: told.worked }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: told.failed }));
 
 const fetchPluginSurface = vi.hoisted(() => vi.fn());
 const fetchPluginRemoval = vi.hoisted(() => vi.fn());
@@ -78,7 +79,7 @@ beforeEach(() => {
  * Switches to the plugins in the catalogue not yet installed.
  */
 const openAvailable = async () => {
-  await userEvent.click(await screen.findByRole('button', { name: /^Available/u }));
+  await userEvent.click(await screen.findByRole('tab', { name: /^Available/u }));
 };
 
 /**
@@ -110,7 +111,7 @@ describe('PluginsPanel', () => {
     await openAvailable();
     await userEvent.click(await screen.findByRole('button', { name: 'Install' }));
 
-    expect(await screen.findByRole('dialog', { name: 'Install a plugin' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: /^Install /u })).toBeInTheDocument();
     expect(previewCataloguePlugin).toHaveBeenCalledWith('music-import');
   });
 
@@ -202,7 +203,7 @@ describe('PluginsPanel', () => {
 
     await choose('AniList', 'Roll back to 0.9.0');
 
-    const dialog = screen.getByRole('dialog');
+    const dialog = await screen.findByRole('alertdialog');
 
     expect(
       within(dialog).getByText(/Anything it saved after the upgrade is deleted/u),
@@ -271,7 +272,7 @@ describe('PluginsPanel', () => {
     });
 
     await userEvent.click(
-      within(await screen.findByRole('dialog', { name: 'Install a plugin' })).getByRole('button', {
+      within(await screen.findByRole('dialog', { name: /^Install /u })).getByRole('button', {
         name: 'Cancel',
       }),
     );

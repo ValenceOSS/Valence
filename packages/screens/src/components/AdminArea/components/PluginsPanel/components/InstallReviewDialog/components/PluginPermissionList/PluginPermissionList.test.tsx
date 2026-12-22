@@ -14,14 +14,14 @@ describe('PluginPermissionList', () => {
     );
 
     expect(screen.getByText('Read your library')).toBeInTheDocument();
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(document.querySelectorAll('.v-list-row')).toHaveLength(2);
   });
 
   it('says when a plugin asks for nothing', () => {
     render(<PluginPermissionList permissions={[]} />);
 
     expect(screen.getByText(/No permissions beyond showing its own pages/u)).toBeInTheDocument();
-    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(document.querySelector('.v-list')).toBeNull();
   });
 
   it('sets a display name so devtools can identify it', () => {

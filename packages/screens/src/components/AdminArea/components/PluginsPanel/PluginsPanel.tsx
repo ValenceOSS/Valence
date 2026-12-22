@@ -1,23 +1,27 @@
-import { NothingHere } from '@ValenceUI/NothingHere';
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
 import { useState } from 'react';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { Puzzle as EmptyPuzzleIcon, Upload as UploadIcon } from '@keyline-icons/react/fill';
-import { Callout } from '@ValenceUI/Callout';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { changePlugin } from '@ValenceClient/plugins/changePlugin';
 import { previewCataloguePlugin } from '@ValenceClient/plugins/previewCataloguePlugin';
 import { removePlugin } from '@ValenceClient/plugins/removePlugin';
 import { uploadPluginPackage } from '@ValenceClient/plugins/uploadPluginPackage';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { PanelCard } from '@ValenceUI/PanelCard';
 import { CatalogueEntryRow } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/CatalogueEntryRow/CatalogueEntryRow';
 import { InstallReviewDialog } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/InstallReviewDialog';
 import { InstalledPluginCard } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstalledPluginCard/InstalledPluginCard';
@@ -95,15 +99,14 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
 
     void changePlugin(plugin.id, { isEnabled: !plugin.isEnabled })
       .then(() => {
-        tellOutcome(
+        worked(
           plugin.isEnabled
             ? say('screens.adminArea.pluginsPanel.turnedNameOff', { name: plugin.name })
             : say('screens.adminArea.pluginsPanel.turnedNameOn', { name: plugin.name }),
-          null,
         );
       })
       .catch((problem: Error) => {
-        tellOutcome('', problem.message);
+        failed(problem.message);
       })
       .finally(() => {
         setBusy(null);
@@ -118,7 +121,7 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
     void previewCataloguePlugin(pluginId)
       .then(setPreview)
       .catch((problem: Error) => {
-        tellOutcome('', problem.message);
+        failed(problem.message);
       })
       .finally(() => {
         setFetching(null);
@@ -127,96 +130,98 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <PanelCard
-        title={say('common.plugins')}
-        isFlush
-        actions={
-          <FilePicker
-            label={say('screens.adminArea.pluginsPanel.installFromAFile')}
-            accept=".vplugin,.sig"
-            size="sm"
-            variant="secondary"
-            isLoading={isUploading}
-            onPickMany={(files) => {
-              const plugin = files.find((file) => file.name.endsWith('.vplugin')) ?? null;
-              const signature = files.find((file) => file.name.endsWith('.sig')) ?? null;
-
-              if (plugin === null) {
-                tellOutcome('', say('screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts'));
-
-                return;
-              }
-
-              setIsUploading(true);
-
-              void uploadPluginPackage(plugin, signature)
-                .then(setPreview)
-                .catch((problem: Error) => {
-                  tellOutcome('', problem.message);
-                })
-                .finally(() => {
-                  setIsUploading(false);
-                });
-            }}
-          >
-            <Icon of={UploadIcon} size={14} />
-            {say('screens.adminArea.pluginsPanel.installFromAFile')}
-          </FilePicker>
-        }
+      <Tabs
+        value={tab}
+        onValueChange={(next) => {
+          setTab(next === 'available' ? 'available' : 'installed');
+        }}
       >
-        <div className="border-b border-[var(--surface-line)] px-5 py-3">
-          <SegmentedRow
-            label={say('screens.adminArea.pluginsPanel.whichPlugins')}
-            size="sm"
-            items={[
-              {
-                id: 'installed',
-                label: say('screens.adminArea.pluginsPanel.installedCount', {
+        <Section
+          title={say('common.plugins')}
+          actions={
+            <FileInput
+              accept=".vplugin,.sig"
+              multiple
+              size="sm"
+              variant="secondary"
+              shape="pill"
+              icon={UploadIcon}
+              loading={isUploading}
+              aria-label={say('screens.adminArea.pluginsPanel.installFromAFile')}
+              onFilesChange={(files) => {
+                const plugin = files.find((file) => file.name.endsWith('.vplugin')) ?? null;
+                const signature = files.find((file) => file.name.endsWith('.sig')) ?? null;
+
+                if (plugin === null) {
+                  failed(say('screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts'));
+
+                  return;
+                }
+
+                setIsUploading(true);
+
+                void uploadPluginPackage(plugin, signature)
+                  .then(setPreview)
+                  .catch((problem: Error) => {
+                    failed(problem.message);
+                  })
+                  .finally(() => {
+                    setIsUploading(false);
+                  });
+              }}
+            >
+              {say('screens.adminArea.pluginsPanel.installFromAFile')}
+            </FileInput>
+          }
+          tabs={
+            <TabList
+              label={say('screens.adminArea.pluginsPanel.whichPlugins')}
+              look="underline"
+              size="sm"
+            >
+              <Tab value="installed">
+                {say('screens.adminArea.pluginsPanel.installedCount', {
                   count: installed.data?.plugins.length ?? 0,
-                }),
-              },
-              {
-                id: 'available',
-                label: say('screens.adminArea.pluginsPanel.availableCount', {
+                })}
+              </Tab>
+              <Tab value="available">
+                {say('screens.adminArea.pluginsPanel.availableCount', {
                   count: available.length,
-                }),
-              },
-            ]}
-            value={tab}
-            onSelect={(id) => {
-              setTab(id === 'available' ? 'available' : 'installed');
-            }}
-          />
-          {tab === 'available' && catalogue.data?.signedBy === 'trusted' ? (
-            <span className="ms-3 text-xs text-text-muted">
-              {say('screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust')}
-            </span>
-          ) : null}
-        </div>
-        {tab === 'installed' ? (
-          <>
+                })}
+              </Tab>
+            </TabList>
+          }
+        >
+          <TabPanel value="installed">
             {installed.isError ? (
-              <CouldNotRead
-                said={say('screens.adminArea.pluginsPanel.thePluginsCouldNotBeRead')}
-                isTryingAgain={installed.isFetching}
+              <ErrorState
+                size="compact"
+                title={say('screens.adminArea.pluginsPanel.thePluginsCouldNotBeRead')}
+                tryAgainLabel={say('common.tryAgain')}
+                tryingAgain={installed.isFetching}
                 onTryAgain={() => {
                   void installed.refetch();
                 }}
               />
             ) : installed.isPending ? (
               <Spinner
-                isCentered
-                size="sm"
+                center="area"
                 label={say('screens.adminArea.pluginsPanel.readingThePlugins')}
               />
             ) : installed.data.plugins.length === 0 ? (
-              <NothingHere
-                of={EmptyPuzzleIcon}
+              <EmptyState
+                size="compact"
+                icon={EmptyPuzzleIcon}
                 title={say('screens.adminArea.pluginsPanel.noPluginsYetPluginsRunIn')}
-                isCompact
+                action={{
+                  label: say('screens.adminArea.pluginsPanel.browseAvailablePlugins'),
+                  onPress: () => {
+                    setTab('available');
+                  },
+                }}
               />
             ) : (
-              <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
+              <List inset>
                 {installed.data.plugins.map((plugin, at) => (
                   <InstalledPluginCard
                     key={plugin.id}
@@ -254,41 +259,52 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
                     }}
                   />
                 ))}
-              </ul>
+              </List>
             )}
-          </>
-        ) : (
-          <>
+          </TabPanel>
+
+          <TabPanel value="available">
+            {catalogue.data?.signedBy === 'trusted' ? (
+              <p className="px-4 pt-3 text-xs text-muted">
+                {say('screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust')}
+              </p>
+            ) : null}
             {catalogue.isError ? (
-              <CouldNotRead
-                said={say('common.theCatalogueCouldNotBeRead')}
-                isTryingAgain={catalogue.isFetching}
+              <ErrorState
+                size="compact"
+                title={say('common.theCatalogueCouldNotBeRead')}
+                tryAgainLabel={say('common.tryAgain')}
+                tryingAgain={catalogue.isFetching}
                 onTryAgain={() => {
                   void catalogue.refetch();
                 }}
               />
             ) : catalogue.isPending ? (
-              <Spinner isCentered size="sm" label={say('common.readingTheCatalogue')} />
+              <Spinner center="area" label={say('common.readingTheCatalogue')} />
             ) : !catalogue.data.isReachable ? (
-              <Callout
+              <Alert
                 title={say('screens.adminArea.pluginsPanel.officialPluginsAreUnavailable')}
                 tone="warning"
-                className="m-4"
+                className="m-2"
               >
                 {say('screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking', {
                   problem:
                     sayAgainIfAny(catalogue.data.problem) ??
                     say('common.thePluginCatalogueCouldNotBe'),
                 })}
-              </Callout>
+              </Alert>
             ) : available.length === 0 ? (
-              <p className="px-4 py-6 text-sm text-text-muted">
-                {catalogue.data.plugins.length === 0
-                  ? say('screens.adminArea.pluginsPanel.theCatalogueHasNoPluginsYet')
-                  : say('screens.adminArea.pluginsPanel.everyPluginInTheCatalogueIsInstalled')}
-              </p>
+              <EmptyState
+                size="compact"
+                icon={EmptyPuzzleIcon}
+                title={
+                  catalogue.data.plugins.length === 0
+                    ? say('screens.adminArea.pluginsPanel.theCatalogueHasNoPluginsYet')
+                    : say('screens.adminArea.pluginsPanel.everyPluginInTheCatalogueIsInstalled')
+                }
+              />
             ) : (
-              <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
+              <List inset>
                 {available.map((entry) => (
                   <CatalogueEntryRow
                     key={entry.id}
@@ -299,11 +315,11 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
                     }}
                   />
                 ))}
-              </ul>
+              </List>
             )}
-          </>
-        )}
-      </PanelCard>
+          </TabPanel>
+        </Section>
+      </Tabs>
 
       {installed.data === undefined ? null : (
         <TrustedKeysCard
@@ -344,7 +360,7 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
         }}
       />
 
-      <ConfirmDialog
+      <AlertDialog
         title={
           rollingBack === null
             ? say('screens.adminArea.pluginsPanel.rollBackThisPlugin')
@@ -358,10 +374,13 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
               })
         }
         confirmLabel={say('screens.adminArea.pluginsPanel.rollBack')}
-        isBusy={rollingBack !== null && busy === rollingBack.id}
-        isOpen={rollingBack !== null}
-        onClose={() => {
-          setRollingBack(null);
+        dismissLabel={say('common.cancel')}
+        busy={rollingBack !== null && busy === rollingBack.id}
+        open={rollingBack !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setRollingBack(null);
+          }
         }}
         onConfirm={() => {
           const plugin = rollingBack;
@@ -374,16 +393,15 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
 
           void rollbackPlugin(plugin.id)
             .then((back) => {
-              tellOutcome(
+              worked(
                 say('screens.adminArea.pluginsPanel.rolledNameBackToVersion', {
                   name: plugin.name,
                   version: back.version,
                 }),
-                null,
               );
             })
             .catch((problem: Error) => {
-              tellOutcome('', problem.message);
+              failed(problem.message);
             })
             .finally(() => {
               setBusy(null);
@@ -417,10 +435,10 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
 
           void removePlugin(plugin.id)
             .then(() => {
-              tellOutcome(say('common.removedName', { name: plugin.name }), null);
+              worked(say('common.removedName', { name: plugin.name }));
             })
             .catch((problem: Error) => {
-              tellOutcome('', problem.message);
+              failed(problem.message);
             })
             .finally(() => {
               setBusy(null);

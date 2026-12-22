@@ -6445,6 +6445,7 @@ const ENGLISH = {
   'screens.adminArea.playbackModeShare.whyItWasConverted': 'Why it was converted',
   'screens.adminArea.playbackModeShare.whyPlaysWereConverted': 'Why plays were converted',
   'screens.adminArea.pluginsPanel.availableCount': 'Available  {count}',
+  'screens.adminArea.pluginsPanel.browseAvailablePlugins': 'See available plugins',
   'screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts':
     'Choose a .vplugin file, plus its .sig file if it has one.',
   'screens.adminArea.pluginsPanel.everyPluginInTheCatalogueIsInstalled':
