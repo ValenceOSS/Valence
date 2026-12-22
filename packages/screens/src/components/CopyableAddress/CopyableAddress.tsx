@@ -1,41 +1,42 @@
 import { CircleCheck as CircleCheckIcon, Copy as CopyIcon } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { useCopied } from '@ValenceLabs/core/functions/useCopied';
 import type { CopyableAddressProps } from './CopyableAddress.types';
 import { say } from '@ValenceI18n/say';
 
 /**
  * An address an administrator hands to an outside service, with what it is for and a way to copy
- * it exactly.
+ * it exactly, which says it was copied for a moment and then reads as ready to copy again.
  *
  * @param title - What the address is.
  * @param detail - Where to give it.
  * @param address - The address.
  */
 const CopyableAddress = ({ title, detail, address }: CopyableAddressProps) => {
-  const [hasCopied, setHasCopied] = useState(false);
+  const { copied, markCopied } = useCopied();
 
   return (
-    <div className="flex flex-col gap-1.5 rounded-lg border border-border/60 bg-surface-raised/40 p-3">
-      <span className="text-sm font-semibold">{title}</span>
-      <span className="text-xs text-text-muted">{detail}</span>
-      <div className="flex items-center gap-2">
-        <code className="min-w-0 flex-1 truncate font-mono text-xs">{address}</code>
-        <Button
-          size="xs"
-          variant="ghost"
-          onClick={() => {
-            void navigator.clipboard.writeText(address).then(() => {
-              setHasCopied(true);
-            });
-          }}
-        >
-          {hasCopied ? say('common.copied') : say('common.copy')}
-          <Icon of={hasCopied ? CircleCheckIcon : CopyIcon} size={14} />
-        </Button>
-      </div>
-    </div>
+    <Field label={title} description={detail}>
+      <Input
+        readOnly
+        code
+        value={address}
+        end={
+          <Button
+            variant="ghost"
+            size="xs"
+            shape="pill"
+            icon={copied ? CircleCheckIcon : CopyIcon}
+            label={copied ? say('common.copied') : say('common.copy')}
+            onClick={() => {
+              void navigator.clipboard.writeText(address).then(markCopied);
+            }}
+          />
+        }
+      />
+    </Field>
   );
 };
 

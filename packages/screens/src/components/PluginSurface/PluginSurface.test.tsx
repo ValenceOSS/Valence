@@ -60,7 +60,7 @@ describe('PluginSurface', () => {
     expect(screen.getByText('Heads up')).toBeInTheDocument();
     expect(screen.getByText('All caught up.')).toBeInTheDocument();
     expect(screen.getByText('Frieren')).toBeInTheDocument();
-    expect(screen.getByText('Watching', { selector: 'span' })).toBeInTheDocument();
+    expect(screen.getAllByText('Watching').length).toBeGreaterThan(0);
     expect(screen.getByRole('switch', { name: 'Send progress' })).toBeChecked();
     expect(screen.getByLabelText('Username')).toHaveValue('marq');
     expect(screen.getByLabelText('Token')).toHaveAttribute('type', 'password');
@@ -69,7 +69,7 @@ describe('PluginSurface', () => {
       'src',
       '/api/plugins/anilist/assets/logo.png',
     );
-    expect(screen.getByRole('link', { name: 'Open AniList' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^Open AniList/u })).toHaveAttribute(
       'rel',
       'noopener noreferrer',
     );

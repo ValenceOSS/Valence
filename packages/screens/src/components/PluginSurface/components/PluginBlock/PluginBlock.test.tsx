@@ -19,7 +19,7 @@ describe('PluginBlock', () => {
       <PluginBlock {...common} block={{ type: 'text', text: 'Failed', tone: 'danger' }} />,
     );
 
-    expect(screen.getByText('Failed')).toHaveClass('text-danger');
+    expect(screen.getByText('Failed')).toHaveClass('text-error');
   });
 
   it('tells its caller when a select changes', async () => {
@@ -42,8 +42,8 @@ describe('PluginBlock', () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'List' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /Beta/u }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'List' }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
 
     expect(onField).toHaveBeenCalledWith('list', 'b');
   });
@@ -87,7 +87,10 @@ describe('PluginBlock', () => {
       </div>,
     );
 
-    expect(screen.getByRole('switch', { name: 'Saves' })).toBeDisabled();
-    expect(screen.getByRole('switch', { name: 'Waits' })).toBeEnabled();
+    expect(screen.getByRole('switch', { name: 'Saves' })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('switch', { name: 'Waits' })).not.toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 });

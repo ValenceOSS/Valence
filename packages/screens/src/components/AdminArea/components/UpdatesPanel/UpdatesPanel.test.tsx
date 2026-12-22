@@ -49,7 +49,7 @@ describe('UpdatesPanel', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Show' }));
 
-    expect(await screen.findByText('docker compose pull')).toBeInTheDocument();
+    expect(await screen.findByDisplayValue('docker compose pull')).toBeInTheDocument();
     expect(window.localStorage.getItem('valence.updateStepsShown')).toBe('true');
   });
 

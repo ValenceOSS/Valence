@@ -2,12 +2,16 @@ import {
   ShieldCheck as ShieldCheckIcon,
   TriangleAlert as TriangleAlertIcon,
 } from '@keyline-icons/react/fill';
-import { Callout } from '@ValenceUI/Callout';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
 import { PluginPermissionList } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/PluginPermissionList/PluginPermissionList';
 import { TrustBadge } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/TrustBadge/TrustBadge';
 import { say } from '@ValenceI18n/say';
@@ -34,111 +38,108 @@ const InstallReview = ({
 }: InstallReviewProps) => {
   const isUnsigned = preview.trust === 'unsigned';
   const isTrusted = preview.trust === 'trusted';
+  const adds = [
+    ...preview.plugin.downloadClients.map((client) => ({
+      key: `client:${client.id}`,
+      title: client.title,
+      detail: say('screens.pluginsPanel.installReviewDialog.aDownloadClientThatDownloadsOn'),
+    })),
+    ...preview.plugin.sources.map((source) => ({
+      key: `source:${source.id}`,
+      title: source.title,
+      detail: say('screens.pluginsPanel.installReviewDialog.aSourceThatPlaysFilmsStraight'),
+    })),
+  ];
 
   return (
     <>
-      <DialogTitle
-        title={say('screens.pluginsPanel.installReviewDialog.installName', {
-          name: preview.plugin.name,
-        })}
-        detail={say('screens.pluginsPanel.installReviewDialog.versionVersionByAuthor', {
-          version: preview.plugin.version,
-          author: preview.plugin.author,
-        })}
-        icon={
-          <Icon
-            of={isUnsigned ? TriangleAlertIcon : ShieldCheckIcon}
-            size={18}
-            className={isUnsigned ? 'text-danger' : isTrusted ? 'text-accent' : 'text-success'}
-          />
-        }
+      <DialogHeader
+        closeLabel={say('common.close')}
+        actions={<TrustBadge trust={preview.trust} isAsking />}
       >
-        <TrustBadge trust={preview.trust} isAsking />
-      </DialogTitle>
+        <DialogTitle>
+          {say('screens.pluginsPanel.installReviewDialog.installName', {
+            name: preview.plugin.name,
+          })}
+        </DialogTitle>
+        <DialogSubtitle>
+          {say('screens.pluginsPanel.installReviewDialog.versionVersionByAuthor', {
+            version: preview.plugin.version,
+            author: preview.plugin.author,
+          })}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-5">
-        {isUnsigned ? (
-          <Callout
-            title={say('screens.pluginsPanel.installReviewDialog.valenceCannotVouchForThisPlugin')}
-            tone="danger"
-            icon={TriangleAlertIcon}
-          >
-            {say('screens.pluginsPanel.installReviewDialog.itIsNotSignedByThe')}
-          </Callout>
-        ) : isTrusted ? (
-          <Callout
-            title={say('screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust')}
-            tone="quiet"
-            icon={ShieldCheckIcon}
-          >
-            {say('screens.pluginsPanel.installReviewDialog.valenceHasNotCheckedThisPlugin')}
-          </Callout>
-        ) : null}
+      <DialogContent>
+        <div className="flex flex-col gap-5">
+          {isUnsigned ? (
+            <Alert
+              title={say(
+                'screens.pluginsPanel.installReviewDialog.valenceCannotVouchForThisPlugin',
+              )}
+              tone="error"
+              icon={TriangleAlertIcon}
+            >
+              {say('screens.pluginsPanel.installReviewDialog.itIsNotSignedByThe')}
+            </Alert>
+          ) : isTrusted ? (
+            <Alert
+              title={say('screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust')}
+              tone="quiet"
+              icon={ShieldCheckIcon}
+            >
+              {say('screens.pluginsPanel.installReviewDialog.valenceHasNotCheckedThisPlugin')}
+            </Alert>
+          ) : null}
 
-        {preview.warnings.map((warning) => (
-          <Callout key={warning} title={warning} tone="warning" />
-        ))}
+          {preview.warnings.map((warning) => (
+            <Alert key={warning} title={warning} tone="warning" />
+          ))}
 
-        {preview.replacesVersion === null ? null : (
-          <p className="text-sm text-text-muted">
-            {say(
-              'screens.pluginsPanel.installReviewDialog.thisReplacesVersionReplacesVersionKeepingIts',
-              { replacesVersion: preview.replacesVersion },
-            )}
-          </p>
-        )}
+          {preview.replacesVersion === null ? null : (
+            <p className="text-sm text-muted">
+              {say(
+                'screens.pluginsPanel.installReviewDialog.thisReplacesVersionReplacesVersionKeepingIts',
+                { replacesVersion: preview.replacesVersion },
+              )}
+            </p>
+          )}
 
-        <p className="text-sm leading-relaxed text-text">{preview.plugin.description}</p>
+          <p className="text-sm leading-relaxed text-text">{preview.plugin.description}</p>
 
-        <PluginPermissionList permissions={preview.plugin.permissions} />
+          <PluginPermissionList permissions={preview.plugin.permissions} />
 
-        {preview.plugin.downloadClients.length === 0 &&
-        preview.plugin.sources.length === 0 ? null : (
-          <section className="flex flex-col gap-2">
-            <h3 className="text-sm font-medium text-text-muted">
-              {say('screens.pluginsPanel.installReviewDialog.itAdds')}
-            </h3>
+          {adds.length === 0 ? null : (
+            <Section title={say('screens.pluginsPanel.installReviewDialog.itAdds')} size="quiet">
+              <List>
+                {adds.map((added) => (
+                  <ListRow key={added.key} title={added.title} description={added.detail} />
+                ))}
+              </List>
+            </Section>
+          )}
 
-            <ul className="flex flex-col divide-y divide-border/50 rounded-xl border border-border/60">
-              {preview.plugin.downloadClients.map((client) => (
-                <li key={`client:${client.id}`} className="flex flex-col gap-0.5 px-3 py-2.5">
-                  <span className="text-sm font-medium text-text">{client.title}</span>
-                  <span className="text-xs leading-relaxed text-text-muted">
-                    {say('screens.pluginsPanel.installReviewDialog.aDownloadClientThatDownloadsOn')}
-                  </span>
-                </li>
-              ))}
-
-              {preview.plugin.sources.map((source) => (
-                <li key={`source:${source.id}`} className="flex flex-col gap-0.5 px-3 py-2.5">
-                  <span className="text-sm font-medium text-text">{source.title}</span>
-                  <span className="text-xs leading-relaxed text-text-muted">
-                    {say('screens.pluginsPanel.installReviewDialog.aSourceThatPlaysFilmsStraight')}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {isUnsigned ? (
-          <Checkbox
-            label={say('screens.pluginsPanel.installReviewDialog.iUnderstandThisPluginIsNot')}
-            checked={isUnderstood}
-            onCheckedChange={onUnderstood}
-          />
-        ) : null}
+          {isUnsigned ? (
+            <Checkbox
+              label={say('screens.pluginsPanel.installReviewDialog.iUnderstandThisPluginIsNot')}
+              checked={isUnderstood}
+              onCheckedChange={(checked) => {
+                onUnderstood(checked);
+              }}
+            />
+          ) : null}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onCancel }}
+        dismiss={{ label: say('common.cancel'), onChoose: onCancel }}
         confirm={{
           label: isUnsigned
             ? say('screens.pluginsPanel.installReviewDialog.installAnyway')
             : say('common.install'),
-          isDestructive: isUnsigned,
-          isLoading: isInstalling,
-          isDisabled: isUnsigned && !isUnderstood,
+          destructive: isUnsigned,
+          loading: isInstalling,
+          disabled: isUnsigned && !isUnderstood,
           onChoose: onInstall,
         }}
       />

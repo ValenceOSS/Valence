@@ -69,9 +69,9 @@ describe('SeerrCard', () => {
   it('gives the key and exactly what to type into the Radarr and Sonarr dialogs', async () => {
     renderInAnAddress(<SeerrCard origin="http://192.168.1.20:8420" />);
 
-    expect(await screen.findByText(ON.apiKey)).toBeInTheDocument();
-    expect(screen.getByText('http://192.168.1.20:8420/arr/radarr')).toBeInTheDocument();
-    expect(screen.getByText('http://192.168.1.20:8420/arr/sonarr')).toBeInTheDocument();
+    expect(await screen.findByDisplayValue(ON.apiKey)).toBeInTheDocument();
+    expect(screen.getByDisplayValue('http://192.168.1.20:8420/arr/radarr')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('http://192.168.1.20:8420/arr/sonarr')).toBeInTheDocument();
     expect(
       screen.getByText('Hostname 192.168.1.20, port 8420, Use SSL Off, URL Base /arr/radarr.'),
     ).toBeInTheDocument();
@@ -116,7 +116,7 @@ describe('SeerrCard', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: /Regenerate API key/ }));
 
-    expect(await screen.findByText('fedcba9876543210fedcba9876543210')).toBeInTheDocument();
+    expect(await screen.findByDisplayValue('fedcba9876543210fedcba9876543210')).toBeInTheDocument();
   });
 
   it('explains that requesting has to be set up first', async () => {

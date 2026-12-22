@@ -91,7 +91,7 @@ describe('PluginSurfaceView', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Clear all history' }));
 
-    const dialog = screen.getByRole('dialog');
+    const dialog = await screen.findByRole('alertdialog');
 
     expect(within(dialog).getByText('This forgets your lists.')).toBeInTheDocument();
 
@@ -101,7 +101,7 @@ describe('PluginSurfaceView', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Clear all history' }));
     await userEvent.click(
-      within(screen.getByRole('dialog')).getByRole('button', { name: 'Continue' }),
+      within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Continue' }),
     );
 
     await waitFor(() => {

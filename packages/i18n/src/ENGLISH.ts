@@ -1382,6 +1382,7 @@ const ENGLISH = {
   'common.opened': 'Opened',
   'common.openingTheBook': 'Opening the book',
   'common.openName': 'Open {name}',
+  'common.opensInANewTab': '(opens in a new tab)',
   'common.openThePlayer': 'Open the player',
   'common.openTheSidebar': 'Open the sidebar',
   'common.openThisOnYourPhone': 'Open this on your phone',
@@ -6444,6 +6445,7 @@ const ENGLISH = {
   'screens.adminArea.playbackModeShare.whyItWasConverted': 'Why it was converted',
   'screens.adminArea.playbackModeShare.whyPlaysWereConverted': 'Why plays were converted',
   'screens.adminArea.pluginsPanel.availableCount': 'Available  {count}',
+  'screens.adminArea.pluginsPanel.browseAvailablePlugins': 'See available plugins',
   'screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts':
     'Choose a .vplugin file, plus its .sig file if it has one.',
   'screens.adminArea.pluginsPanel.everyPluginInTheCatalogueIsInstalled':
@@ -6451,12 +6453,13 @@ const ENGLISH = {
   'screens.adminArea.pluginsPanel.installedCount': 'Installed  {count}',
   'screens.adminArea.pluginsPanel.installedPlugins': 'Installed plugins',
   'screens.adminArea.pluginsPanel.installFromAFile': 'Install from a file',
-  'screens.adminArea.pluginsPanel.noPluginsYetPluginsRunIn':
-    'No plugins yet. Plugins run in a sandbox on this server and can only do what you allow when you install them.',
+  'screens.adminArea.pluginsPanel.noPluginsYet': 'No plugins yet',
   'screens.adminArea.pluginsPanel.officialPlugins': 'Official plugins',
   'screens.adminArea.pluginsPanel.officialPluginsAreUnavailable':
     'Official plugins are unavailable',
   'screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust': 'Plugins from a key you trust',
+  'screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis':
+    'Plugins run in a sandbox on this server and can only do what you allow when you install them.',
   'screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking':
     '{problem} Installed plugins still work.',
   'screens.adminArea.pluginsPanel.readingThePlugins': 'Loading plugins',

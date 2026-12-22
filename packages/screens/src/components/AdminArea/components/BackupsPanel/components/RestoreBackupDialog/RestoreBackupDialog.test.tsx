@@ -19,7 +19,7 @@ describe('RestoreBackupDialog', () => {
     );
 
     expect(
-      screen.getByText('restore valence-2026-10-17T03-04-05-678Z-by-hand.dump'),
+      screen.getByDisplayValue('restore valence-2026-10-17T03-04-05-678Z-by-hand.dump'),
     ).toBeInTheDocument();
   });
 });

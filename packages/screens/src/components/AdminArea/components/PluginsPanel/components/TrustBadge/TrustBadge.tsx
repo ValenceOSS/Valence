@@ -1,4 +1,4 @@
-import { Badge } from '@ValenceUI/Badge';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import type { TrustBadgeProps } from './TrustBadge.types';
 import { say } from '@ValenceI18n/say';
 
@@ -11,13 +11,15 @@ import { say } from '@ValenceI18n/say';
 const TrustBadge = ({ trust, isAsking = false }: TrustBadgeProps) => (
   <Badge
     size="sm"
+    soft
+    icon={null}
     tone={
       trust === 'official'
         ? 'quiet'
         : trust === 'trusted'
           ? 'accent'
           : isAsking
-            ? 'danger'
+            ? 'error'
             : 'warning'
     }
   >

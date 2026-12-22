@@ -5957,6 +5957,11 @@
     "context": "The label in the music (from `musicMenuFor`). {name} is filled in by the app."
   },
   {
+    "handler": "common.opensInANewTab",
+    "text": "(opens in a new tab)",
+    "context": "Read out after a link that opens in a new browser tab, for screen readers only."
+  },
+  {
     "handler": "common.openThePlayer",
     "text": "Abrir o player",
     "context": "The label of a button, used in the now playing bar of the phone app and in the audiobook bar."
@@ -25558,6 +25563,11 @@
     "context": "Tab of plugins in the catalogue not yet installed. {count} is how many."
   },
   {
+    "handler": "screens.adminArea.pluginsPanel.browseAvailablePlugins",
+    "text": "See available plugins",
+    "context": "Button on the empty Installed tab of the admin plugins page that switches to the Available tab."
+  },
+  {
     "handler": "screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts",
     "text": "Escolha um arquivo .vplugin, mais o arquivo .sig dele, se tiver um.",
     "context": "Shown in the plugins panel in the admin area."
@@ -25583,9 +25593,9 @@
     "context": "Text shown in the plugins panel in the admin area."
   },
   {
-    "handler": "screens.adminArea.pluginsPanel.noPluginsYetPluginsRunIn",
-    "text": "Nenhum plugin ainda. Os plugins rodam em um sandbox neste servidor e só podem fazer o que você permitir ao instalá-los.",
-    "context": "Text shown in the plugins panel in the admin area."
+    "handler": "screens.adminArea.pluginsPanel.noPluginsYet",
+    "text": "No plugins yet",
+    "context": "Title of the empty Installed tab on the admin plugins page."
   },
   {
     "handler": "screens.adminArea.pluginsPanel.officialPlugins",
@@ -25601,6 +25611,11 @@
     "handler": "screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust",
     "text": "Plugins de uma chave em que você confia",
     "context": "The admin area's Plugins panel: the heading of the catalogue when a key the server trusts, not Valence, signed it (from `PluginsPanel`)."
+  },
+  {
+    "handler": "screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis",
+    "text": "Plugins run in a sandbox on this server and can only do what you allow when you install them.",
+    "context": "Explanation under the title of the empty Installed tab on the admin plugins page."
   },
   {
     "handler": "screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking",

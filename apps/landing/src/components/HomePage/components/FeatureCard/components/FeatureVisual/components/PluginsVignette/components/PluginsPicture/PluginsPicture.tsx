@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
 import type { InstallPreview } from '@ValenceContracts/schemas/Plugin';
 import { InstallReview } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview';
 import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
@@ -38,22 +40,26 @@ const PREVIEW: InstallPreview = {
  *
  * @param isUnderstood - Whether the risk has been understood.
  */
-const PluginsPicture = ({ isUnderstood = false }: PluginsPictureProps) => (
-  <div className="absolute -bottom-4 left-6 w-[36rem] text-left">
-    <div className="valence-card-shell flex flex-col rounded-2xl p-1 shadow-[var(--shadow-lifted)]">
-      <div className="valence-card-face flex flex-col overflow-hidden rounded-xl">
-        <InstallReview
-          preview={PREVIEW}
-          isUnderstood={isUnderstood}
-          onUnderstood={nothing}
-          isInstalling={false}
-          onCancel={nothing}
-          onInstall={nothing}
-        />
-      </div>
+const PluginsPicture = ({ isUnderstood = false }: PluginsPictureProps) => {
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null);
+
+  return (
+    <div ref={setFrame} className="absolute -bottom-4 left-0 h-[34rem] w-[40rem] text-left">
+      {frame === null ? null : (
+        <Dialog open instant onOpenChange={nothing} container={frame}>
+          <InstallReview
+            preview={PREVIEW}
+            isUnderstood={isUnderstood}
+            onUnderstood={nothing}
+            isInstalling={false}
+            onCancel={nothing}
+            onInstall={nothing}
+          />
+        </Dialog>
+      )}
     </div>
-  </div>
-);
+  );
+};
 
 PluginsPicture.displayName = 'PluginsPicture';
 

@@ -25,6 +25,14 @@ if (!('ResizeObserver' in globalThis)) {
   globalThis.ResizeObserver = LayoutlessResizeObserver;
 }
 
+if (!('getAnimations' in Element.prototype)) {
+  Object.defineProperty(Element.prototype, 'getAnimations', {
+    configurable: true,
+    writable: true,
+    value: () => [],
+  });
+}
+
 if (!('scrollIntoView' in Element.prototype)) {
   Element.prototype.scrollIntoView = (): void => undefined;
 }
