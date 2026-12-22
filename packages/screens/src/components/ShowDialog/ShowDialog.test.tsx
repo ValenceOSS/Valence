@@ -707,10 +707,10 @@ describe('ShowDialog', () => {
     );
     renderInAnAddress(<ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
 
-    await userEvent.setup().click(await screen.findByRole('combobox', { name: 'Season' }));
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Season' }));
 
-    expect(await screen.findByRole('option', { name: /Season 2/ })).toBeInTheDocument();
-    expect(screen.getByRole('option', { name: /Season 1/ })).toBeInTheDocument();
+    expect(await screen.findByRole('menuitemradio', { name: /Season 2/ })).toBeInTheDocument();
+    expect(screen.getByRole('menuitemradio', { name: /Season 1/ })).toBeInTheDocument();
   });
 
   it('says what the catalogue says of where the programme stands', async () => {
@@ -793,8 +793,8 @@ describe('ShowDialog', () => {
     });
     renderInAnAddress(<ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
 
-    await user.click(await screen.findByRole('combobox', { name: 'Season' }));
-    await user.click(await screen.findByRole('option', { name: /Season 2/ }));
+    await user.click(await screen.findByRole('button', { name: 'Season' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: /Season 2/ }));
 
     expect(screen.getByText('1. A Fresh Start')).toBeInTheDocument();
     expect(screen.getByText('2. The Second')).toBeInTheDocument();
@@ -818,8 +818,8 @@ describe('ShowDialog', () => {
     });
     renderInAnAddress(<ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
 
-    await user.click(await screen.findByRole('combobox', { name: 'Season' }));
-    await user.click(await screen.findByRole('option', { name: /Season 2/ }));
+    await user.click(await screen.findByRole('button', { name: 'Season' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: /Season 2/ }));
 
     expect(screen.queryByRole('button', { name: /Play A Fresh Start/ })).not.toBeInTheDocument();
   });
@@ -862,9 +862,9 @@ describe('ShowDialog', () => {
     });
     renderInAnAddress(<ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
 
-    await userEvent.setup().click(await screen.findByRole('combobox', { name: 'Season' }));
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Season' }));
 
-    expect(await screen.findByRole('option', { name: /Specials/ })).toBeInTheDocument();
+    expect(await screen.findByRole('menuitemradio', { name: /Specials/ })).toBeInTheDocument();
   });
 
   it('says nothing is missing from a series the catalogue says is complete', async () => {

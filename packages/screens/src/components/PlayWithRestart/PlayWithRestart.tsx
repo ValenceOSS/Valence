@@ -18,7 +18,7 @@ import type { PlayWithRestartProps } from './PlayWithRestart.types';
  * @param more - Draws the square at the end, such as a menu of what else can be done, given the
  *   classes that shape it to the end of the control.
  * @param size - How large it is drawn: large under a title's artwork, smaller in a card, or
- *   stretched to the round play button a title page draws.
+ *   set apart beside the labs play button a title page draws, as the labs glass buttons.
  */
 const PlayWithRestart = ({
   children,
@@ -27,21 +27,44 @@ const PlayWithRestart = ({
   more,
   size = 'lg',
 }: PlayWithRestartProps) => {
+  if (size === 'pill') {
+    return (
+      <div className="flex w-full items-center gap-2.5">
+        <div className="min-w-0 flex-1 [&>*]:w-full">{children}</div>
+
+        {onStartAgain === undefined ? null : (
+          <Button
+            variant="glass"
+            size="lg"
+            morph={false}
+            icon={RotateCcwIcon}
+            label={say('common.startAgain')}
+            onClick={onStartAgain}
+          />
+        )}
+
+        {onShuffle === undefined ? null : (
+          <Button
+            variant="glass"
+            size="lg"
+            morph={false}
+            icon={ShuffleIcon}
+            label={say('common.shuffleEpisodes')}
+            onClick={onShuffle}
+          />
+        )}
+
+        {more?.('')}
+      </div>
+    );
+  }
+
   const square = cn(
     'flex shrink-0 items-center justify-center p-0 [&&]:rounded-s-[4px]',
-    size === 'pill'
-      ? 'h-auto w-14 [&_.v-ic]:size-5'
-      : size === 'lg'
-        ? 'h-[3.25rem] w-14 [&_.v-ic]:size-5'
-        : 'h-10 w-11 [&_.v-ic]:size-[17px]',
+    size === 'lg' ? 'h-[3.25rem] w-14 [&_.v-ic]:size-5' : 'h-10 w-11 [&_.v-ic]:size-[17px]',
     glassOnArtwork,
   );
-  const end =
-    size === 'pill'
-      ? '[&&]:rounded-e-full'
-      : size === 'lg'
-        ? 'rounded-e-[0.875rem]'
-        : 'rounded-e-[0.75rem]';
+  const end = size === 'lg' ? 'rounded-e-[0.875rem]' : 'rounded-e-[0.75rem]';
   const isJoined = onStartAgain !== undefined || onShuffle !== undefined || more !== undefined;
 
   return (

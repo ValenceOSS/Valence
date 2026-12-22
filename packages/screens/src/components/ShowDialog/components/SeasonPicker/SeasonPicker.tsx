@@ -1,6 +1,10 @@
 import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import type { SeasonPickerProps } from './SeasonPicker.types';
 import { say } from '@ValenceI18n/say';
 
@@ -21,25 +25,30 @@ const SeasonPicker = ({ seasons, value, onChange }: SeasonPickerProps) => {
   };
 
   return (
-    <Select
-      aria-label={say('common.season')}
-      value={idOf(value)}
-      onValueChange={(next) => {
-        if (next !== null) {
-          choose(next);
-        }
-      }}
-    >
-      {seasons.map((one) => (
-        <SelectItem
-          key={idOf(one.seasonNumber)}
-          value={idOf(one.seasonNumber)}
-          {...(one.isHeld ? {} : { detail: say('common.notInTheLibrary') })}
-        >
-          {nameSeason(one.seasonNumber)}
-        </SelectItem>
-      ))}
-    </Select>
+    <Button variant="secondary" aria-label={say('common.season')}>
+      {nameSeason(value)}
+      <Icon
+        of={ChevronDownIcon}
+        size={16}
+        tone="muted"
+        className="flex-none transition-[rotate] duration-200 ease-(--ease-out) in-data-popup-open:rotate-180 motion-reduce:transition-none"
+      />
+      <ButtonMenu align="end">
+        <DropdownRadioGroup value={idOf(value)} onValueChange={choose}>
+          {seasons.map((one) => (
+            <DropdownRadioItem
+              key={idOf(one.seasonNumber)}
+              value={idOf(one.seasonNumber)}
+              closeOnClick
+            >
+              {one.isHeld
+                ? nameSeason(one.seasonNumber)
+                : `${nameSeason(one.seasonNumber)} · ${say('common.notInTheLibrary')}`}
+            </DropdownRadioItem>
+          ))}
+        </DropdownRadioGroup>
+      </ButtonMenu>
+    </Button>
   );
 };
 
