@@ -1382,6 +1382,7 @@ const ENGLISH = {
   'common.opened': 'Opened',
   'common.openingTheBook': 'Opening the book',
   'common.openName': 'Open {name}',
+  'common.opensInANewTab': '(opens in a new tab)',
   'common.openThePlayer': 'Open the player',
   'common.openTheSidebar': 'Open the sidebar',
   'common.openThisOnYourPhone': 'Open this on your phone',

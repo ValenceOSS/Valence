@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
 import { PluginSurfaceView } from '@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView';
 import type { PluginPanelsProps } from './PluginPanels.types';
@@ -31,8 +31,8 @@ const PluginPanels = ({ on, subjectId, className }: PluginPanelsProps) => {
           className="flex flex-col gap-3"
         >
           <header className="flex items-baseline justify-between gap-3">
-            <h3 className="text-sm font-medium text-text-muted">{panel.title}</h3>
-            <span className="text-xs text-text-muted/70">{panel.pluginName}</span>
+            <h3 className="text-sm font-medium text-muted">{panel.title}</h3>
+            <span className="text-xs text-muted">{panel.pluginName}</span>
           </header>
 
           <PluginSurfaceView

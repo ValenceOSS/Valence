@@ -5957,6 +5957,11 @@
     "context": "The label in the music (from `musicMenuFor`). {name} is filled in by the app."
   },
   {
+    "handler": "common.opensInANewTab",
+    "text": "(opens in a new tab)",
+    "context": "Read out after a link that opens in a new browser tab, for screen readers only."
+  },
+  {
     "handler": "common.openThePlayer",
     "text": "Abrir o player",
     "context": "The label of a button, used in the now playing bar of the phone app and in the audiobook bar."

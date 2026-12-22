@@ -3,7 +3,6 @@ import type { PluginBlockProps } from '@ValenceScreens/components/PluginSurface/
 
 type PluginBlockListProps = Omit<PluginBlockProps, 'block'> & {
   blocks: readonly SurfaceBlock[];
-  isFlush?: boolean;
 };
 
 export type { PluginBlockListProps };
