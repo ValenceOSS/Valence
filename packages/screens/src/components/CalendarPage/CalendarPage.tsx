@@ -87,8 +87,8 @@ const CalendarPage = () => {
   }
 
   return (
-    <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col px-2 pb-2">
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(40px*var(--round))] bg-raised">
+    <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-raised">
         <ReleaseTimeline
           label={say('common.calendar')}
           rows={timelineRows}
