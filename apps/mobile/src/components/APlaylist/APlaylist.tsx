@@ -1,4 +1,5 @@
 import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
+import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
 import { AMenu } from '@ValenceMobile/components/AMenu/AMenu';
 import { ListMusic, MoreHorizontal, Plus } from '@keyline-icons/react-native';
 import { useState } from 'react';
@@ -36,7 +37,6 @@ import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPanels';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
@@ -85,7 +85,7 @@ const APlaylist = ({
   const read = useQuery(musicQueries.playlist(playlistId));
 
   useStopsPreviewsOnLeaving();
-  const player = thePhonesMusicPlayer();
+  const player = useThePhonesMusicPlayer();
   const ownCover = read.data === undefined ? null : playlistArtworkUrl(read.data.playlist);
   const [isEditing, setIsEditing] = useState(false);
   const [isAskingForMissing, setIsAskingForMissing] = useState(isRequestingMissing);

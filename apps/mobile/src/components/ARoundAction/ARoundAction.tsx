@@ -10,6 +10,7 @@ const ROUND = 54;
 
 const styles = StyleSheet.create({
   action: { alignItems: 'center', gap: 7, width: 64 },
+  greyed: { opacity: 0.4 },
   circle: {
     alignItems: 'center',
     borderRadius: ROUND / 2,
@@ -23,11 +24,12 @@ const styles = StyleSheet.create({
 /**
  * One thing to do with what a card is about, as a sheet on the phone offers it: an icon on a round
  * button lit faintly in the page's ink, so it takes on whatever colour the page is, with what it
- * does written small beneath.
+ * does written small beneath, over two lines where it needs them.
  *
  * A control that draws itself, such as the system's AirPlay button, sits in the circle in place of
  * an icon and takes its own presses; one that is switched on, such as lyrics showing, is lit
- * solid in the page's ink.
+ * solid in the page's ink. One that cannot be pressed just now, as lyrics for a song with none,
+ * is greyed out.
  *
  * @param icon - What it is drawn as.
  * @param drawn - What sits in the circle in place of an icon.
@@ -50,7 +52,7 @@ const ARoundAction = ({
 }: ARoundActionProps) => {
   const colours = useTheColours();
   const drawn = (
-    <View style={styles.action}>
+    <View style={[styles.action, isDisabled === true && styles.greyed]}>
       <View
         style={[
           styles.circle,
@@ -62,7 +64,7 @@ const ARoundAction = ({
             <Icon of={icon} size={22} colour={isLit ? colours.surface : (ink ?? colours.text)} />
           ))}
       </View>
-      <Text numberOfLines={1} style={[styles.said, { color: colours.textMuted }]}>
+      <Text numberOfLines={2} style={[styles.said, { color: colours.textMuted }]}>
         {says}
       </Text>
     </View>

@@ -3,7 +3,7 @@ import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
 import { MediaCard } from '@ValenceUI/MediaCard';
 import { VirtualGrid } from '@ValenceUI/VirtualGrid';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { useAudiobookCoverShape } from '@ValenceScreens/books/useAudiobookCoverShape';
+import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
 import { BOOK_CARD_SIZES } from '@ValenceScreens/components/BookLibrary/BOOK_CARD_SIZES';
 import { bookGridRowHeight } from '@ValenceScreens/components/BookLibrary/bookGridRowHeight';

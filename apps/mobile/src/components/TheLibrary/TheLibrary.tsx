@@ -1,4 +1,5 @@
 import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
+import { CLOCK_LINE } from '@ValenceMobile/platform/CLOCK_LINE';
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import { AWrittenName } from '@ValenceMobile/components/AWrittenName/AWrittenName';
@@ -123,8 +124,6 @@ const BAR_LIFTS_BY = 24;
 const PARTS_BELOW_BY = 12;
 
 const NO_COLLECTIONS: readonly Collection[] = [];
-
-const CLOCK_LINE = 48;
 
 const BESIDE_THE_CLOCK_HIGH = 40;
 

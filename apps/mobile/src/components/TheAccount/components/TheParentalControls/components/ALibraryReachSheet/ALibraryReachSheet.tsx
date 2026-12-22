@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { agesFor } from '@ValenceClient/profiles/agesFor';
 import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
 import { ALabelledToggle } from '@ValenceMobile/components/ALabelledToggle/ALabelledToggle';
-import { ASheetChoice } from '@ValenceMobile/components/AQualitySheet/components/ASheetChoice/ASheetChoice';
+import { ASheetChoice } from '@ValenceMobile/components/ASheetChoice/ASheetChoice';
 import type { ALibraryReachSheetProps } from './ALibraryReachSheet.types';
 import { say } from '@ValenceI18n/say';
 

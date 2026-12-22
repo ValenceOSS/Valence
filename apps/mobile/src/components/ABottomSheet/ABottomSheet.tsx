@@ -38,8 +38,11 @@ const LETS_GO_FASTER_THAN = 1.1;
 
 const TALLEST = 0.85;
 
+const WIDEST = 600;
+
 const styles = StyleSheet.create({
   dim: { backgroundColor: 'rgba(0, 0, 0, 0.4)' },
+  floats: { alignSelf: 'center', borderRadius: ROUND },
   grip: { alignItems: 'center', paddingBottom: 6, paddingTop: 10 },
   handle: { borderRadius: 3, height: 5, width: 38 },
   head: {
@@ -65,7 +68,8 @@ const styles = StyleSheet.create({
  * It is frosted glass, as the player's panels are, so the page shows through it blurred, with what
  * it is for across its top beside a way to put it away. It rises above the keyboard when something
  * in it is being typed into. The same on both phones, since it is drawn here rather than by
- * either system.
+ * either system. On a screen as wide as a tablet's it keeps to a card in the middle, clear of the
+ * foot of the screen and round at every corner, rather than stretching from edge to edge.
  *
  * A press on the dimmed page puts it away, and so does dragging it down by its top past a little
  * way or flicking it; let go short of that and it springs back. While it is up the page beneath is
@@ -104,7 +108,8 @@ const ABottomSheet = ({
   const isDark = colours.surface === theColours.dark.surface;
   const room = useSafeAreaInsets();
   const isStill = usePrefersStillness();
-  const { height } = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
+  const isFloating = width >= WIDEST + SCREEN_EDGE_DRAWN * 2;
   const isShutAway = useContext(IS_SHUT_AWAY);
   const isUp = isOpen && !isShutAway;
   const [isShowing, setIsShowing] = useState(isUp);
@@ -306,10 +311,16 @@ const ABottomSheet = ({
           {...(isDraggedAnywhere ? drag : {})}
           style={[
             styles.sheet,
+            isFloating && styles.floats,
             {
               maxHeight: height * tallest,
               height: isTall ? height * tallest : undefined,
-              paddingBottom: Math.max(room.bottom, SCREEN_EDGE_DRAWN),
+              ...(isFloating
+                ? { marginBottom: Math.max(room.bottom, SCREEN_EDGE_DRAWN), width: WIDEST }
+                : {}),
+              paddingBottom: isFloating
+                ? SCREEN_EDGE_DRAWN
+                : Math.max(room.bottom, SCREEN_EDGE_DRAWN),
               paddingLeft: Math.max(SCREEN_EDGE_DRAWN, room.left),
               paddingRight: Math.max(SCREEN_EDGE_DRAWN, room.right),
               transform: [{ translateY: lowered }],

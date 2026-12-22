@@ -5,7 +5,7 @@ import { levellingChoices } from '@ValenceClient/music/levellingChoices';
 import { whatTheFileHolds } from '@ValenceClient/music/whatTheFileHolds';
 import { AUDIO_QUALITIES } from '@ValenceContracts/schemas/Music';
 import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
-import { ASheetChoice } from '@ValenceMobile/components/AQualitySheet/components/ASheetChoice/ASheetChoice';
+import { ASheetChoice } from '@ValenceMobile/components/ASheetChoice/ASheetChoice';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
 import type { AQualitySheetProps } from './AQualitySheet.types';

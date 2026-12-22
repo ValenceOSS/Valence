@@ -1,4 +1,5 @@
 import { Heart } from '@keyline-icons/react-native';
+import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
 import { useQuery } from '@tanstack/react-query';
 
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -7,7 +8,6 @@ import { AMusicScreen } from '@ValenceMobile/components/AMusicScreen/AMusicScree
 import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
 import { ADownloadToListen } from '@ValenceMobile/components/ADownloadToListen/ADownloadToListen';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
 import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
@@ -31,7 +31,7 @@ const SOURCE = { kind: 'liked' as const, id: null, name: say('common.likedSongs'
 const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsProps) => {
   const colours = useTheColours();
   const read = useQuery(musicQueries.liked());
-  const player = thePhonesMusicPlayer();
+  const player = useThePhonesMusicPlayer();
   const tracks = read.data ?? [];
   const covers = coverAlbumsOf(tracks);
 

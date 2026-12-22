@@ -4,6 +4,7 @@ import { reportNowPlaying, sendMusicCommand } from '@ValenceClient/music/musicDe
 import { createMusicPlayer } from '@ValenceClient/music/createMusicPlayer';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
+import { playersReplaced } from '@ValenceClient/players/playersReplaced';
 import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
 
 let made: MusicPlayer | null = null;
@@ -46,13 +47,15 @@ const theMusicPlayer = (): MusicPlayer => {
 };
 
 /**
- * Forgets the client's player, so a test starts from nothing.
+ * Forgets the client's player, so somebody signing out or changing profile leaves nothing playing
+ * and a test starts from nothing, and tells whatever reads it to read the next one instead.
  */
 const forgetTheMusicPlayer = (): void => {
   made?.stop();
   made = null;
   releaseTheAudio?.();
   releaseTheAudio = null;
+  playersReplaced.tell();
 };
 
 export { forgetTheMusicPlayer, theMusicPlayer };

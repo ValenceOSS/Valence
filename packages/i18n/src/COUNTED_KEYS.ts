@@ -51,6 +51,7 @@ const COUNTED_KEYS = [
   'common.count.returnedFiles',
   'common.count.seasons',
   'common.count.seconds',
+  'common.count.secondsShort',
   'common.count.selected',
   'common.count.sessions',
   'common.count.shows',

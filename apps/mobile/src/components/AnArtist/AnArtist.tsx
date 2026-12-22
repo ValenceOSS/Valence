@@ -1,4 +1,5 @@
 import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
+import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
 import { User, UserCheck, UserPlus } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -29,7 +30,6 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPanels';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
@@ -73,7 +73,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   const maySongs = useMayRequestSongs();
 
   useStopsPreviewsOnLeaving();
-  const player = thePhonesMusicPlayer();
+  const player = useThePhonesMusicPlayer();
   const [isAllOfIt, setIsAllOfIt] = useState(false);
 
   if (read.isPending) {

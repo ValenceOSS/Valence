@@ -7,7 +7,7 @@ import { SAME_AS_THE_DEVICE } from '@ValenceClient/language/SAME_AS_THE_DEVICE';
 import { layOutFor } from '@ValenceNative/language/layOutFor';
 import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASheetChoice } from '@ValenceMobile/components/AQualitySheet/components/ASheetChoice/ASheetChoice';
+import { ASheetChoice } from '@ValenceMobile/components/ASheetChoice/ASheetChoice';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { say } from '@ValenceI18n/say';

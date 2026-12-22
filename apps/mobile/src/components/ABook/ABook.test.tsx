@@ -15,6 +15,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
+import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
+import { ABookHead } from '@ValenceMobile/components/ABookHead/ABookHead';
+import { ADownloadToListen } from '@ValenceMobile/components/ADownloadToListen/ADownloadToListen';
 
 jest.mock('@ValenceMobile/hooks/usePictureLights', () => {
   const { usePictureLights: actual } = jest.requireActual<{
@@ -22,6 +25,26 @@ jest.mock('@ValenceMobile/hooks/usePictureLights', () => {
   }>('@ValenceMobile/hooks/usePictureLights');
 
   return { usePictureLights: jest.fn(actual) };
+});
+
+jest.mock('@ValenceMobile/hooks/useIsShortScreen', () => ({
+  useIsShortScreen: jest.fn(() => false),
+}));
+
+jest.mock('@ValenceMobile/components/ABookHead/ABookHead', () => {
+  const { ABookHead: drawn } = jest.requireActual<{ ABookHead: typeof ABookHead }>(
+    '@ValenceMobile/components/ABookHead/ABookHead',
+  );
+
+  return { ABookHead: jest.fn(drawn) };
+});
+
+jest.mock('@ValenceMobile/components/ADownloadToListen/ADownloadToListen', () => {
+  const { ADownloadToListen: drawn } = jest.requireActual<{
+    ADownloadToListen: typeof ADownloadToListen;
+  }>('@ValenceMobile/components/ADownloadToListen/ADownloadToListen');
+
+  return { ADownloadToListen: jest.fn(drawn) };
 });
 
 jest.mock('@ValenceClient/books/fetchBooks', () => ({
@@ -50,7 +73,23 @@ beforeEach(() => {
   jest.mocked(fetchListening).mockResolvedValue([]);
   jest.mocked(fetchListeningProgress).mockResolvedValue(null);
   mockFake = aFakeAudiobookPlayer();
+  jest.mocked(useIsShortScreen).mockReturnValue(false);
 });
+
+const aCacheThatMayShare = (isKids: boolean) => {
+  const cache = new QueryClient({
+    defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
+  });
+
+  cache.setQueryData(sessionQueries.permissions().queryKey, {
+    permissions: ['sharing.link'],
+    isAdministrator: false,
+    isDemo: false,
+  });
+  cache.setQueryData(profileQueries.watching().queryKey, aViewerProfile({ isKids }));
+
+  return cache;
+};
 
 const aReading = (isFinished: boolean) => ({
   book: aBook(),
@@ -136,19 +175,8 @@ describe('ABook', () => {
     jest.mocked(fetchBook).mockResolvedValue({ book: aBook(), chapters: [aChapter(1)] });
     jest.mocked(fetchReading).mockResolvedValue([]);
 
-    const cache = new QueryClient({
-      defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
-    });
-
-    cache.setQueryData(sessionQueries.permissions().queryKey, {
-      permissions: ['sharing.link'],
-      isAdministrator: false,
-      isDemo: false,
-    });
-    cache.setQueryData(profileQueries.watching().queryKey, aViewerProfile({ isKids }));
-
     const drawn = await render(
-      <QueryClientProvider client={cache}>
+      <QueryClientProvider client={aCacheThatMayShare(isKids)}>
         <ABook bookId={aBook().id} onRead={jest.fn()} onListen={jest.fn()} onBack={jest.fn()} />
       </QueryClientProvider>,
     );
@@ -193,6 +221,33 @@ describe('ABook', () => {
     expect(await drawn.findByText('1. Chapter 1')).toBeTruthy();
     expect(drawn.getByText('20 pages')).toBeTruthy();
     expect(drawn.getByText('1 page')).toBeTruthy();
+  });
+
+  it('heads the page with its cover blurred behind it on a screen tall enough', async () => {
+    jest.mocked(fetchBook).mockResolvedValue({ book: aBook(), chapters: [aChapter(1)] });
+    jest.mocked(fetchReading).mockResolvedValue([]);
+    const drawn = await render(
+      <ABook bookId={aBook().id} onRead={jest.fn()} onListen={jest.fn()} onBack={jest.fn()} />,
+      { wrapper: CacheScope },
+    );
+
+    expect(await drawn.findByText('Frank Herbert · 1965')).toBeTruthy();
+    expect(ABookHead).toHaveBeenCalled();
+  });
+
+  it('stands the cover beside the title on a short screen, with no head above them', async () => {
+    jest.mocked(useIsShortScreen).mockReturnValue(true);
+    jest.mocked(fetchBook).mockResolvedValue({ book: aBook(), chapters: [aChapter(1)] });
+    jest.mocked(fetchReading).mockResolvedValue([]);
+    const drawn = await render(
+      <ABook bookId={aBook().id} onRead={jest.fn()} onListen={jest.fn()} onBack={jest.fn()} />,
+      { wrapper: CacheScope },
+    );
+
+    expect(await drawn.findByText('Frank Herbert · 1965')).toBeTruthy();
+    expect(drawn.getByText('Dune')).toBeTruthy();
+    expect(drawn.getByRole('image', { name: 'Dune' })).toBeTruthy();
+    expect(ABookHead).not.toHaveBeenCalled();
   });
 
   describe('an audiobook', () => {
@@ -244,6 +299,27 @@ describe('ABook', () => {
 
       expect(await drawn.findByRole('button', { name: 'Continue listening' })).toBeTruthy();
       expect(await drawn.findByText('Part 2 · 9 min left')).toBeTruthy();
+    });
+
+    it('offers its download as a round action beside sharing', async () => {
+      const drawn = await render(
+        <QueryClientProvider client={aCacheThatMayShare(false)}>
+          <ABook
+            bookId={anAudiobook().book.id}
+            onRead={jest.fn()}
+            onListen={jest.fn()}
+            onBack={jest.fn()}
+          />
+        </QueryClientProvider>,
+      );
+
+      expect(await drawn.findByRole('button', { name: 'Download' })).toBeTruthy();
+      expect(drawn.getByRole('button', { name: 'Share' })).toBeTruthy();
+      expect(jest.mocked(ADownloadToListen).mock.lastCall?.[0]).toMatchObject({
+        isRound: true,
+        kind: 'audiobook',
+        id: anAudiobook().book.id,
+      });
     });
 
     it('lists its chapters, and starts the book at the one chosen', async () => {

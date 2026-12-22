@@ -1,8 +1,7 @@
-import { BookOpen } from '@keyline-icons/react-native';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { ATitleHead } from '@ValenceMobile/components/ATitleHead/ATitleHead';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
+import { ABookCover } from '@ValenceMobile/components/ABookCover/ABookCover';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ABookHeadProps } from './ABookHead.types';
 
@@ -11,21 +10,7 @@ const COVER_WIDTH = 0.46;
 const COVER_AT_MOST_OF_THE_HEIGHT = 0.28;
 
 const styles = StyleSheet.create({
-  cover: {
-    alignItems: 'center',
-    aspectRatio: 2 / 3,
-    borderRadius: 10,
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
   fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
-  lifted: {
-    elevation: 12,
-    shadowColor: '#000000',
-    shadowOffset: { height: 14, width: 0 },
-    shadowOpacity: 0.45,
-    shadowRadius: 22,
-  },
   middle: {
     alignItems: 'center',
     bottom: 0,
@@ -47,9 +32,10 @@ const styles = StyleSheet.create({
  *
  * @param title - The book's title, for somebody who cannot see the cover.
  * @param cover - Where its cover is, or nothing where it has none.
+ * @param isSquare - Whether its cover is square, as an audiobook's usually is.
  * @param ground - The colour the page fades into.
  */
-const ABookHead = ({ title, cover, ground }: ABookHeadProps) => {
+const ABookHead = ({ title, cover, isSquare, ground }: ABookHeadProps) => {
   const colours = useTheColours();
   const { width, height } = useWindowDimensions();
   const wide = Math.min(width * COVER_WIDTH, height * COVER_AT_MOST_OF_THE_HEIGHT);
@@ -64,15 +50,7 @@ const ABookHead = ({ title, cover, ground }: ABookHeadProps) => {
         <View style={[styles.whole, { backgroundColor: ground ?? colours.surfaceRaised }]}>
           {cover === null ? null : <ARemotePicture style={styles.fills} uri={cover} blur={40} />}
           <View style={styles.middle}>
-            <View style={[styles.lifted, { borderRadius: 10 }]}>
-              <View style={[styles.cover, { backgroundColor: colours.surfaceRaised, width: wide }]}>
-                {cover === null ? (
-                  <Icon of={BookOpen} size={44} colour={colours.textMuted} />
-                ) : (
-                  <ARemotePicture style={styles.fills} uri={cover} />
-                )}
-              </View>
-            </View>
+            <ABookCover title={title} cover={cover} wide={wide} isSquare={isSquare} />
           </View>
         </View>
       }

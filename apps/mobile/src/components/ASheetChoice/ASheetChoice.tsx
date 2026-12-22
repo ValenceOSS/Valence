@@ -20,8 +20,8 @@ const styles = StyleSheet.create({
 });
 
 /**
- * One choice in the music's quality sheet: what it is called and what it means, lit and ticked
- * where it is the one chosen.
+ * One choice in a sheet of choices — the music's quality, a language, how long a sleep timer runs:
+ * what it is called and what it means, lit and ticked where it is the one chosen.
  *
  * @param label - What it is called.
  * @param detail - What it means, where there is more to say.

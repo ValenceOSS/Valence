@@ -10,6 +10,7 @@ import { aFakeListeningFiles } from '@ValenceClient/testing/aFakeListeningFiles'
 import { installATestClient } from '@ValenceScreens/testing/installATestClient';
 import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
 import { BookDialog } from './BookDialog';
+import type { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import type {
   BookChapter,
   ReadingProgress,
@@ -18,6 +19,12 @@ import type {
   BookReading,
   ListeningProgress,
 } from '@ValenceContracts/schemas/Book';
+
+const heardShape = vi.hoisted(() => vi.fn<typeof useAudiobookCoverShape>(() => 'square'));
+
+vi.mock('@ValenceClient/books/useAudiobookCoverShape', () => ({
+  useAudiobookCoverShape: heardShape,
+}));
 
 const BOOK_ID = '6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0001';
 
@@ -91,9 +98,25 @@ const open = (overrides: Partial<Parameters<typeof BookDialog>[0]> = {}) => {
   return handlers;
 };
 
+/**
+ * The cover drawn at the head of the dialog, once the book has come.
+ *
+ * @param title - The book's title, to wait for.
+ * @returns The cover.
+ */
+const theCover = async (title = A_BOOK.title) => {
+  await screen.findByRole('heading', { name: title });
+
+  return screen
+    .getAllByRole('presentation')
+    .find((one) => one.tagName === 'IMG' && (one.getAttribute('src') ?? '').includes(BOOK_ID));
+};
+
 beforeEach(() => {
   installATestClient();
   serve();
+  heardShape.mockReset();
+  heardShape.mockReturnValue('square');
 });
 
 afterEach(() => {
@@ -404,5 +427,39 @@ describe('BookDialog', () => {
     await userEvent.click(within(list).getByRole('button', { name: 'Read Two' }));
 
     expect(onReadChapter).toHaveBeenCalledWith(A_BOOK, `${BOOK_ID.slice(0, -2)}12`);
+  });
+
+  it('draws the cover the shape of a book for a book there is to read', async () => {
+    open({ onListen: vi.fn() });
+
+    expect(await theCover()).toHaveClass('aspect-[2/3]');
+  });
+
+  it('draws the cover square for a book that is only heard, in a library of square covers', async () => {
+    serve([], { ...A_BOOK, layout: 'audio', hasText: false, hasAudio: true });
+    open({ onListen: vi.fn() });
+
+    const cover = await theCover();
+
+    expect(cover).toHaveClass('aspect-square');
+    expect(cover).not.toHaveClass('aspect-[2/3]');
+    expect(heardShape).toHaveBeenCalledWith([
+      expect.objectContaining({ id: BOOK_ID, libraryId: A_BOOK.libraryId }),
+    ]);
+  });
+
+  it('draws the cover the shape of a book for one only heard, where its library says its covers are', async () => {
+    heardShape.mockReturnValue('poster');
+    serve([], { ...A_BOOK, layout: 'audio', hasText: false, hasAudio: true });
+    open({ onListen: vi.fn() });
+
+    expect(await theCover()).toHaveClass('aspect-[2/3]');
+  });
+
+  it('draws the cover the shape of a book where nothing is there to hear it with', async () => {
+    serve([], { ...A_BOOK, layout: 'audio', hasText: false, hasAudio: true });
+    open();
+
+    expect(await theCover()).toHaveClass('aspect-[2/3]');
   });
 });

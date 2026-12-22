@@ -6,6 +6,7 @@ type AMusicTileProps = {
   artwork: string | null;
   albumIds?: readonly string[];
   isRound?: boolean;
+  isTall?: boolean;
   side?: number;
   standIn?: AGlyph;
   corner?: { word: string; label: string } | null;

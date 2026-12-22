@@ -716,6 +716,10 @@ body {
   --valence-page-round: 0px;
 }
 
+:root[data-valence-scroller='body'][data-valence-way-in] {
+  --valence-window-bar: var(--valence-window-bar-height);
+}
+
 :root[data-valence-scroller='body'] body {
   position: fixed;
   inset: var(--valence-window-bar) var(--valence-page-frame) var(--valence-page-frame);

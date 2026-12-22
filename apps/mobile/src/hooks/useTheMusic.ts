@@ -1,4 +1,4 @@
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
+import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
 
@@ -12,6 +12,6 @@ import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createM
 const useTheMusic = (
   following: { followsPosition?: boolean } = {},
 ): { player: MusicPlayer; state: MusicPlayerState } =>
-  useMusicPlayer(thePhonesMusicPlayer(), following);
+  useMusicPlayer(useThePhonesMusicPlayer(), following);
 
 export { useTheMusic };

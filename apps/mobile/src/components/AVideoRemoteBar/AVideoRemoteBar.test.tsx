@@ -1,5 +1,6 @@
 import { fireEvent, render, userEvent } from '@testing-library/react-native';
 import { dismissDevice } from '@ValenceClient/video/controlledDevice';
+import { say } from '@ValenceI18n/say';
 import { AVideoRemoteBar } from './AVideoRemoteBar';
 import type { VideoRemote } from '@ValenceClient/video/useVideoRemote';
 import type { VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
@@ -40,14 +41,14 @@ jest.mock('@ValenceClient/books/useWhatIsHeard', () => ({
 
 jest.mock('@ValenceClient/video/controlledDevice', () => ({ dismissDevice: jest.fn() }));
 
-jest.mock('@ValenceMobile/books/thePhonesAudiobookPlayer', () => ({
-  thePhonesAudiobookPlayer: () => ({}),
+jest.mock('@ValenceMobile/hooks/useThePhonesAudiobookPlayer', () => ({
+  useThePhonesAudiobookPlayer: () => null,
 }));
 
 jest.mock('@ValenceMobile/hooks/usePictureLights', () => ({ usePictureLights: () => [] }));
 
-jest.mock('@ValenceMobile/music/thePhonesMusicPlayer', () => ({
-  thePhonesMusicPlayer: () => ({}),
+jest.mock('@ValenceMobile/hooks/useThePhonesMusicPlayer', () => ({
+  useThePhonesMusicPlayer: () => null,
 }));
 
 const controlling = (watching: VideoNowWatching | null) => {
@@ -115,6 +116,27 @@ describe('AVideoRemoteBar', () => {
     await userEvent.press(drawn.getByLabelText('Open the remote for Living room'));
 
     expect(onOpen).toHaveBeenCalled();
+  });
+
+  it('stays the whole bar beside the tabs while the phone plays music of its own', async () => {
+    controlling(WATCHING);
+    mockHeard.current = 'music';
+    const drawn = await render(<AVideoRemoteBar onOpen={jest.fn()} isBeside />);
+
+    expect(drawn.getByText('Arrival')).toBeTruthy();
+    expect(drawn.getByText('Living room')).toBeTruthy();
+    expect(drawn.getByLabelText(say('common.pause'))).toBeTruthy();
+  });
+
+  it('stays the whole bar beside the tabs while the phone reads a book aloud', async () => {
+    controlling(WATCHING);
+    mockHeard.current = 'book';
+    const drawn = await render(<AVideoRemoteBar onOpen={jest.fn()} isBeside />);
+
+    await userEvent.press(drawn.getByLabelText(say('common.pause')));
+
+    expect(drawn.getByText('Arrival')).toBeTruthy();
+    expect(mockSend).toHaveBeenCalledWith({ kind: 'pause' });
   });
 
   it('puts the remote away for a screen reader without stopping the film', async () => {

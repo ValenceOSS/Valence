@@ -23,6 +23,7 @@ const MOST_SUBJECTS = 6;
 const CARD_WIDE = 120;
 
 const styles = StyleSheet.create({
+  ratings: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 24 },
   author: { flexDirection: 'row', gap: 16 },
   authorSaid: { flex: 1, gap: 2, justifyContent: 'center' },
   fact: {
@@ -61,8 +62,17 @@ const styles = StyleSheet.create({
  *   in place of anything else's, the catalogue's only where neither Audible nor Hardcover says.
  * @param subjects - What it is filed under, where Open Library does not say.
  * @param onAsk - Told to open a book from the shelves to ask for; without it, there are no shelves.
+ * @param rating - Somebody's own stars for it, drawn beside what everybody else gave it.
  */
-const ABookAbout = ({ bookId, title, author, overview, subjects = [], onAsk }: ABookAboutProps) => {
+const ABookAbout = ({
+  bookId,
+  title,
+  author,
+  overview,
+  subjects = [],
+  onAsk,
+  rating,
+}: ABookAboutProps) => {
   const colours = useTheColours();
   const about = useQuery(
     bookQueries.details(bookId === undefined ? { title, author, isHeard: false } : { bookId }),
@@ -106,27 +116,32 @@ const ABookAbout = ({ bookId, title, author, overview, subjects = [], onAsk }: A
 
   return (
     <View style={styles.whole}>
-      {known === null || known.rating === null ? null : (
-        <View style={styles.rating}>
-          <Icon of={StarFilled} size={16} colour={STAR_LIT} />
-          <Words isStrong>
-            {say('screens.bookDialog.ratingOutOfFive', { rating: known.rating.average.toFixed(1) })}
-          </Words>
-          <Words tone="muted">
-            {[
-              sayCount('screens.bookDialog.count.ratings', known.rating.count),
-              readers === null
-                ? null
-                : sayCount('screens.bookDialog.count.haveRead', readers.haveRead),
-              readers === null
-                ? null
-                : sayCount('screens.bookDialog.count.wantToRead', readers.wantToRead),
-            ]
-              .filter((part) => part !== null)
-              .join(' · ')}
-          </Words>
-        </View>
-      )}
+      <View style={styles.ratings}>
+        {known === null || known.rating === null ? null : (
+          <View style={styles.rating}>
+            <Icon of={StarFilled} size={16} colour={STAR_LIT} />
+            <Words isStrong>
+              {say('screens.bookDialog.ratingOutOfFive', {
+                rating: known.rating.average.toFixed(1),
+              })}
+            </Words>
+            <Words tone="muted">
+              {[
+                sayCount('screens.bookDialog.count.ratings', known.rating.count),
+                readers === null
+                  ? null
+                  : sayCount('screens.bookDialog.count.haveRead', readers.haveRead),
+                readers === null
+                  ? null
+                  : sayCount('screens.bookDialog.count.wantToRead', readers.wantToRead),
+              ]
+                .filter((part) => part !== null)
+                .join(' · ')}
+            </Words>
+          </View>
+        )}
+        {rating}
+      </View>
 
       {said === null ? (
         about.isPending ? null : (

@@ -1,4 +1,5 @@
 import { ListPlus, Record, User, Users } from '@keyline-icons/react-native';
+import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
 import { useQuery } from '@tanstack/react-query';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
@@ -15,7 +16,6 @@ import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPa
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
 import { askWhichPlaylist } from '@ValenceMobile/music/askWhichPlaylist';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
@@ -46,7 +46,7 @@ const AnAlbum = ({
 }: AnAlbumProps) => {
   const colours = useTheColours();
   const read = useQuery(musicQueries.album(albumId));
-  const player = thePhonesMusicPlayer();
+  const player = useThePhonesMusicPlayer();
   const playlists = useMyPlaylists();
   const hasCompilations = useServerHas('music.compilations') === true;
 

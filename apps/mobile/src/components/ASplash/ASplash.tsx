@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Animated, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { ALayersMark } from '@ValenceMobile/components/ALayersMark/ALayersMark';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
@@ -36,7 +36,7 @@ const CARD_OPENS_MS = 1200;
 
 const INSET = 12;
 
-const SCREEN_ROUND = 62;
+const SCREEN_ROUND = Platform.OS === 'ios' && Platform.isPad ? 30 : 62;
 
 const CARD_ROUND = SCREEN_ROUND - INSET;
 
@@ -54,7 +54,6 @@ const BAR_FROM_THE_FOOT = 64;
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: CARD_ROUND,
     bottom: 0,
     left: 0,
     overflow: 'hidden',
@@ -116,7 +115,7 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
   const [left] = useState(() => new Animated.Value(0));
   const [right] = useState(() => new Animated.Value(0));
   const [bottom] = useState(() => new Animated.Value(0));
-  const [round] = useState(() => new Animated.Value(SCREEN_ROUND));
+  const [round] = useState(() => new Animated.Value(CARD_ROUND));
   const [faceShown] = useState(() => new Animated.Value(1));
   const [drawnIn] = useState(() => new Animated.Value(0));
   const [opening] = useState(() => new Animated.Value(0));
@@ -347,6 +346,7 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
               style={[
                 styles.card,
                 {
+                  borderRadius: CARD_ROUND,
                   backgroundColor: colours.surface,
                   transform: [{ scaleX: scales.across }, { scaleY: scales.down }],
                 },

@@ -37,12 +37,15 @@ type FaceMarkPlace = {
 const faceMarkOf = (
   side: number,
   corner: 'start' | 'end',
-  largest: number = LARGEST_MARK,
+  largest?: number,
   isRound = false,
 ): { mark: FaceMarkPlace; glyph: number } => {
   'worklet';
 
-  const size = Math.min(largest, Math.max(SMALLEST_MARK, Math.round(side * MARK_SHARE)));
+  const size = Math.min(
+    largest ?? LARGEST_MARK,
+    Math.max(SMALLEST_MARK, Math.round(side * MARK_SHARE)),
+  );
   const overhang = isRound
     ? Math.round(side / 2 - (ringAround(side).disc / 2) * Math.SQRT1_2 - size / 2)
     : -Math.round(side * OVERHANG_SHARE);

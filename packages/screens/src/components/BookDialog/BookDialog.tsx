@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { cn } from '@ValenceUI/cn';
 import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import { useQuery } from '@tanstack/react-query';
 import { chapterProgress } from '@ValenceClient/books/chapterProgress';
@@ -48,6 +49,7 @@ import { audiobookChaptersOf } from '@ValenceClient/books/audiobookChaptersOf';
 import { AudiobookChapterList } from './components/AudiobookChapterList/AudiobookChapterList';
 import { PutAsideDialog } from './components/PutAsideDialog/PutAsideDialog';
 import { useBookStandings } from '@ValenceClient/books/useBookStandings';
+import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
 import type { BookDialogProps } from './BookDialog.types';
@@ -144,6 +146,8 @@ const BookDialog = ({
     enabled: bookId !== null && mayListen,
   });
   const isOnlyHeard = mayListen && book.hasText === false;
+  const heardShape = useAudiobookCoverShape(book === null ? [] : [book]);
+  const coverShape = isOnlyHeard && heardShape === 'square' ? 'aspect-square' : 'aspect-[2/3]';
   const written = fullerOverview(book?.overview ?? null, known?.overview ?? null);
   const overview = written === null ? null : plainTextOf(written);
   const subjects = (book?.genres ?? []).length > 0 ? (book?.genres ?? []) : (known?.subjects ?? []);
@@ -381,14 +385,19 @@ const BookDialog = ({
                 <DialogHeadline className="flex flex-col gap-6 sm:flex-row sm:items-end">
                   <DialogHeadlinePart className="w-32 shrink-0 sm:w-44">
                     {cover === null ? (
-                      <span className="flex aspect-[2/3] w-full items-center justify-center rounded-lg bg-surface-raised shadow-2xl">
+                      <span
+                        className={cn(
+                          'flex w-full items-center justify-center rounded-lg bg-surface-raised shadow-2xl',
+                          coverShape,
+                        )}
+                      >
                         <Icon of={BookOpenIcon} size={36} tone="muted" />
                       </span>
                     ) : (
                       <img
                         src={cover}
                         alt=""
-                        className="aspect-[2/3] w-full rounded-lg object-cover shadow-2xl"
+                        className={cn('w-full rounded-lg object-cover shadow-2xl', coverShape)}
                       />
                     )}
                   </DialogHeadlinePart>

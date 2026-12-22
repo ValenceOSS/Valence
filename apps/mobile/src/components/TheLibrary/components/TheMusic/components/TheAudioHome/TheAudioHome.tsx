@@ -14,6 +14,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { StyleSheet, View } from 'react-native';
 import { albumArtworkUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
+import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { stillListening } from '@ValenceClient/books/stillListening';
 import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
@@ -114,6 +115,7 @@ const TheAudioHome = ({
   const recent = albums.data ?? [];
   const shelved = mixShelvesOf(mixes.data ?? []);
   const books = hasBooks ? stillListening(listening.data ?? []) : [];
+  const areBooksTall = useAudiobookCoverShape(books.map(({ book }) => book)) === 'poster';
   const episodes = isKids ? [] : (podcasts.data?.continuing ?? []);
   const newest = isKids ? [] : (podcasts.data?.newest ?? []);
   const followed = (artists.data ?? []).filter((artist) => artist.isFavourite);
@@ -259,6 +261,7 @@ const TheAudioHome = ({
           {books.map(({ book, detail }) => (
             <AMusicTile
               key={`book-${book.id}`}
+              isTall={areBooksTall}
               title={book.title}
               detail={detail}
               artwork={book.hasCover ? onThisServer(bookCoverUrl(book.id)) : null}

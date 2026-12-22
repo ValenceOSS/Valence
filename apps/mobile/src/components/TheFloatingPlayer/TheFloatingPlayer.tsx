@@ -1,26 +1,30 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Animated, StyleSheet } from 'react-native';
+import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
+import { useThePhonesAudiobookPlayer } from '@ValenceMobile/hooks/useThePhonesAudiobookPlayer';
+import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useWhatIsHeard } from '@ValenceClient/books/useWhatIsHeard';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import { TheNowPlayingBar } from '@ValenceMobile/components/TheNowPlayingBar/TheNowPlayingBar';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
 import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
+import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
 import type { TheFloatingPlayerProps } from './TheFloatingPlayer.types';
 
 const ABOVE_THE_EDGE = 8;
 
+const WIDEST = 640;
+
 const BELOW_THE_EDGE = 140;
 
 const MOVES = { ...SPRINGS.rise, overshootClamping: true, useNativeDriver: true } as const;
 
 const styles = StyleSheet.create({
-  place: { left: 12, position: 'absolute', right: 12 },
+  place: { alignItems: 'center', left: 12, position: 'absolute', right: 12 },
+  widest: { maxWidth: WIDEST / DRAWN_LARGER, width: '100%' },
 });
 
 /**
@@ -36,13 +40,18 @@ const styles = StyleSheet.create({
  * @param isShown - Whether the tabs or a page of the music library is on top.
  * @param liftedBy - How much of the foot of the screen the tabs take up, where they are on top, to
  *   sit above them; nothing where a page of the music library is.
+ * @param beside - Where it sits beside the tabs instead, in one row with them, where the screen is
+ *   wide enough for both: there while the tabs are on top, and as wide at the foot of a page, so it
+ *   slides between the two.
  * @param onOpen - Told which is being heard when somebody wants the whole player.
  */
-const TheFloatingPlayer = ({ isShown, liftedBy, onOpen }: TheFloatingPlayerProps) => {
+const TheFloatingPlayer = ({ isShown, liftedBy, beside, onOpen }: TheFloatingPlayerProps) => {
   const room = useSafeAreaInsets();
   const isStill = usePrefersStillness();
   const { state } = useTheMusic();
-  const heard = useWhatIsHeard(thePhonesAudiobookPlayer(), thePhonesMusicPlayer());
+  const bookPlayer = useThePhonesAudiobookPlayer();
+  const musicPlayer = useThePhonesMusicPlayer();
+  const heard = useWhatIsHeard(bookPlayer, musicPlayer);
   const track = state.current;
 
   usePictureLights(
@@ -52,8 +61,19 @@ const TheFloatingPlayer = ({ isShown, liftedBy, onOpen }: TheFloatingPlayerProps
   );
   const isUp = isShown && heard !== null;
   const [shown] = useState(() => new Animated.Value(isUp ? 1 : 0));
-  const raise = liftedBy > 0 ? liftedBy - room.bottom : 0;
+  const { width } = useWindowDimensions();
+  const [high, setHigh] = useState(0);
+  const isBeside = beside !== null && liftedBy > 0;
+  const raise =
+    beside !== null && isBeside
+      ? beside.middle - high / 2 - room.bottom - ABOVE_THE_EDGE
+      : liftedBy > 0
+        ? liftedBy - room.bottom
+        : 0;
+  const along =
+    beside !== null && isBeside ? beside.playerFrom + beside.playerWide / 2 - width / 2 : 0;
   const [lift] = useState(() => new Animated.Value(raise));
+  const [shift] = useState(() => new Animated.Value(along));
   const rising = useMemo(
     () =>
       shown.interpolate({
@@ -76,25 +96,34 @@ const TheFloatingPlayer = ({ isShown, liftedBy, onOpen }: TheFloatingPlayerProps
   useEffect(() => {
     if (isStill) {
       lift.setValue(raise);
+      shift.setValue(along);
 
       return;
     }
 
-    Animated.spring(lift, { ...MOVES, toValue: raise }).start();
-  }, [raise, isStill, lift]);
+    Animated.parallel([
+      Animated.spring(lift, { ...MOVES, toValue: raise }),
+      Animated.spring(shift, { ...MOVES, toValue: along }),
+    ]).start();
+  }, [raise, along, isStill, lift, shift]);
 
   return (
     <Animated.View
       pointerEvents={isUp ? 'box-none' : 'none'}
+      onLayout={(event) => {
+        setHigh(event.nativeEvent.layout.height);
+      }}
       style={[
         styles.place,
         {
           bottom: room.bottom + ABOVE_THE_EDGE,
-          transform: [{ translateY: Animated.subtract(rising, lift) }],
+          transform: [{ translateX: shift }, { translateY: Animated.subtract(rising, lift) }],
         },
       ]}
     >
-      <TheNowPlayingBar onOpen={onOpen} />
+      <View style={beside === null ? styles.widest : { width: beside.playerWide }}>
+        <TheNowPlayingBar onOpen={onOpen} />
+      </View>
     </Animated.View>
   );
 };
