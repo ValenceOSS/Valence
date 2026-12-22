@@ -1,7 +1,6 @@
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
 import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
@@ -25,11 +24,7 @@ const DownloadsPanel = () => {
   const listening = useKeptListening();
 
   return (
-    <ScrollArea
-      label={say('common.downloads')}
-      className="min-h-0 flex-1"
-      contentClassName="flex min-h-full flex-col gap-4"
-    >
+    <>
       {isKeepable ? (
         <Card look="well" padding="sm">
           <List inset>
@@ -54,7 +49,7 @@ const DownloadsPanel = () => {
       <DownloadList />
 
       {isKeepable && listening.here.length > 0 ? <KeptListeningList /> : null}
-    </ScrollArea>
+    </>
   );
 };
 

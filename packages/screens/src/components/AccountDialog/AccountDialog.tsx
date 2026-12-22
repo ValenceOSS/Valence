@@ -169,7 +169,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
         </>
       }
       title={chosen?.label ?? say('common.profile')}
-      fills={showing === 'devices' || showing === 'downloads'}
+      fills={showing === 'devices'}
       detail={
         showingPlugin === null
           ? accountPageDetail(showing)
