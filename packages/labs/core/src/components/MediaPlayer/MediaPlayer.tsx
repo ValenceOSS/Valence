@@ -272,7 +272,7 @@ const MediaPlayer = ({
       onPointerDown={wake}
       data-resting={isShowingControls ? undefined : ''}
       className={cn(
-        'group/player relative isolate flex aspect-video w-full overflow-hidden rounded-xl bg-void text-(--player-ink) outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-ring data-resting:cursor-none',
+        'group/player relative isolate flex aspect-video w-full overflow-hidden rounded-xl bg-void text-(--player-ink) outline-none [--color-primary:var(--player-ink)] [--color-ring:var(--player-ink-soft)] [--color-text:var(--player-ink)] [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-ring data-resting:cursor-none',
         className,
       )}
     >
