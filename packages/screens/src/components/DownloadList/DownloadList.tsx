@@ -6,11 +6,9 @@ import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
-import { ButtonSplit } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
@@ -235,52 +233,34 @@ const DownloadList = () => {
             <KeepingControls download={download} held={onThisDevice.get(download.id) ?? null} />
           )}
 
-          {download.state === 'ready' || download.state === 'failed' ? (
+          <ButtonGroup label={download.title}>
+            {download.state === 'ready' || download.state === 'failed' ? null : (
+              <Button
+                size="sm"
+                icon={download.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
+                label={
+                  download.state === 'paused'
+                    ? say('screens.downloadList.carryOnPreparingTitle', { title: download.title })
+                    : say('screens.downloadList.stopPreparingTitleForNow', {
+                        title: download.title,
+                      })
+                }
+                onClick={() => {
+                  void setDownloadPaused(download.id, download.state !== 'paused').then(async () =>
+                    cache.invalidateQueries({ queryKey: downloadQueries.key }),
+                  );
+                }}
+              />
+            )}
             <Button
-              variant="ghost"
               size="sm"
-              shape="pill"
               icon={BinIcon}
               label={deleteLabelOf(download)}
               onClick={() => {
                 setDeleting({ id: download.id, title: download.title });
               }}
             />
-          ) : (
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={download.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
-              aria-label={
-                download.state === 'paused'
-                  ? say('screens.downloadList.carryOnPreparingTitle', { title: download.title })
-                  : say('screens.downloadList.stopPreparingTitleForNow', { title: download.title })
-              }
-              onClick={() => {
-                void setDownloadPaused(download.id, download.state !== 'paused').then(async () =>
-                  cache.invalidateQueries({ queryKey: downloadQueries.key }),
-                );
-              }}
-            >
-              <ButtonContainer>
-                {download.state === 'paused' ? say('common.resume') : say('common.pause')}
-                <ButtonSplit
-                  label={say('common.moreForTitle', { title: download.title })}
-                  align="end"
-                >
-                  <DropdownItem
-                    icon={BinIcon}
-                    tone="error"
-                    onClick={() => {
-                      setDeleting({ id: download.id, title: download.title });
-                    }}
-                  >
-                    {deleteLabelOf(download)}
-                  </DropdownItem>
-                </ButtonSplit>
-              </ButtonContainer>
-            </Button>
-          )}
+          </ButtonGroup>
         </ListRow>
       ))}
     </List>
