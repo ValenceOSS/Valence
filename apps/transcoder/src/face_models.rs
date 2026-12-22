@@ -6,12 +6,11 @@
 //! is known by, so what runs is always the file this was written for.
 
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
 
 use sha2::{Digest, Sha256};
 use thiserror::Error;
-use tract_onnx::prelude::*;
 
+use crate::face_runner::{why_not, FaceModel};
 use crate::published_model::ask_for;
 
 const DIRECTORY: &str = "faces";
@@ -43,15 +42,10 @@ const RECOGNISER: Published = Published {
     sha256: "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
 };
 
-/// A model ready to be run.
-pub type Runnable = Arc<TypedRunnableModel>;
-
 /// Both models, ready to be run.
 pub struct FaceModels {
-    pub detector: Runnable,
-    /// What each of the detector's answers is called, in the order it gives them.
-    pub detector_answers: Vec<String>,
-    pub recogniser: Runnable,
+    pub detector: FaceModel,
+    pub recogniser: FaceModel,
 }
 
 /// Where both models are kept.
@@ -64,6 +58,8 @@ pub struct FaceModelFiles {
 /// Why the models could not be had.
 #[derive(Debug, Error)]
 pub enum FaceModelError {
+    #[error("{0}")]
+    NotHere(&'static str),
     #[error("the {file} model could not be fetched: {reason}")]
     Fetch { file: &'static str, reason: String },
     #[error("the {0} model fetched is not the one expected")]
@@ -132,39 +128,18 @@ async fn kept_or_fetched(directory: &Path, model: &Published) -> Result<PathBuf,
 ///
 /// # Errors
 ///
-/// When one cannot be fetched or kept, or is not the file it should be.
+/// When models cannot be run on this computer at all, or one cannot be fetched
+/// or kept, or is not the file it should be.
 pub async fn face_model_files(artefact_root: &Path) -> Result<FaceModelFiles, FaceModelError> {
+    if let Some(reason) = why_not() {
+        return Err(FaceModelError::NotHere(reason));
+    }
+
     let directory = artefact_root.join(DIRECTORY);
 
     Ok(FaceModelFiles {
         detector: kept_or_fetched(&directory, &DETECTOR).await?,
         recogniser: kept_or_fetched(&directory, &RECOGNISER).await?,
-    })
-}
-
-fn load(files: &FaceModelFiles) -> TractResult<FaceModels> {
-    let picture = |size: usize| -> InferenceFact { f32::fact([1, 3, size, size]).into() };
-    let detector = tract_onnx::onnx()
-        .model_for_path(&files.detector)?
-        .with_input_fact(0, picture(LOOKED_AT))?;
-    let detector_answers = detector
-        .output_outlets()?
-        .iter()
-        .map(|outlet| {
-            detector
-                .outlet_label(*outlet)
-                .map_or_else(|| detector.node(outlet.node).name.clone(), str::to_owned)
-        })
-        .collect();
-
-    Ok(FaceModels {
-        detector: detector.into_optimized()?.into_runnable()?,
-        detector_answers,
-        recogniser: tract_onnx::onnx()
-            .model_for_path(&files.recogniser)?
-            .with_input_fact(0, picture(FACE_SIZE))?
-            .into_optimized()?
-            .into_runnable()?,
     })
 }
 
@@ -174,7 +149,10 @@ fn load(files: &FaceModelFiles) -> TractResult<FaceModels> {
 ///
 /// When either is not a model that can be run.
 pub fn load_face_models(files: &FaceModelFiles) -> Result<FaceModels, FaceModelError> {
-    load(files).map_err(|reason| FaceModelError::Load(reason.to_string()))
+    Ok(FaceModels {
+        detector: FaceModel::read(&files.detector, LOOKED_AT).map_err(FaceModelError::Load)?,
+        recogniser: FaceModel::read(&files.recogniser, FACE_SIZE).map_err(FaceModelError::Load)?,
+    })
 }
 
 #[cfg(test)]

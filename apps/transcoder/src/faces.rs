@@ -22,7 +22,6 @@ use thiserror::Error;
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::process::Command;
 use tokio::sync::{mpsc, oneshot};
-use tract_onnx::prelude::{tract_ndarray::Array4, tvec, IntoTensor, TractError, TractResult};
 
 use crate::face_models::{
     face_model_files, load_face_models, FaceModelError, FaceModels, FACE_SIZE, LOOKED_AT,
@@ -206,25 +205,33 @@ pub fn time_in(line: &str) -> Option<f64> {
         .ok()
 }
 
+/// Lays a square picture out as the models read one, each colour on its own and
+/// a row at a time.
+fn laid_out(size: usize, at: impl Fn(usize, usize, usize) -> f32) -> Vec<f32> {
+    let mut picture = Vec::with_capacity(3 * size * size);
+
+    for colour in 0..3 {
+        for y in 0..size {
+            picture.extend((0..size).map(|x| at(colour, y, x)));
+        }
+    }
+
+    picture
+}
+
 /// Every face in a picture, where it is in that picture.
-fn faces_of(models: &FaceModels, picture: &Picture<'_>) -> TractResult<Vec<Face>> {
+fn faces_of(models: &FaceModels, picture: &Picture<'_>) -> Result<Vec<Face>, String> {
     let smaller = picture.halved();
-    let looked_at = Array4::from_shape_fn((1, 3, LOOKED_AT, LOOKED_AT), |(_, colour, y, x)| {
+    let looked_at = laid_out(LOOKED_AT, |colour, y, x| {
         f32::from(smaller[(y * LOOKED_AT + x) * 3 + colour])
     });
-    let answers = models.detector.run(tvec!(looked_at.into_tensor().into()))?;
-    let named = |name: String| -> TractResult<Vec<f32>> {
-        let at = models
-            .detector_answers
+    let answers = models.detector.shown(&looked_at)?;
+    let named = |name: String| -> Result<&[f32], String> {
+        answers
             .iter()
-            .position(|answer| *answer == name)
-            .ok_or_else(|| TractError::msg(format!("the detector gives no {name}")))?;
-
-        Ok(answers[at]
-            .to_plain_array_view::<f32>()?
-            .iter()
-            .copied()
-            .collect())
+            .find(|(answer, _)| *answer == name)
+            .map(|(_, numbers)| numbers.as_slice())
+            .ok_or_else(|| format!("the detector gives no {name}"))
     };
     let mut found = Vec::new();
 
@@ -232,10 +239,10 @@ fn faces_of(models: &FaceModels, picture: &Picture<'_>) -> TractResult<Vec<Face>
         found.extend(faces_in(&Grid {
             stride,
             columns: LOOKED_AT / stride,
-            classes: &named(format!("cls_{stride}"))?,
-            objects: &named(format!("obj_{stride}"))?,
-            boxes: &named(format!("bbox_{stride}"))?,
-            landmarks: &named(format!("kps_{stride}"))?,
+            classes: named(format!("cls_{stride}"))?,
+            objects: named(format!("obj_{stride}"))?,
+            boxes: named(format!("bbox_{stride}"))?,
+            landmarks: named(format!("kps_{stride}"))?,
         }));
     }
 
@@ -250,32 +257,26 @@ fn numbers_of(
     models: &FaceModels,
     picture: &Picture<'_>,
     face: &Face,
-) -> TractResult<Option<Vec<f32>>> {
+) -> Result<Option<Vec<f32>>, String> {
     let Some(alignment) = Alignment::of(&face.landmarks) else {
         return Ok(None);
     };
-    let straight = Array4::from_shape_fn((1, 3, FACE_SIZE, FACE_SIZE), |(_, colour, y, x)| {
+    let straight = laid_out(FACE_SIZE, |colour, y, x| {
         let [from_x, from_y] = alignment.source_of(x as f32, y as f32);
 
         picture.between(from_x, from_y, 2 - colour)
     });
-    let answers = models
-        .recogniser
-        .run(tvec!(straight.into_tensor().into()))?;
-    let numbers: Vec<f32> = answers[0]
-        .to_plain_array_view::<f32>()?
-        .iter()
-        .copied()
-        .collect();
+    let answers = models.recogniser.shown(&straight)?;
+    let (_, numbers) = answers.first().ok_or("the recogniser gives no answer")?;
 
-    Ok(Some(at_length_one(&numbers)))
+    Ok(Some(at_length_one(numbers)))
 }
 
 /// A person and the numbers of the face in their photo.
 type KnownFace = (String, Vec<f32>);
 
 /// The numbers of the largest face in a photo, or nothing for one with none.
-fn numbers_in_photo(models: &FaceModels, bytes: &[u8]) -> TractResult<Option<Vec<f32>>> {
+fn numbers_in_photo(models: &FaceModels, bytes: &[u8]) -> Result<Option<Vec<f32>>, String> {
     let picture = Picture {
         size: READ_AT,
         bytes,
@@ -296,7 +297,7 @@ fn seen_in(
     known: &[KnownFace],
     seconds: f64,
     bytes: &[u8],
-) -> TractResult<Vec<Sighting>> {
+) -> Result<Vec<Sighting>, String> {
     let picture = Picture {
         size: READ_AT,
         bytes,
@@ -385,7 +386,6 @@ fn look(
     mut pictures: mpsc::Receiver<(f64, Vec<u8>)>,
     say_known: oneshot::Sender<usize>,
 ) -> Result<FoundFaces, FacesError> {
-    let refused = |reason: TractError| FacesError::Look(reason.to_string());
     let mut known: Vec<KnownFace> = Vec::new();
     let mut found = FoundFaces {
         pictures: 0,
@@ -393,7 +393,7 @@ fn look(
     };
 
     while let Some((id, bytes)) = photos.blocking_recv() {
-        if let Some(numbers) = numbers_in_photo(models, &bytes).map_err(refused)? {
+        if let Some(numbers) = numbers_in_photo(models, &bytes).map_err(FacesError::Look)? {
             known.push((id, numbers));
         }
     }
@@ -404,7 +404,7 @@ fn look(
         found.pictures += 1;
         found
             .sightings
-            .extend(seen_in(models, &known, seconds, &bytes).map_err(refused)?);
+            .extend(seen_in(models, &known, seconds, &bytes).map_err(FacesError::Look)?);
     }
 
     Ok(found)
@@ -517,7 +517,15 @@ pub async fn find_faces(
 
 #[cfg(test)]
 mod tests {
-    use super::{scan_arguments, time_in};
+    use super::{laid_out, scan_arguments, time_in};
+
+    #[test]
+    fn lays_a_picture_out_a_colour_and_then_a_row_at_a_time() {
+        let picture = laid_out(2, |colour, y, x| (colour * 100 + y * 10 + x) as f32);
+
+        assert_eq!(picture[..5], [0.0, 1.0, 10.0, 11.0, 100.0]);
+        assert_eq!(picture.len(), 12);
+    }
 
     #[test]
     fn draws_one_keyframe_every_so_often_and_says_when_it_was() {

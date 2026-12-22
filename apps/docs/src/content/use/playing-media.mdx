@@ -258,7 +258,7 @@ The button only appears on titles Valence has looked through and found somebody 
 
 An administrator turns it on from the admin area, under **Encoding**. It is off until then, and has two switches:
 
-- **Recognise the cast** compares the faces in each title with the photos TMDB has of its cast. This is the heavier of the two: it reads through the whole picture, which can take a while for each title on an older computer. Turning it on downloads two face recognition models, about 39 MB, once.
+- **Recognise the cast** compares the faces in each title with the photos TMDB has of its cast. This is the heavier of the two: it reads through the whole picture, which can take a while for each title on an older computer. Turning it on downloads two face recognition models, about 39 MB, once. It is not available where the media service runs on Windows on Arm.
 - **Recognise songs** listens to each title for the songs on its soundtrack. It looks the soundtrack up on Deezer by the title’s name, and compares it with the songs in your music library, or with Deezer’s 30-second preview of a song you do not have. A song only heard outside its preview is missed.
 
 Everything is recognised on your own server, and no picture or sound from your files leaves it. The [**Find who’s on screen**](/use/jobs-and-logs) job works through your library each night, one title at a time, and what it finds is kept until the file changes. Turning a switch off hides what was found without losing it.

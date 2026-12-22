@@ -26,6 +26,8 @@ pub mod drive_activity;
 pub mod drm_clients;
 pub mod durability;
 pub mod face_models;
+#[cfg_attr(all(windows, target_arch = "aarch64"), path = "face_runner_missing.rs")]
+pub mod face_runner;
 pub mod face_shapes;
 pub mod faces;
 pub mod fingerprint;
