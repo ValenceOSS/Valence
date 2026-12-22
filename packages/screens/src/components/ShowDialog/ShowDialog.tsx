@@ -352,6 +352,7 @@ const ShowDialog = ({
   const playLook = {
     variant: 'primary',
     size: 'lg',
+    morph: false,
     icon: PlayFilledIcon,
     ...(showWatched === null ? {} : { progress: showWatched }),
   } as const;
@@ -396,8 +397,8 @@ const ShowDialog = ({
 
   const play =
     carryingOn === null ? (
-      <PlayWithRestart>
-        <Button variant="primary" size="lg" loading disabled>
+      <PlayWithRestart size="pill">
+        <Button variant="primary" size="lg" morph={false} loading disabled>
           {say('screens.showDialog.readingTheEpisodes')}
         </Button>
       </PlayWithRestart>
@@ -427,6 +428,7 @@ const ShowDialog = ({
       </Button>
     ) : (
       <PlayWithRestart
+        size="pill"
         {...(carryingOn.isResuming
           ? {
               onStartAgain: () => {
@@ -627,7 +629,7 @@ const ShowDialog = ({
                 </DialogHeadlinePart>
 
                 <DialogHeadlinePart className="flex w-full flex-wrap items-center gap-3">
-                  <div className="w-full md:w-[21rem]">{play}</div>
+                  <div className="w-full md:w-[24rem]">{play}</div>
 
                   <RoundActions
                     label={say('screens.bookDialog.moreToDoWithThisBook')}

@@ -311,6 +311,7 @@ const MediaDetailDialog = ({
     resumes === undefined || shown.durationSeconds <= 0 ? null : resumes / shown.durationSeconds;
   const play = (
     <PlayWithRestart
+      size="pill"
       {...(shownResume === undefined
         ? {}
         : {
@@ -323,6 +324,7 @@ const MediaDetailDialog = ({
         <Button
           variant="primary"
           size="lg"
+          morph={false}
           icon={PlayFilledIcon}
           {...(watchedShare === null ? {} : { progress: watchedShare })}
           onClick={() => {
@@ -357,6 +359,7 @@ const MediaDetailDialog = ({
         <Button
           variant="primary"
           size="lg"
+          morph={false}
           icon={PlayFilledIcon}
           {...(watchedShare === null ? {} : { progress: watchedShare })}
           onClick={() => {
@@ -595,7 +598,7 @@ const MediaDetailDialog = ({
                   </DialogHeadlinePart>
 
                   <DialogHeadlinePart className="flex w-full flex-wrap items-center gap-3">
-                    <div className="w-full md:w-[21rem]">{play}</div>
+                    <div className="w-full md:w-[24rem]">{play}</div>
 
                     <RoundActions
                       label={say('screens.mediaDetailDialog.moreToDoWithThis')}
@@ -691,7 +694,7 @@ const MediaDetailDialog = ({
                   )}
 
                   {filmCopies.length < 2 && origin === null && alsoOn.length === 0 ? null : (
-                    <p className="flex items-center gap-2.5 text-text-muted">
+                    <div className="flex items-center gap-2.5 text-muted">
                       {fromMarks.length === 0 ? null : (
                         <AvatarGroup label={fromSays} size="xs" className="shrink-0">
                           {fromMarks.map((mark) => (
@@ -707,7 +710,7 @@ const MediaDetailDialog = ({
                         </AvatarGroup>
                       )}
                       <span className="min-w-0">{fromSays}</span>
-                    </p>
+                    </div>
                   )}
 
                   {onRate === undefined || isKids ? null : (

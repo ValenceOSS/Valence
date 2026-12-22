@@ -5,7 +5,7 @@ type PlayWithRestartProps = {
   onStartAgain?: () => void;
   onShuffle?: () => void;
   more?: (className: string) => ReactNode;
-  size?: 'md' | 'lg';
+  size?: 'md' | 'lg' | 'pill';
 };
 
 export type { PlayWithRestartProps };

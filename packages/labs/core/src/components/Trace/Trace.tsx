@@ -53,7 +53,7 @@ const Trace = ({
     <div className={cn('flex flex-col', className)}>
       <ol
         className={cn(
-          'v-trace m-0 flex list-none flex-col gap-0.5 p-0 font-sans text-[length:var(--text-md)] text-muted data-[look=joined]:gap-0 [&_.v-trace-head]:flex [&_.v-trace-head]:min-h-9 [&_.v-trace-head]:min-w-0 [&_.v-trace-head]:items-center [&_.v-trace-head]:gap-3 data-[look=joined]:[&_.v-trace-head]:min-h-11 data-[look=joined]:[&_.v-trace-head]:text-[length:var(--text-base)] [&_.v-trace-toggle.v-btn]:w-auto [&_.v-trace-toggle.v-btn]:max-w-full [&_.v-trace-toggle.v-btn]:justify-start [&_.v-trace-toggle.v-btn]:rounded-[8px] [&_.v-trace-toggle.v-btn]:p-0 [&_.v-trace-toggle.v-btn]:text-start [&_.v-trace-toggle.v-btn]:text-inherit [&_.v-trace-toggle.v-btn]:[font:inherit] [&_.v-trace-toggle.v-btn>.v-btn-text]:contents pointer-fine:[&_.v-trace-toggle.v-btn:hover]:text-text [&_.v-trace-toggle.v-btn:focus-visible]:[outline:2px_solid_var(--color-ring)] [&_.v-trace-toggle.v-btn:focus-visible]:outline-offset-2',
+          'v-trace m-0 flex list-none flex-col gap-0.5 p-0 font-sans text-[length:var(--text-md)] text-muted data-[look=joined]:gap-0 [&_.v-trace-head]:flex [&_.v-trace-head]:min-h-9 [&_.v-trace-head]:min-w-0 [&_.v-trace-head]:items-center [&_.v-trace-head]:gap-3 data-[look=joined]:[&_.v-trace-head]:min-h-11 data-[look=joined]:[&_.v-trace-head]:text-[length:var(--text-base)] [&_.v-trace-toggle.v-btn]:w-auto [&_.v-trace-toggle.v-trace-pick.v-btn]:w-full [&_.v-trace-toggle.v-btn]:max-w-full [&_.v-trace-toggle.v-btn]:justify-start [&_.v-trace-toggle.v-btn]:rounded-[8px] [&_.v-trace-toggle.v-btn]:p-0 [&_.v-trace-toggle.v-btn]:text-start [&_.v-trace-toggle.v-btn]:text-inherit [&_.v-trace-toggle.v-btn]:[font:inherit] [&_.v-trace-toggle.v-btn>.v-btn-text]:contents pointer-fine:[&_.v-trace-toggle.v-btn:hover]:text-text [&_.v-trace-toggle.v-btn:focus-visible]:[outline:2px_solid_var(--color-ring)] [&_.v-trace-toggle.v-btn:focus-visible]:outline-offset-2',
         )}
         data-look={look}
         aria-label={label}
@@ -95,7 +95,7 @@ const Trace = ({
                   variant="plain"
                   morph={false}
                   tooltip={false}
-                  className="v-trace-head v-trace-toggle w-full"
+                  className="v-trace-head v-trace-toggle v-trace-pick"
                   onClick={step.onSelect}
                 >
                   {head}

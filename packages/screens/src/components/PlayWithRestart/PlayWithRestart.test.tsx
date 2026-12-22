@@ -58,6 +58,21 @@ describe('PlayWithRestart', () => {
     expect(shuffle.className).toContain('rounded-e-[0.875rem]');
   });
 
+  it('stretches its segments to a pill play button and rounds the last one fully', () => {
+    render(
+      <PlayWithRestart size="pill" onStartAgain={vi.fn()} onShuffle={vi.fn()}>
+        <span>Resume</span>
+      </PlayWithRestart>,
+    );
+
+    const restart = screen.getByRole('button', { name: 'Start again' });
+    const shuffle = screen.getByRole('button', { name: 'Shuffle episodes' });
+
+    expect(restart.className).toContain('h-auto');
+    expect(restart.className).toContain('rounded-e-[4px]');
+    expect(shuffle.className).toContain('rounded-e-full');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(PlayWithRestart.displayName).toBe('PlayWithRestart');
   });

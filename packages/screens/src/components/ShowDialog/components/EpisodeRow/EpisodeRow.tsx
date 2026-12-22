@@ -58,10 +58,10 @@ const EpisodeRow = ({
         onClick={() => {
           onPlay(episode, resumeSeconds ?? 0);
         }}
-        className="absolute inset-0 z-10 rounded-[calc(20px*var(--round))]"
+        className="absolute inset-0 rounded-[calc(20px*var(--round))]"
       />
 
-      <span className="flex w-28 shrink-0 flex-col gap-1.5 sm:w-36">
+      <span className="pointer-events-none flex w-28 shrink-0 flex-col gap-1.5 sm:w-36">
         <span className="relative aspect-video w-full overflow-hidden rounded-[calc(20px*var(--round))] bg-wash ring-1 ring-border">
           {!episode.hasBackdrop ? null : (
             <img
@@ -100,7 +100,7 @@ const EpisodeRow = ({
         )}
       </span>
 
-      <span className="flex min-w-0 flex-col gap-1">
+      <span className="pointer-events-none flex min-w-0 flex-col gap-1">
         <span className="truncate text-sm font-medium text-text">
           {numberedEpisodeTitle(episode.title, episode.episodeNumber, episode.episodeNumberEnd)}
         </span>
@@ -115,7 +115,7 @@ const EpisodeRow = ({
     </div>
 
     {onMarkWatched === undefined && onInspect === undefined ? null : (
-      <span className="relative z-20 ms-auto flex shrink-0 items-center">
+      <span className="relative ms-auto flex shrink-0 items-center">
         <ButtonGroup label={say('common.aboutTitle', { title: episode.title })}>
           {onMarkWatched === undefined ? null : (
             <Button
