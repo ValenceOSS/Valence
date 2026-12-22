@@ -55,6 +55,18 @@ describe('Button', () => {
     expect(await screen.findByRole('menuitem', { name: 'Rename' })).toBeInTheDocument();
   });
 
+  it('keeps the name it is given when it opens a menu and shows words', () => {
+    render(
+      <Button aria-label="Filter films">
+        Filters
+        <ButtonMenu>
+          <DropdownItem>Films</DropdownItem>
+        </ButtonMenu>
+      </Button>,
+    );
+    expect(screen.getByRole('button', { name: 'Filter films' })).toHaveTextContent('Filters');
+  });
+
   it('looks pressed with a menu too, such as a filter that is narrowing', () => {
     render(
       <Button icon={Play} label="Filter" pressed>

@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { useInView } from 'motion/react';
 import { useQuery } from '@tanstack/react-query';
-import { MediaCard } from '@ValenceUI/MediaCard';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { catalogueTitleOfRequest } from '@ValenceClient/requests/catalogueTitleOfRequest';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
@@ -33,7 +34,7 @@ const OnItsWayCard = ({ request, going, overlayOf, onAsk }: OnItsWayCardProps) =
   if (!isNear) {
     return (
       <div ref={place} aria-hidden className="flex flex-col gap-3">
-        <span className="block aspect-video w-full rounded-md bg-surface-raised" />
+        <span className="block aspect-video w-full rounded-[calc(24px*var(--round))] bg-wash" />
         <span className="block h-10" />
       </div>
     );
@@ -42,18 +43,31 @@ const OnItsWayCard = ({ request, going, overlayOf, onAsk }: OnItsWayCardProps) =
   const backdropUrl = described.data?.backdropUrl ?? request.posterUrl;
   const logoUrl = described.data?.logoUrl ?? null;
   const overlay = overlayOf(request);
+  const status = statusOfRequest(request, going);
 
   return (
     <div ref={place}>
-      <MediaCard
+      <MediaTile
         title={request.title}
         subtitle={request.year?.toString() ?? ''}
         shape="wide"
-        {...(backdropUrl === null ? {} : { imageUrl: backdropUrl })}
-        {...(logoUrl === null ? {} : { logoUrl })}
-        status={statusOfRequest(request, going)}
-        {...(overlay === null ? {} : { overlay })}
-        onSelect={() => {
+        picture={backdropUrl}
+        logo={logoUrl}
+        overlay={overlay}
+        foot={
+          <Badge
+            size="xs"
+            tone={status.tone}
+
+            soft
+          >
+            {status.label}
+          </Badge>
+        }
+        label={[request.title, request.year?.toString() ?? '', status.label]
+          .filter((part) => part !== '')
+          .join(', ')}
+        onPress={() => {
           onAsk(askingOf(title));
         }}
       />

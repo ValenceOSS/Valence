@@ -950,6 +950,8 @@ const ENGLISH = {
   'common.count.years.other': '{count} years',
   'common.countEpisodesLeft.one': '{count} episode left',
   'common.countEpisodesLeft.other': '{count} episodes left',
+  'common.countFiltersOn.one': '{count} filter on',
+  'common.countFiltersOn.other': '{count} filters on',
   'common.countNewNotifications.one': '{count} new notification',
   'common.countNewNotifications.other': '{count} new notifications',
   'common.countTitlesInOrder': '{count}, in order',

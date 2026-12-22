@@ -3906,6 +3906,16 @@
     "context": "Read aloud by screen readers as the name, used in the poster of the phone app and in the media card of the television app. {count} is a number."
   },
   {
+    "handler": "common.countFiltersOn.one",
+    "text": "{count} filter on",
+    "context": "Read out with a filter button, how many of its filters are on. {count} is how many, which decides the plural."
+  },
+  {
+    "handler": "common.countFiltersOn.other",
+    "text": "{count} filters on",
+    "context": "Read out with a filter button, how many of its filters are on. {count} is how many, which decides the plural."
+  },
+  {
     "handler": "common.countNewNotifications.one",
     "text": "{count} nieuwe melding",
     "context": "Title of one notification on the device standing for several that arrived together, such as when the device comes back online. {count} is how many."

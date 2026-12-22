@@ -71,6 +71,7 @@ const COUNTED_KEYS = [
   'common.count.votes',
   'common.count.years',
   'common.countEpisodesLeft',
+  'common.countFiltersOn',
   'common.countNewNotifications',
   'common.list.andMore',
   'common.namesWantItToo',
