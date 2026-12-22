@@ -11,6 +11,7 @@ const PageNotFound = () => (
     icon={CompassIcon}
     title={say('screens.pageProblem.describeProblem.thisPageCouldNotBeFound')}
     detail={say('screens.pageProblem.describeProblem.itMayHaveBeenMovedOr')}
+    code="404"
     action={{
       label: say('screens.pageProblem.goToTheStart'),
       onPress: () => {

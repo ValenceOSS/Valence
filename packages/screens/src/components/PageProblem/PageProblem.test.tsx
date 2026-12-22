@@ -39,4 +39,10 @@ describe('PageProblem', () => {
 
     expect(reload).toHaveBeenCalled();
   });
+
+  it('says what kind of error stopped it as its code', async () => {
+    renderWithClient(<PageProblem error={new TypeError('x is undefined')} />);
+
+    expect(await screen.findByText('TypeError')).toBeInTheDocument();
+  });
 });

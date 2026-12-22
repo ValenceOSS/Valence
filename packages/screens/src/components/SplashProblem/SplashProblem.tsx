@@ -9,6 +9,7 @@ import type { SplashProblemProps } from './SplashProblem.types';
  *
  * @param title - What went wrong.
  * @param detail - Why, or what to do about it.
+ * @param code - What the failure is known as, set small beneath, such as 404.
  * @param icon - The mark above it, where a warning is not the right one.
  * @param action - A way elsewhere, offered beside trying again.
  * @param onTryAgain - Asked to try again.
@@ -19,6 +20,7 @@ import type { SplashProblemProps } from './SplashProblem.types';
 const SplashProblem = ({
   title,
   detail,
+  code,
   icon,
   action,
   onTryAgain,
@@ -37,6 +39,7 @@ const SplashProblem = ({
         size="page"
         title={title}
         detail={detail}
+        code={code}
         icon={icon}
         action={action}
         onTryAgain={onTryAgain}

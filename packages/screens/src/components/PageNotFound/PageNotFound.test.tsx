@@ -36,6 +36,12 @@ describe('PageNotFound', () => {
     expect(await screen.findByRole('button', { name: 'Go to home page' })).toBeInTheDocument();
   });
 
+  it('says its code, as the other errors do', async () => {
+    render(<PageNotFound />);
+
+    expect(await screen.findByText('404')).toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(PageNotFound.displayName).toBe('PageNotFound');
   });

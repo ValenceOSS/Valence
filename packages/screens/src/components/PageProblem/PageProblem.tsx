@@ -8,6 +8,8 @@ import type { PageProblemProps } from './PageProblem.types';
 
 const ThrownSchema = z.object({ message: z.string() });
 
+const NamedSchema = z.object({ name: z.string().min(1) });
+
 /**
  * What is shown where a page has failed, instead of the whole application going white: the splash
  * screen saying why by what kind of failure it was, with a way to try again — the same screen that
@@ -20,6 +22,7 @@ const ThrownSchema = z.object({ message: z.string() });
 const PageProblem = ({ error }: PageProblemProps) => {
   const thrown = ThrownSchema.safeParse(error);
   const message = thrown.success ? thrown.data.message : null;
+  const named = NamedSchema.safeParse(error);
   const { headline, reason } = describeProblem(message);
   const isNewCode = isNewCodeProblem(message);
 
@@ -33,6 +36,7 @@ const PageProblem = ({ error }: PageProblemProps) => {
     <SplashProblem
       title={headline}
       detail={reason}
+      code={named.success ? named.data.name : undefined}
       onTryAgain={() => {
         window.location.reload();
       }}
