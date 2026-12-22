@@ -55,6 +55,17 @@ describe('Button', () => {
     expect(await screen.findByRole('menuitem', { name: 'Rename' })).toBeInTheDocument();
   });
 
+  it('looks pressed with a menu too, such as a filter that is narrowing', () => {
+    render(
+      <Button icon={Play} label="Filter" pressed>
+        <ButtonMenu>
+          <DropdownItem>Films</DropdownItem>
+        </ButtonMenu>
+      </Button>,
+    );
+    expect(screen.getByRole('button', { name: 'Filter' })).toHaveAttribute('data-pressed');
+  });
+
   it('splits off a menu of other ways to do it', async () => {
     const onClick = vi.fn();
     render(
