@@ -36,7 +36,7 @@ const segments = (mediaId: string) =>
   });
 
 /**
- * The chapters a title's file marks, for naming them along its timeline.
+ * The chapters a title is played with, for naming them along its timeline.
  *
  * @param mediaId - The title.
  * @returns The query.
@@ -45,7 +45,6 @@ const chapters = (mediaId: string) =>
   queryOptions({
     queryKey: [...PLAYBACK, 'chapters', mediaId],
     queryFn: () => fetchChapters(mediaId),
-    staleTime: Infinity,
   });
 
 /**

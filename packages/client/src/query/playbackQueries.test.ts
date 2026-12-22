@@ -7,8 +7,8 @@ describe('playbackQueries', () => {
     expect(playbackQueries.segments('a').queryKey).toEqual(['playback', 'segments', 'a']);
   });
 
-  it('reads a title’s chapters once, since a file’s chapters do not change while it plays', () => {
-    expect(playbackQueries.chapters('a').staleTime).toBe(Infinity);
+  it('reads a title’s chapters again once they are old, since an administrator can change them', () => {
+    expect(playbackQueries.chapters('a').staleTime).toBeUndefined();
   });
 
   it('keeps a track’s styled and plain lines apart, under the title and the track', () => {

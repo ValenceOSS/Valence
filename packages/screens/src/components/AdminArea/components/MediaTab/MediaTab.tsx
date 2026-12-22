@@ -50,6 +50,7 @@ const NO_PATHS: Readonly<Record<string, string>> = {};
  * @param onCorrect - Told a title to correct the match of.
  * @param onChooseArtwork - Told what to choose artwork for.
  * @param onCorrectAlbum - Told an album to correct the match of.
+ * @param onEditChapters - Told an audiobook to edit the chapter titles of, where offered.
  * @param onCorrectBook - Told a book to correct the match of.
  * @param onChooseMoment - Told a title to choose a preview moment for, once its previews exist.
  * @param onReencode - Told the titles to re-encode.
@@ -76,6 +77,7 @@ const MediaTabContents = ({
   onChooseArtwork,
   onCorrectAlbum,
   onCorrectBook,
+  onEditChapters,
   onChooseMoment,
   onReencode,
   onShowCopies,
@@ -162,6 +164,7 @@ const MediaTabContents = ({
       onChooseArtwork={onChooseArtwork}
       onCorrectAlbum={onCorrectAlbum}
       onCorrectBook={onCorrectBook}
+      {...(onEditChapters === undefined ? {} : { onEditChapters })}
       onChooseMoment={(item) => {
         void fetchTrickplay(item.id).then((found) => {
           if (found === null) {

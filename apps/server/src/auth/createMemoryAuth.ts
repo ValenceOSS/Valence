@@ -5,6 +5,7 @@ import { SEERR_DEFAULTS } from '@ValenceContracts/schemas/SeerrLink';
 import { MUSICBRAINZ_SERVER_DEFAULTS } from '@ValenceContracts/schemas/MusicBrainzServer';
 import { EMAIL_DEFAULTS } from '@ValenceContracts/schemas/EmailSettings';
 import { LINK_SETTINGS_DEFAULTS } from '@ValenceServer/linking/LinkSettings';
+import { CHAPTER_SETTINGS_DEFAULTS } from '@ValenceContracts/schemas/ChapterSettings';
 import { PRE_ROLL_DEFAULTS } from '@ValenceContracts/schemas/PreRollSettings';
 import { memoryAdapter } from 'better-auth/adapters/memory';
 import { createAuth } from './Auth';
@@ -151,6 +152,7 @@ const createMemoryAuth = (
     telemetryEnabled: false,
     telemetryInstallId: '',
     linking: LINK_SETTINGS_DEFAULTS,
+    chapters: CHAPTER_SETTINGS_DEFAULTS,
     preRoll: PRE_ROLL_DEFAULTS,
   });
 

@@ -1,8 +1,7 @@
+import { lastsAsLong } from '@ValenceServer/chapters/lastsAsLong';
 import type { MatchedChapter } from './MatchedChapter';
 
 const TOLERANCE_SECONDS = 2;
-
-const CLOSE_LENGTH = 0.03;
 
 type ChapterFile = {
   title: string;
@@ -36,9 +35,11 @@ const overlayMatchedChapters = <File extends ChapterFile>(
   const lasts = starts.at(-1) ?? 0;
   const chaptersLast = Math.max(...chapters.map((one) => one.endSeconds));
 
-  if (lasts > 0 && Math.abs(lasts - chaptersLast) / lasts > CLOSE_LENGTH) {
+  if (lasts > 0 && !lastsAsLong(lasts, chaptersLast)) {
     return [...files];
   }
+  const leewayAt = (at: number): number =>
+    Math.min(TOLERANCE_SECONDS, ((starts[at] ?? 0) - (starts[at - 1] ?? 0)) / 2);
   const inside = files.map((_file, at) => {
     const start = starts[at] ?? 0;
     const end = starts[at + 1] ?? start;
@@ -47,8 +48,8 @@ const overlayMatchedChapters = <File extends ChapterFile>(
     return chapters
       .filter(
         (chapter) =>
-          chapter.startSeconds >= start - TOLERANCE_SECONDS &&
-          (isLast || chapter.startSeconds < end - TOLERANCE_SECONDS),
+          chapter.startSeconds >= start - leewayAt(at) &&
+          (isLast || chapter.startSeconds < end - leewayAt(at + 1)),
       )
       .map((chapter) => ({
         title: chapter.title,

@@ -41,6 +41,7 @@ const NAMED_SETTINGS: Readonly<Record<string, string>> = {
   logo: say('screens.adminArea.artworkPicker.logo'),
   announcement: say('screens.announcementBanner.announcement'),
   splashscreen: say('screens.adminArea.settingsPanel.pictureBehindTheWayIn'),
+  chapters: say('screens.adminArea.chapterTitles.chapterTitles'),
   preRoll: say('screens.adminArea.preRollCard.preRoll'),
   storage: say('screens.adminArea.storage'),
 };

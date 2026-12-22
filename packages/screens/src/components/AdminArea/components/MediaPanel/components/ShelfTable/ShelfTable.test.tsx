@@ -52,6 +52,25 @@ describe('ShelfTable', () => {
     expect(onCorrect).toHaveBeenCalled();
   });
 
+  it('opens the chapter titles of an audiobook from its menu', async () => {
+    const onEditChapters = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <ShelfTable
+        label="Books"
+        items={[album({ onEditChapters })]}
+        toolbar={null}
+        emptyMessage="None."
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Actions for Blue' }));
+    await user.click(screen.getByRole('menuitem', { name: /Chapter titles/ }));
+
+    expect(onEditChapters).toHaveBeenCalled();
+  });
+
   it('shows where each thing is, and opens its folder in Media’s folders', async () => {
     const onOpenFolder = vi.fn();
     const user = userEvent.setup();
