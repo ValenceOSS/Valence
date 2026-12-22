@@ -1,5 +1,6 @@
 import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
@@ -9,7 +10,7 @@ import type { RoundAction, RoundActionsProps } from './RoundActions.types';
 const MOST_SHOWN = 5;
 
 /**
- * A row of glass buttons beside a title's play button, each named by a tooltip, folding whatever
+ * A joined group of glass buttons beside a title's play button, each named by a tooltip, folding whatever
  * does not fit into a last menu in the same order; an action with choices opens them from its own
  * button.
  *
@@ -47,36 +48,38 @@ const RoundActions = ({ label, actions, className }: RoundActionsProps) => {
   );
 
   return (
-    <div className={cn('flex items-center gap-2', className)}>
-      {shown.map(buttonFor)}
+    <div className={cn('flex items-center', className)}>
+      <ButtonGroup label={label} variant="glass">
+        {shown.map(buttonFor)}
 
-      {folded.length === 0 ? null : (
-        <Button variant="glass" size="lg" icon={MoreHorizontalIcon} label={label}>
-          <ButtonMenu align="end">
-            {folded.map((action) =>
-              action.choices === undefined ? (
-                <DropdownItem
-                  key={action.id}
-                  icon={action.icon}
-                  current={action.isChosen === true}
-                  disabled={action.isDisabled === true}
-                  onClick={action.onChoose}
-                >
-                  {action.label}
-                </DropdownItem>
-              ) : (
-                <DropdownGroup key={action.id} label={action.label}>
-                  {action.choices.map((choice) => (
-                    <DropdownItem key={choice.id} onClick={choice.onChoose}>
-                      {choice.label}
-                    </DropdownItem>
-                  ))}
-                </DropdownGroup>
-              ),
-            )}
-          </ButtonMenu>
-        </Button>
-      )}
+        {folded.length === 0 ? null : (
+          <Button variant="glass" size="lg" icon={MoreHorizontalIcon} label={label}>
+            <ButtonMenu align="end">
+              {folded.map((action) =>
+                action.choices === undefined ? (
+                  <DropdownItem
+                    key={action.id}
+                    icon={action.icon}
+                    current={action.isChosen === true}
+                    disabled={action.isDisabled === true}
+                    onClick={action.onChoose}
+                  >
+                    {action.label}
+                  </DropdownItem>
+                ) : (
+                  <DropdownGroup key={action.id} label={action.label}>
+                    {action.choices.map((choice) => (
+                      <DropdownItem key={choice.id} onClick={choice.onChoose}>
+                        {choice.label}
+                      </DropdownItem>
+                    ))}
+                  </DropdownGroup>
+                ),
+              )}
+            </ButtonMenu>
+          </Button>
+        )}
+      </ButtonGroup>
     </div>
   );
 };

@@ -29,8 +29,10 @@ const PlayWithRestart = ({
 }: PlayWithRestartProps) => {
   if (size === 'pill') {
     return (
-      <div className="flex w-full items-center gap-[3px]">
-        <div className="min-w-0 flex-1 [&>*]:w-full">{children}</div>
+      <div className="flex w-full items-center gap-[3px] [&>.v-btn.v-btn]:rounded-s-[8px] [&>.v-btn.v-btn:not(:last-child)]:rounded-e-[8px]">
+        <div className="min-w-0 flex-1 [&>*]:w-full [&_.v-btn.v-btn]:rounded-e-[8px]">
+          {children}
+        </div>
 
         {onStartAgain === undefined ? null : (
           <Button
