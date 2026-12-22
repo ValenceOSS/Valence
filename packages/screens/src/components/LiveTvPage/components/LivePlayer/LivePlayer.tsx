@@ -411,7 +411,7 @@ const LivePlayer = ({
       programmeLabel={say('screens.liveTvPage.howFarThrough')}
       showRemainingLabel={say('screens.videoPlayer.playerControls.showTheTimeRemaining')}
       showPlayedLabel={say('screens.videoPlayer.playerControls.showTheTimePlayed')}
-      timeLeftLabel={(minutes) => say('screens.liveTvPage.minutesLeft', { minutes })}
+      timeLeftLabel={(minutes) => say('screens.podcasts.minutesLeft', { minutes })}
       className={cn('rounded-[calc(32px*var(--round))]', className)}
     />
   );

@@ -35835,11 +35835,6 @@
     "context": "Shown along a live TV channel’s row in the guide, from the time now onwards, when nothing is known of what is on it."
   },
   {
-    "handler": "screens.liveTvPage.minutesLeft",
-    "text": "{minutes} min left",
-    "context": "How long is left of the programme on a live TV channel, in the player and the guide. {minutes} is a whole number of minutes."
-  },
-  {
     "handler": "screens.liveTvPage.moveTheGuide",
     "text": "Move the guide",
     "context": "In the live TV 'Guide is wrong?' menu: the heading over the steps that move the guide earlier or later."
@@ -35888,11 +35883,6 @@
     "handler": "screens.liveTvPage.notWorking",
     "text": "Không hoạt động",
     "context": "Badge on a live TV channel whose stream was gone or did not answer when last checked."
-  },
-  {
-    "handler": "screens.liveTvPage.now",
-    "text": "Now",
-    "context": "Button at the corner of the live TV guide that scrolls it back to the time now."
   },
   {
     "handler": "screens.liveTvPage.offAir",

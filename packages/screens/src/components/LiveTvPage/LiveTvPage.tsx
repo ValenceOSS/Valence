@@ -174,10 +174,10 @@ const LiveTvPage = () => {
             inViewId={chosen.id}
             onChoose={watchFromTheGuide}
             timeOf={(at) => liveClockTime(new Date(at).toISOString())}
-            timeLeftLabel={(minutes) => say('screens.liveTvPage.minutesLeft', { minutes })}
+            timeLeftLabel={(minutes) => say('screens.podcasts.minutesLeft', { minutes })}
             watchLabel={(name) => say('screens.liveTvPage.watchName', { name })}
             noGuideLabel={say('screens.liveTvPage.liveNowNoGuide')}
-            nowLabel={say('screens.liveTvPage.now')}
+            nowLabel={say('screens.adminArea.overviewPanel.loadFigures.now')}
             corner={tools}
             empty={
               <EmptyState
