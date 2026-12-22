@@ -17,10 +17,11 @@ const BESIDE_AT_LEAST = 400;
  *
  * @param width - How wide the screen is.
  * @param height - How tall the screen is.
+ * @param sides - How much of its left and right the phone keeps clear, together, as the page does.
  * @returns Whether a panel stands beside it, and how wide its own column is.
  */
-const playerColumns = (width: number, height: number) => {
-  const room = width - SCREEN_EDGE_DRAWN * 2;
+const playerColumns = (width: number, height: number, sides = 0) => {
+  const room = width - SCREEN_EDGE_DRAWN * 2 - sides;
   const leftOver = room - PLAYERS_APART - BESIDE_AT_LEAST;
   const isSideBySide = width > height && leftOver >= COLUMN_AT_LEAST;
 

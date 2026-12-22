@@ -25,9 +25,10 @@ describe('useThePhonesAudiobookPlayer', () => {
     const { result } = await renderHook(() => useThePhonesAudiobookPlayer());
     const next = aFakeAudiobookPlayer();
 
-    await act(() => {
+    await act(async () => {
       mockFake = next;
       playersReplaced.tell();
+      await Promise.resolve();
     });
 
     expect(result.current).toBe(next.player);

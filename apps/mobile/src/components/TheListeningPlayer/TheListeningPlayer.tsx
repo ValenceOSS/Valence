@@ -38,6 +38,8 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { BESIDE_THE_ARROW } from '@ValenceMobile/audio/BESIDE_THE_ARROW';
 import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
 import { CLOCK_ROW_HIGH } from '@ValenceMobile/platform/CLOCK_ROW_HIGH';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
 import type { ListeningPanel } from '@ValenceClient/books/listeningChoices';
 import type { TheListeningPlayerProps } from './TheListeningPlayer.types';
 import { say } from '@ValenceI18n/say';
@@ -109,7 +111,8 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
   const lights = usePictureLights(
     book?.hasCover === true ? onThisServer(bookCoverUrl(book.id, 'small')) : null,
   );
-  const { isSideBySide, across } = playerColumns(width, height);
+  const edges = useSafeAreaInsets();
+  const { isSideBySide, across } = playerColumns(width, height, edges.left + edges.right);
   const isBesideTheArrow = isSideBySide && clockTakes !== null;
   const room = Math.max(topHigh - TITLE_ROOM, 0);
   const widest = isBesideTheArrow ? across - BESIDE_THE_ARROW.clearOf * 2 : across;
@@ -144,7 +147,9 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
         }}
       />
 
-      <ARoundAction drawn={<AirPlayButton isBare />} says={say('phone.theMusicPlayer.airPlay')} />
+      {drawsNatively() ? (
+        <ARoundAction drawn={<AirPlayButton isBare />} says={say('phone.theMusicPlayer.airPlay')} />
+      ) : null}
 
       {isSideBySide ? null : (
         <ARoundAction

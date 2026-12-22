@@ -26,6 +26,11 @@ describe('playerColumns', () => {
     expect(playerColumns(951, 669)).toEqual({ isSideBySide: true, across: 463 });
   });
 
+  it('leaves out what the phone keeps clear at its sides, as the page does', () => {
+    expect(playerColumns(951, 669, 20)).toEqual({ isSideBySide: true, across: 443 });
+    expect(playerColumns(951, 669, 24)).toEqual({ isSideBySide: false, across: 600 });
+  });
+
   it('never draws the column wider than its own width, however wide the screen', () => {
     expect(playerColumns(1048, 700)).toEqual({ isSideBySide: true, across: 560 });
   });

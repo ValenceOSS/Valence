@@ -32,4 +32,19 @@ describe('besideTheTabs', () => {
   it('keeps the tabs off the very foot of a screen that keeps nothing clear', () => {
     expect(besideTheTabs(1366, 0)?.middle).toBe(41);
   });
+
+  it.each([
+    ['an iPad mini held upright', 744],
+    ['an iPad mini held on its side', 1133],
+    ['an 11-inch iPad held upright', 834],
+    ['an 11-inch iPad held on its side', 1194],
+    ['a 13-inch iPad held upright', 1032],
+    ['a 13-inch iPad held on its side', 1376],
+    ['half of a 13-inch iPad on its side, in Split View', 684],
+    ['two thirds of a 13-inch iPad on its side, in Split View', 912],
+  ])('puts the player beside the tabs on %s only where it fits', (_, wide) => {
+    const beside = besideTheTabs(wide, 20);
+
+    expect(beside === null ? null : beside.playerWide >= 280).toBe(wide >= 1044 ? true : null);
+  });
 });

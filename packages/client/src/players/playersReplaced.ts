@@ -1,9 +1,19 @@
 const listeners = new Set<() => void>();
 
+let isTelling = false;
+
 const playersReplaced = {
   tell: (): void => {
-    listeners.forEach((listener) => {
-      listener();
+    if (isTelling) {
+      return;
+    }
+
+    isTelling = true;
+    queueMicrotask(() => {
+      isTelling = false;
+      listeners.forEach((listener) => {
+        listener();
+      });
     });
   },
   subscribe: (listener: () => void): (() => void) => {

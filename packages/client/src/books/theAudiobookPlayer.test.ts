@@ -10,6 +10,7 @@ import { forgetTheKeptListening } from '@ValenceClient/downloads/theKeptListenin
 import { forgetTheMusicPlayer, theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { listenedOffline, rememberListenedOffline } from '@ValenceClient/offline/listenedOffline';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
+import { playersReplaced } from '@ValenceClient/players/playersReplaced';
 import { aFakeListeningFiles } from '@ValenceClient/testing/aFakeListeningFiles';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
@@ -109,6 +110,49 @@ describe('theAudiobookPlayer', () => {
       }),
     );
     theAudiobookPlayer().open(book, tracksOf(chapters), null);
+    vi.mocked(audio.pause).mockClear();
+    theMusicPlayer().play([aTrack(1)], 0);
+    heard.get('playing')?.();
+
+    expect(audio.pause).toHaveBeenCalled();
+  });
+
+  it('still pauses the book as the music starts once both are let go together and read again', async () => {
+    const audio = anAudio();
+    const heard = new Map<string, () => void>();
+    const music: AudioLike = {
+      src: '',
+      currentTime: 0,
+      duration: Number.NaN,
+      volume: 1,
+      muted: false,
+      paused: true,
+      play: () => Promise.resolve(),
+      pause: () => {},
+      addEventListener: (type, listener) => {
+        heard.set(type, listener);
+      },
+    };
+    const { book, chapters } = anAudiobook();
+
+    installPlatform(
+      aFakePlatform({
+        listeningAudio: () => audio,
+        musicAudio: () => ({ audio: music, canPlay: () => true }),
+      }),
+    );
+    theAudiobookPlayer();
+    theMusicPlayer();
+    const stop = playersReplaced.subscribe(() => {
+      theAudiobookPlayer();
+    });
+
+    forgetTheAudiobookPlayer();
+    forgetTheMusicPlayer();
+    await Promise.resolve();
+    stop();
+    theAudiobookPlayer().open(book, tracksOf(chapters), null);
+    vi.mocked(audio.pause).mockClear();
     theMusicPlayer().play([aTrack(1)], 0);
     heard.get('playing')?.();
 

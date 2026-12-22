@@ -67,6 +67,8 @@ import { AShuffleMark } from '@ValenceMobile/components/AShuffleMark/AShuffleMar
 import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
 import { CLOCK_ROW_HIGH } from '@ValenceMobile/platform/CLOCK_ROW_HIGH';
 import { BESIDE_THE_ARROW } from '@ValenceMobile/audio/BESIDE_THE_ARROW';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
 import type { TheMusicPlayerProps } from './TheMusicPlayer.types';
 import { say } from '@ValenceI18n/say';
 
@@ -213,7 +215,8 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   const [topHigh, setTopHigh] = useState(0);
   const isStill = usePrefersStillness();
   const track = state.current;
-  const { isSideBySide, across } = playerColumns(width, height);
+  const edges = useSafeAreaInsets();
+  const { isSideBySide, across } = playerColumns(width, height, edges.left + edges.right);
   const isBesideTheArrow = isSideBySide && clockTakes !== null;
   const travel = isSideBySide ? across / RESTING : width;
   const words = useQuery({
@@ -676,7 +679,9 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
         }}
       />
 
-      <ARoundAction drawn={<AirPlayButton isBare />} says={say('phone.theMusicPlayer.airPlay')} />
+      {drawsNatively() ? (
+        <ARoundAction drawn={<AirPlayButton isBare />} says={say('phone.theMusicPlayer.airPlay')} />
+      ) : null}
 
       <ARoundAction
         icon={LaptopSmartphone}

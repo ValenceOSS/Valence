@@ -25,9 +25,10 @@ describe('useThePhonesMusicPlayer', () => {
     const { result } = await renderHook(() => useThePhonesMusicPlayer());
     const next = aFakeMusicPlayerWith(jest.fn).player;
 
-    await act(() => {
+    await act(async () => {
       mockPlayer = next;
       playersReplaced.tell();
+      await Promise.resolve();
     });
 
     expect(result.current).toBe(next);
