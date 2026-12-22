@@ -56,6 +56,7 @@ import { EditableListPage } from '@ValenceLabsSite/pages/EditableListPage';
 import { AvatarTimelinePage } from '@ValenceLabsSite/pages/AvatarTimelinePage';
 import { MediaPlayerPage } from '@ValenceLabsSite/pages/MediaPlayerPage';
 import { ProgrammeGuidePage } from '@ValenceLabsSite/pages/ProgrammeGuidePage';
+import { ReleaseTimelinePage } from '@ValenceLabsSite/pages/ReleaseTimelinePage';
 import { ListPage } from '@ValenceLabsSite/pages/ListPage';
 import { SectionPage } from '@ValenceLabsSite/pages/SectionPage';
 import { ScrollAreaPage } from '@ValenceLabsSite/pages/ScrollAreaPage';
@@ -134,6 +135,7 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   progress: ProgressPage,
   'avatar-timeline': AvatarTimelinePage,
   'programme-guide': ProgrammeGuidePage,
+  'release-timeline': ReleaseTimelinePage,
   'media-player': MediaPlayerPage,
   spinner: SpinnerPage,
   skeleton: SkeletonPage,

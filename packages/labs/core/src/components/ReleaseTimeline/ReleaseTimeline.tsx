@@ -1,0 +1,363 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { TimelineBar } from '@ValenceLabs/core/components/ReleaseTimeline/components/TimelineBar/TimelineBar';
+import { TimelineShowCell } from '@ValenceLabs/core/components/ReleaseTimeline/components/TimelineShowCell/TimelineShowCell';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dayParts } from './dayParts';
+import { daysBetween } from './daysBetween';
+import { TIMELINE_SIZES } from './TIMELINE_SIZES';
+import type { ReleaseTimelineProps, TimelineScale } from './ReleaseTimeline.types';
+
+/**
+ * What comes out when, as a timeline: the shows down the side, held in place as the days scroll
+ * past; the months and days along the top, held as the shows scroll; and each show's run as a bar
+ * from its first release to its last, tinted by where it stands, with a dot on every day something
+ * comes out, filled once it is out. A line runs down every row at today, and a run that is over is
+ * dimmed. It opens a few days before today, and a bar in its corner turns back to today and shows
+ * the days a week or a month at a glance. Only the rows in view, and a few either side, are drawn,
+ * so a library of thousands opens as quickly as ten.
+ *
+ * @param label - What the timeline is, read out for it.
+ * @param rows - The shows, in order, each with what comes out of it.
+ * @param from - The first day shown, as YYYY-MM-DD.
+ * @param until - The last day shown, as YYYY-MM-DD.
+ * @param today - Today, as YYYY-MM-DD.
+ * @param onOpen - Told which show was pressed.
+ * @param defaultScale - Whether it opens a week or a month at a glance.
+ * @param todayLabel - The button that turns back to today.
+ * @param scaleLabel - What the choice of scale is read out as.
+ * @param weeksLabel - The choice of a week at a glance.
+ * @param monthsLabel - The choice of a month at a glance.
+ * @param locale - Whose way to write the days, or the reader's own.
+ * @param corner - What sits in the corner above the shows, such as what they are.
+ * @param empty - What shows under the ruler when there are no shows, such as why.
+ * @param className - Extra classes for the caller's own layout, such as its height.
+ */
+const ReleaseTimeline = ({
+  label,
+  rows,
+  from,
+  until,
+  today,
+  onOpen,
+  defaultScale = 'weeks',
+  todayLabel = 'Today',
+  scaleLabel = 'Scale',
+  weeksLabel = 'Weeks',
+  monthsLabel = 'Months',
+  locale,
+  corner,
+  empty,
+  className,
+}: ReleaseTimelineProps) => {
+  const scroller = useRef<HTMLDivElement>(null);
+  const kept = useRef<number | null>(null);
+  const [scale, setScale] = useState<TimelineScale>(defaultScale);
+  const [view, setView] = useState({ top: 0, height: 800 });
+  const days = daysBetween(from, until);
+  const parts = days.map((date) => dayParts(date, locale));
+  const indexOf = new Map(days.map((date, index) => [date, index]));
+  const dayWidth = TIMELINE_SIZES.day[scale];
+  const ruler = TIMELINE_SIZES.months + TIMELINE_SIZES.days;
+  const todayAt = indexOf.get(today);
+  const first = Math.max(Math.floor(view.top / TIMELINE_SIZES.row) - TIMELINE_SIZES.rowsBeyond, 0);
+  const last = Math.min(
+    Math.ceil((view.top + view.height) / TIMELINE_SIZES.row) + TIMELINE_SIZES.rowsBeyond,
+    rows.length,
+  );
+  const monthStarts = days.flatMap((date, index) =>
+    index === 0 || date.endsWith('-01') ? [index] : [],
+  );
+  const scaleBar = (
+    <div className="flex items-center gap-1.5">
+      <Button
+        variant="ghost"
+        size="xs"
+        morph={false}
+        onClick={() => {
+          scroller.current?.scrollTo({ left: leftOfToday, behavior: 'smooth' });
+        }}
+      >
+        {todayLabel}
+      </Button>
+      <ToggleGroup
+        label={scaleLabel}
+        size="xs"
+        value={scale}
+        onValueChange={(next) => {
+          if (next === 'weeks' || next === 'months') {
+            kept.current = (scroller.current?.scrollLeft ?? 0) / dayWidth;
+            setScale(next);
+          }
+        }}
+      >
+        <Toggle value="weeks">{weeksLabel}</Toggle>
+        <Toggle value="months">{monthsLabel}</Toggle>
+      </ToggleGroup>
+    </div>
+  );
+  const leftOfToday = Math.max(((todayAt ?? 0) - TIMELINE_SIZES.looksBack[scale]) * dayWidth, 0);
+
+  useLayoutEffect(() => {
+    const element = scroller.current;
+
+    if (element === null) {
+      return;
+    }
+
+    element.scrollLeft = kept.current === null ? leftOfToday : kept.current * dayWidth;
+
+    setView({ top: element.scrollTop, height: element.clientHeight || 800 });
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- placed as it opens and as the scale changes; the viewer scrolls it from there
+  }, [scale]);
+
+  return (
+    <div
+      className={cn(
+        'v-release-timeline relative isolate flex min-h-0 flex-col overflow-hidden bg-raised [--timeline-bg:var(--color-raised)]',
+        className,
+      )}
+    >
+      <div
+        ref={scroller}
+        role="region"
+        aria-label={label}
+        tabIndex={-1}
+        onScroll={(event) => {
+          setView({
+            top: event.currentTarget.scrollTop,
+            height: event.currentTarget.clientHeight || 800,
+          });
+        }}
+        className="relative min-h-0 flex-1 overflow-auto overscroll-contain [scrollbar-width:thin]"
+      >
+        <div
+          className="relative grid min-h-full grid-cols-1 grid-rows-1"
+          style={{
+            width: `${(TIMELINE_SIZES.side + days.length * dayWidth).toString()}px`,
+            height: `${(ruler + rows.length * TIMELINE_SIZES.row + TIMELINE_SIZES.inset).toString()}px`,
+          }}
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 z-0"
+            style={{
+              left: `${TIMELINE_SIZES.side.toString()}px`,
+              width: `${(days.length * dayWidth).toString()}px`,
+            }}
+          >
+            {scale === 'weeks'
+              ? parts.map((day, index) =>
+                  day.isWeekend ? (
+                    <span
+                      key={days[index]}
+                      className="absolute inset-y-0 bg-text/[0.025]"
+                      style={{
+                        left: `${(index * dayWidth).toString()}px`,
+                        width: `${dayWidth.toString()}px`,
+                      }}
+                    />
+                  ) : null,
+                )
+              : null}
+            {monthStarts.map((index) =>
+              index === 0 ? null : (
+                <span
+                  key={days[index]}
+                  className="absolute inset-y-0 w-px bg-border"
+                  style={{ left: `${(index * dayWidth).toString()}px` }}
+                />
+              ),
+            )}
+            {todayAt === undefined ? null : (
+              <>
+                <span
+                  className="absolute inset-y-0 bg-text/[0.04]"
+                  style={{
+                    left: `${(todayAt * dayWidth).toString()}px`,
+                    width: `${dayWidth.toString()}px`,
+                  }}
+                />
+                <span
+                  className="absolute bottom-0 z-10 w-0.5 -translate-x-1/2 bg-primary"
+                  style={{
+                    top: `${ruler.toString()}px`,
+                    left: `${((todayAt + 0.5) * dayWidth).toString()}px`,
+                  }}
+                />
+              </>
+            )}
+          </div>
+
+          <div
+            aria-hidden="true"
+            data-side=""
+            className="sticky start-0 z-[15] col-start-1 row-start-1 border-e border-border bg-(--timeline-bg)"
+            style={{ width: `${TIMELINE_SIZES.side.toString()}px` }}
+          />
+
+          <div
+            className="sticky top-0 z-30 col-start-1 row-start-1 flex self-start border-b border-border bg-(--timeline-bg)"
+            style={{ height: `${ruler.toString()}px` }}
+          >
+            <div
+              className="sticky start-0 z-20 flex shrink-0 flex-col justify-between gap-1 border-e border-border bg-(--timeline-bg) py-2 pe-3 text-xs font-medium text-muted"
+              style={{
+                width: `${TIMELINE_SIZES.side.toString()}px`,
+                paddingInlineStart: `${(TIMELINE_SIZES.inset + 6).toString()}px`,
+              }}
+            >
+              <div className="flex min-h-6 items-center">{corner}</div>
+              {scaleBar}
+            </div>
+            <div
+              className="relative h-full shrink-0"
+              style={{ width: `${(days.length * dayWidth).toString()}px` }}
+            >
+              {monthStarts.map((start, at) => {
+                const end = monthStarts[at + 1] ?? days.length;
+
+                return (
+                  <div
+                    key={days[start]}
+                    className="absolute top-0 flex items-center text-xs font-medium text-text"
+                    style={{
+                      left: `${(start * dayWidth).toString()}px`,
+                      width: `${((end - start) * dayWidth).toString()}px`,
+                      height: `${TIMELINE_SIZES.months.toString()}px`,
+                    }}
+                  >
+                    <span
+                      className="sticky truncate px-2"
+                      style={{ left: `${TIMELINE_SIZES.side.toString()}px` }}
+                    >
+                      {parts[start]?.month}
+                    </span>
+                  </div>
+                );
+              })}
+              {parts.map((day, index) => {
+                const isToday = index === todayAt;
+                const isNearToday = todayAt !== undefined && Math.abs(index - todayAt) < 3;
+                const isShown = scale === 'weeks' || isToday || (day.isMonday && !isNearToday);
+
+                return isShown ? (
+                  <span
+                    key={days[index]}
+                    title={day.whole}
+                    data-today={isToday ? '' : undefined}
+                    className="group/day absolute flex flex-col items-center justify-center gap-0.5 leading-none tabular-nums"
+                    style={{
+                      top: `${TIMELINE_SIZES.months.toString()}px`,
+                      left: `${(index * dayWidth).toString()}px`,
+                      width: `${dayWidth.toString()}px`,
+                      height: `${TIMELINE_SIZES.days.toString()}px`,
+                    }}
+                  >
+                    {scale === 'weeks' ? (
+                      <span className="text-[10px] font-medium text-muted uppercase">
+                        {day.weekday}
+                      </span>
+                    ) : null}
+                    <span
+                      className={cn(
+                        'rounded-[calc(20px*var(--round))] px-1.5 py-0.5 text-xs font-medium whitespace-nowrap',
+                        isToday
+                          ? 'bg-primary font-semibold text-on-primary'
+                          : day.isWeekend
+                            ? 'text-muted'
+                            : 'text-text',
+                      )}
+                    >
+                      {day.number}
+                    </span>
+                  </span>
+                ) : null;
+              })}
+            </div>
+          </div>
+
+          {rows.slice(first, last).map((row, offset) => {
+            const index = first + offset;
+            const shown = row.releases.flatMap((release) => {
+              const at = indexOf.get(release.date);
+
+              return at === undefined ? [] : [{ ...release, at }];
+            });
+            const start = Math.min(...shown.map((release) => release.at));
+            const end = Math.max(...shown.map((release) => release.at));
+            const left = start * dayWidth + 3;
+            const open = () => {
+              onOpen(row.id);
+            };
+
+            return (
+              <div
+                key={row.id}
+                role="group"
+                aria-label={row.title}
+                className="absolute inset-x-0 flex"
+                style={{
+                  top: `${(ruler + index * TIMELINE_SIZES.row).toString()}px`,
+                  height: `${TIMELINE_SIZES.row.toString()}px`,
+                }}
+              >
+                <div
+                  className="sticky start-0 z-20 shrink-0 border-e border-border bg-(--timeline-bg) py-1"
+                  style={{
+                    width: `${TIMELINE_SIZES.side.toString()}px`,
+                    paddingInlineStart: `${TIMELINE_SIZES.inset.toString()}px`,
+                    paddingInlineEnd: `${TIMELINE_SIZES.inset.toString()}px`,
+                  }}
+                >
+                  <TimelineShowCell row={row} onPress={open} />
+                </div>
+                <div
+                  className="relative z-10 h-full shrink-0"
+                  style={{ width: `${(days.length * dayWidth).toString()}px` }}
+                >
+                  {shown.length === 0 ? null : (
+                    <TimelineBar
+                      tone={row.state?.tone ?? 'quiet'}
+                      left={left}
+                      width={(end - start + 1) * dayWidth - 6}
+                      dots={shown.map((release) => ({
+                        id: release.id,
+                        left: (release.at + 0.5) * dayWidth - left,
+                        isOut: release.date <= today,
+                      }))}
+                      isOver={shown.every((release) => release.date < today)}
+                      label={[
+                        row.title,
+                        shown
+                          .map(
+                            (release) =>
+                              `${release.label}, ${parts[release.at]?.whole ?? release.date}`,
+                          )
+                          .join('; '),
+                      ].join(': ')}
+                      onPress={open}
+                    />
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      {rows.length === 0 && empty !== undefined && empty !== null ? (
+        <div
+          className="absolute inset-x-0 bottom-0 flex items-center justify-center overflow-y-auto p-6"
+          style={{ top: `${ruler.toString()}px` }}
+        >
+          {empty}
+        </div>
+      ) : null}
+    </div>
+  );
+};
+ReleaseTimeline.displayName = 'ReleaseTimeline';
+
+export { ReleaseTimeline };
