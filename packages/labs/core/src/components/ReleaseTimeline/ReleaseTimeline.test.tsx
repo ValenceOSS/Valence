@@ -141,6 +141,7 @@ describe('ReleaseTimeline', () => {
   it('sets the months apart from the days on a band of their own', () => {
     const { container } = draw();
     expect(container.querySelector('[data-months]')).toHaveClass('bg-wash', 'border-b');
+    expect(container.querySelector('[data-months-corner]')).toHaveClass('bg-wash', 'border-b');
   });
 
   it('runs the side column the whole height, below the last show too', () => {

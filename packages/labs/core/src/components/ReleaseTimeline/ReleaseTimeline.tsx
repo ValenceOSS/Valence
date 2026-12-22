@@ -310,6 +310,12 @@ const ReleaseTimeline = ({
                 paddingInlineStart: `${(TIMELINE_SIZES.inset + 6).toString()}px`,
               }}
             >
+              <div
+                aria-hidden="true"
+                data-months-corner=""
+                className="pointer-events-none absolute inset-x-0 top-0 border-b border-border bg-wash"
+                style={{ height: `${TIMELINE_SIZES.months.toString()}px` }}
+              />
               {scaleBar}
               <div className="flex items-center gap-1">
                 {picker}
