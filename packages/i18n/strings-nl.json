@@ -25580,9 +25580,9 @@
     "context": "Text shown in the plugins panel in the admin area."
   },
   {
-    "handler": "screens.adminArea.pluginsPanel.noPluginsYetPluginsRunIn",
-    "text": "Nog geen plug-ins. Plug-ins draaien op deze server in een sandbox en kunnen alleen doen wat je toestaat wanneer je ze installeert.",
-    "context": "Text shown in the plugins panel in the admin area."
+    "handler": "screens.adminArea.pluginsPanel.noPluginsYet",
+    "text": "No plugins yet",
+    "context": "Title of the empty Installed tab on the admin plugins page."
   },
   {
     "handler": "screens.adminArea.pluginsPanel.officialPlugins",
@@ -25598,6 +25598,11 @@
     "handler": "screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust",
     "text": "Plug-ins van een sleutel die je vertrouwt",
     "context": "The admin area's Plugins panel: the heading of the catalogue when a key the server trusts, not Valence, signed it (from `PluginsPanel`)."
+  },
+  {
+    "handler": "screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis",
+    "text": "Plugins run in a sandbox on this server and can only do what you allow when you install them.",
+    "context": "Explanation under the title of the empty Installed tab on the admin plugins page."
   },
   {
     "handler": "screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking",

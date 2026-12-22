@@ -98,11 +98,11 @@ describe('PluginsPanel', () => {
     renderInAnAddress(<PluginsPanel />);
 
     expect(await screen.findByText('AniList')).toBeInTheDocument();
-    expect(screen.queryByText('Music import')).not.toBeInTheDocument();
+    expect(screen.getByText('Music import')).not.toBeVisible();
 
     await openAvailable();
 
-    expect(await screen.findByText('Music import')).toBeInTheDocument();
+    expect(await screen.findByText('Music import')).toBeVisible();
   });
 
   it('reviews a catalogue plugin before installing it', async () => {

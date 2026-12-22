@@ -25580,9 +25580,9 @@
     "context": "Text shown in the plugins panel in the admin area."
   },
   {
-    "handler": "screens.adminArea.pluginsPanel.noPluginsYetPluginsRunIn",
-    "text": "Chưa có plugin nào. Plugin chạy trong sandbox trên máy chủ này và chỉ làm được những gì bạn cho phép khi cài đặt.",
-    "context": "Text shown in the plugins panel in the admin area."
+    "handler": "screens.adminArea.pluginsPanel.noPluginsYet",
+    "text": "No plugins yet",
+    "context": "Title of the empty Installed tab on the admin plugins page."
   },
   {
     "handler": "screens.adminArea.pluginsPanel.officialPlugins",
@@ -25598,6 +25598,11 @@
     "handler": "screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust",
     "text": "Plugin từ khóa bạn tin cậy",
     "context": "The admin area's Plugins panel: the heading of the catalogue when a key the server trusts, not Valence, signed it (from `PluginsPanel`)."
+  },
+  {
+    "handler": "screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis",
+    "text": "Plugins run in a sandbox on this server and can only do what you allow when you install them.",
+    "context": "Explanation under the title of the empty Installed tab on the admin plugins page."
   },
   {
     "handler": "screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking",

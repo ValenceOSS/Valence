@@ -193,132 +193,143 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
             </TabList>
           }
         >
-          <TabPanel value="installed">
-            {installed.isError ? (
-              <ErrorState
-                size="compact"
-                title={say('screens.adminArea.pluginsPanel.thePluginsCouldNotBeRead')}
-                tryAgainLabel={say('common.tryAgain')}
-                tryingAgain={installed.isFetching}
-                onTryAgain={() => {
-                  void installed.refetch();
-                }}
-              />
-            ) : installed.isPending ? (
-              <Spinner
-                center="area"
-                label={say('screens.adminArea.pluginsPanel.readingThePlugins')}
-              />
-            ) : installed.data.plugins.length === 0 ? (
-              <EmptyState
-                size="compact"
-                icon={EmptyPuzzleIcon}
-                title={say('screens.adminArea.pluginsPanel.noPluginsYetPluginsRunIn')}
-                action={{
-                  label: say('screens.adminArea.pluginsPanel.browseAvailablePlugins'),
-                  onPress: () => {
-                    setTab('available');
-                  },
-                }}
-              />
-            ) : (
-              <List inset>
-                {installed.data.plugins.map((plugin, at) => (
-                  <InstalledPluginCard
-                    key={plugin.id}
-                    plugin={plugin}
-                    trouble={troubleOf(at)}
-                    {...(onOpenLogs === undefined
-                      ? {}
-                      : {
-                          onOpenLogs: () => {
-                            onOpenLogs({
-                              view: 'logs',
-                              q: `source:plugins ${plugin.id}`,
-                              range: '24h',
-                            });
-                          },
-                        })}
-                    isBusy={busy === plugin.id || fetching === plugin.id}
-                    onToggle={() => {
-                      toggle(plugin);
-                    }}
-                    onSettings={() => {
-                      setSettingsOf(plugin);
-                    }}
-                    onUpdate={() => {
-                      look(plugin.id);
-                    }}
-                    onRollback={() => {
-                      setRollingBack(plugin);
-                    }}
-                    onRemove={() => {
-                      setRemoving(plugin);
-                    }}
-                    onOpenPage={(opened) => {
-                      setPage({ pluginId: plugin.id, ...opened });
-                    }}
-                  />
-                ))}
-              </List>
-            )}
-          </TabPanel>
+          <div className="grid">
+            <TabPanel
+              value="installed"
+              keepMounted
+              className="flex flex-col justify-center [grid-area:1/1] data-hidden:invisible! data-hidden:flex!"
+            >
+              {installed.isError ? (
+                <ErrorState
+                  size="compact"
+                  title={say('screens.adminArea.pluginsPanel.thePluginsCouldNotBeRead')}
+                  tryAgainLabel={say('common.tryAgain')}
+                  tryingAgain={installed.isFetching}
+                  onTryAgain={() => {
+                    void installed.refetch();
+                  }}
+                />
+              ) : installed.isPending ? (
+                <Spinner
+                  center="area"
+                  label={say('screens.adminArea.pluginsPanel.readingThePlugins')}
+                />
+              ) : installed.data.plugins.length === 0 ? (
+                <EmptyState
+                  size="compact"
+                  icon={EmptyPuzzleIcon}
+                  title={say('screens.adminArea.pluginsPanel.noPluginsYet')}
+                  detail={say('screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis')}
+                  action={{
+                    label: say('screens.adminArea.pluginsPanel.browseAvailablePlugins'),
+                    onPress: () => {
+                      setTab('available');
+                    },
+                  }}
+                />
+              ) : (
+                <List inset>
+                  {installed.data.plugins.map((plugin, at) => (
+                    <InstalledPluginCard
+                      key={plugin.id}
+                      plugin={plugin}
+                      trouble={troubleOf(at)}
+                      {...(onOpenLogs === undefined
+                        ? {}
+                        : {
+                            onOpenLogs: () => {
+                              onOpenLogs({
+                                view: 'logs',
+                                q: `source:plugins ${plugin.id}`,
+                                range: '24h',
+                              });
+                            },
+                          })}
+                      isBusy={busy === plugin.id || fetching === plugin.id}
+                      onToggle={() => {
+                        toggle(plugin);
+                      }}
+                      onSettings={() => {
+                        setSettingsOf(plugin);
+                      }}
+                      onUpdate={() => {
+                        look(plugin.id);
+                      }}
+                      onRollback={() => {
+                        setRollingBack(plugin);
+                      }}
+                      onRemove={() => {
+                        setRemoving(plugin);
+                      }}
+                      onOpenPage={(opened) => {
+                        setPage({ pluginId: plugin.id, ...opened });
+                      }}
+                    />
+                  ))}
+                </List>
+              )}
+            </TabPanel>
 
-          <TabPanel value="available">
-            {catalogue.data?.signedBy === 'trusted' ? (
-              <p className="px-4 pt-3 text-xs text-muted">
-                {say('screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust')}
-              </p>
-            ) : null}
-            {catalogue.isError ? (
-              <ErrorState
-                size="compact"
-                title={say('common.theCatalogueCouldNotBeRead')}
-                tryAgainLabel={say('common.tryAgain')}
-                tryingAgain={catalogue.isFetching}
-                onTryAgain={() => {
-                  void catalogue.refetch();
-                }}
-              />
-            ) : catalogue.isPending ? (
-              <Spinner center="area" label={say('common.readingTheCatalogue')} />
-            ) : !catalogue.data.isReachable ? (
-              <Alert
-                title={say('screens.adminArea.pluginsPanel.officialPluginsAreUnavailable')}
-                tone="warning"
-                className="m-2"
-              >
-                {say('screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking', {
-                  problem:
-                    sayAgainIfAny(catalogue.data.problem) ??
-                    say('common.thePluginCatalogueCouldNotBe'),
-                })}
-              </Alert>
-            ) : available.length === 0 ? (
-              <EmptyState
-                size="compact"
-                icon={EmptyPuzzleIcon}
-                title={
-                  catalogue.data.plugins.length === 0
-                    ? say('screens.adminArea.pluginsPanel.theCatalogueHasNoPluginsYet')
-                    : say('screens.adminArea.pluginsPanel.everyPluginInTheCatalogueIsInstalled')
-                }
-              />
-            ) : (
-              <List inset>
-                {available.map((entry) => (
-                  <CatalogueEntryRow
-                    key={entry.id}
-                    entry={entry}
-                    isBusy={fetching === entry.id}
-                    onInstall={() => {
-                      look(entry.id);
-                    }}
-                  />
-                ))}
-              </List>
-            )}
-          </TabPanel>
+            <TabPanel
+              value="available"
+              keepMounted
+              className="flex flex-col justify-center [grid-area:1/1] data-hidden:invisible! data-hidden:flex!"
+            >
+              {catalogue.data?.signedBy === 'trusted' ? (
+                <p className="px-4 pt-3 text-xs text-muted">
+                  {say('screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust')}
+                </p>
+              ) : null}
+              {catalogue.isError ? (
+                <ErrorState
+                  size="compact"
+                  title={say('common.theCatalogueCouldNotBeRead')}
+                  tryAgainLabel={say('common.tryAgain')}
+                  tryingAgain={catalogue.isFetching}
+                  onTryAgain={() => {
+                    void catalogue.refetch();
+                  }}
+                />
+              ) : catalogue.isPending ? (
+                <Spinner center="area" label={say('common.readingTheCatalogue')} />
+              ) : !catalogue.data.isReachable ? (
+                <Alert
+                  title={say('screens.adminArea.pluginsPanel.officialPluginsAreUnavailable')}
+                  tone="warning"
+                  className="m-2"
+                >
+                  {say('screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking', {
+                    problem:
+                      sayAgainIfAny(catalogue.data.problem) ??
+                      say('common.thePluginCatalogueCouldNotBe'),
+                  })}
+                </Alert>
+              ) : available.length === 0 ? (
+                <EmptyState
+                  size="compact"
+                  icon={EmptyPuzzleIcon}
+                  title={
+                    catalogue.data.plugins.length === 0
+                      ? say('screens.adminArea.pluginsPanel.theCatalogueHasNoPluginsYet')
+                      : say('screens.adminArea.pluginsPanel.everyPluginInTheCatalogueIsInstalled')
+                  }
+                />
+              ) : (
+                <List inset>
+                  {available.map((entry) => (
+                    <CatalogueEntryRow
+                      key={entry.id}
+                      entry={entry}
+                      isBusy={fetching === entry.id}
+                      onInstall={() => {
+                        look(entry.id);
+                      }}
+                    />
+                  ))}
+                </List>
+              )}
+            </TabPanel>
+          </div>
         </Section>
       </Tabs>
 
