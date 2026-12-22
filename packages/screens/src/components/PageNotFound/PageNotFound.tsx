@@ -7,7 +7,7 @@ import { say } from '@ValenceI18n/say';
  * is said, with a way back to where somebody came from and a way to the start.
  */
 const PageNotFound = () => (
-  <div className="flex min-h-dvh w-full items-center justify-center p-6">
+  <div className="flex w-full flex-1 items-center justify-center py-16">
     <ErrorState
       size="page"
       icon={CompassIcon}

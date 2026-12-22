@@ -33,6 +33,7 @@ import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { CrashBoundary } from '@ValenceScreens/components/CrashBoundary/CrashBoundary';
 import { AdminArea } from '@ValenceScreens/components/AdminArea/AdminArea';
 import { searchOfList } from './searchOfList';
 import { visibleAdminSections } from '@ValenceScreens/components/AdminArea/visibleAdminSections';
@@ -237,166 +238,168 @@ const AdminPage = () => {
   }, [hasRoomForTheSidebar, isClosed, isLoading, mayAdminister]);
 
   const area = (
-    <AdminArea
-      panel={showing}
-      onPanel={(next, search) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: next },
-          ...(search === undefined ? {} : { search }),
-        });
-      }}
-      initialJob={job ?? null}
-      observability={{ ...observability, ...(view === undefined ? {} : { view }) }}
-      onObservabilityChange={(change) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: showing },
-          search: {
-            ...(job === undefined ? {} : { job }),
-            ...mergeObservabilitySearch(observability, change),
-          },
-          replace: true,
-        });
-      }}
-      folder={folder ?? null}
-      catalogue={{ tab: tab ?? 'films', title: title ?? null }}
-      mediaTitle={media ?? (showing === 'media' ? (title ?? null) : null)}
-      webhook={webhook ?? (showing === 'webhooks' ? (title ?? null) : null)}
-      linkedServer={server ?? (showing === 'linking' ? (title ?? null) : null)}
-      onCatalogue={(address) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: 'catalogue' },
-          search: {
-            tab: address.tab,
-            ...(address.title === null ? {} : { title: address.title }),
-          },
-        });
-      }}
-      mediaList={mediaList}
-      onMediaList={(place) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
-          search: {
+    <CrashBoundary key={showing} size="section">
+      <AdminArea
+        panel={showing}
+        onPanel={(next, search) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: next },
+            ...(search === undefined ? {} : { search }),
+          });
+        }}
+        initialJob={job ?? null}
+        observability={{ ...observability, ...(view === undefined ? {} : { view }) }}
+        onObservabilityChange={(change) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: showing },
+            search: {
+              ...(job === undefined ? {} : { job }),
+              ...mergeObservabilitySearch(observability, change),
+            },
+            replace: true,
+          });
+        }}
+        folder={folder ?? null}
+        catalogue={{ tab: tab ?? 'films', title: title ?? null }}
+        mediaTitle={media ?? (showing === 'media' ? (title ?? null) : null)}
+        webhook={webhook ?? (showing === 'webhooks' ? (title ?? null) : null)}
+        linkedServer={server ?? (showing === 'linking' ? (title ?? null) : null)}
+        onCatalogue={(address) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: 'catalogue' },
+            search: {
+              tab: address.tab,
+              ...(address.title === null ? {} : { title: address.title }),
+            },
+          });
+        }}
+        mediaList={mediaList}
+        onMediaList={(place) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: 'media' },
+            search: {
+              ...(mediaView === undefined ? {} : { mediaView }),
+              ...(folder === undefined ? {} : { folder }),
+              ...searchOfList(place),
+            },
+            replace: true,
+          });
+        }}
+        onMediaTitle={(id, place) => {
+          const underneath = {
             ...(mediaView === undefined ? {} : { mediaView }),
             ...(folder === undefined ? {} : { folder }),
-            ...searchOfList(place),
-          },
-          replace: true,
-        });
-      }}
-      onMediaTitle={(id, place) => {
-        const underneath = {
-          ...(mediaView === undefined ? {} : { mediaView }),
-          ...(folder === undefined ? {} : { folder }),
-          ...searchOfList(mediaList),
-        };
+            ...searchOfList(mediaList),
+          };
 
-        void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
-          search:
-            id === null
-              ? underneath
-              : {
-                  ...underneath,
-                  media: id,
-                  ...(place === undefined || place.tab === 'details'
-                    ? {}
-                    : { titleTab: place.tab }),
-                  ...(place?.season === null || place?.season === undefined
-                    ? {}
-                    : { season: place.season }),
-                  ...(place?.episode === null || place?.episode === undefined
-                    ? {}
-                    : { episode: place.episode }),
-                  ...(place?.isSeasonPage === true ? { part: 'season' as const } : {}),
-                },
-        });
-      }}
-      mediaPlace={{
-        tab: titleTab ?? 'details',
-        season: season ?? null,
-        episode: episode ?? null,
-        isSeasonPage: part === 'season',
-      }}
-      onMediaPlace={(place) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
-          search: {
-            ...(mediaView === undefined ? {} : { mediaView }),
-            ...(folder === undefined ? {} : { folder }),
-            ...searchOfList(mediaList),
-            ...(media === undefined ? {} : { media }),
-            ...(place.tab === 'details' ? {} : { titleTab: place.tab }),
-            ...(place.season === null ? {} : { season: place.season }),
-            ...(place.episode === null ? {} : { episode: place.episode }),
-            ...(place.isSeasonPage ? { part: 'season' as const } : {}),
-          },
-          replace:
-            place.episode === (episode ?? null) && place.isSeasonPage === (part === 'season'),
-          resetScroll:
-            place.season !== (season ?? null) ||
-            place.episode !== (episode ?? null) ||
-            place.isSeasonPage !== (part === 'season'),
-        });
-      }}
-      onLinkedServer={(id) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: 'linking' },
-          search: id === null ? {} : { server: id },
-        });
-      }}
-      onWebhook={(id) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: 'webhooks' },
-          search: id === null ? {} : { webhook: id },
-        });
-      }}
-      onOpenFolder={(path) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
-          search: { mediaView: 'folders', folder: path },
-        });
-      }}
-      mediaView={shownMediaView}
-      onMediaView={(view) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
-          search: {
-            ...searchOfList(mediaList),
-            ...(view === 'titles' ? {} : { mediaView: view }),
-          },
-          replace: true,
-        });
-      }}
-      onMediaFolder={(path) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
-          search: {
-            ...searchOfList(mediaList),
-            mediaView: 'folders',
-            ...(path === null ? {} : { folder: path }),
-          },
-          replace: true,
-        });
-      }}
-      onJobChange={(next) => {
-        void go({
-          to: '/admin/$panel',
-          params: { panel: showing },
-          search: { ...observability, ...(next === null ? {} : { job: next }) },
-        });
-      }}
-    />
+          void go({
+            to: '/admin/$panel',
+            params: { panel: 'media' },
+            search:
+              id === null
+                ? underneath
+                : {
+                    ...underneath,
+                    media: id,
+                    ...(place === undefined || place.tab === 'details'
+                      ? {}
+                      : { titleTab: place.tab }),
+                    ...(place?.season === null || place?.season === undefined
+                      ? {}
+                      : { season: place.season }),
+                    ...(place?.episode === null || place?.episode === undefined
+                      ? {}
+                      : { episode: place.episode }),
+                    ...(place?.isSeasonPage === true ? { part: 'season' as const } : {}),
+                  },
+          });
+        }}
+        mediaPlace={{
+          tab: titleTab ?? 'details',
+          season: season ?? null,
+          episode: episode ?? null,
+          isSeasonPage: part === 'season',
+        }}
+        onMediaPlace={(place) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: 'media' },
+            search: {
+              ...(mediaView === undefined ? {} : { mediaView }),
+              ...(folder === undefined ? {} : { folder }),
+              ...searchOfList(mediaList),
+              ...(media === undefined ? {} : { media }),
+              ...(place.tab === 'details' ? {} : { titleTab: place.tab }),
+              ...(place.season === null ? {} : { season: place.season }),
+              ...(place.episode === null ? {} : { episode: place.episode }),
+              ...(place.isSeasonPage ? { part: 'season' as const } : {}),
+            },
+            replace:
+              place.episode === (episode ?? null) && place.isSeasonPage === (part === 'season'),
+            resetScroll:
+              place.season !== (season ?? null) ||
+              place.episode !== (episode ?? null) ||
+              place.isSeasonPage !== (part === 'season'),
+          });
+        }}
+        onLinkedServer={(id) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: 'linking' },
+            search: id === null ? {} : { server: id },
+          });
+        }}
+        onWebhook={(id) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: 'webhooks' },
+            search: id === null ? {} : { webhook: id },
+          });
+        }}
+        onOpenFolder={(path) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: 'media' },
+            search: { mediaView: 'folders', folder: path },
+          });
+        }}
+        mediaView={shownMediaView}
+        onMediaView={(view) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: 'media' },
+            search: {
+              ...searchOfList(mediaList),
+              ...(view === 'titles' ? {} : { mediaView: view }),
+            },
+            replace: true,
+          });
+        }}
+        onMediaFolder={(path) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: 'media' },
+            search: {
+              ...searchOfList(mediaList),
+              mediaView: 'folders',
+              ...(path === null ? {} : { folder: path }),
+            },
+            replace: true,
+          });
+        }}
+        onJobChange={(next) => {
+          void go({
+            to: '/admin/$panel',
+            params: { panel: showing },
+            search: { ...observability, ...(next === null ? {} : { job: next }) },
+          });
+        }}
+      />
+    </CrashBoundary>
   );
 
   const moveTheSections = (

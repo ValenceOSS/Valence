@@ -4,6 +4,7 @@ import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { notify } from '@ValenceUI/notify';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { CrashBoundary } from '@ValenceScreens/components/CrashBoundary/CrashBoundary';
 import { AccountArea } from '@ValenceScreens/components/AccountArea/AccountArea';
 import { AccountWindow } from '@ValenceScreens/components/AccountWindow/AccountWindow';
 import { accountPageDetail } from '@ValenceClient/accounts/accountPageDetail';
@@ -181,13 +182,15 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
       ) : null}
 
       {isWaitingForTheOwner ? null : (
-        <AccountArea
-          user={user}
-          panel={showing}
-          onChanged={readAgain}
-          pluginPages={pluginPages}
-          appPlugins={contributions.data?.apps ?? []}
-        />
+        <CrashBoundary key={showing} size="section">
+          <AccountArea
+            user={user}
+            panel={showing}
+            onChanged={readAgain}
+            pluginPages={pluginPages}
+            appPlugins={contributions.data?.apps ?? []}
+          />
+        </CrashBoundary>
       )}
     </AccountWindow>
   );
