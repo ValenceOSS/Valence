@@ -55,7 +55,7 @@ describe('SetupLinksStep', () => {
   it('makes a week-long link for each new person, offering email only where they have an address', async () => {
     renderInAnAddress(<SetupLinksStep run={RUN} onFinish={vi.fn()} />);
 
-    expect(await screen.findByText('http://valence/setup/old')).toBeVisible();
+    expect(await screen.findByDisplayValue('http://valence/setup/old')).toBeVisible();
     expect(makeImportSetupLinks).toHaveBeenCalledWith('run', 7);
     expect(screen.getAllByRole('button', { name: /Send by email/ })).toHaveLength(1);
 

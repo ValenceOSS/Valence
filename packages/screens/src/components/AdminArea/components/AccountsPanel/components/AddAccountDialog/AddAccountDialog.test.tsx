@@ -64,7 +64,7 @@ describe('AddAccountDialog', () => {
 
     expect(inviteAccount).toHaveBeenCalledWith({ name: 'Ada', lifetimeDays: 30 });
     expect(told.onAdded).toHaveBeenCalled();
-    expect(await screen.findByText(LINK.url)).toBeInTheDocument();
+    expect(await screen.findByDisplayValue(LINK.url)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Send by email/ })).not.toBeInTheDocument();
   });
 
