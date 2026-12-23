@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Logo } from '@ValenceUI/Logo';
 import { liquidSpring, stillTransition, easeOut } from '@ValenceUI/animations/reveal';
 import type { WelcomeToValenceProps } from './WelcomeToValence.types';
@@ -47,50 +45,52 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
   const move = prefersReducedMotion === true ? stillTransition : liquidSpring;
 
   const rises = (delay: number) => ({
-    initial: { opacity: 0, y: prefersReducedMotion === true ? 0 : 12 },
+    initial: { opacity: 0, y: prefersReducedMotion === true ? 0 : 18 },
     animate: isLeaving
       ? { opacity: 0, y: prefersReducedMotion === true ? 0 : -8 }
       : { opacity: 1, y: 0 },
     transition: isLeaving
       ? { duration: 0.2, ease: easeOut }
-      : { delay, duration: 0.6, ease: 'easeOut' as const },
+      : { delay, duration: 0.6, ease: [0.23, 1, 0.32, 1] as const },
   });
 
   return (
     <div
       role="status"
-      className="flex min-h-svh flex-col items-center justify-center gap-7 px-6 text-center"
+      className="flex min-h-svh flex-col justify-end gap-7 px-[clamp(1.5rem,6vw,6rem)] pt-16 pb-[clamp(2.5rem,10vh,6rem)]"
     >
       <motion.span
         layoutId={MARKS_PLACE}
         initial={{ opacity: 0, scale: prefersReducedMotion === true ? 1 : 0.86 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, ease: 'easeOut', layout: move }}
-        className="flex items-center"
+        className="flex items-center self-start"
       >
-        <Logo size={96} isSolid label={name} />
+        <Logo size={72} isSolid label={name} />
       </motion.span>
 
-      <motion.div {...rises(0.35)} className="flex flex-col items-center gap-3">
-        <h1 className="bg-gradient-to-br from-text via-text to-accent bg-clip-text text-[clamp(2rem,6vw,3.25rem)] font-semibold tracking-[-0.04em] text-transparent">
+      <motion.div {...rises(0.35)} className="flex max-w-3xl flex-col items-start gap-4">
+        <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
           {say('common.welcomeToName', { name })}
         </h1>
 
-        <p className="max-w-sm text-base text-text-muted">
+        <p className="max-w-md text-base text-muted">
           {say('screens.welcomeToValence.youAreAllSetYouCanChange')}
         </p>
       </motion.div>
 
       {children === undefined ? null : (
-        <motion.div {...rises(0.5)} className="w-full max-w-md text-start">
+        <motion.div {...rises(0.5)} className="w-full max-w-md">
           {children}
         </motion.div>
       )}
 
       <motion.div {...rises(children === undefined ? 0.6 : 0.75)}>
         <Button
-          variant="glossy"
+          variant="primary"
           size="lg"
+          shape="pill"
+          morph={false}
           disabled={isLeaving}
           onClick={() => {
             setIsLeaving(true);
@@ -102,7 +102,6 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
           }}
         >
           {say('screens.welcomeToValence.startWatching')}
-          <Icon of={ChevronRightIcon} size={18} />
         </Button>
       </motion.div>
     </div>
