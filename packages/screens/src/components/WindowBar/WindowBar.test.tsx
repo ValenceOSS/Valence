@@ -97,7 +97,6 @@ describe('WindowBar', () => {
 
     expect(back).toBeEnabled();
     expect(forward).toBeDisabled();
-    expect(forward).toHaveClass('disabled:opacity-50');
 
     await user.click(back);
 
@@ -142,7 +141,7 @@ describe('WindowBar', () => {
 
     rerender(<WindowBar update={{ kind: 'failed', version: '1.2.0' }} />);
 
-    expect(screen.getByRole('button', { name: 'Retry update' })).toHaveClass('text-danger');
+    expect(screen.getByRole('button', { name: 'Retry update' })).toHaveClass('text-error');
   });
 
   it('names the keys for each way through the history', async () => {

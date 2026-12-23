@@ -1,5 +1,5 @@
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import {
   Copy as RestoreIcon,
   Minus as MinimiseIcon,
@@ -19,7 +19,11 @@ const STROKE = 1.4;
 
 const CLOSE_GLYPH = 17;
 
-const BLOCK = 'w-[2.875rem] self-stretch';
+const BLOCK =
+  'flex h-auto w-[2.875rem] items-center justify-center self-stretch rounded-none text-text hover:bg-wash-hover active:bg-wash';
+
+const CLOSE =
+  'flex h-auto w-[2.875rem] items-center justify-center self-stretch rounded-none text-text hover:bg-error hover:text-error-on active:bg-error/85';
 
 /**
  * Minimise, maximise and close, drawn by the page at the right of the window bar on Windows and
@@ -36,12 +40,12 @@ const BLOCK = 'w-[2.875rem] self-stretch';
  */
 const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: WindowControlsProps) => (
   <div data-slot="window-controls" className="flex items-center self-stretch">
-    <span aria-hidden className="mx-1 h-4 w-px bg-[var(--surface-line)]" />
+    <span aria-hidden className="mx-1 h-4 w-px bg-line" />
 
     <Button
-      variant="windowControl"
-      size="none"
-      label={say('screens.windowBar.minimise')}
+      variant="plain"
+      tooltip={false}
+      aria-label={say('screens.windowBar.minimise')}
       onClick={onMinimise}
       className={BLOCK}
     >
@@ -49,9 +53,11 @@ const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: Window
     </Button>
 
     <Button
-      variant="windowControl"
-      size="none"
-      label={isMaximised ? say('screens.windowBar.restoreDown') : say('screens.windowBar.maximise')}
+      variant="plain"
+      tooltip={false}
+      aria-label={
+        isMaximised ? say('screens.windowBar.restoreDown') : say('screens.windowBar.maximise')
+      }
       onClick={onMaximise}
       className={BLOCK}
     >
@@ -64,11 +70,11 @@ const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: Window
     </Button>
 
     <Button
-      variant="windowClose"
-      size="none"
-      label={say('common.close')}
+      variant="plain"
+      tooltip={false}
+      aria-label={say('common.close')}
       onClick={onClose}
-      className={BLOCK}
+      className={CLOSE}
     >
       <Icon of={CloseIcon} size={CLOSE_GLYPH} weight={STROKE} className="size-[1.0625rem]" />
     </Button>
