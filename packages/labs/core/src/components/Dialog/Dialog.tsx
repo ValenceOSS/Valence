@@ -1,14 +1,15 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { DialogProps } from './Dialog.types';
 import { cn } from '@ValenceLabs/core/functions/cn';
+import { coverPage } from '@ValenceLabs/core/functions/coverPage';
 import { dialogBackdropStyles } from './dialogBackdropStyles';
 import { dialogFaceStyles } from './dialogFaceStyles';
 import { dialogStyles } from './dialogStyles';
 import { dialogViewportStyles } from './dialogViewportStyles';
 import './dialog.css';
 
-/** A window over the page, framed twice like the app's panels, that fades and grows in and gives focus back where it came from when it closes. */
+/** A window over the page, framed twice like the app's panels, that fades and grows in, holds the page still while it is open and gives focus back where it came from when it closes. */
 const Dialog = ({
   open,
   onOpenChange,
@@ -31,6 +32,13 @@ const Dialog = ({
     },
     [edge],
   );
+  useEffect(() => {
+    if (!open || container !== undefined) {
+      return undefined;
+    }
+
+    return coverPage();
+  }, [open, container]);
   return (
     <BaseDialog.Root
       open={open}

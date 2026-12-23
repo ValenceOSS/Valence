@@ -1,6 +1,5 @@
 import { Download, Heart, Play, Share } from '@keyline-icons/react';
 import { ActionBar } from '@ValenceUI/ActionBar';
-import { BackToTop } from '@ValenceUI/BackToTop';
 import { Button } from '@ValenceUI/Button';
 import { HistoryArrows } from '@ValenceUI/HistoryArrows';
 import { SidebarToggle } from '@ValenceUI/SidebarToggle';
@@ -141,12 +140,6 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           Read the <Link href="https://docs.getvalence.app">documentation</Link> to set it up.
         </p>
       ),
-    },
-  ],
-  BackToTop: [
-    {
-      title: 'Appears once the page is scrolled',
-      render: () => <BackToTop className="static" />,
     },
   ],
   FilePicker: [

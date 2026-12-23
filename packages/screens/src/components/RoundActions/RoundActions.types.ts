@@ -1,12 +1,26 @@
-import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
-type RoundAction = ActionBarAction;
+type RoundActionChoice = {
+  id: string;
+  label: string;
+  onChoose: () => void;
+};
+
+type RoundAction = {
+  id: string;
+  label: string;
+  icon: Glyph;
+  isChosen?: boolean;
+  isDisabled?: boolean;
+  isBusy?: boolean;
+  onChoose: () => void;
+  choices?: readonly RoundActionChoice[];
+};
 
 type RoundActionsProps = {
   label: string;
   actions: readonly RoundAction[];
-  isCompact?: boolean;
   className?: string;
 };
 
-export type { RoundAction, RoundActionsProps };
+export type { RoundAction, RoundActionChoice, RoundActionsProps };

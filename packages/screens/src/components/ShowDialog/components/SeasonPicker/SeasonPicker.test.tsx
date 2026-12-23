@@ -52,7 +52,9 @@ describe('SeasonPicker', () => {
 
     await user.click(screen.getByRole('button', { name: 'Season' }));
 
-    expect(await screen.findByText('Not in any library')).toBeInTheDocument();
+    expect(await screen.findByRole('menuitemradio', { name: /Season 10/ })).toHaveTextContent(
+      'Not in any library',
+    );
   });
 
   it('names the specials by their own name, and chooses them as null', async () => {

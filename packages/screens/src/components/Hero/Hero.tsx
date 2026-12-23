@@ -25,6 +25,7 @@ import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPrevi
 import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
 import { PageDots } from '@ValenceUI/PageDots';
 import { useIsPageCovered } from '@ValenceUI/useIsPageCovered';
+import { useIsPageCovered as useIsPageCoveredByLabs } from '@ValenceLabs/core/functions/useIsPageCovered';
 import type { HeroProps } from './Hero.types';
 import { say } from '@ValenceI18n/say';
 import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
@@ -100,7 +101,8 @@ const Hero = ({
   const [isPointedAt, setIsPointedAt] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
 
-  const isCovered = useIsPageCovered();
+  const isCoveredByLabs = useIsPageCoveredByLabs();
+  const isCovered = useIsPageCovered() || isCoveredByLabs;
   const prefersReducedMotion = useReducedMotionConfig();
   const isStopped = prefersReducedMotion === true;
   const isHeld = isPointedAt || isFocused || isCovered || isStopped;

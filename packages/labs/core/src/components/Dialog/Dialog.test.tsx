@@ -1,13 +1,33 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
 import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
 import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
 import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { forgetPageCovers } from '@ValenceLabs/core/functions/forgetPageCovers';
+import { isPageCovered } from '@ValenceLabs/core/functions/isPageCovered';
+
+afterEach(forgetPageCovers);
 
 describe('Dialog', () => {
+  it('holds the page still while it is open over it, and lets it go once it closes', () => {
+    const { rerender } = render(
+      <Dialog open onOpenChange={vi.fn()}>
+        <DialogContent>Inside</DialogContent>
+      </Dialog>,
+    );
+    expect(isPageCovered()).toBe(true);
+
+    rerender(
+      <Dialog open={false} onOpenChange={vi.fn()}>
+        <DialogContent>Inside</DialogContent>
+      </Dialog>,
+    );
+    expect(isPageCovered()).toBe(false);
+  });
+
   it('opens named by its title and described by its subtitle', () => {
     render(
       <Dialog open onOpenChange={() => undefined}>

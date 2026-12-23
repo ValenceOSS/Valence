@@ -62,7 +62,6 @@
         "./packages/ui/src/components/AnimatedIcon/AnimatedIcon.types.ts"
       ],
       "@ValenceUI/BackdropScrim": ["./packages/ui/src/components/BackdropScrim/BackdropScrim.tsx"],
-      "@ValenceUI/BackToTop": ["./packages/ui/src/components/BackToTop/BackToTop.tsx"],
       "@ValenceUI/Badge": ["./packages/ui/src/components/Badge/Badge.tsx"],
       "@ValenceUI/Badge.types": ["./packages/ui/src/components/Badge/Badge.types.ts"],
       "@ValenceUI/Breadcrumbs": ["./packages/ui/src/components/Breadcrumbs/Breadcrumbs.tsx"],
@@ -199,7 +198,6 @@
         "./packages/ui/src/components/DiscordStatusCard/DiscordStatusCard.types.ts"
       ],
       "@ValenceUI/TimeField": ["./packages/ui/src/components/TimeField/TimeField.tsx"],
-      "@ValenceUI/TomatoMark": ["./packages/ui/src/components/TomatoMark/TomatoMark.tsx"],
       "@ValenceUI/ToneMark": ["./packages/ui/src/components/ToneMark/ToneMark.tsx"],
       "@ValenceUI/ToneMark.types": ["./packages/ui/src/components/ToneMark/ToneMark.types.ts"],
       "@ValenceUI/AgeRating.types": ["./packages/ui/src/components/AgeRating/AgeRating.types.ts"],
@@ -538,7 +536,6 @@
       "@ValenceUI/thePageScroller": ["./packages/ui/src/functions/thePageScroller.ts"],
       "@ValenceUI/usePageScroll": ["./packages/ui/src/functions/usePageScroll.ts"],
       "@ValenceUI/cn": ["./packages/ui/src/functions/cn.ts"],
-      "@ValenceUI/useHasScrolledPast": ["./packages/ui/src/functions/useHasScrolledPast.ts"],
       "@ValenceUI/useMatchesMedia": ["./packages/ui/src/functions/useMatchesMedia.ts"],
       "@ValenceUI/scrollMarginIn": ["./packages/ui/src/functions/scrollMarginIn.ts"],
       "@ValenceUI/heldBelow": ["./packages/ui/src/functions/heldBelow.ts"],

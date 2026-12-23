@@ -58,6 +58,22 @@ describe('PlayWithRestart', () => {
     expect(shuffle.className).toContain('rounded-e-[0.875rem]');
   });
 
+  it('joins its rounded glass segments to the play button of a title page by a hairline', () => {
+    render(
+      <PlayWithRestart size="pill" onStartAgain={vi.fn()} onShuffle={vi.fn()}>
+        <span>Resume</span>
+      </PlayWithRestart>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Start again' })).toHaveAttribute(
+      'data-variant',
+      'glass',
+    );
+    expect(screen.getByRole('button', { name: 'Shuffle episodes' }).className).not.toContain(
+      'rounded-e-[4px]',
+    );
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(PlayWithRestart.displayName).toBe('PlayWithRestart');
   });

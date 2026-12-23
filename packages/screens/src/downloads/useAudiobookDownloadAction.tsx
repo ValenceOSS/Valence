@@ -1,6 +1,5 @@
 import { CircleArrowDown as CircleArrowDownIcon } from '@keyline-icons/react';
 import { CircleArrowDown as CircleArrowDownFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
 import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
 import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
 import { keptListeningOf } from '@ValenceClient/downloads/keptListeningOf';
@@ -8,7 +7,7 @@ import { standingOfKeptListening } from '@ValenceClient/downloads/standingOfKept
 import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
 import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
+import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundActions.types';
 import type { BookDetail } from '@ValenceContracts/schemas/Book';
 import { say } from '@ValenceI18n/say';
 
@@ -19,7 +18,7 @@ import { say } from '@ValenceI18n/say';
  * @param detail - The book, where it has been read and can be heard.
  * @returns The action, or nothing where this client keeps no files or the book cannot be heard.
  */
-const useAudiobookDownloadAction = (detail: BookDetail | null): ActionBarAction | null => {
+const useAudiobookDownloadAction = (detail: BookDetail | null): RoundAction | null => {
   const shelf = useKeptListening();
 
   if (detail === null || detail.book.hasAudio !== true || !canKeepFiles()) {
@@ -36,7 +35,7 @@ const useAudiobookDownloadAction = (detail: BookDetail | null): ActionBarAction 
     return {
       id: 'download',
       label: say('common.download'),
-      icon: <Icon of={CircleArrowDownIcon} size={18} />,
+      icon: CircleArrowDownIcon,
       onChoose: keep,
     };
   }
@@ -48,7 +47,7 @@ const useAudiobookDownloadAction = (detail: BookDetail | null): ActionBarAction 
   return {
     id: 'download',
     label: description.says,
-    icon: <Icon of={CircleArrowDownFilledIcon} size={18} />,
+    icon: CircleArrowDownFilledIcon,
     onChoose: () => {},
     choices: [
       ...(description.next === 'remove'

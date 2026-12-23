@@ -94,6 +94,13 @@ describe('MediaTile', () => {
     expect(container.querySelectorAll('[data-shine]')).toHaveLength(1);
   });
 
+  it('stands still with nothing to press when given neither a press nor an address', () => {
+    render(<MediaTile title="Ana de Armas" subtitle="Joi" />);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.getByText('Ana de Armas')).toBeTruthy();
+  });
+
   it('has a display name', () => {
     expect(MediaTile.displayName).toBe('MediaTile');
   });

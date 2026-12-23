@@ -1,4 +1,4 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import fresh from '@ValenceRatings/rotten-tomatoes-fresh.png';
 import rotten from '@ValenceRatings/rotten-tomatoes-rotten.png';
 import { isFreshTomato } from '@ValenceCore/functions/isFreshTomato';

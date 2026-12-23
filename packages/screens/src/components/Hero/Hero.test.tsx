@@ -3,6 +3,8 @@ import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { coverPage, forgetPageCovers } from '@ValenceUI/pageCover';
+import { coverPage as coverPageWithLabs } from '@ValenceLabs/core/functions/coverPage';
+import { forgetPageCovers as forgetLabsPageCovers } from '@ValenceLabs/core/functions/forgetPageCovers';
 import { MotionConfig } from 'motion/react';
 import { Hero } from './Hero';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
@@ -89,6 +91,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.useRealTimers();
   forgetPageCovers();
+  forgetLabsPageCovers();
 });
 
 /**
@@ -205,6 +208,14 @@ describe('Hero', () => {
 
   it('holds the featured clip still while something is standing over the page', () => {
     coverPage();
+
+    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
+
+    expect(previewMock).toHaveBeenCalledWith(expect.objectContaining({ isHeld: true }));
+  });
+
+  it('holds the featured clip still while a labs dialog stands over the page', () => {
+    coverPageWithLabs();
 
     renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
 

@@ -1,11 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { Rail } from '@ValenceUI/Rail';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
+import { CatalogueTile } from '@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useHeldBadges } from '@ValenceScreens/library/useHeldBadges';
-import { describeCatalogueCard } from '@ValenceScreens/components/AskableDialog/describeCatalogueCard';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import { RevealItem } from '@ValenceUI/RevealItem';
 import { useLikeThis } from '@ValenceClient/library/useLikeThis';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
 import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
@@ -58,46 +55,31 @@ const LikeThisShelf = ({
 
   return (
     <DialogSection>
-      <Rail
-        title={say('common.moreLikeThis')}
-        sizesCards
-        cards="portrait"
-        hasArrows={false}
-        look={isOpen ? 'title' : 'section'}
-        className="px-0"
-      >
-        {alike.map((media, at) => (
-          <RevealItem key={media.id} index={at} className="shrink-0 snap-start">
-            <RailCard
-              growsOnHover={false}
-              media={media}
-              shape="poster"
-              isSeries={media.seriesId !== null}
-              onPlay={onPlay}
-              onInspect={onInspect}
-              onOpenShow={onOpenShow}
-              {...(onAsk === undefined ? {} : { badges: heldBadgesOf(media.libraryId) })}
-            />
-          </RevealItem>
+      <Rail title={say('common.moreLikeThis')} cards="poster" look={isOpen ? 'title' : 'section'}>
+        {alike.map((media) => (
+          <RailCard
+            key={media.id}
+            growsOnHover={false}
+            media={media}
+            shape="poster"
+            isSeries={media.seriesId !== null}
+            onPlay={onPlay}
+            onInspect={onInspect}
+            onOpenShow={onOpenShow}
+            {...(onAsk === undefined ? {} : { badges: heldBadgesOf(media.libraryId) })}
+          />
         ))}
 
-        {fromCatalogue.map((title, at) => (
-          <RevealItem
-            key={`${title.kind}:${title.id}`}
-            index={alike.length + at}
-            className="shrink-0 snap-start"
-          >
-            <MediaCard
-              title={title.title}
-              subtitle={title.year?.toString() ?? ''}
-              badges={describeCatalogueCard(title).badges}
-              {...(title.posterUrl === null ? {} : { imageUrl: title.posterUrl })}
-              onSelect={() => {
-                onAsk?.(askingOf(title));
-              }}
-            />
-          </RevealItem>
-        ))}
+        {onAsk === undefined
+          ? null
+          : fromCatalogue.map((title) => (
+              <CatalogueTile
+                key={`${title.kind}:${title.id}`}
+                title={title}
+                subtitle={title.year?.toString() ?? ''}
+                onAsk={onAsk}
+              />
+            ))}
       </Rail>
     </DialogSection>
   );

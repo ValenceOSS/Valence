@@ -9,7 +9,7 @@ const ratingStyles = cva(
         md: '',
         lg: '[--g:4px] [--s:30px]',
       },
-      readOnly: { true: 'relative', false: '' },
+      readOnly: { true: 'relative', false: '-mx-[3px]' },
     },
   },
 );

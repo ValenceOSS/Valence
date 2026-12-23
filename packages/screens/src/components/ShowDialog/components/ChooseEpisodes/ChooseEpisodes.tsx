@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
 import type { ChooseEpisodesProps } from './ChooseEpisodes.types';
 import { say } from '@ValenceI18n/say';
@@ -56,53 +58,63 @@ const ChooseEpisodes = ({
   return (
     <Dialog
       label={say('screens.showDialog.chooseEpisodes.chooseEpisodesOfTitle', { title })}
-      isOpen={isOpen}
-      onClose={close}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
     >
-      <DialogTitle title={say('common.chooseEpisodes')} detail={title} />
+      <DialogHeader closeLabel={say('common.close')}>
+        <DialogTitle>{say('common.chooseEpisodes')}</DialogTitle>
+        <DialogSubtitle>{title}</DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-6">
-        {seasons.map((season) => {
-          const open = season.episodes
-            .filter((episode) => !held.has(episode.id))
-            .map((episode) => episode.id);
-          const chosen = open.filter((id) => picked.has(id)).length;
+      <DialogContent>
+        <div className="flex flex-col gap-6">
+          {seasons.map((season) => {
+            const open = season.episodes
+              .filter((episode) => !held.has(episode.id))
+              .map((episode) => episode.id);
+            const chosen = open.filter((id) => picked.has(id)).length;
 
-          return (
-            <section key={season.seasonNumber ?? 'other'} className="flex flex-col gap-2">
-              <Checkbox
-                label={nameSeason(season.seasonNumber)}
-                checked={open.length > 0 && chosen === open.length}
-                isMixed={chosen > 0 && chosen < open.length}
-                disabled={open.length === 0}
-                onCheckedChange={(isOn) => {
-                  flip(open, isOn);
-                }}
-                className="font-medium"
-              />
+            return (
+              <section key={season.seasonNumber ?? 'other'} className="flex flex-col gap-2">
+                <Checkbox
+                  label={nameSeason(season.seasonNumber)}
+                  checked={open.length > 0 && chosen === open.length}
+                  indeterminate={chosen > 0 && chosen < open.length}
+                  disabled={open.length === 0}
+                  onCheckedChange={(isOn) => {
+                    flip(open, isOn);
+                  }}
+                />
 
-              <ul className="flex flex-col gap-1 ps-6">
-                {season.episodes.map((episode) => (
-                  <li key={episode.id}>
-                    <Checkbox
-                      label={`${episode.episodeNumber === null || episode.episodeNumber === undefined ? '' : `${episode.episodeNumber.toString()}. `}${episode.title}`}
-                      {...(held.has(episode.id) ? { description: say('common.onThisDevice') } : {})}
-                      checked={picked.has(episode.id)}
-                      disabled={held.has(episode.id)}
-                      onCheckedChange={(isOn) => {
-                        flip([episode.id], isOn);
-                      }}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+                <ul className="flex flex-col gap-1 ps-6">
+                  {season.episodes.map((episode) => (
+                    <li key={episode.id}>
+                      <Checkbox
+                        label={`${episode.episodeNumber === null || episode.episodeNumber === undefined ? '' : `${episode.episodeNumber.toString()}. `}${episode.title}`}
+                        {...(held.has(episode.id)
+                          ? { description: say('common.onThisDevice') }
+                          : {})}
+                        checked={picked.has(episode.id)}
+                        disabled={held.has(episode.id)}
+                        onCheckedChange={(isOn) => {
+                          flip([episode.id], isOn);
+                        }}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: close }}
+        dismiss={{ label: say('common.cancel'), onChoose: close }}
         confirm={{
           label:
             picked.size === 0
@@ -112,7 +124,7 @@ const ChooseEpisodes = ({
                 : say('screens.showDialog.chooseEpisodes.downloadSizeEpisodes', {
                     size: picked.size.toString(),
                   }),
-          isDisabled: picked.size === 0,
+          disabled: picked.size === 0,
           onChoose: () => {
             const ids = [...picked];
 

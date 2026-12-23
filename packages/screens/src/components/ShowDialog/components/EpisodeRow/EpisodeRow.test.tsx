@@ -91,7 +91,7 @@ describe('EpisodeRow', () => {
     expect(screen.queryByRole('img', { name: 'Watched' })).not.toBeInTheDocument();
   });
 
-  it('offers to mark an unwatched episode as watched, as a confirming mark alone', async () => {
+  it('offers to mark an unwatched episode as watched, as a primary mark alone', async () => {
     const user = userEvent.setup();
     const onMarkWatched = vi.fn();
 
@@ -100,7 +100,7 @@ describe('EpisodeRow', () => {
     const mark = screen.getByRole('button', { name: "Mark Yuki's World as watched" });
 
     expect(mark.textContent).toBe('');
-    expect(mark).toHaveClass('bg-[var(--color-confirm)]');
+    expect(mark).toHaveAttribute('data-variant', 'primary');
 
     await user.click(mark);
 
@@ -123,7 +123,7 @@ describe('EpisodeRow', () => {
     const mark = screen.getByRole('button', { name: "Mark Yuki's World as unwatched" });
 
     expect(mark.textContent).toBe('');
-    expect(mark).not.toHaveClass('bg-[var(--color-confirm)]');
+    expect(mark).not.toHaveAttribute('data-variant', 'primary');
 
     await user.click(mark);
 
@@ -135,11 +135,11 @@ describe('EpisodeRow', () => {
       <EpisodeRow episode={episode} watchedFraction={0.25} onPlay={vi.fn()} />,
     );
 
-    expect(screen.getByRole('img', { name: '25% watched' })).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: '25% watched' })).toBeInTheDocument();
 
     rerender(<EpisodeRow episode={episode} watchedFraction={0} onPlay={vi.fn()} />);
 
-    expect(screen.queryByRole('img', { name: /% watched/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('progressbar', { name: /% watched/ })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

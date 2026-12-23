@@ -17,7 +17,6 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { StatusMark } from '@ValenceUI/StatusMark';
 import { StatusRing } from '@ValenceUI/StatusRing';
 import { StepTrail } from '@ValenceUI/StepTrail';
-import { TomatoMark } from '@ValenceUI/TomatoMark';
 import { ToneMark } from '@ValenceUI/ToneMark';
 import { WatchedBar } from '@ValenceUI/WatchedBar';
 import { ROLE_COLOURS } from '@ValenceUI/tokens/roleColours';
@@ -202,17 +201,6 @@ const FEEDBACK_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           <AgeRating certification="15" region="GB" />
           <AgeRating certification="PG-13" region="US" />
           <AgeRating certification="R" region="US" size="md" />
-        </div>
-      ),
-    },
-  ],
-  TomatoMark: [
-    {
-      title: 'Fresh and rotten',
-      render: () => (
-        <div className="flex items-center gap-3">
-          <TomatoMark score={92} />
-          <TomatoMark score={31} />
         </div>
       ),
     },

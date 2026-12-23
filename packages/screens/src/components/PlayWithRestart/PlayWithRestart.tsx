@@ -17,7 +17,8 @@ import type { PlayWithRestartProps } from './PlayWithRestart.types';
  * @param onShuffle - Told to play its episodes in a random order, where it is a programme.
  * @param more - Draws the square at the end, such as a menu of what else can be done, given the
  *   classes that shape it to the end of the control.
- * @param size - How large it is drawn: large under a title's artwork, smaller in a card.
+ * @param size - How large it is drawn: large under a title's artwork, smaller in a card, or
+ *   joined by a hairline to the labs play button a title page draws, each a rounded labs glass button.
  */
 const PlayWithRestart = ({
   children,
@@ -26,6 +27,40 @@ const PlayWithRestart = ({
   more,
   size = 'lg',
 }: PlayWithRestartProps) => {
+  if (size === 'pill') {
+    return (
+      <div className="flex w-full items-center gap-[3px] [&>.v-btn.v-btn]:rounded-s-[8px] [&>.v-btn.v-btn:not(:last-child)]:rounded-e-[8px]">
+        <div className="min-w-0 flex-1 [&>*]:w-full [&_.v-btn.v-btn]:rounded-e-[8px]">
+          {children}
+        </div>
+
+        {onStartAgain === undefined ? null : (
+          <Button
+            variant="glass"
+            size="lg"
+            morph={false}
+            icon={RotateCcwIcon}
+            label={say('common.startAgain')}
+            onClick={onStartAgain}
+          />
+        )}
+
+        {onShuffle === undefined ? null : (
+          <Button
+            variant="glass"
+            size="lg"
+            morph={false}
+            icon={ShuffleIcon}
+            label={say('common.shuffleEpisodes')}
+            onClick={onShuffle}
+          />
+        )}
+
+        {more?.('')}
+      </div>
+    );
+  }
+
   const square = cn(
     'flex shrink-0 items-center justify-center p-0 [&&]:rounded-s-[4px]',
     size === 'lg' ? 'h-[3.25rem] w-14 [&_.v-ic]:size-5' : 'h-10 w-11 [&_.v-ic]:size-[17px]',

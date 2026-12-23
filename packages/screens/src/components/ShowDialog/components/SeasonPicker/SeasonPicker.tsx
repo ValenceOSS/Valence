@@ -1,7 +1,11 @@
 import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import type { SeasonPickerProps } from './SeasonPicker.types';
 import { say } from '@ValenceI18n/say';
 
@@ -22,29 +26,31 @@ const SeasonPicker = ({ seasons, value, onChange }: SeasonPickerProps) => {
   };
 
   return (
-    <OptionMenu
-      label={say('common.season')}
-      triggerShape="segment"
-      align="end"
-      trigger={
-        <>
-          {nameSeason(value)}
-          <Icon of={ChevronDownIcon} size={14} tone="muted" className="shrink-0" />
-        </>
-      }
-      groups={[
-        {
-          name: say('common.season'),
-          options: seasons.map((one) => ({
-            id: idOf(one.seasonNumber),
-            label: nameSeason(one.seasonNumber),
-            ...(one.isHeld ? {} : { detail: say('common.notInTheLibrary') }),
-          })),
-          selectedId: idOf(value),
-          onSelect: choose,
-        },
-      ]}
-    />
+    <Button variant="secondary" aria-label={say('common.season')}>
+      {nameSeason(value)}
+      <Icon
+        of={ChevronDownIcon}
+        size={16}
+        tone="muted"
+        className="flex-none transition-[rotate] duration-200 ease-(--ease-out) in-data-popup-open:rotate-180 motion-reduce:transition-none"
+      />
+      <ButtonMenu align="end">
+        <DropdownGroup label={say('common.season')}>
+          <DropdownRadioGroup value={idOf(value)} onValueChange={choose}>
+            {seasons.map((one) => (
+              <DropdownRadioItem
+                key={idOf(one.seasonNumber)}
+                value={idOf(one.seasonNumber)}
+                {...(one.isHeld ? {} : { detail: say('common.notInTheLibrary') })}
+                closeOnClick
+              >
+                {nameSeason(one.seasonNumber)}
+              </DropdownRadioItem>
+            ))}
+          </DropdownRadioGroup>
+        </DropdownGroup>
+      </ButtonMenu>
+    </Button>
   );
 };
 

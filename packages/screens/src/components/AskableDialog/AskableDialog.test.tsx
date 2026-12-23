@@ -737,7 +737,7 @@ describe('AskableDialog', () => {
     const first = await screen.findByRole('switch', { name: 'Season 1' });
 
     await waitFor(() => {
-      expect(first).toBeDisabled();
+      expect(first).toHaveAttribute('aria-disabled', 'true');
     });
     expect(screen.getByRole('button', { name: 'Add seasons' })).toBeDisabled();
 
@@ -1046,8 +1046,10 @@ describe('AskableDialog', () => {
     );
     open('book:21277329');
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Request here' }));
-    await userEvent.click(await screen.findByRole('menuitem', { name: 'Audiobook' }));
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
+
+    await user.click(await screen.findByRole('button', { name: 'Request here' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Audiobook' }));
 
     await waitFor(() => {
       expect(askForMedia).toHaveBeenCalledWith({
