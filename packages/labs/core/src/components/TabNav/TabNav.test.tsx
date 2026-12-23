@@ -106,4 +106,38 @@ describe('TabNav', () => {
     await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Year' }));
     expect(onSort).toHaveBeenCalledWith('year');
   });
+
+  it('shows each choice with its face, setting nested choices in under the one they belong to', async () => {
+    render(
+      <TabNav
+        label="Main"
+        value="films"
+        items={[
+          {
+            value: 'films',
+            label: 'Films',
+            href: '/films',
+            choices: {
+              label: 'Film library',
+              value: 'all',
+              onValueChange: vi.fn(),
+              options: [
+                { value: 'all', label: 'All films' },
+                {
+                  value: 'here',
+                  label: 'Kept here',
+                  face: <span data-testid="face" />,
+                  nested: true,
+                },
+              ],
+            },
+          },
+        ]}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Films/u }));
+    const kept = await screen.findByRole('menuitemradio', { name: 'Kept here' });
+    expect(kept).toContainElement(screen.getByTestId('face'));
+    expect(screen.getByTestId('face').parentElement).toHaveClass('ps-4');
+  });
 });

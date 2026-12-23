@@ -73,7 +73,10 @@ const TabNav = ({
             >
               {options.map((o) => (
                 <DropdownRadioItem key={o.value} value={o.value}>
-                  {o.label}
+                  <span className={cn('flex items-center gap-2', o.nested ? 'ps-4' : '')}>
+                    {o.face}
+                    {o.label}
+                  </span>
                 </DropdownRadioItem>
               ))}
             </DropdownRadioGroup>

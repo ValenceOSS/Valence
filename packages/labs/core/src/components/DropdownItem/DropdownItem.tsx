@@ -72,6 +72,8 @@ const DropdownItem = ({
       data-tone={tone}
       data-shortcut={shortcut ? shortcutKey(shortcut) : undefined}
       aria-keyshortcuts={shortcut ? ariaShortcut(shortcut) : undefined}
+      data-current={current || undefined}
+      aria-current={current ? 'true' : undefined}
     >
       {face}
     </Menu.Item>

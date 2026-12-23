@@ -39,7 +39,13 @@ export type { TabListProps, TabPanelProps, TabProps, TabsProps };
 
 type TabNavChoices = {
   label: string;
-  options: readonly { value: string; label: string; group?: string | undefined }[];
+  options: readonly {
+    value: string;
+    label: string;
+    group?: string | undefined;
+    face?: ReactNode | undefined;
+    nested?: boolean | undefined;
+  }[];
   value: string;
   onValueChange: (value: string) => void;
 };

@@ -30,6 +30,21 @@ describe('DropdownItem', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it('marks the one in force among choices that go nowhere', async () => {
+    render(
+      <Menu>
+        <DropdownItem current>Sam</DropdownItem>
+        <DropdownItem>Alex</DropdownItem>
+      </Menu>,
+    );
+    await open();
+    expect(await screen.findByRole('menuitem', { name: 'Sam' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByRole('menuitem', { name: 'Alex' })).not.toHaveAttribute('aria-current');
+  });
+
   it('shows its shortcut', async () => {
     render(
       <Menu>
