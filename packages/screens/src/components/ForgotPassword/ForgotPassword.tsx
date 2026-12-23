@@ -1,21 +1,21 @@
 import { useState } from 'react';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { z } from 'zod';
 import {
   MailCheck as MailCheckIcon,
   TriangleAlert as TriangleAlertIcon,
-  X as XIcon,
 } from '@keyline-icons/react/fill';
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
 import { askForPasswordReset } from '@ValenceClient/session/askForPasswordReset';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Form } from '@ValenceUI/Form';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
 import type { ForgotPasswordProps } from './ForgotPassword.types';
 import { say } from '@ValenceI18n/say';
 
@@ -64,18 +64,10 @@ const ForgotPassword = ({ initialIdentifier = '', canReset = true }: ForgotPassw
     setIsAsked(false);
   };
 
-  const closeButton = (
-    <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={close}>
-      <Icon of={XIcon} size={16} />
-    </Button>
-  );
+  const { error: identifierProblem, ...identifier } = form.text('identifier');
 
   if (!canReset) {
-    return (
-      <p className="text-center text-sm text-text-muted">
-        {say('common.askYourServerAdminForANewPassword')}
-      </p>
-    );
+    return <p className="text-sm text-muted">{say('common.askYourServerAdminForANewPassword')}</p>;
   }
 
   return (
@@ -83,6 +75,7 @@ const ForgotPassword = ({ initialIdentifier = '', canReset = true }: ForgotPassw
       <Button
         variant="ghost"
         size="sm"
+        morph={false}
         onClick={() => {
           form.reset({
             identifier: form.values.identifier === '' ? initialIdentifier : form.values.identifier,
@@ -95,66 +88,72 @@ const ForgotPassword = ({ initialIdentifier = '', canReset = true }: ForgotPassw
 
       <Dialog
         label={say('screens.forgotPassword.resetYourPassword')}
-        isOpen={isOpen}
-        onClose={close}
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            close();
+          }
+        }}
       >
         {isAsked ? (
           <>
-            <DialogTitle
-              title={say('screens.forgotPassword.checkYourEmail')}
-              icon={<Icon of={MailCheckIcon} size={24} tone="muted" />}
-            >
-              {closeButton}
-            </DialogTitle>
+            <DialogHeader close closeLabel={say('common.close')}>
+              <DialogTitle>{say('screens.forgotPassword.checkYourEmail')}</DialogTitle>
+            </DialogHeader>
 
             <DialogContent>
-              <p role="status" className="text-sm leading-relaxed text-text-muted">
-                {say('screens.forgotPassword.ifAnAccountMatches')}
-              </p>
+              <div className="flex items-start gap-3">
+                <Icon of={MailCheckIcon} size={22} tone="muted" className="mt-0.5 shrink-0" />
+                <p role="status" className="text-sm leading-relaxed text-muted">
+                  {say('screens.forgotPassword.ifAnAccountMatches')}
+                </p>
+              </div>
             </DialogContent>
 
             <DialogFooter confirm={{ label: say('common.done'), onChoose: close }} />
           </>
         ) : (
-          <>
-            <DialogTitle title={say('screens.forgotPassword.resetYourPassword')}>
-              {closeButton}
-            </DialogTitle>
+          <form
+            noValidate
+            aria-label={say('screens.forgotPassword.resetYourPassword')}
+            className="contents"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void form.submit();
+            }}
+          >
+            <DialogHeader close closeLabel={say('common.close')}>
+              <DialogTitle>{say('screens.forgotPassword.resetYourPassword')}</DialogTitle>
+            </DialogHeader>
 
-            <Form
-              label={say('screens.forgotPassword.resetYourPassword')}
-              onSubmit={form.submit}
-              isDialog
-            >
-              <DialogContent>
-                <div className="flex flex-col gap-4">
-                  <p className="text-sm leading-relaxed text-text-muted">
-                    {say('screens.forgotPassword.valenceWillEmailYouALink')}
-                  </p>
+            <DialogContent>
+              <div className="flex flex-col gap-4">
+                <p className="text-sm leading-relaxed text-muted">
+                  {say('screens.forgotPassword.valenceWillEmailYouALink')}
+                </p>
 
-                  <TextField
-                    label={say('screens.forgotPassword.usernameOrEmail')}
-                    {...form.text('identifier')}
-                    hasFocusOnMount
-                    autoComplete="username"
-                  />
+                <Field
+                  label={say('screens.forgotPassword.usernameOrEmail')}
+                  {...(identifierProblem === undefined ? {} : { error: identifierProblem })}
+                >
+                  <Input {...identifier} autoFocus autoComplete="username" />
+                </Field>
 
-                  {form.problem === null ? null : (
-                    <Callout tone="danger" icon={TriangleAlertIcon} title={form.problem} />
-                  )}
-                </div>
-              </DialogContent>
+                {form.problem === null ? null : (
+                  <Alert tone="error" icon={TriangleAlertIcon} title={form.problem} />
+                )}
+              </div>
+            </DialogContent>
 
-              <DialogFooter
-                dismiss={{ onChoose: close }}
-                confirm={{
-                  label: say('screens.forgotPassword.sendMeALink'),
-                  isSubmit: true,
-                  isLoading: form.isSubmitting,
-                }}
-              />
-            </Form>
-          </>
+            <DialogFooter
+              dismiss={{ label: say('common.cancel'), onChoose: close }}
+              confirm={{
+                label: say('screens.forgotPassword.sendMeALink'),
+                submit: true,
+                loading: form.isSubmitting,
+              }}
+            />
+          </form>
         )}
       </Dialog>
     </>

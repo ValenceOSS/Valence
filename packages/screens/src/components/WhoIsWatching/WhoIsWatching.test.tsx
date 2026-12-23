@@ -1,5 +1,5 @@
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -62,7 +62,7 @@ const draw = (onChosen = vi.fn(), onSignOut = vi.fn()) => {
 const pinField = () => screen.getByLabelText('PIN');
 
 beforeEach(() => {
-  chosen.mockReset();
+  chosen.mockReset().mockReturnValue(new Promise(() => undefined));
   checked.mockReset().mockResolvedValue(null);
 });
 
@@ -202,6 +202,15 @@ describe('WhoIsWatching', () => {
     await waitFor(() => {
       expect(chosen).toHaveBeenCalledWith(DAN.id, { pin: '1234' });
     });
+  });
+
+  it('lowers everybody else while one face is pointed at', () => {
+    draw();
+
+    fireEvent.pointerEnter(screen.getByRole('button', { name: /Sam/ }));
+
+    expect(screen.getByRole('button', { name: /Dan/ }).closest('li')).toHaveClass('opacity-45');
+    expect(screen.getByRole('button', { name: /Sam/ }).closest('li')).not.toHaveClass('opacity-45');
   });
 
   it('takes no more digits than a PIN has', async () => {

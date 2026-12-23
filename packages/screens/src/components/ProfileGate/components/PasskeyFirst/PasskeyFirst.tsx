@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Key as KeyIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
 import type { PasskeyFirstProps } from './PasskeyFirst.types';
 import { say } from '@ValenceI18n/say';
 
@@ -37,35 +37,43 @@ const PasskeyFirst = ({
   }, [onPasskey]);
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center gap-6 px-6 py-16">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-medium text-text">
+    <main className="relative isolate flex min-h-svh flex-col justify-end px-[clamp(1.5rem,6vw,6rem)] pt-16 pb-[clamp(2.5rem,10vh,6rem)]">
+      <WayInBackground />
+
+      <div className="flex w-full max-w-xl flex-col items-start gap-6">
+        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
           {say('screens.phoneSignIn.signInTheApp')}
         </h1>
 
-        <p className="text-sm text-text-muted">
+        <p className="max-w-md text-base text-muted">
           {say('screens.profileGate.passkeyFirst.useThePasskeyYouSignIn', { name })}
         </p>
-      </header>
 
-      {problem === null ? null : <p className="text-sm text-danger">{problem}</p>}
+        {problem === null ? null : (
+          <p role="alert" className="text-sm font-medium text-error-ink">
+            {problem}
+          </p>
+        )}
 
-      <div className="flex flex-col gap-3">
-        <Button
-          variant="glossy"
-          size="lg"
-          isLoading={isUsingPasskey}
-          onClick={() => {
-            onPasskey(false);
-          }}
-        >
-          <Icon of={KeyIcon} size={18} />
-          {say('screens.profileGate.passkeyFirst.useAPasskey')}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="primary"
+            size="lg"
+            shape="pill"
+            icon={KeyIcon}
+            morph={false}
+            loading={isUsingPasskey}
+            onClick={() => {
+              onPasskey(false);
+            }}
+          >
+            {say('screens.profileGate.passkeyFirst.useAPasskey')}
+          </Button>
 
-        <Button variant="ghost" size="sm" onClick={onOtherWays}>
-          {say('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
-        </Button>
+          <Button variant="ghost" size="lg" shape="pill" morph={false} onClick={onOtherWays}>
+            {say('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
+          </Button>
+        </div>
       </div>
     </main>
   );
