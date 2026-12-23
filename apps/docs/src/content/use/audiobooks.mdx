@@ -27,7 +27,7 @@ A book that exists as both an ebook and an audiobook sits on the shelf once, wit
 
 ## Matching them
 
-What the files say is often thin: no narrator, a title with the shop's words still on it, no series, a small cover. Matching an audiobook to the recording a catalogue sells fills that in. Valence looks in Audible's store for the country chosen under **Age ratings** in Settings, and in Hardcover as well once a Hardcover key is set in **Settings › Online services**. Nothing is asked of either until you match something.
+What the files say is often thin: no narrator, a title with the shop's words still on it, no series, a small cover. Matching an audiobook to the recording a catalogue sells fills that in. Valence looks in Audible's store for the country chosen under **Age ratings** in Settings, and in Hardcover as well once a Hardcover key is set in **Settings › Online services**. Apart from looking for [chapter titles](#chapter-titles), nothing is asked of either until you match something.
 
 ### One book
 
@@ -48,6 +48,26 @@ Each audiobook in the list is marked **Matched**, **Needs a look** or **Unmatche
 A matched audiobook's page shows its subtitle, narrators, publisher, language, whether the recording is abridged or unabridged, and how long it lasts.
 
 Every book's page, audiobook or not, also tells of its author, its rating, more by the same author and books like it. These come from Audible for an audiobook, using the recording it was matched to, and from Hardcover first for other books when a Hardcover key is set. Open Library is asked only where neither knows the book, and the page says which source it used. Books in those rows that aren't in the library can be requested where requesting is on.
+
+## Chapter titles
+
+Many audiobooks call their chapters "Chapter 1" or "Track 03". For those, Valence looks for better titles after a scan that changed something and once a night, in the **Find chapter titles** job, and uses the first it finds:
+
+1. The contents of the same book as an EPUB, in any of your libraries. The two need as many chapters as each other, or chapter numbers to go by.
+2. The chapter list for the recording from Audnexus, once Audible has been searched for it by the ASIN in the folder's name or by title and author. It is used only where one recording clearly fits and lasts within 3% as long as your files. A book kept as one file with no chapters gets its chapters this way too.
+3. What the narrator says at the start of each chapter, such as "Chapter seven. The Storm.", heard by Whisper.
+
+A book left without titles is looked for again after a month, or as soon as an EPUB of it is added.
+
+A book where at least half the chapters have names of their own is left alone. Your files are never changed.
+
+**Settings › Chapter titles** decides how this works:
+
+- **Prefer found titles** uses the titles Valence finds even where the files name their chapters. Off by default.
+- **Look online** sends the title and author of audiobooks that need chapter titles to Audible, and the recording's ASIN to Audnexus. That is the ones with unnamed chapters, and every audiobook with **Prefer found titles** on. On by default.
+- **Listen for spoken titles** has Whisper listen to the first 20 seconds of each chapter where nothing else has the titles. Off by default, since it is slow on a server without much power. It uses the model chosen on the **Subtitles** panel, and needs a media service with Whisper.
+
+To change one book's titles, choose **Chapter titles** from its actions menu on the **Media** page. **Titles to use** picks between **Automatic**, **From the files** and **Found by Valence**, and each chapter has a field to type its title in. Emptying a field goes back to the title from before it was typed, and **Remove the edits** goes back to the titles from before they were typed. Titles from [matching](#matching-them) the book are used over the other found ones, and matching it again with its chapters replaces what was typed.
 
 ## Listening
 

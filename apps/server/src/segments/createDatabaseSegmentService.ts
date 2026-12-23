@@ -1,6 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { and, eq, isNull } from 'drizzle-orm';
 import { VideoChapterListSchema } from '@ValenceContracts/schemas/VideoChapter';
+import { chooseVideoChapters } from '@ValenceServer/chapters/chooseVideoChapters';
+import { KeptEditsSchema } from '@ValenceServer/chapters/KeptEditsSchema';
+import { KeptFoundSchema } from '@ValenceServer/chapters/KeptFoundSchema';
 import { isStillThere } from '@ValenceServer/visibility/isStillThere';
 import { mediaItem, mediaSegment } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
@@ -14,9 +17,13 @@ import type { SegmentService } from './SegmentService';
  * once, a marker set by hand sits over what detection found, and every playback simply reads them.
  *
  * @param db - The database to read and write.
+ * @param splitsAtScenes - Whether films and episodes without chapters are split at their scenes.
  * @returns The segment service.
  */
-const createDatabaseSegmentService = (db: AnyValenceDatabase): SegmentService => {
+const createDatabaseSegmentService = (
+  db: AnyValenceDatabase,
+  splitsAtScenes: () => Promise<boolean> = () => Promise.resolve(false),
+): SegmentService => {
   const held = async (mediaId: string): Promise<HeldSegment[]> => {
     const rows = await db.select().from(mediaSegment).where(eq(mediaSegment.mediaItemId, mediaId));
 
@@ -61,11 +68,23 @@ const createDatabaseSegmentService = (db: AnyValenceDatabase): SegmentService =>
 
     chapters: async (mediaId) => {
       const [row] = await db
-        .select({ chapters: mediaItem.chapters })
+        .select({
+          chapters: mediaItem.chapters,
+          foundChapters: mediaItem.foundChapters,
+          chapterEdits: mediaItem.chapterEdits,
+          durationSeconds: mediaItem.durationSeconds,
+        })
         .from(mediaItem)
         .where(eq(mediaItem.id, mediaId));
 
-      return VideoChapterListSchema.catch([]).parse(row?.chapters ?? []);
+      return row === undefined
+        ? []
+        : chooseVideoChapters(VideoChapterListSchema.catch([]).parse(row.chapters), {
+            lastsSeconds: row.durationSeconds,
+            edits: KeptEditsSchema.parse(row.chapterEdits),
+            found: KeptFoundSchema.parse(row.foundChapters),
+            splitsAtScenes: await splitsAtScenes(),
+          });
     },
 
     seasonOf: async (mediaId) => {

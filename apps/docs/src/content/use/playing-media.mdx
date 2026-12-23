@@ -250,6 +250,10 @@ Every player draws what it knows about a title along its timeline. Intros, recap
 
 Where a file marks chapters, the timeline is broken where each one starts, and the chapter under the pointer, finger or cursor is named above it as you scrub, by the name the file gives it or by its number where it gives none. In the web and desktop players, the **Chapters** button beside the episode list lists every chapter with where it starts and picks out the one playing now; choose one to jump to it. A file with a single chapter, or none, shows none of this. Chapters are read from the file during a scan, and are also served at `GET /api/media/{id}/chapters`.
 
+An administrator can type better chapter titles for any film or episode: open the title in the admin area and choose **Edit chapter titles**, on a film's **Files** tab or an episode's **File** tab. The file is never changed.
+
+Films and episodes with no chapters can be given numbered ones. Turn on **Split films and episodes at scene changes** in **Settings › Chapter titles**, and the **Find chapter titles** job reads each one through once and starts a chapter about every ten minutes, or every six in something shorter than 70 minutes, where the picture fades to black or changes most. Anything shorter than 15 minutes is left whole. It is off by default, since it takes the media service a while to read a whole library. In a title's **Edit chapter titles**, **From the files** leaves that one whole, and **Found by Valence** splits it even with the setting off.
+
 ### Resume, progress and the next episode
 
 Your position is saved while you watch, on a timer and again when you stop, for the profile you are watching as. Because progress belongs to a profile, two people on one account do not overwrite each other.

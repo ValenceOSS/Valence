@@ -36,6 +36,7 @@ type MediaPanelProps = {
   onChooseArtwork?: (subject: ArtworkSubject) => void;
   onCorrectAlbum?: (album: MusicAlbum) => void;
   onCorrectBook?: (book: Book) => void;
+  onEditChapters?: (book: Book) => void;
   onChooseMoment: (media: MediaSummary) => void;
   onRebuildArtefacts: (media: MediaSummary) => Promise<boolean>;
   openedTitle?: string | null;

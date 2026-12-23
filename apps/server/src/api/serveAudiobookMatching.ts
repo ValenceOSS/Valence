@@ -1,6 +1,8 @@
 import { AUDIOBOOK_FIELDS } from '@ValenceContracts/schemas/AudiobookMatch';
 import { pickConfidentMatch } from '@ValenceServer/books/matching/pickConfidentMatch';
 import { scoreAudiobookMatch } from '@ValenceServer/books/matching/scoreAudiobookMatch';
+import { chaptersForRecording } from '@ValenceServer/books/matching/chaptersForRecording';
+import { scoredSubjectOf } from '@ValenceServer/books/matching/scoredSubjectOf';
 import { findSayingWhy } from '@ValenceServer/sources/findSayingWhy';
 import {
   applyAudiobookMatchRoute,
@@ -16,19 +18,14 @@ import type {
   AudiobookSource,
 } from '@ValenceContracts/schemas/AudiobookMatch';
 import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { AudiobookCatalogue } from '@ValenceServer/books/matching/AudiobookCatalogue';
 import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
 import type { BookMatchSubject } from '@ValenceServer/books/matching/BookMatchSubject';
-import type { MatchedChapter } from '@ValenceServer/books/matching/MatchedChapter';
-import type { MatchSubject } from '@ValenceServer/books/matching/scoreAudiobookMatch';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
 
 const NOT_FOR_YOU = refuse('common.thatIsForAdministrators');
 
 const NO_SUCH_BOOK = refuse('error.common.noSuchBook');
-
-const CLOSE_LENGTH = 0.03;
 
 const CANDIDATES_KEPT = 5;
 
@@ -41,17 +38,6 @@ const ASIN = /\b(B0[0-9A-Z]{8}|\d{9}[\dX])\b/u;
  * @returns The id, or nothing.
  */
 const asinIn = (text: string): string | null => ASIN.exec(text.toUpperCase())?.[1] ?? null;
-
-/**
- * Whether a recording lasts as long as the files on the shelf, near enough that its chapter times
- * line up with them.
- *
- * @param seconds - How long the files last, where known.
- * @param runtime - How long the recording lasts, where known.
- * @returns Whether they agree.
- */
-const lastsAsLong = (seconds: number | null, runtime: number | null): boolean =>
-  seconds !== null && runtime !== null && Math.abs(seconds - runtime) / seconds <= CLOSE_LENGTH;
 
 /**
  * A recording as it is offered to choose from, without what is only read when it is applied.
@@ -74,20 +60,6 @@ const matchOf = (found: AudiobookFound): AudiobookMatch => ({
   publisher: found.publisher,
   coverUrl: found.coverUrl,
   isAbridged: found.isAbridged,
-});
-
-/**
- * The audiobook on the shelf as a match is scored against it.
- *
- * @param subject - The audiobook.
- * @returns What a score needs of it.
- */
-const scoredOf = (subject: BookMatchSubject): MatchSubject => ({
-  title: subject.book.title,
-  authors: subject.book.authors ?? [],
-  narrators: subject.book.narrators ?? [],
-  seconds: subject.seconds,
-  asin: subject.asin,
 });
 
 /**
@@ -154,31 +126,6 @@ const rowsOf = (
 };
 
 /**
- * The chapters a recording can give an audiobook: those Audnexus keeps for its ASIN, where the
- * recording lasts as long as the files, so their times fall where the files' do.
- *
- * @param catalogue - The catalogues.
- * @param subject - The audiobook.
- * @param found - The recording.
- * @returns The chapters, or nothing.
- */
-const chaptersFor = async (
-  catalogue: AudiobookCatalogue,
-  subject: BookMatchSubject,
-  found: AudiobookFound,
-): Promise<MatchedChapter[] | null> => {
-  if (found.asin === null || subject.seconds === null) {
-    return null;
-  }
-
-  const read = await catalogue.chapters(found.asin);
-
-  return read !== null && lastsAsLong(subject.seconds, read.runtimeSeconds ?? found.runtimeSeconds)
-    ? read.chapters
-    : null;
-};
-
-/**
  * Registers the endpoints an administrator matches an audiobook to a recording with — searching
  * Audible, or Hardcover with the household's key; comparing a recording with the book field by
  * field; taking the fields chosen; and matching on its own where one recording clearly fits — so the
@@ -237,7 +184,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       return asked.json(refusal, 503);
     }
 
-    const scored = scoredOf(subject);
+    const scored = scoredSubjectOf(subject);
 
     return asked.json(
       {
@@ -270,7 +217,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       return asked.json(NO_SUCH_BOOK, 404);
     }
 
-    const chapters = await chaptersFor(catalogue, subject, found);
+    const chapters = await chaptersForRecording(catalogue, subject, found);
 
     return asked.json(
       {
@@ -320,7 +267,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
         fields: choice.fields,
         cover,
         chapters: choice.fields.includes('chapters')
-          ? await chaptersFor(catalogue, subject, found)
+          ? await chaptersForRecording(catalogue, subject, found)
           : null,
       },
     );
@@ -383,7 +330,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       );
     }
 
-    const scored = scoredOf(subject);
+    const scored = scoredSubjectOf(subject);
     const ranked = candidates
       .map((one) => ({ one, score: scoreAudiobookMatch(scored, one) }))
       .filter((one) => one.score > 0)
@@ -404,7 +351,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       isSure && picked.match.coverUrl !== null
         ? await catalogue.picture(picked.match.coverUrl)
         : null;
-    const chapters = isSure ? await chaptersFor(catalogue, subject, picked.match) : null;
+    const chapters = isSure ? await chaptersForRecording(catalogue, subject, picked.match) : null;
 
     if (isSure) {
       await books.applyAudiobookMatch(bookId, picked.match, {

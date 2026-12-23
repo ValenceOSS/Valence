@@ -545,6 +545,11 @@
     "context": "Said when the fields of the titles chosen in the admin's media could not be read, to edit them all at once."
   },
   {
+    "handler": "client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved",
+    "text": "The chapter titles could not be saved.",
+    "context": "Shown when an administrator saves chapter titles and the server gives no reason for refusing."
+  },
+  {
     "handler": "client.admin.undoTitlesTogether.theChangeCouldNotBeUndone",
     "text": "Ændringen kunne ikke fortrydes.",
     "context": "Said when undoing a change made to many titles at once in the admin's media failed."
@@ -10241,6 +10246,11 @@
     "context": "Error returned when a child's profile asks for the release calendar or a link to subscribe to it."
   },
   {
+    "handler": "error.chapters.theChaptersHaveChanged",
+    "text": "The chapters have changed since you opened them. Close this and open it again.",
+    "context": "Shown to an administrator saving chapter titles they typed, when the title has a different number of chapters now."
+  },
+  {
     "handler": "error.collections.aChildsProfileCannotMakeCollections",
     "text": "A child's profile can't make or change collections.",
     "context": "Error returned when a child's profile tries to make a collection of its own or change one."
@@ -19279,6 +19289,161 @@
     "handler": "screens.adminArea.certificationRegions.uPG121518",
     "text": "U, PG, 12, 15, 18",
     "context": "The detail in the admin area (from `certificationRegions`)."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.chapterTitles",
+    "text": "Chapter titles",
+    "context": "Heading of the settings card and dialog about the titles of chapters, and the menu entry that opens the dialog."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.chapterTitlesSaved",
+    "text": "Chapter titles saved",
+    "context": "Shown when an administrator saves chapter titles."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.editTitles",
+    "text": "Edit chapter titles",
+    "context": "A button on a film or episode that opens the chapter titles dialog."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.forgetTypedTitles",
+    "text": "Remove the edits",
+    "context": "A button in the chapter titles dialog that goes back to the titles from before they were edited by hand."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.foundByValence",
+    "text": "Found by Valence",
+    "context": "A choice of which chapter titles something uses: the ones Valence found."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.foundInTheEbook",
+    "text": "Valence found titles in the contents of the ebook.",
+    "context": "Says where the found chapter titles came from."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.foundOnAudible",
+    "text": "Valence found titles on Audible.",
+    "context": "Says where the found chapter titles came from."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.foundSomeOtherWay",
+    "text": "Valence found titles for these chapters.",
+    "context": "Shown when a newer server found chapter titles in a way this app does not know."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.fromTheFiles",
+    "text": "From the files",
+    "context": "A choice of which chapter titles something uses: the ones its files carry."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.heardByWhisper",
+    "text": "Whisper heard the titles spoken.",
+    "context": "Says where the found chapter titles came from."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.listenWithWhisper",
+    "text": "Listen for spoken titles",
+    "context": "A switch on the “Chapter titles” card, for having Whisper listen to audiobooks."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.listenWithWhisperDetail",
+    "text": "Have Whisper listen to the first 20 seconds of each chapter where nothing else has the titles. This is slow on a server without much power.",
+    "context": "Explains the “Listen for spoken titles” switch."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.lookingForTitles",
+    "text": "Valence hasn’t found any yet. It looks again each night and as your libraries change.",
+    "context": "Shown beneath the choice of chapter titles when an administrator chose the found ones and there are none so far."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.lookOnAudible",
+    "text": "Look on Audible",
+    "context": "A switch on the “Chapter titles” card."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.lookOnAudibleDetail",
+    "text": "Look up audiobooks whose chapters have no names by title and author. A matching ebook in your libraries is always tried first.",
+    "context": "Explains the “Look online” switch."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.noChapters",
+    "text": "No chapters",
+    "context": "Shown where a film, episode or audiobook has no chapters."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.nothingFoundYet",
+    "text": "Valence has found no other titles.",
+    "context": "Shown beneath the choice of chapter titles when there are no found ones to choose."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.preferFoundTitles",
+    "text": "Prefer found titles",
+    "context": "A switch on the “Chapter titles” card."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.preferFoundTitlesDetail",
+    "text": "Use the titles Valence finds for an audiobook even where its files name their chapters.",
+    "context": "Explains the “Prefer found titles” switch."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.readingTheChapterSettings",
+    "text": "Reading the chapter settings",
+    "context": "Read out while the “Chapter titles” card loads."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.readingTheChapterTitles",
+    "text": "Reading the chapter titles",
+    "context": "Read out while the chapter titles dialog loads."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.savedTheChapterSettings",
+    "text": "Saved the chapter settings",
+    "context": "Shown when a setting on the “Chapter titles” card saves."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.someWereTypedByHand",
+    "text": "These titles were edited by hand.",
+    "context": "Shown in the chapter titles dialog when an administrator has typed titles."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.splitAtScenes",
+    "text": "Split films and episodes at scene changes",
+    "context": "A switch on the “Chapter titles” card."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.splitAtScenesDetail",
+    "text": "Give films and episodes without chapters numbered ones, about ten minutes apart. Valence reads each file through once to find them.",
+    "context": "Explains the “Split films and episodes at scene changes” switch."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.splitWhereScenesChange",
+    "text": "Valence made chapters where the scenes change.",
+    "context": "Says where the found chapters came from."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeRead",
+    "text": "The chapter settings could not be read.",
+    "context": "Shown on the “Chapter titles” card when its settings do not load."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeSaved",
+    "text": "The chapter settings could not be saved.",
+    "context": "Shown when a setting on the “Chapter titles” card does not save."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead",
+    "text": "The chapter titles could not be read.",
+    "context": "Shown in the chapter titles dialog when they do not load."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.titleOfChapterNumber",
+    "text": "Title of chapter {number}",
+    "context": "Names the field a chapter’s title is typed in. {number} is the chapter’s number, such as 7."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.titlesToUse",
+    "text": "Titles to use",
+    "context": "Names the choice between automatic, the files’ chapter titles and the found ones."
   },
   {
     "handler": "screens.adminArea.choosingHereSaysWhichRecordThis",
@@ -43517,6 +43682,11 @@
     "context": "The name of a job in Admin › Jobs that looks up each anime show's AniList and MyAnimeList ids."
   },
   {
+    "handler": "server.jobs.jobDefinitions.findChapterTitles",
+    "text": "Find chapter titles",
+    "context": "The name of a background job."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.findsEachAnimeShowsAniListAnd",
     "text": "Finder hver anime-biblioteksserie's AniList- og MyAnimeList-id'er, så plugins, der holder styr på det, du ser, matcher den præcist. Hver serie slås op igen efter en måned.",
     "context": "The description of the “Find anime on AniList” job in Admin › Jobs."
@@ -43540,6 +43710,11 @@
     "handler": "server.jobs.jobDefinitions.findsSubtitlesInTheHouseholdsLanguages",
     "text": "Finder undertekster på husstandens sprog til nye film og afsnit og erstatter dem med bedre, når de dukker op. Kører kun, når automatisk hentning er slået til under System › Undertekster.",
     "context": "What the job that fetches subtitles does, in the admin’s list of jobs."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.findsTitlesForAudiobookChapters",
+    "text": "Finds titles for audiobook chapters the files leave unnamed, and splits films and episodes without chapters where that is turned on.",
+    "context": "What the “Find chapter titles” background job does."
   },
   {
     "handler": "server.jobs.jobDefinitions.forgetsJobRunsOlderThan30",

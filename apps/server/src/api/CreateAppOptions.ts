@@ -63,6 +63,7 @@ import type { ValenceAuth } from '@ValenceServer/auth/Auth';
 import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
 import type { LibraryService } from '@ValenceServer/library/LibraryService';
 import type { SubtitleService } from '@ValenceServer/subtitles/SubtitleService';
+import type { ChapterTitlesService } from '@ValenceServer/chapters/ChapterTitlesService';
 import type { SegmentService } from '@ValenceServer/segments/SegmentService';
 import type { WatchProgressService } from '@ValenceServer/progress/WatchProgressService';
 import type { DownloadService } from '@ValenceServer/downloads/DownloadService';
@@ -262,6 +263,9 @@ type CreateAppOptions = {
   buckets?: BucketMounts;
   books?: BookService;
   audiobookCatalogue?: AudiobookCatalogue;
+  chapterTitles?: ChapterTitlesService;
+  onChaptersWanted?: () => void;
+  canListenForChapters?: () => Promise<boolean>;
   bookDetails?: (ask: BookDetailsAsk) => Promise<BookAboutFound | null>;
   titleMetadata?: TitleMetadataService;
   titleList?: TitleListService;

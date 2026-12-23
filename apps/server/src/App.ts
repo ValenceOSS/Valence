@@ -54,6 +54,7 @@ import { serveHomePreferences } from '@ValenceServer/api/serveHomePreferences';
 import { serveShare } from '@ValenceServer/api/serveShare';
 import { serveRating } from '@ValenceServer/api/serveRating';
 import { serveSegment } from '@ValenceServer/api/serveSegment';
+import { serveChapterTitles } from '@ValenceServer/api/serveChapterTitles';
 import { servePreRoll } from '@ValenceServer/api/servePreRoll';
 import { serveBook } from '@ValenceServer/api/serveBook';
 import { serveCollections } from '@ValenceServer/api/serveCollections';
@@ -106,6 +107,7 @@ const createApp = (options: CreateAppOptions) => {
   serveHealth(app, context);
   servePlayback(app, context);
   servePreRoll(app, context);
+  serveChapterTitles(app, context);
   serveDownloads(app, context);
   serveApiKey(app, context);
   serveWebhook(app, context);

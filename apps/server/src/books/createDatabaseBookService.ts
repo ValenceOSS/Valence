@@ -6,7 +6,9 @@ import { AudiobookMatchStateSchema } from '@ValenceContracts/schemas/AudiobookMa
 import { asinOfPath } from './matching/asinOfPath';
 import { fieldsIn } from './matching/fieldsIn';
 import { matchSourceOf } from './matching/matchSourceOf';
-import { overlayMatchedChapters } from './matching/overlayMatchedChapters';
+import { chooseBookChapters } from '@ValenceServer/chapters/chooseBookChapters';
+import { KeptEditsSchema } from '@ValenceServer/chapters/KeptEditsSchema';
+import { KeptFoundSchema } from '@ValenceServer/chapters/KeptFoundSchema';
 import type { AudiobookField, AudiobookMatchState } from '@ValenceContracts/schemas/AudiobookMatch';
 import type { AudiobookFound } from './matching/AudiobookFound';
 import type { MatchedChapter } from './matching/MatchedChapter';
@@ -190,26 +192,38 @@ const MarksSchema = z.array(ChapterMarkSchema).catch([]);
 const namesIn = (held: JsonValue): string[] | null => NamesSchema.parse(held);
 
 /**
- * A book's chapters with the chapters a match gave it laid over its audio files, its other files
+ * A book's chapters with the ones everybody should see laid over its audio files, its other files
  * left as they are.
  *
  * @param chapters - The book's files, in order.
- * @param held - The matched chapters as the database keeps them, or nothing.
- * @returns The files, with the matched chapters in their audio.
+ * @param kept - Every set of chapters the database keeps for the book.
+ * @param kept.title - What the book is called.
+ * @param kept.seriesName - The series it belongs to.
+ * @param kept.matchedChapters - The ones a match gave it.
+ * @param kept.foundChapters - The ones Valence found.
+ * @param kept.chapterEdits - What an administrator typed or chose.
+ * @param prefersFound - Whether the server prefers found titles to the files' own.
+ * @returns The files, with those chapters in their audio.
  */
-const withMatchedChapters = <Chapter extends BookChapter>(
+const withChosenChapters = <
+  Chapter extends Pick<BookChapter, 'title' | 'durationSeconds' | 'marks'> & { format: BookFormat },
+>(
   chapters: readonly Chapter[],
-  held: JsonValue | null,
+  kept: Pick<
+    typeof book.$inferSelect,
+    'title' | 'seriesName' | 'matchedChapters' | 'foundChapters' | 'chapterEdits'
+  >,
+  prefersFound: boolean,
 ): Chapter[] => {
-  const matched = MarksSchema.parse(JsonValueSchema.catch(null).parse(held ?? null));
-
-  if (matched.length === 0) {
-    return [...chapters];
-  }
-
-  const heard = overlayMatchedChapters(
+  const heard = chooseBookChapters(
     chapters.filter((chapter) => isAudiobookFormat(chapter.format)),
-    matched,
+    {
+      matched: MarksSchema.parse(JsonValueSchema.catch(null).parse(kept.matchedChapters ?? null)),
+      found: KeptFoundSchema.parse(kept.foundChapters),
+      edits: KeptEditsSchema.parse(kept.chapterEdits),
+      bookNames: [kept.title, ...(kept.seriesName === null ? [] : [kept.seriesName])],
+      prefersFound,
+    },
   );
   let next = 0;
 
@@ -294,12 +308,14 @@ const toBook = (
  * @param cacheDir - Where pages are kept once they have been read.
  * @param matching - How to search Open Library and read a work and its cover from it, for telling a
  *   book what it really is.
+ * @param prefersFound - Whether chapter titles Valence found are used over the files' own.
  * @returns The service, which the scan writes through and the routes read through.
  */
 const createDatabaseBookService = (
   db: AnyValenceDatabase,
   cacheDir: string,
   matching: BookMatching | null = null,
+  prefersFound: () => Promise<boolean> = () => Promise.resolve(false),
 ): BookService => {
   const chosenCovers = join(cacheDir, 'book-covers');
 
@@ -979,7 +995,7 @@ const createDatabaseBookService = (
           ).length,
           chapters.reduce((sum, chapter) => sum + chapter.sizeBytes, 0),
         ),
-        chapters: withMatchedChapters(
+        chapters: withChosenChapters(
           chapters.map((chapter) => ({
             id: chapter.id,
             bookId: chapter.bookId,
@@ -991,7 +1007,8 @@ const createDatabaseBookService = (
             marks: MarksSchema.parse(JsonValueSchema.catch(null).parse(chapter.marks ?? null)),
             addedAt: chapter.addedAt.toISOString(),
           })),
-          JsonValueSchema.catch(null).parse(row.matchedChapters ?? null),
+          row,
+          await prefersFound(),
         ),
       };
     },
@@ -1476,10 +1493,17 @@ const createDatabaseBookService = (
       const matched = new Map(
         (
           await db
-            .select({ id: book.id, matchedChapters: book.matchedChapters })
+            .select({
+              id: book.id,
+              title: book.title,
+              seriesName: book.seriesName,
+              matchedChapters: book.matchedChapters,
+              foundChapters: book.foundChapters,
+              chapterEdits: book.chapterEdits,
+            })
             .from(book)
             .where(inArray(book.id, ids))
-        ).map((one) => [one.id, one.matchedChapters]),
+        ).map((one) => [one.id, one]),
       );
       const tracks = (
         await db
@@ -1487,6 +1511,7 @@ const createDatabaseBookService = (
             id: bookChapter.id,
             bookId: bookChapter.bookId,
             title: bookChapter.title,
+            format: bookChapter.format,
             durationSeconds: bookChapter.durationSeconds,
             marks: bookChapter.marks,
           })
@@ -1501,16 +1526,18 @@ const createDatabaseBookService = (
           .orderBy(asc(bookChapter.number))
       ).map((track) => ({
         ...track,
+        format: BookFormatSchema.catch('mp3').parse(track.format),
         durationSeconds: track.durationSeconds ?? 0,
         marks: MarksSchema.parse(JsonValueSchema.catch(null).parse(track.marks ?? null)),
       }));
 
+      const isFoundPreferred = await prefersFound();
+
       return recent.flatMap((row) => {
         const found = books.get(row.bookId);
-        const own = overlayMatchedChapters(
-          tracks.filter((track) => track.bookId === row.bookId),
-          MarksSchema.parse(JsonValueSchema.catch(null).parse(matched.get(row.bookId) ?? null)),
-        );
+        const kept = matched.get(row.bookId);
+        const heard = tracks.filter((track) => track.bookId === row.bookId);
+        const own = kept === undefined ? heard : withChosenChapters(heard, kept, isFoundPreferred);
         const at = own.findIndex((track) => track.id === row.chapterId);
 
         if (found === undefined || at === -1) {
@@ -1619,6 +1646,7 @@ const createDatabaseBookService = (
           language: null,
           keptFields: null,
           matchedChapters: null,
+          chapterEdits: null,
           matchState: null,
           isAbridged: null,
           updatedAt: new Date(),
@@ -1723,7 +1751,7 @@ const createDatabaseBookService = (
           ...(takes.has('language') ? { language: found.language } : {}),
           ...(takes.has('cover') ? { posterUrl: found.coverUrl } : {}),
           ...(takes.has('chapters') && choice.chapters !== null
-            ? { matchedChapters: [...choice.chapters] }
+            ? { matchedChapters: [...choice.chapters], chapterEdits: null }
             : {}),
           externalId: `${found.source}:${found.id}`,
           keptFields: [...new Set([...kept, ...takes])],

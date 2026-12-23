@@ -1,3 +1,4 @@
+import { ChapterTitlesCard } from '@ValenceScreens/components/AdminArea/components/ChapterTitlesCard/ChapterTitlesCard';
 import { PreRollCard } from '@ValenceScreens/components/AdminArea/components/PreRollCard/PreRollCard';
 import { ServerCard } from './components/ServerCard/ServerCard';
 import { SignInCard } from './components/SignInCard/SignInCard';
@@ -16,6 +17,7 @@ const SettingsPanel = ({ overview }: SettingsPanelProps) => (
     <ServerCard overview={overview} />
     <SignInCard overview={overview} />
     <OnlineServicesCard overview={overview} />
+    <ChapterTitlesCard />
     <PreRollCard />
   </div>
 );

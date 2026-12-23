@@ -29,6 +29,7 @@ type MediaTabProps = {
   onChooseArtwork: (subject: ArtworkSubject) => void;
   onCorrectAlbum: (album: MusicAlbum) => void;
   onCorrectBook: (book: Book) => void;
+  onEditChapters?: (book: Book) => void;
   onChooseMoment: (media: MediaSummary) => void;
   onReencode: (media: readonly MediaSummary[]) => void;
   onShowCopies: (media: MediaSummary, name: string) => void;

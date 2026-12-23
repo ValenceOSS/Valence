@@ -68,7 +68,7 @@ const ENGLISH = {
   'client.admin.describePermissionDetail.everyPermissionIncludingOnesAddedIn':
     'Every permission, including ones added in future updates.',
   'client.admin.describePermissionDetail.fixWrongMatchesEditMetadataChoose':
-    'Fix wrong matches, edit metadata, choose artwork and rescan titles.',
+    'Fix wrong matches, edit metadata and chapter titles, choose artwork and rescan titles.',
   'client.admin.describePermissionDetail.installSetUpAndRemovePlugins':
     'Install, set up and remove plugins.',
   'client.admin.describePermissionDetail.inviteSomeoneNewToMakeAn':
@@ -149,6 +149,8 @@ const ENGLISH = {
   'client.admin.markSegment.theMarkerCouldNotBeSaved': 'The marker could not be saved.',
   'client.admin.readRefusal.thatCouldNotBeDoneTry': 'Couldn’t do that. Try again in a moment.',
   'client.admin.readTitlesTogether.theTitlesCouldNotBeRead': 'The titles could not be read.',
+  'client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved':
+    'The chapter titles could not be saved.',
   'client.admin.undoTitlesTogether.theChangeCouldNotBeUndone': 'The change could not be undone.',
   'client.books.describeLength.hoursHOverMin': '{hours} h {over} min',
   'client.books.describeReadingPlace.chapterTitlePagePage': '{chapterTitle} · page {page}',
@@ -2377,6 +2379,8 @@ const ENGLISH = {
   'error.buckets.thatBucketCouldNotBeRead':
     'That bucket couldn’t be read. It needs a name, a bucket and an access key, and a secret the first time.',
   'error.calendar.aChildsProfileHasNoCalendar': 'A child profile has no calendar.',
+  'error.chapters.theChaptersHaveChanged':
+    'The chapters have changed since you opened them. Close this and open it again.',
   'error.collections.aChildsProfileCannotMakeCollections':
     'A child profile can’t make or change collections.',
   'error.collections.aCollectionForYourselfNeedsRules':
@@ -4766,6 +4770,47 @@ const ENGLISH = {
   'screens.adminArea.certificationRegions.unitedKingdom': 'United Kingdom',
   'screens.adminArea.certificationRegions.unitedStates': 'United States',
   'screens.adminArea.certificationRegions.uPG121518': 'U, PG, 12, 15, 18',
+  'screens.adminArea.chapterTitles.chapterTitles': 'Chapter titles',
+  'screens.adminArea.chapterTitles.chapterTitlesSaved': 'Chapter titles saved',
+  'screens.adminArea.chapterTitles.editTitles': 'Edit chapter titles',
+  'screens.adminArea.chapterTitles.forgetTypedTitles': 'Remove the edits',
+  'screens.adminArea.chapterTitles.foundByValence': 'Found by Valence',
+  'screens.adminArea.chapterTitles.foundInTheEbook':
+    'Valence found titles in the contents of the ebook.',
+  'screens.adminArea.chapterTitles.foundOnAudible': 'Valence found titles on Audible.',
+  'screens.adminArea.chapterTitles.foundSomeOtherWay': 'Valence found titles for these chapters.',
+  'screens.adminArea.chapterTitles.fromTheFiles': 'From the files',
+  'screens.adminArea.chapterTitles.heardByWhisper': 'Whisper heard the titles spoken.',
+  'screens.adminArea.chapterTitles.listenWithWhisper': 'Listen for spoken titles',
+  'screens.adminArea.chapterTitles.listenWithWhisperDetail':
+    'Have Whisper listen to the first 20 seconds of each chapter where nothing else has the titles. This is slow on a server without much power.',
+  'screens.adminArea.chapterTitles.lookingForTitles':
+    'Valence hasn’t found any yet. It looks again each night and as your libraries change.',
+  'screens.adminArea.chapterTitles.lookOnAudible': 'Look online',
+  'screens.adminArea.chapterTitles.lookOnAudibleDetail':
+    'Look up audiobooks that need chapter titles by their title and author, on Audible and Audnexus. A matching ebook in your libraries is always tried first.',
+  'screens.adminArea.chapterTitles.noChapters': 'No chapters',
+  'screens.adminArea.chapterTitles.nothingFoundYet': 'Valence has found no other titles.',
+  'screens.adminArea.chapterTitles.preferFoundTitles': 'Prefer found titles',
+  'screens.adminArea.chapterTitles.preferFoundTitlesDetail':
+    'Use the titles Valence finds for an audiobook even where its files name their chapters.',
+  'screens.adminArea.chapterTitles.readingTheChapterSettings': 'Reading the chapter settings',
+  'screens.adminArea.chapterTitles.readingTheChapterTitles': 'Reading the chapter titles',
+  'screens.adminArea.chapterTitles.savedTheChapterSettings': 'Saved the chapter settings',
+  'screens.adminArea.chapterTitles.someWereTypedByHand': 'These titles were edited by hand.',
+  'screens.adminArea.chapterTitles.splitAtScenes': 'Split films and episodes at scene changes',
+  'screens.adminArea.chapterTitles.splitAtScenesDetail':
+    'Give films and episodes without chapters numbered ones, about ten minutes apart. Valence reads each file through once to find them.',
+  'screens.adminArea.chapterTitles.splitWhereScenesChange':
+    'Valence made chapters where the scenes change.',
+  'screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeRead':
+    'The chapter settings could not be read.',
+  'screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeSaved':
+    'The chapter settings could not be saved.',
+  'screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead':
+    'The chapter titles could not be read.',
+  'screens.adminArea.chapterTitles.titleOfChapterNumber': 'Title of chapter {number}',
+  'screens.adminArea.chapterTitles.titlesToUse': 'Titles to use',
   'screens.adminArea.choosingHereSaysWhichRecordThis':
     'Choose the release this album matches to use its cover art. The title and track list still come from the files, and later scans keep your choice.',
   'screens.adminArea.choosingHereTakesThisBooksTitle':
@@ -10961,6 +11006,7 @@ const ENGLISH = {
   'server.jobs.jobDefinitions.fetchMusicArtworkAgain': 'Fetch music artwork again',
   'server.jobs.jobDefinitions.fetchSubtitles': 'Fetch subtitles',
   'server.jobs.jobDefinitions.findAnimeOnAniList': 'Find anime on AniList',
+  'server.jobs.jobDefinitions.findChapterTitles': 'Find chapter titles',
   'server.jobs.jobDefinitions.findsEachAnimeShowsAniListAnd':
     'Finds each anime library show’s AniList and MyAnimeList ids, so plugins that track what you watch match it exactly. Each show is looked up again after a month.',
   'server.jobs.jobDefinitions.findSimilarTitles': 'Find similar titles',
@@ -10970,6 +11016,8 @@ const ENGLISH = {
     'Finds new, changed and removed files.',
   'server.jobs.jobDefinitions.findsSubtitlesInTheHouseholdsLanguages':
     'Finds subtitles in the household’s languages for new films and episodes, and swaps in better ones as they turn up. Only runs with automatic fetching on under System › Subtitles.',
+  'server.jobs.jobDefinitions.findsTitlesForAudiobookChapters':
+    'Finds titles for audiobook chapters the files leave unnamed, and splits films and episodes without chapters where that is turned on.',
   'server.jobs.jobDefinitions.forgetsJobRunsOlderThan30': 'Deletes job runs older than 30 days.',
   'server.jobs.jobDefinitions.forgetsServerLoadSamplesOlderThan':
     'Deletes server load samples older than a week.',

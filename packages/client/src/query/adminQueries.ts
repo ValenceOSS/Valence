@@ -55,6 +55,9 @@ import { searchFolders } from '@ValenceClient/admin/searchFolders';
 import { fetchLibraryFolder } from '@ValenceClient/admin/fetchLibraryFolder';
 import { fetchMediaOrigins } from '@ValenceClient/admin/fetchMediaOrigins';
 import { fetchFolderMeasure } from '@ValenceClient/admin/fetchFolderMeasure';
+import { fetchChapterSetup } from '@ValenceClient/admin/fetchChapterSetup';
+import { fetchChapterTitles } from '@ValenceClient/admin/fetchChapterTitles';
+import type { ChaptersOf } from '@ValenceClient/admin/ChaptersOf.types';
 import { fetchPreRollSetup } from '@ValenceClient/admin/fetchPreRollSetup';
 import { fetchSubtitleSetup } from '@ValenceClient/admin/fetchSubtitleSetup';
 import { fetchMediaPaths } from '@ValenceClient/admin/fetchMediaPaths';
@@ -943,6 +946,24 @@ const preRollSetup = () =>
     queryFn: () => fetchPreRollSetup(),
   });
 
+const chapterSetup = () =>
+  queryOptions({
+    queryKey: [...ADMIN, 'chapterSetup'],
+    queryFn: () => fetchChapterSetup(),
+  });
+
+/**
+ * The chapter titles of an audiobook, film or episode, for editing.
+ *
+ * @param of - The audiobook, film or episode.
+ * @returns The query.
+ */
+const chapterTitles = (of: ChaptersOf) =>
+  queryOptions({
+    queryKey: [...ADMIN, 'chapterTitles', of.kind, of.id],
+    queryFn: () => fetchChapterTitles(of),
+  });
+
 const HEALTH_EVERY_MS = 5 * 60 * 1000;
 
 const UPDATES_EVERY_MS = 60 * 60 * 1000;
@@ -1036,6 +1057,8 @@ const adminQueries = {
   telemetryPreview,
   subtitleSetup,
   preRollSetup,
+  chapterSetup,
+  chapterTitles,
   everyFile,
   preTranscoding,
   mediaPaths,

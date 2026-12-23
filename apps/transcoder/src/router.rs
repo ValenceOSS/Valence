@@ -2809,6 +2809,34 @@ async fn read_generated_subtitle(
     (StatusCode::OK, Json(answer)).into_response()
 }
 
+/// Listens to a moment of a recording with Whisper and answers with what was
+/// said, or that there is no Whisper here to listen with.
+async fn hear_a_moment(
+    State(state): State<AppState>,
+    Json(request): Json<crate::whisper_subtitles::SpokenRequest>,
+) -> Response {
+    let path = PathBuf::from(&request.input_path);
+
+    if !state.is_readable(&path) {
+        return outside_the_roots(&path);
+    }
+
+    if !crate::whisper_subtitles::whisper_is_here().await {
+        return error(StatusCode::NOT_IMPLEMENTED, "Whisper is not installed.");
+    }
+
+    let config = state.registry.config();
+
+    match state
+        .generated_subtitles
+        .hear(&config.ffmpeg, &config.artefact_root, &request)
+        .await
+    {
+        Ok(spoken) => (StatusCode::OK, Json(spoken)).into_response(),
+        Err(failure) => error(StatusCode::BAD_REQUEST, &failure),
+    }
+}
+
 /// Renders seek-bar previews for a file.
 ///
 /// Answers with the index rather than the images: the player fetches sheets
@@ -3913,6 +3941,7 @@ pub fn create_router(state: AppState) -> Router {
         .route("/subtitles", post(start_subtitle))
         .route("/subtitles/pictures", post(read_picture_subtitle))
         .route("/subtitles/generated", post(read_generated_subtitle))
+        .route("/speech/heard", post(hear_a_moment))
         .route("/fonts", post(list_fonts))
         .route("/fonts/read", post(read_font))
         .route("/renditions", post(start_rendition))

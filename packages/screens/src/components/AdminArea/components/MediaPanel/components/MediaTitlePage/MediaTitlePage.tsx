@@ -1,4 +1,5 @@
 import { ExtraChoiceDialog } from './components/ExtraChoiceDialog/ExtraChoiceDialog';
+import { TitleChapters } from './components/TitleChapters/TitleChapters';
 import { SkipMarkers } from './components/SkipMarkers/SkipMarkers';
 import { EpisodeNumberDialog } from './components/EpisodeNumberDialog/EpisodeNumberDialog';
 import { EpisodeOrderPicker } from './components/EpisodeOrderPicker/EpisodeOrderPicker';
@@ -804,6 +805,7 @@ const MediaTitlePage = ({
         filesLabel={say('desktop.main.theApplicationMenu.file')}
         files={
           <div className="flex flex-col gap-4">
+            <TitleChapters mediaId={episodeId} name={name} />
             <SkipMarkers mediaId={episodeId} isEpisode />
             <PanelCard title={say('desktop.main.theApplicationMenu.file')} isFlush>
               {place === null || file === null ? (
@@ -1264,7 +1266,12 @@ const MediaTitlePage = ({
                       })}
                 />
               ) : null}
-              {title.kind === 'film' ? <SkipMarkers mediaId={title.lead.id} /> : null}
+              {title.kind === 'film' ? (
+                <>
+                  <TitleChapters mediaId={title.lead.id} name={title.name} />
+                  <SkipMarkers mediaId={title.lead.id} />
+                </>
+              ) : null}
               <ExtraChoiceDialog
                 key={markingExtra?.mediaId ?? 'none'}
                 file={markingExtra}
