@@ -126,7 +126,7 @@ const TYPEFACES = [
     name: 'Valence Sans',
     role: 'Headlines, interface and body',
     sample: 'Your films and shows',
-    face: 'font-sans font-bold tracking-[-0.015em]',
+    face: 'font-sans font-bold',
     note: 'Our own typeface. Bold for headlines, medium for buttons and labels, regular for paragraphs: in the apps, on phones and televisions, and on this site.',
   },
   {

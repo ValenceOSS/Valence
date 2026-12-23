@@ -335,7 +335,7 @@ const WhoIsWatching = ({
 
               <motion.h1
                 {...rise(0.08)}
-                className="min-w-0 text-3xl leading-tight font-semibold tracking-[-0.02em] break-words text-text sm:text-4xl"
+                className="min-w-0 text-3xl leading-tight font-semibold break-words text-text sm:text-4xl"
               >
                 {step.kind === 'newPin' ? say('screens.whoIsWatching.choosePin') : chosen.name}
               </motion.h1>

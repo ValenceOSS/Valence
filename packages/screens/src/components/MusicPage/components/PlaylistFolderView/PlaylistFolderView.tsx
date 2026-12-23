@@ -139,7 +139,7 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
       {isEmpty ? (
         <section className={cn('flex flex-col gap-3', MUSIC_LANES.page)}>
           <div className="flex items-center justify-between gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-text">{here.folder.name}</h1>
+            <h1 className="text-2xl font-bold text-text">{here.folder.name}</h1>
             {menu}
           </div>
           <p className="text-sm text-text-muted">

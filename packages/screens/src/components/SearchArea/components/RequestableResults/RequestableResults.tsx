@@ -48,7 +48,7 @@ const RequestableResults = ({
       className={cn('flex flex-col gap-6 border-t border-[var(--card-face-line)] pt-8', className)}
       style={style}
     >
-      <h2 className="font-display text-2xl font-medium tracking-tight text-text">
+      <h2 className="font-display text-2xl font-medium text-text">
         {say('common.whatThereIsToAskFor')}
       </h2>
 

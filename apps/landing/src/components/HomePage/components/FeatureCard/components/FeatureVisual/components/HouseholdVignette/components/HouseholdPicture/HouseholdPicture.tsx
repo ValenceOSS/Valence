@@ -19,7 +19,7 @@ const FACES = [
  */
 const HouseholdPicture = () => (
   <div className="flex w-full flex-col items-center gap-8">
-    <span className="text-center text-3xl font-semibold tracking-[-0.04em] text-text">
+    <span className="text-center text-3xl font-semibold text-text">
       {say('common.nameSProfiles', { name: FACES[0].name })}
     </span>
 

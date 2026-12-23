@@ -89,7 +89,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
       )}
 
       <header className="-mt-2 flex max-w-md flex-col gap-2">
-        <h1 className="text-4xl font-semibold tracking-tight text-text">
+        <h1 className="text-4xl font-semibold text-text">
           {isBedtime
             ? say('screens.screenTime.itIsBedtime')
             : say('screens.screenTime.thatIsItForToday')}

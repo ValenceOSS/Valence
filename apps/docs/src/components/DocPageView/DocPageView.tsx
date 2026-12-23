@@ -45,7 +45,7 @@ const DocPageView = ({ page }: DocPageViewProps) => {
           <Reveal key={`${page.path}-header`}>
             <Badge tone="quiet">{page.sectionTitle}</Badge>
 
-            <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-text sm:text-5xl">
+            <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] text-text sm:text-5xl">
               {page.title}
             </h1>
 

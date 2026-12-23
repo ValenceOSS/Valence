@@ -59,7 +59,7 @@ const CouldNotRead = ({
     </span>
 
     <div className="flex max-w-md flex-col gap-2">
-      <h2 className="font-display text-2xl font-medium tracking-tight text-text in-[.valence-card-face]:font-sans in-[.valence-card-face]:text-sm in-[.valence-card-face]:font-medium in-[.valence-card-face]:tracking-normal">
+      <h2 className="font-display text-2xl font-medium text-text in-[.valence-card-face]:font-sans in-[.valence-card-face]:text-sm in-[.valence-card-face]:font-medium in-[.valence-card-face]:tracking-normal">
         {said}
       </h2>
 

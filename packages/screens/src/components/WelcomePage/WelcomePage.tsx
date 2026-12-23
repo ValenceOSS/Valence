@@ -149,8 +149,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
     (chosenEmail === '' || EMAIL_PATTERN.test(chosenEmail)) &&
     (isUsingPasskey || password.length >= MINIMUM_PASSWORD_LENGTH);
 
-  const title =
-    'text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text';
+  const title = 'text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold text-text';
 
   const passwordField = (error: string | null, isFirst: boolean) => (
     <Field

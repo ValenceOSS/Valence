@@ -27,9 +27,7 @@ const ChartFigures = ({
         data-align={figure.align ?? 'start'}
       >
         <dt className="text-[14px] text-muted">{figure.label}</dt>
-        <dd className="m-0 text-[24px] font-semibold tracking-[-0.02em] text-text tabular-nums">
-          {figure.value}
-        </dd>
+        <dd className="m-0 text-[24px] font-semibold text-text tabular-nums">{figure.value}</dd>
       </div>
     ))}
   </dl>

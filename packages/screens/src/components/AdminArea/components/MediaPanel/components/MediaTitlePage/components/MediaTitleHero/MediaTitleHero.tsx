@@ -87,9 +87,7 @@ const MediaTitleHero = ({
             >
               <div className="flex min-w-0 flex-col gap-3">
                 <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-3xl font-semibold tracking-[-0.02em] text-text @xl:text-4xl">
-                    {name}
-                  </span>
+                  <span className="text-3xl font-semibold text-text @xl:text-4xl">{name}</span>
                   {aside === null ? null : (
                     <span className="text-xl font-medium tabular-nums text-text-muted @xl:text-2xl">
                       {aside}

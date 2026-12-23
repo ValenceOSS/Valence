@@ -418,7 +418,7 @@ const BookDialog = ({
                       <DialogHeadlinePart
                         as="h2"
                         isTitle
-                        className="max-w-[22ch] text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-on-scrim"
+                        className="max-w-[22ch] text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-[1.02] text-on-scrim"
                       >
                         {book.title}
                       </DialogHeadlinePart>

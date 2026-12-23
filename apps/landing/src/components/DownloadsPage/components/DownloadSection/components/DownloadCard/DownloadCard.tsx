@@ -40,7 +40,7 @@ const DownloadCard = ({
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <h2 className="flex items-center gap-3 text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-4xl">
+            <h2 className="flex items-center gap-3 text-balance text-3xl font-semibold leading-[1.05] sm:text-4xl">
               <span className="flex shrink-0 text-text-muted">{mark}</span>
               {title}
             </h2>

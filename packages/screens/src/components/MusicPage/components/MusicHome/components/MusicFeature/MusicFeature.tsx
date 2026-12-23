@@ -199,7 +199,7 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
           <motion.h2
             variants={rises}
             transition={moves}
-            className="line-clamp-2 text-[clamp(2.25rem,7cqi,4.75rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-on-scrim"
+            className="line-clamp-2 text-[clamp(2.25rem,7cqi,4.75rem)] font-extrabold leading-[0.92] text-on-scrim"
           >
             {lead.title}
           </motion.h2>

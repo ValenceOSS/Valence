@@ -966,7 +966,7 @@ const AskableDialog = ({
                             isTitle
                             className={
                               title.logoUrl === null || unlettered === title.id
-                                ? 'text-[clamp(1.75rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
+                                ? 'text-[clamp(1.75rem,5vw,3.25rem)] font-semibold leading-[0.95] text-on-scrim'
                                 : 'flex'
                             }
                           >

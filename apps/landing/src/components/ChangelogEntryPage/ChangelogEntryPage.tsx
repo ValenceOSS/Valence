@@ -60,7 +60,7 @@ const ChangelogEntryPage = () => {
 
           {entry.sections.map((section) => (
             <section key={section.title} className="flex flex-col gap-3">
-              <h2 className="text-balance text-2xl font-semibold leading-[1.1] tracking-[-0.02em] text-text sm:text-3xl">
+              <h2 className="text-balance text-2xl font-semibold leading-[1.1] text-text sm:text-3xl">
                 {section.title}
               </h2>
               <p className="text-[0.9375rem] leading-relaxed text-text-muted sm:text-base">
@@ -74,7 +74,7 @@ const ChangelogEntryPage = () => {
 
           {entry.lists.map((list) => (
             <section key={list.title} className="flex flex-col gap-2">
-              <h2 className="text-xl font-semibold tracking-[-0.01em] text-text">{list.title}</h2>
+              <h2 className="text-xl font-semibold text-text">{list.title}</h2>
               <ul className="flex list-disc flex-col gap-2 ps-5 text-[0.9375rem] leading-relaxed text-text-muted marker:text-text-muted/60">
                 {list.items.map((item) => (
                   <li key={item} className="ps-1">

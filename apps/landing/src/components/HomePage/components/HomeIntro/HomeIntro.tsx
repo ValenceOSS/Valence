@@ -48,7 +48,7 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
       <motion.div variants={rise} transition={settle} className="relative">
         <h1
           aria-label="Stream everything you own."
-          className="max-w-[16ch] text-balance font-sans text-[clamp(2.25rem,5vw,4.75rem)] font-semibold leading-[0.88] tracking-[-0.03em] text-text"
+          className="max-w-[16ch] text-balance font-sans text-[clamp(2.25rem,5vw,4.75rem)] font-semibold leading-[0.88] text-text"
         >
           <BubbleWord word="Stream" from={0} isShown={isShown} />{' '}
           <span className="relative inline-block text-text/60">

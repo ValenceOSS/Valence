@@ -57,7 +57,7 @@ const RoundArtCard = ({
           }}
         />
       ) : (
-        <span className="absolute inset-x-[16%] bottom-[16%] line-clamp-2 text-center text-lg font-bold leading-tight tracking-tight text-on-scrim drop-shadow-lg">
+        <span className="absolute inset-x-[16%] bottom-[16%] line-clamp-2 text-center text-lg font-bold leading-tight text-on-scrim drop-shadow-lg">
           {title}
         </span>
       )}

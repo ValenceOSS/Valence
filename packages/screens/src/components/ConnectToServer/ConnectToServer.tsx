@@ -187,7 +187,7 @@ const ConnectToServer = ({
         <motion.h1
           variants={revealVariants(prefersReducedMotion)}
           transition={revealTransition(prefersReducedMotion, 'heavy')}
-          className="text-center text-3xl leading-tight font-semibold tracking-[-0.03em] text-balance text-text sm:text-4xl"
+          className="text-center text-3xl leading-tight font-semibold text-balance text-text sm:text-4xl"
         >
           {say('common.whichValenceIsYours')}
         </motion.h1>

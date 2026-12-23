@@ -35,7 +35,7 @@ const ShareCard = ({
       aria-labelledby={titleId}
       className="flex h-full flex-col gap-5 rounded-xl bg-[var(--home-card)] p-5 sm:p-6"
     >
-      <h3 id={titleId} className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-text">
+      <h3 id={titleId} className="text-[0.9375rem] font-semibold text-text">
         {title}
       </h3>
 
@@ -44,7 +44,7 @@ const ShareCard = ({
       ) : (
         <>
           <p className="flex items-baseline gap-2">
-            <span className="text-3xl font-semibold tabular-nums tracking-[-0.03em] text-text">
+            <span className="text-3xl font-semibold tabular-nums text-text">
               {formatShare(top.share)}
             </span>
             <span className="truncate text-sm text-text-muted">{top.label}</span>

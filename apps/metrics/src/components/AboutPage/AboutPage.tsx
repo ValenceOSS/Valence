@@ -25,7 +25,7 @@ const NEVER = [
 
 const PART = 'flex flex-col gap-3 border-t border-border/50 pt-8 first:border-t-0 first:pt-0';
 
-const HEADING = 'text-2xl font-semibold leading-[1.1] tracking-[-0.03em] text-text';
+const HEADING = 'text-2xl font-semibold leading-[1.1] text-text';
 
 const LIST = 'flex list-disc flex-col gap-1.5 pl-5 marker:text-text-muted';
 

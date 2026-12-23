@@ -90,7 +90,7 @@ const Popover = ({
           >
             {title === undefined ? null : (
               <div className="flex shrink-0 items-center justify-between gap-2 pt-2.5 pe-2.5 pb-1 ps-3.5">
-                <BasePopover.Title className="m-0 text-[15px] font-semibold tracking-[-0.01em]">
+                <BasePopover.Title className="m-0 text-[15px] font-semibold">
                   {title}
                 </BasePopover.Title>
                 {actions}

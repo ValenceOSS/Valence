@@ -16,7 +16,7 @@ const CardStat = ({
     className={cn('flex min-h-11 flex-wrap items-end justify-between [gap:12px_16px]', className)}
   >
     <div className="grid max-w-full min-w-0 flex-none gap-1">
-      <div className="v-card-stat-value flex items-center gap-2.5 font-sans text-[28px] [line-height:1] font-semibold tracking-[-0.01em] whitespace-nowrap text-text tabular-nums [&_svg]:size-[22px] [&_svg]:flex-none">
+      <div className="v-card-stat-value flex items-center gap-2.5 font-sans text-[28px] [line-height:1] font-semibold whitespace-nowrap text-text tabular-nums [&_svg]:size-[22px] [&_svg]:flex-none">
         {value}
       </div>
       {detail === undefined ? null : (

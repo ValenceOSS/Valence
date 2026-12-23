@@ -580,7 +580,7 @@ const MediaDetailDialog = ({
                   className={
                     isLettered
                       ? 'flex'
-                      : 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
+                      : 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] text-on-scrim'
                   }
                 >
                   {isLettered ? (

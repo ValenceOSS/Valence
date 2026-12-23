@@ -64,7 +64,7 @@ const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProp
       >
         {say('screens.chartArtwork.topSize', { size: size.toString() })}
       </span>
-      <span className="absolute inset-x-[6cqi] bottom-[4.5cqi] line-clamp-2 pb-[0.12em] text-[13cqi] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-scrim drop-shadow-[var(--shadow-legible)]">
+      <span className="absolute inset-x-[6cqi] bottom-[4.5cqi] line-clamp-2 pb-[0.12em] text-[13cqi] font-extrabold leading-[1.08] text-on-scrim drop-shadow-[var(--shadow-legible)]">
         {named}
       </span>
     </span>

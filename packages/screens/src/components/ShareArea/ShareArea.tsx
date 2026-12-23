@@ -137,7 +137,7 @@ const ShareArea = ({
         ) : null}
 
         <div className="flex flex-col gap-2">
-          <h1 className="text-[clamp(1.75rem,5vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em] text-text">
+          <h1 className="text-[clamp(1.75rem,5vw,2.75rem)] font-semibold leading-tight text-text">
             {book.title}
           </h1>
 

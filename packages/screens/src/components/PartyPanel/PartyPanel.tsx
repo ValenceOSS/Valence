@@ -365,7 +365,7 @@ const PartyPanel = ({
     <section className="flex w-[22rem] max-w-full flex-col gap-3 text-text">
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h2 className="m-0 text-[15px] font-semibold tracking-[-0.01em]">{words.title}</h2>
+          <h2 className="m-0 text-[15px] font-semibold">{words.title}</h2>
           <p className="m-0 flex min-w-0 items-center gap-1.5 text-xs text-muted">
             <span className="shrink-0">
               {sayCount('common.partyPanel.countInTheParty', party.members.length)}
