@@ -8,7 +8,7 @@ import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGrou
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { startListening } from '@ValenceClient/books/startListening';
 import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
 import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
@@ -46,7 +46,7 @@ const KeptListeningList = () => {
   };
 
   return (
-    <Section inset title={say('common.musicAndAudiobooks')}>
+    <Card title={say('common.musicAndAudiobooks')} padding="sm">
       <List inset>
         {shelf.here.map((kept) => {
           const standing = standingOfKeptListening(
@@ -124,7 +124,7 @@ const KeptListeningList = () => {
           );
         })}
       </List>
-    </Section>
+    </Card>
   );
 };
 

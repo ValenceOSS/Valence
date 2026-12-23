@@ -25,20 +25,18 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { CARD_PRESS } from '@ValenceUI/animations/motion';
+import { CARD_PRESS } from '@ValenceLabs/core/animations/CARD_PRESS';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { TILE_CORNERS } from '@ValenceScreens/components/FaceCircle/TILE_CORNERS';
 import { FaceTileRing } from '@ValenceScreens/components/FaceTileRing/FaceTileRing';
 import { useTheme } from '@ValenceClient/shell/useTheme';
 import { readTheme } from '@ValenceClient/shell/theme';
 import { THEME_CHOICES } from '@ValenceScreens/theme/themeChoices';
-import {
-  revealVariants,
-  revealTransition,
-  staggerVariants,
-  liquidSpring,
-  stillTransition,
-} from '@ValenceUI/animations/reveal';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import { signInAsProfile } from '@ValenceClient/profiles/fetchEveryone';
 import {
   askForADifferentServer,

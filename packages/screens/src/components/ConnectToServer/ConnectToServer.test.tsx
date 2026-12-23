@@ -93,7 +93,7 @@ describe('ConnectToServer', () => {
     await world.actor.type(world.field(), 'valence.example.com');
     await world.actor.click(world.connect());
 
-    expect(await screen.findByText(/Looking for it/i)).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Looking for it/i })).toBeInTheDocument();
 
     answer(true);
 
@@ -189,17 +189,12 @@ describe('what it found on this machine', () => {
     expect(screen.queryByText('Found on your network')).not.toBeInTheDocument();
   });
 
-  it('still lets somebody give an address of their own, once they ask to', async () => {
+  it('still lets somebody give an address of their own beside what it found', () => {
     render(<ConnectToServer onConnected={vi.fn()} found={['http://localhost:8420']} />);
 
-    expect(screen.queryByLabelText('Server address')).not.toBeInTheDocument();
-    expect(screen.queryByText('The address you’d open in a browser.')).not.toBeInTheDocument();
+    const field = screen.getByLabelText('Server address');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Another address' }));
-
-    const field = await screen.findByLabelText('Server address');
-
-    expect(field).toHaveFocus();
+    expect(field).not.toHaveFocus();
     expect(field).toHaveAccessibleDescription('The address you’d open in a browser.');
   });
 
@@ -213,11 +208,10 @@ describe('what it found on this machine', () => {
     expect(screen.getByLabelText('Server address')).toBeInTheDocument();
   });
 
-  it('shows the box at once where there is nothing to choose, or an address to correct', () => {
+  it('waits in the box at once where there is nothing to choose, and keeps an address to correct', () => {
     const { unmount } = render(<ConnectToServer onConnected={vi.fn()} />);
 
-    expect(screen.getByLabelText('Server address')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Another address' })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Server address')).toHaveFocus();
     unmount();
 
     render(
@@ -274,8 +268,8 @@ describe('what it heard on the network', () => {
 });
 
 describe('how it is laid out', () => {
-  it('splits what it found from what was used before only where there are both', () => {
-    const both = render(
+  it('groups what it found apart from what was used before, each under its own heading', () => {
+    render(
       <ConnectToServer
         onConnected={vi.fn()}
         found={['http://localhost:8420']}
@@ -283,19 +277,8 @@ describe('how it is laid out', () => {
       />,
     );
 
-    expect(screen.getByRole('separator')).toBeInTheDocument();
-    both.unmount();
-
-    const alone = render(
-      <ConnectToServer onConnected={vi.fn()} found={['http://localhost:8420']} />,
-    );
-
-    expect(screen.queryByRole('separator')).not.toBeInTheDocument();
-    alone.unmount();
-
-    render(<ConnectToServer onConnected={vi.fn()} recent={['https://demo.getvalence.app']} />);
-
-    expect(screen.queryByRole('separator')).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Found on your network' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Recently used' })).toBeInTheDocument();
   });
 });
 

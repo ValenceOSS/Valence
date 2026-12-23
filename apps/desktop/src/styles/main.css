@@ -1,3 +1,5 @@
 @import '@valence/ui/src/styles/valence.css';
+@import '@valence/labs-core/src/styles/app.css';
 
 @source '../../../../packages/screens/src';
+@source '../../../../packages/labs/core/src';

@@ -16,7 +16,6 @@ import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { describeTimeToGo } from '@ValenceCore/functions/describeTimeToGo';
 import { forgetDownload, setDownloadPaused } from '@ValenceClient/downloads/fetchDownloads';
@@ -151,7 +150,7 @@ const DownloadList = () => {
 
   if (asked.isError) {
     return (
-      <Card look="well" padding="sm" className="flex flex-1 flex-col">
+      <Card padding="sm" className="flex flex-1 flex-col">
         <ErrorState
           size="compact"
           className="flex-1"
@@ -168,7 +167,7 @@ const DownloadList = () => {
 
   if (downloads.length === 0 && keptOnly.length === 0) {
     return (
-      <Card look="well" padding="sm" className="flex flex-1 flex-col">
+      <Card padding="sm" className="flex flex-1 flex-col">
         <ErrorState
           quiet
           size="compact"
@@ -287,16 +286,16 @@ const DownloadList = () => {
 
       {groupBySeries(downloads).map((group) =>
         group.title === null ? (
-          <Card key={group.items[0]?.id} look="well" padding="sm">
+          <Card key={group.items[0]?.id} padding="sm">
             {rowsOf(group.items)}
           </Card>
         ) : (
-          <Section
+          <Card
             key={group.title}
-            inset
             title={group.title}
+            padding="sm"
             actions={
-              <span className="text-xs text-muted tabular-nums">
+              <span className="pe-2 text-xs text-muted tabular-nums">
                 {say('screens.downloadList.readyOfTotal', {
                   ready: group.items.filter((one) => one.state === 'ready').length.toString(),
                   total: group.items.length.toString(),
@@ -305,12 +304,12 @@ const DownloadList = () => {
             }
           >
             {rowsOf(group.items)}
-          </Section>
+          </Card>
         ),
       )}
 
       {keptOnly.length === 0 ? null : (
-        <Card look="well" padding="sm">
+        <Card padding="sm">
           <List inset>
             {keptOnly.map((file) => (
               <ListRow
