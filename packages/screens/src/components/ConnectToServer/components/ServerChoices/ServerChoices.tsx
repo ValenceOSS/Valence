@@ -1,6 +1,7 @@
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { ServerChoice } from './components/ServerChoice/ServerChoice';
-import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
 import type { ServerChoicesProps } from './ServerChoices.types';
 
 /**
@@ -29,18 +30,20 @@ const ServerChoices = ({ title, choices, onChoose, isDisabled = false }: ServerC
       aria-label={title}
       variants={revealVariants(prefersReducedMotion)}
       transition={revealTransition(prefersReducedMotion)}
-      className="flex w-full max-w-sm flex-col gap-2"
+      className="flex w-full flex-col gap-2"
     >
-      <p className="text-center text-sm text-text-muted">{title}</p>
+      <p className="px-1 text-sm font-medium text-text/50">{title}</p>
 
-      {choices.map((choice) => (
-        <ServerChoice
-          key={choice.address}
-          choice={choice}
-          onChoose={onChoose}
-          isDisabled={isDisabled}
-        />
-      ))}
+      <div className="flex flex-col overflow-hidden rounded-[calc(28px*var(--round))] border border-line bg-wash">
+        {choices.map((choice) => (
+          <ServerChoice
+            key={choice.address}
+            choice={choice}
+            onChoose={onChoose}
+            isDisabled={isDisabled}
+          />
+        ))}
+      </div>
     </motion.section>
   );
 };

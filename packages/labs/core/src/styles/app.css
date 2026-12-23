@@ -1,0 +1,26 @@
+@import './palette.css';
+@import './surfaces.css';
+@import './utilities.css';
+@import './fonts.css';
+
+:root {
+  --round: calc(0.36 * var(--radius-scale) / 1.6);
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --round: calc(0.5 * var(--radius-scale) / 1.6);
+  }
+
+  @layer base {
+    :where([class^='v-'], [class*=' v-'], [class^='v-'] *, [class*=' v-'] *, [data-rest]),
+    :where([class^='v-'], [class*=' v-'], [class^='v-'] *, [class*=' v-'] *, [data-rest])::before,
+    :where([class^='v-'], [class*=' v-'], [class^='v-'] *, [class*=' v-'] *, [data-rest])::after {
+      corner-shape: squircle;
+    }
+
+    :where(.v-dot-pip, .v-dot-fill, .v-spinner, .v-spinner *, .v-radio-dot, .v-radio-pip) {
+      corner-shape: round;
+    }
+  }
+}
