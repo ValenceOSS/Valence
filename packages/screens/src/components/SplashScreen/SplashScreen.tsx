@@ -1,18 +1,27 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Logo } from '@ValenceUI/Logo';
-import { liquidSpring, stillTransition, openSpring } from '@ValenceUI/animations/reveal';
-import { StatusRing } from '@ValenceUI/StatusRing';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { layoutBoxOf } from '@ValenceUI/layoutBoxOf';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { layoutBoxOf } from '@ValenceLabs/core/functions/layoutBoxOf';
 import { splashHandover } from './splashHandover';
 import { splashIntro } from './splashIntro';
 import type { SplashScreenProps } from './SplashScreen.types';
 import { say } from '@ValenceI18n/say';
 
 const OURS = 'valence';
+
+const OPEN_SPRING = {
+  type: 'spring',
+  stiffness: 260,
+  damping: 24,
+  restDelta: 0.5,
+  restSpeed: 2,
+} as const;
 
 const MARK_RISES_MILLISECONDS = 220;
 
@@ -384,7 +393,7 @@ const SplashScreen = ({
             data-splash-name=""
             initial={{ width: nameWidthAtHandover }}
             animate={{ width: isNameShown ? 'auto' : 0 }}
-            transition={prefersReducedMotion === true ? { duration: 0 } : openSpring}
+            transition={prefersReducedMotion === true ? { duration: 0 } : OPEN_SPRING}
             onAnimationComplete={() => {
               if (isNameShown) {
                 setHasNameOpened(true);
@@ -405,7 +414,7 @@ const SplashScreen = ({
               transition={{ duration: 0.3, ease: 'easeOut', delay: 0.2 }}
               className="absolute bottom-16 w-40"
             >
-              <ProgressBar label={label} value={null} isFull isThin />
+              <Progress label={label} value={null} full thin />
             </motion.span>
           )}
         </AnimatePresence>
@@ -421,7 +430,7 @@ const SplashScreen = ({
               }}
               className="absolute bottom-16 flex w-[min(24rem,calc(100vw-3rem))] flex-col items-center gap-4 text-center text-text/40"
             >
-              <StatusRing status={ringStatus} size={44} />
+              <Spinner label={label} status={ringStatus} size="lg" />
 
               <motion.span
                 key="failure"
@@ -433,13 +442,13 @@ const SplashScreen = ({
                 className="flex flex-col items-center gap-1.5"
               >
                 <span className="text-base font-medium text-text">{failure.title}</span>
-                <span className="text-sm leading-snug text-text-muted">{failure.detail}</span>
+                <span className="text-sm leading-snug text-muted">{failure.detail}</span>
 
                 {onTryAgain === undefined ? null : (
                   <Button
                     variant="secondary"
                     size="sm"
-                    isLoading={isTryingAgain}
+                    loading={isTryingAgain}
                     onClick={onTryAgain}
                     className="mt-2"
                   >

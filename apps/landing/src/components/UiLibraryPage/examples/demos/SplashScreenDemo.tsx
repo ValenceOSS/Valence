@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@ValenceUI/Button';
-import { SplashScreen } from '@ValenceUI/SplashScreen';
+import { SplashScreen } from '@ValenceScreens/components/SplashScreen/SplashScreen';
 
 const READY_AFTER_MS = 1800;
 
