@@ -35,7 +35,7 @@ const draw = (overrides: Partial<Parameters<typeof NotificationBell>[0]> = {}) =
 };
 
 const open = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.click(screen.getByRole('button', { name: 'Notifications' }));
+  await user.click(screen.getByRole('button', { name: /^Notifications/u }));
 };
 
 describe('NotificationBell', () => {
@@ -60,10 +60,10 @@ describe('NotificationBell', () => {
     expect(screen.getByText('3')).toBeInTheDocument();
   });
 
-  it('keeps the count small on the corner of the dock’s inbox, so the icon still reads', () => {
+  it('says how many are unread along with what it is', () => {
     draw({ unread: 3 });
 
-    expect(screen.getByText('3').closest('[class*="absolute"]')).toHaveClass('h-3.5', 'top-1');
+    expect(screen.getByRole('button', { name: 'Notifications, 3 unread' })).toBeInTheDocument();
   });
 
   it('stops counting past a point rather than reflowing the dock', () => {

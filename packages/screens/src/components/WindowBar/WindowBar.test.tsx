@@ -170,7 +170,7 @@ describe('WindowBar', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Notifications' })).toHaveTextContent('2');
+    expect(screen.getByRole('button', { name: /^Notifications/u })).toHaveTextContent('2');
   });
 
   it('draws minimise, maximise and close at the far right where it is given the frame', async () => {

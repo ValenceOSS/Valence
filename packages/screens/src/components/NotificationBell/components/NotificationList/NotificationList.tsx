@@ -1,20 +1,17 @@
-import { cn } from '@ValenceUI/cn';
-import { GROUP_LABEL } from '@ValenceUI/tokens/GROUP_LABEL';
 import { useState } from 'react';
+import { ChevronRight } from '@keyline-icons/react';
+import { Bin, CircleCheck } from '@keyline-icons/react/fill';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { sayAgain } from '@ValenceI18n/sayAgain';
-import { Icon } from '@ValenceUI/Icon';
-import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
-import {
-  Bin as BinFilledIcon,
-  CircleCheck as CircleCheckFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Switch } from '@ValenceUI/Switch';
-import { PanelCard } from '@ValenceUI/PanelCard';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
 import { groupByDay } from '@ValenceScreens/components/NotificationBell/groupByDay';
 import type { NotificationDay } from '@ValenceScreens/components/NotificationBell/groupByDay';
 import { NotificationPicture } from '@ValenceScreens/components/NotificationBell/components/NotificationList/components/NotificationPicture/NotificationPicture';
@@ -61,132 +58,124 @@ const NotificationList = ({
     showing === 'unread' ? notifications.filter((one) => one.readAt === null) : notifications;
 
   return (
-    <PanelCard
-      {...(isPage ? {} : { title: say('common.notifications') })}
-      isFlush
-      className={isPage ? '' : 'w-[26rem] max-w-[calc(100vw-2rem)]'}
-      actions={
-        <>
-          {unread === 0 ? null : (
-            <PanelCardAction icon={CircleCheckFilledIcon} onClick={onReadAll}>
-              {say('common.markAllRead')}
-            </PanelCardAction>
-          )}
+    <Tabs value={showing} onValueChange={setShowing}>
+      <Card
+        {...(isPage ? {} : { title: say('common.notifications') })}
+        padding="none"
+        className={isPage ? '' : 'w-[26rem] max-w-[calc(100vw-2rem)]'}
+        tabs={
+          <TabList label={say('common.notifications')} look="underline" size="sm">
+            <Tab value="all">{say('common.all')}</Tab>
+            <Tab value="unread">{say('screens.notificationBell.unread')}</Tab>
+          </TabList>
+        }
+        actions={
+          <>
+            {unread === 0 ? null : (
+              <PanelCardAction icon={CircleCheck} onClick={onReadAll}>
+                {say('common.markAllRead')}
+              </PanelCardAction>
+            )}
 
-          {notifications.length === 0 ? null : (
-            <PanelCardAction icon={BinFilledIcon} onClick={onClearAll}>
-              {say('common.clearAll')}
-            </PanelCardAction>
-          )}
-        </>
-      }
-    >
-      <Tabs value={showing} onValueChange={setShowing}>
-        <TabRow
-          label={say('common.notifications')}
-          tone="underlined"
-          size="sm"
-          value={showing}
-          groups={[
-            {
-              items: [
-                { id: 'all', label: say('common.all') },
-                { id: 'unread', label: say('screens.notificationBell.unread') },
-              ],
-            },
-          ]}
-          className="px-4 pt-1"
-        />
-      </Tabs>
+            {notifications.length === 0 ? null : (
+              <PanelCardAction icon={Bin} onClick={onClearAll}>
+                {say('common.clearAll')}
+              </PanelCardAction>
+            )}
+          </>
+        }
+      >
+        {shown.length === 0 ? (
+          <p className="px-4 py-8 text-center text-sm text-muted">
+            {showing === 'unread'
+              ? say('screens.notificationBell.everythingHasBeenRead')
+              : say('screens.notificationBell.nothingYetNewFilmsAndEpisodes')}
+          </p>
+        ) : (
+          <div className={cn('flex flex-col pb-1', isPage ? '' : 'max-h-96 overflow-y-auto')}>
+            {groupByDay(shown, now).map((group) => (
+              <section key={group.day} className="flex flex-col">
+                <h4 className="px-4 pb-1 pt-3 text-[0.8125rem] font-medium text-muted">
+                  {DAY_NAMES[group.day]}
+                </h4>
 
-      {shown.length === 0 ? (
-        <p className="px-4 py-8 text-center text-sm text-text-muted">
-          {showing === 'unread'
-            ? say('screens.notificationBell.everythingHasBeenRead')
-            : say('screens.notificationBell.nothingYetNewFilmsAndEpisodes')}
-        </p>
-      ) : (
-        <div className={cn('flex flex-col pb-1', isPage ? '' : 'max-h-96 overflow-y-auto')}>
-          {groupByDay(shown, now).map((group) => (
-            <section key={group.day} className="flex flex-col">
-              <h4 className={cn('px-4 pb-1 pt-3', GROUP_LABEL)}>{DAY_NAMES[group.day]}</h4>
+                <ul className="flex flex-col">
+                  {group.notifications.map((notification) => {
+                    const isUnread = notification.readAt === null;
 
-              <ul className="flex flex-col">
-                {group.notifications.map((notification) => {
-                  const isUnread = notification.readAt === null;
-
-                  return (
-                    <li
-                      key={notification.id}
-                      className="mx-3 my-1 overflow-hidden rounded-[1rem] border border-[var(--surface-line)]"
-                    >
-                      <Button
-                        variant="row"
-                        size="none"
-                        className="items-start gap-3 p-3.5"
-                        onClick={() => {
-                          onRead(notification.id);
-
-                          if (notification.link !== null) {
-                            onFollow(notification.link);
-                          }
-                        }}
+                    return (
+                      <li
+                        key={notification.id}
+                        className="mx-3 my-1 overflow-hidden rounded-[calc(16px*var(--round))] border border-line"
                       >
-                        <NotificationPicture notification={notification} isUnread={isUnread} />
+                        <Button
+                          variant="ghost"
+                          tooltip={false}
+                          className="h-auto w-full items-start justify-start gap-3 rounded-none p-3.5 text-start [font-weight:inherit]"
+                          onClick={() => {
+                            onRead(notification.id);
 
-                        <span className="flex min-w-0 flex-1 flex-col gap-1">
-                          <span
-                            className={
-                              isUnread
-                                ? 'text-[0.9375rem] font-medium leading-snug text-text'
-                                : 'text-[0.9375rem] leading-snug text-text-muted'
+                            if (notification.link !== null) {
+                              onFollow(notification.link);
                             }
-                          >
-                            {sayAgain(notification.title)}
-                          </span>
+                          }}
+                        >
+                          <NotificationPicture notification={notification} isUnread={isUnread} />
 
-                          <span className="text-[0.8125rem] leading-snug text-text-muted">
-                            {sayAgain(notification.body)}
-                          </span>
+                          <span className="flex min-w-0 flex-1 flex-col gap-1">
+                            <span
+                              className={
+                                isUnread
+                                  ? 'text-[0.9375rem] font-medium leading-snug text-text'
+                                  : 'text-[0.9375rem] leading-snug text-muted'
+                              }
+                            >
+                              {sayAgain(notification.title)}
+                            </span>
 
-                          <span className="mt-1 flex flex-wrap items-center gap-1.5">
-                            <Badge size="sm" tone="quiet">
-                              {describeSince(notification.createdAt, now)}
-                            </Badge>
+                            <span className="text-[0.8125rem] leading-snug text-muted">
+                              {sayAgain(notification.body)}
+                            </span>
 
-                            {isUnread ? (
+                            <span className="mt-1 flex flex-wrap items-center gap-1.5">
                               <Badge size="sm" tone="quiet">
-                                {say('screens.profileEditor.readProfileForm.new')}
+                                {describeSince(notification.createdAt, now)}
                               </Badge>
-                            ) : null}
-                          </span>
-                        </span>
 
-                        {notification.link === null ? null : (
-                          <span aria-hidden className="mt-0.5 shrink-0 text-text-muted">
-                            <Icon of={ChevronRightIcon} size={15} />
+                              {isUnread ? (
+                                <Badge size="sm" tone="quiet">
+                                  {say('screens.profileEditor.readProfileForm.new')}
+                                </Badge>
+                              ) : null}
+                            </span>
                           </span>
-                        )}
-                      </Button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          ))}
-        </div>
-      )}
 
-      {push === undefined ? null : (
-        <div className="border-t border-[var(--surface-line)] px-4 py-3">
-          <Switch
-            label={say('screens.notificationBell.alsoSendTheseToThisDevice')}
-            isOn={push.isOn}
-            onToggle={push.onToggle}
-          />
-        </div>
-      )}
-    </PanelCard>
+                          {notification.link === null ? null : (
+                            <span aria-hidden className="mt-0.5 shrink-0 text-muted">
+                              <Icon of={ChevronRight} size={15} />
+                            </span>
+                          )}
+                        </Button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+
+        {push === undefined ? null : (
+          <div className="border-t border-line px-4 py-3">
+            <Switch
+              label={say('screens.notificationBell.alsoSendTheseToThisDevice')}
+              checked={push.isOn}
+              onCheckedChange={push.onToggle}
+            />
+          </div>
+        )}
+      </Card>
+    </Tabs>
   );
 };
 
