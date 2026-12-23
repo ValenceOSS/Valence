@@ -149,7 +149,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
       )}
 
       <section aria-label={say('common.episodes')} className="flex flex-col gap-2 pb-12">
-        <h2 className={cn('text-lg font-semibold tracking-tight text-text', MUSIC_LANES.page)}>
+        <h2 className={cn('text-lg font-semibold text-text', MUSIC_LANES.page)}>
           {say('common.episodes')}
         </h2>
 

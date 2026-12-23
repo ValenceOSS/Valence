@@ -26,7 +26,7 @@ const ChangelogSummary = ({ entry, index }: ChangelogSummaryProps) => (
       <Link
         to="/changelog/$slug"
         params={{ slug: entry.slug }}
-        className="text-balance text-2xl font-semibold leading-[1.1] tracking-[-0.02em] text-text no-underline hover:underline focus-visible:focus-ring sm:text-3xl"
+        className="text-balance text-2xl font-semibold leading-[1.1] text-text no-underline hover:underline focus-visible:focus-ring sm:text-3xl"
       >
         {entry.title}
       </Link>

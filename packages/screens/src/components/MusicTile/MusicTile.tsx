@@ -103,9 +103,7 @@ const MusicTile = ({
 
         <span className={isCaptionShown ? 'flex min-w-0 flex-col gap-0.5' : 'sr-only'}>
           {isTitleShown ? (
-            <span className="truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-text">
-              {title}
-            </span>
+            <span className="truncate text-[0.9375rem] font-semibold text-text">{title}</span>
           ) : null}
           <span
             className={

@@ -171,7 +171,7 @@ const ConnectToServer = ({
   };
 
   return (
-    <main className="relative isolate flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pt-16 pb-28 font-sans [--font-body:var(--font-sans)] [--font-display:var(--font-sans)] [--font-sans:Outfit,ui-sans-serif,system-ui,sans-serif] [--sans:var(--font-sans)]">
+    <main className="relative isolate flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pt-16 pb-28 font-sans">
       <WayInBackground look="spotlight" />
 
       <motion.div
@@ -187,7 +187,7 @@ const ConnectToServer = ({
         <motion.h1
           variants={revealVariants(prefersReducedMotion)}
           transition={revealTransition(prefersReducedMotion, 'heavy')}
-          className="text-center text-3xl leading-tight font-semibold tracking-[-0.03em] text-balance text-text sm:text-4xl"
+          className="text-center text-3xl leading-tight font-semibold text-balance text-text sm:text-4xl"
         >
           {say('common.whichValenceIsYours')}
         </motion.h1>

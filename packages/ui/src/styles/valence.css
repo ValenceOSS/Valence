@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '@valenceoss/font';
 
 @source '../';
 
@@ -194,25 +195,6 @@
 }
 
 @font-face {
-  font-family: 'Satoshi';
-  src: url('../fonts/Satoshi-Variable.woff2') format('woff2');
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-  ascent-override: 100%;
-  descent-override: 25%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Clash Grotesk';
-  src: url('../fonts/ClashGrotesk-Variable.woff2') format('woff2');
-  font-weight: 200 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Valence Playfair';
   src: url('../fonts/letters/PlayfairDisplay.woff2') format('woff2');
   font-weight: 700;
@@ -278,19 +260,20 @@
   );
   --background-image-picker-wheel: conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
 
-  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Valence Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --font-body: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Valence Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --font-display: 'Clash Grotesk', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Valence Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --font-wordmark:
-    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Valence Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --font-weight-medium: 450;
-  --font-weight-semibold: 520;
-  --font-weight-bold: 620;
-  --font-weight-extrabold: 720;
+  --font-wordmark: 'Valence Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 700;
 
   --color-surface: #f2f2f4;
   --color-surface-raised: #ffffff;

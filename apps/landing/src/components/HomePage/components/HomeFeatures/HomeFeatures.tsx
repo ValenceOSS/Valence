@@ -11,8 +11,7 @@ const COUNT = HOME_FEATURES.length;
 
 const TITLE = 'Everything you own, in one place';
 
-const HEADING =
-  'text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl';
+const HEADING = 'text-balance text-3xl font-semibold leading-[1.05] text-text sm:text-4xl';
 
 /**
  * What Valence does, in a grey section: the kinds of thing it does down the left, a list that follows
@@ -57,7 +56,7 @@ const HomeFeatures = () => {
         {HOME_FEATURES.map((feature) => (
           <div key={feature.id} className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <h3 className="text-xl font-medium tracking-[-0.01em] text-text">{feature.title}</h3>
+              <h3 className="text-xl font-medium text-text">{feature.title}</h3>
               <p className="text-pretty text-[0.9375rem] leading-relaxed text-text-muted">
                 {feature.description}
               </p>
@@ -85,7 +84,7 @@ const HomeFeatures = () => {
                     hasTooltip={false}
                     {...(isChosen ? { 'aria-current': true } : {})}
                     className={cn(
-                      '-mx-3.5 w-fit text-xl font-medium tracking-[-0.01em] hover:text-text',
+                      '-mx-3.5 w-fit text-xl font-medium hover:text-text',
                       isChosen ? 'text-text' : 'text-text-muted',
                     )}
                     onClick={() => {

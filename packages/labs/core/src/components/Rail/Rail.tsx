@@ -184,7 +184,7 @@ const Rail = ({
         <div className="flex min-w-0 flex-col gap-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <h2
-              className="m-0 flex items-baseline gap-2 [font:600_18px/1.3_var(--font-sans)] tracking-[-0.015em] text-text data-[look=section]:text-[14px] data-[look=section]:font-medium data-[look=section]:tracking-[0] data-[look=section]:text-muted"
+              className="m-0 flex items-baseline gap-2 [font:600_18px/1.3_var(--font-sans)] text-text data-[look=section]:text-[14px] data-[look=section]:font-medium data-[look=section]:tracking-[0] data-[look=section]:text-muted"
               data-look={look}
             >
               {named}

@@ -48,7 +48,7 @@ const ServerCallingCard = ({
       />
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="truncate text-xl font-semibold tracking-tight text-text">{name}</span>
+        <span className="truncate text-xl font-semibold text-text">{name}</span>
         <span className="flex flex-wrap items-center gap-2 text-[0.8125rem] text-text-muted">
           <span className="truncate">{address}</span>
           {standing}

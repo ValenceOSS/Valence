@@ -45,7 +45,6 @@
   margin: 0;
   padding-bottom: 8px;
   font: 600 clamp(48px, 5vw, 64px)/1.05 var(--sans);
-  letter-spacing: -0.04em;
   text-wrap: balance;
   background: linear-gradient(
     to bottom right,
@@ -345,7 +344,6 @@
   max-width: 20ch;
   margin: 0;
   font: 520 clamp(40px, 4.4vw, 68px)/1.04 var(--font-sans);
-  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 .site-hero[data-small] h1 {
@@ -432,7 +430,6 @@
   margin: 0 0 8px;
   font-size: 28px;
   font-weight: 560;
-  letter-spacing: -0.02em;
   scroll-margin-top: 90px;
 }
 .lab-section > .note {
@@ -546,7 +543,6 @@
 .page-head h1 {
   margin: 0;
   font: 600 clamp(30px, 3vw, 40px)/1.1 var(--font-display, var(--font-sans));
-  letter-spacing: -0.03em;
   color: var(--color-text);
 }
 .page-head p {

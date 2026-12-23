@@ -134,8 +134,8 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
           const drawn = cn(
             'origin-left text-start',
             look === 'panel'
-              ? 'text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em]'
-              : 'font-bold leading-[1.12] tracking-[-0.025em]',
+              ? 'text-[1.0625rem] font-semibold leading-snug'
+              : 'font-bold leading-[1.12]',
             look === 'immersive'
               ? 'text-[clamp(1.75rem,4vw,3.5rem)]'
               : look === 'panel'

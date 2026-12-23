@@ -257,7 +257,7 @@ const SiteNav = ({
                 here={here}
                 InSiteLink={InSiteLink}
                 onClick={close}
-                className="flex items-center gap-2 rounded-lg ps-2 pe-2 text-[1.0625rem] font-semibold tracking-[-0.01em] text-text no-underline focus-visible:focus-ring"
+                className="flex items-center gap-2 rounded-lg ps-2 pe-2 text-[1.0625rem] font-semibold text-text no-underline focus-visible:focus-ring"
               >
                 <StackingMark className="h-[1.375rem] text-text" />
                 {say('common.valence')}
@@ -522,7 +522,7 @@ const SiteNav = ({
                           className="absolute inset-0 -z-10"
                         />
                         <p className="text-sm font-semibold text-text/80">{say(group.eyebrow)}</p>
-                        <p className="text-pretty text-lg font-medium leading-snug tracking-[-0.01em] text-text">
+                        <p className="text-pretty text-lg font-medium leading-snug text-text">
                           {say(group.blurb)}
                         </p>
                       </motion.div>

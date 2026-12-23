@@ -5,6 +5,7 @@ import { ALinedParagraph } from '@ValenceMobile/components/AReader/components/AT
 import { ABookPicture } from '@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/components/ABookPicture/ABookPicture';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { FONTS } from '@ValenceNative/theme/FONTS';
+import { MONOSPACE } from '@ValenceMobile/theme/MONOSPACE';
 import type { BookNode } from '@ValenceCore/books/readBookDocument.types';
 import type { ReactNode } from 'react';
 import type { TextStyle } from 'react-native';
@@ -56,7 +57,7 @@ const INLINE: Readonly<Record<string, TextStyle>> = {
   u: { textDecorationLine: 'underline' },
   a: { textDecorationLine: 'underline' },
   s: { textDecorationLine: 'line-through' },
-  code: { fontFamily: 'Menlo' },
+  code: { fontFamily: MONOSPACE },
 };
 
 const SMALLER: Readonly<Record<string, number>> = { small: 0.85, sub: 0.75, sup: 0.75, code: 0.9 };

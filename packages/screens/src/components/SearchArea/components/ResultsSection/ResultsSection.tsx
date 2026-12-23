@@ -16,7 +16,7 @@ const ResultsSection = ({ title, onSeeAll, children }: ResultsSectionProps) => {
   return (
     <section aria-labelledby={heading} className="flex flex-col gap-4">
       <header className="flex min-h-8 items-center justify-between gap-3">
-        <h2 id={heading} className="text-lg font-semibold tracking-tight text-text">
+        <h2 id={heading} className="text-lg font-semibold text-text">
           {title}
         </h2>
 

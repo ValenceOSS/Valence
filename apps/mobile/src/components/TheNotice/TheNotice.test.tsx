@@ -36,7 +36,7 @@ describe('TheNotice', () => {
       <TheNotice says="Back **soon**" isFormatted onDismiss={jest.fn()} />,
     );
 
-    expect(formatted.getByText('soon')).toHaveStyle({ fontFamily: 'Satoshi-Bold' });
+    expect(formatted.getByText('soon')).toHaveStyle({ fontFamily: 'ValenceSans-Bold' });
 
     const plain = await render(<TheNotice says="Back **soon**" onDismiss={jest.fn()} />);
 

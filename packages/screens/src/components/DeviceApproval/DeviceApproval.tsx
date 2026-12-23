@@ -78,7 +78,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
       </header>
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
-        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
+        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold text-text">
           {isKodi ? say('common.signInToKodi') : say('common.signInATelevision')}
         </h1>
 

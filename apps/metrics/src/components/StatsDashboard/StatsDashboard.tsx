@@ -22,7 +22,7 @@ const GRID = 'grid gap-3 md:grid-cols-2 xl:grid-cols-4';
 
 const SURFACE = 'flex flex-col gap-4 rounded-xl bg-[var(--home-card)] p-4 sm:p-5';
 
-const SURFACE_TITLE = 'text-[0.9375rem] font-semibold tracking-[-0.01em] text-text';
+const SURFACE_TITLE = 'text-[0.9375rem] font-semibold text-text';
 
 /**
  * The public statistics, set like getvalence.app's home page: a dithered blue card saying what

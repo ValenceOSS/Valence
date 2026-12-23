@@ -29,7 +29,7 @@ const SiteStart = ({ here, InSiteLink }: SiteStartProps) => (
     <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-16">
       <h2
         id="site-start"
-        className="w-fit text-balance bg-gradient-to-br from-[color-mix(in_oklab,var(--color-accent)_70%,var(--home-ink))] to-[color-mix(in_oklab,var(--color-accent)_80%,white)] bg-clip-text pb-2 text-5xl font-semibold leading-[1.05] tracking-[-0.04em] text-transparent sm:text-6xl"
+        className="w-fit text-balance bg-gradient-to-br from-[color-mix(in_oklab,var(--color-accent)_70%,var(--home-ink))] to-[color-mix(in_oklab,var(--color-accent)_80%,white)] bg-clip-text pb-2 text-5xl font-semibold leading-[1.05] text-transparent sm:text-6xl"
       >
         {say('ui.siteStart.readyToGetStarted')}
       </h2>

@@ -27,10 +27,7 @@ const MetricsSection = ({
     )}
   >
     <div className="flex flex-col gap-2">
-      <h2
-        id={id}
-        className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl"
-      >
+      <h2 id={id} className="text-3xl font-semibold leading-[1.05] text-text sm:text-4xl">
         {title}
       </h2>
 

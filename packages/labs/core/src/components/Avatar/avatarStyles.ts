@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
 const avatarStyles = cva(
-  'v-avatar relative inline-flex size-(--size) flex-none items-center justify-center rounded-[50%] [corner-shape:round] bg-(--avatar) align-middle font-sans text-[length:calc(var(--size)*0.4)] font-semibold [line-height:1] tracking-[-0.01em] text-avatar-ink select-none [--avatar:var(--color-stone)] [--edge:85.4%] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:[corner-shape:inherit] after:[box-shadow:inset_0_0_0_1px_color-mix(in_oklab,var(--color-text)_10%,transparent)] after:content-[""]',
+  'v-avatar relative inline-flex size-(--size) flex-none items-center justify-center rounded-[50%] [corner-shape:round] bg-(--avatar) align-middle font-sans text-[length:calc(var(--size)*0.4)] font-semibold [line-height:1] text-avatar-ink select-none [--avatar:var(--color-stone)] [--edge:85.4%] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:[corner-shape:inherit] after:[box-shadow:inset_0_0_0_1px_color-mix(in_oklab,var(--color-text)_10%,transparent)] after:content-[""]',
   {
     variants: {
       size: {

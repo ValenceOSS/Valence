@@ -526,7 +526,7 @@ const ProfileGate = ({
   );
 
   return (
-    <main className="relative isolate flex min-h-svh font-sans [--font-body:var(--font-sans)] [--font-display:var(--font-sans)] [--font-sans:Outfit,ui-sans-serif,system-ui,sans-serif] [--sans:var(--font-sans)] flex-col overflow-x-clip px-[clamp(1.5rem,6vw,6rem)] pt-[calc(1.5rem+var(--valence-window-bar))] pb-8 in-data-[valence-desktop=true]:pt-[calc(1rem+var(--valence-window-bar-height))]">
+    <main className="relative isolate flex min-h-svh font-sans flex-col overflow-x-clip px-[clamp(1.5rem,6vw,6rem)] pt-[calc(1.5rem+var(--valence-window-bar))] pb-8 in-data-[valence-desktop=true]:pt-[calc(1rem+var(--valence-window-bar-height))]">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: isTitleOver ? 1 : 0 }}
@@ -596,7 +596,7 @@ const ProfileGate = ({
 
             <motion.h1
               {...rise(0.05)}
-              className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text"
+              className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold text-text"
             >
               {say('screens.profileGate.signIn')}
             </motion.h1>
@@ -671,7 +671,7 @@ const ProfileGate = ({
               <motion.h1
                 variants={revealVariants(prefersReducedMotion)}
                 transition={revealTransition(prefersReducedMotion, 'heavy')}
-                className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-none font-semibold tracking-[-0.04em] text-text"
+                className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-none font-semibold text-text"
               >
                 {say('common.whoIsWatching')}
               </motion.h1>
@@ -877,7 +877,7 @@ const ProfileGate = ({
 
               <motion.h1
                 {...rise(0.08)}
-                className="min-w-0 text-3xl leading-tight font-semibold tracking-[-0.02em] break-words text-text sm:text-4xl"
+                className="min-w-0 text-3xl leading-tight font-semibold break-words text-text sm:text-4xl"
               >
                 {chosen.name}
               </motion.h1>

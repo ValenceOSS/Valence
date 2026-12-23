@@ -72,7 +72,7 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
       </motion.span>
 
       <motion.div {...rises(0.35)} className="flex max-w-3xl flex-col items-start gap-4">
-        <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
+        <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold text-text">
           {say('common.welcomeToName', { name })}
         </h1>
 

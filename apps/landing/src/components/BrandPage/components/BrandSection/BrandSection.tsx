@@ -23,7 +23,7 @@ const BrandSection = ({ id, title, text, tone = 'back', actions, children }: Bra
   >
     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div className="flex max-w-3xl flex-col gap-2">
-        <h2 className="text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl">
+        <h2 className="text-balance text-3xl font-semibold leading-[1.05] text-text sm:text-4xl">
           {title}
         </h2>
         <p className="text-pretty text-[0.9375rem] leading-relaxed text-text-muted">{text}</p>

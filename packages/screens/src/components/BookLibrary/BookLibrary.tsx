@@ -238,7 +238,7 @@ const BookLibrary = ({
     <section aria-label={title} className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <header className="flex flex-col gap-3">
-          <h2 className="flex items-baseline gap-2 text-lg font-semibold tracking-tight text-text">
+          <h2 className="flex items-baseline gap-2 text-lg font-semibold text-text">
             {heading}
             <FormattedNumber
               value={view === 'series' ? everySeries.length : books.length}

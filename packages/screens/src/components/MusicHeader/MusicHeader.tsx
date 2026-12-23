@@ -103,7 +103,7 @@ const MusicHeader = ({
             <motion.h2
               variants={rises}
               transition={moves}
-              className="text-[clamp(2.5rem,7.5cqi,6rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-balance text-on-scrim"
+              className="text-[clamp(2.5rem,7.5cqi,6rem)] font-extrabold leading-[0.92] text-balance text-on-scrim"
             >
               {title}
             </motion.h2>

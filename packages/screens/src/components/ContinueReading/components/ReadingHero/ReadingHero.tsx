@@ -36,7 +36,7 @@ const ReadingHero = ({ reading, onOpen }: ReadingHeroProps) => {
           {say('screens.readingHero.youAreReading')}
         </span>
         <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="text-2xl font-semibold tracking-[-0.01em] text-balance text-text sm:text-3xl">
+          <h2 className="text-2xl font-semibold text-balance text-text sm:text-3xl">
             {book.title}
           </h2>
           {book.authors === null || book.authors.length === 0 ? null : (

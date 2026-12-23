@@ -68,7 +68,7 @@ const RailCardArt = ({
             className="absolute bottom-[14%] start-[6%] max-h-[40%] max-w-[55%] object-contain object-left-bottom drop-shadow-lg"
           />
         ) : (
-          <span className="absolute inset-x-[6%] bottom-[14%] line-clamp-2 text-start text-lg leading-tight font-bold tracking-tight text-mist drop-shadow-lg">
+          <span className="absolute inset-x-[6%] bottom-[14%] line-clamp-2 text-start text-lg leading-tight font-bold text-mist drop-shadow-lg">
             {title}
           </span>
         )}

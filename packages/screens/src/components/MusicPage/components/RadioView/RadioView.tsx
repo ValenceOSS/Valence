@@ -105,9 +105,7 @@ const RadioView = () => {
   return (
     <div className="flex flex-col gap-10 pt-6 pb-12">
       <header className={`flex flex-col gap-4 ${MUSIC_LANES.page}`}>
-        <h1 className="text-4xl font-bold tracking-tight text-text">
-          {say('screens.mixArtwork.station')}
-        </h1>
+        <h1 className="text-4xl font-bold text-text">{say('screens.mixArtwork.station')}</h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <TextField

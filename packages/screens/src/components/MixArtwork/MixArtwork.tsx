@@ -124,7 +124,7 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
             ))}
           </span>
 
-          <span className="absolute inset-x-[6cqi] bottom-[7cqi] line-clamp-2 text-[10cqi] font-bold leading-[1.02] tracking-[-0.02em] text-text">
+          <span className="absolute inset-x-[6cqi] bottom-[7cqi] line-clamp-2 text-[10cqi] font-bold leading-[1.02] text-text">
             {pictures[0]?.name ?? mix.title}
           </span>
         </>
@@ -169,11 +169,11 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
               INK[inks.name],
             )}
           >
-            <span className="line-clamp-2 min-w-0 text-[10cqi] font-bold leading-[1.02] tracking-[-0.02em]">
+            <span className="line-clamp-2 min-w-0 text-[10cqi] font-bold leading-[1.02]">
               {mix.kind === 'daily' ? say('screens.mixArtwork.dailyMix') : withoutMix(mix.title)}
             </span>
             {mix.kind === 'daily' ? (
-              <span className="text-[16cqi] font-bold leading-none tracking-[-0.04em] tabular-nums">
+              <span className="text-[16cqi] font-bold leading-none tabular-nums">
                 {number.toString().padStart(2, '0')}
               </span>
             ) : null}

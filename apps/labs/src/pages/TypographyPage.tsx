@@ -106,19 +106,13 @@ const SCALE = [
 
 const FACES = [
   {
-    name: 'Clash Grotesk',
-    token: '--font-display',
-    use: 'Titles, heroes and the biggest numbers. Never below 28px.',
-    face: 'display',
-  },
-  {
-    name: 'Outfit',
+    name: 'Valence Sans',
     token: '--font-sans',
-    use: 'Everything else: controls, body, labels and figures.',
+    use: 'Everything a person reads or presses: titles, controls, body, labels and figures.',
     face: 'sans',
   },
   {
-    name: 'System mono',
+    name: 'Valence Mono',
     token: '--font-mono',
     use: 'Code, paths, keys and anything copied exactly.',
     face: 'mono',
@@ -131,7 +125,7 @@ const TypographyPage = () => (
   <>
     <Section
       title="Typography"
-      note="Two faces and a mono. Clash Grotesk sets titles and the largest figures. Outfit sets everything a person reads or presses. The system mono sets code and anything copied exactly. Sizes come from one scale of eleven steps, each with the line height and tracking it's meant to be set with: tighter as type grows, looser as it shrinks, and widened for the small capitals that head a group. Every step is a token, so a component says text-sm rather than 13px."
+      note="One typeface, our own. Valence Sans sets everything a person reads or presses, titles included. Valence Mono sets code and anything copied exactly. Sizes come from one scale of eleven steps, each with the line height and tracking it's meant to be set with: tighter as type grows, looser as it shrinks, and widened for the small capitals that head a group. Every step is a token, so a component says text-sm rather than 13px."
     >
       <Demo title="Faces" wide>
         <div className="ty-faces">
@@ -175,7 +169,7 @@ const TypographyPage = () => (
     </Section>
     <Section
       title="Weights and figures"
-      note="Outfit runs from light to bold. Body is 400, labels and controls 500, headings and figures 600. Bold is kept for the rare word that has to stop you. Figures that change in place, such as times, sizes and counts, are set tabular so they don't jitter. Figures in a sentence stay proportional."
+      note="Valence Sans runs from light to bold. Body is 400, labels and controls 500, headings and figures 600. Bold is kept for the rare word that has to stop you. Figures that change in place, such as times, sizes and counts, are set tabular so they don't jitter. Figures in a sentence stay proportional."
     >
       <Demo title="Weights" wide>
         <div className="ty-weights">

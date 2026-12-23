@@ -88,7 +88,7 @@ const HomeCompare = () => {
         <div className="flex flex-col gap-2">
           <h2
             id="home-compare"
-            className="text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl"
+            className="text-balance text-3xl font-semibold leading-[1.05] text-text sm:text-4xl"
           >
             How Valence compares
           </h2>
