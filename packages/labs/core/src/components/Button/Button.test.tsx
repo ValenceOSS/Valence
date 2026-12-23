@@ -17,6 +17,13 @@ describe('Button', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it('draws a destructive secondary in the error colour', () => {
+    render(<Button variant="secondary-danger">Sign out</Button>);
+    expect(screen.getByRole('button', { name: 'Sign out' })).toHaveClass(
+      'text-(--color-error-ink)',
+    );
+  });
+
   it('names an icon-only button by its label', () => {
     render(<Button icon={Play} label="Play" />);
     expect(screen.getByRole('button', { name: 'Play' })).toHaveAttribute('data-icon-only');

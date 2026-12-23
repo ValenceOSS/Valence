@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
+import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react/fill';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
+import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
 import { answerDeviceRequest, readDeviceRequest } from '@ValenceClient/session/auth';
 import type { DeviceRequest } from '@ValenceClient/session/auth';
 import { isKodiAsking } from '@ValenceClient/session/isKodiAsking';
@@ -66,96 +70,127 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
   };
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center gap-6 px-6 py-16">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-medium text-text">
+    <main className="relative isolate flex min-h-svh flex-col px-[clamp(1.5rem,6vw,6rem)] pt-6 pb-[clamp(2.5rem,10vh,6rem)]">
+      <WayInBackground />
+
+      <header className="flex min-h-11 items-center">
+        <WayInMark name={name} isSmall />
+      </header>
+
+      <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
+        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
           {isKodi ? say('common.signInToKodi') : say('common.signInATelevision')}
         </h1>
 
-        <p className="text-sm text-text-muted">
+        <p className="text-base text-muted">
           {say('screens.deviceApproval.aTelevisionShowedYouACode', { name })}
         </p>
-      </header>
 
-      {standing === 'allowed' ? (
-        <p className="text-base text-text">
-          {isKodi
-            ? say('screens.deviceApproval.doneKodiWillBeSignedIn')
-            : say('screens.deviceApproval.doneTheTelevisionShouldBeWatching')}
-        </p>
-      ) : standing === 'refused' ? (
-        <p className="text-base text-text">
-          {isKodi
-            ? say('screens.deviceApproval.deniedKodiWasNotSignedIn')
-            : say('screens.deviceApproval.turnedDownNothingWasSignedIn')}
-        </p>
-      ) : standing === 'reading' ? (
-        <Spinner label={say('screens.deviceApproval.checkingThatCode')} />
-      ) : standing === 'unknown' ? (
-        <div className="flex flex-col gap-4">
-          <p className="text-base text-text">
-            {isKodi ? say('common.kodiIsAskingToSignIn') : say('common.aTelevisionIsAskingToSign')}
+        {standing === 'allowed' ? (
+          <p role="status" className="text-base text-text">
+            {isKodi
+              ? say('screens.deviceApproval.doneKodiWillBeSignedIn')
+              : say('screens.deviceApproval.doneTheTelevisionShouldBeWatching')}
           </p>
+        ) : standing === 'refused' ? (
+          <p role="status" className="text-base text-text">
+            {isKodi
+              ? say('screens.deviceApproval.deniedKodiWasNotSignedIn')
+              : say('screens.deviceApproval.turnedDownNothingWasSignedIn')}
+          </p>
+        ) : standing === 'reading' ? (
+          <Spinner label={say('screens.deviceApproval.checkingThatCode')} />
+        ) : standing === 'unknown' ? (
+          <div className="flex flex-col items-start gap-5">
+            <p className="text-lg font-medium text-text">
+              {isKodi
+                ? say('common.kodiIsAskingToSignIn')
+                : say('common.aTelevisionIsAskingToSign')}
+            </p>
 
-          {asking === null ? null : (
-            <span className="flex flex-col gap-1 text-sm">
-              <DeviceLabel
-                device={sayAgain(asking.device)}
-                client={sayAgain(asking.client)}
-                identity={asking.identity}
-                clientKind="tv"
+            {asking === null ? null : (
+              <span className="flex flex-col gap-1 text-sm">
+                <DeviceLabel
+                  device={sayAgain(asking.device)}
+                  client={sayAgain(asking.client)}
+                  identity={asking.identity}
+                  clientKind="tv"
+                />
+                {asking.address === null ? null : (
+                  <span className="text-xs text-muted">
+                    {say('common.askedFromAddress', { address: asking.address })}
+                  </span>
+                )}
+              </span>
+            )}
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="primary"
+                size="lg"
+                shape="pill"
+                morph={false}
+                loading={isAnswering}
+                onClick={() => {
+                  void answer(true);
+                }}
+              >
+                {say('common.yesThatIsMine')}
+              </Button>
+
+              <Button
+                variant="ghost"
+                size="lg"
+                shape="pill"
+                morph={false}
+                disabled={isAnswering}
+                onClick={() => {
+                  void answer(false);
+                }}
+              >
+                {say('common.noIDidNotAskFor')}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <form
+            className="w-full"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setStanding('reading');
+            }}
+          >
+            <Field
+              label={say('common.theCodeOnTheTelevision')}
+              {...(standing === 'wrong' ? { error: say('common.thatCodeHasRunOutOr') } : {})}
+            >
+              <Input
+                size="lg"
+                shape="pill"
+                code
+                autoFocus
+                autoComplete="one-time-code"
+                value={typed}
+                onValueChange={(next) => {
+                  setTyped(next);
+                }}
+                end={
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    shape="pill"
+                    icon={ArrowRightIcon}
+                    label={say('common.continue')}
+                    tooltip={false}
+                    morph={false}
+                    disabled={tidyTheCode(typed) === ''}
+                  />
+                }
               />
-              {asking.address === null ? null : (
-                <span className="text-xs text-text-muted">
-                  {say('common.askedFromAddress', { address: asking.address })}
-                </span>
-              )}
-            </span>
-          )}
-
-          <Button
-            variant="glossy"
-            size="lg"
-            isLoading={isAnswering}
-            onClick={() => {
-              void answer(true);
-            }}
-          >
-            {say('common.yesThatIsMine')}
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="lg"
-            onClick={() => {
-              void answer(false);
-            }}
-          >
-            {say('common.noIDidNotAskFor')}
-          </Button>
-        </div>
-      ) : (
-        <form
-          className="flex flex-col gap-4"
-          onSubmit={(event) => {
-            event.preventDefault();
-            setStanding('reading');
-          }}
-        >
-          <TextField
-            label={say('common.theCodeOnTheTelevision')}
-            value={typed}
-            onValueChange={setTyped}
-            autoComplete="one-time-code"
-            hasFocusOnMount
-            {...(standing === 'wrong' ? { error: say('common.thatCodeHasRunOutOr') } : {})}
-          />
-
-          <Button type="submit" variant="glossy" size="lg" disabled={tidyTheCode(typed) === ''}>
-            {say('common.continue')}
-          </Button>
-        </form>
-      )}
+            </Field>
+          </form>
+        )}
+      </div>
     </main>
   );
 };

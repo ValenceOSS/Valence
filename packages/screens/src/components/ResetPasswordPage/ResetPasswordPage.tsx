@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { useSearch } from '@tanstack/react-router';
-import { Button } from '@ValenceUI/Button';
-import { Link } from '@ValenceUI/Link';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Link } from '@ValenceLabs/core/components/Link/Link';
+import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
+import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
 import { resetPassword } from '@ValenceClient/session/resetPassword';
 import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
 import { ForgotPassword } from '@ValenceScreens/components/ForgotPassword/ForgotPassword';
@@ -52,18 +55,25 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
     setProblem(outcome.reason);
   };
 
-  return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-6 px-4 py-12">
-      <p className="text-2xl font-semibold tracking-[-0.04em] text-text">{name}</p>
+  const mismatch =
+    again !== '' && !isMatched ? say('screens.resetPasswordPage.theTwoPasswordsAreNotThe') : null;
 
-      <div className="flex w-full max-w-sm flex-col gap-4">
-        <h1 className="text-[clamp(1.5rem,4vw,2.25rem)] font-semibold tracking-[-0.04em] text-text">
+  return (
+    <main className="relative isolate flex min-h-svh flex-col px-[clamp(1.5rem,6vw,6rem)] pt-6 pb-[clamp(2.5rem,10vh,6rem)]">
+      <WayInBackground />
+
+      <header className="flex min-h-11 items-center">
+        <WayInMark name={name} isSmall />
+      </header>
+
+      <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
+        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
           {say('screens.forgotPassword.resetYourPassword')}
         </h1>
 
         {isChanged ? (
           <>
-            <p role="status" className="text-sm leading-relaxed text-text-muted">
+            <p role="status" className="text-base text-muted">
               {say('screens.resetPasswordPage.yourPasswordIsChanged')}
             </p>
 
@@ -71,7 +81,7 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
           </>
         ) : token === null ? (
           <>
-            <p role="alert" className="text-sm leading-relaxed text-text-muted">
+            <p role="alert" className="text-base text-muted">
               {say('client.session.resetPassword.thatLinkHasExpired')}
             </p>
 
@@ -80,42 +90,54 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
         ) : (
           <form
             noValidate
-            className="flex flex-col gap-4"
+            className="flex w-full flex-col items-start gap-4"
             onSubmit={(event) => {
               event.preventDefault();
               void submit();
             }}
           >
-            <TextField
+            <Field
               label={say('screens.adminArea.accountsPanel.newPassword')}
-              type="password"
-              size="lg"
-              autoComplete="new-password"
-              hasFocusOnMount
               description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
-              value={password}
-              onValueChange={setPassword}
-            />
+              className="w-full"
+            >
+              <Input
+                type="password"
+                size="lg"
+                shape="pill"
+                autoComplete="new-password"
+                autoFocus
+                value={password}
+                onValueChange={setPassword}
+              />
+            </Field>
 
-            <TextField
+            <Field
               label={say('screens.resetPasswordPage.typeItAgain')}
-              type="password"
-              size="lg"
-              autoComplete="new-password"
-              value={again}
-              onValueChange={setAgain}
-              {...(again !== '' && !isMatched
-                ? { error: say('screens.resetPasswordPage.theTwoPasswordsAreNotThe') }
-                : problem === null
+              className="w-full"
+              {...(mismatch === null
+                ? problem === null
                   ? {}
-                  : { error: problem })}
-            />
+                  : { error: problem }
+                : { error: mismatch })}
+            >
+              <Input
+                type="password"
+                size="lg"
+                shape="pill"
+                autoComplete="new-password"
+                value={again}
+                onValueChange={setAgain}
+              />
+            </Field>
 
             <Button
               type="submit"
-              variant="confirm"
+              variant="primary"
               size="lg"
-              isLoading={isSaving}
+              shape="pill"
+              morph={false}
+              loading={isSaving}
               disabled={!isLongEnough || !isMatched}
             >
               {say('screens.resetPasswordPage.setThePassword')}

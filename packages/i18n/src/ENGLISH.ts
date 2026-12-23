@@ -782,6 +782,7 @@ const ENGLISH = {
   'common.change': 'Change',
   'common.changeName': 'Change {name}',
   'common.changePicture': 'Change picture',
+  'common.changeProfile': 'Change profile',
   'common.changeServer': 'Change server…',
   'common.changeServerButton': 'Change server',
   'common.chapterBefore': 'Previous chapter',

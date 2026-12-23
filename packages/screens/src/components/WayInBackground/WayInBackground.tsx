@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { DotField } from '@ValenceUI/DotField';
+import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { DotField } from '@ValenceLabs/core/components/DotField/DotField';
 import { useSiteTheme } from '@ValenceUI/SiteNav/useSiteTheme';
 import { glowOfLights } from '@ValenceCore/functions/glowOfLights';
 import { useUnderTheWindowBar } from '@ValenceScreens/desktop/useUnderTheWindowBar';
@@ -14,7 +15,8 @@ const VALENCE_BLUE = 'var(--color-accent)';
  * one, dimmed, under a glow falling from the top corner in the colour of whoever is chosen or
  * pointed at — the most vivid colour in their picture, or Valence's blue — with a softer one across
  * from it, a field of fine dots fading out as it goes down, and all of it giving way to the page.
- * The glow passes from one person's colour to the next rather than jumping.
+ * The glow passes from one person's colour to the next rather than jumping, the picture drifts as
+ * slowly as an opening shot, and the lower corner the way in is set in falls dark enough to read on.
  *
  * Kept as its own component because more than one screen stands on it. Signing in and setting a
  * household up are one continuous moment to the person going through them, and the second looking
@@ -25,10 +27,16 @@ const VALENCE_BLUE = 'var(--color-accent)';
  *
  * @param splashscreen - The picture an operator set behind the way in, where there is one.
  * @param lights - The lights of the picture to glow in the colour of.
+ * @param look - Which of the ways in to draw behind it: the title's glow, or a spotlight from above.
  */
-const WayInBackground = ({ splashscreen = null, lights = [] }: WayInBackgroundProps) => {
+const WayInBackground = ({
+  splashscreen = null,
+  lights = [],
+  look = 'title',
+}: WayInBackgroundProps) => {
   const [hasGround, setHasGround] = useState(false);
   const isLight = useSiteTheme() === 'light';
+  const isStill = useReducedMotionConfig() === true;
   const glow =
     glowOfLights(
       lights.map((light) => ({
@@ -58,6 +66,52 @@ const WayInBackground = ({ splashscreen = null, lights = [] }: WayInBackgroundPr
     };
   }, []);
 
+  const frame = cn(
+    'pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-surface',
+    'transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none',
+    hasGround ? 'opacity-100' : 'opacity-0',
+  );
+  const vignette =
+    'absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_40%,var(--color-surface)_100%)]';
+
+  if (look === 'spotlight') {
+    const beamOf = (colour: string, strength: string, floor: string) => ({
+      backgroundImage: [
+        `radial-gradient(42% 75% at 50% -12%, color-mix(in oklab, ${colour} ${strength}, transparent) 0%, transparent 100%)`,
+        `radial-gradient(38% 14% at 50% 80%, color-mix(in oklab, ${colour} ${floor}, transparent) 0%, transparent 100%)`,
+      ].join(', '),
+    });
+
+    return (
+      <div aria-hidden className={frame}>
+        {splashscreen === null ? null : (
+          <>
+            <img src={splashscreen} alt="" className="absolute inset-0 size-full object-cover" />
+            <div className="absolute inset-0 bg-surface/70" />
+          </>
+        )}
+        <div className="absolute inset-0" style={beamOf('var(--color-text)', '13%', '6%')} />
+        <AnimatePresence>
+          {lights.length === 0 ? null : (
+            <motion.div
+              key={glow}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: isStill ? 0 : 0.7, ease: 'easeInOut' }}
+              className="absolute inset-0"
+              style={beamOf(glow, '45%', '22%')}
+            />
+          )}
+        </AnimatePresence>
+        <DotField
+          className={cn('inset-x-0 top-0 h-[70%]', isLight ? 'opacity-[0.06]' : 'opacity-10')}
+        />
+        <div className={vignette} />
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden
@@ -69,8 +123,24 @@ const WayInBackground = ({ splashscreen = null, lights = [] }: WayInBackgroundPr
     >
       {splashscreen === null ? null : (
         <>
-          <img src={splashscreen} alt="" className="absolute inset-0 size-full object-cover" />
-          <div className="absolute inset-0 bg-surface/55" />
+          <motion.img
+            src={splashscreen}
+            alt=""
+            initial={{ scale: 1.08, x: '-1.5%' }}
+            {...(isStill
+              ? {}
+              : {
+                  animate: { scale: 1.16, x: '1.5%' },
+                  transition: {
+                    duration: 48,
+                    ease: 'easeInOut',
+                    repeat: Infinity,
+                    repeatType: 'mirror',
+                  },
+                })}
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div className="absolute inset-0 bg-surface/40" />
         </>
       )}
 
@@ -82,11 +152,15 @@ const WayInBackground = ({ splashscreen = null, lights = [] }: WayInBackgroundPr
         style={ground}
       />
 
-      <DotField
-        className={cn('inset-x-0 top-0 h-[70%]', isLight ? 'opacity-[0.12]' : 'opacity-20')}
-      />
+      {splashscreen !== null ? null : (
+        <DotField
+          className={cn('inset-x-0 top-0 h-[70%]', isLight ? 'opacity-[0.12]' : 'opacity-20')}
+        />
+      )}
 
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_45%,color-mix(in_oklab,var(--color-surface)_70%,transparent)_80%,var(--color-surface)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_40%,color-mix(in_oklab,var(--color-surface)_75%,transparent)_100%)]" />
+
+      <div className="absolute inset-0 bg-[radial-gradient(130%_85%_at_0%_100%,var(--color-surface)_0%,color-mix(in_oklab,var(--color-surface)_55%,transparent)_45%,transparent_80%)] rtl:bg-[radial-gradient(130%_85%_at_100%_100%,var(--color-surface)_0%,color-mix(in_oklab,var(--color-surface)_55%,transparent)_45%,transparent_80%)]" />
     </div>
   );
 };

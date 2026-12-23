@@ -5,6 +5,7 @@ import type { Hold } from './useHoldToConfirm';
 type ButtonVariant =
   | 'primary'
   | 'secondary'
+  | 'secondary-danger'
   | 'outline'
   | 'dashed'
   | 'ghost'

@@ -1,0 +1,13 @@
+@keyframes v-logo-wave {
+  from {
+    transform: scale(0.12);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}

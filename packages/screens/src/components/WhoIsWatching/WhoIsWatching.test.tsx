@@ -1,5 +1,5 @@
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -62,7 +62,7 @@ const draw = (onChosen = vi.fn(), onSignOut = vi.fn()) => {
 const pinField = () => screen.getByLabelText('PIN');
 
 beforeEach(() => {
-  chosen.mockReset();
+  chosen.mockReset().mockReturnValue(new Promise(() => undefined));
   checked.mockReset().mockResolvedValue(null);
 });
 
@@ -202,6 +202,19 @@ describe('WhoIsWatching', () => {
     await waitFor(() => {
       expect(chosen).toHaveBeenCalledWith(DAN.id, { pin: '1234' });
     });
+  });
+
+  it('lights the ring of the face being pointed at and nobody else', () => {
+    draw();
+
+    fireEvent.pointerEnter(screen.getByRole('button', { name: /Sam/ }));
+
+    expect(
+      screen.getByRole('button', { name: /Sam/ }).querySelector('[data-slot="face-tile-ring"]'),
+    ).toHaveAttribute('data-lit');
+    expect(
+      screen.getByRole('button', { name: /Dan/ }).querySelector('[data-slot="face-tile-ring"]'),
+    ).not.toHaveAttribute('data-lit');
   });
 
   it('takes no more digits than a PIN has', async () => {
@@ -416,7 +429,7 @@ describe('WhoIsWatching', () => {
 
       await actor.type(screen.getByLabelText('Password', { selector: 'input' }), 'hunter2');
       await actor.click(screen.getByRole('button', { name: 'Continue' }));
-      await actor.click(screen.getByRole('button', { name: 'Someone else' }));
+      await actor.click(screen.getByRole('button', { name: 'Change profile' }));
 
       expect(screen.getByRole('button', { name: /Dan/ })).toBeEnabled();
     });
@@ -474,7 +487,7 @@ describe('WhoIsWatching', () => {
 
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
     await actor.type(pinField(), '12');
-    await actor.click(screen.getByRole('button', { name: 'Someone else' }));
+    await actor.click(screen.getByRole('button', { name: 'Change profile' }));
 
     expect(screen.getByRole('heading', { name: 'Dan’s profiles' })).toBeInTheDocument();
     expect(screen.queryByLabelText('PIN')).not.toBeInTheDocument();
@@ -485,7 +498,7 @@ describe('WhoIsWatching', () => {
 
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
     await actor.type(pinField(), '12');
-    await actor.click(screen.getByRole('button', { name: 'Someone else' }));
+    await actor.click(screen.getByRole('button', { name: 'Change profile' }));
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
 
     expect(pinField()).toHaveValue('');

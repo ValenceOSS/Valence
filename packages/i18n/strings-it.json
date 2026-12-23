@@ -3096,6 +3096,11 @@
     "context": "A button on a profile's picture in account settings that opens the picture editor."
   },
   {
+    "handler": "common.changeProfile",
+    "text": "Change profile",
+    "context": "The label of a button beside the password or PIN field of the web sign-in and profile picker, which goes back to choosing a different profile."
+  },
+  {
     "handler": "common.changeServer",
     "text": "Cambia server…",
     "context": "The label of the desktop app's menu item that goes back to choosing which Valence server to use, under the Valence menu and under File."

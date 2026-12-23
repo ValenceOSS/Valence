@@ -19,6 +19,6 @@ describe('FinishOnAnotherDevice', () => {
   it('says it is waiting, so a screen with nothing on it is not read as stuck', () => {
     render(<FinishOnAnotherDevice name="Valence" address="http://valence.local:8420" />);
 
-    expect(screen.getByLabelText('Waiting for you to finish')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Waiting for you to finish');
   });
 });

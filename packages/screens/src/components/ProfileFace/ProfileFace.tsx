@@ -5,8 +5,9 @@ import {
 } from '@keyline-icons/react/fill';
 import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
 import { say } from '@ValenceI18n/say';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { TILE_CORNERS } from '@ValenceScreens/components/FaceCircle/TILE_CORNERS';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
 import type { ProfileFaceProps } from './ProfileFace.types';
 
@@ -15,9 +16,9 @@ const MARK =
 
 /**
  * Draws what a profile looks like — their photograph, their drawn avatar, or their initial — with
- * a small pram in its lower left corner for a kids' profile and, where asked, its PIN in the lower
- * right, so a kids' profile has room for both: a lock where it has one, a struck-through lock where
- * it needs one and has none, its picture greyed out until it has one.
+ * its marks over its lower right corner: a small pram for a kids' profile and, where asked, its PIN
+ * at the very corner with the pram beside it — a lock where it has one, a struck-through lock where it needs one and has
+ * none, its picture greyed out until it has one.
  *
  * @param profile - Whose face to draw.
  * @param pending - A photograph being uploaded, drawn in place of the stored one.
@@ -49,12 +50,13 @@ const ProfileFace = ({
   );
 
   const isWaiting = showsPin && profile.needsAPin === true;
+  const hasPinMark = showsPin && (profile.needsAPin === true || profile.hasPin);
   const marks = [
     ...(profile.isKids
       ? [
           {
             id: 'kids',
-            side: '-start-[4%]',
+            side: hasPinMark ? 'end-[26%]' : '-end-[4%]',
             of: StrollerFilledIcon,
             tone: 'text-text-muted',
             label: say('screens.profileFace.kidsProfile'),
@@ -95,7 +97,7 @@ const ProfileFace = ({
       data-slot="marked-face"
       className={cn(
         'relative isolate inline-flex shrink-0',
-        shape === 'circle' ? 'rounded-full' : 'rounded-lg',
+        shape === 'circle' ? 'rounded-full' : TILE_CORNERS,
         className,
       )}
     >
