@@ -22,7 +22,7 @@
     "@valence/contracts": "workspace:*",
     "@valence/core": "workspace:*",
     "@valence/i18n": "workspace:*",
-    "@valenceoss/font": "0.1.1",
+    "@valenceoss/font": "0.1.2",
     "expo": "58.1.4",
     "expo-application": "58.1.2",
     "expo-blur": "58.0.7",
