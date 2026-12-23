@@ -10,7 +10,10 @@ import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
   Key as KeyIcon,
+  Monitor as MonitorIcon,
+  Moon as MoonIcon,
   Smartphone as SmartphoneIcon,
+  Sun as SunIcon,
 } from '@keyline-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
@@ -19,7 +22,6 @@ import type { Variants } from 'motion/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
@@ -58,16 +60,13 @@ import { say } from '@ValenceI18n/say';
 
 const TITLE_MILLISECONDS = 1100;
 
-const PER_PAGE = 6;
+const THEME_ICONS = { system: MonitorIcon, light: SunIcon, dark: MoonIcon } as const;
+
+const BLEED = 'clamp(1.5rem,6vw,6rem)';
 
 const ARROWS: Record<string, number | undefined> = {
   ArrowRight: 1,
   ArrowLeft: -1,
-};
-
-const PAGES: Variants = {
-  hidden: {},
-  shown: {},
 };
 
 const FACES: Variants = {
@@ -88,13 +87,21 @@ const FACE: Variants = {
  * @param isLarge - Whether to draw it at the larger of the two sizes.
  */
 const Portrait = ({ profile, isLarge = false }: { profile: ViewerProfile; isLarge?: boolean }) => (
-  <ProfileFace
-    profile={profile}
-    isLifted
-    className={
-      isLarge ? 'size-32 text-5xl sm:size-36' : 'aspect-square w-full text-4xl sm:text-5xl'
-    }
-  />
+  <span
+    className={cn(
+      'block overflow-hidden rounded-[1.25rem] shadow-lg',
+      isLarge ? 'w-[clamp(6.5rem,11vw,9rem)]' : 'w-full',
+    )}
+  >
+    <ProfileFace
+      profile={profile}
+      shape="tile"
+      className={cn(
+        'aspect-[2/3] w-full',
+        isLarge ? 'text-[clamp(3rem,6vw,4.5rem)]' : 'text-[clamp(3.25rem,5.5vw,5rem)]',
+      )}
+    />
+  </span>
 );
 
 Portrait.displayName = 'Portrait';
@@ -212,15 +219,10 @@ const ProfileGate = ({
   const isWallUp =
     isTitleOver && !asking.isError && !isNaming && everyone !== null && chosen === null;
   const { trackRef, pages, isAtStart, isAtEnd, measure, scrollTo } =
-    usePagedScroller<HTMLDivElement>(isWallUp ? everyone.length : 0);
+    usePagedScroller<HTMLUListElement>(isWallUp ? everyone.length : 0);
   const hasPages = pages.count > 1;
 
   useTrackpadPages(trackRef, isWallUp && hasPages, move);
-
-  const pagesOfFaces = Array.from(
-    { length: Math.max(1, Math.ceil((everyone?.length ?? 0) / PER_PAGE)) },
-    (_ignored, at) => (everyone ?? []).slice(at * PER_PAGE, at * PER_PAGE + PER_PAGE),
-  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -295,7 +297,7 @@ const ProfileGate = ({
    *
    * @param event - The key pressed while a face has focus.
    */
-  const stepThroughFaces = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+  const stepThroughFaces = (event: ReactKeyboardEvent<HTMLUListElement>) => {
     const step = ARROWS[event.key];
 
     if (step === undefined || everyone === null || everyone.length === 0) {
@@ -511,16 +513,19 @@ const ProfileGate = ({
           <ToggleGroup
             label={say('common.theme')}
             size="sm"
-            className="[&_[aria-pressed=false]]:text-text/70 [&_[aria-pressed=false]:hover]:text-text"
+            className="[&_[aria-pressed=false]]:text-text/60 [&_[aria-pressed=false]:hover]:text-text"
             value={theme}
             onValueChange={(picked) => {
               choose(readTheme(picked));
             }}
           >
             {THEME_CHOICES.map((choice) => (
-              <Toggle key={choice.id} value={choice.id}>
-                {choice.label}
-              </Toggle>
+              <Toggle
+                key={choice.id}
+                value={choice.id}
+                icon={THEME_ICONS[choice.id]}
+                label={choice.label}
+              />
             ))}
           </ToggleGroup>
         </motion.div>
@@ -619,170 +624,162 @@ const ProfileGate = ({
             animate="shown"
             className="flex w-full flex-col items-start gap-8"
           >
-            <div className="flex max-w-3xl flex-col items-start gap-4">
-              <motion.h1
-                variants={revealVariants(prefersReducedMotion)}
-                transition={revealTransition(prefersReducedMotion, 'heavy')}
-                className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text"
-              >
-                {say('common.whoIsWatching')}
-              </motion.h1>
-
-              {message === null ? null : (
-                <motion.p
+            <div className="flex w-full items-end justify-between gap-6">
+              <div className="flex max-w-3xl flex-col items-start gap-4">
+                <motion.h1
                   variants={revealVariants(prefersReducedMotion)}
-                  transition={revealTransition(prefersReducedMotion)}
-                  className={cn(
-                    'max-w-xl text-base text-pretty whitespace-pre-line sm:text-lg',
-                    message.colour === null ? 'text-muted' : '',
-                  )}
-                  {...(message.colour === null ? {} : { style: { color: message.colour } })}
+                  transition={revealTransition(prefersReducedMotion, 'heavy')}
+                  className="text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text"
                 >
-                  {message.text}
-                </motion.p>
-              )}
+                  {say('common.whoIsWatching')}
+                </motion.h1>
 
-              {isDemoServer ? (
-                <Badge size="sm" tone="overlay">
-                  {say('common.demoMode')}
-                </Badge>
-              ) : null}
-            </div>
+                {message === null ? null : (
+                  <motion.p
+                    variants={revealVariants(prefersReducedMotion)}
+                    transition={revealTransition(prefersReducedMotion)}
+                    className={cn(
+                      'max-w-xl text-base text-pretty whitespace-pre-line sm:text-lg',
+                      message.colour === null ? 'text-muted' : '',
+                    )}
+                    {...(message.colour === null ? {} : { style: { color: message.colour } })}
+                  >
+                    {message.text}
+                  </motion.p>
+                )}
 
-            <motion.div
-              ref={trackRef}
-              onScroll={measure}
-              onKeyDown={stepThroughFaces}
-              variants={PAGES}
-              initial={isReturning ? false : 'hidden'}
-              animate="shown"
-              className="valence-rail -mx-4 -my-6 flex w-[calc(100%+2rem)] max-w-5xl snap-x snap-mandatory scroll-px-4 gap-8 overflow-x-auto scroll-smooth px-4 py-6"
-            >
-              {pagesOfFaces.map((faces, pageAt) => (
-                <motion.ul
-                  key={faces[0]?.id ?? pageAt}
-                  variants={FACES}
-                  className="flex w-full shrink-0 snap-start snap-always flex-wrap content-start items-start gap-x-[clamp(1rem,2.5vw,2rem)] gap-y-6"
-                >
-                  {faces.map((profile) => (
-                    <motion.li
-                      key={profile.id}
-                      variants={FACE}
-                      transition={faceArrival}
-                      className={cn(
-                        'transition-opacity duration-300 ease-out',
-                        pointed !== null && pointed.id !== profile.id ? 'opacity-45' : '',
-                      )}
-                    >
-                      <Button
-                        variant="plain"
-                        morph={false}
-                        tooltip={false}
-                        ref={(element: HTMLButtonElement | null) => {
-                          if (element === null) {
-                            facesRef.current.delete(profile.id);
-                          } else {
-                            facesRef.current.set(profile.id, element);
-                          }
-                        }}
-                        tabIndex={everyone[at]?.id === profile.id ? 0 : -1}
-                        onFocus={() => {
-                          setAt(everyone.findIndex((one) => one.id === profile.id));
-                          setPointed(profile);
-                        }}
-                        onBlur={() => {
-                          setPointed(null);
-                        }}
-                        onPointerEnter={() => {
-                          setPointed(profile);
-                        }}
-                        onPointerLeave={() => {
-                          setPointed(null);
-                        }}
-                        onClick={() => {
-                          setHasLeftWall(true);
-                          setChosen(profile);
-                          setProblem(null);
-                          setMissing(null);
-
-                          if (isDemoServer) {
-                            setIsSubmitting(true);
-                            void signInAsProfile(profile.id, '').then(settle);
-                          }
-                        }}
-                        className="[&&]:h-auto [&&]:w-[clamp(5.5rem,9vw,8rem)] [&&]:rounded-3xl [&&]:bg-transparent [&&]:p-0 [&_.v-btn-text]:w-full [&_.v-btn-text]:flex-col [&_.v-btn-text]:gap-3"
-                      >
-                        <motion.span
-                          {...(prefersReducedMotion === true
-                            ? {}
-                            : { whileHover: CARD_HOVER, whileTap: CARD_PRESS })}
-                          className="block w-full"
-                        >
-                          <motion.span
-                            layoutId={`profile-${profile.id}`}
-                            transition={move}
-                            className="block w-full"
-                          >
-                            <Portrait profile={profile} />
-                          </motion.span>
-                        </motion.span>
-
-                        <span
-                          className={cn(
-                            'w-full truncate text-center text-sm font-medium transition-colors duration-300',
-                            pointed?.id === profile.id ? 'text-text' : 'text-text/70',
-                          )}
-                        >
-                          {profile.name}
-                        </span>
-                      </Button>
-                    </motion.li>
-                  ))}
-                </motion.ul>
-              ))}
-            </motion.div>
-
-            <motion.div
-              variants={revealVariants(prefersReducedMotion)}
-              transition={revealTransition(prefersReducedMotion)}
-              className="flex flex-wrap items-center gap-x-6 gap-y-3"
-            >
-              <div className={cn('flex items-center gap-2', hasPages ? '' : 'hidden')}>
-                <Button
-                  variant="glass"
-                  size="sm"
-                  shape="pill"
-                  icon={ChevronLeftIcon}
-                  label={say('common.previous')}
-                  morph={false}
-                  disabled={isAtStart}
-                  onClick={() => {
-                    scrollTo(pages.at - 1);
-                  }}
-                />
-
-                <Pagination
-                  label={say('screens.profileGate.pagesOfPeople')}
-                  count={pages.count}
-                  page={pages.at}
-                  onPageChange={scrollTo}
-                />
-
-                <Button
-                  variant="glass"
-                  size="sm"
-                  shape="pill"
-                  icon={ChevronRightIcon}
-                  label={say('common.next')}
-                  morph={false}
-                  disabled={isAtEnd}
-                  onClick={() => {
-                    scrollTo(pages.at + 1);
-                  }}
-                />
+                {isDemoServer ? (
+                  <Badge size="sm" tone="overlay">
+                    {say('common.demoMode')}
+                  </Badge>
+                ) : null}
               </div>
 
-              {!isDemoServer ? null : (
+              {!hasPages ? null : (
+                <motion.div
+                  variants={revealVariants(prefersReducedMotion)}
+                  transition={revealTransition(prefersReducedMotion)}
+                  className="flex shrink-0 items-center gap-2"
+                >
+                  <Button
+                    variant="glass"
+                    shape="pill"
+                    icon={ChevronLeftIcon}
+                    label={say('common.previous')}
+                    morph={false}
+                    disabled={isAtStart}
+                    onClick={() => {
+                      scrollTo(pages.at - 1);
+                    }}
+                  />
+
+                  <Button
+                    variant="glass"
+                    shape="pill"
+                    icon={ChevronRightIcon}
+                    label={say('common.next')}
+                    morph={false}
+                    disabled={isAtEnd}
+                    onClick={() => {
+                      scrollTo(pages.at + 1);
+                    }}
+                  />
+                </motion.div>
+              )}
+            </div>
+
+            <motion.ul
+              ref={trackRef}
+              aria-label={say('screens.profileGate.pagesOfPeople')}
+              onScroll={measure}
+              onKeyDown={stepThroughFaces}
+              variants={FACES}
+              initial={isReturning ? false : 'hidden'}
+              animate="shown"
+              style={{ marginInlineEnd: `calc(-1 * ${BLEED})`, paddingInlineEnd: BLEED }}
+              className={cn(
+                'valence-rail -my-8 -ms-4 flex snap-x snap-mandatory scroll-ps-4 gap-[clamp(0.75rem,1.4vw,1.25rem)] self-stretch overflow-x-auto scroll-smooth py-8 ps-4',
+                isAtEnd
+                  ? ''
+                  : 'mask-[linear-gradient(to_right,black_calc(100%-6rem),transparent)] rtl:mask-[linear-gradient(to_left,black_calc(100%-6rem),transparent)]',
+              )}
+            >
+              {everyone.map((profile) => (
+                <motion.li
+                  key={profile.id}
+                  variants={FACE}
+                  transition={faceArrival}
+                  className={cn(
+                    'shrink-0 snap-start transition-opacity duration-300 ease-out',
+                    pointed !== null && pointed.id !== profile.id ? 'opacity-45' : '',
+                  )}
+                >
+                  <Button
+                    variant="plain"
+                    morph={false}
+                    tooltip={false}
+                    ref={(element: HTMLButtonElement | null) => {
+                      if (element === null) {
+                        facesRef.current.delete(profile.id);
+                      } else {
+                        facesRef.current.set(profile.id, element);
+                      }
+                    }}
+                    tabIndex={everyone[at]?.id === profile.id ? 0 : -1}
+                    onFocus={() => {
+                      setAt(everyone.findIndex((one) => one.id === profile.id));
+                      setPointed(profile);
+                    }}
+                    onBlur={() => {
+                      setPointed(null);
+                    }}
+                    onPointerEnter={() => {
+                      setPointed(profile);
+                    }}
+                    onPointerLeave={() => {
+                      setPointed(null);
+                    }}
+                    onClick={() => {
+                      setHasLeftWall(true);
+                      setChosen(profile);
+                      setProblem(null);
+                      setMissing(null);
+
+                      if (isDemoServer) {
+                        setIsSubmitting(true);
+                        void signInAsProfile(profile.id, '').then(settle);
+                      }
+                    }}
+                    className="[&&]:h-auto [&&]:w-[clamp(8.5rem,12vw,11.5rem)] [&&]:rounded-[1.25rem] [&&]:bg-transparent [&&]:p-0 [&&]:outline-offset-4 [&_.v-btn-text]:w-full"
+                  >
+                    <motion.span
+                      {...(prefersReducedMotion === true
+                        ? {}
+                        : { whileHover: CARD_HOVER, whileTap: CARD_PRESS })}
+                      className="relative block w-full"
+                    >
+                      <motion.span
+                        layoutId={`profile-${profile.id}`}
+                        transition={move}
+                        className="block w-full"
+                      >
+                        <Portrait profile={profile} />
+                      </motion.span>
+
+                      <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate rounded-b-[1.25rem] bg-linear-to-t from-shade/55 via-shade/10 to-transparent px-3.5 pt-16 pb-3 [text-shadow:0_1px_8px_var(--color-shade)] text-start text-[0.9375rem] font-semibold text-on-scrim">
+                        {profile.name}
+                      </span>
+                    </motion.span>
+                  </Button>
+                </motion.li>
+              ))}
+            </motion.ul>
+
+            {!isDemoServer ? null : (
+              <motion.div
+                variants={revealVariants(prefersReducedMotion)}
+                transition={revealTransition(prefersReducedMotion)}
+              >
                 <Button
                   variant="ghost"
                   size="sm"
@@ -793,8 +790,8 @@ const ProfileGate = ({
                 >
                   {say('screens.profileGate.signInWithAUsername')}
                 </Button>
-              )}
-            </motion.div>
+              </motion.div>
+            )}
 
             {everyone.length !== 0 ? null : (
               <motion.p
@@ -902,8 +899,8 @@ const ProfileGate = ({
           )}
         </div>
 
-        <p className="text-xs tracking-[0.2em] text-muted">
-          © {name}
+        <p className="text-xs text-text/40">
+          {name}
           {version === null ? null : <> · {version}</>}
         </p>
       </motion.footer>

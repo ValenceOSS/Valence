@@ -463,23 +463,24 @@ describe('ProfileGate', () => {
     expect(screen.getByText('Who’s watching?')).toBeInTheDocument();
   });
 
-  it('lays the pages of a large household side by side, in a strip that settles on whole pages', async () => {
+  it('keeps the whole household in one row that settles on a whole card', async () => {
     serverWith(many(15));
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
     await arrive();
 
-    const first = screen.getByRole('button', { name: /Person 1$/ }).closest('ul');
-    const second = screen.getByRole('button', { name: /Person 15/ }).closest('ul');
+    const row = screen.getByRole('button', { name: /Person 1$/ }).closest('ul');
 
-    expect(first).not.toBe(second);
-    expect(first?.querySelectorAll('button')).toHaveLength(6);
-    expect(first).toHaveClass('snap-start', 'snap-always');
-    expect(first?.parentElement).toHaveClass('overflow-x-auto', 'snap-x', 'snap-mandatory');
+    expect(row).toBe(screen.getByRole('button', { name: /Person 15/ }).closest('ul'));
+    expect(row?.querySelectorAll('button')).toHaveLength(15);
+    expect(row).toHaveClass('overflow-x-auto', 'snap-x', 'snap-mandatory');
+    expect(screen.getByRole('button', { name: /Person 1$/ }).closest('li')).toHaveClass(
+      'snap-start',
+    );
   });
 
-  it('scrolls on a whole page with the arrow', async () => {
+  it('moves on as many cards as fit with the arrow', async () => {
     serverWith(many(15));
 
     const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
@@ -488,19 +489,19 @@ describe('ProfileGate', () => {
 
     await arrive();
 
-    const first = screen.getByRole('button', { name: /Person 1$/ }).closest('ul');
-    const strip = first?.parentElement;
+    const first = screen.getByRole('button', { name: /Person 1$/ }).closest('li');
+    const row = first?.parentElement;
     const scrollTo = vi.fn();
 
-    if (first !== null && strip !== null && strip !== undefined) {
-      Object.defineProperty(strip, 'scrollWidth', { configurable: true, value: 1600 });
-      Object.defineProperty(strip, 'clientWidth', { configurable: true, value: 800 });
-      Object.defineProperty(first, 'offsetWidth', { configurable: true, value: 800 });
-      strip.scrollTo = scrollTo;
-      fireEvent.scroll(strip);
+    if (first !== null && row !== null && row !== undefined) {
+      Object.defineProperty(row, 'scrollWidth', { configurable: true, value: 2400 });
+      Object.defineProperty(row, 'clientWidth', { configurable: true, value: 800 });
+      Object.defineProperty(first, 'offsetWidth', { configurable: true, value: 160 });
+      row.scrollTo = scrollTo;
+      fireEvent.scroll(row);
     }
 
-    await actor.click(screen.getByRole('button', { name: 'Next' }));
+    await actor.click(await screen.findByRole('button', { name: 'Next' }));
 
     expect(scrollTo).toHaveBeenCalledWith({ left: 800, behavior: 'smooth' });
   });
@@ -520,7 +521,7 @@ describe('ProfileGate', () => {
 
     await arrive();
 
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
   });
 
   it('moves through the faces from the keyboard, for somebody holding a remote', async () => {
