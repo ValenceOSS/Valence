@@ -1,6 +1,6 @@
 import { QrCode } from '@ValenceUI/QrCode';
 import { whereToTypeTheCode } from '@ValenceClient/session/whereToTypeTheCode';
-import { Spinner } from '@ValenceUI/Spinner';
+import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
 import type { FinishOnAnotherDeviceProps } from './FinishOnAnotherDevice.types';
 import { say } from '@ValenceI18n/say';
 
@@ -17,22 +17,28 @@ import { say } from '@ValenceI18n/say';
  * @param address - The address this server is reached at.
  */
 const FinishOnAnotherDevice = ({ name, address }: FinishOnAnotherDeviceProps) => (
-  <main className="mx-auto flex min-h-svh w-full max-w-xl flex-col items-center justify-center gap-8 px-8 text-center">
-    <header className="flex flex-col gap-3">
-      <h1 className="text-3xl font-medium text-text">
-        {say('screens.finishOnAnotherDevice.finishSettingUpOnYourPhone')}
-      </h1>
+  <main className="relative isolate flex min-h-svh flex-col justify-end px-[clamp(2rem,6vw,7rem)] pt-16 pb-[clamp(3rem,10vh,7rem)]">
+    <WayInBackground />
 
-      <p className="text-base text-text-muted">
-        {say('screens.finishOnAnotherDevice.nameNeedsANameAndA', { name })}
-      </p>
-    </header>
+    <div className="flex w-full flex-wrap items-end justify-between gap-x-16 gap-y-10">
+      <div className="flex max-w-2xl flex-col items-start gap-6">
+        <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
+          {say('screens.finishOnAnotherDevice.finishSettingUpOnYourPhone')}
+        </h1>
 
-    <QrCode value={address} label={say('common.openThisOnYourPhone')} size={200} />
+        <p className="max-w-lg text-lg text-muted">
+          {say('screens.finishOnAnotherDevice.nameNeedsANameAndA', { name })}
+        </p>
 
-    <p className="text-base text-text-muted">{whereToTypeTheCode(address)}</p>
+        <p className="text-lg text-muted">{whereToTypeTheCode(address)}</p>
 
-    <Spinner label={say('screens.finishOnAnotherDevice.waitingForYouToFinish')} />
+        <p role="status" className="text-base text-muted">
+          {say('screens.finishOnAnotherDevice.waitingForYouToFinish')}
+        </p>
+      </div>
+
+      <QrCode value={address} label={say('common.openThisOnYourPhone')} size={220} />
+    </div>
   </main>
 );
 

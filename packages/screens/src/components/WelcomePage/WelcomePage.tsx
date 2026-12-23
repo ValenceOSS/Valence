@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Key as KeyIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { GlassPanel } from '@ValenceUI/GlassPanel';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
+import { Key as KeyIcon } from '@keyline-icons/react/fill';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Link } from '@ValenceLabs/core/components/Link/Link';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
 import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
@@ -150,26 +149,44 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
     (chosenEmail === '' || EMAIL_PATTERN.test(chosenEmail)) &&
     (isUsingPasskey || password.length >= MINIMUM_PASSWORD_LENGTH);
 
+  const title =
+    'text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text';
+
+  const passwordField = (error: string | null, isFirst: boolean) => (
+    <Field
+      label={say('common.password')}
+      description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
+      className="w-full"
+      {...(error === null ? {} : { error })}
+    >
+      <Input
+        type="password"
+        size="lg"
+        shape="pill"
+        autoComplete="new-password"
+        autoFocus={isFirst}
+        value={password}
+        onValueChange={setPassword}
+      />
+    </Field>
+  );
+
   return (
-    <main className="relative flex min-h-svh flex-col items-center gap-8 overflow-hidden px-6 pb-16 pt-[max(4rem,14vh)]">
+    <main className="relative isolate flex min-h-svh flex-col px-[clamp(1.5rem,6vw,6rem)] pt-6 pb-[clamp(2.5rem,10vh,6rem)]">
       <WayInBackground splashscreen={wayIn.data?.splashscreen ?? null} />
 
-      <WayInMark name={name} isSmall />
+      <header className="flex min-h-11 items-center">
+        <WayInMark name={name} isSmall />
+      </header>
 
-      <GlassPanel
-        elevation="floating"
-        radius="large"
-        className="flex w-full max-w-md flex-col gap-4 p-8"
-      >
+      <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
         {asked.isPending ? (
-          <Spinner label={say('screens.welcomePage.readingYourLink')} />
+          <Spinner label={say('screens.welcomePage.readingYourLink')} size="lg" />
         ) : details === null ? (
           <>
-            <h1 className="text-center text-2xl font-semibold tracking-tight text-text">
-              {say('server.email.composeLinkEmail.setUpYourAccount')}
-            </h1>
+            <h1 className={title}>{say('server.email.composeLinkEmail.setUpYourAccount')}</h1>
 
-            <p role="alert" className="text-center text-sm leading-relaxed text-text-muted">
+            <p role="alert" className="text-base text-muted">
               {say('error.setupLink.thatLinkNoLongerWorks')}
             </p>
 
@@ -177,11 +194,11 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
           </>
         ) : finish === 'needsSignIn' ? (
           <>
-            <h1 className="text-center text-2xl font-semibold tracking-tight text-text">
+            <h1 className={title}>
               {say('server.email.composeLinkEmail.welcomeName', { name: details.name })}
             </h1>
 
-            <p role="status" className="text-center text-sm leading-relaxed text-text-muted">
+            <p role="status" className="text-base text-muted">
               {say('screens.welcomePage.yourPasswordIsSetSignInWithIt')}
             </p>
 
@@ -189,40 +206,33 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
           </>
         ) : finish === 'passkeyFailed' ? (
           <>
-            <h1 className="text-center text-2xl font-semibold tracking-tight text-text">
-              {say('screens.welcomePage.yourPasskeyWasNotMade')}
-            </h1>
+            <h1 className={title}>{say('screens.welcomePage.yourPasskeyWasNotMade')}</h1>
 
-            <p className="text-center text-sm leading-relaxed text-text-muted">
+            <p className="text-base text-muted">
               {say('screens.welcomePage.yourAccountIsSetUpTryThePasskeyAgain')}
             </p>
 
             <Button
-              variant="confirm"
+              variant="primary"
               size="lg"
-              isLoading={isFinishing}
+              shape="pill"
+              icon={KeyIcon}
+              morph={false}
+              loading={isFinishing}
               onClick={() => {
                 void makePasskey();
               }}
             >
-              <Icon of={KeyIcon} size={18} />
               {say('screens.welcomePage.tryThePasskeyAgain')}
             </Button>
 
-            <TextField
-              label={say('common.password')}
-              type="password"
-              size="lg"
-              autoComplete="new-password"
-              description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
-              value={password}
-              onValueChange={setPassword}
-              {...(problem === null ? {} : { error: problem })}
-            />
+            {passwordField(problem, false)}
 
             <Button
-              variant="secondary"
+              variant="glass"
               size="lg"
+              shape="pill"
+              morph={false}
               disabled={password.length < MINIMUM_PASSWORD_LENGTH || isFinishing}
               onClick={() => {
                 void setPasswordInstead();
@@ -234,33 +244,39 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
         ) : (
           <form
             noValidate
-            className="flex flex-col gap-4"
+            className="flex w-full flex-col items-start gap-5"
             onSubmit={(event) => {
               event.preventDefault();
               void submit();
             }}
           >
-            <h1 className="text-center text-2xl font-semibold tracking-tight text-text">
+            <h1 className={title}>
               {say('server.email.composeLinkEmail.welcomeName', { name: details.name })}
             </h1>
 
-            <p className="text-center text-sm leading-relaxed text-text-muted">
+            <p className="text-base text-muted">
               {details.hasPassword
                 ? say('screens.welcomePage.chooseANewPasswordOrAPasskey')
                 : say('screens.welcomePage.chooseHowYouSignIn', { server: name })}
             </p>
 
             {mayRename ? (
-              <TextField
+              <Field
                 label={say('common.username')}
-                size="lg"
-                autoComplete="username"
-                value={username ?? details.suggestedUsername}
-                onValueChange={setUsername}
                 description={say('screens.welcomePage.youSignInWithThisOrYourEmail')}
-              />
+                className="w-full"
+              >
+                <Input
+                  size="lg"
+                  shape="pill"
+                  autoComplete="username"
+                  autoFocus
+                  value={username ?? details.suggestedUsername}
+                  onValueChange={setUsername}
+                />
+              </Field>
             ) : (
-              <p className="text-sm text-text">
+              <p className="text-base text-text">
                 {say('screens.welcomePage.yourUsernameIsUsername', {
                   username: details.username ?? '',
                 })}
@@ -268,68 +284,72 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
             )}
 
             {details.hasEmail ? null : (
-              <TextField
+              <Field
                 label={say('screens.addAccountDialog.emailOptional')}
-                type="email"
-                size="lg"
-                autoComplete="email"
-                value={email}
-                onValueChange={setEmail}
+                className="w-full"
                 {...(details.canResetPassword
                   ? { description: say('screens.welcomePage.anAddressLetsYouResetYourPassword') }
                   : {})}
-              />
+              >
+                <Input
+                  type="email"
+                  size="lg"
+                  shape="pill"
+                  autoComplete="email"
+                  value={email}
+                  onValueChange={setEmail}
+                />
+              </Field>
             )}
 
             {isUsingPasskey ? (
-              <p className="text-sm leading-relaxed text-text-muted">
+              <p className="text-base text-muted">
                 {say('screens.welcomePage.yourDeviceWillAskToMakeAPasskey')}
               </p>
             ) : (
-              <TextField
-                label={say('common.password')}
-                type="password"
-                size="lg"
-                autoComplete="new-password"
-                description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
-                value={password}
-                onValueChange={setPassword}
-              />
+              passwordField(null, !mayRename)
             )}
 
             {problem === null ? null : (
-              <p role="alert" className="text-sm text-danger">
+              <p role="alert" className="text-sm font-medium text-error-ink">
                 {problem}
               </p>
             )}
 
-            <Button
-              type="submit"
-              variant="confirm"
-              size="lg"
-              isLoading={isFinishing}
-              disabled={!isReady}
-            >
-              {say('common.continue')}
-            </Button>
-
-            {!canPasskey ? null : (
+            <div className="flex flex-wrap items-center gap-2">
               <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setIsUsingPasskey((current) => !current);
-                }}
+                type="submit"
+                variant="primary"
+                size="lg"
+                shape="pill"
+                morph={false}
+                loading={isFinishing}
+                disabled={!isReady}
               >
-                <Icon of={KeyIcon} size={16} />
-                {isUsingPasskey
-                  ? say('screens.welcomePage.useAPasswordInstead')
-                  : say('screens.welcomePage.createAPasskeyInstead')}
+                {say('common.continue')}
               </Button>
-            )}
+
+              {!canPasskey ? null : (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="lg"
+                  shape="pill"
+                  icon={KeyIcon}
+                  morph={false}
+                  onClick={() => {
+                    setIsUsingPasskey((current) => !current);
+                  }}
+                >
+                  {isUsingPasskey
+                    ? say('screens.welcomePage.useAPasswordInstead')
+                    : say('screens.welcomePage.createAPasskeyInstead')}
+                </Button>
+              )}
+            </div>
           </form>
         )}
-      </GlassPanel>
+      </div>
     </main>
   );
 };
