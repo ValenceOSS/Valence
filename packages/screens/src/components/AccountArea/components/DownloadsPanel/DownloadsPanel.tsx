@@ -26,7 +26,7 @@ const DownloadsPanel = () => {
   return (
     <>
       {isKeepable ? (
-        <Card look="well" padding="sm">
+        <Card padding="sm">
           <List inset>
             <ListRow
               inline
