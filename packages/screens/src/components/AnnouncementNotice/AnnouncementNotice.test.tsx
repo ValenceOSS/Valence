@@ -27,7 +27,7 @@ describe('AnnouncementNotice', () => {
   it('draws an example quieter than something actually written', () => {
     render(<AnnouncementNotice severity="info" text="An example" isPlaceholder />);
 
-    expect(screen.getByText('An example').closest('.break-words')).toHaveClass('text-text-muted');
+    expect(screen.getByText('An example').closest('.break-words')).toHaveClass('text-muted');
   });
 
   it('folds a long announcement to its first lines, with a way to read the rest', async () => {

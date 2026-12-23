@@ -5,7 +5,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
 import { Toaster } from '@ValenceUI/Toaster';
 import { Toaster as LabsToaster } from '@ValenceLabs/core/components/Toaster/Toaster';
-import { reloadWhenCodeIsGone } from '@ValenceUI/reloadWhenCodeIsGone';
+import { reloadWhenCodeIsGone } from '@ValenceLabs/core/functions/reloadWhenCodeIsGone';
 import { TooltipScope } from '@ValenceUI/TooltipScope';
 import { buildQueryClient } from '@ValenceClient/query/queryClient';
 import { installBrowserPlatform } from '@ValenceWeb/platform/installBrowserPlatform';

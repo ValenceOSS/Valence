@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { reloadOnceForNewCode } from '@ValenceUI/reloadOnceForNewCode';
+import { reloadOnceForNewCode } from '@ValenceLabs/core/functions/reloadOnceForNewCode';
 import { SplashProblem } from '@ValenceScreens/components/SplashProblem/SplashProblem';
 import { z } from 'zod';
 import { describeProblem } from './describeProblem';
