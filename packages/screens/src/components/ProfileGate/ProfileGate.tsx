@@ -1,4 +1,3 @@
-import { Icon } from '@ValenceUI/Icon';
 import { lightsOfAColour } from '@ValenceScreens/library/lightsOfAColour';
 import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
 import { useArtworkLights } from '@ValenceScreens/music/useArtworkLights';
@@ -7,6 +6,7 @@ import { TelevisionHandoff } from '@ValenceScreens/components/TelevisionHandoff/
 import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
 import { ForgotPassword } from '@ValenceScreens/components/ForgotPassword/ForgotPassword';
 import {
+  ArrowRight as ArrowRightIcon,
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
   Key as KeyIcon,
@@ -16,15 +16,18 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import type { Variants } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { CARD_HOVER, CARD_PRESS } from '@ValenceUI/animations/motion';
 import { cn } from '@ValenceUI/cn';
-import { TextField } from '@ValenceUI/TextField';
-import { PageDots } from '@ValenceUI/PageDots';
 import { usePagedScroller } from '@ValenceUI/usePagedScroller';
 import { useTrackpadPages } from '@ValenceUI/useTrackpadPages';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Spinner } from '@ValenceUI/Spinner';
 import { useTheme } from '@ValenceClient/shell/useTheme';
 import { readTheme } from '@ValenceClient/shell/theme';
 import { THEME_CHOICES } from '@ValenceScreens/theme/themeChoices';
@@ -49,20 +52,17 @@ import { authenticateWithPasskey, signInWithUsernameOrEmail } from '@ValenceClie
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { PasskeyFirst } from './components/PasskeyFirst/PasskeyFirst';
 import type { ProfileGateProps } from './ProfileGate.types';
-import { Badge } from '@ValenceUI/Badge';
 import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
 import { useCanResetPassword } from '@ValenceClient/about/useCanResetPassword';
 import { say } from '@ValenceI18n/say';
 
 const TITLE_MILLISECONDS = 1100;
 
-const PER_PAGE = 10;
+const PER_PAGE = 6;
 
 const ARROWS: Record<string, number | undefined> = {
   ArrowRight: 1,
   ArrowLeft: -1,
-  ArrowDown: 5,
-  ArrowUp: -5,
 };
 
 const PAGES: Variants = {
@@ -165,7 +165,7 @@ const ProfileGate = ({
   const [problem, setProblem] = useState<string | null>(null);
   const [missing, setMissing] = useState<'identifier' | 'password' | null>(null);
   const identifierField = useRef<HTMLInputElement>(null);
-  const passwordField = useRef<HTMLInputElement>(null);
+  const passwordInput = useRef<HTMLInputElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUsingPasskey, setIsUsingPasskey] = useState(false);
   const build = useQuery(sessionQueries.version());
@@ -315,7 +315,7 @@ const ProfileGate = ({
   const askFor = (field: 'identifier' | 'password') => {
     setMissing(field);
     setProblem(null);
-    (field === 'identifier' ? identifierField : passwordField).current?.focus();
+    (field === 'identifier' ? identifierField : passwordInput).current?.focus();
   };
 
   const submit = async () => {
@@ -411,8 +411,83 @@ const ProfileGate = ({
     );
   }
 
+  /**
+   * Goes back from somebody chosen to everybody, forgetting what was typed for them.
+   */
+  const backToEveryone = () => {
+    setIsReturning(true);
+    setChosen(null);
+    setPassword('');
+    setProblem(null);
+    setMissing(null);
+    setNeedsCode(false);
+  };
+
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: prefersReducedMotion === true ? 0 : 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay, duration: 0.6, ease: [0.23, 1, 0.32, 1] as const },
+  });
+
+  const passkeyWay = !isPasskeySupported() ? null : (
+    <Button
+      variant="ghost"
+      size="sm"
+      icon={KeyIcon}
+      morph={false}
+      loading={isUsingPasskey}
+      onClick={() => {
+        void signInWithPasskey();
+      }}
+    >
+      {say('common.useAPasskeyInstead')}
+    </Button>
+  );
+
+  const submitButton = (
+    <Button
+      type="submit"
+      variant="primary"
+      size="sm"
+      shape="pill"
+      icon={ArrowRightIcon}
+      label={say('screens.profileGate.signIn')}
+      tooltip={false}
+      morph={false}
+      loading={isSubmitting}
+    />
+  );
+
+  const passwordField = (isAlone: boolean) => (
+    <Field
+      label={say('common.password')}
+      hideLabel
+      {...(missing === 'password'
+        ? { error: say('screens.profileGate.enterYourPassword') }
+        : problem === null
+          ? {}
+          : { error: problem })}
+    >
+      <Input
+        ref={passwordInput}
+        type="password"
+        size="lg"
+        shape="pill"
+        placeholder={say('common.password')}
+        autoFocus={isAlone}
+        value={password}
+        onValueChange={(typed) => {
+          setPassword(typed);
+          setMissing(null);
+        }}
+        autoComplete="current-password"
+        end={submitButton}
+      />
+    </Field>
+  );
+
   return (
-    <main className="relative flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pb-28 pt-16">
+    <main className="relative isolate flex min-h-svh flex-col overflow-x-clip px-[clamp(1.5rem,6vw,6rem)] pt-[calc(1.5rem+var(--valence-window-bar))] pb-8 in-data-[valence-desktop=true]:pt-[calc(1rem+var(--valence-window-bar-height))]">
       <WayInBackground
         splashscreen={splashscreen}
         lights={
@@ -424,288 +499,298 @@ const ProfileGate = ({
         }
       />
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isTitleOver ? 1 : 0 }}
-        transition={{ duration: 0.4 }}
-        className={cn(
-          'absolute end-6 top-[calc(1.5rem+var(--valence-window-bar))] in-data-[valence-desktop=true]:top-[calc(1rem+var(--valence-window-bar-height))]',
-          isTitleOver ? '' : 'pointer-events-none',
-        )}
-      >
-        <SegmentedRow
-          size="sm"
-          tone="accent"
-          label={say('common.theme')}
-          value={theme}
-          items={THEME_CHOICES}
-          onSelect={(picked) => {
-            choose(readTheme(picked));
-          }}
-        />
-      </motion.div>
+      <header className="flex min-h-11 items-center justify-between gap-4">
+        {isTitleOver ? <WayInMark name={name} isSmall /> : <span />}
 
-      <WayInMark name={name} isSmall={isTitleOver} className={isTitleOver ? '' : 'absolute'} />
-
-      {!isTitleOver ? null : asking.isError || isNaming ? (
-        <div className="flex w-full max-w-sm flex-col items-center gap-6">
-          <motion.h1
-            initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.3 }}
-            className="text-[clamp(1.75rem,5vw,3rem)] font-semibold tracking-[-0.04em] text-text"
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: isTitleOver ? 1 : 0 }}
+          transition={{ duration: 0.4 }}
+          className={isTitleOver ? '' : 'pointer-events-none'}
+        >
+          <ToggleGroup
+            label={say('common.theme')}
+            size="sm"
+            value={theme}
+            onValueChange={(picked) => {
+              choose(readTheme(picked));
+            }}
           >
-            {say('screens.profileGate.signIn')}
-          </motion.h1>
+            {THEME_CHOICES.map((choice) => (
+              <Toggle key={choice.id} value={choice.id}>
+                {choice.label}
+              </Toggle>
+            ))}
+          </ToggleGroup>
+        </motion.div>
+      </header>
 
-          {needsCode ? (
-            <motion.div
-              initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, ease: [0.2, 0, 0, 1] }}
-              className="flex w-full flex-col gap-4"
-            >
-              <TwoFactorChallenge onVerified={through} />
-            </motion.div>
-          ) : (
-            <motion.form
-              noValidate
-              initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.14, duration: 0.35, ease: [0.2, 0, 0, 1] }}
-              className="flex w-full flex-col gap-4"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void submitAddress();
-              }}
-            >
-              <TextField
-                ref={identifierField}
-                label={say('screens.forgotPassword.usernameOrEmail')}
-                type="text"
-                size="lg"
-                hasFocusOnMount
-                value={identifier}
-                onValueChange={(typed) => {
-                  setIdentifier(typed);
-                  setMissing(null);
-                }}
-                autoComplete="username"
-                {...(missing === 'identifier'
-                  ? { error: say('screens.profileGate.enterYourUsernameOrEmail') }
-                  : {})}
-              />
+      {isTitleOver ? null : (
+        <div className="absolute inset-0 grid place-items-center">
+          <WayInMark name={name} isSmall={false} />
+        </div>
+      )}
 
-              <TextField
-                ref={passwordField}
-                label={say('common.password')}
-                type="password"
-                size="lg"
-                value={password}
-                onValueChange={(typed) => {
-                  setPassword(typed);
-                  setMissing(null);
-                }}
-                autoComplete="current-password"
-                {...(missing === 'password'
-                  ? { error: say('screens.profileGate.enterYourPassword') }
-                  : problem === null
-                    ? {}
-                    : { error: problem })}
-              />
-
-              <Button type="submit" variant="confirm" size="lg" isLoading={isSubmitting}>
-                {say('screens.profileGate.signIn')}
-                <Icon of={ChevronRightIcon} size={18} />
-              </Button>
-
-              {!isPasskeySupported() ? null : (
+      <section className="mt-auto flex w-full flex-col items-start gap-8 pt-16">
+        {!isTitleOver ? null : asking.isError || isNaming ? (
+          <div className="flex w-full max-w-md flex-col items-start gap-7">
+            {isNaming && !asking.isError ? (
+              <motion.div {...rise(0)}>
                 <Button
                   variant="ghost"
                   size="sm"
-                  isLoading={isUsingPasskey}
+                  icon={ChevronLeftIcon}
+                  morph={false}
+                  className="[&&]:-ms-3"
                   onClick={() => {
-                    void signInWithPasskey();
+                    setIsNaming(false);
+                    setProblem(null);
+                    setMissing(null);
                   }}
                 >
-                  <Icon of={KeyIcon} size={16} />
-                  {say('common.useAPasskeyInstead')}
+                  {say('common.somebodyElse')}
                 </Button>
-              )}
-            </motion.form>
-          )}
+              </motion.div>
+            ) : null}
 
-          {needsCode ? null : (
-            <ForgotPassword initialIdentifier={identifier} canReset={canResetPassword} />
-          )}
-        </div>
-      ) : everyone === null ? (
-        <Spinner label={say('screens.profileGate.readingWhoIsHere')} size="lg" />
-      ) : (
-        <div className="flex w-full flex-col items-center">
-          {chosen === null ? (
-            <motion.div
-              key="wall"
-              variants={staggerVariants}
-              initial={hasLeftWall ? false : 'hidden'}
-              animate="shown"
-              className="flex w-full flex-col items-center gap-10"
+            <motion.h1
+              {...rise(0.05)}
+              className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text"
             >
-              <div className="flex flex-col items-center gap-4 text-center">
-                <motion.h1
+              {say('screens.profileGate.signIn')}
+            </motion.h1>
+
+            {needsCode ? (
+              <motion.div {...rise(0.1)} className="flex w-full flex-col gap-4">
+                <TwoFactorChallenge onVerified={through} />
+              </motion.div>
+            ) : (
+              <motion.form
+                noValidate
+                {...rise(0.12)}
+                className="flex w-full flex-col gap-3"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void submitAddress();
+                }}
+              >
+                <Field
+                  label={say('screens.forgotPassword.usernameOrEmail')}
+                  hideLabel
+                  {...(missing === 'identifier'
+                    ? { error: say('screens.profileGate.enterYourUsernameOrEmail') }
+                    : {})}
+                >
+                  <Input
+                    ref={identifierField}
+                    type="text"
+                    size="lg"
+                    shape="pill"
+                    placeholder={say('screens.forgotPassword.usernameOrEmail')}
+                    autoFocus
+                    value={identifier}
+                    onValueChange={(typed) => {
+                      setIdentifier(typed);
+                      setMissing(null);
+                    }}
+                    autoComplete="username"
+                  />
+                </Field>
+
+                {passwordField(false)}
+              </motion.form>
+            )}
+
+            {needsCode ? null : (
+              <motion.div {...rise(0.2)} className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                {passkeyWay}
+                <ForgotPassword initialIdentifier={identifier} canReset={canResetPassword} />
+              </motion.div>
+            )}
+          </div>
+        ) : everyone === null ? (
+          <Spinner label={say('screens.profileGate.readingWhoIsHere')} size="lg" />
+        ) : chosen === null ? (
+          <motion.div
+            key="wall"
+            variants={staggerVariants}
+            initial={hasLeftWall ? false : 'hidden'}
+            animate="shown"
+            className="flex w-full flex-col items-start gap-8"
+          >
+            <div className="flex max-w-3xl flex-col items-start gap-4">
+              <motion.h1
+                variants={revealVariants(prefersReducedMotion)}
+                transition={revealTransition(prefersReducedMotion, 'heavy')}
+                className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text"
+              >
+                {say('common.whoIsWatching')}
+              </motion.h1>
+
+              {message === null ? null : (
+                <motion.p
                   variants={revealVariants(prefersReducedMotion)}
-                  transition={revealTransition(prefersReducedMotion, 'heavy')}
-                  className="text-[clamp(1.75rem,5vw,3rem)] font-semibold tracking-[-0.04em] text-text"
+                  transition={revealTransition(prefersReducedMotion)}
+                  className={cn(
+                    'max-w-xl text-base text-pretty whitespace-pre-line sm:text-lg',
+                    message.colour === null ? 'text-muted' : '',
+                  )}
+                  {...(message.colour === null ? {} : { style: { color: message.colour } })}
                 >
-                  {say('common.whoIsWatching')}
-                </motion.h1>
+                  {message.text}
+                </motion.p>
+              )}
 
-                {message === null ? null : (
-                  <motion.p
-                    variants={revealVariants(prefersReducedMotion)}
-                    transition={revealTransition(prefersReducedMotion)}
-                    className={cn(
-                      'max-w-xl whitespace-pre-line text-pretty text-base sm:text-lg',
-                      message.colour === null ? 'text-text-muted' : '',
-                    )}
-                    {...(message.colour === null ? {} : { style: { color: message.colour } })}
-                  >
-                    {message.text}
-                  </motion.p>
-                )}
-              </div>
+              {isDemoServer ? (
+                <Badge size="sm" tone="overlay">
+                  {say('common.demoMode')}
+                </Badge>
+              ) : null}
+            </div>
 
-              {isDemoServer ? <Badge size="sm">{say('common.demoMode')}</Badge> : null}
-
-              <motion.div
-                variants={revealVariants(prefersReducedMotion)}
-                transition={revealTransition(prefersReducedMotion)}
-                className="flex w-full items-center justify-center gap-2 sm:gap-6"
-              >
-                <span className={hasPages ? '' : 'invisible'}>
-                  <Button
-                    isIconOnly
-                    variant="ghost"
-                    label={say('common.previous')}
-                    disabled={isAtStart}
-                    onClick={() => {
-                      scrollTo(pages.at - 1);
-                    }}
-                  >
-                    <Icon of={ChevronLeftIcon} size={20} />
-                  </Button>
-                </span>
-
-                <motion.div
-                  ref={trackRef}
-                  onScroll={measure}
-                  onKeyDown={stepThroughFaces}
-                  variants={PAGES}
-                  initial={isReturning ? false : 'hidden'}
-                  animate="shown"
-                  className="valence-rail -my-6 flex min-w-0 max-w-4xl flex-1 snap-x snap-mandatory overflow-x-auto scroll-smooth py-6"
+            <motion.div
+              ref={trackRef}
+              onScroll={measure}
+              onKeyDown={stepThroughFaces}
+              variants={PAGES}
+              initial={isReturning ? false : 'hidden'}
+              animate="shown"
+              className={cn(
+                'valence-rail -mx-4 -my-6 flex w-[calc(100%+2rem)] max-w-5xl snap-x snap-mandatory overflow-x-auto scroll-smooth px-4 py-6',
+                hasPages && !isAtEnd
+                  ? 'mask-[linear-gradient(to_right,black_80%,transparent)] rtl:mask-[linear-gradient(to_left,black_80%,transparent)]'
+                  : '',
+              )}
+            >
+              {pagesOfFaces.map((faces, pageAt) => (
+                <motion.ul
+                  key={faces[0]?.id ?? pageAt}
+                  variants={FACES}
+                  className="flex w-full shrink-0 snap-start snap-always flex-wrap content-start items-start gap-x-[clamp(1rem,2.5vw,2rem)] gap-y-6"
                 >
-                  {pagesOfFaces.map((faces, pageAt) => (
-                    <motion.ul
-                      key={faces[0]?.id ?? pageAt}
-                      variants={FACES}
-                      className="flex min-h-[13rem] w-full shrink-0 snap-start snap-always flex-wrap content-start items-start justify-center gap-6 sm:min-h-[15rem] sm:gap-x-10 sm:gap-y-8"
+                  {faces.map((profile) => (
+                    <motion.li
+                      key={profile.id}
+                      variants={FACE}
+                      transition={faceArrival}
+                      className={cn(
+                        'transition-opacity duration-300 ease-out',
+                        pointed !== null && pointed.id !== profile.id ? 'opacity-45' : '',
+                      )}
                     >
-                      {faces.map((profile) => (
-                        <motion.li key={profile.id} variants={FACE} transition={faceArrival}>
-                          <Button
-                            variant="bare"
-                            size="none"
-                            ref={(element) => {
-                              if (element === null) {
-                                facesRef.current.delete(profile.id);
-                              } else {
-                                facesRef.current.set(profile.id, element);
-                              }
-                            }}
-                            tabIndex={everyone[at]?.id === profile.id ? 0 : -1}
-                            onFocus={() => {
-                              setAt(everyone.findIndex((one) => one.id === profile.id));
-                              setPointed(profile);
-                            }}
-                            onBlur={() => {
-                              setPointed(null);
-                            }}
-                            onPointerEnter={() => {
-                              setPointed(profile);
-                            }}
-                            onPointerLeave={() => {
-                              setPointed(null);
-                            }}
-                            onClick={() => {
-                              setHasLeftWall(true);
-                              setChosen(profile);
-                              setProblem(null);
-                              setMissing(null);
+                      <Button
+                        variant="plain"
+                        morph={false}
+                        tooltip={false}
+                        ref={(element: HTMLButtonElement | null) => {
+                          if (element === null) {
+                            facesRef.current.delete(profile.id);
+                          } else {
+                            facesRef.current.set(profile.id, element);
+                          }
+                        }}
+                        tabIndex={everyone[at]?.id === profile.id ? 0 : -1}
+                        onFocus={() => {
+                          setAt(everyone.findIndex((one) => one.id === profile.id));
+                          setPointed(profile);
+                        }}
+                        onBlur={() => {
+                          setPointed(null);
+                        }}
+                        onPointerEnter={() => {
+                          setPointed(profile);
+                        }}
+                        onPointerLeave={() => {
+                          setPointed(null);
+                        }}
+                        onClick={() => {
+                          setHasLeftWall(true);
+                          setChosen(profile);
+                          setProblem(null);
+                          setMissing(null);
 
-                              if (isDemoServer) {
-                                setIsSubmitting(true);
-                                void signInAsProfile(profile.id, '').then(settle);
-                              }
-                            }}
-                            className="flex w-24 rounded-2xl sm:w-32"
+                          if (isDemoServer) {
+                            setIsSubmitting(true);
+                            void signInAsProfile(profile.id, '').then(settle);
+                          }
+                        }}
+                        className="[&&]:h-auto [&&]:w-[clamp(5.5rem,9vw,8rem)] [&&]:rounded-3xl [&&]:bg-transparent [&&]:p-0 [&_.v-btn-text]:w-full [&_.v-btn-text]:flex-col [&_.v-btn-text]:gap-3"
+                      >
+                        <motion.span
+                          {...(prefersReducedMotion === true
+                            ? {}
+                            : { whileHover: CARD_HOVER, whileTap: CARD_PRESS })}
+                          className="block w-full"
+                        >
+                          <motion.span
+                            layoutId={`profile-${profile.id}`}
+                            transition={move}
+                            className="block w-full"
                           >
-                            <motion.span
-                              {...(prefersReducedMotion === true
-                                ? {}
-                                : { whileHover: CARD_HOVER, whileTap: CARD_PRESS })}
-                              className="flex w-full flex-col items-center gap-3"
-                            >
-                              <motion.span
-                                layoutId={`profile-${profile.id}`}
-                                transition={move}
-                                className="block w-full"
-                              >
-                                <Portrait profile={profile} />
-                              </motion.span>
+                            <Portrait profile={profile} />
+                          </motion.span>
+                        </motion.span>
 
-                              <span className="w-full truncate text-center text-sm text-text-muted">
-                                {profile.name}
-                              </span>
-                            </motion.span>
-                          </Button>
-                        </motion.li>
-                      ))}
-                    </motion.ul>
+                        <span
+                          className={cn(
+                            'w-full truncate text-start text-sm font-medium transition-colors duration-300',
+                            pointed?.id === profile.id ? 'text-text' : 'text-muted',
+                          )}
+                        >
+                          {profile.name}
+                        </span>
+                      </Button>
+                    </motion.li>
                   ))}
-                </motion.div>
+                </motion.ul>
+              ))}
+            </motion.div>
 
-                <span className={hasPages ? '' : 'invisible'}>
-                  <Button
-                    isIconOnly
-                    variant="ghost"
-                    label={say('common.next')}
-                    disabled={isAtEnd}
-                    onClick={() => {
-                      scrollTo(pages.at + 1);
-                    }}
-                  >
-                    <Icon of={ChevronRightIcon} size={20} />
-                  </Button>
-                </span>
-              </motion.div>
-
-              <motion.div
-                variants={revealVariants(prefersReducedMotion)}
-                transition={revealTransition(prefersReducedMotion)}
-              >
-                <PageDots
-                  count={pages.count}
-                  selectedIndex={pages.at}
-                  label={say('screens.profileGate.pagesOfPeople')}
-                  onSelect={scrollTo}
+            <motion.div
+              variants={revealVariants(prefersReducedMotion)}
+              transition={revealTransition(prefersReducedMotion)}
+              className="flex flex-wrap items-center gap-x-6 gap-y-3"
+            >
+              <div className={cn('flex items-center gap-2', hasPages ? '' : 'hidden')}>
+                <Button
+                  variant="glass"
+                  size="sm"
+                  shape="pill"
+                  icon={ChevronLeftIcon}
+                  label={say('common.previous')}
+                  morph={false}
+                  disabled={isAtStart}
+                  onClick={() => {
+                    scrollTo(pages.at - 1);
+                  }}
                 />
-              </motion.div>
+
+                <Pagination
+                  label={say('screens.profileGate.pagesOfPeople')}
+                  count={pages.count}
+                  page={pages.at}
+                  onPageChange={scrollTo}
+                />
+
+                <Button
+                  variant="glass"
+                  size="sm"
+                  shape="pill"
+                  icon={ChevronRightIcon}
+                  label={say('common.next')}
+                  morph={false}
+                  disabled={isAtEnd}
+                  onClick={() => {
+                    scrollTo(pages.at + 1);
+                  }}
+                />
+              </div>
 
               {!isDemoServer ? null : (
                 <Button
                   variant="ghost"
                   size="sm"
+                  morph={false}
                   onClick={() => {
                     setIsNaming(true);
                   }}
@@ -713,146 +798,105 @@ const ProfileGate = ({
                   {say('screens.profileGate.signInWithAUsername')}
                 </Button>
               )}
-
-              {everyone.length !== 0 ? null : (
-                <motion.p
-                  variants={revealVariants(prefersReducedMotion)}
-                  transition={revealTransition(prefersReducedMotion)}
-                  className="max-w-sm text-center text-sm text-text-muted"
-                >
-                  {say('common.nobodyHasAnAccountOnThis')}
-                </motion.p>
-              )}
             </motion.div>
-          ) : (
-            <div key="password" className="flex w-full max-w-sm flex-col items-center gap-6">
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="self-start"
-              >
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setIsReturning(true);
-                    setChosen(null);
-                    setPassword('');
-                    setProblem(null);
-                    setMissing(null);
-                    setNeedsCode(false);
-                  }}
-                >
-                  <Icon of={ChevronLeftIcon} size={16} />
-                  {say('common.somebodyElse')}
-                </Button>
-              </motion.div>
 
-              <motion.span ref={chosenFace} layoutId={`profile-${chosen.id}`} transition={move}>
+            {everyone.length !== 0 ? null : (
+              <motion.p
+                variants={revealVariants(prefersReducedMotion)}
+                transition={revealTransition(prefersReducedMotion)}
+                className="max-w-sm text-sm text-muted"
+              >
+                {say('common.nobodyHasAnAccountOnThis')}
+              </motion.p>
+            )}
+          </motion.div>
+        ) : (
+          <div key="password" className="flex w-full max-w-xl flex-col items-start gap-7">
+            <motion.div {...rise(0.15)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={ChevronLeftIcon}
+                morph={false}
+                className="[&&]:-ms-3"
+                onClick={backToEveryone}
+              >
+                {say('common.somebodyElse')}
+              </Button>
+            </motion.div>
+
+            <div className="flex items-center gap-[clamp(1rem,3vw,2rem)]">
+              <motion.span
+                ref={chosenFace}
+                layoutId={`profile-${chosen.id}`}
+                transition={move}
+                className="block shrink-0"
+              >
                 <Portrait profile={chosen} isLarge />
               </motion.span>
 
               <motion.h1
-                initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1, duration: 0.3 }}
-                className="text-2xl font-semibold tracking-tight text-text"
+                {...rise(0.08)}
+                className="min-w-0 text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] break-words text-text"
               >
                 {chosen.name}
               </motion.h1>
-
-              {needsCode ? (
-                <motion.div
-                  initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, ease: [0.2, 0, 0, 1] }}
-                  className="flex w-full flex-col gap-4"
-                >
-                  <TwoFactorChallenge onVerified={through} />
-                </motion.div>
-              ) : (
-                <motion.form
-                  noValidate
-                  initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.14, duration: 0.35, ease: [0.2, 0, 0, 1] }}
-                  className="flex w-full flex-col gap-4"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    void submit();
-                  }}
-                >
-                  <TextField
-                    ref={passwordField}
-                    label={say('common.password')}
-                    type="password"
-                    size="lg"
-                    hasFocusOnMount
-                    value={password}
-                    onValueChange={(typed) => {
-                      setPassword(typed);
-                      setMissing(null);
-                    }}
-                    autoComplete="current-password"
-                    {...(missing === 'password'
-                      ? { error: say('screens.profileGate.enterYourPassword') }
-                      : problem === null
-                        ? {}
-                        : { error: problem })}
-                  />
-
-                  <Button type="submit" variant="confirm" size="lg" isLoading={isSubmitting}>
-                    {say('screens.profileGate.signIn')}
-                    <Icon of={ChevronRightIcon} size={18} />
-                  </Button>
-
-                  {!isPasskeySupported() ? null : (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      isLoading={isUsingPasskey}
-                      onClick={() => {
-                        void signInWithPasskey();
-                      }}
-                    >
-                      <Icon of={KeyIcon} size={16} />
-                      {say('common.useAPasskeyInstead')}
-                    </Button>
-                  )}
-                </motion.form>
-              )}
-
-              {needsCode ? null : <ForgotPassword canReset={canResetPassword} />}
             </div>
-          )}
-        </div>
-      )}
 
-      {!isTitleOver || !(isTheDesktopClient() || isTelevision) ? null : (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
-          className="absolute bottom-16 flex items-center gap-2"
-        >
-          {!isTelevision ? null : (
+            {needsCode ? (
+              <motion.div {...rise(0.1)} className="flex w-full max-w-md flex-col gap-4">
+                <TwoFactorChallenge onVerified={through} />
+              </motion.div>
+            ) : (
+              <motion.form
+                noValidate
+                {...rise(0.14)}
+                className="flex w-full max-w-md flex-col gap-3"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void submit();
+                }}
+              >
+                {passwordField(true)}
+              </motion.form>
+            )}
+
+            {needsCode ? null : (
+              <motion.div {...rise(0.22)} className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                {passkeyWay}
+                <ForgotPassword canReset={canResetPassword} />
+              </motion.div>
+            )}
+          </div>
+        )}
+      </section>
+
+      <motion.footer
+        initial={{ opacity: 0 }}
+        animate={{ opacity: isTitleOver ? 1 : 0 }}
+        transition={{ duration: 0.4 }}
+        className="mt-10 flex flex-wrap items-center justify-between gap-4"
+      >
+        <div className="flex items-center gap-2">
+          {!isTitleOver || !isTelevision ? null : (
             <Button
               variant="ghost"
               size="sm"
+              icon={SmartphoneIcon}
+              morph={false}
               onClick={() => {
                 setIsHandingOver(true);
               }}
             >
-              <Icon of={SmartphoneIcon} size={16} />
               {say('common.signInWithYourPhone')}
             </Button>
           )}
 
-          {!isTheDesktopClient() ? null : (
+          {!isTitleOver || !isTheDesktopClient() ? null : (
             <Button
               variant="ghost"
               size="sm"
+              morph={false}
               onClick={() => {
                 void askForADifferentServer();
               }}
@@ -860,18 +904,13 @@ const ProfileGate = ({
               {say('common.changeServerButton')}
             </Button>
           )}
-        </motion.div>
-      )}
+        </div>
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isTitleOver ? 1 : 0 }}
-        transition={{ duration: 0.4 }}
-        className="absolute bottom-8 text-xs tracking-[0.2em] text-text-muted"
-      >
-        © {name}
-        {version === null ? null : <> · {version}</>}
-      </motion.p>
+        <p className="text-xs tracking-[0.2em] text-muted">
+          © {name}
+          {version === null ? null : <> · {version}</>}
+        </p>
+      </motion.footer>
     </main>
   );
 };

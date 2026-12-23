@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { motion, useReducedMotionConfig } from 'motion/react';
 import { cn } from '@ValenceUI/cn';
 import { DotField } from '@ValenceUI/DotField';
 import { useSiteTheme } from '@ValenceUI/SiteNav/useSiteTheme';
@@ -14,7 +15,8 @@ const VALENCE_BLUE = 'var(--color-accent)';
  * one, dimmed, under a glow falling from the top corner in the colour of whoever is chosen or
  * pointed at — the most vivid colour in their picture, or Valence's blue — with a softer one across
  * from it, a field of fine dots fading out as it goes down, and all of it giving way to the page.
- * The glow passes from one person's colour to the next rather than jumping.
+ * The glow passes from one person's colour to the next rather than jumping, the picture drifts as
+ * slowly as an opening shot, and the lower corner the way in is set in falls dark enough to read on.
  *
  * Kept as its own component because more than one screen stands on it. Signing in and setting a
  * household up are one continuous moment to the person going through them, and the second looking
@@ -29,6 +31,7 @@ const VALENCE_BLUE = 'var(--color-accent)';
 const WayInBackground = ({ splashscreen = null, lights = [] }: WayInBackgroundProps) => {
   const [hasGround, setHasGround] = useState(false);
   const isLight = useSiteTheme() === 'light';
+  const isStill = useReducedMotionConfig() === true;
   const glow =
     glowOfLights(
       lights.map((light) => ({
@@ -69,8 +72,24 @@ const WayInBackground = ({ splashscreen = null, lights = [] }: WayInBackgroundPr
     >
       {splashscreen === null ? null : (
         <>
-          <img src={splashscreen} alt="" className="absolute inset-0 size-full object-cover" />
-          <div className="absolute inset-0 bg-surface/55" />
+          <motion.img
+            src={splashscreen}
+            alt=""
+            initial={{ scale: 1.08, x: '-1.5%' }}
+            {...(isStill
+              ? {}
+              : {
+                  animate: { scale: 1.16, x: '1.5%' },
+                  transition: {
+                    duration: 48,
+                    ease: 'easeInOut',
+                    repeat: Infinity,
+                    repeatType: 'mirror',
+                  },
+                })}
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div className="absolute inset-0 bg-surface/40" />
         </>
       )}
 
@@ -82,11 +101,15 @@ const WayInBackground = ({ splashscreen = null, lights = [] }: WayInBackgroundPr
         style={ground}
       />
 
-      <DotField
-        className={cn('inset-x-0 top-0 h-[70%]', isLight ? 'opacity-[0.12]' : 'opacity-20')}
-      />
+      {splashscreen !== null ? null : (
+        <DotField
+          className={cn('inset-x-0 top-0 h-[70%]', isLight ? 'opacity-[0.12]' : 'opacity-20')}
+        />
+      )}
 
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_45%,color-mix(in_oklab,var(--color-surface)_70%,transparent)_80%,var(--color-surface)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_40%,color-mix(in_oklab,var(--color-surface)_75%,transparent)_100%)]" />
+
+      <div className="absolute inset-0 bg-[radial-gradient(130%_85%_at_0%_100%,var(--color-surface)_0%,color-mix(in_oklab,var(--color-surface)_55%,transparent)_45%,transparent_80%)] rtl:bg-[radial-gradient(130%_85%_at_100%_100%,var(--color-surface)_0%,color-mix(in_oklab,var(--color-surface)_55%,transparent)_45%,transparent_80%)]" />
     </div>
   );
 };

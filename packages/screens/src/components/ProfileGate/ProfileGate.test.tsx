@@ -474,7 +474,7 @@ describe('ProfileGate', () => {
     const second = screen.getByRole('button', { name: /Person 15/ }).closest('ul');
 
     expect(first).not.toBe(second);
-    expect(first?.querySelectorAll('button')).toHaveLength(10);
+    expect(first?.querySelectorAll('button')).toHaveLength(6);
     expect(first).toHaveClass('snap-start', 'snap-always');
     expect(first?.parentElement).toHaveClass('overflow-x-auto', 'snap-x', 'snap-mandatory');
   });
@@ -503,6 +503,36 @@ describe('ProfileGate', () => {
     await actor.click(screen.getByRole('button', { name: 'Next' }));
 
     expect(scrollTo).toHaveBeenCalledWith({ left: 800, behavior: 'smooth' });
+  });
+
+  it('lowers everybody else while one face is pointed at, as a cast list lights its lead', async () => {
+    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
+
+    await arrive();
+    fireEvent.pointerEnter(screen.getByRole('button', { name: /Sam/ }));
+
+    expect(screen.getByRole('button', { name: /Marques/ }).closest('li')).toHaveClass('opacity-45');
+    expect(screen.getByRole('button', { name: /Sam/ }).closest('li')).not.toHaveClass('opacity-45');
+  });
+
+  it('fades the end of the strip only while more faces follow it', async () => {
+    serverWith(many(15));
+
+    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
+
+    await arrive();
+
+    const strip = screen.getByRole('button', { name: /Person 1$/ }).closest('ul')?.parentElement;
+
+    if (strip !== null && strip !== undefined) {
+      Object.defineProperty(strip, 'scrollWidth', { configurable: true, value: 1600 });
+      Object.defineProperty(strip, 'clientWidth', { configurable: true, value: 800 });
+      fireEvent.scroll(strip);
+    }
+
+    await waitFor(() => {
+      expect(strip?.className).toContain('mask-');
+    });
   });
 
   it('does not offer paging to a household that fits', async () => {
