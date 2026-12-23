@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { say as labsSay } from '@ValenceLabs/core/components/Toast/say';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { giveFirstPassword } from '@ValenceClient/setup/giveFirstPassword';
 import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
@@ -51,20 +52,20 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
     }
 
     stop();
-    notify.say(say('screens.firstPassword.passwordSet'));
+    labsSay(say('screens.firstPassword.passwordSet'));
     await cache.invalidateQueries({ queryKey: sessionQueries.password().queryKey });
     onChanged();
   };
 
   return (
     <div className="flex flex-col">
-      <SettingRow
+      <ListRow
         title={say('common.password')}
         description={say('screens.firstPassword.yourAccountHasNoPasswordYet')}
       >
-        {isChoosing ? null : (
+        {isChoosing ? undefined : (
           <Button
-            variant="glossy"
+            variant="primary"
             size="sm"
             onClick={() => {
               setIsChoosing(true);
@@ -73,7 +74,7 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
             {say('common.setUp')}
           </Button>
         )}
-      </SettingRow>
+      </ListRow>
 
       {!isChoosing ? null : (
         <form
@@ -84,21 +85,25 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
             void keep();
           }}
         >
-          <TextField
+          <Field
             label={say('common.password')}
-            type="password"
-            autoComplete="new-password"
-            value={password}
-            onValueChange={setPassword}
             description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
-            hasFocusOnMount
             {...(problem === null ? {} : { error: problem })}
-          />
+          >
+            <Input
+              type="password"
+              autoComplete="new-password"
+              value={password}
+              onValueChange={setPassword}
+              autoFocus
+            />
+          </Field>
 
           <div className="flex gap-2">
             <Button
               type="submit"
-              isLoading={isBusy}
+              variant="primary"
+              loading={isBusy}
               disabled={password.length < MINIMUM_PASSWORD_LENGTH}
             >
               {say('common.save')}

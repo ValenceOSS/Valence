@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Logo } from '@ValenceUI/Logo';
-import { liquidSpring, stillTransition, easeOut } from '@ValenceUI/animations/reveal';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
+import { easeOut } from '@ValenceLabs/core/animations/easeOut';
 import type { WelcomeToValenceProps } from './WelcomeToValence.types';
 import { say } from '@ValenceI18n/say';
 

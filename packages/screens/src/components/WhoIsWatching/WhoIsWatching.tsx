@@ -12,13 +12,11 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { OtpInput } from '@ValenceLabs/core/components/OtpInput/OtpInput';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { FaceTileRing } from '@ValenceScreens/components/FaceTileRing/FaceTileRing';
-import {
-  liquidSpring,
-  revealTransition,
-  revealVariants,
-  staggerVariants,
-  stillTransition,
-} from '@ValenceUI/animations/reveal';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
+import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
 import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
 import { sayWhoseProfiles } from '@ValenceClient/profiles/sayWhoseProfiles';

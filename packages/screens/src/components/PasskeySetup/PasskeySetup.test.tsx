@@ -174,7 +174,7 @@ describe('PasskeySetup when available', () => {
     await screen.findByText('Laptop');
     await actor.click(screen.getByRole('button', { name: 'Remove Laptop' }));
 
-    const dialog = await screen.findByRole('dialog', { name: 'Remove Laptop?' });
+    const dialog = await screen.findByRole('alertdialog', { name: 'Remove Laptop?' });
 
     expect(deletePasskeyMock).not.toHaveBeenCalled();
 

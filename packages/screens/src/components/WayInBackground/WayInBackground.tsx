@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { DotField } from '@ValenceLabs/core/components/DotField/DotField';
-import { useSiteTheme } from '@ValenceUI/SiteNav/useSiteTheme';
+import { useSiteTheme } from '@ValenceLabs/core/functions/useSiteTheme';
 import { glowOfLights } from '@ValenceCore/functions/glowOfLights';
 import { useUnderTheWindowBar } from '@ValenceScreens/desktop/useUnderTheWindowBar';
 import type { WayInBackgroundProps } from './WayInBackground.types';

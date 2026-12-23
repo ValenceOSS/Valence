@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { QrCode } from '@ValenceUI/QrCode';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { QrCode } from '@ValenceLabs/core/components/QrCode/QrCode';
 import { disableTwoFactor, enableTwoFactor, verifyTotp } from '@ValenceClient/session/auth';
 import { readTotpSecret, formatTotpSecret } from './readTotpSecret';
 import type { Enrollment, SetupStage, TwoFactorSetupProps } from './TwoFactorSetup.types';
@@ -119,7 +120,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
 
   return (
     <div className="flex flex-col">
-      <SettingRow
+      <ListRow
         title={say('common.twoStepSignIn')}
         description={
           isEnabled
@@ -127,7 +128,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
             : say('common.aCodeFromAnAuthenticatorApp')
         }
       >
-        {stage !== 'idle' ? null : isEnabled ? (
+        {stage !== 'idle' ? undefined : isEnabled ? (
           <Button
             variant="secondary"
             size="sm"
@@ -139,7 +140,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
           </Button>
         ) : (
           <Button
-            variant="glossy"
+            variant="primary"
             size="sm"
             onClick={() => {
               setStage('confirmPassword');
@@ -148,11 +149,11 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
             {say('common.setUp')}
           </Button>
         )}
-      </SettingRow>
+      </ListRow>
 
       <div className="flex flex-col gap-4 empty:hidden [&:not(:empty)]:px-5 [&:not(:empty)]:pb-5">
         {error === null ? null : (
-          <p role="alert" className="text-sm text-danger">
+          <p role="alert" className="text-sm text-(--color-error-ink)">
             {error}
           </p>
         )}
@@ -166,17 +167,20 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
               void (stage === 'disable' ? disable() : begin());
             }}
           >
-            <TextField
+            <Field
               label={say('common.password')}
-              type="password"
-              value={password}
-              onValueChange={setPassword}
-              autoComplete="current-password"
               description={say('common.confirmItIsYouBeforeChanging')}
-            />
+            >
+              <Input
+                type="password"
+                value={password}
+                onValueChange={setPassword}
+                autoComplete="current-password"
+              />
+            </Field>
 
             <div className="flex gap-2">
-              <Button type="submit" isLoading={isBusy}>
+              <Button type="submit" variant="primary" loading={isBusy}>
                 {say('common.continue')}
               </Button>
               <Button type="button" variant="ghost" onClick={reset}>
@@ -188,7 +192,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
 
         {stage === 'showSecret' && enrollment !== null ? (
           <div className="flex flex-col gap-4">
-            <p className="text-sm text-text-muted">
+            <p className="text-sm text-text/60">
               {say('screens.twoFactorSetup.scanThisWithYourAuthenticatorApp')}
             </p>
 
@@ -201,7 +205,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
               <span className="text-sm font-medium text-text">
                 {say('screens.twoFactorSetup.setupKey')}
               </span>
-              <code className="rounded-md bg-surface-raised px-3 py-2 font-mono text-sm text-text">
+              <code className="rounded-[calc(12px*var(--round))] bg-wash px-3 py-2 font-mono text-sm text-text">
                 {formatTotpSecret(enrollment.secret)}
               </code>
             </div>
@@ -210,8 +214,8 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
               <span className="text-sm font-medium text-text">
                 {say('screens.twoFactorSetup.backupCodes')}
               </span>
-              <p className="text-sm text-text-muted">{say('common.saveTheseNowEachWorksOnce')}</p>
-              <ul className="grid grid-cols-2 gap-1 rounded-md bg-surface-raised p-3 font-mono text-sm text-text">
+              <p className="text-sm text-text/60">{say('common.saveTheseNowEachWorksOnce')}</p>
+              <ul className="grid grid-cols-2 gap-1 rounded-[calc(12px*var(--round))] bg-wash p-3 font-mono text-sm text-text">
                 {enrollment.backupCodes.map((backupCode) => (
                   <li key={backupCode}>{backupCode}</li>
                 ))}
@@ -226,17 +230,21 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
                 void confirm();
               }}
             >
-              <TextField
+              <Field
                 label={say('common.authenticatorCode')}
-                value={code}
-                onValueChange={setCode}
-                autoComplete="one-time-code"
-                placeholder="123456"
                 description={say('common.enterACodeFromYourApp')}
-              />
+              >
+                <Input
+                  value={code}
+                  onValueChange={setCode}
+                  autoComplete="one-time-code"
+                  inputMode="numeric"
+                  placeholder="123456"
+                />
+              </Field>
 
               <div className="flex gap-2">
-                <Button type="submit" isLoading={isBusy}>
+                <Button type="submit" variant="primary" loading={isBusy}>
                   {say('common.turnOnTwoFactor')}
                 </Button>
                 <Button type="button" variant="ghost" onClick={reset}>
