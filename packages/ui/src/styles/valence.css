@@ -270,9 +270,9 @@
 
   --font-wordmark: 'Valence Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --font-weight-medium: 450;
-  --font-weight-semibold: 520;
-  --font-weight-bold: 620;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
   --font-weight-extrabold: 700;
 
   --color-surface: #f2f2f4;
