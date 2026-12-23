@@ -511,6 +511,7 @@ const ProfileGate = ({
           <ToggleGroup
             label={say('common.theme')}
             size="sm"
+            className="[&_[aria-pressed=false]]:text-text/70 [&_[aria-pressed=false]:hover]:text-text"
             value={theme}
             onValueChange={(picked) => {
               choose(readTheme(picked));
@@ -655,12 +656,7 @@ const ProfileGate = ({
               variants={PAGES}
               initial={isReturning ? false : 'hidden'}
               animate="shown"
-              className={cn(
-                'valence-rail -mx-4 -my-6 flex w-[calc(100%+2rem)] max-w-5xl snap-x snap-mandatory overflow-x-auto scroll-smooth px-4 py-6',
-                hasPages && !isAtEnd
-                  ? 'mask-[linear-gradient(to_right,black_80%,transparent)] rtl:mask-[linear-gradient(to_left,black_80%,transparent)]'
-                  : '',
-              )}
+              className="valence-rail -mx-4 -my-6 flex w-[calc(100%+2rem)] max-w-5xl snap-x snap-mandatory scroll-px-4 gap-8 overflow-x-auto scroll-smooth px-4 py-6"
             >
               {pagesOfFaces.map((faces, pageAt) => (
                 <motion.ul
@@ -733,8 +729,8 @@ const ProfileGate = ({
 
                         <span
                           className={cn(
-                            'w-full truncate text-start text-sm font-medium transition-colors duration-300',
-                            pointed?.id === profile.id ? 'text-text' : 'text-muted',
+                            'w-full truncate text-center text-sm font-medium transition-colors duration-300',
+                            pointed?.id === profile.id ? 'text-text' : 'text-text/70',
                           )}
                         >
                           {profile.name}

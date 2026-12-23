@@ -515,26 +515,6 @@ describe('ProfileGate', () => {
     expect(screen.getByRole('button', { name: /Sam/ }).closest('li')).not.toHaveClass('opacity-45');
   });
 
-  it('fades the end of the strip only while more faces follow it', async () => {
-    serverWith(many(15));
-
-    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
-
-    await arrive();
-
-    const strip = screen.getByRole('button', { name: /Person 1$/ }).closest('ul')?.parentElement;
-
-    if (strip !== null && strip !== undefined) {
-      Object.defineProperty(strip, 'scrollWidth', { configurable: true, value: 1600 });
-      Object.defineProperty(strip, 'clientWidth', { configurable: true, value: 800 });
-      fireEvent.scroll(strip);
-    }
-
-    await waitFor(() => {
-      expect(strip?.className).toContain('mask-');
-    });
-  });
-
   it('does not offer paging to a household that fits', async () => {
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
