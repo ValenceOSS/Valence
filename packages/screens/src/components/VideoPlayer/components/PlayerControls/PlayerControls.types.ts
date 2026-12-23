@@ -86,6 +86,7 @@ type PlayerControlsProps = {
   segments?: readonly MediaSegment[];
   chapters?: readonly VideoChapter[];
   partyMenu?: ReactNode;
+  onScreenMenu?: ReactNode;
 };
 
 export type { PlayerControlsProps };

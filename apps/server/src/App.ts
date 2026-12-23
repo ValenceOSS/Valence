@@ -42,6 +42,7 @@ import { serveDevice } from '@ValenceServer/api/serveDevice';
 import { serveStreams } from '@ValenceServer/api/serveStreams';
 import { serveProgress } from '@ValenceServer/api/serveProgress';
 import { serveHistory } from '@ValenceServer/api/serveHistory';
+import { serveOnScreen } from '@ValenceServer/api/serveOnScreen';
 import { serveLikeness } from '@ValenceServer/api/serveLikeness';
 import { servePerson } from '@ValenceServer/api/servePerson';
 import { serveFavourite } from '@ValenceServer/api/serveFavourite';
@@ -132,6 +133,7 @@ const createApp = (options: CreateAppOptions) => {
   serveStreams(app, context);
   serveHistory(app, context);
   serveLikeness(app, context);
+  serveOnScreen(app, context);
   servePerson(app, context);
   serveFavourite(app, context);
   serveLiveTv(app, context);

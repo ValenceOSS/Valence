@@ -18,6 +18,7 @@ import { say } from '@ValenceI18n/say';
 const WhileWatchingRows = () => {
   const profile = useQuery(profileQueries.watching()).data ?? null;
   const keep = useProfileSetting();
+  const canShowOnScreen = useServerHas('playback.onScreen') === true;
   const canSkipIntros = useServerHas('playback.skipsIntros') === true;
   const hasLinkedServers = useHasLinkedServers();
 
@@ -74,6 +75,23 @@ const WhileWatchingRows = () => {
             disabled={profile === null}
             onToggle={() => {
               keep({ skipsIntros: !(profile?.skipsIntros ?? false) });
+            }}
+          />
+        </SettingRow>
+      ) : null}
+
+      {canShowOnScreen ? (
+        <SettingRow
+          title={say('common.whosOnScreen')}
+          description={say('common.whosOnScreen.showWhenPaused')}
+        >
+          <Switch
+            label={say('common.whosOnScreen')}
+            isLabelHidden
+            isOn={profile?.showsOnScreen ?? true}
+            disabled={profile === null}
+            onToggle={() => {
+              keep({ showsOnScreen: !(profile?.showsOnScreen ?? true) });
             }}
           />
         </SettingRow>

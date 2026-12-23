@@ -3582,6 +3582,120 @@ async fn start_credit_frames(
     }
 }
 
+/// Looks through a film for the people whose photos it is given.
+///
+/// Answers with every sighting and how sure it is of each: deciding which are
+/// certain enough to show somebody is the server's.
+async fn start_faces(
+    State(state): State<AppState>,
+    Json(request): Json<crate::faces::FacesRequest>,
+) -> Response {
+    let path = PathBuf::from(&request.input_path);
+
+    if !state.is_readable(&path) {
+        return outside_the_roots(&path);
+    }
+
+    if !is_there(&path).await {
+        return error(StatusCode::NOT_FOUND, "There is no such file here.");
+    }
+
+    let config = state.registry.config();
+    let job = request.correlation_id.as_deref();
+    let found = state
+        .queue
+        .run_until(
+            crate::faces::FacesJob::new(name_of(&path)),
+            job,
+            state.trickplay.renders().until_job_stopped(job),
+            crate::faces::find_faces(&config.ffmpeg, &config.artefact_root, &request),
+        )
+        .await;
+
+    match found {
+        Ok(Ok(found)) => (StatusCode::OK, Json(found)).into_response(),
+        Ok(Err(failure)) => {
+            let status = match failure {
+                crate::faces::FacesError::Unreadable(_) => StatusCode::UNSUPPORTED_MEDIA_TYPE,
+                crate::faces::FacesError::Models(_) | crate::faces::FacesError::Spawn(_) => {
+                    StatusCode::SERVICE_UNAVAILABLE
+                }
+                _ => StatusCode::INTERNAL_SERVER_ERROR,
+            };
+
+            error(status, &failure.to_string())
+        }
+        Err(()) => stopped_by_its_job(),
+    }
+}
+
+/// Listens through a film for the songs it is given. A song outside the media
+/// folders is left out rather than read.
+async fn start_songs(
+    State(state): State<AppState>,
+    Json(mut request): Json<crate::songs::SongsRequest>,
+) -> Response {
+    let path = PathBuf::from(&request.input_path);
+
+    if !state.is_readable(&path) {
+        return outside_the_roots(&path);
+    }
+
+    if !is_there(&path).await {
+        return error(StatusCode::NOT_FOUND, "There is no such file here.");
+    }
+
+    for song in &mut request.songs {
+        song.path = song
+            .path
+            .take()
+            .filter(|path| state.is_readable(Path::new(path)));
+    }
+
+    let job = request.correlation_id.as_deref();
+    let found = state
+        .queue
+        .run_until(
+            crate::songs::SongsJob::new(name_of(&path)),
+            job,
+            state.trickplay.renders().until_job_stopped(job),
+            crate::songs::find_songs(&state.registry.config().ffmpeg, &request),
+        )
+        .await;
+
+    match found {
+        Ok(Ok(found)) => (StatusCode::OK, Json(found)).into_response(),
+        Ok(Err(failure)) => {
+            let status = match failure {
+                crate::songs::SongsError::Unreadable(_) => StatusCode::UNSUPPORTED_MEDIA_TYPE,
+                crate::songs::SongsError::Spawn(_) => StatusCode::SERVICE_UNAVAILABLE,
+                _ => StatusCode::INTERNAL_SERVER_ERROR,
+            };
+
+            error(status, &failure.to_string())
+        }
+        Err(()) => stopped_by_its_job(),
+    }
+}
+
+/// Whether a file is where it was said to be, or the first part of one in
+/// several, so a folder that is away is not taken for a file that is broken.
+async fn is_there(path: &Path) -> bool {
+    let first = crate::joined_input::first_part(path);
+
+    tokio::fs::metadata(first.as_deref().unwrap_or(path))
+        .await
+        .is_ok()
+}
+
+/// Says that the server's job was stopped before this was done.
+fn stopped_by_its_job() -> Response {
+    error(
+        StatusCode::CONFLICT,
+        "The job that asked for this was stopped.",
+    )
+}
+
 /// Who is letting go of a session.
 ///
 /// Optional, and a request without it stops a hold without saying whose. That
@@ -3905,6 +4019,18 @@ pub fn create_router(state: AppState) -> Router {
         .route("/fingerprint", post(start_fingerprint))
         .route("/keyframes", post(read_keyframes_ahead))
         .route("/credit-frames", post(start_credit_frames))
+        .route(
+            "/faces",
+            post(start_faces).layer(axum::extract::DefaultBodyLimit::max(
+                crate::faces::MOST_REQUEST_BYTES,
+            )),
+        )
+        .route(
+            "/songs",
+            post(start_songs).layer(axum::extract::DefaultBodyLimit::max(
+                crate::songs::MOST_REQUEST_BYTES,
+            )),
+        )
         .route("/frame", post(start_frame))
         .route("/previews", post(start_preview))
         .route("/previews/sweep", post(sweep_previews))

@@ -6,6 +6,7 @@ type SubtitleLineProps = {
   position: number;
   isPlaying: boolean;
   isLifted: boolean;
+  isOverCast?: boolean;
   captionStyle: CaptionStyle;
 };
 

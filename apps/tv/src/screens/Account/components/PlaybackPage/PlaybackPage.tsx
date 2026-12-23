@@ -28,6 +28,7 @@ import { sayCount } from '@ValenceI18n/sayCount';
  */
 const PlaybackPage = ({ onTop, onBelow }: PlaybackPageProps) => {
   const watching = useQuery(profileQueries.watching());
+  const canShowOnScreen = useServerHas('playback.onScreen') === true;
   const canSkipIntros = useServerHas('playback.skipsIntros') === true;
   const hasLinkedServers = useHasLinkedServers();
   const change = useProfileChange();
@@ -122,6 +123,19 @@ const PlaybackPage = ({ onTop, onBelow }: PlaybackPageProps) => {
             onFocus={onBelow}
             onPress={() => {
               keep({ prefersBestCopy: !profile.prefersBestCopy });
+            }}
+          />
+        ) : null}
+
+        {canShowOnScreen ? (
+          <SettingRow
+            label={say('common.whosOnScreen')}
+            hint={say('common.whosOnScreen.showWhenPaused')}
+            detail={profile.showsOnScreen ? say('common.on') : say('common.off')}
+            isSet={profile.showsOnScreen}
+            onFocus={onBelow}
+            onPress={() => {
+              keep({ showsOnScreen: !profile.showsOnScreen });
             }}
           />
         ) : null}

@@ -62,6 +62,52 @@ pub fn steps_aside(command: &mut Command) -> &mut Command {
     command
 }
 
+/// Has the calling thread give way to whatever somebody is watching, for
+/// arithmetic this service does itself rather than hands to ffmpeg.
+///
+/// On Linux a thread has a niceness of its own. Elsewhere it is the whole
+/// service's, which must not give way, so nothing is asked.
+#[cfg_attr(
+    target_os = "linux",
+    allow(
+        unsafe_code,
+        reason = "setpriority has no safe wrapper; the block is the call and nothing else"
+    )
+)]
+pub fn give_way() {
+    #[cfg(target_os = "linux")]
+    {
+        // SAFETY: setpriority touches only the calling thread's own niceness and takes no pointers.
+        unsafe {
+            libc::setpriority(libc::PRIO_PROCESS, 0, POLITENESS);
+        }
+    }
+}
+
+/// Does some arithmetic on a thread of its own that gives way to playback.
+///
+/// A thread is made for it rather than borrowed, since one lent back to
+/// everybody else would stay out of the way for good.
+///
+/// Returns what it came to, or nothing where the thread could not be started or
+/// did not finish.
+pub async fn work_aside<Answer: Send + 'static>(
+    work: impl FnOnce() -> Answer + Send + 'static,
+) -> Option<Answer> {
+    let (answer, answered) = tokio::sync::oneshot::channel();
+
+    std::thread::Builder::new()
+        .name("aside".to_owned())
+        .spawn(move || {
+            give_way();
+
+            let _ = answer.send(work());
+        })
+        .ok()?;
+
+    answered.await.ok()
+}
+
 #[cfg(all(test, unix))]
 mod tests {
     use super::{steps_aside, POLITENESS};
@@ -97,5 +143,10 @@ mod tests {
             .expect("the child should stop when asked");
 
         assert_eq!(nice, POLITENESS);
+    }
+
+    #[tokio::test]
+    async fn answers_with_what_the_work_came_to() {
+        assert_eq!(super::work_aside(|| 6 * 7).await, Some(42));
     }
 }

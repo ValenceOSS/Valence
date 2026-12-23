@@ -159,6 +159,7 @@ const rateLabel = (rate: number): string => `${rate.toString()}x`;
  *   skipping and no speed: what is on now shows along the top in place of the timeline instead.
  * @param liveDetail - For a live channel, when what is on now began and ends.
  * @param partyMenu - The watch party control, where this viewing can be one.
+ * @param onScreenMenu - Who is in the scene and what is playing, where that is known.
  * @param segments - The intro, recap and credits, shaded along the timeline.
  * @param chapters - The chapters the file marks, broken out along the timeline, named while
  *   scrubbing and listed beside the episodes.
@@ -231,6 +232,7 @@ const PlayerControls = ({
   renderPreview,
   renderChapterFrame,
   partyMenu,
+  onScreenMenu,
   segments = [],
   chapters = [],
 }: PlayerControlsProps) => {
@@ -479,6 +481,8 @@ const PlayerControls = ({
         )}
 
         {partyMenu}
+
+        {onScreenMenu}
 
         {isLive ? null : (
           <ChapterMenu

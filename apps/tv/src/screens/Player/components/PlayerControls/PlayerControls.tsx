@@ -1,8 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { RotateCcw, RotateCw, Settings, Shuffle, SkipForward } from '@keyline-icons/react-native';
+import {
+  RotateCcw,
+  RotateCw,
+  Settings,
+  Shuffle,
+  SkipForward,
+  UserSearch,
+} from '@keyline-icons/react-native';
 import { Pause, Play } from '@keyline-icons/react-native/fill';
 import { Badges } from '@ValenceTv/components/Badges/Badges';
 import { Button } from '@ValenceTv/components/Button/Button';
+import { OnScreenStrip } from '@ValenceTv/screens/Player/components/OnScreenStrip/OnScreenStrip';
 import { Scrubber } from '@ValenceTv/screens/Player/components/Scrubber/Scrubber';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PlayerControlsProps } from './PlayerControls.types';
@@ -40,6 +48,8 @@ const SKIPS_BY = 10;
  * @param onScrubBlur - Told when it leaves the bar.
  * @param onScrubPress - Told when the bar is pressed, to jump to the cursor.
  * @param onSettings - Told to open the settings: quality, sound, subtitles and speed.
+ * @param onScreen - Who is in the scene and what is playing, shown above the bar while it is
+ *   paused, and who to tell when somebody wants to choose one of them, where that is known.
  * @param onNext - Told to move on to the next episode, where there is one.
  * @param shuffle - Whether the episodes that follow are picked at random, and who to tell when it is
  *   pressed, for a programme with more than one episode; lit while it is on.
@@ -65,6 +75,7 @@ const PlayerControls = ({
   onScrubBlur,
   onScrubPress,
   onSettings,
+  onScreen = null,
   onNext,
   shuffle = null,
   onTouched,
@@ -101,6 +112,10 @@ const PlayerControls = ({
     </View>
 
     <View style={styles.bottom}>
+      {onScreen === null || !onScreen.isPausedOnIt || scrubAt !== null ? null : (
+        <OnScreenStrip now={onScreen.now} />
+      )}
+
       <Scrubber
         position={position}
         duration={duration}
@@ -148,6 +163,15 @@ const PlayerControls = ({
 
         <View style={styles.spring} />
 
+        {onScreen === null ? null : (
+          <Button
+            label={say('common.whosOnScreen')}
+            icon={UserSearch}
+            variant="overlay"
+            size="md"
+            onPress={onScreen.onOpen}
+          />
+        )}
         <Button
           label={say('common.settings')}
           icon={Settings}

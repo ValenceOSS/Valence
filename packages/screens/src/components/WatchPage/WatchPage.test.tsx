@@ -1,5 +1,5 @@
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { screen, act } from '@testing-library/react';
+import { screen, act, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
 import { aShell } from '@ValenceClient/testing/aShell';
@@ -120,6 +120,28 @@ describe('WatchPage', () => {
     expect(screen.getByText('playing Arrival from 42')).toBeInTheDocument();
   });
 
+  it('opens somebody on screen, to come back to where the film was left and outside the party', async () => {
+    const setStartOverride = vi.fn();
+
+    renderInAShell(<WatchPage />, { known, setStartOverride });
+    act(() => {
+      drawn.player?.onScreen?.onOpenPerson(7, 1234.6);
+    });
+
+    expect(setStartOverride).toHaveBeenCalledWith({ mediaId: ARRIVAL.id, seconds: 1234 });
+    await waitFor(() => {
+      expect(window.location.search).toBe('?person=7');
+    });
+
+    act(() => {
+      window.history.back();
+    });
+    await waitFor(() => {
+      expect(window.location.pathname).toBe(`/watch/${ARRIVAL.id}`);
+    });
+    expect(window.location.search).toBe('');
+  });
+
   it('does not wait for the saved position when something already asked for one', () => {
     renderInAShell(<WatchPage />, {
       known,
@@ -227,6 +249,7 @@ describe('WatchPage', () => {
       prefersBestCopy: false,
       showsSeasonalRows: true,
       skipsIntros: false,
+      showsOnScreen: true,
       language: null,
       isOwner: true,
       hasPin: false,
@@ -315,6 +338,7 @@ describe('WatchPage', () => {
       prefersBestCopy: false,
       showsSeasonalRows: true,
       skipsIntros: false,
+      showsOnScreen: true,
       language: null,
       isOwner: true,
       hasPin: false,
@@ -385,6 +409,7 @@ describe('WatchPage', () => {
       prefersBestCopy: false,
       showsSeasonalRows: true,
       skipsIntros: false,
+      showsOnScreen: true,
       language: null,
       isOwner: true,
       hasPin: false,
@@ -700,6 +725,7 @@ describe('WatchPage', () => {
         prefersBestCopy: false,
         showsSeasonalRows: true,
         skipsIntros: false,
+        showsOnScreen: true,
         language: null,
         isOwner: true,
         hasPin: false,

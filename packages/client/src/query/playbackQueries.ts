@@ -1,12 +1,15 @@
 import { queryOptions } from '@tanstack/react-query';
 import { fetchSegments } from '@ValenceClient/playback/fetchSegments';
 import { fetchChapters } from '@ValenceClient/playback/fetchChapters';
+import { fetchOnScreen } from '@ValenceClient/playback/fetchOnScreen';
 import { fetchTrickplay } from '@ValenceClient/playback/fetchTrickplay';
 import { fetchSubtitleTracks } from '@ValenceClient/playback/fetchSubtitles';
 import { fetchSubtitleCues, subtitleCuesUrl } from '@ValenceClient/playback/fetchSubtitleCues';
 import { fetchPlainSubtitleCues } from '@ValenceClient/playback/fetchPlainSubtitleCues';
 
 const PLAYBACK = ['playback'] as const;
+
+const STAYS_FRESH_MS = 10 * 60 * 1000;
 
 const FIRST_WAIT_MS = 500;
 
@@ -46,6 +49,19 @@ const chapters = (mediaId: string) =>
     queryKey: [...PLAYBACK, 'chapters', mediaId],
     queryFn: () => fetchChapters(mediaId),
     staleTime: Infinity,
+  });
+
+/**
+ * Who appears in a title and which songs play in it, for saying who is on screen.
+ *
+ * @param mediaId - The title.
+ * @returns The query.
+ */
+const onScreen = (mediaId: string) =>
+  queryOptions({
+    queryKey: [...PLAYBACK, 'onScreen', mediaId],
+    queryFn: () => fetchOnScreen(mediaId),
+    staleTime: STAYS_FRESH_MS,
   });
 
 /**
@@ -111,6 +127,7 @@ const trickplay = (mediaId: string) =>
 const playbackQueries = {
   segments,
   chapters,
+  onScreen,
   subtitleTracks,
   styledCues,
   plainCues,

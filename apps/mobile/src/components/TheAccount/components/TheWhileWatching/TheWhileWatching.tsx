@@ -30,6 +30,7 @@ const styles = StyleSheet.create({
 const TheWhileWatching = () => {
   const colours = useTheColours();
   const change = useProfileChange();
+  const canShowOnScreen = useServerHas('playback.onScreen') === true;
   const canSkipIntros = useServerHas('playback.skipsIntros') === true;
   const hasLinkedServers = useHasLinkedServers();
   const asked = useQuery(profileQueries.watching());
@@ -106,6 +107,18 @@ const TheWhileWatching = () => {
             isOn={profile.skipsIntros}
             onToggle={(isOn) => {
               keep({ skipsIntros: isOn });
+            }}
+          />
+        ) : null}
+
+        {canShowOnScreen ? (
+          <AControlRow
+            title={say('common.whosOnScreen')}
+            detail={say('common.whosOnScreen.showWhenPaused')}
+            label={say('common.whosOnScreen')}
+            isOn={profile.showsOnScreen}
+            onToggle={(isOn) => {
+              keep({ showsOnScreen: isOn });
             }}
           />
         ) : null}

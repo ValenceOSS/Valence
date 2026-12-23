@@ -1408,6 +1408,13 @@
       "when": 1797553928858,
       "tag": "0200_pins_are_four_digits",
       "breakpoints": true
+    },
+    {
+      "idx": 201,
+      "version": "7",
+      "when": 1797906447892,
+      "tag": "0201_who_is_on_screen",
+      "breakpoints": true
     }
   ]
 }

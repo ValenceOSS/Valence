@@ -585,6 +585,30 @@ const scripted = (
 };
 
 describe('every question the client asks the media service', () => {
+  it('asks where the cast appears', async () => {
+    const sightings = [{ personId: '7', seconds: 12, likeness: 0.61 }];
+    const { client, asked } = scripted({ body: { pictures: 900, sightings } });
+    const request = {
+      inputPath: '/media/a.mkv',
+      everySeconds: 4,
+      people: [{ id: '7', photo: 'aGk=' }],
+    };
+
+    await expect(client.findFaces?.(request)).resolves.toEqual(sightings);
+    expect(asked[0]?.url).toBe('http://127.0.0.1:8477/faces');
+    expect(JSON.parse(asked[0]?.init?.body ?? '')).toEqual(request);
+  });
+
+  it('asks which songs play, and when', async () => {
+    const heard = [{ songId: 'one', startSeconds: 60, endSeconds: 90, landmarks: 80 }];
+    const { client, asked } = scripted({ body: { heard } });
+    const request = { inputPath: '/media/a.mkv', songs: [{ id: 'one', path: '/music/a.flac' }] };
+
+    await expect(client.findSongs?.(request)).resolves.toEqual(heard);
+    expect(asked[0]?.url).toBe('http://127.0.0.1:8477/songs');
+    expect(JSON.parse(asked[0]?.init?.body ?? '')).toEqual(request);
+  });
+
   it('starts a session by sending the whole specification', async () => {
     const { client, asked } = scripted({ body: { id: 'session-1', manifest: 'index.m3u8' } });
 

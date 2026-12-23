@@ -345,6 +345,8 @@ fn app_state(
         queue: valence_transcoder::queue::WorkQueue::new(chosen_background_jobs().unwrap_or(1))
             .with_lane("fingerprint", fingerprint_jobs())
             .with_lane("creditFrames", fingerprint_jobs())
+            .with_lane(valence_transcoder::faces::FACES, 1)
+            .with_lane(valence_transcoder::songs::SONGS, 1)
             .with_lane(
                 valence_transcoder::keyframes_ahead::KEYFRAMES,
                 valence_transcoder::keyframes_ahead::KEYFRAMES_AT_ONCE,

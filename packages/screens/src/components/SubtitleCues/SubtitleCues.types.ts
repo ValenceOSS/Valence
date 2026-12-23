@@ -16,6 +16,7 @@ type SubtitleCuesProps = {
   offsetSeconds?: number;
   style: CaptionStyle;
   isLifted?: boolean;
+  isOverCards?: boolean;
 };
 
 export type { PictureSize, SubtitleCuesProps };

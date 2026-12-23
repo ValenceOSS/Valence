@@ -11,6 +11,7 @@ import {
   messageSession,
   saveCatalogueKey,
   saveControlsConnectedApps,
+  saveOnScreenFinding,
   savePlaysEpisodesGapless,
   saveUsesKeyframeThumbnails,
   saveTelemetryEnabled,
@@ -83,6 +84,8 @@ const OVERVIEW = {
     fetchesMusicDetails: false,
     requestReleaseTypes: ['album'],
     controlsConnectedApps: false,
+    findsFaces: false,
+    findsSongs: false,
     certificationRegion: 'GB',
     keepsDownloadsForDays: 14,
     hiddenAlerts: ['memory'],
@@ -281,6 +284,21 @@ describe('saveControlsConnectedApps', () => {
     answerWith({}, false);
 
     await expect(saveControlsConnectedApps(false)).resolves.toBe(false);
+  });
+});
+
+describe('saveOnScreenFinding', () => {
+  it('saves only what it is asked to change', async () => {
+    answerWith({});
+
+    await expect(saveOnScreenFinding({ findsSongs: true })).resolves.toBe(true);
+    expect(sentBody()).toEqual({ findsSongs: true });
+  });
+
+  it('reports failure rather than pretending it saved', async () => {
+    answerWith({}, false);
+
+    await expect(saveOnScreenFinding({ findsFaces: false })).resolves.toBe(false);
   });
 });
 

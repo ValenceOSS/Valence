@@ -31,6 +31,8 @@ const anAdminOverview = (overrides: Partial<AdminOverview['settings']> = {}): Ad
     fetchesMusicDetails: false,
     requestReleaseTypes: ['album'],
     controlsConnectedApps: false,
+    findsFaces: false,
+    findsSongs: false,
     roundness: 'default' as const,
     certificationRegion: 'GB',
     keepsDownloadsForDays: 14,

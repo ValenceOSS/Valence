@@ -13,6 +13,8 @@ import type { SubtitleCuesProps } from './SubtitleCues.types';
 
 const CLEAR_OF_THE_CONTROLS = '18%';
 
+const CLEAR_OF_THE_CARDS = 'max(18%, 14rem)';
+
 const NEAR_THE_EDGE = '8%';
 
 const NEAR_THE_FOOT = '4%';
@@ -71,6 +73,7 @@ type LiveMoment = {
  *   against that clock.
  * @param style - How this viewer likes captions drawn.
  * @param isLifted - Whether the controls are up and the rows should keep clear of them.
+ * @param isOverCards - Whether a row of cards stands above the controls, to keep clear of as well.
  */
 const SubtitleCues = ({
   mediaId,
@@ -81,6 +84,7 @@ const SubtitleCues = ({
   offsetSeconds = 0,
   style,
   isLifted = false,
+  isOverCards = false,
 }: SubtitleCuesProps) => {
   const cues = useSubtitleCues(mediaId, track);
   const [live, setLive] = useState<LiveMoment | null>(null);
@@ -133,7 +137,9 @@ const SubtitleCues = ({
   const rowAt: Record<SubtitleRow, CSSProperties> = {
     top: { top: isLifted ? CLEAR_OF_THE_CONTROLS : NEAR_THE_EDGE },
     middle: { top: '50%', transform: 'translateY(-50%)' },
-    bottom: { bottom: isLifted ? CLEAR_OF_THE_CONTROLS : NEAR_THE_FOOT },
+    bottom: {
+      bottom: isOverCards ? CLEAR_OF_THE_CARDS : isLifted ? CLEAR_OF_THE_CONTROLS : NEAR_THE_FOOT,
+    },
   };
 
   return (

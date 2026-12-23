@@ -88,6 +88,8 @@ import { TheAudioAndSubtitles } from '@ValenceMobile/components/Watching/compone
 import { TheSubtitleSearch } from '@ValenceMobile/components/Watching/components/TheSubtitleSearch/TheSubtitleSearch';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { TheSpeed } from '@ValenceMobile/components/Watching/components/TheSpeed/TheSpeed';
+import { useOnScreen } from '@ValenceClient/playback/useOnScreen';
+import { TheOnScreen } from '@ValenceMobile/components/Watching/components/TheOnScreen/TheOnScreen';
 import { TheEpisodes } from '@ValenceMobile/components/Watching/components/TheEpisodes/TheEpisodes';
 import { TheStats } from '@ValenceMobile/components/Watching/components/TheStats/TheStats';
 import { TheUnlock } from '@ValenceMobile/components/Watching/components/TheUnlock/TheUnlock';
@@ -184,6 +186,7 @@ type APanel =
   | 'quality'
   | 'style'
   | 'episodes'
+  | 'onScreen'
   | 'stats'
   | 'party';
 
@@ -373,6 +376,8 @@ const Watching = ({
   willCarryOn = false,
   kept,
   watchParty,
+  onLookAtPerson,
+  onAlbum,
 }: WatchingProps) => {
   const cache = useQueryClient();
   const watcher = useWatchingProfile();
@@ -526,6 +531,11 @@ const Watching = ({
     enabled: !isKept,
   });
   const chaptered = useQuery({ ...playbackQueries.chapters(mediaId), enabled: !isKept });
+  const foundOnScreen = useOnScreen(mediaId, !isKept && onLookAtPerson !== undefined);
+  const onScreen =
+    foundOnScreen === null || onLookAtPerson === undefined || onAlbum === undefined
+      ? undefined
+      : { onScreen: foundOnScreen, onLookAtPerson, onAlbum };
   const markedNow = useRef(NO_SEGMENTS);
 
   useEffect(() => {
@@ -1685,6 +1695,13 @@ const Watching = ({
               setPanel('stats');
             },
             ...(shuffle === undefined || onChooseEpisode === undefined ? {} : { shuffle }),
+            onScreen,
+            onOnScreen:
+              onScreen === undefined
+                ? undefined
+                : () => {
+                    setPanel('onScreen');
+                  },
             onEpisodes:
               onChooseEpisode === undefined || seasons.length === 0
                 ? undefined
@@ -1746,6 +1763,15 @@ const Watching = ({
                 onChooseEpisode(id);
               }
             }}
+            onClose={stopChoosing}
+          />
+        ) : null}
+
+        {panel === 'onScreen' && onScreen !== undefined ? (
+          <TheOnScreen
+            {...onScreen}
+            player={player}
+            castAt={chromecast.at}
             onClose={stopChoosing}
           />
         ) : null}

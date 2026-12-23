@@ -17,6 +17,7 @@ type ProfileRequest = {
   prefersBestCopy?: boolean;
   showsSeasonalRows?: boolean;
   skipsIntros?: boolean;
+  showsOnScreen?: boolean;
   language?: Language | null;
 };
 
