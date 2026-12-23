@@ -8,20 +8,13 @@ import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
 import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { layoutBoxOf } from '@ValenceLabs/core/functions/layoutBoxOf';
+import { openSpring } from '@ValenceScreens/motion/openSpring';
 import { splashHandover } from './splashHandover';
 import { splashIntro } from './splashIntro';
 import type { SplashScreenProps } from './SplashScreen.types';
 import { say } from '@ValenceI18n/say';
 
 const OURS = 'valence';
-
-const OPEN_SPRING = {
-  type: 'spring',
-  stiffness: 260,
-  damping: 24,
-  restDelta: 0.5,
-  restSpeed: 2,
-} as const;
 
 const MARK_RISES_MILLISECONDS = 220;
 
@@ -393,7 +386,7 @@ const SplashScreen = ({
             data-splash-name=""
             initial={{ width: nameWidthAtHandover }}
             animate={{ width: isNameShown ? 'auto' : 0 }}
-            transition={prefersReducedMotion === true ? { duration: 0 } : OPEN_SPRING}
+            transition={prefersReducedMotion === true ? { duration: 0 } : openSpring}
             onAnimationComplete={() => {
               if (isNameShown) {
                 setHasNameOpened(true);
