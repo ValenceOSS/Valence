@@ -1,20 +1,21 @@
-const SATOSHI = {
-  light: 'Satoshi-Light',
-  regular: 'Satoshi-Regular',
-  medium: 'Satoshi-Medium',
-  semibold: 'Satoshi-SemiBold',
-  bold: 'Satoshi-Bold',
-  extrabold: 'Satoshi-ExtraBold',
-  black: 'Satoshi-Black',
+const VALENCE_SANS = {
+  light: 'ValenceSans-Light',
+  regular: 'ValenceSans-Regular',
+  medium: 'ValenceSans-Medium',
+  semibold: 'ValenceSans-SemiBold',
+  bold: 'ValenceSans-Bold',
+  extrabold: 'ValenceSans-Bold',
+  black: 'ValenceSans-Bold',
 } as const;
 
 const FONTS = {
-  sans: SATOSHI,
-  body: SATOSHI,
-  display: {
-    medium: 'ClashGrotesk-Medium',
-    semibold: 'ClashGrotesk-SemiBold',
-    bold: 'ClashGrotesk-Bold',
+  sans: VALENCE_SANS,
+  body: VALENCE_SANS,
+  display: VALENCE_SANS,
+  mono: {
+    regular: 'ValenceMono-Regular',
+    medium: 'ValenceMono-Medium',
+    bold: 'ValenceMono-Bold',
   },
   jakarta: {
     light: 'PlusJakartaSans-Light',

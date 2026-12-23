@@ -752,6 +752,9 @@ importers:
       '@valence/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@valenceoss/font':
+        specifier: 0.1.1
+        version: 0.1.1
       expo:
         specifier: 58.1.4
         version: 58.1.4(@babel/core@7.29.7(supports-color@8.1.1))(@expo/metro-runtime@58.0.17)(expo-router@58.0.30)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.3(patch_hash=bebd075d39fcc6e9153483f5f1c23434710e1321318ebfb5faa02a689d94f1ea)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(react-native@0.88.2(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@7.0.2)
@@ -1137,6 +1140,9 @@ importers:
       '@valence/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@valenceoss/font':
+        specifier: 0.1.1
+        version: 0.1.1
       core-js:
         specifier: 3.50.0
         version: 3.50.0
@@ -1496,8 +1502,8 @@ importers:
         specifier: workspace:*
         version: link:../../core
       '@valenceoss/font':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -1929,8 +1935,8 @@ importers:
         specifier: workspace:*
         version: link:../i18n
       '@valenceoss/font':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -7583,8 +7589,8 @@ packages:
     peerDependencies:
       react: '>= 16.8.0'
 
-  '@valenceoss/font@0.1.0':
-    resolution: {integrity: sha512-RKKE/3VfWdtnfh0n3jYNyVgWePDn7u6Q1/S9tEbOaxSm6jL/bzRuFmEzHDUVHsxUvudRn+8EZivaIAu+9E/oYA==}
+  '@valenceoss/font@0.1.1':
+    resolution: {integrity: sha512-t/kle8AwLjit3Tj9X1Geo40917YUX/JjQuLas/MbiuVps457VOlelkc3hWpirbPhQH29178pfniEtGbnH1rYzA==}
 
   '@vercel/oidc@3.1.0':
     resolution: {integrity: sha512-Fw28YZpRnA3cAHHDlkt7xQHiJ0fcL+NRcIqsocZQUSmbzeIKRpwttJjik5ZGanXP+vlA4SbTg+AbA3bP363l+w==}
@@ -20996,7 +21002,7 @@ snapshots:
       '@use-gesture/core': 10.3.1
       react: 19.3.0
 
-  '@valenceoss/font@0.1.0': {}
+  '@valenceoss/font@0.1.1': {}
 
   '@vercel/oidc@3.1.0': {}
 
