@@ -7049,11 +7049,6 @@
     "context": "Text shown in the party password dialog."
   },
   {
-    "handler": "common.passkey",
-    "text": "Passkey",
-    "context": "The label of a button beside the password field of the web sign-in, which signs in with a passkey instead of the password."
-  },
-  {
     "handler": "common.passkeyName",
     "text": "Nazwa klucza dostępu",
     "context": "The label of a text field, used in the household onboarding and in the passkey setup."

@@ -929,7 +929,7 @@ const ProfileGate = ({
                       void signInWithPasskey();
                     }}
                   >
-                    {say('common.passkey')}
+                    {say('screens.householdOnboarding.passkey')}
                   </Button>
                 )}
               </ButtonGroup>
