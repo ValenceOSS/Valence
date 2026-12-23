@@ -3096,6 +3096,11 @@
     "context": "A button on a profile's picture in account settings that opens the picture editor."
   },
   {
+    "handler": "common.changeProfile",
+    "text": "Change profile",
+    "context": "The label of a button beside the password or PIN field of the web sign-in and profile picker, which goes back to choosing a different profile."
+  },
+  {
     "handler": "common.changeServer",
     "text": "切換伺服器…",
     "context": "The label of the desktop app's menu item that goes back to choosing which Valence server to use, under the Valence menu and under File."
@@ -6348,6 +6353,11 @@
     "handler": "common.partyPasswordDialog.whoeverInvitedYouSetOneAsk",
     "text": "邀請你的人已設定密碼。如果對方尚未告訴你，請向對方詢問。",
     "context": "Text shown in the party password dialog."
+  },
+  {
+    "handler": "common.passkey",
+    "text": "Passkey",
+    "context": "The label of a button beside the password field of the web sign-in, which signs in with a passkey instead of the password."
   },
   {
     "handler": "common.passkeyName",

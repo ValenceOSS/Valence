@@ -1,15 +1,5 @@
 import { cva } from 'class-variance-authority';
 
-const PRESSED = '[&:is([data-pressed],[data-popup-open])]';
-const HOVER = 'pointer-fine:hover:not-data-disabled';
-
-const toned = (tone: string, on: string) =>
-  [
-    `[--tone:var(${tone})] [--on-tone:var(${on})] bg-(--tone) text-(--on-tone)`,
-    `${HOVER}:bg-[color-mix(in_oklab,var(--tone)_91%,var(--color-black))]`,
-    `${PRESSED}:bg-[color-mix(in_oklab,var(--tone)_84%,var(--color-black))]`,
-  ].join(' ');
-
 const buttonStyles = cva(
   [
     'v-btn group/btn relative inline-flex h-(--h) shrink-0 cursor-pointer appearance-none items-center justify-center gap-2 rounded-(--radius) border border-transparent px-(--px) py-0 whitespace-nowrap select-none',
@@ -32,48 +22,69 @@ const buttonStyles = cva(
       variant: {
         primary: [
           '[--tone:var(--color-primary)] [--on-tone:var(--color-on-primary)] bg-(--tone) text-(--on-tone)',
-          `${HOVER}:bg-[color-mix(in_oklab,var(--tone)_86%,var(--color-surface))]`,
-          `${PRESSED}:bg-[color-mix(in_oklab,var(--tone)_80%,var(--on-tone))]`,
+          'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_86%,var(--color-surface))]',
+          '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_80%,var(--on-tone))]',
         ].join(' '),
-        error: toned('--color-error', '--color-error-on'),
-        success: toned('--color-success', '--color-success-on'),
-        warning: toned('--color-warning', '--color-warning-on'),
-        info: toned('--color-info', '--color-info-on'),
+        error: [
+          '[--tone:var(--color-error)] [--on-tone:var(--color-error-on)] bg-(--tone) text-(--on-tone)',
+          'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_91%,var(--color-black))]',
+          '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_84%,var(--color-black))]',
+        ].join(' '),
+        success: [
+          '[--tone:var(--color-success)] [--on-tone:var(--color-success-on)] bg-(--tone) text-(--on-tone)',
+          'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_91%,var(--color-black))]',
+          '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_84%,var(--color-black))]',
+        ].join(' '),
+        warning: [
+          '[--tone:var(--color-warning)] [--on-tone:var(--color-warning-on)] bg-(--tone) text-(--on-tone)',
+          'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_91%,var(--color-black))]',
+          '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_84%,var(--color-black))]',
+        ].join(' '),
+        info: [
+          '[--tone:var(--color-info)] [--on-tone:var(--color-info-on)] bg-(--tone) text-(--on-tone)',
+          'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_91%,var(--color-black))]',
+          '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_84%,var(--color-black))]',
+        ].join(' '),
         secondary: [
           'border-line bg-wash text-text',
-          `${HOVER}:bg-wash-hover`,
-          `${PRESSED}:border-[color-mix(in_oklab,var(--color-text)_30%,transparent)] ${PRESSED}:bg-wash-hover`,
+          'pointer-fine:hover:not-data-disabled:bg-wash-hover',
+          '[&:is([data-pressed],[data-popup-open])]:border-[color-mix(in_oklab,var(--color-text)_30%,transparent)] [&:is([data-pressed],[data-popup-open])]:bg-wash-hover',
+        ].join(' '),
+        'secondary-danger': [
+          'border-line bg-wash text-(--color-error-ink)',
+          'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--color-error)_14%,transparent)]',
+          '[&:is([data-pressed],[data-popup-open])]:border-[color-mix(in_oklab,var(--color-error)_40%,transparent)] [&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--color-error)_20%,transparent)]',
         ].join(' '),
         outline: [
           'border-[color-mix(in_oklab,var(--color-text)_26%,transparent)] bg-transparent text-text',
-          `${HOVER}:bg-wash`,
-          `${PRESSED}:border-[color-mix(in_oklab,var(--color-text)_45%,transparent)] ${PRESSED}:bg-wash-hover`,
+          'pointer-fine:hover:not-data-disabled:bg-wash',
+          '[&:is([data-pressed],[data-popup-open])]:border-[color-mix(in_oklab,var(--color-text)_45%,transparent)] [&:is([data-pressed],[data-popup-open])]:bg-wash-hover',
         ].join(' '),
         dashed: [
           'border-transparent bg-transparent text-[color-mix(in_oklab,var(--color-text)_82%,transparent)]',
           '[--dash:color-mix(in_oklab,var(--color-text)_35%,transparent)] [--sw:max(2px,calc(var(--fs)*0.15))]',
-          `${HOVER}:text-text ${HOVER}:[--dash:color-mix(in_oklab,var(--color-text)_50%,transparent)]`,
-          `${PRESSED}:text-text ${PRESSED}:[--dash:color-mix(in_oklab,var(--color-text)_55%,transparent)]`,
+          'pointer-fine:hover:not-data-disabled:text-text pointer-fine:hover:not-data-disabled:[--dash:color-mix(in_oklab,var(--color-text)_50%,transparent)]',
+          '[&:is([data-pressed],[data-popup-open])]:text-text [&:is([data-pressed],[data-popup-open])]:[--dash:color-mix(in_oklab,var(--color-text)_55%,transparent)]',
         ].join(' '),
         ghost: [
           'bg-transparent text-text',
-          `${HOVER}:bg-[color-mix(in_oklab,var(--tone)_9%,transparent)]`,
-          `${PRESSED}:bg-[color-mix(in_oklab,var(--tone)_13%,transparent)]`,
+          'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_9%,transparent)]',
+          '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_13%,transparent)]',
         ].join(' '),
         subtle: [
           'bg-transparent text-muted hover:text-text',
-          `${HOVER}:bg-[color-mix(in_oklab,var(--tone)_9%,transparent)]`,
-          `${PRESSED}:bg-[color-mix(in_oklab,var(--tone)_13%,transparent)]`,
+          'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_9%,transparent)]',
+          '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_13%,transparent)]',
         ].join(' '),
         link: [
           'h-auto bg-transparent px-0 text-text underline decoration-[color-mix(in_oklab,currentColor_35%,transparent)] underline-offset-3',
-          `${HOVER}:decoration-current`,
+          'pointer-fine:hover:not-data-disabled:decoration-current',
         ].join(' '),
         plain: 'h-auto rounded-(--r) bg-transparent p-0 [font-weight:inherit] text-inherit',
         glass: [
           '[--tone:var(--color-white)] border-(--glass-edge) bg-(--glass-fill) text-white backdrop-blur-[18px] backdrop-saturate-160',
-          `${HOVER}:bg-(--glass-fill-hover)`,
-          `${PRESSED}:border-(--glass-edge-pressed) ${PRESSED}:bg-(--glass-fill-pressed)`,
+          'pointer-fine:hover:not-data-disabled:bg-(--glass-fill-hover)',
+          '[&:is([data-pressed],[data-popup-open])]:border-(--glass-edge-pressed) [&:is([data-pressed],[data-popup-open])]:bg-(--glass-fill-pressed)',
           'focus-visible:outline-(--glass-ring)',
         ].join(' '),
       },
@@ -92,7 +103,16 @@ const buttonStyles = cva(
     compoundVariants: [
       {
         shadow: true,
-        variant: ['primary', 'secondary', 'outline', 'error', 'success', 'warning', 'info'],
+        variant: [
+          'primary',
+          'secondary',
+          'secondary-danger',
+          'outline',
+          'error',
+          'success',
+          'warning',
+          'info',
+        ],
         class: '[box-shadow:var(--shadow-raise)]',
       },
       { shadow: true, variant: 'glass', class: '[box-shadow:var(--glass-shadow)]' },

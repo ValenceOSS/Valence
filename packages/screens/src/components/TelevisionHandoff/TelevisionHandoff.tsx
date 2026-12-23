@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { QrCode } from '@ValenceUI/QrCode';
+import { QrCode } from '@ValenceLabs/core/components/QrCode/QrCode';
 import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
 import { askWhetherTheDeviceMayIn, startDeviceGrant } from '@ValenceClient/session/auth';
 import { anAddressAPhoneCanReach } from '@ValenceClient/session/anAddressAPhoneCanReach';

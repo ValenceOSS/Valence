@@ -782,6 +782,7 @@ const ENGLISH = {
   'common.change': 'Change',
   'common.changeName': 'Change {name}',
   'common.changePicture': 'Change picture',
+  'common.changeProfile': 'Change profile',
   'common.changeServer': 'Change server…',
   'common.changeServerButton': 'Change server',
   'common.chapterBefore': 'Previous chapter',
@@ -1475,6 +1476,7 @@ const ENGLISH = {
   'common.partyPasswordDialog.watchPartyPassword': 'Watch party password',
   'common.partyPasswordDialog.whoeverInvitedYouSetOneAsk':
     'The person who invited you set a password. Ask them for it if they haven’t shared it.',
+  'common.passkey': 'Passkey',
   'common.passkeyName': 'Passkey name',
   'common.passkeys': 'Passkeys',
   'common.password': 'Password',

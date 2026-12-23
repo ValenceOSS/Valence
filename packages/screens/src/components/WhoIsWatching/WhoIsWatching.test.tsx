@@ -204,13 +204,17 @@ describe('WhoIsWatching', () => {
     });
   });
 
-  it('lowers everybody else while one face is pointed at', () => {
+  it('lights the ring of the face being pointed at and nobody else', () => {
     draw();
 
     fireEvent.pointerEnter(screen.getByRole('button', { name: /Sam/ }));
 
-    expect(screen.getByRole('button', { name: /Dan/ }).closest('li')).toHaveClass('opacity-45');
-    expect(screen.getByRole('button', { name: /Sam/ }).closest('li')).not.toHaveClass('opacity-45');
+    expect(
+      screen.getByRole('button', { name: /Sam/ }).querySelector('[data-slot="face-tile-ring"]'),
+    ).toHaveAttribute('data-lit');
+    expect(
+      screen.getByRole('button', { name: /Dan/ }).querySelector('[data-slot="face-tile-ring"]'),
+    ).not.toHaveAttribute('data-lit');
   });
 
   it('takes no more digits than a PIN has', async () => {
@@ -425,7 +429,7 @@ describe('WhoIsWatching', () => {
 
       await actor.type(screen.getByLabelText('Password', { selector: 'input' }), 'hunter2');
       await actor.click(screen.getByRole('button', { name: 'Continue' }));
-      await actor.click(screen.getByRole('button', { name: 'Someone else' }));
+      await actor.click(screen.getByRole('button', { name: 'Change profile' }));
 
       expect(screen.getByRole('button', { name: /Dan/ })).toBeEnabled();
     });
@@ -483,7 +487,7 @@ describe('WhoIsWatching', () => {
 
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
     await actor.type(pinField(), '12');
-    await actor.click(screen.getByRole('button', { name: 'Someone else' }));
+    await actor.click(screen.getByRole('button', { name: 'Change profile' }));
 
     expect(screen.getByRole('heading', { name: 'Dan’s profiles' })).toBeInTheDocument();
     expect(screen.queryByLabelText('PIN')).not.toBeInTheDocument();
@@ -494,7 +498,7 @@ describe('WhoIsWatching', () => {
 
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
     await actor.type(pinField(), '12');
-    await actor.click(screen.getByRole('button', { name: 'Someone else' }));
+    await actor.click(screen.getByRole('button', { name: 'Change profile' }));
     await actor.click(screen.getByRole('button', { name: /Dan/ }));
 
     expect(pinField()).toHaveValue('');

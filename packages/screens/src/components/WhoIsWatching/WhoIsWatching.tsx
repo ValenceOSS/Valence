@@ -6,10 +6,12 @@ import {
   LogOut as LogOutIcon,
 } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { OtpInput } from '@ValenceLabs/core/components/OtpInput/OtpInput';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { FaceTileRing } from '@ValenceScreens/components/FaceTileRing/FaceTileRing';
 import {
   liquidSpring,
   revealTransition,
@@ -174,6 +176,7 @@ const WhoIsWatching = ({
   };
 
   const chosen = step.kind === 'faces' ? null : step.profile;
+  const lit = chosen ?? profiles.find((profile) => profile.id === pointed) ?? null;
   const isSettingAPin = step.kind === 'newPin' || step.kind === 'forgot';
   const asksThePassword = step.kind === 'forgot' && !hasThePassword;
   const shown =
@@ -192,43 +195,37 @@ const WhoIsWatching = ({
   });
 
   return (
-    <main className="relative isolate flex min-h-svh flex-col overflow-x-clip px-[clamp(1.5rem,6vw,6rem)] pt-[calc(1.5rem+var(--valence-window-bar))] pb-8 in-data-[valence-desktop=true]:pt-[calc(1rem+var(--valence-window-bar-height))]">
-      <WayInBackground lights={chosen === null ? [] : lightsOfAColour(chosen.colour)} />
+    <main className="relative isolate flex min-h-svh flex-col overflow-x-clip font-sans [--font-body:var(--font-sans)] [--font-display:var(--font-sans)] [--font-sans:Outfit,ui-sans-serif,system-ui,sans-serif] [--sans:var(--font-sans)] px-[clamp(1.5rem,6vw,6rem)] pt-[calc(1.5rem+var(--valence-window-bar))] pb-8 in-data-[valence-desktop=true]:pt-[calc(1rem+var(--valence-window-bar-height))]">
+      <WayInBackground look="spotlight" lights={lit === null ? [] : lightsOfAColour(lit.colour)} />
 
-      <header className="flex min-h-11 items-center">
-        <WayInMark name={name} isSmall />
-      </header>
-
-      <section className="mt-auto flex w-full flex-col items-start gap-8 pt-16">
+      <section className="my-auto flex w-full flex-col items-center gap-8 py-12">
         {chosen === null ? (
           <motion.div
             key="faces"
             variants={staggerVariants}
             initial="hidden"
             animate="shown"
-            className="flex w-full flex-col items-start gap-8"
+            className="flex w-full flex-col items-center gap-10 text-center"
           >
-            <motion.h1
+            <motion.div
               variants={revealVariants(prefersReducedMotion)}
-              transition={revealTransition(prefersReducedMotion, 'heavy')}
-              className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text"
+              transition={revealTransition(prefersReducedMotion)}
+              className="-mb-4"
             >
-              {sayWhoseProfiles(profiles)}
-            </motion.h1>
+              <WayInMark name={name} isSmall />
+            </motion.div>
+
+            <h1 className="sr-only">{sayWhoseProfiles(profiles)}</h1>
 
             <motion.ul
               variants={staggerVariants}
-              className="flex w-full max-w-5xl flex-wrap items-start gap-x-[clamp(1rem,2.5vw,2rem)] gap-y-6"
+              className="flex max-w-6xl flex-wrap justify-center gap-x-[clamp(1rem,2.2vw,2rem)] gap-y-7"
             >
               {profiles.map((profile) => (
                 <motion.li
                   key={profile.id}
                   variants={revealVariants(prefersReducedMotion)}
                   transition={revealTransition(prefersReducedMotion)}
-                  className={cn(
-                    'transition-opacity duration-300 ease-out',
-                    pointed !== null && pointed !== profile.id ? 'opacity-45' : '',
-                  )}
                 >
                   <Button
                     variant="plain"
@@ -250,13 +247,18 @@ const WhoIsWatching = ({
                     onClick={() => {
                       pick(profile);
                     }}
-                    className="[&&]:h-auto [&&]:w-[clamp(5.5rem,9vw,8rem)] [&&]:rounded-3xl [&&]:bg-transparent [&&]:p-0 [&_.v-btn-text]:w-full [&_.v-btn-text]:flex-col-reverse [&_.v-btn-text]:items-start [&_.v-btn-text]:gap-3"
+                    className={cn(
+                      profiles.length <= 6
+                        ? '[&&]:w-[clamp(7rem,11vw,10rem)]'
+                        : '[&&]:w-[clamp(6rem,8.5vw,8rem)]',
+                      '[&&]:h-auto [&&]:bg-transparent [&&]:p-0 [&&]:outline-offset-8 [&_.v-btn-text]:w-full [&_.v-btn-text]:flex-col-reverse [&_.v-btn-text]:gap-3',
+                    )}
                   >
-                    <span className="flex w-full flex-col items-start gap-0.5">
+                    <span className="flex w-full flex-col items-center gap-0.5">
                       <span
                         className={cn(
-                          'w-full truncate text-start text-sm font-medium transition-colors duration-300',
-                          pointed === profile.id ? 'text-text' : 'text-muted',
+                          'w-full truncate text-center text-sm font-medium transition-colors duration-200 sm:text-base',
+                          pointed === profile.id ? 'text-text' : 'text-text/60',
                         )}
                       >
                         {profile.name}
@@ -272,21 +274,21 @@ const WhoIsWatching = ({
                     <motion.span
                       layoutId={`chosen-${round.toString()}-${profile.id}`}
                       transition={move}
-                      {...(prefersReducedMotion === true
-                        ? {}
-                        : { whileHover: { y: -6 }, whileTap: { scale: 0.97 } })}
+                      {...(prefersReducedMotion === true ? {} : { whileTap: { scale: 0.97 } })}
                       data-face-lands={profile.id === arriving ? true : undefined}
                       className={cn(
                         'relative block w-full',
                         profile.id === arriving ? ARRIVING : '',
                       )}
                     >
-                      <ProfileFace
-                        profile={profile}
-                        isLifted
-                        showsPin
-                        className="aspect-square w-full text-4xl sm:text-5xl"
-                      />
+                      <FaceTileRing isLit={pointed === profile.id}>
+                        <ProfileFace
+                          profile={profile}
+                          shape="tile"
+                          showsPin
+                          className="aspect-square w-full text-[clamp(2.5rem,4vw,3.5rem)]"
+                        />
+                      </FaceTileRing>
                     </motion.span>
                   </Button>
                 </motion.li>
@@ -304,11 +306,10 @@ const WhoIsWatching = ({
               transition={revealTransition(prefersReducedMotion)}
             >
               <Button
-                variant="ghost"
+                variant="secondary-danger"
                 size="sm"
                 icon={LogOutIcon}
                 morph={false}
-                className="[&&]:-ms-3"
                 disabled={isAsking}
                 onClick={onSignOut}
               >
@@ -317,49 +318,33 @@ const WhoIsWatching = ({
             </motion.div>
           </motion.div>
         ) : (
-          <div key="proof" className="flex w-full max-w-xl flex-col items-start gap-7">
-            <motion.div {...rise(0.15)}>
-              <Button
-                variant="ghost"
-                size="sm"
-                icon={ChevronLeftIcon}
-                morph={false}
-                className="[&&]:-ms-3"
-                onClick={() => {
-                  clear();
-                  setRound((was) => was + 1);
-                  setStep({ kind: 'faces' });
-                }}
-              >
-                {say('common.somebodyElse')}
-              </Button>
-            </motion.div>
-
-            <div className="flex items-center gap-[clamp(1rem,3vw,2rem)]">
+          <div key="proof" className="flex w-full max-w-sm flex-col items-center gap-5 text-center">
+            <div className="flex flex-col items-center gap-5">
               <motion.span
                 layoutId={`chosen-${round.toString()}-${chosen.id}`}
                 transition={move}
                 data-face-lands={chosen.id === arriving ? true : undefined}
                 className={cn('block shrink-0', chosen.id === arriving ? ARRIVING : '')}
               >
-                <ProfileFace
-                  profile={chosen}
-                  isLifted
-                  showsPin
-                  className="size-28 text-5xl sm:size-32"
-                />
+                <FaceTileRing className="w-28 sm:w-32">
+                  <ProfileFace
+                    profile={chosen}
+                    shape="tile"
+                    className="aspect-square w-full text-4xl sm:text-5xl"
+                  />
+                </FaceTileRing>
               </motion.span>
 
               <motion.h1
                 {...rise(0.08)}
-                className="min-w-0 text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] break-words text-text"
+                className="min-w-0 text-3xl leading-tight font-semibold tracking-[-0.02em] break-words text-text sm:text-4xl"
               >
                 {step.kind === 'newPin' ? say('screens.whoIsWatching.choosePin') : chosen.name}
               </motion.h1>
             </div>
 
             {step.kind === 'newPin' ? (
-              <p className="max-w-md text-base text-muted">{step.why}</p>
+              <p className="max-w-md text-base text-pretty text-muted">{step.why}</p>
             ) : asksThePassword ? (
               <p className="max-w-md text-base text-muted">
                 {step.why ??
@@ -374,13 +359,13 @@ const WhoIsWatching = ({
                   : `${step.kind}-${choosing.isAgain ? 'again' : 'first'}`
               }
               {...rise(0.14)}
-              className="flex w-full max-w-md flex-col gap-4"
+              className="flex w-full flex-col items-center gap-4"
             >
               {asksThePassword ? (
                 <form
                   noValidate
                   aria-label={say('common.password')}
-                  className="flex w-full flex-col gap-4"
+                  className="flex w-full flex-col gap-4 text-start"
                   onSubmit={(event) => {
                     event.preventDefault();
 
@@ -434,7 +419,12 @@ const WhoIsWatching = ({
                         transition: { duration: 0.4, ease: 'easeOut' },
                       })}
                 >
-                  <Field label={pinLabel} hideLabel {...(shown === null ? {} : { error: shown })}>
+                  <Field
+                    label={pinLabel}
+                    hideLabel
+                    className="justify-items-center text-center"
+                    {...(shown === null ? {} : { error: shown })}
+                  >
                     <OtpInput
                       length={PIN_DIGITS}
                       mask
@@ -473,22 +463,40 @@ const WhoIsWatching = ({
               )}
             </motion.div>
 
-            {step.kind === 'pin' ? (
-              <motion.div {...rise(0.22)}>
+            <motion.div {...rise(0.22)}>
+              <ButtonGroup
+                label={say('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
+                variant="secondary"
+              >
                 <Button
-                  variant="ghost"
+                  variant="secondary"
                   size="sm"
+                  icon={ChevronLeftIcon}
                   morph={false}
-                  className="[&&]:-ms-3"
                   onClick={() => {
                     clear();
-                    setStep({ kind: 'forgot', profile: chosen });
+                    setRound((was) => was + 1);
+                    setStep({ kind: 'faces' });
                   }}
                 >
-                  {say('screens.whoIsWatching.forgotThePin')}
+                  {say('common.changeProfile')}
                 </Button>
-              </motion.div>
-            ) : null}
+
+                {step.kind === 'pin' ? (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    morph={false}
+                    onClick={() => {
+                      clear();
+                      setStep({ kind: 'forgot', profile: chosen });
+                    }}
+                  >
+                    {say('screens.whoIsWatching.forgotThePin')}
+                  </Button>
+                ) : null}
+              </ButtonGroup>
+            </motion.div>
           </div>
         )}
       </section>

@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { TILE_CORNERS } from '@ValenceScreens/components/FaceCircle/TILE_CORNERS';
 import { FaceCircle } from './FaceCircle';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
@@ -56,7 +57,7 @@ describe('FaceCircle', () => {
 
     rerender(<FaceCircle {...face} shape="tile" isLifted />);
 
-    expect(container.firstElementChild).toHaveClass('rounded-lg', 'shadow-lg');
+    expect(container.firstElementChild).toHaveClass(TILE_CORNERS, 'shadow-lg');
   });
 
   it('loads from wherever it was told to, rather than working an address out', () => {

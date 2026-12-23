@@ -4,6 +4,7 @@ import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { useFileAddress } from '@ValenceScreens/pictures/useFileAddress';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
 import { cn } from '@ValenceLabs/core/functions/cn';
+import { TILE_CORNERS } from '@ValenceScreens/components/FaceCircle/TILE_CORNERS';
 import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
 import { framedPictureUrl } from '@ValenceContracts/functions/framedPictureUrl';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
@@ -102,7 +103,7 @@ const FaceCircle = ({
       className={cn(
         'relative isolate flex items-center justify-center overflow-hidden bg-wash font-semibold',
         !showsPicture && paint.ink === 'dark' ? 'text-ink' : 'text-mist',
-        shape === 'circle' ? 'rounded-full [corner-shape:round]' : 'rounded-lg',
+        shape === 'circle' ? 'rounded-full [corner-shape:round]' : TILE_CORNERS,
         isLifted && 'shadow-lg',
         className,
       )}
