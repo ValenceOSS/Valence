@@ -171,7 +171,7 @@ const ConnectToServer = ({
   };
 
   return (
-    <main className="relative isolate flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pt-16 pb-28 font-sans [--font-body:var(--font-sans)] [--font-display:var(--font-sans)] [--font-sans:Outfit,ui-sans-serif,system-ui,sans-serif] [--sans:var(--font-sans)]">
+    <main className="relative isolate flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pt-16 pb-28 font-sans">
       <WayInBackground look="spotlight" />
 
       <motion.div
