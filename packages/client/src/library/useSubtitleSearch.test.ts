@@ -5,13 +5,13 @@ import { useSubtitleSearch } from './useSubtitleSearch';
 import type { Kept } from '@ValenceClient/library/keepFoundSubtitle';
 import type { FoundSubtitle } from '@ValenceContracts/schemas/SubtitleFinding';
 
-const { fetchSubtitleSetup, findSubtitles, keepFoundSubtitle } = vi.hoisted(() => ({
-  fetchSubtitleSetup: vi.fn(),
+const { readSubtitleFinding, findSubtitles, keepFoundSubtitle } = vi.hoisted(() => ({
+  readSubtitleFinding: vi.fn(),
   findSubtitles: vi.fn(),
   keepFoundSubtitle: vi.fn(),
 }));
 
-vi.mock('@ValenceClient/admin/fetchSubtitleSetup', () => ({ fetchSubtitleSetup }));
+vi.mock('@ValenceClient/library/readSubtitleFinding', () => ({ readSubtitleFinding }));
 vi.mock('@ValenceClient/library/findSubtitles', () => ({ findSubtitles }));
 vi.mock('@ValenceClient/library/keepFoundSubtitle', () => ({ keepFoundSubtitle }));
 
@@ -33,7 +33,12 @@ const FOUND: FoundSubtitle = {
 };
 
 beforeEach(() => {
-  fetchSubtitleSetup.mockReset().mockResolvedValue({ languages: ['fr', 'en'] });
+  readSubtitleFinding.mockReset().mockResolvedValue({
+    state: 'ready',
+    sites: ['subdl'],
+    languages: ['fr', 'en'],
+    server: null,
+  });
   findSubtitles.mockReset().mockResolvedValue({ subtitles: [FOUND], isSetUp: true });
   keepFoundSubtitle.mockReset();
 });
@@ -43,7 +48,7 @@ describe('useSubtitleSearch', () => {
     renderHookInACache(() => useSubtitleSearch('m1', [], false));
 
     expect(findSubtitles).not.toHaveBeenCalled();
-    expect(fetchSubtitleSetup).not.toHaveBeenCalled();
+    expect(readSubtitleFinding).not.toHaveBeenCalled();
   });
 
   it('looks in the server’s first language, offering its languages before the rest', async () => {
@@ -62,7 +67,7 @@ describe('useSubtitleSearch', () => {
   });
 
   it('looks in English where the server names no language of its own', async () => {
-    fetchSubtitleSetup.mockRejectedValue(new Error('403'));
+    readSubtitleFinding.mockRejectedValue(new Error('403'));
 
     const { result } = renderHookInACache(() => useSubtitleSearch('m1', [], true));
 
@@ -74,7 +79,7 @@ describe('useSubtitleSearch', () => {
   });
 
   it('asks the sites nothing until the server says which language to look in first', () => {
-    fetchSubtitleSetup.mockReturnValue(new Promise(() => undefined));
+    readSubtitleFinding.mockReturnValue(new Promise(() => undefined));
 
     renderHookInACache(() => useSubtitleSearch('m1', [], true));
 
