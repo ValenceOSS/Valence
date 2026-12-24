@@ -106,7 +106,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
                   }}
                 />
               ) : (
-                <span className="block text-4xl font-bold leading-[1.05] sm:text-5xl">
+                <span className="block text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
                   {isAnEpisode ? media.seriesTitle : media.title}
                 </span>
               )}

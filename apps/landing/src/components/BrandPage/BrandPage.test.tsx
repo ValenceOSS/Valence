@@ -32,12 +32,12 @@ describe('BrandPage', () => {
     }
   });
 
-  it('sets the wordmark in Valence Sans Bold, and names every colour by its hex', () => {
+  it('sets the wordmark in Plus Jakarta Sans ExtraBold, and names every colour by its hex', () => {
     render(<BrandPage />);
 
-    expect(screen.getByText('Valence Sans Bold')).toBeInTheDocument();
+    expect(screen.getByText('Plus Jakarta Sans ExtraBold')).toBeInTheDocument();
     expect(screen.getByText('The wordmark, and nothing else')).toBeInTheDocument();
-    expect(screen.getByText('Valence Mono')).toBeInTheDocument();
+    expect(screen.getByText('Satoshi')).toBeInTheDocument();
     expect(screen.getByText('#315EF1')).toBeInTheDocument();
   });
 

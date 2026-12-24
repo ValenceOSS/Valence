@@ -65,7 +65,7 @@ const ProblemScreen = ({ problem, details, onRetry, onSignIn }: ProblemScreenPro
               <Icon of={ICONS[problem.group]} size={28} />
             </span>
 
-            <h2 className="text-2xl font-bold sm:text-3xl">{problem.heading}</h2>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{problem.heading}</h2>
 
             <p className="mt-2.5 text-base font-medium text-on-scrim/70 sm:text-lg">
               {problem.line}

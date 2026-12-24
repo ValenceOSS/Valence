@@ -196,7 +196,7 @@ const PersonDialog = ({
                 <DialogHeadlinePart
                   as="h2"
                   isTitle
-                  className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1] text-text"
+                  className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1] tracking-[-0.03em] text-text"
                 >
                   {person?.name ?? say('screens.personDialog.somebodyInTheCast')}
                 </DialogHeadlinePart>

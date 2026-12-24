@@ -1,8 +1,6 @@
-# Letter-face fonts
+# Interface fonts
 
-The phone and television set their interface in Valence Sans and Valence Mono, loaded from the
-`@valenceoss/font` package. The fonts in this folder are faces a profile may choose for the letter on
-its picture. Each is licensed under the SIL
+The fonts in this folder named below set the phone app's interface. Each is licensed under the SIL
 Open Font License 1.1 (https://openfontlicense.org):
 
 | File                    | Font              | Copyright                                                                                          |

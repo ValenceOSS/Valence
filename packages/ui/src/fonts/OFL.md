@@ -1,8 +1,6 @@
-# Letter-face fonts
+# Interface fonts
 
-Valence's interface is set in its own typeface, Valence Sans and Valence Mono, from the
-`@valenceoss/font` package. The fonts in this folder are faces a profile may choose for the letter on
-its picture. Each is licensed under the SIL Open Font License
+The fonts in this folder set Valence's interface. Each is licensed under the SIL Open Font License
 1.1 (https://openfontlicense.org):
 
 | File                                 | Font              | Copyright                                                                                          |
@@ -12,5 +10,5 @@ its picture. Each is licensed under the SIL Open Font License
 | `Manrope-Variable.woff2`             | Manrope           | Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope)                   |
 | `Manrope-Variable-Ext.woff2`         | Manrope           | Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope)                   |
 
-Plus Jakarta Sans and Manrope are the variable fonts Google Fonts serves, split into their Latin and
-extended Latin ranges. The other letter faces are listed in `letters/OFL.md`.
+Plus Jakarta Sans is the variable font Google Fonts serves, all weights from 200 to 800, split into
+its Latin and extended Latin ranges: the same face the phone and television set their interface in. The letter-face fonts are listed in `letters/OFL.md`.

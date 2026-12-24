@@ -287,7 +287,9 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             className={`flex flex-col gap-3 ${MUSIC_LANES.tracks}`}
           >
             <div className="flex items-center justify-between gap-4 px-3">
-              <h2 className="text-lg font-semibold text-text">{say('common.songs2')}</h2>
+              <h2 className="text-lg font-semibold tracking-tight text-text">
+                {say('common.songs2')}
+              </h2>
               {mixed.missing.length === 0 ? null : (
                 <Switch
                   label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}

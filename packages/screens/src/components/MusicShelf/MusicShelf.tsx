@@ -66,7 +66,7 @@ const MusicShelf = ({
       <header className="flex items-end justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-0.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="flex items-baseline gap-2 text-lg font-semibold text-text">
+            <h2 className="flex items-baseline gap-2 text-lg font-semibold tracking-tight text-text">
               {heading}
               {count === undefined ? null : (
                 <FormattedNumber value={count} className="text-sm font-normal text-text-muted/70" />

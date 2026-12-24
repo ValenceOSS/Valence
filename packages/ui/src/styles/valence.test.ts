@@ -84,13 +84,10 @@ describe('the Valence stylesheet', () => {
     expect(stylesheet.match(/descent-override: 16%/g)).toHaveLength(2);
   });
 
-  it('sets everything in Valence Sans and code in Valence Mono, from the house typeface', () => {
-    expect(stylesheet).toContain("@import '@valenceoss/font';");
-    expect(stylesheet).toMatch(/--font-sans:\s*'Valence Sans'/);
-    expect(stylesheet).toMatch(/--font-body:\s*'Valence Sans'/);
-    expect(stylesheet).toMatch(/--font-display:\s*'Valence Sans'/);
-    expect(stylesheet).toMatch(/--font-mono:\s*'Valence Mono'/);
-    expect(stylesheet).not.toMatch(/Satoshi|Clash Grotesk/);
+  it('sets the interface and its prose in Satoshi and its display in Clash Grotesk, as the phone does', () => {
+    expect(stylesheet).toMatch(/--font-sans:\s*'Satoshi'/);
+    expect(stylesheet).toMatch(/--font-body:\s*'Satoshi'/);
+    expect(stylesheet).toMatch(/--font-display:\s*'Clash Grotesk'/);
   });
 
   it('eases a change of theme rather than photographing the page to uncover it', () => {

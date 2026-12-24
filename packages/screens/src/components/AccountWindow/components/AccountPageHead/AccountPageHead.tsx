@@ -27,7 +27,7 @@ const AccountPageHead = ({ title, detail, onBack }: AccountPageHeadProps) => (
       </Button>
     )}
 
-    <h2 className="truncate text-3xl font-bold text-text">{title}</h2>
+    <h2 className="truncate text-3xl font-bold tracking-tight text-text">{title}</h2>
 
     {detail === null ? null : <p className="text-sm font-medium text-text/80">{detail}</p>}
   </header>

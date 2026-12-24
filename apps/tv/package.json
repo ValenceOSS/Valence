@@ -23,7 +23,6 @@
     "@valence/client": "workspace:*",
     "@valence/contracts": "workspace:*",
     "@valence/core": "workspace:*",
-    "@valenceoss/font": "0.1.2",
     "core-js": "3.50.0",
     "expo": "57.0.24",
     "expo-asset": "57.0.18",

@@ -126,7 +126,7 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
       ) : (
         shelves.map((shelf) => (
           <section key={shelf.id} aria-label={shelf.title} className="flex flex-col gap-4">
-            <h2 className="text-2xl font-semibold text-text">{shelf.title}</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-text">{shelf.title}</h2>
 
             {grid(shelf.titles, shelf.title)}
           </section>

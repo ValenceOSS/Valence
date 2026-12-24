@@ -40,7 +40,7 @@ const MeterTile = ({
   >
     <div className="flex min-w-0 items-center gap-4 px-3 py-2.5">
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-lg font-semibold tabular-nums leading-6 text-text">
+        <span className="truncate text-lg font-semibold tabular-nums leading-6 tracking-tight text-text">
           {value}
         </span>
         {detail === undefined ? null : (

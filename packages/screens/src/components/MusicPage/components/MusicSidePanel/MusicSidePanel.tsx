@@ -82,7 +82,7 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
           className="absolute inset-y-0 start-2 flex w-[22rem] flex-col overflow-hidden rounded-[1.25rem] border border-[var(--surface-line)] bg-[var(--frame-panel)] shadow-[var(--shadow-raised)]"
         >
           <div className="flex shrink-0 items-center justify-between gap-1 px-4 pt-3 pb-2">
-            <h2 className="text-base font-semibold text-text">{title}</h2>
+            <h2 className="text-base font-semibold tracking-tight text-text">{title}</h2>
 
             <Button
               variant="ghost"

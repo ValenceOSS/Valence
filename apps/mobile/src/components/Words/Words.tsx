@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
   heading: { fontFamily: FONTS.sans.semibold, fontSize: 19, letterSpacing: -0.2 },
   lead: { fontFamily: FONTS.sans.semibold, fontSize: 17 },
   name: {
-    fontFamily: FONTS.sans.bold,
+    fontFamily: FONTS.jakarta.extrabold,
     fontSize: LOCKUP.nameSize,
     letterSpacing: LOCKUP.nameSize * LOCKUP.tracking,
   },
@@ -37,8 +37,8 @@ const styles = StyleSheet.create({
  * page's title nor the words under it would do. The fifth arrived with cards: what a card is about
  * and what it is said to be read at a size between a heading and the words around it.
  *
- * Set in Valence Sans, the web's face, for titles, prose, the wordmark and the quieter words around
- * them alike — titles bold, headings semibold, and the display size, a
+ * Set in the web's face, Satoshi, for titles, prose and the quieter words around them alike, with
+ * the wordmark alone in Plus Jakarta Sans — titles bold, headings semibold, and the display size, a
  * person's name on their own page, at its heaviest. On a tablet every size is a step larger.
  *
  * @param children - What it says.
