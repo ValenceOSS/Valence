@@ -22,7 +22,7 @@ describe('DeviceRow', () => {
     render(<DeviceRow device={DEVICE} onRename={NOBODY} onEnd={NOBODY} />);
 
     expect(screen.getByText(/^Last active/)).toBeInTheDocument();
-    expect(screen.getByText(/^Signed in/)).toBeInTheDocument();
+    expect(screen.getByText(/· Signed in/)).toBeInTheDocument();
   });
 
   it('says a device in use right now is active now', () => {

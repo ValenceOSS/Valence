@@ -274,7 +274,7 @@ const ProfileTitles = ({
                   size="sm"
                   icon={BinFilledIcon}
                   tooltip={false}
-                  className="text-error-ink"
+                  className="text-error"
                   label={say('common.forgetName', { name: exception.title })}
                   disabled={changing === exception.subjectId}
                   onClick={() => {

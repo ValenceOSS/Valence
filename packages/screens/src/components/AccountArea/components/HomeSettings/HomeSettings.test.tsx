@@ -12,7 +12,7 @@ import { HomeSettings } from './HomeSettings';
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: vi.fn() }));
 vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList: vi.fn() }));
 vi.mock('@ValenceClient/profiles/useProfileChange', () => ({ useProfileChange: vi.fn() }));
@@ -49,7 +49,7 @@ const drawn = async (): Promise<HTMLElement> => {
   const seasonal = screen.getByRole('switch', { name: 'Seasonal rows' });
 
   await waitFor(() => {
-    expect(seasonal).toBeEnabled();
+    expect(seasonal).not.toHaveAttribute('aria-disabled', 'true');
   });
 
   return seasonal;

@@ -1,6 +1,5 @@
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import type { SettingChoiceProps } from './SettingChoice.types';
 
 /**
@@ -21,23 +20,26 @@ const SettingChoice = ({
   onSelect,
   isFull = false,
 }: SettingChoiceProps) => (
-  <div className={isFull ? 'w-full' : 'w-56 max-w-full'}>
-    <OptionMenu
-      label={label}
-      groups={[{ name: label, selectedId, onSelect, options: [...options] }]}
-      trigger={
-        <>
-          <span className="truncate">
-            {options.find((option) => option.id === selectedId)?.label ?? selectedId}
-          </span>
-          <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
-        </>
+  <Select
+    aria-label={label}
+    value={selectedId}
+    onValueChange={(next) => {
+      if (next !== null) {
+        onSelect(next);
       }
-      triggerShape="field"
-      align="end"
-      matchTriggerWidth
-    />
-  </div>
+    }}
+    className={isFull ? 'w-full' : 'w-56 max-w-full'}
+  >
+    {options.map((option) => (
+      <SelectItem
+        key={option.id}
+        value={option.id}
+        {...(option.detail === undefined ? {} : { detail: option.detail })}
+      >
+        {option.label}
+      </SelectItem>
+    ))}
+  </Select>
 );
 
 SettingChoice.displayName = 'SettingChoice';

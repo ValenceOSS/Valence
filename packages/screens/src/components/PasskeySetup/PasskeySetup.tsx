@@ -159,9 +159,9 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
         </span>
       </ListRow>
 
-      <div className="flex flex-col gap-4 pb-5">
+      <div className="flex flex-col gap-4 empty:hidden [&:not(:empty)]:pb-4">
         {message === null ? null : (
-          <p role="alert" className="text-sm text-(--color-error-ink)">
+          <p role="alert" className="text-sm text-error">
             {message}
           </p>
         )}

@@ -12,7 +12,7 @@ import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
 import type { ProfileFaceProps } from './ProfileFace.types';
 
 const MARK =
-  'absolute -bottom-[4%] z-10 flex size-[36%] max-h-10 min-h-[1.125rem] max-w-10 min-w-[1.125rem] items-center justify-center rounded-full bg-surface-raised shadow';
+  'absolute -bottom-[4%] z-10 flex size-[36%] max-h-10 min-h-[1.125rem] max-w-10 min-w-[1.125rem] items-center justify-center rounded-full bg-raised shadow';
 
 /**
  * Draws what a profile looks like — their photograph, their drawn avatar, or their initial — with
@@ -58,7 +58,7 @@ const ProfileFace = ({
             id: 'kids',
             side: hasPinMark ? 'end-[26%]' : '-end-[4%]',
             of: StrollerFilledIcon,
-            tone: 'text-text-muted',
+            tone: 'text-muted',
             label: say('screens.profileFace.kidsProfile'),
           },
         ]
@@ -81,7 +81,7 @@ const ProfileFace = ({
                 id: 'pin',
                 side: '-end-[4%]',
                 of: LockFilledIcon,
-                tone: 'text-text-muted',
+                tone: 'text-muted',
                 label: say('screens.whoIsWatching.hasAPin'),
               },
             ]

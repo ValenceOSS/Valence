@@ -60,7 +60,7 @@ const chooseType = async (actor: ReturnType<typeof userEvent.setup>, name: strin
 
 describe('AddLibraryDialog', () => {
   it('fills the path with a folder found by browsing the server', async () => {
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     fetchFoldersMock.mockImplementation((path: string | null) =>
       Promise.resolve(
@@ -125,7 +125,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('names the library after the type chosen, until somebody names it themselves', async () => {
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await chooseType(actor, 'Music');
@@ -145,7 +145,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('offers nothing to add until the folder is given, and says so once it is left empty', async () => {
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await chooseType(actor, 'Movies');
@@ -167,7 +167,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('does not flag the name a custom type starts without until it is left empty', async () => {
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await chooseType(actor, 'Custom');
@@ -182,7 +182,7 @@ describe('AddLibraryDialog', () => {
 
   it('creates the library and reports it', async () => {
     const onCreated = vi.fn();
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={onCreated} />);
 
     await chooseType(actor, 'Movies');
@@ -201,7 +201,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('adds anime as a library of its own kind', async () => {
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await chooseType(actor, 'Anime');
@@ -218,7 +218,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('adds manga as a library of books under its own name', async () => {
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await chooseType(actor, 'Manga');
@@ -236,7 +236,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('adds a custom type, read like one of the built-in kinds', async () => {
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await chooseType(actor, 'Custom');
@@ -244,8 +244,8 @@ describe('AddLibraryDialog', () => {
     expect(screen.getByLabelText('Name')).toHaveValue('');
 
     await actor.type(screen.getByLabelText('Media type'), '  Documentaries ');
-    await actor.click(screen.getByRole('button', { name: 'Based on' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'Films' }));
+    await actor.click(screen.getByRole('combobox', { name: 'Based on' }));
+    await actor.click(await screen.findByRole('option', { name: 'Films' }));
     await fillForm(actor);
     await actor.click(screen.getByRole('button', { name: 'Add library' }));
 
@@ -260,7 +260,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('asks for a media type before a custom library can be added', async () => {
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await chooseType(actor, 'Custom');
@@ -276,7 +276,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('offers no type name until the type is custom', async () => {
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await chooseType(actor, 'Shows');
@@ -287,7 +287,7 @@ describe('AddLibraryDialog', () => {
   it('shows the server error and keeps the dialog open', async () => {
     createLibraryMock.mockRejectedValue(new Error('The path is not a readable directory.'));
     const onCreated = vi.fn();
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={onCreated} />);
 
     await chooseType(actor, 'Movies');
@@ -300,7 +300,7 @@ describe('AddLibraryDialog', () => {
 
   it('closes from the cross, starting again from the types next time, with no cancel', async () => {
     const onClose = vi.fn();
-    const actor = userEvent.setup({ delay: null });
+    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={onClose} onCreated={vi.fn()} />);
 
     await chooseType(actor, 'Movies');

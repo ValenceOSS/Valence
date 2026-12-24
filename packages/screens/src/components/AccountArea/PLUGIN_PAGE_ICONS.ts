@@ -23,9 +23,9 @@ import {
   X,
 } from '@keyline-icons/react/duotone';
 import type { IconGlyphName } from '@ValenceSDK/surface/ICON_GLYPHS';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
-const PLUGIN_PAGE_ICONS: Readonly<Record<IconGlyphName, IconGlyph>> = {
+const PLUGIN_PAGE_ICONS: Readonly<Record<IconGlyphName, Glyph>> = {
   Bin,
   Book,
   Check,

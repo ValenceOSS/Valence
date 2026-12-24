@@ -80,7 +80,7 @@ beforeEach(() => {
  */
 const rowOf = async (name: string) => {
   const title = await screen.findByText(name);
-  const row = title.closest('[data-slot="setting-row"]');
+  const row = title.closest('.v-list-row');
 
   if (!(row instanceof HTMLElement)) {
     throw new Error(`No row for ${name}`);

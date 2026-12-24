@@ -1,4 +1,4 @@
-import { Badge } from '@ValenceUI/Badge';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { say } from '@ValenceI18n/say';
 import type { BrowserPlayerGap } from '@ValenceClient/playback/BrowserPlayerGap';
 import type { BrowserPlayerStatusProps } from './BrowserPlayerStatus.types';
@@ -22,7 +22,7 @@ const BrowserPlayerStatus = ({ player }: BrowserPlayerStatusProps) => {
   switch (player.state) {
     case 'checking':
       return (
-        <Badge size="sm" tone="busy">
+        <Badge size="sm" tone="working">
           {say('screens.accountArea.browserPlayer.checkingThisBrowser')}
         </Badge>
       );

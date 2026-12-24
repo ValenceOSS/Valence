@@ -167,7 +167,7 @@ const AllowanceChoice = ({ label, value, onChange }: AllowanceChoiceProps) => {
       ) : null}
 
       {isWrong ? (
-        <p role="alert" className="text-[0.8125rem] font-medium text-error-ink">
+        <p role="alert" className="text-[0.8125rem] font-medium text-error">
           {say('screens.householdProfiles.anAllowanceFrom5MinTo24H')}
         </p>
       ) : null}

@@ -8,6 +8,7 @@ describe('LetterStudio', () => {
   it('shows every font setting the first letter of the name, marking the one in use', () => {
     render(
       <LetterStudio
+        step="picture"
         name="marques"
         colour="#3a8ee8"
         font={PLUS_JAKARTA_SANS_AS_STORED}
@@ -18,9 +19,9 @@ describe('LetterStudio', () => {
       />,
     );
 
-    const current = screen.getByRole('button', { name: 'Set it in Plus Jakarta Sans' });
+    const current = screen.getByRole('radio', { name: 'Plus Jakarta Sans' });
 
-    expect(current).toHaveAttribute('aria-pressed', 'true');
+    expect(current).toBeChecked();
     expect(screen.getAllByText('M').length).toBeGreaterThan(1);
   });
 
@@ -29,6 +30,7 @@ describe('LetterStudio', () => {
 
     render(
       <LetterStudio
+        step="picture"
         name="Marques"
         colour="#3a8ee8"
         font={PLUS_JAKARTA_SANS_AS_STORED}
@@ -39,16 +41,17 @@ describe('LetterStudio', () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Set it in Manrope' }));
+    await userEvent.click(screen.getByRole('radio', { name: 'Manrope' }));
 
     expect(onFont).toHaveBeenCalledWith('manrope');
   });
 
-  it('offers the colours and the gradients in one row, marking a gradient in use', async () => {
+  it('offers the colours and the gradients, marking a gradient in use', async () => {
     const onGradient = vi.fn();
 
     render(
       <LetterStudio
+        step="frame"
         name="Marques"
         colour="#ff7a59"
         font={PLUS_JAKARTA_SANS_AS_STORED}
@@ -59,13 +62,10 @@ describe('LetterStudio', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Flamingo' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    expect(screen.getByRole('button', { name: 'Red' })).not.toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('radio', { name: 'Flamingo' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Red' })).not.toBeChecked();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Blaze' }));
+    await userEvent.click(screen.getByRole('radio', { name: 'Blaze' }));
 
     expect(onGradient).toHaveBeenCalledWith('#f2c94c', '#e8503a');
   });

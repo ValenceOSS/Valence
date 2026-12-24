@@ -22,12 +22,12 @@ describe('SettingChoice', () => {
       />,
     );
 
-    const trigger = screen.getByRole('button', { name: 'Files at once' });
+    const trigger = screen.getByRole('combobox', { name: 'Files at once' });
 
     expect(trigger).toHaveTextContent('One at a time');
 
     await user.click(trigger);
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Two at a time' }));
+    await user.click(await screen.findByRole('option', { name: 'Two at a time' }));
 
     expect(onSelect).toHaveBeenCalledWith('two');
   });

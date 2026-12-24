@@ -234,8 +234,8 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
 
               {standing.ownerHasPin ? (
                 <>
-                  <Card>
-                    <List>
+                  <Card padding="none">
+                    <List inset>
                       <ListRow
                         title={say('screens.householdProfiles.screenTime')}
                         description={say(
@@ -374,8 +374,8 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                         </div>
                       </Card>
 
-                      <Card title={say('common.today')}>
-                        <List>
+                      <Card title={say('common.today')} padding="none">
+                        <List inset>
                           <ListRow
                             title={
                               standing.today.state === 'bedtime' && standing.today.bedtime !== null

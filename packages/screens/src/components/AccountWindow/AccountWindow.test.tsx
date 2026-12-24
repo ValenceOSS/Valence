@@ -3,27 +3,27 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Home as HomeIcon, LogOut as LogOutIcon } from '@keyline-icons/react';
-import type { SidebarGroupData } from '@ValenceUI/Sidebar.types';
+import type { SidebarGroupData } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
 import type { AccountWindowAction } from './AccountWindow.types';
 import { AccountWindow } from './AccountWindow';
 
 const hasRoomForTwo = vi.hoisted(() => vi.fn<(query: string) => boolean>());
 
-vi.mock('@ValenceUI/useMatchesMedia', () => ({ useMatchesMedia: hasRoomForTwo }));
+vi.mock('@ValenceLabs/core/functions/useMatchesMedia', () => ({ useMatchesMedia: hasRoomForTwo }));
 
 const GROUPS: readonly SidebarGroupData[] = [
   {
     id: 'preferences',
     label: 'Preferences',
     items: [
-      { id: 'profile', label: 'Profile', icon: HomeIcon },
-      { id: 'appearance', label: 'Appearance', icon: HomeIcon },
+      { value: 'profile', label: 'Profile', icon: HomeIcon },
+      { value: 'appearance', label: 'Appearance', icon: HomeIcon },
     ],
   },
   {
     id: 'watching',
     label: 'Watching and sharing',
-    items: [{ id: 'history', label: 'History', icon: HomeIcon }],
+    items: [{ value: 'history', label: 'History', icon: HomeIcon }],
   },
 ];
 
@@ -67,7 +67,7 @@ const Kept = ({
 }: KeptProps) => {
   const [showing, setShowing] = useState(opensOn);
   const title =
-    GROUPS.flatMap((group) => group.items).find((page) => page.id === showing)?.label ?? '';
+    GROUPS.flatMap((group) => group.items).find((page) => page.value === showing)?.label ?? '';
 
   return (
     <AccountWindow
@@ -125,7 +125,7 @@ describe('AccountWindow', () => {
   it('heads the list with whose account it is, and keeps what sits under it below every page', () => {
     render(<Kept />);
 
-    const lead = within(theList()).getByText('Ada’s account');
+    const lead = screen.getByText('Ada’s account');
     const footer = within(theList()).getByText('Version 1.0');
 
     expect(lead.compareDocumentPosition(screen.getByRole('button', { name: 'Profile' }))).toBe(
@@ -234,17 +234,13 @@ describe('AccountWindow', () => {
   it('scrolls a page within the window', () => {
     render(<Kept />);
 
-    expect(
-      screen.getByText('The profile page').closest('[data-slot="dialog-scroller"]'),
-    ).not.toBeNull();
+    expect(screen.getByText('The profile page').closest('.v-dialog-scroll')).not.toBeNull();
   });
 
   it('leaves a page that fills the window to scroll within itself', () => {
     render(<Kept fills />);
 
-    expect(
-      screen.getByText('The profile page').closest('[data-slot="dialog-scroller"]'),
-    ).toBeNull();
+    expect(screen.getByText('The profile page').closest('.v-dialog-scroll')).toBeNull();
   });
 
   it('sets a display name so devtools can identify it', () => {

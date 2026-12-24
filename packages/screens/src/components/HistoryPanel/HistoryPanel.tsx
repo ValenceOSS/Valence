@@ -1,9 +1,10 @@
-import { Icon } from '@ValenceUI/Icon';
-import { Bin as BinIcon } from '@keyline-icons/react';
+import { History as HistoryIcon, Bin as BinIcon } from '@keyline-icons/react';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { useMemo, useState } from 'react';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
-import { Button } from '@ValenceUI/Button';
-import { Spinner } from '@ValenceUI/Spinner';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { forgetHistory } from '@ValenceClient/history/fetchHistory';
 import { forgetTitleInPlace } from '@ValenceClient/history/forgetTitleInPlace';
@@ -29,7 +30,7 @@ import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { HistoryRow } from '@ValenceScreens/components/HistoryPanel/components/HistoryRow/HistoryRow';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 
 const ONE_ACROSS = 100_000;
 const ROW_HEIGHT = 108;
@@ -92,7 +93,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
       .sort((one, other) => one.number - other.number)[0];
 
     if (first === undefined) {
-      notify.failed(say('common.thatBookCouldNotBeRead'));
+      failed(say('common.thatBookCouldNotBeRead'));
 
       return;
     }
@@ -116,7 +117,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
     const [watched, read] = await Promise.allSettled([forgetHistory(), forgetReading()]);
 
     if (watched.status === 'rejected' || read.status === 'rejected' || !read.value) {
-      notify.failed(say('client.history.fetchHistory.yourHistoryCouldNotBeCleared'));
+      failed(say('client.history.fetchHistory.yourHistoryCouldNotBeCleared'));
     }
 
     await cache.invalidateQueries({ queryKey: viewingQueries.history().queryKey });
@@ -125,14 +126,16 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
   };
 
   if (isReading) {
-    return <Spinner isCentered label={say('screens.historyPanel.readingYourHistory')} />;
+    return <Spinner center="area" label={say('screens.historyPanel.readingYourHistory')} />;
   }
 
   if (entries.length === 0) {
     return (
-      <p className="p-4 text-sm text-text-muted">
-        {say('screens.historyPanel.nothingYetWhatYouWatchAnd')}
-      </p>
+      <EmptyState
+        icon={HistoryIcon}
+        title={say('screens.historyPanel.nothingYetWhatYouWatchAnd')}
+        size="compact"
+      />
     );
   }
 
@@ -272,7 +275,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
         }}
       </VirtualGrid>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--surface-line)] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
         {hasMore ? (
           <Button
             variant="ghost"
@@ -284,7 +287,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
             {say('common.showMore')}
           </Button>
         ) : (
-          <p className="text-xs text-text-muted">
+          <p className="text-xs text-muted">
             {say('screens.historyPanel.viewingsAreForgottenAutomaticallyAfterA')}
           </p>
         )}

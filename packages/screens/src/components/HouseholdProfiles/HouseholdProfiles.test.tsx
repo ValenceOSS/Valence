@@ -138,7 +138,13 @@ describe('HouseholdProfiles', () => {
   it('marks the owner, the profiles with a PIN, and those that may not ask for things', async () => {
     draw();
 
-    const [dan, sam, kid] = await screen.findAllByRole('listitem');
+    const [dan, sam, kid] = await waitFor(() => {
+      const rows = [...document.querySelectorAll('.v-list-row')];
+
+      expect(rows.length).toBeGreaterThanOrEqual(3);
+
+      return rows;
+    });
 
     expect(dan).toHaveTextContent('Owner');
     expect(dan).toHaveTextContent('PIN');
@@ -167,7 +173,7 @@ describe('HouseholdProfiles', () => {
     it('can be renamed and given a PIN, but neither limited, removed nor handed on', async () => {
       const actor = draw();
 
-      const row = within((await screen.findByText('Dan')).closest('li') ?? document.body);
+      const row = within((await screen.findByText('Dan')).closest('.v-list-row') ?? document.body);
 
       expect(row.getByRole('button', { name: 'Rename Dan' })).toBeEnabled();
       expect(row.getByRole('button', { name: /^PIN for / })).toBeEnabled();
@@ -227,7 +233,7 @@ describe('HouseholdProfiles', () => {
 
   it('puts renaming, the PIN and parental controls a press away on their row', async () => {
     const actor = draw();
-    const row = within((await screen.findByText('Sam')).closest('li') ?? document.body);
+    const row = within((await screen.findByText('Sam')).closest('.v-list-row') ?? document.body);
 
     await actor.click(row.getByRole('button', { name: 'Rename Sam' }));
     expect(await screen.findByRole('dialog', { name: 'Rename Sam' })).toBeInTheDocument();
@@ -333,9 +339,12 @@ describe('HouseholdProfiles', () => {
     const actor = draw();
 
     await actor.click(
-      within((await screen.findByText('Sam')).closest('li') ?? document.body).getByRole('button', {
-        name: 'Parental controls for Sam',
-      }),
+      within((await screen.findByText('Sam')).closest('.v-list-row') ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Parental controls for Sam',
+        },
+      ),
     );
 
     const dialog = await screen.findByRole('dialog', { name: 'Parental controls' });
@@ -510,9 +519,12 @@ describe('HouseholdProfiles', () => {
     const actor = draw();
 
     await actor.click(
-      within((await screen.findByText('Sam')).closest('li') ?? document.body).getByRole('button', {
-        name: 'Remove Sam',
-      }),
+      within((await screen.findByText('Sam')).closest('.v-list-row') ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Remove Sam',
+        },
+      ),
     );
 
     const dialog = await screen.findByRole('alertdialog', { name: 'Remove Sam?' });

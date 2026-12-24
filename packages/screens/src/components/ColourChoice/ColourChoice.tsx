@@ -1,15 +1,13 @@
-import { Palette as PaletteIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { ColourPicker } from '@ValenceUI/ColourPicker';
-import { Icon } from '@ValenceUI/Icon';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
-import { cn } from '@ValenceUI/cn';
-import { inkFor } from '@ValenceClient/library/inkFor';
+import { ColourInput } from '@ValenceLabs/core/components/ColourInput/ColourInput';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { colourName } from '@ValenceClient/profiles/colourName';
-import { swatchRing } from '@ValenceScreens/components/ColourChoice/swatchRing';
 import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ColourChoiceProps } from './ColourChoice.types';
 import { say } from '@ValenceI18n/say';
+
+const CLEAR = 'transparent';
 
 /**
  * Choosing a colour: the ready ones laid out to be pressed, and one more swatch that opens a picker
@@ -26,7 +24,7 @@ import { say } from '@ValenceI18n/say';
  * @param presets - The ready colours; the profile colours where none are given.
  * @param clear - Offers no colour at all first, as a see-through swatch, where it is wanted: whether
  *   it is the one chosen, and what to tell when it is.
- * @param isCompact - Whether to show only the swatch that opens the picker.
+ * @param isCompact - Whether to show only the field that opens the picker.
  * @param className - Extra classes for the caller's own layout.
  */
 const ColourChoice = ({
@@ -38,77 +36,44 @@ const ColourChoice = ({
   isCompact = false,
   className,
 }: ColourChoiceProps) => {
-  const isOwn =
-    value !== '' &&
-    (isCompact || !presets.some((preset) => preset.toLowerCase() === value.toLowerCase()));
+  const preset = presets.find((one) => one.toLowerCase() === value.toLowerCase());
+  const chosen = clear?.isChosen === true ? CLEAR : (preset ?? null);
 
   return (
     <div className={cn('flex flex-wrap items-center gap-2.5', className)}>
-      {clear === undefined || isCompact ? null : (
-        <Button
-          variant="bare"
-          size="none"
-          label={say('common.transparent')}
-          isActive={clear.isChosen}
-          className={cn(
-            'size-8 rounded-full ring-1 ring-line',
-            'bg-[repeating-conic-gradient(var(--color-text-muted)_0_25%,transparent_0_50%)] bg-[length:10px_10px]',
-            swatchRing(clear.isChosen),
-          )}
-          onClick={clear.onChoose}
-        />
-      )}
-      {isCompact
-        ? null
-        : presets.map((preset) => (
-            <Button
-              key={preset}
-              variant="bare"
-              size="none"
-              label={colourName(preset)}
-              isActive={preset.toLowerCase() === value.toLowerCase()}
-              style={{ backgroundColor: preset }}
-              className={cn(
-                'size-8 rounded-full ring-1 ring-line',
-                swatchRing(preset.toLowerCase() === value.toLowerCase()),
-              )}
-              onClick={() => {
-                onChange(preset);
-              }}
-            />
-          ))}
+      {isCompact ? null : (
+        <RadioGroup
+          look="swatches"
+          label={label}
+          hideLabel
+          value={chosen}
+          onValueChange={(next) => {
+            if (next === CLEAR) {
+              clear?.onChoose();
 
-      <PopoverPanel
-        label={isCompact ? label : say('screens.colourChoice.customColour')}
-        side="bottom"
-        tooltipSide="top"
-        align="start"
-        triggerLook="inline"
-        trigger={
-          <span
-            className={cn(
-              'flex size-8 items-center justify-center rounded-full bg-picker-wheel',
-              swatchRing(isOwn),
-            )}
-          >
-            <span
-              style={isOwn ? { backgroundColor: value } : undefined}
-              className={cn(
-                'flex size-[1.625rem] items-center justify-center rounded-full',
-                !isOwn
-                  ? 'bg-surface-raised text-text'
-                  : inkFor(value) === 'dark'
-                    ? 'text-letter-dark'
-                    : 'text-letter-light',
-              )}
-            >
-              <Icon of={PaletteIcon} size={17} />
-            </span>
-          </span>
-        }
-      >
-        <ColourPicker label={label} value={value} onChange={onChange} />
-      </PopoverPanel>
+              return;
+            }
+
+            onChange(next);
+          }}
+        >
+          {clear === undefined ? null : (
+            <Radio value={CLEAR} label={say('common.transparent')} colour="transparent" />
+          )}
+          {presets.map((one) => (
+            <Radio key={one} value={one} label={colourName(one)} colour={one} />
+          ))}
+        </RadioGroup>
+      )}
+
+      <ColourInput
+        aria-label={isCompact ? label : say('screens.colourChoice.customColour')}
+        value={value}
+        onValueChange={onChange}
+        presets={presets}
+        size="sm"
+        className="w-36 flex-none"
+      />
     </div>
   );
 };

@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
 import { signOut } from '@ValenceClient/session/auth';
-import { notify } from '@ValenceUI/notify';
 import { somePluginContributions } from '@ValenceClient/testing/somePluginContributions';
 import { installATestClient } from '@ValenceScreens/testing/installATestClient';
 import { chooseTheLayout } from '@ValenceClient/platform/chooseTheLayout';
@@ -13,13 +12,12 @@ import { AccountDialog } from './AccountDialog';
 import type { AccountAreaProps } from '@ValenceScreens/components/AccountArea/AccountArea.types';
 import type { AccountHeadProps } from '@ValenceScreens/components/AccountDialog/components/AccountHead/AccountHead.types';
 import type * as Auth from '@ValenceClient/session/auth';
-import type * as Notify from '@ValenceUI/notify';
 
 vi.mock('@ValenceClient/platform/chooseTheLayout', () => ({ chooseTheLayout: vi.fn() }));
 
 const hasRoomForTwo = vi.hoisted(() => vi.fn<(query: string) => boolean>());
 
-vi.mock('@ValenceUI/useMatchesMedia', () => ({ useMatchesMedia: hasRoomForTwo }));
+vi.mock('@ValenceLabs/core/functions/useMatchesMedia', () => ({ useMatchesMedia: hasRoomForTwo }));
 
 vi.mock('@ValenceScreens/components/AccountArea/AccountArea', () => ({
   AccountArea: ({ panel }: Pick<AccountAreaProps, 'panel'>) => <p>{`The ${panel} page`}</p>,
@@ -46,11 +44,10 @@ vi.mock('@ValenceClient/session/auth', async (importOriginal) => ({
   signOut: vi.fn(),
 }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
+const notify = vi.hoisted(() => ({ failed: vi.fn(), say: vi.fn() }));
 
-  return { ...original, notify: { ...original.notify, failed: vi.fn(), say: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
+vi.mock('@ValenceLabs/core/components/Toast/say', () => ({ say: notify.say }));
 
 const withdrawn = vi.hoisted(() => {
   const heard: {

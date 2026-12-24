@@ -1,8 +1,10 @@
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { KeyRound as KeyIcon } from '@keyline-icons/react';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { RequestFailed } from '@ValenceClient/query/RequestFailed';
 import { useCallback, useEffect, useState } from 'react';
-import { Spinner } from '@ValenceUI/Spinner';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import {
   fetchApiKeys,
   createApiKey,
@@ -66,13 +68,13 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
   }, [made, showKeyForMilliseconds]);
 
   if (isReading) {
-    return <Spinner isCentered label={say('screens.apiKeyPanel.readingYourKeys')} size="sm" />;
+    return <Spinner center="area" label={say('screens.apiKeyPanel.readingYourKeys')} size="sm" />;
   }
 
   if (couldNotRead) {
     return (
-      <CouldNotRead
-        said={say('screens.apiKeyPanel.yourKeysCouldNotBeRead')}
+      <ErrorState
+        title={say('screens.apiKeyPanel.yourKeysCouldNotBeRead')}
         onTryAgain={() => {
           setIsReading(true);
           void read();
@@ -83,22 +85,26 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
 
   if (keys === null) {
     return (
-      <p className="p-4 text-sm text-text-muted">
-        {say('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}
-      </p>
+      <EmptyState
+        icon={KeyIcon}
+        title={say('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}
+        size="compact"
+      />
     );
   }
 
   return (
     <>
-      <ConfirmDialog
+      <AlertDialog
         title={say('screens.apiKeyPanel.revokeNameQuestion', { name: revoking?.name ?? '' })}
         detail={say('screens.apiKeyPanel.anythingUsingNameStops', { name: revoking?.name ?? '' })}
         confirmLabel={say('screens.apiKeyPanel.revokeKey')}
-        isDestructive
-        isOpen={revoking !== null}
-        onClose={() => {
-          setRevoking(null);
+        destructive
+        open={revoking !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setRevoking(null);
+          }
         }}
         onConfirm={() => {
           const key = revoking;

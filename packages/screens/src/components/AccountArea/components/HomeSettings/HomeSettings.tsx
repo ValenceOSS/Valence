@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { Switch } from '@ValenceUI/Switch';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
@@ -23,9 +23,9 @@ const HomeSettings = () => {
 
   return (
     <>
-      <PanelCard title={say('screens.accountArea.homeSettings.rows')} isFlush>
-        <SettingList isInset>
-          <SettingRow
+      <Card title={say('screens.accountArea.homeSettings.rows')} padding="none">
+        <List inset>
+          <ListRow
             title={say('screens.accountArea.profileSettings.seasonalRows')}
             description={say('screens.accountArea.short.seasonalRows')}
             info={
@@ -37,16 +37,16 @@ const HomeSettings = () => {
           >
             <Switch
               label={say('screens.accountArea.profileSettings.seasonalRows')}
-              isLabelHidden
-              isOn={isShowingSeasonal}
+              hideLabel
+              checked={isShowingSeasonal}
               disabled={profile === null}
-              onToggle={() => {
+              onCheckedChange={() => {
                 keep({ showsSeasonalRows: !isShowingSeasonal });
               }}
             />
-          </SettingRow>
-        </SettingList>
-      </PanelCard>
+          </ListRow>
+        </List>
+      </Card>
 
       {canLeaveOut ? <HomePanel /> : null}
 

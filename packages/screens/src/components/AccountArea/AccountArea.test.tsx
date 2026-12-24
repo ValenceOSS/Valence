@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { AccountArea } from './AccountArea';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
