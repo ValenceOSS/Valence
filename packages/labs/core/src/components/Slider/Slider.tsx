@@ -153,6 +153,7 @@ const Slider = (props: SliderProps) => {
       data-slim={slim || undefined}
       data-reveal={revealHandle || undefined}
       data-segmented={segmented || undefined}
+      data-previewing={(renderPreview !== undefined && pointed !== null) || undefined}
       value={value}
       min={min}
       max={max}
@@ -277,7 +278,7 @@ const Slider = (props: SliderProps) => {
               />
               {valueLabel === undefined ? null : (
                 <span
-                  className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 origin-bottom rounded-[7px] bg-primary px-[7px] py-[3px] font-sans text-[12px] leading-[1.2] font-semibold whitespace-nowrap text-on-primary tabular-nums opacity-0 [scale:0.85] [translate:-50%_0] transition-[opacity,scale] duration-[0.12s,0.18s] ease-[ease,cubic-bezier(0.23,1,0.32,1)] group-[:hover]/control:opacity-100 group-[:hover]/control:[scale:1] group-focus-visible/handle:opacity-100 group-focus-visible/handle:[scale:1] group-data-dragging/handle:opacity-100 group-data-dragging/handle:[scale:1] group-data-dragging/slider:group-not-data-active/handle:opacity-0! group-data-dragging/slider:group-not-data-active/handle:[scale:0.85]!"
+                  className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 origin-bottom rounded-[7px] bg-primary px-[7px] py-[3px] font-sans text-[12px] leading-[1.2] font-semibold whitespace-nowrap text-on-primary tabular-nums opacity-0 [scale:0.85] [translate:-50%_0] transition-[opacity,scale] duration-[0.12s,0.18s] ease-[ease,cubic-bezier(0.23,1,0.32,1)] group-[:hover]/control:opacity-100 group-[:hover]/control:[scale:1] group-data-previewing/slider:group-not-data-dragging/slider:opacity-0! group-focus-visible/handle:opacity-100 group-focus-visible/handle:[scale:1] group-data-dragging/handle:opacity-100 group-data-dragging/handle:[scale:1] group-data-dragging/slider:group-not-data-active/handle:opacity-0! group-data-dragging/slider:group-not-data-active/handle:[scale:0.85]!"
                   aria-hidden="true"
                 >
                   {valueLabel(h)}

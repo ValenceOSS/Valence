@@ -632,7 +632,7 @@ const PlayerControls = ({
           showRemaining: say('screens.videoPlayer.playerControls.showTheTimeRemaining'),
           showPlayed: say('screens.videoPlayer.playerControls.showTheTimePlayed'),
         }}
-        className="static bg-none p-0"
+        className="static p-0 [background:none]"
         actions={
           <>
             {shuffle === undefined ? null : (

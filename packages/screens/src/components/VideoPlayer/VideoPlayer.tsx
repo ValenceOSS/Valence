@@ -3312,7 +3312,7 @@ const VideoPlayer = ({
               'z-40 pt-[calc(1rem+env(safe-area-inset-top,0px))] ps-[calc(1rem+env(safe-area-inset-left,0px))] pe-[calc(1rem+env(safe-area-inset-right,0px))]',
               isBarUp ? '' : '[&_*]:pointer-events-none',
             )
-          : 'static bg-none p-0 text-text'
+          : 'static p-0 [background:none] text-text'
       }
     />
   );

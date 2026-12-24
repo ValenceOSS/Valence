@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_CAPTION_STYLE } from '@ValenceClient/playback/captionStyle';
@@ -238,7 +238,7 @@ describe('PlayerControls', () => {
 
     expect(await screen.findByRole('menuitemradio', { name: '150%' })).toBeChecked();
 
-    await user.click(screen.getByRole('menuitemradio', { name: '200%' }));
+    fireEvent.click(screen.getByRole('menuitemradio', { name: '200%' }));
 
     expect(onHdrBrightnessChange).toHaveBeenCalledWith(2);
   });
@@ -349,7 +349,7 @@ describe('PlayerControls', () => {
     draw({ boost: 1, onBoostChange });
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     await user.click(await screen.findByRole('menuitem', { name: /Volume boost/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: '2x' }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: '2x' }));
 
     expect(onBoostChange).toHaveBeenCalledWith(2);
   });
@@ -370,7 +370,7 @@ describe('PlayerControls', () => {
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     await user.click(await screen.findByRole('menuitem', { name: /Playback speed/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: '0.5x' }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: '0.5x' }));
 
     expect(props.onPlaybackRateChange).toHaveBeenCalledWith(0.5);
   });
@@ -402,7 +402,7 @@ describe('PlayerControls', () => {
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     await user.click(await screen.findByRole('menuitem', { name: /Subtitles\/CC/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: /English/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: /English/ }));
 
     expect(props.onSubtitleChange).toHaveBeenCalledWith('en');
   });
@@ -466,7 +466,7 @@ describe('PlayerControls', () => {
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     await user.click(await screen.findByRole('menuitem', { name: /Audio track/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'English · 6ch · ac3' }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'English · 6ch · ac3' }));
 
     expect(props.onAudioChange).toHaveBeenCalledWith(2);
   });
@@ -561,7 +561,7 @@ describe('PlayerControls', () => {
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: /720p/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: /720p/ }));
 
     expect(props.onQualityChange).toHaveBeenCalledWith('720p');
   });
@@ -589,7 +589,7 @@ describe('PlayerControls', () => {
     expect(screen.getByRole('menuitemradio', { name: /480p/ })).toBeEnabled();
     expect(screen.getByRole('menuitemradio', { name: /^Auto/ })).toBeEnabled();
 
-    await user.click(screen.getByRole('menuitemradio', { name: /1080p/ }));
+    fireEvent.click(screen.getByRole('menuitemradio', { name: /1080p/ }));
 
     expect(props.onQualityChange).not.toHaveBeenCalled();
   });
@@ -611,7 +611,7 @@ describe('PlayerControls', () => {
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Original' }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Original' }));
 
     expect(props.onQualityChange).toHaveBeenCalledWith('original');
   });

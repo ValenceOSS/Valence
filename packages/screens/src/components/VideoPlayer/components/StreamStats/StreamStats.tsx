@@ -92,7 +92,7 @@ const StreamStats = ({
   return (
     <section
       aria-label={say('common.statsForNerds')}
-      className="pointer-events-auto rounded-2xl border border-(--glass-edge) bg-(--glass-fill) backdrop-blur-[18px] backdrop-saturate-160 [box-shadow:var(--glass-shadow)] [color-scheme:dark] max-h-[calc(100svh-11rem)] w-full max-w-lg overflow-y-auto overscroll-contain p-3 text-xs text-(--player-ink)"
+      className="pointer-events-auto rounded-2xl border border-border bg-surface shadow-xl max-h-[calc(100svh-11rem)] w-full max-w-lg overflow-y-auto overscroll-contain p-3 text-xs text-text"
     >
       <header
         onPointerDown={(event) => {
@@ -110,15 +110,13 @@ const StreamStats = ({
       >
         <span className="flex min-w-0 items-center gap-2">
           {onGrab === undefined ? null : (
-            <span className="shrink-0 text-(--player-ink-soft)">
+            <span className="shrink-0 text-muted">
               <Icon of={GripIcon} size={16} />
             </span>
           )}
           <span className="flex min-w-0 flex-col">
             <h3 className="text-sm font-medium tracking-tight">{say('common.statsForNerds')}</h3>
-            <span className="truncate text-[0.6875rem] text-(--player-ink-soft)">
-              {media.title}
-            </span>
+            <span className="truncate text-[0.6875rem] text-muted">{media.title}</span>
           </span>
         </span>
 

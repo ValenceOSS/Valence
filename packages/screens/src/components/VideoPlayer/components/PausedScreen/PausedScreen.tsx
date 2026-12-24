@@ -85,7 +85,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
             transition: { duration: prefersReducedMotion === true ? 0.2 : 0.5, ease: 'easeOut' },
           }}
           exit={{ opacity: 0, transition: { duration: 0.2, ease: 'easeOut' } }}
-          className={`${asking === undefined ? 'pointer-events-none ' : ''}absolute inset-0 z-30 flex flex-col justify-end bg-[radial-gradient(120%_90%_at_0%_100%,color-mix(in_oklab,var(--color-shade)_85%,transparent),color-mix(in_oklab,var(--color-shade)_55%,transparent)_45%,color-mix(in_oklab,var(--color-shade)_25%,transparent))] px-[clamp(1.5rem,7vw,7rem)] pb-[clamp(2rem,12vh,7rem)] text-(--player-ink)`}
+          className={`${asking === undefined ? 'pointer-events-none ' : ''}absolute inset-0 z-30 flex flex-col justify-end bg-[radial-gradient(120%_90%_at_0%_100%,color-mix(in_oklab,var(--color-void)_92%,transparent),color-mix(in_oklab,var(--color-void)_72%,transparent)_45%,color-mix(in_oklab,var(--color-void)_50%,transparent))] px-[clamp(1.5rem,7vw,7rem)] pb-[clamp(2rem,12vh,7rem)] text-(--player-ink)`}
         >
           <div className="flex max-w-2xl flex-col items-start gap-3">
             <motion.span
