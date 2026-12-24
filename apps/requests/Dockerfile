@@ -28,55 +28,44 @@ RUN if grep -Eo "from ?[\"']@Valence[A-Za-z]+/[^\"']+" apps/requests/dist/*.js; 
       echo "unbundled path alias in apps/requests/dist; copy its package into the build stage" >&2; exit 1; \
     fi
 
-# The browser that gets indexers past Cloudflare's check, Camoufox, at a release chosen here rather
-# than the newest one. camoufox-js fetches the newest release it allows, and allows every one, so a
-# Camoufox release the library does not yet understand stops the browser starting in every image built
-# after it, as 156 did. A newer release goes in once the camoufox-js pinned in package.json starts one.
-# It always passes for Firefox on Linux, which is what the traffic underneath it shows anyway, and
-# never looks up where it is, so the fonts it would need to pass for Windows or a Mac and the map of
-# addresses to places are left out. The uBlock Origin camoufox-js adds to it is pinned the same way,
-# since camoufox-js fetches whichever is newest. `pnpm --filter @valence/requests browser` reads both
-# pins from here, so development runs the same browser.
+# The browser that gets indexers past Cloudflare's check, Camoucat, at the release the camoucat package
+# in package.json is paired with: a test fails when the two differ. It brings its own uBlock Origin,
+# covered by the same checksum. It always passes for Firefox on Linux, which is what the traffic
+# underneath it shows anyway, so only the fonts Linux alone uses are kept: every other folder also holds
+# fonts of Windows or a Mac, and together they are most of the download.
 FROM node:24.21.0-bookworm-slim AS browser
 ARG TARGETARCH
-ARG CAMOUFOX_VERSION=152.0.4
-ARG CAMOUFOX_RELEASE=beta.30
-ARG UBLOCK_ORIGIN_URL=https://addons.mozilla.org/firefox/downloads/file/5034826/ublock_origin-1.75.0.xpi
-ARG UBLOCK_ORIGIN_SHA256=5b74415860456370644bd80f16125e865b0e6c356bb5dfcfb84069967eaa5287
+ARG CAMOUCAT_VERSION=159.0
+ARG CAMOUCAT_RELEASE=beta.48
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl unzip \
  && rm -rf /var/lib/apt/lists/*
 RUN case "$TARGETARCH" in \
-      amd64) arch=x86_64; sum=5720d45b894ce1770543de024c6f10d514b38be560fa2dc3226b3d8586caf672 ;; \
-      arm64) arch=arm64; sum=60447260af8bebdb0ec3f2aa72f687b879e5598367303de2e3fdbc7a5be8c124 ;; \
-      *) echo "Camoufox has no Linux build for $TARGETARCH" >&2; exit 1 ;; \
+      amd64) arch=x86_64; sum=712e6b1c7485e040ac12b37444730c59623b79276260b99bb7c77295ac6d170b ;; \
+      arm64) arch=arm64; sum=c3e1fb4aa9106180140fdda723c061e6f193aee0ad8a07e5f27000ede421955a ;; \
+      *) echo "Camoucat has no Linux build for $TARGETARCH" >&2; exit 1 ;; \
     esac \
- && curl -fsSL -o /tmp/camoufox.zip \
-      "https://github.com/daijro/camoufox/releases/download/v$CAMOUFOX_VERSION-$CAMOUFOX_RELEASE/camoufox-$CAMOUFOX_VERSION-$CAMOUFOX_RELEASE-lin.$arch.zip" \
- && echo "$sum  /tmp/camoufox.zip" | sha256sum -c - \
- && unzip -q /tmp/camoufox.zip -d /opt/camoufox \
- && rm -rf /tmp/camoufox.zip /opt/camoufox/fonts/windows /opt/camoufox/fonts/macos /opt/camoufox/GeoLite2-City.mmdb \
- && printf '{"version":"%s","release":"%s"}' "$CAMOUFOX_VERSION" "$CAMOUFOX_RELEASE" > /opt/camoufox/version.json \
- && chmod -R 755 /opt/camoufox
-RUN curl -fsSL -o /tmp/ublock-origin.xpi "$UBLOCK_ORIGIN_URL" \
- && echo "$UBLOCK_ORIGIN_SHA256  /tmp/ublock-origin.xpi" | sha256sum -c - \
- && mkdir -p /opt/camoufox/addons \
- && unzip -q /tmp/ublock-origin.xpi -d /opt/camoufox/addons/UBO \
- && rm /tmp/ublock-origin.xpi \
- && chmod -R 755 /opt/camoufox/addons
+ && curl -fsSL -o /tmp/camoucat.zip \
+      "https://github.com/daijro/camoucat/releases/download/v$CAMOUCAT_VERSION-$CAMOUCAT_RELEASE/camoucat-$CAMOUCAT_VERSION-$CAMOUCAT_RELEASE-lin.$arch.zip" \
+ && echo "$sum  /tmp/camoucat.zip" | sha256sum -c - \
+ && unzip -q /tmp/camoucat.zip -d /opt/camoucat -x 'fonts/LM/*' 'fonts/LMW/*' 'fonts/LW/*' 'fonts/M/*' 'fonts/MW/*' 'fonts/W/*' \
+ && rm /tmp/camoucat.zip \
+ && test -d /opt/camoucat/fonts/L \
+ && printf '{"version":"%s","build":"%s"}' "$CAMOUCAT_VERSION" "$CAMOUCAT_RELEASE" > /opt/camoucat/version.json \
+ && chmod -R 755 /opt/camoucat
 
 FROM node:24.21.0-bookworm-slim AS runtime
 
-# What Firefox needs to run without a screen: the browser that gets indexers past Cloudflare's
-# check lives in this service rather than in a container of its own. And tini, to stand first in
-# the container: every time the browser closes, Firefox's helper processes outlive it, pass to
-# whatever runs first, and wait there to be reaped. Node never reaps them, so they piled up four
-# per browser, over three hundred a day on a busy server, each holding a process id the container
-# would one day run out of.
+# What Firefox needs, and Xvfb, the virtual screen it draws on: Cloudflare's check turns away a
+# browser running without one. The browser lives in this service rather than in a container of its
+# own. And tini, to stand first in the container: every time the browser closes, Firefox's helper
+# processes outlive it, pass to whatever runs first, and wait there to be reaped. Node never reaps
+# them, so they piled up four per browser, over three hundred a day on a busy server, each holding a
+# process id the container would one day run out of.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       ca-certificates libgtk-3-0 libx11-xcb1 libasound2 libdbus-glib-1-2 libxt6 libxtst6 libpci3 \
-      tini \
+      tini xvfb \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -92,15 +81,21 @@ COPY packages/plugin-sdk ./packages/plugin-sdk
 COPY apps/requests/package.json ./apps/requests/package.json
 RUN pnpm install --frozen-lockfile --prod --ignore-scripts --filter @valence/requests...
 
-# The browser and its addon, in the image so that nothing waits on a download.
-ENV CAMOUFOX_INSTALL_DIR=/opt/camoufox
-COPY --from=browser /opt/camoufox /opt/camoufox
+# The browser, in the image so that nothing waits on a download, and named outright so that camoucat
+# never looks for another one or fetches it. What camoucat writes as it starts the browser goes under
+# /tmp: it settles on a folder when it is loaded, before the service stops being root, and would
+# otherwise pick one in root's home that the user it becomes cannot write to. DO_NOT_TRACK keeps off
+# the telemetry the package carries.
+ENV CAMOUCAT_EXECUTABLE_PATH=/opt/camoucat/camoucat-bin \
+    CAMOUCAT_FPGEN_DATA=/opt/camoucat-fingerprints \
+    XDG_CACHE_HOME=/tmp/.cache \
+    DO_NOT_TRACK=1
+COPY --from=browser /opt/camoucat /opt/camoucat
 
-# Camoufox opens a SQLite file every time it starts, through better-sqlite3's compiled module, and
-# the install above runs no scripts to build one. The version pinned in pnpm-workspace.yaml carries
-# its own. Loading it here, as camoufox-js does, fails the build rather than the first Cloudflare
-# check if a version without one is ever pinned again.
-RUN node -e "const camoufox = require('node:fs').realpathSync('/app/apps/requests/node_modules/camoufox-js/package.json'); new (require('node:module').createRequire(camoufox)('better-sqlite3'))(':memory:').close()"
+# The model camoucat draws the browser's fingerprint from. It downloads this the first time a browser
+# starts, checked against a checksum of its own, so it is fetched here, with the same code, instead.
+RUN node -e "const { createRequire } = require('node:module'); const camoucat = require('node:fs').realpathSync('/app/apps/requests/node_modules/camoucat/package.json'); const core = createRequire(camoucat).resolve('camoucore'); import(createRequire(core).resolve('fpgen-js')).then(({ ensureModel }) => ensureModel({ dir: process.env.CAMOUCAT_FPGEN_DATA }))" \
+ && chmod -R a+rX "$CAMOUCAT_FPGEN_DATA"
 
 COPY apps/requests/drizzle/postgres ./apps/requests/drizzle/postgres
 COPY apps/requests/drizzle/mysql ./apps/requests/drizzle/mysql

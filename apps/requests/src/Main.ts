@@ -8,7 +8,7 @@ import { databaseConnectionOf } from '@ValenceDatabase/databaseConnectionOf';
 import { checkDialect } from '@ValenceDatabase/checkDialect';
 import { join } from 'node:path';
 import { serve } from '@hono/node-server';
-import { Camoufox } from 'camoufox-js';
+import { Camoucat } from 'camoucat';
 import { sql } from 'drizzle-orm';
 import { createApp } from '@ValenceRequests/App';
 import { applyMigrations } from '#dialect/applyMigrations';
@@ -167,8 +167,8 @@ const browser = createBrowserKeeper({
   launch: solverWatch.starting(() => {
     log('Starting the browser that gets past Cloudflare’s check.');
 
-    return Camoufox({
-      headless: true,
+    return Camoucat({
+      headless: process.platform === 'linux' ? 'virtual' : true,
       os: 'linux',
       humanize: true,
       disable_coop: true,

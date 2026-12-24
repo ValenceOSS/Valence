@@ -181,8 +181,8 @@ set these on the requests service:
 | `DEFINITIONS_PATH`       | `definitions/v11`   |
 
 Some sites answer with Cloudflare's browser check rather than their pages. The
-requests service gets past it itself, with a headless Firefox built into its
-image — about 200 MB more to download — so there is nothing to set up. The
+requests service gets past it itself, with a Firefox built into its image —
+about 470 MB of the download — so there is nothing to set up. The
 browser starts only the first time a site answers with the check, that site's
 later requests are made from inside it, and it closes itself when no site has
 used it for about ten minutes. A site whose Cloudflare refuses your address
