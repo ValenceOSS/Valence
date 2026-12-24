@@ -381,6 +381,21 @@ ${SEARCH}`;
       );
     });
 
+    it('leaves a site alone that says it is asked too much, rather than logging in to it again', async () => {
+      const { engine, asked } = standUp(
+        LOGIN,
+        () => ({ status: 429, headers: [['retry-after', '120']] }),
+        {},
+        { cookies: { sid: 'x' }, userAgent: null },
+      );
+
+      await expect(engine.search({ query: 'dune' }, [])).rejects.toMatchObject({
+        message: 'The site returned 429',
+        pause: { ms: 120_000, isExact: true },
+      });
+      expect(asked).toHaveLength(1);
+    });
+
     it('says so where the site asks to log in again after logging in', async () => {
       const stubborn: Site = (url) =>
         url.pathname === '/takelogin.php'

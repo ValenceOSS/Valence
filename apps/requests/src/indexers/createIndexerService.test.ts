@@ -712,6 +712,18 @@ describe('createIndexerService', () => {
     );
   });
 
+  it('keeps a rest already set when a failure without one of its own follows', async () => {
+    const restsUntil = new Date(NOW.getTime() + 60_000).toISOString();
+    const { service, store } = aService(
+      [anIndexer({ failures: 1, restsUntil })],
+      aClient({ capabilities: new IndexerFailure(sayVerbatim('The site returned 500')) }),
+    );
+
+    await service.test(anIndexer().id);
+
+    expect(await store.find(anIndexer().id)).toMatchObject({ failures: 2, restsUntil });
+  });
+
   it('ends a rest when a test passes, or when somebody switches it off and on', async () => {
     const paused = anIndexer({
       failures: 1,

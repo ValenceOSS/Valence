@@ -93,6 +93,23 @@ describe('describeIndexerState', () => {
     );
   });
 
+  it('says until when searches skip one resting after several failures', () => {
+    const described = describeIndexerState(
+      {
+        ...AN_INDEXER,
+        failures: 5,
+        turnedOffBecause: sayVerbatim('Resting after 5 failures in a row: Timed out.'),
+        restsUntil: '2026-12-24T12:05:00.000Z',
+      },
+      Date.parse('2026-12-24T12:00:00.000Z'),
+    );
+
+    expect(described.label).toBe('Resting');
+    expect(described.detail).toMatch(
+      /^Resting after 5 failures in a row: Timed out\. Searches skip it until .+\.$/u,
+    );
+  });
+
   it('says one somebody switched off is off', () => {
     expect(describeIndexerState({ ...AN_INDEXER, isEnabled: false }).label).toBe('Off');
   });

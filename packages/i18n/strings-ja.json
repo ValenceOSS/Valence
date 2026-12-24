@@ -35581,6 +35581,11 @@
     "context": "Under an indexer that has just failed and is being left alone for a while, in Requests › Indexers. {problem} is why it failed, without a full stop; {when} is a date and time, such as Dec 24, 2026, 9:38 PM."
   },
   {
+    "handler": "screens.indexersPanel.describeIndexerState.reasonSkippedUntilWhen",
+    "text": "{reason} Searches skip it until {when}.",
+    "context": "Under an indexer resting after several failures in a row, in Requests › Indexers. {reason} is one or more whole sentences saying why, each with its full stop; {when} is a date and time, such as Dec 24, 2026, 9:38 PM."
+  },
+  {
     "handler": "screens.indexersPanel.describeIndexerState.resting",
     "text": "休止中",
     "context": "The badge on an indexer in Requests › Indexers that failed several times in a row and is skipped for a while before it's tried again on its own."

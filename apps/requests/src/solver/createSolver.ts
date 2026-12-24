@@ -213,7 +213,9 @@ const createSolver = <A extends Agent>({
       const failed = failedChecks.get(hostname);
 
       if (failed !== undefined && ticket <= failed.upTo) {
-        return Promise.reject(new IndexerFailure(failed.failure.said, failed.failure.problemCode));
+        const { said, problemCode, pause } = failed.failure;
+
+        return Promise.reject(new IndexerFailure(said, problemCode, pause));
       }
 
       return noted(

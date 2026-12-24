@@ -136,6 +136,23 @@ describe('describeRequestsSolver', () => {
     ).toMatch(/^Last failed .+: Timed out\.$/u);
   });
 
+  it('is online once a site gets through, however long after a failure an older service still holds', () => {
+    const { lastFailedSite: _, ...older } = SOLVER_NOT_USED;
+
+    expect(
+      describeRequestsSolver(
+        hearing({
+          ...older,
+          passed: 1,
+          failed: 1,
+          lastFailedAt: '2026-09-28T08:00:00.000Z',
+          lastPassedAt: '2026-09-28T11:30:00.000Z',
+          problem: sayVerbatim('Timed out'),
+        }),
+      ),
+    ).toMatchObject({ label: 'Online', tone: 'success' });
+  });
+
   it('calls an open browser working', () => {
     expect(
       describeRequestsSolver(

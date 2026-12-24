@@ -142,7 +142,7 @@ const createCardigannIndexer = ({
       await wait();
     }
 
-    return client.send(request, {
+    const response = await client.send(request, {
       session,
       encoding: definition.encoding,
       timeoutSeconds,
@@ -151,6 +151,18 @@ const createCardigannIndexer = ({
       trustedHosts: [new URL(siteLink).host],
       isTheSite,
     });
+
+    if (response.status === 429) {
+      throw new IndexerFailure(
+        saying('requests.cardigann.cardigannIndexer.theSiteAnsweredStatus', {
+          status: response.status.toString(),
+        }),
+        null,
+        pauseAskedFor(response.retryAfter, now()),
+      );
+    }
+
+    return response;
   };
 
   const headersFor = (variables: Record<string, TemplateValue>, block: Record<string, string>) =>
@@ -479,8 +491,6 @@ const createCardigannIndexer = ({
           saying('requests.cardigann.cardigannIndexer.theSiteAnsweredStatus', {
             status: response.status.toString(),
           }),
-          null,
-          response.status === 429 ? pauseAskedFor(response.retryAfter, now()) : null,
         );
       }
 

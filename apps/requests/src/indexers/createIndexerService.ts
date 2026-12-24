@@ -228,7 +228,7 @@ const createIndexerService = ({
       lastProblem: problem,
       lastProblemCode: problemCode,
       lastFailedAt: new Date(at).toISOString(),
-      restsUntil: rest === null ? null : new Date(at + rest).toISOString(),
+      ...(rest === null ? {} : { restsUntil: new Date(at + rest).toISOString() }),
       ...(failures >= turnOffAfter
         ? {
             turnedOffBecause: saying(

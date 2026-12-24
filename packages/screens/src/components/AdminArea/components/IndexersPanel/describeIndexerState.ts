@@ -7,19 +7,31 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * Says how an indexer is, as a badge and the line beneath it: resting after failing too often, and
- * why, switched off by somebody, failing and why, and until when searches skip it where they do,
- * online, or never tried.
+ * why, switched off by somebody, failing and why, online, or never tried. Where searches are
+ * skipping it for now, the line says until when.
  *
  * @param indexer - The indexer.
  * @param now - The time now, in milliseconds.
  * @returns The badge's words and tone, and the reason where there is one.
  */
 const describeIndexerState = (indexer: Indexer, now: number = Date.now()): StateBadge => {
+  const restsUntil = indexer.restsUntil ?? null;
+  const skippedUntil =
+    restsUntil !== null && Date.parse(restsUntil) > now ? saidWhen(restsUntil) : null;
+
   if (indexer.turnedOffBecause !== null) {
+    const reason = sayAgain(indexer.turnedOffBecause);
+
     return {
       label: say('screens.indexersPanel.describeIndexerState.resting'),
       tone: 'danger',
-      detail: sayAgain(indexer.turnedOffBecause),
+      detail:
+        skippedUntil === null
+          ? reason
+          : say('screens.indexersPanel.describeIndexerState.reasonSkippedUntilWhen', {
+              reason,
+              when: skippedUntil,
+            }),
       help: docsFor(indexer.lastProblemCode),
     };
   }
@@ -29,9 +41,6 @@ const describeIndexerState = (indexer: Indexer, now: number = Date.now()): State
   }
 
   if (indexer.failures > 0) {
-    const restsUntil = indexer.restsUntil ?? null;
-    const skippedUntil =
-      restsUntil !== null && Date.parse(restsUntil) > now ? saidWhen(restsUntil) : null;
     const problem = indexer.lastProblem === null ? null : sayAgain(indexer.lastProblem);
 
     return {
