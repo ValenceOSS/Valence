@@ -8,7 +8,10 @@ const PER_PAGE = 24;
 const FileSchema = z.object({ url: z.string().url() });
 
 const SizeSchema = z.object({
-  gif: FileSchema.extend({ width: z.number().int().positive(), height: z.number().int().positive() }),
+  gif: FileSchema.extend({
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+  }),
   webp: FileSchema,
   jpg: FileSchema,
 });
@@ -29,7 +32,13 @@ const PageSchema = z.object({
 const CategoriesSchema = z.object({
   data: z.object({
     categories: z
-      .array(z.object({ category: z.string().min(1), query: z.string().min(1), preview_url: z.string().url() }))
+      .array(
+        z.object({
+          category: z.string().min(1),
+          query: z.string().min(1),
+          preview_url: z.string().url(),
+        }),
+      )
       .catch([]),
   }),
 });

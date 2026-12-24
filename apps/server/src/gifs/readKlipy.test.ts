@@ -16,7 +16,9 @@ const SIZE = {
  */
 const answering = (body: object, ok = true) =>
   vi.fn((url: string) =>
-    Promise.resolve(new Response(JSON.stringify(body), { status: ok ? 200 : 403, headers: { 'x-url': url } })),
+    Promise.resolve(
+      new Response(JSON.stringify(body), { status: ok ? 200 : 403, headers: { 'x-url': url } }),
+    ),
   );
 
 describe('readKlipy', () => {
@@ -68,7 +70,9 @@ describe('readKlipy', () => {
   it('reads the categories to start from', async () => {
     const fetchImpl = answering({
       data: {
-        categories: [{ category: 'hello', query: 'hello', preview_url: 'https://static.klipy.com/h.gif' }],
+        categories: [
+          { category: 'hello', query: 'hello', preview_url: 'https://static.klipy.com/h.gif' },
+        ],
       },
     });
 

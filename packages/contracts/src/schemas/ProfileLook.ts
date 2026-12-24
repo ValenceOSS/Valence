@@ -26,9 +26,9 @@ const NameStyleSchema = z.object({
 const ProfileThemeSchema = z.object({ from: HexSchema, to: HexSchema });
 
 const ProfileLookSchema = z.object({
-  border: ProfileBorderSchema.nullable().catch(null).default(null),
-  nameStyle: NameStyleSchema.nullable().catch(null).default(null),
-  theme: ProfileThemeSchema.nullable().catch(null).default(null),
+  border: ProfileBorderSchema.nullable().default(null),
+  nameStyle: NameStyleSchema.nullable().default(null),
+  theme: ProfileThemeSchema.nullable().default(null),
 });
 
 const PLAIN_LOOK = { border: null, nameStyle: null, theme: null } as const;

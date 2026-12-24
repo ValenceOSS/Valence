@@ -1,5 +1,6 @@
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { ProfileLookSchema } from '@ValenceContracts/schemas/ProfileLook';
+import { PLAIN_LOOK } from '@ValenceContracts/schemas/ProfileLook';
+import { readStoredLook } from '@ValenceServer/profiles/readStoredLook';
 import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { SpokenLanguageSchema } from '@ValenceContracts/schemas/SpokenLanguage';
@@ -159,7 +160,7 @@ const toProfile = (row: ProfileRow): ViewerProfile => ({
   hidesExplicitMusic: row.hidesExplicitMusic,
   mayJoinParties: row.mayJoinParties,
   mayChangeSettings: row.mayChangeSettings,
-  ...(row.profileLook === null ? {} : { look: ProfileLookSchema.parse(row.profileLook) }),
+  ...(row.profileLook === null ? {} : { look: readStoredLook(row.profileLook) ?? PLAIN_LOOK }),
   createdAt: row.createdAt.toISOString(),
   updatedAt: row.updatedAt.toISOString(),
 });

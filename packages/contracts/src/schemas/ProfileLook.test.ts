@@ -18,13 +18,11 @@ describe('how a profile looks beyond its picture', () => {
     expect(look.theme?.to).toBe('#e86a85');
   });
 
-  it('forgets a part it cannot read rather than the whole look', () => {
-    const look = ProfileLookSchema.parse({
-      border: { kind: 'sparkles', colour: '#ffffff', to: '#ffffff' },
-      theme: { from: '#000000', to: '#ffffff' },
-    });
-
-    expect(look.border).toBeNull();
-    expect(look.theme).toEqual({ from: '#000000', to: '#ffffff' });
+  it('turns away a part it cannot read', () => {
+    expect(
+      ProfileLookSchema.safeParse({
+        border: { kind: 'sparkles', colour: '#ffffff', to: '#ffffff' },
+      }).success,
+    ).toBe(false);
   });
 });
