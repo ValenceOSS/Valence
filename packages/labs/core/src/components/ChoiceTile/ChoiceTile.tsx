@@ -3,6 +3,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { choiceTileStyles } from './choiceTileStyles';
+import { tileBadgeStyles } from './tileBadgeStyles';
 import type { ChoiceTileProps } from './ChoiceTile.types';
 
 /**
@@ -61,11 +62,15 @@ const ChoiceTile = ({
         <span
           aria-hidden
           className={cn(
-            'flex flex-col items-center gap-2 text-center text-sm font-semibold',
+            'flex flex-col items-center gap-2.5 text-center text-sm font-semibold',
             backdrop === undefined ? 'text-text' : 'text-mist',
           )}
         >
-          {icon === undefined ? null : <Icon of={icon} size={22} />}
+          {icon === undefined ? null : (
+            <span className={tileBadgeStyles()}>
+              <Icon of={icon} size={22} />
+            </span>
+          )}
           {showsLabel ? label : null}
         </span>
       )}

@@ -77,4 +77,16 @@ describe('Radio', () => {
     expect(screen.getByRole('radio', { name: 'Warm' })).not.toBeChecked();
     expect(screen.getByText('Warm')).toHaveAttribute('aria-hidden', 'true');
   });
+  it('draws a picture with no frame, marking only the chosen one with a check', () => {
+    const { container } = render(
+      <RadioGroup label="Border" look="pictures" value="ring">
+        <Radio value="none" label="None" picture={<img alt="" src="/face.png" />} />
+        <Radio value="ring" label="Ring" picture={<img alt="" src="/face.png" />} />
+      </RadioGroup>,
+    );
+    expect(screen.getByRole('radio', { name: 'Ring' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'None' })).not.toBeChecked();
+    expect(container.querySelectorAll('.v-radio-picture')).toHaveLength(2);
+    expect(container.querySelector('.v-radio-picture-check[data-checked]')).not.toBeNull();
+  });
 });

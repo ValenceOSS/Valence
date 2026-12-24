@@ -109,10 +109,15 @@ const GifPicker = ({
                 onClick={() => {
                   onPick(gif);
                 }}
-                className="[corner-shape:round] block w-full break-inside-avoid overflow-hidden rounded-[calc(20px*var(--round))] bg-wash transition-transform duration-(--bounce-dur) ease-(--bounce-ease) focus-visible:[outline:var(--focus-ring)] active:scale-[0.97]"
+                className="[corner-shape:round] relative block w-full break-inside-avoid overflow-hidden rounded-[calc(20px*var(--round))] bg-wash transition-transform duration-(--bounce-dur) ease-(--bounce-ease) focus-visible:[outline:var(--focus-ring)] active:scale-[0.97]"
                 style={{ aspectRatio: `${String(gif.width)} / ${String(gif.height)}` }}
               >
-                <img alt="" loading="lazy" src={gif.moving} className="size-full object-cover" />
+                <img
+                  alt=""
+                  loading="lazy"
+                  src={gif.moving}
+                  className="absolute inset-0 size-full object-cover"
+                />
               </Button>
             ))}
 

@@ -1,5 +1,7 @@
 import { Monitor, Smartphone, Tv } from '@keyline-icons/react';
 import { useState } from 'react';
+import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { AvatarBorder } from '@ValenceLabs/core/components/AvatarBorder/AvatarBorder';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
@@ -131,6 +133,28 @@ const RadioGroupPage = () => {
             ))}
           </RadioGroup>
         </Demo>
+        <Demo title="Pictures" wide>
+          <RadioGroup label="Border" look="pictures" defaultValue="glow" className="max-w-xs">
+            {(['ring', 'gradient', 'glow', 'dashed', 'double'] as const).map((kind) => (
+              <Radio
+                key={kind}
+                value={kind}
+                label={kind[0]?.toUpperCase() + kind.slice(1)}
+                picture={
+                  <AvatarBorder kind={kind} colour="#e86a85" to="#8b5ce8" className="size-14">
+                    <Avatar
+                      name="Marques"
+                      src="/art/interstellar-poster-w640.webp"
+                      size="lg"
+                      className="size-full"
+                    />
+                  </AvatarBorder>
+                }
+              />
+            ))}
+          </RadioGroup>
+        </Demo>
+
         <Demo title="In a form">
           <Form onFormSubmit={(v) => setSent(String(v.speed))}>
             <Field

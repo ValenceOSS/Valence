@@ -15,6 +15,8 @@ import '@ValenceLabs/core/components/Input/input.css';
 import './file-input.css';
 import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
 import { ButtonSpinner } from '@ValenceLabs/core/components/Button/components/ButtonSpinner/ButtonSpinner';
+import { choiceTileStyles } from '@ValenceLabs/core/components/ChoiceTile/choiceTileStyles';
+import { tileBadgeStyles } from '@ValenceLabs/core/components/ChoiceTile/tileBadgeStyles';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { inputStyles } from '@ValenceLabs/core/components/Input/inputStyles';
 import { inputIconStyles } from '@ValenceLabs/core/components/Input/inputIconStyles';
@@ -206,6 +208,36 @@ const FileInput = ({
         })}
       </ul>
     );
+  if (look === 'tile') {
+    const Icon = icon ?? CloudUpload;
+    return (
+      <label
+        className={cn(
+          choiceTileStyles(),
+          'v-file-tile cursor-pointer content-center gap-2.5 text-center text-sm font-semibold has-[.v-file-native:focus-visible]:outline-offset-(--focus-offset) has-[.v-file-native:focus-visible]:[outline:var(--focus-ring)] data-over:bg-wash-hover data-over:[box-shadow:inset_0_0_0_1.5px_var(--color-accent)] data-disabled:cursor-not-allowed data-disabled:opacity-40 [&&[data-busy]]:cursor-progress',
+          className,
+        )}
+        data-over={over || undefined}
+        data-disabled={disabled || undefined}
+        data-busy={uploading || undefined}
+        aria-busy={uploading || undefined}
+        {...drag}
+      >
+        {control}
+        <span
+          className={cn(tileBadgeStyles(), '[.v-file-tile[data-over]_&]:[transform:scale(1.12)]')}
+          aria-hidden="true"
+        >
+          {uploading ? (
+            <Spinner label={uploadingText} progress={progress} />
+          ) : (
+            <Icon className="size-[22px]" aria-hidden="true" />
+          )}
+        </span>
+        <span>{uploading ? uploadingText : children}</span>
+      </label>
+    );
+  }
   if (look === 'drop') {
     const Icon = icon ?? CloudUpload;
     return (

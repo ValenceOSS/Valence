@@ -25,12 +25,13 @@ import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/
 import { inputStyles } from '@ValenceLabs/core/components/Input/inputStyles';
 import { inputControlStyles } from '@ValenceLabs/core/components/Input/inputControlStyles';
 
-/** Where a colour is chosen: an Input holding its hex code, with a swatch that opens a panel of shades, hues, ready colours and an eyedropper. */
+/** Where a colour is chosen: an Input holding its hex code, or a swatch alone, either opening a panel of shades, hues, ready colours and an eyedropper. */
 const ColourInput = ({
   value: valueProp,
   defaultValue = STARTING_COLOUR,
   onValueChange,
   presets = [],
+  look = 'field',
   size: sizeProp,
   shape: shapeProp,
   shadow = false,
@@ -115,50 +116,62 @@ const ColourInput = ({
     >
       <span
         ref={setBox}
-        className={cn(inputStyles(), 'v-colour gap-1.5 ps-[calc(var(--h)*0.16)]', className)}
+        className={cn(
+          look === 'swatch'
+            ? 'v-colour v-colour-swatch inline-grid flex-none [--h:2.75rem]'
+            : cn(inputStyles(), 'gap-1.5 ps-[calc(var(--h)*0.16)]'),
+          'v-colour',
+          className,
+        )}
         data-size={size}
         data-shape={shape}
         data-shadow={shadow || undefined}
         data-readonly={readOnly || undefined}
       >
         <Popover.Trigger
-          className="min-w-auto m-0 p-0 border-0 bg-transparent appearance-none box-border [corner-shape:round] [outline:none] [font:inherit] [text-align:inherit] text-inherit flex-none size-[calc(var(--h)*0.62)] rounded-[calc(var(--h)*0.62*var(--round))] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--color-text)_18%,transparent)] cursor-pointer transition-[transform,background-color] duration-[var(--bounce-dur),0.15s] ease-[var(--bounce-ease),ease] [.v-colour[data-shape=pill]_&]:rounded-[999px] focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-2 active:[transform:scale(0.88)] active:[transition-duration:0.12s,0.15s] pointer-fine:hover:not-disabled:[transform:scale(1.08)] [&&:disabled]:cursor-default [&&:disabled]:[transform:none] [.v-colour.v-colour[data-readonly]_&]:cursor-default [.v-colour.v-colour[data-readonly]_&]:[transform:none]"
+          className="min-w-auto m-0 p-0 border-0 bg-transparent appearance-none box-border [corner-shape:round] [outline:none] [font:inherit] [text-align:inherit] text-inherit flex-none size-[calc(var(--h)*0.62)] rounded-[calc(var(--h)*0.62*var(--round))] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--color-text)_18%,transparent)] [.v-colour-swatch>&]:size-(--h) [.v-colour-swatch>&]:rounded-[calc(var(--h)*0.34*var(--round))] [.v-colour-swatch>&]:[box-shadow:0_0_0_3px_var(--color-mist),0_2px_10px_color-mix(in_srgb,var(--color-void)_40%,transparent)] cursor-pointer transition-[transform,background-color] duration-[var(--bounce-dur),0.15s] ease-[var(--bounce-ease),ease] [.v-colour[data-shape=pill]_&]:rounded-[999px] focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-2 active:[transform:scale(0.88)] active:[transition-duration:0.12s,0.15s] pointer-fine:hover:not-disabled:[transform:scale(1.08)] [&&:disabled]:cursor-default [&&:disabled]:[transform:none] [.v-colour.v-colour[data-readonly]_&]:cursor-default [.v-colour.v-colour[data-readonly]_&]:[transform:none]"
           disabled={disabled}
-          aria-label={`Choose a colour, now ${value}`}
+          aria-label={
+            look === 'swatch' && ariaLabel !== undefined
+              ? `${ariaLabel}, ${value}`
+              : `Choose a colour, now ${value}`
+          }
           style={{ backgroundColor: value }}
           {...(readOnly ? { tabIndex: -1 } : {})}
         />
-        <BaseInput
-          className={cn(
-            inputControlStyles(),
-            '[.v-colour_&]:[font-family:var(--font-mono,ui-monospace,monospace)] [.v-colour_&]:lowercase [.v-colour_&]:tabular-nums',
-          )}
-          value={draft ?? value}
-          placeholder={placeholder}
-          disabled={disabled}
-          readOnly={readOnly}
-          required={required}
-          name={name}
-          aria-label={ariaLabel}
-          spellCheck={false}
-          autoComplete="off"
-          maxLength={7}
-          pattern="#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})"
-          onValueChange={(text: string) => {
-            const clean = text.replace(/[^0-9a-fA-F#]/g, '');
-            setDraft(clean);
-            const hex = clean.replace('#', '').length === 6 ? parseHex(clean) : null;
-            if (hex !== null) fromHex(hex);
-          }}
-          onBlur={() => {
-            const hex = draft === null ? null : parseHex(draft);
-            if (hex !== null) fromHex(hex);
-            setDraft(null);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') e.currentTarget.blur();
-          }}
-        />
+        {look === 'swatch' ? null : (
+          <BaseInput
+            className={cn(
+              inputControlStyles(),
+              '[.v-colour_&]:[font-family:var(--font-mono,ui-monospace,monospace)] [.v-colour_&]:lowercase [.v-colour_&]:tabular-nums',
+            )}
+            value={draft ?? value}
+            placeholder={placeholder}
+            disabled={disabled}
+            readOnly={readOnly}
+            required={required}
+            name={name}
+            aria-label={ariaLabel}
+            spellCheck={false}
+            autoComplete="off"
+            maxLength={7}
+            pattern="#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})"
+            onValueChange={(text: string) => {
+              const clean = text.replace(/[^0-9a-fA-F#]/g, '');
+              setDraft(clean);
+              const hex = clean.replace('#', '').length === 6 ? parseHex(clean) : null;
+              if (hex !== null) fromHex(hex);
+            }}
+            onBlur={() => {
+              const hex = draft === null ? null : parseHex(draft);
+              if (hex !== null) fromHex(hex);
+              setDraft(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') e.currentTarget.blur();
+            }}
+          />
+        )}
       </span>
       <Popover.Portal>
         <Popover.Positioner
