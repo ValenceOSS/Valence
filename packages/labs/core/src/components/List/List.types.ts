@@ -10,6 +10,7 @@ type ListProps = {
 type ListRowProps = {
   title: string;
   description?: ReactNode | undefined;
+  info?: ReactNode | undefined;
   icon?: Glyph | undefined;
   media?: ReactNode | undefined;
   inline?: boolean | undefined;
@@ -29,7 +30,7 @@ type ListFactProps = { label: string; swatch?: string | undefined; children: Rea
 
 type ListHeadingProps = { children: ReactNode };
 
-type ListNoteProps = { children: ReactNode };
+type ListNoteProps = { children: ReactNode; tone?: 'muted' | 'error' | undefined };
 
 export type {
   ListFactProps,

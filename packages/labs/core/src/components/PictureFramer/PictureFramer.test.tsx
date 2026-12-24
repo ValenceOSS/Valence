@@ -108,13 +108,17 @@ describe('PictureFramer', () => {
     const [faded, placed] = box.querySelectorAll('img');
 
     expect(faded).toHaveClass('opacity-30');
-    expect(placed?.parentElement).toHaveClass('overflow-hidden', 'rounded-full');
+    expect(placed?.parentElement).toHaveClass(
+      'overflow-hidden',
+      'rounded-[50%]',
+      '[corner-shape:round]',
+    );
   });
 
   it('shows the shape asked for in the middle, and can be reached from the keyboard', () => {
     const { box } = aFramer();
 
-    expect(box.querySelector('.rounded-full')).not.toBeNull();
+    expect(box.querySelector('[class*="rounded-\\[50%\\]"]')).not.toBeNull();
     expect(box).toHaveAttribute('tabindex', '0');
   });
 

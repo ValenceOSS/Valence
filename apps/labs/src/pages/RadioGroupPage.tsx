@@ -78,6 +78,36 @@ const RadioGroupPage = () => {
         </Demo>
       </Section>
       <Section
+        title="Cards"
+        note="cards draws each option as a square picture over its name, in a grid that fills its width: for choices that are best seen, like a font, a filter or a style. The chosen card is ringed in the text colour."
+      >
+        <Demo title="Font" wide>
+          <RadioGroup look="cards" label="Font" defaultValue="Inter">
+            {[
+              ['Inter', 'Inter, sans-serif', 600],
+              ['Georgia', 'Georgia, serif', 700],
+              ['Mono', 'ui-monospace, monospace', 500],
+              ['Cursive', 'cursive', 400],
+              ['System', 'system-ui', 800],
+            ].map(([name, family, weight]) => (
+              <Radio
+                key={String(name)}
+                value={String(name)}
+                label={String(name)}
+                picture={
+                  <span
+                    className="grid place-items-center text-2xl"
+                    style={{ fontFamily: String(family), fontWeight: Number(weight) }}
+                  >
+                    Gg
+                  </span>
+                }
+              />
+            ))}
+          </RadioGroup>
+        </Demo>
+      </Section>
+      <Section
         title="Swatches"
         note="swatches draws each option as its colour, ringed when chosen; each still says its name to screen readers and on hover."
       >

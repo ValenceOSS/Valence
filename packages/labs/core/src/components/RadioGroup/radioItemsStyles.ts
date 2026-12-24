@@ -7,6 +7,7 @@ const radioItemsStyles = cva('v-radio-items relative', {
       rows: 'grid gap-0.5',
       tiles: 'grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2',
       swatches: 'flex flex-wrap gap-2.5',
+      cards: 'grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-2',
     },
   },
 });

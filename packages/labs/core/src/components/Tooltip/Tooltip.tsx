@@ -44,6 +44,7 @@ const Tooltip = ({
           collisionPadding={8}
         >
           <BaseTooltip.Popup
+            data-slot="tooltip-content"
             className={tooltipStyles({ grouped: false })}
             data-arrow={arrow || undefined}
           >

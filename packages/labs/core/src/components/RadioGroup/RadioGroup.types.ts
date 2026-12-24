@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-type RadioLook = 'plain' | 'rows' | 'tiles' | 'swatches';
+type RadioLook = 'plain' | 'rows' | 'tiles' | 'swatches' | 'cards';
 
 type RadioGroupProps = {
   label?: ReactNode | undefined;
