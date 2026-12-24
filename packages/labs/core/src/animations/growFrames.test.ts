@@ -10,13 +10,14 @@ const pair = () => {
 };
 
 describe('growFrames', () => {
-  it('grows down out of a trigger above it', () => {
+  it('unfolds down from the foot of a trigger above it, never over the trigger itself', () => {
     const { el, trigger } = pair();
     placeAt(el, 0, 50, 200, 100);
     placeAt(trigger, 0, 0, 100, 40);
     const frames = growFrames(el, trigger);
     expect(frames).toHaveLength(3);
-    expect(String(frames[0]?.transform)).toMatch(/^translate\(0px, -42px\)/u);
+    expect(String(frames[0]?.transform)).toMatch(/^translate\(0px, -10px\)/u);
+    expect(el.style.transformOrigin).toBe('50px -10px');
     expect(frames[2]?.transform).toBe('translate(0px, 0px) scale(1)');
   });
 
