@@ -51,6 +51,11 @@ describe('TabNav', () => {
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
   });
 
+  it('rounds fully when asked for a pill', () => {
+    render(<TabNav label="Main" items={items} value="films" shape="pill" />);
+    expect(screen.getByRole('navigation', { name: 'Main' })).toHaveAttribute('data-shape', 'pill');
+  });
+
   it('says where it went when a place is chosen', async () => {
     const onNavigate = vi.fn();
     render(<TabNav label="Main" items={items} value="home" look="bar" onNavigate={onNavigate} />);

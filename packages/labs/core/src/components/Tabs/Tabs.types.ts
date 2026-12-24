@@ -80,6 +80,7 @@ type TabNavProps = {
   value: string;
   onNavigate?: ((value: string) => void) | undefined;
   look?: 'capsule' | 'bar' | undefined;
+  shape?: 'rounded' | 'pill' | undefined;
   defaultMenu?: string | undefined;
   className?: string | undefined;
 };

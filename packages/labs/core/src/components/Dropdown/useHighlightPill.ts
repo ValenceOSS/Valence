@@ -1,6 +1,6 @@
 import { useLayoutEffect, type RefObject } from 'react';
 
-/** Slides one pill under whichever item of a menu is highlighted, hiding it a moment after nothing is. */
+/** Slides one pill under whichever item of a menu is highlighted, hiding it a moment after nothing is. An item that lights itself, such as a profile tile, is left to do so. */
 const useHighlightPill = (el: HTMLElement | null, pill: RefObject<HTMLElement | null>) => {
   useLayoutEffect(() => {
     const hl = pill.current;
@@ -8,7 +8,10 @@ const useHighlightPill = (el: HTMLElement | null, pill: RefObject<HTMLElement | 
     let hide = 0;
     const place = () => {
       const found = [...el.querySelectorAll<HTMLElement>('[data-highlighted]')].find(
-        (x) => x.closest('.dd-popup') === el && !x.hasAttribute('data-disabled'),
+        (x) =>
+          x.closest('.dd-popup') === el &&
+          !x.hasAttribute('data-disabled') &&
+          !x.hasAttribute('data-own-highlight'),
       );
       const away =
         document.activeElement instanceof HTMLElement &&

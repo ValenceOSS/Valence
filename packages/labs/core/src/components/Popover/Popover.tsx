@@ -7,7 +7,7 @@ import type { PopoverProps } from './Popover.types';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 import { cn } from '@ValenceLabs/core/functions/cn';
 
-/** A panel hung off the control that opened it, for something richer than a menu such as a form or a list with its own controls, which grows out of its trigger like a menu does and stays on screen wherever that trigger is. */
+/** A panel hung off the control that opened it, for something richer than a menu such as a form or a list with its own controls, which grows out of its trigger like a menu does and stays on screen wherever that trigger is. Without padding, what it holds runs to its edges. */
 const Popover = ({
   trigger,
   label,
@@ -20,6 +20,7 @@ const Popover = ({
   align = 'end',
   offset = 8,
   className,
+  padding = 'md',
 }: PopoverProps) => {
   const [inner, setInner] = useState(false);
   const shown = open ?? inner;
@@ -98,8 +99,9 @@ const Popover = ({
             )}
             <div
               className={cn(
-                'v-popover-body min-h-0 overflow-y-auto overscroll-contain px-3.5 pt-3 pb-3.5',
-                title !== undefined && 'pt-2',
+                'v-popover-body min-h-0 overflow-y-auto overscroll-contain',
+                padding === 'none' ? '' : 'px-3.5 pt-3 pb-3.5',
+                padding !== 'none' && title !== undefined && 'pt-2',
               )}
             >
               {children}
