@@ -11,6 +11,9 @@ const COUNT = HOME_FEATURES.length;
 
 const TITLE = 'Everything you own, in one place';
 
+const ON_BAND =
+  '[--color-text:var(--color-on-scrim)] [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_62%,transparent)] [--color-border:color-mix(in_oklab,var(--color-on-scrim)_14%,transparent)]';
+
 const HEADING =
   'text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl';
 
@@ -53,10 +56,10 @@ const HomeFeatures = () => {
   return (
     <section aria-label={TITLE} className="relative bg-[var(--home-features)]">
       <div className="flex flex-col gap-10 p-6 sm:p-8 lg:hidden">
-        <h2 className={HEADING}>{TITLE}</h2>
+        <h2 className={cn(HEADING, ON_BAND)}>{TITLE}</h2>
         {HOME_FEATURES.map((feature) => (
           <div key={feature.id} className="flex flex-col gap-4">
-            <div className="flex flex-col gap-2">
+            <div className={cn('flex flex-col gap-2', ON_BAND)}>
               <h3 className="text-xl font-medium tracking-[-0.01em] text-text">{feature.title}</h3>
               <p className="text-pretty text-[0.9375rem] leading-relaxed text-text-muted">
                 {feature.description}
@@ -71,7 +74,12 @@ const HomeFeatures = () => {
         ref={trackRef}
         className="hidden grid-cols-[minmax(0,24rem)_minmax(0,1fr)] gap-16 p-8 lg:grid"
       >
-        <div className="sticky top-[var(--site-nav)] flex min-h-[calc(100svh-var(--site-nav))] flex-col justify-center gap-8 self-start py-8">
+        <div
+          className={cn(
+            'sticky top-[var(--site-nav)] flex min-h-[calc(100svh-var(--site-nav))] flex-col justify-center gap-8 self-start py-8',
+            ON_BAND,
+          )}
+        >
           <h2 className={HEADING}>{TITLE}</h2>
           <ul className="flex flex-col gap-1 [--surface-active:transparent] [--surface-hover:transparent]">
             {HOME_FEATURES.map((feature, index) => {

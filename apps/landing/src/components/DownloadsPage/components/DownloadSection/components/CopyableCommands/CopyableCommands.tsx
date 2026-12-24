@@ -36,9 +36,9 @@ const CopyableCommands = ({ commands, label }: CopyableCommandsProps) => {
   return (
     <figure
       aria-label={label}
-      className="overflow-hidden rounded-xl border border-border/60 bg-surface"
+      className="overflow-hidden rounded-xl border border-[color-mix(in_oklab,var(--color-on-scrim)_12%,transparent)] bg-phone-floor [--color-text:var(--color-on-scrim)] [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_62%,transparent)] [--surface-hover:color-mix(in_oklab,var(--color-on-scrim)_10%,transparent)] [--surface-active:color-mix(in_oklab,var(--color-on-scrim)_18%,transparent)]"
     >
-      <figcaption className="flex items-center justify-between border-b border-border/60 px-4 py-1.5">
+      <figcaption className="flex items-center justify-between border-b border-[color-mix(in_oklab,var(--color-on-scrim)_12%,transparent)] px-4 py-1.5">
         <span className="font-mono text-xs uppercase tracking-wide text-text-muted">Terminal</span>
 
         <Button
