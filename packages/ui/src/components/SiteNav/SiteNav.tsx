@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ThemeToggle } from './components/ThemeToggle/ThemeToggle';
 import type { FocusEvent } from 'react';
 import type { Variants } from 'motion/react';
 import {
@@ -236,10 +237,7 @@ const SiteNav = ({
         )}
       >
         <div
-          className={cn(
-            'pointer-events-auto relative isolate w-full',
-            isScrolled || isMenuOpen ? undefined : ON_HERO,
-          )}
+          className="pointer-events-auto relative isolate w-full"
           onMouseEnter={cancel}
           onMouseLeave={closeSoon}
           onBlur={closeOnBlur}
@@ -251,7 +249,12 @@ const SiteNav = ({
           />
           <div ref={barRef}>
             {banner}
-            <div className="flex h-16 items-center gap-4 px-5">
+            <div
+              className={cn(
+                'flex h-16 items-center gap-4 px-5',
+                isScrolled || isMenuOpen ? undefined : ON_HERO,
+              )}
+            >
               <NavLink
                 target={HOME}
                 here={here}
@@ -327,6 +330,7 @@ const SiteNav = ({
 
               <div className="ms-auto flex min-w-0 items-center gap-1.5">
                 {tools}
+                <ThemeToggle className="text-text" />
                 <Button
                   variant="ghost"
                   size="lg"
