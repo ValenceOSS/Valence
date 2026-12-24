@@ -10,6 +10,7 @@ import type { ProfileScreenTime, ScreenTimeRules } from '@ValenceContracts/schem
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
 import { ProfileScreenTimeDialog } from './ProfileScreenTimeDialog';
 
 vi.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: vi.fn() }));
@@ -215,7 +216,7 @@ describe('ProfileScreenTimeDialog', () => {
     expect(screen.getByRole('combobox', { name: 'Bedtime ends' })).toBeInTheDocument();
 
     await actor.click(screen.getByRole('combobox', { name: 'Bedtime starts' }));
-    await actor.click(await screen.findByRole('option', { name: /^(21:30|9:30\sPM)$/u }));
+    await actor.click(await screen.findByRole('option', { name: clockTimeOf(21 * 60 + 30) }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ bedtime: { from: 1290, until: 420 } }));
@@ -228,7 +229,7 @@ describe('ProfileScreenTimeDialog', () => {
     const { actor } = draw();
 
     await actor.click(await screen.findByRole('combobox', { name: 'Bedtime ends' }));
-    await actor.click(await screen.findByRole('option', { name: /^(20:00|8:00\sPM)$/u }));
+    await actor.click(await screen.findByRole('option', { name: clockTimeOf(20 * 60) }));
 
     expect(
       await screen.findByText('Bedtime can’t start and end at the same time.'),
