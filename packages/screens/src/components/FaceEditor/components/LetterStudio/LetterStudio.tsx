@@ -1,6 +1,6 @@
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { ScrollRail } from '@ValenceUI/ScrollRail';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { LETTER_FONTS } from '@ValenceContracts/schemas/LetterFont';
 import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
 import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
@@ -43,7 +43,7 @@ const LetterStudio = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <ScrollRail className="flex pb-1 pt-1.5">
+      <ScrollArea direction="horizontal" fade={32} contentClassName="flex pb-1 pt-1.5">
         {LETTER_FONTS.map((option) => {
           const look = LETTER_FONT_LOOKS[option];
 
@@ -73,9 +73,13 @@ const LetterStudio = ({
             </FaceChoice>
           );
         })}
-      </ScrollRail>
+      </ScrollArea>
 
-      <ScrollRail className="flex items-center gap-2.5 px-1.5 py-1.5">
+      <ScrollArea
+        direction="horizontal"
+        fade={32}
+        contentClassName="flex items-center gap-2.5 px-1.5 py-1.5"
+      >
         <ColourChoice
           label={say('common.colour')}
           value={colourTo === null ? colour : ''}
@@ -91,12 +95,16 @@ const LetterStudio = ({
           return (
             <Button
               key={`${from}${to}`}
-              variant="bare"
-              size="none"
+              variant="plain"
+              morph={false}
               label={say(gradient)}
-              isActive={isChosen}
+              aria-label={say(gradient)}
+              pressed={isChosen}
               style={facePaint(from, to).style}
-              className={cn('size-8 shrink-0 rounded-full ring-1 ring-line', swatchRing(isChosen))}
+              className={cn(
+                'size-8 shrink-0 rounded-full ring-1 ring-border',
+                swatchRing(isChosen),
+              )}
               onClick={() => {
                 onGradient(from, to);
               }}
@@ -113,7 +121,7 @@ const LetterStudio = ({
             onGradient(colour, to);
           }}
         />
-      </ScrollRail>
+      </ScrollArea>
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { sayCount } from '@ValenceI18n/sayCount';
 import type { TitlesRowProps } from './TitlesRow.types';
 
@@ -15,8 +15,9 @@ import type { TitlesRowProps } from './TitlesRow.types';
  */
 const TitlesRow = ({ title, count, onOpen }: TitlesRowProps) => (
   <Button
-    variant="bare"
-    size="none"
+    variant="plain"
+    morph={false}
+    tooltip={false}
     onClick={onOpen}
     className="group flex w-full items-center gap-3 py-4 text-start"
   >
@@ -24,7 +25,7 @@ const TitlesRow = ({ title, count, onOpen }: TitlesRowProps) => (
       {title}
     </span>
 
-    <span className="flex shrink-0 items-center gap-3 text-sm text-text-muted transition-colors duration-[var(--duration-fast)] ease-[var(--ease-soft)] group-hover:text-text group-focus-visible:text-text motion-reduce:transition-none">
+    <span className="flex shrink-0 items-center gap-3 text-sm text-muted transition-colors duration-150 ease-out group-hover:text-text group-focus-visible:text-text motion-reduce:transition-none">
       {count === null ? null : sayCount('common.count.titles', count)}
       <Icon of={ChevronRightIcon} size={16} />
     </span>

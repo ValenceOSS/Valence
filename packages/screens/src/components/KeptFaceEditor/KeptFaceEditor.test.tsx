@@ -21,7 +21,7 @@ const offered = vi.hoisted((): { choice: FaceChoice } => ({
   },
 }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 vi.mock('@ValenceClient/profiles/fetchProfiles', () => ({ uploadProfilePhoto: vi.fn() }));
 vi.mock('@ValenceClient/profiles/useProfileChange', () => ({ useProfileChange: vi.fn() }));
 vi.mock('@ValenceScreens/components/FaceEditor/FaceEditor', () => ({

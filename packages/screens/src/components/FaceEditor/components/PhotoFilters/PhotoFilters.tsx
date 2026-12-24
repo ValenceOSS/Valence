@@ -1,5 +1,5 @@
-import { FramedPicture } from '@ValenceUI/FramedPicture';
-import { ScrollRail } from '@ValenceUI/ScrollRail';
+import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { PHOTO_FILTERS } from '@ValenceContracts/schemas/ViewerProfile';
@@ -19,7 +19,12 @@ import { say } from '@ValenceI18n/say';
  * @param onChoose - Told a filter was chosen.
  */
 const PhotoFilters = ({ picture, frame, chosen, onChoose }: PhotoFiltersProps) => (
-  <ScrollRail className="flex pb-1 pt-1.5" isDisabled={picture === null}>
+  <ScrollArea
+    direction="horizontal"
+    fade={32}
+    disabled={picture === null}
+    contentClassName="flex pb-1 pt-1.5"
+  >
     {PHOTO_FILTERS.map((filter) => (
       <FaceChoice
         key={filter}
@@ -41,7 +46,7 @@ const PhotoFilters = ({ picture, frame, chosen, onChoose }: PhotoFiltersProps) =
         )}
       </FaceChoice>
     ))}
-  </ScrollRail>
+  </ScrollArea>
 );
 
 PhotoFilters.displayName = 'PhotoFilters';

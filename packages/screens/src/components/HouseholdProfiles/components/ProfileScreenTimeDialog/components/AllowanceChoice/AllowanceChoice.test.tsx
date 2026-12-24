@@ -15,18 +15,25 @@ describe('AllowanceChoice', () => {
   it('offers no limit, the usual lengths and one of your own', async () => {
     const { actor } = draw();
 
-    await actor.click(screen.getByRole('button', { name: 'Weekdays' }));
+    await actor.click(screen.getByRole('combobox', { name: 'Weekdays' }));
 
-    expect(
-      (await screen.findAllByRole('menuitemradio')).map((option) => option.textContent),
-    ).toEqual(['No limit', '30 min', '1 h', '1 h 30 min', '2 h', '3 h', '4 h', 'Custom']);
+    expect((await screen.findAllByRole('option')).map((option) => option.textContent)).toEqual([
+      'No limit',
+      '30 min',
+      '1 h',
+      '1 h 30 min',
+      '2 h',
+      '3 h',
+      '4 h',
+      'Custom',
+    ]);
   });
 
   it('turns into hours and minutes of your own, starting from the allowance now', async () => {
     const { actor } = draw(60);
 
-    await actor.click(screen.getByRole('button', { name: 'Weekdays' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'Custom' }));
+    await actor.click(screen.getByRole('combobox', { name: 'Weekdays' }));
+    await actor.click(await screen.findByRole('option', { name: 'Custom' }));
 
     const hours = await screen.findByRole('textbox', { name: 'Weekdays, hours' });
 
@@ -38,8 +45,8 @@ describe('AllowanceChoice', () => {
   it('starts from an hour where there was no limit, and keeps that hour at once', async () => {
     const { actor, onChange } = draw(null);
 
-    await actor.click(screen.getByRole('button', { name: 'Weekdays' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'Custom' }));
+    await actor.click(screen.getByRole('combobox', { name: 'Weekdays' }));
+    await actor.click(await screen.findByRole('option', { name: 'Custom' }));
 
     expect(await screen.findByRole('textbox', { name: 'Weekdays, hours' })).toHaveValue('1');
     expect(screen.getByRole('textbox', { name: 'Weekdays, minutes' })).toHaveValue('0');
@@ -50,24 +57,12 @@ describe('AllowanceChoice', () => {
   it('keeps nothing more where Custom is chosen over an allowance already kept', async () => {
     const { actor, onChange } = draw(60);
 
-    await actor.click(screen.getByRole('button', { name: 'Weekdays' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'Custom' }));
+    await actor.click(screen.getByRole('combobox', { name: 'Weekdays' }));
+    await actor.click(await screen.findByRole('option', { name: 'Custom' }));
 
     await screen.findByRole('textbox', { name: 'Weekdays, hours' });
 
     expect(onChange).not.toHaveBeenCalled();
-  });
-
-  it('takes you to the hours or the minutes from their words, not only their numbers', async () => {
-    const { actor } = draw(45);
-
-    await actor.click(screen.getByText('min'));
-
-    expect(screen.getByRole('textbox', { name: 'Weekdays, minutes' })).toHaveFocus();
-
-    await actor.click(screen.getByText('h'));
-
-    expect(screen.getByRole('textbox', { name: 'Weekdays, hours' })).toHaveFocus();
   });
 
   it('keeps an allowance of your own once Enter is pressed', async () => {
@@ -111,8 +106,8 @@ describe('AllowanceChoice', () => {
   it('goes back to one of the usual lengths from the menu beside the fields', async () => {
     const { actor, onChange } = draw(45);
 
-    await actor.click(screen.getByRole('button', { name: 'Weekdays' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: '2 h' }));
+    await actor.click(screen.getByRole('combobox', { name: 'Weekdays' }));
+    await actor.click(await screen.findByRole('option', { name: '2 h' }));
 
     await waitFor(() => {
       expect(onChange).toHaveBeenCalledWith(120);

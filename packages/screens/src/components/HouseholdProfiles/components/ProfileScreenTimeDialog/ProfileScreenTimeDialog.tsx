@@ -1,34 +1,38 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { FormField } from '@ValenceUI/FormField';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ClockPlus as ClockPlusFilledIcon,
   Lock as LockFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
-import { TimeBars } from '@ValenceUI/TimeBars';
-import { TimeField } from '@ValenceUI/TimeField';
-import { notify } from '@ValenceUI/notify';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { BarChart } from '@ValenceLabs/graphs/components/BarChart/BarChart';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { SCREEN_TIME_ENDINGS } from '@ValenceContracts/schemas/ScreenTime';
 import type { MoreTime, ScreenTimeRules } from '@ValenceContracts/schemas/ScreenTime';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
 import { AllowanceChoice } from './components/AllowanceChoice/AllowanceChoice';
+import { ClockTimeChoice } from './components/ClockTimeChoice/ClockTimeChoice';
 import type { ProfileScreenTimeDialogProps } from './ProfileScreenTimeDialog.types';
 import { say } from '@ValenceI18n/say';
 import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
@@ -44,8 +48,6 @@ const FIRST_RULES: ScreenTimeRules = {
 };
 
 const FIRST_BEDTIME = { from: 20 * 60, until: 7 * 60 };
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * A length of time as a person says it, such as 35 min or 1 h 20 min.
@@ -107,7 +109,7 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
     );
 
     if (refused !== null) {
-      notify.failed(refused);
+      failed(refused);
       setClashing(null);
     }
 
@@ -131,12 +133,12 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
     setGiving(null);
 
     if (refused !== null) {
-      notify.failed(refused);
+      failed(refused);
 
       return;
     }
 
-    notify.worked(
+    worked(
       say('screens.householdProfiles.gaveNameLengthMore', {
         name: profile.name,
         length: spoken(minutes * 60),
@@ -177,272 +179,274 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
 
   const daily = (day: 'weekdayMinutes' | 'weekendMinutes', heading: string) =>
     rules === null ? null : (
-      <FormField label={heading}>
-        <AllowanceChoice
-          label={heading}
-          value={rules[day]}
-          onChange={(minutes) => {
-            void keep(
-              day === 'weekdayMinutes'
-                ? { ...rules, weekdayMinutes: minutes }
-                : { ...rules, weekendMinutes: minutes },
-            );
-          }}
-        />
-      </FormField>
+      <AllowanceChoice
+        label={heading}
+        value={rules[day]}
+        onChange={(minutes) => {
+          void keep(
+            day === 'weekdayMinutes'
+              ? { ...rules, weekdayMinutes: minutes }
+              : { ...rules, weekendMinutes: minutes },
+          );
+        }}
+      />
     );
 
   return (
-    <DialogCompanion label={label} isOpen={profile !== null} onClose={close}>
-      <DialogTitle
-        size="compact"
-        title={say('screens.householdProfiles.screenTime')}
-        detail={say('screens.householdProfiles.dailyLimitsAndBedtimeForName', { name })}
-        isDetailWrapped
-      />
+    <Dialog
+      label={label}
+      open={profile !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+    >
+      <DialogHeader compact>
+        <DialogTitle>{say('screens.householdProfiles.screenTime')}</DialogTitle>
+        <DialogSubtitle>
+          {say('screens.householdProfiles.dailyLimitsAndBedtimeForName', { name })}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        {held.isError ? (
-          <CouldNotRead
-            said={say('screens.householdProfiles.namesScreenTimeCouldNotBeRead', { name })}
-            isTryingAgain={held.isFetching}
-            onTryAgain={() => {
-              void held.refetch();
-            }}
-          />
-        ) : standing === undefined ? (
-          <Spinner size="sm" label={say('common.loading')} />
-        ) : (
-          <>
-            {standing.ownerHasPin ? null : (
-              <Callout
-                icon={LockFilledIcon}
-                title={say('error.profiles.theOwnerNeedsAPinForScreenTime')}
-              />
-            )}
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          {held.isError ? (
+            <ErrorState
+              size="compact"
+              title={say('screens.householdProfiles.namesScreenTimeCouldNotBeRead', { name })}
+              tryingAgain={held.isFetching}
+              onTryAgain={() => {
+                void held.refetch();
+              }}
+            />
+          ) : standing === undefined ? (
+            <Spinner size="sm" label={say('common.loading')} />
+          ) : (
+            <>
+              {standing.ownerHasPin ? null : (
+                <Alert
+                  tone="warning"
+                  icon={LockFilledIcon}
+                  title={say('error.profiles.theOwnerNeedsAPinForScreenTime')}
+                />
+              )}
 
-            {standing.ownerHasPin ? (
-              <>
-                <PanelCard isFlush>
-                  <SettingList isInset>
-                    <SettingRow
-                      title={say('screens.householdProfiles.screenTime')}
-                      description={say(
-                        'screens.householdProfiles.aDailyAllowanceAndBedtimeForName',
-                        {
-                          name,
-                        },
-                      )}
-                    >
-                      <Switch
-                        label={say('screens.householdProfiles.limitNamesScreenTime', { name })}
-                        isLabelHidden
-                        isOn={rules !== null}
-                        onToggle={() => {
-                          setClashing(null);
-                          void keep(rules === null ? FIRST_RULES : null);
-                        }}
-                      />
-                    </SettingRow>
-                  </SettingList>
-                </PanelCard>
+              {standing.ownerHasPin ? (
+                <>
+                  <Card>
+                    <List>
+                      <ListRow
+                        title={say('screens.householdProfiles.screenTime')}
+                        description={say(
+                          'screens.householdProfiles.aDailyAllowanceAndBedtimeForName',
+                          {
+                            name,
+                          },
+                        )}
+                      >
+                        <Switch
+                          label={say('screens.householdProfiles.limitNamesScreenTime', { name })}
+                          hideLabel
+                          checked={rules !== null}
+                          onCheckedChange={() => {
+                            setClashing(null);
+                            void keep(rules === null ? FIRST_RULES : null);
+                          }}
+                        />
+                      </ListRow>
+                    </List>
+                  </Card>
 
-                {rules === null ? null : (
-                  <>
-                    <PanelCard title={say('screens.householdProfiles.dailyAllowance')}>
-                      <div className="flex flex-col gap-4">
-                        <div className="grid grid-cols-2 gap-3">
-                          {daily('weekdayMinutes', say('screens.householdProfiles.weekdays'))}
-                          {daily('weekendMinutes', say('screens.householdProfiles.weekends'))}
-                        </div>
+                  {rules === null ? null : (
+                    <>
+                      <Card title={say('screens.householdProfiles.dailyAllowance')}>
+                        <div className="flex flex-col gap-4">
+                          <div className="grid grid-cols-2 gap-3">
+                            {daily('weekdayMinutes', say('screens.householdProfiles.weekdays'))}
+                            {daily('weekendMinutes', say('screens.householdProfiles.weekends'))}
+                          </div>
 
-                        <FormField label={say('screens.householdProfiles.whatCounts')}>
-                          <SegmentedRow
+                          <ToggleGroup
                             label={say('screens.householdProfiles.whatCounts')}
                             tone="card"
-                            items={[
-                              { id: 'everything', label: say('common.everything') },
-                              { id: 'video', label: say('screens.householdProfiles.onlyVideo') },
-                            ]}
+                            fill
                             value={rules.counts}
-                            onSelect={(id) => {
+                            onValueChange={(id) => {
                               void keep({
                                 ...rules,
                                 counts: id === 'video' ? 'video' : 'everything',
                               });
                             }}
-                            fills
-                          />
-                        </FormField>
+                          >
+                            <Toggle value="everything">{say('common.everything')}</Toggle>
+                            <Toggle value="video">
+                              {say('screens.householdProfiles.onlyVideo')}
+                            </Toggle>
+                          </ToggleGroup>
 
-                        <FormField label={say('screens.householdProfiles.whenTimeIsUp')}>
-                          <SettingChoice
-                            label={say('screens.householdProfiles.whenTimeIsUp')}
-                            options={[
-                              {
-                                id: 'stop',
-                                label: say('screens.householdProfiles.stopStraightAway'),
-                              },
-                              {
-                                id: 'finish',
-                                label: say('screens.householdProfiles.finishWhatIsPlaying'),
-                              },
-                              {
-                                id: 'oneMore',
-                                label: say(
+                          <Field label={say('screens.householdProfiles.whenTimeIsUp')}>
+                            <Select
+                              value={rules.whenTimeIsUp}
+                              onValueChange={(id) => {
+                                const whenTimeIsUp = SCREEN_TIME_ENDINGS.find(
+                                  (each) => each === id,
+                                );
+
+                                if (whenTimeIsUp !== undefined) {
+                                  void keep({ ...rules, whenTimeIsUp });
+                                }
+                              }}
+                              className="w-full"
+                            >
+                              <SelectItem value="stop">
+                                {say('screens.householdProfiles.stopStraightAway')}
+                              </SelectItem>
+                              <SelectItem value="finish">
+                                {say('screens.householdProfiles.finishWhatIsPlaying')}
+                              </SelectItem>
+                              <SelectItem value="oneMore">
+                                {say(
                                   rules.counts === 'video'
                                     ? 'screens.householdProfiles.oneMoreEpisode'
                                     : 'screens.householdProfiles.oneMoreEpisodeOrSong',
-                                ),
-                              },
-                            ]}
-                            selectedId={rules.whenTimeIsUp}
-                            onSelect={(id) => {
-                              const whenTimeIsUp = SCREEN_TIME_ENDINGS.find((each) => each === id);
+                                )}
+                              </SelectItem>
+                            </Select>
+                          </Field>
+                        </div>
+                      </Card>
 
-                              if (whenTimeIsUp !== undefined) {
-                                void keep({ ...rules, whenTimeIsUp });
-                              }
+                      <Card
+                        title={say('screens.householdProfiles.bedtime')}
+                        actions={
+                          <Switch
+                            label={say('screens.householdProfiles.setABedtimeForName', { name })}
+                            hideLabel
+                            checked={bedtime !== null}
+                            onCheckedChange={() => {
+                              setClashing(null);
+                              void keep({
+                                ...rules,
+                                bedtime: bedtime === null ? FIRST_BEDTIME : null,
+                              });
                             }}
-                            isFull
                           />
-                        </FormField>
-                      </div>
-                    </PanelCard>
+                        }
+                      >
+                        <div className="flex flex-col gap-4">
+                          <p className="text-[0.8125rem] leading-snug text-muted">
+                            {say('screens.householdProfiles.nothingPlaysAtBedtime')}
+                          </p>
 
-                    <PanelCard
-                      title={say('screens.householdProfiles.bedtime')}
-                      actions={
-                        <Switch
-                          label={say('screens.householdProfiles.setABedtimeForName', { name })}
-                          isLabelHidden
-                          isOn={bedtime !== null}
-                          onToggle={() => {
-                            setClashing(null);
-                            void keep({
-                              ...rules,
-                              bedtime: bedtime === null ? FIRST_BEDTIME : null,
-                            });
-                          }}
-                        />
-                      }
-                    >
-                      <div className="flex flex-col gap-4">
-                        <p className="text-[0.8125rem] leading-snug text-text-muted">
-                          {say('screens.householdProfiles.nothingPlaysAtBedtime')}
-                        </p>
+                          {bedtime === null ? null : (
+                            <div className="grid grid-cols-2 gap-3">
+                              <ClockTimeChoice
+                                label={say('screens.householdProfiles.bedtimeStarts')}
+                                value={bedtime.from}
+                                {...(clashing === 'from'
+                                  ? {
+                                      error: say(
+                                        'screens.householdProfiles.bedtimeCannotStartAndEndTogether',
+                                      ),
+                                    }
+                                  : {})}
+                                onChange={(minute) => {
+                                  moveBedtime('from', minute);
+                                }}
+                              />
+                              <ClockTimeChoice
+                                label={say('screens.householdProfiles.bedtimeEnds')}
+                                value={bedtime.until}
+                                {...(clashing === 'until'
+                                  ? {
+                                      error: say(
+                                        'screens.householdProfiles.bedtimeCannotStartAndEndTogether',
+                                      ),
+                                    }
+                                  : {})}
+                                onChange={(minute) => {
+                                  moveBedtime('until', minute);
+                                }}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      </Card>
 
-                        {bedtime === null ? null : (
-                          <div className="grid grid-cols-2 gap-3">
-                            <TimeField
-                              label={say('screens.householdProfiles.bedtimeStarts')}
-                              value={bedtime.from}
-                              {...(clashing === 'from'
-                                ? {
-                                    error: say(
-                                      'screens.householdProfiles.bedtimeCannotStartAndEndTogether',
-                                    ),
-                                  }
-                                : {})}
-                              onChange={(minute) => {
-                                moveBedtime('from', minute);
-                              }}
-                            />
-                            <TimeField
-                              label={say('screens.householdProfiles.bedtimeEnds')}
-                              value={bedtime.until}
-                              {...(clashing === 'until'
-                                ? {
-                                    error: say(
-                                      'screens.householdProfiles.bedtimeCannotStartAndEndTogether',
-                                    ),
-                                  }
-                                : {})}
-                              onChange={(minute) => {
-                                moveBedtime('until', minute);
-                              }}
-                            />
-                          </div>
-                        )}
-                      </div>
-                    </PanelCard>
-
-                    <PanelCard title={say('common.today')} isFlush>
-                      <SettingList isInset>
-                        <SettingRow
-                          title={
-                            standing.today.state === 'bedtime' && standing.today.bedtime !== null
-                              ? say('screens.householdProfiles.usedAndBedtimeUntil', {
-                                  used: spoken(standing.today.usedSeconds),
-                                  until: clockTimeOf(standing.today.bedtime.until),
-                                })
-                              : standing.today.leftSeconds === null
-                                ? say('screens.householdProfiles.usedWithNoLimitToday', {
+                      <Card title={say('common.today')}>
+                        <List>
+                          <ListRow
+                            title={
+                              standing.today.state === 'bedtime' && standing.today.bedtime !== null
+                                ? say('screens.householdProfiles.usedAndBedtimeUntil', {
                                     used: spoken(standing.today.usedSeconds),
+                                    until: clockTimeOf(standing.today.bedtime.until),
                                   })
-                                : say('screens.householdProfiles.usedAndLeft', {
-                                    used: spoken(standing.today.usedSeconds),
-                                    left: spoken(standing.today.leftSeconds),
-                                  })
-                          }
-                        >
-                          {MORE.map((minutes) => (
-                            <Button
-                              key={minutes}
-                              variant="secondary"
-                              size="sm"
-                              label={say('screens.screenTime.giveLengthMore', {
-                                length: spoken(minutes * 60),
-                              })}
-                              isLoading={giving === minutes}
-                              disabled={giving !== null}
-                              onClick={() => {
-                                void giveMore(minutes);
-                              }}
-                            >
-                              {spoken(minutes * 60)}
-                              <Icon of={ClockPlusFilledIcon} size={14} />
-                            </Button>
-                          ))}
-                        </SettingRow>
-                      </SettingList>
-                    </PanelCard>
-                  </>
-                )}
-              </>
-            ) : null}
+                                : standing.today.leftSeconds === null
+                                  ? say('screens.householdProfiles.usedWithNoLimitToday', {
+                                      used: spoken(standing.today.usedSeconds),
+                                    })
+                                  : say('screens.householdProfiles.usedAndLeft', {
+                                      used: spoken(standing.today.usedSeconds),
+                                      left: spoken(standing.today.leftSeconds),
+                                    })
+                            }
+                          >
+                            {MORE.map((minutes) => (
+                              <Button
+                                key={minutes}
+                                variant="secondary"
+                                size="sm"
+                                shape="pill"
+                                icon={ClockPlusFilledIcon}
+                                aria-label={say('screens.screenTime.giveLengthMore', {
+                                  length: spoken(minutes * 60),
+                                })}
+                                loading={giving === minutes}
+                                disabled={giving !== null}
+                                onClick={() => {
+                                  void giveMore(minutes);
+                                }}
+                              >
+                                {spoken(minutes * 60)}
+                              </Button>
+                            ))}
+                          </ListRow>
+                        </List>
+                      </Card>
+                    </>
+                  )}
+                </>
+              ) : null}
 
-            {rules === null ? null : (
-              <PanelCard title={say('client.admin.logRanges.last7Days')}>
-                <TimeBars
-                  label={say('screens.householdProfiles.screenTimeEachDay')}
-                  bars={standing.days.map((day) => ({
-                    atMs: atNoon(day.day),
-                    values: {
-                      video: Math.round(day.videoSeconds / 60),
-                      music: Math.round(day.musicSeconds / 60),
-                      books: Math.round(day.booksSeconds / 60),
-                      reading: Math.round(day.readingSeconds / 60),
-                    },
-                  }))}
-                  series={[
-                    { key: 'video', label: say('common.video'), colour: 'var(--color-accent)' },
-                    { key: 'music', label: say('common.music'), colour: 'var(--color-success)' },
-                    { key: 'books', label: say('common.books'), colour: 'var(--color-highlight)' },
-                    { key: 'reading', label: say('common.reading'), colour: 'var(--color-busy)' },
-                  ]}
-                  bucketMs={DAY_MS}
-                  formatTick={shortDay}
-                  hasEveryTick
-                />
-              </PanelCard>
-            )}
-          </>
-        )}
+              {rules === null ? null : (
+                <Card title={say('client.admin.logRanges.last7Days')}>
+                  <BarChart
+                    label={say('screens.householdProfiles.screenTimeEachDay')}
+                    data={standing.days.map((day) => ({
+                      label: shortDay(atNoon(day.day)),
+                      value: Math.round(
+                        (day.videoSeconds +
+                          day.musicSeconds +
+                          day.booksSeconds +
+                          day.readingSeconds) /
+                          60,
+                      ),
+                    }))}
+                    format={(minutes) => spoken(minutes * 60)}
+                    height={160}
+                    ticks={3}
+                  />
+                </Card>
+              )}
+            </>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter dismiss={{ label: say('common.done'), onChoose: close }} />
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

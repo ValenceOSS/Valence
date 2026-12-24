@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceUI/Dialog';
-import { Form } from '@ValenceUI/Form';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { PinField } from '@ValenceUI/PinField';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { PinField } from '@ValenceLabs/core/components/PinField/PinField';
 import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
 import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
 import { letGoOfTheProfile } from '@ValenceClient/profiles/letGoOfTheProfile';
@@ -171,17 +174,24 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
   };
 
   return (
-    <Dialog label={title} isOpen onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        {...(detail === undefined ? {} : { detail, isDetailWrapped: true })}
-      />
+    <Dialog
+      label={title}
+      open
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader compact>
+        <DialogTitle>{title}</DialogTitle>
+        {detail === undefined ? null : <DialogSubtitle>{detail}</DialogSubtitle>}
+      </DialogHeader>
 
       {asksThePassword ? (
         <Form
-          label={title}
-          isDialog
+          aria-label={title}
+          className="contents"
           onSubmit={(event) => {
             event.preventDefault();
 
@@ -191,27 +201,27 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
           }}
         >
           <DialogContent>
-            <TextField
-              label={say('common.password')}
-              type="password"
-              value={password}
-              onValueChange={(typed) => {
-                setProblem(null);
-                setPassword(typed);
-              }}
-              autoComplete="current-password"
-              hasFocusOnMount
-              {...(problem === null ? {} : { error: problem })}
-            />
+            <Field label={say('common.password')} {...(problem === null ? {} : { error: problem })}>
+              <Input
+                type="password"
+                value={password}
+                onValueChange={(typed) => {
+                  setProblem(null);
+                  setPassword(typed);
+                }}
+                autoComplete="current-password"
+                autoFocus
+              />
+            </Field>
           </DialogContent>
 
           <DialogFooter
             dismiss={{ label: say('common.cancel'), onChoose: onClose }}
             confirm={{
               label: say('common.continue'),
-              isSubmit: true,
-              isDisabled: password === '',
-              isLoading: isAsking,
+              submit: true,
+              disabled: password === '',
+              loading: isAsking,
             }}
           />
         </Form>
@@ -226,8 +236,8 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
                     ? say('screens.whoIsWatching.typeThePinAgain')
                     : say('screens.whoIsWatching.newPin')
               }
-              digits={PIN_DIGITS}
-              isNew={isNew}
+              length={PIN_DIGITS}
+              choosing={isNew}
               value={isNew ? choosing.typed : pin}
               onValueChange={(typed) => {
                 setProblem(null);
@@ -238,7 +248,7 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
                   setPin(typed);
                 }
               }}
-              onFull={(typed) => {
+              onComplete={(typed) => {
                 const sent = isNew ? choosing.full(typed) : typed;
 
                 if (sent !== null) {
@@ -247,8 +257,9 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
               }}
               {...(shown === null ? {} : { error: shown })}
               wrongs={wrongs + choosing.misses}
-              isDisabled={isAsking}
-              hasFocusOnMount
+              disabled={isAsking}
+              autoFocus
+              deleteLabel={say('common.delete')}
             />
           </DialogContent>
 

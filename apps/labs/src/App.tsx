@@ -89,6 +89,7 @@ import { InputGroupPage } from '@ValenceLabsSite/pages/InputGroupPage';
 import { InputPage } from '@ValenceLabsSite/pages/InputPage';
 import { LabelPage } from '@ValenceLabsSite/pages/LabelPage';
 import { OtpInputPage } from '@ValenceLabsSite/pages/OtpInputPage';
+import { PinFieldPage } from '@ValenceLabsSite/pages/PinFieldPage';
 import { SelectPage } from '@ValenceLabsSite/pages/SelectPage';
 import { DropdownPage } from '@ValenceLabsSite/pages/DropdownPage';
 import { TodoPage } from '@ValenceLabsSite/pages/TodoPage';
@@ -108,6 +109,7 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   label: LabelPage,
   combobox: ComboboxPage,
   'otp-input': OtpInputPage,
+  'pin-field': PinFieldPage,
   'file-input': FileInputPage,
   'colour-input': ColourInputPage,
   'rich-text-input': RichTextInputPage,

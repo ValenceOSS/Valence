@@ -1,11 +1,14 @@
 import { drawingToShow } from '@ValenceClient/profiles/drawingToShow';
 import { useSettledValue } from '@ValenceClient/profiles/useSettledValue';
 import { useEffect, useRef, useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
 import { DrawnStudio } from '@ValenceScreens/components/FaceEditor/components/DrawnStudio/DrawnStudio';
 import { FaceStage } from '@ValenceScreens/components/FaceEditor/components/FaceStage/FaceStage';
@@ -13,7 +16,7 @@ import { FaceSizes } from '@ValenceScreens/components/FaceEditor/components/Face
 import { useFileAddress } from '@ValenceScreens/pictures/useFileAddress';
 import { readPickedPicture } from '@ValenceScreens/pictures/readPickedPicture';
 import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { LetterStudio } from '@ValenceScreens/components/FaceEditor/components/LetterStudio/LetterStudio';
 import { PhotoStudio } from '@ValenceScreens/components/FaceEditor/components/PhotoStudio/PhotoStudio';
 import { FACE_MODES } from '@ValenceClient/profiles/FACE_MODES';
@@ -136,29 +139,39 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
   return (
     <Dialog
       label={say('screens.faceEditor.yourFace')}
-      isOpen={isOpen}
-      onClose={onClose}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       className="sm:w-[min(26rem,92vw)]"
     >
-      <DialogTitle title={say('screens.faceEditor.yourFace')} size="compact" />
+      <DialogHeader compact>
+        <DialogTitle>{say('screens.faceEditor.yourFace')}</DialogTitle>
+      </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-4">
-          <SegmentedRow
+          <ToggleGroup
             label={say('screens.faceEditor.kindOfFace')}
             size="sm"
-            tone="accent"
-            fills
-            items={FACE_MODES}
+            fill
             value={mode}
-            onSelect={(next) => {
+            onValueChange={(next) => {
               const found = FACE_MODES.find((one) => one.id === next);
 
               if (found !== undefined) {
                 setMode(found.id);
               }
             }}
-          />
+          >
+            {FACE_MODES.map((one) => (
+              <Toggle key={one.id} value={one.id}>
+                {one.label}
+              </Toggle>
+            ))}
+          </ToggleGroup>
 
           <FaceStage
             name={profile.name}
@@ -178,7 +191,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
             }
           />
 
-          <div className="valence-scrollbar -mx-2 h-[11.25rem] overflow-y-auto overflow-x-hidden overscroll-contain px-2">
+          <ScrollArea className="-mx-2 h-[11.25rem]" contentClassName="px-2">
             {mode === 'photo' ? (
               <PhotoStudio
                 hasPicture={photo !== null || hadPhoto}
@@ -196,7 +209,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                     }
 
                     if ('refusal' in read) {
-                      notify.failed(read.refusal);
+                      failed(read.refusal);
 
                       return;
                     }
@@ -246,7 +259,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                 onFont={setFont}
               />
             ) : null}
-          </div>
+          </ScrollArea>
 
           <FaceSizes
             name={profile.name}
@@ -259,10 +272,10 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
         confirm={{
           label: say('screens.faceEditor.useThisFace'),
-          isDisabled: !canUse,
+          disabled: !canUse,
           onChoose: handOver,
         }}
       />

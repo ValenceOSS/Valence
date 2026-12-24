@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { PartsField } from '@ValenceUI/PartsField';
-import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
-import { PARTS_FIELD_END } from '@ValenceUI/tokens/PARTS_FIELD_END';
+import type { KeyboardEvent } from 'react';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import type { AllowanceChoiceProps } from './AllowanceChoice.types';
 import { say } from '@ValenceI18n/say';
@@ -84,96 +83,95 @@ const AllowanceChoice = ({ label, value, onChange }: AllowanceChoiceProps) => {
     }
   };
 
-  const groups = [
-    {
-      name: label,
-      selectedId: isCustom ? CUSTOM : value === null ? NO_LIMIT : String(value),
-      onSelect: (id: string) => {
-        setIsTyping(id === CUSTOM);
+  const choose = (id: string) => {
+    setIsTyping(id === CUSTOM);
 
-        if (id !== CUSTOM) {
-          onChange(id === NO_LIMIT ? null : Number(id));
-        } else if (value === null) {
-          setHours(String(Math.floor(STARTS_FROM / 60)));
-          setMinutes(String(STARTS_FROM % 60));
-          setIsEdited(false);
-          onChange(STARTS_FROM);
-        }
-      },
-      options: [
-        { id: NO_LIMIT, label: say('common.noLimit') },
-        ...USUAL.map((each) => ({ id: String(each), label: hoursInWords(each / 60) })),
-        { id: CUSTOM, label: say('screens.adminArea.addLibraryDialog.custom') },
-      ],
-    },
-  ];
+    if (id !== CUSTOM) {
+      onChange(id === NO_LIMIT ? null : Number(id));
+    } else if (value === null) {
+      setHours(String(Math.floor(STARTS_FROM / 60)));
+      setMinutes(String(STARTS_FROM % 60));
+      setIsEdited(false);
+      onChange(STARTS_FROM);
+    }
+  };
 
-  if (isCustom) {
-    return (
-      <div className="flex flex-col gap-1.5">
-        <PartsField
-          label={label}
-          parts={[
-            {
-              label: say('common.fieldHours', { field: label }),
-              value: hours,
-              onValueChange: (next) => {
-                setIsEdited(true);
-                setHours(next);
-              },
-              after: say('core.partsOfTimeLeft.hours'),
-            },
-            {
-              label: say('common.fieldMinutes', { field: label }),
-              value: minutes,
-              onValueChange: (next) => {
-                setIsEdited(true);
-                setMinutes(next);
-              },
-              after: say('core.partsOfTimeLeft.minutes'),
-              isFilling: true,
-            },
-          ]}
-          onCommit={commit}
-          isInvalid={isEdited && !isKeepable}
-          hasFocusOnMount={isTyping}
-          trailing={
-            <OptionMenu
-              label={label}
-              groups={groups}
-              trigger={<Icon of={ChevronsUpDownIcon} size={15} tone="muted" />}
-              align="end"
-              matchTriggerWidth={false}
-              className={PARTS_FIELD_END}
-            />
-          }
-        />
+  /**
+   * Keeps what was typed once Enter is pressed in either box.
+   *
+   * @param event - The key pressed.
+   */
+  const keepOnEnter = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      commit();
+    }
+  };
 
-        {isEdited && !isKeepable ? (
-          <p role="alert" className={FIELD_TEXT.error}>
-            {say('screens.householdProfiles.anAllowanceFrom5MinTo24H')}
-          </p>
-        ) : null}
-      </div>
-    );
-  }
+  const isWrong = isCustom && isEdited && !isKeepable;
 
   return (
-    <OptionMenu
-      label={label}
-      groups={groups}
-      trigger={
-        <>
-          <span className="truncate">
-            {value === null ? say('common.noLimit') : hoursInWords(value / 60)}
-          </span>
-          <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
-        </>
-      }
-      triggerShape="field"
-      align="end"
-      matchTriggerWidth
-    />
+    <div className="flex flex-col gap-2">
+      <Field label={label}>
+        <Select
+          value={isCustom ? CUSTOM : value === null ? NO_LIMIT : String(value)}
+          onValueChange={(id) => {
+            if (id !== null) {
+              choose(id);
+            }
+          }}
+          className="w-full"
+        >
+          <SelectItem value={NO_LIMIT}>{say('common.noLimit')}</SelectItem>
+          {USUAL.map((each) => (
+            <SelectItem key={each} value={String(each)}>
+              {hoursInWords(each / 60)}
+            </SelectItem>
+          ))}
+          <SelectItem value={CUSTOM}>{say('screens.adminArea.addLibraryDialog.custom')}</SelectItem>
+        </Select>
+      </Field>
+
+      {isCustom ? (
+        <div className="grid grid-cols-2 gap-2">
+          <Input
+            aria-label={say('common.fieldHours', { field: label })}
+            aria-invalid={isWrong || undefined}
+            inputMode="numeric"
+            allow={/^\d*$/u}
+            unit={say('core.partsOfTimeLeft.hours')}
+            autoFocus={isTyping}
+            value={hours}
+            onValueChange={(next) => {
+              setIsEdited(true);
+              setHours(next);
+            }}
+            onBlur={commit}
+            onKeyDown={keepOnEnter}
+          />
+          <Input
+            aria-label={say('common.fieldMinutes', { field: label })}
+            aria-invalid={isWrong || undefined}
+            inputMode="numeric"
+            allow={/^\d*$/u}
+            unit={say('core.partsOfTimeLeft.minutes')}
+            value={minutes}
+            onValueChange={(next) => {
+              setIsEdited(true);
+              setMinutes(next);
+            }}
+            onBlur={commit}
+            onKeyDown={keepOnEnter}
+          />
+        </div>
+      ) : null}
+
+      {isWrong ? (
+        <p role="alert" className="text-[0.8125rem] font-medium text-error-ink">
+          {say('screens.householdProfiles.anAllowanceFrom5MinTo24H')}
+        </p>
+      ) : null}
+    </div>
   );
 };
 
