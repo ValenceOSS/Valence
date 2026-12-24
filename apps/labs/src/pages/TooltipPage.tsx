@@ -16,6 +16,7 @@ import { Section } from '@ValenceLabsSite/lab/Section';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
+import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
 
 const PlayerControls = () => (
   <Row>
@@ -101,6 +102,21 @@ const TooltipPage = () => (
     >
       <Demo title="A toolbar">
         <Toolbar />
+      </Demo>
+    </Section>
+    <Section
+      title="Only when cut short"
+      note="TruncatedText ends a line in an ellipsis where it runs out of room, and only then says the whole of itself in a tooltip, so nothing cut short is out of reach and nothing that fits gains a tooltip repeating it. It measures again as its room changes."
+    >
+      <Demo title="A narrow and a wide name">
+        <div className="flex flex-col gap-2 text-sm text-text">
+          <span className="w-32">
+            <TruncatedText text="Living room television, downstairs" />
+          </span>
+          <span className="w-72">
+            <TruncatedText text="Kitchen speaker" />
+          </span>
+        </div>
       </Demo>
     </Section>
   </>

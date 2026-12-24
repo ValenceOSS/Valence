@@ -1,5 +1,5 @@
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
@@ -90,7 +90,7 @@ describe('HouseholdStep', () => {
     expect(screen.getByRole('status', { name: 'Loading profiles' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
 
-    await screen.findByRole('list');
+    await screen.findByText('Sam');
 
     expect(screen.getByRole('button', { name: 'Continue' })).toBeEnabled();
   });
@@ -98,7 +98,7 @@ describe('HouseholdStep', () => {
   it('asks nothing about the account’s own name or picture, which the profile step chose', async () => {
     renderStep();
 
-    await screen.findByRole('list');
+    await screen.findByText('Sam');
 
     expect(screen.queryByRole('textbox', { name: 'Display name' })).not.toBeInTheDocument();
     expect(screen.queryByText('Choose a picture')).not.toBeInTheDocument();
@@ -107,12 +107,8 @@ describe('HouseholdStep', () => {
   it('lists everybody on the account, marking the owner', async () => {
     renderStep();
 
-    const list = await screen.findByRole('list');
-
-    await waitFor(() => {
-      expect(within(list).getByText('Sam')).toBeInTheDocument();
-    });
-    expect(within(list).getByText(/Owner/u)).toBeInTheDocument();
+    expect(await screen.findByText('Sam')).toBeInTheDocument();
+    expect(screen.getByText(/Owner/u)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Remove Marques' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove Sam' })).toBeInTheDocument();
   });
@@ -180,7 +176,7 @@ describe('HouseholdStep', () => {
 
     renderStep({ onContinue });
 
-    await screen.findByRole('list');
+    await screen.findByText('Sam');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     await waitFor(() => {

@@ -4,9 +4,11 @@ import { useId } from 'react';
 import { useRadioLook } from '@ValenceLabs/core/components/RadioGroup/useRadioLook';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { RadioProps } from '@ValenceLabs/core/components/RadioGroup/RadioGroup.types';
+import { radioCardStyles } from './radioCardStyles';
 import { radioCheckStyles } from './radioCheckStyles';
 import { radioDotStyles } from './radioDotStyles';
 import { radioItemStyles } from './radioItemStyles';
+import { radioPictureStyles } from './radioPictureStyles';
 import { radioStyles } from './radioStyles';
 import { radioSwatchStyles } from './radioSwatchStyles';
 
@@ -24,12 +26,81 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
         className={radioSwatchStyles()}
         aria-label={label}
         title={label}
-        style={{ backgroundColor: colour ?? value }}
+        style={picture === undefined ? { backgroundColor: colour ?? value } : undefined}
       >
+        {picture === undefined ? null : (
+          <span className="v-radio-swatch-picture absolute inset-0 grid overflow-hidden rounded-[50%] [corner-shape:round] *:size-full">
+            {picture}
+          </span>
+        )}
         <BaseRadio.Indicator
           className="v-radio-swatch-ring [corner-shape:round] absolute -inset-1 rounded-[50%] opacity-0 [box-shadow:0_0_0_2px_var(--color-text)] [transform:scale(0.7)] transition-[transform,opacity] duration-[0.15s,0.15s] ease-[ease-out,ease] data-checked:opacity-100 data-checked:[transform:scale(1)] data-checked:duration-[0.35s,0.1s] data-checked:ease-[var(--bounce-ease),ease] motion-reduce:transition-[opacity]! motion-reduce:duration-[0.15s]! motion-reduce:ease-[ease]!"
           keepMounted
         />
+      </BaseRadio.Root>
+    );
+  }
+  if (look === 'pictures') {
+    return (
+      <BaseRadio.Root
+        value={value}
+        disabled={disabled}
+        className={radioPictureStyles()}
+        aria-label={label}
+        {...described}
+      >
+        <span
+          className="v-radio-picture-face relative grid place-items-center transition-[transform,opacity] duration-[var(--bounce-dur),0.2s] ease-[var(--bounce-ease),ease] group-not-data-checked/pic:opacity-70 pointer-fine:group-hover/pic:group-not-data-disabled/pic:[transform:scale(1.05)] pointer-fine:group-hover/pic:opacity-100 group-active/pic:group-not-data-disabled/pic:[transform:scale(0.94)] motion-reduce:transition-[opacity]"
+          aria-hidden="true"
+        >
+          {picture ?? (colour === undefined ? null : <span style={{ background: colour }} />)}
+          <BaseRadio.Indicator
+            className="v-radio-picture-check [corner-shape:round] absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-[50%] bg-primary text-on-primary opacity-0 [box-shadow:0_0_0_2.5px_var(--color-surface)] [transform:scale(0.5)] transition-[transform,opacity] duration-[0.15s,0.15s] ease-[ease-out,ease] data-checked:opacity-100 data-checked:[transform:scale(1)] data-checked:duration-[0.35s,0.1s] data-checked:ease-[var(--bounce-ease),ease] motion-reduce:transition-[opacity]! [&>svg]:size-3"
+            keepMounted
+          >
+            <Check aria-hidden="true" />
+          </BaseRadio.Indicator>
+        </span>
+        <span
+          aria-hidden="true"
+          className="truncate text-center text-xs text-muted transition-colors group-data-checked/pic:font-medium group-data-checked/pic:text-text"
+        >
+          {label}
+        </span>
+        {description === undefined ? null : (
+          <span id={descId} className="sr-only">
+            {description}
+          </span>
+        )}
+      </BaseRadio.Root>
+    );
+  }
+  if (look === 'cards') {
+    return (
+      <BaseRadio.Root
+        value={value}
+        disabled={disabled}
+        className={radioCardStyles()}
+        aria-label={label}
+        {...described}
+      >
+        <span
+          className="v-radio-card-picture [corner-shape:round] relative grid aspect-square w-full place-items-center overflow-hidden rounded-[calc(32px*var(--round))] bg-raised *:size-full"
+          aria-hidden="true"
+        >
+          {picture ?? (colour === undefined ? null : <span style={{ background: colour }} />)}
+        </span>
+        <span
+          aria-hidden="true"
+          className="truncate px-0.5 text-center text-[11px] leading-4 text-muted transition-colors group-data-checked/card:font-medium group-data-checked/card:text-text"
+        >
+          {label}
+        </span>
+        {description === undefined ? null : (
+          <span id={descId} className="sr-only">
+            {description}
+          </span>
+        )}
       </BaseRadio.Root>
     );
   }
@@ -44,7 +115,12 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
       >
         {picture === undefined ? null : (
           <span
-            className="grid flex-none place-items-center [&>svg]:size-[22px]"
+            className={cn(
+              'v-radio-picture grid flex-none [&>svg]:size-[22px]',
+              look === 'tiles'
+                ? 'items-center justify-items-start self-stretch'
+                : 'place-items-center',
+            )}
             aria-hidden="true"
           >
             {picture}

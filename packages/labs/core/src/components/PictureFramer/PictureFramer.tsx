@@ -254,8 +254,8 @@ const PictureFramer = ({
       aria-label={label}
       tabIndex={0}
       className={cn(
-        'relative touch-none select-none overflow-hidden rounded-lg bg-subtle outline-none',
-        'focus-visible:ring-2 focus-visible:ring-primary',
+        '[corner-shape:round] relative touch-none select-none overflow-hidden rounded-[calc(40px*var(--round))] bg-wash outline-none',
+        'focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-2',
         isHeld ? 'cursor-grabbing' : 'cursor-grab',
         className,
       )}
@@ -279,8 +279,8 @@ const PictureFramer = ({
           />
           <div
             className={cn(
-              'absolute inset-0 isolate overflow-hidden ring-2 ring-mist/80',
-              shape === 'circle' ? 'rounded-full' : 'rounded-lg',
+              '[corner-shape:round] absolute inset-0 isolate overflow-hidden ring-2 ring-mist/80',
+              shape === 'circle' ? 'rounded-[50%]' : 'rounded-[calc(32px*var(--round))]',
             )}
           >
             <FramedPicture

@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { Icon } from '@ValenceUI/Icon';
+import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
 import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { Sidebar } from '@ValenceUI/Sidebar';
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { Sidebar } from '@ValenceLabs/core/components/Sidebar/Sidebar';
+import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { AccountGlow } from '@ValenceScreens/components/AccountWindow/components/AccountGlow/AccountGlow';
 import { AccountPageHead } from '@ValenceScreens/components/AccountWindow/components/AccountPageHead/AccountPageHead';
 import { say } from '@ValenceI18n/say';
@@ -32,6 +31,9 @@ const NO_ACTIONS: readonly AccountWindowAction[] = [];
  * @param isOpen - Whether it is showing.
  * @param onClose - Told it was dismissed.
  * @param colour - The account's colour, which lights the top of the list.
+ * @param theme - Two colours the account chose to light it with instead.
+ * @param aside - Something to show in place of the list, which slides across to it and back, such
+ *   as where the profile is dressed up.
  * @param lead - Whose account it is, at the top of the list.
  * @param groups - The pages, in the groups they are listed in.
  * @param actions - Things to do rather than pages to read, listed last, such as signing out.
@@ -50,6 +52,8 @@ const AccountWindow = ({
   isOpen,
   onClose,
   colour,
+  theme = null,
+  aside,
   lead,
   groups,
   actions = NO_ACTIONS,
@@ -87,29 +91,39 @@ const AccountWindow = ({
 
   if (showing !== seen) {
     setDirection(
-      pages.findIndex((page) => page.id === showing) >= pages.findIndex((page) => page.id === seen)
+      pages.findIndex((page) => page.value === showing) >=
+        pages.findIndex((page) => page.value === seen)
         ? 1
         : -1,
     );
     setSeen(showing);
   }
 
-  const isShowingTheList = !hasRoomForTwo && isListShown;
-  const isShowingThePage = hasRoomForTwo || !isListShown;
+  const isAside = aside !== undefined;
+  const isShowingTheList = !hasRoomForTwo && (isListShown || isAside);
+  const isShowingThePage = hasRoomForTwo || (!isListShown && !isAside);
 
   return (
-    <Dialog label={label} isOpen={isOpen} onClose={onClose} size="stage">
+    <Dialog
+      label={label}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      size="stage"
+    >
       <div className="@container relative flex min-h-0 flex-1">
         <Button
           variant="ghost"
           size="sm"
-          isIconOnly
+          shape="pill"
           label={say('common.close')}
           onClick={onClose}
           className="absolute end-4 top-4 z-10"
-        >
-          <Icon of={XIcon} size={16} />
-        </Button>
+          icon={XIcon}
+        />
 
         {hasRoomForTwo || isShowingTheList ? (
           <div
@@ -121,52 +135,83 @@ const AccountWindow = ({
             <div
               aria-hidden
               className={cn(
-                'pointer-events-none absolute inset-0 -z-20 bg-[var(--frame-back)]',
+                'pointer-events-none absolute inset-0 -z-20 bg-panel-card',
                 '[mask-image:linear-gradient(to_bottom,transparent,black_20rem)]',
-                hasRoomForTwo ? 'border-e border-[var(--surface-line)]' : '',
+                hasRoomForTwo ? 'border-e border-line' : '',
               )}
             />
 
-            <AccountGlow colour={colour} />
+            <AccountGlow colour={colour} theme={theme} />
 
-            <Sidebar
-              label={say('common.whatToChange')}
-              lead={lead}
-              groups={
-                actions.length === 0
-                  ? groups
-                  : [
-                      ...groups,
-                      {
-                        id: ACTIONS,
-                        items: actions.map((action) => ({
-                          id: action.id,
-                          label: action.label,
-                          icon: action.icon,
-                          ...(action.isDestructive === undefined
-                            ? {}
-                            : { isDestructive: action.isDestructive }),
-                        })),
-                      },
-                    ]
-              }
-              areGroupsFoldable={false}
-              risesIn={!hasLeftTheList}
-              value={hasRoomForTwo ? showing : ''}
-              onSelect={(next) => {
-                const action = actions.find((candidate) => candidate.id === next);
+            <div className="shrink-0 pt-6 pb-2">{lead}</div>
 
-                if (action !== undefined) {
-                  action.onChoose();
+            <div className="relative flex min-h-0 flex-1 flex-col [overflow:clip]">
+              <AnimatePresence mode="popLayout" custom={isAside ? 1 : -1} initial={false}>
+                {isAside ? (
+                  <motion.div
+                    key="aside"
+                    custom={1}
+                    variants={stepSlide(prefersReducedMotion, 'x')}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={revealTransition(prefersReducedMotion)}
+                    className="flex min-h-0 flex-1 flex-col"
+                  >
+                    {aside}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="list"
+                    custom={-1}
+                    variants={stepSlide(prefersReducedMotion, 'x')}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={revealTransition(prefersReducedMotion)}
+                    className="flex min-h-0 flex-1 flex-col"
+                  >
+                    <Sidebar
+                      label={say('common.whatToChange')}
+                      layout="cards"
+                      className="h-auto min-h-0 flex-1 pt-0 [--w:100%]"
+                      groups={
+                        actions.length === 0
+                          ? groups
+                          : [
+                              ...groups,
+                              {
+                                id: ACTIONS,
+                                items: actions.map((action) => ({
+                                  value: action.id,
+                                  label: action.label,
+                                  icon: action.icon,
+                                  ...(action.isDestructive === true
+                                    ? { tone: 'error' as const }
+                                    : {}),
+                                })),
+                              },
+                            ]
+                      }
+                      value={hasRoomForTwo ? showing : ''}
+                      onNavigate={(next) => {
+                        const action = actions.find((candidate) => candidate.id === next);
 
-                  return;
-                }
+                        if (action !== undefined) {
+                          action.onChoose();
 
-                setIsListShown(false);
-                onShow(next);
-              }}
-              {...(footer === undefined ? {} : { footer })}
-            />
+                          return;
+                        }
+
+                        setIsListShown(false);
+                        onShow(next);
+                      }}
+                      {...(footer === undefined ? {} : { footer })}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         ) : null}
 
@@ -181,7 +226,7 @@ const AccountWindow = ({
                 animate="center"
                 exit="exit"
                 transition={revealTransition(prefersReducedMotion)}
-                className="flex min-h-0 flex-1 flex-col"
+                className="flex min-h-0 flex-1 flex-col [&_.v-dialog-scroll]:pt-1"
               >
                 <AccountPageHead
                   title={title}
@@ -198,7 +243,7 @@ const AccountWindow = ({
                 {fills ? (
                   <div className="flex min-h-0 flex-1 flex-col px-6 pt-1 pb-6">{children}</div>
                 ) : (
-                  <DialogContent className="pt-1">{children}</DialogContent>
+                  <DialogContent>{children}</DialogContent>
                 )}
               </motion.div>
             </AnimatePresence>

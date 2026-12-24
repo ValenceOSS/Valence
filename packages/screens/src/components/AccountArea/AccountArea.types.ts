@@ -15,6 +15,7 @@ type AccountAreaProps = {
   user: SessionUser;
   panel: string;
   onChanged: () => void;
+  onCustomise?: () => void;
   pluginPages?: readonly PluginAccountPage[];
   appPlugins?: PluginContributions['apps'];
 };

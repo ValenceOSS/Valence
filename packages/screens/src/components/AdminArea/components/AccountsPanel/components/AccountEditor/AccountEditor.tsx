@@ -80,8 +80,8 @@ const AccountEditor = ({
     giveRoles: mayGiveRoles,
   });
   const pages = groups.flatMap((group) => group.items);
-  const chosen = pages.find((candidate) => candidate.id === page) ?? pages.at(0);
-  const showing = chosen !== undefined && isPage(chosen.id) ? chosen.id : 'profile';
+  const chosen = pages.find((candidate) => candidate.value === page) ?? pages.at(0);
+  const showing = chosen !== undefined && isPage(chosen.value) ? chosen.value : 'profile';
   const readAgain = () => {
     void onChanged();
   };

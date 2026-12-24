@@ -6,7 +6,7 @@ import { useProfileSetting } from './useProfileSetting';
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 vi.mock('@ValenceClient/profiles/useProfileChange', () => ({ useProfileChange: vi.fn() }));
 
 const change = vi.fn<(part: ProfileChange) => Promise<boolean>>();

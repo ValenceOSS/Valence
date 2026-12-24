@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { partsOfTimeLeft } from '@ValenceCore/functions/partsOfTimeLeft';
 import { say } from '@ValenceI18n/say';
 

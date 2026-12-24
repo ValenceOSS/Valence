@@ -151,9 +151,9 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
         )}
       </ListRow>
 
-      <div className="flex flex-col gap-4 empty:hidden [&:not(:empty)]:px-5 [&:not(:empty)]:pb-5">
+      <div className="flex flex-col gap-4 empty:hidden [&:not(:empty)]:pb-4">
         {error === null ? null : (
-          <p role="alert" className="text-sm text-(--color-error-ink)">
+          <p role="alert" className="text-sm text-error">
             {error}
           </p>
         )}

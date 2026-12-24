@@ -1,52 +1,56 @@
 import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { PHOTO_FILTERS } from '@ValenceContracts/schemas/ViewerProfile';
-import { FaceChoice } from '@ValenceScreens/components/FaceEditor/components/FaceChoice/FaceChoice';
 import { PHOTO_FILTER_NAMES } from '@ValenceClient/profiles/PHOTO_FILTER_NAMES';
 import type { PhotoFiltersProps } from './PhotoFilters.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * The filters a photograph can be drawn in, each shown as the photograph itself in its circle in
- * that filter, in a row that scrolls sideways.
+ * Every filter a photo can be drawn in, each shown on the photo itself as a card, the chosen one ringed.
  *
- * @param picture - Where the whole photograph is drawn from, or nothing until there is one, while
- *   each filter is an empty circle that cannot be chosen and the row is held still.
- * @param frame - Where it sits in its circle.
- * @param chosen - The filter it is drawn in now.
+ * @param picture - The photo's address, or null while there is none, when the filters are out of use.
+ * @param frame - Where the photo sits, so each card shows what the face would.
+ * @param chosen - The filter in use.
  * @param onChoose - Told a filter was chosen.
  */
 const PhotoFilters = ({ picture, frame, chosen, onChoose }: PhotoFiltersProps) => (
-  <ScrollArea
-    direction="horizontal"
-    fade={32}
+  <RadioGroup
+    look="cards"
+    label={say('ui.dataTable.filter')}
+    hideLabel
+    value={chosen}
     disabled={picture === null}
-    contentClassName="flex pb-1 pt-1.5"
+    onValueChange={(next) => {
+      const filter = PHOTO_FILTERS.find((one) => one === next);
+
+      if (filter !== undefined) {
+        onChoose(filter);
+      }
+    }}
   >
     {PHOTO_FILTERS.map((filter) => (
-      <FaceChoice
+      <Radio
         key={filter}
+        value={filter}
         label={say(PHOTO_FILTER_NAMES[filter])}
-        name={say(PHOTO_FILTER_NAMES[filter])}
-        isChosen={filter === chosen}
-        isDisabled={picture === null}
-        onChoose={() => {
-          onChoose(filter);
-        }}
-      >
-        {picture === null ? null : (
-          <FramedPicture
-            src={picture}
-            frame={frame}
-            aspect={PICTURE_ASPECTS.face}
-            tone={toneOfFilter(filter)}
-          />
-        )}
-      </FaceChoice>
+        {...(picture === null
+          ? {}
+          : {
+              picture: (
+                <FramedPicture
+                  src={picture}
+                  frame={frame}
+                  aspect={PICTURE_ASPECTS.face}
+                  tone={toneOfFilter(filter)}
+                />
+              ),
+            })}
+      />
     ))}
-  </ScrollArea>
+  </RadioGroup>
 );
 
 PhotoFilters.displayName = 'PhotoFilters';

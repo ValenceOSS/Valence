@@ -2,24 +2,20 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { signOut } from '@ValenceClient/session/auth';
-import { notify } from '@ValenceUI/notify';
 import { AddressScope } from '@ValenceScreens/testing/AddressScope';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { useSignOut } from './useSignOut';
 import type { ReactNode } from 'react';
 import type * as Auth from '@ValenceClient/session/auth';
-import type * as Notify from '@ValenceUI/notify';
 
 vi.mock('@ValenceClient/session/auth', async (importOriginal) => ({
   ...(await importOriginal<typeof Auth>()),
   signOut: vi.fn(),
 }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
+const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-  return { ...original, notify: { ...original.notify, failed: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 
 const ended = vi.mocked(signOut);
 

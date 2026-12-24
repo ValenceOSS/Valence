@@ -3,6 +3,7 @@ type ColourInputProps = {
   defaultValue?: string | undefined;
   onValueChange?: ((hex: string) => void) | undefined;
   presets?: readonly string[] | undefined;
+  look?: 'field' | 'swatch' | undefined;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined;
   shape?: 'rounded' | 'pill' | undefined;
   shadow?: boolean | undefined;

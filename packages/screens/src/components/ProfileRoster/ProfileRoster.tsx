@@ -1,3 +1,4 @@
+import { List } from '@ValenceLabs/core/components/List/List';
 import { setAddingAProfile, useAddingAProfile } from '@ValenceClient/profiles/addingAProfile';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -74,37 +75,36 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
 
   return (
     <div className="flex flex-col gap-3">
-      <ul className="flex flex-col divide-y divide-border">
+      <List>
         {profiles.map((profile) => (
-          <li key={profile.id}>
-            <ListRow
-              inline
-              title={profile.name}
-              media={<ProfileFace profile={profile} showsPin className="size-12 text-base" />}
-              description={
-                <span className="flex min-w-0 items-center gap-1">
-                  <span className="truncate">{marksOf(profile).join(' · ')}</span>
+          <ListRow
+            key={profile.id}
+            inline
+            title={profile.name}
+            media={<ProfileFace profile={profile} showsPin className="size-12 text-base" />}
+            description={
+              <span className="flex min-w-0 items-center gap-1">
+                <span className="truncate">{marksOf(profile).join(' · ')}</span>
 
-                  {profile.needsAPin === true ? (
-                    <span
-                      aria-hidden
-                      className="flex shrink-0 items-center gap-1 font-medium text-warning-ink"
-                    >
-                      <span aria-hidden className="font-normal text-muted">
-                        ·
-                      </span>
-                      {say('screens.profileFace.pinSetupRequired')}
-                      <Icon of={TriangleAlertFilledIcon} size={12} />
+                {profile.needsAPin === true ? (
+                  <span
+                    aria-hidden
+                    className="flex shrink-0 items-center gap-1 font-medium text-warning"
+                  >
+                    <span aria-hidden className="font-normal text-muted">
+                      ·
                     </span>
-                  ) : null}
-                </span>
-              }
-            >
-              {menuFor?.(profile)}
-            </ListRow>
-          </li>
+                    {say('screens.profileFace.pinSetupRequired')}
+                    <Icon of={TriangleAlertFilledIcon} size={12} />
+                  </span>
+                ) : null}
+              </span>
+            }
+          >
+            {menuFor?.(profile)}
+          </ListRow>
         ))}
-      </ul>
+      </List>
 
       {profiles.length >= MOST_PROFILES ? (
         <p className="text-xs text-muted">

@@ -7,6 +7,7 @@ import { serveEveryRequest } from '@ValenceServer/api/serveEveryRequest';
 import { serveAbout } from '@ValenceServer/api/serveAbout';
 import { serveStrings } from '@ValenceServer/api/serveStrings';
 import { serveLanguage } from '@ValenceServer/api/serveLanguage';
+import { serveGifs } from '@ValenceServer/api/serveGifs';
 import { serveSetup } from '@ValenceServer/api/serveSetup';
 import { serveLibrary } from '@ValenceServer/api/serveLibrary';
 import { serveCalendar } from '@ValenceServer/api/serveCalendar';
@@ -111,6 +112,7 @@ const createApp = (options: CreateAppOptions) => {
   serveWebhook(app, context);
   serveNotification(app, context);
   serveProfile(app, context);
+  serveGifs(app, context);
   serveHousehold(app, context);
   serveAnnouncement(app, context);
   serveRole(app, context);

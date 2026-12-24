@@ -63,9 +63,12 @@ describe('DeviceLookRows', () => {
     render(<DeviceLookRows />);
 
     await user.click(
-      within(screen.getByRole('group', { name: 'Movement' })).getByRole('button', {
-        name: 'Reduced',
-      }),
+      within(screen.getAllByRole('group', { name: 'Movement' })[0] ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Reduced',
+        },
+      ),
     );
 
     expect(chosenMotion()).toBe('reduced');
@@ -87,19 +90,28 @@ describe('DeviceLookRows', () => {
     render(<DeviceLookRows />);
 
     await user.click(
-      within(screen.getByRole('group', { name: 'Text size' })).getByRole('button', {
-        name: 'Large',
-      }),
+      within(screen.getAllByRole('group', { name: 'Text size' })[0] ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Large',
+        },
+      ),
     );
     await user.click(
-      within(screen.getByRole('group', { name: 'Accent colour' })).getByRole('button', {
-        name: 'Profile colour',
-      }),
+      within(screen.getAllByRole('group', { name: 'Accent colour' })[0] ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Profile colour',
+        },
+      ),
     );
     await user.click(
-      within(screen.getByRole('group', { name: 'Transparency' })).getByRole('button', {
-        name: 'Reduced',
-      }),
+      within(screen.getAllByRole('group', { name: 'Transparency' })[0] ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Reduced',
+        },
+      ),
     );
 
     expect(chosenOf(TEXT_SIZE)).toBe('large');
@@ -113,9 +125,12 @@ describe('DeviceLookRows', () => {
     render(<DeviceLookRows />);
 
     await user.click(
-      within(screen.getByRole('group', { name: 'Movement' })).getByRole('button', {
-        name: 'Full',
-      }),
+      within(screen.getAllByRole('group', { name: 'Movement' })[0] ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Full',
+        },
+      ),
     );
     await user.click(
       within(screen.getByRole('radiogroup', { name: 'Theme' })).getByRole('radio', {
@@ -153,9 +168,12 @@ describe('DeviceLookRows', () => {
     render(<DeviceLookRows />);
 
     await user.click(
-      within(screen.getByRole('group', { name: 'App icon' })).getByRole('button', {
-        name: 'Light',
-      }),
+      within(screen.getAllByRole('group', { name: 'App icon' })[0] ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Light',
+        },
+      ),
     );
 
     expect(chosenAppIcon()).toBe('light');

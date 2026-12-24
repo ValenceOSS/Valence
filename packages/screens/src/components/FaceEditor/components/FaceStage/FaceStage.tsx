@@ -5,7 +5,7 @@ import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import type { FaceStageProps } from './FaceStage.types';
 import { say } from '@ValenceI18n/say';
 
-const STAGE = 'h-52 w-full';
+const STAGE = 'aspect-square w-full';
 
 /**
  * The face being made, large, in the one place it stays whichever kind of face is being made: a
@@ -22,18 +22,20 @@ const STAGE = 'h-52 w-full';
  */
 const FaceStage = ({ name, colour, avatar, source, pending, framing }: FaceStageProps) =>
   framing === null ? (
-    <div className={`${STAGE} grid place-items-center rounded-lg bg-wash`}>
+    <div
+      className={`${STAGE} [corner-shape:round] grid place-items-center rounded-[calc(40px*var(--round))] bg-wash`}
+    >
       <FaceCircle
         name={name}
         colour={colour}
         avatar={avatar}
         source={source}
         pending={pending}
-        className="size-[10.4rem] text-6xl"
+        className="size-40 text-6xl"
       />
     </div>
   ) : (
-    <div className="relative">
+    <div className="flex flex-col gap-2">
       <PictureFramer
         src={framing.picture}
         frame={framing.frame}
@@ -45,9 +47,7 @@ const FaceStage = ({ name, colour, avatar, source, pending, framing }: FaceStage
         onFrame={framing.onFrame}
         className={STAGE}
       />
-      <p className="pointer-events-none absolute inset-x-0 bottom-1 text-center text-[0.65rem] leading-none text-muted">
-        {say('common.dragToMovePinchToZoom')}
-      </p>
+      <p className="text-center text-xs text-muted">{say('common.dragToMovePinchToZoom')}</p>
     </div>
   );
 

@@ -171,7 +171,7 @@ const Slider = (props: SliderProps) => {
       }}
     >
       <BaseSlider.Control
-        className="group/control v-slider-control relative flex h-[calc(var(--kh)+16px)] cursor-pointer touch-none items-center select-none group-data-disabled/slider:cursor-not-allowed group-data-disabled/slider:opacity-50"
+        className="group/control v-slider-control relative flex group-not-data-slim/slider:mx-[calc(var(--kw)/2)] h-[calc(var(--kh)+16px)] cursor-pointer touch-none items-center select-none group-data-disabled/slider:cursor-not-allowed group-data-disabled/slider:opacity-50"
         onPointerEnter={point}
         onPointerMove={point}
         onPointerLeave={leave}

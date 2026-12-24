@@ -1,4 +1,8 @@
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { ChevronsUpDown as ChevronsUpDownIcon, Folder as FolderIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { DropdownCheckboxItem } from '@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem';
@@ -6,7 +10,6 @@ import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/Dropdo
 import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
 import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
 import { reachInWords } from '@ValenceClient/profiles/reachInWords';
 import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
 import { AGE_CHOICES } from '@ValenceClient/profiles/AGE_CHOICES';
@@ -51,108 +54,100 @@ const LibraryReachList = <Shelf extends LibraryReach>({
   serverOf = () => null,
   hereFace = null,
 }: LibraryReachListProps<Shelf>) => {
-  const inset = isInset ? 'px-4' : '';
-  const list = (rows: readonly Shelf[]) => (
-    <div className="flex flex-col divide-y divide-border">{rows.map(rowOf)}</div>
-  );
+  const list = (rows: readonly Shelf[]) => <List inset={isInset}>{rows.map(rowOf)}</List>;
 
   const rowOf = (shelf: Shelf) => {
     const description = describe(shelf);
     const look = lookOf(shelf);
 
     return (
-      <Button
+      <ListRow
         key={shelf.id}
-        variant="plain"
-        morph={false}
-        tooltip={false}
-        aria-label={say('screens.libraryReachList.whatNameCanWatchInLibrary', {
-          name: whose,
-          library: shelf.name,
-        })}
-        disabled={changing.has(shelf.id)}
-        className={cn('group flex h-auto w-full items-center gap-3 py-4 text-start', inset)}
+        title={shelf.name}
+        {...(look === null ? {} : { icon: look.icon })}
+        {...(description === null ? {} : { description })}
+        inline
       >
-        {look === null ? null : <Icon of={look.icon} size={18} />}
-
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-[0.9375rem] leading-tight font-semibold text-text">
-            {shelf.name}
-          </span>
-
-          {description === null ? null : (
-            <span className="truncate text-[0.8125rem] text-muted">{description}</span>
-          )}
-        </span>
-
-        <span className="flex shrink-0 items-center gap-2 text-sm text-muted transition-colors duration-150 ease-out group-hover:text-text group-focus-visible:text-text group-data-popup-open:text-text motion-reduce:transition-none">
+        <Button
+          variant="ghost"
+          size="sm"
+          tooltip={false}
+          aria-label={say('screens.libraryReachList.whatNameCanWatchInLibrary', {
+            name: whose,
+            library: shelf.name,
+          })}
+          disabled={changing.has(shelf.id)}
+        >
           {reachInWords(shelf)}
           <Icon of={ChevronsUpDownIcon} size={14} />
-        </span>
 
-        <ButtonMenu align="end">
-          <DropdownGroup label={say('common.access')}>
-            <DropdownRadioGroup
-              value={
-                !shelf.mayView
-                  ? NO_ACCESS
-                  : shelf.maximumAge === null
-                    ? 'none'
-                    : String(shelf.maximumAge)
-              }
-              onValueChange={(id: string) => {
-                if (id === NO_ACCESS) {
-                  onChange(shelf, { mayView: false });
-
-                  return;
+          <ButtonMenu align="end">
+            <DropdownGroup label={say('common.access')}>
+              <DropdownRadioGroup
+                value={
+                  !shelf.mayView
+                    ? NO_ACCESS
+                    : shelf.maximumAge === null
+                      ? 'none'
+                      : String(shelf.maximumAge)
                 }
+                onValueChange={(id: string) => {
+                  if (id === NO_ACCESS) {
+                    onChange(shelf, { mayView: false });
 
-                onChange(shelf, {
-                  ...(shelf.mayView ? {} : { mayView: true }),
-                  maximumAge: id === 'none' ? null : Number.parseInt(id, 10),
-                });
-              }}
-            >
-              {[
-                {
-                  id: NO_ACCESS,
-                  label: say('screens.libraryReachList.noAccess'),
-                  detail: say('screens.libraryReachList.nothingInThisLibrary'),
-                },
-                ...agesFor(shelf),
-              ].map((choice) => (
-                <DropdownRadioItem key={choice.id} value={choice.id} detail={choice.detail}>
-                  {choice.label}
-                </DropdownRadioItem>
-              ))}
-            </DropdownRadioGroup>
-          </DropdownGroup>
+                    return;
+                  }
 
-          {!shelf.mayView || shelf.maximumAge === null ? null : (
-            <DropdownGroup label={say('screens.libraryReachList.unratedTitles')}>
-              <DropdownCheckboxItem
-                checked={shelf.allowsUnrated}
-                onCheckedChange={(isChosen: boolean) => {
                   onChange(shelf, {
-                    allowsUnrated: isChosen,
-                    maximumAge: shelf.maximumAge ?? 0,
+                    ...(shelf.mayView ? {} : { mayView: true }),
+                    maximumAge: id === 'none' ? null : Number.parseInt(id, 10),
                   });
                 }}
               >
-                {say('common.allowUnrated')}
-              </DropdownCheckboxItem>
+                {[
+                  {
+                    id: NO_ACCESS,
+                    label: say('screens.libraryReachList.noAccess'),
+                    detail: say('screens.libraryReachList.nothingInThisLibrary'),
+                  },
+                  ...agesFor(shelf),
+                ].map((choice) => (
+                  <DropdownRadioItem
+                    key={choice.id}
+                    value={choice.id}
+                    detail={choice.detail}
+                    closeOnClick
+                  >
+                    {choice.label}
+                  </DropdownRadioItem>
+                ))}
+              </DropdownRadioGroup>
             </DropdownGroup>
-          )}
-        </ButtonMenu>
-      </Button>
+
+            {!shelf.mayView || shelf.maximumAge === null ? null : (
+              <DropdownGroup label={say('screens.libraryReachList.unratedTitles')}>
+                <DropdownCheckboxItem
+                  checked={shelf.allowsUnrated}
+                  onCheckedChange={(isChosen: boolean) => {
+                    onChange(shelf, {
+                      allowsUnrated: isChosen,
+                      maximumAge: shelf.maximumAge ?? 0,
+                    });
+                  }}
+                >
+                  {say('common.allowUnrated')}
+                </DropdownCheckboxItem>
+              </DropdownGroup>
+            )}
+          </ButtonMenu>
+        </Button>
+      </ListRow>
     );
   };
 
   if (shelves.length === 0) {
     return (
-      <p className={cn('text-sm text-muted', isInset ? 'p-4' : '')}>
-        {say('common.thereAreNoLibrariesYet')}
-      </p>
+      <EmptyState icon={FolderIcon} title={say('common.thereAreNoLibrariesYet')} size="compact" />
     );
   }
 
@@ -166,10 +161,6 @@ const LibraryReachList = <Shelf extends LibraryReach>({
     ).values(),
   ];
   const own = shelves.filter((shelf) => serverOf(shelf) === null);
-  const headingClass = cn(
-    'flex items-center gap-2.5 pt-4 pb-1 text-[0.8125rem] font-semibold text-muted',
-    inset,
-  );
 
   return (
     <div className="flex flex-col">
@@ -177,10 +168,12 @@ const LibraryReachList = <Shelf extends LibraryReach>({
         list(own)
       ) : (
         <section aria-label={say('common.thisServer')}>
-          <p className={headingClass}>
-            {hereFace}
-            {say('common.thisServer')}
-          </p>
+          <ListHeading>
+            <span className="flex items-center gap-2">
+              {hereFace}
+              {say('common.thisServer')}
+            </span>
+          </ListHeading>
 
           {list(own)}
         </section>
@@ -190,12 +183,14 @@ const LibraryReachList = <Shelf extends LibraryReach>({
         <section
           key={server.id}
           aria-label={say('common.fromName', { name: server.name })}
-          className={at === 0 && own.length === 0 ? undefined : 'mt-2 border-t border-border'}
+          className={at === 0 && own.length === 0 ? undefined : 'mt-4'}
         >
-          <p className={headingClass}>
-            {server.face}
-            {say('common.fromName', { name: server.name })}
-          </p>
+          <ListHeading>
+            <span className="flex items-center gap-2">
+              {server.face}
+              {say('common.fromName', { name: server.name })}
+            </span>
+          </ListHeading>
 
           {list(shelves.filter((shelf) => serverOf(shelf)?.id === server.id))}
         </section>

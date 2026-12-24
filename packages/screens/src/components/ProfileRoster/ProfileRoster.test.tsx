@@ -39,7 +39,7 @@ describe('ProfileRoster', () => {
     );
 
     expect(screen.getAllByText('PIN setup required')).toHaveLength(1);
-    expect(screen.getByText('PIN setup required')).toHaveClass('text-warning-ink');
+    expect(screen.getByText('PIN setup required')).toHaveClass('text-warning');
     expect(screen.getByText('Adult · Owner · PIN')).toBeInTheDocument();
   });
 

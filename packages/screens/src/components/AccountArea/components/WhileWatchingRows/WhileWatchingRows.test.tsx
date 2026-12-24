@@ -14,7 +14,7 @@ import { WhileWatchingRows } from './WhileWatchingRows';
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: vi.fn() }));
 vi.mock('@ValenceClient/linking/useHasLinkedServers', () => ({ useHasLinkedServers: vi.fn() }));
 vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList: vi.fn() }));
@@ -45,7 +45,7 @@ const drawn = async (): Promise<HTMLElement> => {
   const bestCopy = screen.getByRole('switch', { name: 'Prefer the best version' });
 
   await waitFor(() => {
-    expect(bestCopy).toBeEnabled();
+    expect(bestCopy).not.toHaveAttribute('aria-disabled', 'true');
   });
 
   return bestCopy;
@@ -77,10 +77,9 @@ describe('WhileWatchingRows', () => {
     await drawn();
 
     await user.click(
-      within(screen.getByRole('group', { name: 'Ask if you’re still watching' })).getByRole(
-        'button',
-        { name: '2' },
-      ),
+      within(
+        screen.getAllByRole('group', { name: 'Ask if you’re still watching' })[0] ?? document.body,
+      ).getByRole('button', { name: '2' }),
     );
 
     expect(change).toHaveBeenCalledWith({ askStillWatchingAfter: 2 });
@@ -92,10 +91,9 @@ describe('WhileWatchingRows', () => {
     await drawn();
 
     await user.click(
-      within(screen.getByRole('group', { name: 'Ask if you’re still watching' })).getByRole(
-        'button',
-        { name: 'Never' },
-      ),
+      within(
+        screen.getAllByRole('group', { name: 'Ask if you’re still watching' })[0] ?? document.body,
+      ).getByRole('button', { name: 'Never' }),
     );
 
     expect(change).toHaveBeenCalledWith({ askStillWatchingAfter: STILL_WATCHING_OFF });

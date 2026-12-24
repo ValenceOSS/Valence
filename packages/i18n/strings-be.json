@@ -11294,6 +11294,11 @@
     "context": "An error the server answers with (HTTP 403) in the app on the server (from `serveFolder`)."
   },
   {
+    "handler": "error.gifs.unreachable",
+    "text": "GIFs aren’t available right now.",
+    "context": "A refusal from the server when somebody looks for a GIF to use as their picture but GIFs are off on this server or KLIPY, the GIF service, could not be reached."
+  },
+  {
     "handler": "error.history.noSuchViewingForThisProfile",
     "text": "У гісторыі прагляду гэтага профілю такога запісу няма.",
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `serveHistory`)."
@@ -26444,6 +26449,31 @@
     "context": "Shown when the Hardcover key is saved in the admin area."
   },
   {
+    "handler": "screens.adminArea.onlineServicesCard.klipy",
+    "text": "KLIPY",
+    "context": "Name of the KLIPY GIF service in the admin's online services card, and of its key in the audit log. A product name; keep it as is."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.klipyAbout",
+    "text": "GIFs to use as profile pictures",
+    "context": "What the KLIPY key adds, in the online services card."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.klipyDetail",
+    "text": "With a key from KLIPY, people can search for a GIF to use as their profile picture. Without one, they can still upload their own.",
+    "context": "Description of the KLIPY key in the online services card."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.klipyKeyCouldNotBeSaved",
+    "text": "Couldn’t save the KLIPY key.",
+    "context": "A notice when the KLIPY key could not be saved in the online services card."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.klipyKeySaved",
+    "text": "KLIPY key saved.",
+    "context": "A notice once the KLIPY key is saved in the online services card."
+  },
+  {
     "handler": "screens.adminArea.onlineServicesCard.lastFmAbout",
     "text": "Finds artists like the ones each person plays, for the New to You mix, from what millions of listeners play together.",
     "context": "What the Last.fm key is for, in the admin area's online services."
@@ -35369,6 +35399,16 @@
     "context": "The title in the explicit mark."
   },
   {
+    "handler": "screens.faceEditor.chooseGif",
+    "text": "Choose GIF",
+    "context": "A tile in the profile picture dialog that opens a search of GIFs to use, and that search's title."
+  },
+  {
+    "handler": "screens.faceEditor.drawAnAvatar",
+    "text": "Draw an avatar",
+    "context": "A tile in the profile picture dialog that makes the picture a drawn character, and that view's title."
+  },
+  {
     "handler": "screens.faceEditor.drawnStudio.adventurer",
     "text": "Adventurer",
     "context": "Shown in the drawn studio in the face editor."
@@ -35414,6 +35454,16 @@
     "context": "Shown in the drawn studio in the face editor."
   },
   {
+    "handler": "screens.faceEditor.editCurrentPicture",
+    "text": "Edit current picture",
+    "context": "A tile in the profile picture dialog that places the picture already saved in its circle again."
+  },
+  {
+    "handler": "screens.faceEditor.editImage",
+    "text": "Edit image",
+    "context": "Title of the profile picture dialog's view where an uploaded picture is placed in its circle and given a filter."
+  },
+  {
     "handler": "screens.faceEditor.faceModes.avatar",
     "text": "Аватар",
     "context": "The label in the face editor (from `faceModes`)."
@@ -35427,6 +35477,26 @@
     "handler": "screens.faceEditor.faceModes.photo",
     "text": "Фота",
     "context": "The label in the face editor (from `faceModes`)."
+  },
+  {
+    "handler": "screens.faceEditor.gifs.couldNotGetIt",
+    "text": "Couldn’t get that GIF. Try another one.",
+    "context": "A notice when the GIF somebody chose for their picture could not be downloaded."
+  },
+  {
+    "handler": "screens.faceEditor.gifs.nothingFound",
+    "text": "No GIFs found.",
+    "context": "Shown in the GIF search when nothing matches what was typed."
+  },
+  {
+    "handler": "screens.faceEditor.gifs.searchKlipy",
+    "text": "Search KLIPY",
+    "context": "Placeholder of the GIF search field. KLIPY is the GIF service; its terms require this exact wording, so keep KLIPY as is."
+  },
+  {
+    "handler": "screens.faceEditor.gifs.trending",
+    "text": "Trending GIFs",
+    "context": "The first tile in the GIF search, showing the most popular GIFs right now."
   },
   {
     "handler": "screens.faceEditor.kindOfFace",
@@ -35447,6 +35517,11 @@
     "handler": "screens.faceEditor.letterStudio.flamingo",
     "text": "Фламінга",
     "context": "The name of one of the ready gradients a letter face can be painted with, said for its swatch."
+  },
+  {
+    "handler": "screens.faceEditor.letterStudio.gradient",
+    "text": "Gradient",
+    "context": "Read out as the name of the row of ready-made gradients a letter face can be painted in, in the face editor."
   },
   {
     "handler": "screens.faceEditor.letterStudio.lagoon",
@@ -35542,6 +35617,31 @@
     "handler": "screens.faceEditor.photoFilters.warm",
     "text": "Цёплы",
     "context": "The name of a filter a profile photo can be drawn in, under a small picture of the photo in that filter, in the face editor."
+  },
+  {
+    "handler": "screens.faceEditor.selectAnImage",
+    "text": "Select an image",
+    "context": "Title of the dialog where somebody picks where their profile picture comes from: an upload, a GIF, a drawing or a letter."
+  },
+  {
+    "handler": "screens.faceEditor.steps.frame",
+    "text": "Frame",
+    "context": "The second step of the face editor, where a photo is placed and filtered, or a drawn or letter face is given its colours."
+  },
+  {
+    "handler": "screens.faceEditor.steps.label",
+    "text": "Setting your picture",
+    "context": "Read out as the name of the steps in the face editor, where a profile picture is chosen, framed and named."
+  },
+  {
+    "handler": "screens.faceEditor.uploadImage",
+    "text": "Upload image",
+    "context": "A tile in the profile picture dialog that uploads a picture from the device."
+  },
+  {
+    "handler": "screens.faceEditor.useALetter",
+    "text": "Use a letter",
+    "context": "A tile in the profile picture dialog that makes the picture the profile's initial, and that view's title."
   },
   {
     "handler": "screens.faceEditor.useThisFace",
@@ -41458,6 +41558,106 @@
     "handler": "screens.profilesPanel.describeProfile.untilUntil",
     "text": "Да {until}",
     "context": "Shown in the profiles panel (from `describeProfile`). {until} is filled in by the app."
+  },
+  {
+    "handler": "screens.profileStudio.addTheme",
+    "text": "Add a theme",
+    "context": "The tile that lights the profile with two colours of its own."
+  },
+  {
+    "handler": "screens.profileStudio.avatarAndBorder",
+    "text": "Avatar & border",
+    "context": "A section of the profile editing panel holding the picture and the border around it."
+  },
+  {
+    "handler": "screens.profileStudio.border",
+    "text": "Border",
+    "context": "Name of the list of borders to draw around a profile picture."
+  },
+  {
+    "handler": "screens.profileStudio.borders.dashed",
+    "text": "Dashed",
+    "context": "A border kind: a dashed line around the profile picture."
+  },
+  {
+    "handler": "screens.profileStudio.borders.double",
+    "text": "Double",
+    "context": "A border kind: two rings around the profile picture, one in each colour."
+  },
+  {
+    "handler": "screens.profileStudio.borders.ring",
+    "text": "Ring",
+    "context": "A border kind: one solid ring around the profile picture."
+  },
+  {
+    "handler": "screens.profileStudio.bottomColour",
+    "text": "Bottom colour",
+    "context": "The colour at the bottom of the profile's theme."
+  },
+  {
+    "handler": "screens.profileStudio.changeBorder",
+    "text": "Change border",
+    "context": "The tile that opens the choices of border drawn around the profile picture."
+  },
+  {
+    "handler": "screens.profileStudio.changeNameStyle",
+    "text": "Change name style",
+    "context": "The tile showing the name as styled, which opens the choices of font, colour and effect."
+  },
+  {
+    "handler": "screens.profileStudio.effect",
+    "text": "Effect",
+    "context": "Name of the choice of effect around a name's letters."
+  },
+  {
+    "handler": "screens.profileStudio.effects.glow",
+    "text": "Glow",
+    "context": "A light around a name's letters, or a border that glows."
+  },
+  {
+    "handler": "screens.profileStudio.nameStyle",
+    "text": "Display name style",
+    "context": "A section of the profile editing panel for how the name is written."
+  },
+  {
+    "handler": "screens.profileStudio.oneColour",
+    "text": "One colour",
+    "context": "Writes a name in a single colour rather than a gradient."
+  },
+  {
+    "handler": "screens.profileStudio.paint",
+    "text": "Colouring",
+    "context": "Name of the choice between one colour and a gradient for a name."
+  },
+  {
+    "handler": "screens.profileStudio.removeBorder",
+    "text": "Remove border",
+    "context": "Button in the corner of the border tile that takes the border away."
+  },
+  {
+    "handler": "screens.profileStudio.removeNameStyle",
+    "text": "Remove name style",
+    "context": "Button in the corner of the name style tile that writes the name plainly again."
+  },
+  {
+    "handler": "screens.profileStudio.saved",
+    "text": "Profile saved.",
+    "context": "A notice once the profile's picture, border, name style and theme were saved."
+  },
+  {
+    "handler": "screens.profileStudio.secondColour",
+    "text": "Second colour",
+    "context": "The second colour of a gradient or a two-coloured border."
+  },
+  {
+    "handler": "screens.profileStudio.topColour",
+    "text": "Top colour",
+    "context": "The colour at the top of the profile's theme."
+  },
+  {
+    "handler": "screens.profileStudio.unsaved",
+    "text": "Careful — you have unsaved changes!",
+    "context": "Shown at the foot of the profile editing panel once something was changed but not saved."
   },
   {
     "handler": "screens.radio.addAStation",

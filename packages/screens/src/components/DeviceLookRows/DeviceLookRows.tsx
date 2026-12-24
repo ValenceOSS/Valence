@@ -1,10 +1,13 @@
+import { ListGroup } from '@ValenceLabs/core/components/ListGroup/ListGroup';
 import { desktopSystemOf } from '@ValenceClient/platform/desktopSystemOf';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { AppIconSchema } from '@ValenceClient/shell/AppIconSchema';
 import { readMotion } from '@ValenceClient/shell/motion';
 import { readTheme } from '@ValenceClient/shell/theme';
-import { ChoiceList } from '@ValenceUI/ChoiceList';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { chooseFor } from '@ValenceClient/shell/choices/chooseFor';
 import { useStoredChoice } from '@ValenceClient/shell/choices/useStoredChoice';
 import { ACCENT } from '@ValenceClient/shell/choices/ACCENT';
@@ -12,7 +15,7 @@ import { TEXT_SIZE } from '@ValenceClient/shell/choices/TEXT_SIZE';
 import { TRANSPARENCY } from '@ValenceClient/shell/choices/TRANSPARENCY';
 import { ThemePreview } from '@ValenceScreens/components/ThemePreview/ThemePreview';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { MOTION_CHOICES } from '@ValenceScreens/motion/motionChoices';
 import { THEME_CHOICES } from '@ValenceScreens/theme/themeChoices';
 import { useDeviceChoices } from '@ValenceScreens/profiles/useDeviceChoices';
@@ -48,25 +51,26 @@ const DeviceLookRows = () => {
 
   return (
     <>
-      <div className="flex flex-col gap-3 py-4">
-        <span className="text-[0.9375rem] font-semibold leading-tight text-text">
-          {say('common.theme')}
-        </span>
-
-        <ChoiceList
+      <ListGroup title={say('common.theme')}>
+        <RadioGroup
           look="tiles"
           label={say('common.theme')}
-          choices={THEME_CHOICES.map((choice) => ({
-            id: choice.id,
-            title: choice.label,
-            picture: <ThemePreview theme={choice.id} />,
-          }))}
+          hideLabel
           value={choices.theme}
-          onChoose={(chosen) => {
+          onValueChange={(chosen) => {
             change({ theme: readTheme(chosen) });
           }}
-        />
-      </div>
+        >
+          {THEME_CHOICES.map((choice) => (
+            <Radio
+              key={choice.id}
+              value={choice.id}
+              label={choice.label}
+              picture={<ThemePreview theme={choice.id} />}
+            />
+          ))}
+        </RadioGroup>
+      </ListGroup>
 
       <PluginThemeRow
         choice={choices.pluginTheme}
@@ -75,7 +79,7 @@ const DeviceLookRows = () => {
         }}
       />
 
-      <SettingRow
+      <ListRow
         title={say('common.accentColour')}
         description={say('screens.accountArea.short.accentColour')}
         info={
@@ -85,39 +89,47 @@ const DeviceLookRows = () => {
           />
         }
       >
-        <SegmentedRow
+        <ToggleGroup
           size="sm"
-          fills
+          fill
           className="w-64 max-w-full"
-          tone="accent"
           label={say('common.accentColour')}
           value={accent}
-          items={ACCENT_CHOICES}
-          onSelect={(chosen) => {
+          onValueChange={(chosen) => {
             chooseFor(ACCENT, chosen);
           }}
-        />
-      </SettingRow>
+        >
+          {ACCENT_CHOICES.map((one) => (
+            <Toggle key={one.id} value={one.id}>
+              {one.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </ListRow>
 
-      <SettingRow
+      <ListRow
         title={say('common.textSize')}
         description={say('screens.accountArea.short.textSize')}
       >
-        <SegmentedRow
+        <ToggleGroup
           size="sm"
-          fills
+          fill
           className="w-64 max-w-full"
-          tone="accent"
           label={say('common.textSize')}
           value={textSize}
-          items={TEXT_SIZE_CHOICES}
-          onSelect={(chosen) => {
+          onValueChange={(chosen) => {
             chooseFor(TEXT_SIZE, chosen);
           }}
-        />
-      </SettingRow>
+        >
+          {TEXT_SIZE_CHOICES.map((one) => (
+            <Toggle key={one.id} value={one.id}>
+              {one.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </ListRow>
 
-      <SettingRow
+      <ListRow
         title={say('common.movement')}
         description={say('screens.accountArea.short.movement')}
         info={
@@ -127,21 +139,25 @@ const DeviceLookRows = () => {
           />
         }
       >
-        <SegmentedRow
+        <ToggleGroup
           size="sm"
-          fills
+          fill
           className="w-64 max-w-full"
-          tone="accent"
           label={say('common.movement')}
           value={choices.motion}
-          items={MOTION_CHOICES}
-          onSelect={(chosen) => {
+          onValueChange={(chosen) => {
             change({ motion: readMotion(chosen) });
           }}
-        />
-      </SettingRow>
+        >
+          {MOTION_CHOICES.map((one) => (
+            <Toggle key={one.id} value={one.id}>
+              {one.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </ListRow>
 
-      <SettingRow
+      <ListRow
         title={say('screens.accountArea.transparency')}
         description={say('screens.accountArea.short.transparency')}
         info={
@@ -151,38 +167,46 @@ const DeviceLookRows = () => {
           />
         }
       >
-        <SegmentedRow
+        <ToggleGroup
           size="sm"
-          fills
+          fill
           className="w-64 max-w-full"
-          tone="accent"
           label={say('screens.accountArea.transparency')}
           value={transparency}
-          items={MOTION_CHOICES}
-          onSelect={(chosen) => {
+          onValueChange={(chosen) => {
             chooseFor(TRANSPARENCY, chosen);
           }}
-        />
-      </SettingRow>
+        >
+          {MOTION_CHOICES.map((one) => (
+            <Toggle key={one.id} value={one.id}>
+              {one.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </ListRow>
 
       {isOnWindows ? (
-        <SettingRow
+        <ListRow
           title={say('screens.accountArea.profileSettings.appIcon')}
           description={say('screens.accountArea.profileSettings.theIconOnTheTaskbar')}
         >
-          <SegmentedRow
+          <ToggleGroup
             size="sm"
-            fills
+            fill
             className="w-64 max-w-full"
-            tone="accent"
             label={say('screens.accountArea.profileSettings.appIcon')}
             value={choices.appIcon}
-            items={THEME_CHOICES}
-            onSelect={(chosen) => {
+            onValueChange={(chosen) => {
               change({ appIcon: AppIconSchema.parse(chosen) });
             }}
-          />
-        </SettingRow>
+          >
+            {THEME_CHOICES.map((one) => (
+              <Toggle key={one.id} value={one.id}>
+                {one.label}
+              </Toggle>
+            ))}
+          </ToggleGroup>
+        </ListRow>
       ) : null}
     </>
   );

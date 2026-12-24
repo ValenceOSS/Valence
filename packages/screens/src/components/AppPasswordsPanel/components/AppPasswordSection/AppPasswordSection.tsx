@@ -1,12 +1,17 @@
+import { KeyRound as KeyIcon, Bin as BinIcon, Plus as PlusIcon } from '@keyline-icons/react';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bin as BinIcon, Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { ScopedField } from '@ValenceUI/ScopedField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
 import { SecretShownOnce } from '@ValenceScreens/components/SecretShownOnce/SecretShownOnce';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
@@ -48,7 +53,7 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
   if (read.isPending) {
     return (
       <Spinner
-        isCentered
+        center="area"
         label={say('screens.appPasswordsPanel.readingYourAppPasswords')}
         size="sm"
       />
@@ -57,8 +62,8 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
 
   if (read.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.appPasswordsPanel.yourAppPasswordsCouldNotBeRead')}
+      <ErrorState
+        title={say('screens.appPasswordsPanel.yourAppPasswordsCouldNotBeRead')}
         onTryAgain={() => {
           void read.refetch();
         }}
@@ -67,162 +72,171 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
   }
 
   return (
-    <section className="flex flex-col gap-4 px-5 py-4">
-      <h3 className="text-sm font-medium text-text">{pluginName}</h3>
+    <Section title={pluginName}>
+      <div className="flex flex-col gap-4">
+        <ListNote>
+          {say('screens.appPasswordsPanel.appsSignInToPluginName', { pluginName })}
+        </ListNote>
 
-      <p className="max-w-prose font-body text-[0.8125rem] leading-snug text-text-muted">
-        {say('screens.appPasswordsPanel.appsSignInToPluginName', { pluginName })}
-      </p>
-
-      <CopyableAddress
-        title={say('screens.appPasswordsPanel.address')}
-        detail={say('screens.appPasswordsPanel.giveThisAddressToTheApp', {
-          routes: read.data.routes.map((route) => route.title).join(', '),
-        })}
-        address={read.data.address}
-      />
-
-      {made === null ? null : (
-        <SecretShownOnce
-          warning={say('screens.appPasswordsPanel.copyThePasswordNow')}
-          details={[
-            { id: 'login', name: say('common.username'), value: made.password.login },
-            { id: 'secret', name: say('common.password'), value: made.secret },
-          ]}
-          copied={copied}
-          onCopy={(id, value) => {
-            void navigator.clipboard.writeText(value).then(() => {
-              setCopied(id);
-            });
-          }}
+        <CopyableAddress
+          title={say('screens.appPasswordsPanel.address')}
+          detail={say('screens.appPasswordsPanel.giveThisAddressToTheApp', {
+            routes: read.data.routes.map((route) => route.title).join(', '),
+          })}
+          address={read.data.address}
         />
-      )}
 
-      <form
-        noValidate
-        onSubmit={(event) => {
-          event.preventDefault();
+        {made === null ? null : (
+          <SecretShownOnce
+            warning={say('screens.appPasswordsPanel.copyThePasswordNow')}
+            details={[
+              { id: 'login', name: say('common.username'), value: made.password.login },
+              { id: 'secret', name: say('common.password'), value: made.secret },
+            ]}
+            copied={copied}
+            onCopy={(id, value) => {
+              void navigator.clipboard.writeText(value).then(() => {
+                setCopied(id);
+              });
+            }}
+          />
+        )}
 
-          if (label.trim() === '' || isMaking) {
-            return;
-          }
+        <form
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault();
 
-          setIsMaking(true);
-          setProblem(null);
-          setCopied(null);
+            if (label.trim() === '' || isMaking) {
+              return;
+            }
 
-          void makeAppPassword(pluginId, label.trim())
-            .then(async (password) => {
-              setMade(password);
-              setLabel('');
-              await readAgain();
-            })
-            .catch(sayProblem)
-            .finally(() => {
-              setIsMaking(false);
-            });
-        }}
-      >
-        <ScopedField
-          label={say('screens.appPasswordsPanel.whatIsItFor')}
-          type="text"
-          isLabelHidden
-          value={label}
-          placeholder={say('screens.appPasswordsPanel.myPhone')}
-          onValueChange={(value) => {
-            setLabel(value.slice(0, MOST_LABEL_CHARACTERS));
-          }}
-          submit={{
-            label: say('screens.appPasswordsPanel.makeAppPassword'),
-            icon: PlusIcon,
-            isBusy: isMaking,
-            isDisabled: label.trim() === '',
-          }}
-        />
-      </form>
+            setIsMaking(true);
+            setProblem(null);
+            setCopied(null);
 
-      {problem === null ? null : (
-        <p role="alert" className="text-sm text-danger">
-          {problem}
-        </p>
-      )}
-
-      {read.data.passwords.length === 0 ? (
-        <p className="text-sm text-text-muted">
-          {say('screens.appPasswordsPanel.noAppPasswordsYet')}
-        </p>
-      ) : (
-        <ul className="-mx-5 -mb-4 flex flex-col divide-y divide-[var(--surface-line)] border-t border-[var(--surface-line)]">
-          {read.data.passwords.map((password) => (
-            <li key={password.id} className="flex items-center gap-3 px-5 py-3">
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-sm font-medium text-text">{password.label}</span>
-
-                <span className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
-                  <code className="font-mono">{password.login}</code>
-                  <span aria-hidden>·</span>
-                  {describeKeyLastUsed(password.lastUsedAt)}
-                </span>
-              </span>
-
-              <Button
-                isIconOnly
-                variant="ghost"
-                size="sm"
-                label={say('screens.appPasswordsPanel.removeLabel', { label: password.label })}
-                onClick={() => {
-                  setRemoving(password);
-                }}
-              >
-                <Icon of={BinIcon} size={16} tone="danger" />
-              </Button>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <ConfirmDialog
-        title={say('screens.appPasswordsPanel.removeThisAppPassword')}
-        detail={
-          removing === null
-            ? ''
-            : say('screens.appPasswordsPanel.labelStopsWorking', {
-                label: removing.label,
-                pluginName,
+            void makeAppPassword(pluginId, label.trim())
+              .then(async (password) => {
+                setMade(password);
+                setLabel('');
+                await readAgain();
               })
-        }
-        confirmLabel={say('common.removeIt')}
-        isDestructive
-        isBusy={isRemoving}
-        isOpen={removing !== null}
-        onClose={() => {
-          setRemoving(null);
-        }}
-        onConfirm={() => {
-          if (removing === null) {
-            return;
-          }
-
-          const removed = removing;
-
-          setIsRemoving(true);
-
-          void removeAppPassword(pluginId, removed.id)
-            .then(async () => {
-              if (made?.password.id === removed.id) {
-                setMade(null);
+              .catch(sayProblem)
+              .finally(() => {
+                setIsMaking(false);
+              });
+          }}
+        >
+          <Field label={say('screens.appPasswordsPanel.whatIsItFor')} hideLabel>
+            <Input
+              value={label}
+              placeholder={say('screens.appPasswordsPanel.myPhone')}
+              onValueChange={(value) => {
+                setLabel(value.slice(0, MOST_LABEL_CHARACTERS));
+              }}
+              end={
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="sm"
+                  icon={PlusIcon}
+                  morph={false}
+                  loading={isMaking}
+                  disabled={label.trim() === ''}
+                >
+                  {say('screens.appPasswordsPanel.makeAppPassword')}
+                </Button>
               }
+            />
+          </Field>
+        </form>
 
-              await readAgain();
-            })
-            .catch(sayProblem)
-            .finally(() => {
-              setIsRemoving(false);
+        {problem === null ? null : (
+          <p role="alert" className="text-sm text-error">
+            {problem}
+          </p>
+        )}
+
+        {read.data.passwords.length === 0 ? (
+          <EmptyState
+            icon={KeyIcon}
+            title={say('screens.appPasswordsPanel.noAppPasswordsYet')}
+            size="compact"
+          />
+        ) : (
+          <List>
+            {read.data.passwords.map((password) => (
+              <ListRow
+                key={password.id}
+                title={password.label}
+                description={
+                  <>
+                    <code className="font-mono">{password.login}</code>
+                    {' · '}
+                    {describeKeyLastUsed(password.lastUsedAt)}
+                  </>
+                }
+                inline
+              >
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  label={say('screens.appPasswordsPanel.removeLabel', { label: password.label })}
+                  onClick={() => {
+                    setRemoving(password);
+                  }}
+                  icon={BinIcon}
+                />
+              </ListRow>
+            ))}
+          </List>
+        )}
+
+        <AlertDialog
+          title={say('screens.appPasswordsPanel.removeThisAppPassword')}
+          detail={
+            removing === null
+              ? ''
+              : say('screens.appPasswordsPanel.labelStopsWorking', {
+                  label: removing.label,
+                  pluginName,
+                })
+          }
+          confirmLabel={say('common.removeIt')}
+          destructive
+          busy={isRemoving}
+          open={removing !== null}
+          onOpenChange={(open) => {
+            if (!open) {
               setRemoving(null);
-            });
-        }}
-      />
-    </section>
+            }
+          }}
+          onConfirm={() => {
+            if (removing === null) {
+              return;
+            }
+
+            const removed = removing;
+
+            setIsRemoving(true);
+
+            void removeAppPassword(pluginId, removed.id)
+              .then(async () => {
+                if (made?.password.id === removed.id) {
+                  setMade(null);
+                }
+
+                await readAgain();
+              })
+              .catch(sayProblem)
+              .finally(() => {
+                setIsRemoving(false);
+                setRemoving(null);
+              });
+          }}
+        />
+      </div>
+    </Section>
   );
 };
 

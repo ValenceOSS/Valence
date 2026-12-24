@@ -1247,7 +1247,7 @@ describe('AdminArea', () => {
     await chooseLibrary(actor, 'Movies', /Library settings/);
 
     expect(await screen.findByRole('dialog', { name: 'Movies settings' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Force default audio track' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Force default audio track' })).toBeInTheDocument();
   });
 
   it('adds a library from the dialog', async () => {

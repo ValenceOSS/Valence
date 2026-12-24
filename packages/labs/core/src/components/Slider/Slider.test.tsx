@@ -152,4 +152,12 @@ describe('Slider', () => {
     );
     expect(screen.getByRole('slider', { name: 'To' })).toHaveAttribute('aria-valuenow', '10');
   });
+
+  it('keeps its full-size knob inside its own width, so it never hangs past its column', () => {
+    const { container } = render(<Slider aria-label="Zoom" max={100} defaultValue={0} />);
+
+    expect(container.querySelector('.v-slider-control')).toHaveClass(
+      'group-not-data-slim/slider:mx-[calc(var(--kw)/2)]',
+    );
+  });
 });

@@ -1,9 +1,12 @@
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Inbox as InboxIcon } from '@keyline-icons/react';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { catalogueTitleOfRequest } from '@ValenceClient/requests/catalogueTitleOfRequest';
@@ -51,7 +54,7 @@ const RequestsPanel = () => {
   };
 
   const rows = (shown: readonly MediaRequest[], canCancel: boolean) => (
-    <div role="list">
+    <List inset>
       {shown.map((request) => (
         <RequestRow
           key={request.id}
@@ -62,14 +65,14 @@ const RequestsPanel = () => {
           onCancel={canCancel ? setCancelling : null}
         />
       ))}
-    </div>
+    </List>
   );
 
   if (requests.isError) {
     return (
-      <CouldNotRead
-        said={say('common.theRequestsCouldNotBeRead')}
-        isTryingAgain={requests.isFetching}
+      <ErrorState
+        title={say('common.theRequestsCouldNotBeRead')}
+        tryingAgain={requests.isFetching}
         onTryAgain={() => {
           void requests.refetch();
         }}
@@ -78,34 +81,36 @@ const RequestsPanel = () => {
   }
 
   if (requests.data === undefined || me === null) {
-    return <Spinner isCentered label={say('common.readingTheRequests')} size="sm" />;
+    return <Spinner center="area" label={say('common.readingTheRequests')} size="sm" />;
   }
 
   return (
     <>
       {problem === null ? null : (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm text-error">
           {problem}
         </p>
       )}
 
-      <PanelCard title={say('common.inProgress')} isFlush>
+      <Card title={say('common.inProgress')} padding="none">
         {coming.length === 0 ? (
-          <p className="px-4 py-6 text-center text-sm text-text-muted">
-            {say('phone.theSearch.asked.nothingAskedForYet')}
-          </p>
+          <EmptyState
+            icon={InboxIcon}
+            title={say('phone.theSearch.asked.nothingAskedForYet')}
+            size="compact"
+          />
         ) : (
           rows(coming, true)
         )}
-      </PanelCard>
+      </Card>
 
       {here.length === 0 ? null : (
-        <PanelCard title={say('common.inYourLibrary')} isFlush>
+        <Card title={say('common.inYourLibrary')} padding="none">
           {rows(here, false)}
-        </PanelCard>
+        </Card>
       )}
 
-      <ConfirmDialog
+      <AlertDialog
         title={
           cancelling === null
             ? say('common.cancelThisRequest')
@@ -116,10 +121,12 @@ const RequestsPanel = () => {
           say('common.itWillNotBeFetchedAnd')
         }
         confirmLabel={say('common.cancelRequest')}
-        isDestructive
-        isOpen={cancelling !== null}
-        onClose={() => {
-          setCancelling(null);
+        destructive
+        open={cancelling !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setCancelling(null);
+          }
         }}
         onConfirm={() => {
           const gone = cancelling;

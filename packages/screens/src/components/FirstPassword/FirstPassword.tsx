@@ -79,7 +79,7 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
       {!isChoosing ? null : (
         <form
           noValidate
-          className="flex flex-col gap-3 px-5 pb-5"
+          className="flex flex-col gap-3 pb-4"
           onSubmit={(event) => {
             event.preventDefault();
             void keep();

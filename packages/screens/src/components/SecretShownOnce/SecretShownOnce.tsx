@@ -1,6 +1,6 @@
 import { Copy as CopyIcon, TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { say } from '@ValenceI18n/say';
 import type { SecretShownOnceProps } from './SecretShownOnce.types';
 
@@ -23,24 +23,25 @@ const SecretShownOnce = ({ warning, details, copied, onCopy }: SecretShownOncePr
     {details.map((detail) => (
       <span key={detail.id} className="flex items-center gap-2">
         {detail.name === null ? null : (
-          <span className="w-20 shrink-0 text-xs text-text-muted">{detail.name}</span>
+          <span className="w-20 shrink-0 text-xs text-muted">{detail.name}</span>
         )}
 
-        <code className="min-w-0 flex-1 overflow-x-auto rounded-lg bg-surface px-3 py-2 font-mono text-xs text-text">
+        <code className="min-w-0 flex-1 overflow-x-auto rounded-lg bg-wash px-3 py-2 font-mono text-xs text-text">
           {detail.value}
         </code>
 
         <Button
           size="sm"
           variant="secondary"
+          icon={CopyIcon}
+          tooltip={false}
           {...(detail.name === null
             ? {}
-            : { label: say('screens.appPasswordsPanel.copyName', { name: detail.name }) })}
+            : { 'aria-label': say('screens.appPasswordsPanel.copyName', { name: detail.name }) })}
           onClick={() => {
             onCopy(detail.id, detail.value);
           }}
         >
-          <Icon of={CopyIcon} size={15} />
           {copied === detail.id ? say('common.copied') : say('common.copy')}
         </Button>
       </span>

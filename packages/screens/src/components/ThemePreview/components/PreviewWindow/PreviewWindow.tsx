@@ -1,4 +1,4 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { PreviewWindowProps } from './PreviewWindow.types';
 
 const SHADES = {

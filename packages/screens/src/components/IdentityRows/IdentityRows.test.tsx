@@ -13,7 +13,7 @@ import { IdentityRows } from './IdentityRows';
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList: vi.fn() }));
 vi.mock('@ValenceClient/profiles/useProfileChange', () => ({ useProfileChange: vi.fn() }));
 vi.mock('@ValenceScreens/components/KeptFaceEditor/KeptFaceEditor', () => ({
@@ -175,9 +175,9 @@ describe('IdentityRows', () => {
     vi.useFakeTimers();
 
     try {
-      fireEvent.click(screen.getByRole('button', { name: colourName(AMBER) }));
-      fireEvent.click(screen.getByRole('button', { name: colourName(GREEN) }));
-      fireEvent.click(screen.getByRole('button', { name: colourName(VIOLET) }));
+      fireEvent.click(screen.getByRole('radio', { name: colourName(AMBER) }));
+      fireEvent.click(screen.getByRole('radio', { name: colourName(GREEN) }));
+      fireEvent.click(screen.getByRole('radio', { name: colourName(VIOLET) }));
 
       act(() => {
         vi.advanceTimersByTime(499);
@@ -202,7 +202,7 @@ describe('IdentityRows', () => {
     vi.useFakeTimers();
 
     try {
-      fireEvent.click(screen.getByRole('button', { name: colourName(GREEN) }));
+      fireEvent.click(screen.getByRole('radio', { name: colourName(GREEN) }));
 
       expect(change).not.toHaveBeenCalled();
 
@@ -221,7 +221,7 @@ describe('IdentityRows', () => {
     vi.useFakeTimers();
 
     try {
-      fireEvent.click(screen.getByRole('button', { name: colourName(GREEN) }));
+      fireEvent.click(screen.getByRole('radio', { name: colourName(GREEN) }));
 
       act(() => {
         vi.advanceTimersByTime(500);

@@ -1,4 +1,5 @@
 import type { ReactNode, RefObject } from 'react';
+import type { BrandMarkName } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
 type SidebarItemData = {
@@ -7,6 +8,7 @@ type SidebarItemData = {
   href?: string | undefined;
   icon: Glyph;
   activeIcon?: Glyph | undefined;
+  brand?: BrandMarkName | undefined;
   count?: number | undefined;
   urgent?: boolean | undefined;
   tone?: 'error' | undefined;

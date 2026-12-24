@@ -5,7 +5,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { HistoryPanel } from './HistoryPanel';
 import type { Viewing } from '@ValenceContracts/schemas/Viewing';
 import type { BookReading } from '@ValenceContracts/schemas/Book';
-import type * as Notify from '@ValenceUI/notify';
 
 const { fetchMock, forgetOneMock, forgetAllMock, readingMock, forgetReadingMock, failedMock } =
   vi.hoisted(() => ({
@@ -17,11 +16,7 @@ const { fetchMock, forgetOneMock, forgetAllMock, readingMock, forgetReadingMock,
     failedMock: vi.fn(),
   }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const actual = await importOriginal<typeof Notify>();
-
-  return { ...actual, notify: { ...actual.notify, failed: failedMock } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: failedMock }));
 
 vi.mock('@ValenceClient/books/fetchBooks', () => ({
   bookCoverUrl: (bookId: string) => `/api/books/${bookId}/cover`,
@@ -276,7 +271,7 @@ describe('a viewer’s history', () => {
 
     await screen.findByRole('button', { name: /^Continue reading/u });
 
-    expect(screen.getByRole('img', { name: '79% watched' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /79% watched/u })).toBeInTheDocument();
   });
 
   it('offers to start a book part read again, but not one finished', async () => {

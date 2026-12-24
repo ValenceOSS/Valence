@@ -1,7 +1,7 @@
-import { Badge } from '@ValenceUI/Badge';
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { BrandGlyph } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { namesOfSignedInDevice } from '@ValenceClient/account/namesOfSignedInDevice';
 import { nameTheAddress } from '@ValenceClient/format/nameTheAddress';
 import { WORDMARKS, marksOfDevice } from '@ValenceScreens/devices/marksOfDevice';
@@ -26,7 +26,7 @@ const DeviceIdentity = ({ device, size = 'sm', hasMark = true }: DeviceIdentityP
     <span className="flex min-w-0 items-center gap-3">
       <span
         className={cn(
-          'flex shrink-0 items-center justify-center bg-[var(--surface-hover)] text-text-muted',
+          'flex shrink-0 items-center justify-center bg-wash text-muted',
           size === 'md' ? 'size-10 rounded-lg' : 'size-8 rounded-sm',
         )}
       >
@@ -57,7 +57,7 @@ const DeviceIdentity = ({ device, size = 'sm', hasMark = true }: DeviceIdentityP
         </span>
 
         {client === null && device.address === null ? null : (
-          <span className="flex min-w-0 items-center gap-1.5 text-xs text-text-muted">
+          <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
             {client === null ? null : clientMark === null ? (
               <Icon of={clientGlyph} size={13} className="shrink-0" />
             ) : (

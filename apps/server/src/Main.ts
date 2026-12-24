@@ -879,6 +879,7 @@ const settings = createDatabaseSettingsStore({
     audioDbKey: '',
     omdbKey: '',
     fanartKey: '',
+    klipyKey: '',
     lastFmKey: '',
     youTubeKey: '',
     hardcoverKey: '',

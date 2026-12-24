@@ -49,6 +49,7 @@ const SETTINGS: ServerSettings = {
   audioDbKey: '',
   omdbKey: '',
   fanartKey: '',
+  klipyKey: '',
   lastFmKey: '',
   youTubeKey: '',
   hardcoverKey: '',

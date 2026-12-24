@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import { Bin, CircleCheck } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Bell as BellIcon, Bin, CircleCheck } from '@keyline-icons/react/fill';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { FeedRow } from '@ValenceLabs/core/components/FeedRow/FeedRow';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
@@ -66,88 +70,67 @@ const NotificationList = ({
             <Tab value="unread">{say('screens.notificationBell.unread')}</Tab>
           </TabList>
         }
-        actions={
-          <>
-            {unread === 0 ? null : (
-              <PanelCardAction icon={CircleCheck} onClick={onReadAll}>
-                {say('common.markAllRead')}
-              </PanelCardAction>
-            )}
+        {...(unread === 0 && notifications.length === 0
+          ? {}
+          : {
+              actions: (
+                <>
+                  {unread === 0 ? null : (
+                    <PanelCardAction icon={CircleCheck} onClick={onReadAll}>
+                      {say('common.markAllRead')}
+                    </PanelCardAction>
+                  )}
 
-            {notifications.length === 0 ? null : (
-              <PanelCardAction icon={Bin} onClick={onClearAll}>
-                {say('common.clearAll')}
-              </PanelCardAction>
-            )}
-          </>
-        }
+                  {notifications.length === 0 ? null : (
+                    <PanelCardAction icon={Bin} onClick={onClearAll}>
+                      {say('common.clearAll')}
+                    </PanelCardAction>
+                  )}
+                </>
+              ),
+            })}
       >
         {shown.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-muted">
-            {showing === 'unread'
-              ? say('screens.notificationBell.everythingHasBeenRead')
-              : say('screens.notificationBell.nothingYetNewFilmsAndEpisodes')}
-          </p>
+          <EmptyState
+            icon={BellIcon}
+            title={
+              showing === 'unread'
+                ? say('screens.notificationBell.everythingHasBeenRead')
+                : say('screens.notificationBell.nothingYetNewFilmsAndEpisodes')
+            }
+            size="compact"
+          />
         ) : (
-          <div className={cn('flex flex-col pb-1', isPage ? '' : 'max-h-96 overflow-y-auto')}>
+          <div className={cn('flex flex-col p-1.5', isPage ? '' : 'max-h-96 overflow-y-auto')}>
             {groupByDay(shown, now).map((group) => (
-              <section key={group.day} className="flex flex-col">
-                <h4 className="px-4 pt-3 pb-1 text-[0.8125rem] font-medium text-muted">
-                  {DAY_NAMES[group.day]}
-                </h4>
+              <section key={group.day} aria-label={DAY_NAMES[group.day]}>
+                <ListHeading>{DAY_NAMES[group.day]}</ListHeading>
 
-                <ul className="flex flex-col px-1.5">
-                  {group.notifications.map((notification) => {
-                    const isUnread = notification.readAt === null;
+                <ul>
+                  {group.notifications.map((notification) => (
+                    <li key={notification.id}>
+                      <FeedRow
+                        title={sayAgain(notification.title)}
+                        detail={sayAgain(notification.body)}
+                        when={describeSince(notification.createdAt, now)}
+                        media={
+                          <NotificationPicture
+                            notification={notification}
+                            isUnread={notification.readAt === null}
+                          />
+                        }
+                        unread={notification.readAt === null}
+                        unreadLabel={say('screens.profileEditor.readProfileForm.new')}
+                        onPress={() => {
+                          onRead(notification.id);
 
-                    return (
-                      <li key={notification.id}>
-                        <Button
-                          variant="ghost"
-                          tooltip={false}
-                          className="h-auto w-full items-start justify-start gap-3 rounded-[calc(18px*var(--round))] px-2.5 py-2.5 text-start whitespace-normal [font-weight:inherit]"
-                          onClick={() => {
-                            onRead(notification.id);
-
-                            if (notification.link !== null) {
-                              onFollow(notification.link);
-                            }
-                          }}
-                        >
-                          <NotificationPicture notification={notification} isUnread={isUnread} />
-
-                          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                            <span className="flex items-baseline gap-2">
-                              <span
-                                className={cn(
-                                  'min-w-0 flex-1 truncate text-[0.9375rem] leading-snug',
-                                  isUnread ? 'font-medium text-text' : 'text-muted',
-                                )}
-                              >
-                                {sayAgain(notification.title)}
-                              </span>
-
-                              <span className="shrink-0 text-xs text-muted tabular-nums">
-                                {describeSince(notification.createdAt, now)}
-                              </span>
-
-                              {isUnread ? (
-                                <span className="size-2 shrink-0 self-center rounded-full bg-accent">
-                                  <span className="sr-only">
-                                    {say('screens.profileEditor.readProfileForm.new')}
-                                  </span>
-                                </span>
-                              ) : null}
-                            </span>
-
-                            <span className="line-clamp-2 text-[0.8125rem] leading-snug text-muted">
-                              {sayAgain(notification.body)}
-                            </span>
-                          </span>
-                        </Button>
-                      </li>
-                    );
-                  })}
+                          if (notification.link !== null) {
+                            onFollow(notification.link);
+                          }
+                        }}
+                      />
+                    </li>
+                  ))}
                 </ul>
               </section>
             ))}
@@ -155,13 +138,16 @@ const NotificationList = ({
         )}
 
         {push === undefined ? null : (
-          <div className="border-t border-line px-4 py-3">
-            <Switch
-              label={say('screens.notificationBell.alsoSendTheseToThisDevice')}
-              checked={push.isOn}
-              onCheckedChange={push.onToggle}
-            />
-          </div>
+          <List inset>
+            <ListRow title={say('screens.notificationBell.alsoSendTheseToThisDevice')}>
+              <Switch
+                label={say('screens.notificationBell.alsoSendTheseToThisDevice')}
+                hideLabel
+                checked={push.isOn}
+                onCheckedChange={push.onToggle}
+              />
+            </ListRow>
+          </List>
         )}
       </Card>
     </Tabs>

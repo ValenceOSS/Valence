@@ -60,6 +60,12 @@ import { ReleaseTimelinePage } from '@ValenceLabsSite/pages/ReleaseTimelinePage'
 import { MediaTilePage } from '@ValenceLabsSite/pages/MediaTilePage';
 import { FilterMenuPage } from '@ValenceLabsSite/pages/FilterMenuPage';
 import { ListPage } from '@ValenceLabsSite/pages/ListPage';
+import { FeedRowPage } from '@ValenceLabsSite/pages/FeedRowPage';
+import { AvatarBorderPage } from '@ValenceLabsSite/pages/AvatarBorderPage';
+import { ChoiceTilePage } from '@ValenceLabsSite/pages/ChoiceTilePage';
+import { GifPickerPage } from '@ValenceLabsSite/pages/GifPickerPage';
+import { GradientTilePage } from '@ValenceLabsSite/pages/GradientTilePage';
+import { StyledNamePage } from '@ValenceLabsSite/pages/StyledNamePage';
 import { SectionPage } from '@ValenceLabsSite/pages/SectionPage';
 import { ScrollAreaPage } from '@ValenceLabsSite/pages/ScrollAreaPage';
 import { CollapsiblePage } from '@ValenceLabsSite/pages/CollapsiblePage';
@@ -90,6 +96,7 @@ import { InputPage } from '@ValenceLabsSite/pages/InputPage';
 import { LabelPage } from '@ValenceLabsSite/pages/LabelPage';
 import { OtpInputPage } from '@ValenceLabsSite/pages/OtpInputPage';
 import { PinFieldPage } from '@ValenceLabsSite/pages/PinFieldPage';
+import { BrandGlyphPage } from '@ValenceLabsSite/pages/BrandGlyphPage';
 import { SelectPage } from '@ValenceLabsSite/pages/SelectPage';
 import { DropdownPage } from '@ValenceLabsSite/pages/DropdownPage';
 import { TodoPage } from '@ValenceLabsSite/pages/TodoPage';
@@ -110,6 +117,7 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   combobox: ComboboxPage,
   'otp-input': OtpInputPage,
   'pin-field': PinFieldPage,
+  'brand-glyph': BrandGlyphPage,
   'file-input': FileInputPage,
   'colour-input': ColourInputPage,
   'rich-text-input': RichTextInputPage,
@@ -149,6 +157,12 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   'error-state': ErrorStatePage,
   card: CardPage,
   list: ListPage,
+  'feed-row': FeedRowPage,
+  'avatar-border': AvatarBorderPage,
+  'choice-tile': ChoiceTilePage,
+  'gif-picker': GifPickerPage,
+  'gradient-tile': GradientTilePage,
+  'styled-name': StyledNamePage,
   'editable-list': EditableListPage,
   section: SectionPage,
   'scroll-area': ScrollAreaPage,

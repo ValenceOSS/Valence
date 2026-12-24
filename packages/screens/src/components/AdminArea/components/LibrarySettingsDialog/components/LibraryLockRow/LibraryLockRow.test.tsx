@@ -19,8 +19,8 @@ describe('LibraryLockRow', () => {
 
     await user.click(screen.getByRole('button', { name: 'Set a lock' }));
     await user.type(screen.getByLabelText('New password or PIN'), '2468');
-    await user.click(screen.getByRole('button', { name: 'Locks again after' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: '30 minutes' }));
+    await user.click(screen.getByRole('combobox', { name: 'Locks again after' }));
+    await user.click(await screen.findByRole('option', { name: '30 minutes' }));
     await user.click(screen.getByRole('button', { name: 'Lock it' }));
 
     expect(saveLibraryLock).toHaveBeenCalledWith('kids', { secret: '2468', relockMinutes: 30 });

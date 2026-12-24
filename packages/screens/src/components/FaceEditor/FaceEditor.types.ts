@@ -1,6 +1,10 @@
 import type { Avatar, ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 
-type FaceChoice = { avatar: Avatar; photo: File | null; colour: ProfileColour };
+type FaceChoice = {
+  avatar: Avatar;
+  photo: File | null;
+  colour: ProfileColour;
+};
 
 type FaceEditorProps = {
   isOpen: boolean;

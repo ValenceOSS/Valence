@@ -1,11 +1,15 @@
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
+type SettingOption = {
+  id: string;
+  label: string;
+  detail?: string | undefined;
+};
 
 type SettingChoiceProps = {
   label: string;
-  options: readonly MenuOption[];
+  options: readonly SettingOption[];
   selectedId: string;
   onSelect: (id: string) => void;
   isFull?: boolean;
 };
 
-export type { SettingChoiceProps };
+export type { SettingChoiceProps, SettingOption };

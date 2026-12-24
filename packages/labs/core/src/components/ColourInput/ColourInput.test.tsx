@@ -84,4 +84,10 @@ describe('ColourInput', () => {
     await userEvent.click(screen.getByRole('button', { name: /Choose a colour/u }));
     expect(screen.queryByRole('slider', { name: 'Hue' })).not.toBeInTheDocument();
   });
+  it('draws a swatch alone, named with its colour, that still opens the picker', async () => {
+    render(<ColourInput look="swatch" aria-label="Top colour" defaultValue="#336699" />);
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Top colour, #336699' }));
+    expect(await screen.findByRole('slider', { name: 'Hue' })).toBeInTheDocument();
+  });
 });

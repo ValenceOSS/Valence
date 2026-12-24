@@ -253,7 +253,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                   setRemoving(profile);
                 }}
                 icon={BinFilledIcon}
-                className="text-error-ink"
+                className="text-error"
                 tooltip={false}
                 morph={false}
               />

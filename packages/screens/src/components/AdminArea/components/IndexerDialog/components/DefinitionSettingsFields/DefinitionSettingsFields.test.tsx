@@ -109,7 +109,7 @@ describe('DefinitionSettingsFields', () => {
     expect(screen.getByLabelText(/Password/)).toHaveAttribute('type', 'password');
     expect(screen.getByLabelText(/API key/)).toHaveAttribute('type', 'password');
     expect(screen.getByRole('switch', { name: 'Freeleech only' })).toBeChecked();
-    expect(screen.getByRole('button', { name: 'Sort by' })).toHaveTextContent('Created');
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveTextContent('Created');
   });
 
   it('keeps a titled note behind the information button of the setting before it', async () => {
@@ -148,8 +148,8 @@ describe('DefinitionSettingsFields', () => {
 
     await user.type(screen.getByRole('textbox', { name: /Username/ }), 'g');
     await user.click(screen.getByRole('switch', { name: 'Freeleech only' }));
-    await user.click(screen.getByRole('button', { name: 'Sort by' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Created' }));
+    await user.click(screen.getByRole('combobox', { name: 'Sort by' }));
+    await user.click(await screen.findByRole('option', { name: 'Created' }));
 
     expect(onChange).toHaveBeenCalledWith('username', 'g');
     expect(onChange).toHaveBeenCalledWith('freeleech', true);
@@ -159,7 +159,7 @@ describe('DefinitionSettingsFields', () => {
   it('shows a choice it has no label for by its value, starting with a capital', () => {
     draw({ sort: 'relevance' });
 
-    expect(screen.getByRole('button', { name: 'Sort by' })).toHaveTextContent('Relevance');
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveTextContent('Relevance');
   });
 
   it('keeps a switch’s explanation behind its information button', async () => {

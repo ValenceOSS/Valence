@@ -27,7 +27,7 @@ describe('OnlineServicesCard', () => {
     renderWithAnswers(<OnlineServicesCard overview={anAdminOverview({ hasCatalogueKey: true })} />);
 
     expect(screen.getByText('Key set')).toBeInTheDocument();
-    expect(screen.getAllByText('No key')).toHaveLength(6);
+    expect(screen.getAllByText('No key')).toHaveLength(7);
 
     await user.click(screen.getByRole('switch', { name: 'Trailers' }));
 

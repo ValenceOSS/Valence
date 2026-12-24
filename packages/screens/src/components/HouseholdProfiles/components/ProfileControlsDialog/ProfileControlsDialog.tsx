@@ -229,8 +229,8 @@ const ProfileControlsDialog = ({
       {profile === null ? null : (
         <DialogContent>
           <div className="flex flex-col gap-4">
-            <Card>
-              <List>
+            <Card padding="none">
+              <List inset>
                 {toggle(
                   'isKids',
                   say('screens.profileFace.kidsProfile'),
@@ -315,8 +315,8 @@ const ProfileControlsDialog = ({
               )}
             </Card>
 
-            <Card title={say('common.music')}>
-              <List>
+            <Card title={say('common.music')} padding="none">
+              <List inset>
                 {toggle(
                   'hidesExplicitMusic',
                   say('screens.householdProfiles.hideExplicitSongs'),
@@ -355,8 +355,8 @@ const ProfileControlsDialog = ({
               </div>
             </Card>
 
-            <Card title={say('screens.householdProfiles.whatNameCanDo', { name })}>
-              <List>
+            <Card title={say('screens.householdProfiles.whatNameCanDo', { name })} padding="none">
+              <List inset>
                 {toggle(
                   'mayRequest',
                   say('common.requests'),

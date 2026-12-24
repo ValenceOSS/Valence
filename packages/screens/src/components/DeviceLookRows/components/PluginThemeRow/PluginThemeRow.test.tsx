@@ -36,13 +36,13 @@ describe('PluginThemeRow', () => {
 
     renderInAnAddress(<PluginThemeRow choice={null} onChoose={onChoose} />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Colours' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /Deep sea/u }));
+    await userEvent.click(await screen.findByRole('combobox', { name: 'Colours' }));
+    await userEvent.click(await screen.findByRole('option', { name: /Deep sea/u }));
 
     expect(onChoose).toHaveBeenLastCalledWith('midnight/deep-sea');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Colours' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /Valence/u }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Colours' }));
+    await userEvent.click(await screen.findByRole('option', { name: /Valence/u }));
 
     expect(onChoose).toHaveBeenLastCalledWith(null);
   });

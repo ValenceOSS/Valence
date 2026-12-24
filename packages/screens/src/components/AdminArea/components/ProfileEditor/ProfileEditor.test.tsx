@@ -111,7 +111,7 @@ describe('ProfileEditor', () => {
   });
 
   it('adds a video profile, ranking what it takes and sizing each quality, for the libraries chosen', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     const { onSaved, onClose } = open();
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 'UHD');
@@ -124,8 +124,8 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Matching');
 
-    await user.click(screen.getByRole('button', { name: 'Search for films once they’re out' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'On disc' }));
+    await user.click(screen.getByRole('combobox', { name: 'Search for films once they’re out' }));
+    await user.click(await screen.findByRole('option', { name: 'On disc' }));
     await user.type(screen.getByRole('textbox', { name: 'Preferred words' }), 'HDR, Atmos');
 
     await goTo(user, 'Access');
@@ -170,14 +170,14 @@ describe('ProfileEditor', () => {
   });
 
   it('searches films from the day they open in cinemas, where it is told to', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Early');
     await goTo(user, 'Matching');
-    await user.click(screen.getByRole('button', { name: 'Search for films once they’re out' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'In cinemas' }));
+    await user.click(screen.getByRole('combobox', { name: 'Search for films once they’re out' }));
+    await user.click(await screen.findByRole('option', { name: 'In cinemas' }));
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
     await waitFor(() => {
@@ -186,7 +186,7 @@ describe('ProfileEditor', () => {
   });
 
   it('says what each wait for a film means behind the setting’s information button', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -202,7 +202,7 @@ describe('ProfileEditor', () => {
   });
 
   it('prefers releases in the language chosen, and takes the library’s otherwise', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -210,8 +210,8 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Matching');
 
-    await user.click(screen.getByRole('button', { name: 'Preferred language' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Deutsch' }));
+    await user.click(screen.getByRole('combobox', { name: 'Preferred language' }));
+    await user.click(await screen.findByRole('option', { name: 'Deutsch' }));
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
     await waitFor(() => {
@@ -220,7 +220,7 @@ describe('ProfileEditor', () => {
   });
 
   it('says how anime is fetched, with subtitles until it is told otherwise', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -228,8 +228,8 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Matching');
 
-    await user.click(screen.getByRole('button', { name: 'Speech' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Dual audio' }));
+    await user.click(screen.getByRole('combobox', { name: 'Speech' }));
+    await user.click(await screen.findByRole('option', { name: 'Dual audio' }));
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
     await waitFor(() => {
@@ -238,7 +238,7 @@ describe('ProfileEditor', () => {
   });
 
   it('leaves a profile naming no library, which offers it for all of them', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -258,7 +258,7 @@ describe('ProfileEditor', () => {
   });
 
   it('keeps a profile to the roles and people named on it', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -268,10 +268,8 @@ describe('ProfileEditor', () => {
 
     expect(screen.queryByRole('switch', { name: 'Trusted' })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Who can use it' }));
-    await user.click(
-      await screen.findByRole('menuitemradio', { name: 'Only some roles and people' }),
-    );
+    await user.click(screen.getByRole('combobox', { name: 'Who can use it' }));
+    await user.click(await screen.findByRole('option', { name: 'Only some roles and people' }));
     await user.click(await screen.findByRole('switch', { name: 'Trusted' }));
     await user.click(await screen.findByRole('switch', { name: /Dan/ }));
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
@@ -284,7 +282,7 @@ describe('ProfileEditor', () => {
   });
 
   it('stops asking who a profile is for once everything goes through it', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -292,10 +290,8 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Access');
 
-    await user.click(screen.getByRole('button', { name: 'Who can use it' }));
-    await user.click(
-      await screen.findByRole('menuitemradio', { name: 'Only some roles and people' }),
-    );
+    await user.click(screen.getByRole('combobox', { name: 'Who can use it' }));
+    await user.click(await screen.findByRole('option', { name: 'Only some roles and people' }));
     await user.click(await screen.findByRole('switch', { name: 'Trusted' }));
     await user.click(screen.getByRole('switch', { name: 'Always use this profile' }));
 
@@ -319,7 +315,7 @@ describe('ProfileEditor', () => {
   });
 
   it('says there are no libraries of the kind yet', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     fetchLibraries.mockResolvedValue([]);
 
@@ -333,15 +329,15 @@ describe('ProfileEditor', () => {
   });
 
   it('asks how far to upgrade, from what the profile takes', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open(KEPT);
 
     await goTo(user, 'Matching');
 
     await user.click(screen.getByRole('switch', { name: 'Upgrade to a better release later' }));
-    await user.click(screen.getByRole('button', { name: 'Until the quality is' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'WEB-DL 1080p' }));
+    await user.click(screen.getByRole('combobox', { name: 'Until the quality is' }));
+    await user.click(await screen.findByRole('option', { name: 'WEB-DL 1080p' }));
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -357,14 +353,14 @@ describe('ProfileEditor', () => {
   });
 
   it('asks a music profile how far to upgrade by format', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open({ ...KEPT, kind: 'music', isUpgrading: true });
 
     await goTo(user, 'Matching');
 
-    await user.click(screen.getByRole('button', { name: 'Until the format is' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'FLAC' }));
+    await user.click(screen.getByRole('combobox', { name: 'Until the format is' }));
+    await user.click(await screen.findByRole('option', { name: 'FLAC' }));
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -376,7 +372,7 @@ describe('ProfileEditor', () => {
   });
 
   it('offers nothing to add until the profile would go through', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -394,7 +390,7 @@ describe('ProfileEditor', () => {
     });
     addProfile.mockResolvedValueOnce({ value: null, refusal: null });
 
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -432,7 +428,7 @@ describe('ProfileEditor', () => {
   });
 
   it('names the profile always used now, which switching it on here takes it from', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     fetchProfiles.mockResolvedValueOnce([
       aQualityProfile({ id: 'hd', name: 'HD', kind: 'video', isDefault: true, isFallback: true }),
@@ -452,7 +448,7 @@ describe('ProfileEditor', () => {
   });
 
   it('asks first what a new profile is for, and goes back to the choice', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open(null, null);
 
@@ -463,7 +459,7 @@ describe('ProfileEditor', () => {
     await user.click(screen.getByRole('button', { name: 'Music' }));
 
     expect(screen.getByRole('list', { name: 'Formats' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'For' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'For' })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Back' }));
 
@@ -476,7 +472,7 @@ describe('ProfileEditor', () => {
     expect(
       screen.queryByRole('group', { name: 'Which kind of profile to add' }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'For' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'For' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
   });
 

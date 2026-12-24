@@ -67,6 +67,7 @@ const AdminOverviewSchema = z.object({
     hasAudioDbKey: z.boolean().default(false),
     hasOmdbKey: z.boolean().default(false),
     hasFanartKey: z.boolean().default(false),
+    hasKlipyKey: z.boolean().optional(),
     hasLastFmKey: z.boolean().optional(),
     musicBrainz: MusicBrainzServerSchema.optional(),
     musicBrainzIsReachable: z.boolean().nullable().optional(),
