@@ -77,6 +77,22 @@ describe('Rail', () => {
     );
     expect(screen.getByRole('link', { name: /Films/u })).toHaveAttribute('href', '/films');
   });
+  it('opens its title in place, through its link or as a button where it has none', () => {
+    const onOpen = vi.fn();
+    const { rerender } = render(
+      <Rail title="Films" href="/films" onOpen={onOpen}>
+        <div>Heat</div>
+      </Rail>,
+    );
+    fireEvent.click(screen.getByRole('link', { name: /Films/u }));
+    rerender(
+      <Rail title="Films" onOpen={onOpen}>
+        <div>Heat</div>
+      </Rail>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Films/u }));
+    expect(onOpen).toHaveBeenCalledTimes(2);
+  });
   it('turns a page of whole cards at a time, the other way in a right-to-left page', () => {
     wide();
     vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(200);
@@ -138,5 +154,17 @@ describe('Rail', () => {
     reduceMotion();
     rerender(<Rail title="Films">{films(3)}</Rail>);
     expect(animate).toHaveBeenCalledTimes(4);
+  });
+
+  it('fits fewer, larger square cards to a page for music', () => {
+    render(
+      <Rail title="Albums" cards="square">
+        <p>Blue</p>
+      </Rail>,
+    );
+    expect(screen.getByText('Blue').closest('[data-cards]')).toHaveAttribute(
+      'data-cards',
+      'square',
+    );
   });
 });

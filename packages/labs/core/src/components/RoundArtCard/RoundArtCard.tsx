@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Link } from '@ValenceUI/Link';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Link } from '@ValenceLabs/core/components/Link/Link';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { RoundArtCardProps } from './RoundArtCard.types';
 
 /**
@@ -30,7 +30,7 @@ const RoundArtCard = ({
   const [isLogoMissing, setIsLogoMissing] = useState(false);
   const hasLogo = logoUrl !== undefined && !isLogoMissing;
   const face = (
-    <span className="relative block aspect-square w-full overflow-hidden rounded-full bg-surface-raised shadow-[var(--shadow-lifted)] ring-0 ring-on-scrim/80 transition-[box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out)] hover-hover:group-hover:ring-4 group-focus-visible:ring-4">
+    <span className="relative block aspect-square w-full overflow-hidden rounded-full [corner-shape:round] bg-raised shadow-(--shadow-raise) ring-0 ring-white/80 transition-[box-shadow] duration-200 ease-(--ease-out) group-focus-visible:ring-4 pointer-fine:group-hover:ring-4">
       {imageUrl === undefined ? null : (
         <img
           src={imageUrl}
@@ -38,11 +38,11 @@ const RoundArtCard = ({
           {...(isLazy ? { loading: 'lazy' } : {})}
           decoding="async"
           draggable={false}
-          className="absolute inset-0 size-full object-cover transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none hover-hover:group-hover:scale-[1.05]"
+          className="absolute inset-0 size-full object-cover transition-transform duration-200 ease-(--ease-out) motion-reduce:transition-none pointer-fine:group-hover:scale-[1.05]"
         />
       )}
 
-      <span className="absolute inset-0 bg-linear-to-t from-shade/75 via-shade/10 to-transparent" />
+      <span className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent" />
 
       {hasLogo ? (
         <img
@@ -57,7 +57,7 @@ const RoundArtCard = ({
           }}
         />
       ) : (
-        <span className="absolute inset-x-[16%] bottom-[16%] line-clamp-2 text-center text-lg font-bold leading-tight tracking-tight text-on-scrim drop-shadow-lg">
+        <span className="absolute inset-x-[16%] bottom-[16%] line-clamp-2 text-center text-lg font-bold leading-tight tracking-tight text-white drop-shadow-lg">
           {title}
         </span>
       )}
@@ -68,9 +68,8 @@ const RoundArtCard = ({
     <div className={cn('flex flex-col p-1', className)}>
       {href === undefined ? (
         <Button
-          variant="bare"
-          size="none"
-          hasTooltip={false}
+          variant="plain"
+          tooltip={false}
           label={title}
           className="group block w-full"
           onClick={onSelect}
@@ -83,7 +82,7 @@ const RoundArtCard = ({
           look="bare"
           label={title}
           onNavigate={onSelect}
-          className="group block w-full rounded-full"
+          className="group block w-full rounded-full [corner-shape:round]"
         >
           {face}
         </Link>
