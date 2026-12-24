@@ -30,7 +30,7 @@ const RoundArtCard = ({
   const [isLogoMissing, setIsLogoMissing] = useState(false);
   const hasLogo = logoUrl !== undefined && !isLogoMissing;
   const face = (
-    <span className="relative block aspect-square w-full overflow-hidden rounded-full [corner-shape:round] bg-raised shadow-(--shadow-raise) ring-0 ring-white/80 transition-[box-shadow] duration-200 ease-(--ease-out) group-focus-visible:ring-4 pointer-fine:group-hover:ring-4">
+    <span className="relative block aspect-square w-full overflow-hidden rounded-full [corner-shape:round] bg-raised shadow-(--shadow-raise) ring-0 ring-mist/80 transition-[box-shadow] duration-200 ease-(--ease-out) group-focus-visible:ring-4 pointer-fine:group-hover:ring-4">
       {imageUrl === undefined ? null : (
         <img
           src={imageUrl}
@@ -42,7 +42,7 @@ const RoundArtCard = ({
         />
       )}
 
-      <span className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent" />
+      <span className="absolute inset-0 bg-linear-to-t from-void/75 via-void/10 to-transparent" />
 
       {hasLogo ? (
         <img
@@ -57,7 +57,7 @@ const RoundArtCard = ({
           }}
         />
       ) : (
-        <span className="absolute inset-x-[16%] bottom-[16%] line-clamp-2 text-center text-lg font-bold leading-tight tracking-tight text-white drop-shadow-lg">
+        <span className="absolute inset-x-[16%] bottom-[16%] line-clamp-2 text-center text-lg font-bold leading-tight tracking-tight text-(--photo-ink) drop-shadow-lg">
           {title}
         </span>
       )}
