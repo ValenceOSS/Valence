@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { MusicNote as MusicNoteIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
-import { OriginMark } from '@ValenceUI/OriginMark';
-import { liquidSpring, stillTransition } from '@ValenceUI/animations/reveal';
+import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import type { MusicArtworkProps } from './MusicArtwork.types';
 
@@ -59,9 +60,9 @@ const MusicArtwork = ({
             },
           })}
       className={cn(
-        'relative flex aspect-square shrink-0 items-center justify-center overflow-hidden bg-hover text-text-muted',
+        'relative flex aspect-square shrink-0 items-center justify-center overflow-hidden bg-wash text-muted',
         CORNERS[shape],
-        isLifted && 'shadow-[var(--shadow-artwork)]',
+        isLifted && 'shadow-[var(--shadow-raise)]',
         className,
       )}
     >
@@ -78,7 +79,7 @@ const MusicArtwork = ({
           loading="lazy"
           draggable={false}
           className={cn(
-            'absolute inset-0 size-full object-cover transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+            'absolute inset-0 size-full object-cover transition-opacity duration-150 motion-reduce:transition-none ease-[var(--ease-out)]',
             hasLoaded === src ? 'opacity-100' : 'opacity-0',
           )}
           onLoad={() => {
@@ -93,7 +94,15 @@ const MusicArtwork = ({
       )}
 
       {origin === undefined ? null : (
-        <OriginMark {...origin} className="absolute bottom-1.5 start-1.5 size-5" />
+        <span className="absolute bottom-1.5 start-1.5 flex">
+          <Avatar
+            name={origin.label}
+            initials={origin.initial}
+            colour={origin.colour}
+            src={origin.pictureUrl ?? null}
+            size="xs"
+          />
+        </span>
       )}
     </motion.span>
   );

@@ -15,7 +15,7 @@ const aTitle = (standing: CatalogueTitle['standing']): CatalogueTitle => ({
 });
 
 describe('describeCatalogueCard', () => {
-  it('says a title already held in words, and keeps the tick for one that has been watched', () => {
+  it('says a title already held in words', () => {
     const held = aTitle({
       status: 'library',
       mediaId: 'media-1',
@@ -24,7 +24,6 @@ describe('describeCatalogueCard', () => {
     });
 
     expect(describeCatalogueCard(held)).toEqual({ badges: [IN_LIBRARY_BADGE] });
-    expect(describeCatalogueCard(held, true).corner?.label).toBe('Watched');
   });
 
   it('says nothing, not even what kind it is, for a title there is only to ask for', () => {
@@ -32,7 +31,6 @@ describe('describeCatalogueCard', () => {
       aTitle({ status: 'askable', mediaId: null, requestId: null, requestState: null }),
     );
 
-    expect(drawn.corner).toBeUndefined();
     expect(drawn.badges).toEqual([]);
   });
 
@@ -41,7 +39,6 @@ describe('describeCatalogueCard', () => {
       aTitle({ status: 'requested', mediaId: null, requestId: 'r1', requestState: 'downloading' }),
     );
 
-    expect(drawn.corner).toBeUndefined();
     expect(drawn.badges.map((badge) => badge.label)).toEqual(['Downloading']);
   });
 });

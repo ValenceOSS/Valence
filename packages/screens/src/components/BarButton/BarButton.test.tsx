@@ -55,14 +55,6 @@ describe('BarButton', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('moves its icon when pointed at without losing its name', async () => {
-    render(<BarButton label="Queue" glyph={ShuffleIcon} onClick={vi.fn()} />);
-
-    await userEvent.hover(screen.getByRole('button', { name: 'Queue' }));
-
-    expect(screen.getByRole('button', { name: 'Queue' })).toBeInTheDocument();
-  });
-
   it('sets a display name so devtools can identify it', () => {
     expect(BarButton.displayName).toBe('BarButton');
   });

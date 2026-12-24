@@ -1,8 +1,12 @@
 import { Moon as MoonIcon } from '@keyline-icons/react';
 import { Moon as MoonFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
 import type { AudiobookSleepMenuProps } from './AudiobookSleepMenu.types';
 import { say } from '@ValenceI18n/say';
@@ -20,51 +24,57 @@ const AudiobookSleepMenu = ({ state, player }: AudiobookSleepMenuProps) => {
   const minutesLeft =
     sleep.kind === 'after' ? Math.max(Math.ceil((sleep.endsAtMs - Date.now()) / 60_000), 0) : 0;
 
+  const choices = [
+    { id: 'off', label: say('common.off') },
+    ...LISTENING_CHOICES.sleepMinutes.map((minutes) => ({
+      id: minutes.toString(),
+      label: say('screens.audiobookBar.audiobookPanel.inMinutesMinutes', {
+        minutes: minutes.toString(),
+      }),
+    })),
+    {
+      id: 'endOfChapter',
+      label: say('screens.audiobookBar.audiobookPanel.atTheEndOfThisChapter'),
+    },
+  ];
+
   return (
-    <OptionMenu
-      label={say('common.sleepTimer')}
-      align="end"
-      triggerShape="quiet"
-      className="w-auto shrink-0"
-      trigger={
-        <span
-          className={cn(
-            'flex items-center gap-1 px-1 text-xs font-semibold tabular-nums',
-            sleep.kind === 'off' ? '' : 'text-text',
-          )}
-        >
-          <Icon of={sleep.kind === 'off' ? MoonIcon : MoonFilledIcon} size={18} />
-          {sleep.kind === 'after'
-            ? sayCount('common.count.minutesShort', minutesLeft)
-            : sleep.kind === 'endOfChapter'
-              ? say('common.endOfChapter')
-              : null}
-        </span>
-      }
-      groups={[
-        {
-          name: say('common.sleepTimer'),
-          selectedId:
-            sleep.kind === 'off' ? 'off' : sleep.kind === 'endOfChapter' ? 'endOfChapter' : '',
-          onSelect: (id) => {
-            player.setSleep(id === 'off' || id === 'endOfChapter' ? id : Number(id));
-          },
-          options: [
-            { id: 'off', label: say('common.off') },
-            ...LISTENING_CHOICES.sleepMinutes.map((minutes) => ({
-              id: minutes.toString(),
-              label: say('screens.audiobookBar.audiobookPanel.inMinutesMinutes', {
-                minutes: minutes.toString(),
-              }),
-            })),
-            {
-              id: 'endOfChapter',
-              label: say('screens.audiobookBar.audiobookPanel.atTheEndOfThisChapter'),
-            },
-          ],
-        },
-      ]}
-    />
+    <Button
+      variant="ghost"
+      size="sm"
+      morph={false}
+      tooltip={false}
+      aria-label={say('common.sleepTimer')}
+      className={cn(
+        'shrink-0 gap-1 px-2 text-xs font-semibold tabular-nums',
+        sleep.kind === 'off' ? '' : 'text-text',
+      )}
+    >
+      <Icon of={sleep.kind === 'off' ? MoonIcon : MoonFilledIcon} size={18} />
+      {sleep.kind === 'after'
+        ? sayCount('common.count.minutesShort', minutesLeft)
+        : sleep.kind === 'endOfChapter'
+          ? say('common.endOfChapter')
+          : null}
+      <ButtonMenu align="end">
+        <DropdownGroup label={say('common.sleepTimer')}>
+          <DropdownRadioGroup
+            value={
+              sleep.kind === 'off' ? 'off' : sleep.kind === 'endOfChapter' ? 'endOfChapter' : ''
+            }
+            onValueChange={(id: string) => {
+              player.setSleep(id === 'off' || id === 'endOfChapter' ? id : Number(id));
+            }}
+          >
+            {choices.map((choice) => (
+              <DropdownRadioItem key={choice.id} value={choice.id}>
+                {choice.label}
+              </DropdownRadioItem>
+            ))}
+          </DropdownRadioGroup>
+        </DropdownGroup>
+      </ButtonMenu>
+    </Button>
   );
 };
 

@@ -1,4 +1,8 @@
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
 import type { AudiobookSpeedMenuProps } from './AudiobookSpeedMenu.types';
 import { say } from '@ValenceI18n/say';
@@ -18,28 +22,32 @@ const speedLabel = (speed: number): string => `${speed.toString()}×`;
  * @param player - The player to drive.
  */
 const AudiobookSpeedMenu = ({ state, player }: AudiobookSpeedMenuProps) => (
-  <OptionMenu
-    label={say('common.speed')}
-    align="end"
-    triggerShape="quiet"
-    className="w-auto shrink-0"
-    trigger={
-      <span className="px-1.5 text-xs font-semibold tabular-nums">{speedLabel(state.speed)}</span>
-    }
-    groups={[
-      {
-        name: say('common.speed'),
-        selectedId: state.speed.toString(),
-        onSelect: (id) => {
-          player.setSpeed(Number(id));
-        },
-        options: LISTENING_CHOICES.speeds.map((speed) => ({
-          id: speed.toString(),
-          label: speedLabel(speed),
-        })),
-      },
-    ]}
-  />
+  <Button
+    variant="ghost"
+    size="sm"
+    morph={false}
+    tooltip={false}
+    aria-label={say('common.speed')}
+    className="shrink-0 px-2 text-xs font-semibold tabular-nums"
+  >
+    {speedLabel(state.speed)}
+    <ButtonMenu align="end">
+      <DropdownGroup label={say('common.speed')}>
+        <DropdownRadioGroup
+          value={state.speed.toString()}
+          onValueChange={(id: string) => {
+            player.setSpeed(Number(id));
+          }}
+        >
+          {LISTENING_CHOICES.speeds.map((speed) => (
+            <DropdownRadioItem key={speed} value={speed.toString()}>
+              {speedLabel(speed)}
+            </DropdownRadioItem>
+          ))}
+        </DropdownRadioGroup>
+      </DropdownGroup>
+    </ButtonMenu>
+  </Button>
 );
 
 AudiobookSpeedMenu.displayName = 'AudiobookSpeedMenu';

@@ -39,7 +39,7 @@ describe('AudiobookSpeedMenu', () => {
     await userEvent.click(await screen.findByRole('menuitemradio', { name: /1\.5×/ }));
 
     expect(player.read().speed).toBe(1.5);
-    expect(screen.getByText('1.5×')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Speed' })).toHaveTextContent('1.5×');
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -8,11 +8,13 @@ import {
   SkipBack as SkipBackFilledIcon,
   SkipForward as SkipForwardFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Slider } from '@ValenceUI/Slider';
-import { Spinner } from '@ValenceUI/Spinner';
-import { fadeVariants, spring, stillTransition } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
+import { spring } from '@ValenceLabs/core/animations/spring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { BarButton } from '@ValenceScreens/components/BarButton/BarButton';
 import { chapterPlaying } from '@ValenceClient/books/chapterPlaying';
@@ -65,19 +67,19 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
             backSeconds: LISTENING_CHOICES.backSeconds.toString(),
           })}
           glyph={RotateCcwFilledIcon}
-          gesture="spin"
           onClick={() => {
             player.skip(-LISTENING_CHOICES.backSeconds);
           }}
         />
 
         <Button
-          variant="confirm"
+          variant="primary"
           size="sm"
-          isIconOnly
-          label={state.isPlaying ? say('common.pause') : say('common.play')}
-          isPill
-          className="relative size-9 active:scale-[0.95] motion-reduce:active:scale-100"
+          shape="pill"
+          morph={false}
+          tooltip={false}
+          aria-label={state.isPlaying ? say('common.pause') : say('common.play')}
+          className="relative size-9 px-0"
           onClick={() => {
             player.toggle();
           }}
@@ -106,7 +108,6 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
             forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
           })}
           glyph={RotateCwFilledIcon}
-          gesture="spin"
           onClick={() => {
             player.skip(LISTENING_CHOICES.forwardSeconds);
           }}
@@ -124,18 +125,17 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
       </div>
 
       <div className="flex w-full items-center gap-2">
-        <span className="w-14 text-end text-xs tabular-nums text-text-muted">
+        <span className="w-14 text-end text-xs tabular-nums text-muted">
           {formatDuration(position)}
         </span>
         <Slider
-          label={say('screens.audiobookBar.whereTheBookIs')}
-          tone="glass"
+          aria-label={say('screens.audiobookBar.whereTheBookIs')}
           value={Math.min(position, state.durationSeconds)}
           max={Math.max(state.durationSeconds, 1)}
           step={1}
           valueLabel={(value) => formatDuration(value)}
-          revealsThumb
-          isSlim
+          revealHandle
+          slim
           className="min-w-0 flex-1"
           onValueChange={setScrubbedTo}
           onValueCommit={(value) => {
@@ -143,7 +143,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
             player.seek(value);
           }}
         />
-        <span className="w-14 text-xs tabular-nums text-text-muted">
+        <span className="w-14 text-xs tabular-nums text-muted">
           -{formatDuration(Math.max(state.durationSeconds - position, 0))}
         </span>
       </div>

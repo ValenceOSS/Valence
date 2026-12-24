@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { BookText } from '@ValenceScreens/components/BookText/BookText';
 import type { ScrollingPartProps } from './ScrollingPart.types';
@@ -20,7 +20,7 @@ const ScrollingPart = ({ bookId, chapterId, part, onFollow }: ScrollingPartProps
   return (
     <section data-part={part} className="min-h-24 pb-[2.4em]">
       {text.data === undefined ? (
-        <Spinner isCentered size="sm" label={say('common.openingTheBook')} />
+        <Spinner center="area" size="sm" label={say('common.openingTheBook')} />
       ) : (
         <BookText html={text.data ?? ''} onFollow={onFollow} />
       )}

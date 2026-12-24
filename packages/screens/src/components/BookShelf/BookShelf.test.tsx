@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { BookShelf } from './BookShelf';
 import type { Library } from '@ValenceContracts/schemas/Library';
+import { aBookArrangement } from '@ValenceScreens/testing/aBookArrangement';
 
 const fetchLibrariesMock = vi.hoisted(() => vi.fn());
 const fetchBooksMock = vi.hoisted(() => vi.fn());
@@ -58,13 +59,13 @@ beforeEach(() => {
 
 describe('BookShelf', () => {
   it('says a shelf that exists and holds nothing is empty, rather than drawing nothing at all', async () => {
-    renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
+    renderInAnAddress(<BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} />);
 
     expect(await screen.findByRole('heading', { name: 'Nothing to read yet' })).toBeInTheDocument();
   });
 
   it('tells that to somebody who cannot fix it as something to ask about', async () => {
-    renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
+    renderInAnAddress(<BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} />);
 
     await screen.findByRole('heading', { name: 'Nothing to read yet' });
 
@@ -75,7 +76,9 @@ describe('BookShelf', () => {
   it('pushes an administrator at the two things that would fix it', async () => {
     const manage = vi.fn();
 
-    renderInAnAddress(<BookShelf onOpen={vi.fn()} onAddLibrary={manage} />);
+    renderInAnAddress(
+      <BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} onAddLibrary={manage} />,
+    );
 
     await userEvent.click(await screen.findByRole('button', { name: 'Scan library' }));
 
@@ -85,7 +88,7 @@ describe('BookShelf', () => {
   it('says no library has been added when there is none, which is a different problem', async () => {
     fetchLibrariesMock.mockResolvedValue([]);
 
-    renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
+    renderInAnAddress(<BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} />);
 
     expect(
       await screen.findByRole('heading', { name: 'No book libraries yet' }),
@@ -96,7 +99,7 @@ describe('BookShelf', () => {
     held.isKids = true;
     fetchLibrariesMock.mockResolvedValue([]);
 
-    renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
+    renderInAnAddress(<BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} />);
 
     expect(await screen.findByText('This isn’t on a child profile.')).toBeInTheDocument();
     expect(screen.queryByText('Ask the server admin to add one.')).not.toBeInTheDocument();
@@ -122,12 +125,12 @@ describe('BookShelf', () => {
       },
     ]);
 
-    renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
+    renderInAnAddress(<BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} />);
 
     expect(await screen.findByText('Berserk')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Manga' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Nothing to read yet' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /^In library\s*1$/ })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
   });
 
   describe('with several book libraries', () => {
@@ -161,28 +164,43 @@ describe('BookShelf', () => {
     });
 
     it('draws a shelf for each library where none is chosen', async () => {
-      renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
+      renderInAnAddress(<BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} />);
 
       expect(await screen.findByText('Emma')).toBeInTheDocument();
       expect(await screen.findByText('Berserk')).toBeInTheDocument();
     });
 
     it('heads each shelf with its library, since "In library" would not say which', async () => {
-      renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
+      renderInAnAddress(<BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} />);
 
       expect(await screen.findByRole('heading', { name: /^Novels\s*1$/ })).toBeInTheDocument();
       expect(await screen.findByRole('heading', { name: /^Manga\s*1$/ })).toBeInTheDocument();
     });
 
+    it('heads nothing where only one library holds anything to read', async () => {
+      fetchBooksMock.mockImplementation((libraryId: string) =>
+        Promise.resolve(libraryId === NOVELS.id ? [aBook('Emma', NOVELS.id)] : []),
+      );
+
+      renderInAnAddress(<BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} />);
+
+      expect(await screen.findByText('Emma')).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+    });
+
     it('keeps to the one library that was chosen', async () => {
-      renderInAnAddress(<BookShelf onOpen={vi.fn()} libraryId={MANGA.id} />);
+      renderInAnAddress(
+        <BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} libraryId={MANGA.id} />,
+      );
 
       expect(await screen.findByText('Berserk')).toBeInTheDocument();
       expect(screen.queryByText('Emma')).not.toBeInTheDocument();
     });
 
     it('draws every shelf where the library chosen is not a book library', async () => {
-      renderInAnAddress(<BookShelf onOpen={vi.fn()} libraryId="not-a-library" />);
+      renderInAnAddress(
+        <BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} libraryId="not-a-library" />,
+      );
 
       expect(await screen.findByText('Emma')).toBeInTheDocument();
       expect(await screen.findByText('Berserk')).toBeInTheDocument();
@@ -221,11 +239,9 @@ describe('BookShelf', () => {
       },
     ]);
 
-    renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
-
-    await screen.findByText('Berserk');
-    await userEvent.click(screen.getByRole('button', { name: 'Show books by status' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Did not finish' }));
+    renderInAnAddress(
+      <BookShelf arrangement={aBookArrangement({ status: 'didNotFinish' })} onOpen={vi.fn()} />,
+    );
 
     expect(await screen.findByText('Vagabond')).toBeInTheDocument();
     expect(screen.queryByText('Berserk')).not.toBeInTheDocument();

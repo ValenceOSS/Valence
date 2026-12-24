@@ -1,6 +1,6 @@
 import type { Book } from '@ValenceContracts/schemas/Book';
 import { formatOf } from '@ValenceScreens/components/BookLibrary/formatOf';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
+import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
 import { say } from '@ValenceI18n/say';
 
 /**

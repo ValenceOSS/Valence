@@ -1,7 +1,9 @@
 import { CircleArrowDown as CircleArrowDownIcon } from '@keyline-icons/react';
 import { CircleArrowDown as CircleArrowDownFilledIcon } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
 import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
 import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
 import { keptListeningOf } from '@ValenceClient/downloads/keptListeningOf';
@@ -40,34 +42,43 @@ const DownloadToListen = ({ kind, id, title, tracks, toKeep }: DownloadToListenP
 
   if (kept === undefined) {
     return (
-      <ActionMenu
+      <Button
+        variant="subtle"
+        size="sm"
+        shape="pill"
+        icon={CircleArrowDownIcon}
         label={say('common.downloadTitle', { title })}
-        trigger={<Icon of={CircleArrowDownIcon} size={22} />}
-        groups={[
-          {
-            name: say('common.download'),
-            items:
-              kind === 'audiobook'
-                ? [
-                    {
-                      id: 'audiobook',
-                      label: say('common.download'),
-                      onChoose: () => {
-                        keep('lossless');
-                      },
-                    },
-                  ]
-                : waysToKeepMusic(tracks).map((way) => ({
-                    id: way.quality,
-                    label: way.label,
-                    detail: way.bytes === null ? way.detail : formatBytes(way.bytes),
-                    onChoose: () => {
-                      keep(way.quality);
-                    },
-                  })),
-          },
-        ]}
-      />
+      >
+        <ButtonMenu align="end">
+          <DropdownGroup label={say('common.download')}>
+            {kind === 'audiobook' ? (
+              <DropdownItem
+                onClick={() => {
+                  keep('lossless');
+                }}
+              >
+                {say('common.download')}
+              </DropdownItem>
+            ) : (
+              waysToKeepMusic(tracks).map((way) => (
+                <DropdownItem
+                  key={way.quality}
+                  onClick={() => {
+                    keep(way.quality);
+                  }}
+                >
+                  <span className="flex flex-1 items-baseline justify-between gap-4">
+                    {way.label}
+                    <span className="text-xs text-muted tabular-nums">
+                      {way.bytes === null ? way.detail : formatBytes(way.bytes)}
+                    </span>
+                  </span>
+                </DropdownItem>
+              ))
+            )}
+          </DropdownGroup>
+        </ButtonMenu>
+      </Button>
     );
   }
 
@@ -76,52 +87,44 @@ const DownloadToListen = ({ kind, id, title, tracks, toKeep }: DownloadToListenP
   );
 
   return (
-    <ActionMenu
+    <Button
+      variant={description.next === 'remove' ? 'ghost' : 'subtle'}
+      size="sm"
+      shape="pill"
+      icon={CircleArrowDownFilledIcon}
       label={description.says}
-      trigger={
-        <Icon
-          of={CircleArrowDownFilledIcon}
-          size={22}
-          tone={description.next === 'remove' ? 'strong' : 'muted'}
-        />
-      }
-      groups={[
-        {
-          name: description.says,
-          items: [
-            ...(description.next === 'remove'
-              ? []
-              : [
-                  {
-                    id: 'pause',
-                    label:
-                      description.next === 'pause'
-                        ? say('common.pauseTitle', { title })
-                        : say('common.carryOnFetchingTitle', { title }),
-                    onChoose: () => {
-                      void theKeptListening().pause(kind, id, description.next === 'pause');
-                    },
-                  },
-                ]),
-            {
-              id: 'again',
-              label: say('common.downloadItAgain'),
-              onChoose: () => {
-                keep(kept.quality ?? 'lossless');
-              },
-            },
-            {
-              id: 'remove',
-              label: say('common.removeTheDownload'),
-              isDestructive: true,
-              onChoose: () => {
-                void theKeptListening().drop(kind, id);
-              },
-            },
-          ],
-        },
-      ]}
-    />
+    >
+      <ButtonMenu align="end">
+        <DropdownGroup label={description.says}>
+          {description.next === 'remove' ? null : (
+            <DropdownItem
+              onClick={() => {
+                void theKeptListening().pause(kind, id, description.next === 'pause');
+              }}
+            >
+              {description.next === 'pause'
+                ? say('common.pauseTitle', { title })
+                : say('common.carryOnFetchingTitle', { title })}
+            </DropdownItem>
+          )}
+          <DropdownItem
+            onClick={() => {
+              keep(kept.quality ?? 'lossless');
+            }}
+          >
+            {say('common.downloadItAgain')}
+          </DropdownItem>
+          <DropdownItem
+            tone="error"
+            onClick={() => {
+              void theKeptListening().drop(kind, id);
+            }}
+          >
+            {say('common.removeTheDownload')}
+          </DropdownItem>
+        </DropdownGroup>
+      </ButtonMenu>
+    </Button>
   );
 };
 

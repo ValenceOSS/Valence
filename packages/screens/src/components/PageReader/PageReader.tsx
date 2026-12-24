@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { Slider } from '@ValenceUI/Slider';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
+import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { bookPageUrl } from '@ValenceClient/books/fetchBooks';
 import { groupHolding, spreadsFor } from '@ValenceClient/books/spreadsFor';
 import {
@@ -21,8 +24,6 @@ import { ReaderChrome } from '@ValenceScreens/components/ReaderChrome/ReaderChro
 import { SpreadStage } from '@ValenceScreens/components/SpreadStage/SpreadStage';
 import { ScrollingPages } from '@ValenceScreens/components/ScrollingPages/ScrollingPages';
 import { ReaderContents } from '@ValenceScreens/components/ReaderContents/ReaderContents';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
-import { Icon } from '@ValenceUI/Icon';
 import { SlidersHorizontal as SlidersHorizontalIcon } from '@keyline-icons/react';
 import { SlidersHorizontal as SlidersHorizontalFilledIcon } from '@keyline-icons/react/fill';
 import type { PageReaderProps } from './PageReader.types';
@@ -345,162 +346,159 @@ const PageReader = ({
               />
             ) : null}
 
-            <PopoverPanel
-              tone="default"
+            <Popover
               align="end"
               label={say('screens.pageReader.layout')}
-              isOpen={isLayoutOpen}
+              open={isLayoutOpen}
               onOpenChange={setIsLayoutOpen}
+              padding="none"
+              className="w-[min(25rem,calc(100vw-1.5rem))] py-2"
               trigger={
-                <Icon
-                  of={isLayoutOpen ? SlidersHorizontalFilledIcon : SlidersHorizontalIcon}
-                  size={20}
+                <Button
+                  variant="ghost"
+                  shape="pill"
+                  icon={isLayoutOpen ? SlidersHorizontalFilledIcon : SlidersHorizontalIcon}
+                  label={say('screens.pageReader.layout')}
                 />
               }
-              className="w-[min(25rem,calc(100vw-1.5rem))] p-0 py-2"
             >
-              <SettingList isInset>
-                <SettingRow
+              <List inset>
+                <ListRow
                   title={say('screens.pageReader.layout')}
                   {...(settings.isScrolling
                     ? { description: say('screens.pageReader.oneLongStripAsAWebtoon') }
                     : {})}
                 >
-                  <SegmentedRow
+                  <ToggleGroup
                     label={say('screens.pageReader.layout')}
                     size="sm"
-                    items={[
-                      { id: 'pages', label: say('common.pages') },
-                      { id: 'scroll', label: say('common.scroll') },
-                    ]}
                     value={settings.isScrolling ? 'scroll' : 'pages'}
-                    onSelect={(id) => {
+                    onValueChange={(id) => {
                       change({ isScrolling: id === 'scroll' });
                     }}
-                  />
-                </SettingRow>
+                  >
+                    <Toggle value="pages">{say('common.pages')}</Toggle>
+                    <Toggle value="scroll">{say('common.scroll')}</Toggle>
+                  </ToggleGroup>
+                </ListRow>
 
                 {settings.isScrolling ? null : (
                   <>
-                    <SettingRow title={say('common.pages')}>
-                      <SegmentedRow
+                    <ListRow title={say('common.pages')}>
+                      <ToggleGroup
                         label={say('common.pages')}
                         size="sm"
-                        items={[
-                          { id: 'single', label: say('screens.pageReader.onePage') },
-                          { id: 'double', label: say('screens.pageReader.twoPages') },
-                        ]}
                         value={settings.isDouble ? 'double' : 'single'}
-                        onSelect={(id) => {
+                        onValueChange={(id) => {
                           change({ isDouble: id === 'double' });
                         }}
-                      />
-                    </SettingRow>
+                      >
+                        <Toggle value="single">{say('screens.pageReader.onePage')}</Toggle>
+                        <Toggle value="double">{say('screens.pageReader.twoPages')}</Toggle>
+                      </ToggleGroup>
+                    </ListRow>
 
                     {settings.isDouble ? (
-                      <SettingRow
+                      <ListRow
+                        inline
                         title={say('common.coverOnItsOwn')}
                         description={say('screens.pageReader.pairingStartsAfterPageOne')}
                       >
                         <Switch
                           label={say('common.coverOnItsOwn')}
-                          isLabelHidden
-                          isOn={settings.isOffset}
-                          onToggle={() => {
+                          hideLabel
+                          checked={settings.isOffset}
+                          onCheckedChange={() => {
                             change({ isOffset: !settings.isOffset });
                           }}
                         />
-                      </SettingRow>
+                      </ListRow>
                     ) : null}
 
                     {settings.isDouble ? (
-                      <SettingRow
+                      <ListRow
                         title={say('screens.pageReader.gapBetweenPages')}
                         description={say('screens.pageReader.gapPx', {
                           gap: settings.gap.toString(),
                         })}
                       >
                         <Slider
-                          label={say('screens.pageReader.gapBetweenPages')}
+                          aria-label={say('screens.pageReader.gapBetweenPages')}
                           value={settings.gap}
                           max={MOST_GAP}
                           onValueChange={(next) => {
                             change({ gap: next });
                           }}
-                          tone="glass"
-                          isSlim
+                          slim
                           className="w-full min-w-48"
                         />
-                      </SettingRow>
+                      </ListRow>
                     ) : null}
 
-                    <SettingRow title={say('screens.pageReader.animateTurningPages')}>
+                    <ListRow inline title={say('screens.pageReader.animateTurningPages')}>
                       <Switch
                         label={say('screens.pageReader.animateTurningPages')}
-                        isLabelHidden
-                        isOn={settings.isAnimated}
-                        onToggle={() => {
+                        hideLabel
+                        checked={settings.isAnimated}
+                        onCheckedChange={() => {
                           change({ isAnimated: !settings.isAnimated });
                         }}
                       />
-                    </SettingRow>
+                    </ListRow>
 
-                    <SettingRow title={say('screens.pageReader.fit')}>
-                      <SegmentedRow
+                    <ListRow title={say('screens.pageReader.fit')}>
+                      <ToggleGroup
                         label={say('screens.pageReader.fit')}
                         size="sm"
-                        items={[
-                          { id: 'both', label: say('screens.pageReader.screen') },
-                          { id: 'width', label: say('screens.pageReader.width') },
-                          { id: 'height', label: say('screens.pageReader.height') },
-                        ]}
                         value={settings.fit}
-                        onSelect={(id) => {
+                        onValueChange={(id) => {
                           change({
                             fit: id === 'width' ? 'width' : id === 'height' ? 'height' : 'both',
                           });
                         }}
-                      />
-                    </SettingRow>
+                      >
+                        <Toggle value="both">{say('screens.pageReader.screen')}</Toggle>
+                        <Toggle value="width">{say('screens.pageReader.width')}</Toggle>
+                        <Toggle value="height">{say('screens.pageReader.height')}</Toggle>
+                      </ToggleGroup>
+                    </ListRow>
 
-                    <SettingRow
+                    <ListRow
                       title={say('common.readingDirection')}
                       {...(book.direction === 'rightToLeft'
                         ? { description: say('screens.pageReader.rightToLeftIsHowManga') }
                         : {})}
                     >
-                      <SegmentedRow
+                      <ToggleGroup
                         label={say('common.readingDirection')}
                         size="sm"
-                        items={[
-                          { id: 'leftToRight', label: say('common.leftToRight') },
-                          { id: 'rightToLeft', label: say('common.rightToLeft') },
-                        ]}
                         value={settings.direction}
-                        onSelect={(id) => {
+                        onValueChange={(id) => {
                           change({
                             direction: id === 'rightToLeft' ? 'rightToLeft' : 'leftToRight',
                           });
                         }}
-                      />
-                    </SettingRow>
+                      >
+                        <Toggle value="leftToRight">{say('common.leftToRight')}</Toggle>
+                        <Toggle value="rightToLeft">{say('common.rightToLeft')}</Toggle>
+                      </ToggleGroup>
+                    </ListRow>
                   </>
                 )}
-              </SettingList>
-            </PopoverPanel>
+              </List>
+            </Popover>
           </>
         }
         footer={
           settings.isScrolling ? (
-            <span className="ms-auto text-xs tabular-nums text-text-muted">
+            <span className="ms-auto text-xs tabular-nums text-muted">
               {`${(visiblePage + 1).toString()} / ${pageCount.toString()}`}
             </span>
           ) : (
             <>
               <Slider
-                label={say('common.page')}
-                tone="glass"
-                isSlim
+                aria-label={say('common.page')}
+                slim
                 value={at}
                 max={Math.max(groups.length - 1, 0)}
                 onValueChange={(value) => {
@@ -510,7 +508,7 @@ const PageReader = ({
                 className="flex-1"
               />
 
-              <span className="w-24 shrink-0 text-end text-xs tabular-nums text-text-muted">
+              <span className="w-24 shrink-0 text-end text-xs tabular-nums text-muted">
                 {`${describePages(showing)} / ${pageCount.toString()}`}
               </span>
             </>

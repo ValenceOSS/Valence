@@ -18,7 +18,7 @@ const AudiobookPanel = ({ state, player }: AudiobookPanelProps) => (
     </div>
 
     {state.problem === null ? null : (
-      <p role="alert" className="text-sm text-danger">
+      <p role="alert" className="text-sm text-error-ink">
         {state.problem}
       </p>
     )}

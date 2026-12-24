@@ -1,7 +1,6 @@
 import { Bookmark as BookmarkIcon, X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import type { ReaderBookmarksProps } from './ReaderBookmarks.types';
 import { say } from '@ValenceI18n/say';
 
@@ -17,15 +16,15 @@ import { say } from '@ValenceI18n/say';
  */
 const ReaderBookmarks = ({ bookmarks, onOpen, onRemove }: ReaderBookmarksProps) => (
   <section aria-label={say('common.bookmarks')} className="flex flex-col gap-2">
-    <h3 className="text-xs text-text-muted">{say('common.bookmarks')}</h3>
+    <h3 className="text-xs text-muted">{say('common.bookmarks')}</h3>
 
     {bookmarks.length === 0 ? (
-      <div className="rounded-lg border border-[var(--surface-line)] bg-[var(--surface-hover)]">
-        <NothingHere
-          of={BookmarkIcon}
+      <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-wash)]">
+        <EmptyState
+          size="compact"
+          icon={BookmarkIcon}
           title={say('common.noBookmarksYet')}
           detail={say('common.pagesYouBookmarkAppearHere')}
-          isCompact
         />
       </div>
     ) : (
@@ -33,9 +32,10 @@ const ReaderBookmarks = ({ bookmarks, onOpen, onRemove }: ReaderBookmarksProps) 
         {bookmarks.map((bookmark) => (
           <li key={bookmark.id} className="flex items-start gap-1">
             <Button
-              variant="row"
-              size="none"
-              className="min-w-0 flex-1 items-start gap-3 p-2"
+              variant="ghost"
+              morph={false}
+              tooltip={false}
+              className="h-auto min-w-0 flex-1 items-start justify-start gap-3 p-2 text-start"
               onClick={() => {
                 onOpen(bookmark.id);
               }}
@@ -46,7 +46,7 @@ const ReaderBookmarks = ({ bookmarks, onOpen, onRemove }: ReaderBookmarksProps) 
                   alt=""
                   loading="lazy"
                   draggable={false}
-                  className="h-14 w-10 shrink-0 rounded-sm bg-[var(--surface-hover)] object-cover"
+                  className="h-14 w-10 shrink-0 rounded-sm bg-[var(--color-wash)] object-cover"
                 />
               )}
 
@@ -54,11 +54,11 @@ const ReaderBookmarks = ({ bookmarks, onOpen, onRemove }: ReaderBookmarksProps) 
                 <span className="text-sm font-medium text-text">{bookmark.place}</span>
 
                 {bookmark.chapter === null ? null : (
-                  <span className="truncate text-xs text-text-muted">{bookmark.chapter}</span>
+                  <span className="truncate text-xs text-muted">{bookmark.chapter}</span>
                 )}
 
                 {bookmark.excerpt === null ? null : (
-                  <span className="line-clamp-2 text-xs text-text-muted">{bookmark.excerpt}</span>
+                  <span className="line-clamp-2 text-xs text-muted">{bookmark.excerpt}</span>
                 )}
               </span>
             </Button>
@@ -66,15 +66,14 @@ const ReaderBookmarks = ({ bookmarks, onOpen, onRemove }: ReaderBookmarksProps) 
             <Button
               variant="ghost"
               size="xs"
-              isIconOnly
+              shape="pill"
+              icon={XIcon}
               label={say('common.removeBookmarkAt', { place: bookmark.place })}
               className="mt-2 shrink-0"
               onClick={() => {
                 onRemove(bookmark.id);
               }}
-            >
-              <Icon of={XIcon} size={14} />
-            </Button>
+            />
           </li>
         ))}
       </ul>

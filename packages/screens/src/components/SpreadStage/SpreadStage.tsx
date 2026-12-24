@@ -1,11 +1,11 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useReducedMotionConfig } from 'motion/react';
-import { PageCurl } from '@ValenceUI/PageCurl';
-import { useCurlTurn } from '@ValenceUI/useCurlTurn';
+import { PageCurl } from '@ValenceScreens/components/SpreadStage/components/PageCurl/PageCurl';
+import { useCurlTurn } from '@ValenceScreens/components/SpreadStage/useCurlTurn';
 import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
 import { turnOfPageSwipe } from '@ValenceCore/functions/turnOfPageSwipe';
 import { isCurlPull } from '@ValenceCore/functions/isCurlPull';
-import { usePageDrag } from '@ValenceUI/usePageDrag';
+import { usePageDrag } from '@ValenceScreens/components/SpreadStage/usePageDrag';
 import type { CurlHold, CurlLeaf } from '@ValenceCore/functions/pageCurl.types';
 import type { SpreadStageProps } from './SpreadStage.types';
 
