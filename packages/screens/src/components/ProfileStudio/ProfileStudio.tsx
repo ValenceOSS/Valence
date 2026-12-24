@@ -172,7 +172,7 @@ const ProfileStudio = ({
             {opened === 'border' ? (
               <div className="flex flex-col gap-4 pt-1">
                 <RadioGroup
-                  look="cards"
+                  look="pictures"
                   label={say('screens.profileStudio.border')}
                   hideLabel
                   value={look.border?.kind ?? NO_BORDER}
@@ -194,39 +194,53 @@ const ProfileStudio = ({
                         value={kind}
                         label={borderNames[kind]}
                         picture={
-                          <span className="grid place-items-center">
-                            <AvatarBorder
-                              kind={drawn}
-                              colour={border.colour}
-                              to={border.to}
-                              className="size-9 [--bw:2px]"
-                            >
-                              <span className="rounded-[50%] bg-surface [corner-shape:round]" />
-                            </AvatarBorder>
-                          </span>
+                          <AvatarBorder
+                            kind={drawn}
+                            colour={border.colour}
+                            to={border.to}
+                            className="size-14 [--bw:2.5px]"
+                          >
+                            <ProfileFace profile={face.profile} pending={face.pending} />
+                          </AvatarBorder>
                         }
                       />
                     );
                   })}
                 </RadioGroup>
 
-                <div className="grid grid-cols-2 gap-2">
-                  <ColourInput
-                    size="sm"
-                    aria-label={say('common.colour')}
-                    value={border.colour}
-                    onValueChange={(colour) => {
-                      onDraft({ ...draft, look: { ...look, border: { ...border, colour } } });
-                    }}
-                  />
-                  <ColourInput
-                    size="sm"
-                    aria-label={say('screens.profileStudio.secondColour')}
-                    value={border.to}
-                    onValueChange={(to) => {
-                      onDraft({ ...draft, look: { ...look, border: { ...border, to } } });
-                    }}
-                  />
+                <div className="flex items-center gap-5">
+                  {[
+                    { key: 'colour', label: say('common.colour'), value: border.colour },
+                    {
+                      key: 'to',
+                      label: say('screens.profileStudio.secondColour'),
+                      value: border.to,
+                    },
+                  ].map((end) => (
+                    <div key={end.key} className="flex items-center gap-2.5">
+                      <ColourInput
+                        look="swatch"
+                        className="[--h:2rem]"
+                        aria-label={end.label}
+                        value={end.value}
+                        onValueChange={(next) => {
+                          onDraft({
+                            ...draft,
+                            look: {
+                              ...look,
+                              border:
+                                end.key === 'colour'
+                                  ? { ...border, colour: next }
+                                  : { ...border, to: next },
+                            },
+                          });
+                        }}
+                      />
+                      <span aria-hidden className="text-xs text-muted">
+                        {end.label}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             ) : null}
@@ -406,7 +420,6 @@ const ProfileStudio = ({
               />
             ) : (
               <GradientTile
-                className="col-span-2 aspect-[2/1]"
                 from={look.theme.from}
                 to={look.theme.to}
                 fromLabel={say('screens.profileStudio.topColour')}

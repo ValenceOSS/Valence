@@ -73,6 +73,16 @@ describe('ProfileStudio', () => {
     expect(others.onBack).toHaveBeenCalledOnce();
   });
 
+  it("offers each border on the profile's own face, marking only the chosen one", async () => {
+    draw();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Change border' }));
+
+    expect(screen.getByRole('radio', { name: 'None' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Glow' })).not.toBeChecked();
+    expect(screen.getByRole('button', { name: 'Colour, #e86a85' })).toBeInTheDocument();
+  });
+
   it('chooses a border, and takes it away again from its tile', async () => {
     const { seen } = draw();
 
@@ -103,7 +113,7 @@ describe('ProfileStudio', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Add a theme' }));
 
     expect(seen.draft?.look.theme?.from).toBe('#e86a85');
-    expect(screen.getByRole('textbox', { name: 'Top colour' })).toHaveValue('#e86a85');
+    expect(screen.getByRole('button', { name: 'Top colour, #e86a85' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Remove' }));
 

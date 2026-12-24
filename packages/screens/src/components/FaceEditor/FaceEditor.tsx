@@ -17,7 +17,6 @@ import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFo
 import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
-import { cn } from '@ValenceLabs/core/functions/cn';
 import { gifQueries } from '@ValenceClient/query/gifQueries';
 import { pictureOfGif } from '@ValenceClient/gifs/pictureOfGif';
 import { GifSearch } from '@ValenceScreens/components/FaceEditor/components/GifSearch/GifSearch';
@@ -214,8 +213,6 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
     letter: say('screens.faceEditor.useALetter'),
   };
 
-  const collage = (gifs.data?.categories ?? []).slice(0, 4);
-
   const editing =
     view === 'photo' ? (
       <PhotoStudio
@@ -298,6 +295,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
       }}
       label={titles[view]}
       closeLabel={say('common.close')}
+      {...(view === 'source' || view === 'gif' ? { className: 'w-[min(30rem,92vw)]' } : {})}
     >
       <DialogHeader compact close closeLabel={say('common.close')}>
         <DialogTitle>{titles[view]}</DialogTitle>
@@ -308,14 +306,11 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-2 gap-3">
               <FileInput
-                look="drop"
+                look="tile"
                 aria-label={say('screens.faceEditor.uploadImage')}
                 accept={PHOTO_TYPES}
                 icon={UploadIcon}
-                className={cn(
-                  '[&>.v-file-drop]:h-full [&>.v-file-drop]:content-center',
-                  gifs.data?.isOn === true ? 'aspect-square' : 'col-span-2 aspect-[5/2]',
-                )}
+                {...(gifs.data?.isOn === true ? {} : { className: 'col-span-2 aspect-[2/1]' })}
                 onFilesChange={(files) => {
                   const [file] = files;
 
@@ -324,7 +319,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                   }
                 }}
               >
-                <b>{say('screens.faceEditor.uploadImage')}</b>
+                {say('screens.faceEditor.uploadImage')}
               </FileInput>
 
               {gifs.data?.isOn === true ? (
@@ -335,53 +330,47 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                   onClick={() => {
                     setView('gif');
                   }}
-                  backdrop={
-                    collage.length === 0 ? undefined : (
-                      <span className="grid grid-cols-2 grid-rows-2 *:size-full *:object-cover">
-                        {collage.map((category) => (
-                          <img key={category.query} alt="" src={category.preview} />
-                        ))}
-                      </span>
-                    )
-                  }
                 />
               ) : null}
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="grid gap-0.5 border-t border-line pt-2">
               {canReframe ? (
-                <ChoiceTile
-                  label={say('screens.faceEditor.editCurrentPicture')}
-                  showsLabel
+                <Button
+                  variant="ghost"
                   icon={ReframeIcon}
-                  shape="wide"
+                  className="w-full justify-start"
                   onClick={() => {
                     setPhoto(null);
                     setPreview(null);
                     setView('photo');
                   }}
-                />
+                >
+                  {say('screens.faceEditor.editCurrentPicture')}
+                </Button>
               ) : null}
 
-              <ChoiceTile
-                label={say('screens.faceEditor.drawAnAvatar')}
-                showsLabel
+              <Button
+                variant="ghost"
                 icon={DrawnIcon}
-                shape="wide"
+                className="w-full justify-start"
                 onClick={() => {
                   setView('drawn');
                 }}
-              />
+              >
+                {say('screens.faceEditor.drawAnAvatar')}
+              </Button>
 
-              <ChoiceTile
-                label={say('screens.faceEditor.useALetter')}
-                showsLabel
+              <Button
+                variant="ghost"
                 icon={LetterIcon}
-                shape="wide"
+                className="w-full justify-start"
                 onClick={() => {
                   setView('letter');
                 }}
-              />
+              >
+                {say('screens.faceEditor.useALetter')}
+              </Button>
             </div>
           </div>
         ) : view === 'gif' ? (
@@ -434,9 +423,9 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
         )}
       </DialogContent>
 
-      <DialogFooter
-        lead={
-          view === 'source' ? undefined : (
+      {view === 'source' ? null : (
+        <DialogFooter
+          lead={
             <div className="flex items-center gap-2">
               <Button
                 variant="ghost"
@@ -453,22 +442,22 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                 </Button>
               ) : null}
             </div>
-          )
-        }
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
-        {...(view === 'source' || view === 'gif'
-          ? {}
-          : {
-              confirm: {
-                label: say('screens.faceEditor.useThisFace'),
-                loading: isFetching,
-                disabled: view === 'photo' && photo === null && !canReframe,
-                onChoose: () => {
-                  onUse({ avatar, photo: view === 'photo' ? photo : null, colour });
+          }
+          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          {...(view === 'gif'
+            ? {}
+            : {
+                confirm: {
+                  label: say('screens.faceEditor.useThisFace'),
+                  loading: isFetching,
+                  disabled: view === 'photo' && photo === null && !canReframe,
+                  onChoose: () => {
+                    onUse({ avatar, photo: view === 'photo' ? photo : null, colour });
+                  },
                 },
-              },
-            })}
-      />
+              })}
+        />
+      )}
     </Dialog>
   );
 };

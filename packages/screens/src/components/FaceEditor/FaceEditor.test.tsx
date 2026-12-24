@@ -162,7 +162,7 @@ describe('FaceEditor', () => {
       <FaceEditor isOpen onClose={onClose} profile={PROFILE} start={START} onUse={onUse} />,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
 
     expect(onClose).toHaveBeenCalled();
     expect(onUse).not.toHaveBeenCalled();
