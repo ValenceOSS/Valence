@@ -1,17 +1,11 @@
-import { useQueries, useQuery } from '@tanstack/react-query';
 import { GalleryVerticalEnd as GalleryVerticalEndIcon } from '@keyline-icons/react';
 import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { BookLibrary } from '@ValenceScreens/components/BookLibrary/BookLibrary';
 import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile';
 import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { librariesChosen } from '@ValenceClient/library/librariesChosen';
+import { useShelvedBooks } from '@ValenceScreens/books/useShelvedBooks';
 import type { BookShelfProps } from './BookShelf.types';
 import { say } from '@ValenceI18n/say';
-import { isBookKind } from '@ValenceContracts/functions/isBookKind';
-import { isToHear } from '@ValenceClient/books/isToHear';
-import { isToRead } from '@ValenceClient/books/isToRead';
 
 /**
  * Everything there is to read, a shelf at a time.
@@ -28,29 +22,26 @@ import { isToRead } from '@ValenceClient/books/isToRead';
  * @param libraryId - One library to keep the page to, or nothing for every one.
  * @param keeps - Whether the shelves hold the books there are to read or the ones to hear; a book
  *   with both is on each.
+ * @param arrangement - The page's choices of order, filters, stage and card size, which every shelf
+ *   follows.
  */
-const BookShelf = ({ onOpen, onAddLibrary, libraryId = null, keeps = 'read' }: BookShelfProps) => {
-  const asked = useQuery(libraryQueries.all());
+const BookShelf = ({
+  onOpen,
+  onAddLibrary,
+  libraryId = null,
+  keeps = 'read',
+  arrangement,
+}: BookShelfProps) => {
+  const { isKnown, shelves, books, filled, isCounting } = useShelvedBooks(libraryId, keeps);
+  const drawn = isCounting ? shelves : filled;
   const isKids = useIsWatchingKids();
-  const isKept = keeps === 'heard' ? isToHear : isToRead;
-  const every = (asked.data ?? []).filter((library) => isBookKind(library.kind));
-  const shelves = librariesChosen(every, libraryId);
+  const hasNothingOnAnyShelf = shelves.length > 0 && !isCounting && books.length === 0;
 
-  const onEachShelf = useQueries({
-    queries: shelves.map((library) => bookQueries.inLibrary(library.id)),
-  });
-
-  const isCounting = onEachShelf.some((shelf) => shelf.data === undefined && !shelf.isError);
-  const hasNothingOnAnyShelf =
-    shelves.length > 0 &&
-    !isCounting &&
-    onEachShelf.every((shelf) => !(shelf.data ?? []).some(isKept));
-
-  if (asked.data !== undefined && shelves.length === 0 && isKids) {
+  if (isKnown && shelves.length === 0 && isKids) {
     return <NotOnAKidsProfile />;
   }
 
-  if (asked.data !== undefined && shelves.length === 0) {
+  if (isKnown && shelves.length === 0) {
     return (
       <EmptyState
         size="page"
@@ -99,14 +90,15 @@ const BookShelf = ({ onOpen, onAddLibrary, libraryId = null, keeps = 'read' }: B
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      {shelves.map((library) => (
+    <div className="flex flex-col gap-10">
+      {drawn.map((library) => (
         <BookLibrary
           key={library.id}
           libraryId={library.id}
           title={library.name}
-          {...(shelves.length > 1 ? { heading: library.name } : {})}
+          {...(drawn.length > 1 ? { heading: library.name } : {})}
           keeps={keeps}
+          arrangement={arrangement}
           onOpen={onOpen}
         />
       ))}

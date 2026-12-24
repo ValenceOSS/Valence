@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { aBookInSeries } from '@ValenceClient/testing/aBookInSeries';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { SeriesGrid } from './SeriesGrid';
+import { SeriesRail } from './SeriesRail';
 
 const RED_RISING = {
   name: 'Red Rising',
@@ -13,19 +13,25 @@ const RED_RISING = {
   ],
 };
 
-describe('SeriesGrid', () => {
+describe('SeriesRail', () => {
   it('names each series, who wrote it and how many books it holds', () => {
-    renderInAnAddress(<SeriesGrid series={[RED_RISING]} label="Every series" onOpen={vi.fn()} />);
+    renderInAnAddress(<SeriesRail series={[RED_RISING]} onOpen={vi.fn()} />);
 
     expect(screen.getByText('Red Rising')).toBeInTheDocument();
     expect(screen.getByText('Pierce Brown')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: '2 books' })).toHaveTextContent('2');
   });
 
+  it('says nothing where there are no series', () => {
+    renderInAnAddress(<SeriesRail series={[]} onOpen={vi.fn()} />);
+
+    expect(screen.queryByText('Series')).not.toBeInTheDocument();
+  });
+
   it('opens the series chosen', async () => {
     const onOpen = vi.fn();
 
-    renderInAnAddress(<SeriesGrid series={[RED_RISING]} label="Every series" onOpen={onOpen} />);
+    renderInAnAddress(<SeriesRail series={[RED_RISING]} onOpen={onOpen} />);
 
     await userEvent.click(screen.getByRole('button', { name: /Red Rising/ }));
 
@@ -33,6 +39,6 @@ describe('SeriesGrid', () => {
   });
 
   it('sets a display name so devtools can identify it', () => {
-    expect(SeriesGrid.displayName).toBe('SeriesGrid');
+    expect(SeriesRail.displayName).toBe('SeriesRail');
   });
 });

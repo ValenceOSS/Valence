@@ -1,10 +1,11 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
+import { aBookArrangement } from '@ValenceScreens/testing/aBookArrangement';
+import type { BookArrangement } from '@ValenceScreens/books/BookArrangement';
 import { BookLibrary } from './BookLibrary';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type * as FetchBooks from '@ValenceClient/books/fetchBooks';
@@ -57,11 +58,18 @@ const serve = (books: readonly Book[]) => {
 /**
  * Draws the library of audiobooks.
  *
+ * @param arrangement - How the page arranges its books.
  * @param onOpen - Told which book was chosen.
  */
-const draw = (onOpen = vi.fn()) =>
+const draw = (arrangement: BookArrangement = aBookArrangement(), onOpen = vi.fn()) =>
   renderInAnAddress(
-    <BookLibrary libraryId={LIBRARY} title="Audiobooks" keeps="heard" onOpen={onOpen} />,
+    <BookLibrary
+      libraryId={LIBRARY}
+      title="Audiobooks"
+      keeps="heard"
+      arrangement={arrangement}
+      onOpen={onOpen}
+    />,
   );
 
 afterEach(() => {
@@ -69,48 +77,35 @@ afterEach(() => {
 });
 
 describe('BookLibrary', () => {
-  it('offers no series view where none of its books is in a series', async () => {
+  it('draws no row of series where none of its books is in a series', async () => {
     serve([aBook(4, 'Emma')]);
     draw();
 
     await screen.findByText('Emma');
 
-    expect(screen.queryByRole('group', { name: 'Show books or series' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Series')).not.toBeInTheDocument();
   });
 
-  it('shows a card for each series in its series view, and no book in none', async () => {
+  it('sets a row of its series above every book', async () => {
     serve(BOOKS);
     draw();
 
-    await userEvent.click(
-      within(await screen.findByRole('group', { name: 'Show books or series' })).getByRole(
-        'button',
-        { name: 'Book series' },
-      ),
-    );
+    const row = (await screen.findByText('Series')).closest('section');
 
-    const grid = screen.getByLabelText('Every series');
-
-    expect(within(grid).getByText('Dune')).toBeInTheDocument();
-    expect(within(grid).getByText('Red Rising')).toBeInTheDocument();
-    expect(within(grid).getByRole('img', { name: '2 books' })).toBeInTheDocument();
-    expect(within(grid).queryByText('Emma')).not.toBeInTheDocument();
-    expect(platformInUse().store.read('valence.booksView')).toBe('series');
+    expect(row).not.toBeNull();
+    expect(within(row ?? document.body).getByText('Dune')).toBeInTheDocument();
+    expect(within(row ?? document.body).getByRole('img', { name: '2 books' })).toBeInTheDocument();
+    expect(within(row ?? document.body).queryByText('Emma')).not.toBeInTheDocument();
+    expect(within(screen.getByLabelText('All books')).getByText('Emma')).toBeInTheDocument();
   });
 
   it('opens a series onto its books in order', async () => {
     serve(BOOKS);
     draw();
 
-    await userEvent.click(
-      within(await screen.findByRole('group', { name: 'Show books or series' })).getByRole(
-        'button',
-        { name: 'Book series' },
-      ),
-    );
-    await userEvent.click(
-      within(screen.getByLabelText('Every series')).getByRole('button', { name: /Red Rising/ }),
-    );
+    const row = (await screen.findByText('Series')).closest('section');
+
+    await userEvent.click(within(row ?? document.body).getByRole('button', { name: /Red Rising/ }));
 
     const dialog = await screen.findByRole('dialog');
     const titles = within(dialog)
@@ -126,38 +121,27 @@ describe('BookLibrary', () => {
       { ...aBook(2, 'Red Rising', { name: 'Red Rising', position: 1 }), genres: ['Science'] },
       { ...aBook(3, 'Dune', { name: 'Dune', position: 1 }), genres: ['Science'] },
     ]);
-    draw();
+    draw(aBookArrangement({ chosen: new Set(['genre:Fantasy']) }));
 
-    await userEvent.click(
-      within(await screen.findByRole('group', { name: 'Show books or series' })).getByRole(
-        'button',
-        { name: 'Book series' },
-      ),
-    );
-    await userEvent.click(screen.getByRole('button', { name: /Filter the books/ }));
-    await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Fantasy' }));
-    await userEvent.keyboard('{Escape}');
+    const row = (await screen.findByText('Series')).closest('section');
 
-    const grid = screen.getByLabelText('Every series');
-
-    expect(within(grid).getByRole('img', { name: '2 books' })).toBeInTheDocument();
-    expect(within(grid).queryByText('Dune')).not.toBeInTheDocument();
+    expect(within(row ?? document.body).getByRole('img', { name: '2 books' })).toBeInTheDocument();
+    expect(within(row ?? document.body).queryByText('Dune')).not.toBeInTheDocument();
   });
 
-  it('lets go of a filter the series view does not offer on switching to it', async () => {
-    serve([...BOOKS.slice(0, 3), { ...aBook(4, 'Emma'), authors: ['Jane Austen'] }]);
-    draw();
+  it('puts the books in the order chosen', async () => {
+    serve([
+      { ...aBook(1, 'Alpha'), authors: ['Zed'] },
+      { ...aBook(2, 'Beta'), authors: ['Amy'] },
+    ]);
+    draw(aBookArrangement({ sort: 'author' }));
 
-    await userEvent.click(await screen.findByRole('button', { name: /Filter the books/ }));
-    await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Jane Austen' }));
-    await userEvent.keyboard('{Escape}');
-    await userEvent.click(
-      within(screen.getByRole('group', { name: 'Show books or series' })).getByRole('button', {
-        name: 'Book series',
-      }),
-    );
+    const grid = await screen.findByLabelText('All books');
+    const order = within(grid)
+      .getAllByText(/^(Alpha|Beta)$/)
+      .map((title) => title.textContent);
 
-    expect(within(screen.getByLabelText('Every series')).getByText('Dune')).toBeInTheDocument();
+    expect(order).toEqual(['Beta', 'Alpha']);
   });
 
   it('sets a display name so devtools can identify it', () => {
