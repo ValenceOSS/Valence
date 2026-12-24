@@ -1,4 +1,6 @@
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
+import { ProfileLookSchema } from '@ValenceContracts/schemas/ProfileLook';
+import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { SpokenLanguageSchema } from '@ValenceContracts/schemas/SpokenLanguage';
 import { countAffected } from '@ValenceDatabase/countAffected';
@@ -51,6 +53,7 @@ type ProfileRow = {
   avatarSeed: string | null;
   photoPath: string | null;
   avatarLook: ViewerProfile['avatar'] | null;
+  profileLook: ProfileLook | null;
   askStillWatchingAfter: number;
   showsWhatIamWatching: boolean;
   discordPresence: DiscordPresence | null;
@@ -156,6 +159,7 @@ const toProfile = (row: ProfileRow): ViewerProfile => ({
   hidesExplicitMusic: row.hidesExplicitMusic,
   mayJoinParties: row.mayJoinParties,
   mayChangeSettings: row.mayChangeSettings,
+  ...(row.profileLook === null ? {} : { look: ProfileLookSchema.parse(row.profileLook) }),
   createdAt: row.createdAt.toISOString(),
   updatedAt: row.updatedAt.toISOString(),
 });
@@ -208,6 +212,7 @@ const COLUMNS = {
   avatarSeed: viewerProfile.avatarSeed,
   photoPath: viewerProfile.photoPath,
   avatarLook: viewerProfile.avatarLook,
+  profileLook: viewerProfile.profileLook,
   askStillWatchingAfter: viewerProfile.askStillWatchingAfter,
   showsWhatIamWatching: viewerProfile.showsWhatIamWatching,
   discordPresence: viewerProfile.discordPresence,
@@ -396,6 +401,7 @@ const createDatabaseProfileService = (
               : { showsSeasonalRows: request.showsSeasonalRows }),
             ...(request.skipsIntros === undefined ? {} : { skipsIntros: request.skipsIntros }),
             ...(request.language === undefined ? {} : { language: request.language }),
+            ...(request.look === undefined ? {} : { profileLook: request.look }),
             name: request.name,
             colour: request.colour,
             updatedAt: new Date(),

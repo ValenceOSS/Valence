@@ -1,4 +1,5 @@
 import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
+import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
@@ -241,6 +242,7 @@ const viewerProfile = pgTable(
     avatarSeed: text('avatarSeed'),
     photoPath: text('photoPath'),
     avatarLook: jsonb('avatarLook').$type<Avatar>(),
+    profileLook: jsonb('profileLook').$type<ProfileLook>(),
     askStillWatchingAfter: integer('askStillWatchingAfter').notNull().default(4),
     showsWhatIamWatching: boolean('showsWhatIamWatching').notNull().default(false),
     discordPresence: jsonb('discordPresence').$type<DiscordPresence>(),
