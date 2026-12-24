@@ -1,4 +1,5 @@
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
+import { checkFailed } from '@ValenceRequests/solver/checkFailed';
 import { askThrough } from '@ValenceRequests/solver/askThrough';
 import type { Solved } from '@ValenceRequests/solver/askThrough';
 import type { PageRequest } from '@ValenceRequests/solver/PageRequest';
@@ -71,10 +72,7 @@ const solveRequest = async ({
       }
 
       if (now() >= deadline) {
-        throw new IndexerFailure(
-          saying('requests.solver.solveRequest.timedOutGettingPastTheSites'),
-          'CloudflareCheckFailed',
-        );
+        throw checkFailed(saying('requests.solver.solveRequest.timedOutGettingPastTheSites'));
       }
 
       await wait((await page.clickTurnstile()) ? AFTER_A_CLICK_MS : BETWEEN_LOOKS_MS);
@@ -83,10 +81,7 @@ const solveRequest = async ({
 
   const askHere = async (): Promise<Solved | null> => {
     if (page.origin() !== origin) {
-      throw new IndexerFailure(
-        saying('requests.solver.solveRequest.theSitesBrowserCheckWouldNot'),
-        'CloudflareCheckFailed',
-      );
+      throw checkFailed(saying('requests.solver.solveRequest.theSitesBrowserCheckWouldNot'));
     }
 
     return askThrough(page, request);
@@ -107,10 +102,7 @@ const solveRequest = async ({
   const askedAgain = await askHere();
 
   if (askedAgain === null) {
-    throw new IndexerFailure(
-      saying('requests.solver.solveRequest.theSitesBrowserCheckWouldNot'),
-      'CloudflareCheckFailed',
-    );
+    throw checkFailed(saying('requests.solver.solveRequest.theSitesBrowserCheckWouldNot'));
   }
 
   return askedAgain;

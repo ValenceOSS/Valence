@@ -9005,6 +9005,10 @@ const ENGLISH = {
   'screens.indexersPanel.describeIndexerState.failedFailuresTimes': 'Failed {failures} times',
   'screens.indexersPanel.describeIndexerState.failedOnce': 'Failed once',
   'screens.indexersPanel.describeIndexerState.notTried': 'Not tested',
+  'screens.indexersPanel.describeIndexerState.problemSkippedUntilWhen':
+    '{problem}. Searches skip it until {when}.',
+  'screens.indexersPanel.describeIndexerState.reasonSkippedUntilWhen':
+    '{reason} Searches skip it until {when}.',
   'screens.indexersPanel.describeIndexerState.resting': 'Resting',
   'screens.indexersPanel.describeTestRound.allCountAnswered': 'All {count} responded.',
   'screens.indexersPanel.describeTestRound.valueOfCountAnsweredValue2':
@@ -10256,6 +10260,9 @@ const ENGLISH = {
     'Couldn’t start: {startProblem}',
   'screens.requestsPanel.describeRequestsSolver.lastFailedWhenProblem':
     'Last failed {when}: {problem}.',
+  'screens.requestsPanel.describeRequestsSolver.noSitesGettingThrough': 'No sites getting through',
+  'screens.requestsPanel.describeRequestsSolver.siteLastFailedWhenProblem':
+    '{site} last failed {when}: {problem}.',
   'screens.requestsPanel.describeRequestsVpn.down': 'Down',
   'screens.requestsPanel.describeRequestsVpn.downloadsLeaveFromThisServersOwn':
     'Downloads use this server’s own IP address. Set VPN_URL on the requests service to route them through gluetun.',

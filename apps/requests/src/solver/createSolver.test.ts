@@ -311,6 +311,28 @@ describe('createSolver', () => {
     expect(page.visit).toHaveBeenCalledTimes(2);
   });
 
+  it('rests the indexers of requests already waiting as it does the one whose check failed', async () => {
+    const page = aSitePage();
+
+    page.visit.mockImplementation(() => new Promise(() => undefined));
+
+    const { pool } = aSolver(page);
+    const solver = createSolver({ pool, timeoutMs: 5000 });
+    const rested = { problemCode: 'CloudflareCheckFailed', pause: { ms: 60_000, isExact: false } };
+
+    vi.useFakeTimers();
+
+    const first = expect(solver.fetch(A_GET, {}, 'one')).rejects.toMatchObject(rested);
+    const waiting = expect(solver.fetch(A_GET, {}, 'two')).rejects.toMatchObject(rested);
+
+    await vi.advanceTimersByTimeAsync(5000);
+    vi.useRealTimers();
+    await first;
+    await waiting;
+
+    expect(page.visit).toHaveBeenCalledTimes(1);
+  });
+
   it('gives a request asked after a site’s check failed a fresh try', async () => {
     const { solver } = aSolver(aSitePage({ standings: ['blocked'] }));
 

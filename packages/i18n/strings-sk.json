@@ -37490,6 +37490,16 @@
     "context": "The label in the indexers panel (from `describeIndexerState`)."
   },
   {
+    "handler": "screens.indexersPanel.describeIndexerState.problemSkippedUntilWhen",
+    "text": "{problem}. Searches skip it until {when}.",
+    "context": "Under an indexer that has just failed and is being left alone for a while, in Requests › Indexers. {problem} is why it failed, without a full stop; {when} is a date and time, such as Dec 24, 2026, 9:38 PM."
+  },
+  {
+    "handler": "screens.indexersPanel.describeIndexerState.reasonSkippedUntilWhen",
+    "text": "{reason} Searches skip it until {when}.",
+    "context": "Under an indexer resting after several failures in a row, in Requests › Indexers. {reason} is one or more whole sentences saying why, each with its full stop; {when} is a date and time, such as Dec 24, 2026, 9:38 PM."
+  },
+  {
     "handler": "screens.indexersPanel.describeIndexerState.resting",
     "text": "Odpočíva",
     "context": "The badge on an indexer in Requests › Indexers that failed several times in a row and is skipped for a while before it's tried again on its own."
@@ -42984,6 +42994,16 @@
     "handler": "screens.requestsPanel.describeRequestsSolver.lastFailedWhenProblem",
     "text": "Naposledy zlyhalo {when}: {problem}.",
     "context": "Describes the browser that gets past Cloudflare's check, in the admin's requests panel, when its last try failed. {when} is how long ago, such as \"5 minutes ago\"; {problem} is why, or \"no reason given\"."
+  },
+  {
+    "handler": "screens.requestsPanel.describeRequestsSolver.noSitesGettingThrough",
+    "text": "No sites getting through",
+    "context": "The status, on a badge, of the browser that gets past Cloudflare's check, in the admin's requests panel, when it starts but every site it has tried lately failed. Keep it short."
+  },
+  {
+    "handler": "screens.requestsPanel.describeRequestsSolver.siteLastFailedWhenProblem",
+    "text": "{site} last failed {when}: {problem}.",
+    "context": "Under the status of the browser that gets past Cloudflare's check, in the admin's requests panel. {site} is the address of the site that failed, such as \"example.com\"; {when} is the date and time, such as \"14 Dec 2026, 09:30\"; {problem} is why, or \"no reason given\"."
   },
   {
     "handler": "screens.requestsPanel.describeRequestsVpn.down",
