@@ -1,9 +1,9 @@
 import { Image as ImageIcon, RotateCcw as ResetIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { Icon } from '@ValenceUI/Icon';
-import { Slider } from '@ValenceUI/Slider';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
 import { isUnframed } from '@ValenceCore/pictures/isUnframed';
 import { PhotoFilters } from '@ValenceScreens/components/FaceEditor/components/PhotoFilters/PhotoFilters';
@@ -21,7 +21,7 @@ const UNFRAMED = { zoom: 1, x: 0, y: 0 };
  * @returns The classes.
  */
 const GREYED = (picture: string | null): string =>
-  cn('transition-opacity still:transition-none', picture === null && 'opacity-40');
+  cn('transition-opacity motion-reduce:transition-none', picture === null && 'opacity-40');
 
 /**
  * What a picture of one's own — a photograph or a GIF — is chosen and placed with, beneath the
@@ -54,11 +54,11 @@ const PhotoStudio = ({
       <Icon of={ImageIcon} size={13} tone="muted" />
       <div className="min-w-0 flex-1">
         <Slider
-          label={say('common.zoom')}
+          aria-label={say('common.zoom')}
           value={Math.round((frame.zoom - 1) * 100)}
           max={(MOST_FRAME_ZOOM - 1) * 100}
           valueLabel={(at) => `${(1 + at / 100).toFixed(2)}×`}
-          isDisabled={picture === null}
+          disabled={picture === null}
           onValueChange={(at) => {
             onFrame({ ...frame, zoom: 1 + at / 100 });
           }}
@@ -68,25 +68,34 @@ const PhotoStudio = ({
     </div>
 
     <div className="flex items-center justify-between gap-3">
-      <FilePicker
-        label={say('phone.aFaceEditor.chooseAPhotoOrGIF')}
+      <FileInput
+        aria-label={say('phone.aFaceEditor.chooseAPhotoOrGIF')}
         accept={PHOTO_TYPES}
         size="sm"
-        onPick={onPick}
+        variant="secondary"
+        shape="pill"
+        icon={ImageIcon}
+        onFilesChange={(files) => {
+          const [file] = files;
+
+          if (file !== undefined) {
+            onPick(file);
+          }
+        }}
       >
-        <Icon of={ImageIcon} size={15} />
         {hasPicture ? say('common.chooseAnother') : say('common.chooseAPicture')}
-      </FilePicker>
+      </FileInput>
 
       <Button
         variant="ghost"
         size="sm"
+        shape="pill"
+        icon={ResetIcon}
         disabled={picture === null || isUnframed(frame)}
         onClick={() => {
           onFrame(UNFRAMED);
         }}
       >
-        <Icon of={ResetIcon} size={15} />
         {say('common.resetPosition')}
       </Button>
     </div>

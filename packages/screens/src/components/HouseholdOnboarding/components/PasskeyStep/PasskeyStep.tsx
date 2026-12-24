@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { say as toast } from '@ValenceLabs/core/components/Toast/say';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { giveFirstPassword } from '@ValenceClient/setup/giveFirstPassword';
 import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
@@ -48,14 +49,14 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
       return;
     }
 
-    notify.say(say('screens.firstPassword.passwordSet'));
+    toast(say('screens.firstPassword.passwordSet'));
     await readAgain();
   };
 
   return (
     <div className="flex flex-col gap-5">
       {standing === 'hasPasskey' ? (
-        <p className="text-center text-sm text-text">
+        <p className="text-base text-text">
           {say('screens.householdOnboarding.thatIsSetYouCanSign')}
         </p>
       ) : isChoosingAPassword && standing === 'needsAWayIn' ? (
@@ -67,21 +68,30 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
             void keepThePassword();
           }}
         >
-          <TextField
+          <Field
             label={say('common.password')}
-            type="password"
-            autoComplete="new-password"
-            value={password}
-            onValueChange={setPassword}
             description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
-            hasFocusOnMount
             {...(problem === null ? {} : { error: problem })}
-          />
+          >
+            <Input
+              type="password"
+              size="lg"
+              shape="pill"
+              autoComplete="new-password"
+              autoFocus
+              value={password}
+              onValueChange={setPassword}
+            />
+          </Field>
 
           <Button
             type="submit"
             variant="secondary"
-            isLoading={isKeeping}
+            size="lg"
+            shape="pill"
+            morph={false}
+            className="self-start"
+            loading={isKeeping}
             disabled={password.length < MINIMUM_PASSWORD_LENGTH}
           >
             {say('screens.adminArea.accountsPanel.setAPassword')}
@@ -99,6 +109,9 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
         <Button
           variant="ghost"
           size="sm"
+          shape="pill"
+          morph={false}
+          className="self-start"
           onClick={() => {
             setIsChoosingAPassword((current) => !current);
           }}
@@ -110,10 +123,12 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
       )}
 
       <Button
-        variant="glossy"
+        variant="primary"
         size="lg"
-        className="w-full"
-        isLoading={isFinishing}
+        shape="pill"
+        morph={false}
+        className="self-start"
+        loading={isFinishing}
         disabled={standing === 'needsAWayIn' || standing === 'reading'}
         onClick={onFinish}
       >

@@ -1,5 +1,5 @@
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { FaceChoiceProps } from './FaceChoice.types';
 
 /**
@@ -23,20 +23,20 @@ const FaceChoice = ({
   children,
 }: FaceChoiceProps) => (
   <Button
-    variant="bare"
-    size="none"
-    hasTooltip={false}
-    label={label}
-    isActive={!isDisabled && isChosen}
+    variant="plain"
+    morph={false}
+    tooltip={false}
+    aria-label={label}
+    pressed={!isDisabled && isChosen}
     disabled={isDisabled}
     className="group flex w-16 shrink-0 flex-col items-center gap-1.5"
     onClick={onChoose}
   >
     <span
       className={cn(
-        'relative isolate block size-12 overflow-hidden rounded-full bg-subtle ring-2 ring-offset-2 ring-offset-surface',
-        'transition-[transform,box-shadow] duration-150 ease-out still:transition-none',
-        !isDisabled && 'group-hover:scale-105 group-active:scale-95 still:transform-none',
+        'relative isolate block size-12 overflow-hidden rounded-full bg-wash ring-2 ring-offset-2 ring-offset-surface',
+        'transition-[transform,box-shadow] duration-150 ease-out motion-reduce:transition-none',
+        !isDisabled && 'group-hover:scale-105 group-active:scale-95 motion-reduce:transform-none',
         !isDisabled && isChosen
           ? 'ring-primary'
           : cn('ring-transparent', !isDisabled && 'group-hover:ring-text/25'),
@@ -49,7 +49,7 @@ const FaceChoice = ({
         'whitespace-nowrap text-[0.65rem] transition-colors duration-150',
         !isDisabled && isChosen
           ? 'font-medium text-text'
-          : cn('text-text-muted', !isDisabled && 'group-hover:text-text'),
+          : cn('text-muted', !isDisabled && 'group-hover:text-text'),
       )}
     >
       {name}

@@ -1,4 +1,4 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -7,12 +7,12 @@ import {
   CircleCheck as CircleCheckFilledIcon,
   Search as SearchFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
@@ -97,7 +97,7 @@ const ProfileTitles = ({
     setChanging(null);
 
     if (refused !== null) {
-      notify.failed(refused);
+      failed(refused);
 
       return false;
     }
@@ -129,27 +129,29 @@ const ProfileTitles = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <PanelCard isFlush>
-        <div className="flex flex-col divide-y divide-[var(--surface-line)]">
+      <Card padding="none">
+        <div className="flex flex-col divide-y divide-border">
           <div className="px-5 py-4">
-            <TextField
-              type="search"
-              size="sm"
-              label={say('common.findATitle')}
-              isLabelHidden
-              placeholder={say('common.findATitle')}
-              icon={<Icon of={SearchFilledIcon} size={16} />}
-              autoComplete="off"
-              value={typed}
-              onValueChange={setTyped}
-            />
+            <Field label={say('common.findATitle')} hideLabel>
+              <Input
+                type="search"
+                size="sm"
+                shape="pill"
+                placeholder={say('common.findATitle')}
+                icon={SearchFilledIcon}
+                autoComplete="off"
+                value={typed}
+                onValueChange={setTyped}
+              />
+            </Field>
           </div>
 
           {typed.trim() === '' ? null : found.isError ? (
             <div className="px-5 py-4">
-              <CouldNotRead
-                said={whySearchFailed(found.error)}
-                isTryingAgain={found.isFetching}
+              <ErrorState
+                size="compact"
+                title={whySearchFailed(found.error)}
+                tryingAgain={found.isFetching}
                 onTryAgain={() => {
                   void found.refetch();
                 }}
@@ -160,11 +162,11 @@ const ProfileTitles = ({
               <Spinner size="sm" label={say('common.loading')} />
             </div>
           ) : offered.length === 0 ? (
-            <p className="px-5 py-4 text-sm text-text-muted">{say('common.nothingMatchesThat')}</p>
+            <p className="px-5 py-4 text-sm text-muted">{say('common.nothingMatchesThat')}</p>
           ) : (
             <ul
               aria-label={say('common.findATitle')}
-              className="flex flex-col divide-y divide-[var(--surface-line)]"
+              className="flex flex-col divide-y divide-border"
             >
               {offered.map(({ subject, media }) => (
                 <li key={subject.subjectId} className="flex items-center gap-3 px-5 py-3">
@@ -174,7 +176,7 @@ const ProfileTitles = ({
                     <span className="line-clamp-2 text-sm font-medium text-text">
                       {subject.title}
                     </span>
-                    <span className="truncate text-xs text-text-muted">
+                    <span className="truncate text-xs text-muted">
                       {[
                         subject.kind === 'series' ? say('common.wholeSeries') : null,
                         (media.certification ?? '') === ''
@@ -190,7 +192,9 @@ const ProfileTitles = ({
                   <Button
                     variant="secondary"
                     size="sm"
-                    label={
+                    shape="pill"
+                    icon={isBlocking ? BanFilledIcon : CircleCheckFilledIcon}
+                    aria-label={
                       isBlocking
                         ? say('screens.adminArea.linkedServersPanel.blockName', {
                             name: subject.title,
@@ -205,23 +209,23 @@ const ProfileTitles = ({
                     }}
                   >
                     {isBlocking ? say('common.block') : say('screens.decideForSomebody.allow')}
-                    <Icon of={isBlocking ? BanFilledIcon : CircleCheckFilledIcon} size={14} />
                   </Button>
                 </li>
               ))}
             </ul>
           )}
         </div>
-      </PanelCard>
+      </Card>
 
-      <PanelCard isFlush>
+      <Card padding="none">
         {held.isError ? (
           <div className="px-5 py-4">
-            <CouldNotRead
-              said={say('screens.householdProfiles.namesTitlesCouldNotBeRead', {
+            <ErrorState
+              size="compact"
+              title={say('screens.householdProfiles.namesTitlesCouldNotBeRead', {
                 name: profile.name,
               })}
-              isTryingAgain={held.isFetching}
+              tryingAgain={held.isFetching}
               onTryAgain={() => {
                 void held.refetch();
               }}
@@ -232,7 +236,7 @@ const ProfileTitles = ({
             <Spinner size="sm" label={say('common.loading')} />
           </div>
         ) : these.length === 0 ? (
-          <p className="px-5 py-4 text-sm text-text-muted">
+          <p className="px-5 py-4 text-sm text-muted">
             {say(
               isBlocking
                 ? 'phone.theAccount.parentalControls.nothingIsBlockedForName'
@@ -247,7 +251,7 @@ const ProfileTitles = ({
                 ? 'phone.theAccount.parentalControls.blockedTitles'
                 : 'phone.theAccount.parentalControls.allowedTitles',
             )}
-            className="flex flex-col divide-y divide-[var(--surface-line)]"
+            className="flex flex-col divide-y divide-border"
           >
             {these.map((exception) => (
               <li key={exception.subjectId} className="flex items-center gap-3 px-5 py-3">
@@ -261,16 +265,16 @@ const ProfileTitles = ({
                     {exception.title}
                   </span>
                   {exception.kind === 'series' ? (
-                    <span className="truncate text-xs text-text-muted">
-                      {say('common.wholeSeries')}
-                    </span>
+                    <span className="truncate text-xs text-muted">{say('common.wholeSeries')}</span>
                   ) : null}
                 </span>
 
                 <Button
-                  isIconOnly
                   variant="ghost"
                   size="sm"
+                  icon={BinFilledIcon}
+                  tooltip={false}
+                  className="text-error-ink"
                   label={say('common.forgetName', { name: exception.title })}
                   disabled={changing === exception.subjectId}
                   onClick={() => {
@@ -278,14 +282,12 @@ const ProfileTitles = ({
                       void forget(exception);
                     });
                   }}
-                >
-                  <Icon of={BinFilledIcon} size={16} tone="danger" />
-                </Button>
+                />
               </li>
             ))}
           </ul>
         )}
-      </PanelCard>
+      </Card>
     </div>
   );
 };

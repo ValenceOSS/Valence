@@ -4,12 +4,14 @@ import {
   Plus as PlusFilledIcon,
   TriangleAlert as TriangleAlertFilledIcon,
 } from '@keyline-icons/react/fill';
-import { EasedSwap } from '@ValenceUI/EasedSwap';
-import { cn } from '@ValenceUI/cn';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { TextField } from '@ValenceUI/TextField';
+import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { MOST_PROFILES } from '@ValenceContracts/constants/MOST_PROFILES';
 import { colourOfTheNextProfile } from '@ValenceContracts/functions/colourOfTheNextProfile';
 import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
@@ -72,87 +74,80 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
 
   return (
     <div className="flex flex-col gap-3">
-      <ul className="flex flex-col overflow-hidden rounded-xl bg-[var(--surface-hover)] in-[.valence-card-face]:rounded-none in-[.valence-card-face]:bg-transparent">
+      <ul className="flex flex-col divide-y divide-border">
         {profiles.map((profile) => (
-          <li
-            key={profile.id}
-            className={cn(
-              'flex items-center gap-x-3.5 border-b border-[var(--surface-line)] py-3 ps-3 last:border-b-0 in-[.valence-card-face]:border-[var(--surface-card-line)] in-[.valence-card-face]:ps-4 in-[.valence-card-face]:last:border-b',
-              menuFor === undefined ? 'pe-3' : 'pe-1.5',
-            )}
-          >
-            <ProfileFace profile={profile} showsPin className="size-12 shrink-0 text-base" />
+          <li key={profile.id}>
+            <ListRow
+              inline
+              title={profile.name}
+              media={<ProfileFace profile={profile} showsPin className="size-12 text-base" />}
+              description={
+                <span className="flex min-w-0 items-center gap-1">
+                  <span className="truncate">{marksOf(profile).join(' · ')}</span>
 
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="truncate text-[0.9375rem] font-medium text-text">
-                {profile.name}
-              </span>
-
-              <span className="flex min-w-0 items-center gap-1 text-xs text-text-muted">
-                <span className="truncate">{marksOf(profile).join(' · ')}</span>
-
-                {profile.needsAPin === true ? (
-                  <span
-                    aria-hidden
-                    className="flex shrink-0 items-center gap-1 font-medium text-warning"
-                  >
-                    <span aria-hidden className="font-normal text-text-muted">
-                      ·
+                  {profile.needsAPin === true ? (
+                    <span
+                      aria-hidden
+                      className="flex shrink-0 items-center gap-1 font-medium text-warning-ink"
+                    >
+                      <span aria-hidden className="font-normal text-muted">
+                        ·
+                      </span>
+                      {say('screens.profileFace.pinSetupRequired')}
+                      <Icon of={TriangleAlertFilledIcon} size={12} />
                     </span>
-                    {say('screens.profileFace.pinSetupRequired')}
-                    <Icon of={TriangleAlertFilledIcon} size={12} />
-                  </span>
-                ) : null}
-              </span>
-            </span>
-
-            {menuFor?.(profile)}
+                  ) : null}
+                </span>
+              }
+            >
+              {menuFor?.(profile)}
+            </ListRow>
           </li>
         ))}
       </ul>
 
       {profiles.length >= MOST_PROFILES ? (
-        <p className="text-xs text-text-muted in-[.valence-card-face]:px-4 in-[.valence-card-face]:pb-4 in-[.valence-card-face]:pt-1">
+        <p className="text-xs text-muted">
           {say('screens.householdProfiles.anAccountHoldsSixProfiles')}
         </p>
       ) : (
-        <EasedSwap showing={isOpen ? 'form' : 'button'}>
+        <AnimatedHeight>
           {isOpen ? (
             <form
               noValidate
-              className="flex flex-col gap-3 in-[.valence-card-face]:px-3 in-[.valence-card-face]:pb-3 in-[.valence-card-face]:pt-1"
+              className="flex flex-col gap-3"
               onSubmit={(event) => {
                 event.preventDefault();
                 void add();
               }}
             >
               <div className="flex items-center gap-2">
-                <TextField
+                <Field
                   label={say('screens.setupWizard.householdStep.addSomebody')}
-                  isLabelHidden
-                  value={newcomer}
-                  onValueChange={setNewcomer}
-                  placeholder={say('common.name')}
-                  autoComplete="off"
-                  hasFocusOnMount
-                  size="lg"
+                  hideLabel
                   className="min-w-0 flex-1"
-                />
+                >
+                  <Input
+                    value={newcomer}
+                    onValueChange={setNewcomer}
+                    placeholder={say('common.name')}
+                    autoComplete="off"
+                    autoFocus
+                  />
+                </Field>
 
                 {mayMakeKids ? (
-                  <SegmentedRow
+                  <ToggleGroup
                     label={say('screens.householdProfiles.ageGroup')}
                     size="sm"
-                    items={[
-                      { id: 'adult', label: say('screens.householdProfiles.adult') },
-                      { id: 'child', label: say('screens.householdProfiles.child') },
-                    ]}
                     value={isKids ? 'child' : 'adult'}
-                    onSelect={(id) => {
+                    onValueChange={(id) => {
                       setIsKids(id === 'child');
                     }}
-                    className="h-9 p-1"
-                  />
+                  >
+                    <Toggle value="adult">{say('screens.householdProfiles.adult')}</Toggle>
+                    <Toggle value="child">{say('screens.householdProfiles.child')}</Toggle>
+                  </ToggleGroup>
                 ) : null}
               </div>
 
@@ -163,35 +158,33 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
 
                 <Button
                   type="submit"
-                  variant="secondary"
-                  isLoading={isAdding}
+                  variant="primary"
+                  icon={PlusFilledIcon}
+                  loading={isAdding}
                   disabled={newcomer.trim() === ''}
                 >
                   {say('common.add')}
-                  <Icon of={PlusFilledIcon} size={16} />
                 </Button>
               </div>
             </form>
           ) : (
-            <div className="in-[.valence-card-face]:px-3 in-[.valence-card-face]:pb-3 in-[.valence-card-face]:pt-1">
-              <Button
-                ref={(button) => {
-                  if (button !== null && isComingBack.current) {
-                    isComingBack.current = false;
-                    button.focus();
-                  }
-                }}
-                variant="secondary"
-                onClick={() => {
-                  setIsOpen(true);
-                }}
-              >
-                {say('screens.setupWizard.householdStep.addSomebody')}
-                <Icon of={PlusFilledIcon} size={16} />
-              </Button>
-            </div>
+            <Button
+              ref={(button) => {
+                if (button !== null && isComingBack.current) {
+                  isComingBack.current = false;
+                  button.focus();
+                }
+              }}
+              variant="secondary"
+              icon={PlusFilledIcon}
+              onClick={() => {
+                setIsOpen(true);
+              }}
+            >
+              {say('screens.setupWizard.householdStep.addSomebody')}
+            </Button>
           )}
-        </EasedSwap>
+        </AnimatedHeight>
       )}
     </div>
   );

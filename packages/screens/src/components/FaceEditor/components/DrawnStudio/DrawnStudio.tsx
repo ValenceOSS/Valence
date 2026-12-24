@@ -6,8 +6,8 @@ const SETTLES_AFTER = 250;
 import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
 import { Shuffle as ShuffleIcon } from '@keyline-icons/react';
 import { AVATAR_STYLE_NAMES } from '@ValenceClient/profiles/AVATAR_STYLE_NAMES';
-import { Icon } from '@ValenceUI/Icon';
-import { ScrollRail } from '@ValenceUI/ScrollRail';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { AVATAR_STYLES } from '@ValenceContracts/schemas/ViewerProfile';
 import { FaceChoice } from '@ValenceScreens/components/FaceEditor/components/FaceChoice/FaceChoice';
 import type { DrawnStudioProps } from './DrawnStudio.types';
@@ -41,7 +41,7 @@ const DrawnStudio = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <ScrollRail className="flex pb-1 pt-1.5">
+      <ScrollArea direction="horizontal" fade={32} contentClassName="flex pb-1 pt-1.5">
         <FaceChoice
           label={say('screens.faceEditor.drawnStudio.randomise')}
           name={say('screens.faceEditor.drawnStudio.randomise')}
@@ -53,7 +53,7 @@ const DrawnStudio = ({
         >
           <span
             style={{ transform: `rotate(${(turns * 360).toString()}deg)` }}
-            className="flex size-full items-center justify-center text-text transition-transform duration-500 ease-out still:transition-none"
+            className="flex size-full items-center justify-center text-text transition-transform duration-500 ease-out motion-reduce:transition-none"
           >
             <Icon of={ShuffleIcon} size={18} />
           </span>
@@ -78,9 +78,9 @@ const DrawnStudio = ({
             />
           </FaceChoice>
         ))}
-      </ScrollRail>
+      </ScrollArea>
 
-      <ScrollRail className="flex">
+      <ScrollArea direction="horizontal" fade={32} contentClassName="flex">
         <ColourChoice
           label={say('common.colour')}
           value={isOnColour ? colour : ''}
@@ -88,7 +88,7 @@ const DrawnStudio = ({
           clear={{ isChosen: !isOnColour, onChoose: onClear }}
           className="flex-nowrap px-1.5 py-1.5 [&>*]:shrink-0"
         />
-      </ScrollRail>
+      </ScrollArea>
     </div>
   );
 };

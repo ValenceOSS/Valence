@@ -32,7 +32,7 @@ describe('PhotoStudio', () => {
     const { container } = aStudio({ hasPicture: false, picture: null });
 
     expect(container.querySelectorAll('[aria-disabled="true"].opacity-40')).toHaveLength(2);
-    expect(screen.getByRole('slider', { name: 'Zoom' })).toHaveAttribute('data-disabled');
+    expect(screen.getByRole('slider', { name: 'Zoom' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Reset position' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Greyscale' })).toBeDisabled();
     expect(container.querySelector('input[type="file"]')).toBeEnabled();

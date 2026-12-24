@@ -1,5 +1,5 @@
 import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
-import { PictureFramer } from '@ValenceUI/PictureFramer';
+import { PictureFramer } from '@ValenceLabs/core/components/PictureFramer/PictureFramer';
 import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import type { FaceStageProps } from './FaceStage.types';
@@ -22,7 +22,7 @@ const STAGE = 'h-52 w-full';
  */
 const FaceStage = ({ name, colour, avatar, source, pending, framing }: FaceStageProps) =>
   framing === null ? (
-    <div className={`${STAGE} grid place-items-center rounded-lg bg-subtle`}>
+    <div className={`${STAGE} grid place-items-center rounded-lg bg-wash`}>
       <FaceCircle
         name={name}
         colour={colour}
@@ -45,7 +45,7 @@ const FaceStage = ({ name, colour, avatar, source, pending, framing }: FaceStage
         onFrame={framing.onFrame}
         className={STAGE}
       />
-      <p className="pointer-events-none absolute inset-x-0 bottom-1 text-center text-[0.65rem] leading-none text-text-muted">
+      <p className="pointer-events-none absolute inset-x-0 bottom-1 text-center text-[0.65rem] leading-none text-muted">
         {say('common.dragToMovePinchToZoom')}
       </p>
     </div>

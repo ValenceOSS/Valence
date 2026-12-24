@@ -1,20 +1,22 @@
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Hourglass as HourglassFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
@@ -109,7 +111,7 @@ const ProfileControlsDialog = ({
     setIsChanging(null);
 
     if (refused !== null) {
-      notify.failed(refused);
+      failed(refused);
 
       return false;
     }
@@ -160,7 +162,7 @@ const ProfileControlsDialog = ({
     if (refused !== null) {
       setSaving(null);
       letGoOf(key);
-      notify.failed(refused);
+      failed(refused);
 
       return;
     }
@@ -174,7 +176,7 @@ const ProfileControlsDialog = ({
     letGoOf(key);
 
     if (key === 'isKids' && isOn) {
-      notify.worked(say('screens.householdProfiles.nameIsNowAKidsProfile', { name: profile.name }));
+      worked(say('screens.householdProfiles.nameIsNowAKidsProfile', { name: profile.name }));
     }
   };
 
@@ -191,12 +193,12 @@ const ProfileControlsDialog = ({
     label: string,
   ) =>
     profile === null ? null : (
-      <SettingRow title={heading} description={description}>
+      <ListRow title={heading} description={description}>
         <Switch
           label={label}
-          isLabelHidden
-          isOn={shown[key] ?? profile[key]}
-          onToggle={() => {
+          hideLabel
+          checked={shown[key] ?? profile[key]}
+          onCheckedChange={() => {
             const isOn = !(shown[key] ?? profile[key]);
 
             onChanging(() => {
@@ -204,230 +206,237 @@ const ProfileControlsDialog = ({
             });
           }}
         />
-      </SettingRow>
+      </ListRow>
     );
 
   return (
-    <DialogCompanion label={title} isOpen={profile !== null} onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={say('screens.householdProfiles.whatNameMayWatchAndDo', { name })}
-        isDetailWrapped
-      />
+    <Dialog
+      label={title}
+      open={profile !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader compact>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {say('screens.householdProfiles.whatNameMayWatchAndDo', { name })}
+        </DialogSubtitle>
+      </DialogHeader>
 
       {profile === null ? null : (
-        <DialogContent className="flex flex-col gap-4">
-          <PanelCard isFlush>
-            <SettingList isInset>
-              {toggle(
-                'isKids',
-                say('screens.profileFace.kidsProfile'),
-                say(
-                  profile.isKids
-                    ? 'screens.householdProfiles.turningItOffLiftsEveryLimit'
-                    : 'screens.householdProfiles.aSimplerHomeForChildren',
-                ),
-                say('screens.householdProfiles.makeNameAKidsProfile', { name }),
-              )}
-            </SettingList>
-          </PanelCard>
+        <DialogContent>
+          <div className="flex flex-col gap-4">
+            <Card>
+              <List>
+                {toggle(
+                  'isKids',
+                  say('screens.profileFace.kidsProfile'),
+                  say(
+                    profile.isKids
+                      ? 'screens.householdProfiles.turningItOffLiftsEveryLimit'
+                      : 'screens.householdProfiles.aSimplerHomeForChildren',
+                  ),
+                  say('screens.householdProfiles.makeNameAKidsProfile', { name }),
+                )}
+              </List>
+            </Card>
 
-          <PanelCard
-            title={say('screens.householdProfiles.whatNameCanWatch', { name })}
-            isFlush
-            actions={
-              <PanelCardInfo
-                label={say('common.aboutName', {
-                  name: say('screens.householdProfiles.whatNameCanWatch', { name }),
-                })}
-                detail={say('screens.householdProfiles.theAccountsOwnLimitsStillApply')}
-              />
-            }
-          >
-            {shelves.data === undefined ? (
-              <div className="flex justify-center p-4">
-                <Spinner size="sm" label={say('common.loading')} />
-              </div>
-            ) : (
-              <LibraryReachList
-                lookOf={(shelf) =>
-                  shelf.kind === undefined ? null : libraryLookOf(shelf.kind, shelf.flavour)
-                }
-                hereFace={
-                  here.data === undefined || here.data === null ? null : (
-                    <ServerFace
-                      name={here.data.name}
-                      colour={here.data.colour}
-                      picture={serverPictureUrl(null, here.data.pictureAt)}
-                      className="size-5 text-[0.625rem]"
-                    />
-                  )
-                }
-                serverOf={(shelf) => {
-                  if ((shelf.linkedServerId ?? null) === null) {
-                    return null;
+            <Card
+              title={say('screens.householdProfiles.whatNameCanWatch', { name })}
+              actions={
+                <PanelCardInfo
+                  label={say('common.aboutName', {
+                    name: say('screens.householdProfiles.whatNameCanWatch', { name }),
+                  })}
+                  detail={say('screens.householdProfiles.theAccountsOwnLimitsStillApply')}
+                />
+              }
+            >
+              {shelves.data === undefined ? (
+                <div className="flex justify-center p-4">
+                  <Spinner size="sm" label={say('common.loading')} />
+                </div>
+              ) : (
+                <LibraryReachList
+                  lookOf={(shelf) =>
+                    shelf.kind === undefined ? null : libraryLookOf(shelf.kind, shelf.flavour)
                   }
-
-                  const face = servers.data?.find((one) => one.id === shelf.linkedServerId);
-                  const serverName = face?.name ?? shelf.from ?? '';
-
-                  return {
-                    id: shelf.linkedServerId ?? '',
-                    name: serverName,
-                    face: (
+                  hereFace={
+                    here.data === undefined || here.data === null ? null : (
                       <ServerFace
-                        name={serverName}
-                        colour={face?.colour ?? 'var(--surface-active)'}
-                        picture={
-                          face === undefined ? null : serverPictureUrl(face.id, face.pictureAt)
-                        }
+                        name={here.data.name}
+                        colour={here.data.colour}
+                        picture={serverPictureUrl(null, here.data.pictureAt)}
                         className="size-5 text-[0.625rem]"
                       />
+                    )
+                  }
+                  serverOf={(shelf) => {
+                    if ((shelf.linkedServerId ?? null) === null) {
+                      return null;
+                    }
+
+                    const face = servers.data?.find((one) => one.id === shelf.linkedServerId);
+                    const serverName = face?.name ?? shelf.from ?? '';
+
+                    return {
+                      id: shelf.linkedServerId ?? '',
+                      name: serverName,
+                      face: (
+                        <ServerFace
+                          name={serverName}
+                          colour={face?.colour ?? 'var(--color-wash)'}
+                          picture={
+                            face === undefined ? null : serverPictureUrl(face.id, face.pictureAt)
+                          }
+                          className="size-5 text-[0.625rem]"
+                        />
+                      ),
+                    };
+                  }}
+                  shelves={shelves.data}
+                  whose={name}
+                  agesFor={(shelf) => agesFor(shelf, profile.isKids)}
+                  describe={(shelf) =>
+                    isNamedTwice(shelf) && shelf.itemCount !== undefined
+                      ? sayCount('common.count.items', shelf.itemCount)
+                      : null
+                  }
+                  changing={new Set(isChanging === null ? [] : [isChanging])}
+                  onChange={(shelf, changes) => {
+                    onChanging(() => {
+                      void keep(shelf, changes);
+                    });
+                  }}
+                />
+              )}
+            </Card>
+
+            <Card title={say('common.music')}>
+              <List>
+                {toggle(
+                  'hidesExplicitMusic',
+                  say('screens.householdProfiles.hideExplicitSongs'),
+                  say('screens.householdProfiles.songsMarkedExplicitStayHidden'),
+                  say('screens.householdProfiles.hideExplicitSongsFromName', { name }),
+                )}
+              </List>
+            </Card>
+
+            <Card
+              title={say('screens.householdProfiles.singleTitles')}
+              actions={
+                <PanelCardInfo
+                  label={say('common.aboutName', {
+                    name: say('screens.householdProfiles.singleTitles'),
+                  })}
+                  detail={say('screens.householdProfiles.blockOrAllowOneTitle', { name })}
+                />
+              }
+            >
+              <div className="flex flex-col divide-y divide-border">
+                <TitlesRow
+                  title={say('phone.theAccount.parentalControls.blockedTitles')}
+                  count={countOf('deny')}
+                  onOpen={() => {
+                    onTitles(profile, 'deny');
+                  }}
+                />
+                <TitlesRow
+                  title={say('phone.theAccount.parentalControls.allowedTitles')}
+                  count={countOf('allow')}
+                  onOpen={() => {
+                    onTitles(profile, 'allow');
+                  }}
+                />
+              </div>
+            </Card>
+
+            <Card title={say('screens.householdProfiles.whatNameCanDo', { name })}>
+              <List>
+                {toggle(
+                  'mayRequest',
+                  say('common.requests'),
+                  say('screens.householdProfiles.askForThingsToBeAdded'),
+                  say('screens.householdProfiles.letNameAskForThings', { name }),
+                )}
+
+                {toggle(
+                  'mayJoinParties',
+                  say('screens.householdProfiles.watchParties'),
+                  say('screens.householdProfiles.joinAWatchParty'),
+                  say('screens.householdProfiles.letNameJoinWatchParties', { name }),
+                )}
+
+                {toggle(
+                  'mayChangeSettings',
+                  say('common.settings'),
+                  say('screens.householdProfiles.changeTheirOwnSettings'),
+                  say('screens.householdProfiles.letNameChangeTheirOwnSettings', { name }),
+                )}
+              </List>
+            </Card>
+
+            <Card
+              title={say('screens.householdProfiles.screenTime')}
+              {...(timed.data === undefined
+                ? {}
+                : {
+                    actions: (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        shape="pill"
+                        icon={HourglassFilledIcon}
+                        onClick={() => {
+                          onScreenTime(profile);
+                        }}
+                      >
+                        {say(timed.data.rules === null ? 'common.setUp' : 'common.change')}
+                      </Button>
                     ),
-                  };
-                }}
-                isInset
-                shelves={shelves.data}
-                whose={name}
-                agesFor={(shelf) => agesFor(shelf, profile.isKids)}
-                describe={(shelf) =>
-                  isNamedTwice(shelf) && shelf.itemCount !== undefined
-                    ? sayCount('common.count.items', shelf.itemCount)
-                    : null
-                }
-                changing={new Set(isChanging === null ? [] : [isChanging])}
-                onChange={(shelf, changes) => {
-                  onChanging(() => {
-                    void keep(shelf, changes);
-                  });
-                }}
-              />
-            )}
-          </PanelCard>
+                  })}
+            >
+              {timed.data === undefined ? null : timed.data.rules === null ? (
+                <p className="text-sm text-muted">
+                  {say('screens.householdProfiles.noDailyLimitOrBedtime')}
+                </p>
+              ) : (
+                <List>
+                  <ListRow title={say('screens.householdProfiles.weekdays')}>
+                    <span className="text-sm text-muted">
+                      {allowanceOf(timed.data.rules.weekdayMinutes)}
+                    </span>
+                  </ListRow>
 
-          <PanelCard title={say('common.music')} isFlush>
-            <SettingList isInset>
-              {toggle(
-                'hidesExplicitMusic',
-                say('screens.householdProfiles.hideExplicitSongs'),
-                say('screens.householdProfiles.songsMarkedExplicitStayHidden'),
-                say('screens.householdProfiles.hideExplicitSongsFromName', { name }),
+                  <ListRow title={say('screens.householdProfiles.weekends')}>
+                    <span className="text-sm text-muted">
+                      {allowanceOf(timed.data.rules.weekendMinutes)}
+                    </span>
+                  </ListRow>
+
+                  <ListRow title={say('screens.householdProfiles.bedtime')}>
+                    <span className="text-sm text-muted">
+                      {timed.data.rules.bedtime === null
+                        ? say('common.none')
+                        : say('screens.householdProfiles.bedtimeFromUntil', {
+                            from: clockTimeOf(timed.data.rules.bedtime.from),
+                            until: clockTimeOf(timed.data.rules.bedtime.until),
+                          })}
+                    </span>
+                  </ListRow>
+                </List>
               )}
-            </SettingList>
-          </PanelCard>
-
-          <PanelCard
-            title={say('screens.householdProfiles.singleTitles')}
-            actions={
-              <PanelCardInfo
-                label={say('common.aboutName', {
-                  name: say('screens.householdProfiles.singleTitles'),
-                })}
-                detail={say('screens.householdProfiles.blockOrAllowOneTitle', { name })}
-              />
-            }
-            isFlush
-          >
-            <SettingList isInset>
-              <TitlesRow
-                title={say('phone.theAccount.parentalControls.blockedTitles')}
-                count={countOf('deny')}
-                onOpen={() => {
-                  onTitles(profile, 'deny');
-                }}
-              />
-              <TitlesRow
-                title={say('phone.theAccount.parentalControls.allowedTitles')}
-                count={countOf('allow')}
-                onOpen={() => {
-                  onTitles(profile, 'allow');
-                }}
-              />
-            </SettingList>
-          </PanelCard>
-
-          <PanelCard title={say('screens.householdProfiles.whatNameCanDo', { name })} isFlush>
-            <SettingList isInset>
-              {toggle(
-                'mayRequest',
-                say('common.requests'),
-                say('screens.householdProfiles.askForThingsToBeAdded'),
-                say('screens.householdProfiles.letNameAskForThings', { name }),
-              )}
-
-              {toggle(
-                'mayJoinParties',
-                say('screens.householdProfiles.watchParties'),
-                say('screens.householdProfiles.joinAWatchParty'),
-                say('screens.householdProfiles.letNameJoinWatchParties', { name }),
-              )}
-
-              {toggle(
-                'mayChangeSettings',
-                say('common.settings'),
-                say('screens.householdProfiles.changeTheirOwnSettings'),
-                say('screens.householdProfiles.letNameChangeTheirOwnSettings', { name }),
-              )}
-            </SettingList>
-          </PanelCard>
-
-          <PanelCard
-            title={say('screens.householdProfiles.screenTime')}
-            isFlush
-            {...(timed.data === undefined
-              ? {}
-              : {
-                  actions: (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        onScreenTime(profile);
-                      }}
-                    >
-                      {say(timed.data.rules === null ? 'common.setUp' : 'common.change')}
-                      <Icon of={HourglassFilledIcon} size={14} />
-                    </Button>
-                  ),
-                })}
-          >
-            {timed.data === undefined ? null : timed.data.rules === null ? (
-              <p className="px-4 py-3 text-sm text-text-muted">
-                {say('screens.householdProfiles.noDailyLimitOrBedtime')}
-              </p>
-            ) : (
-              <SettingList isInset>
-                <SettingRow title={say('screens.householdProfiles.weekdays')}>
-                  <span className="text-sm text-text-muted">
-                    {allowanceOf(timed.data.rules.weekdayMinutes)}
-                  </span>
-                </SettingRow>
-
-                <SettingRow title={say('screens.householdProfiles.weekends')}>
-                  <span className="text-sm text-text-muted">
-                    {allowanceOf(timed.data.rules.weekendMinutes)}
-                  </span>
-                </SettingRow>
-
-                <SettingRow title={say('screens.householdProfiles.bedtime')}>
-                  <span className="text-sm text-text-muted">
-                    {timed.data.rules.bedtime === null
-                      ? say('common.none')
-                      : say('screens.householdProfiles.bedtimeFromUntil', {
-                          from: clockTimeOf(timed.data.rules.bedtime.from),
-                          until: clockTimeOf(timed.data.rules.bedtime.until),
-                        })}
-                  </span>
-                </SettingRow>
-              </SettingList>
-            )}
-          </PanelCard>
+            </Card>
+          </div>
         </DialogContent>
       )}
 
       <DialogFooter dismiss={{ label: say('common.done'), onChoose: onClose }} />
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

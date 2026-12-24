@@ -81,8 +81,8 @@ describe('ScreenTimeIsUp', () => {
 
     await actor.click(screen.getByRole('button', { name: 'Add time' }));
     await actor.click(screen.getByRole('button', { name: 'Custom' }));
-    await actor.click(await screen.findByRole('button', { name: 'Hours' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: '2 h' }));
+    await actor.click(await screen.findByRole('combobox', { name: 'Hours' }));
+    await actor.click(await screen.findByRole('option', { name: '2 h' }));
     await actor.type(screen.getByLabelText('Owner’s PIN'), '1234');
 
     await waitFor(() => {
@@ -118,8 +118,8 @@ describe('ScreenTimeIsUp', () => {
 
     await actor.click(screen.getByRole('button', { name: 'Add time' }));
     await actor.click(screen.getByRole('button', { name: 'Custom' }));
-    await actor.click(await screen.findByRole('button', { name: 'Hours' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: '2 h' }));
+    await actor.click(await screen.findByRole('combobox', { name: 'Hours' }));
+    await actor.click(await screen.findByRole('option', { name: '2 h' }));
     await actor.click(screen.getByRole('button', { name: 'Cancel' }));
     await actor.click(await screen.findByRole('button', { name: 'Add time' }));
 

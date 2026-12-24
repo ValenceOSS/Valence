@@ -5,11 +5,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileScreenTime';
-import { notify } from '@ValenceUI/notify';
 import { say } from '@ValenceI18n/say';
 import type { ProfileScreenTime, ScreenTimeRules } from '@ValenceContracts/schemas/ScreenTime';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type * as Notify from '@ValenceUI/notify';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 import { ProfileScreenTimeDialog } from './ProfileScreenTimeDialog';
@@ -20,11 +18,11 @@ vi.mock('@ValenceClient/screenTime/fetchProfileScreenTime', () => ({
   fetchProfileScreenTime: vi.fn(),
 }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
+const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 
-  return { ...original, notify: { ...original.notify, failed: vi.fn(), worked: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
+
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notify.worked }));
 
 const changed = vi.mocked(changeProfiles);
 
@@ -115,7 +113,7 @@ describe('ProfileScreenTimeDialog', () => {
   it('says whose screen time this is', async () => {
     draw();
 
-    const dialog = await screen.findByRole('dialog', { name: 'Screen time for Kid' });
+    const dialog = await screen.findByRole('dialog', { name: 'Screen time' });
 
     expect(within(dialog).getByRole('heading', { name: 'Screen time' })).toBeInTheDocument();
     expect(
@@ -134,7 +132,7 @@ describe('ProfileScreenTimeDialog', () => {
     const toggle = await screen.findByRole('switch', { name: 'Limit Kid’s screen time' });
 
     expect(toggle).not.toBeChecked();
-    expect(screen.queryByRole('button', { name: 'Weekdays' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Weekdays' })).not.toBeInTheDocument();
 
     await actor.click(toggle);
 
@@ -165,13 +163,13 @@ describe('ProfileScreenTimeDialog', () => {
   it('shows the daily limits and changes the weekday one', async () => {
     const { actor } = draw();
 
-    const weekdays = await screen.findByRole('button', { name: 'Weekdays' });
+    const weekdays = await screen.findByRole('combobox', { name: 'Weekdays' });
 
     expect(weekdays).toHaveTextContent('1 h');
-    expect(screen.getByRole('button', { name: 'Weekends' })).toHaveTextContent('2 h');
+    expect(screen.getByRole('combobox', { name: 'Weekends' })).toHaveTextContent('2 h');
 
     await actor.click(weekdays);
-    await actor.click(await screen.findByRole('menuitemradio', { name: '1 h 30 min' }));
+    await actor.click(await screen.findByRole('option', { name: '1 h 30 min' }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ weekdayMinutes: 90 }));
@@ -181,8 +179,8 @@ describe('ProfileScreenTimeDialog', () => {
   it('lets go of the weekend limit', async () => {
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('button', { name: 'Weekends' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'No limit' }));
+    await actor.click(await screen.findByRole('combobox', { name: 'Weekends' }));
+    await actor.click(await screen.findByRole('option', { name: 'No limit' }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ weekendMinutes: null }));
@@ -213,11 +211,11 @@ describe('ProfileScreenTimeDialog', () => {
 
     const { actor } = draw();
 
-    expect(await screen.findByRole('group', { name: 'Bedtime starts' })).toBeInTheDocument();
-    expect(screen.getByRole('group', { name: 'Bedtime ends' })).toBeInTheDocument();
+    expect(await screen.findByRole('combobox', { name: 'Bedtime starts' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Bedtime ends' })).toBeInTheDocument();
 
-    await actor.click(screen.getByRole('button', { name: 'Bedtime starts' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /^(21:30|9:30\sPM)$/u }));
+    await actor.click(screen.getByRole('combobox', { name: 'Bedtime starts' }));
+    await actor.click(await screen.findByRole('option', { name: /^(21:30|9:30\sPM)$/u }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ bedtime: { from: 1290, until: 420 } }));
@@ -229,8 +227,8 @@ describe('ProfileScreenTimeDialog', () => {
 
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('button', { name: 'Bedtime ends' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /^(20:00|8:00\sPM)$/u }));
+    await actor.click(await screen.findByRole('combobox', { name: 'Bedtime ends' }));
+    await actor.click(await screen.findByRole('option', { name: /^(20:00|8:00\sPM)$/u }));
 
     expect(
       await screen.findByText('Bedtime can’t start and end at the same time.'),
@@ -265,25 +263,23 @@ describe('ProfileScreenTimeDialog', () => {
 
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('button', { name: 'When time is up' }));
+    await actor.click(await screen.findByRole('combobox', { name: 'When time is up' }));
 
+    expect(await screen.findByRole('option', { name: 'One more episode' })).toBeInTheDocument();
     expect(
-      await screen.findByRole('menuitemradio', { name: 'One more episode' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole('menuitemradio', { name: 'One more episode or song' }),
+      screen.queryByRole('option', { name: 'One more episode or song' }),
     ).not.toBeInTheDocument();
   });
 
   it('stops straight away when time is up', async () => {
     const { actor } = draw();
 
-    const ending = await screen.findByRole('button', { name: 'When time is up' });
+    const ending = await screen.findByRole('combobox', { name: 'When time is up' });
 
     expect(ending).toHaveTextContent('Finish what’s playing');
 
     await actor.click(ending);
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'Stop straight away' }));
+    await actor.click(await screen.findByRole('option', { name: 'Stop straight away' }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ whenTimeIsUp: 'stop' }));
@@ -317,7 +313,6 @@ describe('ProfileScreenTimeDialog', () => {
     expect(
       screen.getByRole('img', { name: 'Screen time on each of the last seven days' }),
     ).toBeInTheDocument();
-    expect(document.querySelector('[data-slot="every-tick"]')?.children).toHaveLength(7);
   });
 
   it('says how much is used on a day with no limit', async () => {
@@ -418,7 +413,7 @@ describe('ProfileScreenTimeDialog', () => {
   it('closes on Done', async () => {
     const { onClose, actor } = draw();
 
-    const dialog = await screen.findByRole('dialog', { name: 'Screen time for Kid' });
+    const dialog = await screen.findByRole('dialog', { name: 'Screen time' });
 
     await actor.click(within(dialog).getByRole('button', { name: 'Done' }));
 

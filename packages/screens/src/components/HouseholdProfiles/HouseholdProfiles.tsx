@@ -1,4 +1,4 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { NAME_MAX } from '@ValenceContracts/schemas/ViewerProfile';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { useState } from 'react';
@@ -12,13 +12,14 @@ import {
   Unlock as UnlockFilledIcon,
   Hourglass as HourglassFilledIcon,
 } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
@@ -77,7 +78,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
     const refused = await changeProfiles({ ...change, ...whose });
 
     if (refused !== null) {
-      notify.failed(refused);
+      failed(refused);
 
       return false;
     }
@@ -131,7 +132,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
     const made = await addProfile({ name, colour, ...whose });
 
     if ('refused' in made) {
-      notify.failed(made.refused);
+      failed(made.refused);
 
       return false;
     }
@@ -169,9 +170,9 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
 
   if (list.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.householdProfiles.theProfilesCouldNotBeRead')}
-        isTryingAgain={list.isFetching}
+      <ErrorState
+        title={say('screens.householdProfiles.theProfilesCouldNotBeRead')}
+        tryingAgain={list.isFetching}
         onTryAgain={() => {
           void list.refetch();
         }}
@@ -190,9 +191,8 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <PanelCard
+      <Card
         title={say('common.profiles')}
-        isFlush
         actions={
           <PanelCardInfo
             label={say('common.aboutName', { name: say('common.profiles') })}
@@ -209,29 +209,28 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
           menuFor={(profile) => (
             <span className="ms-auto flex shrink-0 items-center gap-0.5">
               <Button
-                isIconOnly
                 variant="ghost"
                 size="sm"
                 label={say('common.renameName', { name: profile.name })}
                 onClick={() => {
                   setRenaming(profile);
                 }}
-              >
-                <Icon of={PenFilledIcon} size={16} />
-              </Button>
+                icon={PenFilledIcon}
+                tooltip={false}
+                morph={false}
+              />
               <Button
-                isIconOnly
                 variant="ghost"
                 size="sm"
                 label={say('screens.householdProfiles.pinForName', { name: profile.name })}
                 onClick={() => {
                   setLocking(profile);
                 }}
-              >
-                <Icon of={LockFilledIcon} size={16} />
-              </Button>
+                icon={LockFilledIcon}
+                tooltip={false}
+                morph={false}
+              />
               <Button
-                isIconOnly
                 variant="ghost"
                 size="sm"
                 label={say('screens.householdProfiles.parentalControlsForName', {
@@ -241,11 +240,11 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                 onClick={() => {
                   setControllingId(profile.id);
                 }}
-              >
-                <Icon of={ShieldUserFilledIcon} size={16} />
-              </Button>
+                icon={ShieldUserFilledIcon}
+                tooltip={false}
+                morph={false}
+              />
               <Button
-                isIconOnly
                 variant="ghost"
                 size="sm"
                 label={say('common.forgetName', { name: profile.name })}
@@ -253,65 +252,58 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                 onClick={() => {
                   setRemoving(profile);
                 }}
-              >
-                <Icon of={BinFilledIcon} size={16} tone="danger" />
-              </Button>
+                icon={BinFilledIcon}
+                className="text-error-ink"
+                tooltip={false}
+                morph={false}
+              />
               {profile.isOwner && !profile.hasPin ? (
                 hasAMenu ? (
                   <span aria-hidden className="size-8 shrink-0" />
                 ) : null
               ) : (
-                <ActionMenu
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  icon={MoreHorizontalIcon}
                   label={say('common.changeName', { name: profile.name })}
-                  align="end"
-                  groups={[
-                    ...(profile.hasPin
-                      ? [
-                          {
-                            items: [
-                              {
-                                id: 'unpin',
-                                label: say('screens.householdProfiles.removeThePin'),
-                                icon: <Icon of={UnlockFilledIcon} size={16} />,
-                                onChoose: () => {
-                                  setUnpinning(profile);
-                                },
-                              },
-                            ],
-                          },
-                        ]
-                      : []),
-                    ...(profile.isOwner
-                      ? []
-                      : [
-                          {
-                            items: [
-                              {
-                                id: 'screenTime',
-                                label: say('screens.householdProfiles.screenTime'),
-                                icon: <Icon of={HourglassFilledIcon} size={16} />,
-                                onChoose: () => {
-                                  setIsTimingFromControls(false);
-                                  setTiming(profile);
-                                },
-                              },
-                              ...(profile.isKids
-                                ? []
-                                : [
-                                    {
-                                      id: 'owner',
-                                      label: say('screens.householdProfiles.makeOwner'),
-                                      icon: <Icon of={CrownFilledIcon} size={16} />,
-                                      onChoose: () => {
-                                        setHanding(profile);
-                                      },
-                                    },
-                                  ]),
-                            ],
-                          },
-                        ]),
-                  ]}
-                />
+                  tooltip={false}
+                  morph={false}
+                >
+                  <ButtonMenu align="end">
+                    {profile.hasPin ? (
+                      <DropdownItem
+                        icon={UnlockFilledIcon}
+                        onClick={() => {
+                          setUnpinning(profile);
+                        }}
+                      >
+                        {say('screens.householdProfiles.removeThePin')}
+                      </DropdownItem>
+                    ) : null}
+                    {profile.isOwner ? null : (
+                      <DropdownItem
+                        icon={HourglassFilledIcon}
+                        onClick={() => {
+                          setIsTimingFromControls(false);
+                          setTiming(profile);
+                        }}
+                      >
+                        {say('screens.householdProfiles.screenTime')}
+                      </DropdownItem>
+                    )}
+                    {profile.isOwner || profile.isKids ? null : (
+                      <DropdownItem
+                        icon={CrownFilledIcon}
+                        onClick={() => {
+                          setHanding(profile);
+                        }}
+                      >
+                        {say('screens.householdProfiles.makeOwner')}
+                      </DropdownItem>
+                    )}
+                  </ButtonMenu>
+                </Button>
               )}
             </span>
           )}
@@ -410,17 +402,20 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
           }}
         />
 
-        <ConfirmDialog
+        <AlertDialog
           title={say('common.removeName', { name: removing?.name ?? '' })}
           detail={say('screens.householdProfiles.everythingNameWatchedGoes', {
             name: removing?.name ?? '',
           })}
           confirmLabel={say('common.forget')}
-          isDestructive
-          isBusy={isBusy}
-          isOpen={removing !== null}
-          onClose={() => {
-            setRemoving(null);
+          destructive
+          busy={isBusy}
+          dismissLabel={say('common.cancel')}
+          open={removing !== null}
+          onOpenChange={(open) => {
+            if (!open) {
+              setRemoving(null);
+            }
           }}
           onConfirm={() => {
             if (removing === null) {
@@ -435,7 +430,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
           }}
         />
 
-        <ConfirmDialog
+        <AlertDialog
           title={say('screens.householdProfiles.makeNameTheOwner', { name: handing?.name ?? '' })}
           detail={say(
             handing?.hasPin === false
@@ -444,10 +439,13 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
             { name: handing?.name ?? '' },
           )}
           confirmLabel={say('screens.householdProfiles.makeOwner')}
-          isBusy={isBusy}
-          isOpen={handing !== null}
-          onClose={() => {
-            setHanding(null);
+          busy={isBusy}
+          dismissLabel={say('common.cancel')}
+          open={handing !== null}
+          onOpenChange={(open) => {
+            if (!open) {
+              setHanding(null);
+            }
           }}
           onConfirm={() => {
             if (handing === null) {
@@ -462,7 +460,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
           }}
         />
 
-        <ConfirmDialog
+        <AlertDialog
           title={say('screens.householdProfiles.removeNamesPin', { name: unpinning?.name ?? '' })}
           detail={say(
             unpinning?.isOwner === true
@@ -471,10 +469,13 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
             { name: unpinning?.name ?? '' },
           )}
           confirmLabel={say('screens.householdProfiles.removeThePin')}
-          isBusy={isBusy}
-          isOpen={unpinning !== null}
-          onClose={() => {
-            setUnpinning(null);
+          busy={isBusy}
+          dismissLabel={say('common.cancel')}
+          open={unpinning !== null}
+          onOpenChange={(open) => {
+            if (!open) {
+              setUnpinning(null);
+            }
           }}
           onConfirm={() => {
             if (unpinning === null) {
@@ -490,7 +491,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
             );
           }}
         />
-      </PanelCard>
+      </Card>
     </div>
   );
 };
