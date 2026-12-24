@@ -23,7 +23,7 @@ const GradientTile = ({
 }: GradientTileProps) => (
   <div
     className={cn(
-      'v-gradient-tile [corner-shape:round] flex aspect-square w-full flex-col items-center justify-between rounded-[calc(28px*var(--round))] p-3.5 [&_.v-colour-swatch]:[--h:2rem] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--color-text)_8%,transparent)]',
+      'v-gradient-tile [corner-shape:round] flex aspect-square w-full flex-col items-center justify-between rounded-[calc(28px*var(--round))] p-3.5 [&_.v-colour-swatch]:[--h:1.5rem] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--color-text)_8%,transparent)]',
       className,
     )}
     style={{ backgroundImage: `linear-gradient(to bottom, ${from}, ${to})` }}
