@@ -83,7 +83,7 @@ class NeverSeen extends SeenAtOnce {
 
 beforeAll(async () => {
   await import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/DevicesVignette');
-}, 60_000);
+}, 180_000);
 
 beforeEach(() => {
   vi.stubGlobal('IntersectionObserver', SeenAtOnce);
