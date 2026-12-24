@@ -339,7 +339,6 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                   label={say('common.lyrics')}
                   glyph={MicIcon}
                   litGlyph={MicFilledIcon}
-                  gesture="ring"
                   isLit={panel === 'lyrics'}
                   isDisabled={isIdle}
                   onClick={() => {
@@ -435,7 +434,6 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 <BarButton
                   label={state.isMuted ? say('common.unmute') : say('common.mute')}
                   glyph={volume === 0 ? VolumeXIcon : volume < 0.5 ? VolumeLowIcon : VolumeIcon}
-                  gesture="ring"
                   onClick={() => {
                     player.toggleMute();
                   }}

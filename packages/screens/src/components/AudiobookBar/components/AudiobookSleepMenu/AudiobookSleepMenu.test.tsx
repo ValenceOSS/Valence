@@ -42,16 +42,17 @@ describe('AudiobookSleepMenu', () => {
 
   it('falls asleep at the end of the chapter, and wakes again', async () => {
     const { player } = opened();
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Sleep timer' }));
-    await userEvent.click(
+    await user.click(screen.getByRole('button', { name: 'Sleep timer' }));
+    await user.click(
       await screen.findByRole('menuitemradio', { name: /At the end of this chapter/ }),
     );
 
     expect(screen.getByText('End of chapter')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Sleep timer' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Off' }));
+    await user.click(screen.getByRole('button', { name: 'Sleep timer' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Off' }));
 
     expect(player.read().sleep).toEqual({ kind: 'off' });
   });

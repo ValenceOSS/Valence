@@ -4,22 +4,29 @@ import type { BookStatus } from '@ValenceClient/books/bookStatusOf';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDownWideNarrow as SortIcon, Flag as StatusIcon } from '@keyline-icons/react';
-import { FilterBar } from '@ValenceUI/FilterBar';
 import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
 import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
 import { isToHear } from '@ValenceClient/books/isToHear';
 import { isToRead } from '@ValenceClient/books/isToRead';
 import { bookFilterGroups } from '@ValenceScreens/components/BookLibrary/bookFilterGroups';
 import { booksPassing } from '@ValenceScreens/components/BookLibrary/booksPassing';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { Rail } from '@ValenceUI/Rail';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { AppliedFilters } from '@ValenceLabs/core/components/AppliedFilters/AppliedFilters';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { FilterMenu } from '@ValenceLabs/core/components/FilterMenu/FilterMenu';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { BookGrid } from '@ValenceScreens/components/BookLibrary/components/BookGrid/BookGrid';
 import { SeriesGrid } from '@ValenceScreens/components/BookLibrary/components/SeriesGrid/SeriesGrid';
 import { SeriesDialog } from '@ValenceScreens/components/SeriesDialog/SeriesDialog';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { seriesIn } from '@ValenceClient/books/seriesIn';
 import { seriesKeyOf } from '@ValenceClient/books/seriesKeyOf';
 import type { BookSeries } from '@ValenceClient/books/gatherSeries';
@@ -27,8 +34,8 @@ import { useBooksView } from '@ValenceScreens/books/useBooksView';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { BookLibraryProps } from './BookLibrary.types';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { say } from '@ValenceI18n/say';
+import { sayCount } from '@ValenceI18n/sayCount';
 
 const WAITING = 6;
 
@@ -208,10 +215,11 @@ const BookLibrary = ({
 
   if (asked.isError) {
     return (
-      <Rail title={title}>
-        <CouldNotRead
-          said={say('screens.bookRail.thatShelfCouldNotBeRead')}
-          isTryingAgain={asked.isFetching}
+      <Rail title={title} cards="poster">
+        <ErrorState
+          size="compact"
+          title={say('screens.bookRail.thatShelfCouldNotBeRead')}
+          tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
@@ -222,9 +230,9 @@ const BookLibrary = ({
 
   if (asked.data === undefined) {
     return (
-      <Rail title={title}>
+      <Rail title={title} cards="poster">
         {Array.from({ length: WAITING }, (_, at) => (
-          <Skeleton key={at} className="aspect-[2/3] w-40 shrink-0" />
+          <Skeleton key={at} shape="card" className="aspect-[2/3] w-full" />
         ))}
       </Rail>
     );
@@ -242,22 +250,18 @@ const BookLibrary = ({
             {heading}
             <FormattedNumber
               value={view === 'series' ? everySeries.length : books.length}
-              className="text-sm font-normal text-text-muted/70"
+              className="text-sm font-normal text-muted"
             />
           </h2>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             {inASeries.length === 0 ? null : (
-              <SegmentedRow
+              <ToggleGroup
                 label={say('screens.bookLibrary.showBooksOrSeries')}
                 size="sm"
                 className="shrink-0"
-                items={[
-                  { id: 'books', label: say('common.books') },
-                  { id: 'series', label: say('common.bookSeries') },
-                ]}
                 value={view}
-                onSelect={(id) => {
+                onValueChange={(id) => {
                   if (id === 'series') {
                     const offered = new Set(
                       bookFilterGroups(inASeries).flatMap((group) =>
@@ -270,64 +274,86 @@ const BookLibrary = ({
 
                   setView(id === 'series' ? 'series' : 'books');
                 }}
-              />
+              >
+                <Toggle value="books">{say('common.books')}</Toggle>
+                <Toggle value="series">{say('common.bookSeries')}</Toggle>
+              </ToggleGroup>
             )}
 
-            <FilterBar
+            <span className="flex-1" />
+
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={StatusIcon}
+              morph={false}
+              tooltip={false}
+              pressed={status !== null}
+              aria-label={say('screens.bookLibrary.showBooksBy')}
+            >
+              {status === null ? say('screens.bookLibrary.everyStatus') : statusNames[status]}
+              <ButtonMenu align="end">
+                <DropdownGroup label={say('common.status')}>
+                  <DropdownRadioGroup
+                    value={status ?? EVERY_STATUS}
+                    onValueChange={(id: string) => {
+                      setStatus(BOOK_STATUSES.find((one) => one === id) ?? null);
+                    }}
+                  >
+                    <DropdownRadioItem value={EVERY_STATUS}>
+                      {say('screens.bookLibrary.everyStatus')}
+                    </DropdownRadioItem>
+                    {BOOK_STATUSES.map((one) => (
+                      <DropdownRadioItem key={one} value={one}>
+                        {statusNames[one]}
+                      </DropdownRadioItem>
+                    ))}
+                  </DropdownRadioGroup>
+                </DropdownGroup>
+              </ButtonMenu>
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={SortIcon}
+              morph={false}
+              tooltip={false}
+              aria-label={say('screens.bookLibrary.sortBooks')}
+            >
+              {sortNames[sort]}
+              <ButtonMenu align="end">
+                <DropdownGroup label={say('common.order')}>
+                  <DropdownRadioGroup
+                    value={sort}
+                    onValueChange={(id: string) => {
+                      const picked = SORTS.find((one) => one === id);
+
+                      if (picked !== undefined) {
+                        setSort(picked);
+                      }
+                    }}
+                  >
+                    {SORTS.map((one) => (
+                      <DropdownRadioItem key={one} value={one}>
+                        {sortNames[one]}
+                      </DropdownRadioItem>
+                    ))}
+                  </DropdownRadioGroup>
+                </DropdownGroup>
+              </ButtonMenu>
+            </Button>
+
+            <FilterMenu
               label={say('screens.bookLibrary.filterTheBooksInName', { name: title })}
+              size="sm"
+              showsWords
+              filtersLabel={say('common.filters')}
+              clearLabel={say('ui.filterMenu.clearFilters')}
+              countLabel={(count) => sayCount('common.countFiltersOn', count)}
               groups={filterGroups}
               selected={chosen}
               onChange={setChosen}
-              menus={[
-                {
-                  label: say('screens.bookLibrary.showBooksBy'),
-                  trigger: (
-                    <>
-                      <Icon of={StatusIcon} size={16} />
-                      {status === null
-                        ? say('screens.bookLibrary.everyStatus')
-                        : statusNames[status]}
-                    </>
-                  ),
-                  groups: [
-                    {
-                      name: say('common.status'),
-                      options: [
-                        { id: EVERY_STATUS, label: say('screens.bookLibrary.everyStatus') },
-                        ...BOOK_STATUSES.map((one) => ({ id: one, label: statusNames[one] })),
-                      ],
-                      selectedId: status ?? EVERY_STATUS,
-                      onSelect: (id) => {
-                        setStatus(BOOK_STATUSES.find((one) => one === id) ?? null);
-                      },
-                    },
-                  ],
-                },
-                {
-                  label: say('screens.bookLibrary.sortBooks'),
-                  trigger: (
-                    <>
-                      <Icon of={SortIcon} size={16} />
-                      {sortNames[sort]}
-                    </>
-                  ),
-                  groups: [
-                    {
-                      name: say('common.order'),
-                      options: SORTS.map((one) => ({ id: one, label: sortNames[one] })),
-                      selectedId: sort,
-                      onSelect: (id) => {
-                        const picked = SORTS.find((one) => one === id);
-
-                        if (picked !== undefined) {
-                          setSort(picked);
-                        }
-                      },
-                    },
-                  ],
-                },
-              ]}
-              className="flex-1"
             />
 
             <GridSizeChooser
@@ -339,11 +365,25 @@ const BookLibrary = ({
               }}
             />
           </div>
+
+          <AppliedFilters
+            groups={filterGroups}
+            selected={chosen}
+            onRemove={(id) => {
+              setChosen((was) => new Set([...was].filter((one) => one !== id)));
+            }}
+            onClear={() => {
+              setChosen(new Set());
+            }}
+            label={say('ui.appliedFilters.appliedFilters')}
+            removeLabel={(said) => say('ui.appliedFilters.removeSaid', { said })}
+            clearLabel={say('common.clearAll')}
+          />
         </header>
 
         {view === 'series' ? (
           series.length === 0 ? (
-            <p className="font-body text-sm text-text-muted">
+            <p className="text-sm text-muted">
               {say('screens.bookLibrary.noSeriesMatchThoseFilters')}
             </p>
           ) : (
@@ -358,9 +398,7 @@ const BookLibrary = ({
             />
           )
         ) : shown.length === 0 ? (
-          <p className="font-body text-sm text-text-muted">
-            {say('screens.bookLibrary.nothingInThatGenre')}
-          </p>
+          <p className="text-sm text-muted">{say('screens.bookLibrary.nothingInThatGenre')}</p>
         ) : (
           <BookGrid
             books={shown}

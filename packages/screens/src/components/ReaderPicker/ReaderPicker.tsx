@@ -3,9 +3,12 @@ import {
   ChevronRight as ChevronRightIcon,
   ChevronsUpDown as ChevronsUpDownIcon,
 } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { ReaderPickerProps } from './ReaderPicker.types';
 
 /**
@@ -41,43 +44,55 @@ const ReaderPicker = ({
   <div className="flex items-stretch gap-2">
     <Button
       variant="secondary"
-      isIconOnly
+      icon={ChevronLeftIcon}
       label={previousLabel}
       disabled={onPrevious === undefined}
       className="h-auto shrink-0"
       onClick={onPrevious}
-    >
-      <Icon of={ChevronLeftIcon} size={16} />
-    </Button>
-
-    <OptionMenu
-      label={label}
-      triggerShape="field"
-      align="start"
-      matchTriggerWidth
-      className="h-auto min-w-0 flex-1 py-2"
-      trigger={
-        <>
-          <span className="flex min-w-0 flex-col items-start gap-0.5 text-start">
-            <span className="text-xs font-normal text-text-muted">{label}</span>
-            <span className="max-w-full truncate text-sm text-text">{value}</span>
-          </span>
-          <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
-        </>
-      }
-      groups={[{ name: label, selectedId, onSelect, options }]}
     />
 
     <Button
       variant="secondary"
-      isIconOnly
+      morph={false}
+      tooltip={false}
+      aria-label={label}
+      className="h-auto min-w-0 flex-1 justify-between gap-2 py-2 text-start"
+    >
+      <span className="flex min-w-0 flex-col items-start gap-0.5">
+        <span className="text-xs font-normal text-muted">{label}</span>
+        <span className="max-w-full truncate text-sm text-text">{value}</span>
+      </span>
+      <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
+      <ButtonMenu align="start" maxHeight={420}>
+        <DropdownGroup label={label}>
+          <DropdownRadioGroup
+            value={selectedId}
+            onValueChange={(id: string) => {
+              onSelect(id);
+            }}
+          >
+            {options.map((option) => (
+              <DropdownRadioItem
+                key={option.id}
+                value={option.id}
+                {...(option.detail === undefined ? {} : { detail: option.detail })}
+              >
+                {option.label}
+              </DropdownRadioItem>
+            ))}
+          </DropdownRadioGroup>
+        </DropdownGroup>
+      </ButtonMenu>
+    </Button>
+
+    <Button
+      variant="secondary"
+      icon={ChevronRightIcon}
       label={nextLabel}
       disabled={onNext === undefined}
       className="h-auto shrink-0"
       onClick={onNext}
-    >
-      <Icon of={ChevronRightIcon} size={16} />
-    </Button>
+    />
   </div>
 );
 

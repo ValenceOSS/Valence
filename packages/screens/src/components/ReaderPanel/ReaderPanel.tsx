@@ -5,8 +5,8 @@ import {
   Unlock as UnlockIcon,
   X as XIcon,
 } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { ReaderPanelProps } from './ReaderPanel.types';
 import { say } from '@ValenceI18n/say';
 
@@ -46,18 +46,18 @@ const ReaderPanel = ({
         <Button
           variant="ghost"
           size="xs"
-          isIconOnly
+          shape="pill"
+          icon={XIcon}
           label={say('common.putThePanelAway')}
           onClick={onClose}
-        >
-          <Icon of={XIcon} size={16} />
-        </Button>
+        />
 
         <Button
           variant="ghost"
           size="xs"
-          isIconOnly
-          isActive={isPinned}
+          shape="pill"
+          pressed={isPinned}
+          icon={isPinned ? LockIcon : UnlockIcon}
           label={
             isPinned
               ? say('screens.readerPanel.letThePanelGo')
@@ -66,9 +66,7 @@ const ReaderPanel = ({
           onClick={() => {
             onPinnedChange(!isPinned);
           }}
-        >
-          <Icon of={isPinned ? LockIcon : UnlockIcon} size={16} />
-        </Button>
+        />
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 pb-5">
@@ -79,7 +77,7 @@ const ReaderPanel = ({
           </span>
 
           {placeTitle === null ? null : (
-            <span className="flex items-start gap-2.5 text-sm text-text-muted">
+            <span className="flex items-start gap-2.5 text-sm text-muted">
               <Icon of={FileIcon} size={18} className="mt-0.5 shrink-0" />
               <span className="min-w-0">{placeTitle}</span>
             </span>
@@ -90,7 +88,7 @@ const ReaderPanel = ({
 
         {bookmarks}
 
-        <div className="-mx-4 border-t border-[var(--surface-line)]" />
+        <div className="-mx-4 border-t border-[var(--color-border)]" />
 
         <div className="-mx-4 flex flex-col">{children}</div>
       </div>

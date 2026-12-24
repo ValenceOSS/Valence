@@ -1,5 +1,5 @@
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { FormField } from '@ValenceUI/FormField';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { CheckboxGroup } from '@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup';
 import { BOOK_FORMATS } from '@ValenceContracts/schemas/MediaRequest';
 import type { BookFormatChooserProps } from './BookFormatChooser.types';
 import { say } from '@ValenceI18n/say';
@@ -19,26 +19,19 @@ const NAMES = {
  * @param offered - The formats that can be fetched, both where not given.
  */
 const BookFormatChooser = ({ value, onChange, offered = BOOK_FORMATS }: BookFormatChooserProps) => (
-  <FormField
+  <CheckboxGroup
     label={say('screens.adminArea.profileEditor.formats')}
     description={say('screens.bookFormatChooser.eachIsSearchedForOnItsOwn')}
+    value={[...value]}
+    onValueChange={(next) => {
+      onChange(BOOK_FORMATS.filter((format) => next.includes(format)));
+    }}
+    className="[&>[data-slot=check-items]]:flex [&>[data-slot=check-items]]:gap-4"
   >
-    <ul aria-label={say('screens.bookFormatChooser.whichFormats')} className="flex gap-4">
-      {BOOK_FORMATS.filter((format) => offered.includes(format)).map((format) => (
-        <li key={format}>
-          <Checkbox
-            label={NAMES[format]}
-            checked={value.includes(format)}
-            onCheckedChange={(isChecked) => {
-              onChange(
-                BOOK_FORMATS.filter((one) => (one === format ? isChecked : value.includes(one))),
-              );
-            }}
-          />
-        </li>
-      ))}
-    </ul>
-  </FormField>
+    {BOOK_FORMATS.filter((format) => offered.includes(format)).map((format) => (
+      <Checkbox key={format} name={format} value={format} label={NAMES[format]} />
+    ))}
+  </CheckboxGroup>
 );
 
 BookFormatChooser.displayName = 'BookFormatChooser';

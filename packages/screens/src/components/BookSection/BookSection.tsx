@@ -1,7 +1,9 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useNavigate } from '@tanstack/react-router';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
+import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { BookShelf } from '@ValenceScreens/components/BookShelf/BookShelf';
 import { ContinueListening } from '@ValenceScreens/components/ContinueListening/ContinueListening';

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { TEXT_FLOW } from '@ValenceScreens/components/TextReader/TEXT_FLOW';
 import { ScrollingPart } from './components/ScrollingPart/ScrollingPart';
@@ -197,7 +197,7 @@ const ScrollingText = ({
       data-reading-scroller
       onScroll={onScroll}
       className={cn(
-        'h-full w-full overflow-y-auto overscroll-contain transition-opacity duration-[var(--duration-fast)]',
+        'h-full w-full overflow-y-auto overscroll-contain transition-opacity duration-150',
         hasLanded ? 'opacity-100' : 'opacity-0',
       )}
     >

@@ -126,7 +126,6 @@ const MusicTransport = ({
       glyph={ShuffleIcon}
       litGlyph={ShuffleFilledIcon}
       {...(shuffling === 'smart' ? { badge: SparkleFilledIcon } : {})}
-      gesture="tumble"
       isLit={shuffling !== 'off'}
       isDisabled={isIdle || isSingle || isOrdered || shown.remote !== null || isFollowing}
       className={isImmersive ? '' : 'hidden md:inline-flex'}
@@ -141,7 +140,6 @@ const MusicTransport = ({
       label={REPEAT_LABELS[repeat]}
       glyph={repeat === 'one' ? Repeat1Icon : RepeatIcon}
       litGlyph={repeat === 'one' ? Repeat1FilledIcon : RepeatFilledIcon}
-      gesture="spin"
       isLit={repeat !== 'off'}
       isDisabled={isIdle || isSingle || isOrdered || shown.remote !== null || isFollowing}
       className={isImmersive ? '' : 'hidden md:inline-flex'}

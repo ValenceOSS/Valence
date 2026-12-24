@@ -134,7 +134,7 @@ describe('BookLibrary', () => {
         { name: 'Book series' },
       ),
     );
-    await userEvent.click(screen.getByRole('button', { name: /Genre/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Filter the books/ }));
     await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Fantasy' }));
     await userEvent.keyboard('{Escape}');
 
@@ -148,7 +148,7 @@ describe('BookLibrary', () => {
     serve([...BOOKS.slice(0, 3), { ...aBook(4, 'Emma'), authors: ['Jane Austen'] }]);
     draw();
 
-    await userEvent.click(await screen.findByRole('button', { name: /Author/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /Filter the books/ }));
     await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Jane Austen' }));
     await userEvent.keyboard('{Escape}');
     await userEvent.click(

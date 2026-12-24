@@ -1,6 +1,5 @@
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { Rail } from '@ValenceUI/Rail';
-import { RevealItem } from '@ValenceUI/RevealItem';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
+import { RailCardRest } from '@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest';
 import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
 import { describeCatalogueCard } from '@ValenceScreens/components/AskableDialog/describeCatalogueCard';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
@@ -35,40 +34,33 @@ const CatalogueBookRow = ({
 
   return (
     <DialogSection>
-      <Rail
-        title={heading}
-        sizesCards
-        cards="portrait"
-        hasArrows={false}
-        look="title"
-        className="px-0"
-      >
-        {shown.map((title, at) => (
-          <RevealItem key={title.id} index={at} className="shrink-0 snap-start">
-            <MediaCard
-              title={title.title}
-              subtitle={[isByOthers ? title.subtitle : null, title.year?.toString() ?? null]
-                .filter((part) => part !== null)
-                .join(' · ')}
-              badges={
-                title.standing.status === 'askable'
-                  ? [say('common.request')]
-                  : describeCatalogueCard(title).badges
+      <Rail title={heading} cards="poster" look="title" className="px-0">
+        {shown.map((title) => (
+          <RailCardRest
+            key={title.id}
+            title={title.title}
+            shape="poster"
+            subtitle={[isByOthers ? title.subtitle : null, title.year?.toString() ?? null]
+              .filter((part) => part !== null)
+              .join(' · ')}
+            badges={
+              title.standing.status === 'askable'
+                ? [say('common.request')]
+                : describeCatalogueCard(title).badges
+            }
+            {...(title.posterUrl === null ? {} : { imageUrl: title.posterUrl })}
+            onSelect={() => {
+              const { mediaId, status } = title.standing;
+
+              if (status === 'library' && mediaId !== null) {
+                onOpenBook(mediaId);
+
+                return;
               }
-              {...(title.posterUrl === null ? {} : { imageUrl: title.posterUrl })}
-              onSelect={() => {
-                const { mediaId, status } = title.standing;
 
-                if (status === 'library' && mediaId !== null) {
-                  onOpenBook(mediaId);
-
-                  return;
-                }
-
-                onAsk?.(askingOf(title));
-              }}
-            />
-          </RevealItem>
+              onAsk?.(askingOf(title));
+            }}
+          />
         ))}
       </Rail>
     </DialogSection>

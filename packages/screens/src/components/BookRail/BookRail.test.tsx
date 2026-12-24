@@ -132,7 +132,7 @@ describe('BookRail', () => {
 
     await vi.waitFor(
       () => {
-        expect(container.querySelector('[class*="Skeleton"], .animate-pulse')).toBeNull();
+        expect(container.querySelector('[data-shape]')).toBeNull();
       },
       { timeout: 5_000 },
     );

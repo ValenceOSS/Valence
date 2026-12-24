@@ -2,8 +2,8 @@ import { useCallback, useMemo, useState } from 'react';
 import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
-import { Spinner } from '@ValenceUI/Spinner';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { saveReadingProgress } from '@ValenceClient/books/fetchBooks';
 import { whereToOpen } from '@ValenceClient/books/whereToOpen';
@@ -124,9 +124,10 @@ const ReadPage = () => {
 
   if (asked.isError || read.isError || (read.isPaused && !read.isFetchedAfterMount)) {
     return (
-      <CouldNotRead
-        said={say('common.thatBookCouldNotBeRead')}
-        isTryingAgain={asked.isFetching || read.isFetching}
+      <ErrorState
+        size="page"
+        title={say('common.thatBookCouldNotBeRead')}
+        tryingAgain={asked.isFetching || read.isFetching}
         onTryAgain={() => {
           void asked.refetch();
           void read.refetch();
@@ -137,7 +138,7 @@ const ReadPage = () => {
 
   if (asked.data === undefined || asked.data === null || !isPlaceKnown) {
     return (
-      <div className="flex h-dvh items-center justify-center bg-shade">
+      <div className="flex h-dvh items-center justify-center bg-void">
         <Spinner label={say('common.openingTheBook')} />
       </div>
     );
@@ -145,11 +146,11 @@ const ReadPage = () => {
 
   if (chapterId === '') {
     return (
-      <div className="flex h-dvh flex-col items-center justify-center gap-2 bg-shade text-center">
-        <p className="text-lg font-medium text-on-scrim">
+      <div className="flex h-dvh flex-col items-center justify-center gap-2 bg-void text-center">
+        <p className="text-lg font-medium text-mist">
           {say('screens.readPage.nothingInThisBookYet')}
         </p>
-        <p className="text-sm text-on-scrim/70">
+        <p className="text-sm text-mist/70">
           {say('screens.readPage.scanningTheLibraryAgainMayFind')}
         </p>
       </div>

@@ -1,7 +1,6 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { GalleryVerticalEnd as GalleryVerticalEndIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { BookLibrary } from '@ValenceScreens/components/BookLibrary/BookLibrary';
@@ -53,8 +52,9 @@ const BookShelf = ({ onOpen, onAddLibrary, libraryId = null, keeps = 'read' }: B
 
   if (asked.data !== undefined && shelves.length === 0) {
     return (
-      <NothingHere
-        of={GalleryVerticalEndIcon}
+      <EmptyState
+        size="page"
+        icon={GalleryVerticalEndIcon}
         title={
           keeps === 'heard'
             ? say('screens.bookShelf.noAudiobookLibrariesYet')
@@ -68,11 +68,7 @@ const BookShelf = ({ onOpen, onAddLibrary, libraryId = null, keeps = 'read' }: B
         {...(onAddLibrary === undefined
           ? {}
           : {
-              action: (
-                <Button variant="glossy" onClick={onAddLibrary}>
-                  {say('common.addALibrary')}
-                </Button>
-              ),
+              action: { label: say('common.addALibrary'), onPress: onAddLibrary },
             })}
       />
     );
@@ -80,8 +76,9 @@ const BookShelf = ({ onOpen, onAddLibrary, libraryId = null, keeps = 'read' }: B
 
   if (hasNothingOnAnyShelf) {
     return (
-      <NothingHere
-        of={GalleryVerticalEndIcon}
+      <EmptyState
+        size="page"
+        icon={GalleryVerticalEndIcon}
         title={
           keeps === 'heard'
             ? say('screens.bookShelf.nothingToHearYet')
@@ -95,11 +92,7 @@ const BookShelf = ({ onOpen, onAddLibrary, libraryId = null, keeps = 'read' }: B
         {...(onAddLibrary === undefined
           ? {}
           : {
-              action: (
-                <Button variant="glossy" onClick={onAddLibrary}>
-                  {say('common.scanIt')}
-                </Button>
-              ),
+              action: { label: say('common.scanIt'), onPress: onAddLibrary },
             })}
       />
     );

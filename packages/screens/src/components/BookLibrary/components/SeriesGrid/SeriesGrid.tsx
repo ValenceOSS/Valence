@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
+import { RailCardRest } from '@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
@@ -45,21 +45,27 @@ const SeriesGrid = ({
         const one = series[at];
         const first = one?.books[0];
 
-        return one === undefined || first === undefined ? null : (
-          <MediaCard
+        if (one === undefined || first === undefined) {
+          return null;
+        }
+
+        const { origin } = cardOrigin(first.libraryId);
+
+        return (
+          <RailCardRest
             key={one.name}
             title={one.name}
             shape={shape}
-            {...(isHeard ? { fitsWhole: true } : {})}
+            fitsWhole={isHeard}
             imageUrl={bookCoverUrl(first.id)}
-            {...cardOrigin(first.libraryId)}
+            {...(origin === undefined ? {} : { marks: [origin] })}
             subtitle={seriesAuthors(one).join(', ')}
             count={one.books.length}
             countLabel={sayCount('common.count.books', one.books.length)}
+            isLazy
             onSelect={() => {
               onOpen(one);
             }}
-            className={BOOK_CARD_SIZES[size].className}
           />
         );
       }}
