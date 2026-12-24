@@ -28,6 +28,8 @@ vi.mock('@ValenceClient/admin/createFolder', () => ({ createFolder: createFolder
 const notifyMock = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));
 
 vi.mock('@ValenceUI/notify', () => ({ notify: notifyMock }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notifyMock.failed }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notifyMock.worked }));
 
 const FILMS: Library = {
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',

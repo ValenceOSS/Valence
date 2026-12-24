@@ -56,6 +56,8 @@ vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
 const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 
 vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notify.worked }));
 
 const mocks = vi.hoisted(() => ({
   fetchRoles: vi.fn(),
