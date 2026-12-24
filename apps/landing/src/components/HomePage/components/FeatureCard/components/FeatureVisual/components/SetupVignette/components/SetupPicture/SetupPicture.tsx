@@ -57,7 +57,7 @@ const SetupPicture = ({ isOnLibraries = false }: SetupPictureProps) => (
               : 'translate-x-4 opacity-0 delay-150 acted:translate-x-0 acted:opacity-100',
           )}
         >
-          <span className="text-xl font-semibold text-text">{page.title}</span>
+          <span className="text-xl font-semibold tracking-[-0.03em] text-text">{page.title}</span>
           <TextField label={page.label} value={page.value} onValueChange={nothing} />
           <Button variant="confirm" className="self-start" onClick={nothing}>
             {page.go}

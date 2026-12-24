@@ -107,4 +107,3 @@ minimumReleaseAgeExclude:
   - fast-xml-builder@1.3.2
   - fast-xml-parser@5.12.1
   - '@keyline-icons/react@3.7.0'
-  - '@valenceoss/font@0.1.0 || 0.1.1 || 0.1.2'

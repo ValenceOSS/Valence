@@ -40,7 +40,7 @@ const EmptyState = ({
       <div className="grid max-w-md gap-2">
         <h2
           className={cn(
-            'm-0 font-sans text-[20px] leading-[1.25] font-semibold text-balance text-text',
+            'm-0 font-sans text-[20px] leading-[1.25] font-semibold tracking-[-0.01em] text-balance text-text',
             page && 'text-[28px] leading-[1.25]',
             compact && 'text-[14px] leading-[1.25] font-medium',
           )}

@@ -207,7 +207,7 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
         className="flex w-full max-w-md flex-col gap-6 p-8"
       >
         <header className="flex flex-col gap-2 text-center">
-          <h1 className="text-2xl font-semibold text-text">
+          <h1 className="text-2xl font-semibold tracking-tight text-text">
             {say('server.email.composeLinkEmail.setUpYourAccount')}
           </h1>
 

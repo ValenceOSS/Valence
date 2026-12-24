@@ -22,7 +22,7 @@ const FinishOnAnotherDevice = ({ name, address }: FinishOnAnotherDeviceProps) =>
 
     <div className="flex w-full flex-wrap items-end justify-between gap-x-16 gap-y-10">
       <div className="flex max-w-2xl flex-col items-start gap-6">
-        <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold text-text">
+        <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
           {say('screens.finishOnAnotherDevice.finishSettingUpOnYourPhone')}
         </h1>
 

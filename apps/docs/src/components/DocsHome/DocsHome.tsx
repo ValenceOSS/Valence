@@ -47,7 +47,7 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
         <DitherGradient isShown isFromTop stops={HERO_STOPS} className="absolute inset-0 -z-10" />
 
         <div className="flex w-full flex-col items-center gap-5 px-6 pb-14 pt-[clamp(9.5rem,11vw,11rem)] text-center sm:px-8 sm:pb-20">
-          <h1 className="max-w-[20ch] text-balance text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold leading-[1.04] text-text">
+          <h1 className="max-w-[20ch] text-balance text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-text">
             Run it, use it, and <span className="text-text/60">build on it</span>
           </h1>
 
@@ -84,7 +84,7 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
         className="flex w-full flex-col gap-8 p-6 sm:p-8"
       >
         <div className="flex flex-col gap-2">
-          <h2 className="text-3xl font-semibold leading-[1.05] text-text sm:text-4xl">
+          <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl">
             Start wherever you are
           </h2>
           <p className="text-[0.9375rem] text-text-muted">
@@ -110,7 +110,7 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
                 className="list-none border-t border-border/50"
               >
                 <article className="flex h-full flex-col gap-3 py-6">
-                  <h3 className="text-xl font-semibold text-text">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em] text-text">
                     <Link to={first.path} className="hover:text-[var(--color-docs-text-accent)]">
                       {section.title}
                     </Link>

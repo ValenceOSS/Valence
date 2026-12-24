@@ -4,7 +4,7 @@ import { UiPropsTable } from '@ValenceLanding/components/UiLibraryPage/component
 import { splitInlineCode } from '@ValenceLanding/components/UiLibraryPage/splitInlineCode';
 import type { UiComponentViewProps } from './UiComponentView.types';
 
-const HEADING = 'text-2xl font-semibold text-text';
+const HEADING = 'text-2xl font-semibold tracking-[-0.02em] text-text';
 
 /**
  * One component in the UI library: its name and what it is for, each of its examples drawn live on a
@@ -22,7 +22,7 @@ const UiComponentView = ({ doc, group, examples }: UiComponentViewProps) => (
         <span className="text-sm text-text-muted">{group}</span>
         <h1
           id="ui-component-name"
-          className="text-3xl font-semibold leading-[1.05] text-text sm:text-4xl"
+          className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl"
         >
           {doc.name}
         </h1>

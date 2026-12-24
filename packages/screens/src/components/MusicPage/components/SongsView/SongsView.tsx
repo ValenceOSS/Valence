@@ -127,7 +127,7 @@ const SongsView = () => {
           MUSIC_LANES.page,
         )}
       >
-        <h2 className="flex shrink-0 items-baseline gap-x-2 text-base font-semibold text-text">
+        <h2 className="flex shrink-0 items-baseline gap-x-2 text-base font-semibold tracking-tight text-text">
           {say('common.songs2')}
           {first === undefined ? null : (
             <span className="hidden text-xs font-normal text-text-muted/70 md:inline">

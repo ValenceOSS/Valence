@@ -63,7 +63,7 @@ const PhoneSignIn = ({ name }: PhoneSignInProps) => {
       <WayInBackground />
 
       <div className="flex w-full max-w-xl flex-col items-start gap-6">
-        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold text-text">
+        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
           {say('screens.phoneSignIn.signInTheApp')}
         </h1>
 

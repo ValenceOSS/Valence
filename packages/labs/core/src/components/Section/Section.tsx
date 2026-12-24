@@ -45,7 +45,7 @@ const Section = ({
             id={heading}
             className={cn(
               'm-0 font-sans text-xs leading-4 font-medium tracking-normal text-muted',
-              shelf && 'text-[20px] leading-7 font-semibold text-text',
+              shelf && 'text-[20px] leading-7 font-semibold tracking-[-0.01em] text-text',
             )}
           >
             {title}

@@ -10,7 +10,7 @@ const SECTION = 'flex flex-col gap-3';
 const TermsPage = () => (
   <ProsePage eyebrow="Last updated 2026" title="Terms">
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">This site</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">This site</h2>
       <p>
         getvalence.app is provided as-is, to tell you about Valence and point you at where to get
         it. There's nothing to sign up for and nothing to agree to just to read it.
@@ -18,7 +18,7 @@ const TermsPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">The software</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">The software</h2>
       <p>
         Valence is free and open source software, licensed under the MIT licence. You may use,
         modify, and distribute it, including commercially, subject to that licence: in short, keep
@@ -27,7 +27,7 @@ const TermsPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">Running it yourself</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">Running it yourself</h2>
       <p>
         Because Valence is self-hosted, you are responsible for the server you run it on, the media
         you point it at, and who you give access to. We have no visibility into, and no
@@ -37,7 +37,9 @@ const TermsPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">Anonymous usage statistics</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">
+        Anonymous usage statistics
+      </h2>
       <p>
         If you turn it on, a Valence server sends us one anonymous report a day: its release, the
         kind of machine and database it runs on, its graphics cards, and banded counts of what its
@@ -58,7 +60,7 @@ const TermsPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">The full licence</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">The full licence</h2>
       <p>
         Read it in full at{' '}
         <Link href={`${VALENCE_REPOSITORY_URL}/blob/main/LICENSE.md`}>LICENSE.md</Link>.

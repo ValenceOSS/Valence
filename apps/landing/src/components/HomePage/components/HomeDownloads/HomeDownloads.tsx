@@ -139,7 +139,7 @@ const HomeDownloads = ({ heading, asked = null }: HomeDownloadsProps) => {
         ))}
 
         {heading === undefined ? null : (
-          <h1 className="text-balance text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold leading-[1.04] text-text">
+          <h1 className="text-balance text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-text">
             {heading}
           </h1>
         )}
@@ -227,7 +227,7 @@ const HomeDownloads = ({ heading, asked = null }: HomeDownloadsProps) => {
               {isDevice ? (
                 <div className="flex flex-col gap-8">
                   <div className="flex flex-col gap-2">
-                    <p className="text-3xl font-semibold text-text sm:text-5xl">
+                    <p className="text-3xl font-semibold tracking-[-0.02em] text-text sm:text-5xl">
                       Valence for {DEVICE_NAMES[kind][deviceSystem]}
                     </p>
                     <p className="max-w-xl text-pretty text-lg text-text-muted">
@@ -265,7 +265,7 @@ const HomeDownloads = ({ heading, asked = null }: HomeDownloadsProps) => {
                 <>
                   <div className="flex flex-col gap-6">
                     <div className="flex flex-col gap-2">
-                      <p className="text-3xl font-semibold text-text sm:text-5xl">
+                      <p className="text-3xl font-semibold tracking-[-0.02em] text-text sm:text-5xl">
                         Valence for {systemName}
                       </p>
                       <p className="text-lg text-text-muted">
@@ -296,7 +296,7 @@ const HomeDownloads = ({ heading, asked = null }: HomeDownloadsProps) => {
               ) : (
                 <>
                   <div className="flex flex-col gap-2">
-                    <p className="text-3xl font-semibold text-text sm:text-5xl">
+                    <p className="text-3xl font-semibold tracking-[-0.02em] text-text sm:text-5xl">
                       A server on {systemName}
                     </p>
                     <p className="max-w-xl text-pretty text-lg text-text-muted">

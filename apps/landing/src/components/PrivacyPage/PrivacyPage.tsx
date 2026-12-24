@@ -11,7 +11,7 @@ const SECTION = 'flex flex-col gap-3';
 const PrivacyPage = () => (
   <ProsePage eyebrow="Last updated October 2026" title="Privacy">
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">What this site is</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">What this site is</h2>
       <p>
         getvalence.app is a static marketing site, hosted on Vercel: it has no accounts, no sign-in
         and nothing of yours to lose. Valence, the software, runs on infrastructure you or your host
@@ -23,7 +23,7 @@ const PrivacyPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">What we collect here</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">What we collect here</h2>
       <p>
         Standard web server logs (the kind any host keeps: IP address, page requested, browser user
         agent) for as long as it takes to notice and fix an outage or an abuse pattern. No cookies
@@ -34,7 +34,9 @@ const PrivacyPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">What loads from other sites</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">
+        What loads from other sites
+      </h2>
       <p>
         Three things, and only where they apply. The UI library's video example shows a YouTube
         video through youtube-nocookie.com, so opening it loads that video from YouTube. The plugins
@@ -45,7 +47,7 @@ const PrivacyPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">The software itself</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">The software itself</h2>
       <p>
         Valence is self-hosted. Once it's running, its data (your library, your profiles, your watch
         history) lives on your own server, under your own control. We never see it and never receive
@@ -54,7 +56,7 @@ const PrivacyPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">
         The anonymous statistics the software sends
       </h2>
       <p>
@@ -93,7 +95,7 @@ const PrivacyPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-xl font-semibold text-text">Questions</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">Questions</h2>
       <p>
         Open an issue on <Link href={VALENCE_REPOSITORY_URL}>the GitHub repository</Link>.
       </p>

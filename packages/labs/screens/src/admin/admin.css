@@ -52,6 +52,7 @@
   align-items: center;
   gap: 8px;
   font: 600 20px/1 var(--display);
+  letter-spacing: -0.02em;
 }
 .sa-brand svg {
   width: 22px;

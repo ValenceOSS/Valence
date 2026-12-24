@@ -23,6 +23,7 @@
   h1,
   h2 {
     font-family: var(--display);
+    letter-spacing: -0.02em;
     line-height: 1.1;
     margin: 0;
   }
@@ -1277,6 +1278,7 @@ table:not(.v-table-grid) {
 .cd-figure b {
   font-size: 28px;
   font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.1;
 }
 .cd-figure span,
