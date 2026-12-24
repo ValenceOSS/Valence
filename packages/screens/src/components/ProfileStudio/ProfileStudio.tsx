@@ -420,6 +420,7 @@ const ProfileStudio = ({
               />
             ) : (
               <GradientTile
+                className="col-span-2 aspect-[2/1]"
                 from={look.theme.from}
                 to={look.theme.to}
                 fromLabel={say('screens.profileStudio.topColour')}
