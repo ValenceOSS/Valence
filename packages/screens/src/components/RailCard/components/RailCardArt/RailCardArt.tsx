@@ -85,6 +85,7 @@ const RailCardArt = ({
           label={say('common.watched')}
           value={Math.round(Math.min(watchedFraction, 1) * 100)}
           thin
+          full
           className="px-[20%]"
         />
       )}

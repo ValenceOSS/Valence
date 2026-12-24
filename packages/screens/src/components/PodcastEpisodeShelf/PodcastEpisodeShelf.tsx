@@ -40,6 +40,7 @@ const PodcastEpisodeShelf = ({ heading, about, episodes }: PodcastEpisodeShelfPr
                     value={Math.min(episode.positionSeconds / episode.durationSeconds, 1)}
                     max={1}
                     thin
+                    full
                     className="absolute inset-x-3 bottom-3"
                   />
                 ) : null}
