@@ -74,7 +74,9 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
         </span>
 
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="truncate text-[0.9375rem] font-semibold text-text">{file.title}</span>
+          <span className="truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-text">
+            {file.title}
+          </span>
           <span className="truncate text-[0.8125rem] text-muted">
             {file.state === 'here'
               ? `${file.quality === 'original' ? say('common.original') : file.quality} · ${formatBytes(file.bytes)}`

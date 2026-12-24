@@ -33,7 +33,8 @@ const PROMISES = [
   },
 ] as const;
 
-const SECTION_TITLE = 'text-balance text-3xl font-semibold leading-[1.05] text-text sm:text-4xl';
+const SECTION_TITLE =
+  'text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl';
 
 /**
  * The official plugins, as the signed catalogue lists them: an opening card with a short word on

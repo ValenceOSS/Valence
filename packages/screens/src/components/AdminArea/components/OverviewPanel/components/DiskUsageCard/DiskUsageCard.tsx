@@ -193,7 +193,7 @@ const DiskUsageCard = ({
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
           <p className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-4xl font-semibold tabular-nums text-text">
+            <span className="text-4xl font-semibold tracking-tight tabular-nums text-text">
               {formatBytes(disk.availableBytes)}
             </span>
             <span className="text-lg text-text-muted">

@@ -57,7 +57,7 @@ const NothingHere = ({
         className={cn(
           isCompact
             ? 'text-sm font-medium text-text-muted'
-            : 'text-2xl font-semibold text-text sm:text-3xl',
+            : 'text-2xl font-semibold tracking-tight text-text sm:text-3xl',
           TITLE_IN_A_CARD,
         )}
       >

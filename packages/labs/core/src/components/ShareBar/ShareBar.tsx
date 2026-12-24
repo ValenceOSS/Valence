@@ -100,7 +100,7 @@ const ShareBar = ({
               <div className="flex min-w-0 flex-col gap-2">
                 {head === null ? null : (
                   <p className="m-0 flex flex-wrap items-baseline [gap:4px_8px]">
-                    <span className="font-sans text-[30px] font-semibold [line-height:1.1] text-text tabular-nums [unicode-bidi:plaintext]">
+                    <span className="font-sans text-[30px] font-semibold [line-height:1.1] tracking-[-0.03em] text-text tabular-nums [unicode-bidi:plaintext]">
                       {head.value}
                     </span>
                     {head.caption === undefined ? null : (

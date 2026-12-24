@@ -98,7 +98,7 @@ const RailCardDetails = ({
       )}
 
       {onOpenShow === undefined || media.seriesTitle === null || media.seriesTitle === undefined ? (
-        <span className="text-xl leading-tight font-semibold text-text">
+        <span className="text-xl leading-tight font-semibold tracking-[-0.02em] text-text">
           {media.seriesTitle ?? media.title}
         </span>
       ) : (
@@ -111,7 +111,7 @@ const RailCardDetails = ({
             event.stopPropagation();
             onOpenShow(media);
           }}
-          className="h-auto self-start p-0 text-start text-xl leading-tight font-semibold text-text underline-offset-4 hover:underline"
+          className="h-auto self-start p-0 text-start text-xl leading-tight font-semibold tracking-[-0.02em] text-text underline-offset-4 hover:underline"
         >
           {media.seriesTitle}
         </Button>

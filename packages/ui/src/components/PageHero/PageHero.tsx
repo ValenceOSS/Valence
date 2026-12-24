@@ -77,8 +77,8 @@ const PageHero = ({
               className={cn(
                 'max-w-[20ch] text-balance leading-[1.04] text-text',
                 isFlat
-                  ? 'text-[clamp(2.25rem,4.5vw,3.75rem)] font-[800]'
-                  : 'text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold',
+                  ? 'text-[clamp(2.25rem,4.5vw,3.75rem)] font-[800] tracking-[-0.04em]'
+                  : 'text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold tracking-[-0.04em]',
               )}
             >
               {lead}

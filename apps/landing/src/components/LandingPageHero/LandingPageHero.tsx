@@ -66,7 +66,7 @@ const LandingPageHero = ({
 
           <motion.h1
             {...arrives}
-            className="max-w-[20ch] text-balance text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold leading-[1.04] text-text"
+            className="max-w-[20ch] text-balance text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-text"
           >
             {lead}
             {accent === undefined ? null : (

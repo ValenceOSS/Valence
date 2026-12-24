@@ -3320,7 +3320,7 @@ const VideoPlayer = ({
     >
       <h2
         data-slot="film-text"
-        className={`min-w-0 flex-1 truncate pt-1.5 text-base font-semibold sm:text-lg ${
+        className={`min-w-0 flex-1 truncate pt-1.5 text-base font-semibold tracking-tight sm:text-lg ${
           isImmersive ? '' : 'text-text'
         }`}
       >

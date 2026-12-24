@@ -15,7 +15,7 @@ const MonogramArt = ({ title }: MonogramArtProps) => (
     <span className="absolute start-[6cqi] top-[6cqi] flex h-[6.5cqi] text-text-muted">
       <Logo isCurrentColour className="h-full" />
     </span>
-    <span className="absolute bottom-[5cqi] start-[7cqi] text-[24cqi] font-semibold leading-none text-text/80">
+    <span className="absolute bottom-[5cqi] start-[7cqi] text-[24cqi] font-semibold leading-none tracking-tighter text-text/80">
       {monogramOf(title)}
     </span>
   </span>

@@ -17,7 +17,7 @@ const PromiseCard = ({ title, text, glyph: Glyph }: PromiseCardProps) => (
       <Glyph size={20} />
     </span>
 
-    <h3 className="text-lg font-semibold text-text">{title}</h3>
+    <h3 className="text-lg font-semibold tracking-[-0.01em] text-text">{title}</h3>
     <p className="max-w-xs text-[0.9375rem] leading-relaxed text-text-muted">{text}</p>
   </div>
 );

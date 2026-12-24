@@ -336,7 +336,7 @@ const MediaCard = ({
                   <span className="text-[0.65rem] font-medium text-on-scrim/60">{eyebrow}</span>
                 )}
 
-                <span className="text-2xl font-semibold leading-tight text-on-scrim sm:text-3xl">
+                <span className="text-2xl font-semibold leading-tight tracking-tight text-on-scrim sm:text-3xl">
                   {title}
                 </span>
                 <span className="font-body text-xs text-on-scrim/70">{subtitle}</span>

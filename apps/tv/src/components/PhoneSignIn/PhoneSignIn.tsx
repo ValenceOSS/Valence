@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     lineHeight: lineFor(tokens.type.hero),
     fontWeight: '700',
     letterSpacing: 12,
-    fontFamily: FONT_FAMILIES.mono,
+    fontFamily: 'Menlo',
   },
   stackedCode: { fontSize: tokens.type.title, lineHeight: lineFor(tokens.type.title) },
   problem: {

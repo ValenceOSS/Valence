@@ -39,8 +39,8 @@ const ProblemCard = ({ icon, headline, reason, said, actions }: ProblemCardProps
             </span>
 
             <div className="flex flex-col gap-1.5">
-              <h1 className="text-xl font-semibold text-text">{headline}</h1>
-              <p className="text-sm leading-relaxed text-muted">{reason}</p>
+              <h1 className="text-xl font-semibold tracking-tight text-text">{headline}</h1>
+              <p className="font-body text-sm leading-relaxed text-muted">{reason}</p>
             </div>
 
             {said === undefined || said === null || said === '' ? null : (

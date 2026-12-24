@@ -193,7 +193,7 @@ const WhoIsWatching = ({
   });
 
   return (
-    <main className="relative isolate flex min-h-svh flex-col overflow-x-clip font-sans px-[clamp(1.5rem,6vw,6rem)] pt-[calc(1.5rem+var(--valence-window-bar))] pb-8 in-data-[valence-desktop=true]:pt-[calc(1rem+var(--valence-window-bar-height))]">
+    <main className="relative isolate flex min-h-svh flex-col overflow-x-clip font-sans [--font-body:var(--font-sans)] [--font-display:var(--font-sans)] [--font-sans:Outfit,ui-sans-serif,system-ui,sans-serif] [--sans:var(--font-sans)] px-[clamp(1.5rem,6vw,6rem)] pt-[calc(1.5rem+var(--valence-window-bar))] pb-8 in-data-[valence-desktop=true]:pt-[calc(1rem+var(--valence-window-bar-height))]">
       <WayInBackground look="spotlight" lights={lit === null ? [] : lightsOfAColour(lit.colour)} />
 
       <section className="my-auto flex w-full flex-col items-center gap-8 py-12">
@@ -335,7 +335,7 @@ const WhoIsWatching = ({
 
               <motion.h1
                 {...rise(0.08)}
-                className="min-w-0 text-3xl leading-tight font-semibold break-words text-text sm:text-4xl"
+                className="min-w-0 text-3xl leading-tight font-semibold tracking-[-0.02em] break-words text-text sm:text-4xl"
               >
                 {step.kind === 'newPin' ? say('screens.whoIsWatching.choosePin') : chosen.name}
               </motion.h1>

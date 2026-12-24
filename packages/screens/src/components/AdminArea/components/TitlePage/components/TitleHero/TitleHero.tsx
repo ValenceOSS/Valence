@@ -67,7 +67,9 @@ const TitleHero = ({
 
           <div className="flex flex-col gap-3">
             <h1 className="flex flex-wrap items-baseline gap-3">
-              <span className="text-3xl font-semibold text-text sm:text-4xl">{title}</span>
+              <span className="text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+                {title}
+              </span>
               {year === null ? null : (
                 <span className="text-xl font-medium text-text-muted sm:text-2xl">{year}</span>
               )}
