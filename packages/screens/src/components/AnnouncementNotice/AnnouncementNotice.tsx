@@ -1,21 +1,19 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { MarkedText } from '@ValenceScreens/components/MarkedText/MarkedText';
-import type { CalloutTone } from '@ValenceUI/Callout.types';
+import type { AlertTone } from '@ValenceLabs/core/components/Alert/Alert.types';
 import type { AnnouncementSeverity } from '@ValenceContracts/schemas/Announcement';
 import type { AnnouncementNoticeProps } from './AnnouncementNotice.types';
 import { say } from '@ValenceI18n/say';
 
 const CLAMP_REMS = 5.5;
 
-const TONES: Readonly<Record<AnnouncementSeverity, CalloutTone>> = {
+const TONES: Readonly<Record<AnnouncementSeverity, AlertTone>> = {
   info: 'quiet',
   warning: 'warning',
-  critical: 'danger',
+  critical: 'error',
 };
 
 /**
@@ -70,32 +68,16 @@ const AnnouncementNotice = ({
   }, [text]);
 
   return (
-    <div className="w-full rounded-xl bg-[var(--frame-panel)] shadow-[var(--shadow-overlay)]">
-      <Callout
+    <div className="w-full rounded-[calc(16px*var(--round))] bg-surface shadow-(--shadow-raise)">
+      <Alert
         title={say('screens.announcementBanner.announcement')}
         tone={TONES[severity]}
-        className="rounded-xl"
         {...(onDismiss === undefined
           ? {}
-          : {
-              action: (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  isIconOnly
-                  label={say('common.dismiss')}
-                  onClick={onDismiss}
-                >
-                  <Icon of={XIcon} size={16} />
-                </Button>
-              ),
-            })}
+          : { action: { label: say('common.dismiss'), onPress: onDismiss } })}
       >
         <span
-          className={cn(
-            'flex flex-col items-start break-words',
-            isPlaceholder && 'text-text-muted',
-          )}
+          className={cn('flex flex-col items-start break-words', isPlaceholder && 'text-muted')}
         >
           <span
             ref={body}
@@ -112,8 +94,8 @@ const AnnouncementNotice = ({
           {isLong ? (
             <Button
               variant="link"
-              size="none"
-              className="mt-1 text-xs"
+              size="xs"
+              className="mt-1"
               onClick={() => {
                 setIsOpen((open) => !open);
               }}
@@ -122,7 +104,7 @@ const AnnouncementNotice = ({
             </Button>
           ) : null}
         </span>
-      </Callout>
+      </Alert>
     </div>
   );
 };

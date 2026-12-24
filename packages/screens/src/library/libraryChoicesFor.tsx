@@ -1,6 +1,6 @@
 import { libraryOptionsFor } from '@ValenceClient/library/libraryOptionsFor';
 import { WHERE_CHOICE } from '@ValenceClient/library/WHERE_CHOICE';
-import type { NavBarChoices } from '@ValenceUI/NavBar.types';
+import type { TabNavChoices } from '@ValenceLabs/core/components/Tabs/Tabs.types';
 import type { Library, LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { LinkedServerFace, ThisServerFace } from '@ValenceContracts/schemas/LinkSharing';
 import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
@@ -56,7 +56,7 @@ const libraryChoicesFor = (
   here: ThisServerFace | null,
   selectedId: string | null,
   onSelect: (libraryId: string | null, place: 'films' | 'shows' | 'read') => void,
-): Partial<Record<'films' | 'shows' | 'read', NavBarChoices>> =>
+): Partial<Record<'films' | 'shows' | 'read', TabNavChoices>> =>
   Object.fromEntries(
     PLACES.flatMap(({ place, kinds, everyLabel, label }) => {
       const held = libraries.filter((library) => kinds.some((kind) => kind === library.kind));
@@ -82,13 +82,13 @@ const libraryChoicesFor = (
               : null;
 
         return {
-          id: option.id,
+          value: option.id,
           label: option.shortLabel,
-          isNested: option.isNested,
+          nested: option.isNested,
           ...(face === null
             ? {}
             : {
-                icon: (
+                face: (
                   <ServerFace
                     name={face.name}
                     colour={face.colour}
@@ -105,10 +105,10 @@ const libraryChoicesFor = (
           {
             label,
             options,
-            selectedId: options.some((option) => option.id === selectedId)
+            value: options.some((option) => option.value === selectedId)
               ? (selectedId ?? EVERY)
               : EVERY,
-            onSelect: (id: string) => {
+            onValueChange: (id: string) => {
               onSelect(id === EVERY ? null : id, place);
             },
           },

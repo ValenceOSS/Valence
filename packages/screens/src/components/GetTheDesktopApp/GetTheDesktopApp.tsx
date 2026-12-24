@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { X as XIcon } from '@keyline-icons/react';
+import { X } from '@keyline-icons/react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Logo } from '@ValenceUI/Logo';
-import { fadeVariants, revealTransition } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
+import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
 import { DESKTOP_APP_ADDRESS } from '@ValenceScreens/desktop/DESKTOP_APP_ADDRESS';
 import { desktopAppOffer } from '@ValenceScreens/desktop/desktopAppOffer';
 import type { GetTheDesktopAppProps } from './GetTheDesktopApp.types';
@@ -85,8 +86,8 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
           transition={revealTransition(prefersReducedMotion, 'heavy')}
           className="fixed end-4 bottom-4 z-40 w-96 pb-[env(safe-area-inset-bottom,0px)]"
         >
-          <div className="valence-card-shell">
-            <div className="valence-card-face valence-card-face--raised flex items-center gap-3 p-3">
+          <Card look="raised" padding="sm">
+            <div className="flex items-center gap-3">
               <span className="flex shrink-0 px-2">
                 <Logo size={28} isSolid />
               </span>
@@ -95,13 +96,13 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
                 <p className="text-sm font-semibold text-text">
                   {say('common.valenceForSystem', { system })}
                 </p>
-                <p className="text-xs text-text-muted">
+                <p className="text-xs text-muted">
                   {say('screens.getTheDesktopApp.itsOwnWindowDownloadsToWatch')}
                 </p>
               </div>
 
               <Button
-                variant="glossy"
+                variant="primary"
                 size="sm"
                 className="shrink-0"
                 onClick={() => {
@@ -112,19 +113,17 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
               </Button>
 
               <Button
-                isIconOnly
                 variant="ghost"
                 size="sm"
+                icon={X}
                 label={say('common.notNow')}
                 onClick={() => {
                   rememberPutAway();
                   setIsPutAway(true);
                 }}
-              >
-                <Icon of={XIcon} size={16} />
-              </Button>
+              />
             </div>
-          </div>
+          </Card>
         </motion.aside>
       ) : null}
     </AnimatePresence>

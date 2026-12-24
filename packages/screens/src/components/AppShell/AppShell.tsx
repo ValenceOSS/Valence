@@ -1,7 +1,6 @@
 import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { useQuery } from '@tanstack/react-query';
-import { Icon } from '@ValenceUI/Icon';
 import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
 import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
 import {
@@ -32,7 +31,6 @@ import {
   Flame as FlameFilledIcon,
   Heart as HeartFilledIcon,
   Home as HomeFilledIcon,
-  Inbox as InboxFilledIcon,
   Laptop as LaptopFilledIcon,
   LogOut as LogOutFilledIcon,
   Plus as PlusFilledIcon,
@@ -44,12 +42,22 @@ import {
 } from '@keyline-icons/react/fill';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMotionValue, useMotionValueEvent } from 'motion/react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { NavBar } from '@ValenceUI/NavBar';
-import { MoodBackground } from '@ValenceUI/MoodBackground';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
+import { DropdownTile } from '@ValenceLabs/core/components/DropdownTile/DropdownTile';
+import { DropdownTiles } from '@ValenceLabs/core/components/DropdownTiles/DropdownTiles';
+import { MoodBackground } from '@ValenceLabs/core/components/MoodBackground/MoodBackground';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { TabNavItem } from '@ValenceLabs/core/components/Tabs/Tabs.types';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
+import { usePageScroll } from '@ValenceScreens/scrolling/usePageScroll';
+import { ShellBar } from './components/ShellBar/ShellBar';
 import { useTheme } from '@ValenceClient/shell/useTheme';
 import { THEME_CHOICES } from '@ValenceScreens/theme/themeChoices';
 import { useMotion } from '@ValenceClient/shell/useMotion';
@@ -58,16 +66,11 @@ import { BROWSE_SECTIONS } from './AppShell.types';
 import { BrandMark } from '@ValenceScreens/components/BrandMark/BrandMark';
 import { ShellHistory } from './components/ShellHistory/ShellHistory';
 import { AccountFace } from '@ValenceScreens/components/AppShell/components/AccountFace/AccountFace';
-import type { ReactNode } from 'react';
-import type { IconGesture } from '@ValenceUI/AnimatedIcon.types';
-import type { NavBarAction, NavBarItem } from '@ValenceUI/NavBar.types';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { AppShellProps, ShellSection } from './AppShell.types';
 import { say } from '@ValenceI18n/say';
 import { DESKTOP_APP_ADDRESS } from '@ValenceScreens/desktop/DESKTOP_APP_ADDRESS';
 import { desktopAppOffer } from '@ValenceScreens/desktop/desktopAppOffer';
-import { usePageScroll } from '@ValenceUI/usePageScroll';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 const HELP_ADDRESS = 'https://docs.getvalence.app/start/faq';
 
@@ -122,49 +125,34 @@ const SURPRISE_LABELS: Record<LibraryKind, string> = {
   audiobooks: say('screens.appShell.somethingToListenTo'),
 };
 
-const SECTION_ICONS: Record<ShellSection, ReactNode> = {
-  home: <Icon of={HomeIcon} size={18} />,
-  shows: <Icon of={TvIcon} size={18} />,
-  films: <Icon of={FilmIcon} size={18} />,
-  live: <Icon of={BroadcastIcon} size={18} />,
-  new: <Icon of={FlameIcon} size={18} />,
-  favourites: <Icon of={HeartIcon} size={18} />,
-  read: <Icon of={BookOpenIcon} size={18} />,
-  music: <Icon of={HeadphonesIcon} size={18} />,
-  requests: <Icon of={CompassIcon} size={18} />,
-  calendar: <Icon of={CalendarIcon} size={18} />,
-  search: <Icon of={SearchIcon} size={18} />,
-  account: <Icon of={CircleUserIcon} size={18} />,
+const SECTION_ICONS: Record<ShellSection, Glyph> = {
+  home: HomeIcon,
+  shows: TvIcon,
+  films: FilmIcon,
+  live: BroadcastIcon,
+  new: FlameIcon,
+  favourites: HeartIcon,
+  read: BookOpenIcon,
+  music: HeadphonesIcon,
+  requests: CompassIcon,
+  calendar: CalendarIcon,
+  search: SearchIcon,
+  account: CircleUserIcon,
 };
 
-const ACTIVE_SECTION_ICONS: Record<ShellSection, ReactNode> = {
-  home: <Icon of={HomeFilledIcon} size={18} />,
-  shows: <Icon of={TvFilledIcon} size={18} />,
-  films: <Icon of={FilmFilledIcon} size={18} />,
-  live: <Icon of={BroadcastFilledIcon} size={18} />,
-  new: <Icon of={FlameFilledIcon} size={18} />,
-  favourites: <Icon of={HeartFilledIcon} size={18} />,
-  read: <Icon of={BookOpenFilledIcon} size={18} />,
-  music: <Icon of={HeadphonesFilledIcon} size={18} />,
-  requests: <Icon of={CompassFilledIcon} size={18} />,
-  calendar: <Icon of={CalendarFilledIcon} size={18} />,
-  search: <Icon of={SearchFilledIcon} size={18} />,
-  account: <Icon of={CircleUserFilledIcon} size={18} />,
-};
-
-const SECTION_GESTURES: Record<ShellSection, IconGesture> = {
-  home: 'settle',
-  shows: 'settle',
-  films: 'settle',
-  live: 'settle',
-  new: 'fill',
-  favourites: 'fill',
-  read: 'settle',
-  music: 'settle',
-  requests: 'settle',
-  calendar: 'settle',
-  search: 'settle',
-  account: 'settle',
+const ACTIVE_SECTION_ICONS: Record<ShellSection, Glyph> = {
+  home: HomeFilledIcon,
+  shows: TvFilledIcon,
+  films: FilmFilledIcon,
+  live: BroadcastFilledIcon,
+  new: FlameFilledIcon,
+  favourites: HeartFilledIcon,
+  read: BookOpenFilledIcon,
+  music: HeadphonesFilledIcon,
+  requests: CompassFilledIcon,
+  calendar: CalendarFilledIcon,
+  search: SearchFilledIcon,
+  account: CircleUserFilledIcon,
 };
 
 const SECTION_LABELS: Record<ShellSection, string> = {
@@ -309,7 +297,7 @@ const AppShell = ({
   const isKids = useIsWatchingKids();
   const showsCalendar = useQuery(aboutQueries.server()).data?.showsCalendar === true && !isKids;
 
-  const places = BROWSE_SECTIONS.filter(
+  const shown = BROWSE_SECTIONS.filter(
     (id) =>
       (stocked === undefined || !STOCKED_ONLY.has(id) || stocked.includes(id)) &&
       ((id !== 'requests' && id !== 'calendar') || mayRequest) &&
@@ -317,7 +305,7 @@ const AppShell = ({
   );
 
   const hrefOf = useHrefOf();
-  const items: NavBarItem[] = places.map((id) => {
+  const places: TabNavItem[] = shown.map((id) => {
     const choices =
       id === 'films' || id === 'shows' || id === 'read'
         ? libraryChoices[id]
@@ -326,311 +314,274 @@ const AppShell = ({
           : undefined;
 
     return {
-      id,
+      value: id,
       label: SECTION_LABELS[id],
       icon: SECTION_ICONS[id],
       activeIcon: ACTIVE_SECTION_ICONS[id],
-      gesture: SECTION_GESTURES[id],
+      href: hrefOf === null ? `#${id}` : hrefOf({ ...NOTHING_OPEN, section: id }),
       ...(choices === undefined ? {} : { choices }),
-      ...(hrefOf === null ? {} : { href: hrefOf({ ...NOTHING_OPEN, section: id }) }),
     };
   });
 
   const face =
-    avatar === undefined ? (
-      <Icon of={CircleUserIcon} size={22} />
-    ) : (
+    avatar === undefined ? null : (
       <AccountFace avatar={avatar} {...(accountName === undefined ? {} : { name: accountName })} />
     );
 
-  const actions: NavBarAction[] = [
-    ...(onOpenDownloads === undefined
-      ? []
-      : [
-          {
-            id: 'downloads',
-            label: say('common.downloads'),
-            icon: <Icon of={DownloadFilledIcon} size={22} />,
-            activeIcon: <Icon of={DownloadFilledIcon} size={22} />,
-            gesture: 'settle' as const,
-            isCurrent: isDownloadsOpen,
-            onSelect: onOpenDownloads,
-          },
-        ]),
-    {
-      id: 'search',
-      label: say('common.search'),
-      icon: <Icon of={SearchFilledIcon} size={20} />,
-      activeIcon: <Icon of={SearchIcon} size={20} />,
-      gesture: 'settle' as const,
-      isCurrent: isSearchOpen,
-      onSelect: onOpenSearch,
-    },
-    ...(onSurprise === undefined
-      ? []
-      : [
-          {
-            id: 'surprise',
-            label: say('screens.appShell.randomiser'),
-            icon: <Icon of={Dice5FilledIcon} size={20} />,
-            gesture: 'tumble' as const,
-            ...(kinds.length > 1
-              ? {
-                  control: (
-                    <ActionMenu
-                      label={say('screens.appShell.chooseSomethingAtRandom')}
-                      align="center"
-                      look="face"
-                      className="size-8.5 coarse:size-11"
-                      trigger={<Icon of={Dice5FilledIcon} size={20} />}
-                      groups={[
-                        {
-                          items: [
-                            {
-                              id: 'anything',
-                              label: say('common.anything'),
-                              onChoose: () => {
-                                onSurprise();
-                              },
-                            },
-                            ...kinds.map((kind) => ({
-                              id: kind,
-                              label: SURPRISE_LABELS[kind],
-                              onChoose: () => {
-                                onSurprise(kind);
-                              },
-                            })),
-                          ],
-                        },
-                      ]}
-                    />
-                  ),
-                }
-              : {
-                  onSelect: () => {
-                    onSurprise();
-                  },
-                }),
-          },
-        ]),
-    ...(onOpenWall === undefined
-      ? []
-      : [
-          {
-            id: 'wall',
-            label: say('screens.posterWall.label'),
-            icon: <Icon of={FullscreenFilledIcon} size={20} />,
-            gesture: 'settle' as const,
-            isCurrent: isWallOpen,
-            onSelect: onOpenWall,
-          },
-        ]),
-    ...(notifications === undefined
-      ? []
-      : [
-          {
-            id: 'notifications',
-            label: say('common.notifications'),
-            icon: <Icon of={InboxFilledIcon} size={20} />,
-            control: notifications,
-          },
-        ]),
-    {
-      id: 'account',
-      label: say('common.account'),
-      icon: face,
-      arrivesOnItsOwn: avatar !== undefined,
-      gesture: avatar === undefined ? ('settle' as const) : ('none' as const),
-      isCurrent: isAccountOpen,
-      control: (
-        <ActionMenu
-          label={say('common.account')}
-          align="end"
-          look={accountName === undefined ? 'face' : 'pill'}
-          trigger={face}
-          areGroupsCards
-          groups={[
-            ...(profiles.length < 2 && (profiles.length === 0 || onAddProfile === undefined)
-              ? []
-              : [
-                  {
-                    look: 'tiles' as const,
-                    items: [
-                      ...profiles.map((profile) => ({
-                        id: `profile-${profile.id}`,
-                        label: profile.name,
-                        icon: profile.face,
-                        isCurrent: profile.isCurrent,
-                        onChoose: () => {
-                          if (!profile.isCurrent) {
-                            onChooseProfile?.(profile.id);
-                          }
-                        },
-                      })),
-                      ...(profiles.length === 0 || onAddProfile === undefined
-                        ? []
-                        : Array.from(
-                            { length: Math.max(0, TILES_AT_LEAST - profiles.length) },
-                            (_, at) => ({
-                              id: `new-profile-${String(at)}`,
-                              label: say('screens.appShell.newProfile'),
-                              icon: (
-                                <span className="flex size-full items-center justify-center rounded-full bg-subtle text-text-muted">
-                                  <Icon of={PlusFilledIcon} size={18} />
-                                </span>
-                              ),
-                              onChoose: onAddProfile,
-                            }),
-                          )),
-                    ],
-                  },
-                ]),
-            ...(onManageProfiles === undefined
-              ? []
-              : [
-                  {
-                    items: [
-                      {
-                        id: 'manage-profiles',
-                        label: say('screens.appShell.manageProfiles'),
-                        icon: <Icon of={UserCogFilledIcon} size={16} />,
-                        onChoose: onManageProfiles,
-                      },
-                    ],
-                  },
-                ]),
-            ...[
-              [
-                ...(onOpenFavourites === undefined
-                  ? []
-                  : [
-                      {
-                        id: 'favourites',
-                        label: say('common.favourites'),
-                        icon: <Icon of={HeartFilledIcon} size={16} />,
-                        onChoose: onOpenFavourites,
-                      },
-                    ]),
-                ...(mayRequest && onOpenMyRequests !== undefined
-                  ? [
-                      {
-                        id: 'my-requests',
-                        label: say('screens.appShell.myRequests'),
-                        icon: <Icon of={CompassFilledIcon} size={16} />,
-                        onChoose: onOpenMyRequests,
-                      },
-                    ]
-                  : []),
-              ],
-              [
-                {
-                  id: 'account',
-                  label: isOwnersProfile
-                    ? say('screens.appShell.myAccount')
-                    : say('screens.appShell.myProfile'),
-                  icon: <Icon of={CircleUserFilledIcon} size={16} />,
-                  onChoose: onOpenAccount,
-                },
-                ...(isAdministrator
-                  ? [
-                      {
-                        id: 'admin',
-                        label: say('screens.accountDialog.admin'),
-                        icon: <Icon of={SettingsFilledIcon} size={16} />,
-                        onChoose: onOpenAdmin,
-                      },
-                    ]
-                  : []),
-                ...(isKids
-                  ? []
-                  : [
-                      {
-                        id: 'help',
-                        label: say('common.help'),
-                        icon: <Icon of={CircleQuestionFilledIcon} size={16} />,
-                        onChoose: () => {
-                          window.open(HELP_ADDRESS, '_blank', 'noopener,noreferrer');
-                        },
-                      },
-                    ]),
-                ...(desktopApp === null || isKids
-                  ? []
-                  : [
-                      {
-                        id: 'desktop-app',
-                        label: say('screens.appShell.getValenceForSystem', { system: desktopApp }),
-                        icon: <Icon of={LaptopFilledIcon} size={16} />,
-                        onChoose: () => {
-                          window.open(DESKTOP_APP_ADDRESS, '_blank', 'noopener,noreferrer');
-                        },
-                      },
-                    ]),
-              ],
-            ]
-              .filter((items) => items.length > 0)
-              .map((items) => ({ items })),
-            {
-              name: say('common.theme'),
-              items: [],
-              control: (
-                <SegmentedRow
-                  label={say('common.theme')}
-                  size="sm"
-                  tone="card"
-                  items={THEME_CHOICES.map((choice) => ({ id: choice.id, label: choice.label }))}
-                  value={theme}
-                  onSelect={(id) => {
-                    const chosen = THEME_CHOICES.find((choice) => choice.id === id);
+  const hasProfiles = profiles.length >= 2 || (profiles.length > 0 && onAddProfile !== undefined);
 
-                    if (chosen !== undefined) {
-                      choose(chosen.id);
-                    }
-                  }}
-                  fills
-                />
-              ),
-            },
-            {
-              name: say('common.movement'),
-              items: [],
-              control: (
-                <SegmentedRow
-                  label={say('common.movement')}
-                  size="sm"
-                  tone="card"
-                  items={MOTION_CHOICES.map((choice) => ({ id: choice.id, label: choice.label }))}
-                  value={movement}
-                  onSelect={(id) => {
-                    const chosen = MOTION_CHOICES.find((choice) => choice.id === id);
-
-                    if (chosen !== undefined) {
-                      chooseMovement(chosen.id);
-                    }
-                  }}
-                  fills
-                />
-              ),
-            },
-            ...(onSignOut === undefined
-              ? []
-              : [
-                  {
-                    items: [
-                      {
-                        id: 'sign-out',
-                        label: say('common.signOut'),
-                        icon: <Icon of={LogOutFilledIcon} size={16} />,
-                        isDestructive: true,
-                        onChoose: onSignOut,
-                      },
-                    ],
-                  },
-                ]),
-          ]}
-        />
-      ),
-    },
+  const goings = [
+    ...(onOpenFavourites === undefined
+      ? []
+      : [
+          <DropdownItem key="favourites" icon={HeartFilledIcon} onClick={onOpenFavourites}>
+            {say('common.favourites')}
+          </DropdownItem>,
+        ]),
+    ...(mayRequest && onOpenMyRequests !== undefined
+      ? [
+          <DropdownItem key="my-requests" icon={CompassFilledIcon} onClick={onOpenMyRequests}>
+            {say('screens.appShell.myRequests')}
+          </DropdownItem>,
+        ]
+      : []),
   ];
+
+  const pickTheme = (id: string) => {
+    const chosen = THEME_CHOICES.find((choice) => choice.id === id);
+
+    if (chosen !== undefined) {
+      choose(chosen.id);
+    }
+  };
+
+  const pickMovement = (id: string) => {
+    const chosen = MOTION_CHOICES.find((choice) => choice.id === id);
+
+    if (chosen !== undefined) {
+      chooseMovement(chosen.id);
+    }
+  };
+
+  const accountMenu = (
+    <ButtonMenu align="end">
+      {hasProfiles ? (
+        <DropdownTiles label={say('common.profiles')}>
+          {profiles.map((profile) => (
+            <DropdownTile
+              key={profile.id}
+              face={profile.face}
+              current={profile.isCurrent}
+              onClick={() => {
+                if (!profile.isCurrent) {
+                  onChooseProfile?.(profile.id);
+                }
+              }}
+            >
+              {profile.name}
+            </DropdownTile>
+          ))}
+
+          {onAddProfile === undefined
+            ? null
+            : Array.from({ length: Math.max(0, TILES_AT_LEAST - profiles.length) }, (_, at) => (
+                <DropdownTile
+                  key={`new-profile-${String(at)}`}
+                  face={
+                    <span className="flex size-full items-center justify-center rounded-full bg-raised text-muted">
+                      <Icon of={PlusFilledIcon} size={18} />
+                    </span>
+                  }
+                  onClick={onAddProfile}
+                >
+                  {say('screens.appShell.newProfile')}
+                </DropdownTile>
+              ))}
+        </DropdownTiles>
+      ) : null}
+
+      {onManageProfiles === undefined ? null : (
+        <DropdownGroup look="card">
+          <DropdownItem icon={UserCogFilledIcon} onClick={onManageProfiles}>
+            {say('screens.appShell.manageProfiles')}
+          </DropdownItem>
+        </DropdownGroup>
+      )}
+
+      {goings.length === 0 ? null : <DropdownGroup look="card">{goings}</DropdownGroup>}
+
+      <DropdownGroup look="card">
+        <DropdownItem icon={CircleUserFilledIcon} onClick={onOpenAccount}>
+          {isOwnersProfile ? say('screens.appShell.myAccount') : say('screens.appShell.myProfile')}
+        </DropdownItem>
+
+        {isAdministrator ? (
+          <DropdownItem icon={SettingsFilledIcon} onClick={onOpenAdmin}>
+            {say('screens.accountDialog.admin')}
+          </DropdownItem>
+        ) : null}
+
+        {isKids ? null : (
+          <DropdownItem
+            icon={CircleQuestionFilledIcon}
+            onClick={() => {
+              window.open(HELP_ADDRESS, '_blank', 'noopener,noreferrer');
+            }}
+          >
+            {say('common.help')}
+          </DropdownItem>
+        )}
+
+        {desktopApp === null || isKids ? null : (
+          <DropdownItem
+            icon={LaptopFilledIcon}
+            onClick={() => {
+              window.open(DESKTOP_APP_ADDRESS, '_blank', 'noopener,noreferrer');
+            }}
+          >
+            {say('screens.appShell.getValenceForSystem', { system: desktopApp })}
+          </DropdownItem>
+        )}
+      </DropdownGroup>
+
+      <DropdownGroup look="loose" label={say('common.theme')}>
+        <ToggleGroup
+          label={say('common.theme')}
+          tone="card"
+          fill
+          value={theme}
+          onValueChange={pickTheme}
+        >
+          {THEME_CHOICES.map((choice) => (
+            <Toggle key={choice.id} value={choice.id}>
+              {choice.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </DropdownGroup>
+
+      <DropdownGroup look="loose" label={say('common.movement')}>
+        <ToggleGroup
+          label={say('common.movement')}
+          tone="card"
+          fill
+          value={movement}
+          onValueChange={pickMovement}
+        >
+          {MOTION_CHOICES.map((choice) => (
+            <Toggle key={choice.id} value={choice.id}>
+              {choice.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </DropdownGroup>
+
+      {onSignOut === undefined ? null : (
+        <DropdownGroup look="card">
+          <DropdownItem icon={LogOutFilledIcon} tone="error" onClick={onSignOut}>
+            {say('common.signOut')}
+          </DropdownItem>
+        </DropdownGroup>
+      )}
+    </ButtonMenu>
+  );
+
+  const tools = (
+    <>
+      {onOpenDownloads === undefined ? null : (
+        <Button
+          variant="ghost"
+          icon={DownloadFilledIcon}
+          label={say('common.downloads')}
+          aria-current={isDownloadsOpen === true ? 'page' : undefined}
+          onClick={onOpenDownloads}
+        />
+      )}
+
+      <Button
+        variant="ghost"
+        icon={isSearchOpen === true ? SearchIcon : SearchFilledIcon}
+        label={say('common.search')}
+        aria-current={isSearchOpen === true ? 'page' : undefined}
+        onClick={onOpenSearch}
+      />
+
+      {onSurprise === undefined ? null : kinds.length > 1 ? (
+        <Button
+          variant="ghost"
+          icon={Dice5FilledIcon}
+          label={say('screens.appShell.chooseSomethingAtRandom')}
+        >
+          <ButtonMenu align="center">
+            <DropdownGroup>
+              <DropdownItem
+                onClick={() => {
+                  onSurprise();
+                }}
+              >
+                {say('common.anything')}
+              </DropdownItem>
+
+              {kinds.map((kind) => (
+                <DropdownItem
+                  key={kind}
+                  onClick={() => {
+                    onSurprise(kind);
+                  }}
+                >
+                  {SURPRISE_LABELS[kind]}
+                </DropdownItem>
+              ))}
+            </DropdownGroup>
+          </ButtonMenu>
+        </Button>
+      ) : (
+        <Button
+          variant="ghost"
+          icon={Dice5FilledIcon}
+          label={say('screens.appShell.randomiser')}
+          onClick={() => {
+            onSurprise();
+          }}
+        />
+      )}
+
+      {onOpenWall === undefined ? null : (
+        <Button
+          variant="ghost"
+          icon={FullscreenFilledIcon}
+          label={say('screens.posterWall.label')}
+          aria-current={isWallOpen ? 'page' : undefined}
+          onClick={onOpenWall}
+        />
+      )}
+
+      {notifications}
+
+      {face === null ? (
+        <Button
+          variant="ghost"
+          icon={CircleUserIcon}
+          label={say('common.account')}
+          aria-current={isAccountOpen === true ? 'page' : undefined}
+        >
+          {accountMenu}
+        </Button>
+      ) : (
+        <Button
+          variant="ghost"
+          shape="pill"
+          aria-label={say('common.account')}
+          tooltip={false}
+          aria-current={isAccountOpen === true ? 'page' : undefined}
+          className="ms-1 px-1"
+        >
+          {face}
+          {accountMenu}
+        </Button>
+      )}
+    </>
+  );
 
   return (
     <div
@@ -643,18 +594,17 @@ const AppShell = ({
       {background}
 
       <div>
-        <NavBar
+        <ShellBar
           brand={
             <span className="flex items-center gap-3">
               <Button
-                variant="bare"
-                size="none"
-                label={say('screens.appShell.valenceBackToTheStart')}
-                hasTooltip={false}
+                variant="plain"
+                aria-label={say('screens.appShell.valenceBackToTheStart')}
+                tooltip={false}
                 onClick={() => {
                   onSectionChange('home');
                 }}
-                className="flex items-center rounded-md coarse:min-h-11"
+                className="h-auto px-0 coarse:min-h-11"
               >
                 <BrandMark hasMark={hasMark} marksPlace={MARKS_PLACE} />
               </Button>
@@ -662,9 +612,9 @@ const AppShell = ({
             </span>
           }
           solidity={solidity}
-          items={items}
-          selectedId={section}
-          actions={actions}
+          places={places}
+          section={section}
+          tools={tools}
           onSelect={(id) => {
             const chosen = BROWSE_SECTIONS.find((candidate) => candidate === id);
 

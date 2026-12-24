@@ -23,7 +23,7 @@ describe('libraryChoicesFor', () => {
       vi.fn(),
     );
 
-    expect(choices.films?.options.map((option) => option.id)).toEqual(['all', 'a', 'b']);
+    expect(choices.films?.options.map((option) => option.value)).toEqual(['all', 'a', 'b']);
     expect(choices.shows).toBeUndefined();
   });
 
@@ -36,17 +36,15 @@ describe('libraryChoicesFor', () => {
       vi.fn(),
     );
 
-    expect(choices.shows?.options.map((option) => option.id)).toEqual(['all', 'a', 'b']);
+    expect(choices.shows?.options.map((option) => option.value)).toEqual(['all', 'a', 'b']);
   });
 
   it('marks the library the address names, and all of them otherwise', () => {
     const libraries = [library('a', 'movies'), library('b', 'movies')];
 
-    expect(libraryChoicesFor(libraries, [], null, 'b', vi.fn()).films?.selectedId).toBe('b');
-    expect(libraryChoicesFor(libraries, [], null, null, vi.fn()).films?.selectedId).toBe('all');
-    expect(libraryChoicesFor(libraries, [], null, 'elsewhere', vi.fn()).films?.selectedId).toBe(
-      'all',
-    );
+    expect(libraryChoicesFor(libraries, [], null, 'b', vi.fn()).films?.value).toBe('b');
+    expect(libraryChoicesFor(libraries, [], null, null, vi.fn()).films?.value).toBe('all');
+    expect(libraryChoicesFor(libraries, [], null, 'elsewhere', vi.fn()).films?.value).toBe('all');
   });
 
   it('reports all of them as null, and one library by its id, with the place it was chosen for', () => {
@@ -59,8 +57,8 @@ describe('libraryChoicesFor', () => {
       onSelect,
     );
 
-    choices.shows?.onSelect('b');
-    choices.shows?.onSelect('all');
+    choices.shows?.onValueChange('b');
+    choices.shows?.onValueChange('all');
 
     expect(onSelect).toHaveBeenNthCalledWith(1, 'b', 'shows');
     expect(onSelect).toHaveBeenNthCalledWith(2, null, 'shows');
@@ -81,7 +79,7 @@ describe('libraryChoicesFor', () => {
       'a',
       'b',
     ]);
-    expect(choices.read?.selectedId).toBe('b');
+    expect(choices.read?.value).toBe('b');
     expect(choices.films).toBeUndefined();
   });
 
@@ -105,7 +103,7 @@ describe('libraryChoicesFor', () => {
       vi.fn(),
     );
 
-    expect(choices.films?.options.map((option) => [option.label, option.isNested])).toEqual([
+    expect(choices.films?.options.map((option) => [option.label, option.nested])).toEqual([
       ['Everywhere', false],
       ['This server', false],
       ['a', true],
@@ -113,7 +111,7 @@ describe('libraryChoicesFor', () => {
       ['Films', false],
       ['Cinema', true],
     ]);
-    expect(choices.films?.selectedId).toBe(`from:${films.id}`);
+    expect(choices.films?.value).toBe(`from:${films.id}`);
   });
 
   it('shows each server by its face, and no library by one', () => {
@@ -130,7 +128,7 @@ describe('libraryChoicesFor', () => {
       vi.fn(),
     );
 
-    expect(choices.films?.options.map((option) => option.icon !== undefined)).toEqual([
+    expect(choices.films?.options.map((option) => option.face !== undefined)).toEqual([
       false,
       true,
       false,
@@ -150,6 +148,6 @@ describe('libraryChoicesFor', () => {
       vi.fn(),
     );
 
-    expect(choices.films?.options.find((option) => option.id === 'here')?.icon).toBeUndefined();
+    expect(choices.films?.options.find((option) => option.value === 'here')?.face).toBeUndefined();
   });
 });

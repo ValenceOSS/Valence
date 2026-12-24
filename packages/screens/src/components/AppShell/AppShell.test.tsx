@@ -5,15 +5,15 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { chosenTheme } from '@ValenceClient/shell/theme';
 import { chosenMotion } from '@ValenceClient/shell/motion';
-import { MoodBackground } from '@ValenceUI/MoodBackground';
-import type { MoodBackgroundProps } from '@ValenceUI/MoodBackground.types';
+import { MoodBackground } from '@ValenceLabs/core/components/MoodBackground/MoodBackground';
+import type { MoodBackgroundProps } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
 import { AppShell } from './AppShell';
 
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import type { AppShellProps } from './AppShell.types';
 
-vi.mock('@ValenceUI/MoodBackground', () => ({
+vi.mock('@ValenceLabs/core/components/MoodBackground/MoodBackground', () => ({
   MoodBackground: ({ lights = [] }: MoodBackgroundProps) => (
     <div data-testid="mood" data-first-light={lights[0]?.color ?? ''} />
   ),
@@ -82,20 +82,20 @@ describe('AppShell', () => {
         films: {
           label: 'Film library',
           options: [
-            { id: 'all', label: 'All film libraries' },
-            { id: 'lib-4k', label: '4K' },
+            { value: 'all', label: 'All film libraries' },
+            { value: 'lib-4k', label: '4K' },
           ],
-          selectedId: 'all',
-          onSelect,
+          value: 'all',
+          onValueChange: onSelect,
         },
       },
     });
 
-    await user.click(screen.getByRole('button', { name: 'Film library' }));
+    await user.click(screen.getByRole('button', { name: 'Films' }));
     await user.click(await screen.findByRole('menuitemradio', { name: /4K/ }));
 
     expect(onSelect).toHaveBeenCalledWith('lib-4k');
-    expect(screen.queryByRole('button', { name: 'Programme library' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Shows' })).not.toBeInTheDocument();
   });
 
   it('leaves nothing to scroll around a section that fills the window', () => {
@@ -130,8 +130,10 @@ describe('AppShell', () => {
   it('offers the few places worth going', () => {
     draw();
 
-    for (const section of ['Home', 'Search', 'Account']) {
-      expect(screen.getByRole('button', { name: section })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
+
+    for (const tool of ['Search', 'Account']) {
+      expect(screen.getByRole('button', { name: tool })).toBeInTheDocument();
     }
   });
 
@@ -307,37 +309,30 @@ describe('AppShell', () => {
   it('lights the face while the account is open, since no section is current then', () => {
     draw({ isAccountOpen: true });
 
-    expect(
-      screen.getByRole('button', { name: 'Account' }).closest('[data-highlight="account"]'),
-    ).toHaveClass('text-text');
+    expect(screen.getByRole('button', { name: 'Account' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('leaves the face unlit while neither dialog is open', () => {
     draw();
 
-    expect(
-      screen
-        .getByRole('button', { name: 'Account' })
-        .closest('[data-highlight="account"]')
-        ?.querySelector('[data-mark]'),
-    ).toBeNull();
+    expect(screen.getByRole('button', { name: 'Account' })).not.toHaveAttribute('aria-current');
   });
 
-  it('changes the theme from a row of tabs in the menu on the face, marking the one in force', async () => {
+  it('changes the theme from a row of segments in the menu on the face, marking the one in force', async () => {
     const user = userEvent.setup();
 
     draw();
 
     await user.click(screen.getByRole('button', { name: 'Account' }));
 
-    const theme = await screen.findByRole('group', { name: 'Theme' });
+    const [theme] = (await screen.findAllByRole('group', { name: 'Theme' })).slice(-1);
 
-    expect(within(theme).getByRole('button', { name: 'System' })).toHaveAttribute(
+    expect(within(theme ?? document.body).getByRole('button', { name: 'System' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
 
-    await user.click(within(theme).getByRole('button', { name: 'Dark' }));
+    await user.click(within(theme ?? document.body).getByRole('button', { name: 'Dark' }));
 
     expect(chosenTheme()).toBe('dark');
   });
@@ -349,9 +344,9 @@ describe('AppShell', () => {
 
     await user.click(screen.getByRole('button', { name: 'Account' }));
 
-    const movement = await screen.findByRole('group', { name: 'Movement' });
+    const [movement] = (await screen.findAllByRole('group', { name: 'Movement' })).slice(-1);
 
-    await user.click(within(movement).getByRole('button', { name: 'Reduced' }));
+    await user.click(within(movement ?? document.body).getByRole('button', { name: 'Reduced' }));
 
     expect(chosenMotion()).toBe('reduced');
   });
@@ -443,7 +438,7 @@ describe('AppShell', () => {
 
     const account = screen.getByRole('button', { name: 'Account' });
 
-    expect(account).toHaveClass('rounded-full');
+    expect(account).toHaveAttribute('data-shape', 'pill');
     expect(account).toHaveTextContent('Marques');
   });
 
@@ -525,13 +520,16 @@ describe('AppShell', () => {
   });
 });
 
+const inTheBar = (name: string): HTMLElement | null => {
+  const bar = within(screen.getByRole('navigation', { name: 'Sections' }));
+
+  return bar.queryByRole('link', { name }) ?? bar.queryByRole('button', { name });
+};
+
 describe('the places the bar offers', () => {
   const offered = (): string[] =>
     ['Home', 'Shows', 'Films', 'Books', 'New & Popular', 'Favourites'].filter(
-      (name) =>
-        within(screen.getByRole('navigation', { name: 'Sections' })).queryByRole('button', {
-          name,
-        }) !== null,
+      (name) => inTheBar(name) !== null,
     );
 
   afterEach(() => {
@@ -560,12 +558,7 @@ describe('the places the bar offers', () => {
     showsTheCalendar();
 
     const asking = (): string[] =>
-      ['Explore', 'Calendar'].filter(
-        (name) =>
-          within(screen.getByRole('navigation', { name: 'Sections' })).queryByRole('button', {
-            name,
-          }) !== null,
-      );
+      ['Explore', 'Calendar'].filter((name) => inTheBar(name) !== null);
     const { props, view } = draw();
 
     expect(asking()).toEqual([]);
@@ -586,15 +579,11 @@ describe('the places the bar offers', () => {
     draw({ mayRequest: true });
 
     expect(
-      await within(screen.getByRole('navigation', { name: 'Sections' })).findByRole('button', {
+      await within(screen.getByRole('navigation', { name: 'Sections' })).findByRole('link', {
         name: 'Explore',
       }),
     ).toBeInTheDocument();
-    expect(
-      within(screen.getByRole('navigation', { name: 'Sections' })).queryByRole('button', {
-        name: 'Calendar',
-      }),
-    ).not.toBeInTheDocument();
+    expect(inTheBar('Calendar')).not.toBeInTheDocument();
   });
 
   it('goes to the calendar from the bar', async () => {
@@ -605,7 +594,7 @@ describe('the places the bar offers', () => {
     const { props } = draw({ mayRequest: true });
 
     await user.click(
-      await within(screen.getByRole('navigation', { name: 'Sections' })).findByRole('button', {
+      await within(screen.getByRole('navigation', { name: 'Sections' })).findByRole('link', {
         name: 'Calendar',
       }),
     );

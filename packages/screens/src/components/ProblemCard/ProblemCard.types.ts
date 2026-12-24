@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
 
 type ProblemCardProps = {
   icon: IconGlyph;

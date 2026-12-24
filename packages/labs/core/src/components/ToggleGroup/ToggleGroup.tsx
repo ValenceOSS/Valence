@@ -10,13 +10,14 @@ import { toggleGroupStyles } from './toggleGroupStyles';
 const listOf = (v: string | readonly string[] | undefined): string[] =>
   v === undefined ? [] : typeof v === 'string' ? [v] : [...v];
 
-/** A row of toggles: a segmented control where exactly one is chosen, or a set of tools that each switch on and off. */
+/** A row of toggles: a segmented control where exactly one is chosen, or a set of tools that each switch on and off. The card tone sinks a segmented row into a darker track with a grey pick, for one that sits in a menu. */
 const ToggleGroup = (props: ToggleGroupProps) => {
   const {
     label,
     look = 'segmented',
     size = 'md',
     fill = false,
+    tone,
     disabled,
     className,
     children,
@@ -41,6 +42,7 @@ const ToggleGroup = (props: ToggleGroupProps) => {
         data-look={look}
         data-size={size}
         data-fill={fill || undefined}
+        data-tone={tone}
         multiple={props.multiple ?? false}
         value={value}
         onValueChange={change}

@@ -33,8 +33,8 @@ describe('WindowControls', () => {
   it('lights close red under the pointer, as the system’s own does', () => {
     render(<WindowControls isMaximised={false} {...handlers()} />);
 
-    expect(screen.getByRole('button', { name: 'Close' })).toHaveClass('hover:bg-danger');
-    expect(screen.getByRole('button', { name: 'Minimise' })).not.toHaveClass('hover:bg-danger');
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveClass('hover:bg-error');
+    expect(screen.getByRole('button', { name: 'Minimise' })).not.toHaveClass('hover:bg-error');
   });
 
   it('draws the square smaller than the cross, since it fills more of its grid, and holds each size against the button’s own', () => {

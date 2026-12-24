@@ -1,4 +1,4 @@
-import { reloadOnceForNewCode } from '@ValenceUI/reloadOnceForNewCode';
+import { reloadOnceForNewCode } from '@ValenceLabs/core/functions/reloadOnceForNewCode';
 
 /**
  * Reloads a page whose code was replaced by a new release while it was open, once, when part of the

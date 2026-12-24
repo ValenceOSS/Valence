@@ -12,15 +12,13 @@ describe('requestsChoicesFor', () => {
   });
 
   it('marks the view the address is showing', () => {
-    expect(requestsChoicesFor('series:trending', vi.fn(), EVERY_KIND).selectedId).toBe(
-      'series:popular',
-    );
+    expect(requestsChoicesFor('series:trending', vi.fn(), EVERY_KIND).value).toBe('series:popular');
   });
 
   it('asks for no view at all when Discover is chosen', () => {
     const onSelect = vi.fn();
 
-    requestsChoicesFor('music', onSelect, EVERY_KIND).onSelect('discover');
+    requestsChoicesFor('music', onSelect, EVERY_KIND).onValueChange('discover');
 
     expect(onSelect).toHaveBeenCalledWith(null);
   });
@@ -36,7 +34,7 @@ describe('requestsChoicesFor', () => {
   it('passes any other view on as it is', () => {
     const onSelect = vi.fn();
 
-    requestsChoicesFor(null, onSelect, EVERY_KIND).onSelect('books');
+    requestsChoicesFor(null, onSelect, EVERY_KIND).onValueChange('books');
 
     expect(onSelect).toHaveBeenCalledWith('books');
   });

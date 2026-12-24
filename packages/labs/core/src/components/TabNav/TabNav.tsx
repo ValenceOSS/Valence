@@ -17,13 +17,14 @@ import { toggleGroupStyles } from '@ValenceLabs/core/components/ToggleGroup/togg
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 
-/** The places across the top of the app: a capsule whose mark follows the pointer and settles back on the current place, or a bar whose raised pill sits on the current place. A place can carry a badge and open a menu of its pages. */
+/** The places across the top of the app: a capsule whose mark follows the pointer and settles back on the current place, or a bar whose raised pill sits on the current place. Its corners are rounded, or fully round as a pill. A place can carry a badge and open a menu of its pages. */
 const TabNav = ({
   label,
   items,
   value,
   onNavigate,
   look = 'capsule',
+  shape = 'rounded',
   defaultMenu,
   className,
 }: TabNavProps) => {
@@ -73,7 +74,10 @@ const TabNav = ({
             >
               {options.map((o) => (
                 <DropdownRadioItem key={o.value} value={o.value}>
-                  {o.label}
+                  <span className={cn('flex items-center gap-2', o.nested ? 'ps-4' : '')}>
+                    {o.face}
+                    {o.label}
+                  </span>
                 </DropdownRadioItem>
               ))}
             </DropdownRadioGroup>
@@ -94,11 +98,12 @@ const TabNav = ({
       aria-label={label}
       className={cn(
         toggleGroupStyles(),
-        'v-tab-nav [backdrop-filter:blur(24px)_saturate(1.5)] [&:has([data-anchor])]:z-60 [&&[data-nav-look=bar]]:gap-0.5 [&&[data-nav-look=bar]]:overflow-visible [&&[data-nav-look=bar]]:rounded-none [&&[data-nav-look=bar]]:p-0 [&&[data-nav-look=bar]]:[background:none] [&&[data-nav-look=bar]]:[backdrop-filter:none] [&&[data-nav-look=bar]]:[box-shadow:none] [&&[data-nav-look=bar]]:[--h:36px] [&&[data-nav-look=bar]]:[--px:14px] [&&[data-nav-look=bar]]:[--fs:14px] [&&[data-nav-look=bar]]:[--pad:0px]',
+        'v-tab-nav [&&[data-shape=pill]]:rounded-full [&&[data-shape=pill]]:[corner-shape:round] [backdrop-filter:blur(24px)_saturate(1.5)] [&:has([data-anchor])]:z-60 [&&[data-nav-look=bar]]:gap-0.5 [&&[data-nav-look=bar]]:overflow-visible [&&[data-nav-look=bar]]:rounded-none [&&[data-nav-look=bar]]:p-0 [&&[data-nav-look=bar]]:[background:none] [&&[data-nav-look=bar]]:[backdrop-filter:none] [&&[data-nav-look=bar]]:[box-shadow:none] [&&[data-nav-look=bar]]:[--h:36px] [&&[data-nav-look=bar]]:[--px:14px] [&&[data-nav-look=bar]]:[--fs:14px] [&&[data-nav-look=bar]]:[--pad:0px]',
         className,
       )}
       data-look="segmented"
       data-nav-look={look}
+      data-shape={shape}
       onPointerLeave={() => setPointed(null)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setPointed(null);
@@ -108,7 +113,7 @@ const TabNav = ({
         ref={mark}
         className={cn(
           segmentMarkStyles(),
-          'bg-text [box-shadow:none] [transition:translate_0.34s_var(--bounce-ease),width_0.34s_var(--bounce-ease),opacity_0.15s_ease] [.v-tab-nav[data-nav-look=bar]_&]:rounded-[calc(var(--h)*var(--round))] [.v-tab-nav[data-nav-look=bar]_&]:bg-(--color-wash-hover) [.v-tab-nav[data-nav-look=bar]_&]:[box-shadow:inset_0_0_0_1px_var(--color-line),var(--shadow-raise)]',
+          'bg-text [box-shadow:none] [.v-tab-nav[data-shape=pill]_&]:rounded-full [.v-tab-nav[data-shape=pill]_&]:[corner-shape:round] [transition:translate_0.34s_var(--bounce-ease),width_0.34s_var(--bounce-ease),opacity_0.15s_ease] [.v-tab-nav[data-nav-look=bar]_&]:rounded-[calc(var(--h)*var(--round))] [.v-tab-nav[data-nav-look=bar]_&]:bg-(--color-wash-hover) [.v-tab-nav[data-nav-look=bar]_&]:[box-shadow:inset_0_0_0_1px_var(--color-line),var(--shadow-raise)]',
         )}
         aria-hidden="true"
       />
@@ -128,7 +133,7 @@ const TabNav = ({
         const props = {
           className: cn(
             segmentStyles(),
-            'v-tab-nav-item [&.v-segment]:gap-0 [&.v-segment]:text-text [&.v-segment]:no-underline [&.v-segment]:[transition:color_0.18s_ease,scale_0.12s_ease] [&.v-segment[data-lit]]:text-(--color-surface) [.v-tab-nav[data-nav-look=bar]_&.v-segment]:gap-2 [.v-tab-nav[data-nav-look=bar]_&.v-segment]:rounded-[calc(var(--h)*var(--round))] [.v-tab-nav[data-nav-look=bar]_&.v-segment]:font-medium [.v-tab-nav[data-nav-look=bar]_&.v-segment]:text-muted [.v-tab-nav[data-nav-look=bar]_&.v-segment]:[transition:color_0.18s_ease,background-color_0.18s_ease,scale_0.12s_ease] [.v-tab-nav[data-nav-look=bar]_&.v-segment:is(:hover,[data-popup-open],[data-current])]:text-text [.v-tab-nav[data-nav-look=bar]_&.v-segment:not([data-current]):is(:hover,[data-popup-open])]:bg-wash',
+            'v-tab-nav-item [.v-tab-nav[data-shape=pill]_&.v-segment]:rounded-full [.v-tab-nav[data-shape=pill]_&.v-segment]:[corner-shape:round] [&.v-segment]:gap-0 [&.v-segment]:text-text [&.v-segment]:no-underline [&.v-segment]:[transition:color_0.18s_ease,scale_0.12s_ease] [&.v-segment[data-lit]]:text-(--color-surface) [.v-tab-nav[data-nav-look=bar]_&.v-segment]:gap-2 [.v-tab-nav[data-nav-look=bar]_&.v-segment]:rounded-[calc(var(--h)*var(--round))] [.v-tab-nav[data-nav-look=bar]_&.v-segment]:font-medium [.v-tab-nav[data-nav-look=bar]_&.v-segment]:text-muted [.v-tab-nav[data-nav-look=bar]_&.v-segment]:[transition:color_0.18s_ease,background-color_0.18s_ease,scale_0.12s_ease] [.v-tab-nav[data-nav-look=bar]_&.v-segment:is(:hover,[data-popup-open],[data-current])]:text-text [.v-tab-nav[data-nav-look=bar]_&.v-segment:not([data-current]):is(:hover,[data-popup-open])]:bg-wash',
           ),
           'data-lit': lit === place || undefined,
           'data-current': current || undefined,

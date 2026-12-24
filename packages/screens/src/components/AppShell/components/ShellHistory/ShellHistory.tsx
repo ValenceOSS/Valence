@@ -1,4 +1,4 @@
-import { HistoryArrows } from '@ValenceUI/HistoryArrows';
+import { HistoryArrows } from '@ValenceLabs/core/components/HistoryArrows/HistoryArrows';
 import { say } from '@ValenceI18n/say';
 import { useHistoryWays } from '@ValenceScreens/desktop/useHistoryWays';
 import type { ShellHistoryProps } from './ShellHistory.types';

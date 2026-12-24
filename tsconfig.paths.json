@@ -367,10 +367,6 @@
         "./packages/ui/src/components/StatusMark/StatusMark.types.ts"
       ],
       "@ValenceUI/Spinner": ["./packages/ui/src/components/Spinner/Spinner.tsx"],
-      "@ValenceUI/SplashScreen": ["./packages/ui/src/components/SplashScreen/SplashScreen.tsx"],
-      "@ValenceUI/SplashScreen.types": [
-        "./packages/ui/src/components/SplashScreen/SplashScreen.types.ts"
-      ],
       "@ValenceUI/StarRating": ["./packages/ui/src/components/StarRating/StarRating.tsx"],
       "@ValenceUI/StarRating.types": [
         "./packages/ui/src/components/StarRating/StarRating.types.ts"
@@ -539,7 +535,6 @@
       "@ValenceUI/useMatchesMedia": ["./packages/ui/src/functions/useMatchesMedia.ts"],
       "@ValenceUI/scrollMarginIn": ["./packages/ui/src/functions/scrollMarginIn.ts"],
       "@ValenceUI/heldBelow": ["./packages/ui/src/functions/heldBelow.ts"],
-      "@ValenceUI/layoutBoxOf": ["./packages/ui/src/functions/layoutBoxOf.ts"],
       "@ValenceUI/menuGroupsOf": ["./packages/ui/src/functions/menuGroupsOf.ts"],
       "@ValenceUI/foldedActionsOf": ["./packages/ui/src/functions/foldedActionsOf.ts"],
       "@ValenceUI/scrollerAbove": ["./packages/ui/src/functions/scrollerAbove.ts"],
@@ -552,8 +547,6 @@
       "@ValenceUI/hasHardwareGraphics": ["./packages/ui/src/functions/hasHardwareGraphics.ts"],
       "@ValenceUI/readRootScale": ["./packages/ui/src/functions/readRootScale.ts"],
       "@ValenceUI/canDrawShaders": ["./packages/ui/src/functions/canDrawShaders.ts"],
-      "@ValenceUI/reloadOnceForNewCode": ["./packages/ui/src/functions/reloadOnceForNewCode.ts"],
-      "@ValenceUI/reloadWhenCodeIsGone": ["./packages/ui/src/functions/reloadWhenCodeIsGone.ts"],
       "@ValenceUI/useRoomBeside": ["./packages/ui/src/functions/useRoomBeside.ts"],
       "@ValenceUI/notify": ["./packages/ui/src/functions/notify.ts"],
       "@ValenceUI/readMaskFrames": ["./packages/ui/src/functions/readMaskFrames.ts"],

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { setAddingAProfile } from '@ValenceClient/profiles/addingAProfile';
 import { Outlet, useNavigate, useRouter } from '@tanstack/react-router';
 import { motion } from 'motion/react';
-import { groupVariants } from '@ValenceUI/animations/reveal';
+import { groupVariants } from '@ValenceScreens/motion/groupVariants';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { switchToProfile } from '@ValenceClient/profiles/switchToProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
@@ -28,7 +28,7 @@ import { useTheInbox } from '@ValenceScreens/notifications/useTheInbox';
 import { isTheDesktopClient } from '@ValenceScreens/desktop/theDesktopShell';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { failureOfThrown } from '@ValenceScreens/admin/failureOf';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { markWatchedInPlace } from '@ValenceClient/playback/markWatchedInPlace';
 import { useFavourites } from '@ValenceClient/library/useFavourites';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
@@ -156,7 +156,7 @@ const ValenceShell = () => {
 
     void failureOfThrown(() => markWatchedInPlace(cache, items, isWatched)).then((failure) => {
       if (failure !== null) {
-        notify.failed(failure);
+        failed(failure);
       }
     });
   };

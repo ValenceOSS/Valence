@@ -1,7 +1,9 @@
 import { useRef } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { useFitWidth } from '@ValenceUI/useFitWidth';
-import { letterArrival, openSpring, popSpring } from '@ValenceUI/animations/reveal';
+import { useFitWidth } from '@ValenceLabs/core/functions/useFitWidth';
+import { letterArrival } from '@ValenceScreens/motion/letterArrival';
+import { openSpring } from '@ValenceScreens/motion/openSpring';
+import { popSpring } from '@ValenceScreens/motion/popSpring';
 import type { AccountFaceProps } from './AccountFace.types';
 
 const OPENS_AFTER = 0.3;

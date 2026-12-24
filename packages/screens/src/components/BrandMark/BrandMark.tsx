@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { WordReveal } from '@ValenceUI/WordReveal';
+import { WordReveal } from '@ValenceLabs/core/components/WordReveal/WordReveal';
 import { BrandLogo } from '@ValenceScreens/components/BrandLogo/BrandLogo';
-import { StackingMark } from '@ValenceUI/StackingMark';
-import { liquidSpring, stillTransition } from '@ValenceUI/animations/reveal';
+import { StackingMark } from '@ValenceLabs/core/components/StackingMark/StackingMark';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import type { BrandMarkProps } from './BrandMark.types';
 import { useQuery } from '@tanstack/react-query';
 import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
