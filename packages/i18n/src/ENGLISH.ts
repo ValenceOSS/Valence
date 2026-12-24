@@ -10249,6 +10249,9 @@ const ENGLISH = {
     'Couldn’t start: {startProblem}',
   'screens.requestsPanel.describeRequestsSolver.lastFailedWhenProblem':
     'Last failed {when}: {problem}.',
+  'screens.requestsPanel.describeRequestsSolver.noSitesGettingThrough': 'No sites getting through',
+  'screens.requestsPanel.describeRequestsSolver.siteLastFailedWhenProblem':
+    '{site} last failed {when}: {problem}.',
   'screens.requestsPanel.describeRequestsVpn.down': 'Down',
   'screens.requestsPanel.describeRequestsVpn.downloadsLeaveFromThisServersOwn':
     'Downloads use this server’s own IP address. Set VPN_URL on the requests service to route them through gluetun.',
