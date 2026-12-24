@@ -1,14 +1,14 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { TextField } from '@ValenceUI/TextField';
-import { Spinner } from '@ValenceUI/Spinner';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { riseDelay } from '@ValenceUI/animations/riseDelay';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { ScrollFade } from '@ValenceUI/ScrollFade';
-import { cn } from '@ValenceUI/cn';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { stepSlide } from '@ValenceScreens/motion/stepSlide';
+import { Rise } from '@ValenceLabs/core/components/Rise/Rise';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useQuery } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
@@ -31,8 +31,8 @@ import { useDiscoverSearch } from '@ValenceClient/requests/useDiscoverSearch';
 import type { DiscoverKind } from '@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults.types';
 import { ResultsSection } from './components/ResultsSection/ResultsSection';
 import { SearchSkeletons } from './components/SearchSkeletons/SearchSkeletons';
-import { AppliedFilters } from '@ValenceUI/AppliedFilters';
-import { FilterSplit } from '@ValenceUI/FilterSplit';
+import { AppliedFilters } from '@ValenceLabs/core/components/AppliedFilters/AppliedFilters';
+import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
@@ -324,24 +324,25 @@ const SearchArea = ({
   );
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-[var(--frame-back)]">
+    <div className="flex min-h-0 flex-1 flex-col">
       <header
         className={cn(
           LANE,
-          'relative z-10 flex shrink-0 flex-col gap-4 border-b border-[var(--card-face-line)] bg-[var(--card-face)] py-6 shadow-[var(--shadow-raised)]',
+          'relative z-10 flex shrink-0 flex-col gap-4 border-b border-line bg-raised py-6 shadow-(--shadow-raise)',
         )}
       >
         <div className="font-display">
-          <TextField
-            label={say('screens.searchArea.searchTheLibrary')}
-            isLabelHidden
-            isBare
+          <Input
+            aria-label={say('screens.searchArea.searchTheLibrary')}
+            look="bare"
             size="xl"
             type="search"
-            hasFocusOnMount
+            autoFocus
             value={liveSearch}
             placeholder={say('screens.searchArea.everythingYouOwn')}
-            onValueChange={setLiveSearch}
+            onValueChange={(next: string) => {
+              setLiveSearch(next);
+            }}
           />
         </div>
 
@@ -363,11 +364,11 @@ const SearchArea = ({
             groups={filters.groups}
             selected={filters.selected}
             onChange={filters.change}
+            countLabel={(count) => sayCount('common.countFiltersOn', count)}
           />
 
           {items.length === 0 ? null : (
             <GridSizeChooser
-              look="joined"
               value={size}
               onValueChange={(next) => {
                 setSize(next);
@@ -376,7 +377,7 @@ const SearchArea = ({
             />
           )}
 
-          <span className="ms-auto text-sm text-text-muted">
+          <span className="ms-auto text-sm text-muted">
             {isReading || (howMany === 0 && catalogue.isPending) ? (
               <Spinner label={say('common.searching')} size="sm" />
             ) : howMany === 0 ? (
@@ -401,10 +402,13 @@ const SearchArea = ({
             filters.change(next);
           }}
           onClear={filters.clear}
+          label={say('ui.appliedFilters.appliedFilters')}
+          removeLabel={(said) => say('ui.appliedFilters.removeSaid', { said })}
+          clearLabel={say('common.clearAll')}
         />
       </header>
 
-      <ScrollFade className="flex-1 rounded-none">
+      <ScrollArea className="flex-1">
         <section
           ref={results}
           aria-label={say('screens.searchArea.results')}
@@ -426,9 +430,9 @@ const SearchArea = ({
                 className="flex flex-col gap-8"
               >
                 {libraries.isError || found.isError ? (
-                  <CouldNotRead
-                    said={say('common.theLibraryCouldNotBeRead')}
-                    isTryingAgain={libraries.isFetching || found.isFetching}
+                  <ErrorState
+                    title={say('common.theLibraryCouldNotBeRead')}
+                    tryingAgain={libraries.isFetching || found.isFetching}
                     onTryAgain={() => {
                       void libraries.refetch();
                       void found.refetch();
@@ -445,7 +449,7 @@ const SearchArea = ({
                     }
                   />
                 ) : howMany === 0 && catalogue.isPending ? null : howMany === 0 ? (
-                  <p className="max-w-prose text-text-muted">
+                  <p className="max-w-prose text-muted">
                     {(kind === 'books' || kind === 'audiobooks') && !hasWords
                       ? say('screens.searchArea.typeTheNameOfABook')
                       : isNarrowed
@@ -459,49 +463,49 @@ const SearchArea = ({
                 ) : (
                   <>
                     {isShowing('films') ? (
-                      <div className="valence-rise" style={riseDelay(0)}>
+                      <Rise step={0}>
                         <ResultsSection title={say('common.films')} {...seeAll('films')}>
                           {grid(films)}
                         </ResultsSection>
-                      </div>
+                      </Rise>
                     ) : null}
 
                     {isShowing('shows') ? (
-                      <div className="valence-rise" style={riseDelay(1)}>
+                      <Rise step={1}>
                         <ResultsSection title={say('common.shows')} {...seeAll('shows')}>
                           {grid(shows)}
                         </ResultsSection>
-                      </div>
+                      </Rise>
                     ) : null}
 
                     {isShowing('books') && onOpenBook !== undefined ? (
-                      <div className="valence-rise" style={riseDelay(2)}>
+                      <Rise step={2}>
                         <BookRow title={say('common.books')} books={books} onOpen={onOpenBook} />
-                      </div>
+                      </Rise>
                     ) : null}
 
                     {isShowing('audiobooks') && onOpenBook !== undefined ? (
-                      <div className="valence-rise" style={riseDelay(3)}>
+                      <Rise step={3}>
                         <BookRow
                           title={say('screens.adminArea.cataloguePanel.audiobooks')}
                           books={audiobooks}
                           onOpen={onOpenBook}
                           isHeard
                         />
-                      </div>
+                      </Rise>
                     ) : null}
 
                     {isShowing('music') ? (
-                      <div className="valence-rise" style={riseDelay(4)}>
+                      <Rise step={4}>
                         <div className="flex flex-col gap-8 [--music-lane:0px]">
                           <ArtistShelf heading={say('common.artists')} artists={music.artists} />
                           <AlbumShelf heading={say('common.albums')} albums={music.albums} />
                         </div>
-                      </div>
+                      </Rise>
                     ) : null}
 
                     {isShowing('people') ? (
-                      <div className="valence-rise" style={riseDelay(5)}>
+                      <Rise step={5}>
                         <CastGrid
                           title={say('common.people')}
                           members={people.map((person) => ({
@@ -516,28 +520,28 @@ const SearchArea = ({
                             }
                           }}
                         />
-                      </div>
+                      </Rise>
                     ) : null}
                   </>
                 )}
 
                 {onAsk === undefined || !isAsking ? null : (
-                  <RequestableResults
-                    query={settled.search ?? ''}
-                    onAsk={onAsk}
-                    className="valence-rise"
-                    style={riseDelay(EVERY_KIND.length)}
-                    {...(wanted === undefined ? {} : { kinds: wanted })}
-                    {...(onSeeAllRequestable === undefined
-                      ? {}
-                      : { onSeeAll: onSeeAllRequestable })}
-                  />
+                  <Rise step={EVERY_KIND.length}>
+                    <RequestableResults
+                      query={settled.search ?? ''}
+                      onAsk={onAsk}
+                      {...(wanted === undefined ? {} : { kinds: wanted })}
+                      {...(onSeeAllRequestable === undefined
+                        ? {}
+                        : { onSeeAll: onSeeAllRequestable })}
+                    />
+                  </Rise>
                 )}
               </div>
             </motion.div>
           </AnimatePresence>
         </section>
-      </ScrollFade>
+      </ScrollArea>
     </div>
   );
 };

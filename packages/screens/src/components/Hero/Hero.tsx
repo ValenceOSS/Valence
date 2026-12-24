@@ -1,4 +1,3 @@
-import { Icon } from '@ValenceUI/Icon';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
 import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
@@ -13,26 +12,24 @@ import {
   useReducedMotionConfig,
   useTransform,
 } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { revealVariants, revealTransition, staggerVariants } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useQuery } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { showIdOf } from '@ValenceClient/library/showIdOf';
 import { firstEpisodeOf } from '@ValenceClient/library/firstEpisodeOf';
 import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPreview';
 import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
-import { PageDots } from '@ValenceUI/PageDots';
-import { useIsPageCovered } from '@ValenceUI/useIsPageCovered';
-import { useIsPageCovered as useIsPageCoveredByLabs } from '@ValenceLabs/core/functions/useIsPageCovered';
+import { HeroDots } from './components/HeroDots/HeroDots';
+import { useIsPageCovered } from '@ValenceScreens/visibility/useIsPageCovered';
 import type { HeroProps } from './Hero.types';
 import { say } from '@ValenceI18n/say';
 import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
-import { glassOnArtwork } from '@ValenceScreens/components/PlayWithRestart/glassOnArtwork';
-import { PLAY_FACE } from '@ValenceUI/tokens/PLAY_FACE';
-import { WatchedBar } from '@ValenceUI/WatchedBar';
-import { usePageScroll } from '@ValenceUI/usePageScroll';
+import { usePageScroll } from '@ValenceScreens/scrolling/usePageScroll';
 
 const ROTATE_AFTER_MILLISECONDS = 28_000;
 
@@ -50,7 +47,7 @@ const UNMEASURED_DEPTH = 600;
 
 const LOGO_BOX = [
   'max-h-[calc(22*var(--app-svh,1svh))] w-auto max-w-[min(76vw,36rem)] object-contain object-left',
-  'drop-shadow-[var(--shadow-legible)]',
+  'drop-shadow-lg',
 ].join(' ');
 
 /**
@@ -101,8 +98,7 @@ const Hero = ({
   const [isPointedAt, setIsPointedAt] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
 
-  const isCoveredByLabs = useIsPageCoveredByLabs();
-  const isCovered = useIsPageCovered() || isCoveredByLabs;
+  const isCovered = useIsPageCovered();
   const prefersReducedMotion = useReducedMotionConfig();
   const isStopped = prefersReducedMotion === true;
   const isHeld = isPointedAt || isFocused || isCovered || isStopped;
@@ -240,7 +236,7 @@ const Hero = ({
           'relative flex flex-col justify-end overflow-hidden',
           fills
             ? 'h-full'
-            : 'h-[min(calc(74*var(--app-svh,1svh)),52rem)] min-h-[26rem] rounded-[20px] ring-1 ring-line shadow-[var(--shadow-cast)]',
+            : 'h-[min(calc(74*var(--app-svh,1svh)),52rem)] min-h-[26rem] rounded-[20px] ring-1 ring-line shadow-(--shadow-raise)',
         )}
       >
         <AnimatePresence initial={false} mode="popLayout">
@@ -294,7 +290,7 @@ const Hero = ({
             className={
               isLettered
                 ? 'flex'
-                : 'max-w-[16ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-on-scrim'
+                : 'max-w-[16ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-(--photo-ink)'
             }
           >
             {isLettered ? (
@@ -328,7 +324,7 @@ const Hero = ({
                   duration: prefersReducedMotion === true ? 0.2 : 0.55,
                   ease: [0.2, 0, 0, 1],
                 }}
-                className="line-clamp-3 max-w-[56ch] overflow-hidden text-lg leading-relaxed text-on-scrim/90 drop-shadow-[var(--shadow-legible-tight)]"
+                className="line-clamp-3 max-w-[56ch] overflow-hidden text-lg leading-relaxed text-(--photo-ink)/90 drop-shadow-md"
               >
                 {told}
               </motion.p>
@@ -342,6 +338,7 @@ const Hero = ({
           >
             <div className="w-full sm:w-[21rem]">
               <PlayWithRestart
+                size="pill"
                 {...(resume === null
                   ? {}
                   : {
@@ -351,37 +348,34 @@ const Hero = ({
                     })}
               >
                 <Button
-                  variant="confirm"
-                  size="none"
-                  className={PLAY_FACE}
+                  variant="primary"
+                  size="lg"
+                  morph={false}
+                  icon={PlayFilledIcon}
+                  {...(resume === null || featured.durationSeconds <= 0
+                    ? {}
+                    : { progress: resume / featured.durationSeconds })}
                   onClick={() => {
                     onPlay(featured, resume ?? 0);
                   }}
                 >
-                  <Icon of={PlayFilledIcon} size={18} />
                   {resume === null
                     ? say('common.play')
                     : say('common.resumeFromResume', { resume: formatDuration(resume) })}
-                  {resume === null || featured.durationSeconds <= 0 ? null : (
-                    <WatchedBar
-                      watched={resume / featured.durationSeconds}
-                      className="mx-0 w-10 shrink-0 rounded-[2px] bg-on-white/20 [&>span]:rounded-[2px] [&>span]:bg-on-white"
-                    />
-                  )}
                 </Button>
               </PlayWithRestart>
             </div>
 
             {onInspect === undefined ? null : (
               <Button
-                variant="ghost"
-                size="none"
-                className={cn(PLAY_FACE, 'shadow-none', glassOnArtwork)}
+                variant="glass"
+                size="lg"
+                icon={InfoIcon}
+                tooltip={false}
                 onClick={() => {
                   onInspect(featured);
                 }}
               >
-                <Icon of={InfoIcon} size={18} />
                 {say('common.moreInfo')}
               </Button>
             )}
@@ -389,14 +383,13 @@ const Hero = ({
         </motion.div>
 
         <div className="mb-8 me-6 flex items-center gap-3 self-end sm:absolute sm:bottom-14 sm:end-12 sm:mb-0 sm:me-0">
-          <PageDots
+          <HeroDots
             count={items.length}
-            selectedIndex={index}
-            labels={items.map((item) => item.title)}
+            page={index}
+            names={items.map((item) => item.title)}
             label={say('screens.hero.featuredItems')}
-            tone="overlay"
-            onSelect={show}
-            {...(isRotating ? { progress: turn } : {})}
+            onPageChange={show}
+            {...(isRotating ? { turn } : {})}
           />
         </div>
       </motion.section>

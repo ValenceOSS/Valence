@@ -170,7 +170,7 @@ describe('LibraryRail', () => {
 
     const row = screen.getByRole('region', { name: 'Drama' });
 
-    expect(row.querySelector('ul')).toHaveClass('[--rail-per:3]', 'lg:[--rail-per:6]');
+    expect(row.closest('[data-cards]')).toHaveAttribute('data-cards', 'poster');
   });
 
   it('draws its cards at the usual size otherwise', () => {
@@ -178,7 +178,7 @@ describe('LibraryRail', () => {
 
     const row = screen.getByRole('region', { name: 'Drama' });
 
-    expect(row.querySelector('ul')).toHaveClass('[--rail-per:2]', 'xl:[--rail-per:5]');
+    expect(row.closest('[data-cards]')).toHaveAttribute('data-cards', 'wide');
   });
 
   it('draws a round rail as large round pictures, each opening its programme', async () => {

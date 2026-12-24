@@ -1,5 +1,5 @@
 import { useScreenTimeNote } from '@ValenceClient/screenTime/useScreenTimeNote';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { ScreenTimeLeftProps } from './ScreenTimeLeft.types';
 
 /**

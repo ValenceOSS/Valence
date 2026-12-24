@@ -293,8 +293,8 @@ describe('Hero', () => {
 
     const dots = screen.getByRole('list', { name: 'Featured items' });
 
-    expect(dots.querySelector('[data-slot="page-dots-fill"]')).not.toBeNull();
-    expect(dots.querySelector('.bg-on-scrim')).not.toBeNull();
+    expect(dots.querySelector('[data-filling]')).not.toBeNull();
+    expect(dots).toHaveClass('[--lit:var(--color-white)]');
   });
 
   it('carries on turning after a dot is chosen, rather than stopping there', async () => {

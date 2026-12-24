@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
 import { SearchArea } from '@ValenceScreens/components/SearchArea/SearchArea';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { useShell } from '@ValenceClient/shell/useShell';
@@ -44,14 +44,17 @@ const SearchSheet = () => {
 
       <Dialog
         label={say('common.search')}
-        isOpen={isOpen}
-        onClose={() => {
-          go({
-            finding: null,
-            ...(place.section === 'home' ? { genre: null, filters: null } : {}),
-          });
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            go({
+              finding: null,
+              ...(place.section === 'home' ? { genre: null, filters: null } : {}),
+            });
+          }
         }}
         size="sheet"
+        closeLabel={say('common.close')}
       >
         <SearchArea
           search={place.finding ?? ''}

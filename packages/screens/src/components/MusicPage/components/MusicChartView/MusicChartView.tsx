@@ -102,7 +102,6 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
       )}
 
       <GridSizeChooser
-        look="joined"
         className="shrink-0"
         value={size}
         onValueChange={(next) => {

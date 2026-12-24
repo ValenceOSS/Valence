@@ -331,7 +331,6 @@ const BookLibrary = ({
             />
 
             <GridSizeChooser
-              look="joined"
               className="shrink-0"
               value={size}
               onValueChange={(next) => {

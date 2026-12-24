@@ -1,7 +1,7 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Rail } from '@ValenceUI/Rail';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
+import { Fragment } from 'react';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
 import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 import type { MusicShelfProps } from './MusicShelf.types';
 
@@ -44,18 +44,14 @@ const MusicShelf = ({
     return (
       <Rail
         title={heading}
-        sizesCards
-        arrowSize="sm"
-        cards={size === 'large' ? 'large' : 'compact'}
+        cards={size === 'large' ? 'square' : 'poster'}
         className="[--rail-lane:var(--music-lane)] sm:[--rail-lane:var(--music-lane)]"
         {...(count === undefined ? {} : { count })}
         about={about}
         {...(action === undefined ? {} : { action })}
       >
-        {tiles.map(({ key, tile }, at) => (
-          <RevealItem key={key} index={at}>
-            {tile}
-          </RevealItem>
+        {tiles.map(({ key, tile }) => (
+          <Fragment key={key}>{tile}</Fragment>
         ))}
       </Rail>
     );
@@ -69,11 +65,11 @@ const MusicShelf = ({
             <h2 className="flex items-baseline gap-2 text-lg font-semibold tracking-tight text-text">
               {heading}
               {count === undefined ? null : (
-                <FormattedNumber value={count} className="text-sm font-normal text-text-muted/70" />
+                <FormattedNumber value={count} className="text-sm font-normal text-muted" />
               )}
             </h2>
           </div>
-          {about === undefined ? null : <p className="text-sm text-text-muted">{about}</p>}
+          {about === undefined ? null : <p className="text-sm text-muted">{about}</p>}
         </div>
         {action}
       </header>

@@ -22,7 +22,8 @@ const MOST_MARKS = 3;
  * @param title - What it is called.
  * @param eyebrow - A line above the name, such as which episode this is.
  * @param subtitle - The facts beneath the name.
- * @param shape - Whether the picture stands upright or lies flat.
+ * @param shape - Whether the picture stands upright, lies flat or is square.
+ * @param fitsWhole - Whether the whole picture is shown, bars and all, rather than filling the card.
  * @param imageUrl - The picture, where there is one.
  * @param badges - Words over the top of the picture.
  * @param marks - The servers it comes from, where any is another server.
@@ -38,6 +39,7 @@ const RailCardRest = ({
   eyebrow,
   subtitle,
   shape,
+  fitsWhole = false,
   imageUrl,
   badges = [],
   marks = [],
@@ -59,7 +61,11 @@ const RailCardRest = ({
         data-rest=""
         className={cn(
           'relative block overflow-hidden rounded-md bg-raised ring-1 ring-line [box-shadow:var(--rail-card-picture-shadow)]',
-          shape === 'poster' ? 'aspect-[2/3]' : 'aspect-video',
+          shape === 'poster'
+            ? 'aspect-[2/3]'
+            : shape === 'square'
+              ? 'aspect-square'
+              : 'aspect-video',
         )}
       >
         {shows ? (
@@ -72,7 +78,10 @@ const RailCardRest = ({
             onError={() => {
               setMissing(imageUrl);
             }}
-            className="size-full object-cover transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none pointer-fine:group-hover/card:scale-[1.04]"
+            className={cn(
+              'size-full transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none pointer-fine:group-hover/card:scale-[1.04]',
+              fitsWhole ? 'object-contain' : 'object-cover',
+            )}
           />
         ) : (
           <span className="flex size-full items-center justify-center text-muted">
@@ -89,10 +98,18 @@ const RailCardRest = ({
                 <Badge key={badge} tone="contrast" size="sm">
                   {badge}
                 </Badge>
-              ) : (
+              ) : badge.hint === undefined ? (
                 <Badge key={badge.label} tone={badge.tone} size="sm">
                   {badge.label}
                 </Badge>
+              ) : (
+                <Tooltip key={badge.label} label={badge.hint}>
+                  <span role="img" aria-label={badge.hint} className="flex">
+                    <Badge tone={badge.tone} size="sm">
+                      {badge.label}
+                    </Badge>
+                  </span>
+                </Tooltip>
               ),
             )}
           </span>

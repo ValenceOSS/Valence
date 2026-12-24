@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Lock as LockIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { unlockLibrary } from '@ValenceClient/library/unlockLibrary';
-import { PanelCard } from '@ValenceUI/PanelCard';
 import type { LockedLibraryProps } from './LockedLibrary.types';
 import { say } from '@ValenceI18n/say';
 
@@ -23,7 +24,7 @@ const LockedLibrary = ({ library }: LockedLibraryProps) => {
   const [problem, setProblem] = useState<string | null>(null);
 
   return (
-    <PanelCard title={say('screens.lockedLibrary.nameIsLocked', { name: library.name })}>
+    <Card title={say('screens.lockedLibrary.nameIsLocked', { name: library.name })}>
       <form
         className="flex flex-wrap items-end gap-3"
         onSubmit={(event) => {
@@ -51,24 +52,33 @@ const LockedLibrary = ({ library }: LockedLibraryProps) => {
           });
         }}
       >
-        <span className="flex size-9 items-center justify-center rounded-full bg-surface-raised text-text-muted">
+        <span className="flex size-9 items-center justify-center rounded-full bg-wash text-muted">
           <Icon of={LockIcon} size={18} />
         </span>
-        <TextField
+        <Field
           label={say('screens.lockedLibrary.passwordOrPin')}
-          type="password"
-          size="sm"
-          value={secret}
-          autoComplete="off"
           {...(problem === null ? {} : { error: problem })}
           className="min-w-0 flex-1"
-          onValueChange={setSecret}
-        />
-        <Button type="submit" variant="secondary" size="sm" disabled={secret === '' || isUnlocking}>
+        >
+          <Input
+            type="password"
+            size="sm"
+            value={secret}
+            autoComplete="off"
+            onValueChange={setSecret}
+          />
+        </Field>
+        <Button
+          type="submit"
+          variant="secondary"
+          size="sm"
+          disabled={secret === '' || isUnlocking}
+          loading={isUnlocking}
+        >
           {say('screens.adminArea.sourcedField.unlockTheField')}
         </Button>
       </form>
-    </PanelCard>
+    </Card>
   );
 };
 
