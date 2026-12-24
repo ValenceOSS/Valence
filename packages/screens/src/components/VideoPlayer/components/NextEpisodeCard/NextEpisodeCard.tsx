@@ -1,7 +1,6 @@
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Play } from '@keyline-icons/react/fill';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
 import { say } from '@ValenceI18n/say';
@@ -45,10 +44,10 @@ const NextEpisodeCard = ({
       initial={prefersReducedMotion ? { opacity: 0 } : OFF_TO_THE_SIDE}
       animate={{ ...IN_PLACE, transition: ARRIVES }}
       exit={{ ...(prefersReducedMotion ? { opacity: 0 } : OFF_TO_THE_SIDE), transition: LEAVES }}
-      className="valence-solid flex w-[min(24rem,calc(100vw-2rem))] origin-bottom-right flex-col gap-3 rounded-2xl p-2.5 text-text"
+      className="flex w-[min(24rem,calc(100vw-2rem))] origin-bottom-right flex-col gap-3 rounded-2xl border border-(--glass-edge) bg-(--glass-fill) p-2.5 text-(--player-ink) backdrop-blur-[18px] backdrop-saturate-160 [box-shadow:var(--glass-shadow)]"
     >
       <div className="flex items-center gap-3">
-        <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-shade">
+        <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-void">
           {episode.hasBackdrop === true ? (
             <img
               src={artworkUrl(episode.id, 'backdrop', { size: 'medium' })}
@@ -59,7 +58,7 @@ const NextEpisodeCard = ({
         </div>
 
         <div className="flex min-w-0 flex-col gap-0.5">
-          <p className="flex items-baseline gap-2 text-xs font-medium text-text-muted">
+          <p className="flex items-baseline gap-2 text-xs font-medium text-(--player-ink-soft)">
             {say('common.nextEpisode')}
             {isCounting && prefersReducedMotion ? (
               <span className="tabular-nums">
@@ -76,26 +75,25 @@ const NextEpisodeCard = ({
 
       <div className="flex gap-2">
         <Button
-          variant="confirm"
-          size="md"
-          isPill
+          variant="primary"
+          shape="pill"
+          icon={Play}
           onClick={onPlay}
           className="relative flex-1 overflow-hidden"
         >
           {isCounting && !prefersReducedMotion ? (
             <motion.span
               aria-hidden
-              className="absolute inset-0 origin-left bg-shade/10"
+              className="absolute inset-0 origin-left bg-void/10"
               initial={false}
               animate={{ transform: `scaleX(${offer.counted.toString()})` }}
               transition={COUNTS_BETWEEN_TICKS}
             />
           ) : null}
-          <Icon of={PlayFilledIcon} size={14} />
           {say('common.playNextEpisode')}
         </Button>
 
-        <Button variant="secondary" size="md" isPill onClick={onWatchCredits}>
+        <Button variant="glass" shape="pill" onClick={onWatchCredits}>
           {say('common.watchCredits')}
         </Button>
       </div>

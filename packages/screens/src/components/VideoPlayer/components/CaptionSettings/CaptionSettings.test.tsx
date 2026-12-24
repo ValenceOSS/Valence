@@ -49,8 +49,8 @@ describe('CaptionSettings', () => {
     const props = draw({ style: { ...DEFAULT_CAPTION_STYLE, fontScale: 50 } });
     const size = screen.getByRole('slider', { name: 'Caption size' });
 
-    expect(size).toHaveAttribute('aria-valuemin', '10');
-    expect(size).toHaveAttribute('aria-valuemax', '500');
+    expect(size).toHaveAttribute('min', '10');
+    expect(size).toHaveAttribute('max', '500');
 
     size.focus();
     await user.keyboard('{ArrowLeft}');
@@ -74,8 +74,8 @@ describe('CaptionSettings', () => {
     const user = userEvent.setup();
     const props = draw();
 
-    await user.click(screen.getByRole('button', { name: 'Caption font' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Typewriter' }));
+    await user.click(screen.getByRole('combobox', { name: 'Caption font' }));
+    await user.click(await screen.findByRole('option', { name: 'Typewriter' }));
 
     expect(props.onChange).toHaveBeenCalledWith(
       expect.objectContaining({ fontFamily: 'typewriter' }),
@@ -124,7 +124,7 @@ describe('CaptionSettings', () => {
     const user = userEvent.setup();
     const props = draw();
 
-    const [text, background] = screen.getAllByRole('button', { name: 'Yellow' });
+    const [text, background] = screen.getAllByRole('radio', { name: 'Yellow' });
 
     expect(text).toBeInTheDocument();
     expect(background).toBeInTheDocument();

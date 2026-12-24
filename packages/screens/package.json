@@ -25,6 +25,7 @@
     "@valence/core": "workspace:*",
     "@valence/i18n": "workspace:*",
     "@valence/labs-core": "workspace:*",
+    "@valence/labs-graphs": "workspace:*",
     "@valence/ui": "workspace:*",
     "better-auth": "1.7.23",
     "mediabunny": "1.62.0",

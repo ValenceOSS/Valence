@@ -10,6 +10,7 @@ import { dialogViewportStyles } from './dialogViewportStyles';
 import { useSheetDrag } from './useSheetDrag';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
 import './dialog.css';
 
 /** A window over the page, framed twice like the app's panels, that fades and grows in, or as a sheet rises from the foot of the screen with a grabber that pulls it away, holds the page still while it is open and gives focus back where it came from when it closes. */
@@ -27,6 +28,7 @@ const Dialog = ({
   container,
   closeLabel = 'Close',
 }: DialogProps) => {
+  const home = usePortalContainer();
   const contained = container === undefined ? undefined : '';
   const popup = useRef<HTMLDivElement>(null);
   const hold = useCallback(
@@ -59,7 +61,7 @@ const Dialog = ({
         onOpenChange(next);
       }}
     >
-      <BaseDialog.Portal container={container}>
+      <BaseDialog.Portal container={container ?? home}>
         <BaseDialog.Backdrop
           className={dialogBackdropStyles()}
           data-instant={instant || undefined}

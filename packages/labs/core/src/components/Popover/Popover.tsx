@@ -6,6 +6,7 @@ import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteady
 import type { PopoverProps } from './Popover.types';
 import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 import { cn } from '@ValenceLabs/core/functions/cn';
+import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
 
 /** A panel hung off the control that opened it, for something richer than a menu such as a form or a list with its own controls, which grows out of its trigger like a menu does and stays on screen wherever that trigger is. Without padding, what it holds runs to its edges. */
 const Popover = ({
@@ -22,6 +23,7 @@ const Popover = ({
   className,
   padding = 'md',
 }: PopoverProps) => {
+  const home = usePortalContainer();
   const [inner, setInner] = useState(false);
   const shown = open ?? inner;
   const anchor = useRef<HTMLElement | null>(null);
@@ -65,7 +67,7 @@ const Popover = ({
           anchor.current = node;
         }}
       />
-      <BasePopover.Portal>
+      <BasePopover.Portal container={home}>
         <BasePopover.Positioner
           anchor={steady}
           className="z-55 outline-0 [filter:var(--popover-shadow)]"

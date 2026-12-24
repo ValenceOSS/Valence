@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { EQUALISER_BARS } from '@ValenceCore/tokens/EQUALISER_BARS';
 import type { EqualiserProps } from './Equaliser.types';
 

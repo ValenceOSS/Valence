@@ -149,8 +149,8 @@ describe('VideoRemote', () => {
       'aria-valuenow',
       '120',
     );
-    expect(screen.getByText('2:00')).toBeInTheDocument();
-    expect(screen.getByText('-1:38:00')).toBeInTheDocument();
+    const left = screen.getByText('-1:38:00');
+    expect(left.parentElement).toHaveTextContent('2:00');
   });
 
   it('moves the film to where the bar is dragged', async () => {

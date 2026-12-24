@@ -11,6 +11,7 @@ import { dialogBackdropStyles } from '@ValenceLabs/core/components/Dialog/dialog
 import { dialogFaceStyles } from '@ValenceLabs/core/components/Dialog/dialogFaceStyles';
 import { dialogStyles } from '@ValenceLabs/core/components/Dialog/dialogStyles';
 import { dialogViewportStyles } from '@ValenceLabs/core/components/Dialog/dialogViewportStyles';
+import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
 
 /** Asks before something that can't be undone, saying plainly what will happen, and stays open and busy while the work runs so nothing is confirmed twice. */
 const AlertDialog = ({
@@ -25,6 +26,7 @@ const AlertDialog = ({
   onConfirm,
   children,
 }: AlertDialogProps) => {
+  const home = usePortalContainer();
   const popup = useRef<HTMLDivElement>(null);
   const wayOut = () => popup.current?.querySelector<HTMLElement>('.v-dialog-foot .v-btn') ?? true;
   return (
@@ -35,7 +37,7 @@ const AlertDialog = ({
         onOpenChange(next);
       }}
     >
-      <BaseAlertDialog.Portal>
+      <BaseAlertDialog.Portal container={home}>
         <BaseAlertDialog.Backdrop className={dialogBackdropStyles()} />
         <BaseAlertDialog.Viewport className={dialogViewportStyles()}>
           <BaseAlertDialog.Popup

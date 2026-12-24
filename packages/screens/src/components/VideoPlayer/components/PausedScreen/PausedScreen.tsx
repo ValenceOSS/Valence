@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
 import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import type { PausedScreenProps } from './PausedScreen.types';
@@ -85,12 +85,12 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
             transition: { duration: prefersReducedMotion === true ? 0.2 : 0.5, ease: 'easeOut' },
           }}
           exit={{ opacity: 0, transition: { duration: 0.2, ease: 'easeOut' } }}
-          className={`${asking === undefined ? 'pointer-events-none ' : ''}absolute inset-0 z-30 flex flex-col justify-end bg-[radial-gradient(120%_90%_at_0%_100%,color-mix(in_oklab,var(--color-shade)_85%,transparent),color-mix(in_oklab,var(--color-shade)_55%,transparent)_45%,color-mix(in_oklab,var(--color-shade)_25%,transparent))] px-[clamp(1.5rem,7vw,7rem)] pb-[clamp(2rem,12vh,7rem)] text-on-scrim`}
+          className={`${asking === undefined ? 'pointer-events-none ' : ''}absolute inset-0 z-30 flex flex-col justify-end bg-[radial-gradient(120%_90%_at_0%_100%,color-mix(in_oklab,var(--color-shade)_85%,transparent),color-mix(in_oklab,var(--color-shade)_55%,transparent)_45%,color-mix(in_oklab,var(--color-shade)_25%,transparent))] px-[clamp(1.5rem,7vw,7rem)] pb-[clamp(2rem,12vh,7rem)] text-(--player-ink)`}
         >
           <div className="flex max-w-2xl flex-col items-start gap-3">
             <motion.span
               {...line(0)}
-              className="text-xs font-semibold uppercase tracking-[0.18em] text-on-scrim/60"
+              className="text-xs font-semibold uppercase tracking-[0.18em] text-(--player-ink-soft)"
             >
               {asking === undefined ? say('common.paused') : say('common.areYouStillWatching')}
             </motion.span>
@@ -118,7 +118,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
                   ? say('common.seasonSeasonNumber', { seasonNumber: told.seasonNumber ?? 0 })
                   : null}
                 {hasSeason && episode !== null ? (
-                  <span aria-hidden className="px-2 text-on-scrim/50">
+                  <span aria-hidden className="px-2 text-(--player-ink-soft)">
                     ·
                   </span>
                 ) : null}
@@ -129,7 +129,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
             {overview === null || overview === '' ? null : (
               <motion.p
                 {...line(3)}
-                className="line-clamp-3 max-w-xl text-sm leading-relaxed text-on-scrim/75 sm:text-base"
+                className="line-clamp-3 max-w-xl text-sm leading-relaxed text-(--player-ink-soft) sm:text-base"
               >
                 {overview}
               </motion.p>
@@ -138,7 +138,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
             {asking !== undefined || secondsLeft === undefined || secondsLeft <= 0 ? null : (
               <motion.span
                 {...line(4)}
-                className="text-sm font-medium tabular-nums text-on-scrim/60"
+                className="text-sm font-medium tabular-nums text-(--player-ink-soft)"
               >
                 {say('common.durationLeft', { timeLeft: formatDuration(secondsLeft) })}
               </motion.span>
@@ -146,10 +146,16 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
 
             {asking === undefined ? null : (
               <motion.div {...line(4)} className="mt-3 flex flex-wrap gap-3">
-                <Button variant="confirm" size="xl" autoFocus onClick={asking.onCarryOn}>
+                <Button
+                  variant="primary"
+                  size="xl"
+                  shape="pill"
+                  autoFocus
+                  onClick={asking.onCarryOn}
+                >
                   {say('common.continueWatching')}
                 </Button>
-                <Button variant="overlay" size="xl" onClick={asking.onStop}>
+                <Button variant="glass" size="xl" shape="pill" onClick={asking.onStop}>
                   {say('common.stop')}
                 </Button>
               </motion.div>

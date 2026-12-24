@@ -214,7 +214,11 @@ const Button = ({
     );
   if (menu) {
     return (
-      <DropdownRoot>
+      <DropdownRoot
+        {...(menu.props.onOpenChange === undefined
+          ? {}
+          : { onOpenChange: menu.props.onOpenChange })}
+      >
         {named(
           <DropdownTrigger
             {...rest}

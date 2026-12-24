@@ -1,23 +1,19 @@
 import { useQualityLimit } from '@ValenceClient/streams/useQualityLimit';
 import { manifestToLoad } from '@ValenceScreens/playback/manifestToLoad';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { AnimatePresence, motion, useDragControls } from 'motion/react';
 import { gainFor } from '@ValenceCore/functions/gainFor';
-import {
-  Cast as CastIcon,
-  PictureInPicture as PictureInPictureIcon,
-  X as XIcon,
-} from '@keyline-icons/react';
+import { Cast as CastIcon, PictureInPicture as PictureInPictureIcon } from '@keyline-icons/react';
 import { SkipForward as SkipForwardFilledIcon } from '@keyline-icons/react/fill';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { useNowPlaying } from '@ValenceScreens/playback/useNowPlaying';
 import { useDiscordPresence } from '@ValenceScreens/playback/useDiscordPresence';
 import { useAutoQuality } from '@ValenceScreens/playback/useAutoQuality';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { VideoSurface } from '@ValenceUI/VideoSurface';
+import { VideoSurface } from '@ValenceLabs/core/components/VideoSurface/VideoSurface';
 import { SubtitleCues } from '@ValenceScreens/components/SubtitleCues/SubtitleCues';
 import { useSubtitleFetching } from '@ValenceScreens/playback/useSubtitleFetching';
 import { isTheDesktopClient } from '@ValenceScreens/desktop/theDesktopShell';
@@ -51,7 +47,7 @@ import {
 import { handOverToDevice } from '@ValenceScreens/playback/handOverToDevice';
 import { loadCastSender, castStateOf, castStream } from '@ValenceScreens/playback/castSender';
 import { followCastPosition } from '@ValenceScreens/playback/followCastPosition';
-import { hasFinePointer } from '@ValenceUI/hasFinePointer';
+import { hasFinePointer } from '@ValenceLabs/core/functions/hasFinePointer';
 import { aLeaveWorthHiding } from '@ValenceScreens/playback/aLeaveWorthHiding';
 import { hasReachedTheEnd } from '@ValenceClient/playback/hasReachedTheEnd';
 import { theReadiedEpisode } from '@ValenceClient/playback/theReadiedEpisode';
@@ -110,11 +106,12 @@ import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { TrickplayPreview } from './components/TrickplayPreview/TrickplayPreview';
 import { PlayerControls } from './components/PlayerControls/PlayerControls';
 import { StreamStats } from './components/StreamStats/StreamStats';
-import { cn } from '@ValenceUI/cn';
-import { Toaster } from '@ValenceUI/Toaster';
-import { notify } from '@ValenceUI/notify';
-import { say as labsSay } from '@ValenceLabs/core/components/Toast/say';
-import { Toaster as LabsToaster } from '@ValenceLabs/core/components/Toaster/Toaster';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { dismiss } from '@ValenceLabs/core/components/Toast/dismiss';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { say as toast } from '@ValenceLabs/core/components/Toast/say';
+import { MediaPlayerHeading } from '@ValenceLabs/core/components/MediaPlayerHeading/MediaPlayerHeading';
+import { Toaster } from '@ValenceLabs/core/components/Toaster/Toaster';
 import { useFollowTheRoom } from '@ValenceClient/party/useFollowTheRoom';
 import type { RoomPlayer } from '@ValenceClient/party/RoomPlayer';
 import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
@@ -170,7 +167,7 @@ import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem'
 import { FindSubtitlesDialog } from '@ValenceScreens/components/FindSubtitlesDialog/FindSubtitlesDialog';
 import { PlayOnDialog } from '@ValenceScreens/components/PlayOnDialog/PlayOnDialog';
 import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
-import { PictureCanvas } from '@ValenceUI/PictureCanvas';
+import { PictureCanvas } from '@ValenceLabs/core/components/PictureCanvas/PictureCanvas';
 import { attachEngine } from '@ValenceScreens/playback/engine/attachEngine';
 import { attachRemux } from '@ValenceScreens/playback/engine/attachRemux';
 import { faultOf } from '@ValenceScreens/playback/engine/faultOf';
@@ -538,7 +535,7 @@ const VideoPlayer = ({
   const frameSkewRef = useRef(0);
 
   const sayWhatTheRoomDid = useCallback((said: string) => {
-    labsSay(said, {
+    toast(said, {
       where: PLAYER_TOASTS,
       compact: true,
       id: PARTY_NOTICE,
@@ -547,7 +544,7 @@ const VideoPlayer = ({
   }, []);
 
   const sayItWillNotStart = useCallback(() => {
-    labsSay(say('screens.videoPlayer.yourBrowserWillNotStartThis'), {
+    toast(say('screens.videoPlayer.yourBrowserWillNotStartThis'), {
       where: PLAYER_TOASTS,
       compact: true,
       id: PARTY_NOTICE,
@@ -633,7 +630,7 @@ const VideoPlayer = ({
 
   useEffect(() => {
     if (partyNotice !== null) {
-      labsSay(partyNotice, {
+      toast(partyNotice, {
         where: PLAYER_TOASTS,
         compact: true,
         dismissLabel: say('common.dismiss'),
@@ -842,9 +839,9 @@ const VideoPlayer = ({
         startSeconds: placeRef.current?.read() ?? element.currentTime,
       }).then((accepted) => {
         if (!accepted) {
-          notify.failed(say('screens.videoPlayer.thatDeviceWouldNotTakeThis'), {
+          failed(say('screens.videoPlayer.thatDeviceWouldNotTakeThis'), {
             where: PLAYER_TOASTS,
-            isCompact: true,
+            compact: true,
           });
 
           return;
@@ -1354,9 +1351,9 @@ const VideoPlayer = ({
             (found === null ? null : originOfRef.current(found.libraryId)?.name) ??
             new URL(directOrigin).host;
 
-          notify.say(say('screens.videoPlayer.couldNotReachNameDirectly', { name: server }), {
+          toast(say('screens.videoPlayer.couldNotReachNameDirectly', { name: server }), {
             where: PLAYER_TOASTS,
-            isCompact: true,
+            compact: true,
           });
           await new Promise((settle) => {
             setTimeout(settle, POLICY_REPORTED_WITHIN_MS);
@@ -1930,10 +1927,9 @@ const VideoPlayer = ({
         if (event.kind === 'paused') {
           element?.pause();
 
-          notify.say(event.reason, {
+          toast(event.reason, {
             id: ADMIN_NOTICE,
             where: PLAYER_TOASTS,
-            isCompact: true,
             staysUntilDismissed: true,
           });
 
@@ -1941,9 +1937,8 @@ const VideoPlayer = ({
         }
 
         if (event.kind === 'message') {
-          notify.say(event.text, {
+          toast(event.text, {
             where: PLAYER_TOASTS,
-            isCompact: true,
             staysUntilDismissed: true,
           });
 
@@ -1954,7 +1949,7 @@ const VideoPlayer = ({
           return;
         }
 
-        notify.forget(ADMIN_NOTICE);
+        dismiss(ADMIN_NOTICE, PLAYER_TOASTS);
         void element?.play();
       }),
     [],
@@ -2599,9 +2594,9 @@ const VideoPlayer = ({
       return;
     }
 
-    notify.say(say('common.introSkipped'), {
+    toast(say('common.introSkipped'), {
       where: PLAYER_TOASTS,
-      isCompact: true,
+      compact: true,
       id: INTRO_NOTICE,
       action: { label: say('common.watchTheIntro'), onPress: watchTheIntro },
     });
@@ -3306,43 +3301,20 @@ const VideoPlayer = ({
   });
 
   const theTitleBar = (
-    <header
-      data-slot="player-header"
+    <MediaPlayerHeading
+      label={describePlaying(media)}
+      onClose={onClose}
+      closeLabel={say('common.close')}
+      actions={<ScreenTimeLeft className="shrink-0 pt-2 text-(--player-ink-soft)" />}
       className={
         isImmersive
-          ? `valence-on-film absolute inset-x-0 top-0 z-40 flex items-start gap-4 bg-linear-to-b from-shade/70 via-shade/25 to-transparent px-5 pt-[calc(1rem+env(safe-area-inset-top,0px))] pb-16 ps-[calc(1.25rem+env(safe-area-inset-left,0px))] pe-[calc(1rem+env(safe-area-inset-right,0px))] text-on-scrim transition-[opacity,translate] ease-[var(--ease-out)] motion-reduce:transition-none ${
-              isBarUp
-                ? 'translate-y-0 opacity-100 duration-[var(--duration-base)]'
-                : 'pointer-events-none -translate-y-2 opacity-0 duration-[var(--duration-leaving)]'
-            }`
-          : 'flex items-center gap-4'
+          ? cn(
+              'z-40 pt-[calc(1rem+env(safe-area-inset-top,0px))] ps-[calc(1rem+env(safe-area-inset-left,0px))] pe-[calc(1rem+env(safe-area-inset-right,0px))]',
+              isBarUp ? '' : '[&_*]:pointer-events-none',
+            )
+          : 'static bg-none p-0 text-text'
       }
-    >
-      <h2
-        data-slot="film-text"
-        className={`min-w-0 flex-1 truncate pt-1.5 text-base font-semibold tracking-tight sm:text-lg ${
-          isImmersive ? '' : 'text-text'
-        }`}
-      >
-        {describePlaying(media)}
-      </h2>
-
-      <ScreenTimeLeft
-        className={`shrink-0 pt-2 ${isImmersive ? 'text-on-scrim/80' : 'text-text-muted'}`}
-      />
-
-      <Button
-        isIconOnly
-        isPill
-        variant={isImmersive ? 'ghost' : 'overlay'}
-        label={say('common.close')}
-        onClick={onClose}
-        size="lg"
-        className={isImmersive ? 'size-10 text-on-scrim' : ''}
-      >
-        <Icon of={XIcon} size={22} />
-      </Button>
-    </header>
+    />
   );
 
   return (
@@ -3373,11 +3345,14 @@ const VideoPlayer = ({
         onPointerUp={onTapStage}
         onClick={onClickStage}
         onDoubleClick={onDoubleClickStage}
-        className={`${
+        data-resting={isBarUp ? undefined : ''}
+        className={cn(
+          'group/player text-(--player-ink) [color-scheme:dark] outline-none',
           isImmersive
-            ? 'relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-shade'
-            : 'relative overflow-hidden rounded-lg bg-shade'
-        } ${isIdle && !isShowingStats && !isMenuOpen ? 'cursor-none' : 'cursor-default'} outline-none`}
+            ? 'relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-void'
+            : 'relative overflow-hidden rounded-xl bg-void',
+          isIdle && !isShowingStats && !isMenuOpen ? 'cursor-none' : 'cursor-default',
+        )}
       >
         {isImmersive ? theTitleBar : null}
 
@@ -3421,7 +3396,7 @@ const VideoPlayer = ({
           <div className="pointer-events-none absolute inset-0 z-30 grid place-items-center">
             <span
               role="status"
-              className="rounded-full bg-shade/60 px-4 py-2 text-sm font-medium text-on-scrim backdrop-blur-md"
+              className="rounded-full bg-void/60 px-4 py-2 text-sm font-medium text-(--player-ink) backdrop-blur-md"
             >
               {say('client.playback.playbackProblems.reconnecting')}
             </span>
@@ -3455,7 +3430,7 @@ const VideoPlayer = ({
         <div
           data-slot="picture-cover"
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-shade/1 will-change-[opacity]"
+          className="pointer-events-none absolute inset-0 bg-void/1 will-change-[opacity]"
         />
 
         <ContentAdvisory
@@ -3468,7 +3443,7 @@ const VideoPlayer = ({
         <div
           data-slot="episode-fade"
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-shade transition-opacity duration-300 ease-linear"
+          className="pointer-events-none absolute inset-0 bg-void transition-opacity duration-300 ease-linear"
           style={{ opacity: 1 - fade }}
         />
 
@@ -3486,14 +3461,14 @@ const VideoPlayer = ({
         )}
 
         {!isPoppedOut ? null : (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-shade text-center">
-            <Icon of={PictureInPictureIcon} size={32} tone="muted" />
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-void text-center">
+            <Icon of={PictureInPictureIcon} size={32} className="text-(--player-ink-soft)" />
 
-            <p className="text-sm text-text-muted">
+            <p className="text-sm text-(--player-ink-soft)">
               {say('screens.videoPlayer.playingInAFloatingWindow')}
             </p>
 
-            <Button variant="secondary" size="sm" onClick={popOut}>
+            <Button variant="glass" size="sm" shape="pill" onClick={popOut}>
               {say('screens.videoPlayer.bringItBack')}
             </Button>
           </div>
@@ -3501,9 +3476,7 @@ const VideoPlayer = ({
 
         <StageCue cue={cue} isPlaying={isPlaying} />
 
-        <Toaster id={PLAYER_TOASTS} position="top-center" />
-
-        <LabsToaster
+        <Toaster
           where={PLAYER_TOASTS}
           position="top-center"
           contained
@@ -3511,12 +3484,14 @@ const VideoPlayer = ({
         />
 
         {castState !== 'connected' ? null : (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-shade text-center">
-            <Icon of={CastIcon} size={32} tone="muted" />
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-void text-center">
+            <Icon of={CastIcon} size={32} className="text-(--player-ink-soft)" />
 
-            <p className="text-sm text-text-muted">{say('common.playingOnAnotherDevice')}</p>
+            <p className="text-sm text-(--player-ink-soft)">
+              {say('common.playingOnAnotherDevice')}
+            </p>
 
-            <p className="max-w-xs text-xs text-text-muted/70">
+            <p className="max-w-xs text-xs text-(--player-ink-soft)">
               {say('screens.videoPlayer.theControlsBelowStillWorkStopping')}
             </p>
           </div>
@@ -3525,7 +3500,7 @@ const VideoPlayer = ({
         {heldFrame === null ? null : (
           <div
             role="presentation"
-            className="pointer-events-none absolute inset-0 bg-shade bg-contain bg-center bg-no-repeat"
+            className="pointer-events-none absolute inset-0 bg-void bg-contain bg-center bg-no-repeat"
             style={{ backgroundImage: `url(${heldFrame.url})` }}
           />
         )}
@@ -3547,7 +3522,7 @@ const VideoPlayer = ({
               size="lg"
             />
 
-            <p className="rounded-full bg-shade/60 px-4 py-1.5 text-sm font-medium text-on-scrim backdrop-blur-md">
+            <p className="rounded-full bg-void/60 px-4 py-1.5 text-sm font-medium text-(--player-ink) backdrop-blur-md">
               {party?.isHeld === true
                 ? waitingWord(party.waitingFor)
                 : say(WAITING_FOR_MORE[whatIsPlaying(media)])}
@@ -3560,7 +3535,7 @@ const VideoPlayer = ({
             className={
               heldFrame === null
                 ? 'pointer-events-none absolute inset-0 flex items-center justify-center'
-                : 'pointer-events-none absolute end-3 top-3 rounded-full bg-shade/60 p-2 text-text'
+                : 'pointer-events-none absolute end-3 top-3 rounded-full bg-void/60 p-2 text-(--player-ink)'
             }
           >
             <Spinner
@@ -3628,15 +3603,14 @@ const VideoPlayer = ({
           {skippable === null ? null : (
             <Button
               size="lg"
-              variant="confirm"
-              isPill
-              className="px-5"
+              variant="glass"
+              shape="pill"
+              icon={SkipForwardFilledIcon}
               onClick={() => {
                 seek(skippable.endSeconds);
               }}
             >
               {describeSkip(skippable)}
-              <Icon of={SkipForwardFilledIcon} size={18} />
             </Button>
           )}
 
@@ -3658,7 +3632,7 @@ const VideoPlayer = ({
 
         <div
           aria-hidden
-          className={`pointer-events-none absolute inset-x-0 bottom-0 z-[14] h-56 bg-linear-to-t from-shade/80 via-shade/35 to-transparent transition-opacity ease-[var(--ease-out)] motion-reduce:transition-none ${
+          className={`pointer-events-none absolute inset-x-0 bottom-0 z-[14] h-56 [background:var(--player-scrim)] transition-opacity ease-[var(--ease-out)] motion-reduce:transition-none ${
             isBarUp
               ? 'opacity-100 duration-[var(--duration-base)]'
               : 'opacity-0 duration-[var(--duration-leaving)]'
@@ -3788,16 +3762,16 @@ const VideoPlayer = ({
               }
 
               if (!isReachableOrigin(window.location.origin)) {
-                notify.failed(say('screens.videoPlayer.openValenceAtItsAddressOn'), {
+                failed(say('screens.videoPlayer.openValenceAtItsAddressOn'), {
                   where: PLAYER_TOASTS,
-                  isCompact: true,
+                  compact: true,
                   id: CAST_NOTICE,
                 });
 
                 return;
               }
 
-              notify.forget(CAST_NOTICE);
+              dismiss(CAST_NOTICE, PLAYER_TOASTS);
 
               const context = castContextRef.current;
 
@@ -3812,11 +3786,11 @@ const VideoPlayer = ({
                   return;
                 }
 
-                notify.failed(
+                failed(
                   window.location.protocol === 'https:'
                     ? say('screens.videoPlayer.thisBrowserOfferedNoDeviceSafari')
                     : say('screens.videoPlayer.thisBrowserOnlyCastsOverA'),
-                  { where: PLAYER_TOASTS, isCompact: true, id: CAST_NOTICE },
+                  { where: PLAYER_TOASTS, compact: true, id: CAST_NOTICE },
                 );
               });
             }}

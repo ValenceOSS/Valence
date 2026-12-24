@@ -1,10 +1,10 @@
 import { manifestToLoad } from '@ValenceScreens/playback/manifestToLoad';
 import { sayAgain } from '@ValenceI18n/sayAgain';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Icon } from '@ValenceUI/Icon';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { GripVertical as GripIcon, X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { describeTranscodeReuse } from '@ValenceCore/functions/describeTranscodeReuse';
 import { StatsCard } from '@ValenceScreens/components/StatsCard/StatsCard';
@@ -92,7 +92,7 @@ const StreamStats = ({
   return (
     <section
       aria-label={say('common.statsForNerds')}
-      className="valence-rail pointer-events-auto border border-[var(--surface-line)] bg-[var(--frame-back)] shadow-[var(--shadow-overlay)] max-h-[calc(100svh-11rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-lg p-3 text-xs text-text"
+      className="pointer-events-auto rounded-2xl border border-(--glass-edge) bg-(--glass-fill) backdrop-blur-[18px] backdrop-saturate-160 [box-shadow:var(--glass-shadow)] [color-scheme:dark] max-h-[calc(100svh-11rem)] w-full max-w-lg overflow-y-auto overscroll-contain p-3 text-xs text-(--player-ink)"
     >
       <header
         onPointerDown={(event) => {
@@ -110,25 +110,26 @@ const StreamStats = ({
       >
         <span className="flex min-w-0 items-center gap-2">
           {onGrab === undefined ? null : (
-            <span className="shrink-0 text-text-muted">
+            <span className="shrink-0 text-(--player-ink-soft)">
               <Icon of={GripIcon} size={16} />
             </span>
           )}
           <span className="flex min-w-0 flex-col">
             <h3 className="text-sm font-medium tracking-tight">{say('common.statsForNerds')}</h3>
-            <span className="truncate text-[0.6875rem] text-text-muted">{media.title}</span>
+            <span className="truncate text-[0.6875rem] text-(--player-ink-soft)">
+              {media.title}
+            </span>
           </span>
         </span>
 
         <Button
-          isIconOnly
           variant="ghost"
-          label={say('screens.videoPlayer.streamStats.closeStats')}
+          shape="pill"
           size="sm"
+          icon={XIcon}
+          label={say('screens.videoPlayer.streamStats.closeStats')}
           onClick={onClose}
-        >
-          <Icon of={XIcon} size={16} />
-        </Button>
+        />
       </header>
 
       <div className="flex flex-col gap-2">

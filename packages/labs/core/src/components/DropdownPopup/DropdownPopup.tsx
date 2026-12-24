@@ -25,6 +25,7 @@ import '@ValenceLabs/core/components/Dropdown/dropdown.css';
 import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
 import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
 import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
+import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
 
 type DropdownPopupProps = {
   children: ReactNode;
@@ -35,6 +36,7 @@ type DropdownPopupProps = {
 };
 
 const DropdownPopup = ({ children, side, align, label, maxHeight }: DropdownPopupProps) => {
+  const home = usePortalContainer();
   const { open, trigger, nested, point } = useDropdown();
   const id = useId();
   const parent = useContext(ParentPopup);
@@ -85,7 +87,7 @@ const DropdownPopup = ({ children, side, align, label, maxHeight }: DropdownPopu
   useLayoutEffect(() => () => trigger.current?.removeAttribute('data-anchor'), [trigger]);
   const Positioner = point && !nested ? ContextMenu.Positioner : Menu.Positioner;
   return (
-    <Menu.Portal>
+    <Menu.Portal container={home}>
       <Positioner
         className={dropdownPositionerStyles()}
         {...(point && !nested

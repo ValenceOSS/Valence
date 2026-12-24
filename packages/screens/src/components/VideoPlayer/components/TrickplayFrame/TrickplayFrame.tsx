@@ -1,4 +1,4 @@
-import { useElementWidth } from '@ValenceUI/useElementWidth';
+import { useElementWidth } from '@ValenceLabs/core/functions/useElementWidth';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { thumbnailAt } from '@ValenceClient/playback/fetchTrickplay';
 import type { TrickplayFrameProps } from './TrickplayFrame.types';

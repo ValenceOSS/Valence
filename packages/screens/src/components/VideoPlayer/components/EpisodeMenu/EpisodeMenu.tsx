@@ -1,18 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ChevronDown as ChevronDownIcon, ListVideo as ListVideoIcon } from '@keyline-icons/react';
+import { ChevronDown, ListVideo } from '@keyline-icons/react';
 import {
-  CircleCheck as CircleCheckFilledIcon,
-  ListVideo as ListVideoFilledIcon,
+  CircleCheck as CircleCheckFilled,
+  ListVideo as ListVideoFilled,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
-import { ScrollFade } from '@ValenceUI/ScrollFade';
-import { cn } from '@ValenceUI/cn';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { describeLength } from '@ValenceClient/books/describeLength';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
@@ -41,7 +42,7 @@ const headingOf = (seasonNumber: number | null): string =>
  * out as the chapter list is: each episode a row with its still, its title, what happens in it,
  * its number and how long it runs or that it has been watched. What each is about comes from the
  * programme's own listing, read once as the menu opens. The one on now is outlined and the rest sit quieter
- * until pointed at, with one highlight sliding between them. A season switcher heads the list where
+ * until pointed at. A season switcher heads the list where
  * there is more than one season. Opens on the season playing, scrolled to the episode on now.
  *
  * @param episodes - Every episode of the programme.
@@ -63,7 +64,6 @@ const EpisodeMenu = ({
 }: EpisodeMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [shownSeason, setShownSeason] = useState<number | null>(null);
-  const { containerRef, rect, follow, clear } = useSlidingHighlight();
   const playingRef = useRef<HTMLLIElement | null>(null);
 
   const seasons = useMemo(() => gatherSeasons(episodes), [episodes]);
@@ -97,189 +97,161 @@ const EpisodeMenu = ({
   };
 
   const season = seasons.find((candidate) => candidate.seasonNumber === shownSeason) ?? seasons[0];
+  const seasonId = (seasonNumber: number | null | undefined) =>
+    seasonNumber === null || seasonNumber === undefined ? NO_SEASON : seasonNumber.toString();
 
   return (
-    <PopoverPanel
-      tone="default"
-      isPill
-      offset={PLAYER_MENU_OFFSET}
+    <Popover
       label={say('common.episodes')}
-      isDisabled={isDisabled}
-      isOpen={isOpen}
+      title={playing?.seriesTitle ?? say('common.episodes')}
+      open={isOpen}
       onOpenChange={show}
-      trigger={
-        isOpen ? <Icon of={ListVideoFilledIcon} size={20} /> : <Icon of={ListVideoIcon} size={20} />
-      }
-      className="w-[min(27rem,calc(100vw-1.5rem))] p-1.5"
-    >
-      {seasons.length < 2 ? null : (
-        <div className="flex items-center justify-between gap-2 px-1.5 pt-1 pb-2">
-          <span className="min-w-0 truncate text-xs text-text-muted">
-            {playing?.seriesTitle ?? ''}
-          </span>
-
-          <OptionMenu
-            label={say('screens.seasonChooser.seasons')}
-            triggerShape="quiet"
-            align="end"
-            trigger={
-              <span className="flex items-center gap-1 text-sm font-medium">
+      side="top"
+      offset={PLAYER_MENU_OFFSET}
+      padding="none"
+      className="w-[min(27rem,calc(100vw-1.5rem))]"
+      {...(seasons.length < 2
+        ? {}
+        : {
+            actions: (
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-label={say('screens.seasonChooser.seasons')}
+                tooltip={false}
+              >
                 {headingOf(season?.seasonNumber ?? null)}
-                <Icon of={ChevronDownIcon} size={14} />
-              </span>
-            }
-            groups={[
-              {
-                name: say('screens.seasonChooser.seasons'),
-                options: seasons.map((each) => ({
-                  id: each.seasonNumber === null ? NO_SEASON : each.seasonNumber.toString(),
-                  label: headingOf(each.seasonNumber),
-                })),
-                selectedId:
-                  season?.seasonNumber === null || season === undefined
-                    ? NO_SEASON
-                    : season.seasonNumber.toString(),
-                onSelect: (id: string) => {
-                  setShownSeason(id === NO_SEASON ? null : Number(id));
-                },
-              },
-            ]}
-          />
-        </div>
-      )}
-
-      <ScrollFade className="max-h-[min(30rem,60vh)] pe-1">
-        <div
-          ref={containerRef}
-          onPointerMove={follow}
-          onPointerLeave={clear}
-          onFocusCapture={follow}
-          onBlurCapture={clear}
-          className="relative"
-        >
-          <HoverHighlight rect={rect} radius="nested" />
-
-          <ul className="relative flex flex-col gap-0.5">
-            {(season?.episodes ?? []).map((episode) => {
-              const isOn = episode.id === playingId;
-              const watched = watchedFractionFor?.(episode.id);
-              const isWatched = watched !== undefined && watched >= 1;
-              const through = watched !== undefined && watched > 0 && !isWatched ? watched : null;
-              const overview = overviewOf(episode);
-              const number =
-                episode.episodeNumber === null || episode.episodeNumber === undefined
-                  ? null
-                  : describeEpisodeNumbers(episode.episodeNumber, episode.episodeNumberEnd);
-
-              return (
-                <li
-                  key={episode.id}
-                  {...(isOn
-                    ? {
-                        ref: (element: HTMLLIElement | null) => {
-                          playingRef.current = element;
-                        },
-                      }
-                    : {})}
-                >
-                  <Button
-                    variant="bare"
-                    size="none"
-                    hasTooltip={false}
-                    aria-current={isOn ? 'true' : undefined}
-                    {...(isOn
-                      ? { onPointerEnter: clear, onFocus: clear }
-                      : { 'data-highlight': episode.id })}
-                    onClick={() => {
-                      show(false);
-                      onSelect(episode);
+                <Icon of={ChevronDown} size={14} />
+                <ButtonMenu align="end">
+                  <DropdownRadioGroup
+                    value={seasonId(season?.seasonNumber)}
+                    onValueChange={(id: string) => {
+                      setShownSeason(id === NO_SEASON ? null : Number(id));
                     }}
-                    className={cn(
-                      'flex w-full items-start gap-3 rounded-lg px-1.5 py-2 text-start outline-none focus-visible:focus-ring',
-                      'transition-[background-color,scale,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-                      'active:scale-[0.99] motion-reduce:transition-none',
-                      isOn
-                        ? 'bg-surface-raised'
-                        : 'opacity-55 hover-hover:hover:opacity-100 focus-visible:opacity-100',
-                    )}
                   >
+                    {seasons.map((each) => (
+                      <DropdownRadioItem
+                        key={seasonId(each.seasonNumber)}
+                        value={seasonId(each.seasonNumber)}
+                      >
+                        {headingOf(each.seasonNumber)}
+                      </DropdownRadioItem>
+                    ))}
+                  </DropdownRadioGroup>
+                </ButtonMenu>
+              </Button>
+            ),
+          })}
+      trigger={
+        <Button
+          variant="ghost"
+          size="lg"
+          shape="pill"
+          icon={isOpen ? ListVideoFilled : ListVideo}
+          label={say('common.episodes')}
+          pressed={isOpen}
+          disabled={isDisabled}
+        />
+      }
+    >
+      <ScrollArea maxHeight="min(30rem, 60vh)" contentClassName="p-1.5">
+        <ul className="flex flex-col gap-0.5">
+          {(season?.episodes ?? []).map((episode) => {
+            const isOn = episode.id === playingId;
+            const watched = watchedFractionFor?.(episode.id);
+            const isWatched = watched !== undefined && watched >= 1;
+            const through = watched !== undefined && watched > 0 && !isWatched ? watched : null;
+            const overview = overviewOf(episode);
+            const number =
+              episode.episodeNumber === null || episode.episodeNumber === undefined
+                ? null
+                : describeEpisodeNumbers(episode.episodeNumber, episode.episodeNumberEnd);
+
+            return (
+              <li
+                key={episode.id}
+                {...(isOn
+                  ? {
+                      ref: (element: HTMLLIElement | null) => {
+                        playingRef.current = element;
+                      },
+                    }
+                  : {})}
+              >
+                <Button
+                  variant="ghost"
+                  tooltip={false}
+                  aria-current={isOn ? 'true' : undefined}
+                  pressed={isOn}
+                  onClick={() => {
+                    show(false);
+                    onSelect(episode);
+                  }}
+                  className="flex h-auto w-full items-start justify-start gap-3 p-1.5 text-start"
+                >
+                  <span className="relative block aspect-video w-22 shrink-0 overflow-hidden rounded-md bg-void">
+                    {episode.hasBackdrop === true ? (
+                      <img
+                        src={artworkUrl(episode.id, 'backdrop', { size: 'small' })}
+                        alt=""
+                        loading="lazy"
+                        className="size-full object-cover"
+                      />
+                    ) : null}
+                  </span>
+
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span
-                      className={cn(
-                        'relative block aspect-video w-[5.5rem] shrink-0 overflow-hidden rounded-md bg-shade',
-                        isOn ? 'ring-2 ring-text/40' : 'ring-1 ring-line',
-                      )}
+                      className={cn('truncate text-sm', isOn ? 'font-semibold' : 'font-medium')}
                     >
-                      {episode.hasBackdrop === true ? (
-                        <img
-                          src={artworkUrl(episode.id, 'backdrop', { size: 'small' })}
-                          alt=""
-                          loading="lazy"
-                          className="size-full object-cover"
+                      {episode.title}
+                    </span>
+
+                    {overview === null || overview === '' ? null : (
+                      <span className="line-clamp-2 text-xs leading-snug font-normal text-muted">
+                        {overview}
+                      </span>
+                    )}
+
+                    <span className="flex items-center gap-1.5 truncate text-xs font-normal text-muted tabular-nums">
+                      {isOn ? (
+                        <Equaliser
+                          label={say('common.nowPlaying')}
+                          isMoving={isPlaying}
+                          className="text-text"
                         />
                       ) : null}
-
-                      {through === null ? null : (
-                        <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-shade/50">
-                          <span
-                            className="block h-full origin-left bg-on-scrim"
-                            style={{ transform: `scaleX(${through.toString()})` }}
-                          />
-                        </span>
-                      )}
+                      {number === null
+                        ? null
+                        : say('screens.showDialog.missingRow.episodeEpisodeNumber', {
+                            episodeNumber: number,
+                          })}
                     </span>
 
-                    <span className="flex min-w-0 flex-1 flex-col gap-1">
-                      <span
-                        className={cn(
-                          'truncate text-sm text-text',
-                          isOn ? 'font-semibold' : 'font-medium',
-                        )}
-                      >
-                        {episode.title}
-                      </span>
+                    {through === null ? null : (
+                      <Progress label={episode.title} value={through} max={1} thin full />
+                    )}
+                  </span>
 
-                      {overview === null || overview === '' ? null : (
-                        <span className="line-clamp-2 text-xs leading-snug text-text-muted">
-                          {overview}
-                        </span>
-                      )}
-
-                      <span className="flex items-center gap-1.5 truncate text-xs tabular-nums text-text-muted">
-                        {isOn ? (
-                          <Equaliser
-                            label={say('common.nowPlaying')}
-                            isMoving={isPlaying}
-                            className="text-text"
-                          />
-                        ) : null}
-                        {number === null
-                          ? null
-                          : say('screens.showDialog.missingRow.episodeEpisodeNumber', {
-                              episodeNumber: number,
-                            })}
-                      </span>
-                    </span>
-
-                    <span className="flex w-12 shrink-0 justify-end pt-0.5 pe-1 text-xs tabular-nums text-text-muted">
-                      {isWatched ? (
-                        <Icon
-                          of={CircleCheckFilledIcon}
-                          size={16}
-                          tone="success"
-                          label={say('common.watched')}
-                        />
-                      ) : (
-                        describeLength(episode.durationSeconds)
-                      )}
-                    </span>
-                  </Button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </ScrollFade>
-    </PopoverPanel>
+                  <span className="flex w-12 shrink-0 justify-end pt-0.5 pe-1 text-xs font-normal text-muted tabular-nums">
+                    {isWatched ? (
+                      <Icon
+                        of={CircleCheckFilled}
+                        size={16}
+                        tone="success"
+                        label={say('common.watched')}
+                      />
+                    ) : (
+                      describeLength(episode.durationSeconds)
+                    )}
+                  </span>
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
+      </ScrollArea>
+    </Popover>
   );
 };
 
