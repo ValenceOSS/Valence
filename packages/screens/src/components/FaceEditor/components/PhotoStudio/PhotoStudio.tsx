@@ -62,7 +62,7 @@ const PhotoStudio = ({ picture, filter, frame, onFrame, onFilter }: PhotoStudioP
       </div>
     </Section>
 
-    <Section title={say('screens.faceEditor.photoFilters.filter')}>
+    <Section title={say('ui.dataTable.filter')}>
       <div aria-disabled={picture === null} className={GREYED(picture)}>
         <PhotoFilters picture={picture} frame={frame} chosen={filter} onChoose={onFilter} />
       </div>

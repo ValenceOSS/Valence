@@ -29,7 +29,10 @@ describe('pictureOfGif', () => {
   });
 
   it('answers nothing when the GIF could not be fetched', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(null, { status: 404 }))));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response(null, { status: 404 }))),
+    );
 
     await expect(pictureOfGif(GIF)).resolves.toBeNull();
   });

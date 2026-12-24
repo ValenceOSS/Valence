@@ -19,7 +19,7 @@ import { say } from '@ValenceI18n/say';
 const PhotoFilters = ({ picture, frame, chosen, onChoose }: PhotoFiltersProps) => (
   <RadioGroup
     look="cards"
-    label={say('screens.faceEditor.photoFilters.filter')}
+    label={say('ui.dataTable.filter')}
     hideLabel
     value={chosen}
     disabled={picture === null}

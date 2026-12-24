@@ -70,8 +70,8 @@ const AccountHead = ({ marks, draft = null, onEdit }: AccountHeadProps) => {
           variant="plain"
           shape="pill"
           morph={false}
-          label={say('screens.profileStudio.edit')}
-          aria-label={say('screens.profileStudio.edit')}
+          label={say('phone.theAccount.editProfile')}
+          aria-label={say('phone.theAccount.editProfile')}
           tooltip
           onClick={onEdit}
         >

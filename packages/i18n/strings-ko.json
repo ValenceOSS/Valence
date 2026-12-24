@@ -33736,11 +33736,6 @@
     "context": "The name of a filter a profile photo can be drawn in, under a small picture of the photo in that filter, in the face editor."
   },
   {
-    "handler": "screens.faceEditor.photoFilters.filter",
-    "text": "Filter",
-    "context": "Read out as the name of the row of filters a profile photo can be drawn in, in the face editor."
-  },
-  {
     "handler": "screens.faceEditor.photoFilters.greyscale",
     "text": "회색조",
     "context": "The name of a filter a profile photo can be drawn in, under a small picture of the photo in that filter, in the face editor."
@@ -33799,11 +33794,6 @@
     "handler": "screens.faceEditor.steps.label",
     "text": "Setting your picture",
     "context": "Read out as the name of the steps in the face editor, where a profile picture is chosen, framed and named."
-  },
-  {
-    "handler": "screens.faceEditor.surpriseMe",
-    "text": "Surprise me",
-    "context": "A button in the face editor that picks a random style, font and colour for the face."
   },
   {
     "handler": "screens.faceEditor.uploadImage",
@@ -39577,11 +39567,6 @@
     "context": "A border kind: two rings around the profile picture, one in each colour."
   },
   {
-    "handler": "screens.profileStudio.borders.none",
-    "text": "None",
-    "context": "No border around a profile picture, or no effect on a name."
-  },
-  {
     "handler": "screens.profileStudio.borders.ring",
     "text": "Ring",
     "context": "A border kind: one solid ring around the profile picture."
@@ -39602,11 +39587,6 @@
     "context": "The tile showing the name as styled, which opens the choices of font, colour and effect."
   },
   {
-    "handler": "screens.profileStudio.edit",
-    "text": "Edit profile",
-    "context": "The pencil button on a profile picture that opens the panel for dressing the profile up."
-  },
-  {
     "handler": "screens.profileStudio.effect",
     "text": "Effect",
     "context": "Name of the choice of effect around a name's letters."
@@ -39615,21 +39595,6 @@
     "handler": "screens.profileStudio.effects.glow",
     "text": "Glow",
     "context": "A light around a name's letters, or a border that glows."
-  },
-  {
-    "handler": "screens.profileStudio.effects.outline",
-    "text": "Outline",
-    "context": "A dark line around a name's letters."
-  },
-  {
-    "handler": "screens.profileStudio.effects.shadow",
-    "text": "Shadow",
-    "context": "A drop shadow under a name's letters."
-  },
-  {
-    "handler": "screens.profileStudio.fontSample",
-    "text": "Aa",
-    "context": "A sample of a font on its tile. Use letters that show off a typeface in your script."
   },
   {
     "handler": "screens.profileStudio.nameStyle",
@@ -39657,26 +39622,6 @@
     "context": "Button in the corner of the name style tile that writes the name plainly again."
   },
   {
-    "handler": "screens.profileStudio.removePicture",
-    "text": "Remove picture",
-    "context": "Button in the corner of the picture tile that goes back to the profile's initial."
-  },
-  {
-    "handler": "screens.profileStudio.removeTheme",
-    "text": "Remove",
-    "context": "Button beside the theme heading that goes back to lighting the profile with its own colour."
-  },
-  {
-    "handler": "screens.profileStudio.reset",
-    "text": "Reset",
-    "context": "Puts the profile editing panel back to what is saved."
-  },
-  {
-    "handler": "screens.profileStudio.save",
-    "text": "Save changes",
-    "context": "Saves the picture, border, name style and theme chosen in the profile editing panel."
-  },
-  {
     "handler": "screens.profileStudio.saved",
     "text": "Profile saved.",
     "context": "A notice once the profile's picture, border, name style and theme were saved."
@@ -39685,16 +39630,6 @@
     "handler": "screens.profileStudio.secondColour",
     "text": "Second colour",
     "context": "The second colour of a gradient or a two-coloured border."
-  },
-  {
-    "handler": "screens.profileStudio.theme",
-    "text": "Theme",
-    "context": "A section of the profile editing panel for the two colours the profile is lit with."
-  },
-  {
-    "handler": "screens.profileStudio.title",
-    "text": "Edit profile",
-    "context": "Heading of the panel in the account sidebar where somebody changes their picture, its border, how their name is written and their profile's colours."
   },
   {
     "handler": "screens.profileStudio.topColour",

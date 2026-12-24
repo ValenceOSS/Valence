@@ -145,71 +145,73 @@ const AccountWindow = ({
 
             <div className="shrink-0 pt-6 pb-2">{lead}</div>
 
-            <AnimatePresence mode="popLayout" custom={isAside ? 1 : -1} initial={false}>
-              {isAside ? (
-                <motion.div
-                  key="aside"
-                  custom={1}
-                  variants={stepSlide(prefersReducedMotion, 'x')}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={revealTransition(prefersReducedMotion)}
-                  className="flex min-h-0 flex-1 flex-col"
-                >
-                  {aside}
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="list"
-                  custom={-1}
-                  variants={stepSlide(prefersReducedMotion, 'x')}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={revealTransition(prefersReducedMotion)}
-                  className="flex min-h-0 flex-1 flex-col"
-                >
-                  <Sidebar
-                    label={say('common.whatToChange')}
-                    layout="cards"
-                    className="h-auto min-h-0 flex-1 pt-0 [--w:100%]"
-                    groups={
-                      actions.length === 0
-                        ? groups
-                        : [
-                            ...groups,
-                            {
-                              id: ACTIONS,
-                              items: actions.map((action) => ({
-                                value: action.id,
-                                label: action.label,
-                                icon: action.icon,
-                                ...(action.isDestructive === true
-                                  ? { tone: 'error' as const }
-                                  : {}),
-                              })),
-                            },
-                          ]
-                    }
-                    value={hasRoomForTwo ? showing : ''}
-                    onNavigate={(next) => {
-                      const action = actions.find((candidate) => candidate.id === next);
-
-                      if (action !== undefined) {
-                        action.onChoose();
-
-                        return;
+            <div className="relative flex min-h-0 flex-1 flex-col [overflow:clip]">
+              <AnimatePresence mode="popLayout" custom={isAside ? 1 : -1} initial={false}>
+                {isAside ? (
+                  <motion.div
+                    key="aside"
+                    custom={1}
+                    variants={stepSlide(prefersReducedMotion, 'x')}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={revealTransition(prefersReducedMotion)}
+                    className="flex min-h-0 flex-1 flex-col"
+                  >
+                    {aside}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="list"
+                    custom={-1}
+                    variants={stepSlide(prefersReducedMotion, 'x')}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={revealTransition(prefersReducedMotion)}
+                    className="flex min-h-0 flex-1 flex-col"
+                  >
+                    <Sidebar
+                      label={say('common.whatToChange')}
+                      layout="cards"
+                      className="h-auto min-h-0 flex-1 pt-0 [--w:100%]"
+                      groups={
+                        actions.length === 0
+                          ? groups
+                          : [
+                              ...groups,
+                              {
+                                id: ACTIONS,
+                                items: actions.map((action) => ({
+                                  value: action.id,
+                                  label: action.label,
+                                  icon: action.icon,
+                                  ...(action.isDestructive === true
+                                    ? { tone: 'error' as const }
+                                    : {}),
+                                })),
+                              },
+                            ]
                       }
+                      value={hasRoomForTwo ? showing : ''}
+                      onNavigate={(next) => {
+                        const action = actions.find((candidate) => candidate.id === next);
 
-                      setIsListShown(false);
-                      onShow(next);
-                    }}
-                    {...(footer === undefined ? {} : { footer })}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
+                        if (action !== undefined) {
+                          action.onChoose();
+
+                          return;
+                        }
+
+                        setIsListShown(false);
+                        onShow(next);
+                      }}
+                      {...(footer === undefined ? {} : { footer })}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         ) : null}
 

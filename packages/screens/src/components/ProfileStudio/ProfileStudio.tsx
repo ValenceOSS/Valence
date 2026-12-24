@@ -75,7 +75,7 @@ const ProfileStudio = ({
   const hasOwnPicture = face.profile.avatar.kind !== 'initial';
 
   const borderNames: Record<typeof NO_BORDER | BorderKind, string> = {
-    none: say('screens.profileStudio.borders.none'),
+    none: say('common.none'),
     ring: say('screens.profileStudio.borders.ring'),
     gradient: say('screens.faceEditor.letterStudio.gradient'),
     glow: say('screens.profileStudio.effects.glow'),
@@ -83,10 +83,10 @@ const ProfileStudio = ({
     double: say('screens.profileStudio.borders.double'),
   };
   const effectNames: Record<NameEffect, string> = {
-    none: say('screens.profileStudio.borders.none'),
+    none: say('common.none'),
     glow: say('screens.profileStudio.effects.glow'),
-    shadow: say('screens.profileStudio.effects.shadow'),
-    outline: say('screens.profileStudio.effects.outline'),
+    shadow: say('common.shadow'),
+    outline: say('common.outline'),
   };
 
   const toggle = (part: 'border' | 'name') => {
@@ -105,7 +105,7 @@ const ProfileStudio = ({
           onClick={onBack}
         />
         <h2 className="m-0 text-sm font-semibold text-text">
-          {say('screens.profileStudio.title')}
+          {say('phone.theAccount.editProfile')}
         </h2>
       </div>
 
@@ -119,7 +119,7 @@ const ProfileStudio = ({
               }}
               {...(hasOwnPicture
                 ? {
-                    removeLabel: say('screens.profileStudio.removePicture'),
+                    removeLabel: say('screens.adminArea.linkedServersPanel.removeThePicture'),
                     onRemove: () => {
                       onDraft({
                         ...draft,
@@ -307,7 +307,7 @@ const ProfileStudio = ({
                             className="flex items-center justify-center text-xl text-text"
                             style={{ fontFamily: shown.family, fontWeight: shown.weight }}
                           >
-                            {say('screens.profileStudio.fontSample')}
+                            {say('phone.aReader.aReadingLook.sample')}
                           </span>
                         }
                       />
@@ -385,7 +385,7 @@ const ProfileStudio = ({
         </Section>
 
         <Section
-          title={say('screens.profileStudio.theme')}
+          title={say('common.theme')}
           {...(look.theme === null
             ? {}
             : {
@@ -397,7 +397,7 @@ const ProfileStudio = ({
                       onDraft({ ...draft, look: { ...look, theme: null } });
                     }}
                   >
-                    {say('screens.profileStudio.removeTheme')}
+                    {say('common.forget')}
                   </Button>
                 ),
               })}
@@ -441,10 +441,10 @@ const ProfileStudio = ({
           </p>
           <div className="flex justify-end gap-2">
             <Button variant="ghost" size="sm" onClick={onReset} disabled={isSaving}>
-              {say('screens.profileStudio.reset')}
+              {say('screens.jobRunner.describeJobGroup.reset')}
             </Button>
             <Button variant="primary" size="sm" onClick={onSave} loading={isSaving}>
-              {say('screens.profileStudio.save')}
+              {say('common.saveChanges')}
             </Button>
           </div>
         </div>

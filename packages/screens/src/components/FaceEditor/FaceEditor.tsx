@@ -438,7 +438,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
 
               {view === 'drawn' || view === 'letter' ? (
                 <Button variant="ghost" icon={SurpriseIcon} onClick={surprise}>
-                  {say('screens.faceEditor.surpriseMe')}
+                  {say('labsScreens.surpriseMe')}
                 </Button>
               ) : null}
             </div>

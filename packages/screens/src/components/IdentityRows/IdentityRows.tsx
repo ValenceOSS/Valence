@@ -64,10 +64,10 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
             shape="pill"
             morph={false}
             label={say(
-              onCustomise === undefined ? 'common.changePicture' : 'screens.profileStudio.edit',
+              onCustomise === undefined ? 'common.changePicture' : 'phone.theAccount.editProfile',
             )}
             aria-label={say(
-              onCustomise === undefined ? 'common.changePicture' : 'screens.profileStudio.edit',
+              onCustomise === undefined ? 'common.changePicture' : 'phone.theAccount.editProfile',
             )}
             tooltip
             disabled={profile === null}
