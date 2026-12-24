@@ -39,7 +39,8 @@ const NotificationBell = ({
     label={say('common.notifications')}
     side="bottom"
     align="center"
-    className="p-0"
+    padding="none"
+    className="w-[26rem] max-w-[min(26rem,calc(100vw-24px))]"
     onOpenChange={(isOpen) => {
       if (isOpen) {
         onOpen();

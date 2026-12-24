@@ -27,10 +27,17 @@ const PlayWithRestart = ({
   more,
   size = 'lg',
 }: PlayWithRestartProps) => {
+  const isJoined = onStartAgain !== undefined || onShuffle !== undefined || more !== undefined;
+
   if (size === 'pill') {
     return (
       <div className="flex w-full items-center gap-[3px] [&>.v-btn.v-btn]:rounded-s-[8px] [&>.v-btn.v-btn:not(:last-child)]:rounded-e-[8px]">
-        <div className="min-w-0 flex-1 [&>*]:w-full [&_.v-btn.v-btn]:rounded-e-[8px]">
+        <div
+          className={cn(
+            'min-w-0 flex-1 [&>*]:w-full',
+            isJoined ? '[&_.v-btn.v-btn]:rounded-e-[8px]' : '',
+          )}
+        >
           {children}
         </div>
 
@@ -67,7 +74,6 @@ const PlayWithRestart = ({
     glassOnArtwork,
   );
   const end = size === 'lg' ? 'rounded-e-[0.875rem]' : 'rounded-e-[0.75rem]';
-  const isJoined = onStartAgain !== undefined || onShuffle !== undefined || more !== undefined;
 
   return (
     <div className="flex w-full items-stretch gap-[3px]">

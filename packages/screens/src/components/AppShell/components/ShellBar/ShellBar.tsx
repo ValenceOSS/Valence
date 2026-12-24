@@ -56,7 +56,8 @@ const ShellBar = ({ brand, places, section, onSelect, tools, solidity }: ShellBa
           items={places}
           value={section}
           onNavigate={onSelect}
-          className="hidden min-w-0 shrink md:flex"
+          shape="pill"
+          className="hidden min-w-0 shrink self-center md:flex"
         />
       )}
 

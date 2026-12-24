@@ -74,6 +74,16 @@ describe('PlayWithRestart', () => {
     );
   });
 
+  it('leaves a title page play button fully rounded when nothing is joined to it', () => {
+    render(
+      <PlayWithRestart size="pill">
+        <span>Play</span>
+      </PlayWithRestart>,
+    );
+
+    expect(screen.getByText('Play').parentElement?.className).not.toContain('rounded-e-[8px]');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(PlayWithRestart.displayName).toBe('PlayWithRestart');
   });

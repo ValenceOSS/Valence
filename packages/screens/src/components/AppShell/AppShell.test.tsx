@@ -318,21 +318,21 @@ describe('AppShell', () => {
     expect(screen.getByRole('button', { name: 'Account' })).not.toHaveAttribute('aria-current');
   });
 
-  it('changes the theme from a row of tabs in the menu on the face, marking the one in force', async () => {
+  it('changes the theme from a row of segments in the menu on the face, marking the one in force', async () => {
     const user = userEvent.setup();
 
     draw();
 
     await user.click(screen.getByRole('button', { name: 'Account' }));
 
-    const theme = await screen.findByRole('group', { name: 'Theme' });
+    const [theme] = (await screen.findAllByRole('group', { name: 'Theme' })).slice(-1);
 
-    expect(within(theme).getByRole('menuitemradio', { name: 'System' })).toHaveAttribute(
-      'aria-checked',
+    expect(within(theme ?? document.body).getByRole('button', { name: 'System' })).toHaveAttribute(
+      'aria-pressed',
       'true',
     );
 
-    await user.click(within(theme).getByRole('menuitemradio', { name: 'Dark' }));
+    await user.click(within(theme ?? document.body).getByRole('button', { name: 'Dark' }));
 
     expect(chosenTheme()).toBe('dark');
   });
@@ -344,9 +344,9 @@ describe('AppShell', () => {
 
     await user.click(screen.getByRole('button', { name: 'Account' }));
 
-    const movement = await screen.findByRole('group', { name: 'Movement' });
+    const [movement] = (await screen.findAllByRole('group', { name: 'Movement' })).slice(-1);
 
-    await user.click(within(movement).getByRole('menuitemradio', { name: 'Reduced' }));
+    await user.click(within(movement ?? document.body).getByRole('button', { name: 'Reduced' }));
 
     expect(chosenMotion()).toBe('reduced');
   });
@@ -358,7 +358,7 @@ describe('AppShell', () => {
 
     await user.click(screen.getByRole('button', { name: 'Account' }));
 
-    expect(await screen.findAllByRole('menuitemradio', { name: 'System' })).toHaveLength(2);
+    expect(await screen.findAllByRole('button', { name: 'System' })).toHaveLength(2);
   });
 
   it('opens the questions people ask most from the menu on the face', async () => {

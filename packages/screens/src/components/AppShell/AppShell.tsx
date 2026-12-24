@@ -40,16 +40,18 @@ import {
   Settings as SettingsFilledIcon,
   Tv as TvFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMotionValue, useMotionValueEvent } from 'motion/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { DropdownTile } from '@ValenceLabs/core/components/DropdownTile/DropdownTile';
+import { DropdownTiles } from '@ValenceLabs/core/components/DropdownTiles/DropdownTiles';
 import { MoodBackground } from '@ValenceLabs/core/components/MoodBackground/MoodBackground';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import type { TabNavItem } from '@ValenceLabs/core/components/Tabs/Tabs.types';
 import { cn } from '@ValenceLabs/core/functions/cn';
@@ -64,7 +66,6 @@ import { BROWSE_SECTIONS } from './AppShell.types';
 import { BrandMark } from '@ValenceScreens/components/BrandMark/BrandMark';
 import { ShellHistory } from './components/ShellHistory/ShellHistory';
 import { AccountFace } from '@ValenceScreens/components/AppShell/components/AccountFace/AccountFace';
-import type { ReactNode } from 'react';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { AppShellProps, ShellSection } from './AppShell.types';
 import { say } from '@ValenceI18n/say';
@@ -346,161 +347,142 @@ const AppShell = ({
       : []),
   ];
 
-  const accountGroups: { key: string; items: ReactNode }[] = [
-    ...(hasProfiles
-      ? [
-          {
-            key: 'profiles',
-            items: (
-              <>
-                {profiles.map((profile) => (
-                  <DropdownItem
-                    key={profile.id}
-                    current={profile.isCurrent}
-                    onClick={() => {
-                      if (!profile.isCurrent) {
-                        onChooseProfile?.(profile.id);
-                      }
-                    }}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span className="flex size-6 shrink-0">{profile.face}</span>
-                      {profile.name}
-                    </span>
-                  </DropdownItem>
-                ))}
+  const pickTheme = (id: string) => {
+    const chosen = THEME_CHOICES.find((choice) => choice.id === id);
 
-                {onAddProfile === undefined || profiles.length >= TILES_AT_LEAST ? null : (
-                  <DropdownItem icon={PlusFilledIcon} onClick={onAddProfile}>
-                    {say('screens.appShell.newProfile')}
-                  </DropdownItem>
-                )}
-              </>
-            ),
-          },
-        ]
-      : []),
-    ...(onManageProfiles === undefined
-      ? []
-      : [
-          {
-            key: 'manage-profiles',
-            items: (
-              <DropdownItem icon={UserCogFilledIcon} onClick={onManageProfiles}>
-                {say('screens.appShell.manageProfiles')}
-              </DropdownItem>
-            ),
-          },
-        ]),
-    ...(goings.length === 0 ? [] : [{ key: 'goings', items: goings }]),
-    {
-      key: 'account',
-      items: (
-        <DropdownGroup>
-          <DropdownItem icon={CircleUserFilledIcon} onClick={onOpenAccount}>
-            {isOwnersProfile
-              ? say('screens.appShell.myAccount')
-              : say('screens.appShell.myProfile')}
-          </DropdownItem>
+    if (chosen !== undefined) {
+      choose(chosen.id);
+    }
+  };
 
-          {isAdministrator ? (
-            <DropdownItem icon={SettingsFilledIcon} onClick={onOpenAdmin}>
-              {say('screens.accountDialog.admin')}
-            </DropdownItem>
-          ) : null}
+  const pickMovement = (id: string) => {
+    const chosen = MOTION_CHOICES.find((choice) => choice.id === id);
 
-          {isKids ? null : (
-            <DropdownItem
-              icon={CircleQuestionFilledIcon}
-              onClick={() => {
-                window.open(HELP_ADDRESS, '_blank', 'noopener,noreferrer');
-              }}
-            >
-              {say('common.help')}
-            </DropdownItem>
-          )}
-
-          {desktopApp === null || isKids ? null : (
-            <DropdownItem
-              icon={LaptopFilledIcon}
-              onClick={() => {
-                window.open(DESKTOP_APP_ADDRESS, '_blank', 'noopener,noreferrer');
-              }}
-            >
-              {say('screens.appShell.getValenceForSystem', { system: desktopApp })}
-            </DropdownItem>
-          )}
-        </DropdownGroup>
-      ),
-    },
-    {
-      key: 'theme',
-      items: (
-        <DropdownGroup label={say('common.theme')}>
-          <DropdownRadioGroup
-            value={theme}
-            onValueChange={(id) => {
-              const chosen = THEME_CHOICES.find((choice) => choice.id === id);
-
-              if (chosen !== undefined) {
-                choose(chosen.id);
-              }
-            }}
-          >
-            {THEME_CHOICES.map((choice) => (
-              <DropdownRadioItem key={choice.id} value={choice.id}>
-                {choice.label}
-              </DropdownRadioItem>
-            ))}
-          </DropdownRadioGroup>
-        </DropdownGroup>
-      ),
-    },
-    {
-      key: 'movement',
-      items: (
-        <DropdownGroup label={say('common.movement')}>
-          <DropdownRadioGroup
-            value={movement}
-            onValueChange={(id) => {
-              const chosen = MOTION_CHOICES.find((choice) => choice.id === id);
-
-              if (chosen !== undefined) {
-                chooseMovement(chosen.id);
-              }
-            }}
-          >
-            {MOTION_CHOICES.map((choice) => (
-              <DropdownRadioItem key={choice.id} value={choice.id}>
-                {choice.label}
-              </DropdownRadioItem>
-            ))}
-          </DropdownRadioGroup>
-        </DropdownGroup>
-      ),
-    },
-    ...(onSignOut === undefined
-      ? []
-      : [
-          {
-            key: 'sign-out',
-            items: (
-              <DropdownItem icon={LogOutFilledIcon} tone="error" onClick={onSignOut}>
-                {say('common.signOut')}
-              </DropdownItem>
-            ),
-          },
-        ]),
-  ];
+    if (chosen !== undefined) {
+      chooseMovement(chosen.id);
+    }
+  };
 
   const accountMenu = (
     <ButtonMenu align="end">
-      {accountGroups.map((group, at) => (
-        <Fragment key={group.key}>
-          {at === 0 ? null : <Separator inset="menu" />}
-          {group.items}
-        </Fragment>
-      ))}
+      {hasProfiles ? (
+        <DropdownTiles label={say('common.profiles')}>
+          {profiles.map((profile) => (
+            <DropdownTile
+              key={profile.id}
+              face={profile.face}
+              current={profile.isCurrent}
+              onClick={() => {
+                if (!profile.isCurrent) {
+                  onChooseProfile?.(profile.id);
+                }
+              }}
+            >
+              {profile.name}
+            </DropdownTile>
+          ))}
+
+          {onAddProfile === undefined
+            ? null
+            : Array.from({ length: Math.max(0, TILES_AT_LEAST - profiles.length) }, (_, at) => (
+                <DropdownTile
+                  key={`new-profile-${String(at)}`}
+                  face={
+                    <span className="flex size-full items-center justify-center rounded-full bg-raised text-muted">
+                      <Icon of={PlusFilledIcon} size={18} />
+                    </span>
+                  }
+                  onClick={onAddProfile}
+                >
+                  {say('screens.appShell.newProfile')}
+                </DropdownTile>
+              ))}
+        </DropdownTiles>
+      ) : null}
+
+      {onManageProfiles === undefined ? null : (
+        <DropdownGroup look="card">
+          <DropdownItem icon={UserCogFilledIcon} onClick={onManageProfiles}>
+            {say('screens.appShell.manageProfiles')}
+          </DropdownItem>
+        </DropdownGroup>
+      )}
+
+      {goings.length === 0 ? null : <DropdownGroup look="card">{goings}</DropdownGroup>}
+
+      <DropdownGroup look="card">
+        <DropdownItem icon={CircleUserFilledIcon} onClick={onOpenAccount}>
+          {isOwnersProfile ? say('screens.appShell.myAccount') : say('screens.appShell.myProfile')}
+        </DropdownItem>
+
+        {isAdministrator ? (
+          <DropdownItem icon={SettingsFilledIcon} onClick={onOpenAdmin}>
+            {say('screens.accountDialog.admin')}
+          </DropdownItem>
+        ) : null}
+
+        {isKids ? null : (
+          <DropdownItem
+            icon={CircleQuestionFilledIcon}
+            onClick={() => {
+              window.open(HELP_ADDRESS, '_blank', 'noopener,noreferrer');
+            }}
+          >
+            {say('common.help')}
+          </DropdownItem>
+        )}
+
+        {desktopApp === null || isKids ? null : (
+          <DropdownItem
+            icon={LaptopFilledIcon}
+            onClick={() => {
+              window.open(DESKTOP_APP_ADDRESS, '_blank', 'noopener,noreferrer');
+            }}
+          >
+            {say('screens.appShell.getValenceForSystem', { system: desktopApp })}
+          </DropdownItem>
+        )}
+      </DropdownGroup>
+
+      <DropdownGroup look="loose" label={say('common.theme')}>
+        <ToggleGroup
+          label={say('common.theme')}
+          tone="card"
+          fill
+          value={theme}
+          onValueChange={pickTheme}
+        >
+          {THEME_CHOICES.map((choice) => (
+            <Toggle key={choice.id} value={choice.id}>
+              {choice.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </DropdownGroup>
+
+      <DropdownGroup look="loose" label={say('common.movement')}>
+        <ToggleGroup
+          label={say('common.movement')}
+          tone="card"
+          fill
+          value={movement}
+          onValueChange={pickMovement}
+        >
+          {MOTION_CHOICES.map((choice) => (
+            <Toggle key={choice.id} value={choice.id}>
+              {choice.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </DropdownGroup>
+
+      {onSignOut === undefined ? null : (
+        <DropdownGroup look="card">
+          <DropdownItem icon={LogOutFilledIcon} tone="error" onClick={onSignOut}>
+            {say('common.signOut')}
+          </DropdownItem>
+        </DropdownGroup>
+      )}
     </ButtonMenu>
   );
 

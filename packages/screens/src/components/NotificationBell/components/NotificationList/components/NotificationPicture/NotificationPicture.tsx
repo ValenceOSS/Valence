@@ -82,7 +82,7 @@ const NotificationPicture = ({ notification, isUnread }: NotificationPictureProp
   return (
     <span
       className={cn(
-        'flex size-9 shrink-0 items-center justify-center rounded-[calc(10px*var(--round))] border border-line',
+        'flex size-9 shrink-0 items-center justify-center rounded-[calc(10px*var(--round))]',
         isUnread ? 'bg-wash-hover text-text' : 'bg-wash text-muted',
       )}
     >
