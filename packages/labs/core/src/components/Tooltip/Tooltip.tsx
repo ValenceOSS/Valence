@@ -5,6 +5,7 @@ import { useTooltipGroup } from './useTooltipGroup';
 import { tooltipArrowStyles } from '@ValenceLabs/core/components/Tooltip/tooltipArrowStyles';
 import { tooltipPositionerStyles } from '@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles';
 import { tooltipStyles } from '@ValenceLabs/core/components/Tooltip/tooltipStyles';
+import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
 
 /** Names a control for the pointer that has stopped on it, in a chip of the page's colours turned over that grows from the edge nearest the control. */
 const Tooltip = ({
@@ -18,6 +19,7 @@ const Tooltip = ({
   delay = 250,
   arrow = false,
 }: TooltipProps) => {
+  const home = usePortalContainer();
   const group = useTooltipGroup();
   if (disabled) return children;
   if (group !== null) {
@@ -34,7 +36,7 @@ const Tooltip = ({
   return (
     <BaseTooltip.Root open={open} disableHoverablePopup>
       <BaseTooltip.Trigger delay={delay} closeDelay={0} render={children} />
-      <BaseTooltip.Portal>
+      <BaseTooltip.Portal container={home}>
         <BaseTooltip.Positioner
           className={tooltipPositionerStyles({ grouped: false })}
           side={side}

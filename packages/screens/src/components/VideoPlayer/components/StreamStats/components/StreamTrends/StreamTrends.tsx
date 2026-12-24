@@ -1,6 +1,6 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { TrendChart } from '@ValenceUI/TrendChart';
-import { InfoRow } from '@ValenceUI/InfoRow';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { ChartTipRow } from '@ValenceLabs/graphs/components/ChartTipRow/ChartTipRow';
+import { TrendChart } from '@ValenceLabs/graphs/components/TrendChart/TrendChart';
 import { roundUpToNice } from '@ValenceCore/functions/roundUpToNice';
 import type { StreamTrendsProps } from './StreamTrends.types';
 import { say } from '@ValenceI18n/say';
@@ -38,60 +38,58 @@ const StreamTrends = ({ history, fileBitrateKbps = null }: StreamTrendsProps) =>
 
   return (
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      <PanelCard title={say('common.network')} isCompact isFlush>
-        <div className="p-2.5">
-          <TrendChart
-            values={connection}
-            lines={[{ values: bitrate, colour: BITRATE_COLOUR }]}
-            ceiling={networkCeiling}
-            gridLines={[0, networkCeiling / 2, networkCeiling]}
-            tickOf={(value) => (value / 1000).toFixed(0)}
-            label={say('screens.videoPlayer.streamStats.networkOverTime')}
-            tipOf={(index) => {
-              const reading = history[index];
+      <Card look="raised" title={say('common.network')} compact>
+        <TrendChart
+          height={96}
+          values={connection}
+          lines={[{ values: bitrate, colour: BITRATE_COLOUR }]}
+          ceiling={networkCeiling}
+          gridLines={[0, networkCeiling / 2, networkCeiling]}
+          tickOf={(value) => (value / 1000).toFixed(0)}
+          label={say('screens.videoPlayer.streamStats.networkOverTime')}
+          tipOf={(index) => {
+            const reading = history[index];
 
-              return reading === undefined ? null : (
-                <>
-                  <InfoRow label={say('common.connection')} keyClassName="text-accent">
-                    {describeMbps(reading.connectionKbps)}
-                  </InfoRow>
-                  <InfoRow label={say('common.bitrate')} keyClassName="text-highlight">
-                    {describeMbps(reading.bitrateKbps ?? fileBitrateKbps)}
-                  </InfoRow>
-                </>
-              );
-            }}
-          />
-        </div>
-      </PanelCard>
+            return reading === undefined ? null : (
+              <>
+                <ChartTipRow label={say('common.connection')} colour="var(--color-accent)">
+                  {describeMbps(reading.connectionKbps)}
+                </ChartTipRow>
+                <ChartTipRow label={say('common.bitrate')} colour={BITRATE_COLOUR}>
+                  {describeMbps(reading.bitrateKbps ?? fileBitrateKbps)}
+                </ChartTipRow>
+              </>
+            );
+          }}
+        />
+      </Card>
 
-      <PanelCard title={say('screens.videoPlayer.streamStats.buffer')} isCompact isFlush>
-        <div className="p-2.5">
-          <TrendChart
-            values={buffered}
-            ceiling={bufferCeiling}
-            gridLines={[0, bufferCeiling / 2, bufferCeiling]}
-            tickOf={(value) =>
-              say('screens.videoPlayer.streamStats.valueSeconds', { value: value.toFixed(0) })
-            }
-            label={say('screens.videoPlayer.streamStats.bufferOverTime')}
-            tipOf={(index) => {
-              const seconds = buffered[index];
+      <Card look="raised" title={say('screens.videoPlayer.streamStats.buffer')} compact>
+        <TrendChart
+          height={96}
+          values={buffered}
+          ceiling={bufferCeiling}
+          gridLines={[0, bufferCeiling / 2, bufferCeiling]}
+          tickOf={(value) =>
+            say('screens.videoPlayer.streamStats.valueSeconds', { value: value.toFixed(0) })
+          }
+          label={say('screens.videoPlayer.streamStats.bufferOverTime')}
+          tipOf={(index) => {
+            const seconds = buffered[index];
 
-              return seconds === undefined ? null : (
-                <InfoRow
-                  label={say('screens.videoPlayer.streamStats.buffer')}
-                  keyClassName="text-accent"
-                >
-                  {say('screens.videoPlayer.streamStats.valueSeconds', {
-                    value: seconds.toFixed(1),
-                  })}
-                </InfoRow>
-              );
-            }}
-          />
-        </div>
-      </PanelCard>
+            return seconds === undefined ? null : (
+              <ChartTipRow
+                label={say('screens.videoPlayer.streamStats.buffer')}
+                colour="var(--color-accent)"
+              >
+                {say('screens.videoPlayer.streamStats.valueSeconds', {
+                  value: seconds.toFixed(1),
+                })}
+              </ChartTipRow>
+            );
+          }}
+        />
+      </Card>
     </div>
   );
 };

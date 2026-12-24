@@ -8,12 +8,13 @@ import { Pause as PauseIcon, Play as PlayIcon } from '@keyline-icons/react/fill'
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { useVideoRemote } from '@ValenceClient/video/useVideoRemote';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { Slider } from '@ValenceUI/Slider';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
 import type { VideoRemoteProps } from './VideoRemote.types';
 import { say } from '@ValenceI18n/say';
 
@@ -43,141 +44,137 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
           ? say('screens.videoRemote.remote')
           : say('screens.videoRemote.remoteForLabel', { label: device.label })
       }
-      isOpen={isOpen && device !== null}
-      onClose={onClose}
-      className="sm:w-[min(30rem,92vw)]"
+      open={isOpen && device !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        title={watching?.title ?? say('common.starting')}
-        detail={
-          device === null
-            ? undefined
-            : watching === null || watching.subtitle === null
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{watching?.title ?? say('common.starting')}</DialogTitle>
+        {device === null ? null : (
+          <DialogSubtitle>
+            {watching === null || watching.subtitle === null
               ? say('screens.videoRemoteBar.onLabel', { label: device.label })
               : say('screens.videoRemote.subtitleOnLabel', {
                   subtitle: watching.subtitle,
                   label: device.label,
-                })
-        }
-      />
+                })}
+          </DialogSubtitle>
+        )}
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-5">
-        {watching !== null && watching.hasBackdrop ? (
-          <img
-            src={artworkUrl(watching.mediaId, 'backdrop')}
-            alt=""
-            className="aspect-video w-full rounded-lg object-cover"
-          />
-        ) : null}
+      <DialogContent>
+        <div className="flex flex-col gap-5">
+          {watching !== null && watching.hasBackdrop ? (
+            <img
+              src={artworkUrl(watching.mediaId, 'backdrop')}
+              alt=""
+              className="aspect-video w-full rounded-lg object-cover"
+            />
+          ) : null}
 
-        <div className="flex flex-col gap-1">
-          <Slider
-            label={say('screens.videoRemote.whereTheFilmIsUpTo')}
-            value={positionSeconds}
-            max={Math.max(watching?.durationSeconds ?? 0, 1)}
-            step={1}
-            isDisabled={watching === null}
-            valueLabel={formatDuration}
-            onValueChange={() => undefined}
-            onValueCommit={(seconds) => {
-              send({ kind: 'seek', positionSeconds: seconds });
-            }}
-          />
-          <div className="flex justify-between font-mono text-xs text-text-muted tabular-nums">
-            <span>{formatDuration(positionSeconds)}</span>
-            <span>
-              -{formatDuration(Math.max((watching?.durationSeconds ?? 0) - positionSeconds, 0))}
-            </span>
+          <div className="flex flex-col gap-1">
+            <Slider
+              aria-label={say('screens.videoRemote.whereTheFilmIsUpTo')}
+              value={positionSeconds}
+              max={Math.max(watching?.durationSeconds ?? 0, 1)}
+              step={1}
+              disabled={watching === null}
+              valueLabel={formatDuration}
+              onValueCommit={(seconds: number) => {
+                send({ kind: 'seek', positionSeconds: seconds });
+              }}
+            />
+            <div className="flex justify-between font-mono text-xs text-muted tabular-nums">
+              <span>{formatDuration(positionSeconds)}</span>
+              <span>
+                -{formatDuration(Math.max((watching?.durationSeconds ?? 0) - positionSeconds, 0))}
+              </span>
+            </div>
           </div>
-        </div>
 
-        <div className="flex items-center justify-center gap-4">
-          <Button
-            variant="ghost"
-            size="lg"
-            isIconOnly
-            label={say('screens.videoRemote.backBACKBYSeconds', { BACK_BY: A_STEP.toString() })}
-            disabled={watching === null}
-            onClick={() => {
-              send({ kind: 'skip', seconds: -A_STEP });
-            }}
-          >
-            <Icon of={BackIcon} size={24} />
-          </Button>
-
-          <Button
-            variant="confirm"
-            size="xl"
-            isIconOnly
-            isPill
-            label={isPlaying ? say('common.pause') : say('common.play')}
-            disabled={watching === null}
-            onClick={() => {
-              send({ kind: isPlaying ? 'pause' : 'resume' });
-            }}
-          >
-            <Icon of={isPlaying ? PauseIcon : PlayIcon} size={28} />
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="lg"
-            isIconOnly
-            label={say('screens.videoRemote.onONBYSeconds', { ON_BY: A_STEP.toString() })}
-            disabled={watching === null}
-            onClick={() => {
-              send({ kind: 'skip', seconds: A_STEP });
-            }}
-          >
-            <Icon of={ForwardIcon} size={24} />
-          </Button>
-
-          {watching?.hasNext === true ? (
+          <div className="flex items-center justify-center gap-4">
             <Button
               variant="ghost"
               size="lg"
-              isIconOnly
-              label={say('common.nextEpisode')}
+              icon={BackIcon}
+              label={say('screens.videoRemote.backBACKBYSeconds', { BACK_BY: A_STEP.toString() })}
+              disabled={watching === null}
               onClick={() => {
-                send({ kind: 'next' });
+                send({ kind: 'skip', seconds: -A_STEP });
+              }}
+            />
+
+            <Button
+              variant="primary"
+              size="xl"
+              shape="pill"
+              icon={isPlaying ? PauseIcon : PlayIcon}
+              label={isPlaying ? say('common.pause') : say('common.play')}
+              disabled={watching === null}
+              onClick={() => {
+                send({ kind: isPlaying ? 'pause' : 'resume' });
+              }}
+            />
+
+            <Button
+              variant="ghost"
+              size="lg"
+              icon={ForwardIcon}
+              label={say('screens.videoRemote.onONBYSeconds', { ON_BY: A_STEP.toString() })}
+              disabled={watching === null}
+              onClick={() => {
+                send({ kind: 'skip', seconds: A_STEP });
+              }}
+            />
+
+            {watching?.hasNext === true ? (
+              <Button
+                variant="ghost"
+                size="lg"
+                icon={NextIcon}
+                label={say('common.nextEpisode')}
+                onClick={() => {
+                  send({ kind: 'next' });
+                }}
+              />
+            ) : null}
+          </div>
+
+          <div className="flex gap-2">
+            <Button
+              variant="secondary"
+              className="flex-1"
+              disabled={watching === null}
+              onClick={() => {
+                if (watching === null) {
+                  return;
+                }
+
+                send({ kind: 'stop' });
+                release();
+                onClose();
+                onPlayHere(watching.mediaId, positionSeconds);
               }}
             >
-              <Icon of={NextIcon} size={24} />
+              {say('common.playHere')}
             </Button>
-          ) : null}
-        </div>
 
-        <div className="flex gap-2">
-          <Button
-            variant="secondary"
-            className="flex-1"
-            disabled={watching === null}
-            onClick={() => {
-              if (watching === null) {
-                return;
-              }
-
-              send({ kind: 'stop' });
-              release();
-              onClose();
-              onPlayHere(watching.mediaId, positionSeconds);
-            }}
-          >
-            {say('common.playHere')}
-          </Button>
-
-          <Button
-            variant="danger"
-            className="flex-1"
-            onClick={() => {
-              send({ kind: 'stop' });
-              release();
-              onClose();
-            }}
-          >
-            <Icon of={StopIcon} size={16} />
-            {say('common.stop')}
-          </Button>
+            <Button
+              variant="secondary-danger"
+              icon={StopIcon}
+              className="flex-1"
+              onClick={() => {
+                send({ kind: 'stop' });
+                release();
+                onClose();
+              }}
+            >
+              {say('common.stop')}
+            </Button>
+          </div>
         </div>
       </DialogContent>
     </Dialog>

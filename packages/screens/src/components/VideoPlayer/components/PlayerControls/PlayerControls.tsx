@@ -1,43 +1,43 @@
 import { useState } from 'react';
-import { Icon } from '@ValenceUI/Icon';
 import {
-  CaptionsOff as CaptionsOffIcon,
-  Cast as CastIcon,
-  CircleActivity as CircleActivityIcon,
-  Clock as ClockIcon,
-  Gauge as GaugeIcon,
-  Headphones as HeadphonesIcon,
-  Maximize as MaximizeIcon,
-  Minimize as MinimizeIcon,
-  Minus as MinusIcon,
-  PictureInPicture as PictureInPictureIcon,
-  Plus as PlusIcon,
-  RefreshCw as RefreshCwIcon,
-  RotateCcw10s as RotateCcw10sIcon,
-  RotateCw10s as RotateCw10sIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  SignalHigh as SignalHighIcon,
-  Shuffle as ShuffleIcon,
-  SkipForward as SkipForwardIcon,
-  Subtitles as SubtitlesIcon,
-  Sun as SunIcon,
-  Tv as TvIcon,
-  TypeOutline as TypeOutlineIcon,
-  Volume as VolumeIcon,
-  VolumeOff as VolumeOffIcon,
-  VolumePlus as VolumePlusIcon,
+  CaptionsOff,
+  Cast,
+  CircleActivity,
+  Clock,
+  Gauge,
+  Headphones,
+  Minus,
+  PictureInPicture,
+  Plus,
+  RefreshCw,
+  Search,
+  Settings,
+  Shuffle,
+  SignalHigh,
+  SkipForward,
+  Subtitles,
+  Sun,
+  Tv,
+  TypeOutline,
+  VolumePlus,
 } from '@keyline-icons/react';
 import {
-  Captions as CaptionsFilledIcon,
-  Cast as CastFilledIcon,
-  Pause as PauseFilledIcon,
-  PictureInPicture as PictureInPictureFilledIcon,
-  Play as PlayFilledIcon,
+  Captions as CaptionsFilled,
+  Cast as CastFilled,
+  PictureInPicture as PictureInPictureFilled,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Slider } from '@ValenceUI/Slider';
-import { SettingsMenu } from '@ValenceUI/SettingsMenu';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { DropdownSubmenu } from '@ValenceLabs/core/components/DropdownSubmenu/DropdownSubmenu';
+import { DropdownSwitchItem } from '@ValenceLabs/core/components/DropdownSwitchItem/DropdownSwitchItem';
+import { MediaPlayerControls } from '@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
 import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
@@ -50,7 +50,6 @@ import { CaptionSettings } from '@ValenceScreens/components/VideoPlayer/componen
 import { ChapterMenu } from '@ValenceScreens/components/VideoPlayer/components/ChapterMenu/ChapterMenu';
 import { chapterAt } from '@ValenceClient/playback/chapterAt';
 import { nameOfChapter } from '@ValenceClient/playback/nameOfChapter';
-import { timelineMarks } from '@ValenceClient/playback/timelineMarks';
 import { EpisodeMenu } from '@ValenceScreens/components/VideoPlayer/components/EpisodeMenu/EpisodeMenu';
 import { SKIP_SECONDS, BOOST_STEPS } from './PlayerControls.types';
 import { resolutionIconOf } from './resolutionIconOf';
@@ -58,21 +57,13 @@ import { PLAYBACK_RATES } from '@ValenceClient/playback/PLAYBACK_RATES';
 import { SUBTITLE_STEP_SECONDS } from '@ValenceClient/playback/SUBTITLE_STEP_SECONDS';
 import { describePlaybackRate } from '@ValenceClient/playback/describePlaybackRate';
 import { describeSubtitleOffset } from '@ValenceClient/playback/describeSubtitleOffset';
-import { PLAYER_MENU_OFFSET } from '@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET';
 import type { PlayerControlsProps } from './PlayerControls.types';
 import { say } from '@ValenceI18n/say';
 
 const FETCH = 'fetch:';
 
-const HDR_BRIGHTNESS_PERCENT = { least: 50, most: 300, step: 10 } as const;
+const HDR_BRIGHTNESS_PERCENT = [50, 75, 100, 125, 150, 200, 250, 300] as const;
 
-/**
- * Formats a playback rate the way a viewer reads it rather than the way a float prints, so the menu
- * offers "1.5x" and not "1.5000000000000002x".
- *
- * @param rate - The rate.
- * @returns What the menu shows.
- */
 /**
  * The tier icon a quality choice carries, where its rung is known.
  *
@@ -80,7 +71,7 @@ const HDR_BRIGHTNESS_PERCENT = { least: 50, most: 300, step: 10 } as const;
  * @returns The icon to set on the choice, or nothing.
  */
 const tierOf = (step: QualityStepId | null) =>
-  step === null ? null : { icon: <Icon of={resolutionIconOf(step)} size={18} /> };
+  step === null ? {} : { icon: resolutionIconOf(step) };
 
 const rateLabel = (rate: number): string => `${rate.toString()}x`;
 
@@ -244,6 +235,7 @@ const PlayerControls = ({
 
   const [scrubbedTo, setScrubbedTo] = useState<number | null>(null);
   const [scrubbedWhile, setScrubbedWhile] = useState(`${playingId}|${title}`);
+  const [isStyling, setIsStyling] = useState(false);
 
   if (scrubbedWhile !== `${playingId}|${title}`) {
     setScrubbedWhile(`${playingId}|${title}`);
@@ -251,12 +243,12 @@ const PlayerControls = ({
   }
 
   const shownPosition = scrubbedTo ?? position;
-  const marks = timelineMarks(segments, chapters, duration);
   const originalName =
     originalStep === null
       ? originalLabel
       : (QUALITY_STEPS.find((entry) => entry.id === originalStep)?.label ?? originalLabel);
   const qualityRungs = availableQualitySteps.filter((step) => step !== originalStep);
+  const isSubtitled = selectedSubtitleId !== SUBTITLES_OFF;
   const previewOf = (seconds: number) => {
     const found = chapterAt(chapters, seconds);
 
@@ -264,10 +256,7 @@ const PlayerControls = ({
       <div className="flex flex-col items-center">
         {renderPreview?.(seconds)}
         {found === null ? null : (
-          <span
-            data-slot="film-text"
-            className="-mt-2 mb-3 max-w-64 truncate text-xs font-medium text-on-scrim/75"
-          >
+          <span className="-mt-2 mb-3 max-w-64 truncate text-xs font-medium text-(--player-ink-soft)">
             {nameOfChapter(found.chapter, found.number)}
           </span>
         )}
@@ -275,620 +264,528 @@ const PlayerControls = ({
     );
   };
 
-  const clock = (
+  const settings = isLive ? null : (
     <Button
       variant="ghost"
-      size="none"
-      isPill
-      aria-label={
-        isShowingRemaining
-          ? say('screens.videoPlayer.playerControls.showTheTimePlayed')
-          : say('screens.videoPlayer.playerControls.showTheTimeRemaining')
-      }
-      onClick={onToggleTimeDisplay}
-      className="h-9 shrink-0 px-2.5 text-[0.8125rem] font-medium tabular-nums"
+      size="lg"
+      shape="pill"
+      icon={Settings}
+      label={say('common.settings')}
+      disabled={isDisabled}
     >
-      <span data-slot="film-text">
-        {isShowingRemaining
-          ? `-${formatDuration(Math.max(duration - shownPosition, 0))}`
-          : formatDuration(shownPosition)}
-        <span className="text-text-muted"> / {formatDuration(duration)}</span>
-      </span>
+      <ButtonMenu
+        side="top"
+        align="end"
+        {...(onMenuOpenChange === undefined ? {} : { onOpenChange: onMenuOpenChange })}
+      >
+        {audioTracks.length < 2 ? null : (
+          <DropdownSubmenu
+            label={
+              <>
+                {say('screens.videoPlayer.playerControls.audioTrack')}
+                <span className="ms-auto ps-3 text-muted">
+                  {audioTracks.find(
+                    (track) => track.index === (selectedAudioIndex ?? audioTracks[0]?.index),
+                  )?.label ?? ''}
+                </span>
+              </>
+            }
+            icon={Headphones}
+          >
+            <DropdownRadioGroup
+              value={(selectedAudioIndex ?? audioTracks[0]?.index ?? 0).toString()}
+              onValueChange={(id: string) => {
+                onAudioChange(Number(id));
+              }}
+            >
+              {audioTracks.map((track) => (
+                <DropdownRadioItem key={track.index} value={track.index.toString()}>
+                  {track.label}
+                </DropdownRadioItem>
+              ))}
+            </DropdownRadioGroup>
+          </DropdownSubmenu>
+        )}
+
+        {subtitleTracks.length === 0 && fetchableSubtitles.length === 0 ? null : (
+          <DropdownSubmenu
+            label={
+              <>
+                {say('screens.videoPlayer.playerControls.subtitlesAndCaptions')}
+                <span className="ms-auto ps-3 text-muted">
+                  {isSubtitled
+                    ? (subtitleTracks.find((track) => track.id === selectedSubtitleId)?.label ?? '')
+                    : say('common.off')}
+                </span>
+              </>
+            }
+            icon={Subtitles}
+          >
+            <DropdownRadioGroup
+              value={fetchingSubtitle === null ? selectedSubtitleId : `${FETCH}${fetchingSubtitle}`}
+              onValueChange={(id: string) => {
+                if (id.startsWith(FETCH)) {
+                  onFetchSubtitle?.(id.slice(FETCH.length));
+
+                  return;
+                }
+
+                onSubtitleChange(id);
+              }}
+            >
+              <DropdownRadioItem value={SUBTITLES_OFF}>{say('common.off')}</DropdownRadioItem>
+              {subtitleTracks.map((track) => (
+                <DropdownRadioItem
+                  key={track.id}
+                  value={track.id}
+                  {...(track.format === '' ? {} : { detail: track.format.toUpperCase() })}
+                >
+                  {track.label}
+                </DropdownRadioItem>
+              ))}
+              {(onFetchSubtitle === undefined ? [] : fetchableSubtitles).map((language) => (
+                <DropdownRadioItem
+                  key={language.code}
+                  value={`${FETCH}${language.code}`}
+                  detail={
+                    fetchingSubtitle === language.code
+                      ? say('screens.videoPlayer.playerControls.fetchingSubtitle')
+                      : say('screens.videoPlayer.playerControls.fetchSubtitle')
+                  }
+                >
+                  {language.label}
+                </DropdownRadioItem>
+              ))}
+            </DropdownRadioGroup>
+          </DropdownSubmenu>
+        )}
+
+        {onFindSubtitles === undefined ? null : (
+          <DropdownItem icon={Search} onClick={onFindSubtitles}>
+            {say('screens.videoPlayer.playerControls.findSubtitles')}
+          </DropdownItem>
+        )}
+
+        {!isSubtitled || onSubtitleOffsetChange === undefined ? null : (
+          <DropdownSubmenu
+            label={`${say('common.subtitleTiming')} · ${describeSubtitleOffset(subtitleOffsetSeconds)}`}
+            icon={Clock}
+          >
+            <DropdownItem
+              icon={Minus}
+              closeOnClick={false}
+              onClick={() => {
+                onSubtitleOffsetChange(subtitleOffsetSeconds - SUBTITLE_STEP_SECONDS);
+              }}
+            >
+              {say('screens.videoPlayer.playerControls.subtitlesEarlier')}
+            </DropdownItem>
+            <DropdownItem
+              icon={RefreshCw}
+              closeOnClick={false}
+              onClick={() => {
+                onSubtitleOffsetChange(0);
+              }}
+            >
+              {say('screens.videoPlayer.playerControls.subtitlesInTime')}
+            </DropdownItem>
+            <DropdownItem
+              icon={Plus}
+              closeOnClick={false}
+              onClick={() => {
+                onSubtitleOffsetChange(subtitleOffsetSeconds + SUBTITLE_STEP_SECONDS);
+              }}
+            >
+              {say('screens.videoPlayer.playerControls.subtitlesLater')}
+            </DropdownItem>
+          </DropdownSubmenu>
+        )}
+
+        {subtitleTracks.length === 0 ? null : (
+          <DropdownItem
+            icon={TypeOutline}
+            onClick={() => {
+              setIsStyling(true);
+            }}
+          >
+            {say('common.captionSettings')}
+          </DropdownItem>
+        )}
+
+        <DropdownSubmenu
+          label={
+            <>
+              {say('screens.videoPlayer.playerControls.playbackSpeed')}
+              <span className="ms-auto ps-3 text-muted">{describePlaybackRate(playbackRate)}</span>
+            </>
+          }
+          icon={Gauge}
+        >
+          <DropdownRadioGroup
+            value={playbackRate.toString()}
+            onValueChange={(id: string) => {
+              onPlaybackRateChange(Number(id));
+            }}
+          >
+            {PLAYBACK_RATES.map((rate) => (
+              <DropdownRadioItem key={rate} value={rate.toString()}>
+                {describePlaybackRate(rate)}
+              </DropdownRadioItem>
+            ))}
+          </DropdownRadioGroup>
+        </DropdownSubmenu>
+
+        {boost === undefined || onBoostChange === undefined ? null : (
+          <DropdownSubmenu
+            label={
+              <>
+                {say('screens.videoPlayer.playerControls.volumeBoost')}
+                <span className="ms-auto ps-3 text-muted">
+                  {boost === 1 ? say('common.off') : rateLabel(boost)}
+                </span>
+              </>
+            }
+            icon={VolumePlus}
+          >
+            <DropdownRadioGroup
+              value={boost.toString()}
+              onValueChange={(id: string) => {
+                onBoostChange(Number(id));
+              }}
+            >
+              {BOOST_STEPS.map((step) => (
+                <DropdownRadioItem key={step} value={step.toString()}>
+                  {step === 1 ? say('common.off') : rateLabel(step)}
+                </DropdownRadioItem>
+              ))}
+            </DropdownRadioGroup>
+          </DropdownSubmenu>
+        )}
+
+        {hdrBrightness === undefined || onHdrBrightnessChange === undefined ? null : (
+          <DropdownSubmenu
+            label={
+              <>
+                {say('screens.videoPlayer.playerControls.hdrBrightness')}
+                <span className="ms-auto ps-3 text-muted">
+                  {`${Math.round(hdrBrightness * 100).toString()}%`}
+                </span>
+              </>
+            }
+            icon={Sun}
+          >
+            <DropdownRadioGroup
+              value={Math.round(hdrBrightness * 100).toString()}
+              onValueChange={(id: string) => {
+                onHdrBrightnessChange(Number(id) / 100);
+              }}
+            >
+              {HDR_BRIGHTNESS_PERCENT.map((percent) => (
+                <DropdownRadioItem key={percent} value={percent.toString()}>
+                  {`${percent.toString()}%`}
+                </DropdownRadioItem>
+              ))}
+            </DropdownRadioGroup>
+          </DropdownSubmenu>
+        )}
+
+        {availableQualitySteps.length === 0 ? null : (
+          <DropdownSubmenu
+            label={
+              <>
+                {say('common.quality')}
+                <span className="ms-auto ps-3 text-muted">
+                  {selectedQuality === 'auto'
+                    ? say('common.auto')
+                    : selectedQuality === 'original'
+                      ? originalName
+                      : (QUALITY_STEPS.find((entry) => entry.id === selectedQuality)?.label ??
+                        selectedQuality)}
+                </span>
+              </>
+            }
+            icon={SignalHigh}
+          >
+            <DropdownRadioGroup
+              value={selectedQuality}
+              onValueChange={(id: string) => {
+                onQualityChange(
+                  id === 'auto'
+                    ? 'auto'
+                    : (availableQualitySteps.find((step) => step === id) ?? 'original'),
+                );
+              }}
+            >
+              <DropdownRadioItem
+                value="auto"
+                {...tierOf(autoRung === 'original' ? originalStep : autoRung)}
+                detail={
+                  autoRung === 'original'
+                    ? originalName
+                    : (QUALITY_STEPS.find((entry) => entry.id === autoRung)?.label ?? autoRung)
+                }
+              >
+                {say('common.auto')}
+              </DropdownRadioItem>
+              <DropdownRadioItem
+                value="original"
+                {...tierOf(originalStep)}
+                {...(originalStep !== null && isAboveQuality(originalStep, qualityLimit)
+                  ? { disabled: true, detail: say('common.aboveYourLimit') }
+                  : qualityStepCosts.original === undefined
+                    ? {}
+                    : { detail: qualityStepCosts.original })}
+              >
+                {originalName}
+              </DropdownRadioItem>
+              {qualityRungs.map((id) => {
+                const isNoSmaller = qualityStepsSavingNothing.includes(id);
+                const detail = qualityStepDetail({ cost: qualityStepCosts[id], isNoSmaller });
+                const isLocked = isAboveQuality(id, qualityLimit);
+
+                return (
+                  <DropdownRadioItem
+                    key={id}
+                    value={id}
+                    {...tierOf(id)}
+                    disabled={isNoSmaller || isLocked}
+                    {...(isLocked
+                      ? { detail: say('common.aboveYourLimit') }
+                      : detail === undefined
+                        ? {}
+                        : { detail })}
+                  >
+                    {QUALITY_STEPS.find((entry) => entry.id === id)?.label ?? id}
+                  </DropdownRadioItem>
+                );
+              })}
+            </DropdownRadioGroup>
+          </DropdownSubmenu>
+        )}
+
+        <DropdownSwitchItem
+          icon={CircleActivity}
+          checked={isShowingStats}
+          onCheckedChange={onToggleStats}
+        >
+          {say('common.statsForNerds')}
+        </DropdownSwitchItem>
+      </ButtonMenu>
     </Button>
   );
 
   return (
-    <div className="valence-glass--film valence-on-film flex flex-col gap-1 text-on-scrim">
-      {isLive ? (
-        <div className="flex items-center gap-3 px-1">
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
-            <span
-              aria-hidden
-              className="size-1.5 rounded-full bg-danger motion-safe:animate-pulse"
-            />
-            {say('common.live')}
-          </span>
-          <Slider
-            label={say('common.moveThroughTitle', { title })}
-            value={Math.min(Math.max(position, 0), Math.max(duration, 1))}
-            max={Math.max(duration, 1)}
-            onValueChange={() => undefined}
-            tone="film"
-            isSlim
-            isDisabled
-            className="min-w-0 flex-1"
-          />
-          {liveDetail === undefined ? null : (
-            <span data-slot="film-text" className="shrink-0 text-xs tabular-nums sm:text-sm">
-              {liveDetail}
-            </span>
-          )}
-        </div>
-      ) : (
-        <Slider
-          label={say('common.moveThroughTitle', { title })}
-          value={shownPosition}
-          max={duration}
-          onArrowKey={(direction) => {
-            onSkip(direction * SKIP_SECONDS);
-          }}
-          onValueChange={setScrubbedTo}
-          onValueCommit={(seconds) => {
-            setScrubbedTo(null);
-            onSeek(seconds);
-          }}
-          tone="film"
-          className="px-1"
-          stretches={marks.stretches}
-          notches={marks.notches}
-          {...(renderPreview === undefined && chapters.length < 2
-            ? {}
-            : { renderPreview: previewOf })}
-        />
-      )}
-
-      <div className="flex items-center gap-0.5 sm:gap-1">
-        <Button
-          isIconOnly
-          isPill
-          variant="ghost"
-          label={isPlaying ? say('common.pause') : say('common.play')}
-          onClick={onTogglePlay}
-          disabled={isDisabled}
-          size="lg"
-          className="size-10"
-        >
-          {isPlaying ? (
-            <Icon of={PauseFilledIcon} size={24} />
-          ) : (
-            <Icon of={PlayFilledIcon} size={24} />
-          )}
-        </Button>
-
-        {isLive ? null : (
-          <Button
-            isIconOnly
-            isPill
-            variant="ghost"
-            label={say('screens.videoPlayer.playerControls.backSKIPSECONDSSeconds', {
-              SKIP_SECONDS: SKIP_SECONDS.toString(),
-            })}
-            onClick={() => {
-              onSkip(-SKIP_SECONDS);
-            }}
-            disabled={isDisabled}
-            size="lg"
-          >
-            <Icon of={RotateCcw10sIcon} size={20} />
-          </Button>
-        )}
-
-        {isLive ? null : (
-          <Button
-            isIconOnly
-            isPill
-            variant="ghost"
-            label={say('screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds', {
-              SKIP_SECONDS: SKIP_SECONDS.toString(),
-            })}
-            onClick={() => {
-              onSkip(SKIP_SECONDS);
-            }}
-            disabled={isDisabled}
-            size="lg"
-          >
-            <Icon of={RotateCw10sIcon} size={20} />
-          </Button>
-        )}
-
-        <div className="group/volume hidden items-center sm:flex">
-          <Button
-            isIconOnly
-            isPill
-            variant="ghost"
-            label={isMuted ? say('common.unmute') : say('common.mute')}
-            onClick={onToggleMute}
-            size="lg"
-          >
-            {isMuted || volume === 0 ? (
-              <Icon of={VolumeOffIcon} size={20} />
-            ) : (
-              <Icon of={VolumeIcon} size={20} />
+    <>
+      <MediaPlayerControls
+        isPlaying={isPlaying}
+        isLive={isLive}
+        {...(liveDetail === undefined ? {} : { liveDetail })}
+        isDisabled={isDisabled}
+        position={Math.min(Math.max(shownPosition, 0), Math.max(duration, 0))}
+        duration={duration}
+        volume={volume}
+        isMuted={isMuted}
+        isFullScreen={isFullscreen}
+        isShowingRemaining={isShowingRemaining}
+        chapters={
+          chapters.length < 2
+            ? []
+            : chapters.map((chapter, index) => ({
+                start: chapter.startSeconds,
+                title: nameOfChapter(chapter, index + 1),
+              }))
+        }
+        stretches={segments.map((segment) => ({
+          from: segment.startSeconds,
+          to: segment.endSeconds,
+        }))}
+        {...(renderPreview === undefined && chapters.length < 2 ? {} : { preview: previewOf })}
+        jump={SKIP_SECONDS}
+        onTogglePlay={onTogglePlay}
+        onScrub={setScrubbedTo}
+        onSeek={(seconds) => {
+          setScrubbedTo(null);
+          onSeek(seconds);
+        }}
+        onJump={onSkip}
+        onVolumeChange={onVolumeChange}
+        onToggleMute={onToggleMute}
+        onToggleFullScreen={onToggleFullscreen}
+        onToggleRemaining={onToggleTimeDisplay}
+        timeOf={formatDuration}
+        labels={{
+          play: say('common.play'),
+          pause: say('common.pause'),
+          mute: say('common.mute'),
+          unmute: say('common.unmute'),
+          volume: say('common.volume'),
+          seek: say('common.moveThroughTitle', { title }),
+          back: say('screens.videoPlayer.playerControls.backSKIPSECONDSSeconds', {
+            SKIP_SECONDS: SKIP_SECONDS.toString(),
+          }),
+          ahead: say('screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds', {
+            SKIP_SECONDS: SKIP_SECONDS.toString(),
+          }),
+          fullScreen: say('screens.readerChrome.fillTheScreen'),
+          leaveFullScreen: say('screens.readerChrome.leaveFullScreen'),
+          live: say('common.live'),
+          showRemaining: say('screens.videoPlayer.playerControls.showTheTimeRemaining'),
+          showPlayed: say('screens.videoPlayer.playerControls.showTheTimePlayed'),
+        }}
+        className="static p-0 [background:none]"
+        actions={
+          <>
+            {shuffle === undefined ? null : (
+              <Button
+                variant="ghost"
+                size="lg"
+                shape="pill"
+                icon={Shuffle}
+                label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
+                pressed={shuffle.isOn}
+                onClick={shuffle.onToggle}
+                disabled={isDisabled}
+              />
             )}
-          </Button>
 
-          <Slider
-            label={say('common.volume')}
-            value={isMuted ? 0 : Math.round(volume * 100)}
-            max={100}
-            tone="film"
-            isSlim
-            onValueChange={(next) => {
-              onVolumeChange(next / 100);
-            }}
-            valueLabel={(loudness) => `${Math.round(loudness).toString()}%`}
-            className="w-0 overflow-hidden px-0 opacity-0 transition-[width,padding,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none group-hover/volume:w-24 group-hover/volume:px-2 group-hover/volume:opacity-100 group-focus-within/volume:w-24 group-focus-within/volume:px-2 group-focus-within/volume:opacity-100"
-          />
-        </div>
-
-        {isLive ? null : clock}
-
-        <span className="flex-1" />
-
-        {shuffle === undefined ? null : (
-          <Button
-            isIconOnly
-            isPill
-            variant="ghost"
-            label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
-            isActive={shuffle.isOn}
-            onClick={shuffle.onToggle}
-            disabled={isDisabled}
-            size="lg"
-          >
-            <Icon of={ShuffleIcon} size={20} />
-          </Button>
-        )}
-
-        {following === null || onSelectEpisode === undefined ? null : (
-          <Button
-            isIconOnly
-            isPill
-            variant="ghost"
-            label={
-              following.episodeNumber === null || following.episodeNumber === undefined
-                ? say('screens.videoPlayer.playerControls.nextEpisodeTitle', {
-                    title: following.title,
-                  })
-                : say('screens.videoPlayer.playerControls.nextEpisodeNumberTitle', {
-                    number: describeEpisodeNumbers(
-                      following.episodeNumber,
-                      following.episodeNumberEnd,
-                    ),
-                    title: following.title,
-                  })
-            }
-            onClick={() => {
-              onSelectEpisode(following);
-            }}
-            disabled={isDisabled}
-            size="lg"
-          >
-            <Icon of={SkipForwardIcon} size={22} />
-          </Button>
-        )}
-
-        {partyMenu}
-
-        {isLive ? null : (
-          <ChapterMenu
-            {...(onMenuOpenChange === undefined ? {} : { onOpenChange: onMenuOpenChange })}
-            chapters={chapters}
-            position={position}
-            onSeek={onSeek}
-            isDisabled={isDisabled}
-            {...(renderChapterFrame === undefined ? {} : { renderFrame: renderChapterFrame })}
-          />
-        )}
-
-        {onSelectEpisode === undefined ? null : (
-          <EpisodeMenu
-            {...(onMenuOpenChange === undefined ? {} : { onOpenChange: onMenuOpenChange })}
-            episodes={episodes}
-            playingId={playingId}
-            onSelect={onSelectEpisode}
-            isDisabled={isDisabled}
-            isPlaying={isPlaying}
-            {...(watchedFractionFor === undefined ? {} : { watchedFractionFor })}
-            {...(shuffle === undefined ? {} : { shuffle })}
-          />
-        )}
-
-        {subtitleTracks.length === 0 ? null : (
-          <Button
-            isIconOnly
-            isPill
-            variant="ghost"
-            label={
-              selectedSubtitleId === SUBTITLES_OFF
-                ? say('screens.videoPlayer.playerControls.turnSubtitlesOn')
-                : say('screens.videoPlayer.playerControls.turnSubtitlesOff')
-            }
-            isActive={selectedSubtitleId !== SUBTITLES_OFF}
-            onClick={() => {
-              onSubtitleChange(
-                selectedSubtitleId === SUBTITLES_OFF
-                  ? (subtitleTracks[0]?.id ?? SUBTITLES_OFF)
-                  : SUBTITLES_OFF,
-              );
-            }}
-            disabled={isDisabled}
-            size="lg"
-          >
-            <Icon
-              of={CaptionsOffIcon}
-              whenActive={CaptionsFilledIcon}
-              isActive={selectedSubtitleId !== SUBTITLES_OFF}
-              size={20}
-            />
-          </Button>
-        )}
-
-        {isLive ? null : (
-          <SettingsMenu
-            label={say('common.settings')}
-            tone="default"
-            offset={PLAYER_MENU_OFFSET}
-            className="rounded-full"
-            {...(onMenuOpenChange === undefined ? {} : { onOpenChange: onMenuOpenChange })}
-            isDisabled={isDisabled}
-            trigger={<Icon of={SettingsIcon} size={20} />}
-            triggerWhenOpen={<Icon of={SettingsIcon} size={20} />}
-            rows={[
-              ...(audioTracks.length < 2
-                ? []
-                : [
-                    {
-                      kind: 'choice' as const,
-                      id: 'audio',
-                      label: say('screens.videoPlayer.playerControls.audioTrack'),
-                      icon: <Icon of={HeadphonesIcon} size={18} />,
-                      selectedId: (selectedAudioIndex ?? audioTracks[0]?.index ?? 0).toString(),
-                      onSelect: (id: string) => {
-                        onAudioChange(Number(id));
-                      },
-                      choices: audioTracks.map((track) => ({
-                        id: track.index.toString(),
-                        label: track.label,
-                      })),
-                    },
-                  ]),
-              ...(subtitleTracks.length === 0 && fetchableSubtitles.length === 0
-                ? []
-                : [
-                    {
-                      kind: 'choice' as const,
-                      id: 'subtitles',
-                      label: say('screens.videoPlayer.playerControls.subtitlesAndCaptions'),
-                      icon: <Icon of={SubtitlesIcon} size={18} />,
-                      selectedId:
-                        fetchingSubtitle === null
-                          ? selectedSubtitleId
-                          : `${FETCH}${fetchingSubtitle}`,
-                      onSelect: (id: string) => {
-                        if (id.startsWith(FETCH)) {
-                          onFetchSubtitle?.(id.slice(FETCH.length));
-
-                          return;
-                        }
-
-                        onSubtitleChange(id);
-                      },
-                      choices: [
-                        { id: SUBTITLES_OFF, label: say('common.off') },
-                        ...subtitleTracks.map((track) => ({
-                          id: track.id,
-                          label: track.label,
-                          ...(track.format === '' ? {} : { detail: track.format.toUpperCase() }),
-                        })),
-                        ...(onFetchSubtitle === undefined ? [] : fetchableSubtitles).map(
-                          (language) => ({
-                            id: `${FETCH}${language.code}`,
-                            label: language.label,
-                            detail:
-                              fetchingSubtitle === language.code
-                                ? say('screens.videoPlayer.playerControls.fetchingSubtitle')
-                                : say('screens.videoPlayer.playerControls.fetchSubtitle'),
-                          }),
+            {following === null || onSelectEpisode === undefined ? null : (
+              <Button
+                variant="ghost"
+                size="lg"
+                shape="pill"
+                icon={SkipForward}
+                label={
+                  following.episodeNumber === null || following.episodeNumber === undefined
+                    ? say('screens.videoPlayer.playerControls.nextEpisodeTitle', {
+                        title: following.title,
+                      })
+                    : say('screens.videoPlayer.playerControls.nextEpisodeNumberTitle', {
+                        number: describeEpisodeNumbers(
+                          following.episodeNumber,
+                          following.episodeNumberEnd,
                         ),
-                      ],
-                    },
-                  ]),
-              ...(onFindSubtitles === undefined
-                ? []
-                : [
-                    {
-                      kind: 'action' as const,
-                      id: 'find-subtitles',
-                      label: say('screens.videoPlayer.playerControls.findSubtitles'),
-                      icon: <Icon of={SearchIcon} size={18} />,
-                      onSelect: onFindSubtitles,
-                    },
-                  ]),
-              ...(selectedSubtitleId === SUBTITLES_OFF || onSubtitleOffsetChange === undefined
-                ? []
-                : [
-                    {
-                      kind: 'custom' as const,
-                      id: 'timing',
-                      label: say('common.subtitleTiming'),
-                      icon: <Icon of={ClockIcon} size={18} />,
-                      detail: describeSubtitleOffset(subtitleOffsetSeconds),
-                      control: (
-                        <span className="flex items-center gap-1">
-                          <Button
-                            isIconOnly
-                            isPill
-                            variant="ghost"
-                            label={say('screens.videoPlayer.playerControls.subtitlesEarlier')}
-                            size="sm"
-                            onClick={() => {
-                              onSubtitleOffsetChange(subtitleOffsetSeconds - SUBTITLE_STEP_SECONDS);
-                            }}
-                          >
-                            <Icon of={MinusIcon} size={16} />
-                          </Button>
+                        title: following.title,
+                      })
+                }
+                onClick={() => {
+                  onSelectEpisode(following);
+                }}
+                disabled={isDisabled}
+              />
+            )}
 
-                          <Button
-                            isIconOnly
-                            isPill
-                            variant="ghost"
-                            label={say('screens.videoPlayer.playerControls.subtitlesInTime')}
-                            size="sm"
-                            onClick={() => {
-                              onSubtitleOffsetChange(0);
-                            }}
-                          >
-                            <Icon of={RefreshCwIcon} size={16} />
-                          </Button>
+            {partyMenu}
 
-                          <Button
-                            isIconOnly
-                            isPill
-                            variant="ghost"
-                            label={say('screens.videoPlayer.playerControls.subtitlesLater')}
-                            size="sm"
-                            onClick={() => {
-                              onSubtitleOffsetChange(subtitleOffsetSeconds + SUBTITLE_STEP_SECONDS);
-                            }}
-                          >
-                            <Icon of={PlusIcon} size={16} />
-                          </Button>
-                        </span>
-                      ),
-                    },
-                  ]),
-              ...(subtitleTracks.length === 0
-                ? []
-                : [
-                    {
-                      kind: 'panel' as const,
-                      id: 'appearance',
-                      label: say('common.captionSettings'),
-                      icon: <Icon of={TypeOutlineIcon} size={18} />,
-                      content: (
-                        <CaptionSettings
-                          style={captionStyle}
-                          onChange={onCaptionStyleChange}
-                          onReset={onCaptionStyleReset}
-                        />
-                      ),
-                    },
-                  ]),
-              {
-                kind: 'choice' as const,
-                id: 'speed',
-                label: say('screens.videoPlayer.playerControls.playbackSpeed'),
-                icon: <Icon of={GaugeIcon} size={18} />,
-                selectedId: playbackRate.toString(),
-                onSelect: (id: string) => {
-                  onPlaybackRateChange(Number(id));
-                },
-                choices: PLAYBACK_RATES.map((rate) => ({
-                  id: rate.toString(),
-                  label: describePlaybackRate(rate),
-                })),
-              },
-              ...(boost === undefined || onBoostChange === undefined
-                ? []
-                : [
-                    {
-                      kind: 'choice' as const,
-                      id: 'boost',
-                      label: say('screens.videoPlayer.playerControls.volumeBoost'),
-                      icon: <Icon of={VolumePlusIcon} size={18} />,
-                      selectedId: boost.toString(),
-                      onSelect: (id: string) => {
-                        onBoostChange(Number(id));
-                      },
-                      choices: BOOST_STEPS.map((step) => ({
-                        id: step.toString(),
-                        label: step === 1 ? say('common.off') : rateLabel(step),
-                      })),
-                    },
-                  ]),
-              ...(hdrBrightness === undefined || onHdrBrightnessChange === undefined
-                ? []
-                : [
-                    {
-                      kind: 'custom' as const,
-                      id: 'hdr-brightness',
-                      label: say('screens.videoPlayer.playerControls.hdrBrightness'),
-                      icon: <Icon of={SunIcon} size={18} />,
-                      detail: `${Math.round(hdrBrightness * 100).toString()}%`,
-                      control: (
-                        <Slider
-                          label={say('screens.videoPlayer.playerControls.hdrBrightness')}
-                          tone="glass"
-                          className="w-28 shrink-0"
-                          value={Math.round(hdrBrightness * 100)}
-                          min={HDR_BRIGHTNESS_PERCENT.least}
-                          max={HDR_BRIGHTNESS_PERCENT.most}
-                          step={HDR_BRIGHTNESS_PERCENT.step}
-                          onValueChange={(percent) => {
-                            onHdrBrightnessChange(percent / 100);
-                          }}
-                        />
-                      ),
-                    },
-                  ]),
-              ...(availableQualitySteps.length === 0
-                ? []
-                : [
-                    {
-                      kind: 'choice' as const,
-                      id: 'quality',
-                      label: say('common.quality'),
-                      icon: <Icon of={SignalHighIcon} size={18} />,
-                      selectedId: selectedQuality,
-                      onSelect: (id: string) => {
-                        onQualityChange(
-                          id === 'auto'
-                            ? 'auto'
-                            : (availableQualitySteps.find((step) => step === id) ?? 'original'),
-                        );
-                      },
-                      choices: [
-                        {
-                          id: 'auto',
-                          label: say('common.auto'),
-                          ...tierOf(autoRung === 'original' ? originalStep : autoRung),
-                          detail:
-                            autoRung === 'original'
-                              ? originalName
-                              : (QUALITY_STEPS.find((entry) => entry.id === autoRung)?.label ??
-                                autoRung),
-                        },
-                        {
-                          id: 'original',
-                          label: originalName,
-                          ...tierOf(originalStep),
-                          ...(qualityStepCosts.original === undefined
-                            ? {}
-                            : { detail: qualityStepCosts.original }),
-                          ...(originalStep !== null && isAboveQuality(originalStep, qualityLimit)
-                            ? { isLocked: true, detail: say('common.aboveYourLimit') }
-                            : {}),
-                        },
-                        ...qualityRungs.map((id) => {
-                          const isNoSmaller = qualityStepsSavingNothing.includes(id);
-                          const detail = qualityStepDetail({
-                            cost: qualityStepCosts[id],
-                            isNoSmaller,
-                          });
+            {isLive ? null : (
+              <ChapterMenu
+                {...(onMenuOpenChange === undefined ? {} : { onOpenChange: onMenuOpenChange })}
+                chapters={chapters}
+                position={position}
+                onSeek={onSeek}
+                isDisabled={isDisabled}
+                {...(renderChapterFrame === undefined ? {} : { renderFrame: renderChapterFrame })}
+              />
+            )}
 
-                          return {
-                            id,
-                            label: QUALITY_STEPS.find((entry) => entry.id === id)?.label ?? id,
-                            ...tierOf(id),
-                            ...(detail === undefined ? {} : { detail }),
-                            ...(isNoSmaller ? { isDisabled: true } : {}),
-                            ...(isAboveQuality(id, qualityLimit)
-                              ? { isLocked: true, detail: say('common.aboveYourLimit') }
-                              : {}),
-                          };
-                        }),
-                      ],
-                    },
-                  ]),
-              {
-                kind: 'toggle' as const,
-                id: 'stats',
-                label: say('common.statsForNerds'),
-                icon: <Icon of={CircleActivityIcon} size={18} />,
-                isOn: isShowingStats,
-                onToggle: onToggleStats,
-              },
-            ]}
+            {onSelectEpisode === undefined ? null : (
+              <EpisodeMenu
+                {...(onMenuOpenChange === undefined ? {} : { onOpenChange: onMenuOpenChange })}
+                episodes={episodes}
+                playingId={playingId}
+                onSelect={onSelectEpisode}
+                isDisabled={isDisabled}
+                isPlaying={isPlaying}
+                {...(watchedFractionFor === undefined ? {} : { watchedFractionFor })}
+                {...(shuffle === undefined ? {} : { shuffle })}
+              />
+            )}
+
+            {subtitleTracks.length === 0 ? null : (
+              <Button
+                variant="ghost"
+                size="lg"
+                shape="pill"
+                icon={isSubtitled ? CaptionsFilled : CaptionsOff}
+                label={
+                  isSubtitled
+                    ? say('screens.videoPlayer.playerControls.turnSubtitlesOff')
+                    : say('screens.videoPlayer.playerControls.turnSubtitlesOn')
+                }
+                pressed={isSubtitled}
+                onClick={() => {
+                  onSubtitleChange(
+                    isSubtitled ? SUBTITLES_OFF : (subtitleTracks[0]?.id ?? SUBTITLES_OFF),
+                  );
+                }}
+                disabled={isDisabled}
+              />
+            )}
+
+            {settings}
+
+            {onPlayOnTv === undefined ? null : (
+              <Button
+                variant="ghost"
+                size="lg"
+                shape="pill"
+                icon={Tv}
+                label={say('common.playOnTV')}
+                onClick={onPlayOnTv}
+              />
+            )}
+
+            {onCast === undefined || castState === 'unavailable' ? null : (
+              <Button
+                variant="ghost"
+                size="lg"
+                shape="pill"
+                icon={castState === 'connected' ? CastFilled : Cast}
+                label={
+                  castState === 'connected'
+                    ? say('common.playingOnAnotherDevice')
+                    : say('screens.videoPlayer.playerControls.playOnADeviceYourBrowser')
+                }
+                pressed={castState === 'connected'}
+                disabled={castState === 'connecting'}
+                onClick={onCast}
+              />
+            )}
+
+            {onPopOut === undefined ? null : (
+              <Button
+                variant="ghost"
+                size="lg"
+                shape="pill"
+                icon={isPoppedOut ? PictureInPictureFilled : PictureInPicture}
+                label={say('screens.videoPlayer.playerControls.popOut')}
+                pressed={isPoppedOut}
+                onClick={onPopOut}
+              />
+            )}
+          </>
+        }
+      />
+
+      <Dialog
+        open={isStyling}
+        onOpenChange={(open) => {
+          setIsStyling(open);
+          onMenuOpenChange?.(open);
+        }}
+        label={say('common.captionSettings')}
+      >
+        <DialogHeader close closeLabel={say('common.close')}>
+          <DialogTitle>{say('common.captionSettings')}</DialogTitle>
+        </DialogHeader>
+        <DialogContent>
+          <CaptionSettings
+            style={captionStyle}
+            onChange={onCaptionStyleChange}
+            onReset={onCaptionStyleReset}
           />
-        )}
-
-        {onPlayOnTv === undefined ? null : (
-          <Button
-            isIconOnly
-            isPill
-            variant="ghost"
-            label={say('common.playOnTV')}
-            onClick={onPlayOnTv}
-            size="lg"
-          >
-            <Icon of={TvIcon} size={20} />
-          </Button>
-        )}
-
-        {onCast === undefined || castState === 'unavailable' ? null : (
-          <Button
-            isIconOnly
-            isPill
-            variant="ghost"
-            label={
-              castState === 'connected'
-                ? say('common.playingOnAnotherDevice')
-                : say('screens.videoPlayer.playerControls.playOnADeviceYourBrowser')
-            }
-            isActive={castState === 'connected'}
-            disabled={castState === 'connecting'}
-            onClick={onCast}
-            size="lg"
-          >
-            <Icon
-              of={CastIcon}
-              whenActive={CastFilledIcon}
-              isActive={castState === 'connected'}
-              size={20}
-            />
-          </Button>
-        )}
-
-        {onPopOut === undefined ? null : (
-          <Button
-            isIconOnly
-            isPill
-            variant="ghost"
-            label={say('screens.videoPlayer.playerControls.popOut')}
-            onClick={onPopOut}
-            isActive={isPoppedOut}
-            size="lg"
-          >
-            <Icon
-              of={PictureInPictureIcon}
-              whenActive={PictureInPictureFilledIcon}
-              isActive={isPoppedOut}
-              size={20}
-            />
-          </Button>
-        )}
-
-        <Button
-          isIconOnly
-          isPill
-          variant="ghost"
-          label={
-            isFullscreen
-              ? say('screens.readerChrome.leaveFullScreen')
-              : say('screens.readerChrome.fillTheScreen')
-          }
-          onClick={onToggleFullscreen}
-          size="lg"
-        >
-          {isFullscreen ? (
-            <Icon of={MinimizeIcon} size={20} />
-          ) : (
-            <Icon of={MaximizeIcon} size={20} />
-          )}
-        </Button>
-      </div>
-    </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 

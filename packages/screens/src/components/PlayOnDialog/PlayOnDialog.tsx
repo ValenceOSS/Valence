@@ -1,9 +1,11 @@
 import { ChevronRight as ChevronRightIcon, Tv as TvIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { controlDevice } from '@ValenceClient/video/controlledDevice';
 import { sendVideoCommand } from '@ValenceClient/video/videoDevices';
 import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
@@ -27,15 +29,21 @@ const PlayOnDialog = ({ media, startSeconds, onClose, onSent }: PlayOnDialogProp
   return (
     <Dialog
       label={say('common.playOn')}
-      isOpen={media !== null}
-      onClose={onClose}
-      className="sm:w-[min(28rem,92vw)]"
+      open={media !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle title={say('common.playOn')} detail={media?.title} />
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{say('common.playOn')}</DialogTitle>
+        {media === null ? null : <DialogSubtitle>{media.title}</DialogSubtitle>}
+      </DialogHeader>
 
       <DialogContent>
         {televisions.length === 0 ? (
-          <p className="font-body text-sm text-text-muted">
+          <p className="font-body text-sm text-muted">
             {say('screens.playOnDialog.openValenceOnYourAppleTV')}
           </p>
         ) : (
@@ -43,11 +51,10 @@ const PlayOnDialog = ({ media, startSeconds, onClose, onSent }: PlayOnDialogProp
             {televisions.map((device) => (
               <li key={device.clientId}>
                 <Button
-                  variant="row"
-                  size="none"
-                  hasTooltip={false}
-                  label={say('common.playOnLabel', { label: device.label })}
-                  className="flex w-full items-center gap-3 rounded-lg p-3 text-start"
+                  variant="ghost"
+                  tooltip={false}
+                  aria-label={say('common.playOnLabel', { label: device.label })}
+                  className="flex h-auto w-full items-center justify-start gap-3 p-3 text-start"
                   onClick={() => {
                     if (media === null) {
                       return;
@@ -69,7 +76,7 @@ const PlayOnDialog = ({ media, startSeconds, onClose, onSent }: PlayOnDialogProp
                   <Icon of={TvIcon} size={22} />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-sm font-semibold text-text">{device.label}</span>
-                    <span className="truncate text-xs text-text-muted">
+                    <span className="truncate text-xs text-muted">
                       {device.nowWatching === null
                         ? say('screens.playOnDialog.notPlayingAnything')
                         : `${device.nowWatching.isPlaying ? say('common.playing') : say('common.pausedOn')} ${device.nowWatching.title}`}

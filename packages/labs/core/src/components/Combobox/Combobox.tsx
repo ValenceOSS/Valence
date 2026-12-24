@@ -23,6 +23,7 @@ import { inputControlStyles } from '@ValenceLabs/core/components/Input/inputCont
 import { inputIconStyles } from '@ValenceLabs/core/components/Input/inputIconStyles';
 import { dropdownDetailStyles } from '@ValenceLabs/core/components/Dropdown/dropdownDetailStyles';
 import { selectPopupStyles } from '@ValenceLabs/core/components/Select/selectPopupStyles';
+import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
 
 type Row = ComboboxOption & { create?: boolean | undefined };
 
@@ -31,6 +32,7 @@ const matches = (o: ComboboxOption, q: string) =>
 
 /** A Select you can type into: it filters its options as you type, and can take several as chips or add one that isn't listed. */
 const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
+  const home = usePortalContainer();
   const {
     options,
     size: sizeProp,
@@ -148,7 +150,7 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
     </Base.Item>
   );
   const popup = (
-    <Base.Portal>
+    <Base.Portal container={home}>
       <Base.Positioner
         className={dropdownPositionerStyles()}
         sideOffset={6}

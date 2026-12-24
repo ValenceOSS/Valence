@@ -1774,6 +1774,9 @@ importers:
       '@valence/labs-core':
         specifier: workspace:*
         version: link:../labs/core
+      '@valence/labs-graphs':
+        specifier: workspace:*
+        version: link:../labs/graphs
       '@valence/ui':
         specifier: workspace:*
         version: link:../ui

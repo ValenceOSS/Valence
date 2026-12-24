@@ -1,4 +1,4 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import type { StatsSecondsProps } from './StatsSeconds.types';
 
 /**

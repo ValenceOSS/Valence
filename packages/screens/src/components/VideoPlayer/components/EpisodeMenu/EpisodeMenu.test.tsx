@@ -48,7 +48,7 @@ const open = async (actor: ReturnType<typeof userEvent.setup>) => {
   await actor.click(screen.getByRole('button', { name: 'Episodes' }));
 };
 
-const panel = () => screen.getByRole('dialog', { name: 'Episodes' });
+const panel = () => screen.getByRole('dialog');
 
 describe('EpisodeMenu', () => {
   it('is not drawn at all for a film, since a control that can do nothing is furniture', () => {

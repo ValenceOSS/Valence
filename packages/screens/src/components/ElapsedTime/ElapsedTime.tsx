@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { cn } from '@ValenceUI/cn';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { splitElapsed } from '@ValenceClient/admin/splitElapsed';
 import type { ElapsedTimeProps } from './ElapsedTime.types';
 
