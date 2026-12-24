@@ -1,9 +1,7 @@
 import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
 import { Shuffle as ShuffleIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
 import type { PlayAndShuffleProps } from './PlayAndShuffle.types';
 
 /**
@@ -30,23 +28,22 @@ const PlayAndShuffle = ({
   return (
     <>
       <Button
-        variant="confirm"
-        size="none"
+        size="lg"
+        icon={PlayFilledIcon}
         data-music-play
-        className={PLAY_ON_ARTWORK}
+        className="w-full"
         disabled={tracks.length === 0}
         onClick={() => {
           player.play(tracks, 0, { source, isOrdered });
         }}
       >
-        <Icon of={PlayFilledIcon} size={20} />
         {playLabel}
       </Button>
 
       <Button
         variant="ghost"
-        size="md"
-        isIconOnly
+        size="lg"
+        icon={ShuffleIcon}
         label={shuffleLabel}
         disabled={tracks.length === 0 || isOrdered}
         onClick={() => {
@@ -56,9 +53,7 @@ const PlayAndShuffle = ({
             isShuffled: true,
           });
         }}
-      >
-        <Icon of={ShuffleIcon} size={22} />
-      </Button>
+      />
     </>
   );
 };

@@ -12,7 +12,7 @@ import {
   GitMerge as GitMergeFilledIcon,
   Wrench as WrenchFilledIcon,
 } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { CorrectionPicker } from '@ValenceScreens/components/AdminArea/components/CorrectionPicker/CorrectionPicker';
 import { MusicMatchList } from '@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList';
@@ -23,12 +23,11 @@ import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviews
 import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
 import { MergeArtistsDialog } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/MergeArtistsDialog/MergeArtistsDialog';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import {
   albumArtworkUrl,
   artistImageUrl,
@@ -43,7 +42,7 @@ import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
-import { Switch } from '@ValenceUI/Switch';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
 import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
@@ -119,9 +118,9 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.musicPage.artistView.thisArtistCouldNotBeRead')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={say('screens.musicPage.artistView.thisArtistCouldNotBeRead')}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -214,9 +213,10 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             />
             <Button
               variant="ghost"
-              size="none"
+              size="lg"
+              icon={isFollowed ? CheckIcon : PlusIcon}
               label={isFollowed ? say('common.following') : say('common.follow')}
-              isActive={isFollowed}
+              pressed={isFollowed}
               onClick={() => {
                 const next = !isFollowed;
 
@@ -233,20 +233,19 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                   });
                 });
               }}
-            >
-              <Icon of={isFollowed ? CheckIcon : PlusIcon} size={20} />
-            </Button>
+            />
             {may('media.override') ? (
-              <ActionMenu
+              <GroupedMenu
                 label={say('common.moreForName', { name: artist.name })}
-                trigger={<Icon of={MoreHorizontalIcon} size={22} />}
+                icon={MoreHorizontalIcon}
+                size="md"
                 groups={[
                   {
                     items: [
                       {
                         id: 'match',
                         label: say('screens.adminArea.mediaTitlePage.fixMatch'),
-                        icon: <Icon of={WrenchFilledIcon} size={16} />,
+                        icon: WrenchFilledIcon,
                         onChoose: () => {
                           setIsMatching(true);
                         },
@@ -254,7 +253,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                       {
                         id: 'merge',
                         label: say('screens.musicPage.artistView.mergeArtists'),
-                        icon: <Icon of={GitMergeFilledIcon} size={16} />,
+                        icon: GitMergeFilledIcon,
                         onChoose: () => {
                           setIsMerging(true);
                         },
@@ -276,8 +275,8 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             <Skeleton className="h-14 w-full" />
           </div>
         ) : songs.length === 0 && mixed.missing.length === 0 ? (
-          <NothingHere
-            of={UserIcon}
+          <EmptyState
+            icon={UserIcon}
             title={say('screens.musicPage.artistView.nothingOfTheirsYouCanHear')}
           />
         ) : (
@@ -294,8 +293,8 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                 <Switch
                   label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
                   className="w-auto"
-                  isOn={isLibraryOnly}
-                  onToggle={() => {
+                  checked={isLibraryOnly}
+                  onCheckedChange={() => {
                     setIsLibraryOnly(!isLibraryOnly);
                   }}
                 />
@@ -316,11 +315,11 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             {rowCount > SONGS_AT_FIRST ? (
               <div className="flex px-3">
                 <Button
-                  variant="subtle"
-                  size="none"
-                  label={isAllOfIt ? say('common.showFewer') : say('common.showAll')}
-                  hasTooltip={false}
-                  className="text-sm"
+                  variant="ghost"
+                  size="sm"
+                  tooltip={false}
+                  morph={false}
+                  className="text-muted"
                   onClick={() => {
                     const section = songsSection.current;
 

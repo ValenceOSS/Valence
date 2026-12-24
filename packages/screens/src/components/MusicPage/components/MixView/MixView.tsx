@@ -1,10 +1,8 @@
 import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
-import { SpacedTime } from '@ValenceUI/SpacedTime';
+import { SpacedTime } from '@ValenceLabs/core/components/SpacedTime/SpacedTime';
 import { useEffect, useRef, useState } from 'react';
 import { Download as DownloadIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { useMixFaces } from '@ValenceScreens/music/useMixFaces';
 import { MixAlbumsDialog } from './components/MixAlbumsDialog/MixAlbumsDialog';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
@@ -12,8 +10,8 @@ import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { MixAlbum } from './components/MixAlbumsDialog/MixAlbumsDialog.types';
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
 import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -159,9 +157,9 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('error.music.thereIsNoSuchMixToday')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={say('error.music.thereIsNoSuchMixToday')}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -193,14 +191,13 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
         actions={
           isOnlyAsked ? (
             <Button
-              variant="confirm"
-              size="none"
+              size="lg"
+              icon={DownloadIcon}
               data-music-play
-              className={PLAY_ON_ARTWORK}
+              className="w-full"
               onClick={askForMissing}
             >
               {say('common.request')}
-              <Icon of={DownloadIcon} size={20} />
             </Button>
           ) : (
             <>
@@ -213,13 +210,11 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
               {mayAskForMissing ? (
                 <Button
                   variant="ghost"
-                  size="md"
-                  isIconOnly
+                  size="lg"
                   label={say('screens.musicPage.mixView.requestTheMissingSongs')}
                   onClick={askForMissing}
-                >
-                  <Icon of={DownloadIcon} size={22} />
-                </Button>
+                  icon={DownloadIcon}
+                />
               ) : null}
             </>
           )

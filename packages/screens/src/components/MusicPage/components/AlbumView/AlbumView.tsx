@@ -1,13 +1,12 @@
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
-import { SpacedTime } from '@ValenceUI/SpacedTime';
+import { SpacedTime } from '@ValenceLabs/core/components/SpacedTime/SpacedTime';
 import { useQuery } from '@tanstack/react-query';
 import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
 import { ListPlus as ListPlusIcon, Record as RecordIcon } from '@keyline-icons/react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { albumArtworkUrl, artistBannerUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
@@ -53,9 +52,9 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.musicPage.albumView.thisAlbumCouldNotBeRead')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={say('screens.musicPage.albumView.thisAlbumCouldNotBeRead')}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -90,10 +89,10 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
         details={
           <>
             <Button
-              variant="link"
-              size="none"
-              hasTooltip={false}
-              className="font-semibold text-text"
+              variant="plain"
+              morph={false}
+              tooltip={false}
+              className="h-auto p-0 [font-size:inherit] pointer-fine:hover:underline font-semibold text-text"
               onClick={() => {
                 open(
                   album.isCompilation
@@ -122,9 +121,10 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
               shuffleLabel={say('common.shuffle')}
             />
             {tracks.length === 0 ? null : (
-              <ActionMenu
+              <GroupedMenu
                 label={say('common.addToPlaylist')}
-                trigger={<Icon of={ListPlusIcon} size={22} />}
+                icon={ListPlusIcon}
+                size="md"
                 groups={[
                   playlistGroupFor(
                     album.title,
@@ -150,8 +150,8 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
 
       <div className="min-w-0 pb-4">
         {tracks.length === 0 ? (
-          <NothingHere
-            of={RecordIcon}
+          <EmptyState
+            icon={RecordIcon}
             title={say('screens.musicPage.albumView.nothingOnThisAlbumYouCan')}
           />
         ) : (
@@ -168,7 +168,7 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
         )}
 
         {album.genres.length === 0 ? null : (
-          <p className="px-3 pt-6 text-xs text-text-muted">{album.genres.join(' · ')}</p>
+          <p className="px-3 pt-6 text-xs text-muted">{album.genres.join(' · ')}</p>
         )}
 
         <PluginPanels on="album" subjectId={albumId} className="px-3 pt-8" />

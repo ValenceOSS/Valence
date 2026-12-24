@@ -17,7 +17,10 @@ vi.mock('@ValenceScreens/music/useMusicNavigation', () => ({
 
 vi.mock('@ValenceScreens/navigation/usePlace', () => ({ usePlace: () => ({ go }) }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify: notice }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notice.failed }));
+vi.mock('@ValenceLabs/core/components/Toast/say', () => ({ say: notice.say }));
+vi.mock('@ValenceLabs/core/components/Toast/working', () => ({ working: notice.working }));
+vi.mock('@ValenceLabs/core/components/Toast/dismiss', () => ({ dismiss: notice.forget }));
 
 beforeEach(() => {
   vi.clearAllMocks();

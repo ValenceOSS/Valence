@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
 import { AskableMusicTile } from '@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile';
@@ -48,11 +48,12 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
 
   const showAll = (chart: 'album' | 'artist', what: string) => (
     <Button
-      variant="subtle"
-      size="none"
-      label={say('screens.musicPage.musicHome.seeAllWhat', { what })}
-      hasTooltip={false}
-      className="text-sm"
+      variant="ghost"
+      size="sm"
+      aria-label={say('screens.musicPage.musicHome.seeAllWhat', { what })}
+      tooltip={false}
+      morph={false}
+      className="text-muted"
       onClick={() => {
         open({ kind: 'chart', chart });
       }}

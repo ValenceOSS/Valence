@@ -23,7 +23,10 @@ describe('BarButton', () => {
   it('says when the thing it stands for is on', () => {
     render(<BarButton label="Stop shuffling" glyph={ShuffleIcon} isLit onClick={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Stop shuffling' })).toHaveClass('text-text');
+    expect(screen.getByRole('button', { name: 'Stop shuffling' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   it('draws its solid twin while lit, and the outline otherwise', () => {

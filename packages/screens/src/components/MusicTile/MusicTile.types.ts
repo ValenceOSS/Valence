@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
+import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 
 type MusicTileProps = {
   title: string;
@@ -13,7 +13,7 @@ type MusicTileProps = {
   isPlaying?: boolean;
   onPointingAt?: () => void;
   onPointingAway?: () => void;
-  menu?: ActionMenuGroup[];
+  menu?: MenuGroup[];
   shape?: 'square' | 'round';
   badge?: string;
 };

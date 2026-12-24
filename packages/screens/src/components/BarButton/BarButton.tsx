@@ -37,14 +37,14 @@ const BarButton = ({
 
   return (
     <Button
-      variant="ghost"
+      variant={isLit ? 'ghost' : 'subtle'}
       size="sm"
       shape="pill"
       aria-label={label}
       tooltip={false}
       pressed={isLit}
       disabled={isDisabled}
-      className={cn('relative', isLit ? 'text-text' : 'text-muted hover:text-text', className)}
+      className={cn('relative aspect-square px-0', className)}
       onClick={onClick}
     >
       {glyph === undefined ? (

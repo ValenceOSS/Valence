@@ -68,7 +68,7 @@ describe('SongsView', () => {
 
     renderInAnAddress(<SongsView />);
 
-    await userEvent.type(screen.getByRole('textbox', { name: 'Search the songs' }), 'muse', {
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search the songs' }), 'muse', {
       delay: null,
     });
 

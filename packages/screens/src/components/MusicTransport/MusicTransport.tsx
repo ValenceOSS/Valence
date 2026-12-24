@@ -15,12 +15,14 @@ import {
 } from '@keyline-icons/react/fill';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Slider } from '@ValenceUI/Slider';
-import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
-import { fadeVariants, spring, stillTransition } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
+import { spring } from '@ValenceLabs/core/animations/spring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { BarButton } from '@ValenceScreens/components/BarButton/BarButton';
 import { useListeningParty } from '@ValenceClient/party/listeningParty';
@@ -105,15 +107,15 @@ const MusicTransport = ({
 
   const scrubber = (
     <Slider
-      label={say('screens.musicTransport.whereTheSongIs')}
-      tone={isImmersive ? 'overlay' : 'glass'}
+      aria-label={say('screens.musicTransport.whereTheSongIs')}
+      tone={isImmersive ? 'overlay' : 'page'}
       value={Math.min(position, shown.durationSeconds)}
       max={Math.max(shown.durationSeconds, 1)}
       step={1}
       valueLabel={(value) => formatDuration(value)}
-      isDisabled={!maySeek}
-      revealsThumb
-      isSlim={!isImmersive}
+      disabled={!maySeek}
+      revealHandle
+      slim={!isImmersive}
       className="min-w-0 flex-1"
       onValueChange={setScrubbedTo}
       onValueCommit={seek}
@@ -162,12 +164,13 @@ const MusicTransport = ({
       />
 
       <Button
-        variant="confirm"
+        shape="pill"
         size={isImmersive ? 'md' : 'sm'}
-        isIconOnly
-        label={shown.isPlaying ? say('common.pause') : say('common.play')}
+        aria-label={shown.isPlaying ? say('common.pause') : say('common.play')}
+        tooltip={false}
+        morph={false}
         className={cn(
-          'relative active:scale-[0.95] motion-reduce:active:scale-100',
+          'relative p-0',
           isImmersive ? 'size-16 rounded-[1.25rem]' : 'size-9 rounded-full',
         )}
         disabled={!mayPlayPause}
@@ -238,7 +241,7 @@ const MusicTransport = ({
       </div>
 
       {isLive ? (
-        <div className="flex h-5 items-center gap-2 text-xs text-text-muted">
+        <div className="flex h-5 items-center gap-2 text-xs text-muted">
           <span className="font-semibold uppercase tracking-[0.12em] text-text">
             {say('common.live')}
           </span>
@@ -246,11 +249,11 @@ const MusicTransport = ({
         </div>
       ) : (
         <div className="flex w-full items-center gap-2">
-          <span className="w-10 text-end text-xs tabular-nums text-text-muted">
+          <span className="w-10 text-end text-xs tabular-nums text-muted">
             {formatDuration(position)}
           </span>
           {scrubber}
-          <span className="w-10 text-xs tabular-nums text-text-muted">
+          <span className="w-10 text-xs tabular-nums text-muted">
             {formatDuration(shown.durationSeconds)}
           </span>
         </div>

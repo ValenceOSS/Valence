@@ -2,10 +2,10 @@ import {
   ListMusic as ListMusicFilledIcon,
   Plus as PlusFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { addToPlaylist, createPlaylist } from '@ValenceClient/music/fetchPlaylists';
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
+import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import type { MyPlaylists } from '@ValenceClient/music/useMyPlaylists.types';
 import { say } from '@ValenceI18n/say';
@@ -27,11 +27,11 @@ const playlistGroupFor = (
   songIds: () => Promise<string[]>,
   playlists: MyPlaylists,
   open: (view: MusicView) => void,
-): ActionMenuGroup => {
+): MenuGroup => {
   const withSongs = (then: (ids: string[]) => void) => {
     void songIds().then((ids) => {
       if (ids.length === 0) {
-        notify.failed(say('common.thereIsNothingInNameTo', { name }));
+        failed(say('common.thereIsNothingInNameTo', { name }));
 
         return;
       }
@@ -46,14 +46,14 @@ const playlistGroupFor = (
       {
         id: 'new',
         label: say('common.newPlaylist'),
-        icon: <Icon of={PlusFilledIcon} size={16} />,
+        icon: PlusFilledIcon,
         onChoose: () => {
           withSongs((mediaItemIds) => {
             void createPlaylist({ name, mediaItemIds }).then((made) => {
               playlists.changed();
 
               if (made === null) {
-                notify.failed(say('common.thatPlaylistCouldNotBeMade'));
+                failed(say('common.thatPlaylistCouldNotBeMade'));
 
                 return;
               }
@@ -66,18 +66,16 @@ const playlistGroupFor = (
       ...playlists.mine.map((playlist) => ({
         id: `playlist-${playlist.id}`,
         label: playlist.name,
-        icon: <Icon of={ListMusicFilledIcon} size={16} />,
+        icon: ListMusicFilledIcon,
         onChoose: () => {
           withSongs((ids) => {
             void addToPlaylist(playlist.id, ids).then((isAdded) => {
               playlists.changed();
 
               if (isAdded) {
-                notify.worked(
-                  say('screens.music.playlistGroupFor.addedToName', { name: playlist.name }),
-                );
+                worked(say('screens.music.playlistGroupFor.addedToName', { name: playlist.name }));
               } else {
-                notify.failed(say('common.thatCouldNotBeAddedTo', { name: playlist.name }));
+                failed(say('common.thatCouldNotBeAddedTo', { name: playlist.name }));
               }
             });
           });

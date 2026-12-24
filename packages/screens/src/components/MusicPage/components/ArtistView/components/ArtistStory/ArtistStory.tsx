@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link } from '@ValenceUI/Link';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Link } from '@ValenceLabs/core/components/Link/Link';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import type { ArtistStoryProps } from './ArtistStory.types';
@@ -40,11 +40,11 @@ const ArtistStory = ({ artistId, name }: ArtistStoryProps) => {
     >
       <h2 className="px-3 text-lg font-semibold tracking-tight text-text">{say('common.about')}</h2>
       <div className="flex max-w-3xl flex-col gap-2 px-3">
-        <p className="whitespace-pre-line font-body text-[0.9375rem] leading-relaxed text-text-muted">
+        <p className="whitespace-pre-line font-body text-[0.9375rem] leading-relaxed text-muted">
           {bio}
         </p>
         {sourceUrl === null ? null : (
-          <Link href={sourceUrl} className="w-fit font-body text-xs text-text-muted">
+          <Link href={sourceUrl} look="muted" className="w-fit font-body text-xs">
             {say('common.fromWikipedia')}
           </Link>
         )}

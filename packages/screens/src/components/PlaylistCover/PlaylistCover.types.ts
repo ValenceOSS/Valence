@@ -1,10 +1,10 @@
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
 type PlaylistCoverProps = {
   name: string;
   albumIds: readonly string[];
   artwork?: string | null;
-  standIn?: IconGlyph;
+  standIn?: Glyph;
   iconSize?: number;
   className?: string;
 };

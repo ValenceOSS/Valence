@@ -1,7 +1,10 @@
-import { MediaCard } from '@ValenceUI/MediaCard';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
+import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
 import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
+import { say } from '@ValenceI18n/say';
 import type { PodcastEpisodeShelfProps } from './PodcastEpisodeShelf.types';
 
 /**
@@ -23,20 +26,28 @@ const PodcastEpisodeShelf = ({ heading, about, episodes }: PodcastEpisodeShelfPr
       tiles={episodes.map((episode) => ({
         key: episode.key,
         tile: (
-          <MediaCard
+          <MusicTile
             title={episode.title}
-            subtitle={describeEpisode(episode, true)}
-            shape="square"
-            {...(episode.artworkUrl === null ? {} : { imageUrl: episode.artworkUrl })}
-            {...(episode.positionSeconds > 0 &&
-            episode.durationSeconds !== null &&
-            episode.durationSeconds > 0
-              ? { watchedFraction: Math.min(episode.positionSeconds / episode.durationSeconds, 1) }
-              : {})}
-            onSelect={() => {
+            detail={describeEpisode(episode, true)}
+            artwork={
+              <span className="relative block">
+                <MusicArtwork src={episode.artworkUrl} label={episode.title} />
+                {episode.positionSeconds > 0 &&
+                episode.durationSeconds !== null &&
+                episode.durationSeconds > 0 ? (
+                  <Progress
+                    label={say('common.howFarThroughTitle', { title: episode.title })}
+                    value={Math.min(episode.positionSeconds / episode.durationSeconds, 1)}
+                    max={1}
+                    thin
+                    className="absolute inset-x-3 bottom-3"
+                  />
+                ) : null}
+              </span>
+            }
+            onOpen={() => {
               play(episode);
             }}
-            className="w-full"
           />
         ),
       }))}

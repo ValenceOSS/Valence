@@ -1,5 +1,8 @@
 import { useCallback } from 'react';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { dismiss } from '@ValenceLabs/core/components/Toast/dismiss';
+import { say as toast } from '@ValenceLabs/core/components/Toast/say';
+import { working } from '@ValenceLabs/core/components/Toast/working';
 import { findByName } from '@ValenceClient/music/findByName';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
@@ -25,23 +28,21 @@ const useOpenByName = (): ((asked: AskedByName) => void) => {
       const name = asked.kind === 'album' ? asked.album : asked.artist;
       const id = `finding-${asked.kind}-${name}`;
       const saying = setTimeout(() => {
-        notify.working(say('screens.openByName.finding', { name }), { id });
+        working(say('screens.openByName.finding', { name }), { id });
       }, SAID_FINDING_AFTER_MS);
 
       void findByName(asked).then((found) => {
         clearTimeout(saying);
-        notify.forget(id);
+        dismiss(id);
 
         if (found === null) {
-          notify.failed(say('screens.openByName.couldNotFind', { name }));
+          failed(say('screens.openByName.couldNotFind', { name }));
 
           return;
         }
 
         if (found.isArtistInstead) {
-          notify.say(
-            say('screens.openByName.artistInstead', { album: name, artist: asked.artist }),
-          );
+          toast(say('screens.openByName.artistInstead', { album: name, artist: asked.artist }));
         }
 
         if ('view' in found.place) {

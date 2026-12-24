@@ -1,4 +1,5 @@
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 
 /**
  * Tells the administrator how an action went, in a toast: what was done where it worked, and what
@@ -14,12 +15,12 @@ import { notify } from '@ValenceUI/notify';
  */
 const tellOutcome = (done: string, failure: string | null): boolean => {
   if (failure === null) {
-    notify.worked(done);
+    worked(done);
 
     return true;
   }
 
-  notify.failed(failure);
+  failed(failure);
 
   return false;
 };

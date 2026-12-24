@@ -1,16 +1,17 @@
-import { RotateCcw as ResetIcon, X as XIcon } from '@keyline-icons/react';
-import { DataTable } from '@ValenceUI/DataTable';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { RotateCcw as ResetIcon } from '@keyline-icons/react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { arrangeMusicHome } from '@ValenceClient/music/arrangeMusicHome';
 import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
 import { MUSIC_HEROES } from '@ValenceContracts/schemas/MusicPreferences';
@@ -71,7 +72,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
         return (
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="font-medium text-text">{name}</span>
-            <span className="text-xs text-text-muted">{about}</span>
+            <span className="text-xs text-muted">{about}</span>
           </span>
         );
       },
@@ -80,15 +81,15 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
       id: 'shown',
       header: '',
       enableSorting: false,
-      meta: { shrinks: true },
+      meta: { end: true },
       cell: ({ row }) => (
         <Switch
           label={say('ui.pageDots.showName', {
             name: describeMusicHomeSection(row.original.id).name,
           })}
-          isLabelHidden
-          isOn={isShown}
-          onToggle={() => {
+          hideLabel
+          checked={isShown}
+          onCheckedChange={() => {
             toggle(row.original.id);
           }}
         />
@@ -99,58 +100,59 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
   return (
     <Dialog
       label={say('screens.musicHome.customiseTheMusicHome')}
-      isOpen={isOpen}
-      onClose={onClose}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      focusFirst
     >
-      <DialogTitle title={say('screens.musicHome.customiseTheMusicHome')}>
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={onClose}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{say('screens.musicHome.customiseTheMusicHome')}</DialogTitle>
+      </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-6">
-          <SettingList>
-            <SettingRow title={say('screens.musicHome.leadWith')}>
-              <OptionMenu
-                label={say('screens.musicHome.leadWith')}
-                triggerShape="button"
-                align="end"
-                trigger={<>{HERO_NAMES[hero]()}</>}
-                groups={[
-                  {
-                    name: say('screens.musicHome.leadWith'),
-                    options: MUSIC_HEROES.map((one) => ({ id: one, label: HERO_NAMES[one]() })),
-                    selectedId: hero,
-                    onSelect: (id) => {
-                      const chosen = MUSIC_HEROES.find((one) => one === id);
+          <List inset>
+            <ListRow title={say('screens.musicHome.leadWith')}>
+              <Select
+                aria-label={say('screens.musicHome.leadWith')}
+                size="sm"
+                value={hero}
+                onValueChange={(id) => {
+                  const chosen = MUSIC_HEROES.find((one) => one === id);
 
-                      if (chosen !== undefined) {
-                        void change({ hero: chosen });
-                      }
-                    },
-                  },
-                ]}
-              />
-            </SettingRow>
+                  if (chosen !== undefined) {
+                    void change({ hero: chosen });
+                  }
+                }}
+              >
+                {MUSIC_HEROES.map((one) => (
+                  <SelectItem key={one} value={one}>
+                    {HERO_NAMES[one]()}
+                  </SelectItem>
+                ))}
+              </Select>
+            </ListRow>
             {hero === 'newest' ? (
-              <SettingRow title={say('screens.musicHome.leaveOutRequested')}>
+              <ListRow title={say('screens.musicHome.leaveOutRequested')}>
                 <Switch
                   label={say('screens.musicHome.leaveOutRequested')}
-                  isLabelHidden
-                  isOn={preferences?.heroLeavesOutRequests ?? true}
-                  onToggle={() => {
+                  hideLabel
+                  checked={preferences?.heroLeavesOutRequests ?? true}
+                  onCheckedChange={() => {
                     void change({
                       heroLeavesOutRequests: !(preferences?.heroLeavesOutRequests ?? true),
                     });
                   }}
                 />
-              </SettingRow>
+              </ListRow>
             ) : null}
-          </SettingList>
+          </List>
 
           <DataTable
-            height="whole"
+            height="auto"
             label={say('common.sections')}
             columns={columnsFor(true)}
             rows={shown.map((id) => ({ id }))}
@@ -162,7 +164,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
           {hidden.length === 0 ? null : (
             <DataTable
-              height="whole"
+              height="auto"
               label={say('common.hidden')}
               columns={columnsFor(false)}
               rows={hidden.map((id) => ({ id }))}
@@ -179,12 +181,11 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
         lead={
           <Button
             variant="ghost"
-            size="sm"
+            icon={ResetIcon}
             onClick={() => {
               void change({ order: [], hidden: [], hero: null, heroLeavesOutRequests: true });
             }}
           >
-            <Icon of={ResetIcon} size={16} />
             {say('screens.jobRunner.describeJobGroup.reset')}
           </Button>
         }

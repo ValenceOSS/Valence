@@ -10,7 +10,7 @@ import { cn } from '@ValenceLabs/core/functions/cn';
 import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import type { MusicArtworkProps } from './MusicArtwork.types';
 
-const CORNERS = { square: 'rounded-xl', round: 'rounded-full', row: 'rounded-sm' } as const;
+const CORNERS = { square: 'rounded-tile', round: 'rounded-full', row: 'rounded-thumb' } as const;
 
 /**
  * An album's cover or an artist's picture, square or round, with a spinner while it is on its way

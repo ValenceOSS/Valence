@@ -1,8 +1,9 @@
 import { Check as CheckIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
 import { episodeDateOf } from '@ValenceClient/podcasts/episodeDateOf';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
@@ -41,15 +42,15 @@ const PodcastEpisodeRow = ({
 
   return (
     <Button
-      variant="row"
-      size="none"
-      label={
+      variant="ghost"
+      morph={false}
+      tooltip={false}
+      aria-label={
         isCurrent && isPlaying
           ? say('common.pauseTitle', { title: episode.title })
           : say('common.playTitle', { title: episode.title })
       }
-      hasTooltip={false}
-      className="group flex w-full items-start gap-4 rounded-xl px-3 py-4 text-start"
+      className="group flex h-auto w-full items-start justify-start gap-4 rounded-tile px-3 py-4 text-start whitespace-normal [&>.v-btn-text]:contents"
       onClick={onPlay}
     >
       {hasOwnArtwork ? (
@@ -57,33 +58,31 @@ const PodcastEpisodeRow = ({
       ) : null}
 
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        {date === null ? null : <span className="text-xs text-text-muted">{date}</span>}
+        {date === null ? null : <span className="text-xs text-muted">{date}</span>}
         <span
           className={cn(
             'line-clamp-2 text-[0.9375rem] leading-snug',
             isCurrent
               ? 'font-bold text-text'
               : episode.isFinished
-                ? 'font-semibold text-text-muted'
+                ? 'font-semibold text-muted'
                 : 'font-semibold text-text',
           )}
         >
           {episode.title}
         </span>
         {episode.summary === null ? null : (
-          <span className="line-clamp-2 text-sm leading-relaxed text-text-muted">
-            {episode.summary}
-          </span>
+          <span className="line-clamp-2 text-sm leading-relaxed text-muted">{episode.summary}</span>
         )}
 
-        <span className="mt-2 flex items-center gap-3 text-xs font-medium text-text-muted">
+        <span className="mt-2 flex items-center gap-3 text-xs font-medium text-muted">
           <span
             aria-hidden
             className={cn(
-              'flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-[var(--duration-base)] ease-[ease]',
+              'flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-150 ease-[ease]',
               isCurrent
-                ? 'bg-[var(--color-confirm)] text-[var(--color-on-confirm)]'
-                : 'bg-[var(--surface-active)] text-text group-hover:bg-[var(--color-confirm)] group-hover:text-[var(--color-on-confirm)]',
+                ? 'bg-primary text-on-primary'
+                : 'bg-wash text-text group-hover:bg-primary group-hover:text-on-primary',
             )}
           >
             <Icon
@@ -98,12 +97,14 @@ const PodcastEpisodeRow = ({
           {length === '' ? null : <span>{length}</span>}
 
           {through > 0 ? (
-            <span className="h-1 w-20 overflow-hidden rounded-full bg-[var(--surface-active)]">
-              <span
-                className="block h-full rounded-full bg-text-muted"
-                style={{ width: `${(through * 100).toFixed(1)}%` }}
-              />
-            </span>
+            <Progress
+              label={say('common.howFarThroughTitle', { title: episode.title })}
+              value={through}
+              max={1}
+              tone="quiet"
+              thin
+              className="w-20"
+            />
           ) : null}
         </span>
       </span>

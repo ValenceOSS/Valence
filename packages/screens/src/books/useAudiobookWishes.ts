@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { notify } from '@ValenceUI/notify';
+import { say as toast } from '@ValenceLabs/core/components/Toast/say';
 import { followAudiobooks, hideAudiobooks } from '@ValenceClient/books/fetchAudiobookPreferences';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import type {
@@ -25,12 +25,12 @@ const useAudiobookWishes = () => {
   const after = useCallback(
     (isSaved: boolean, done: string) => {
       if (!isSaved) {
-        notify.say(say('common.thatCouldNotBeSavedTryAgain'));
+        toast(say('common.thatCouldNotBeSavedTryAgain'));
 
         return;
       }
 
-      notify.say(done);
+      toast(done);
       void cache.invalidateQueries({ queryKey: [...bookQueries.key, 'discover'] });
     },
     [cache],

@@ -30,7 +30,7 @@ const byAndWhen = (album: MusicAlbum): string =>
  * @param heading - What the albums are.
  * @param albums - The albums.
  * @param detailOf - The line under each album's name.
- * @param layout - A rail to page through, or a grid that wraps, for a page that is only this.
+ * @param layout - A rail to page through, a grid that wraps, or a grid that is the whole page.
  * @param action - Anything to do with the whole shelf, beside its heading.
  */
 const AlbumShelf = ({

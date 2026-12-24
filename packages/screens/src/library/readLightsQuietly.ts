@@ -1,4 +1,4 @@
-import type { MoodLight } from '@ValenceUI/MoodBackground.types';
+import type { MoodLight } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
 import { READ_AT } from '@ValenceCore/pictures/lightsOfPixels';
 import { readLights } from '@ValenceScreens/library/readLights';
 

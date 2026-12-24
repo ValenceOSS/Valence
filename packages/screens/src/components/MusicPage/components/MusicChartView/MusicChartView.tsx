@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Earth as CountryIcon, Tag as GenreIcon } from '@keyline-icons/react';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
@@ -41,64 +39,37 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
     chart === 'album'
       ? say('server.catalogue.discoverShelves.popularAlbums')
       : say('screens.musicPage.musicChartView.trendingArtists');
-  const genreName = MUSIC_CHART_GENRES.find((one) => one.id === genre)?.label ?? '';
-  const countryName =
-    countries.find((one) => one.code.toUpperCase() === country)?.name ?? country ?? '';
 
   const tools = (
     <div className="flex items-center gap-3">
-      <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
-        <OptionMenu
-          label={say('common.chooseAGenre')}
-          align="end"
-          triggerShape="segment"
-          trigger={
-            <>
-              <Icon of={GenreIcon} size={16} />
-              {genreName}
-            </>
-          }
-          groups={[
-            {
-              name: say('common.genre'),
-              options: MUSIC_CHART_GENRES.map((one) => ({
-                id: one.id.toString(),
-                label: one.label,
-              })),
-              selectedId: genre.toString(),
-              onSelect: (id) => {
-                setGenre(Number(id));
-              },
-            },
-          ]}
-        />
-      </div>
+      <Select
+        aria-label={say('common.chooseAGenre')}
+        icon={GenreIcon}
+        value={genre.toString()}
+        onValueChange={(id) => {
+          setGenre(Number(id));
+        }}
+      >
+        {MUSIC_CHART_GENRES.map((one) => (
+          <SelectItem key={one.id} value={one.id.toString()}>
+            {one.label}
+          </SelectItem>
+        ))}
+      </Select>
 
       {countries.length === 0 ? null : (
-        <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
-          <OptionMenu
-            label={say('screens.radio.chooseACountry')}
-            align="end"
-            triggerShape="segment"
-            trigger={
-              <>
-                <Icon of={CountryIcon} size={16} />
-                {countryName}
-              </>
-            }
-            groups={[
-              {
-                name: say('screens.adminArea.settingsPanel.country'),
-                options: countries.map((one) => ({
-                  id: one.code.toUpperCase(),
-                  label: one.name,
-                })),
-                selectedId: country ?? '',
-                onSelect: setPicked,
-              },
-            ]}
-          />
-        </div>
+        <Select
+          aria-label={say('screens.radio.chooseACountry')}
+          icon={CountryIcon}
+          value={country ?? ''}
+          onValueChange={setPicked}
+        >
+          {countries.map((one) => (
+            <SelectItem key={one.code} value={one.code.toUpperCase()}>
+              {one.name}
+            </SelectItem>
+          ))}
+        </Select>
       )}
 
       <GridSizeChooser
@@ -115,9 +86,9 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
   if (asked.isError) {
     return (
       <div className="pt-6 pb-12">
-        <CouldNotRead
-          said={say('screens.musicPage.musicChartView.thatChartCouldNotBeRead')}
-          isTryingAgain={asked.isFetching}
+        <ErrorState
+          title={say('screens.musicPage.musicChartView.thatChartCouldNotBeRead')}
+          tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
@@ -128,7 +99,7 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
 
   if (asked.data === undefined) {
     return (
-      <Spinner isPageCentered label={say('screens.musicPage.musicChartView.readingTheChart')} />
+      <Spinner center="page" label={say('screens.musicPage.musicChartView.readingTheChart')} />
     );
   }
 

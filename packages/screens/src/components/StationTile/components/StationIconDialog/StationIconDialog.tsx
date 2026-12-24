@@ -5,17 +5,21 @@ import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
 import type { RadioIconScope } from '@ValenceContracts/schemas/RadioStation';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { Button } from '@ValenceUI/Button';
-import { MonogramArt } from '@ValenceUI/MonogramArt';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { Icon } from '@ValenceUI/Icon';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { MonogramArt } from '@ValenceLabs/core/components/MonogramArt/MonogramArt';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import {
   giveStationIconAddress,
@@ -71,70 +75,87 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
     setAddress('');
     setPicked(null);
     void cache.invalidateQueries({ queryKey: radioQueries.key });
-    notify.worked(say('screens.radio.nameHasANewIcon', { name: station.name }));
+    worked(say('screens.radio.nameHasANewIcon', { name: station.name }));
     onClose();
   };
 
   return (
     <>
-      <Dialog label={say('screens.radio.changeIcon')} isOpen={isOpen} onClose={onClose}>
-        <DialogTitle
-          title={say('screens.radio.changeIcon')}
-          detail={say('screens.radio.changeIconDetail', { name: station.name })}
-        />
+      <Dialog
+        label={say('screens.radio.changeIcon')}
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            onClose();
+          }
+        }}
+        focusFirst
+      >
+        <DialogHeader>
+          <DialogTitle>{say('screens.radio.changeIcon')}</DialogTitle>
+          <DialogSubtitle>
+            {say('screens.radio.changeIconDetail', { name: station.name })}
+          </DialogSubtitle>
+        </DialogHeader>
 
-        <DialogContent className="flex flex-col gap-5">
-          <div className="flex items-center justify-center gap-6">
-            {(['rounded-md', 'rounded-full'] as const).map((shape) => (
-              <span
-                key={shape}
-                className={`relative flex size-24 items-center justify-center overflow-hidden bg-surface-raised ${shape}`}
+        <DialogContent>
+          <div className="flex flex-col gap-5">
+            <div className="flex items-center justify-center gap-6">
+              {(['rounded-md', 'rounded-full'] as const).map((shape) => (
+                <span
+                  key={shape}
+                  className={`relative flex size-24 items-center justify-center overflow-hidden bg-raised ${shape === 'rounded-md' ? 'rounded-tile' : shape}`}
+                >
+                  {preview === null ? (
+                    <MonogramArt title={station.name} />
+                  ) : (
+                    <img src={preview} alt="" className="h-full w-full object-contain" />
+                  )}
+                </span>
+              ))}
+            </div>
+
+            {isAdmin ? (
+              <ToggleGroup
+                label={say('screens.radio.whoTheIconIsFor')}
+                fill
+                value={scope}
+                onValueChange={(id) => {
+                  setScope(id === 'mine' ? 'mine' : 'everyone');
+                }}
               >
-                {preview === null ? (
-                  <MonogramArt title={station.name} />
-                ) : (
-                  <img src={preview} alt="" className="h-full w-full object-contain" />
-                )}
-              </span>
-            ))}
-          </div>
+                <Toggle value="everyone">
+                  {say('screens.adminArea.contentRatingField.forEveryone')}
+                </Toggle>
+                <Toggle value="mine">{say('screens.radio.justForMe')}</Toggle>
+              </ToggleGroup>
+            ) : null}
 
-          {isAdmin ? (
-            <SegmentedRow
-              label={say('screens.radio.whoTheIconIsFor')}
-              items={[
-                { id: 'everyone', label: say('screens.adminArea.contentRatingField.forEveryone') },
-                { id: 'mine', label: say('screens.radio.justForMe') },
-              ]}
-              value={scope}
-              onSelect={(id) => {
-                setScope(id === 'mine' ? 'mine' : 'everyone');
+            <FileInput
+              look="button"
+              accept={PICTURES}
+              variant="secondary"
+              icon={ImagePlusIcon}
+              value={[]}
+              onFilesChange={(files) => {
+                setFraming(files[0] ?? null);
               }}
-              fills
-            />
-          ) : null}
+            >
+              {say('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
+            </FileInput>
 
-          <FilePicker
-            label={say('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
-            accept={PICTURES}
-            variant="secondary"
-            size="md"
-            onPick={setFraming}
-          >
-            <Icon of={ImagePlusIcon} size={16} />
-            {say('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
-          </FilePicker>
-
-          <TextField
-            label={say('screens.radio.imageAddress')}
-            type="url"
-            value={address}
-            onValueChange={(value) => {
-              setAddress(value);
-              setPicked(null);
-            }}
-            placeholder="https://"
-          />
+            <Field label={say('screens.radio.imageAddress')}>
+              <Input
+                type="url"
+                value={address}
+                onValueChange={(value) => {
+                  setAddress(value);
+                  setPicked(null);
+                }}
+                placeholder="https://"
+              />
+            </Field>
+          </div>
         </DialogContent>
 
         <DialogFooter
@@ -143,7 +164,7 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
               <Button
                 variant="ghost"
                 size="sm"
-                isLoading={isSaving}
+                loading={isSaving}
                 onClick={() => {
                   setIsSaving(true);
                   void resetStationIcon(station.key, station.iconScope ?? scope).then(finish);
@@ -153,11 +174,11 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
               </Button>
             ) : undefined
           }
-          dismiss={{ onChoose: onClose }}
+          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
           confirm={{
             label: say('screens.radio.saveIcon'),
-            isDisabled: picked === null && !isWeb,
-            isLoading: isSaving,
+            disabled: picked === null && !isWeb,
+            loading: isSaving,
             onChoose: () => {
               setIsSaving(true);
 
@@ -165,7 +186,7 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
                 void uploadStationIcon(station.key, picked.file, picked.frame, scope).then(
                   (wrong) => {
                     if (wrong !== null) {
-                      notify.failed(wrong);
+                      failed(wrong);
                     }
 
                     finish(wrong === null);
@@ -177,7 +198,7 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
 
               void giveStationIconAddress(station.key, address.trim(), scope).then((isGiven) => {
                 if (!isGiven) {
-                  notify.failed(say('common.thatCouldNotBeSavedTryAgain'));
+                  failed(say('common.thatCouldNotBeSavedTryAgain'));
                 }
 
                 finish(isGiven);

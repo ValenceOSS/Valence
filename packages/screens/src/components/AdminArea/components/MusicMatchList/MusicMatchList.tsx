@@ -1,4 +1,4 @@
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { describeMusicMatch } from './describeMusicMatch';
 import type { MusicMatchListProps } from './MusicMatchList.types';
@@ -23,9 +23,10 @@ const MusicMatchList = ({ matches, onChoose }: MusicMatchListProps) => (
       return (
         <li key={match.musicBrainzId}>
           <Button
-            variant="row"
-            size="none"
-            className="items-center gap-4 p-2"
+            variant="ghost"
+            morph={false}
+            tooltip={false}
+            className="h-auto w-full p-2 text-start [&>.v-btn-text]:flex [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-4"
             onClick={() => {
               onChoose(match);
             }}
@@ -40,7 +41,7 @@ const MusicMatchList = ({ matches, onChoose }: MusicMatchListProps) => (
             <span className="flex min-w-0 flex-col gap-1">
               <span className="text-sm font-medium text-text">{match.title}</span>
               {detail === null ? null : (
-                <span className="line-clamp-2 font-body text-xs text-text-muted">{detail}</span>
+                <span className="line-clamp-2 text-xs text-muted">{detail}</span>
               )}
             </span>
           </Button>

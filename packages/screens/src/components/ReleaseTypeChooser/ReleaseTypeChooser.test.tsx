@@ -10,18 +10,18 @@ describe('ReleaseTypeChooser', () => {
 
     render(<ReleaseTypeChooser value={['live']} onChange={onChange} />);
 
-    await user.click(screen.getByRole('button', { name: 'Releases' }));
+    await user.click(screen.getByRole('combobox', { name: 'Releases' }));
 
-    expect(screen.getByRole('menuitemcheckbox', { name: 'Live' })).toHaveAttribute(
-      'aria-checked',
+    expect(await screen.findByRole('option', { name: 'Live' })).toHaveAttribute(
+      'aria-selected',
       'true',
     );
 
-    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Albums' }));
+    await user.click(screen.getByRole('option', { name: 'Albums' }));
 
     expect(onChange).toHaveBeenLastCalledWith(['album', 'live']);
 
-    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Live' }));
+    await user.click(screen.getByRole('option', { name: 'Live' }));
 
     expect(onChange).toHaveBeenLastCalledWith([]);
   });
