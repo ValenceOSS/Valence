@@ -68,13 +68,13 @@ describe('AnnouncementCard', () => {
 
     expect(
       within(preview).getByText('Server restarting at 10pm').closest('.break-words'),
-    ).toHaveClass('text-text-muted');
+    ).toHaveClass('text-muted');
 
     await write(user, 'Back at six');
 
     expect(
       (await within(preview).findByText('Back at six')).closest('.break-words'),
-    ).not.toHaveClass('text-text-muted');
+    ).not.toHaveClass('text-muted');
     expect(screen.getByText('11 of 500')).toBeInTheDocument();
   });
 
