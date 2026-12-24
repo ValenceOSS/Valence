@@ -77,6 +77,22 @@ describe('describeIndexerState', () => {
     expect(describeIndexerState({ ...AN_INDEXER, failures: 3 }).label).toBe('Failed 3 times');
   });
 
+  it('says until when searches skip one that is being left alone', () => {
+    const paused = {
+      ...AN_INDEXER,
+      failures: 1,
+      lastProblem: sayVerbatim('Timed out'),
+      restsUntil: '2026-12-24T12:01:00.000Z',
+    };
+
+    expect(describeIndexerState(paused, Date.parse('2026-12-24T12:00:30.000Z')).detail).toMatch(
+      /^Timed out\. Searches skip it until .+\.$/u,
+    );
+    expect(describeIndexerState(paused, Date.parse('2026-12-24T12:01:00.000Z')).detail).toBe(
+      'Timed out',
+    );
+  });
+
   it('says one somebody switched off is off', () => {
     expect(describeIndexerState({ ...AN_INDEXER, isEnabled: false }).label).toBe('Off');
   });

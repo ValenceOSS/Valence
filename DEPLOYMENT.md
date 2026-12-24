@@ -190,7 +190,8 @@ outright ("Sorry, you have been blocked") cannot be got past by any browser,
 and its indexer says so.
 
 Valence raises a warning, and sends the `requests.indexerFailing` webhook, when
-an enabled indexer fails three times in a row; five turn it off.
+an enabled indexer fails three times in a row; after five it rests, and a failed
+Cloudflare check or a `429` rests it from the first.
 `requests.indexerWorking` follows when it answers again.
 
 ### Download clients

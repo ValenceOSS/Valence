@@ -134,6 +134,7 @@ const indexer = requestsSchema(
     lastProblem: jsonColumn('last_problem').$type<Said>(),
     lastProblemCode: varchar('last_problem_code', { length: 64 }).$type<ProblemCode>(),
     lastFailedAt: moment('last_failed_at'),
+    restsUntil: moment('rests_until'),
     turnedOffBecause: jsonColumn('turned_off_because').$type<Said>(),
     sourceAppId: char('source_app_id', { length: 36 }),
     sourceIndexerId: int('source_indexer_id'),

@@ -9005,6 +9005,8 @@ const ENGLISH = {
   'screens.indexersPanel.describeIndexerState.failedFailuresTimes': 'Failed {failures} times',
   'screens.indexersPanel.describeIndexerState.failedOnce': 'Failed once',
   'screens.indexersPanel.describeIndexerState.notTried': 'Not tested',
+  'screens.indexersPanel.describeIndexerState.problemSkippedUntilWhen':
+    '{problem}. Searches skip it until {when}.',
   'screens.indexersPanel.describeIndexerState.resting': 'Resting',
   'screens.indexersPanel.describeTestRound.allCountAnswered': 'All {count} responded.',
   'screens.indexersPanel.describeTestRound.valueOfCountAnsweredValue2':

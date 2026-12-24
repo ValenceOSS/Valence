@@ -35572,6 +35572,11 @@
     "context": "The label in the indexers panel (from `describeIndexerState`)."
   },
   {
+    "handler": "screens.indexersPanel.describeIndexerState.problemSkippedUntilWhen",
+    "text": "{problem}. Searches skip it until {when}.",
+    "context": "Under an indexer that has just failed and is being left alone for a while, in Requests › Indexers. {problem} is why it failed, without a full stop; {when} is a date and time, such as Dec 24, 2026, 9:38 PM."
+  },
+  {
     "handler": "screens.indexersPanel.describeIndexerState.resting",
     "text": "暫停中",
     "context": "The badge on an indexer in Requests › Indexers that failed several times in a row and is skipped for a while before it's tried again on its own."

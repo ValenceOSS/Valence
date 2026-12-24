@@ -1,4 +1,5 @@
 import { sayAgain } from '@ValenceI18n/sayAgain';
+import { saidWhen } from '@ValenceClient/format/saidWhen';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import type { Indexer } from '@ValenceContracts/schemas/Indexer';
 import type { StateBadge } from '@ValenceClient/status/StateBadge';
@@ -6,12 +7,14 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * Says how an indexer is, as a badge and the line beneath it: resting after failing too often, and
- * why, switched off by somebody, failing and why, online, or never tried.
+ * why, switched off by somebody, failing and why, and until when searches skip it where they do,
+ * online, or never tried.
  *
  * @param indexer - The indexer.
+ * @param now - The time now, in milliseconds.
  * @returns The badge's words and tone, and the reason where there is one.
  */
-const describeIndexerState = (indexer: Indexer): StateBadge => {
+const describeIndexerState = (indexer: Indexer, now: number = Date.now()): StateBadge => {
   if (indexer.turnedOffBecause !== null) {
     return {
       label: say('screens.indexersPanel.describeIndexerState.resting'),
@@ -26,6 +29,11 @@ const describeIndexerState = (indexer: Indexer): StateBadge => {
   }
 
   if (indexer.failures > 0) {
+    const restsUntil = indexer.restsUntil ?? null;
+    const skippedUntil =
+      restsUntil !== null && Date.parse(restsUntil) > now ? saidWhen(restsUntil) : null;
+    const problem = indexer.lastProblem === null ? null : sayAgain(indexer.lastProblem);
+
     return {
       label:
         indexer.failures === 1
@@ -34,7 +42,13 @@ const describeIndexerState = (indexer: Indexer): StateBadge => {
               failures: indexer.failures.toString(),
             }),
       tone: 'warning',
-      detail: indexer.lastProblem === null ? null : sayAgain(indexer.lastProblem),
+      detail:
+        problem === null || skippedUntil === null
+          ? problem
+          : say('screens.indexersPanel.describeIndexerState.problemSkippedUntilWhen', {
+              problem,
+              when: skippedUntil,
+            }),
       help: docsFor(indexer.lastProblemCode),
     };
   }

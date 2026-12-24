@@ -178,6 +178,22 @@ describe('createCardigannIndexer', () => {
       );
     });
 
+    it('leaves a site that says it is asked too much alone for as long as it asks', async () => {
+      const tired = standUp(SEARCH, () => ({ status: 429, headers: [['retry-after', '120']] }));
+      const quiet = standUp(SEARCH, () => ({ status: 429 }));
+      const broken = standUp(SEARCH, () => ({ status: 500 }));
+
+      await expect(tired.engine.search({ query: 'dune' }, [])).rejects.toMatchObject({
+        pause: { ms: 120_000, isExact: true },
+      });
+      await expect(quiet.engine.search({ query: 'dune' }, [])).rejects.toMatchObject({
+        pause: { ms: 60 * 60_000, isExact: false },
+      });
+      await expect(broken.engine.search({ query: 'dune' }, [])).rejects.toMatchObject({
+        pause: null,
+      });
+    });
+
     it('waits between requests where the definition asks it to', async () => {
       const { engine, sleep } = standUp(
         `requestDelay: 2\n${SEARCH.replace('    - path: browse.php', '    - path: browse.php\n    - path: other.php')}`,

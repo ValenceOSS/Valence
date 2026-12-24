@@ -2,6 +2,7 @@ import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
 import { askThrough } from '@ValenceRequests/solver/askThrough';
 import type { Solved } from '@ValenceRequests/solver/askThrough';
+import { checkFailed } from '@ValenceRequests/solver/checkFailed';
 import { createGate } from '@ValenceRequests/solver/createGate';
 import { inTime } from '@ValenceRequests/solver/inTime';
 import { solveRequest } from '@ValenceRequests/solver/solveRequest';
@@ -80,11 +81,10 @@ const createSolver = <A extends Agent>({
   now = Date.now,
 }: CreateSolverOptions<A>) => {
   const timedOut = (): IndexerFailure =>
-    new IndexerFailure(
+    checkFailed(
       saying('requests.solver.timedOutGettingPast', {
         seconds: Math.round(timeoutMs / 1000).toString(),
       }),
-      'CloudflareCheckFailed',
     );
 
   const turns = createGate(1);

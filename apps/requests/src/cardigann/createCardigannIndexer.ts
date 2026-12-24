@@ -17,6 +17,7 @@ import { readSearchResults } from '@ValenceRequests/cardigann/readSearchResults'
 import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
 import { renderTemplate } from '@ValenceRequests/cardigann/renderTemplate';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
+import { pauseAskedFor } from '@ValenceRequests/indexers/pauseAskedFor';
 import type { Release, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
 import type {
   CardigannDefinition,
@@ -478,6 +479,8 @@ const createCardigannIndexer = ({
           saying('requests.cardigann.cardigannIndexer.theSiteAnsweredStatus', {
             status: response.status.toString(),
           }),
+          null,
+          response.status === 429 ? pauseAskedFor(response.retryAfter, now()) : null,
         );
       }
 
