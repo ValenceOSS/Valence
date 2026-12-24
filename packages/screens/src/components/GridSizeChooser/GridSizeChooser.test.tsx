@@ -38,47 +38,6 @@ describe('GridSizeChooser', () => {
     );
   });
 
-  it('rests its mark on the size in force', () => {
-    render(<GridSizeChooser value="small" onValueChange={vi.fn()} />);
-
-    const marks = document.querySelectorAll('[data-mark]');
-
-    expect(marks).toHaveLength(1);
-    expect(screen.getByRole('button', { name: 'Small cards, more per row' })).toContainElement(
-      marks[0] instanceof HTMLElement ? marks[0] : null,
-    );
-  });
-
-  it('moves the one mark to whatever the pointer passes over', async () => {
-    const user = userEvent.setup();
-
-    render(<GridSizeChooser value="small" onValueChange={vi.fn()} />);
-
-    await user.hover(screen.getByRole('button', { name: 'Large cards, fewer per row' }));
-
-    const marks = document.querySelectorAll('[data-mark]');
-
-    expect(marks).toHaveLength(1);
-    expect(screen.getByRole('button', { name: 'Large cards, fewer per row' })).toContainElement(
-      marks[0] instanceof HTMLElement ? marks[0] : null,
-    );
-  });
-
-  it('gives the mark back to the size in force when the pointer leaves', async () => {
-    const user = userEvent.setup();
-
-    render(<GridSizeChooser value="small" onValueChange={vi.fn()} />);
-
-    await user.hover(screen.getByRole('button', { name: 'Large cards, fewer per row' }));
-    await user.unhover(screen.getByRole('button', { name: 'Large cards, fewer per row' }));
-
-    const marks = document.querySelectorAll('[data-mark]');
-
-    expect(screen.getByRole('button', { name: 'Small cards, more per row' })).toContainElement(
-      marks[0] instanceof HTMLElement ? marks[0] : null,
-    );
-  });
-
   it('sets a display name so devtools can identify it', () => {
     expect(GridSizeChooser.displayName).toBe('GridSizeChooser');
   });
@@ -96,28 +55,9 @@ describe('how the sizes are drawn', () => {
     expect(new Set(drawn).size).toBe(3);
   });
 
-  it('sits in the solid track the other segmented controls use, rather than in glass', () => {
+  it('sits in a small track beside the filters', () => {
     render(<GridSizeChooser value="medium" onValueChange={vi.fn()} />);
 
-    const track = screen.getByRole('group', { name: 'Card size' });
-
-    expect(track).toHaveClass('bg-[var(--surface-track)]');
-    expect(track).not.toHaveClass('valence-glass');
-  });
-
-  it('stands as tall as the small buttons beside it, such as Filters', () => {
-    render(<GridSizeChooser value="medium" onValueChange={vi.fn()} />);
-
-    expect(screen.getByRole('group', { name: 'Card size' })).toHaveClass('h-8');
-  });
-
-  it('joins its sizes like the toggles beside it in a panel heading, when asked to', () => {
-    render(<GridSizeChooser value="medium" onValueChange={vi.fn()} look="joined" />);
-
-    const track = screen.getByRole('group', { name: 'Card size' });
-
-    expect(track).toHaveClass('divide-x');
-    expect(track).toHaveClass('bg-[var(--surface-hover)]');
-    expect(screen.getByRole('button', { name: 'Medium cards' })).toHaveClass('h-[calc(2rem-2px)]');
+    expect(screen.getByRole('group', { name: 'Card size' })).toHaveAttribute('data-size', 'sm');
   });
 });

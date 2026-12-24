@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useVirtualizer, useWindowVirtualizer } from '@tanstack/react-virtual';
-import { cn } from '@ValenceUI/cn';
-import { scrollMarginIn } from '@ValenceUI/scrollMarginIn';
-import { scrollerAbove } from '@ValenceUI/scrollerAbove';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { scrollMarginIn } from '@ValenceLabs/core/functions/scrollMarginIn';
+import { scrollerAbove } from '@ValenceLabs/core/functions/scrollerAbove';
 import type { VirtualStackProps } from './VirtualStack.types';
 
 const OVERSCAN = 4;

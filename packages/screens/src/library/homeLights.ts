@@ -1,5 +1,5 @@
 import { createLightStore } from '@ValenceScreens/library/createLightStore';
-import type { MoodLight } from '@ValenceUI/MoodBackground.types';
+import type { MoodLight } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
 
 const homeLights = createLightStore();
 

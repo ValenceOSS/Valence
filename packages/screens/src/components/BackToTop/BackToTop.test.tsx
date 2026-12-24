@@ -84,6 +84,9 @@ describe('BackToTop', () => {
 
     render(<BackToTop />);
 
-    expect(screen.getByRole('button', { name: 'Back to top' })).toHaveClass('bg-surface-raised');
+    expect(screen.getByRole('button', { name: 'Back to top' })).toHaveAttribute(
+      'data-variant',
+      'secondary',
+    );
   });
 });

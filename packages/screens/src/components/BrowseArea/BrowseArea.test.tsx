@@ -502,7 +502,7 @@ describe('how a page of the library is laid out', () => {
       { timeout: 5_000 },
     );
 
-    expect(screen.getByText('Decade: 1990s')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Remove.*1990s/ })).toBeInTheDocument();
   });
 
   it('offers no filters on a page that is not one kind of thing', async () => {

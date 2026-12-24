@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { describeHiding } from '@ValenceClient/library/describeHiding';
 import type { ConfirmHidingProps } from './ConfirmHiding.types';
@@ -31,7 +31,7 @@ const ConfirmHiding = ({ hiding, onHidden }: ConfirmHidingProps) => {
   const shared = faces.length > 1;
 
   return (
-    <ConfirmDialog
+    <AlertDialog
       title={
         hiding.asking === null
           ? say('screens.confirmHiding.hideThis')
@@ -39,9 +39,10 @@ const ConfirmHiding = ({ hiding, onHidden }: ConfirmHidingProps) => {
       }
       detail={hiding.asking === null ? '' : describeHiding(hiding.asking, shared).detail}
       confirmLabel={say('common.hideIt')}
-      isOpen={hiding.asking !== null}
-      onClose={() => {
-        hiding.dismiss();
+      dismissLabel={say('common.cancel')}
+      open={hiding.asking !== null}
+      onOpenChange={(open: boolean) => {
+        if (!open) hiding.dismiss();
       }}
       onConfirm={() => {
         hiding.confirm();

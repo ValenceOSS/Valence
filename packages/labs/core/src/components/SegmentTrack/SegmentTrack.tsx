@@ -1,0 +1,13 @@
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { segmentTrackStyles } from './segmentTrackStyles';
+import type { SegmentTrackProps } from './SegmentTrack.types';
+
+/** A named row of small buttons sat in one shared track, the same as a small segmented toggle group, for menus that open from beside one another. */
+const SegmentTrack = ({ label, children, className }: SegmentTrackProps) => (
+  <div role="group" aria-label={label} className={cn(segmentTrackStyles(), className)}>
+    {children}
+  </div>
+);
+SegmentTrack.displayName = 'SegmentTrack';
+
+export { SegmentTrack };

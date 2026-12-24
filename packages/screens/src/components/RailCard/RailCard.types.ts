@@ -3,7 +3,7 @@ import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 
 type RailCardShape = 'poster' | 'wide';
 
-type RailCardBadge = { label: string; tone: BadgeTone };
+type RailCardBadge = { label: string; tone: BadgeTone; hint?: string | undefined };
 
 type RailCardProps = {
   media: MediaSummary;

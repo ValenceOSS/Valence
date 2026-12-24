@@ -1,14 +1,12 @@
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { ChevronUp as ChevronUpIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useHasScrolledPast } from '@ValenceLabs/core/functions/useHasScrolledPast';
-import { usePortalContainer } from '@ValenceUI/usePortalContainer';
 import type { BackToTopProps } from './BackToTop.types';
 import { say } from '@ValenceI18n/say';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
+import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
 
 /**
  * The way back to the top of a page long enough to have lost it, which a page that goes on for as
@@ -39,7 +37,6 @@ import { thePageScroller } from '@ValenceUI/thePageScroller';
 const BackToTop = ({ label = say('ui.backToTop.backToTop'), className }: BackToTopProps) => {
   const { mark, hasPassed } = useHasScrolledPast();
   const prefersReducedMotion = useReducedMotionConfig();
-  const portalContainer = usePortalContainer();
 
   const button = (
     <AnimatePresence initial={false}>
@@ -52,20 +49,18 @@ const BackToTop = ({ label = say('ui.backToTop.backToTop'), className }: BackToT
           className={cn('fixed bottom-6 end-6 z-40', className)}
         >
           <Button
-            variant="raised"
+            variant="secondary"
             size="lg"
-            isIconOnly
+            icon={ChevronUpIcon}
             label={label}
-            hasTooltip={false}
+            tooltip={false}
             onClick={() => {
               (thePageScroller() ?? window).scrollTo({
                 top: 0,
                 behavior: prefersReducedMotion === true ? 'auto' : 'smooth',
               });
             }}
-          >
-            <Icon of={ChevronUpIcon} size={20} className="size-5" />
-          </Button>
+          />
         </motion.div>
       ) : null}
     </AnimatePresence>
@@ -75,7 +70,7 @@ const BackToTop = ({ label = say('ui.backToTop.backToTop'), className }: BackToT
     <>
       <span ref={mark} aria-hidden className="block h-0" />
 
-      {createPortal(button, portalContainer ?? document.body)}
+      {createPortal(button, document.fullscreenElement ?? document.body)}
     </>
   );
 };

@@ -57,6 +57,7 @@ const Rail = ({
   tag,
   action,
   href,
+  onOpen,
   cards = 'wide',
   turns = 'arrows',
   look = 'title',
@@ -153,24 +154,35 @@ const Rail = ({
 
   const many = pages.count > 1;
   const named =
-    href === undefined ? (
-      title
-    ) : (
+    href !== undefined ? (
       <Link
         href={href}
         look="bare"
+        {...(onOpen === undefined ? {} : { onNavigate: onOpen })}
         className="inline-flex items-center gap-1 [&>svg]:size-5 [&>svg]:text-muted [&>svg]:[transition:translate_0.15s_var(--ease-out)] pointer-fine:[&:hover>svg]:[translate:2px_0] [&:dir(rtl)>svg]:[scale:-1_1]"
       >
         {title}
         <ChevronRight aria-hidden="true" />
       </Link>
+    ) : onOpen === undefined ? (
+      title
+    ) : (
+      <Button
+        variant="plain"
+        tooltip={false}
+        onClick={onOpen}
+        className="inline-flex items-center gap-1 [&>svg]:size-5 [&>svg]:text-muted [&>svg]:[transition:translate_0.15s_var(--ease-out)] pointer-fine:[&:hover>svg]:[translate:2px_0] [&:dir(rtl)>svg]:[scale:-1_1]"
+      >
+        {title}
+        <ChevronRight aria-hidden="true" />
+      </Button>
     );
 
   return (
     <section
       aria-label={title}
       className={cn(
-        'v-rail @container flex min-w-0 flex-col gap-3 [--rail-gap:16px] [--rail-lane:0px] [--rail-per:5] data-[cards=wide]:[--rail-per:2] data-[cards=poster]:[--rail-per:3] data-[cards=person]:[--rail-per:4]',
+        'v-rail @container flex min-w-0 flex-col gap-3 [--rail-gap:16px] [--rail-lane:0px] [--rail-per:5] data-[cards=wide]:[--rail-per:2] data-[cards=poster]:[--rail-per:3] data-[cards=square]:[--rail-per:2] data-[cards=person]:[--rail-per:4]',
         className,
       )}
       data-cards={cards}
@@ -230,7 +242,7 @@ const Rail = ({
       </header>
       <ul
         ref={trackRef}
-        className="v-rail-track flex list-none gap-(--rail-gap) overflow-x-auto overscroll-x-contain [margin:-24px_0] [padding:24px_var(--rail-lane)] [scroll-padding-inline:var(--rail-lane)] [scroll-snap-type:x_mandatory] [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden [&>li]:w-[calc((100%_-_(var(--rail-per)_-_1)_*_var(--rail-gap))_/_var(--rail-per))] [&>li]:min-w-0 [&>li]:shrink-0 [&>li]:snap-start [.v-rail:not([data-arrived])_&>li]:opacity-0 @min-[36rem]:[--rail-per:var(--per-md)] @min-[48rem]:[--rail-per:var(--per-lg)] @min-[72rem]:[--rail-per:var(--per-xl)] [.v-rail[data-cards=wide]_&]:[--per-md:3] [.v-rail[data-cards=wide]_&]:[--per-lg:4] [.v-rail[data-cards=wide]_&]:[--per-xl:5] [.v-rail[data-cards=poster]_&]:[--per-md:4] [.v-rail[data-cards=poster]_&]:[--per-lg:6] [.v-rail[data-cards=poster]_&]:[--per-xl:8] [.v-rail[data-cards=person]_&]:[--per-md:6] [.v-rail[data-cards=person]_&]:[--per-lg:8] [.v-rail[data-cards=person]_&]:[--per-xl:10]"
+        className="v-rail-track flex list-none gap-(--rail-gap) overflow-x-auto overscroll-x-contain [margin:-24px_0] [padding:24px_var(--rail-lane)] [scroll-padding-inline:var(--rail-lane)] [scroll-snap-type:x_mandatory] [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden [&>li]:w-[calc((100%_-_(var(--rail-per)_-_1)_*_var(--rail-gap))_/_var(--rail-per))] [&>li]:min-w-0 [&>li]:shrink-0 [&>li]:snap-start [.v-rail:not([data-arrived])_&>li]:opacity-0 @min-[36rem]:[--rail-per:var(--per-md)] @min-[48rem]:[--rail-per:var(--per-lg)] @min-[72rem]:[--rail-per:var(--per-xl)] [.v-rail[data-cards=wide]_&]:[--per-md:3] [.v-rail[data-cards=wide]_&]:[--per-lg:4] [.v-rail[data-cards=wide]_&]:[--per-xl:5] [.v-rail[data-cards=poster]_&]:[--per-md:4] [.v-rail[data-cards=poster]_&]:[--per-lg:6] [.v-rail[data-cards=poster]_&]:[--per-xl:8] [.v-rail[data-cards=square]_&]:[--per-md:3] [.v-rail[data-cards=square]_&]:[--per-lg:4] [.v-rail[data-cards=square]_&]:[--per-xl:6] [.v-rail[data-cards=person]_&]:[--per-md:6] [.v-rail[data-cards=person]_&]:[--per-lg:8] [.v-rail[data-cards=person]_&]:[--per-xl:10]"
         onScroll={onScroll}
       >
         {shown.map((card, i) => (

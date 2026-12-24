@@ -3,18 +3,17 @@ import { useArtworkWarming } from '@ValenceScreens/library/useArtworkWarming';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FolderOpen as FolderOpenIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { VirtualStack } from '@ValenceUI/VirtualStack';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { VirtualStack } from '@ValenceLabs/core/components/VirtualStack/VirtualStack';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { freshFlags } from '@ValenceClient/library/freshFlags';
 import { BackToTop } from '@ValenceScreens/components/BackToTop/BackToTop';
 import { ComingUp } from '@ValenceScreens/components/ComingUp/ComingUp';
 import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { Hero } from '@ValenceScreens/components/Hero/Hero';
 import { groupIntoRails, RESUMING } from '@ValenceClient/library/groupIntoRails';
 import type { Rail, RailOpens } from '@ValenceClient/library/groupIntoRails';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { showIdOf } from '@ValenceClient/library/showIdOf';
 import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
@@ -22,7 +21,7 @@ import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { pickFeatured } from '@ValenceClient/library/pickFeatured';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { ScreenTimeLeft } from '@ValenceScreens/components/ScreenTimeLeft/ScreenTimeLeft';
 import { ListeningRow } from './components/ListeningRow/ListeningRow';
 import { LISTENING_ROWS } from '@ValenceScreens/library/LISTENING_ROWS';
@@ -44,7 +43,7 @@ import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Librar
 import type { LibraryBrowserProps } from './LibraryBrowser.types';
 import { say } from '@ValenceI18n/say';
 import { useKeepGenreOffHome } from '@ValenceScreens/home/useKeepGenreOffHome';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
+import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
 
 const HERO_COUNT = 5;
 
@@ -465,9 +464,10 @@ const LibraryBrowser = ({
 
   if (askedFor.isError || page.isError) {
     return (
-      <CouldNotRead
-        said={say('common.yourLibraryCouldNotBeRead')}
-        isTryingAgain={askedFor.isFetching || page.isFetching}
+      <ErrorState
+        title={say('common.yourLibraryCouldNotBeRead')}
+        size="page"
+        tryingAgain={askedFor.isFetching || page.isFetching}
         onTryAgain={() => {
           void askedFor.refetch();
           void page.refetch();
@@ -488,24 +488,18 @@ const LibraryBrowser = ({
 
   if (libraries.length === 0) {
     return (
-      <NothingHere
-        of={FolderOpenIcon}
+      <EmptyState
+        icon={FolderOpenIcon}
         title={say('common.noLibrariesYet')}
         detail={
           onAddLibrary === undefined
             ? say('common.askTheServerAdminToAdd')
             : say('common.addOneToGetStarted')
         }
-        fills
+        size="page"
         {...(onAddLibrary === undefined
           ? {}
-          : {
-              action: (
-                <Button variant="glossy" onClick={onAddLibrary}>
-                  {say('common.addALibrary')}
-                </Button>
-              ),
-            })}
+          : { action: { label: say('common.addALibrary'), onPress: onAddLibrary } })}
       />
     );
   }
@@ -514,23 +508,19 @@ const LibraryBrowser = ({
     const hasMusic = libraries.some((entry) => entry.kind === 'music');
 
     return (
-      <NothingHere
-        of={FolderOpenIcon}
+      <EmptyState
+        icon={FolderOpenIcon}
         title={say('common.nothingToWatchYet')}
         detail={say('screens.libraryBrowser.thisServerHasNoFilmsOr')}
-        fills
+        size="page"
         {...(hasMusic
           ? {
-              action: (
-                <Button
-                  variant="glossy"
-                  onClick={() => {
-                    go({ section: 'music' });
-                  }}
-                >
-                  {say('screens.libraryBrowser.goToMusic')}
-                </Button>
-              ),
+              action: {
+                label: say('screens.libraryBrowser.goToMusic'),
+                onPress: () => {
+                  go({ section: 'music' });
+                },
+              },
             }
           : {})}
       />
@@ -583,7 +573,7 @@ const LibraryBrowser = ({
             hasSheet ? 'valence-sheet relative z-10 pb-16 pt-2' : '',
           )}
         >
-          {isHome ? <ScreenTimeLeft className="text-text-muted" /> : null}
+          {isHome ? <ScreenTimeLeft className="text-muted" /> : null}
 
           <AnimatePresence presenceAffectsLayout={false}>
             <motion.div key={appliedSearch} initial={false} animate="shown">

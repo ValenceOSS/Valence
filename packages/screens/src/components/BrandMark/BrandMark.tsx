@@ -23,6 +23,8 @@ const LOOKS = {
   },
 } as const;
 
+const LANDS_BY_MS = 1600;
+
 /**
  * The mark at the start of the bar, and the name beside it — the server's own, where an administrator
  * gave it a name and a logo in place of Valence's. The mark flies here from whatever screen
@@ -65,9 +67,15 @@ const BrandMark = ({ hasMark, marksPlace, size = 'md' }: BrandMarkProps) => {
       });
     });
 
+    const atTheLatest = window.setTimeout(() => {
+      isFlyingRef.current = false;
+      setHasLanded(true);
+    }, LANDS_BY_MS);
+
     return () => {
       cancelAnimationFrame(first);
       cancelAnimationFrame(second);
+      window.clearTimeout(atTheLatest);
     };
   }, [hasMark, hasLanded]);
 

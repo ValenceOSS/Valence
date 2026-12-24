@@ -1,8 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { Rail } from '@ValenceUI/Rail';
-import { RevealItem } from '@ValenceUI/RevealItem';
+import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { describeAirDate } from '@ValenceCore/functions/describeAirDate';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import type { ComingUpProps } from './ComingUp.types';
@@ -29,23 +28,23 @@ const ComingUp = ({ onOpenShow }: ComingUpProps) => {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <Rail title={say('common.comingUp')} sizesCards cards="portrait" className="-mx-4 sm:-mx-6">
-      {coming.map(({ show, episode }, at) => (
-        <RevealItem key={show.id} index={at} className="shrink-0 snap-start">
-          <MediaCard
-            shape="poster"
-            title={show.title}
-            subtitle={say('common.sSeasonNumberEEpisodeNumberAirDate', {
-              seasonNumber: episode.seasonNumber.toString(),
-              episodeNumber: episode.episodeNumber.toString(),
-              airDate: describeAirDate(episode.airDate, today),
-            })}
-            imageUrl={artworkUrl(show.coverMediaId, 'poster', { size: 'small' })}
-            onSelect={() => {
-              onOpenShow(show.seriesId ?? show.id);
-            }}
-          />
-        </RevealItem>
+    <Rail title={say('common.comingUp')} cards="poster">
+      {coming.map(({ show, episode }) => (
+        <MediaTile
+          key={show.id}
+          shape="poster"
+          title={show.title}
+          label={show.title}
+          subtitle={say('common.sSeasonNumberEEpisodeNumberAirDate', {
+            seasonNumber: episode.seasonNumber.toString(),
+            episodeNumber: episode.episodeNumber.toString(),
+            airDate: describeAirDate(episode.airDate, today),
+          })}
+          picture={artworkUrl(show.coverMediaId, 'poster', { size: 'small' })}
+          onPress={() => {
+            onOpenShow(show.seriesId ?? show.id);
+          }}
+        />
       ))}
     </Rail>
   );

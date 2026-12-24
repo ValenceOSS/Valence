@@ -1,8 +1,6 @@
 import { useRef } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { FRAME } from '@ValenceUI/tokens/FRAME';
-import { RAIL } from '@ValenceUI/tokens/rail';
-import { ScrollFade } from '@ValenceUI/ScrollFade';
+import { Rise } from '@ValenceLabs/core/components/Rise/Rise';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { useWheelInto } from '@ValenceScreens/navigation/useWheelInto';
 import type { PageCardProps } from './PageCard.types';
 
@@ -28,26 +26,15 @@ const PageCard = ({ header, children }: PageCardProps) => {
       ref={holder}
       className="flex h-[calc(100%-var(--music-bar-room,0px))] min-h-[28rem] flex-col pt-2 sm:pt-3"
     >
-      <div
-        className={cn(
-          'flex min-h-0 flex-1 flex-col overflow-hidden',
-          FRAME.shell,
-          FRAME.risingShell,
-        )}
-      >
-        <div className={cn(FRAME.face, FRAME.risingFace, RAIL.lane)}>
-          <header
-            className={cn(
-              RAIL.inset,
-              'valence-rise relative z-10 flex shrink-0 flex-col gap-4 border-b border-[var(--card-face-line)] bg-[var(--card-face)] py-6 shadow-[var(--shadow-raised)]',
-            )}
-          >
-            {header}
-          </header>
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[calc(var(--r)+5px)] border border-b-0 border-border bg-(--color-panel-card) p-1 pb-0 [--r:calc(48px*var(--round))] [box-shadow:var(--dialog-shadow)]">
+        <div className="relative isolate flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-(--r) bg-raised [--rail-lane:1rem] sm:[--rail-lane:1.5rem]">
+          <Rise className="relative z-10 flex shrink-0 flex-col gap-4 border-b border-line bg-raised px-(--rail-lane) py-6 shadow-(--shadow-raise)">
+            <header className="contents">{header}</header>
+          </Rise>
 
-          <ScrollFade className="flex-1 rounded-none bg-[var(--frame-back)]">
+          <ScrollArea className="flex-1">
             <div className="flex flex-col gap-6 pt-5 pb-8">{children}</div>
-          </ScrollFade>
+          </ScrollArea>
         </div>
       </div>
     </div>

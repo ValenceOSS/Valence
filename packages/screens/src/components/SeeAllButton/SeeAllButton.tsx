@@ -1,4 +1,4 @@
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { say } from '@ValenceI18n/say';
 import type { SeeAllButtonProps } from './SeeAllButton.types';
@@ -15,11 +15,10 @@ const SeeAllButton = ({ what, view }: SeeAllButtonProps) => {
 
   return (
     <Button
-      variant="subtle"
-      size="none"
-      label={say('screens.musicPage.musicHome.seeAllWhat', { what })}
-      hasTooltip={false}
-      className="text-sm"
+      variant="link"
+      size="sm"
+      aria-label={say('screens.musicPage.musicHome.seeAllWhat', { what })}
+      tooltip={false}
       onClick={() => {
         open(view);
       }}

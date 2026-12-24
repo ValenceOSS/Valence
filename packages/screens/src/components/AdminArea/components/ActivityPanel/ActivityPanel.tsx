@@ -74,7 +74,6 @@ const ActivityPanel = ({
         <>
           {layout === 'cards' ? (
             <GridSizeChooser
-              look="joined"
               value={size}
               onValueChange={(chosen) => {
                 setSize(chosen);

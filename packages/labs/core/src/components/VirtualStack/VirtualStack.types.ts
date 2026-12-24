@@ -5,8 +5,8 @@ type VirtualStackProps = {
   children: (index: number) => ReactNode;
   keyOf: (index: number) => string;
   estimatedHeight: number;
-  gap?: number;
-  className?: string;
+  gap?: number | undefined;
+  className?: string | undefined;
 };
 
 export type { VirtualStackProps };
