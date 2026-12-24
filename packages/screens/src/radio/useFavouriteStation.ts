@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { notify } from '@ValenceUI/notify';
+import { say as toast } from '@ValenceLabs/core/components/Toast/say';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { favouriteStation } from '@ValenceClient/radio/fetchRadio';
 import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
@@ -18,7 +18,7 @@ const useFavouriteStation = () => {
     (station: RadioStation, isFavourite: boolean) => {
       void favouriteStation(station, isFavourite).then((isSaved) => {
         if (!isSaved) {
-          notify.say(say('common.thatCouldNotBeSavedTryAgain'));
+          toast(say('common.thatCouldNotBeSavedTryAgain'));
 
           return;
         }

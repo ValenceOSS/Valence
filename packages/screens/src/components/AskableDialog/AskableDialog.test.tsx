@@ -861,8 +861,10 @@ describe('AskableDialog', () => {
 
     open('artist:deezer-2');
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Releases' }));
-    await userEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Live' }));
+    await userEvent.click(await screen.findByRole('combobox', { name: 'Releases' }));
+    await userEvent
+      .setup({ pointerEventsCheck: 0 })
+      .click(await screen.findByRole('option', { name: 'Live' }));
     await userEvent.keyboard('{Escape}');
     await userEvent.click(screen.getByRole('button', { name: 'Request this artist' }));
 

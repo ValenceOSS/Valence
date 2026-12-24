@@ -50,8 +50,8 @@ describe('MusicArtwork', () => {
   it('only just softens the corners of a song’s cover in a list of songs', () => {
     const { container } = render(<MusicArtwork src={null} label="Album" shape="row" />);
 
-    expect(container.firstElementChild).toHaveClass('rounded-sm');
-    expect(container.firstElementChild).not.toHaveClass('rounded-xl');
+    expect(container.firstElementChild).toHaveClass('rounded-thumb');
+    expect(container.firstElementChild).not.toHaveClass('rounded-tile');
   });
 
   it('stands a lifted cover off the page on a shadow, and lays a plain one flat', () => {

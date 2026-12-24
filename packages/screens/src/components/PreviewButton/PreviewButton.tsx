@@ -1,7 +1,7 @@
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { usePreview } from '@ValenceClient/music/usePreview';
 import { say } from '@ValenceI18n/say';
 import type { CSSProperties } from 'react';
@@ -14,8 +14,7 @@ const RING_EDGE = { cover: 'size-[1.875rem]', number: 'size-[1.625rem]' } as con
 
 const OVER = {
   cover: 'absolute inset-0 rounded-[inherit] bg-scrim/60 text-on-scrim',
-  number:
-    'absolute inset-0 m-auto size-8 rounded-full bg-[var(--surface-active)] text-text shadow-[var(--shadow-lifted)]',
+  number: 'absolute inset-0 m-auto size-8 rounded-full bg-raised text-text shadow-(--shadow-raise)',
 } as const;
 
 const SHOWN = 'opacity-100 scale-100';
@@ -23,15 +22,15 @@ const SHOWN = 'opacity-100 scale-100';
 const HIDDEN = 'opacity-0 scale-90';
 
 const RING_MOVES =
-  'transition-[opacity,transform] duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-opacity';
+  'transition-[opacity,transform] duration-200 ease-(--ease-out) motion-reduce:transition-opacity';
 
 const RING_FILLS =
-  '[transition:opacity_var(--duration-base)_var(--ease-out),transform_var(--duration-base)_var(--ease-out),--preview-turn_260ms_linear] motion-reduce:[transition:opacity_var(--duration-base)_var(--ease-out)] [background:conic-gradient(currentColor_calc(var(--preview-turn)*1turn),transparent_0)]';
+  '[transition:opacity_200ms_var(--ease-out),transform_200ms_var(--ease-out),--preview-turn_260ms_linear] motion-reduce:[transition:opacity_200ms_var(--ease-out)] [background:conic-gradient(currentColor_calc(var(--preview-turn)*1turn),transparent_0)]';
 
 const PLAY_BALANCED = 'translate-x-[7%]';
 
 const MARK =
-  'absolute transition-[opacity,transform] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-opacity';
+  'absolute transition-[opacity,transform] duration-150 ease-(--ease-out) motion-reduce:transition-opacity';
 
 /**
  * A song's preview, played in place of the music from a mark laid over its cover or its number, as
@@ -58,20 +57,21 @@ const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
 
   return (
     <Button
-      variant="bare"
-      size="none"
-      hasTooltip={false}
-      label={
+      variant="plain"
+      morph={false}
+      tooltip={false}
+      shape={over === 'number' ? 'pill' : undefined}
+      aria-label={
         preview.isPlaying
           ? say('screens.previewButton.stopThePreviewOf', { title })
           : say('screens.previewButton.playAPreviewOf', { title })
       }
       className={cn(
-        'group/preview flex items-center justify-center transition-opacity duration-[var(--duration-base)] ease-[ease]',
+        'group/preview h-auto min-h-0 p-0 transition-opacity duration-200 ease-[ease]',
         OVER[over],
         preview.isPlaying
           ? 'opacity-100'
-          : 'opacity-0 hover-hover:group-hover:opacity-100 group-has-focus-visible:opacity-100',
+          : 'opacity-0 pointer-fine:group-hover:opacity-100 group-has-focus-visible:opacity-100',
       )}
       onClick={(event) => {
         event.stopPropagation();
@@ -80,7 +80,7 @@ const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
     >
       <span
         className={cn(
-          'relative flex items-center justify-center transition-transform duration-[var(--duration-instant)] ease-[var(--ease-out)] group-active/preview:scale-[0.92] motion-reduce:transition-none',
+          'relative flex items-center justify-center transition-transform duration-100 ease-(--ease-out) group-active/preview:scale-[0.92] motion-reduce:transition-none',
           RING_EDGE[over],
         )}
       >

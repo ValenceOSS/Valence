@@ -173,6 +173,7 @@ const RailCardRest = ({
           label={say('common.watched')}
           value={Math.round(watchedFraction * 100)}
           thin
+          full
           className="-mt-1 px-[20%]"
         />
       )}

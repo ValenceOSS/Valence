@@ -1,4 +1,4 @@
-import { Switch } from '@ValenceUI/Switch';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import type { MissingSongListProps } from './MissingSongList.types';
 import { say } from '@ValenceI18n/say';
@@ -20,17 +20,17 @@ const MissingSongList = ({ songs, leftOut, isAsking, onToggle }: MissingSongList
 
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-[0.9375rem] font-medium text-text">{song.title}</span>
-          <span className="truncate text-[0.8125rem] text-text-muted">
+          <span className="truncate text-[0.8125rem] text-muted">
             {song.album === null ? song.artist : `${song.artist} · ${song.album}`}
           </span>
         </span>
 
         <Switch
           label={say('common.requestTitle', { title: song.title })}
-          isLabelHidden
-          isOn={!leftOut.has(key)}
+          hideLabel
+          checked={!leftOut.has(key)}
           disabled={isAsking}
-          onToggle={() => {
+          onCheckedChange={() => {
             onToggle(key);
           }}
         />

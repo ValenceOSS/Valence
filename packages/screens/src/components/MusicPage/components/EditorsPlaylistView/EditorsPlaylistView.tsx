@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { useOpenEditorsPlaylist } from '@ValenceClient/music/useOpenEditorsPlaylist';
 import { writeMusicView } from '@ValenceClient/music/musicView';
@@ -62,9 +62,9 @@ const EditorsPlaylistView = ({ editorsId }: EditorsPlaylistViewProps) => {
 
   if (isLost) {
     return (
-      <CouldNotRead
-        said={say('error.music.thatPlaylistCouldNotBeRead')}
-        isTryingAgain={shelves.isFetching || opened.isFetching}
+      <ErrorState
+        title={say('error.music.thatPlaylistCouldNotBeRead')}
+        tryingAgain={shelves.isFetching || opened.isFetching}
         onTryAgain={() => {
           void (playlist === null ? shelves.refetch() : opened.refetch());
         }}

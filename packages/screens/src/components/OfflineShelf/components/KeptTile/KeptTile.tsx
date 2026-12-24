@@ -68,6 +68,7 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
               value={watchedFraction}
               max={1}
               label={say('screens.offlineShelf.howMuchOfTitleIsWatched', { title: file.title })}
+              full
               className="absolute inset-x-2 bottom-2"
             />
           )}
@@ -91,6 +92,7 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
           value={keptFraction(file) ?? 0}
           max={1}
           label={say('screens.offlineShelf.fetchingTitle', { title: file.title })}
+          full
           className="mt-2"
         />
       )}

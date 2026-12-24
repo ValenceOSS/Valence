@@ -36782,6 +36782,11 @@
     "context": "Line under the title of the Compilations page in the music section when the library has none."
   },
   {
+    "handler": "screens.musicPage.albumsView.howTheAlbumsAreShown",
+    "text": "How the albums are shown",
+    "context": "The name of the group of buttons above every album in the library that put them in order, for somebody using a screen reader."
+  },
+  {
     "handler": "screens.musicPage.albumsView.noCompilationsYet",
     "text": "No compilations yet",
     "context": "Title of the Compilations page in the music section when the library has none."
@@ -36790,6 +36795,16 @@
     "handler": "screens.musicPage.albumsView.readingYourAlbums",
     "text": "앨범 불러오는 중",
     "context": "The label of a skeleton in the albums view in the music page."
+  },
+  {
+    "handler": "screens.musicPage.albumsView.searchTheAlbums",
+    "text": "Search the albums",
+    "context": "The name of the search field above every album in the library, for somebody using a screen reader."
+  },
+  {
+    "handler": "screens.musicPage.albumsView.titleOrArtist",
+    "text": "Title or artist",
+    "context": "The hint in the search field above every album in the library: what it searches."
   },
   {
     "handler": "screens.musicPage.albumView.nothingOnThisAlbumYouCan",
@@ -37082,6 +37097,11 @@
     "context": "The label of a skeleton in the playlists view in the music page."
   },
   {
+    "handler": "screens.musicPage.playlistsView.searchPlaylists",
+    "text": "Search playlists",
+    "context": "The search field above somebody's playlists and folders, and its hint."
+  },
+  {
     "handler": "screens.musicPage.playlistView.alsoInThisPlaylist",
     "text": "이 재생 목록의 다른 항목",
     "context": "A heading in the playlist view in the music page."
@@ -37187,6 +37207,11 @@
     "context": "On the Songs page of the music section, which lists every song in the library. The label of the bar of filters above the list."
   },
   {
+    "handler": "screens.musicPage.songsView.howTheSongsAreShown",
+    "text": "How the songs are shown",
+    "context": "The name of the joined Filters and sort buttons above every song in the library, for somebody using a screen reader."
+  },
+  {
     "handler": "screens.musicPage.songsView.lossy",
     "text": "Lossy",
     "context": "On the Songs page of the music section, which lists every song in the library. A filter keeping only songs whose files are lossy, such as MP3 or AAC."
@@ -37200,6 +37225,11 @@
     "handler": "screens.musicPage.songsView.only",
     "text": "Only",
     "context": "On the Songs page of the music section, which lists every song in the library. The heading of a group of filters, such as keeping only liked songs."
+  },
+  {
+    "handler": "screens.musicPage.songsView.playTheSongs",
+    "text": "Play the songs",
+    "context": "The name of the joined Play and Shuffle buttons above every song in the library, for somebody using a screen reader."
   },
   {
     "handler": "screens.musicPage.songsView.readingTheSongs",
@@ -39885,6 +39915,11 @@
     "handler": "screens.radio.thatFileIsTooBig",
     "text": "That file is too big to be a list of stations.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown when the file chosen to import is too large."
+  },
+  {
+    "handler": "screens.radio.whichStationsAreShown",
+    "text": "Which stations are shown",
+    "context": "The name of the joined genre and country buttons above the radio stations, for somebody using a screen reader."
   },
   {
     "handler": "screens.radio.whoTheIconIsFor",

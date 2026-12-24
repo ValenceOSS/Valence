@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { setMusicPanel } from '@ValenceScreens/music/musicPanel';
 import { DevicesPanel } from '@ValenceScreens/components/MusicPage/components/DevicesPanel/DevicesPanel';
 import { ListeningPartyPanel } from '@ValenceScreens/components/MusicPage/components/ListeningPartyPanel/ListeningPartyPanel';
@@ -79,27 +78,25 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
           animate={{ opacity: isOpen ? 1 : 0 }}
           transition={isStill ? STILL : MOVING}
           inert={!isOpen}
-          className="absolute inset-y-0 start-2 flex w-[22rem] flex-col overflow-hidden rounded-[1.25rem] border border-[var(--surface-line)] bg-[var(--frame-panel)] shadow-[var(--shadow-raised)]"
+          className="absolute inset-y-0 start-2 flex w-[22rem] flex-col overflow-hidden rounded-panel border border-line bg-panel shadow-[var(--shadow-raise)]"
         >
           <div className="flex shrink-0 items-center justify-between gap-1 px-4 pt-3 pb-2">
             <h2 className="text-base font-semibold tracking-tight text-text">{title}</h2>
 
             <Button
               variant="ghost"
-              size="xs"
-              isIconOnly
+              size="sm"
+              icon={XIcon}
               label={say('screens.musicPage.closePANELTITLES', {
                 PANEL_TITLES: title.toLowerCase(),
               })}
               onClick={() => {
                 setMusicPanel(null);
               }}
-            >
-              <Icon of={XIcon} size={16} />
-            </Button>
+            />
           </div>
 
-          <div className="valence-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-6">
+          <div className="min-h-0 [scrollbar-width:thin] flex-1 overflow-y-auto overscroll-contain px-3 pb-6">
             {shown === 'queue' ? (
               <QueuePanel />
             ) : shown === 'lyrics' ? (

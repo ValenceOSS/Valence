@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Heart as HeartIcon, ImagePlus as ImagePlusIcon } from '@keyline-icons/react';
 import { Heart as HeartFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { ContextMenu } from '@ValenceUI/ContextMenu';
-import { Icon } from '@ValenceUI/Icon';
-import { MediaCard } from '@ValenceUI/MediaCard';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { MonogramArt } from '@ValenceLabs/core/components/MonogramArt/MonogramArt';
+import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
 import { useFavouriteStation } from '@ValenceScreens/radio/useFavouriteStation';
 import { usePlayStation } from '@ValenceClient/radio/usePlayStation';
 import type { StationTileProps } from './StationTile.types';
@@ -13,7 +13,8 @@ import { say } from '@ValenceI18n/say';
 const TAGS_SHOWN = 2;
 
 /**
- * A radio station as a card: its logo whole on a square, its name, and where it is from and what it
+ * A radio station as a card: its logo whole on a square, or its initials where it has none or
+ * the logo will not load, its name, and where it is from and what it
  * plays, marked with a heart where it is a favourite. Pressing it plays the station live; its menu
  * plays it too, keeps it among the favourites or takes it out, and changes the icon it is drawn with.
  *
@@ -23,21 +24,47 @@ const StationTile = ({ station }: StationTileProps) => {
   const play = usePlayStation();
   const favourite = useFavouriteStation();
   const [isChangingIcon, setIsChangingIcon] = useState(false);
+  const [brokenLogo, setBrokenLogo] = useState<string | null>(null);
   const about = [station.country, ...station.tags.slice(0, TAGS_SHOWN)]
     .filter((part) => part !== null && part !== '')
     .join(' · ');
 
   return (
     <>
-      <ContextMenu
-        label={station.name}
-        groups={[
+      <MusicTile
+        title={station.name}
+        detail={about}
+        artwork={
+          <span className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-tile bg-raised">
+            {station.logoUrl === null || station.logoUrl === brokenLogo ? (
+              <MonogramArt title={station.name} />
+            ) : (
+              <img
+                src={station.logoUrl}
+                alt=""
+                className="size-full object-contain p-[12%]"
+                onError={() => {
+                  setBrokenLogo(station.logoUrl);
+                }}
+              />
+            )}
+            {station.isFavourite ? (
+              <span className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-full bg-panel/85 text-text shadow-[var(--shadow-raise)] backdrop-blur-sm">
+                <Icon of={HeartFilledIcon} size={14} label={say('screens.radio.aFavourite')} />
+              </span>
+            ) : null}
+          </span>
+        }
+        onOpen={() => {
+          play(station);
+        }}
+        menu={[
           {
             items: [
               {
                 id: 'play',
                 label: say('common.play'),
-                icon: <Icon of={PlayFilledIcon} size={16} />,
+                icon: PlayFilledIcon,
                 onChoose: () => {
                   play(station);
                 },
@@ -47,7 +74,7 @@ const StationTile = ({ station }: StationTileProps) => {
                 label: station.isFavourite
                   ? say('screens.bookDialog.stopKeeping')
                   : say('screens.bookDialog.keep'),
-                icon: <Icon of={station.isFavourite ? HeartFilledIcon : HeartIcon} size={16} />,
+                icon: station.isFavourite ? HeartFilledIcon : HeartIcon,
                 onChoose: () => {
                   favourite(station, !station.isFavourite);
                 },
@@ -55,7 +82,7 @@ const StationTile = ({ station }: StationTileProps) => {
               {
                 id: 'icon',
                 label: say('screens.radio.changeIcon'),
-                icon: <Icon of={ImagePlusIcon} size={16} />,
+                icon: ImagePlusIcon,
                 onChoose: () => {
                   setIsChangingIcon(true);
                 },
@@ -63,22 +90,7 @@ const StationTile = ({ station }: StationTileProps) => {
             ],
           },
         ]}
-      >
-        <MediaCard
-          title={station.name}
-          subtitle={about}
-          shape="square"
-          fitsWhole
-          {...(station.logoUrl === null ? {} : { imageUrl: station.logoUrl })}
-          {...(station.isFavourite
-            ? { corner: { icon: HeartFilledIcon, label: say('screens.radio.aFavourite') } }
-            : {})}
-          onSelect={() => {
-            play(station);
-          }}
-          className="w-full"
-        />
-      </ContextMenu>
+      />
 
       <StationIconDialog
         station={station}

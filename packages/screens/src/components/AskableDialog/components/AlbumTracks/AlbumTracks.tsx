@@ -1,10 +1,9 @@
 import { Clock as ClockIcon } from '@keyline-icons/react';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
-import { GROUP_LABEL } from '@ValenceUI/tokens/GROUP_LABEL';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { say } from '@ValenceI18n/say';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
+import { HoverHighlight } from '@ValenceLabs/core/components/HoverHighlight/HoverHighlight';
+import { useSlidingHighlight } from '@ValenceLabs/core/functions/useSlidingHighlight';
 import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import { MissingSongRow } from '@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow';
@@ -44,12 +43,12 @@ const AlbumTracks = ({ tracks, label, artist, onArtist, onRequest }: AlbumTracks
         <span />
       </div>
 
-      <HoverHighlight rect={rect} radius="md" />
+      <HoverHighlight rect={rect} />
 
       {discs.map((disc) => (
         <div key={disc} className="flex flex-col">
           {discs.length < 2 ? null : (
-            <p className={cn('px-3 pb-1 pt-3', GROUP_LABEL)}>
+            <p className={'px-3 pb-1 pt-3 text-[0.8125rem] font-medium text-muted'}>
               {say('screens.albumTracks.discNumber', { number: disc })}
             </p>
           )}
@@ -84,7 +83,7 @@ const AlbumTracks = ({ tracks, label, artist, onArtist, onRequest }: AlbumTracks
         </div>
       ))}
 
-      {label === null ? null : <p className="px-3 pt-4 text-xs text-text-muted">{label}</p>}
+      {label === null ? null : <p className="px-3 pt-4 text-xs text-muted">{label}</p>}
     </div>
   );
 };

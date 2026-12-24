@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 
-type MusicShelfLayout = 'rail' | 'grid';
+type MusicShelfLayout = 'rail' | 'grid' | 'page';
 
 type MusicShelfTile = { key: string; tile: ReactNode };
 

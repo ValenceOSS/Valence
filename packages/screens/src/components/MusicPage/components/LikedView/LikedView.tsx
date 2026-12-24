@@ -1,11 +1,11 @@
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
-import { SpacedTime } from '@ValenceUI/SpacedTime';
+import { SpacedTime } from '@ValenceLabs/core/components/SpacedTime/SpacedTime';
 import { useQuery } from '@tanstack/react-query';
 import { Heart as HeartIcon } from '@keyline-icons/react';
 import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
@@ -41,9 +41,9 @@ const LikedView = () => {
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.musicPage.likedView.yourLikedSongsCouldNotBeRead')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={say('screens.musicPage.likedView.yourLikedSongsCouldNotBeRead')}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -100,8 +100,8 @@ const LikedView = () => {
             className="h-40 w-full"
           />
         ) : tracks.length === 0 ? (
-          <NothingHere
-            of={HeartIcon}
+          <EmptyState
+            icon={HeartIcon}
             title={say('screens.musicPage.likedView.songsYouLikeWillBeHere')}
             detail={say('screens.musicPage.likedView.pressTheHeartBesideAnySong')}
           />

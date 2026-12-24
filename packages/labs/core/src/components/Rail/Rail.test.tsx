@@ -136,6 +136,15 @@ describe('Rail', () => {
     expect(scrollTo).toHaveBeenCalled();
   });
 
+  it('lays banners out a few to a page', () => {
+    render(
+      <Rail title="Picks" cards="banner">
+        {films(2)}
+      </Rail>,
+    );
+    expect(screen.getByRole('region', { name: 'Picks' })).toHaveAttribute('data-cards', 'banner');
+  });
+
   it('draws more cards as it is scrolled towards its end', () => {
     wide(1200, 500);
     render(<Rail title="Films">{films(30)}</Rail>);

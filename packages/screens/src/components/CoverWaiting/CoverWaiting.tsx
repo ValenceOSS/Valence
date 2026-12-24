@@ -1,4 +1,4 @@
-import { Spinner } from '@ValenceUI/Spinner';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { CoverLanding } from '@ValenceScreens/components/CoverLanding/CoverLanding';
 import type { CoverWaitingProps } from './CoverWaiting.types';
 
@@ -15,7 +15,7 @@ const CoverWaiting = ({ names, label, cover }: CoverWaitingProps) => (
     <CoverLanding names={names} className="aspect-square w-56">
       {cover}
     </CoverLanding>
-    <Spinner size="lg" label={label} className="text-text-muted" />
+    <Spinner size="lg" label={label} className="text-muted" />
   </div>
 );
 

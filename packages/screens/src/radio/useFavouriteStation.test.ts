@@ -8,9 +8,9 @@ import { useFavouriteStation } from './useFavouriteStation';
 import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
 import type { ReactNode } from 'react';
 
-const notify = vi.hoisted(() => ({ say: vi.fn() }));
+const toast = vi.hoisted(() => vi.fn());
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/say', () => ({ say: toast }));
 vi.mock('@ValenceClient/radio/fetchRadio', () => ({
   favouriteStation: vi.fn(),
   fetchMyRadio: vi.fn(),
@@ -68,7 +68,7 @@ describe('useFavouriteStation', () => {
     favourite(STATION, false);
 
     await waitFor(() => {
-      expect(notify.say).toHaveBeenCalledWith('That couldn’t be saved. Try again.');
+      expect(toast).toHaveBeenCalledWith('That couldn’t be saved. Try again.');
     });
     expect(invalidate).not.toHaveBeenCalled();
   });

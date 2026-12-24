@@ -9,7 +9,7 @@ type RailProps = {
   action?: ReactNode | undefined;
   href?: string | undefined;
   onOpen?: (() => void) | undefined;
-  cards?: 'wide' | 'poster' | 'square' | 'person' | undefined;
+  cards?: 'wide' | 'poster' | 'square' | 'person' | 'banner' | undefined;
   turns?: 'arrows' | 'dots' | undefined;
   look?: 'title' | 'section' | undefined;
   titleHidden?: boolean | undefined;

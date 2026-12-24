@@ -61,7 +61,9 @@ describe('ListeningPartyPanel', () => {
   it('waits for something to be playing before a party can start', () => {
     renderInAShell(<ListeningPartyPanel player={aFakeMusicPlayer().player} />);
 
-    expect(screen.getByRole('button', { name: 'Start a listening party' })).toBeDisabled();
+    expect(
+      screen.queryByRole('button', { name: 'Start a listening party' }),
+    ).not.toBeInTheDocument();
   });
 
   it('shows who is in the party and the link that brings somebody else in', () => {

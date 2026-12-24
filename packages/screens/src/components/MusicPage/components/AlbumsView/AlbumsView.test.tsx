@@ -48,7 +48,8 @@ describe('AlbumsView', () => {
   it('puts them in another order when asked', async () => {
     renderInAnAddress(<AlbumsView />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'A–Z' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Sort albums by' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'A–Z' }));
 
     expect(fetched).toHaveBeenCalledWith(expect.stringContaining('order=title'));
   });

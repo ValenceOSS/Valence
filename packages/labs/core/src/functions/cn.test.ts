@@ -18,6 +18,11 @@ describe('cn', () => {
     expect(cn('px-4', 'text-sm')).toBe('px-4 text-sm');
   });
 
+  it('lets a later named corner win over an earlier one', () => {
+    expect(cn('rounded-tile', 'rounded-thumb')).toBe('rounded-thumb');
+    expect(cn('rounded-panel', 'rounded-full')).toBe('rounded-full');
+  });
+
   it('returns an empty string when given nothing', () => {
     expect(cn()).toBe('');
   });

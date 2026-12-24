@@ -29,6 +29,16 @@ describe('ToggleGroup', () => {
     expect(screen.getByRole('group', { name: 'Theme' })).toHaveAttribute('data-tone', 'card');
   });
 
+  it('rounds fully as a pill', () => {
+    render(
+      <ToggleGroup label="Order" shape="pill" defaultValue="new">
+        <Toggle value="new">New</Toggle>
+        <Toggle value="old">Old</Toggle>
+      </ToggleGroup>,
+    );
+    expect(screen.getByRole('group', { name: 'Order' })).toHaveAttribute('data-shape', 'pill');
+  });
+
   it('presses several when it allows', async () => {
     const onValueChange = vi.fn();
     render(

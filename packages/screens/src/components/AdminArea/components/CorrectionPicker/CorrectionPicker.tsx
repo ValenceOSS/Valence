@@ -3,15 +3,19 @@ import {
   Search as SearchIcon,
 } from '@keyline-icons/react/fill';
 import { useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import type { CorrectionPickerProps } from './CorrectionPicker.types';
 import { say } from '@ValenceI18n/say';
 
@@ -97,12 +101,12 @@ const CorrectionPicker = <Match,>({
     setSaving(null);
 
     if (problem !== null) {
-      notify.failed(problem);
+      failed(problem);
 
       return;
     }
 
-    notify.worked(say('common.correctedTheMatch'));
+    worked(say('common.correctedTheMatch'));
     onChanged();
     onClose();
   };
@@ -115,83 +119,92 @@ const CorrectionPicker = <Match,>({
     setIsForgetting(false);
 
     if (problem !== null) {
-      notify.failed(problem);
+      failed(problem);
 
       return;
     }
 
-    notify.worked(say('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
+    worked(say('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
     onChanged();
     onClose();
   };
 
   return (
-    <DialogCompanion
+    <Dialog
       label={title ?? say('common.thisItem')}
-      isOpen={title !== null}
-      onClose={onClose}
+      open={title !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle size="compact" title={title ?? say('common.thisItem')} detail={detail} />
+      <DialogHeader compact>
+        <DialogTitle>{title ?? say('common.thisItem')}</DialogTitle>
+        <DialogSubtitle>{detail}</DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-5">
-        <form
-          className="flex flex-wrap items-end gap-3"
-          onSubmit={(event) => {
-            event.preventDefault();
+      <DialogContent>
+        <div className="flex flex-col gap-5">
+          <form
+            className="flex flex-wrap items-end gap-3"
+            onSubmit={(event) => {
+              event.preventDefault();
 
-            if (query.trim() !== '') {
-              void look(query);
-            }
-          }}
-        >
-          <TextField
-            label={searchLabel}
-            value={query}
-            onValueChange={setQuery}
-            className="min-w-0 flex-1"
-          />
-
-          <Button
-            type="submit"
-            variant="secondary"
-            disabled={query.trim() === ''}
-            isLoading={isSearching}
+              if (query.trim() !== '') {
+                void look(query);
+              }
+            }}
           >
-            <Icon of={SearchIcon} size={16} />
-            {say('common.search')}
-          </Button>
-        </form>
+            <Field label={searchLabel} className="min-w-0 flex-1">
+              <Input value={query} onValueChange={setQuery} />
+            </Field>
 
-        {isSearching ? <Spinner label={say('common.askingTheCatalogue')} size="sm" /> : null}
+            <Button
+              type="submit"
+              variant="secondary"
+              icon={SearchIcon}
+              disabled={query.trim() === ''}
+              loading={isSearching}
+            >
+              {say('common.search')}
+            </Button>
+          </form>
 
-        {matches === null || isSearching ? null : 'problem' in matches ? (
-          <p role="alert" className="font-body text-sm text-text-muted">
-            {matches.problem}
-          </p>
-        ) : matches.length === 0 ? (
-          <p className="font-body text-sm text-text-muted">
-            {say('common.nothingCameBackUnderThatName')}
-          </p>
-        ) : (
-          drawMatches(matches, saving, (match) => {
-            void chosen(match);
-          })
-        )}
+          {isSearching ? <Spinner label={say('common.askingTheCatalogue')} size="sm" /> : null}
+
+          {matches === null || isSearching ? null : 'problem' in matches ? (
+            <p role="alert" className="font-body text-sm text-muted">
+              {matches.problem}
+            </p>
+          ) : matches.length === 0 ? (
+            <p className="font-body text-sm text-muted">
+              {say('common.nothingCameBackUnderThatName')}
+            </p>
+          ) : (
+            drawMatches(matches, saving, (match) => {
+              void chosen(match);
+            })
+          )}
+        </div>
       </DialogContent>
 
-      <DialogFooter dismiss={{ onChoose: onClose }}>
-        <Button
-          variant="secondary"
-          isLoading={isForgetting}
-          onClick={() => {
-            void forgotten();
-          }}
-        >
-          <Icon of={ArrowUTurnLeftIcon} size={16} />
-          {forgetLabel}
-        </Button>
-      </DialogFooter>
-    </DialogCompanion>
+      <DialogFooter
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        lead={
+          <Button
+            variant="secondary"
+            icon={ArrowUTurnLeftIcon}
+            loading={isForgetting}
+            onClick={() => {
+              void forgotten();
+            }}
+          >
+            {forgetLabel}
+          </Button>
+        }
+      />
+    </Dialog>
   );
 };
 

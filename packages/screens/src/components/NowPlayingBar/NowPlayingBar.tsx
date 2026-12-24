@@ -17,18 +17,19 @@ import {
 } from '@keyline-icons/react/fill';
 import { useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { Slider } from '@ValenceUI/Slider';
-import {
-  easeOut,
-  fadeVariants,
-  revealTransition,
-  spring,
-  stillTransition,
-} from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
+import { easeOut } from '@ValenceLabs/core/animations/easeOut';
+import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { spring } from '@ValenceLabs/core/animations/spring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import { AUDIO_QUALITIES, AudioQualitySchema } from '@ValenceContracts/schemas/Music';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -190,7 +191,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
         animate="shown"
         exit="gone"
         transition={arriving}
-        className="fixed inset-x-0 bottom-0 z-40 bg-surface-raised pb-[env(safe-area-inset-bottom,0px)]"
+        className="fixed inset-x-0 bottom-0 z-40 bg-raised pb-[env(safe-area-inset-bottom,0px)]"
       >
         <section aria-label={say('common.nowPlaying')} className="relative text-text">
           <div className="flex flex-col">
@@ -206,12 +207,12 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                     className="flex min-w-0 items-center gap-3"
                   >
                     <Button
-                      variant="bare"
-                      size="none"
-                      label={say('screens.nowPlayingBar.openTheImmersiveView')}
-                      hasTooltip={false}
+                      variant="plain"
+                      morph={false}
+                      aria-label={say('screens.nowPlayingBar.openTheImmersiveView')}
+                      tooltip={false}
                       disabled={isIdle}
-                      className="shrink-0"
+                      className="h-auto shrink-0 p-0 [&>.v-btn-text]:contents"
                       onClick={() => {
                         setMusicImmersive(true);
                       }}
@@ -231,7 +232,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       <span className="truncate text-sm font-semibold text-text">
                         {shown.title}
                       </span>
-                      <span className="flex min-w-0 gap-1 truncate text-xs text-text-muted">
+                      <span className="flex min-w-0 gap-1 truncate text-xs text-muted">
                         {shown.artists.map((artist, at) => {
                           const { id } = artist;
 
@@ -241,9 +242,10 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                                 artist.name
                               ) : (
                                 <Button
-                                  variant="subtle"
-                                  size="none"
-                                  hasTooltip={false}
+                                  variant="plain"
+                                  morph={false}
+                                  tooltip={false}
+                                  className="h-auto p-0 font-normal text-muted [font-size:inherit] pointer-fine:hover:underline"
                                   onClick={() => {
                                     open({ kind: 'artist', id });
                                   }}
@@ -280,17 +282,17 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 <MusicTransport state={state} shown={shown} player={player} isIdle={isIdle} />
               </div>
 
-              <ActionMenu
+              <GroupedMenu
                 label={say('screens.nowPlayingBar.moreMusicControls')}
                 className="lg:hidden"
-                trigger={<Icon of={MoreHorizontalIcon} size={20} />}
+                icon={MoreHorizontalIcon}
                 groups={[
                   {
                     items: [
                       {
                         id: 'lyrics',
                         label: say('common.lyrics'),
-                        icon: <Icon of={MicFilledIcon} size={16} />,
+                        icon: MicFilledIcon,
                         isDisabled: isIdle,
                         onChoose: () => {
                           togglePanel('lyrics');
@@ -299,7 +301,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       {
                         id: 'queue',
                         label: say('common.queue'),
-                        icon: <Icon of={QueueFilledIcon} size={16} />,
+                        icon: QueueFilledIcon,
                         onChoose: () => {
                           togglePanel('queue');
                         },
@@ -307,7 +309,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       {
                         id: 'party',
                         label: say('common.listeningParty'),
-                        icon: <Icon of={UsersFilledIcon} size={16} />,
+                        icon: UsersFilledIcon,
                         onChoose: () => {
                           togglePanel('party');
                         },
@@ -315,7 +317,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       {
                         id: 'devices',
                         label: say('common.playOnAnotherDevice'),
-                        icon: <Icon of={DevicesFilledIcon} size={16} />,
+                        icon: DevicesFilledIcon,
                         onChoose: () => {
                           togglePanel('devices');
                         },
@@ -323,7 +325,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       {
                         id: 'mute',
                         label: state.isMuted ? say('common.unmute') : say('common.mute'),
-                        icon: <Icon of={volume === 0 ? VolumeXIcon : VolumeIcon} size={16} />,
+                        icon: volume === 0 ? VolumeXIcon : VolumeIcon,
                         keepsOpen: true,
                         onChoose: () => {
                           player.toggleMute();
@@ -376,60 +378,80 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                   }}
                 />
 
-                <OptionMenu
-                  label={say('screens.nowPlayingBar.streamingQuality')}
-                  align="end"
-                  triggerShape="quiet"
-                  className="w-auto shrink-0"
-                  trigger={
-                    <span className="rounded-xs px-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide">
-                      {
-                        describeAudioQuality(state.playingQuality ?? state.quality, state.current)
-                          .label
-                      }
-                    </span>
-                  }
-                  groups={[
-                    {
-                      name: say('common.quality'),
-                      selectedId: state.quality,
-                      onSelect: (id) => {
-                        const chosen = AudioQualitySchema.safeParse(id);
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label={say('screens.nowPlayingBar.streamingQuality')}
+                  tooltip={false}
+                  morph={false}
+                  className="shrink-0 px-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-muted"
+                >
+                  {describeAudioQuality(state.playingQuality ?? state.quality, state.current).label}
+                  <ButtonMenu align="end">
+                    <DropdownGroup label={say('common.quality')}>
+                      <DropdownRadioGroup
+                        value={state.quality}
+                        onValueChange={(id: string) => {
+                          const chosen = AudioQualitySchema.safeParse(id);
 
-                        if (chosen.success) {
-                          player.setQuality(chosen.data);
-                        }
-                      },
-                      options: AUDIO_QUALITIES.map((quality) => ({
-                        id: quality,
-                        ...describeAudioQuality(quality, state.current),
-                      })),
-                    },
-                    {
-                      name: say('client.music.levellingChoices.volumeLevelling'),
-                      selectedId: state.levelling,
-                      onSelect: (id) => {
-                        const chosen = levellingChoices().find((choice) => choice.id === id);
+                          if (chosen.success) {
+                            player.setQuality(chosen.data);
+                          }
+                        }}
+                      >
+                        {AUDIO_QUALITIES.map((quality) => {
+                          const { label, detail } = describeAudioQuality(quality, state.current);
 
-                        if (chosen !== undefined) {
-                          player.setLevelling(chosen.id);
-                        }
-                      },
-                      options: levellingChoices(),
-                    },
-                    {
-                      name: say('client.music.crossfadeChoices.crossfade'),
-                      selectedId: state.crossfadeSeconds.toString(),
-                      onSelect: (id) => {
-                        player.setCrossfade(Number(id));
-                      },
-                      options: crossfadeChoices().map(({ seconds, ...words }) => ({
-                        id: seconds.toString(),
-                        ...words,
-                      })),
-                    },
-                  ]}
-                />
+                          return (
+                            <DropdownRadioItem key={quality} value={quality} detail={detail}>
+                              {label}
+                            </DropdownRadioItem>
+                          );
+                        })}
+                      </DropdownRadioGroup>
+                    </DropdownGroup>
+                    <DropdownGroup label={say('client.music.levellingChoices.volumeLevelling')}>
+                      <DropdownRadioGroup
+                        value={state.levelling}
+                        onValueChange={(id: string) => {
+                          const chosen = levellingChoices().find((choice) => choice.id === id);
+
+                          if (chosen !== undefined) {
+                            player.setLevelling(chosen.id);
+                          }
+                        }}
+                      >
+                        {levellingChoices().map((choice) => (
+                          <DropdownRadioItem
+                            key={choice.id}
+                            value={choice.id}
+                            detail={choice.detail}
+                          >
+                            {choice.label}
+                          </DropdownRadioItem>
+                        ))}
+                      </DropdownRadioGroup>
+                    </DropdownGroup>
+                    <DropdownGroup label={say('client.music.crossfadeChoices.crossfade')}>
+                      <DropdownRadioGroup
+                        value={state.crossfadeSeconds.toString()}
+                        onValueChange={(id: string) => {
+                          player.setCrossfade(Number(id));
+                        }}
+                      >
+                        {crossfadeChoices().map((choice) => (
+                          <DropdownRadioItem
+                            key={choice.seconds}
+                            value={choice.seconds.toString()}
+                            detail={choice.detail}
+                          >
+                            {choice.label}
+                          </DropdownRadioItem>
+                        ))}
+                      </DropdownRadioGroup>
+                    </DropdownGroup>
+                  </ButtonMenu>
+                </Button>
 
                 <BarButton
                   label={state.isMuted ? say('common.unmute') : say('common.mute')}
@@ -440,9 +462,8 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 />
 
                 <Slider
-                  label={say('common.volume')}
-                  tone="glass"
-                  isSlim
+                  aria-label={say('common.volume')}
+                  slim
                   value={Math.round(volume * 100)}
                   max={100}
                   step={1}

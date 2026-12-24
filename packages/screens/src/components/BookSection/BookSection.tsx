@@ -29,7 +29,8 @@ import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
  *
  * As a page of its own it is laid out the way the films page is: a card whose heading holds the
  * page's name and, beneath it, the filters, the order and the size of the covers, which every
- * shelf follows. Drawn inside another page, the same choices sit above the shelves instead.
+ * shelf follows. Drawn inside another page, which already says where it is, it goes without the
+ * name and the same choices sit above the shelves instead.
  *
  * Choosing a book opens the dialog a film opens: what it is, how far through somebody is, what the
  * household made of it, and the ways to read or hear it, keep it and share it.
@@ -124,8 +125,6 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
       exit="gone"
       className={cn('flex flex-col gap-6 pt-6 pb-16', lanes)}
     >
-      <PageTitle>{name}</PageTitle>
-
       <motion.section
         variants={revealVariants(prefersReducedMotion)}
         transition={revealTransition(prefersReducedMotion)}

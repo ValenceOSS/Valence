@@ -2,10 +2,10 @@ import { LikeTrackButton } from '@ValenceScreens/components/LikeTrackButton/Like
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useDragControls, useReducedMotionConfig } from 'motion/react';
 import { Volume as VolumeIcon, VolumeLow as VolumeLowIcon, X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Slider } from '@ValenceUI/Slider';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { CoverGlow } from '@ValenceScreens/components/CoverGlow/CoverGlow';
 import { LyricLines } from '@ValenceScreens/components/LyricLines/LyricLines';
@@ -120,15 +120,14 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
 
           <div className="absolute top-[calc(1rem+env(safe-area-inset-top,0px))] end-4 z-10 flex items-center gap-2">
             <Button
-              variant="overlay"
-              isIconOnly
+              variant="glass"
+              shape="pill"
+              icon={XIcon}
               label={say('common.close')}
               onClick={() => {
                 setMusicImmersive(false);
               }}
-            >
-              <Icon of={XIcon} size={20} />
-            </Button>
+            />
           </div>
 
           <div className="relative mx-auto grid h-full max-w-[88rem] grid-cols-1 items-start gap-10 overflow-y-auto overscroll-contain px-6 py-14 sm:px-12 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:items-center lg:gap-24 lg:overflow-y-visible lg:px-20">
@@ -170,7 +169,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
               <div className="flex items-center gap-3 text-on-scrim/60">
                 <Icon of={VolumeLowIcon} size={16} />
                 <Slider
-                  label={say('common.volume')}
+                  aria-label={say('common.volume')}
                   tone="overlay"
                   value={Math.round((state.isMuted ? 0 : shown.volume) * 100)}
                   max={100}
@@ -190,15 +189,15 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
                 {(['lyrics', 'queue'] as const).map((tab) => (
                   <Button
                     key={tab}
-                    variant="bare"
-                    size="none"
-                    hasTooltip={false}
-                    aria-pressed={showing === tab}
+                    variant="plain"
+                    morph={false}
+                    tooltip={false}
+                    pressed={showing === tab}
                     className={cn(
-                      'rounded-[0.875rem] px-4 py-2 text-sm font-semibold transition-colors duration-[var(--duration-fast)]',
+                      'h-auto rounded-[0.875rem] px-4 py-2 text-sm font-semibold transition-colors duration-150',
                       showing === tab
                         ? 'bg-on-scrim text-shade'
-                        : 'text-on-scrim/70 hover-hover:hover:text-on-scrim',
+                        : 'text-on-scrim/70 pointer-fine:hover:text-on-scrim',
                     )}
                     onClick={() => {
                       setShowing(tab);

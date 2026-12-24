@@ -1,14 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { Menu as MenuIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
-import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
 import { setMusicPanel, useMusicPanel } from '@ValenceScreens/music/musicPanel';
 import { MusicPanelEdge } from './components/MusicPanelEdge/MusicPanelEdge';
 import { readMusicPanelCollapsed } from '@ValenceScreens/music/musicPanelCollapsed';
@@ -237,7 +238,7 @@ const MusicPage = () => {
           <aside
             className={cn(
               'hidden min-h-0 w-[18.5rem] shrink-0 overflow-hidden lg:me-2',
-              'bg-[var(--frame-panel)] lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]',
+              'bg-panel lg:rounded-panel lg:border lg:border-line lg:shadow-[var(--shadow-raise)]',
               panel === null ? 'lg:block' : 'xl:block',
             )}
           >
@@ -246,21 +247,21 @@ const MusicPage = () => {
         ) : (
           <div className="flex shrink-0 justify-start px-3 py-2">
             <Button
-              variant="glossy"
+              variant="secondary"
               size="sm"
+              icon={MenuIcon}
               onClick={() => {
                 setIsLibraryOpen(true);
               }}
             >
               {say('common.yourLibrary')}
-              <Icon of={MenuIcon} size={16} />
             </Button>
           </div>
         )}
 
         <section
           aria-label={say('common.music')}
-          className="relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size] [--card-shell:var(--frame-card)] [--music-lane:1rem] sm:[--music-lane:1.5rem] bg-[var(--frame-panel)] lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]"
+          className="relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size] [--music-lane:1rem] sm:[--music-lane:1.5rem] bg-panel lg:rounded-panel lg:border lg:border-line lg:shadow-[var(--shadow-raise)]"
         >
           <div
             ref={scrollerRef}
@@ -319,28 +320,31 @@ const MusicPage = () => {
 
       <Dialog
         label={say('common.yourLibrary')}
-        isOpen={!isWide && isLibraryOpen}
-        onClose={() => {
-          setIsLibraryOpen(false);
-        }}
-        size="drawer"
+        open={!isWide && isLibraryOpen}
+        onOpenChange={setIsLibraryOpen}
+        size="sheet"
+        closeLabel={say('common.close')}
       >
-        <DialogContent className="p-0">
+        <DialogContent>
           <MusicLibrary />
         </DialogContent>
       </Dialog>
 
       <Dialog
         label={panel === null ? say('common.music') : PANEL_TITLES[panel]}
-        isOpen={!isWide && panel !== null}
-        onClose={() => {
-          setMusicPanel(null);
+        open={!isWide && panel !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setMusicPanel(null);
+          }
         }}
-        size="drawer"
+        size="sheet"
       >
         {panel === null ? null : (
           <>
-            <DialogTitle title={PANEL_TITLES[panel]} />
+            <DialogHeader close closeLabel={say('common.close')}>
+              <DialogTitle>{PANEL_TITLES[panel]}</DialogTitle>
+            </DialogHeader>
 
             <DialogContent>
               {panel === 'queue' ? (

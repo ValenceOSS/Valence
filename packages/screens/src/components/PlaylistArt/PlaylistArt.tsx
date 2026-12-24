@@ -1,4 +1,4 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
 import { EditorsArtwork } from '@ValenceScreens/components/EditorsArtwork/EditorsArtwork';
 import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
@@ -25,7 +25,7 @@ const PlaylistArt = ({ playlist, className, travels = false }: PlaylistArtProps)
         {...(className === undefined ? {} : { className })}
       />
     ) : (
-      <span className={cn('block aspect-square shrink-0 overflow-hidden rounded-md', className)}>
+      <span className={cn('block aspect-square shrink-0 overflow-hidden rounded-tile', className)}>
         <EditorsArtwork playlist={editors} />
       </span>
     );
