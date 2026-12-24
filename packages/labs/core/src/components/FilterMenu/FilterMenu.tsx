@@ -23,6 +23,8 @@ import type { FilterMenuProps } from './FilterMenu.types';
  * @param countLabel - How many are on, read out.
  * @param showsWords - Whether the button says what it is rather than only showing its mark.
  * @param size - How big the button is.
+ * @param variant - How the button looks, ghost unless it sits in a group of another look.
+ * @param shape - Whether the button is rounded or a pill, to match what it sits beside.
  */
 const FilterMenu = ({
   label,
@@ -34,9 +36,12 @@ const FilterMenu = ({
   countLabel = (count) => `${count.toString()} on`,
   showsWords = false,
   size = 'sm',
+  variant = 'ghost',
+  shape,
 }: FilterMenuProps) => (
   <Button
-    variant="ghost"
+    variant={variant}
+    shape={shape}
     size={size}
     icon={Filter}
     label={label}

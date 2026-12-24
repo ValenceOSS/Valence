@@ -1,6 +1,10 @@
 import clsx from 'clsx';
 import type { ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+const twMerge = extendTailwindMerge({
+  extend: { theme: { radius: ['mark', 'thumb', 'tile', 'panel'] } },
+});
 
 /**
  * Merges class names and resolves conflicting Tailwind utilities, so that a class passed in by a

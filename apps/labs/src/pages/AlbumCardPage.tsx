@@ -1,4 +1,5 @@
 import { AlbumCard } from '@ValenceLabs/core/components/AlbumCard/AlbumCard';
+import { MonogramArt } from '@ValenceLabs/core/components/MonogramArt/MonogramArt';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
 
@@ -44,6 +45,18 @@ const AlbumCardPage = () => (
       <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-x-4 gap-y-5">
         {ALBUMS.map((album) => (
           <AlbumCard key={album.title} {...album} onOpen={() => undefined} />
+        ))}
+      </div>
+    </Demo>
+    <Demo title="Without a cover" wide>
+      <div className="flex gap-4">
+        {['Late night drives', 'Sunday morning', 'Gym'].map((title) => (
+          <span
+            key={title}
+            className="relative block aspect-square w-36 overflow-hidden rounded-[calc(14px*var(--round))] bg-raised"
+          >
+            <MonogramArt title={title} />
+          </span>
         ))}
       </div>
     </Demo>

@@ -1,3 +1,4 @@
+import { SpacedTime } from '@ValenceLabs/core/components/SpacedTime/SpacedTime';
 import { Demo } from '@ValenceLabsSite/lab/Demo';
 import { Section } from '@ValenceLabsSite/lab/Section';
 import '@ValenceLabsSite/styles/typography.css';
@@ -230,6 +231,11 @@ const TypographyPage = () => (
           </p>
           <p className="ty-quiet">Based on Story of Your Life by Ted Chiang.</p>
         </article>
+      </Demo>
+      <Demo title="Lengths of time" wide>
+        <p className="ty-lede">
+          Discovery · 14 songs · <SpacedTime time="1:00:52" />
+        </p>
       </Demo>
     </Section>
   </>

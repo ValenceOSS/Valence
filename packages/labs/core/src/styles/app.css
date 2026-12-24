@@ -19,7 +19,10 @@
       corner-shape: squircle;
     }
 
-    :where(.v-dot-pip, .v-dot-fill, .v-spinner, .v-spinner *, .v-radio-dot, .v-radio-pip) {
+    :where(.v-dot-pip, .v-dot-fill, .v-spinner, .v-spinner *, .v-radio-dot, .v-radio-pip),
+    :where([data-shape='pill'], [data-shape='pill'] > *, .rounded-full),
+    :where([data-shape='pill'], .rounded-full)::before,
+    :where([data-shape='pill'], .rounded-full)::after {
       corner-shape: round;
     }
   }
