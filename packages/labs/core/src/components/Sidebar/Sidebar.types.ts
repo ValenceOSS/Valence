@@ -19,6 +19,7 @@ type SidebarGroupData = {
   label?: string | undefined;
   foldable?: boolean | undefined;
   defaultOpen?: boolean | undefined;
+  onOpenChange?: ((open: boolean) => void) | undefined;
   items: readonly SidebarItemData[];
 };
 
@@ -35,6 +36,7 @@ type SidebarProps = {
   layout?: 'list' | 'cards' | undefined;
   placement?: 'side' | 'top' | undefined;
   header?: ReactNode | undefined;
+  lead?: ReactNode | undefined;
   footer?: ReactNode | undefined;
   className?: string | undefined;
 };

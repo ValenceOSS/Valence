@@ -1,7 +1,7 @@
 import { MemoryStick as MemoryIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { InfoNote } from '@ValenceUI/InfoNote';
-import { InfoRow } from '@ValenceUI/InfoRow';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
+import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import type { MemoryInfoProps } from './MemoryInfo.types';
 import { say } from '@ValenceI18n/say';
@@ -18,17 +18,17 @@ const MemoryInfo = ({ hardware }: MemoryInfoProps) => {
 
   return (
     <>
-      <InfoRow label={say('screens.adminArea.hardware.capacity')}>
+      <ListFact label={say('screens.adminArea.hardware.capacity')}>
         <FormattedBytes bytes={memory.totalBytes} />
-      </InfoRow>
+      </ListFact>
 
       {memory.emptySlots.length === 0 ? null : (
-        <InfoRow label={say('screens.adminArea.hardware.slots')}>
+        <ListFact label={say('screens.adminArea.hardware.slots')}>
           {say('screens.adminArea.hardware.usedOfSlots', {
             used: memory.modules.length.toLocaleString(),
             total: (memory.modules.length + memory.emptySlots.length).toLocaleString(),
           })}
-        </InfoRow>
+        </ListFact>
       )}
 
       {memory.modules.length + memory.emptySlots.length === 0 ? null : (
@@ -57,7 +57,7 @@ const MemoryInfo = ({ hardware }: MemoryInfoProps) => {
                   </span>
 
                   {details.length === 0 ? null : (
-                    <span className="inline-flex min-w-0 items-center gap-1.5 text-xs text-text-muted">
+                    <span className="inline-flex min-w-0 items-center gap-1.5 text-xs text-muted">
                       {details.map((part, at) => (
                         <span key={part} className="inline-flex min-w-0 items-center gap-1.5">
                           {at === 0 ? null : (
@@ -87,10 +87,10 @@ const MemoryInfo = ({ hardware }: MemoryInfoProps) => {
               <Icon of={MemoryIcon} size={16} tone="muted" className="shrink-0" />
 
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate font-medium text-text-muted">
+                <span className="truncate font-medium text-muted">
                   {say('screens.adminArea.hardware.emptySlot')}
                 </span>
-                <span className="truncate text-xs text-text-muted">{slot}</span>
+                <span className="truncate text-xs text-muted">{slot}</span>
               </span>
             </li>
           ))}
@@ -98,11 +98,11 @@ const MemoryInfo = ({ hardware }: MemoryInfoProps) => {
       )}
 
       {memory.modules.length === 0 && surroundings === 'container' ? (
-        <InfoNote>{say('screens.adminArea.hardware.sticksNeedPrivileges')}</InfoNote>
+        <ListNote>{say('screens.adminArea.hardware.sticksNeedPrivileges')}</ListNote>
       ) : null}
 
       {surroundings === 'virtualMachine' ? (
-        <InfoNote>{say('screens.adminArea.hardware.insideAVirtualMachine')}</InfoNote>
+        <ListNote>{say('screens.adminArea.hardware.insideAVirtualMachine')}</ListNote>
       ) : null}
     </>
   );

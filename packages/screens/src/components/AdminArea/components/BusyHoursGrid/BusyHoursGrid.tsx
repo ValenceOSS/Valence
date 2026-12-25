@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { InfoHeading } from '@ValenceUI/InfoHeading';
-import { HoverCard } from '@ValenceUI/HoverCard';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
+import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import type { BusyHoursGridProps } from './BusyHoursGrid.types';
@@ -62,7 +62,7 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
       >
         {hours.map((row, day) => (
           <div key={dayName(day, 'short')} className="contents">
-            <span aria-hidden className="self-center text-[0.6875rem] leading-4 text-text-muted">
+            <span aria-hidden className="self-center text-[0.6875rem] leading-4 text-muted">
               {dayName(day, 'short')}
             </span>
 
@@ -77,44 +77,50 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
                       setPointed({ day, hour });
                     }}
                     className={cn(
-                      'block h-full min-h-4 rounded-[3px] bg-text transition-opacity duration-150',
-                      count === 0 ? 'opacity-[0.06]' : '',
-                      isPointed ? 'ring-1 ring-text' : '',
+                      'relative block h-full min-h-4 rounded-[3px] outline-offset-1 transition-[outline-color] duration-150',
+                      isPointed
+                        ? 'z-10 outline-2 outline-text outline-solid'
+                        : 'outline-2 outline-transparent outline-solid',
                     )}
-                    style={count === 0 ? undefined : { opacity: 0.15 + (count / most) * 0.75 }}
-                  />
+                  >
+                    <span
+                      className={cn(
+                        'absolute inset-0 rounded-[inherit] bg-text',
+                        count === 0 ? 'opacity-[0.06]' : '',
+                      )}
+                      style={count === 0 ? undefined : { opacity: 0.15 + (count / most) * 0.75 }}
+                    />
+                  </span>
                 );
 
                 return count === 0 ? (
                   <span key={hourName(hour)}>{cell}</span>
                 ) : (
-                  <HoverCard
+                  <PreviewCard
                     key={hourName(hour)}
-                    isList
-                    isBlock
-                    openDelayMs={60}
+                    list
+                    block
+                    delay={60}
                     side={day < 3 ? 'bottom' : 'top'}
                     align={hour < 6 ? 'start' : hour > 17 ? 'end' : 'center'}
                     className="min-w-56"
                     detail={
                       <>
-                        <InfoHeading>
+                        <ListHeading>
                           {say('screens.adminArea.busyHoursGrid.dayAtHour', {
                             day: dayName(day, 'long'),
                             hour: hourName(hour),
                           })}
-                        </InfoHeading>
+                        </ListHeading>
                         <span className="flex min-h-7 items-center justify-between gap-4 px-2.5">
-                          <span className="text-text-muted">
+                          <span className="text-muted">
                             {say('screens.importWizard.importReportView.plays')}
                           </span>
                           <span className="tabular-nums">{count.toLocaleString()}</span>
                         </span>
                         {said === undefined || said.viewers.length === 0 ? null : (
                           <span className="flex flex-col gap-0.5 px-2.5 py-1">
-                            <span className="text-xs text-text-muted">
-                              {say('common.watching')}
-                            </span>
+                            <span className="text-xs text-muted">{say('common.watching')}</span>
                             <span className="[overflow-wrap:anywhere]">
                               {said.viewers.join(', ')}
                             </span>
@@ -122,7 +128,7 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
                         )}
                         {said === undefined || said.titles.length === 0 ? null : (
                           <span className="flex flex-col gap-0.5 px-2.5 py-1">
-                            <span className="text-xs text-text-muted">
+                            <span className="text-xs text-muted">
                               {say('screens.adminArea.busyHoursGrid.mostlyWatched')}
                             </span>
                             {said.titles.map((title) => (
@@ -136,7 +142,7 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
                     }
                   >
                     {cell}
-                  </HoverCard>
+                  </PreviewCard>
                 );
               })}
             </span>
@@ -149,7 +155,7 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
           {TICKS.map((hour) => (
             <span
               key={hour}
-              className="absolute text-[0.6875rem] text-text-muted"
+              className="absolute text-[0.6875rem] text-muted"
               style={{ left: `${((hour / 24) * 100).toString()}%` }}
             >
               {hourName(hour)}
@@ -158,7 +164,7 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
         </span>
       </div>
 
-      <p aria-live="polite" className="min-h-4 text-xs text-text-muted tabular-nums">
+      <p aria-live="polite" className="min-h-4 text-xs text-muted tabular-nums">
         {shown === null
           ? say('screens.adminArea.busyHoursGrid.nothingWasStarted')
           : say('screens.adminArea.busyHoursGrid.dayAtHourStarted', {

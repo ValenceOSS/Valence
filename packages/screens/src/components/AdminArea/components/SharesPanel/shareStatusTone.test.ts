@@ -44,6 +44,6 @@ describe('shareStatusTone', () => {
   });
 
   it('is red where somebody withdrew it, whatever else is true of it', () => {
-    expect(shareStatusTone({ ...LINK, isRevoked: true, isSpent: true }, NOW)).toBe('danger');
+    expect(shareStatusTone({ ...LINK, isRevoked: true, isSpent: true }, NOW)).toBe('error');
   });
 });

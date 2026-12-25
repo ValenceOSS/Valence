@@ -19679,6 +19679,16 @@
     "context": "Shown behind the bell at the top of the admin area when nothing is wrong."
   },
   {
+    "handler": "screens.adminArea.concernsBell.countNeedAttention.one",
+    "text": "{count} thing needs attention",
+    "context": "Read aloud for the count on the admin area's attention bell. {count} is how many things need looking at, which decides the plural."
+  },
+  {
+    "handler": "screens.adminArea.concernsBell.countNeedAttention.other",
+    "text": "{count} things need attention",
+    "context": "Read aloud for the count on the admin area's attention bell. {count} is how many things need looking at, which decides the plural."
+  },
+  {
     "handler": "screens.adminArea.confirmedCountReEncodes.one",
     "text": "{count} neues Encode behalten und das Original gelöscht.",
     "context": "Shown after confirming re-encodes awaiting review in the admin area."
@@ -28952,6 +28962,11 @@
     "handler": "screens.adminArea.statStrip.aboutLabel",
     "text": "Über {label}",
     "context": "The label of a icon in the stat strip in the admin area. {label} is filled in by the app."
+  },
+  {
+    "handler": "screens.adminArea.statStrip.recentLabel",
+    "text": "Recent {label} readings",
+    "context": "Read aloud for the small line of recent readings on a figure in the admin area's stat strip. {label} is what the figure measures, such as processor."
   },
   {
     "handler": "screens.adminArea.stoppedThatStream",

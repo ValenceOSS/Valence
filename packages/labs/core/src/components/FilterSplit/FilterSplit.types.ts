@@ -17,6 +17,7 @@ type FilterSplitProps = {
   onChange: (next: ReadonlySet<string>) => void;
   scope?: FilterScope | undefined;
   countLabel?: ((count: number) => string) | undefined;
+  size?: 'sm' | 'md' | undefined;
   className?: string | undefined;
 };
 

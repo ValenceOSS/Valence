@@ -1,5 +1,5 @@
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { SessionPillProps } from './SessionPill.types';
 
 /**

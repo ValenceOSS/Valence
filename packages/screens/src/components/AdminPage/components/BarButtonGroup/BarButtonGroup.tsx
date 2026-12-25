@@ -1,9 +1,9 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { BarButtonGroupProps } from './BarButtonGroup.types';
 
 const SEGMENT = [
-  '[&_li]:flex [&_li]:rounded-[4px] [&_li]:bg-[var(--surface-hover)] [&_li]:[--surface-hover:var(--surface-active)]',
-  '[&>div]:flex [&>div]:items-center [&>div]:rounded-[4px] [&>div]:bg-[var(--surface-hover)] [&>div]:[--surface-hover:var(--surface-active)]',
+  '[&_li]:flex [&_li]:rounded-[4px] [&_li]:bg-wash [&_li]:[--surface-hover:var(--color-wash-hover)]',
+  '[&>div]:flex [&>div]:items-center [&>div]:rounded-[4px] [&>div]:bg-wash [&>div]:[--surface-hover:var(--color-wash-hover)]',
   '[&_li>button]:h-full [&_li>button]:rounded-[inherit] [&>div>button]:h-full [&>div>button]:w-9 [&>div>button]:rounded-[inherit]',
 ].join(' ');
 

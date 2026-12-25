@@ -1,4 +1,4 @@
-import { Link } from '@ValenceUI/Link';
+import { Link } from '@ValenceLabs/core/components/Link/Link';
 import type { HowToFixProps } from './HowToFix.types';
 import { say } from '@ValenceI18n/say';
 
@@ -10,7 +10,7 @@ import { say } from '@ValenceI18n/say';
  */
 const HowToFix = ({ href }: HowToFixProps) =>
   href === null || href === undefined ? null : (
-    <Link href={href} className="text-xs">
+    <Link href={href} className="text-xs" newTabText={say('common.opensInANewTab')}>
       {say('common.howToFixThis')}
     </Link>
   );

@@ -20,8 +20,8 @@ describe('toneOfSuccessRate', () => {
     [0.99, 'success'],
     [0.98, 'warning'],
     [0.9, 'warning'],
-    [0.89, 'danger'],
-    [0, 'danger'],
+    [0.89, 'error'],
+    [0, 'error'],
   ] as const)('judges %s as %s', (rate, tone) => {
     expect(toneOfSuccessRate(rate)).toBe(tone);
   });

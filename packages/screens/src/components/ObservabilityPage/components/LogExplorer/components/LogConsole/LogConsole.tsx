@@ -1,65 +1,44 @@
 import { describeLogTime } from '@ValenceClient/admin/describeLogTime';
-import { cn } from '@ValenceUI/cn';
+import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
+import { say } from '@ValenceI18n/say';
 import type { LogConsoleProps } from './LogConsole.types';
 
 /**
  * The log as a console prints it, for reading the way the containers write it: numbered lines of
- * time, level, where it came from and what was said, warnings and errors tinted the length of the
- * line — the whole width of the longest line, so the tint carries on as the console scrolls sideways
- * — wrapping onto the next line only where asked to.
+ * time, level, where it came from and what was said, with every line of a warning or an error
+ * marked, wrapping onto the next line only where asked to.
  *
  * @param records - The lines, in the order shown.
  * @param isWrapped - Whether long lines wrap rather than running on.
  */
-const LogConsole = ({ records, isWrapped }: LogConsoleProps) => (
-  <div className="overflow-x-auto py-2">
-    <ol
-      className={cn(
-        'font-mono text-[0.8125rem] leading-relaxed',
-        isWrapped ? 'w-full' : 'w-max min-w-full',
-      )}
-    >
-      {records.map((record, at) => (
-        <li
-          key={record.id}
-          className={cn(
-            'flex gap-4 px-3',
-            record.level === 'error'
-              ? 'bg-danger/[0.08]'
-              : record.level === 'warn'
-                ? 'bg-highlight/[0.08]'
-                : '',
-          )}
-        >
-          <span className="w-8 shrink-0 text-end tabular-nums text-text-muted select-none">
-            {at + 1}
-          </span>
-          <span
-            className={cn(
-              'min-w-0 flex-1 text-text',
-              isWrapped ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
-            )}
-          >
-            <span className="tabular-nums">{describeLogTime(record.atMs)}</span>{' '}
-            <span
-              className={cn(
-                'uppercase',
-                record.level === 'error'
-                  ? 'text-danger'
-                  : record.level === 'warn'
-                    ? 'text-highlight'
-                    : 'text-text-muted',
-              )}
-            >
-              {record.level.padEnd(5)}
-            </span>{' '}
-            <span className="text-text-muted">{record.source.padEnd(10)}</span> {record.message}
-          </span>
-        </li>
-      ))}
-    </ol>
-  </div>
-);
+const LogConsole = ({ records, isWrapped }: LogConsoleProps) => {
+  const printed = records.map(
+    (record) =>
+      `${describeLogTime(record.atMs)} ${record.level.toUpperCase().padEnd(5)} ${record.source.padEnd(10)} ${record.message}`,
+  );
+  const marked = printed.flatMap((text, at): (readonly [number, number])[] => {
+    const record = records[at];
+    if (record === undefined || (record.level !== 'warn' && record.level !== 'error')) return [];
+    const first = printed
+      .slice(0, at)
+      .reduce((sum, earlier) => sum + earlier.split('\n').length, 1);
+    return [[first, first + text.split('\n').length - 1]];
+  });
+
+  return (
+    <CodeBlock
+      code={printed.join('\n')}
+      language="text"
+      label={say('screens.logExplorer.asTheConsole')}
+      numbers
+      marked={marked}
+      wrap={isWrapped}
+      copy
+      copyLabel={say('common.copy')}
+      copiedLabel={say('common.copied')}
+    />
+  );
+};
 
 LogConsole.displayName = 'LogConsole';
 

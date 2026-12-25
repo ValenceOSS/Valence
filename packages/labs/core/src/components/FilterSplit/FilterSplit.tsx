@@ -18,9 +18,10 @@ const FilterSplit = ({
   onChange,
   scope,
   countLabel = (count) => `${count} on`,
+  size = 'md',
   className,
 }: FilterSplitProps) => (
-  <SegmentTrack label={label} className={className}>
+  <SegmentTrack label={label} size={size} className={className}>
     {scope === undefined ? null : (
       <Button variant="ghost" size="xs" tooltip={false} aria-label={scope.label}>
         {scope.options.find((option) => option.id === scope.value)?.label ?? scope.label}

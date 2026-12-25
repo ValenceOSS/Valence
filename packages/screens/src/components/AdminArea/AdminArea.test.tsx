@@ -11,8 +11,9 @@ import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { ADMIN_NOTICES } from '@ValenceScreens/components/AdminPage/ADMIN_NOTICES';
 import type { Connect, Handlers } from '@ValenceClient/realtime/createRealtimeClient';
 import { useState } from 'react';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
 import { ADMIN_PANELS, ADMIN_SECTIONS } from './adminSections';
 import { AdminArea } from './AdminArea';
 import type { AdminAreaProps } from './AdminArea.types';
@@ -561,15 +562,15 @@ const TheAdmin = ({
 
   return (
     <Tabs value={showing} onValueChange={move}>
-      <TabRow
-        tone="underlined"
-        groups={ADMIN_SECTIONS.map((section) => ({
-          ...(section.label === null ? {} : { label: section.label }),
-          items: section.items,
-        }))}
-        label="Sections"
-        value={showing}
-      />
+      <TabList label="Sections" look="underline">
+        {ADMIN_SECTIONS.flatMap(
+          (section): readonly { id: string; label: string }[] => section.items,
+        ).map((item) => (
+          <Tab key={item.id} value={item.id}>
+            {item.label}
+          </Tab>
+        ))}
+      </TabList>
 
       <AdminArea panel={showing} onPanel={move} {...rest} />
     </Tabs>
@@ -1234,7 +1235,9 @@ describe('AdminArea', () => {
 
     await goTo(actor, 'Libraries');
 
-    expect(screen.getByText('Movies')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getAllByText('Movies')).toHaveLength(1);
+    });
     expect(screen.getByText(/\/media\/movies/)).toBeInTheDocument();
   });
 

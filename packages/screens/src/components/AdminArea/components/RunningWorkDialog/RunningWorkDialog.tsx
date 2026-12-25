@@ -1,10 +1,13 @@
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
+import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { runQueuedJobNow } from '@ValenceClient/admin/fetchAdmin';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { ScanProgressBar } from '@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar';
 import { describeQueueKind } from '@ValenceScreens/components/AdminArea/describeQueueKind';
 import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
@@ -44,7 +47,7 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
         <span className="truncate text-sm text-text" title={task.subject}>
           {task.subject}
         </span>
-        <span className="text-xs text-text-muted">{describeQueueKind(task.kind)}</span>
+        <span className="text-xs text-muted">{describeQueueKind(task.kind)}</span>
       </span>
 
       {task.state === 'queued' ? (
@@ -52,10 +55,9 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
           <Button
             variant="ghost"
             size="xs"
-            label={say('screens.adminArea.runningWorkDialog.runSubjectNow', {
+            aria-label={say('screens.adminArea.runningWorkDialog.runSubjectNow', {
               subject: task.subject,
             })}
-            hasTooltip={false}
             onClick={() => {
               void runQueuedJobNow(task.id);
             }}
@@ -68,7 +70,7 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
           </Badge>
         </>
       ) : (
-        <Badge size="sm" tone={describeJobStatus(task.state).tone}>
+        <Badge size="sm" tone={STATUS_BADGE_TONES[describeJobStatus(task.state).tone]}>
           {describeJobStatus(task.state).label}
         </Badge>
       )}
@@ -80,29 +82,33 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
   return (
     <Dialog
       label={say('screens.adminArea.runningWorkDialog.whatTitleIsDoing', { title })}
-      isOpen={isOpen}
-      onClose={onClose}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        title={title}
-        detail={
-          tasks.length === 0 ? (
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {tasks.length === 0 ? (
             say('screens.adminArea.runningWorkDialog.nothingInTheQueueIsTied')
           ) : (
             <>
               <FormattedNumber value={running} suffix=" running" /> ·{' '}
               <FormattedNumber value={waiting + notYetQueued} suffix=" waiting" />
             </>
-          )
-        }
-      />
+          )}
+        </DialogSubtitle>
+      </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-4">
           {progress.map((entry) => (
             <div key={entry.label} className="flex flex-col gap-1.5">
               {progress.length > 1 ? (
-                <span className="text-xs text-text-muted">{entry.label}</span>
+                <span className="text-xs text-muted">{entry.label}</span>
               ) : null}
 
               <ScanProgressBar
@@ -115,7 +121,7 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
               />
 
               {entry.isStopping === true ? (
-                <p className="text-xs text-text-muted">
+                <p className="text-xs text-muted">
                   {say('screens.adminArea.runningWorkDialog.finishingWhatItHasAlreadyStarted')}
                 </p>
               ) : null}
@@ -123,12 +129,12 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
           ))}
 
           {tasks.length === 0 && notYetQueued === 0 ? null : (
-            <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
+            <ul className="flex flex-col divide-y divide-line">
               {ordered.filter(isActive).map(renderTask)}
 
               {notYetQueued === 0 ? null : (
                 <li className="flex items-center gap-3 py-3">
-                  <span className="min-w-0 flex-1 text-sm text-text-muted">
+                  <span className="min-w-0 flex-1 text-sm text-muted">
                     <FormattedNumber
                       value={notYetQueued}
                       suffix={say('screens.adminArea.runningWorkDialog.moreNotStartedYet')}

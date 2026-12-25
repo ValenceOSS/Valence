@@ -122,6 +122,7 @@ const COUNTED_KEYS = [
   'screens.adminArea.collectConcerns.librariesNeverScanned',
   'screens.adminArea.collectConcerns.playbackStoppedInTheLastDay',
   'screens.adminArea.collectConcerns.streamsRunningOutOfBuffer',
+  'screens.adminArea.concernsBell.countNeedAttention',
   'screens.adminArea.confirmedCountReEncodes',
   'screens.adminArea.customMessageCard.count.placeholdersLeftEmpty',
   'screens.adminArea.describeSince.daysAgo',

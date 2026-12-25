@@ -2,9 +2,9 @@ import {
   CircleArrowDown as CircleArrowDownFilledIcon,
   CircleCheck as CircleCheckFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { say } from '@ValenceI18n/say';
 import { AccelerationNote } from '@ValenceScreens/components/AdminPage/components/AccelerationNote/AccelerationNote';
 import type { AdminStatusFooterProps } from './AdminStatusFooter.types';
@@ -12,7 +12,7 @@ import type { AdminStatusFooterProps } from './AdminStatusFooter.types';
 const PILL_LOOKS = {
   quiet: 'border-success/25 bg-success/10 text-success',
   warning: 'border-busy/25 bg-busy/10 text-busy',
-  danger: 'border-danger/25 bg-danger/10 text-danger',
+  danger: 'border-error/25 bg-error/10 text-error',
   update: 'border-highlight/30 bg-highlight/10 text-highlight',
 } as const;
 
@@ -49,7 +49,7 @@ const AdminStatusFooter = ({
     <div
       className={cn(
         'flex min-w-0 items-center gap-3',
-        isInHeader ? 'shrink-0' : 'border-t border-[var(--surface-line)] px-2.5 pt-3',
+        isInHeader ? 'shrink-0' : 'border-t border-line px-2.5 pt-3',
       )}
     >
       {isPillOnly ? null : (
@@ -59,7 +59,7 @@ const AdminStatusFooter = ({
           </span>
 
           {acceleration === null ? null : (
-            <span className="min-w-0 text-xs text-text-muted">
+            <span className="min-w-0 text-xs text-muted">
               <AccelerationNote
                 acceleration={acceleration}
                 ffmpeg={ffmpeg}
@@ -74,9 +74,17 @@ const AdminStatusFooter = ({
 
       {version === null ? null : (
         <Button
-          variant="bare"
-          size="none"
+          variant="plain"
+          morph={false}
+          tooltip={false}
           label={
+            latest === null
+              ? say('screens.adminPage.valenceVersion', { version })
+              : isLatestADevBuild
+                ? say('common.updateToDevBuild', { commit: latest })
+                : say('common.updateToVersion', { version: latest })
+          }
+          aria-label={
             latest === null
               ? say('screens.adminPage.valenceVersion', { version })
               : isLatestADevBuild

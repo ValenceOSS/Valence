@@ -417,7 +417,7 @@ const LibrariesPanel = ({
                     label: isScanningAll
                       ? say('screens.adminArea.librariesPanel.scanningAllLibraries')
                       : say('screens.adminArea.adminSetupGuide.scanAll'),
-                    icon: <Icon of={RotateCwFilledIcon} size={15} />,
+                    icon: RotateCwFilledIcon,
                     isDisabled: isBusy || isScanningAll,
                     onChoose: onScanAll,
                   },
@@ -426,7 +426,7 @@ const LibrariesPanel = ({
                     label: isResettingAll
                       ? say('screens.adminArea.librariesPanel.resettingAndRebuilding')
                       : say('common.resetAndRebuild'),
-                    icon: <Icon of={BinFilledIcon} size={15} />,
+                    icon: BinFilledIcon,
                     isDestructive: true,
                     isDisabled: isBusy || isResettingAll,
                     onChoose: () => {

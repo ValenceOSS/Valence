@@ -1,9 +1,8 @@
-import { Icon } from '@ValenceUI/Icon';
-import { X as XIcon } from '@keyline-icons/react/fill';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Button } from '@ValenceUI/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { describeLogDay, describeLogTime } from '@ValenceClient/admin/describeLogTime';
 import type { ReactNode } from 'react';
 import type { LogDetailDialogProps } from './LogDetailDialog.types';
@@ -24,7 +23,7 @@ type RowProps = {
  */
 const Row = ({ name, children }: RowProps) => (
   <div className="flex gap-3 rounded-md px-1 py-1.5 text-sm">
-    <dt className="w-28 shrink-0 text-text-muted">{name}</dt>
+    <dt className="w-28 shrink-0 text-muted">{name}</dt>
     <dd className="min-w-0 break-words font-medium text-text">{children}</dd>
   </div>
 );
@@ -53,24 +52,23 @@ const LogDetailDialog = ({ record, isOpen, onClose, onOpenJob }: LogDetailDialog
         );
 
   return (
-    <DialogCompanion
+    <Dialog
       label={say('screens.observabilityPage.logDetailDialog.logRecord')}
-      isOpen={isOpen && record !== null}
-      onClose={onClose}
+      open={isOpen && record !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        size="compact"
-        title={say('screens.observabilityPage.logDetailDialog.logRecord')}
-      >
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={onClose}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+      <DialogHeader compact close closeLabel={say('common.close')}>
+        <DialogTitle>{say('screens.observabilityPage.logDetailDialog.logRecord')}</DialogTitle>
+      </DialogHeader>
 
       <DialogContent>
         {record !== null && (
           <div className="flex flex-col gap-4">
-            <dl className="flex flex-col divide-y divide-[var(--surface-line)]">
+            <dl className="flex flex-col divide-y divide-line">
               <Row name={say('screens.observabilityPage.jobHistory.when')}>
                 {say('common.dayAtTime', {
                   day: describeLogDay(record.atMs),
@@ -91,8 +89,7 @@ const LogDetailDialog = ({ record, isOpen, onClose, onOpenJob }: LogDetailDialog
                   {name === 'jobId' && onOpenJob !== undefined ? (
                     <Button
                       variant="link"
-                      size="none"
-                      hasTooltip={false}
+                      size="xs"
                       onClick={() => {
                         onOpenJob(value);
                       }}
@@ -111,14 +108,14 @@ const LogDetailDialog = ({ record, isOpen, onClose, onOpenJob }: LogDetailDialog
             </p>
 
             {record.detail !== null && (
-              <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--surface-hover)] px-3 py-2 font-mono text-xs leading-relaxed text-text-muted">
+              <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg bg-wash px-3 py-2 font-mono text-xs leading-relaxed text-muted">
                 {record.detail}
               </pre>
             )}
           </div>
         )}
       </DialogContent>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

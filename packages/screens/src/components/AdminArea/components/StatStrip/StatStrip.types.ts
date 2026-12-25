@@ -1,11 +1,16 @@
 import type { ReactNode } from 'react';
+import type { ChartTone } from '@ValenceLabs/graphs/components/Chart/Chart.types';
 
 type Stat = {
   label: string;
   value: ReactNode;
   detail?: ReactNode;
   fraction?: number;
-  history?: ReactNode;
+  trend?: readonly number[];
+  trendMax?: number;
+  tone?: ChartTone;
+  secondTrend?: readonly number[];
+  secondTone?: ChartTone;
   info?: ReactNode;
 };
 

@@ -7,13 +7,13 @@ import { stopSearchingMediaRequest } from '@ValenceClient/requests/fetchMediaReq
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { Spinner } from '@ValenceUI/Spinner';
-import { StepTrail } from '@ValenceUI/StepTrail';
+import { StepTrail } from '@ValenceScreens/components/StepTrail/StepTrail';
 import type {
   StepTrailAside,
   StepTrailLine,
   StepTrailMarkKind,
   StepTrailStep,
-} from '@ValenceUI/StepTrail.types';
+} from '@ValenceScreens/components/StepTrail/StepTrail.types';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { describeDownloadLine } from '@ValenceClient/requests/describeDownloadLine';
 import { describeTimeTaken } from '@ValenceClient/requests/describeTimeTaken';
@@ -255,7 +255,7 @@ const asideOf = (step: RequestStep): StepTrailAside | undefined => {
       return {
         kind: 'badge',
         text: say('screens.requestDetailDialog.requestHistoryTab.needsApproval'),
-        tone: 'highlight',
+        tone: 'accent',
       };
     case 'later':
       return undefined;

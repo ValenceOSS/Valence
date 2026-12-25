@@ -1,9 +1,11 @@
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker';
 import type { RunLibraryJobDialogProps } from './RunLibraryJobDialog.types';
 import { say } from '@ValenceI18n/say';
@@ -45,34 +47,38 @@ const RunLibraryJobDialog = ({
           ? say('screens.adminArea.runLibraryJobDialog.runThisJob')
           : say('common.runLabel', { label: sayAgain(definition.label) })
       }
-      isOpen={definition !== null}
-      onClose={onClose}
+      open={definition !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
       {definition === null ? null : (
         <>
-          <DialogTitle
-            title={
-              definition.destructive
+          <DialogHeader close closeLabel={say('common.close')}>
+            <DialogTitle>
+              {definition.destructive
                 ? say('screens.adminArea.runLibraryJobDialog.actionQuestion', {
                     action: sayAgain(definition.label),
                   })
-                : sayAgain(definition.label)
-            }
-            detail={
-              definition.destructive
+                : sayAgain(definition.label)}
+            </DialogTitle>
+            <DialogSubtitle>
+              {definition.destructive
                 ? say('common.descriptionThisCannotBeUndone', {
                     description: sayAgain(definition.description),
                   })
-                : sayAgain(definition.description)
-            }
-          />
+                : sayAgain(definition.description)}
+            </DialogSubtitle>
+          </DialogHeader>
 
           <DialogContent>
             <LibraryPicker libraries={libraries} chosen={chosen} onChange={setChosen} />
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ onChoose: onClose }}
+            dismiss={{ label: say('common.cancel'), onChoose: onClose }}
             confirm={{
               label:
                 picked.length === libraries.length
@@ -96,8 +102,8 @@ const RunLibraryJobDialog = ({
               onChoose: () => {
                 onRun(definition.kind, picked);
               },
-              isDisabled: picked.length === 0,
-              isDestructive: definition.destructive,
+              disabled: picked.length === 0,
+              destructive: definition.destructive,
             }}
           />
         </>

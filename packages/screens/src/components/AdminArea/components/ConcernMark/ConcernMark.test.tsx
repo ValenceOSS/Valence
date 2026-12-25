@@ -6,7 +6,7 @@ describe('ConcernMark', () => {
   it('colours a broken thing red', () => {
     const { container } = render(<ConcernMark tone="broken" />);
 
-    expect(container.firstElementChild?.className).toContain('text-danger');
+    expect(container.firstElementChild?.className).toContain('text-error');
   });
 
   it('colours something needing attention amber', () => {
@@ -18,6 +18,6 @@ describe('ConcernMark', () => {
   it('mutes something still being set up', () => {
     const { container } = render(<ConcernMark tone="setup" />);
 
-    expect(container.firstElementChild?.className).toContain('text-text-muted');
+    expect(container.firstElementChild?.className).toContain('text-muted');
   });
 });

@@ -1,7 +1,7 @@
 import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
 import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
 import { HouseholdFace } from '@ValenceScreens/components/HouseholdFace/HouseholdFace';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { AccountFaceProps } from './AccountFace.types';
 
 /**

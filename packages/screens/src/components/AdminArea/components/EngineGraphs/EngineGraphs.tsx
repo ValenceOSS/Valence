@@ -1,8 +1,6 @@
-import { TrendChart } from '@ValenceUI/TrendChart';
-import { cn } from '@ValenceUI/cn';
-import { GROUP_LABEL } from '@ValenceUI/tokens/GROUP_LABEL';
-import { InfoNote } from '@ValenceUI/InfoNote';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
+import { TrendChart } from '@ValenceLabs/graphs/components/TrendChart/TrendChart';
+import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import { say } from '@ValenceI18n/say';
 import type { EngineGraphsProps, EngineReading } from './EngineGraphs.types';
@@ -36,7 +34,7 @@ const EngineGraphs = ({ history }: EngineGraphsProps) => {
 
   return (
     <div className="flex flex-col gap-2 px-2.5 pb-1 pt-1">
-      <span className={cn('block', GROUP_LABEL)}>
+      <span className="block text-[13px] font-medium text-muted">
         {say('screens.adminArea.engineGraphs.engines')}
       </span>
 
@@ -44,7 +42,7 @@ const EngineGraphs = ({ history }: EngineGraphsProps) => {
         {shown.map((engine) => (
           <div key={engine.key} className="flex min-w-0 flex-col gap-1">
             <span className="flex items-baseline justify-between gap-2 text-xs">
-              <span className="truncate text-text-muted">{engine.label}</span>
+              <span className="truncate text-muted">{engine.label}</span>
               <span className="font-medium tabular-nums text-text">
                 <FormattedNumber value={Math.round(latest?.[engine.key] ?? 0)} suffix="%" />
               </span>
@@ -60,7 +58,7 @@ const EngineGraphs = ({ history }: EngineGraphsProps) => {
         {hasMemory ? (
           <div className="col-span-2 flex min-w-0 flex-col gap-1">
             <span className="flex items-baseline justify-between gap-2 text-xs">
-              <span className="truncate text-text-muted">
+              <span className="truncate text-muted">
                 {say('screens.adminArea.engineGraphs.memoryOnTheCard')}
               </span>
               <span className="font-medium tabular-nums text-text">
@@ -76,7 +74,7 @@ const EngineGraphs = ({ history }: EngineGraphsProps) => {
         ) : null}
       </div>
 
-      <InfoNote>{say('screens.adminArea.engineGraphs.onlyValencesOwnWork')}</InfoNote>
+      <ListNote>{say('screens.adminArea.engineGraphs.onlyValencesOwnWork')}</ListNote>
     </div>
   );
 };

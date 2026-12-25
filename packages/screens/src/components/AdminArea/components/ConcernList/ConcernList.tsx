@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { Icon } from '@ValenceUI/Icon';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
+import { HoverHighlight } from '@ValenceLabs/core/components/HoverHighlight/HoverHighlight';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { useSlidingHighlight } from '@ValenceLabs/core/functions/useSlidingHighlight';
 import { ChevronRight as ChevronRightIcon, X as XIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import { ConcernMark } from '@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark';
 import type { ConcernListProps } from './ConcernList.types';
@@ -34,14 +34,16 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
 
   return (
     <div ref={containerRef} className="relative" onPointerMove={follow} onPointerLeave={clear}>
-      <HoverHighlight rect={rect} radius="md" />
+      <HoverHighlight rect={rect} />
 
-      <ul className="relative flex flex-col divide-y divide-[var(--surface-line)]">
+      <ul className="relative flex flex-col divide-y divide-line">
         {concerns.map((concern) => (
           <li key={concern.id} className="flex flex-col">
             <span data-highlight={concern.id} className="flex items-center gap-1 pe-1.5">
               <Button
-                variant="bare"
+                variant="plain"
+                morph={false}
+                tooltip={false}
                 className="flex h-auto min-w-0 flex-1 items-center justify-start gap-3 rounded-md px-3 py-2.5 text-start"
                 {...(concern.items === undefined ? {} : { 'aria-expanded': opened === concern.id })}
                 onClick={() => {
@@ -58,7 +60,7 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
 
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="text-sm text-text">{concern.title}</span>
-                  <span className="truncate text-xs text-text-muted">{concern.detail}</span>
+                  <span className="truncate text-xs text-muted">{concern.detail}</span>
                 </span>
 
                 <Icon
@@ -78,16 +80,14 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
               <Button
                 variant="ghost"
                 size="sm"
-                isIconOnly
                 label={say('screens.adminArea.concernsBanner.dismissTitle', {
                   title: concern.title,
                 })}
                 onClick={() => {
                   onDismiss(concern);
                 }}
-              >
-                <Icon of={XIcon} size={14} />
-              </Button>
+                icon={XIcon}
+              />
             </span>
 
             <AnimatePresence initial={false}>
@@ -105,7 +105,7 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
                       {concern.items.map((item) => (
                         <li key={item.name} className="flex flex-col gap-0.5 text-sm">
                           <span className="font-medium text-text">{item.name}</span>
-                          <span className="text-xs text-text-muted">{item.problem}</span>
+                          <span className="text-xs text-muted">{item.problem}</span>
                         </li>
                       ))}
                     </ul>

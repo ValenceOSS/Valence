@@ -1,3 +1,4 @@
+import type { DiskShare } from './diskShares';
 import type { AdminOverview, Monitor } from '@ValenceClient/admin/fetchAdmin';
 import type { Library } from '@ValenceContracts/schemas/Library';
 
@@ -11,4 +12,6 @@ type DiskUsageCardProps = {
   onOpenLibrary?: (libraryId: string) => void;
 };
 
-export type { DiskUsageCardProps };
+type UsedShare = DiskShare & { is: Exclude<DiskShare['is'], 'free'> };
+
+export type { DiskUsageCardProps, UsedShare };
