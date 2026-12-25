@@ -151,7 +151,7 @@ describe('StepTrail', () => {
     );
 
     expect(screen.getByText('12s')).toBeInTheDocument();
-    expect(screen.getByText('Stalled').closest('.text-danger')).not.toBeNull();
+    expect(screen.getByText('Stalled').closest('.text-error')).not.toBeNull();
     expect(screen.getByText('Needs approval')).toBeInTheDocument();
   });
 

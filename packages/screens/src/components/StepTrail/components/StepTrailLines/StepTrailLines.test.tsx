@@ -41,7 +41,7 @@ describe('StepTrailLines', () => {
 
     const items = within(screen.getByRole('list')).getAllByRole('listitem');
 
-    expect(items[1]?.querySelector('.bg-danger')).not.toBeNull();
+    expect(items[1]?.querySelector('.bg-error')).not.toBeNull();
     expect(items[2]?.querySelector('.bg-accent')).not.toBeNull();
   });
 

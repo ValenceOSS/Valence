@@ -27,7 +27,10 @@ const STATUSES: Readonly<Record<StepTrailMarkKind, SpinnerStatus>> = {
  * @param kind - Which of those it is.
  */
 const StepTrailMark = ({ kind }: StepTrailMarkProps) => (
-  <span className="relative flex size-6 shrink-0 items-center justify-center rounded-full">
+  <span
+    aria-hidden="true"
+    className="relative flex size-6 shrink-0 items-center justify-center rounded-full"
+  >
     <Spinner status={STATUSES[kind]} label={WORDS[kind]} />
   </span>
 );
