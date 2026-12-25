@@ -52,7 +52,24 @@ overrides:
 # pnpm happened to hoist, the phone's or the television's. As a peer, the name is the app's own
 # react-native. react-native-tvos adds its television types to it, and the jest preset loads its
 # test setup and mocks from it.
+#
+# A package whose types import react's but that does not ask for @types/react reads whichever copy
+# pnpm happened to hoist. The server image installs only the web, television and server apps, and
+# there the television's older copy was hoisted, so labs' icons and icon picker no longer matched
+# the web app's react types. As an optional peer it reads its importer's own copy.
 packageExtensions:
+  '@keyline-icons/react':
+    peerDependencies:
+      '@types/react': '*'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+  frimousse:
+    peerDependencies:
+      '@types/react': '*'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
   '@react-native/jest-preset':
     peerDependencies:
       react-native: '*'
