@@ -23494,6 +23494,11 @@
     "context": "The label of a text field in the indexer dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.indexerDialog.customAddress",
+    "text": "Custom address",
+    "context": "In the indexer dialog, the choice of an address the site's definition does not list, and the field it is typed into."
+  },
+  {
     "handler": "screens.adminArea.indexerDialog.followTheTracker",
     "text": "Дотримуватися правил трекера",
     "context": "The label in the indexer dialog in the admin area."
@@ -23617,6 +23622,11 @@
     "handler": "screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas",
     "text": "Секретний ключ зі сторінки твого облікового запису Anna’s Archive. Пошук найкраще працює після входу, а для завантаження потрібне членство.",
     "context": "The description of the account key field in the indexer dialog in the admin area, when the indexer is Anna’s Archive."
+  },
+  {
+    "handler": "screens.adminArea.indexerDialog.theSitesAddressWhenItIsNotListed",
+    "text": "The site's address, for a mirror or a new domain its definition doesn't list yet.",
+    "context": "Shown under the custom address field in the indexer dialog in the admin area."
   },
   {
     "handler": "screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger",

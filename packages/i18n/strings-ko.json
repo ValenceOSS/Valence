@@ -22230,6 +22230,11 @@
     "context": "The label of a text field in the indexer dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.indexerDialog.customAddress",
+    "text": "Custom address",
+    "context": "In the indexer dialog, the choice of an address the site's definition does not list, and the field it is typed into."
+  },
+  {
     "handler": "screens.adminArea.indexerDialog.followTheTracker",
     "text": "트래커 규칙 따르기",
     "context": "The label in the indexer dialog in the admin area."
@@ -22353,6 +22358,11 @@
     "handler": "screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas",
     "text": "Anna’s Archive 계정 페이지의 비밀 키예요. 검색은 로그인했을 때 가장 잘 되고, 다운로드에는 회원 자격이 필요해요.",
     "context": "The description of the account key field in the indexer dialog in the admin area, when the indexer is Anna’s Archive."
+  },
+  {
+    "handler": "screens.adminArea.indexerDialog.theSitesAddressWhenItIsNotListed",
+    "text": "The site's address, for a mirror or a new domain its definition doesn't list yet.",
+    "context": "Shown under the custom address field in the indexer dialog in the admin area."
   },
   {
     "handler": "screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger",

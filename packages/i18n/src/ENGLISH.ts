@@ -5556,6 +5556,7 @@ const ENGLISH = {
     'Any Torznab or Newznab indexer: a usenet indexer, a tracker, or a feed from Jackett or Prowlarr.',
   'screens.adminArea.indexerDialog.captcha': 'Captcha',
   'screens.adminArea.indexerDialog.charactersInThePicture': 'Captcha text',
+  'screens.adminArea.indexerDialog.customAddress': 'Custom address',
   'screens.adminArea.indexerDialog.followTheTracker': 'Follow tracker rules',
   'screens.adminArea.indexerDialog.howLongToWaitForAn': 'How long to wait for a response.',
   'screens.adminArea.indexerDialog.itAnsweredAndCanSearchByWords':
@@ -5591,6 +5592,8 @@ const ENGLISH = {
     'The indexer’s URL, or the Torznab feed URL from Jackett or Prowlarr.',
   'screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas':
     'The secret key on your Anna’s Archive account page. Searching works best signed in, and downloading needs a membership.',
+  'screens.adminArea.indexerDialog.theSitesAddressWhenItIsNotListed':
+    "The site's address, for a mirror or a new domain its definition doesn't list yet.",
   'screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger':
     'This indexer’s definition is no longer in the catalogue.',
   'screens.adminArea.indexerDialog.timeoutSeconds': 'Timeout (seconds)',
