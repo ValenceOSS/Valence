@@ -1,9 +1,9 @@
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
+import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 
 type PanelCardMenuProps = {
   label: string;
-  isSegment?: boolean;
-  groups: ActionMenuGroup[];
+  groups: MenuGroup[];
+  size?: 'xs' | 'sm' | undefined;
 };
 
 export type { PanelCardMenuProps };

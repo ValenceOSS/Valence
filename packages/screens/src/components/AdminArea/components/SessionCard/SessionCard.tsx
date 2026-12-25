@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TruncatedText } from '@ValenceUI/TruncatedText';
+import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
 import {
   Info as InfoIcon,
   LogOut as LogOutFilledIcon,
@@ -11,9 +11,9 @@ import {
 import { Cast as CastIcon } from '@keyline-icons/react';
 import { describeStreamLimit } from '@ValenceClient/admin/describeStreamLimit';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { namesOfSession } from '@ValenceScreens/devices/namesOfSession';
 import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
 import { SessionStatsDialog } from '@ValenceScreens/components/AdminArea/components/SessionStatsDialog/SessionStatsDialog';
@@ -22,9 +22,9 @@ import { SessionTime } from '@ValenceScreens/components/AdminArea/components/Ses
 import type { SessionCardProps } from './SessionCard.types';
 import { say } from '@ValenceI18n/say';
 
-const ACTION = 'size-8 text-text-muted hover:text-text';
+const ACTION = 'size-8 text-muted hover:text-text';
 
-const DANGER = 'size-8 text-danger hover:bg-danger/12 hover:text-danger';
+const DANGER = 'size-8 text-error hover:bg-error/12 hover:text-error';
 
 /**
  * One open session as a card: what it is playing over its own artwork, how far through it is and on
@@ -58,7 +58,7 @@ const SessionCard = ({
   const [isShowingStats, setIsShowingStats] = useState(false);
 
   return (
-    <article className="@container flex min-w-0 flex-col overflow-hidden rounded-lg border border-[var(--surface-line)]">
+    <article className="@container flex min-w-0 flex-col overflow-hidden rounded-lg border border-line">
       <SessionArtwork session={session} />
 
       <div className="flex min-w-0 flex-col gap-0.5 px-3.5 pb-3 pt-[0.6875rem]">
@@ -74,7 +74,7 @@ const SessionCard = ({
         </span>
 
         {session.remoteFor === null && session.controlledFrom === null ? null : (
-          <span className="flex min-w-0 items-center gap-1.5 text-xs text-text-muted">
+          <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
             <Icon of={CastIcon} size={13} className="shrink-0" />
             <TruncatedText
               text={
@@ -88,13 +88,11 @@ const SessionCard = ({
           </span>
         )}
 
-        {limited === null ? null : (
-          <TruncatedText text={limited} className="text-xs text-text-muted" />
-        )}
+        {limited === null ? null : <TruncatedText text={limited} className="text-xs text-muted" />}
       </div>
 
       {isThisDevice ? (
-        <div className="mt-auto flex items-center border-t border-[var(--surface-line)] px-3 py-1.5">
+        <div className="mt-auto flex items-center border-t border-line px-3 py-1.5">
           <span className="flex h-8 items-center">
             <Badge size="sm" tone="accent">
               {say('common.thisDevice')}
@@ -102,10 +100,9 @@ const SessionCard = ({
           </span>
         </div>
       ) : (
-        <div className="mt-auto flex items-center gap-0.5 border-t border-[var(--surface-line)] px-2 py-1.5">
+        <div className="mt-auto flex items-center gap-0.5 border-t border-line px-2 py-1.5">
           {!isActive || isPlaying ? (
             <Button
-              isIconOnly
               variant="ghost"
               size="sm"
               label={
@@ -116,25 +113,21 @@ const SessionCard = ({
               disabled={isBusy || !isActive}
               onClick={onPause}
               className={ACTION}
-            >
-              <Icon of={PauseFilledIcon} size={16} />
-            </Button>
+              icon={PauseFilledIcon}
+            />
           ) : (
             <Button
-              isIconOnly
               variant="ghost"
               size="sm"
               label={say('common.play')}
               disabled={isBusy}
               onClick={onResume}
               className={ACTION}
-            >
-              <Icon of={PlayFilledIcon} size={16} />
-            </Button>
+              icon={PlayFilledIcon}
+            />
           )}
 
           <Button
-            isIconOnly
             variant="ghost"
             size="sm"
             label={
@@ -147,12 +140,10 @@ const SessionCard = ({
             disabled={isBusy || session.clientKind === 'tv' || playback === null}
             onClick={onMessage}
             className={ACTION}
-          >
-            <Icon of={MessageSquareIcon} size={16} />
-          </Button>
+            icon={MessageSquareIcon}
+          />
 
           <Button
-            isIconOnly
             variant="ghost"
             size="sm"
             label={
@@ -165,13 +156,11 @@ const SessionCard = ({
               setIsShowingStats(true);
             }}
             className={ACTION}
-          >
-            <Icon of={InfoIcon} size={16} />
-          </Button>
+            icon={InfoIcon}
+          />
 
           <span className="ms-auto flex items-center gap-0.5">
             <Button
-              isIconOnly
               variant="ghost"
               size="sm"
               label={
@@ -182,22 +171,19 @@ const SessionCard = ({
               disabled={isBusy || !isActive}
               onClick={onStop}
               className={DANGER}
-            >
-              <Icon of={StopIcon} size={16} />
-            </Button>
+              icon={StopIcon}
+            />
 
             {onSignOut === undefined || session.accountId === null ? null : (
               <Button
-                isIconOnly
                 variant="ghost"
                 size="sm"
                 label={say('common.signThisOut')}
                 disabled={isBusy}
                 onClick={onSignOut}
                 className={DANGER}
-              >
-                <Icon of={LogOutFilledIcon} size={16} />
-              </Button>
+                icon={LogOutFilledIcon}
+              />
             )}
           </span>
         </div>

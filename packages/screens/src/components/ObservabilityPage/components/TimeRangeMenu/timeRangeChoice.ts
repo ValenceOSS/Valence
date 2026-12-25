@@ -2,7 +2,7 @@ import { defaultLogView } from '@ValenceClient/admin/defaultLogView';
 import { LOG_RANGES } from '@ValenceClient/admin/logRanges';
 import { say } from '@ValenceI18n/say';
 import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
-import type { ScopedChoice } from '@ValenceUI/ScopedField.types';
+import type { FilterScope } from '@ValenceLabs/core/components/FilterSplit/FilterSplit.types';
 
 const ZOOMED = 'zoomed';
 
@@ -18,7 +18,7 @@ const ZOOMED = 'zoomed';
 const timeRangeChoice = (
   search: ObservabilitySearch,
   onSearchChange: (change: ObservabilitySearch) => void,
-): ScopedChoice => {
+): FilterScope => {
   const start = defaultLogView().range;
   const isZoomed = search.from !== undefined && search.until !== undefined;
 

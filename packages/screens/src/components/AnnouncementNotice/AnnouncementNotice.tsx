@@ -68,7 +68,7 @@ const AnnouncementNotice = ({
   }, [text]);
 
   return (
-    <div className="w-full rounded-[calc(16px*var(--round))] bg-surface shadow-(--shadow-raise)">
+    <div className="w-full">
       <Alert
         title={say('screens.announcementBanner.announcement')}
         tone={TONES[severity]}

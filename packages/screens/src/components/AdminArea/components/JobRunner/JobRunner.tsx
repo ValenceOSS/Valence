@@ -1,9 +1,9 @@
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
 import { useCallback, useEffect, useState } from 'react';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { HeadedSection } from '@ValenceUI/HeadedSection';
-import { Well } from '@ValenceUI/Well';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { JOB_GROUPS } from '@ValenceContracts/schemas/JobGroup';
 import { ClearLibraryPartsDialog } from '@ValenceScreens/components/AdminArea/components/ClearLibraryPartsDialog/ClearLibraryPartsDialog';
 import { RunLibraryJobDialog } from '@ValenceScreens/components/AdminArea/components/RunLibraryJobDialog/RunLibraryJobDialog';
@@ -151,8 +151,8 @@ const JobRunner = ({
           }
 
           return (
-            <HeadedSection key={group} title={describeJobGroup(group)}>
-              <Well isFlush>
+            <Section key={group} title={describeJobGroup(group)}>
+              <Card look="well" padding="none">
                 <ul className="flex flex-col">
                   {inGroup.map((definition) => (
                     <JobRunnerRow
@@ -184,8 +184,8 @@ const JobRunner = ({
                     />
                   ))}
                 </ul>
-              </Well>
-            </HeadedSection>
+              </Card>
+            </Section>
           );
         })}
       </div>
@@ -235,8 +235,8 @@ const JobRunner = ({
         }}
       />
 
-      <ConfirmDialog
-        isOpen={confirming !== null}
+      <AlertDialog
+        open={confirming !== null}
         title={
           confirming === null
             ? say('screens.adminArea.jobRunner.runThisJob')
@@ -250,9 +250,11 @@ const JobRunner = ({
               })
         }
         confirmLabel={sayAgainIfAny(confirming?.label) ?? say('common.run')}
-        isDestructive
-        onClose={() => {
-          setConfirming(null);
+        destructive
+        onOpenChange={(open) => {
+          if (!open) {
+            setConfirming(null);
+          }
         }}
         onConfirm={() => {
           if (confirming === null) {
@@ -264,8 +266,8 @@ const JobRunner = ({
         }}
       />
 
-      <ConfirmDialog
-        isOpen={stopping !== null}
+      <AlertDialog
+        open={stopping !== null}
         title={
           stopping === null
             ? say('screens.adminArea.jobRunner.stopThisJob')
@@ -273,9 +275,11 @@ const JobRunner = ({
         }
         detail={say('screens.adminArea.jobRunner.whatItHasDoneSoFar')}
         confirmLabel={say('screens.adminArea.jobRunner.stopIt')}
-        isDestructive
-        onClose={() => {
-          setStopping(null);
+        destructive
+        onOpenChange={(open) => {
+          if (!open) {
+            setStopping(null);
+          }
         }}
         onConfirm={() => {
           if (stopping === null) {

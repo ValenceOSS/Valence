@@ -34,7 +34,8 @@ describe('AnnouncementCard', () => {
     renderInAnAddress(<AnnouncementCard />);
 
     await write(user, 'Back at six');
-    await user.click(screen.getByRole('button', { name: 'Urgent' }));
+    await user.click(screen.getByRole('combobox', { name: 'Type' }));
+    await user.click(await screen.findByRole('option', { name: 'Urgent' }));
     await user.click(screen.getByRole('button', { name: 'Post' }));
 
     expect(postAnnouncement).toHaveBeenCalledWith({
@@ -50,8 +51,8 @@ describe('AnnouncementCard', () => {
     renderInAnAddress(<AnnouncementCard />);
 
     await write(user, 'Back at six');
-    await user.click(screen.getByRole('button', { name: 'Shows for' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'For an hour' }));
+    await user.click(screen.getByRole('combobox', { name: 'Shows for' }));
+    await user.click(await screen.findByRole('option', { name: 'For an hour' }));
     await user.click(screen.getByRole('button', { name: 'Post' }));
 
     const [draft] = vi.mocked(postAnnouncement).mock.calls[0] ?? [];
@@ -75,7 +76,7 @@ describe('AnnouncementCard', () => {
     expect(
       (await within(preview).findByText('Back at six')).closest('.break-words'),
     ).not.toHaveClass('text-muted');
-    expect(screen.getByText('11 of 500')).toBeInTheDocument();
+    expect(screen.getByText('11 / 500')).toBeInTheDocument();
   });
 
   it('formats what is chosen from the toolbar, and posts it in marks', async () => {
@@ -88,7 +89,7 @@ describe('AnnouncementCard', () => {
     await user.keyboard('{Control>}a{/Control}');
     await user.click(
       within(screen.getByRole('toolbar', { name: 'Formatting' })).getByRole('button', {
-        name: 'Bold',
+        name: /^Bold/,
       }),
     );
 
@@ -120,7 +121,7 @@ describe('AnnouncementCard', () => {
 
     renderInAnAddress(<AnnouncementCard />);
     await user.click(screen.getByRole('textbox', { name: 'Message' }));
-    await user.click(screen.getByRole('button', { name: 'Bulleted list' }));
+    await user.click(screen.getByRole('button', { name: /^List/ }));
 
     const preview = screen.getByRole('region', { name: 'Preview' });
 

@@ -4898,6 +4898,8 @@ const ENGLISH = {
   'screens.adminArea.concernsBanner.dismissTitle': 'Dismiss “{title}”',
   'screens.adminArea.concernsBanner.goToPanel': 'Go to {panel}',
   'screens.adminArea.concernsBell.allClear': 'Nothing needs your attention.',
+  'screens.adminArea.concernsBell.countNeedAttention.one': '{count} thing needs attention',
+  'screens.adminArea.concernsBell.countNeedAttention.other': '{count} things need attention',
   'screens.adminArea.confirmedCountReEncodes.one':
     'Kept {count} new encode and deleted its original.',
   'screens.adminArea.confirmedCountReEncodes.other':
@@ -7336,6 +7338,7 @@ const ENGLISH = {
   'screens.adminArea.statisticsRangeChoice.last90Days': 'Last 90 days',
   'screens.adminArea.statisticsRangeChoice.lastYear': 'Last year',
   'screens.adminArea.statStrip.aboutLabel': 'About {label}',
+  'screens.adminArea.statStrip.recentLabel': 'Recent {label} readings',
   'screens.adminArea.stoppedThatStream': 'Stopped that stream.',
   'screens.adminArea.stoppedTheReEncode': 'Stopped the re-encode.',
   'screens.adminArea.storage': 'Storage',

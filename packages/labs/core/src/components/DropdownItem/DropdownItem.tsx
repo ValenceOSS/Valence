@@ -4,6 +4,8 @@ import type { ComponentProps, ReactNode } from 'react';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import { Kbd } from '@ValenceLabs/core/components/Kbd/Kbd';
 import { ariaShortcut } from './ariaShortcut';
+import { isElsewhere } from '@ValenceLabs/core/components/Link/isElsewhere';
+import { isPlainClick } from '@ValenceLabs/core/components/Link/isPlainClick';
 import { shortcutKey } from '@ValenceLabs/core/components/Dropdown/shortcutKey';
 import { dropdownItemStyles } from '@ValenceLabs/core/components/Dropdown/dropdownItemStyles';
 import { dropdownLabelStyles } from '@ValenceLabs/core/components/Dropdown/dropdownLabelStyles';
@@ -55,7 +57,11 @@ const DropdownItem = ({
       <Menu.LinkItem
         href={href}
         closeOnClick
-        onClick={rest.onClick}
+        onClick={(event) => {
+          if (rest.onClick === undefined) return;
+          if (!isElsewhere(href) && isPlainClick(event)) event.preventDefault();
+          rest.onClick();
+        }}
         className={dropdownItemStyles()}
         data-tone={tone}
         data-current={current || undefined}

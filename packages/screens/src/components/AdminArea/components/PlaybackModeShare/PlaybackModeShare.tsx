@@ -1,11 +1,12 @@
 import { Play as PlayIcon } from '@keyline-icons/react/fill';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { ShareChart } from '@ValenceUI/ShareChart';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { ShareBar } from '@ValenceLabs/core/components/ShareBar/ShareBar';
 import { PLAYBACK_MODES } from '@ValenceContracts/functions/describePlaybackMode';
 import { PLAYBACK_DELIVERIES } from '@ValenceScreens/admin/PLAYBACK_DELIVERIES';
 import { say } from '@ValenceI18n/say';
 import type { PlaybackModeShareProps } from './PlaybackModeShare.types';
+
+const SHARE = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 0 });
 
 /**
  * How plays reached their devices: sent as the file lies, repackaged, with the sound converted, or
@@ -18,26 +19,24 @@ const PlaybackModeShare = ({ modes }: PlaybackModeShareProps) => {
 
   if (plays === 0) {
     return (
-      <NothingHere
-        isCompact
-        of={PlayIcon}
+      <EmptyState
+        size="compact"
+        icon={PlayIcon}
         title={say('screens.adminArea.playbackModeShare.nothingWasPlayedInThisRange')}
       />
     );
   }
 
   return (
-    <ShareChart
+    <ShareBar
       label={say('screens.adminArea.playbackModeShare.howPlaysReachedTheirDevices')}
-      slices={PLAYBACK_MODES.filter((mode) => modes[mode] > 0).map((mode) => ({
+      headline={false}
+      format={(amount, share) => `${amount.toLocaleString()} · ${SHARE.format(share)}`}
+      parts={PLAYBACK_MODES.filter((mode) => modes[mode] > 0).map((mode) => ({
         id: mode,
         label: PLAYBACK_DELIVERIES[mode].label,
-        value: modes[mode],
-        shown: <FormattedNumber value={modes[mode]} />,
+        amount: modes[mode],
       }))}
-      total={<FormattedNumber value={plays} />}
-      totalLabel={say('screens.importWizard.importReportView.plays')}
-      emptyMessage={say('screens.adminArea.playbackModeShare.nothingWasPlayedInThisRange')}
     />
   );
 };

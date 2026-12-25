@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Bell as BellIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { Badge } from '@ValenceUI/Badge';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
 import { ADMIN_NOTICES } from '@ValenceScreens/components/AdminPage/ADMIN_NOTICES';
 import { useBarSlot } from '@ValenceScreens/components/AdminPage/useBarSlot';
 import { ConcernList } from '@ValenceScreens/components/AdminArea/components/ConcernList/ConcernList';
 import type { ConcernsBellProps } from './ConcernsBell.types';
 import { say } from '@ValenceI18n/say';
+import { sayCount } from '@ValenceI18n/sayCount';
 
 const COUNTED_UP_TO = 9;
 
@@ -31,36 +30,31 @@ const ConcernsBell = ({ concerns, onOpenPanel, onDismiss }: ConcernsBellProps) =
   }
 
   return createPortal(
-    <PopoverPanel
+    <Popover
       label={say('common.needsAttention')}
-      heading={say('common.needsAttention')}
+      title={say('common.needsAttention')}
       side="bottom"
       align="end"
-      triggerLook="icon"
-      isOpen={isOpen}
+      open={isOpen}
       onOpenChange={setOpen}
       className="w-[26rem] max-w-[calc(100vw-2rem)]"
       trigger={
-        <span className="relative flex size-8 items-center justify-center">
-          <Icon of={BellIcon} size={17} />
-
-          {concerns.length === 0 ? null : (
-            <Badge
-              tone="bright"
-              size="count"
-              className="absolute -top-0.5 -end-0.5 ring-2 ring-[var(--frame-panel)]"
-            >
-              <FormattedNumber
-                value={Math.min(concerns.length, COUNTED_UP_TO)}
-                {...(concerns.length > COUNTED_UP_TO ? { suffix: '+' } : {})}
-              />
-            </Badge>
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={BellIcon}
+          label={say('common.needsAttention')}
+          count={concerns.length}
+          countMax={COUNTED_UP_TO}
+          countLabel={sayCount(
+            'screens.adminArea.concernsBell.countNeedAttention',
+            concerns.length,
           )}
-        </span>
+        />
       }
     >
       {concerns.length === 0 ? (
-        <p className="px-1 pb-1 text-sm text-text-muted">
+        <p className="px-1 pb-1 text-sm text-muted">
           {say('screens.adminArea.concernsBell.allClear')}
         </p>
       ) : (
@@ -73,7 +67,7 @@ const ConcernsBell = ({ concerns, onOpenPanel, onDismiss }: ConcernsBellProps) =
           onDismiss={onDismiss}
         />
       )}
-    </PopoverPanel>,
+    </Popover>,
     slot,
   );
 };

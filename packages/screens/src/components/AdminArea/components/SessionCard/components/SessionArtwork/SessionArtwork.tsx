@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TruncatedText } from '@ValenceUI/TruncatedText';
+import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
 import {
   BookOpen as BookOpenIcon,
   Moon as MoonIcon,
@@ -10,10 +10,10 @@ import { Cast as CastIcon } from '@keyline-icons/react';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { BRAND_OPTICS } from '@ValenceUI/tokens/BRAND_OPTICS';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { BrandGlyph } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph';
+import { BRAND_OPTICS } from '@ValenceLabs/core/components/BrandGlyph/BRAND_OPTICS';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { describeSessionDelivery } from '@ValenceScreens/admin/describeSessionDelivery';
 import { useRunningPosition } from '@ValenceScreens/admin/useRunningPosition';
 import { PLAYBACK_DELIVERIES } from '@ValenceScreens/admin/PLAYBACK_DELIVERIES';
@@ -105,7 +105,7 @@ const SessionArtwork = ({ session }: SessionArtworkProps) => {
     <div
       className={cn(
         'relative isolate aspect-[2/1] overflow-hidden',
-        playback !== null ? 'bg-shade' : 'bg-[var(--surface-hover)]',
+        playback !== null ? 'bg-shade' : 'bg-wash',
       )}
     >
       {playback !== null ? (
@@ -172,7 +172,7 @@ const SessionArtwork = ({ session }: SessionArtworkProps) => {
           <span className="flex h-full items-center gap-[4cqw] px-[4.5cqw] pb-[5cqw] pt-[11cqw]">
             <span
               className={cn(
-                'h-full shrink-0 bg-[var(--surface-hover)] bg-cover bg-center shadow-[0_8px_24px_var(--color-scrim)]',
+                'h-full shrink-0 bg-wash bg-cover bg-center shadow-[0_8px_24px_var(--color-scrim)]',
                 listening !== null ? 'aspect-square rounded-lg' : 'aspect-[2/3] rounded-sm',
               )}
               style={cover === null ? undefined : { backgroundImage: `url("${cover}")` }}
@@ -194,7 +194,7 @@ const SessionArtwork = ({ session }: SessionArtworkProps) => {
           </span>
         </>
       ) : (
-        <span className="flex size-full items-center justify-center text-text-muted">
+        <span className="flex size-full items-center justify-center text-muted">
           {session.remoteFor !== null ? (
             <Icon of={CastIcon} size={30} className="size-[10cqw] opacity-60" />
           ) : (

@@ -69,4 +69,26 @@ describe('DropdownItem', () => {
       '/settings',
     );
   });
+
+  it('leaves a plain click on an address to the app, so the page does not load again', async () => {
+    const onClick = vi.fn();
+    let followed = true;
+    render(
+      <Menu>
+        <DropdownItem href="/settings" onClick={onClick}>
+          Settings
+        </DropdownItem>
+      </Menu>,
+    );
+    await open();
+    const item = await screen.findByRole('menuitem', { name: 'Settings' });
+    const watch = (event: MouseEvent) => {
+      followed = !event.defaultPrevented;
+    };
+    document.addEventListener('click', watch);
+    await userEvent.click(item);
+    document.removeEventListener('click', watch);
+    expect(onClick).toHaveBeenCalled();
+    expect(followed).toBe(false);
+  });
 });

@@ -1,10 +1,9 @@
 import { MoreVertical as MoreVerticalIcon } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { LogLevelBadge } from '@ValenceScreens/components/LogLevelBadge/LogLevelBadge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { describeLogTime } from '@ValenceClient/admin/describeLogTime';
 import { logFilterId } from '@ValenceClient/admin/logViewSelection';
 import { describeLogLevel } from '@ValenceScreens/admin/describeLogLevel';
@@ -65,30 +64,29 @@ const LogLine = ({
   return (
     <li
       className={cn(
-        'rounded-lg transition-colors duration-150 hover:bg-[var(--surface-hover)]',
+        'rounded-lg transition-colors duration-150 hover:bg-wash',
         isExpanded
-          ? 'bg-[var(--surface-active)]'
+          ? 'bg-wash'
           : record.level === 'error'
-            ? 'bg-danger/[0.06]'
+            ? 'bg-error/[0.06]'
             : record.level === 'warn'
-              ? 'bg-highlight/[0.06]'
+              ? 'bg-warning/[0.06]'
               : '',
       )}
     >
       <div className="flex items-start">
         <Button
-          variant="bare"
-          size="none"
+          variant="plain"
+          size="sm"
           aria-expanded={isExpanded}
-          label={`${look.label} from ${record.source}: ${record.message}`}
-          hasTooltip={false}
-          className="flex min-w-0 flex-1 items-start gap-4 px-3 py-2 text-start font-mono text-[0.8125rem]"
+          aria-label={`${look.label} from ${record.source}: ${record.message}`}
+          className="h-auto min-w-0 flex-1 items-start justify-start gap-4 px-3 py-2 text-start font-mono text-[0.8125rem]"
           onClick={onToggle}
         >
           {hasTime ? (
             <time className="w-28 shrink-0 tabular-nums text-text">
               {describeLogTime(record.atMs)}
-              <span className="text-text-muted">
+              <span className="text-muted">
                 .{(record.atMs % 1000).toString().padStart(3, '0')}
               </span>
             </time>
@@ -116,11 +114,11 @@ const LogLine = ({
           ) : null}
         </Button>
 
-        <ActionMenu
+        <GroupedMenu
           label={say('screens.logExplorer.logLine.actionsForThisLine')}
           size="sm"
           align="end"
-          trigger={<Icon of={MoreVerticalIcon} size={16} />}
+          icon={MoreVerticalIcon}
           groups={[
             {
               items: [
@@ -184,7 +182,7 @@ const LogLine = ({
       {isExpanded ? (
         <div className="flex flex-col gap-2 pb-2 ps-9 pe-3">
           {record.detail === null ? null : (
-            <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-md bg-[var(--surface-hover)] px-3 py-2 font-mono text-xs leading-relaxed text-text-muted">
+            <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-md bg-wash px-3 py-2 font-mono text-xs leading-relaxed text-muted">
               {record.detail}
             </pre>
           )}
@@ -196,16 +194,15 @@ const LogLine = ({
                   <Button
                     variant="secondary"
                     size="xs"
-                    label={say('screens.logExplorer.logLine.narrowTheLogToNameValue', {
+                    aria-label={say('screens.logExplorer.logLine.narrowTheLogToNameValue', {
                       name,
                       value,
                     })}
-                    hasTooltip={false}
                     onClick={() => {
                       onFilter(logFilterId(key, value));
                     }}
                   >
-                    <span className="text-text-muted">{name}</span>{' '}
+                    <span className="text-muted">{name}</span>{' '}
                     <span className={key === 'kind' ? '' : 'font-mono'}>
                       {key === 'kind' ? describeKind(value) : value}
                     </span>

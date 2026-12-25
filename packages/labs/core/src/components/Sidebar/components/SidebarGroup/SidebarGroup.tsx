@@ -11,6 +11,7 @@ const SidebarGroup = ({
   label,
   foldable = false,
   defaultOpen = true,
+  onOpenChange,
   items,
   value,
   lit,
@@ -70,7 +71,10 @@ const SidebarGroup = ({
     <Collapsible.Root
       className="v-side-group flex flex-col gap-1 [.v-side[data-placement=top]_&]:flex-row [.v-side[data-placement=top]_&]:items-center [.v-side[data-placement=top]_.v-side-group+&]:ms-[9px] [.v-side[data-placement=top]_.v-side-group+&]:ps-[9px] [.v-side[data-placement=top]_.v-side-group+&]:[box-shadow:inset_1px_0_var(--color-line)]"
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={(next) => {
+        setOpen(next);
+        onOpenChange?.(next);
+      }}
     >
       <Collapsible.Trigger className="v-side-fold flex h-[30px] cursor-pointer items-center gap-2 rounded-(--r) [border:0] [background:none] px-[9px] text-start [font:500_13px_var(--font-sans)] text-text [transition:background-color_0.15s_ease] focus-visible:[outline:2px_solid_var(--color-ring)] focus-visible:-outline-offset-2">
         <ChevronDown

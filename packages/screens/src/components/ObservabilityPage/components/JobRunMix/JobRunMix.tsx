@@ -1,6 +1,6 @@
-import { Button } from '@ValenceUI/Button';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { RUN_FILTER_LOOKS } from '@ValenceScreens/status/RUN_FILTER_LOOKS';
 import type { JobRunFilter } from '@ValenceContracts/schemas/JobRun';
 import type { JobRunMixProps } from './JobRunMix.types';
@@ -63,15 +63,14 @@ const Figure = ({
     <p className={FIGURE}>{children}</p>
   ) : (
     <Button
-      variant="subtle"
-      size="none"
-      label={label}
-      aria-pressed={chosen === filter}
+      variant="ghost"
+      size="sm"
+      aria-label={label}
+      pressed={chosen === filter}
       className={cn(
         FIGURE,
-        '-mx-2 -my-1 rounded-lg px-2 py-1 hover:bg-text/5',
-        chosen === filter ? 'bg-text/10 hover:bg-text/10' : '',
-        chosen !== undefined && chosen !== filter ? 'opacity-60 hover:opacity-100' : '',
+        '-mx-2 h-auto py-1',
+        chosen !== undefined && chosen !== filter ? 'opacity-60' : '',
       )}
       onClick={() => {
         onChoose(filter);
@@ -93,7 +92,7 @@ Figure.displayName = 'JobRunMixFigure';
 const besideTheNumber = (parts: readonly ReactNode[]): ReactNode[] =>
   parts.map((part, at) =>
     typeof part === 'string' ? (
-      <span key={at.toString()} className="text-sm text-text-muted">
+      <span key={at.toString()} className="text-sm text-muted">
         {part.trim()}
       </span>
     ) : (
@@ -184,7 +183,7 @@ const JobRunMix = ({
                     className={cn(
                       'text-lg font-semibold tabular-nums',
                       segment.id === 'failed' && failed > 0
-                        ? 'text-danger'
+                        ? 'text-error'
                         : segment.id === 'withIssues' && issues > 0
                           ? 'text-warning'
                           : 'text-text',
@@ -200,7 +199,7 @@ const JobRunMix = ({
 
         {extra === undefined ? null : (
           <p className="flex items-center gap-2">
-            <span className="text-sm text-text-muted">{extra.label}</span>
+            <span className="text-sm text-muted">{extra.label}</span>
             <span className="text-lg font-semibold tabular-nums text-text">{extra.value}</span>
           </p>
         )}

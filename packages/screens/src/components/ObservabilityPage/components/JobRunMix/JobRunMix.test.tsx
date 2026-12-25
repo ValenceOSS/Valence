@@ -21,11 +21,11 @@ describe('JobRunMix', () => {
       <JobRunMix running={0} completed={2} withIssues={0} failed={0} stopped={0} />,
     );
 
-    expect(screen.getByText('failed').previousElementSibling).not.toHaveClass('text-danger');
+    expect(screen.getByText('failed').previousElementSibling).not.toHaveClass('text-error');
 
     rerender(<JobRunMix running={0} completed={2} withIssues={0} failed={2} stopped={0} />);
 
-    expect(screen.getByText('failed').previousElementSibling).toHaveClass('text-danger');
+    expect(screen.getByText('failed').previousElementSibling).toHaveClass('text-error');
   });
 
   it('counts runs that finished with issues apart, in amber, and as having succeeded', () => {
