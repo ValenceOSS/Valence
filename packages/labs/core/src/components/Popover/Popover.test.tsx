@@ -31,4 +31,14 @@ describe('Popover', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Filters' }));
     expect(await screen.findByRole('dialog', { name: 'Filters' })).toBeInTheDocument();
   });
+
+  it('lets what it holds run to its edges without padding', async () => {
+    render(
+      <Popover trigger={<Button>Filters</Button>} label="Filters" padding="none">
+        <span>Genres</span>
+      </Popover>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    expect((await screen.findByText('Genres')).parentElement).not.toHaveClass('px-3.5');
+  });
 });

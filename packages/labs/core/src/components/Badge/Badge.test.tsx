@@ -57,6 +57,19 @@ describe('Badge', () => {
         }
   });
 
+  it('shines work under way by itself, and nothing else unless asked', () => {
+    const { container } = render(
+      <>
+        <Badge tone="working">Scanning</Badge>
+        <Badge tone="working" shine={false}>
+          Paused
+        </Badge>
+        <Badge tone="pending">Queued</Badge>
+      </>,
+    );
+    expect(container.querySelectorAll('[data-shine]')).toHaveLength(1);
+  });
+
   it('shows a mark alone at either size, hidden from readers without a label', () => {
     const { container, rerender } = render(<Badge tone="info" size="md" />);
     expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');

@@ -34,6 +34,10 @@ describe('StudiosRail', () => {
 
     expect(marks).toHaveLength(1);
     expect(marks[0]).toHaveAttribute('src', 'https://image/disney.png');
-    expect(screen.getByRole('button', { name: 'Walt Disney Pictures' })).toHaveClass('bg-plate');
+    expect(marks[0]?.parentElement).toHaveClass('bg-cloud');
+  });
+
+  it('has a display name', () => {
+    expect(StudiosRail.displayName).toBe('StudiosRail');
   });
 });

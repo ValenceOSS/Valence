@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
 import type { ProfileChange } from '@ValenceClient/profiles/ProfileChange';
 import { say } from '@ValenceI18n/say';
@@ -19,7 +19,7 @@ const useProfileSetting = (onKept?: () => void) => {
         if (isKept) {
           onKept?.();
         } else {
-          notify.failed(say('common.thoseChangesWereNotSaved'));
+          failed(say('common.thoseChangesWereNotSaved'));
         }
       });
     },

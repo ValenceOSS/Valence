@@ -12,7 +12,7 @@ Everything here belongs to one profile, inside what its account may already do. 
 
 Open the account menu, choose **Manage profiles** (or **My account**, then **Profiles**), and use the buttons at the end of a profile's row.
 
-- The shield button opens the profile's **Parental controls**: whether it is a child profile, what it can watch, explicit songs, single titles, what it can do, and its screen time.
+- The shield button opens the profile's **Parental controls**: whether it is a child profile, what it can watch, explicit songs, single titles, what it can do, a child's plugins, and its screen time.
 - The menu beside it has **Screen time**, which opens the profile's screen time on its own.
 
 The phone app has the same controls: open **Profiles** in your account, then the profile. Every change is kept as you make it.
@@ -62,9 +62,9 @@ It is kept from:
 - making or changing collections of its own;
 - share links;
 - downloads;
-- anything plugins add: their pages, panels, themes and home rows.
+- anything plugins add, such as pages, panels, themes and home rows, unless the plugin says it is [suitable for children](#plugins).
 
-The server refuses the podcast, live TV, calendar, collection, share link and plugin requests of a child profile, whichever app asks. The apps also leave out trailers, cast and star ratings on a title's page, the notification bell, the randomiser, the poster wall, help and the link to the desktop app.
+The server refuses the podcast, live TV, calendar, collection and share link requests of a child profile, and those of any plugin it may not use, whichever app asks. The apps also leave out trailers, cast and star ratings on a title's page, the notification bell, the randomiser, the poster wall, help and the link to the desktop app.
 
 ## What it can watch
 
@@ -102,6 +102,14 @@ A second heading that names the profile holds what it may do:
 | Settings      | The profile can't change its own name, picture, PIN and preferences, or hide titles. Trying says "Ask the owner to change this." |
 
 A profile kept from its settings has no preference pages in its account, on any app.
+
+## Plugins
+
+A plugin's author can say that it is suitable for children. A child profile's parental controls list each of those plugins under **Plugins**, switched on. Switch one off to keep it from that child. No other plugin reaches a child profile, and the card isn't there when no plugin says it is suitable.
+
+A plugin that is on adds its rows to the child's home page and its panels to titles' pages. Its own pages are in the account, so they show only to a child whose **Settings** are allowed.
+
+A plugin a child uses is told that the profile is a child's, and not their name, account or device. It can't connect an outside account for them, and it sees only what the child may watch.
 
 ## Screen time
 
@@ -168,6 +176,7 @@ Each control is reached under `/api/profiles/{profileId}` by the owner, and unde
 - `PATCH .../controls` changes whether it is a child profile, whether it may request, join watch parties and change its settings, and whether explicit songs are hidden.
 - `.../libraries` lists what the profile can reach, and `.../libraries/{libraryId}` and `.../libraries/{libraryId}/ceiling` open, close and limit one library.
 - `.../titles` lists, blocks and allows single titles.
+- `.../plugins` lists the plugins suitable for children, for a child profile, and `PUT .../plugins/{pluginId}` turns one on or off for them.
 - `.../screen-time` reads, sets and removes screen time, and `POST .../screen-time/more` gives more time.
 
 A profile reads its own standing from `GET /api/profiles/screen-time`, and `POST /api/profiles/screen-time/more` gives it more time with the owner's PIN.

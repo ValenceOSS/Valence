@@ -71,7 +71,9 @@ describe('DiskUsageCard', () => {
       />,
     );
 
-    expect(screen.getByText('100 GB', { selector: '.text-4xl' })).toBeInTheDocument();
+    expect(
+      screen.getByText('100 GB', { selector: 'figure p > span:first-child' }),
+    ).toBeInTheDocument();
     expect(screen.getByText('free of 1000 GB')).toBeInTheDocument();
   });
 
@@ -114,7 +116,9 @@ describe('DiskUsageCard', () => {
 
     expect(drives).toHaveTextContent('/media · 90% full');
     expect(drives).toHaveTextContent('/mnt/second · 25% full');
-    expect(screen.getByText('100 GB', { selector: '.text-4xl' })).toBeInTheDocument();
+    expect(
+      screen.getByText('100 GB', { selector: 'figure p > span:first-child' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the drive chosen, its own libraries alone, with Valence’s files left on the first', () => {
@@ -140,7 +144,9 @@ describe('DiskUsageCard', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /\/mnt\/second/ }));
 
-    expect(screen.getByText('1.5 TB', { selector: '.text-4xl' })).toBeInTheDocument();
+    expect(
+      screen.getByText('1.5 TB', { selector: 'figure p > span:first-child' }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Films/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /Valence’s files/ })).toBeNull();
   });
@@ -235,7 +241,9 @@ describe('DiskUsageCard', () => {
       />,
     );
 
-    expect(screen.getByText('400 GB', { selector: '.text-4xl' })).toBeInTheDocument();
+    expect(
+      screen.getByText('400 GB', { selector: 'figure p > span:first-child' }),
+    ).toBeInTheDocument();
     expect(screen.getByText('free of 750 GB')).toBeInTheDocument();
   });
 

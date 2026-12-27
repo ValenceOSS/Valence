@@ -3,6 +3,23 @@ import { configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
 
+if (typeof Element !== 'undefined' && !('animate' in Element.prototype)) {
+  Object.defineProperty(Element.prototype, 'animate', {
+    configurable: true,
+    writable: true,
+    value: () => ({
+      finished: Promise.resolve(),
+      cancel: () => undefined,
+      commitStyles: () => undefined,
+    }),
+  });
+  Object.defineProperty(Element.prototype, 'getAnimations', {
+    configurable: true,
+    writable: true,
+    value: () => [],
+  });
+}
+
 afterEach(tidyAfterATest);
 
 /**

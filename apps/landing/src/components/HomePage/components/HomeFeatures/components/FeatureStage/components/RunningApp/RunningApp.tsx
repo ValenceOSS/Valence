@@ -5,7 +5,8 @@ import type { RunningAppProps } from './RunningApp.types';
 
 /**
  * The real app, open on its own page for a kind of thing Valence does with that place lit in its top
- * bar. It carries the whole app with it, so it is only ever fetched where it is about to be drawn.
+ * bar, for the pictures the home page shows to be drawn from. It carries the whole app with it, so the
+ * site itself never draws it.
  *
  * @param shown - The kind shown.
  * @param isAlone - Whether it only ever shows this kind.

@@ -7,6 +7,7 @@ import {
   pluginConnection,
   pluginCredential,
   pluginHomeRow,
+  pluginKeptFromChild,
   pluginHook,
   pluginInstallation,
   pluginPrevious,
@@ -551,6 +552,32 @@ const createDatabasePluginStore = (db: AnyValenceDatabase): PluginStore => {
           asc(pluginHomeRow.pluginId),
           asc(pluginHomeRow.rowId),
         ),
+    keptFromChild: async (profileId) =>
+      (
+        await db
+          .select({ pluginId: pluginKeptFromChild.pluginId })
+          .from(pluginKeptFromChild)
+          .where(eq(pluginKeptFromChild.profileId, profileId))
+      ).map((row) => row.pluginId),
+    keepFromChild: async (pluginId, profileId, isKept) => {
+      if (isKept) {
+        await insertUnlessPresent(db, pluginKeptFromChild, {
+          values: [{ pluginId, profileId }],
+          target: [pluginKeptFromChild.pluginId, pluginKeptFromChild.profileId],
+        });
+
+        return;
+      }
+
+      await db
+        .delete(pluginKeptFromChild)
+        .where(
+          and(
+            eq(pluginKeptFromChild.pluginId, pluginId),
+            eq(pluginKeptFromChild.profileId, profileId),
+          ),
+        );
+    },
     profilesOf: async (pluginId) => {
       const used = await db
         .select({ profileId: pluginProfile.profileId })

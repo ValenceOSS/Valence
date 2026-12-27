@@ -8,8 +8,8 @@ import {
   Pen as PenFilledIcon,
   Plus as PlusFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import {
   changePlaylistFolder,
   createPlaylistFolder,
@@ -19,7 +19,7 @@ import {
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { usePlaylistTree } from '@ValenceClient/music/usePlaylistTree';
 import { findPlaylistFolder } from '@ValenceClient/music/findPlaylistFolder';
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
+import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 import type { PlaylistFolder } from '@ValenceContracts/schemas/PlaylistFolder';
 import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
 import type { NameDialogProps } from '@ValenceScreens/components/NameDialog/NameDialog.types';
@@ -85,9 +85,9 @@ const usePlaylistFolderEditing = () => {
     await reread();
 
     if (!isFiled) {
-      notify.failed(say('common.thatCouldNotBeSavedTryAgain'));
+      failed(say('common.thatCouldNotBeSavedTryAgain'));
     } else if (folder !== null) {
-      notify.worked(say('screens.music.playlistFolders.movedToName', { name: folder.name }));
+      worked(say('screens.music.playlistFolders.movedToName', { name: folder.name }));
     }
   };
 
@@ -97,9 +97,9 @@ const usePlaylistFolderEditing = () => {
     await reread();
 
     if (isRemoved) {
-      notify.worked(say('common.removedName', { name: folder.name }));
+      worked(say('common.removedName', { name: folder.name }));
     } else {
-      notify.failed(say('common.thatCouldNotBeSavedTryAgain'));
+      failed(say('common.thatCouldNotBeSavedTryAgain'));
     }
 
     return isRemoved;
@@ -125,7 +125,7 @@ const usePlaylistFolderEditing = () => {
     await reread();
 
     if (!isFiled) {
-      notify.failed(say('common.thatCouldNotBeSavedTryAgain'));
+      failed(say('common.thatCouldNotBeSavedTryAgain'));
     }
 
     return made !== null;
@@ -159,7 +159,7 @@ const usePlaylistFolderEditing = () => {
           await reread();
 
           if (!isFiled) {
-            notify.failed(say('common.thatCouldNotBeSavedTryAgain'));
+            failed(say('common.thatCouldNotBeSavedTryAgain'));
           }
         },
       );
@@ -167,7 +167,7 @@ const usePlaylistFolderEditing = () => {
     },
   };
 
-  const moveGroupFor = (playlistId: string): ActionMenuGroup => {
+  const moveGroupFor = (playlistId: string): MenuGroup => {
     const current = folderOf(playlistId);
 
     return {
@@ -176,7 +176,7 @@ const usePlaylistFolderEditing = () => {
         {
           id: 'new-folder',
           label: say('common.newFolder'),
-          icon: <Icon of={FolderPlusFilledIcon} size={16} />,
+          icon: FolderPlusFilledIcon,
           onChoose: () => {
             setNaming({ kind: 'new', parentId: null, filing: playlistId });
           },
@@ -184,7 +184,7 @@ const usePlaylistFolderEditing = () => {
         ...every.map(({ folder, parent }) => ({
           id: `folder-${folder.id}`,
           label: folder.name,
-          icon: <Icon of={FolderFilledIcon} size={16} />,
+          icon: FolderFilledIcon,
           isCurrent: current?.id === folder.id,
           ...(parent === null
             ? {}
@@ -199,7 +199,7 @@ const usePlaylistFolderEditing = () => {
               {
                 id: 'out',
                 label: say('screens.music.playlistFolders.removeFromFolder'),
-                icon: <Icon of={FolderMinusFilledIcon} size={16} />,
+                icon: FolderMinusFilledIcon,
                 onChoose: () => {
                   void file(playlistId, null);
                 },
@@ -209,12 +209,12 @@ const usePlaylistFolderEditing = () => {
     };
   };
 
-  const makingGroupFor = (folder: PlaylistFolder): ActionMenuGroup => ({
+  const makingGroupFor = (folder: PlaylistFolder): MenuGroup => ({
     items: [
       {
         id: 'new-playlist',
         label: say('common.newPlaylist'),
-        icon: <Icon of={PlusFilledIcon} size={16} />,
+        icon: PlusFilledIcon,
         onChoose: () => {
           setMakingIn({ folder, isSmart: false });
         },
@@ -224,7 +224,7 @@ const usePlaylistFolderEditing = () => {
             {
               id: 'new-smart-playlist',
               label: say('common.newSmartPlaylist'),
-              icon: <Icon of={ListFilterFilledIcon} size={16} />,
+              icon: ListFilterFilledIcon,
               onChoose: () => {
                 setMakingIn({ folder, isSmart: true });
               },
@@ -234,7 +234,7 @@ const usePlaylistFolderEditing = () => {
       {
         id: 'new-inside',
         label: say('common.newFolder'),
-        icon: <Icon of={FolderPlusFilledIcon} size={16} />,
+        icon: FolderPlusFilledIcon,
         onChoose: () => {
           setNaming({ kind: 'new', parentId: folder.id, filing: null });
         },
@@ -242,13 +242,13 @@ const usePlaylistFolderEditing = () => {
     ],
   });
 
-  const managingGroupsFor = (folder: PlaylistFolder, onRemoved?: () => void): ActionMenuGroup[] => [
+  const managingGroupsFor = (folder: PlaylistFolder, onRemoved?: () => void): MenuGroup[] => [
     {
       items: [
         {
           id: 'rename',
           label: say('screens.music.playlistFolders.renameFolder'),
-          icon: <Icon of={PenFilledIcon} size={16} />,
+          icon: PenFilledIcon,
           onChoose: () => {
             setNaming({ kind: 'rename', folder });
           },
@@ -260,7 +260,7 @@ const usePlaylistFolderEditing = () => {
         {
           id: 'remove',
           label: say('screens.music.playlistFolders.removeFolder'),
-          icon: <Icon of={FolderMinusFilledIcon} size={16} />,
+          icon: FolderMinusFilledIcon,
           onChoose: () => {
             void remove(folder).then((isRemoved) => {
               if (isRemoved) {
@@ -286,7 +286,7 @@ const usePlaylistFolderEditing = () => {
     moveGroupFor,
     makingGroupFor,
     managingGroupsFor,
-    folderGroupsFor: (folder: PlaylistFolder, onRemoved?: () => void): ActionMenuGroup[] => [
+    folderGroupsFor: (folder: PlaylistFolder, onRemoved?: () => void): MenuGroup[] => [
       makingGroupFor(folder),
       ...managingGroupsFor(folder, onRemoved),
     ],

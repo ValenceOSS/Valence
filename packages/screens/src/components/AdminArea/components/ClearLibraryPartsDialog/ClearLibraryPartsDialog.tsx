@@ -1,10 +1,12 @@
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { useState } from 'react';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { LIBRARY_PARTS_BY_KIND } from '@ValenceContracts/schemas/LibraryPart';
 import { readsAgainAfterClearing } from '@ValenceCore/functions/readsAgainAfterClearing';
 import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker';
@@ -69,75 +71,85 @@ const ClearLibraryPartsDialog = ({
   return (
     <Dialog
       label={definition === null ? say('common.clearAndFetchAgain') : sayAgain(definition.label)}
-      isOpen={definition !== null}
-      onClose={onClose}
+      open={definition !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
       {definition === null ? null : (
         <>
-          <DialogTitle
-            title={`${sayAgain(definition.label)}?`}
-            detail={say('common.descriptionThisCannotBeUndone', {
-              description: sayAgain(definition.description),
-            })}
-          />
+          <DialogHeader close closeLabel={say('common.close')}>
+            <DialogTitle>{`${sayAgain(definition.label)}?`}</DialogTitle>
+            <DialogSubtitle>
+              {say('common.descriptionThisCannotBeUndone', {
+                description: sayAgain(definition.description),
+              })}
+            </DialogSubtitle>
+          </DialogHeader>
 
-          <DialogContent className="flex flex-col gap-6">
-            <LibraryPicker libraries={libraries} chosen={chosen} onChange={setChosen} />
+          <DialogContent>
+            <div className="flex flex-col gap-6">
+              <LibraryPicker libraries={libraries} chosen={chosen} onChange={setChosen} />
 
-            <fieldset className="flex flex-col gap-5">
-              <legend className="mb-3 text-xs font-medium text-text-muted">
-                {say('screens.adminArea.clearLibraryPartsDialog.whatToClear')}
-              </legend>
+              <fieldset className="flex flex-col gap-5">
+                <legend className="mb-3 text-xs font-medium text-muted">
+                  {say('screens.adminArea.clearLibraryPartsDialog.whatToClear')}
+                </legend>
 
-              {offered.size === 0 ? (
-                <p className="text-sm text-text-muted">
-                  {picked.length === 0
-                    ? say('screens.adminArea.clearLibraryPartsDialog.chooseALibraryToSeeWhat')
-                    : say(
-                        'screens.adminArea.clearLibraryPartsDialog.nothingInTheseLibrariesIsFetched',
-                      )}
+                {offered.size === 0 ? (
+                  <p className="text-sm text-muted">
+                    {picked.length === 0
+                      ? say('screens.adminArea.clearLibraryPartsDialog.chooseALibraryToSeeWhat')
+                      : say(
+                          'screens.adminArea.clearLibraryPartsDialog.nothingInTheseLibrariesIsFetched',
+                        )}
+                  </p>
+                ) : null}
+
+                {GROUPS.filter((group) => group.parts.some((part) => offered.has(part))).map(
+                  (group) => (
+                    <div key={group.name} className="flex flex-col gap-3">
+                      <span className="text-sm font-medium text-text">{group.name}</span>
+
+                      {group.parts
+                        .filter((part) => offered.has(part))
+                        .map((part) => (
+                          <Checkbox
+                            key={part}
+                            {...describeLibraryPart(part)}
+                            checked={ticked.has(part)}
+                            onCheckedChange={(isChecked) => {
+                              const next = new Set(ticked);
+
+                              if (isChecked) {
+                                next.add(part);
+                              } else {
+                                next.delete(part);
+                              }
+
+                              setTicked(next);
+                            }}
+                          />
+                        ))}
+                    </div>
+                  ),
+                )}
+              </fieldset>
+
+              {readsAgainAfterClearing(parts) ? (
+                <p role="note" className="text-sm text-muted">
+                  {say(
+                    'screens.adminArea.clearLibraryPartsDialog.gettingTheseBackMeansReadingEvery',
+                  )}
                 </p>
               ) : null}
-
-              {GROUPS.filter((group) => group.parts.some((part) => offered.has(part))).map(
-                (group) => (
-                  <div key={group.name} className="flex flex-col gap-3">
-                    <span className="text-sm font-medium text-text">{group.name}</span>
-
-                    {group.parts
-                      .filter((part) => offered.has(part))
-                      .map((part) => (
-                        <Checkbox
-                          key={part}
-                          {...describeLibraryPart(part)}
-                          checked={ticked.has(part)}
-                          onCheckedChange={(isChecked) => {
-                            const next = new Set(ticked);
-
-                            if (isChecked) {
-                              next.add(part);
-                            } else {
-                              next.delete(part);
-                            }
-
-                            setTicked(next);
-                          }}
-                        />
-                      ))}
-                  </div>
-                ),
-              )}
-            </fieldset>
-
-            {readsAgainAfterClearing(parts) ? (
-              <p role="note" className="text-sm text-text-muted">
-                {say('screens.adminArea.clearLibraryPartsDialog.gettingTheseBackMeansReadingEvery')}
-              </p>
-            ) : null}
+            </div>
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ onChoose: onClose }}
+            dismiss={{ label: say('common.cancel'), onChoose: onClose }}
             confirm={{
               label:
                 parts.length === 1
@@ -150,7 +162,7 @@ const ClearLibraryPartsDialog = ({
                   parts,
                 );
               },
-              isDisabled: picked.length === 0 || parts.length === 0,
+              disabled: picked.length === 0 || parts.length === 0,
             }}
           />
         </>

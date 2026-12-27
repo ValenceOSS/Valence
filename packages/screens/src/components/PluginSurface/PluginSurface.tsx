@@ -1,7 +1,8 @@
-import { cn } from '@ValenceUI/cn';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { piecesOfAPage } from '@ValenceClient/plugins/piecesOfAPage';
 import { usePluginFields } from '@ValenceClient/plugins/usePluginFields';
-import { PanelCard } from '@ValenceUI/PanelCard';
 import { PluginBlockList } from '@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList';
 import type { PluginSurfaceProps } from './PluginSurface.types';
 
@@ -16,7 +17,7 @@ import type { PluginSurfaceProps } from './PluginSurface.types';
  * @param onAct - Told something was pressed, with every field's value.
  * @param isActing - Whether the plugin is still answering the last press.
  * @param isPage - Whether it fills a page of its own: the page names it, so the plugin's title is left
- *   off, and each of its sections is a card of its own, as Valence's own settings are.
+ *   off, and each of its sections is a labs Section of its own, as Valence's own settings are.
  * @param className - Extra classes for the caller's own layout.
  */
 const PluginSurface = ({
@@ -42,20 +43,20 @@ const PluginSurface = ({
     return (
       <div className={cn('flex flex-col gap-4', className)}>
         {piecesOfAPage(surface.blocks).map((piece, at) =>
-          piece.kind === 'section' ? (
-            <PanelCard
-              key={`piece-${at.toString()}`}
-              {...(piece.section.title === undefined ? {} : { title: piece.section.title })}
-              isFlush
-            >
-              <PluginBlockList blocks={piece.section.children} isFlush {...shared} />
-            </PanelCard>
+          piece.kind === 'section' && piece.section.title !== undefined ? (
+            <Section key={`piece-${at.toString()}`} title={piece.section.title}>
+              <PluginBlockList blocks={piece.section.children} {...shared} />
+            </Section>
+          ) : piece.kind === 'section' ? (
+            <Card key={`piece-${at.toString()}`} look="well" padding="sm">
+              <PluginBlockList blocks={piece.section.children} {...shared} />
+            </Card>
           ) : piece.blocks.every((block) => block.type === 'text') ? (
             <PluginBlockList key={`piece-${at.toString()}`} blocks={piece.blocks} {...shared} />
           ) : (
-            <PanelCard key={`piece-${at.toString()}`} isFlush>
-              <PluginBlockList blocks={piece.blocks} isFlush {...shared} />
-            </PanelCard>
+            <Card key={`piece-${at.toString()}`} look="well" padding="sm">
+              <PluginBlockList blocks={piece.blocks} {...shared} />
+            </Card>
           ),
         )}
       </div>

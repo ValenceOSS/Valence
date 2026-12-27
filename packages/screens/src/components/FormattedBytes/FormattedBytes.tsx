@@ -1,4 +1,4 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { sizeOfBytes } from '@ValenceCore/functions/sizeOfBytes';
 import type { FormattedBytesProps } from './FormattedBytes.types';
 

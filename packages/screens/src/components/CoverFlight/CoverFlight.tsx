@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { liquidSpring } from '@ValenceUI/animations/reveal';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
 import { endCoverFlight, readCoverFlight, useCoverFlight } from '@ValenceScreens/music/coverFlight';
 
 const GIVE_UP_AFTER_MS = 400;

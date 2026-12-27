@@ -1,89 +1,84 @@
-import { useId } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
 import { glyphFor } from '@ValenceSDK/surface/glyphFor';
 import { PLUGIN_ICONS } from '@ValenceScreens/components/PluginSurface/PLUGIN_ICONS';
 import type { PluginRowProps } from './PluginRow.types';
 
 /**
- * One line of a plugin's page: a picture or an icon, what it is and a line about it, a badge at the
- * end, and pressable where the plugin gave it something to do. Where the plugin named what that
- * is, such as disconnecting an account, the row stays still and a small button saying so sits at
- * its end instead.
+ * One line of a plugin's page, as a labs ListRow: a picture or an icon, what it is and a line about
+ * it, a badge at the end, and a button where the plugin gave it something to do. Where the plugin
+ * named what that is, such as disconnecting an account, the button says so; otherwise it is a quiet
+ * arrow named by the row, so each row has one thing to press.
  *
  * @param pluginId - The plugin that drew it.
  * @param row - The row.
- * @param onAct - Told the row was pressed.
+ * @param onAct - Told the row's button was pressed.
  * @param isActing - Whether the plugin is still answering the last press.
  */
 const PluginRow = ({ pluginId, row, onAct, isActing }: PluginRowProps) => {
-  const labelId = useId();
-  const inside = (
-    <span className="flex w-full min-w-0 items-center gap-3 px-4 py-3 text-start">
-      {row.image === undefined ? (
-        row.icon === undefined ? null : (
-          <Icon of={glyphFor(PLUGIN_ICONS, row.icon)} size={18} tone="muted" className="shrink-0" />
-        )
-      ) : (
-        <img
-          src={pluginImageUrl(pluginId, row.image)}
-          alt=""
-          loading="lazy"
-          className="size-10 shrink-0 rounded-md object-cover"
-        />
-      )}
+  const { action } = row;
 
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span id={labelId} className="truncate text-sm font-medium text-text">
-          {row.label}
-        </span>
+  const hasEnd = row.badge !== undefined || action !== undefined;
 
-        {row.detail === undefined ? null : (
-          <span className="truncate text-xs text-text-muted">{row.detail}</span>
-        )}
-      </span>
-
-      {row.badge === undefined ? null : <Badge size="sm">{row.badge}</Badge>}
-    </span>
-  );
-
-  const action = row.action;
-
-  if (action !== undefined && row.actionLabel !== undefined) {
-    return (
-      <div className="flex items-center pe-4">
-        {inside}
-
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={isActing}
-          aria-describedby={labelId}
-          onClick={() => {
-            onAct(action);
-          }}
-        >
-          {row.actionLabel}
-        </Button>
-      </div>
-    );
-  }
-
-  return action === undefined ? (
-    <div className="flex">{inside}</div>
-  ) : (
-    <Button
-      variant="row"
-      size="none"
-      disabled={isActing}
-      onClick={() => {
-        onAct(action);
-      }}
+  return (
+    <ListRow
+      inline
+      title={row.label}
+      {...(row.detail === undefined ? {} : { description: row.detail })}
+      {...(row.image === undefined
+        ? row.icon === undefined
+          ? {}
+          : { icon: glyphFor(PLUGIN_ICONS, row.icon) }
+        : {
+            media: (
+              <img
+                src={pluginImageUrl(pluginId, row.image)}
+                alt=""
+                loading="lazy"
+                className="size-10 rounded-[calc(14px*var(--round))] object-cover"
+              />
+            ),
+          })}
     >
-      {inside}
-    </Button>
+      {hasEnd ? (
+        <>
+          {row.badge === undefined ? null : (
+            <Badge tone="quiet" soft icon={null} size="sm">
+              {row.badge}
+            </Badge>
+          )}
+          {action === undefined ? null : row.actionLabel === undefined ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              shape="pill"
+              icon={ChevronRightIcon}
+              label={row.label}
+              tooltip={false}
+              disabled={isActing}
+              onClick={() => {
+                onAct(action);
+              }}
+            />
+          ) : (
+            <Button
+              variant="secondary"
+              size="sm"
+              shape="pill"
+              disabled={isActing}
+              onClick={() => {
+                onAct(action);
+              }}
+            >
+              {row.actionLabel}
+            </Button>
+          )}
+        </>
+      ) : undefined}
+    </ListRow>
   );
 };
 

@@ -4,11 +4,11 @@ import {
   Download as DownloadFilledIcon,
   HeartPulse as HeartPulseFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Icon } from '@ValenceUI/Icon';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useAdminAttention } from '@ValenceScreens/admin/useAdminAttention';
 import { say } from '@ValenceI18n/say';
@@ -17,7 +17,7 @@ import type { WaitingOnYouProps } from './WaitingOnYou.types';
 type Waiting = {
   id: string;
   panel: string;
-  icon: IconGlyph;
+  icon: Glyph;
   label: string;
   count: number;
   isUrgent: boolean;
@@ -84,13 +84,15 @@ const WaitingOnYou = ({ onOpenPanel }: WaitingOnYouProps) => {
             variant="ghost"
             size="sm"
             label={one.label}
+            aria-label={one.label}
+            tooltip
             onClick={() => {
               onOpenPanel(one.panel);
             }}
             className="gap-1.5 px-2"
           >
             <Icon of={one.icon} size={14} />
-            <Badge size="count" tone={one.isUrgent ? 'danger' : 'bright'}>
+            <Badge size="count" tone={one.isUrgent ? 'error' : 'accent'}>
               <FormattedNumber value={one.count} />
             </Badge>
           </Button>

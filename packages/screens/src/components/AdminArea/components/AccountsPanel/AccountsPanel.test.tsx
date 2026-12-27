@@ -56,6 +56,8 @@ vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
 const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 
 vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notify.worked }));
 
 const mocks = vi.hoisted(() => ({
   fetchRoles: vi.fn(),
@@ -421,7 +423,7 @@ describe('AccountsPanel', () => {
       await user.click(screen.getByRole('button', { name: 'Add' }));
 
       expect(accountMocks.inviteAccount).toHaveBeenCalledWith({ name: 'Alex', lifetimeDays: 7 });
-      expect(await screen.findByText(LINK.url)).toBeInTheDocument();
+      expect(await screen.findByDisplayValue(LINK.url)).toBeInTheDocument();
       expect(notify.worked).toHaveBeenCalledWith('Added Alex.');
     });
 

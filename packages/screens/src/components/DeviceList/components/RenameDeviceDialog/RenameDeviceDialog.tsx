@@ -1,16 +1,15 @@
-import { Icon } from '@ValenceUI/Icon';
-import { X as XIcon } from '@keyline-icons/react/fill';
 import { useEffect } from 'react';
 import { z } from 'zod';
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
 import { DEVICE_WORDS_LONGEST } from '@ValenceContracts/schemas/DeviceIdentity';
-import { Form } from '@ValenceUI/Form';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import type { RenameDeviceDialogProps } from './RenameDeviceDialog.types';
 import { say } from '@ValenceI18n/say';
 
@@ -50,41 +49,43 @@ const RenameDeviceDialog = ({
     }
   }, [isOpen, renamed, reset]);
 
+  const { error, ...name } = form.text('name');
+
   return (
     <Dialog
       label={say('screens.accountArea.deviceList.renameThisDevice')}
-      isOpen={isOpen}
-      onClose={onClose}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle title={say('screens.accountArea.deviceList.renameThisDevice')}>
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={onClose}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+      <DialogHeader closeLabel={say('common.close')}>
+        <DialogTitle>{say('screens.accountArea.deviceList.renameThisDevice')}</DialogTitle>
+      </DialogHeader>
 
       <Form
-        label={say('screens.accountArea.deviceList.renameThisDevice')}
+        aria-label={say('screens.accountArea.deviceList.renameThisDevice')}
+        noValidate
+        className="contents"
         onSubmit={form.submit}
-        isDialog
       >
         <DialogContent>
-          <div className="flex flex-col gap-2">
-            <TextField
-              label={say('common.name')}
-              {...form.text('name')}
-              placeholder={ownName}
-              hasFocusOnMount
-            />
-
-            <p className="text-xs text-text-muted">
-              {say('screens.accountArea.deviceList.leaveItEmptyToGoBack', { name: ownName })}
-            </p>
-          </div>
+          <Field
+            label={say('common.name')}
+            description={say('screens.accountArea.deviceList.leaveItEmptyToGoBack', {
+              name: ownName,
+            })}
+            {...(error === undefined ? {} : { error })}
+          >
+            <Input {...name} placeholder={ownName} autoFocus />
+          </Field>
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ onChoose: onClose }}
-          confirm={{ label: say('common.save'), isSubmit: true, isLoading: form.isSubmitting }}
+          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          confirm={{ label: say('common.save'), submit: true, loading: form.isSubmitting }}
         />
       </Form>
     </Dialog>

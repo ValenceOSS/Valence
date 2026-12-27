@@ -126,6 +126,7 @@ const createMemoryProfileService = (
         showsSeasonalRows: request.showsSeasonalRows ?? held.profile.showsSeasonalRows,
         skipsIntros: request.skipsIntros ?? held.profile.skipsIntros,
         language: request.language === undefined ? held.profile.language : request.language,
+        ...(request.look === undefined ? {} : { look: request.look }),
         updatedAt: stamp(),
       };
 

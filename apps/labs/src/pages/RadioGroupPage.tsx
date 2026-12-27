@@ -1,5 +1,7 @@
 import { Monitor, Smartphone, Tv } from '@keyline-icons/react';
 import { useState } from 'react';
+import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { AvatarBorder } from '@ValenceLabs/core/components/AvatarBorder/AvatarBorder';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
@@ -78,6 +80,36 @@ const RadioGroupPage = () => {
         </Demo>
       </Section>
       <Section
+        title="Cards"
+        note="cards draws each option as a square picture over its name, in a grid that fills its width: for choices that are best seen, like a font, a filter or a style. The chosen card is ringed in the text colour."
+      >
+        <Demo title="Font" wide>
+          <RadioGroup look="cards" label="Font" defaultValue="Inter">
+            {[
+              ['Inter', 'Inter, sans-serif', 600],
+              ['Georgia', 'Georgia, serif', 700],
+              ['Mono', 'ui-monospace, monospace', 500],
+              ['Cursive', 'cursive', 400],
+              ['System', 'system-ui', 800],
+            ].map(([name, family, weight]) => (
+              <Radio
+                key={String(name)}
+                value={String(name)}
+                label={String(name)}
+                picture={
+                  <span
+                    className="grid place-items-center text-2xl"
+                    style={{ fontFamily: String(family), fontWeight: Number(weight) }}
+                  >
+                    Gg
+                  </span>
+                }
+              />
+            ))}
+          </RadioGroup>
+        </Demo>
+      </Section>
+      <Section
         title="Swatches"
         note="swatches draws each option as its colour, ringed when chosen; each still says its name to screen readers and on hover."
       >
@@ -101,6 +133,28 @@ const RadioGroupPage = () => {
             ))}
           </RadioGroup>
         </Demo>
+        <Demo title="Pictures" wide>
+          <RadioGroup label="Border" look="pictures" defaultValue="glow" className="max-w-xs">
+            {(['ring', 'gradient', 'glow', 'dashed', 'double'] as const).map((kind) => (
+              <Radio
+                key={kind}
+                value={kind}
+                label={kind[0]?.toUpperCase() + kind.slice(1)}
+                picture={
+                  <AvatarBorder kind={kind} colour="#e86a85" to="#8b5ce8" className="size-14">
+                    <Avatar
+                      name="Marques"
+                      src="/art/interstellar-poster-w640.webp"
+                      size="lg"
+                      className="size-full"
+                    />
+                  </AvatarBorder>
+                }
+              />
+            ))}
+          </RadioGroup>
+        </Demo>
+
         <Demo title="In a form">
           <Form onFormSubmit={(v) => setSent(String(v.speed))}>
             <Field

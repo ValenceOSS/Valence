@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -42,7 +42,7 @@ describe('PluginRow', () => {
     expect(document.querySelector('img')?.getAttribute('src')).toBe('/api/plugins/p/assets/f.png');
   });
 
-  it('stays still and puts a button saying what it does at its end, where the plugin named it', async () => {
+  it('puts a button saying what it does at its end, where the plugin named it, under the row’s name', async () => {
     const onAct = vi.fn();
 
     renderInAnAddress(
@@ -61,9 +61,11 @@ describe('PluginRow', () => {
     );
 
     expect(screen.getAllByRole('button')).toHaveLength(1);
-    expect(screen.getByRole('button', { name: 'Disconnect' })).toHaveAccessibleDescription(
-      'AniList',
-    );
+    expect(
+      within(screen.getByRole('group', { name: 'AniList' })).getByRole('button', {
+        name: 'Disconnect',
+      }),
+    ).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Disconnect' }));
 

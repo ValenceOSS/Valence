@@ -47,7 +47,7 @@ describe('NotificationList', () => {
     draw();
 
     expect(screen.getByRole('heading', { name: 'Notifications' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Today' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Today' })).toBeInTheDocument();
     expect(screen.getByText('Something new to watch')).toBeInTheDocument();
     expect(screen.getByText('Scan finished')).toBeInTheDocument();
     expect(screen.getByText('New')).toBeInTheDocument();
@@ -116,9 +116,9 @@ describe('NotificationList', () => {
     const onToggle = vi.fn();
     const { user } = draw({ push: { isOn: false, onToggle } });
 
-    expect(screen.getByText('Send push notifications to this device')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('switch'));
+    await user.click(
+      screen.getByRole('switch', { name: 'Send push notifications to this device' }),
+    );
 
     expect(onToggle).toHaveBeenCalledTimes(1);
   });

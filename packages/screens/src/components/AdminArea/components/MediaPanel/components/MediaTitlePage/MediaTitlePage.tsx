@@ -9,7 +9,7 @@ import { useMemo, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
-import { TomatoMark } from '@ValenceUI/TomatoMark';
+import { TomatoMark } from '@ValenceScreens/components/TomatoMark/TomatoMark';
 import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
 import { TitleBadges } from '@ValenceScreens/components/TitleBadges/TitleBadges';
@@ -242,12 +242,26 @@ const MediaTitlePage = ({
     enabled: requesting.data?.isEnabled === true,
   });
 
+  const requests = useQuery({
+    ...requestsQueries.mediaRequests(),
+    enabled: title.kind === 'series' && requesting.data?.isEnabled === true,
+  });
+  const showTmdbId = show.data?.tmdbId ?? null;
+  const asked =
+    requests.data?.filter((one) => one.kind === 'series' && one.tmdbId === showTmdbId) ?? null;
+  const showRequest = asked?.find((one) => one.libraryId === title.libraryId) ?? null;
+  const areRequestsRead = requesting.data?.isEnabled === true && asked !== null;
   const seasons = useMemo(
     () =>
       show.data === undefined || show.data === null
         ? []
-        : seasonsOfShow(show.data, paths, localDayOf()),
-    [show.data, paths],
+        : seasonsOfShow(
+            show.data,
+            paths,
+            localDayOf(),
+            areRequestsRead ? { request: showRequest } : null,
+          ),
+    [show.data, paths, areRequestsRead, showRequest],
   );
 
   /**

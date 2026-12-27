@@ -1,7 +1,6 @@
 import { Mail as MailIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { QrCode } from '@ValenceUI/QrCode';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { QrCode } from '@ValenceLabs/core/components/QrCode/QrCode';
 import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
 import { saidWhen } from '@ValenceClient/format/saidWhen';
 import { say } from '@ValenceI18n/say';
@@ -37,8 +36,14 @@ const SetupLinkHandover = ({ link, name, onEmail, isEmailing = false }: SetupLin
       </div>
 
       {onEmail === undefined ? null : (
-        <Button variant="secondary" size="sm" isLoading={isEmailing} onClick={onEmail}>
-          <Icon of={MailIcon} size={15} />
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={MailIcon}
+          morph={false}
+          loading={isEmailing}
+          onClick={onEmail}
+        >
           {say('screens.setupLinkHandover.sendByEmail')}
         </Button>
       )}

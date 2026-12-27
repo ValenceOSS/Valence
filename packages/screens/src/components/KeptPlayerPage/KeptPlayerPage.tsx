@@ -1,7 +1,6 @@
 import { useParams, useRouter } from '@tanstack/react-router';
-import { ArrowLeft as ArrowLeftIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { CloudOff as CloudOffIcon } from '@keyline-icons/react';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
 import { PlayingAKeptFile } from '@ValenceScreens/components/PlayingAKeptFile/PlayingAKeptFile';
 import { say } from '@ValenceI18n/say';
@@ -22,15 +21,13 @@ const KeptPlayerPage = () => {
 
   if (file === null) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-shade px-4">
-        <p className="font-body text-sm text-text-muted">
-          {say('screens.keptPlayerPage.thatIsNotOnThisDevice')}
-        </p>
-
-        <Button variant="ghost" size="sm" onClick={leave}>
-          <Icon of={ArrowLeftIcon} size={16} />
-          {say('common.goBack')}
-        </Button>
+      <main className="flex min-h-screen flex-col items-center justify-center px-4">
+        <EmptyState
+          size="page"
+          icon={CloudOffIcon}
+          title={say('screens.keptPlayerPage.thatIsNotOnThisDevice')}
+          action={{ label: say('common.goBack'), onPress: leave }}
+        />
       </main>
     );
   }

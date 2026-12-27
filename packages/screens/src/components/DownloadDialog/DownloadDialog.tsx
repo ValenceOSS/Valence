@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { judgeFreeSpace } from '@ValenceCore/functions/judgeFreeSpace';
 import {
   askForDownload,
@@ -102,29 +105,32 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
   return (
     <Dialog
       label={say('common.downloadTitle', { title: series?.title ?? media?.title ?? '' })}
-      isOpen={isOpen}
-      onClose={onClose}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        title={say('common.download')}
-        detail={
-          series === null
+      <DialogHeader closeLabel={say('common.close')}>
+        <DialogTitle>{say('common.download')}</DialogTitle>
+        <DialogSubtitle>
+          {series === null
             ? (media?.title ?? '')
             : sayCount('common.titleCountEpisodes', episodes, {
                 title: series.title,
-              })
-        }
-      />
+              })}
+        </DialogSubtitle>
+      </DialogHeader>
 
       <DialogContent>
         {asked.isPending ? (
           <Spinner
-            isCentered
+            center="area"
             label={say('screens.downloadDialog.workingOutWhatThisWouldCost')}
-            size="sm"
           />
         ) : options.length === 0 ? (
-          <p className="px-6 py-8 font-body text-sm text-text-muted">
+          <p className="py-8 text-sm text-muted">
             {say('screens.downloadDialog.nothingCanBePreparedForThis')}
           </p>
         ) : (
@@ -139,14 +145,14 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
         confirm={{
           label:
             series === null
               ? say('screens.downloadDialog.prepareIt')
               : sayCount('screens.downloadDialog.queueCountEpisodes', episodes),
-          isLoading: isAsking,
-          isDisabled: picked === null || verdict === 'willNotFit',
+          loading: isAsking,
+          disabled: picked === null || verdict === 'willNotFit',
           onChoose: () => {
             if (picked === null || (media === null && series === null)) {
               return;
@@ -165,19 +171,19 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
             )
               .then(async (started) => {
                 if (!started) {
-                  notify.failed(say('screens.downloadDialog.thatCouldNotBeStarted'));
+                  failed(say('screens.downloadDialog.thatCouldNotBeStarted'));
 
                   return;
                 }
 
                 await cache.invalidateQueries({ queryKey: downloadQueries.key });
-                notify.worked(say('common.theServerIsPreparingIt'), {
+                worked(say('common.theServerIsPreparingIt'), {
                   description: say('screens.downloadDialog.valenceCanBeClosedInThe'),
                 });
                 onClose();
               })
               .catch(() => {
-                notify.failed(say('screens.downloadDialog.thatCouldNotBeStarted'));
+                failed(say('screens.downloadDialog.thatCouldNotBeStarted'));
               })
               .finally(() => {
                 setIsAsking(false);

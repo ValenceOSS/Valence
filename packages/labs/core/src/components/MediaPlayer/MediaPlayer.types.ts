@@ -12,6 +12,16 @@ type MediaPlayerTimeline = {
   onSeek: (seconds: number) => void;
 };
 
+type MediaPlayerChapter = {
+  start: number;
+  title: string;
+};
+
+type MediaPlayerStretch = {
+  from: number;
+  to: number;
+};
+
 type MediaPlayerProps = {
   label: string;
   src?: string | undefined;
@@ -27,6 +37,19 @@ type MediaPlayerProps = {
   timeline?: MediaPlayerTimeline | null | undefined;
   startsPlaying?: boolean | undefined;
   actions?: ReactNode | undefined;
+  topActions?: ReactNode | undefined;
+  fills?: boolean | undefined;
+  onClose?: (() => void) | undefined;
+  closeLabel?: string | undefined;
+  notice?: ReactNode | undefined;
+  chapters?: readonly MediaPlayerChapter[] | undefined;
+  stretches?: readonly MediaPlayerStretch[] | undefined;
+  preview?: ((seconds: number) => ReactNode) | undefined;
+  captions?: ReactNode | undefined;
+  cue?: ReactNode | undefined;
+  corner?: ReactNode | undefined;
+  panel?: ReactNode | undefined;
+  holdsControls?: boolean | undefined;
   onEnded?: (() => void) | undefined;
   playLabel?: string | undefined;
   pauseLabel?: string | undefined;
@@ -48,4 +71,10 @@ type MediaPlayerProps = {
   className?: string | undefined;
 };
 
-export type { MediaPlayerLive, MediaPlayerProps, MediaPlayerTimeline };
+export type {
+  MediaPlayerChapter,
+  MediaPlayerLive,
+  MediaPlayerProps,
+  MediaPlayerStretch,
+  MediaPlayerTimeline,
+};

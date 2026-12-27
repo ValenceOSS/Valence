@@ -7,11 +7,7 @@ import type { FeatureStageProps } from '@ValenceLanding/components/HomePage/comp
 vi.mock(
   '@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/FeatureStage',
   () => ({
-    FeatureStage: ({ shown, isRunning = false }: FeatureStageProps) => (
-      <p>
-        {shown.title} {isRunning ? 'running' : 'pictured'}
-      </p>
-    ),
+    FeatureStage: ({ shown }: FeatureStageProps) => <p>{shown.title} pictured</p>,
   }),
 );
 
@@ -21,13 +17,13 @@ vi.mock('motion/react', async (actual) => ({
 }));
 
 /**
- * Stands in for a browser on a device of a given kind.
+ * Stands in for a browser whose window is wide, or is not.
  *
- * @param device - Whether its screen is wide, and whether it has a mouse or trackpad.
+ * @param isWide - Whether it is wide.
  */
-const on = (device: { isWide: boolean; hasPointer: boolean }) => {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: query.includes('pointer') ? device.hasPointer : device.isWide,
+const on = (isWide: boolean) => {
+  vi.stubGlobal('matchMedia', () => ({
+    matches: isWide,
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
   }));
@@ -38,26 +34,19 @@ afterEach(() => {
 });
 
 describe('HomeFeatures', () => {
-  it('runs the app in the window on a computer', () => {
-    on({ isWide: true, hasPointer: true });
-    render(<HomeFeatures />);
-
-    expect(screen.getByText('Films and shows running')).toBeInTheDocument();
-  });
-
-  it('shows a picture of every kind on a phone, and runs nothing', () => {
-    on({ isWide: false, hasPointer: false });
-    render(<HomeFeatures />);
-
-    expect(screen.getAllByText(/ pictured$/u)).toHaveLength(7);
-    expect(screen.queryByText(/ running$/u)).toBeNull();
-  });
-
-  it('shows pictures on a tablet as wide as a computer', () => {
-    on({ isWide: true, hasPointer: false });
+  it('holds one window where there is room beside the list', () => {
+    on(true);
     render(<HomeFeatures />);
 
     expect(screen.getByText('Films and shows pictured')).toBeInTheDocument();
+    expect(screen.getAllByText(/ pictured$/u)).toHaveLength(1);
+  });
+
+  it('follows every kind with its window where there is not', () => {
+    on(false);
+    render(<HomeFeatures />);
+
+    expect(screen.getAllByText(/ pictured$/u)).toHaveLength(7);
   });
 
   it('lights the first kind of seven', () => {

@@ -1,9 +1,9 @@
 import { Pause as PauseIcon, Play as PlayIcon } from '@keyline-icons/react/fill';
 import { X as XIcon } from '@keyline-icons/react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { fadeVariants, revealTransition } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { PlayingBars } from '@ValenceScreens/components/PlayingBars/PlayingBars';
@@ -51,14 +51,14 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
         transition={arriving}
         className="pointer-events-none fixed bottom-4 start-4 z-40 pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <div className="valence-card-shell pointer-events-auto">
-          <div className="valence-card-face valence-card-face--raised flex items-center gap-2 p-2 pe-3">
+        <div className="pointer-events-auto rounded-2xl bg-raised shadow-[var(--shadow-raise)] ring-1 ring-border">
+          <div className="flex items-center gap-2 p-2 pe-3">
             <Button
-              variant="bare"
-              size="none"
-              label={say('common.openTitle', { title: shown.title })}
-              hasTooltip={false}
-              className="flex min-w-0 items-center gap-2"
+              variant="plain"
+              morph={false}
+              tooltip={false}
+              aria-label={say('common.openTitle', { title: shown.title })}
+              className="flex h-auto min-w-0 items-center gap-2 p-0"
               onClick={onOpen}
             >
               <MusicArtwork
@@ -71,7 +71,7 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
                 <span className="max-w-36 truncate text-[0.8125rem] font-semibold text-text">
                   {shown.title}
                 </span>
-                <span className="max-w-36 truncate text-xs text-text-muted">
+                <span className="max-w-36 truncate text-xs text-muted">
                   {shown.artists.map((artist) => artist.name).join(', ')}
                 </span>
               </span>
@@ -82,23 +82,21 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
             <Button
               variant="ghost"
               size="sm"
-              isIconOnly
+              shape="pill"
+              icon={shown.isPlaying ? PauseIcon : PlayIcon}
               label={shown.isPlaying ? say('common.pause') : say('common.play')}
               onClick={onTogglePlay}
-            >
-              <Icon of={shown.isPlaying ? PauseIcon : PlayIcon} size={16} />
-            </Button>
+            />
 
             {onClose === null ? null : (
               <Button
                 variant="ghost"
                 size="sm"
-                isIconOnly
+                shape="pill"
+                icon={XIcon}
                 label={say('screens.musicMiniPlayer.stopAndClose')}
                 onClick={onClose}
-              >
-                <Icon of={XIcon} size={16} />
-              </Button>
+              />
             )}
           </div>
         </div>

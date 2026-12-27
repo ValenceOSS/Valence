@@ -130,7 +130,7 @@ describe('DownloadDialog', () => {
     renderInAnAddress(<DownloadDialog media={MEDIA} onClose={vi.fn()} />);
 
     expect(await screen.findByText('bigger than the original')).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: /720p/ })).toBeDisabled();
+    expect(screen.getByRole('radio', { name: /720p/ })).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('says plainly when the device would have to convert it first', async () => {

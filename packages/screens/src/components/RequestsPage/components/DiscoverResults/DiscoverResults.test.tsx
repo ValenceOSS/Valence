@@ -50,7 +50,7 @@ describe('DiscoverResults', () => {
     expect(screen.getByRole('heading', { name: 'Books' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Shows' })).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /Dune2021/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Dune, 2021/ }));
 
     expect(onAsk).toHaveBeenCalledWith('film:438631');
   });

@@ -1,6 +1,6 @@
-import { cn } from '@ValenceUI/cn';
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { Icon } from '@ValenceUI/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { BrandGlyph } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { IconTileProps } from './IconTile.types';
 
 /**
@@ -18,7 +18,7 @@ const IconTile = ({ of, colour }: IconTileProps) => (
     aria-hidden
     className={cn(
       'flex size-9 shrink-0 items-center justify-center rounded-lg',
-      colour === null ? 'bg-[var(--surface-active)] text-text-muted' : '',
+      colour === null ? 'bg-wash-hover text-muted' : '',
     )}
     style={
       colour === null

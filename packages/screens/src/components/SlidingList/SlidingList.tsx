@@ -1,9 +1,9 @@
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
+import { useRef, useState } from 'react';
+import { useGlide } from '@ValenceLabs/core/components/Sidebar/useGlide';
 import type { SlidingListProps } from './SlidingList.types';
 
 /**
- * A list of rows inside a dialog's panel — episodes, chapters — with one highlight that slides from
+ * A list of rows inside a dialog's panel — episodes, chapters — with one highlight that glides from
  * row to row under the pointer, as a menu's does, rather than each row lighting on its own. Rows are
  * parted by a hairline that spans exactly as wide as the highlight, so the highlight sits flush with
  * the lines around it, and their content lines up with the panel's heading.
@@ -14,32 +14,46 @@ import type { SlidingListProps } from './SlidingList.types';
  * @param label - What the list is, for somebody who cannot see it.
  */
 const SlidingList = <Item,>({ items, keyOf, renderItem, label }: SlidingListProps<Item>) => {
-  const { containerRef, rect, follow, clear } = useSlidingHighlight();
+  const list = useRef<HTMLUListElement>(null);
+  const [lit, setLit] = useState<string | null>(null);
+  const { mark } = useGlide(list, lit ?? '');
 
   return (
-    <div
-      ref={containerRef}
-      className="relative -mx-2"
-      onPointerMove={follow}
-      onPointerLeave={clear}
-    >
-      <HoverHighlight rect={rect} radius="card" />
+    <ul
+      ref={list}
+      {...(label === undefined ? {} : { 'aria-label': label })}
+      className="relative -mx-2 flex flex-col"
+      onPointerMove={(event) => {
+        const item =
+          event.target instanceof Element ? event.target.closest('[data-highlight]') : null;
 
-      <ul
-        {...(label === undefined ? {} : { 'aria-label': label })}
-        className="relative flex flex-col"
-      >
-        {items.map((item) => (
+        setLit(item?.getAttribute('data-highlight') ?? null);
+      }}
+      onPointerLeave={() => {
+        setLit(null);
+      }}
+    >
+      {items.map((item) => {
+        const key = keyOf(item);
+
+        return (
           <li
-            key={keyOf(item)}
-            data-highlight={keyOf(item)}
-            className="relative px-2 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-[var(--surface-line)]"
+            key={key}
+            data-highlight={key}
+            className="relative px-2 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border"
           >
-            {renderItem(item)}
+            {lit === key ? (
+              <span
+                ref={mark}
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rounded-[calc(20px*var(--round))] bg-wash transition-opacity duration-150 starting:opacity-0 motion-reduce:transition-none"
+              />
+            ) : null}
+            <div className="relative">{renderItem(item)}</div>
           </li>
-        ))}
-      </ul>
-    </div>
+        );
+      })}
+    </ul>
   );
 };
 

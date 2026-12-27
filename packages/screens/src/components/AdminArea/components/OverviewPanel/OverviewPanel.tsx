@@ -1,5 +1,5 @@
 import { namesOfSession } from '@ValenceScreens/devices/namesOfSession';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { DashboardRegion } from '@ValenceScreens/components/DashboardRegion/DashboardRegion';
 import { WhatsNewCard } from '@ValenceScreens/components/AdminArea/components/WhatsNewCard/WhatsNewCard';
 import { MostWatchedList } from '@ValenceScreens/components/AdminArea/components/MostWatchedList/MostWatchedList';
@@ -14,16 +14,19 @@ import {
 } from '@keyline-icons/react/fill';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Badge } from '@ValenceUI/Badge';
-import { DataTable } from '@ValenceUI/DataTable';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
 import { describeLogTime } from '@ValenceClient/admin/describeLogTime';
 import type { LogRecord } from '@ValenceContracts/schemas/Log';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { measureStorage } from '@ValenceClient/admin/fetchAdmin';
 import type { ActiveSession, Monitor } from '@ValenceClient/admin/fetchAdmin';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { RefreshCw as RefreshIcon } from '@keyline-icons/react';
 import type { Library } from '@ValenceContracts/schemas/Library';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { LogLevelBadge } from '@ValenceScreens/components/LogLevelBadge/LogLevelBadge';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
@@ -41,6 +44,7 @@ import type { OverviewReading } from './OverviewReading.types';
 import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
 import { useTicking } from '@ValenceScreens/clock/useTicking';
 import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
+import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
 import { say } from '@ValenceI18n/say';
 
 const RECENT_LOGS_EVERY_MS = 10_000;
@@ -78,6 +82,7 @@ const OverviewPanel = ({
 }: OverviewPanelProps) => {
   const week = useStatistics('week');
   const [loadRange, setLoadRange] = useState<LoadRange>('7d');
+  const [isCounting, setIsCounting] = useState(false);
   const own = libraries.filter((library) => (library.linkedServerId ?? null) === null);
 
   const askedLoadHistory = useQuery({
@@ -113,138 +118,146 @@ const OverviewPanel = ({
     refetchInterval: DOWNLOADS_EVERY_MS,
   });
 
-  const logColumns: DataTableColumn<LogRecord>[] = [
-    {
-      id: 'time',
-      header: say('common.time'),
-      accessorFn: (record) => record.atMs,
-      cell: ({ row }) => (
-        <span className="font-mono text-xs tabular-nums text-text-muted">
-          {describeLogTime(row.original.atMs)}
-        </span>
-      ),
-    },
-    {
-      id: 'level',
-      meta: { hidesOnPhones: true },
-      header: say('screens.logDetailDialog.level'),
-      accessorFn: (record) => record.level,
-      cell: ({ row }) => <LogLevelBadge level={row.original.level} />,
-    },
-    {
-      id: 'source',
-      meta: { hidesOnPhones: true },
-      header: say('common.source'),
-      accessorFn: (record) => record.source,
-      cell: ({ getValue }) => (
-        <span className="font-mono text-xs text-text-muted">{String(getValue())}</span>
-      ),
-    },
-    {
-      id: 'message',
-      header: say('screens.adminArea.sessionCard.message'),
-      accessorFn: (record) => record.message,
-      cell: ({ getValue }) => (
-        <span className="block truncate font-mono text-xs text-text">{String(getValue())}</span>
-      ),
-    },
-  ];
+  const logColumns = useMemo(
+    (): DataTableColumn<LogRecord>[] => [
+      {
+        id: 'time',
+        header: say('common.time'),
+        accessorFn: (record) => record.atMs,
+        cell: ({ row }) => (
+          <span className="font-mono text-xs tabular-nums text-muted">
+            {describeLogTime(row.original.atMs)}
+          </span>
+        ),
+      },
+      {
+        id: 'level',
+        meta: { hidesOnPhones: true },
+        header: say('screens.logDetailDialog.level'),
+        accessorFn: (record) => record.level,
+        cell: ({ row }) => <LogLevelBadge level={row.original.level} />,
+      },
+      {
+        id: 'source',
+        meta: { hidesOnPhones: true },
+        header: say('common.source'),
+        accessorFn: (record) => record.source,
+        cell: ({ getValue }) => (
+          <span className="font-mono text-xs text-muted">{String(getValue())}</span>
+        ),
+      },
+      {
+        id: 'message',
+        header: say('screens.adminArea.sessionCard.message'),
+        accessorFn: (record) => record.message,
+        cell: ({ getValue }) => (
+          <span className="block truncate font-mono text-xs text-text">{String(getValue())}</span>
+        ),
+      },
+    ],
+    [],
+  );
 
-  const sessionColumns: DataTableColumn<ActiveSession>[] = [
-    {
-      id: 'title',
-      header: say('screens.adminArea.overviewPanel.whatIsOn'),
-      accessorFn: (session) =>
-        session.playback?.mediaTitle ??
-        session.listening?.title ??
-        session.bookListening?.title ??
-        session.reading?.title ??
-        '',
-      cell: ({ getValue }) => <span className="truncate text-text">{String(getValue())}</span>,
-    },
-    {
-      id: 'who',
-      header: say('screens.adminArea.overviewPanel.whoAndWhere'),
-      accessorFn: (session) => `${nameOfSession(session)} · ${namesOfSession(session).device}`,
-      cell: ({ getValue }) => (
-        <span className="truncate text-text-muted">{String(getValue())}</span>
-      ),
-    },
-    {
-      id: 'delivery',
-      header: say('screens.adminArea.overviewPanel.how'),
-      accessorFn: (session) =>
-        session.reading !== null && session.bookListening === null
-          ? say('common.reading')
-          : session.playback?.mode === 'transcode' || session.listening?.delivery === 'encoded'
-            ? say('common.transcode')
-            : say('common.direct'),
-      cell: ({ getValue }) => <Badge size="sm">{String(getValue())}</Badge>,
-    },
-  ];
+  const sessionColumns = useMemo(
+    (): DataTableColumn<ActiveSession>[] => [
+      {
+        id: 'title',
+        header: say('screens.adminArea.overviewPanel.whatIsOn'),
+        accessorFn: (session) =>
+          session.playback?.mediaTitle ??
+          session.listening?.title ??
+          session.bookListening?.title ??
+          session.reading?.title ??
+          '',
+        cell: ({ getValue }) => <span className="truncate text-text">{String(getValue())}</span>,
+      },
+      {
+        id: 'who',
+        header: say('screens.adminArea.overviewPanel.whoAndWhere'),
+        accessorFn: (session) => `${nameOfSession(session)} · ${namesOfSession(session).device}`,
+        cell: ({ getValue }) => <span className="truncate text-muted">{String(getValue())}</span>,
+      },
+      {
+        id: 'delivery',
+        header: say('screens.adminArea.overviewPanel.how'),
+        accessorFn: (session) =>
+          session.reading !== null && session.bookListening === null
+            ? say('common.reading')
+            : session.playback?.mode === 'transcode' || session.listening?.delivery === 'encoded'
+              ? say('common.transcode')
+              : say('common.direct'),
+        cell: ({ getValue }) => <Badge size="sm">{String(getValue())}</Badge>,
+      },
+    ],
+    [],
+  );
 
-  const jobColumns: DataTableColumn<RunningJob>[] = [
-    {
-      id: 'subject',
-      header: say('screens.adminArea.overviewPanel.whatIsOn'),
-      accessorFn: (job) => job.subject,
-      cell: ({ getValue }) => <span className="truncate text-text">{String(getValue())}</span>,
-    },
-    {
-      id: 'kind',
-      header: say('screens.adminArea.overviewPanel.kindOfWork'),
-      accessorFn: (job) => describeQueueKind(job.kind),
-      cell: ({ getValue }) => (
-        <span className="truncate text-text-muted">{String(getValue())}</span>
-      ),
-    },
-    {
-      id: 'status',
-      header: say('screens.adminArea.overviewPanel.how'),
-      accessorFn: () => describeJobStatus('running').label,
-      cell: () => (
-        <Badge size="sm" tone={describeJobStatus('running').tone}>
-          {describeJobStatus('running').label}
-        </Badge>
-      ),
-    },
-  ];
+  const jobColumns = useMemo(
+    (): DataTableColumn<RunningJob>[] => [
+      {
+        id: 'subject',
+        header: say('screens.adminArea.overviewPanel.whatIsOn'),
+        accessorFn: (job) => job.subject,
+        cell: ({ getValue }) => <span className="truncate text-text">{String(getValue())}</span>,
+      },
+      {
+        id: 'kind',
+        header: say('screens.adminArea.overviewPanel.kindOfWork'),
+        accessorFn: (job) => describeQueueKind(job.kind),
+        cell: ({ getValue }) => <span className="truncate text-muted">{String(getValue())}</span>,
+      },
+      {
+        id: 'status',
+        header: say('screens.adminArea.overviewPanel.how'),
+        accessorFn: () => describeJobStatus('running').label,
+        cell: () => (
+          <Badge size="sm" tone={STATUS_BADGE_TONES[describeJobStatus('running').tone]}>
+            {describeJobStatus('running').label}
+          </Badge>
+        ),
+      },
+    ],
+    [],
+  );
 
-  const libraryColumns: DataTableColumn<Library>[] = [
-    {
-      id: 'name',
-      header: say('common.name'),
-      accessorFn: (library) => library.name,
-      cell: ({ row }) => (
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="truncate text-text">{row.original.name}</span>
-          {LIBRARY_KIND_NAMES[row.original.kind].label.toLowerCase() ===
-          row.original.name.toLowerCase() ? null : (
-            <span className="shrink-0 text-xs text-text-muted">
-              {LIBRARY_KIND_NAMES[row.original.kind].label}
-            </span>
-          )}
-        </span>
-      ),
-    },
-    {
-      id: 'scanned',
-      meta: { hidesOnPhones: true },
-      header: say('screens.adminArea.librariesPanel.lastRead'),
-      accessorFn: (library) => describeSince(library.lastScannedAt, now),
-      cell: ({ getValue }) => <span className="text-text-muted">{String(getValue())}</span>,
-    },
-    {
-      id: 'items',
-      header: say('common.items'),
-      accessorFn: (library) => library.itemCount,
-      cell: ({ row }) => (
-        <span className="tabular-nums text-text-muted">
-          <FormattedNumber value={row.original.itemCount} />
-        </span>
-      ),
-    },
-  ];
+  const libraryColumns = useMemo(
+    (): DataTableColumn<Library>[] => [
+      {
+        id: 'name',
+        header: say('common.name'),
+        accessorFn: (library) => library.name,
+        cell: ({ row }) => (
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="truncate text-text">{row.original.name}</span>
+            {LIBRARY_KIND_NAMES[row.original.kind].label.toLowerCase() ===
+            row.original.name.toLowerCase() ? null : (
+              <span className="shrink-0 text-xs text-muted">
+                {LIBRARY_KIND_NAMES[row.original.kind].label}
+              </span>
+            )}
+          </span>
+        ),
+      },
+      {
+        id: 'scanned',
+        meta: { hidesOnPhones: true },
+        header: say('screens.adminArea.librariesPanel.lastRead'),
+        accessorFn: (library) => describeSince(library.lastScannedAt, now),
+        cell: ({ getValue }) => <span className="text-muted">{String(getValue())}</span>,
+      },
+      {
+        id: 'items',
+        header: say('common.items'),
+        accessorFn: (library) => library.itemCount,
+        cell: ({ row }) => (
+          <span className="tabular-nums text-muted">
+            <FormattedNumber value={row.original.itemCount} />
+          </span>
+        ),
+      },
+    ],
+    [now],
+  );
 
   return (
     <div className="flex flex-col gap-4">
@@ -262,14 +275,36 @@ const OverviewPanel = ({
 
         <DashboardRegion
           title={say('screens.adminArea.overviewPanel.diskUsage')}
-          action={say('common.manage')}
-          onAction={() => {
-            onOpenPanel('libraries');
-          }}
+          actions={
+            <>
+              <Button
+                variant="ghost"
+                size="xs"
+                icon={RefreshIcon}
+                label={say('screens.adminArea.overviewPanel.diskUsageCard.rescan')}
+                loading={isCounting}
+                onClick={() => {
+                  setIsCounting(true);
+                  void measureStorage().finally(() => {
+                    setIsCounting(false);
+                  });
+                }}
+              />
+              <Button
+                variant="secondary"
+                size="xs"
+                onClick={() => {
+                  onOpenPanel('libraries');
+                }}
+              >
+                {say('common.manage')}
+              </Button>
+            </>
+          }
           className="sm:col-span-2 lg:col-span-2"
         >
           {stillReading.libraries ? (
-            <Spinner isCentered size="sm" label={say('common.readingTheLibraries')} />
+            <Spinner center="area" size="sm" label={say('common.readingTheLibraries')} />
           ) : (
             <DiskUsageCard
               disks={monitor?.resources.disks ?? []}
@@ -292,11 +327,11 @@ const OverviewPanel = ({
           }}
         >
           {stillReading.sessions ? (
-            <Spinner isCentered size="sm" label={say('common.loading')} />
+            <Spinner center="area" size="sm" label={say('common.loading')} />
           ) : watching.length === 0 ? (
-            <NothingHere
-              isCompact
-              of={TvIcon}
+            <EmptyState
+              size="compact"
+              icon={TvIcon}
               title={say('screens.adminArea.overviewPanel.nobodyIsWatchingListeningOrReading')}
             />
           ) : (
@@ -319,11 +354,11 @@ const OverviewPanel = ({
           }}
         >
           {stillReading.monitor ? (
-            <Spinner isCentered size="sm" label={say('common.loading')} />
+            <Spinner center="area" size="sm" label={say('common.loading')} />
           ) : running.length === 0 ? (
-            <NothingHere
-              isCompact
-              of={ClockIcon}
+            <EmptyState
+              size="compact"
+              icon={ClockIcon}
               title={say('screens.adminArea.overviewPanel.nothingIsRunning')}
               {...(waiting === 0
                 ? {}
@@ -354,9 +389,9 @@ const OverviewPanel = ({
           }}
         >
           {stillReading.libraries ? (
-            <Spinner isCentered size="sm" label={say('common.readingTheLibraries')} />
+            <Spinner center="area" size="sm" label={say('common.readingTheLibraries')} />
           ) : own.length === 0 ? (
-            <NothingHere isCompact of={FolderIcon} title={say('common.noLibrariesYet')} />
+            <EmptyState size="compact" icon={FolderIcon} title={say('common.noLibrariesYet')} />
           ) : (
             <DataTable
               label={say('common.libraries')}
@@ -384,12 +419,12 @@ const OverviewPanel = ({
           className="sm:col-span-1 lg:col-span-1"
         >
           {week.isLoadingError ? (
-            <p className="text-sm text-text-muted">
+            <p className="text-sm text-muted">
               {say('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
             </p>
           ) : week.isPending ? (
             <Spinner
-              isCentered
+              center="area"
               size="sm"
               label={say('screens.adminArea.statisticsPanel.readingTheStatistics')}
             />
@@ -407,12 +442,12 @@ const OverviewPanel = ({
           className="sm:col-span-1 lg:col-span-1"
         >
           {week.isLoadingError ? (
-            <p className="text-sm text-text-muted">
+            <p className="text-sm text-muted">
               {say('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
             </p>
           ) : week.isPending ? (
             <Spinner
-              isCentered
+              center="area"
               size="sm"
               label={say('screens.adminArea.statisticsPanel.readingTheStatistics')}
             />
@@ -473,15 +508,15 @@ const OverviewPanel = ({
           className="sm:col-span-2 lg:col-span-2"
         >
           {recentLogs.isLoadingError ? (
-            <p className="p-4 text-sm text-text-muted">
+            <p className="p-4 text-sm text-muted">
               {say('screens.adminArea.overviewPanel.theLogsCouldNotBeRead')}
             </p>
           ) : recentLogs.isPending ? (
-            <Spinner isCentered size="sm" label={say('common.loading')} />
+            <Spinner center="area" size="sm" label={say('common.loading')} />
           ) : recentLogs.data.records.length === 0 ? (
-            <NothingHere
-              isCompact
-              of={TerminalIcon}
+            <EmptyState
+              size="compact"
+              icon={TerminalIcon}
               title={say('screens.observabilityPage.logExplorer.noLogLinesMatchThis')}
             />
           ) : (
@@ -490,7 +525,7 @@ const OverviewPanel = ({
               columns={logColumns}
               rows={recentLogs.data.records}
               getRowId={(record) => record.id}
-              height="parent"
+              height="fill"
             />
           )}
         </DashboardRegion>

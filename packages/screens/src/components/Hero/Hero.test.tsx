@@ -3,6 +3,8 @@ import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { coverPage, forgetPageCovers } from '@ValenceUI/pageCover';
+import { coverPage as coverPageWithLabs } from '@ValenceLabs/core/functions/coverPage';
+import { forgetPageCovers as forgetLabsPageCovers } from '@ValenceLabs/core/functions/forgetPageCovers';
 import { MotionConfig } from 'motion/react';
 import { Hero } from './Hero';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
@@ -89,6 +91,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.useRealTimers();
   forgetPageCovers();
+  forgetLabsPageCovers();
 });
 
 /**
@@ -211,6 +214,14 @@ describe('Hero', () => {
     expect(previewMock).toHaveBeenCalledWith(expect.objectContaining({ isHeld: true }));
   });
 
+  it('holds the featured clip still while a labs dialog stands over the page', () => {
+    coverPageWithLabs();
+
+    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
+
+    expect(previewMock).toHaveBeenCalledWith(expect.objectContaining({ isHeld: true }));
+  });
+
   it('lets it play on while nothing is', () => {
     renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
 
@@ -282,8 +293,8 @@ describe('Hero', () => {
 
     const dots = screen.getByRole('list', { name: 'Featured items' });
 
-    expect(dots.querySelector('[data-slot="page-dots-fill"]')).not.toBeNull();
-    expect(dots.querySelector('.bg-on-scrim')).not.toBeNull();
+    expect(dots.querySelector('[data-filling]')).not.toBeNull();
+    expect(dots).toHaveClass('[--lit:var(--color-white)]');
   });
 
   it('carries on turning after a dot is chosen, rather than stopping there', async () => {

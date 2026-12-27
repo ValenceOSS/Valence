@@ -5,8 +5,8 @@ import { stillPathOf } from '@ValenceLanding/components/HomePage/components/Home
 import type { FeatureStillProps } from './FeatureStill.types';
 
 /**
- * A picture of the app open on a kind of thing Valence does, light or dark as the site is, for
- * wherever the app itself would be too much to run, fetched once the page has come near it.
+ * A picture of the app open on a kind of thing Valence does, light or dark as the site is,
+ * fetched once the page has come near it.
  *
  * @param shown - The kind shown.
  */

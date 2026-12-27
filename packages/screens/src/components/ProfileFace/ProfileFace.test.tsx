@@ -235,13 +235,21 @@ describe('ProfileFace', () => {
     expect(screen.queryByRole('img', { name: 'Has a PIN' })).not.toBeInTheDocument();
   });
 
-  it('marks a kids’ profile’s pram and its PIN in opposite corners, so both have room', () => {
+  it('marks a kids’ profile’s pram beside its PIN, both over the lower right corner', () => {
     render(<ProfileFace profile={{ ...PROFILE, isKids: true, hasPin: true }} showsPin />);
 
     expect(screen.getByRole('img', { name: 'Child profile' }).parentElement).toHaveClass(
-      '-start-[4%]',
+      'end-[26%]',
     );
     expect(screen.getByRole('img', { name: 'Has a PIN' }).parentElement).toHaveClass('-end-[4%]');
+  });
+
+  it('puts a kids’ profile’s pram at the corner itself where there is no PIN to show', () => {
+    render(<ProfileFace profile={{ ...PROFILE, isKids: true }} />);
+
+    expect(screen.getByRole('img', { name: 'Child profile' }).parentElement).toHaveClass(
+      '-end-[4%]',
+    );
   });
 
   it('marks nothing where asked to draw the face alone', () => {

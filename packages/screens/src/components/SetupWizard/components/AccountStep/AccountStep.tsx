@@ -77,7 +77,6 @@ const AccountStep = ({ draft, onChange, onBack, onContinue }: AccountStepProps) 
           onValueChange={change('username')}
           checksAvailability={false}
           autoComplete="username"
-          descriptionPlacement="below"
           {...(shown.username === undefined ? {} : { problem: shown.username })}
         />
 

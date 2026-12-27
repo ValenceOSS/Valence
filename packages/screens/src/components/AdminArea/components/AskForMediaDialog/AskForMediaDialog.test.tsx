@@ -206,10 +206,12 @@ describe('AskForMediaDialog', () => {
     await user.click(await screen.findByRole('button', { name: /Pink Floyd/ }));
 
     expect(screen.getByText('1965 · UK rock band')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Releases' })).toHaveTextContent('Albums');
+    expect(screen.getByRole('combobox', { name: 'Releases' })).toHaveTextContent('Albums');
 
-    await user.click(screen.getByRole('button', { name: 'Releases' }));
-    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Live' }));
+    await user.click(screen.getByRole('combobox', { name: 'Releases' }));
+    await userEvent
+      .setup({ pointerEventsCheck: 0 })
+      .click(await screen.findByRole('option', { name: 'Live' }));
     await user.keyboard('{Escape}');
 
     expect(screen.queryByRole('button', { name: 'Quality' })).not.toBeInTheDocument();

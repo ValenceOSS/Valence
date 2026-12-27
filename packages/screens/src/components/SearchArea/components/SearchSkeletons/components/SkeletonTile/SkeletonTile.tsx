@@ -1,5 +1,5 @@
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { cn } from '@ValenceUI/cn';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { SkeletonTileProps } from './SkeletonTile.types';
 
 /**
@@ -11,8 +11,8 @@ import type { SkeletonTileProps } from './SkeletonTile.types';
 const SkeletonTile = ({ cover, isRound = false }: SkeletonTileProps) => (
   <div className={cn('flex shrink-0 flex-col gap-2', isRound ? 'items-center' : '')}>
     <Skeleton shape={isRound ? 'round' : 'card'} className={cover} />
-    <Skeleton className={cn('h-3.5', isRound ? 'w-20' : 'w-3/4')} />
-    <Skeleton className={cn('h-3', isRound ? 'w-12' : 'w-1/3')} />
+    <Skeleton shape="text" className={cn('h-3.5', isRound ? 'w-20' : 'w-3/4')} />
+    <Skeleton shape="text" className={cn('h-3', isRound ? 'w-12' : 'w-1/3')} />
   </div>
 );
 

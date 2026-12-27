@@ -1,6 +1,6 @@
-import { Spinner } from '@ValenceUI/Spinner';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { RADIO_GENRES } from '@ValenceScreens/music/RADIO_GENRES';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -9,22 +9,23 @@ import {
   Search as SearchIcon,
   Tag as TagIcon,
 } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
 import { StationShelf } from '@ValenceScreens/components/StationShelf/StationShelf';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { regionName } from '@ValenceScreens/live/regionName';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { AddStationDialog } from './components/AddStationDialog/AddStationDialog';
 import { say } from '@ValenceI18n/say';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
+import { MusicMenuButton } from '@ValenceScreens/components/MusicMenuButton/MusicMenuButton';
+import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
 
 const EVERY = '';
+
+const ALL = '*';
 
 const GENRES_FOR_THEM = 3;
 
@@ -103,93 +104,85 @@ const RadioView = () => {
       : regionName(country.toUpperCase());
 
   return (
-    <div className="flex flex-col gap-10 pt-6 pb-12">
-      <header className={`flex flex-col gap-4 ${MUSIC_LANES.page}`}>
-        <h1 className="text-4xl font-bold tracking-tight text-text">
-          {say('screens.mixArtwork.station')}
-        </h1>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <TextField
-            label={say('screens.radio.searchStations')}
-            isLabelHidden
-            isPill
-            type="search"
-            size="md"
-            icon={<Icon of={SearchIcon} size={16} />}
-            placeholder={say('screens.radio.searchStations')}
-            value={query}
-            onValueChange={setQuery}
-            className="w-full sm:w-auto sm:min-w-0 sm:max-w-80 sm:flex-[1_1_14rem]"
-          />
-
-          <div className={cn(JOINED_LOOKS.track, 'min-w-0 shrink')}>
-            <OptionMenu
-              label={say('common.chooseAGenre')}
-              triggerShape="segment"
-              align="start"
-              trigger={
-                <>
-                  <Icon of={TagIcon} size={16} />
-                  {genres.find((one) => one.tag === tag)?.label ??
-                    say('screens.bookLibrary.everyGenre')}
-                </>
-              }
-              groups={[
-                {
-                  name: say('common.genre'),
-                  options: [
-                    { id: EVERY, label: say('screens.bookLibrary.everyGenre') },
-                    ...genres.map((one) => ({ id: one.tag, label: one.label })),
-                  ],
-                  selectedId: tag,
-                  onSelect: setTag,
-                },
-              ]}
-            />
-            <OptionMenu
-              label={say('screens.radio.chooseACountry')}
-              triggerShape="segment"
-              align="start"
-              trigger={
-                <>
-                  <Icon of={GlobeIcon} size={16} />
-                  {countryName ?? say('screens.radio.everyCountry')}
-                </>
-              }
-              groups={[
-                {
-                  name: say('screens.adminArea.settingsPanel.country'),
-                  options: [
-                    { id: EVERY, label: say('screens.radio.everyCountry') },
-                    ...countries
-                      .map((one) => ({ id: one.code, label: regionName(one.code.toUpperCase()) }))
-                      .sort((one, other) => one.label.localeCompare(other.label)),
-                  ],
-                  selectedId: country,
-                  onSelect: setPicked,
-                },
-              ]}
-            />
-          </div>
-
+    <div className="flex flex-col gap-8 pb-12">
+      <MusicTopBar
+        end={
           <Button
             variant="secondary"
-            size="md"
-            className="ms-auto shrink-0"
+            size="sm"
+            icon={PlusIcon}
             onClick={() => {
               setIsAdding(true);
             }}
           >
             {say('screens.radio.addStation')}
-            <Icon of={PlusIcon} size={16} />
           </Button>
-        </div>
-      </header>
+        }
+      >
+        <Field
+          label={say('screens.radio.searchStations')}
+          hideLabel
+          className="w-full sm:w-64 sm:flex-none"
+        >
+          <Input
+            type="search"
+            size="sm"
+            icon={SearchIcon}
+            placeholder={say('screens.radio.searchStations')}
+            value={query}
+            onValueChange={setQuery}
+          />
+        </Field>
+
+        <ButtonGroup label={say('screens.radio.whichStationsAreShown')} variant="secondary">
+          <MusicMenuButton
+            label={say('common.chooseAGenre')}
+            icon={TagIcon}
+            shows={
+              tag === EVERY
+                ? say('screens.bookLibrary.everyGenre')
+                : (genres.find((one) => one.tag === tag)?.label ?? tag)
+            }
+            choices={[
+              {
+                label: say('common.genre'),
+                value: tag === EVERY ? ALL : tag,
+                options: [
+                  { id: ALL, label: say('screens.bookLibrary.everyGenre') },
+                  ...genres.map((one) => ({ id: one.tag, label: one.label })),
+                ],
+                onChange: (chosen) => {
+                  setTag(chosen === ALL ? EVERY : chosen);
+                },
+              },
+            ]}
+          />
+          <MusicMenuButton
+            label={say('screens.radio.chooseACountry')}
+            icon={GlobeIcon}
+            shows={countryName ?? say('screens.radio.everyCountry')}
+            choices={[
+              {
+                label: say('screens.adminArea.settingsPanel.country'),
+                value: countryName === undefined ? ALL : country,
+                options: [
+                  { id: ALL, label: say('screens.radio.everyCountry') },
+                  ...countries
+                    .map((one) => ({ id: one.code, label: regionName(one.code.toUpperCase()) }))
+                    .sort((one, other) => one.label.localeCompare(other.label)),
+                ],
+                onChange: (chosen) => {
+                  setPicked(chosen === ALL ? EVERY : chosen);
+                },
+              },
+            ]}
+          />
+        </ButtonGroup>
+      </MusicTopBar>
 
       {isSearching ? (
         found.data === undefined && found.isFetching ? (
-          <Spinner isPageCentered label={say('screens.radio.searchingStations')} />
+          <Spinner center="page" label={say('screens.radio.searchingStations')} />
         ) : (
           <StationShelf
             heading={say('screens.radio.stationsFound')}
@@ -198,11 +191,11 @@ const RadioView = () => {
           />
         )
       ) : popular.isPending && mine.isPending ? (
-        <Spinner isPageCentered label={say('screens.radio.readingTheStations')} />
+        <Spinner center="page" label={say('screens.radio.readingTheStations')} />
       ) : popular.isError && rising.isError ? (
-        <CouldNotRead
-          said={say('common.theStationsCouldNotBeRead')}
-          isTryingAgain={popular.isFetching}
+        <ErrorState
+          title={say('common.theStationsCouldNotBeRead')}
+          tryingAgain={popular.isFetching}
           onTryAgain={() => {
             void popular.refetch();
             void rising.refetch();

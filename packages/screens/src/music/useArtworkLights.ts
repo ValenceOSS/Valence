@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import { readLights } from '@ValenceScreens/library/readLights';
-import type { MoodLight } from '@ValenceUI/MoodBackground.types';
+import type { MoodLight } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
 
 const NONE: readonly MoodLight[] = [];
 

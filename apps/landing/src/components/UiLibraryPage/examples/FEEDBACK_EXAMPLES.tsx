@@ -17,11 +17,9 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { StatusMark } from '@ValenceUI/StatusMark';
 import { StatusRing } from '@ValenceUI/StatusRing';
 import { StepTrail } from '@ValenceUI/StepTrail';
-import { TomatoMark } from '@ValenceUI/TomatoMark';
 import { ToneMark } from '@ValenceUI/ToneMark';
 import { WatchedBar } from '@ValenceUI/WatchedBar';
 import { ROLE_COLOURS } from '@ValenceUI/tokens/roleColours';
-import { SplashScreenDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/SplashScreenDemo';
 import { ToasterDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/ToasterDemo';
 import type { UiExample } from './UiExample.types';
 
@@ -206,27 +204,10 @@ const FEEDBACK_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       ),
     },
   ],
-  TomatoMark: [
-    {
-      title: 'Fresh and rotten',
-      render: () => (
-        <div className="flex items-center gap-3">
-          <TomatoMark score={92} />
-          <TomatoMark score={31} />
-        </div>
-      ),
-    },
-  ],
   Toaster: [
     {
       title: 'Each kind of notice',
       render: () => <ToasterDemo />,
-    },
-  ],
-  SplashScreen: [
-    {
-      title: 'Starting up, in a frame',
-      render: () => <SplashScreenDemo />,
     },
   ],
   NoticeCard: [

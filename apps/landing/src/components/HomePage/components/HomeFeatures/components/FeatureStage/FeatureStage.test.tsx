@@ -1,67 +1,36 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import { HOME_FEATURES } from '@ValenceLanding/components/HomePage/components/HomeFeatures/HOME_FEATURES';
 import { FeatureStage } from './FeatureStage';
 
-const fetched = vi.hoisted(() => ({ times: 0 }));
+const [library, next] = HOME_FEATURES;
 
-vi.mock(
-  '@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/RunningApp/RunningApp',
-  () => {
-    fetched.times += 1;
-
-    return { RunningApp: () => <p>the app itself</p> };
-  },
-);
-
-const [library] = HOME_FEATURES;
-
-if (library === undefined) {
+if (library === undefined || next === undefined) {
   throw new Error('There is nothing to show');
 }
 
 describe('FeatureStage', () => {
-  afterEach(() => {
-    fetched.times = 0;
-  });
-
-  it('shows a picture without fetching the app', async () => {
+  it('holds only the picture of the kind it is alone with', () => {
     render(<FeatureStage shown={library} isAlone />);
-    await Promise.resolve();
 
-    expect(screen.getByRole('img', { name: /^Valence open on/u })).toBeInTheDocument();
-    expect(fetched.times).toBe(0);
+    expect(screen.getAllByRole('img', { hidden: true, name: /^Valence open on/u })).toHaveLength(1);
   });
 
-  it('holds the place with the picture until the app has been fetched', async () => {
-    render(<FeatureStage shown={library} isAlone isRunning />);
+  it('holds every picture at once, and tells of only the one shown', () => {
+    const { container, rerender } = render(<FeatureStage shown={library} />);
 
-    expect(screen.getByRole('img', { name: /^Valence open on/u })).toBeInTheDocument();
-    expect(await screen.findByText('the app itself')).toBeInTheDocument();
-    expect(screen.queryByRole('img', { name: /^Valence open on/u })).toBeNull();
-  });
-
-  it('keeps the picture where the app cannot be fetched', async () => {
-    const asked = vi.fn();
-
-    vi.resetModules();
-    vi.doMock(
-      '@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/RunningApp/RunningApp',
-      () => {
-        asked();
-
-        throw new Error('That code is gone');
-      },
+    expect(container.querySelectorAll('img[alt^="Valence open on"]')).toHaveLength(
+      HOME_FEATURES.length,
+    );
+    expect(screen.getByRole('img', { name: /^Valence open on/u })).toHaveAccessibleName(
+      `Valence open on ${library.title}`,
     );
 
-    const { FeatureStage: Again } = await import('./FeatureStage');
+    rerender(<FeatureStage shown={next} />);
 
-    render(<Again shown={library} isAlone isRunning />);
-    await waitFor(() => {
-      expect(asked).toHaveBeenCalled();
-    });
-
-    expect(await screen.findByRole('img', { name: /^Valence open on/u })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^Valence open on/u })).toHaveAccessibleName(
+      `Valence open on ${next.title}`,
+    );
   });
 
   it('sets a display name so devtools can identify it', () => {

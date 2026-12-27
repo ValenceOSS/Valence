@@ -33,7 +33,7 @@ describe('SignInCard', () => {
     renderWithAnswers(<SignInCard overview={anAdminOverview()} />);
 
     await user.upload(
-      screen.getByLabelText(/^Choose/),
+      screen.getByLabelText(/^Choose(?! a colour)/u),
       new File(['x'], 'big.png', { type: 'image/png' }),
     );
 

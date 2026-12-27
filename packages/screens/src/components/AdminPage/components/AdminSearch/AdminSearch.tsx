@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Search as SearchIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { CommandPalette } from '@ValenceUI/CommandPalette';
-import { Icon } from '@ValenceUI/Icon';
-import { Kbd } from '@ValenceUI/Kbd';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { CommandPalette } from '@ValenceLabs/core/components/CommandPalette/CommandPalette';
+import { Kbd } from '@ValenceLabs/core/components/Kbd/Kbd';
 import { say } from '@ValenceI18n/say';
 import { fuzzyScore } from '@ValenceCore/functions/fuzzyScore';
 import { requestAdminCommand } from '@ValenceScreens/admin/pendingAdminCommand';
@@ -96,16 +95,14 @@ const AdminSearch = ({ sections, isCompact, onGo }: AdminSearchProps) => {
     <>
       {isCompact ? (
         <Button
-          isIconOnly
           variant="ghost"
           size="sm"
           label={say('screens.adminPage.adminSearch.searchTheAdminArea')}
           onClick={() => {
             setIsOpen(true);
           }}
-        >
-          <Icon of={SearchIcon} size={16} />
-        </Button>
+          icon={SearchIcon}
+        />
       ) : (
         <Button
           variant="secondary"
@@ -113,7 +110,7 @@ const AdminSearch = ({ sections, isCompact, onGo }: AdminSearchProps) => {
           onClick={() => {
             setIsOpen(true);
           }}
-          className="w-full justify-between pe-1.5 font-normal text-text-muted"
+          className="w-full justify-between pe-1.5 font-normal text-muted"
         >
           <span className="truncate">
             {say('screens.adminPage.adminSearch.searchTheAdminArea')}
@@ -124,8 +121,12 @@ const AdminSearch = ({ sections, isCompact, onGo }: AdminSearchProps) => {
 
       <CommandPalette
         label={say('screens.adminPage.adminSearch.searchTheAdminArea')}
-        isOpen={isOpen}
-        onClose={close}
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            close();
+          }
+        }}
         query={query}
         onQueryChange={setQuery}
         groups={groups}

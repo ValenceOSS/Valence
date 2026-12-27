@@ -1,6 +1,6 @@
 import { requestsViewsFor } from '@ValenceScreens/requests/requestsViewsFor';
 import { requestsViewShown } from '@ValenceScreens/requests/requestsViewShown';
-import type { NavBarChoices } from '@ValenceUI/NavBar.types';
+import type { TabNavChoices } from '@ValenceLabs/core/components/Tabs/Tabs.types';
 import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
 import { say } from '@ValenceI18n/say';
 
@@ -18,11 +18,11 @@ const requestsChoicesFor = (
   requestsView: string | null,
   onSelect: (requestsView: string | null) => void,
   kinds: ReadonlySet<MediaRequestKind>,
-): NavBarChoices => ({
+): TabNavChoices => ({
   label: say('screens.requests.requestsChoicesFor.whatToDiscover'),
-  options: requestsViewsFor(kinds),
-  selectedId: requestsViewShown(requestsView),
-  onSelect: (id: string) => {
+  options: requestsViewsFor(kinds).map((view) => ({ value: view.id, label: view.label })),
+  value: requestsViewShown(requestsView),
+  onValueChange: (id: string) => {
     onSelect(id === 'discover' ? null : id);
   },
 });

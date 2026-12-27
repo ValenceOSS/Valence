@@ -17,6 +17,13 @@ describe('Button', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it('draws a destructive secondary in the error colour', () => {
+    render(<Button variant="secondary-danger">Sign out</Button>);
+    expect(screen.getByRole('button', { name: 'Sign out' })).toHaveClass(
+      'text-(--color-error-ink)',
+    );
+  });
+
   it('names an icon-only button by its label', () => {
     render(<Button icon={Play} label="Play" />);
     expect(screen.getByRole('button', { name: 'Play' })).toHaveAttribute('data-icon-only');
@@ -53,6 +60,29 @@ describe('Button', () => {
     );
     await userEvent.click(screen.getByRole('button', { name: 'More' }));
     expect(await screen.findByRole('menuitem', { name: 'Rename' })).toBeInTheDocument();
+  });
+
+  it('keeps the name it is given when it opens a menu and shows words', () => {
+    render(
+      <Button aria-label="Filter films">
+        Filters
+        <ButtonMenu>
+          <DropdownItem>Films</DropdownItem>
+        </ButtonMenu>
+      </Button>,
+    );
+    expect(screen.getByRole('button', { name: 'Filter films' })).toHaveTextContent('Filters');
+  });
+
+  it('looks pressed with a menu too, such as a filter that is narrowing', () => {
+    render(
+      <Button icon={Play} label="Filter" pressed>
+        <ButtonMenu>
+          <DropdownItem>Films</DropdownItem>
+        </ButtonMenu>
+      </Button>,
+    );
+    expect(screen.getByRole('button', { name: 'Filter' })).toHaveAttribute('data-pressed');
   });
 
   it('splits off a menu of other ways to do it', async () => {

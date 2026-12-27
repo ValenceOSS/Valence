@@ -1,7 +1,6 @@
 import { BookOpen as BookOpenIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
 import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
@@ -28,11 +27,11 @@ const ReadingHero = ({ reading, onOpen }: ReadingHeroProps) => {
       <img
         src={bookCoverUrl(book.id)}
         alt=""
-        className="aspect-[2/3] w-32 shrink-0 rounded-md object-cover shadow-[var(--shadow-overlay)] sm:w-40"
+        className="aspect-[2/3] w-32 shrink-0 rounded-md object-cover shadow-[var(--shadow-raise)] sm:w-40"
       />
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <span className="text-xs font-medium uppercase tracking-[0.08em] text-text-muted">
+        <span className="text-xs font-medium uppercase tracking-[0.08em] text-muted">
           {say('screens.readingHero.youAreReading')}
         </span>
         <div className="flex min-w-0 flex-col gap-1">
@@ -40,27 +39,26 @@ const ReadingHero = ({ reading, onOpen }: ReadingHeroProps) => {
             {book.title}
           </h2>
           {book.authors === null || book.authors.length === 0 ? null : (
-            <p className="truncate text-base text-text-muted">{book.authors.join(', ')}</p>
+            <p className="truncate text-base text-muted">{book.authors.join(', ')}</p>
           )}
         </div>
 
         <div className="flex max-w-md flex-col gap-1.5">
-          <ProgressBar label={describeReadingPlace(reading)} value={fraction * 100} isThin />
-          <span className="text-sm tabular-nums text-text-muted">
-            {describeReadingPlace(reading)}
-          </span>
+          <Progress label={describeReadingPlace(reading)} value={fraction * 100} thin />
+          <span className="text-sm tabular-nums text-muted">{describeReadingPlace(reading)}</span>
         </div>
 
         <div>
           <Button
-            variant="confirm"
+            variant="primary"
             size="lg"
+            shape="pill"
+            icon={BookOpenIcon}
             onClick={() => {
               onOpen(book);
             }}
           >
             {say('common.continueReading')}
-            <Icon of={BookOpenIcon} size={16} />
           </Button>
         </div>
       </div>

@@ -7,7 +7,7 @@ import type { AppPasswordsPanelProps } from './AppPasswordsPanel.types';
  * @param plugins - The plugins that take app passwords.
  */
 const AppPasswordsPanel = ({ plugins }: AppPasswordsPanelProps) => (
-  <div className="flex flex-col divide-y divide-[var(--surface-line)]">
+  <div className="flex flex-col gap-6">
     {plugins.map((plugin) => (
       <AppPasswordSection
         key={plugin.pluginId}

@@ -1,5 +1,4 @@
-import type { IconGesture } from '@ValenceUI/AnimatedIcon.types';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
 import type { ReactNode } from 'react';
 
 type BarButtonDrawing =
@@ -9,7 +8,6 @@ type BarButtonDrawing =
 type BarButtonProps = BarButtonDrawing & {
   label: string;
   badge?: IconGlyph;
-  gesture?: IconGesture;
   iconSize?: number;
   isLit?: boolean;
   isDisabled?: boolean;

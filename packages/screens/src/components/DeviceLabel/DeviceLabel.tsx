@@ -1,10 +1,10 @@
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { TruncatedText } from '@ValenceUI/TruncatedText';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { Icon } from '@ValenceUI/Icon';
+import { BrandGlyph } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph';
+import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
+import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { WORDMARKS, marksOfDevice } from '@ValenceScreens/devices/marksOfDevice';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { DeviceLabelProps } from './DeviceLabel.types';
 
 /**
@@ -52,7 +52,7 @@ const DeviceLabel = ({
   );
 
   const label = (
-    <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-text-muted">
+    <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-muted">
       {client === null ? (
         deviceNamed
       ) : (

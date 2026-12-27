@@ -140,7 +140,7 @@ describe('NowPlayingBar', () => {
     expect(screen.getByRole('region', { name: 'Now playing' })).toBeInTheDocument();
     expect(screen.getByText('Track 1')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sleep Token' })).toBeInTheDocument();
-    expect(screen.getByText('1:05')).toBeInTheDocument();
+    expect(screen.getByText('1:05', { ignore: '[aria-hidden="true"]' })).toBeInTheDocument();
     expect(screen.getByText('3:21')).toBeInTheDocument();
   });
 
@@ -205,7 +205,6 @@ describe('NowPlayingBar', () => {
 
     expect(player.setLevelling).toHaveBeenCalledWith('album');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Streaming quality' }));
     await userEvent.click(await screen.findByRole('menuitemradio', { name: /4 seconds/ }));
 
     expect(player.setCrossfade).toHaveBeenCalledWith(4);
@@ -276,9 +275,7 @@ describe('NowPlayingBar', () => {
       expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
       expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
       expect(screen.getByRole('button', { name: 'Pause' })).toBeDisabled();
-      expect(screen.getByRole('slider', { name: 'Song position' })).toHaveAttribute(
-        'data-disabled',
-      );
+      expect(screen.getByRole('slider', { name: 'Song position' })).toBeDisabled();
     });
 
     it('keeps the volume with whoever is listening', async () => {

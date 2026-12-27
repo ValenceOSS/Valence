@@ -58,6 +58,7 @@ import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 const VARIANTS: readonly ButtonVariant[] = [
   'primary',
   'secondary',
+  'secondary-danger',
   'outline',
   'dashed',
   'ghost',
@@ -105,7 +106,7 @@ const ButtonPage = () => {
         title="Variants"
         note={
           <>
-            Ten variants. Status fills use each colour's deeper shade for their text.{' '}
+            Eleven variants. Status fills use each colour's deeper shade for their text.{' '}
             <code>plain</code> is kept out of this page until the 101 bare buttons are decided.
           </>
         }

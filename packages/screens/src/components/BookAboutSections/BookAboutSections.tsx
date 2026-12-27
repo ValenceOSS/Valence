@@ -32,7 +32,7 @@ const BookAboutSections = ({ known, author, onOpenBook, onAsk }: BookAboutSectio
       {...(onAsk === undefined ? {} : { onAsk })}
     />
 
-    <p className="text-xs text-text-muted">
+    <p className="text-xs text-muted">
       {known.source === 'audible'
         ? say('screens.bookDialog.fromAudible')
         : known.source === 'hardcover'

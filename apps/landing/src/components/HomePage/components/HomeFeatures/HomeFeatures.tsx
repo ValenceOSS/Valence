@@ -19,15 +19,13 @@ const HEADING =
  * What Valence does, in a grey section: the kinds of thing it does down the left, a list that follows
  * the page down the section and rests at its foot, and one Valence window on the right, following the page the same
  * way, both held in the middle of the screen and the window never taller than it, showing the lit kind, which changes as the page scrolls on, with a bar filling under it. Pressing a kind scrolls to
- * it. On a narrow screen each kind is simply followed by a picture of its window. The app itself runs in
- * the window only on a wide screen with a mouse or trackpad, and only once the page has come near it:
- * a phone or tablet is shown pictures throughout, and never fetches the app at all.
+ * it. On a narrow screen each kind is simply followed by its window. The windows hold pictures of the app,
+ * only drawn on the layout in use, and the wide one only once the page has come near it.
  */
 const HomeFeatures = () => {
   const trackRef = useRef<HTMLDivElement>(null);
   const isReduced = useReducedMotion() === true;
   const isWide = useMatchesMedia('(min-width: 64rem)');
-  const hasPointer = useMatchesMedia('(pointer: fine)');
   const isNear = useInView(trackRef, { once: true, margin: '100% 0px' });
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -125,7 +123,7 @@ const HomeFeatures = () => {
           <div className="sticky top-[var(--site-nav)] flex h-[calc(100svh-var(--site-nav))] flex-col justify-center py-8">
             {chosen === undefined || !isWide || !isNear ? null : (
               <div className="mx-auto w-full max-w-[calc((100svh-var(--site-nav)-4rem)*1.6)]">
-                <FeatureStage shown={chosen} isRunning={hasPointer} />
+                <FeatureStage shown={chosen} />
               </div>
             )}
           </div>

@@ -108,6 +108,18 @@ describe('createIndexerClient', () => {
     await expect(client.capabilities(JACKETT)).rejects.toThrow(reason);
   });
 
+  it('leaves an indexer that is rate-limiting alone for as long as it asks', async () => {
+    const client = createIndexerClient({
+      fetch: () =>
+        Promise.resolve(new Response('', { status: 429, headers: { 'retry-after': '120' } })),
+      pacer: createPacer(),
+    });
+
+    await expect(client.capabilities(JACKETT)).rejects.toMatchObject({
+      pause: { ms: 120_000, isExact: true },
+    });
+  });
+
   it('says so when an indexer cannot be reached', async () => {
     const client = createIndexerClient({
       fetch: () => Promise.reject(new TypeError('fetch failed')),

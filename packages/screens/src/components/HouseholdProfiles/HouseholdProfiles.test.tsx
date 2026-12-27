@@ -8,10 +8,8 @@ import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import { fetchProfileLibraries } from '@ValenceClient/profiles/fetchProfileLibraries';
 import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
 import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileScreenTime';
-import { notify } from '@ValenceUI/notify';
 import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type * as Notify from '@ValenceUI/notify';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { say } from '@ValenceI18n/say';
 import { HouseholdProfiles } from './HouseholdProfiles';
@@ -34,11 +32,9 @@ vi.mock('@ValenceClient/screenTime/fetchProfileScreenTime', () => ({
   fetchProfileScreenTime: vi.fn(),
 }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
+const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-  return { ...original, notify: { ...original.notify, failed: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 
 const changed = vi.mocked(changeProfiles);
 
@@ -90,6 +86,7 @@ const draw = (accountId?: string) => {
 
 const openTheMenuOf = async (actor: ReturnType<typeof userEvent.setup>, name: string) => {
   await actor.click(await screen.findByRole('button', { name: `Change ${name}` }));
+  await screen.findByRole('menu');
 };
 
 const offered = () => screen.getAllByRole('menuitem').map((item) => item.textContent);
@@ -141,7 +138,13 @@ describe('HouseholdProfiles', () => {
   it('marks the owner, the profiles with a PIN, and those that may not ask for things', async () => {
     draw();
 
-    const [dan, sam, kid] = await screen.findAllByRole('listitem');
+    const [dan, sam, kid] = await waitFor(() => {
+      const rows = [...document.querySelectorAll('.v-list-row')];
+
+      expect(rows.length).toBeGreaterThanOrEqual(3);
+
+      return rows;
+    });
 
     expect(dan).toHaveTextContent('Owner');
     expect(dan).toHaveTextContent('PIN');
@@ -170,7 +173,7 @@ describe('HouseholdProfiles', () => {
     it('can be renamed and given a PIN, but neither limited, removed nor handed on', async () => {
       const actor = draw();
 
-      const row = within((await screen.findByText('Dan')).closest('li') ?? document.body);
+      const row = within((await screen.findByText('Dan')).closest('.v-list-row') ?? document.body);
 
       expect(row.getByRole('button', { name: 'Rename Dan' })).toBeEnabled();
       expect(row.getByRole('button', { name: /^PIN for / })).toBeEnabled();
@@ -208,7 +211,7 @@ describe('HouseholdProfiles', () => {
     await openTheMenuOf(actor, 'Kid');
     await actor.click(screen.getByRole('menuitem', { name: 'Remove the PIN' }));
 
-    const asked = await screen.findByRole('dialog', { name: 'Remove Kid’s PIN?' });
+    const asked = await screen.findByRole('alertdialog', { name: 'Remove Kid’s PIN?' });
 
     expect(
       within(asked).getByText(
@@ -230,7 +233,7 @@ describe('HouseholdProfiles', () => {
 
   it('puts renaming, the PIN and parental controls a press away on their row', async () => {
     const actor = draw();
-    const row = within((await screen.findByText('Sam')).closest('li') ?? document.body);
+    const row = within((await screen.findByText('Sam')).closest('.v-list-row') ?? document.body);
 
     await actor.click(row.getByRole('button', { name: 'Rename Sam' }));
     expect(await screen.findByRole('dialog', { name: 'Rename Sam' })).toBeInTheDocument();
@@ -336,9 +339,12 @@ describe('HouseholdProfiles', () => {
     const actor = draw();
 
     await actor.click(
-      within((await screen.findByText('Sam')).closest('li') ?? document.body).getByRole('button', {
-        name: 'Parental controls for Sam',
-      }),
+      within((await screen.findByText('Sam')).closest('.v-list-row') ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Parental controls for Sam',
+        },
+      ),
     );
 
     const dialog = await screen.findByRole('dialog', { name: 'Parental controls' });
@@ -384,7 +390,7 @@ describe('HouseholdProfiles', () => {
 
     await actor.click(within(dialog).getByRole('button', { name: 'Set up' }));
 
-    expect(await screen.findByRole('dialog', { name: 'Screen time for Sam' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Screen time' })).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.queryByRole('dialog', { name: 'Parental controls' })).not.toBeInTheDocument();
     });
@@ -400,10 +406,9 @@ describe('HouseholdProfiles', () => {
       }),
     );
     await actor.click(
-      within(await screen.findByRole('dialog', { name: 'Screen time for Sam' })).getByRole(
-        'button',
-        { name: 'Done' },
-      ),
+      within(await screen.findByRole('dialog', { name: 'Screen time' })).getByRole('button', {
+        name: 'Done',
+      }),
     );
 
     expect(await screen.findByRole('dialog', { name: 'Parental controls' })).toBeInTheDocument();
@@ -490,7 +495,7 @@ describe('HouseholdProfiles', () => {
     await openTheMenuOf(actor, 'Sam');
     await actor.click(screen.getByRole('menuitem', { name: 'Screen time' }));
 
-    expect(await screen.findByRole('dialog', { name: 'Screen time for Sam' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Screen time' })).toBeInTheDocument();
     expect(fetchProfileScreenTime).toHaveBeenCalledWith(SAM.id, undefined);
   });
 
@@ -500,10 +505,9 @@ describe('HouseholdProfiles', () => {
     await openTheMenuOf(actor, 'Sam');
     await actor.click(screen.getByRole('menuitem', { name: 'Screen time' }));
     await actor.click(
-      within(await screen.findByRole('dialog', { name: 'Screen time for Sam' })).getByRole(
-        'button',
-        { name: 'Done' },
-      ),
+      within(await screen.findByRole('dialog', { name: 'Screen time' })).getByRole('button', {
+        name: 'Done',
+      }),
     );
 
     await waitFor(() => {
@@ -515,12 +519,15 @@ describe('HouseholdProfiles', () => {
     const actor = draw();
 
     await actor.click(
-      within((await screen.findByText('Sam')).closest('li') ?? document.body).getByRole('button', {
-        name: 'Remove Sam',
-      }),
+      within((await screen.findByText('Sam')).closest('.v-list-row') ?? document.body).getByRole(
+        'button',
+        {
+          name: 'Remove Sam',
+        },
+      ),
     );
 
-    const dialog = await screen.findByRole('dialog', { name: 'Remove Sam?' });
+    const dialog = await screen.findByRole('alertdialog', { name: 'Remove Sam?' });
 
     expect(changed).not.toHaveBeenCalled();
 
@@ -537,7 +544,7 @@ describe('HouseholdProfiles', () => {
     await openTheMenuOf(actor, 'Dan');
     await actor.click(screen.getByRole('menuitem', { name: 'Remove the PIN' }));
 
-    const asked = await screen.findByRole('dialog', { name: 'Remove Dan’s PIN?' });
+    const asked = await screen.findByRole('alertdialog', { name: 'Remove Dan’s PIN?' });
 
     expect(
       within(asked).getByText(
@@ -552,7 +559,7 @@ describe('HouseholdProfiles', () => {
     await openTheMenuOf(actor, 'Sam');
     await actor.click(screen.getByRole('menuitem', { name: 'Make owner' }));
 
-    const dialog = await screen.findByRole('dialog', { name: 'Make Sam the owner?' });
+    const dialog = await screen.findByRole('alertdialog', { name: 'Make Sam the owner?' });
 
     expect(
       within(dialog).getByText(/Sam has no PIN, so screen time is turned off for every profile\./u),
@@ -703,9 +710,12 @@ describe('HouseholdProfiles', () => {
 
       await actor.click(await screen.findByRole('button', { name: 'Remove Sam' }));
       await actor.click(
-        within(await screen.findByRole('dialog', { name: 'Remove Sam?' })).getByRole('button', {
-          name: 'Remove',
-        }),
+        within(await screen.findByRole('alertdialog', { name: 'Remove Sam?' })).getByRole(
+          'button',
+          {
+            name: 'Remove',
+          },
+        ),
       );
 
       await waitFor(() => {
@@ -801,7 +811,7 @@ describe('HouseholdProfiles', () => {
       await openTheMenuOf(actor, 'Sam');
       await actor.click(screen.getByRole('menuitem', { name: 'Screen time' }));
 
-      await screen.findByRole('dialog', { name: 'Screen time for Sam' });
+      await screen.findByRole('dialog', { name: 'Screen time' });
 
       await waitFor(() => {
         expect(fetchProfileScreenTime).toHaveBeenCalledWith(SAM.id, ACCOUNT);

@@ -1,13 +1,12 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check as CheckIcon, Plus as PlusIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { ReadMore } from '@ValenceUI/ReadMore';
-import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { ReadMore } from '@ValenceLabs/core/components/ReadMore/ReadMore';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { podcastQueries } from '@ValenceClient/query/podcastQueries';
 import { followPodcast } from '@ValenceClient/podcasts/fetchPodcasts';
 import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
@@ -15,7 +14,6 @@ import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
 import { PodcastEpisodeRow } from './components/PodcastEpisodeRow/PodcastEpisodeRow';
 import type { PodcastViewProps } from './PodcastView.types';
 import { say } from '@ValenceI18n/say';
@@ -37,14 +35,14 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
   const { state, player } = useMusicPlayer();
 
   if (asked.isPending) {
-    return <Spinner isPageCentered label={say('screens.podcasts.readingThePodcast')} />;
+    return <Spinner center="page" label={say('screens.podcasts.readingThePodcast')} />;
   }
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('error.podcasts.thatShowCouldNotBeRead')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={say('error.podcasts.thatShowCouldNotBeRead')}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -83,12 +81,11 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
         actions={
           <>
             <Button
-              variant="confirm"
-              size="none"
+              size="lg"
+              icon={isThisShowPlaying && state.isPlaying ? PauseFilledIcon : PlayFilledIcon}
               data-music-play
-              className={PLAY_ON_ARTWORK}
+              className="w-full"
               disabled={next === undefined && !isThisShowPlaying}
-              hasTooltip={false}
               onClick={() => {
                 if (isThisShowPlaying) {
                   player.toggle();
@@ -101,10 +98,6 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
                 }
               }}
             >
-              <Icon
-                of={isThisShowPlaying && state.isPlaying ? PauseFilledIcon : PlayFilledIcon}
-                size={20}
-              />
               {isThisShowPlaying
                 ? state.isPlaying
                   ? say('common.pause')
@@ -116,13 +109,14 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
 
             <Button
               variant="ghost"
-              size="none"
+              size="lg"
+              icon={show.isFollowed ? CheckIcon : PlusIcon}
               label={show.isFollowed ? say('common.following') : say('common.follow')}
-              aria-pressed={show.isFollowed}
+              pressed={show.isFollowed}
               onClick={() => {
                 void followPodcast(show.key, !show.isFollowed).then((isSaved) => {
                   if (!isSaved) {
-                    notify.say(say('common.thatCouldNotBeSavedTryAgain'));
+                    failed(say('common.thatCouldNotBeSavedTryAgain'));
 
                     return;
                   }
@@ -130,9 +124,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
                   void cache.invalidateQueries({ queryKey: podcastQueries.key });
                 });
               }}
-            >
-              <Icon of={show.isFollowed ? CheckIcon : PlusIcon} size={20} />
-            </Button>
+            />
           </>
         }
       />
@@ -142,7 +134,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
           aria-label={say('common.about')}
           className={cn('flex max-w-3xl flex-col items-start gap-1 pt-2 pb-6', MUSIC_LANES.page)}
         >
-          <ReadMore lines={3} className="text-sm leading-relaxed text-text-muted">
+          <ReadMore lines={3} className="text-sm leading-relaxed text-muted">
             {about}
           </ReadMore>
         </section>
@@ -155,7 +147,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
 
         <ul className={cn('flex flex-col', MUSIC_LANES.tracks)}>
           {episodes.map((episode) => (
-            <li key={episode.key} className="border-b border-[var(--surface-line)] last:border-b-0">
+            <li key={episode.key} className="border-b border-line last:border-b-0">
               <PodcastEpisodeRow
                 episode={episode}
                 showArtworkUrl={show.artworkUrl}

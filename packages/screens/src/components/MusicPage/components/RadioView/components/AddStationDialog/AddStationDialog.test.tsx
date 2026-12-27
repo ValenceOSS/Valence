@@ -5,9 +5,10 @@ import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { addOwnStation, importStations } from '@ValenceClient/radio/fetchRadio';
 import { AddStationDialog } from './AddStationDialog';
 
-const notify = vi.hoisted(() => ({ say: vi.fn() }));
+const notify = vi.hoisted(() => ({ say: vi.fn(), failed: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/say', () => ({ say: notify.say }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 vi.mock('@ValenceClient/radio/fetchRadio', () => ({
   addOwnStation: vi.fn(),
   importStations: vi.fn(),
@@ -19,6 +20,7 @@ vi.mock('@ValenceClient/radio/fetchRadio', () => ({
 
 beforeEach(() => {
   notify.say.mockReset();
+  notify.failed.mockReset();
   vi.mocked(addOwnStation).mockReset();
   vi.mocked(importStations).mockReset();
 });
@@ -101,7 +103,7 @@ describe('AddStationDialog', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Add station' }));
 
     await vi.waitFor(() => {
-      expect(notify.say).toHaveBeenCalledWith('That couldn’t be saved. Try again.');
+      expect(notify.failed).toHaveBeenCalledWith('That couldn’t be saved. Try again.');
     });
   });
 
@@ -133,7 +135,7 @@ describe('AddStationDialog', () => {
 
     await userEvent.upload(screen.getByLabelText(/Import a file/u), aFile('x', 600 * 1024));
 
-    expect(notify.say).toHaveBeenCalledWith('That file is too big to be a list of stations.');
+    expect(notify.failed).toHaveBeenCalledWith('That file is too big to be a list of stations.');
   });
 
   it('sets a display name so devtools can identify it', () => {

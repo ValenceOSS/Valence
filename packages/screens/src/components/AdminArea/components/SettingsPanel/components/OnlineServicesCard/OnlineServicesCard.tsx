@@ -21,6 +21,7 @@ import {
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
+import { saveKlipyKey } from '@ValenceClient/admin/saveKlipyKey';
 import { ServiceKeyRow } from '@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServiceKeyRow/ServiceKeyRow';
 import { MusicBrainzServerRows } from '@ValenceScreens/components/AdminArea/components/SettingsPanel/components/MusicBrainzServerRows/MusicBrainzServerRows';
 import { MUSICBRAINZ_SERVER_DEFAULTS } from '@ValenceContracts/schemas/MusicBrainzServer';
@@ -32,6 +33,8 @@ import type { OnlineServicesCardProps } from './OnlineServicesCard.types';
 const OMDB_FREE_KEY = 'https://www.omdbapi.com/apikey.aspx';
 
 const FANART_FREE_KEY = 'https://fanart.tv/get-an-api-key/';
+
+const KLIPY_FREE_KEY = 'https://partner.klipy.com/';
 
 /**
  * Everything Valence reaches outside this server, in three groups: the services that need a key, each
@@ -154,6 +157,18 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
           save={saveFanartKey}
           done={say('screens.adminArea.settingsPanel.fanartTvKeySaved')}
           failed={say('screens.adminArea.settingsPanel.theFanartTvKeyCouldNotBe')}
+          onSaved={reread}
+        />
+
+        <ServiceKeyRow
+          title={say('screens.adminArea.onlineServicesCard.klipy')}
+          about={say('screens.adminArea.onlineServicesCard.klipyAbout')}
+          description={say('screens.adminArea.onlineServicesCard.klipyDetail')}
+          isSet={settings?.hasKlipyKey ?? false}
+          freeKeyAt={KLIPY_FREE_KEY}
+          save={saveKlipyKey}
+          done={say('screens.adminArea.onlineServicesCard.klipyKeySaved')}
+          failed={say('screens.adminArea.onlineServicesCard.klipyKeyCouldNotBeSaved')}
           onSaved={reread}
         />
 

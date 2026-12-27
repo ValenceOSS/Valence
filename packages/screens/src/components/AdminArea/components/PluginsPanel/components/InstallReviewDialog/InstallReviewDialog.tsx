@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { installPlugin } from '@ValenceClient/plugins/installPlugin';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { InstallReview } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview';
 import type { InstallReviewDialogProps } from './InstallReviewDialog.types';
 import { say } from '@ValenceI18n/say';
@@ -27,8 +28,12 @@ const InstallReviewDialog = ({ preview, onClose, onInstalled }: InstallReviewDia
   return (
     <Dialog
       label={say('screens.pluginsPanel.installReviewDialog.installAPlugin')}
-      isOpen={preview !== null}
-      onClose={onClose}
+      open={preview !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
       {preview === null ? null : (
         <InstallReview
@@ -46,16 +51,15 @@ const InstallReviewDialog = ({ preview, onClose, onInstalled }: InstallReviewDia
               acceptUnsigned: isUnsigned && isUnderstood,
             })
               .then(() => {
-                tellOutcome(
+                worked(
                   say('screens.pluginsPanel.installReviewDialog.installedName', {
                     name: preview.plugin.name,
                   }),
-                  null,
                 );
                 onInstalled();
               })
               .catch((problem: Error) => {
-                tellOutcome('', problem.message);
+                failed(problem.message);
               })
               .finally(() => {
                 setIsInstalling(false);

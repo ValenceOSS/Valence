@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
 const scrollAreaViewportStyles = cva(
-  'max-h-[var(--max,none)] overscroll-contain rounded-[inherit] [outline:none] focus-visible:[box-shadow:inset_0_0_0_2px_var(--color-ring)]',
+  'min-h-0 flex-1 max-h-[var(--max,none)] overscroll-contain rounded-[inherit] [outline:none] focus-visible:[box-shadow:inset_0_0_0_2px_var(--color-ring)]',
   {
     variants: {
       direction: {

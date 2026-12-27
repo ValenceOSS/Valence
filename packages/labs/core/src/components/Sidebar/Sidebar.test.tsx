@@ -55,10 +55,12 @@ describe('Sidebar', () => {
         layout="cards"
         look="floating"
         header={<span>Valence</span>}
+        lead={<span>Search</span>}
         footer={<span>Signed in</span>}
       />,
     );
     expect(screen.getByText('Valence')).toBeInTheDocument();
+    expect(screen.getByText('Search')).toBeInTheDocument();
     expect(screen.getByText('Signed in')).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'More' })).toBeInTheDocument();
     rerender(
@@ -70,10 +72,12 @@ describe('Sidebar', () => {
         state="rail"
         onStateChange={() => undefined}
         header={<span>Valence</span>}
+        lead={<span>Search</span>}
         footer={<span>Signed in</span>}
       />,
     );
     expect(screen.queryByText('Valence')).not.toBeInTheDocument();
+    expect(screen.queryByText('Search')).not.toBeInTheDocument();
     expect(screen.queryByText('Signed in')).not.toBeInTheDocument();
   });
 

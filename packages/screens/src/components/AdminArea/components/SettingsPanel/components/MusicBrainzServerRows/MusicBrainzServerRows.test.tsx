@@ -12,6 +12,8 @@ const saved = vi.hoisted(() =>
 );
 
 vi.mock('@ValenceUI/notify', () => ({ notify: notified }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notified.failed }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notified.worked }));
 
 vi.mock('@ValenceClient/admin/saveMusicBrainzServer', () => ({
   saveMusicBrainzServer: saved,

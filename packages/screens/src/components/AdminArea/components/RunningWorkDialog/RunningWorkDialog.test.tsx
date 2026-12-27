@@ -164,7 +164,10 @@ describe('RunningWorkDialog', () => {
       />,
     );
 
-    expect(screen.getByText('Waiting')).toHaveClass('bg-[var(--surface-hover)]');
+    expect(screen.getByText('Waiting').closest('[data-tone]')).toHaveAttribute(
+      'data-tone',
+      'quiet',
+    );
   });
 
   it('says how many are still to come that the queue has not been given yet', () => {

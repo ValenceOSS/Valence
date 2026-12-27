@@ -20,7 +20,7 @@ const PosterWall = ({ isOpen, onClose, onOpenFilm, onOpenShow }: PosterWallProps
       {isOpen ? (
         <motion.div
           key="wall"
-          className="fixed inset-0 z-40 bg-shade"
+          className="fixed inset-0 z-40 bg-void"
           initial={{ opacity: 0, transform: isStill ? 'none' : 'scale(1.04)' }}
           animate={{ opacity: 1, transform: 'scale(1)' }}
           exit={{ opacity: 0, transform: isStill ? 'none' : 'scale(1.04)' }}

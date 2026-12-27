@@ -4,10 +4,9 @@ import {
   Server as ServerIcon,
   Wifi as WifiIcon,
 } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { NavBar } from '@ValenceUI/NavBar';
-import { Icon } from '@ValenceUI/Icon';
 import { Logo } from '@ValenceUI/Logo';
 import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
 import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
@@ -80,8 +79,7 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
         onSelect={() => {}}
         trailing={
           <>
-            <Badge size="sm" tone="quiet">
-              <Icon of={CloudOffIcon} size={14} />
+            <Badge size="sm" tone="quiet" soft icon={CloudOffIcon}>
               {say('common.offline')}
             </Badge>
 
@@ -89,24 +87,26 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
               <Button
                 variant={isReachable ? 'ghost' : 'secondary'}
                 size="sm"
+                shape="pill"
+                icon={ServerIcon}
                 onClick={() => {
                   void askForADifferentServer();
                 }}
               >
-                <Icon of={ServerIcon} size={15} />
                 {say('common.changeServerButton')}
               </Button>
             )}
 
             {!isReachable ? null : (
               <Button
-                variant="glossy"
+                variant="primary"
                 size="sm"
+                shape="pill"
+                icon={WifiIcon}
                 onClick={() => {
                   goOffline(false);
                 }}
               >
-                <Icon of={WifiIcon} size={15} />
                 {isByChoice
                   ? say('screens.offlineApp.goBackOnline')
                   : say('screens.offlineApp.reconnect')}
@@ -122,7 +122,7 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
             {say('common.onThisDevice')}
           </h1>
 
-          <p className="font-body text-sm text-text-muted">
+          <p className="text-sm text-muted">
             {isReachable
               ? say('screens.offlineApp.youAreOfflineBecauseYouAsked')
               : say('screens.offlineApp.valenceCannotBeReachedSoOnly')}

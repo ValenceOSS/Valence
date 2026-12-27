@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from '@tanstack/react-router';
-import { reloadWhenCodeIsGone } from '@ValenceUI/reloadWhenCodeIsGone';
+import { reloadWhenCodeIsGone } from '@ValenceLabs/core/functions/reloadWhenCodeIsGone';
 import { buildRouter } from '@ValenceDocs/routes/buildRouter';
 import './styles/main.css';
 

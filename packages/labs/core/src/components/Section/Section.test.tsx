@@ -27,4 +27,16 @@ describe('Section', () => {
     render(<Section title="Bare">Films</Section>);
     expect(screen.getByText('Films')).toBeInTheDocument();
   });
+
+  it('puts its actions at the end of its tabs, where it has tabs', () => {
+    render(
+      <Section title="Plugins" tabs={<span>Installed</span>} actions={<button>Install</button>}>
+        Films
+      </Section>,
+    );
+
+    const tabRow = screen.getByText('Installed').parentElement?.parentElement;
+
+    expect(tabRow).toContainElement(screen.getByRole('button', { name: 'Install' }));
+  });
 });

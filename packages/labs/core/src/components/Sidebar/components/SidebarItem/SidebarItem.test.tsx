@@ -44,4 +44,23 @@ describe('SidebarItem', () => {
     );
     expect(screen.getByRole('link', { name: /Films/u })).toHaveAttribute('aria-current', 'page');
   });
+
+  it('draws a brand mark in place of its icon where it has one', () => {
+    const { container } = render(
+      <SidebarItem
+        value="discord"
+        label="Discord"
+        icon={Film}
+        brand="discord"
+        current={false}
+        lit={false}
+        rail={false}
+        {...refs}
+        onNavigate={() => undefined}
+        onPoint={() => undefined}
+      />,
+    );
+    expect(container.querySelector('span[style*="mask"]')).not.toBeNull();
+    expect(container.querySelector('svg')).toBeNull();
+  });
 });

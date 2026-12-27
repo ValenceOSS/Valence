@@ -12,7 +12,7 @@ describe('describeLogLevel', () => {
   });
 
   it('paints the serious ones in the colours that mean trouble', () => {
-    expect(describeLogLevel('error').tone).toBe('danger');
+    expect(describeLogLevel('error').tone).toBe('error');
     expect(describeLogLevel('warn').tone).toBe('warning');
   });
 });

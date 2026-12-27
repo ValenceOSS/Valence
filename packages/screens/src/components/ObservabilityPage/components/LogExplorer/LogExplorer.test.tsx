@@ -408,8 +408,8 @@ describe('LogExplorer', () => {
   it('changes the order', async () => {
     render(draw());
     await screen.findByText('Could not read file a');
-    await userEvent.click(screen.getByRole('button', { name: 'Order' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /Oldest first/ }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Order' }));
+    await userEvent.click(await screen.findByRole('option', { name: /Oldest first/ }));
 
     await waitFor(() => {
       expect(lastLogQuery()?.sort).toBe('oldest');

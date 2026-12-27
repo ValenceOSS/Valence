@@ -1,14 +1,12 @@
+import { RotateCcw as RotateCcwIcon, Bin as BinIcon } from '@keyline-icons/react';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { useState } from 'react';
-import { Bin as BinIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
 import { Play as PlayIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { FramedPicture } from '@ValenceUI/FramedPicture';
-import { Icon } from '@ValenceUI/Icon';
-import { WatchedBar } from '@ValenceUI/WatchedBar';
-import { PLAY_FACE_SMALL } from '@ValenceUI/tokens/PLAY_FACE_SMALL';
-import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
 import { say } from '@ValenceI18n/say';
 import type { HistoryRowProps } from './HistoryRow.types';
 
@@ -41,76 +39,75 @@ const HistoryRow = ({
   const [isMissing, setIsMissing] = useState(false);
 
   return (
-    <div
-      role="listitem"
-      className="@container flex h-full border-b border-[var(--surface-line)] px-4 py-3"
-    >
-      <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-3">
-        <div className="w-14 shrink-0 overflow-hidden rounded-md bg-[var(--surface-hover)]">
-          {artwork === null || isMissing ? (
-            <div className="aspect-[2/3]" />
-          ) : (
-            <FramedPicture
-              src={artwork}
-              frame={null}
-              aspect={POSTER_ASPECT}
-              onError={() => {
-                setIsMissing(true);
-              }}
+    <div role="listitem" className="h-full border-b border-border">
+      <ListRow
+        title={name}
+        media={
+          <span className="block w-14 overflow-hidden rounded-md bg-wash">
+            {artwork === null || isMissing ? (
+              <span className="block aspect-[2/3]" />
+            ) : (
+              <FramedPicture
+                src={artwork}
+                frame={null}
+                aspect={POSTER_ASPECT}
+                onError={() => {
+                  setIsMissing(true);
+                }}
+              />
+            )}
+          </span>
+        }
+        description={
+          <span className="flex flex-col items-start gap-1">
+            {under === null ? null : <span>{under}</span>}
+            <span>{said}</span>
+            {isFinished ? (
+              <Badge tone={STATUS_LOOK.done.tone}>{say('common.finished')}</Badge>
+            ) : null}
+          </span>
+        }
+      >
+        <ButtonGroup label={name} variant="secondary">
+          {carryOn === null ? null : (
+            <Button
+              variant="primary"
+              size="sm"
+              morph={false}
+              icon={PlayIcon}
+              {...(carryOn.fraction === null
+                ? {}
+                : { progress: carryOn.fraction * 100, progressLabel: say('common.watched') })}
+              onClick={carryOn.onPlay}
+            >
+              {carryOn.label}
+              {carryOn.fraction === null ? null : (
+                <span className="sr-only">
+                  {say('ui.watchedBar.valueWatched', {
+                    value: Math.round(carryOn.fraction * 100).toString(),
+                  })}
+                </span>
+              )}
+            </Button>
+          )}
+          {carryOn?.onStartAgain === undefined ? null : (
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={RotateCcwIcon}
+              label={say('common.startAgain')}
+              onClick={carryOn.onStartAgain}
             />
           )}
-        </div>
-
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-[0.9375rem] font-semibold text-text">{name}</span>
-          {under === null ? null : (
-            <span className="truncate text-[0.8125rem] text-text-muted">{under}</span>
-          )}
-          <span className="truncate text-xs text-text-muted">{said}</span>
-          {isFinished ? (
-            <Badge tone={STATUS_LOOK.done.tone} className="mt-1 self-start">
-              {say('common.finished')}
-            </Badge>
-          ) : null}
-        </div>
-
-        <span className="flex basis-full @[34rem]:w-52 @[34rem]:shrink-0 @[34rem]:basis-auto @[46rem]:w-[20rem]">
-          <PlayWithRestart
-            size="md"
-            {...(carryOn?.onStartAgain === undefined ? {} : { onStartAgain: carryOn.onStartAgain })}
-            more={(shape) => (
-              <Button
-                variant="ghost"
-                size="none"
-                isIconOnly
-                label={say('common.forgetName', { name })}
-                className={shape}
-                onClick={onForget}
-              >
-                <Icon of={BinIcon} size={17} />
-              </Button>
-            )}
-          >
-            {carryOn === null ? null : (
-              <Button
-                variant="confirm"
-                size="none"
-                className={PLAY_FACE_SMALL}
-                onClick={carryOn.onPlay}
-              >
-                <Icon of={PlayIcon} size={15} />
-                <span className="truncate">{carryOn.label}</span>
-                {carryOn.fraction === null ? null : (
-                  <WatchedBar
-                    watched={carryOn.fraction}
-                    className="mx-0 w-8 shrink-0 rounded-[2px] bg-on-white/20 [&>span]:rounded-[2px] [&>span]:bg-on-white"
-                  />
-                )}
-              </Button>
-            )}
-          </PlayWithRestart>
-        </span>
-      </div>
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={BinIcon}
+            label={say('common.forgetName', { name })}
+            onClick={onForget}
+          />
+        </ButtonGroup>
+      </ListRow>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { Rail } from '@ValenceUI/Rail';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { SkeletonTile } from './components/SkeletonTile/SkeletonTile';
 import { say } from '@ValenceI18n/say';
 import type { SearchSkeletonsProps, SkeletonKind } from './SearchSkeletons.types';
@@ -7,26 +7,26 @@ const TILES = Array.from({ length: 12 }, (_, index) => index);
 
 const LOOKS: Record<
   SkeletonKind,
-  { title: string; cards: 'library' | 'large' | 'portrait'; cover: string; isRound?: boolean }
+  { title: string; cards: 'poster' | 'wide' | 'person'; cover: string; isRound?: boolean }
 > = {
-  films: { title: say('common.films'), cards: 'library', cover: 'aspect-[2/3] w-full' },
-  shows: { title: say('common.shows'), cards: 'library', cover: 'aspect-[2/3] w-full' },
-  books: { title: say('common.books'), cards: 'library', cover: 'aspect-[2/3] w-full' },
+  films: { title: say('common.films'), cards: 'poster', cover: 'aspect-[2/3] w-full' },
+  shows: { title: say('common.shows'), cards: 'poster', cover: 'aspect-[2/3] w-full' },
+  books: { title: say('common.books'), cards: 'poster', cover: 'aspect-[2/3] w-full' },
   audiobooks: {
     title: say('screens.adminArea.cataloguePanel.audiobooks'),
-    cards: 'large',
+    cards: 'wide',
     cover: 'aspect-square w-full',
   },
   artists: {
     title: say('common.artists'),
-    cards: 'library',
+    cards: 'poster',
     cover: 'aspect-square w-full',
     isRound: true,
   },
-  albums: { title: say('common.albums'), cards: 'library', cover: 'aspect-square w-full' },
+  albums: { title: say('common.albums'), cards: 'poster', cover: 'aspect-square w-full' },
   people: {
     title: say('common.people'),
-    cards: 'portrait',
+    cards: 'person',
     cover: 'aspect-square w-full',
     isRound: true,
   },
@@ -51,9 +51,8 @@ const SearchSkeletons = ({ kinds, titles }: SearchSkeletonsProps) => (
         <Rail
           key={kind}
           title={titles?.[kind] ?? look.title}
-          sizesCards
           cards={look.cards}
-          className="pointer-events-none -mx-[var(--rail-lane)]"
+          className="pointer-events-none"
         >
           {TILES.map((tile) => (
             <SkeletonTile

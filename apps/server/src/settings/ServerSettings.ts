@@ -70,6 +70,7 @@ const ServerSettingsSchema = z.object({
   audioDbKey: z.string().default(''),
   omdbKey: z.string().default(''),
   fanartKey: z.string().default(''),
+  klipyKey: z.string().default(''),
   lastFmKey: z.string().default(''),
   musicBrainz: MusicBrainzServerSchema.default(MUSICBRAINZ_SERVER_DEFAULTS),
   youTubeKey: z.string().default(''),

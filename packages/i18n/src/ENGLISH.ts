@@ -782,6 +782,7 @@ const ENGLISH = {
   'common.change': 'Change',
   'common.changeName': 'Change {name}',
   'common.changePicture': 'Change picture',
+  'common.changeProfile': 'Change profile',
   'common.changeServer': 'Change server…',
   'common.changeServerButton': 'Change server',
   'common.chapterBefore': 'Previous chapter',
@@ -950,6 +951,8 @@ const ENGLISH = {
   'common.count.years.other': '{count} years',
   'common.countEpisodesLeft.one': '{count} episode left',
   'common.countEpisodesLeft.other': '{count} episodes left',
+  'common.countFiltersOn.one': '{count} filter on',
+  'common.countFiltersOn.other': '{count} filters on',
   'common.countNewNotifications.one': '{count} new notification',
   'common.countNewNotifications.other': '{count} new notifications',
   'common.countTitlesInOrder': '{count}, in order',
@@ -1382,6 +1385,7 @@ const ENGLISH = {
   'common.opened': 'Opened',
   'common.openingTheBook': 'Opening the book',
   'common.openName': 'Open {name}',
+  'common.opensInANewTab': '(opens in a new tab)',
   'common.openThePlayer': 'Open the player',
   'common.openTheSidebar': 'Open the sidebar',
   'common.openThisOnYourPhone': 'Open this on your phone',
@@ -2449,6 +2453,7 @@ const ENGLISH = {
   'error.folder.thereIsNoSuchFolderTo': 'The parent folder doesn’t exist.',
   'error.folder.valenceIsNotAllowedToMake':
     'Valence doesn’t have permission to create a folder there.',
+  'error.gifs.unreachable': 'GIFs aren’t available right now.',
   'error.history.noSuchViewingForThisProfile': 'No such watch history entry for this profile.',
   'error.household.aPasswordIsRequired': 'A password is required.',
   'error.household.keepANameToMostCharacters': 'Keep a name to {most} characters.',
@@ -2673,6 +2678,8 @@ const ENGLISH = {
   'error.profiles.kidsProfilesGoUpToAge':
     'A child profile can only be allowed titles up to age {age}.',
   'error.profiles.notOnAKidsProfile': 'This isn’t on a child profile.',
+  'error.profiles.onlyAChildHasPluginsKeptAway':
+    'Plugins can only be chosen for a child’s profile.',
   'error.profiles.onlyTheOwnerCanDoThat': 'Only the account’s owner can do that.',
   'error.profiles.screenTimeIsNotKeptHere': 'This server doesn’t keep screen time.',
   'error.profiles.thatPinIsWrong': 'That isn’t the right PIN.',
@@ -4893,6 +4900,8 @@ const ENGLISH = {
   'screens.adminArea.concernsBanner.dismissTitle': 'Dismiss “{title}”',
   'screens.adminArea.concernsBanner.goToPanel': 'Go to {panel}',
   'screens.adminArea.concernsBell.allClear': 'Nothing needs your attention.',
+  'screens.adminArea.concernsBell.countNeedAttention.one': '{count} thing needs attention',
+  'screens.adminArea.concernsBell.countNeedAttention.other': '{count} things need attention',
   'screens.adminArea.confirmedCountReEncodes.one':
     'Kept {count} new encode and deleted its original.',
   'screens.adminArea.confirmedCountReEncodes.other':
@@ -6299,6 +6308,12 @@ const ENGLISH = {
   'screens.adminArea.onlineServicesCard.hardcoverKeyCouldNotBeSaved':
     'Couldn’t save the Hardcover key.',
   'screens.adminArea.onlineServicesCard.hardcoverKeySaved': 'Hardcover key saved.',
+  'screens.adminArea.onlineServicesCard.klipy': 'KLIPY',
+  'screens.adminArea.onlineServicesCard.klipyAbout': 'GIFs to use as profile pictures',
+  'screens.adminArea.onlineServicesCard.klipyDetail':
+    'With a key from KLIPY, people can search for a GIF to use as their profile picture. Without one, they can still upload their own.',
+  'screens.adminArea.onlineServicesCard.klipyKeyCouldNotBeSaved': 'Couldn’t save the KLIPY key.',
+  'screens.adminArea.onlineServicesCard.klipyKeySaved': 'KLIPY key saved.',
   'screens.adminArea.onlineServicesCard.lastFmAbout':
     'Finds artists like the ones each person plays, for the New to You mix, from what millions of listeners play together.',
   'screens.adminArea.onlineServicesCard.lastFmDetail':
@@ -6444,6 +6459,7 @@ const ENGLISH = {
   'screens.adminArea.playbackModeShare.whyItWasConverted': 'Why it was converted',
   'screens.adminArea.playbackModeShare.whyPlaysWereConverted': 'Why plays were converted',
   'screens.adminArea.pluginsPanel.availableCount': 'Available  {count}',
+  'screens.adminArea.pluginsPanel.browseAvailablePlugins': 'See available plugins',
   'screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts':
     'Choose a .vplugin file, plus its .sig file if it has one.',
   'screens.adminArea.pluginsPanel.everyPluginInTheCatalogueIsInstalled':
@@ -6451,12 +6467,13 @@ const ENGLISH = {
   'screens.adminArea.pluginsPanel.installedCount': 'Installed  {count}',
   'screens.adminArea.pluginsPanel.installedPlugins': 'Installed plugins',
   'screens.adminArea.pluginsPanel.installFromAFile': 'Install from a file',
-  'screens.adminArea.pluginsPanel.noPluginsYetPluginsRunIn':
-    'No plugins yet. Plugins run in a sandbox on this server and can only do what you allow when you install them.',
+  'screens.adminArea.pluginsPanel.noPluginsYet': 'No plugins yet',
   'screens.adminArea.pluginsPanel.officialPlugins': 'Official plugins',
   'screens.adminArea.pluginsPanel.officialPluginsAreUnavailable':
     'Official plugins are unavailable',
   'screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust': 'Plugins from a key you trust',
+  'screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis':
+    'Plugins run in a sandbox on this server and can only do what you allow when you install them.',
   'screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking':
     '{problem} Installed plugins still work.',
   'screens.adminArea.pluginsPanel.readingThePlugins': 'Loading plugins',
@@ -7323,6 +7340,7 @@ const ENGLISH = {
   'screens.adminArea.statisticsRangeChoice.last90Days': 'Last 90 days',
   'screens.adminArea.statisticsRangeChoice.lastYear': 'Last year',
   'screens.adminArea.statStrip.aboutLabel': 'About {label}',
+  'screens.adminArea.statStrip.recentLabel': 'Recent {label} readings',
   'screens.adminArea.stoppedThatStream': 'Stopped that stream.',
   'screens.adminArea.stoppedTheReEncode': 'Stopped the re-encode.',
   'screens.adminArea.storage': 'Storage',
@@ -7650,6 +7668,7 @@ const ENGLISH = {
   'screens.adminArea.titlePage.searchingForTitle': 'Searching for {title}',
   'screens.adminArea.titlePage.searchMissing': 'Search missing',
   'screens.adminArea.titlePage.seasonList.cours': 'Cours',
+  'screens.adminArea.titlePage.seasonList.filesAreFromName': 'Files are from {name}',
   'screens.adminArea.titlePage.seasonList.followName': 'Follow {name}',
   'screens.adminArea.titlePage.seasonList.heldOfTotal': '{held} / {total}',
   'screens.adminArea.titlePage.seriesBookList.alsoInThisWorld': 'Also in this world',
@@ -8213,9 +8232,14 @@ const ENGLISH = {
   'screens.calendar.describeCalendarFilters.whoseRequests': 'Whose requests',
   'screens.calendarPage.calendarMonth.countMore.one': '{count} more',
   'screens.calendarPage.calendarMonth.countMore.other': '{count} more',
+  'screens.calendarPage.goToADate': 'Go to a date',
+  'screens.calendarPage.months': 'Months',
   'screens.calendarPage.narrowTheCalendar': 'Filter calendar',
   'screens.calendarPage.readingTheCalendar': 'Loading calendar',
   'screens.calendarPage.theCalendarCouldNotBeRead': 'Couldn’t load the calendar',
+  'screens.calendarPage.timescale': 'Timescale',
+  'screens.calendarPage.weeks': 'Weeks',
+  'screens.calendarPage.yours': 'Yours',
   'screens.chartArtwork.topSize': 'Top {size}',
   'screens.chartArtwork.topSizePlace': 'Top {size}: {place}',
   'screens.chooseSourceDialog.bestMatch': 'Best match',
@@ -8481,6 +8505,8 @@ const ENGLISH = {
   'screens.encodingPanel.describeSaving.freesAboutValue': 'Frees about {value}',
   'screens.encodingPanel.describeSaving.usesTheSameDiskEitherWay': 'Uses the same disk either way',
   'screens.explicitMark.explicit': 'Explicit',
+  'screens.faceEditor.chooseGif': 'Choose GIF',
+  'screens.faceEditor.drawAnAvatar': 'Draw an avatar',
   'screens.faceEditor.drawnStudio.adventurer': 'Adventurer',
   'screens.faceEditor.drawnStudio.bottts': 'Bottts',
   'screens.faceEditor.drawnStudio.drawItInTheSTYLENAMES': 'Draw it in the {STYLE_NAMES} style',
@@ -8490,13 +8516,20 @@ const ENGLISH = {
   'screens.faceEditor.drawnStudio.randomise': 'Randomise',
   'screens.faceEditor.drawnStudio.style': 'Style',
   'screens.faceEditor.drawnStudio.thumbs': 'Thumbs',
+  'screens.faceEditor.editCurrentPicture': 'Edit current picture',
+  'screens.faceEditor.editImage': 'Edit image',
   'screens.faceEditor.faceModes.avatar': 'Avatar',
   'screens.faceEditor.faceModes.letter': 'Letter',
   'screens.faceEditor.faceModes.photo': 'Photo',
+  'screens.faceEditor.gifs.couldNotGetIt': 'Couldn’t get that GIF. Try another one.',
+  'screens.faceEditor.gifs.nothingFound': 'No GIFs found.',
+  'screens.faceEditor.gifs.searchKlipy': 'Search KLIPY',
+  'screens.faceEditor.gifs.trending': 'Trending GIFs',
   'screens.faceEditor.kindOfFace': 'Picture type',
   'screens.faceEditor.letterStudio.blaze': 'Blaze',
   'screens.faceEditor.letterStudio.candy': 'Candy',
   'screens.faceEditor.letterStudio.flamingo': 'Flamingo',
+  'screens.faceEditor.letterStudio.gradient': 'Gradient',
   'screens.faceEditor.letterStudio.lagoon': 'Lagoon',
   'screens.faceEditor.letterStudio.midnight': 'Midnight',
   'screens.faceEditor.letterStudio.ocean': 'Ocean',
@@ -8516,6 +8549,11 @@ const ENGLISH = {
   'screens.faceEditor.photoFilters.sunset': 'Sunset',
   'screens.faceEditor.photoFilters.vivid': 'Vivid',
   'screens.faceEditor.photoFilters.warm': 'Warm',
+  'screens.faceEditor.selectAnImage': 'Select an image',
+  'screens.faceEditor.steps.frame': 'Frame',
+  'screens.faceEditor.steps.label': 'Setting your picture',
+  'screens.faceEditor.uploadImage': 'Upload image',
+  'screens.faceEditor.useALetter': 'Use a letter',
   'screens.faceEditor.useThisFace': 'Use this picture',
   'screens.faceEditor.yourFace': 'Profile picture',
   'screens.filesPanel.moveEntryDialog.chooseTheFolderToPutIt':
@@ -8698,6 +8736,7 @@ const ENGLISH = {
   'screens.householdProfiles.letNameAskForThings': 'Let {name} ask for things',
   'screens.householdProfiles.letNameChangeTheirOwnSettings': 'Let {name} change their own settings',
   'screens.householdProfiles.letNameJoinWatchParties': 'Let {name} join watch parties',
+  'screens.householdProfiles.letNameUsePlugin': 'Let {name} use {plugin}',
   'screens.householdProfiles.limitNamesScreenTime': 'Limit {name}’s screen time',
   'screens.householdProfiles.makeNameAKidsProfile': 'Make {name} a child profile',
   'screens.householdProfiles.makeNameTheOwner': 'Make {name} the owner?',
@@ -8740,6 +8779,8 @@ const ENGLISH = {
     'The profiles on this account couldn’t be read.',
   'screens.householdProfiles.theProfilesOnThisAccount':
     'The profiles on this account. Changes here apply at once, and the owner can change them too.',
+  'screens.householdProfiles.theseSayTheySuitChildren':
+    'These plugins say they are suitable for children. {name} can’t use any others.',
   'screens.householdProfiles.turningItOffLiftsEveryLimit':
     'A simpler home for a child. Turning it off lifts every limit below.',
   'screens.householdProfiles.usedAndBedtimeUntil': '{used} used · bedtime until {until}',
@@ -8973,6 +9014,10 @@ const ENGLISH = {
   'screens.indexersPanel.describeIndexerState.failedFailuresTimes': 'Failed {failures} times',
   'screens.indexersPanel.describeIndexerState.failedOnce': 'Failed once',
   'screens.indexersPanel.describeIndexerState.notTried': 'Not tested',
+  'screens.indexersPanel.describeIndexerState.problemSkippedUntilWhen':
+    '{problem}. Searches skip it until {when}.',
+  'screens.indexersPanel.describeIndexerState.reasonSkippedUntilWhen':
+    '{reason} Searches skip it until {when}.',
   'screens.indexersPanel.describeIndexerState.resting': 'Resting',
   'screens.indexersPanel.describeTestRound.allCountAnswered': 'All {count} responded.',
   'screens.indexersPanel.describeTestRound.valueOfCountAnsweredValue2':
@@ -9246,8 +9291,11 @@ const ENGLISH = {
   'screens.musicMiniPlayer.stopAndClose': 'Stop and close',
   'screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists':
     'Albums marked as compilations, or credited to Various Artists, appear here.',
+  'screens.musicPage.albumsView.howTheAlbumsAreShown': 'How the albums are shown',
   'screens.musicPage.albumsView.noCompilationsYet': 'No compilations yet',
   'screens.musicPage.albumsView.readingYourAlbums': 'Loading your albums',
+  'screens.musicPage.albumsView.searchTheAlbums': 'Search the albums',
+  'screens.musicPage.albumsView.titleOrArtist': 'Title or artist',
   'screens.musicPage.albumView.nothingOnThisAlbumYouCan': 'No playable tracks on this album',
   'screens.musicPage.albumView.readingTheAlbum': 'Loading album',
   'screens.musicPage.albumView.thisAlbumCouldNotBeRead': 'Couldn’t load this album.',
@@ -9312,6 +9360,7 @@ const ENGLISH = {
   'screens.musicPage.musicVideoDialog.titleTheVideo': '{title}, music video',
   'screens.musicPage.openTheSidePanel': 'Open the side panel',
   'screens.musicPage.playlistsView.readingYourPlaylists': 'Loading your playlists',
+  'screens.musicPage.playlistsView.searchPlaylists': 'Search playlists',
   'screens.musicPage.playlistView.alsoInThisPlaylist': 'Also in this playlist',
   'screens.musicPage.playlistView.countNoLongerInTheLibrary.one':
     '{count} item no longer in the library',
@@ -9340,9 +9389,11 @@ const ENGLISH = {
   'screens.musicPage.queuePanel.takeTitleOutOfTheQueue': 'Remove {title} from the queue',
   'screens.musicPage.songsView.direction': 'Direction',
   'screens.musicPage.songsView.filterTheSongs': 'Filter the songs',
+  'screens.musicPage.songsView.howTheSongsAreShown': 'How the songs are shown',
   'screens.musicPage.songsView.lossy': 'Lossy',
   'screens.musicPage.songsView.noSongsMatch': 'No songs match',
   'screens.musicPage.songsView.only': 'Only',
+  'screens.musicPage.songsView.playTheSongs': 'Play the songs',
   'screens.musicPage.songsView.readingTheSongs': 'Reading the songs',
   'screens.musicPage.songsView.searchTheSongs': 'Search the songs',
   'screens.musicPage.songsView.shuffleTheSongs': 'Shuffle the songs',
@@ -9525,6 +9576,7 @@ const ENGLISH = {
     'Downloads are saved here while Valence is reachable. Once the server is back, download something from its page and it’ll be available the next time you’re offline.',
   'screens.offlineShelf.fetchingTitle': 'Downloading {title}',
   'screens.offlineShelf.hereOfTotal': '{here} of {total} downloaded',
+  'screens.offlineShelf.howMuchOfTitleIsWatched': 'How much of {title} you’ve watched',
   'screens.offlineShelf.itIsRemovedFromThisDevice':
     'It’s removed from this device. You can download it again once Valence is reachable.',
   'screens.offlineShelf.nothingIsOnThisDevice': 'No downloads on this device',
@@ -9720,6 +9772,8 @@ const ENGLISH = {
     'A download client. It downloads on the plugin’s own service, and Valence copies the finished files into a folder here.',
   'screens.pluginsPanel.installReviewDialog.aSourceThatPlaysFilmsStraight':
     'A source. Shows a Play button on films it can play, so they play without being downloaded first.',
+  'screens.pluginsPanel.installReviewDialog.childrenCanUseIt':
+    'Its author says so. Child profiles can use it once it is installed, unless a parent turns it off in their parental controls.',
   'screens.pluginsPanel.installReviewDialog.installAnyway': 'Install anyway',
   'screens.pluginsPanel.installReviewDialog.installAPlugin': 'Install a plugin',
   'screens.pluginsPanel.installReviewDialog.installedName': 'Installed {name}.',
@@ -9733,6 +9787,7 @@ const ENGLISH = {
   'screens.pluginsPanel.installReviewDialog.nothingBeyondDrawingItsOwnPages':
     'No permissions beyond showing its own pages. It can’t access your library, your users or the internet.',
   'screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust': 'Signed by a key you trust',
+  'screens.pluginsPanel.installReviewDialog.suitableForChildren': 'Suitable for children',
   'screens.pluginsPanel.installReviewDialog.thisReplacesVersionReplacesVersionKeepingIts':
     'This replaces version {replacesVersion} and keeps its settings and saved data.',
   'screens.pluginsPanel.installReviewDialog.valenceCannotVouchForThisPlugin':
@@ -9894,6 +9949,26 @@ const ENGLISH = {
   'screens.profilesPanel.describeProfile.no': 'No',
   'screens.profilesPanel.describeProfile.toTheBestThereIs': 'To the best available',
   'screens.profilesPanel.describeProfile.untilUntil': 'Until {until}',
+  'screens.profileStudio.addTheme': 'Add a theme',
+  'screens.profileStudio.avatarAndBorder': 'Avatar & border',
+  'screens.profileStudio.border': 'Border',
+  'screens.profileStudio.borders.dashed': 'Dashed',
+  'screens.profileStudio.borders.double': 'Double',
+  'screens.profileStudio.borders.ring': 'Ring',
+  'screens.profileStudio.bottomColour': 'Bottom colour',
+  'screens.profileStudio.changeBorder': 'Change border',
+  'screens.profileStudio.changeNameStyle': 'Change name style',
+  'screens.profileStudio.effect': 'Effect',
+  'screens.profileStudio.effects.glow': 'Glow',
+  'screens.profileStudio.nameStyle': 'Display name style',
+  'screens.profileStudio.oneColour': 'One colour',
+  'screens.profileStudio.paint': 'Colouring',
+  'screens.profileStudio.removeBorder': 'Remove border',
+  'screens.profileStudio.removeNameStyle': 'Remove name style',
+  'screens.profileStudio.saved': 'Profile saved.',
+  'screens.profileStudio.secondColour': 'Second colour',
+  'screens.profileStudio.topColour': 'Top colour',
+  'screens.profileStudio.unsaved': 'Careful — you have unsaved changes!',
   'screens.radio.addAStation': 'Add a station',
   'screens.radio.addAStationDetail':
     'Add any station by the address of its stream, or every station in an M3U or PLS file.',
@@ -9945,6 +10020,7 @@ const ENGLISH = {
   'screens.radio.stationsForGenre': '{genre} stations for you',
   'screens.radio.stationsFound': 'Stations found',
   'screens.radio.thatFileIsTooBig': 'That file is too big to be a list of stations.',
+  'screens.radio.whichStationsAreShown': 'Which stations are shown',
   'screens.radio.whoTheIconIsFor': 'Who the icon is for',
   'screens.radio.yourFavourites': 'Your favourite stations',
   'screens.radio.yourOwn': 'Stations you added',
@@ -10196,6 +10272,9 @@ const ENGLISH = {
     'Couldn’t start: {startProblem}',
   'screens.requestsPanel.describeRequestsSolver.lastFailedWhenProblem':
     'Last failed {when}: {problem}.',
+  'screens.requestsPanel.describeRequestsSolver.noSitesGettingThrough': 'No sites getting through',
+  'screens.requestsPanel.describeRequestsSolver.siteLastFailedWhenProblem':
+    '{site} last failed {when}: {problem}.',
   'screens.requestsPanel.describeRequestsVpn.down': 'Down',
   'screens.requestsPanel.describeRequestsVpn.downloadsLeaveFromThisServersOwn':
     'Downloads use this server’s own IP address. Set VPN_URL on the requests service to route them through gluetun.',
@@ -11373,6 +11452,8 @@ const ENGLISH = {
     'The plugin {name} is turned off or has been removed.',
   'server.service.contributionCalls.nameSentALinkToHost':
     '{name} sent a link to {host}, which it isn’t allowed to download from.',
+  'server.service.pluginService.aChildCannotConnectAnAccount':
+    'A child profile can’t connect an outside account.',
   'server.service.pluginService.anAdministratorHasNotGivenName':
     'An administrator hasn’t set the {service} client ID for {plugin} yet.',
   'server.service.pluginService.anUnsignedPackageCannotReplaceOfficial':

@@ -26,7 +26,7 @@ const SERIES = { tmdbId: 95396, followsNew: true, onFollowsNew: vi.fn() };
  * The row naming a season.
  */
 const rowOf = (name: string) =>
-  screen.getAllByRole('listitem').find((row) => row.textContent.includes(name)) ?? document.body;
+  screen.getAllByText(name)[0]?.closest<HTMLElement>('.v-list-row') ?? document.body;
 
 /**
  * A chooser that keeps what it is told, as the dialogs that draw it do.
@@ -50,7 +50,7 @@ describe('SeasonChooser', () => {
   it('lists a season a row, with its episodes and the year it began', async () => {
     renderInAnAddress(<SeasonChooser {...SERIES} seasons={null} onChange={vi.fn()} />);
 
-    expect(await screen.findByText('Season 1')).toBeInTheDocument();
+    expect((await screen.findAllByText('Season 1'))[0]).toBeInTheDocument();
     expect(within(rowOf('Season 1')).getByText(/9 episodes · 2022/)).toBeInTheDocument();
     expect(within(rowOf('Specials')).getByText(/^2 episodes · Not requested$/)).toBeInTheDocument();
   });
@@ -69,7 +69,7 @@ describe('SeasonChooser', () => {
 
     renderInAnAddress(<SeasonChooser {...SERIES} seasons={null} onChange={vi.fn()} />);
 
-    expect(await screen.findByText('Show Second Arc')).toBeInTheDocument();
+    expect((await screen.findAllByText('Show Second Arc'))[0]).toBeInTheDocument();
     expect(screen.queryByText('Season 2')).not.toBeInTheDocument();
   });
 
@@ -83,7 +83,7 @@ describe('SeasonChooser', () => {
 
     renderInAnAddress(<SeasonChooser {...SERIES} seasons={null} onChange={vi.fn()} />);
 
-    expect(await screen.findByText('Season 1')).toBeInTheDocument();
+    expect((await screen.findAllByText('Season 1'))[0]).toBeInTheDocument();
     expect(within(rowOf('Season 1')).getByText(/· In the library$/)).toBeInTheDocument();
     expect(within(rowOf('Season 2')).getByText(/· Partially available$/)).toBeInTheDocument();
     expect(within(rowOf('Season 3')).getByText(/· Requested$/)).toBeInTheDocument();
@@ -101,9 +101,12 @@ describe('SeasonChooser', () => {
 
     renderInAnAddress(<SeasonChooser {...SERIES} seasons={[2]} onChange={onChange} />);
 
-    expect(await screen.findByRole('switch', { name: 'Season 1' })).toBeDisabled();
+    expect(await screen.findByRole('switch', { name: 'Season 1' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     expect(screen.getByRole('switch', { name: 'Season 1' })).not.toBeChecked();
-    expect(screen.getByRole('switch', { name: 'Season 2' })).toBeEnabled();
+    expect(screen.getByRole('switch', { name: 'Season 2' })).not.toHaveAttribute('aria-disabled');
     expect(screen.getByText('1 of 2 seasons.')).toBeInTheDocument();
 
     await userEvent.setup().click(screen.getByRole('switch', { name: 'Season 3' }));
@@ -139,7 +142,7 @@ describe('SeasonChooser', () => {
 
     renderInAnAddress(<SeasonChooser {...SERIES} seasons={[2]} onChange={onChange} />);
 
-    expect(await screen.findByText('1 of 2 seasons.')).toBeInTheDocument();
+    expect((await screen.findAllByText('1 of 2 seasons.'))[0]).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('switch', { name: 'Season 1' }));
 
@@ -181,10 +184,16 @@ describe('SeasonChooser', () => {
     );
 
     expect(await screen.findByRole('switch', { name: 'Season 1' })).toBeChecked();
-    expect(screen.getByRole('switch', { name: 'Season 1' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Season 1' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     expect(screen.getByRole('switch', { name: 'Season 2' })).not.toBeChecked();
     expect(screen.getByRole('switch', { name: 'Get new seasons as they come' })).toBeChecked();
-    expect(screen.getByRole('switch', { name: 'Get new seasons as they come' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Get new seasons as they come' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('takes the lot, and drops the lot, from the header', async () => {
@@ -207,7 +216,7 @@ describe('SeasonChooser', () => {
   it('says when nothing is taken yet', async () => {
     renderInAnAddress(<SeasonChooser {...SERIES} seasons={[]} onChange={vi.fn()} />);
 
-    expect(await screen.findByText('No seasons selected yet.')).toBeInTheDocument();
+    expect((await screen.findAllByText('No seasons selected yet.'))[0]).toBeInTheDocument();
   });
 
   it('keeps a switch the same element as what is taken changes, so its animation runs', async () => {

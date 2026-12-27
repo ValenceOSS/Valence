@@ -73,7 +73,7 @@ describe('ChooseEpisodes', () => {
     expect(screen.getByText('On this device')).toBeInTheDocument();
     expect(
       screen.getByRole('checkbox', { name: /1\. Episode 1/, description: 'On this device' }),
-    ).toBeDisabled();
+    ).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('sets a display name so devtools can identify it', () => {

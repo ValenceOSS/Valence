@@ -4,7 +4,7 @@ import type { MusicTileProps } from '@ValenceScreens/components/MusicTile/MusicT
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import type { PlaylistFolder } from '@ValenceContracts/schemas/PlaylistFolder';
 import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
+import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 
 type PlaylistShelfProps = {
   heading: string;
@@ -13,8 +13,8 @@ type PlaylistShelfProps = {
   layout?: MusicShelfLayout;
   leading?: MusicTileProps;
   folders?: readonly PlaylistTreeFolder[];
-  folderMenuFor?: (folder: PlaylistFolder) => ActionMenuGroup[];
-  playlistMenuFor?: (playlist: PlaylistSummary) => ActionMenuGroup[];
+  folderMenuFor?: (folder: PlaylistFolder) => MenuGroup[];
+  playlistMenuFor?: (playlist: PlaylistSummary) => MenuGroup[];
   action?: ReactNode;
 };
 

@@ -1,4 +1,4 @@
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
+import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
 
 const WIDE_FROM = '(min-width: 64rem)';
 

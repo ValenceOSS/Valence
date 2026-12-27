@@ -1,10 +1,9 @@
-import { X as XIcon } from '@keyline-icons/react';
 import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
 import type { SeriesDialogProps } from './SeriesDialog.types';
 import { say } from '@ValenceI18n/say';
@@ -31,18 +30,23 @@ const SeriesDialog = ({
   const authors = series === null ? [] : seriesAuthors(series);
 
   return (
-    <Dialog label={series?.name ?? say('common.aSeries2')} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        title={series?.name ?? ''}
-        detail={[sayCount('common.count.books', series?.books.length ?? 0), ...authors].join(' · ')}
-      >
-        <Button variant="ghost" size="sm" isIconOnly label={say('common.close')} onClick={onClose}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+    <Dialog
+      label={series?.name ?? say('common.aSeries2')}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader compact close closeLabel={say('common.close')}>
+        <DialogTitle>{series?.name ?? ''}</DialogTitle>
+        <DialogSubtitle>
+          {[sayCount('common.count.books', series?.books.length ?? 0), ...authors].join(' · ')}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="p-4 sm:p-6">
+      <DialogContent>
         {series === null ? null : (
           <BookRow
             title={say('screens.seriesDialog.inOrder')}

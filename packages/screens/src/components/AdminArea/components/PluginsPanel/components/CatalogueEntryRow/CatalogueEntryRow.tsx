@@ -1,10 +1,9 @@
 import { compareVersions } from '@ValenceSDK/package/compareVersions';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { Puzzle as PuzzleIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Link } from '@ValenceLabs/core/components/Link/Link';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { PluginLogo } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginLogo/PluginLogo';
 import type { CatalogueEntryRowProps } from './CatalogueEntryRow.types';
 import { say } from '@ValenceI18n/say';
 
@@ -21,48 +20,44 @@ const CatalogueEntryRow = ({ entry, isBusy, onInstall }: CatalogueEntryRowProps)
     entry.installedVersion !== null && compareVersions(entry.installedVersion, entry.version) >= 0;
 
   return (
-    <li className="flex items-center gap-4 px-5 py-4">
-      {entry.iconUrl === null || !entry.iconUrl.startsWith('/api/') ? (
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-hover)] text-text-muted">
-          <Icon of={PuzzleIcon} size={18} />
+    <ListRow
+      inline
+      title={entry.name}
+      media={<PluginLogo iconUrl={entry.iconUrl} />}
+      description={
+        <span className="flex flex-col gap-1">
+          <span className="line-clamp-2">{entry.description}</span>
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+            <span className="tabular-nums">{entry.version}</span>
+            <span>{say('common.byAuthor', { author: entry.author })}</span>
+            <Link href={entry.sourceUrl} look="muted" newTabText={say('common.opensInANewTab')}>
+              {say('common.source')}
+            </Link>
+            {entry.kinds.includes('theme') ? (
+              <Badge size="xs" tone="quiet" soft icon={null}>
+                {say('common.theme')}
+              </Badge>
+            ) : null}
+          </span>
         </span>
-      ) : (
-        <img src={entry.iconUrl} alt="" className="size-10 shrink-0 rounded-lg object-cover" />
-      )}
-
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="truncate text-[0.9375rem] font-medium text-text">{entry.name}</span>
-          <span className="text-xs text-text-muted">{entry.version}</span>
-          {entry.kinds.includes('theme') ? <Badge size="sm">{say('common.theme')}</Badge> : null}
-        </div>
-
-        <Tooltip label={entry.description}>
-          <p className="line-clamp-1 text-xs text-text-muted">{entry.description}</p>
-        </Tooltip>
-
-        <p className="flex flex-wrap items-center gap-x-3 text-xs text-text-muted/80">
-          <span>{say('common.byAuthor', { author: entry.author })}</span>
-          <Link href={entry.sourceUrl}>{say('common.source')}</Link>
-        </p>
-      </div>
-
+      }
+    >
       {!entry.isCompatible ? (
-        <Badge size="sm" tone="warning">
+        <Badge size="sm" tone="warning" soft icon={null}>
           {say('screens.pluginsPanel.catalogueEntryRow.needsANewerValence')}
         </Badge>
       ) : isCurrent ? (
-        <span className="pt-1 text-xs text-text-muted">
+        <Badge size="sm" tone="quiet" soft icon={null}>
           {say('screens.pluginsPanel.catalogueEntryRow.installed')}
-        </span>
+        </Badge>
       ) : (
-        <Button size="sm" variant="confirm" isLoading={isBusy} onClick={onInstall}>
+        <Button size="sm" variant="primary" shape="pill" loading={isBusy} onClick={onInstall}>
           {entry.installedVersion === null
             ? say('common.install')
             : say('common.updateToVersion', { version: entry.version })}
         </Button>
       )}
-    </li>
+    </ListRow>
   );
 };
 

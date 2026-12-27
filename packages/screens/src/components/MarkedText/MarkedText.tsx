@@ -1,10 +1,11 @@
-import { cn } from '@ValenceUI/cn';
-import { Link } from '@ValenceUI/Link';
-import { Tooltip } from '@ValenceUI/Tooltip';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Link } from '@ValenceLabs/core/components/Link/Link';
+import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { readMessageLines } from '@ValenceCore/functions/readMessageLines';
 import type { ReactNode } from 'react';
 import type { Mark } from '@ValenceCore/functions/readMarks.types';
 import type { MarkedTextProps } from './MarkedText.types';
+import { say } from '@ValenceI18n/say';
 
 const CHIP = 'rounded-sm px-1 py-px box-decoration-clone';
 
@@ -23,7 +24,7 @@ const drawMarks = (marks: readonly Mark[]): ReactNode[] =>
         return mark.text;
       case 'code':
         return (
-          <span key={key} className={cn(CHIP, 'bg-[var(--surface-hover)]')}>
+          <span key={key} className={cn(CHIP, 'bg-wash')}>
             <code className="font-mono text-[0.85em]">{mark.text}</code>
           </span>
         );
@@ -50,7 +51,7 @@ const drawMarks = (marks: readonly Mark[]): ReactNode[] =>
             tabIndex={0}
             className={cn(
               CHIP,
-              'bg-[var(--color-track)] text-transparent outline-none transition-colors duration-[var(--duration-fast)] hover:bg-transparent hover:text-[inherit] focus-visible:bg-transparent focus-visible:text-[inherit] focus-visible:focus-ring motion-reduce:transition-none',
+              'bg-[var(--color-track)] text-transparent outline-none transition-colors duration-150 hover:bg-transparent hover:text-[inherit] focus-visible:bg-transparent focus-visible:text-[inherit] focus-visible:focus-ring motion-reduce:transition-none',
             )}
           >
             {drawMarks(mark.marks)}
@@ -60,13 +61,15 @@ const drawMarks = (marks: readonly Mark[]): ReactNode[] =>
         return mark.marks.length === 1 &&
           mark.marks[0]?.kind === 'text' &&
           mark.marks[0].text === mark.href ? (
-          <Link key={key} href={mark.href}>
+          <Link key={key} href={mark.href} newTabText={say('common.opensInANewTab')}>
             {mark.href}
           </Link>
         ) : (
           <Tooltip key={key} label={mark.href}>
             <span>
-              <Link href={mark.href}>{drawMarks(mark.marks)}</Link>
+              <Link href={mark.href} newTabText={say('common.opensInANewTab')}>
+                {drawMarks(mark.marks)}
+              </Link>
             </span>
           </Tooltip>
         );

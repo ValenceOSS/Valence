@@ -1,14 +1,9 @@
-import {
-  ChevronRight as ChevronRightIcon,
-  MoreHorizontal as MoreHorizontalIcon,
-  Plus as PlusIcon,
-} from '@keyline-icons/react';
+import { MoreHorizontal as MoreHorizontalIcon, Plus as PlusIcon } from '@keyline-icons/react';
 import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { cn } from '@ValenceUI/cn';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Breadcrumbs } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
 import { PlaylistShelf } from '@ValenceScreens/components/PlaylistShelf/PlaylistShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
@@ -48,7 +43,7 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
 
   if (here === null) {
     return (
-      <p className={cn('pt-10 text-text-muted', MUSIC_LANES.page)}>
+      <p className={cn('pt-10 text-muted', MUSIC_LANES.page)}>
         {say('error.music.noSuchPlaylistFolder')}
       </p>
     );
@@ -72,22 +67,17 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
 
   const menu = (
     <div className="flex items-center gap-2">
-      <ActionMenu
+      <GroupedMenu
         label={say('screens.profileEditor.readProfileForm.new')}
-        look="labelled"
-        size="sm"
-        align="end"
-        trigger={
-          <span className="flex items-center gap-1.5">
-            {say('screens.profileEditor.readProfileForm.new')}
-            <Icon of={PlusIcon} size={14} />
-          </span>
-        }
+        variant="secondary"
+        icon={PlusIcon}
         groups={[editing.makingGroupFor(here.folder)]}
-      />
-      <ActionMenu
+      >
+        {say('screens.profileEditor.readProfileForm.new')}
+      </GroupedMenu>
+      <GroupedMenu
         label={say('common.moreForName', { name: here.folder.name })}
-        trigger={<Icon of={MoreHorizontalIcon} size={20} />}
+        icon={MoreHorizontalIcon}
         groups={editing.managingGroupsFor(here.folder, () => {
           open(
             here.folder.parentId === null
@@ -102,39 +92,19 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
 
   return (
     <div className="flex flex-col gap-4 pt-6 pb-12">
-      <nav
-        aria-label={say('common.playlists')}
-        className={cn(
-          'flex flex-wrap items-center gap-1 text-sm text-text-muted',
-          MUSIC_LANES.page,
-        )}
-      >
-        <Button
-          variant="subtle"
-          size="none"
-          hasTooltip={false}
-          onClick={() => {
-            open({ kind: 'playlists' });
-          }}
-        >
-          {say('common.playlists')}
-        </Button>
-        {trail.map((folder) => (
-          <span key={folder.id} className="flex items-center gap-1">
-            <Icon of={ChevronRightIcon} size={14} className="rtl:-scale-x-100" />
-            <Button
-              variant="subtle"
-              size="none"
-              hasTooltip={false}
-              onClick={() => {
-                open({ kind: 'folder', id: folder.id });
-              }}
-            >
-              {folder.name}
-            </Button>
-          </span>
-        ))}
-      </nav>
+      <Breadcrumbs
+        label={say('common.playlists')}
+        size="sm"
+        crumbs={[
+          { value: 'playlists', label: say('common.playlists') },
+          ...trail.map((folder) => ({ value: folder.id, label: folder.name })),
+          { value: here.folder.id, label: here.folder.name },
+        ]}
+        onNavigate={(value) => {
+          open(value === 'playlists' ? { kind: 'playlists' } : { kind: 'folder', id: value });
+        }}
+        className={MUSIC_LANES.page}
+      />
 
       {isEmpty ? (
         <section className={cn('flex flex-col gap-3', MUSIC_LANES.page)}>
@@ -142,7 +112,7 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
             <h1 className="text-2xl font-bold tracking-tight text-text">{here.folder.name}</h1>
             {menu}
           </div>
-          <p className="text-sm text-text-muted">
+          <p className="text-sm text-muted">
             {say('screens.music.playlistFolders.nothingInThisFolderYet')}
           </p>
         </section>

@@ -17,8 +17,8 @@ const SETTLES_FOR_MS = 1500;
 const QUALITY = 82;
 
 /**
- * Draws the pictures of the app the home page shows on phones and tablets, by opening the same
- * running app a computer is shown in a headless browser, one kind and one theme at a time, and
+ * Draws the pictures of the app the home page shows, by opening the real app over the
+ * landing's still server in a headless browser, one kind and one theme at a time, and
  * saves each at every width it is served at.
  */
 const drawStills = async (): Promise<void> => {

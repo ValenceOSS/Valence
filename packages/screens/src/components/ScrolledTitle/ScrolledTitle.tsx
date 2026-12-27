@@ -1,5 +1,5 @@
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { ScrolledTitleProps } from './ScrolledTitle.types';
 
 /**

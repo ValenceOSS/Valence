@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { Toast } from '@base-ui/react/toast';
 import type { ToastData, ToasterProps } from '@ValenceLabs/core/components/Toast/Toast.types';
 import { ToastCard } from '@ValenceLabs/core/components/Toast/components/ToastCard/ToastCard';
+import { forgetToasts } from '@ValenceLabs/core/components/Toast/forgetToasts';
 import { toastManager } from '@ValenceLabs/core/components/Toast/toastManager';
 import './toast.css';
 
@@ -41,17 +43,26 @@ const Toaster = ({
   limit = 4,
   label = 'Notifications',
   contained = false,
-}: ToasterProps) => (
-  <Toast.Provider toastManager={toastManager(where)} limit={limit}>
-    {contained ? (
-      <Toasts position={position} label={label} contained={contained} />
-    ) : (
-      <Toast.Portal>
+}: ToasterProps) => {
+  useEffect(
+    () => () => {
+      forgetToasts(where);
+    },
+    [where],
+  );
+
+  return (
+    <Toast.Provider toastManager={toastManager(where)} limit={limit}>
+      {contained ? (
         <Toasts position={position} label={label} contained={contained} />
-      </Toast.Portal>
-    )}
-  </Toast.Provider>
-);
+      ) : (
+        <Toast.Portal>
+          <Toasts position={position} label={label} contained={contained} />
+        </Toast.Portal>
+      )}
+    </Toast.Provider>
+  );
+};
 Toaster.displayName = 'Toaster';
 
 export { Toaster };

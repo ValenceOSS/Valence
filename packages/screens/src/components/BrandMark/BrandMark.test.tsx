@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
+import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import type * as MotionReact from 'motion/react';
@@ -7,18 +8,28 @@ import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
 import { BrandMark } from './BrandMark';
 
+const flight = vi.hoisted(() => ({ stalls: false }));
+
 vi.mock('motion/react', async () => {
   const actual = await vi.importActual<typeof MotionReact>('motion/react');
   const span = ({
     layoutId,
     className,
     children,
+    onLayoutAnimationStart,
   }: {
     layoutId?: string;
     className?: string;
     children?: ReactNode;
+    onLayoutAnimationStart?: () => void;
   }) => (
-    <span data-layout-id={layoutId} className={className}>
+    <span
+      data-layout-id={layoutId}
+      className={className}
+      ref={() => {
+        if (flight.stalls) onLayoutAnimationStart?.();
+      }}
+    >
       {children}
     </span>
   );
@@ -54,6 +65,25 @@ describe('BrandMark', () => {
     await waitFor(() => {
       expect(container.querySelector('[data-layout-id="valence-mark"]')).toBeNull();
     });
+  });
+
+  it('lands anyway where its flight in is cut short and never says it finished', () => {
+    vi.useFakeTimers();
+    flight.stalls = true;
+    const { container } = render(<BrandMark hasMark marksPlace="valence-mark" />, {
+      wrapper: CacheScope,
+    });
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    expect(container.querySelector('[data-layout-id="valence-mark"]')).not.toBeNull();
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(container.querySelector('[data-layout-id="valence-mark"]')).toBeNull();
+    flight.stalls = false;
+    vi.useRealTimers();
   });
 
   it('keeps the mark hidden where it is still on its way from elsewhere', () => {

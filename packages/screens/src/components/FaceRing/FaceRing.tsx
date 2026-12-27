@@ -1,4 +1,4 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { FaceRingProps } from './FaceRing.types';
 
 /**
@@ -10,10 +10,7 @@ import type { FaceRingProps } from './FaceRing.types';
  */
 const FaceRing = ({ children, className }: FaceRingProps) => (
   <span
-    className={cn(
-      'flex rounded-full bg-on-scrim/15 p-1.5 ring-1 ring-on-scrim/30 ring-inset',
-      className,
-    )}
+    className={cn('flex rounded-full bg-mist/15 p-1.5 ring-1 ring-mist/30 ring-inset', className)}
   >
     {children}
   </span>

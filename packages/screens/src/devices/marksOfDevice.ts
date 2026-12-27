@@ -13,17 +13,17 @@ import type {
   DeviceSystem,
 } from '@ValenceContracts/schemas/DeviceIdentity';
 import type { Browser } from '@ValenceContracts/schemas/Browser';
-import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { BrandMarkName } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
 type DeviceMarks = {
-  deviceGlyph: IconGlyph;
+  deviceGlyph: Glyph;
   systemMark: BrandMarkName | null;
-  clientGlyph: IconGlyph;
+  clientGlyph: Glyph;
   clientMark: BrandMarkName | null;
 };
 
-const GLYPH_OF_FORM: Readonly<Record<DeviceForm, IconGlyph>> = {
+const GLYPH_OF_FORM: Readonly<Record<DeviceForm, Glyph>> = {
   phone: SmartphoneIcon,
   tablet: TabletIcon,
   computer: MonitorIcon,
@@ -31,7 +31,7 @@ const GLYPH_OF_FORM: Readonly<Record<DeviceForm, IconGlyph>> = {
   console: GamepadIcon,
 };
 
-const GLYPH_OF_KIND: Readonly<Record<ClientKind, IconGlyph>> = {
+const GLYPH_OF_KIND: Readonly<Record<ClientKind, Glyph>> = {
   phone: SmartphoneIcon,
   tv: TvIcon,
   desktop: MonitorIcon,

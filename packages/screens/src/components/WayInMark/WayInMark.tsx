@@ -1,7 +1,8 @@
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { Logo } from '@ValenceUI/Logo';
-import { cn } from '@ValenceUI/cn';
-import { liquidSpring, stillTransition } from '@ValenceUI/animations/reveal';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import type { WayInMarkProps } from './WayInMark.types';
 
 const OURS = 'valence';

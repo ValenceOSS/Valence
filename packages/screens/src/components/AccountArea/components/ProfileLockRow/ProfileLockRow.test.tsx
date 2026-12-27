@@ -6,12 +6,12 @@ import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import type { ProfilePinDialogProps } from '@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog.types';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ProfileLockRow } from './ProfileLockRow';
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList: vi.fn() }));
 vi.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: vi.fn() }));
 vi.mock('@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog', () => ({
@@ -86,7 +86,7 @@ describe('ProfileLockRow', () => {
 
     expect(changeProfiles).not.toHaveBeenCalled();
 
-    const asked = await screen.findByRole('dialog', { name: 'Remove Dan’s PIN?' });
+    const asked = await screen.findByRole('alertdialog', { name: 'Remove Dan’s PIN?' });
 
     await userEvent.click(within(asked).getByRole('button', { name: 'Remove the PIN' }));
 

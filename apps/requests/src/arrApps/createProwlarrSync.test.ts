@@ -67,6 +67,7 @@ const kept = (overrides: Partial<IndexerRecord>): IndexerRecord => ({
   lastProblem: null,
   lastProblemCode: null,
   lastFailedAt: null,
+  restsUntil: null,
   turnedOffBecause: null,
   sourceAppId: null,
   sourceIndexerId: null,

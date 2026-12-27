@@ -27,7 +27,7 @@ const useLikedSongsTile = (): MusicTileProps => {
     detail: say('common.everySongYouHaveLiked'),
     artwork: (
       <PlaylistCover
-        name="Liked Songs"
+        name={say('common.likedSongs2')}
         albumIds={coverAlbumsOf(liked.data ?? [])}
         standIn={HeartFilledIcon}
         iconSize={40}

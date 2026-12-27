@@ -1,4 +1,4 @@
-import { StarRating } from '@ValenceUI/StarRating';
+import { Rating } from '@ValenceLabs/core/components/Rating/Rating';
 import { useQuery } from '@tanstack/react-query';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
@@ -45,14 +45,11 @@ const RatingPanel = ({ subject, title, onRate, isBare = false, className }: Rati
           {say('phone.theStars.personalRating')}
         </span>
 
-        <StarRating
-          stars={stars}
-          label={title}
-          onRate={(given) => {
+        <Rating
+          value={stars}
+          aria-label={title}
+          onValueChange={(given) => {
             onRate(given);
-          }}
-          onClear={() => {
-            onRate(null);
           }}
         />
       </div>
@@ -64,10 +61,11 @@ const RatingPanel = ({ subject, title, onRate, isBare = false, className }: Rati
           </span>
 
           <span className="flex items-center gap-2">
-            <StarRating
-              stars={household.average}
-              label={say('screens.ratingPanel.titleHousehold', { title })}
+            <Rating
+              value={household.average}
+              aria-label={say('screens.ratingPanel.titleHousehold', { title })}
               size="sm"
+              readOnly
             />
             <span className="text-sm tabular-nums text-text">{household.average.toFixed(1)}</span>
             <span className="font-body text-xs text-text-muted">

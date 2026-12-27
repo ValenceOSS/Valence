@@ -15,6 +15,7 @@ import { fetchThisServerFace } from '@ValenceClient/linking/fetchThisServerFace'
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { fetchProfileLibraries } from '@ValenceClient/profiles/fetchProfileLibraries';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
+import { fetchProfilePlugins } from '@ValenceClient/profiles/fetchProfilePlugins';
 import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
 import { reachInWords } from '@ValenceClient/profiles/reachInWords';
 import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileScreenTime';
@@ -31,6 +32,12 @@ jest.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: jes
 
 jest.mock('@ValenceClient/profiles/fetchProfileLibraries', () => ({
   fetchProfileLibraries: jest.fn(),
+}));
+
+jest.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: () => true }));
+
+jest.mock('@ValenceClient/profiles/fetchProfilePlugins', () => ({
+  fetchProfilePlugins: jest.fn(),
 }));
 
 jest.mock('@ValenceClient/profiles/fetchProfileTitles', () => ({ fetchProfileTitles: jest.fn() }));
@@ -136,6 +143,7 @@ beforeEach(() => {
   jest.mocked(changeProfiles).mockReset().mockResolvedValue(null);
   jest.mocked(fetchProfileLibraries).mockResolvedValue([aShelf()]);
   jest.mocked(fetchProfileTitles).mockResolvedValue([]);
+  jest.mocked(fetchProfilePlugins).mockReset().mockResolvedValue([]);
   jest.mocked(fetchProfileScreenTime).mockResolvedValue(aStanding());
   jest.mocked(fetchLinkedServerFaces).mockResolvedValue([]);
   jest.mocked(fetchThisServerFace).mockResolvedValue({
@@ -173,6 +181,40 @@ describe('TheParentalControls', () => {
       method: 'PATCH',
       body: { isKids: false },
     });
+  });
+
+  it('turns a plugin suitable for children off for the child', async () => {
+    jest
+      .mocked(fetchProfilePlugins)
+      .mockResolvedValue([
+        { id: 'gentle', name: 'Gentle picks', description: 'Calm things.', isAllowed: true },
+      ]);
+
+    await drawing();
+
+    const toggle = await screen.findByRole('switch', {
+      name: say('screens.householdProfiles.letNameUsePlugin', {
+        name: 'Sam',
+        plugin: 'Gentle picks',
+      }),
+      checked: true,
+    });
+
+    await fireEvent(toggle, 'valueChange', false);
+
+    expect(changeProfiles).toHaveBeenCalledWith({
+      path: `/${SAM.id}/plugins/gentle`,
+      method: 'PUT',
+      body: { isAllowed: false },
+    });
+  });
+
+  it('asks about plugins only for a child', async () => {
+    holding(aProfile({ hasPin: true }), { ...SAM, isKids: false });
+    await drawing();
+
+    expect(fetchProfilePlugins).not.toHaveBeenCalled();
+    expect(screen.queryByText(say('common.plugins'))).toBeNull();
   });
 
   it('asks the owner for a PIN before changing anything, where the owner has none', async () => {

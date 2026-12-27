@@ -1,11 +1,11 @@
 import { Globe as GlobeIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { Logo } from '@ValenceUI/Logo';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { useMixFaces } from '@ValenceScreens/music/useMixFaces';
 import { useCardInks } from '@ValenceScreens/music/useCardInks';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { artworkColourOf } from '@ValenceScreens/library/artworkColourOf';
 import type { MixArtworkProps } from './MixArtwork.types';
 import { say } from '@ValenceI18n/say';

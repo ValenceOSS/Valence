@@ -1,5 +1,5 @@
-import { InfoNote } from '@ValenceUI/InfoNote';
-import { InfoRow } from '@ValenceUI/InfoRow';
+import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
+import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import type { NetworkInfoProps } from './NetworkInfo.types';
 import { say } from '@ValenceI18n/say';
@@ -13,27 +13,27 @@ import { say } from '@ValenceI18n/say';
  */
 const NetworkInfo = ({ network, streamedBytesPerSecond }: NetworkInfoProps) => (
   <>
-    <InfoRow label={say('screens.adminArea.networkFigure.comingIn')}>
+    <ListFact label={say('screens.adminArea.networkFigure.comingIn')}>
       {network === null ? (
         '—'
       ) : (
         <FormattedBytes bytes={network.receivedBytesPerSecond} suffix="/s" />
       )}
-    </InfoRow>
+    </ListFact>
 
-    <InfoRow label={say('screens.adminArea.networkFigure.goingOut')}>
+    <ListFact label={say('screens.adminArea.networkFigure.goingOut')}>
       {network === null ? '—' : <FormattedBytes bytes={network.sentBytesPerSecond} suffix="/s" />}
-    </InfoRow>
+    </ListFact>
 
-    <InfoRow label={say('screens.adminArea.networkFigure.streamingToViewers')}>
+    <ListFact label={say('screens.adminArea.networkFigure.streamingToViewers')}>
       {streamedBytesPerSecond === null ? (
         '—'
       ) : (
         <FormattedBytes bytes={streamedBytesPerSecond} suffix="/s" />
       )}
-    </InfoRow>
+    </ListFact>
 
-    <InfoRow label={say('screens.adminArea.networkFigure.everythingElseGoingOut')}>
+    <ListFact label={say('screens.adminArea.networkFigure.everythingElseGoingOut')}>
       {network === null || streamedBytesPerSecond === null ? (
         '—'
       ) : (
@@ -42,10 +42,10 @@ const NetworkInfo = ({ network, streamedBytesPerSecond }: NetworkInfoProps) => (
           suffix="/s"
         />
       )}
-    </InfoRow>
+    </ListFact>
 
     {network === null ? (
-      <InfoNote>{say('screens.adminArea.networkFigure.countersCouldNotBeRead')}</InfoNote>
+      <ListNote>{say('screens.adminArea.networkFigure.countersCouldNotBeRead')}</ListNote>
     ) : null}
   </>
 );
