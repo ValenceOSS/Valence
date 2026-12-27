@@ -7666,6 +7666,7 @@ const ENGLISH = {
   'screens.adminArea.titlePage.searchingForTitle': 'Searching for {title}',
   'screens.adminArea.titlePage.searchMissing': 'Search missing',
   'screens.adminArea.titlePage.seasonList.cours': 'Cours',
+  'screens.adminArea.titlePage.seasonList.filesAreFromName': 'Files are from {name}',
   'screens.adminArea.titlePage.seasonList.followName': 'Follow {name}',
   'screens.adminArea.titlePage.seasonList.heldOfTotal': '{held} / {total}',
   'screens.adminArea.titlePage.seriesBookList.alsoInThisWorld': 'Also in this world',

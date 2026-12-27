@@ -28,6 +28,7 @@ type TitleSeason = {
   season: number;
   name?: string | null;
   span?: CourSpan | null;
+  matchedTo?: CatalogueSeason['matchedTo'];
   episodes: TitleEpisode[];
   isAsked: boolean;
   isFollowed: boolean;
@@ -151,7 +152,8 @@ const seasonsOfTitle = (
     .sort((left, right) => left - right)
     .map((season): TitleSeason => {
       const asked = (request?.items ?? []).filter((item) => item.season === season);
-      const listed = seasons.find((one) => one.season === season)?.episodeCount ?? 0;
+      const catalogued = seasons.find((one) => one.season === season);
+      const listed = catalogued?.episodeCount ?? 0;
       const held = files.flatMap((file) =>
         file.season !== season || file.episode === null
           ? []
@@ -184,6 +186,7 @@ const seasonsOfTitle = (
 
       return {
         season,
+        ...(catalogued?.matchedTo === undefined ? {} : { matchedTo: catalogued.matchedTo }),
         episodes,
         isAsked: asked.length > 0,
         isFollowed: asked.some((item) => item.isFollowed),

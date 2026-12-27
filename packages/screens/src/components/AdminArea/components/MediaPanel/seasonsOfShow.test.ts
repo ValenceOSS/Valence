@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { aMediaSummary } from '@ValenceClient/testing/aMediaSummary';
+import { aRequestItem } from '@ValenceClient/testing/aRequestItem';
 import { seasonsOfShow } from './seasonsOfShow';
 import type { ShowDetail } from '@ValenceContracts/schemas/Show';
 
@@ -58,7 +59,7 @@ describe('seasonsOfShow', () => {
         path: '/tv/Show/S01E01.mkv',
         mediaId: FIRST.id,
       },
-      { episode: 2, title: 'Second', part: 'missing', mediaId: null },
+      { episode: 2, title: 'Second', part: 'absent', mediaId: null },
       { episode: 3, title: 'Third', part: 'waiting', mediaId: null },
     ]);
   });
@@ -71,5 +72,43 @@ describe('seasonsOfShow', () => {
       { episode: 1, title: 'Two at once', part: 'library', mediaId: DOUBLE.id },
       { episode: 2, title: '', part: 'library', mediaId: DOUBLE.id },
     ]);
+  });
+
+  it('says where the request for a missing episode stands, and which nobody asked for', () => {
+    const request = {
+      approval: 'approved' as const,
+      items: [aRequestItem({ season: 1, episode: 2, state: 'downloading' })],
+    };
+    const [first] = seasonsOfShow(SHOW, {}, '2027-02-01', { request });
+
+    expect(first?.episodes.map((episode) => episode.part)).toEqual([
+      'library',
+      'downloading',
+      'notAsked',
+    ]);
+  });
+
+  it('says an episode is missing where its request was filed but its file is not here', () => {
+    const request = {
+      approval: 'approved' as const,
+      items: [aRequestItem({ season: 1, episode: 2, state: 'available' })],
+    };
+    const [first] = seasonsOfShow(SHOW, {}, '2026-11-04', { request });
+
+    expect(first?.episodes[1]).toMatchObject({ part: 'absent' });
+  });
+
+  it('says nothing of the request in a season matched to another show', () => {
+    const request = {
+      approval: 'approved' as const,
+      items: [aRequestItem({ season: 1, episode: 2, state: 'downloading' })],
+    };
+    const matched: ShowDetail = {
+      ...SHOW,
+      shape: (SHOW.shape ?? []).map((one) => ({ ...one, isFromAnotherShow: true })),
+    };
+    const [first] = seasonsOfShow(matched, {}, '2026-11-04', { request });
+
+    expect(first?.episodes[1]).toMatchObject({ part: 'absent' });
   });
 });

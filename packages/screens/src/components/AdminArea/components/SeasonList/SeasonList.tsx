@@ -25,6 +25,7 @@ const WORST_FIRST: readonly (TitlePart | 'notAsked')[] = [
   'searching',
   'queued',
   'missing',
+  'absent',
   'toApprove',
   'waiting',
 ];
@@ -81,9 +82,10 @@ const SeasonList = ({
   const isCoursed = seasons.some((season) => season.span !== undefined);
   const isNamed = seasons.some(
     (season) =>
-      season.name !== null &&
-      season.name !== undefined &&
-      season.name !== nameSeason(season.season),
+      (season.matchedTo !== null && season.matchedTo !== undefined) ||
+      (season.name !== null &&
+        season.name !== undefined &&
+        season.name !== nameSeason(season.season)),
   );
 
   return (
@@ -120,6 +122,7 @@ const SeasonList = ({
             season.span === undefined || season.span === null
               ? null
               : describeCourSpan(season.span);
+          const matchedTo = season.matchedTo ?? null;
           const isOpen = open === season.season;
           const held = season.episodes.filter((episode) => episode.part === 'library').length;
           const badge = badgeOf(season);
@@ -158,6 +161,16 @@ const SeasonList = ({
                     <span className="truncate text-sm font-medium text-text">{name}</span>
                     {span === null ? null : (
                       <span className="truncate text-xs tabular-nums text-text-muted">{span}</span>
+                    )}
+                    {matchedTo === null ? null : (
+                      <span className="text-xs text-warning">
+                        {say('screens.adminArea.titlePage.seasonList.filesAreFromName', {
+                          name:
+                            matchedTo.year === null
+                              ? matchedTo.title
+                              : `${matchedTo.title} (${matchedTo.year.toString()})`,
+                        })}
+                      </span>
                     )}
                   </span>
                 </Button>

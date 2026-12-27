@@ -24,6 +24,7 @@ const FiledOriginSchema = z.object({
   source: z.enum(FILED_SOURCES),
   via: z.string().nullable(),
   release: z.string().nullable().default(null),
+  sentAt: z.string().datetime().nullish(),
 });
 
 const FiledOriginsSchema = z.object({

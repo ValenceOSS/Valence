@@ -14,6 +14,9 @@ type CatalogueLookup = {
   series: (tmdbIds: readonly string[]) => Promise<ReadonlyMap<string, string>>;
   episodesHeld: (tmdbId: string) => Promise<ReadonlyMap<number, number>>;
   seriesFiles: (tmdbId: string) => Promise<readonly SeriesFile[]>;
+  matchedSeasons: (
+    tmdbId: string,
+  ) => Promise<ReadonlyMap<number, { title: string; year: number | null }>>;
   heldTitles: () => Promise<HeldTitle[]>;
   titleFiles: (kind: MediaRequestKind, catalogueId: string) => Promise<TitleFiles>;
   artists: (musicBrainzIds: readonly string[]) => Promise<ReadonlyMap<string, string>>;

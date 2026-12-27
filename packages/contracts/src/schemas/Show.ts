@@ -46,6 +46,7 @@ const SeasonShapeSchema = z.object({
   overview: z.string().nullish(),
   posterUrl: z.string().nullish(),
   airDate: z.string().nullish(),
+  isFromAnotherShow: z.boolean().optional(),
   episodes: z.array(CatalogueEpisodeSchema).default([]),
 });
 

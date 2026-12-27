@@ -122,6 +122,7 @@ import { catalogueTitleKey } from '@ValenceServer/calendar/catalogueTitleKey';
 import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
 import { resolveAiringSeason, resolveNextEpisode, resolveSeriesShape } from './MetadataProvider';
+import { isSeasonHeld } from './isSeasonHeld';
 import { seasonSourcesOfFile } from './seasonSourcesOfFile';
 import { folderOfSeriesKey } from './folderOfSeriesKey';
 import { nextEpisodeOf } from '@ValenceServer/library/nextEpisodeOf';
@@ -1641,7 +1642,7 @@ const createDatabaseLibraryService = ({
               externalSeason: seasonSource.externalSeason,
             })
             .from(seasonSource)
-            .where(inArray(seasonSource.seriesId, [...new Set(seriesIds)]));
+            .where(and(inArray(seasonSource.seriesId, [...new Set(seriesIds)]), isSeasonHeld(db)));
     const bySeries = new Map<
       string,
       { seasonNumber: number; externalId: string; externalSeason: number }[]
@@ -4302,8 +4303,14 @@ const createDatabaseLibraryService = ({
         externalId === ''
           ? new Map<string, string>()
           : await artworkChoices.partsChosen(libraryId, externalId);
+      const borrowed = new Set(
+        ((await seasonSourcesOfFile(db, detail.coverMediaId))?.sources ?? []).map(
+          (one) => one.seasonNumber,
+        ),
+      );
       const seasons = laid.seasons.map((season) => ({
         ...season,
+        ...(borrowed.has(season.seasonNumber) ? { isFromAnotherShow: true } : {}),
         posterUrl:
           pictured.get(artworkChoices.kindOfPart({ season: season.seasonNumber, episode: null })) ??
           season.posterUrl ??

@@ -30250,6 +30250,11 @@
     "context": "The heading of the list of an anime's cours (its runs of episodes, each usually a season of about twelve) on its page in Requests › Catalogue, in place of Seasons."
   },
   {
+    "handler": "screens.adminArea.titlePage.seasonList.filesAreFromName",
+    "text": "Files are from {name}",
+    "context": "Shown under a season in the admin Catalogue whose files somebody matched to a season of another show, so a request for this season would bring different episodes. {name} is that show, such as \"The Office (2005)\"."
+  },
+  {
     "handler": "screens.adminArea.titlePage.seasonList.followName",
     "text": "Theo dõi {name}",
     "context": "The label of the switch that follows a season or album, for screen readers. {name} is which."
