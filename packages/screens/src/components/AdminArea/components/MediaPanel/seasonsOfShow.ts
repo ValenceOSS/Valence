@@ -58,7 +58,8 @@ const standingOf = (
  * Every season of a programme as Media's title page lists it, specials first: each episode the
  * catalogue lists or the library holds, with its title, when it aired, whether it is here, and
  * where it stands if not, and its file where there is one. A season matched to another show says
- * nothing of the request, whose episodes are the programme's own.
+ * nothing of the request, whose episodes are the programme's own, and nor does a programme whose
+ * files follow another of the catalogue's orders, whose numbers are not the request's.
  *
  * @param show - The programme, with its files and the catalogue's record of it.
  * @param paths - Where each file is, by its item.
@@ -101,7 +102,9 @@ const seasonsOfShow = (
           airDate,
           ...(file === undefined
             ? standingOf(
-                listed?.isFromAnotherShow === true ? null : requesting,
+                show.isInAnotherOrder === true || listed?.isFromAnotherShow === true
+                  ? null
+                  : requesting,
                 season,
                 episode,
                 airDate === null || airDate <= today,

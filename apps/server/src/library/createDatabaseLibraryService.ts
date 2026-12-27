@@ -4258,7 +4258,7 @@ const createDatabaseLibraryService = ({
         detail.seriesId === null
           ? []
           : await db
-              .select({ key: series.key })
+              .select({ key: series.key, episodeOrder: series.episodeOrder })
               .from(series)
               .where(eq(series.id, detail.seriesId))
               .limit(1);
@@ -4293,6 +4293,7 @@ const createDatabaseLibraryService = ({
         advisories: adviceFor(JsonValueSchema.parse(cover?.contentAdvice ?? null), region),
         trailerKey: cover?.trailerKey ?? null,
         tmdbId: /^\d+$/.test(externalId) ? Number(externalId) : null,
+        ...((placed?.episodeOrder ?? null) === null ? {} : { isInAnotherOrder: true }),
       };
 
       if (laid === null) {

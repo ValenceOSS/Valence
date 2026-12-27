@@ -33,8 +33,9 @@ const partOf = (query: Query, at: number): string | null => {
  * Throws away what a gathered run of media events said is out of date: everything they touch where
  * they named nothing, and otherwise only the pages of the titles they named, the rows of the home
  * page, what comes next in each programme and what is drawn from the likeness of titles, leaving
- * the rest, collections among them, to be read again the next time it is looked at. New artwork asks again for every library list on screen, since a list
- * that is not read again goes on drawing the picture it was given.
+ * the rest, collections among them, to be read again the next time it is looked at. New artwork
+ * asks again for every library list on screen, since a list that is not read again goes on drawing
+ * the picture it was given.
  *
  * @param cache - The query cache.
  * @param news - What the events said changed.

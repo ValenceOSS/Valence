@@ -1826,6 +1826,18 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
     expect(detail?.shape?.map((one) => one.seasonNumber)).toEqual([6, 7]);
   });
 
+  it('says where a show’s files follow another order, and nothing where they follow its own', async () => {
+    const { db, service } = await aRevivedShow();
+
+    expect(await service.getShow(SERVER, SHOWS_ID, 'old')).not.toHaveProperty('isInAnotherOrder');
+
+    await db.update(series).set({ episodeOrder: 'dvd' });
+
+    await expect(service.getShow(SERVER, SHOWS_ID, 'old')).resolves.toMatchObject({
+      isInAnotherOrder: true,
+    });
+  });
+
   it('goes back to the show’s own season', async () => {
     const { db, service } = await aRevivedShow();
 

@@ -61,6 +61,7 @@ const ShowDetailSchema = ShowSummarySchema.extend({
   overview: z.string().nullish(),
   nextEpisode: NextEpisodeSchema.nullish(),
   tmdbId: z.number().int().positive().nullish(),
+  isInAnotherOrder: z.boolean().optional(),
 });
 
 const ShowListSchema = z.object({ shows: z.array(ShowSummarySchema) });

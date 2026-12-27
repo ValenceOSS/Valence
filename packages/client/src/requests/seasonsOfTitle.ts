@@ -59,12 +59,14 @@ const fileOf = (files: readonly TitleFile[], season: number, episode: number): s
  * @param request - The request for it.
  * @param anime - Its cours.
  * @param files - The episodes the library holds.
+ * @param catalogued - The cours as the catalogue lists them, which say whose files each holds.
  * @returns The cours.
  */
 const coursOfTitle = (
   request: MediaRequest,
   anime: AnimeFacts,
   files: readonly TitleFile[],
+  catalogued: readonly CatalogueSeason[],
 ): TitleSeason[] => {
   const placed = [...anime.episodes].sort(
     (left, right) => left.season - right.season || left.episode - right.episode,
@@ -76,6 +78,7 @@ const coursOfTitle = (
     const asked = request.items.filter((item) => (item.cour ?? item.season) === number);
     const first = inCour[0];
     const last = inCour.at(-1);
+    const matchedTo = catalogued.find((one) => one.season === number)?.matchedTo;
     const episodes = inCour.map((one): TitleEpisode => {
       const item = asked.find(
         (found) => found.season === one.season && found.episode === one.episode,
@@ -101,6 +104,7 @@ const coursOfTitle = (
 
     return {
       season: number,
+      ...(matchedTo === undefined ? {} : { matchedTo }),
       name: number === 0 ? null : (anime.cours.find((cour) => cour.cour === number)?.name ?? null),
       span:
         first === undefined || last === undefined || number === 0
@@ -138,7 +142,7 @@ const seasonsOfTitle = (
   const anime = request?.anime ?? null;
 
   if (request !== null && anime !== null) {
-    return coursOfTitle(request, anime, files);
+    return coursOfTitle(request, anime, files, seasons);
   }
 
   const numbers = new Set<number>([

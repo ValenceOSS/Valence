@@ -70,4 +70,21 @@ describe('courSeasonsOf', () => {
       },
     ]);
   });
+
+  it("says whose files a cour holds where its season's are another show's", () => {
+    const matchedTo = { title: 'Another Show', year: 2024 };
+
+    expect(
+      courSeasonsOf(
+        episodes,
+        anime,
+        [],
+        [{ season: 1, episode: 3 }],
+        new Map([[1, matchedTo]]),
+      ).map((one) => [one.season, one.matchedTo]),
+    ).toEqual([
+      [1, undefined],
+      [2, matchedTo],
+    ]);
+  });
 });

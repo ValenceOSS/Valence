@@ -249,7 +249,7 @@ const MediaTitlePage = ({
   const showTmdbId = show.data?.tmdbId ?? null;
   const asked =
     requests.data?.filter((one) => one.kind === 'series' && one.tmdbId === showTmdbId) ?? null;
-  const showRequest = asked?.find((one) => one.libraryId === title.libraryId) ?? asked?.[0] ?? null;
+  const showRequest = asked?.find((one) => one.libraryId === title.libraryId) ?? null;
   const areRequestsRead = requesting.data?.isEnabled === true && asked !== null;
   const seasons = useMemo(
     () =>

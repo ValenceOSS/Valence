@@ -1,4 +1,3 @@
-import { basename } from 'node:path';
 import type { FiledOrigin } from '@ValenceContracts/schemas/MediaOrigin';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { HeldSeasonMatch } from '@ValenceServer/requests/seasonMatches/HeldSeasonMatch';
@@ -16,7 +15,7 @@ type OutlivedSeasonMatchesOptions = {
  *
  * @param matches - The matched seasons with files here.
  * @param requests - Every request.
- * @param originsOf - Says how the requests service filed some files, by the paths it knows them by.
+ * @param originsOf - Says how the requests service filed some files, by their paths.
  * @returns One file of each season whose match no longer holds.
  */
 const outlivedSeasonMatches = async ({
@@ -29,21 +28,20 @@ const outlivedSeasonMatches = async ({
       .filter((one) => one.kind === 'series' && one.tmdbId?.toString() === match.showId)
       .flatMap((one) => one.items)
       .filter((item) => item.season === match.season);
-    const filed = match.files.map(
-      (file) =>
-        items.find(
-          (item) =>
-            item.filePath !== null &&
-            item.episode === file.episode &&
-            basename(item.filePath) === basename(file.path),
-        )?.filePath ?? null,
+    const isFiled = match.files.every((file) =>
+      items.some((item) => item.episode === file.episode && item.filePath === file.path),
     );
-    const paths = filed.flatMap((path) => path ?? []);
     const [first] = match.files;
 
-    return first === undefined || paths.length < match.files.length
+    return first === undefined || !isFiled
       ? []
-      : [{ mediaId: first.mediaId, setAt: match.setAt, paths }];
+      : [
+          {
+            mediaId: first.mediaId,
+            setAt: match.setAt,
+            paths: match.files.map((file) => file.path),
+          },
+        ];
   });
 
   if (replaced.length === 0) {

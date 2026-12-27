@@ -111,4 +111,16 @@ describe('seasonsOfShow', () => {
 
     expect(first?.episodes[1]).toMatchObject({ part: 'absent' });
   });
+
+  it('says nothing of the request where the files follow another order, numbered differently', () => {
+    const request = {
+      approval: 'approved' as const,
+      items: [aRequestItem({ season: 1, episode: 2, state: 'downloading' })],
+    };
+    const [first] = seasonsOfShow({ ...SHOW, isInAnotherOrder: true }, {}, '2026-11-04', {
+      request,
+    });
+
+    expect(first?.episodes[1]).toMatchObject({ part: 'absent' });
+  });
 });

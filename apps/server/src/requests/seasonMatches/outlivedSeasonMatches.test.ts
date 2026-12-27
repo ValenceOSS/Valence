@@ -26,7 +26,7 @@ const aFiledItem = (episode: number) =>
     problemCode: null,
     releaseTitle: null,
     downloadId: null,
-    filePath: `/requests/Show/Season 02/E0${episode.toString()}.mkv`,
+    filePath: `/library/Show/Season 02/E0${episode.toString()}.mkv`,
     score: null,
     lastSearchedAt: null,
     updatedAt: AFTER,
@@ -88,7 +88,11 @@ describe('outlivedSeasonMatches', () => {
     for (const request of [
       { ...REQUEST, items: [aFiledItem(1)] },
       { ...REQUEST, tmdbId: 43 },
-      { ...REQUEST, items: [aFiledItem(1), { ...aFiledItem(2), filePath: '/requests/other.mkv' }] },
+      { ...REQUEST, items: [aFiledItem(1), { ...aFiledItem(2), filePath: '/library/other.mkv' }] },
+      {
+        ...REQUEST,
+        items: [aFiledItem(1), { ...aFiledItem(2), filePath: '/elsewhere/Show/Season 02/E02.mkv' }],
+      },
     ]) {
       await expect(
         outlivedSeasonMatches({ matches: [MATCH], requests: [request], originsOf }),

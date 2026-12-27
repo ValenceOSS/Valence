@@ -501,6 +501,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
                 (_unused, offset) => ({ season: file.season, episode: file.episode + offset }),
               ),
             ),
+            matched,
           ),
       200,
     );
