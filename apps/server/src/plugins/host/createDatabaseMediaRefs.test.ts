@@ -541,7 +541,7 @@ describe('createDatabaseMediaRefs', { timeout: STARTING_POSTGRES_MS }, () => {
     expect((await refs.search('100%', ['film'], asTheServer)).map((ref) => ref.id)).toEqual([
       'percent',
     ]);
-    await expect(refs.search('_rrival', ['film'], asTheServer)).resolves.toEqual([]);
+    await expect(refs.search('a_rival', ['film'], asTheServer)).resolves.toEqual([]);
   });
 
   it('finds a track by its title and artist whatever the case', async () => {

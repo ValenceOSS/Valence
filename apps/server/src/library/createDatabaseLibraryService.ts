@@ -1,3 +1,6 @@
+import { searchPatternOf } from '@ValenceCore/functions/searchPatternOf';
+import { matchesPattern } from '@ValenceDatabase/matchesPattern';
+import { answersSearch } from '@ValenceServer/library/answersSearch';
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
 import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
 import { dirname, isAbsolute, relative } from 'node:path';
@@ -48,7 +51,6 @@ import {
 } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import { truth } from '@ValenceDatabase/truth';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import { floorDivided } from '@ValenceDatabase/floorDivided';
 import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
@@ -281,15 +283,14 @@ const LIBRARY_COLUMNS = {
  * @returns The condition to add to the query.
  */
 const matchesSearch = (search: string) => {
-  const like = `%${search.trim()}%`;
   const member = jsonObjectElements(mediaItem.castMembers, 'member', { name: 'text' });
 
   return or(
-    containsInsensitively(mediaItem.title, like),
-    containsInsensitively(mediaItem.seriesTitle, like),
-    containsInsensitively(mediaItem.overview, like),
-    containsInsensitively(mediaItem.tagline, like),
-    sql`(select count(*) from ${member.rows} where ${containsInsensitively(member.field('name'), like)}) > 0`,
+    answersSearch(mediaItem.title, search),
+    answersSearch(mediaItem.seriesTitle, search),
+    answersSearch(mediaItem.overview, search),
+    answersSearch(mediaItem.tagline, search),
+    sql`(select count(*) from ${member.rows} where ${answersSearch(member.field('name'), search)}) > 0`,
   );
 };
 
@@ -347,22 +348,20 @@ const UP_NEXT_LOOKS_BACK_MS = 365 * 24 * 60 * 60 * 1000;
  * @returns The rank, as a value the query can order by.
  */
 const searchRank = (search: string) => {
-  const said = search.trim();
+  const pattern = searchPatternOf(search);
   const names = [mediaItem.title, mediaItem.seriesTitle];
-  const any = (pattern: string, compare: 'equals' | 'like') =>
-    or(
-      ...names.map((name) =>
-        compare === 'equals'
-          ? sql`lower(${name}) = lower(${pattern})`
-          : containsInsensitively(name, pattern),
-      ),
-    );
+
+  if (pattern === null) {
+    return sql<number>`case when ${or(...names.map((name) => answersSearch(name, search)))} then 3 else 4 end`;
+  }
+
+  const any = (how: string) => or(...names.map((name) => matchesPattern(name, how)));
 
   return sql<number>`case
-    when ${any(said, 'equals')} then 0
-    when ${any(`${said}%`, 'like')} then 1
-    when ${any(`% ${said}%`, 'like')} then 2
-    when ${any(`%${said}%`, 'like')} then 3
+    when ${any(pattern.whole)} then 0
+    when ${any(pattern.starts)} then 1
+    when ${any(pattern.startsAWord)} then 2
+    when ${any(pattern.holds)} then 3
     else 4
   end`;
 };
@@ -2460,7 +2459,6 @@ const createDatabaseLibraryService = ({
     },
 
     findPeople: async (viewer, search, limit) => {
-      const like = `%${likeLiterally(search.trim())}%`;
       const member = jsonObjectElements(mediaItem.castMembers, 'member', {
         personId: 'integer',
         name: 'text',
@@ -2480,7 +2478,7 @@ const createDatabaseLibraryService = ({
         .where(
           and(
             isNotNull(member.field('personId')),
-            containsInsensitively(member.field('name'), like),
+            answersSearch(member.field('name'), search),
             isNull(mediaItem.extraKind),
             isNull(mediaItem.parentId),
             isNotATrack(db),

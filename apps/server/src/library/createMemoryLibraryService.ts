@@ -1,3 +1,4 @@
+import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
 import { searchRankOf } from '@ValenceCore/functions/searchRankOf';
 import { randomUUID } from 'node:crypto';
@@ -281,7 +282,7 @@ const seriesIdOf = (state: MemoryState, item: MediaDetail): string | null => {
  * every test of the HTTP surface pass while describing behaviour the real server does not have.
  *
  * @param item - The item being tested.
- * @param search - What was typed, lowered.
+ * @param search - What was typed.
  * @returns Whether the item matches.
  */
 const matchesSearch = (item: MediaDetail, search: string): boolean =>
@@ -291,7 +292,7 @@ const matchesSearch = (item: MediaDetail, search: string): boolean =>
     item.metadata.overview ?? '',
     item.metadata.tagline ?? '',
     ...(item.metadata.cast ?? []).map((member) => member.name),
-  ].some((against) => against.toLowerCase().includes(search));
+  ].some((against) => holdsSearch(against, search));
 
 /**
  * Tells whether an item holds a track of the audio asked for, in step with the database version.
@@ -363,7 +364,7 @@ const itemsIn = (
   libraryIds: readonly string[],
   options: ListItemsOptions,
 ): MediaDetail[] => {
-  const search = options.search?.toLowerCase() ?? '';
+  const search = options.search ?? '';
 
   const matching = state.media
     .filter((item) => libraryIds.includes(item.libraryId))
@@ -876,7 +877,6 @@ const createMemoryLibraryService = (
     ),
 
   findPeople: (viewer, search, limit) => {
-    const looking = search.trim().toLowerCase();
     const found = new Map<number, { name: string; imageUrl: string | null; titles: Set<string> }>();
 
     for (const item of state.media.filter(
@@ -886,7 +886,7 @@ const createMemoryLibraryService = (
         (one.parentId ?? null) === null,
     )) {
       for (const member of item.metadata.cast ?? []) {
-        if (member.personId === null || !member.name.toLowerCase().includes(looking)) {
+        if (member.personId === null || !holdsSearch(member.name, search)) {
           continue;
         }
 

@@ -762,6 +762,26 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
     expect(titlesIn(found)).toEqual(['Reacher', 'Reacher Returns', 'A Reacher Story', 'Big Night']);
   });
 
+  it('finds and ranks titles whatever their punctuation and accents', async () => {
+    const { db, service } = await aLibrary();
+
+    await db
+      .insert(mediaItem)
+      .values([
+        aFilm('named', 'Big Night', { overview: 'Somebody meets Mr. Éxample.' }),
+        aFilm('second', 'The Return of Mr. Éxample'),
+        aFilm('first', 'Mr. Éxample'),
+      ]);
+
+    const search = (words: string) =>
+      service.listItems(SERVER, FILMS_ID, { search: words, limit: 10, offset: 0 });
+    const inOrder = ['Mr. Éxample', 'The Return of Mr. Éxample', 'Big Night'];
+
+    expect(titlesIn(await search('mr example'))).toEqual(inOrder);
+    expect(titlesIn(await search('mr. éxample'))).toEqual(inOrder);
+    expect(titlesIn(await search('.'))).not.toContain('Arrival');
+  });
+
   it('filters by a genre, and counts what matched', async () => {
     const { service } = await aLibrary();
     const found = await service.listItems(SERVER, FILMS_ID, {

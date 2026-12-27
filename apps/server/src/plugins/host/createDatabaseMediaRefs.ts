@@ -1,3 +1,4 @@
+import { answersSearch } from '@ValenceServer/library/answersSearch';
 import { bookHasSomethingStillThere } from '@ValenceServer/visibility/bookHasSomethingStillThere';
 import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalError';
 import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
@@ -25,8 +26,6 @@ import {
   series,
 } from '#dialect/Schema';
 import { AUDIOBOOK_FORMATS } from '@ValenceContracts/schemas/Book';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
 import { isTheTrackNamed } from '@ValenceServer/music/isTheTrackNamed';
 import type { MediaDetails, MediaRef } from '@ValenceSDK/host/ValenceHost';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
@@ -744,29 +743,25 @@ const createDatabaseMediaRefs = (
     },
     search: async (query, kinds, viewer) => {
       const wanted: readonly MediaRef['kind'][] = kinds.length === 0 ? EVERY_KIND : kinds;
-      const pattern = `%${likeLiterally(query)}%`;
       const itemKinds = libraryKindsFor(wanted);
       const found = await Promise.all([
         itemKinds.length === 0
           ? Promise.resolve([])
           : items(
-              and(
-                inArray(library.kind, itemKinds),
-                containsInsensitively(mediaItem.title, pattern),
-              ),
+              and(inArray(library.kind, itemKinds), answersSearch(mediaItem.title, query)),
               viewer,
             ),
         wanted.includes('series')
-          ? seriesRefs(containsInsensitively(series.title, pattern), viewer)
+          ? seriesRefs(answersSearch(series.title, query), viewer)
           : Promise.resolve([]),
         wanted.includes('artist')
-          ? artistRefs(containsInsensitively(musicArtist.name, pattern), viewer)
+          ? artistRefs(answersSearch(musicArtist.name, query), viewer)
           : Promise.resolve([]),
         wanted.includes('album')
-          ? albumRefs(containsInsensitively(musicAlbum.title, pattern), viewer)
+          ? albumRefs(answersSearch(musicAlbum.title, query), viewer)
           : Promise.resolve([]),
         wanted.includes('book')
-          ? bookRefs(containsInsensitively(book.title, pattern), viewer)
+          ? bookRefs(answersSearch(book.title, query), viewer)
           : Promise.resolve([]),
       ]);
 

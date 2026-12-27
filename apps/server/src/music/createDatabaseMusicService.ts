@@ -1,3 +1,4 @@
+import { answersSearch } from '@ValenceServer/library/answersSearch';
 import { addToGroup } from '@ValenceCore/functions/addToGroup';
 import { IN_ALBUM_ORDER } from '@ValenceServer/music/IN_ALBUM_ORDER';
 import { NamesSchema } from '@ValenceServer/music/NamesSchema';
@@ -35,11 +36,9 @@ import {
   musicTrackArtist,
   rating,
 } from '#dialect/Schema';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
 import { jsonTextElements } from '@ValenceDatabase/jsonTextElements';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
 import { nullsLast } from '@ValenceDatabase/nullsLast';
 import { random } from '@ValenceDatabase/random';
 import { truth } from '@ValenceDatabase/truth';
@@ -679,14 +678,13 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     listSongs: async (viewer, query) => {
       const profileId = profileOf(viewer);
       const typed = query.q ?? '';
-      const like = typed === '' ? null : `%${likeLiterally(typed)}%`;
       const named = jsonTextElements(musicAlbum.genres, 'genre');
       const condition = and(
-        like === null
+        typed === ''
           ? undefined
           : or(
-              containsInsensitively(mediaItem.title, like),
-              containsInsensitively(musicAlbum.title, like),
+              answersSearch(mediaItem.title, typed),
+              answersSearch(musicAlbum.title, typed),
               exists(
                 db
                   .select({ one: sql`1` })
@@ -695,7 +693,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
                   .where(
                     and(
                       eq(musicTrackArtist.mediaItemId, mediaItem.id),
-                      containsInsensitively(musicArtist.name, like),
+                      answersSearch(musicArtist.name, typed),
                     ),
                   ),
               ),
@@ -910,24 +908,22 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         return { tracks: [], albums: [], artists: [] };
       }
 
-      const like = `%${likeLiterally(typed)}%`;
-
       const [tracks, albums, artists] = await Promise.all([
         tracksWhere(
           viewer,
-          containsInsensitively(mediaItem.title, like),
+          answersSearch(mediaItem.title, typed),
           [asc(sql`length(${mediaItem.title})`), asc(mediaItem.title)],
           SEARCH_LIMIT,
         ),
         albumsWhere(
           viewer,
-          containsInsensitively(musicAlbum.title, like),
+          answersSearch(musicAlbum.title, typed),
           [asc(sql`length(${musicAlbum.title})`)],
           SEARCH_LIMIT,
         ),
         artistsWhere(
           viewer,
-          and(isAnAct, containsInsensitively(musicArtist.name, like)),
+          and(isAnAct, answersSearch(musicArtist.name, typed)),
           [asc(sql`length(${musicArtist.name})`)],
           SEARCH_LIMIT,
         ),

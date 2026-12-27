@@ -31,6 +31,16 @@ describe('searchRankOf', () => {
     expect(searchRankOf(['The Office'], 'the   office')).toBe(0);
   });
 
+  it('counts punctuation for nothing', () => {
+    expect(searchRankOf(['Mr. Example'], 'mr example')).toBe(0);
+    expect(searchRankOf(['Spider-Man: Homecoming'], 'spiderman')).toBe(1);
+  });
+
+  it('looks for punctuation typed alone', () => {
+    expect(searchRankOf(['What?'], '?')).toBe(3);
+    expect(searchRankOf(['What'], '?')).toBe(4);
+  });
+
   it('passes over a missing name', () => {
     expect(searchRankOf([null, undefined, 'Reacher'], 'reacher')).toBe(0);
   });

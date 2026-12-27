@@ -1,3 +1,4 @@
+import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { RenameToPatternDialog } from './components/RenameToPatternDialog/RenameToPatternDialog';
@@ -800,11 +801,9 @@ const MediaPanel = ({
 
   const matchShownHere = shelfAudiobooks.length === 0 ? 'all' : matchShown;
   const shelfShown = useMemo(() => {
-    const words = search.trim().toLowerCase();
     const isSought = (item: ShelfItem) =>
-      words === '' ||
-      item.name.toLowerCase().includes(words) ||
-      (item.place?.shown.toLowerCase().includes(words) ?? false);
+      holdsSearch(item.name, search) ||
+      (item.place?.shown.toLowerCase().includes(search.trim().toLowerCase()) ?? false);
 
     return showing === 'unreadable'
       ? shelfUnreadable.filter(isSought)
