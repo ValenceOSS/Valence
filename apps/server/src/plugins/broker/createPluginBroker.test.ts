@@ -23,6 +23,7 @@ const VIEWER: BrokerScope = {
   profileId: 'p1',
   accountId: 'a1',
   isAdmin: false,
+  isChild: false,
   reads: AS_P1,
 };
 
@@ -38,13 +39,18 @@ const AS_P2_IN_THE_BACKGROUND = {
   lockedLibraries: ['locked'],
 } as const;
 
-const manifestWith = (permissions: Permission[], contributes: object = {}) =>
+const manifestWith = (
+  permissions: Permission[],
+  contributes: object = {},
+  suitableForChildren = false,
+) =>
   PluginManifestSchema.parse({
     manifestVersion: 2,
     id: 'broker-test',
     name: 'Broker Test',
     version: '1.0.0',
-    apiVersion: '^1.6',
+    apiVersion: '^1.7',
+    suitableForChildren,
     author: { name: 'Tester' },
     description: 'Tests the broker.',
     permissions,
@@ -61,6 +67,7 @@ const build = (
   contributes: object = {},
   emitted: number[] = [],
   lookedUp = new Map<string, number[]>(),
+  suitableForChildren = false,
 ) => {
   const store = createMemoryPluginStore();
   const host = aPluginHostForTest();
@@ -74,7 +81,7 @@ const build = (
   const broker = createPluginBroker({
     installation: {
       id: 'broker-test',
-      manifest: manifestWith(permissions, contributes),
+      manifest: manifestWith(permissions, contributes, suitableForChildren),
       settings: { clientId: 'abc' },
     },
     store,
@@ -690,7 +697,9 @@ describe('the plugin broker', () => {
     await store.rememberProfile('broker-test', 'p1');
     await store.rememberProfile('broker-test', 'gone');
 
-    expect(await ask('profiles.list', [])).toEqual([{ id: 'p1', name: 'Profile p1' }]);
+    expect(await ask('profiles.list', [])).toEqual([
+      { id: 'p1', name: 'Profile p1', isChild: false },
+    ]);
   });
 
   it('asks for things only with the requests permission', async () => {
@@ -1093,5 +1102,118 @@ describe('the plugin broker', () => {
     await expect(ask('music.nowPlaying', ['p1', null], VIEWER)).rejects.toThrow('app password');
     await expect(ask('music.nowPlaying', ['p1', null], ABOUT_P2)).rejects.toThrow('app password');
     await expect(ask('music.nowPlaying', ['p2', null], app)).rejects.toThrow('person using it');
+  });
+});
+
+describe('the plugin broker, for a child', () => {
+  const FOR_THE_CHILD: BrokerScope = { kind: 'background', profileId: 'child-1' };
+
+  const LOOKED_AT_BY_THE_CHILD: BrokerScope = {
+    ...VIEWER,
+    profileId: 'child-1',
+    isChild: true,
+    reads: { ...AS_P1, profileId: 'child-1' },
+  };
+
+  const forChildren = (permissions: Permission[], isSuitable: boolean) =>
+    build(permissions, {}, [], new Map(), isSuitable);
+
+  it('acts in the background for a child only as a plugin that may serve them, and only once used', async () => {
+    const suitable = forChildren([{ kind: 'viewing', access: 'write' }], true);
+
+    await expect(
+      suitable.ask('viewing.markWatched', ['child-1', 'm1'], BACKGROUND),
+    ).rejects.toThrow('people who have used it');
+
+    await suitable.store.rememberProfile('broker-test', 'child-1');
+    await suitable.ask('viewing.markWatched', ['child-1', 'm1'], BACKGROUND);
+
+    expect(suitable.host.viewing.markWatched).toHaveBeenCalledOnce();
+
+    await suitable.store.keepFromChild('broker-test', 'child-1', true);
+
+    await expect(
+      suitable.ask('viewing.markWatched', ['child-1', 'm1'], BACKGROUND),
+    ).rejects.toThrow('people who have used it');
+  });
+
+  it('cannot act for a profile that used it before becoming a child’s', async () => {
+    const silent = forChildren([{ kind: 'viewing', access: 'write' }], false);
+
+    await silent.store.rememberProfile('broker-test', 'child-1');
+
+    await expect(silent.ask('viewing.markWatched', ['child-1', 'm1'], BACKGROUND)).rejects.toThrow(
+      'people who have used it',
+    );
+  });
+
+  it('does not reach a child through hearing the whole household', async () => {
+    const { ask, host } = forChildren(
+      [{ kind: 'viewing', access: 'write', household: true }],
+      true,
+    );
+
+    await expect(ask('viewing.markWatched', ['child-1', 'm1'], FOR_THE_CHILD)).rejects.toThrow(
+      'people who have used it',
+    );
+    expect(host.viewing.markWatched).not.toHaveBeenCalled();
+  });
+
+  it('lists a child without their name, and only to a plugin that may serve them', async () => {
+    for (const isSuitable of [true, false]) {
+      const { ask, store } = forChildren([], isSuitable);
+
+      await store.rememberProfile('broker-test', 'p1');
+      await store.rememberProfile('broker-test', 'child-1');
+
+      expect(await ask('profiles.list', [], BACKGROUND)).toEqual([
+        ...(isSuitable ? [{ id: 'child-1', name: '', isChild: true }] : []),
+        { id: 'p1', name: 'Profile p1', isChild: false },
+      ]);
+    }
+  });
+
+  it('has no outside account of a child’s, even one connected before', async () => {
+    const { ask, store, tokensFor } = forChildren(
+      [
+        { kind: 'network', hosts: ['anilist.co'] },
+        {
+          kind: 'accounts',
+          providers: [
+            {
+              id: 'anilist',
+              name: 'AniList',
+              authorizeUrl: 'https://anilist.co/authorize',
+              tokenUrl: 'https://anilist.co/token',
+              scopes: [],
+              clientIdSetting: 'clientId',
+            },
+          ],
+        },
+      ],
+      true,
+    );
+
+    await store.rememberProfile('broker-test', 'child-1');
+
+    expect(
+      await ask('accounts.connection', ['child-1', 'anilist'], LOOKED_AT_BY_THE_CHILD),
+    ).toBeNull();
+    expect(await ask('accounts.connection', ['child-1', 'anilist'], BACKGROUND)).toBeNull();
+    expect(tokensFor).not.toHaveBeenCalled();
+  });
+
+  it('will not search what could be requested for a child', async () => {
+    const { ask, host, store } = forChildren([{ kind: 'requests', access: 'create' }], true);
+
+    await store.rememberProfile('broker-test', 'child-1');
+
+    for (const scope of [LOOKED_AT_BY_THE_CHILD, FOR_THE_CHILD]) {
+      await expect(ask('requests.searchCatalogue', ['a film', 'film'], scope)).rejects.toThrow(
+        'may not search the catalogue for a child',
+      );
+    }
+
+    expect(host.requests.searchCatalogue).not.toHaveBeenCalled();
   });
 });

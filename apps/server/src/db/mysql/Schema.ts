@@ -2448,6 +2448,20 @@ const pluginHomeRow = mysqlTable(
   (table) => [primaryKey({ columns: [table.pluginId, table.profileId, table.rowId] })],
 );
 
+const pluginKeptFromChild = mysqlTable(
+  'plugin_kept_from_child',
+  {
+    pluginId: identifier('pluginId')
+      .notNull()
+      .references(() => pluginInstallation.id, { onDelete: 'cascade' }),
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    turnedOffAt: momentNow('turnedOffAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.pluginId, table.profileId] })],
+);
+
 const collection = mysqlTable(
   'collection',
   {
@@ -2816,6 +2830,7 @@ export {
   pluginCredential,
   pluginProfile,
   pluginHomeRow,
+  pluginKeptFromChild,
   pluginSecret,
   accountActivity,
   watchHistory,

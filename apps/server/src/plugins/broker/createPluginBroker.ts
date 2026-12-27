@@ -10,6 +10,7 @@ import type { BrokerScope } from './BrokerScope';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import { asTheServer } from '@ValenceServer/visibility/asTheServer';
 import type { PluginHost } from './PluginHost';
+import { personForPlugin } from '@ValenceServer/plugins/children/personForPlugin';
 import { asPersonLooking } from './asPersonLooking';
 import { multipartOf } from './multipartOf';
 import { verifiesSignature } from './verifiesSignature';
@@ -343,7 +344,8 @@ const asRefusal = (error: Error | string): never => {
  * the viewer looking at it; scheduled, queued and event-driven work acts only for people who have
  * used or connected the plugin, except that a plugin hearing everybody's viewing may read and change
  * the viewing of the person an event it is handling is about; a question asked once its invocation
- * has finished acts for nobody.
+ * has finished acts for nobody. A child's profile exists only to a plugin that may serve it, which
+ * is still never given a child's name, outside accounts or the catalogue of things to request.
  *
  * Refusals are thrown as sentences the plugin sees as ordinary errors.
  *
@@ -397,6 +399,10 @@ const createPluginBroker = ({
     return scope;
   };
 
+  const isSomebodyUsingIt = async (profileId: string): Promise<boolean> =>
+    (await store.profilesOf(installation.id)).includes(profileId) &&
+    (await personForPlugin({ host, store }, installation, profileId)) !== null;
+
   const actsFor = async (
     profileId: string,
     scope: BrokerScope | null,
@@ -426,19 +432,30 @@ const createPluginBroker = ({
       running.isHousehold === true &&
       running.profileId === profileId
     ) {
-      if ((await host.profiles.read(profileId)) === null) {
+      const heard = await personForPlugin({ host, store }, installation, profileId);
+
+      if (heard === null) {
         throw new PluginRefusalError(`${name} may not act for somebody who is no longer here.`);
       }
 
-      return running;
+      if (!heard.isChild) {
+        return running;
+      }
     }
 
-    if (!(await store.profilesOf(installation.id)).includes(profileId)) {
+    if (!(await isSomebodyUsingIt(profileId))) {
       throw new PluginRefusalError(`${name} may only act for people who have used it.`);
     }
 
     return running;
   };
+
+  const isForAChild = async (scope: BrokerScope): Promise<boolean> =>
+    scope.kind === 'viewer'
+      ? scope.isChild
+      : scope.kind === 'background' &&
+        scope.profileId !== null &&
+        (await host.profiles.read(scope.profileId))?.isChild === true;
 
   const asThePerson = async (profileId: string, scope: BrokerScope | null): Promise<Viewer> => {
     const checked = await actsFor(profileId, scope);
@@ -592,7 +609,7 @@ const createPluginBroker = ({
 
         const profileId = options.profileId ?? running.profileId;
 
-        if (profileId !== null && !(await store.profilesOf(installation.id)).includes(profileId)) {
+        if (profileId !== null && !(await isSomebodyUsingIt(profileId))) {
           throw new PluginRefusalError(`${name} may only queue work for people who have used it.`);
         }
 
@@ -821,6 +838,10 @@ const createPluginBroker = ({
         hasProvider(provider);
         await actsFor(profileId, scope);
 
+        if ((await host.profiles.read(profileId))?.isChild === true) {
+          return null;
+        }
+
         return tokensFor(profileId, provider);
       }
       case 'accounts.disconnect': {
@@ -842,10 +863,20 @@ const createPluginBroker = ({
         }
 
         const ids = await store.profilesOf(installation.id);
-        const found = await Promise.all(ids.map((id) => host.profiles.read(id)));
+        const found = await Promise.all(
+          ids.map((id) => personForPlugin({ host, store }, installation, id)),
+        );
 
         return found.flatMap((profile) =>
-          profile === null ? [] : [{ id: profile.id, name: profile.name }],
+          profile === null
+            ? []
+            : [
+                {
+                  id: profile.id,
+                  name: profile.isChild ? '' : profile.name,
+                  isChild: profile.isChild,
+                },
+              ],
         );
       }
       case 'library.get': {
@@ -968,6 +999,10 @@ const createPluginBroker = ({
           throw new PluginRefusalError(
             `${name} may not search the catalogue for a request nobody signed in to.`,
           );
+        }
+
+        if (await isForAChild(stillRunning(scope))) {
+          throw new PluginRefusalError(`${name} may not search the catalogue for a child.`);
         }
 
         const [query, kind] = ARGS[method].parse(args);

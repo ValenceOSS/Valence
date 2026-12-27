@@ -599,6 +599,18 @@ describe('PluginManifestSchema', () => {
     ]);
   });
 
+  it('takes a plugin that says it is suitable for children only at the API that knows it', () => {
+    expect(problemsOf({ ...aManifest(), apiVersion: '^1.6', suitableForChildren: true })).toEqual([
+      'Being suitable for children needs apiVersion ^1.7, since older servers keep every plugin away from them',
+    ]);
+    expect(problemsOf({ ...aManifest(), apiVersion: '^1.7', suitableForChildren: true })).toEqual(
+      [],
+    );
+    expect(problemsOf({ ...aManifest(), apiVersion: '^1.6', suitableForChildren: false })).toEqual(
+      [],
+    );
+  });
+
   it('asks a Soulseek download client for the API that offers it', () => {
     expect(
       problemsOf({

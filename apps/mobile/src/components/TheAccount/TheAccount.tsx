@@ -443,7 +443,7 @@ const TheAccount = ({
           </AGroup>
         </ARising>
 
-        {pluginPanels.length === 0 ? null : (
+        {pluginPanels.length === 0 || !mayChangeSettings ? null : (
           <ARising isArrived={isArrived} turn={5}>
             <AGroup title={say('common.plugins')} isSeeThrough lineFrom={LINES_FROM}>
               {pluginPanels.map((panel) => (

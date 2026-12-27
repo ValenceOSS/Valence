@@ -220,7 +220,8 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   };
 
   const offeredClients = async () =>
-    (await plugins?.contributions({ isAdmin: true, grants: new Set() }))?.downloadClients ?? [];
+    (await plugins?.contributions({ isAdmin: true, isChild: false, grants: new Set() }))
+      ?.downloadClients ?? [];
 
   const requestableKinds = async (): Promise<ReadonlySet<MediaRequestKind>> =>
     new Set(requestableKindsOf(await library.list(asTheServer)));

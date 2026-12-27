@@ -1823,14 +1823,15 @@ const streamedLinks = createStreamedLinks({
   },
   source: (pluginId, sourceId) => startedPlugins().source(pluginId, sourceId),
   sourceNameOf: async (pluginId, sourceId) =>
-    (await startedPlugins().contributions({ isAdmin: true, grants: new Set() })).sources.find(
-      (one) => one.pluginId === pluginId && one.sourceId === sourceId,
-    )?.title ?? pluginId,
+    (
+      await startedPlugins().contributions({ isAdmin: true, isChild: false, grants: new Set() })
+    ).sources.find((one) => one.pluginId === pluginId && one.sourceId === sourceId)?.title ??
+    pluginId,
   isOffered: async (pluginId, sourceId) =>
     running.plugins !== null &&
-    (await running.plugins.contributions({ isAdmin: true, grants: new Set() })).sources.some(
-      (one) => one.pluginId === pluginId && one.sourceId === sourceId,
-    ),
+    (
+      await running.plugins.contributions({ isAdmin: true, isChild: false, grants: new Set() })
+    ).sources.some((one) => one.pluginId === pluginId && one.sourceId === sourceId),
   linkHostsOf: (pluginId) => startedPlugins().linkHostsOf(pluginId),
   register: async (key, remote) => {
     await mediaService.registerRemote?.(key, remote);
@@ -7017,8 +7018,8 @@ const downloadForPlugins = async (url: string, mostBytes: number): Promise<Uint8
 
 /**
  * Starts the plugins, once the application can say how a plugin asks for something on somebody's
- * behalf. To a plugin, a child's profile does not exist: it cannot act or read for one, list one,
- * notify one or sign one in.
+ * behalf. To a plugin that has not said it is suitable for children, or that the account's owner
+ * turned off for one, a child's profile does not exist.
  *
  * @param requests - How a plugin searches the catalogues and asks for something.
  * @returns The plugins.
@@ -7041,16 +7042,11 @@ const startPlugins = (
         id: viewerProfile.id,
         name: viewerProfile.name,
         accountId: viewerProfile.userId,
+        isChild: viewerProfile.isKids,
       })
       .from(viewerProfile)
       .innerJoin(user, eq(user.id, viewerProfile.userId))
-      .where(
-        and(
-          eq(viewerProfile.id, profileId),
-          eq(viewerProfile.isKids, false),
-          or(isNull(user.banned), eq(user.banned, false)),
-        ),
-      )
+      .where(and(eq(viewerProfile.id, profileId), or(isNull(user.banned), eq(user.banned, false))))
       .limit(1);
 
     return found ?? null;
@@ -7150,7 +7146,7 @@ const startPlugins = (
     onConnectionLapsed: async (lapse) => {
       const profile = await readProfile(lapse.profileId);
 
-      if (profile !== null) {
+      if (profile !== null && !profile.isChild) {
         await tellFromPlugins(
           { accountId: profile.accountId, profileId: profile.id },
           {
@@ -7308,9 +7304,17 @@ const streamService = createStreamService({
     sources: async () =>
       running.plugins === null
         ? []
-        : (await running.plugins.contributions({ isAdmin: true, grants: new Set() })).sources.map(
-            (one) => ({ pluginId: one.pluginId, sourceId: one.sourceId, title: one.title }),
-          ),
+        : (
+            await running.plugins.contributions({
+              isAdmin: true,
+              isChild: false,
+              grants: new Set(),
+            })
+          ).sources.map((one) => ({
+            pluginId: one.pluginId,
+            sourceId: one.sourceId,
+            title: one.title,
+          })),
     askSource: (pluginId, sourceId) => startedPlugins().source(pluginId, sourceId),
     searchReleases: async (title) => {
       if (requestsClient === null || title.tmdbId === null) {

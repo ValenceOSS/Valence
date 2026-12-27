@@ -204,6 +204,7 @@ describe('createProfileGate', () => {
       ['PUT', '/api/profiles/kid/pin'],
       ['PUT', '/api/profiles/kid/photo'],
       ['PATCH', '/api/home-preferences'],
+      ['PUT', '/api/plugins/trending/home-rows/hot'],
       ['PATCH', '/api/music/preferences'],
       ['PUT', '/api/notifications/preferences'],
       ['PUT', '/api/media/m1/hidden'],
