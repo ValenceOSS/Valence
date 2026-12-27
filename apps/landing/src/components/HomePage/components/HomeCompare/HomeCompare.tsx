@@ -133,13 +133,13 @@ const HomeCompare = () => {
                 return (
                   <tbody key={group.id}>
                     <tr className="border-t border-border">
-                      <th scope="rowgroup" className="py-2 pe-4 text-start font-normal">
+                      <th scope="rowgroup" className="py-2 pe-2 text-start font-normal md:pe-4">
                         <Button
                           variant="subtle"
                           size="lg"
                           hasTooltip={false}
                           aria-expanded={isOpen}
-                          className="-mx-3.5 gap-2 text-base font-medium"
+                          className="-ms-3.5 gap-2 text-base font-medium max-md:h-auto max-md:min-h-11 max-md:w-[calc(100%+0.875rem)] max-md:justify-start max-md:pe-0 max-md:text-start max-md:text-sm max-md:leading-snug max-md:whitespace-normal md:-me-3.5"
                           onClick={() => {
                             toggle(group.id);
                           }}
@@ -148,7 +148,7 @@ const HomeCompare = () => {
                             of={ChevronDownIcon}
                             size={14}
                             className={cn(
-                              'transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
+                              'shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
                               isOpen ? '' : '-rotate-90',
                             )}
                           />
@@ -182,7 +182,7 @@ const HomeCompare = () => {
                                       size="xs"
                                       isIconOnly
                                       label={row.note}
-                                      className="ms-1 align-middle"
+                                      className="ms-1 align-middle max-md:-my-3"
                                     >
                                       <Icon of={InfoIcon} size={14} />
                                     </Button>
