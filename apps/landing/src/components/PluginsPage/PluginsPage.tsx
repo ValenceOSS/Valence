@@ -1,3 +1,5 @@
+import { ON_GREY } from '@ValenceLanding/tokens/ON_GREY';
+import { cn } from '@ValenceUI/cn';
 import { useRef } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { ListTodo, ShieldLock, Signature } from '@keyline-icons/react';
@@ -82,7 +84,7 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
 
       <section
         aria-labelledby="plugin-promises"
-        className="flex flex-col gap-8 bg-[var(--home-features)] p-6 sm:p-8"
+        className={cn('flex flex-col gap-8 bg-[var(--home-features)] p-6 sm:p-8', ON_GREY)}
       >
         <div className="flex flex-col gap-2">
           <h2 id="plugin-promises" className={SECTION_TITLE}>

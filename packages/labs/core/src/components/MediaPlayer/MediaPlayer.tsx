@@ -276,7 +276,7 @@ const MediaPlayer = ({
       data-resting={isShowingControls ? undefined : ''}
       data-fills={fills ? '' : undefined}
       className={cn(
-        'group/player relative isolate flex aspect-video w-full overflow-hidden rounded-xl data-fills:aspect-auto data-fills:size-full data-fills:rounded-none bg-void text-(--player-ink) outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-ring data-resting:cursor-none',
+        'group/player relative isolate flex aspect-video w-full overflow-hidden rounded-xl data-fills:aspect-auto data-fills:size-full data-fills:rounded-none bg-void text-(--player-ink) outline-none [--color-primary:var(--player-ink)] [--color-ring:var(--player-ink-soft)] [--color-text:var(--player-ink)] [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-ring data-resting:cursor-none',
         className,
       )}
     >

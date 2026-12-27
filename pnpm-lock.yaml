@@ -561,6 +561,9 @@ importers:
       '@valence/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@valence/labs-core':
+        specifier: workspace:*
+        version: link:../../packages/labs/core
       '@valence/screens':
         specifier: workspace:*
         version: link:../../packages/screens

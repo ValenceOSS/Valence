@@ -26,6 +26,7 @@ const DocsTopBar = () => {
       pathname={pathname}
       InSiteLink={DocsLink}
       starCount={null}
+      isOverHero={pathname === '/'}
       tools={
         <>
           <DocsSearch pages={DOC_PAGES} sources={DOC_SOURCES} />
