@@ -14,9 +14,8 @@ import {
   User as UserFilledIcon,
   Video as VideoFilledIcon,
 } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Icon } from '@ValenceUI/Icon';
-import { notify } from '@ValenceUI/notify';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { say as toast } from '@ValenceLabs/core/components/Toast/say';
 import { setMusicVideo } from '@ValenceScreens/music/musicVideo';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
@@ -53,19 +52,18 @@ const TrackMenu = ({
   const [artist] = track.artists;
 
   return (
-    <ActionMenu
+    <GroupedMenu
       label={say('common.moreForTitle', { title: track.title })}
-      align="end"
-      size="sm"
-      {...(className === undefined ? {} : { className })}
-      trigger={<Icon of={MoreHorizontalIcon} size={18} />}
+      icon={MoreHorizontalIcon}
+      shape="pill"
+      className={className}
       groups={[
         {
           items: [
             {
               id: 'radio',
               label: say('screens.musicMenuFor.goToRadio'),
-              icon: <Icon of={RadioIcon} size={16} />,
+              icon: RadioIcon,
               onChoose: () => {
                 void startRadio(player, [track], `song:${track.id}`, track.title);
               },
@@ -73,19 +71,19 @@ const TrackMenu = ({
             {
               id: 'next',
               label: say('common.playNext'),
-              icon: <Icon of={SkipForwardFilledIcon} size={16} />,
+              icon: SkipForwardFilledIcon,
               onChoose: () => {
                 player.playNext([track]);
-                notify.say(say('screens.trackMenu.titlePlaysNext', { title: track.title }));
+                toast(say('screens.trackMenu.titlePlaysNext', { title: track.title }));
               },
             },
             {
               id: 'queue',
               label: say('common.addToQueue'),
-              icon: <Icon of={QueueFilledIcon} size={16} />,
+              icon: QueueFilledIcon,
               onChoose: () => {
                 player.addToQueue([track]);
-                notify.say(say('screens.trackMenu.addedTitleToTheQueue', { title: track.title }));
+                toast(say('screens.trackMenu.addedTitleToTheQueue', { title: track.title }));
               },
             },
           ],
@@ -99,7 +97,7 @@ const TrackMenu = ({
                   {
                     id: 'video',
                     label: say('common.watchTheVideo'),
-                    icon: <Icon of={VideoFilledIcon} size={16} />,
+                    icon: VideoFilledIcon,
                     onChoose: () => {
                       if (track.videoKey !== null) {
                         player.pause();
@@ -111,7 +109,7 @@ const TrackMenu = ({
             {
               id: 'album',
               label: say('common.goToAlbum'),
-              icon: <Icon of={RecordFilledIcon} size={16} />,
+              icon: RecordFilledIcon,
               onChoose: () => {
                 open({ kind: 'album', id: track.album.id });
               },
@@ -122,7 +120,7 @@ const TrackMenu = ({
                   {
                     id: 'artist',
                     label: say('common.goToArtist'),
-                    icon: <Icon of={UserFilledIcon} size={16} />,
+                    icon: UserFilledIcon,
                     onChoose: () => {
                       open({ kind: 'artist', id: artist.id });
                     },
@@ -134,7 +132,7 @@ const TrackMenu = ({
                   {
                     id: 'up',
                     label: say('common.moveUp'),
-                    icon: <Icon of={ChevronUpFilledIcon} size={16} />,
+                    icon: ChevronUpFilledIcon,
                     onChoose: onMoveUp,
                   },
                 ]),
@@ -144,7 +142,7 @@ const TrackMenu = ({
                   {
                     id: 'down',
                     label: say('common.moveDown'),
-                    icon: <Icon of={ChevronDownFilledIcon} size={16} />,
+                    icon: ChevronDownFilledIcon,
                     onChoose: onMoveDown,
                   },
                 ]),
@@ -154,7 +152,7 @@ const TrackMenu = ({
                   {
                     id: 'unlink',
                     label: say('common.unlinkFromThisTrack'),
-                    icon: <Icon of={UnlinkIcon} size={16} />,
+                    icon: UnlinkIcon,
                     onChoose: onUnlink,
                   },
                 ]),
@@ -164,7 +162,7 @@ const TrackMenu = ({
                   {
                     id: 'remove',
                     label: say('common.removeFromThisPlaylist'),
-                    icon: <Icon of={BinFilledIcon} size={16} />,
+                    icon: BinFilledIcon,
                     isDestructive: true,
                     onChoose: onRemove,
                   },

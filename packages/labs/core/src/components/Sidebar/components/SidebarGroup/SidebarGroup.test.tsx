@@ -39,4 +39,26 @@ describe('SidebarGroup', () => {
     await userEvent.click(fold);
     expect(fold).toHaveAttribute('aria-expanded', 'false');
   });
+
+  it('says when it is folded or opened', async () => {
+    const [group] = groups;
+    if (group === undefined) return;
+    const onOpenChange = vi.fn();
+    render(
+      <SidebarGroup
+        {...group}
+        onOpenChange={onOpenChange}
+        value="films"
+        lit="films"
+        rail={false}
+        cards={false}
+        washRef={createRef()}
+        tickRef={createRef()}
+        onNavigate={vi.fn()}
+        onPoint={vi.fn()}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Library/u }));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
 });

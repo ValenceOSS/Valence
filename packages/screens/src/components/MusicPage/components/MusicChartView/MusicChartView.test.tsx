@@ -40,8 +40,8 @@ describe('MusicChartView', () => {
 
     expect(await screen.findByRole('region', { name: /Trending artists/ })).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /Choose a genre/ }));
-    await userEvent.click((await screen.findAllByRole('menuitemradio'))[1] ?? document.body);
+    await userEvent.click(screen.getByRole('combobox', { name: /Choose a genre/ }));
+    await userEvent.click((await screen.findAllByRole('option'))[1] ?? document.body);
 
     expect(vi.mocked(fetchMusicChart).mock.calls.at(-1)?.[1]).not.toBe(0);
   });

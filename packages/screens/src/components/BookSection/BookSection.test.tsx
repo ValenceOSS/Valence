@@ -45,7 +45,8 @@ describe('BookSection', () => {
   it('lays out the books to hear, with what is being heard and what to discover', async () => {
     renderInAShell(<BookSection keeps="heard" lanes="px-4" discover={<p>discover</p>} />);
 
-    expect(screen.getByRole('heading', { name: 'Audiobooks', level: 1 })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Audiobooks' })).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Audiobooks' })).toBeInTheDocument();
     expect(screen.getByText('discover')).toBeInTheDocument();
     expect(screen.getByText('shelf of heard')).toBeInTheDocument();
 

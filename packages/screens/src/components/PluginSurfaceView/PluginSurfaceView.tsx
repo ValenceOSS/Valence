@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { usePluginSurface } from '@ValenceClient/plugins/usePluginSurface';
 import { PluginSurface } from '@ValenceScreens/components/PluginSurface/PluginSurface';
 import type { PluginSurfaceViewProps } from './PluginSurfaceView.types';
@@ -44,29 +44,23 @@ const PluginSurfaceView = ({ place, className }: PluginSurfaceViewProps) => {
 
   if (view.isError) {
     return (
-      <Callout
+      <ErrorState
+        size="compact"
         title={say('screens.pluginSurfaceView.thisPluginCouldNotDrawIts')}
-        tone="warning"
-        action={
-          <Button size="sm" variant="secondary" onClick={view.retry}>
-            {say('common.tryAgain')}
-          </Button>
-        }
-      >
-        {say('screens.pluginSurfaceView.itMayBeTurnedOffOr')}
-      </Callout>
+        detail={say('screens.pluginSurfaceView.itMayBeTurnedOffOr')}
+        tryAgainLabel={say('common.tryAgain')}
+        onTryAgain={view.retry}
+      />
     );
   }
 
   if (view.surface === undefined) {
-    return (
-      <Spinner size="sm" label={say('screens.pluginSurfaceView.askingThePlugin')} isCentered />
-    );
+    return <Spinner center="area" label={say('screens.pluginSurfaceView.askingThePlugin')} />;
   }
 
   return (
     <div className="flex flex-col gap-3">
-      {view.problem === null ? null : <Callout title={view.problem} tone="danger" />}
+      {view.problem === null ? null : <Alert title={view.problem} tone="error" />}
 
       <PluginSurface
         pluginId={place.pluginId}
@@ -77,13 +71,16 @@ const PluginSurfaceView = ({ place, className }: PluginSurfaceViewProps) => {
         {...(className === undefined ? {} : { className })}
       />
 
-      <ConfirmDialog
+      <AlertDialog
         title={say('common.areYouSure')}
         detail={question ?? ''}
         confirmLabel={say('common.continue')}
-        isOpen={question !== null}
-        onClose={() => {
-          answer(false);
+        dismissLabel={say('common.cancel')}
+        open={question !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            answer(false);
+          }
         }}
         onConfirm={() => {
           answer(true);

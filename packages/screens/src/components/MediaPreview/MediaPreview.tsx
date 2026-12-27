@@ -21,7 +21,6 @@ import { useIsMusicOn } from '@ValenceScreens/music/useIsMusicOn';
 import type { MediaPreviewProps, PreviewAbsence } from './MediaPreview.types';
 import { say } from '@ValenceI18n/say';
 import { glassOnArtwork } from '@ValenceScreens/components/PlayWithRestart/glassOnArtwork';
-import { glassSquare } from '@ValenceScreens/components/PlayWithRestart/glassSquare';
 
 const SETTLE_MILLISECONDS = 2600;
 
@@ -104,13 +103,11 @@ const MediaPreview = ({
   leavesTheTopLeft = false,
   isRoomy = false,
 }: MediaPreviewProps) => {
-  const controlLook = isRoomy
-    ? ({
-        variant: 'plain',
-        morph: false,
-        className: glassSquare,
-      } as const)
-    : ({ variant: 'glass', size: 'sm', morph: false } as const);
+  const controlLook = {
+    variant: 'glass',
+    size: isRoomy ? 'lg' : 'sm',
+    morph: false,
+  } as const;
   const videoRef = useRef<HTMLVideoElement>(null);
   const startRef = useRef<(() => void) | null>(null);
   const isStill = useReducedMotionConfig() === true;

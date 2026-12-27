@@ -1,12 +1,12 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { CorrectionPicker } from './CorrectionPicker';
 
-vi.mock('@ValenceUI/notify', () => ({
-  notify: { worked: vi.fn(), failed: vi.fn(), say: vi.fn() },
-}));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: vi.fn() }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: vi.fn() }));
 
 type Match = { id: string; name: string };
 
@@ -114,7 +114,7 @@ describe('CorrectionPicker', () => {
     });
     expect(props.choose).toHaveBeenCalledWith(MATCH);
     expect(props.onChanged).toHaveBeenCalled();
-    expect(notify.worked).toHaveBeenCalledWith('Match updated.');
+    expect(worked).toHaveBeenCalledWith('Match updated.');
   });
 
   it('says why a choice could not be kept and stays open', async () => {
@@ -125,7 +125,7 @@ describe('CorrectionPicker', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'The Black Parade' }));
 
     await waitFor(() => {
-      expect(notify.failed).toHaveBeenCalledWith('The catalogue is not answering.');
+      expect(failed).toHaveBeenCalledWith('The catalogue is not answering.');
     });
     expect(props.onClose).not.toHaveBeenCalled();
     expect(props.onChanged).not.toHaveBeenCalled();
@@ -140,7 +140,7 @@ describe('CorrectionPicker', () => {
       expect(props.onClose).toHaveBeenCalled();
     });
     expect(props.forget).toHaveBeenCalled();
-    expect(notify.worked).toHaveBeenCalledWith(
+    expect(worked).toHaveBeenCalledWith(
       'It will use the details from its files after the next scan.',
     );
   });
@@ -151,7 +151,7 @@ describe('CorrectionPicker', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Use metadata from files' }));
 
     await waitFor(() => {
-      expect(notify.failed).toHaveBeenCalledWith('Nothing was corrected.');
+      expect(failed).toHaveBeenCalledWith('Nothing was corrected.');
     });
     expect(props.onClose).not.toHaveBeenCalled();
   });

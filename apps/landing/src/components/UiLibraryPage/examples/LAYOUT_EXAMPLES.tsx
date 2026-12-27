@@ -31,7 +31,6 @@ import { TabRow } from '@ValenceUI/TabRow';
 import { Tabs } from '@ValenceUI/Tabs';
 import { TruncatedText } from '@ValenceUI/TruncatedText';
 import { Well } from '@ValenceUI/Well';
-import { DrawnWhenNear } from '@ValenceUI/DrawnWhenNear';
 import { ScrollFade } from '@ValenceUI/ScrollFade';
 import { ExampleSiteLink } from '@ValenceLanding/components/UiLibraryPage/examples/demos/ExampleSiteLink';
 import { StepperDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/StepperDemo';
@@ -484,18 +483,6 @@ const LAYOUT_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
             </p>
           ))}
         </ScrollFade>
-      ),
-    },
-  ],
-  DrawnWhenNear: [
-    {
-      title: 'A block drawn only while it is near the screen',
-      render: () => (
-        <DrawnWhenNear className="w-full">
-          {() => (
-            <Card className="p-4 text-sm">Drawn while near; an empty space as tall otherwise</Card>
-          )}
-        </DrawnWhenNear>
       ),
     },
   ],

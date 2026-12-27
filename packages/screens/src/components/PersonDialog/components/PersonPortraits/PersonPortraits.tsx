@@ -4,10 +4,9 @@ import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
 } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PageDots } from '@ValenceUI/PageDots';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { PersonPortraitsProps } from './PersonPortraits.types';
 import { say } from '@ValenceI18n/say';
 
@@ -46,40 +45,40 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
 
       {count < 2 ? null : (
         <>
-          <Button
-            isIconOnly
-            variant="overlay"
-            size="sm"
-            label={say('common.previous')}
-            className="absolute inset-y-0 start-2 my-auto hover-hover:hover:scale-100 active:translate-y-0 active:scale-100"
-            onClick={() => {
-              setAt((shownAt - 1 + count) % count);
-            }}
-          >
-            <Icon of={ChevronLeftIcon} size={16} />
-          </Button>
+          <div className="absolute inset-y-0 start-2 flex items-center">
+            <Button
+              variant="glass"
+              size="sm"
+              icon={ChevronLeftIcon}
+              label={say('common.previous')}
+              onClick={() => {
+                setAt((shownAt - 1 + count) % count);
+              }}
+            />
+          </div>
 
-          <Button
-            isIconOnly
-            variant="overlay"
-            size="sm"
-            label={say('common.next')}
-            className="absolute inset-y-0 end-2 my-auto hover-hover:hover:scale-100 active:translate-y-0 active:scale-100"
-            onClick={() => {
-              setAt((shownAt + 1) % count);
-            }}
-          >
-            <Icon of={ChevronRightIcon} size={16} />
-          </Button>
+          <div className="absolute inset-y-0 end-2 flex items-center">
+            <Button
+              variant="glass"
+              size="sm"
+              icon={ChevronRightIcon}
+              label={say('common.next')}
+              onClick={() => {
+                setAt((shownAt + 1) % count);
+              }}
+            />
+          </div>
 
-          <PageDots
-            count={count}
-            selectedIndex={shownAt}
-            onSelect={setAt}
-            label={say('screens.personDialog.pictures')}
-            tone="overlay"
-            className="absolute inset-x-0 bottom-2 justify-center"
-          />
+          <div className="absolute inset-x-0 bottom-2 flex justify-center">
+            <Pagination
+              look="dots"
+              tone="overlay"
+              count={count}
+              page={shownAt}
+              onPageChange={setAt}
+              label={say('screens.personDialog.pictures')}
+            />
+          </div>
         </>
       )}
     </div>

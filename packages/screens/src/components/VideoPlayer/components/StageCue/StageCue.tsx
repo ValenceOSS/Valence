@@ -2,7 +2,7 @@ import { motion, useReducedMotionConfig } from 'motion/react';
 import type { Transition } from 'motion/react';
 import { RotateCcw10s as RotateCcwIcon, RotateCw10s as RotateCwIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { StageCueProps } from './StageCue.types';
 
 const FLASH: Transition = { duration: 0.6, times: [0, 0.2, 1], ease: [0.23, 1, 0.32, 1] };
@@ -51,7 +51,7 @@ const StageCue = ({ cue, isPlaying }: StageCueProps) => {
             : ['scale(0.9)', 'scale(1)', 'scale(1.05)'],
         }}
         transition={FLASH}
-        className="grid size-16 place-items-center rounded-full bg-shade/50 text-on-scrim backdrop-blur-md"
+        className="grid size-16 place-items-center rounded-full bg-void/50 text-(--player-ink) backdrop-blur-md"
       >
         <Icon of={glyph} size={28} />
       </motion.div>

@@ -321,18 +321,12 @@ describe('AccountProfilePage', () => {
 
     draw();
 
-    expect(screen.getByRole('button', { name: colourName(RED) })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(screen.getByRole('radio', { name: colourName(RED) })).toBeChecked();
 
-    await user.click(screen.getByRole('button', { name: colourName(GREEN) }));
+    await user.click(screen.getByRole('radio', { name: colourName(GREEN) }));
 
-    expect(screen.getByRole('button', { name: colourName(GREEN) })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    expect(screen.getByRole('button', { name: colourName(RED) })).not.toHaveAttribute(
+    expect(screen.getByRole('radio', { name: colourName(GREEN) })).toBeChecked();
+    expect(screen.getByRole('radio', { name: colourName(RED) })).not.toHaveAttribute(
       'aria-pressed',
     );
   });
@@ -342,8 +336,8 @@ describe('AccountProfilePage', () => {
     vi.useFakeTimers();
 
     try {
-      fireEvent.click(screen.getByRole('button', { name: colourName(GREEN) }));
-      fireEvent.click(screen.getByRole('button', { name: colourName(PURPLE) }));
+      fireEvent.click(screen.getByRole('radio', { name: colourName(GREEN) }));
+      fireEvent.click(screen.getByRole('radio', { name: colourName(PURPLE) }));
 
       act(() => {
         vi.advanceTimersByTime(499);
@@ -368,7 +362,7 @@ describe('AccountProfilePage', () => {
     vi.useFakeTimers();
 
     try {
-      fireEvent.click(screen.getByRole('button', { name: colourName(GREEN) }));
+      fireEvent.click(screen.getByRole('radio', { name: colourName(GREEN) }));
 
       await act(async () => {
         vi.advanceTimersByTime(500);
@@ -376,10 +370,7 @@ describe('AccountProfilePage', () => {
       });
 
       expect(setAccountAvatar).toHaveBeenCalledWith('usr-1', { colour: GREEN });
-      expect(screen.getByRole('button', { name: colourName(GREEN) })).toHaveAttribute(
-        'aria-pressed',
-        'true',
-      );
+      expect(screen.getByRole('radio', { name: colourName(GREEN) })).toBeChecked();
     } finally {
       vi.useRealTimers();
     }
@@ -389,7 +380,7 @@ describe('AccountProfilePage', () => {
     const user = userEvent.setup();
     const { onKept } = draw();
 
-    await user.click(screen.getByRole('button', { name: colourName(GREEN) }));
+    await user.click(screen.getByRole('radio', { name: colourName(GREEN) }));
 
     await waitFor(() => {
       expect(onKept).toHaveBeenCalledTimes(1);
@@ -403,7 +394,7 @@ describe('AccountProfilePage', () => {
     const user = userEvent.setup();
     const { onKept } = draw();
 
-    await user.click(screen.getByRole('button', { name: colourName(GREEN) }));
+    await user.click(screen.getByRole('radio', { name: colourName(GREEN) }));
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith('Couldn’t reach the server.');
@@ -426,7 +417,7 @@ describe('AccountProfilePage', () => {
     draw(account(), null);
 
     expect(screen.queryByRole('button', { name: 'Change picture' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: colourName(GREEN) })).not.toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: colourName(GREEN) })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

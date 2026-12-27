@@ -9,7 +9,7 @@ import type { TitlePosterProps } from './TitlePoster.types';
  * @param isOfTitle - Whether the show's own poster is wanted rather than the episode's.
  */
 const TitlePoster = ({ mediaId, isOfTitle }: TitlePosterProps) => (
-  <span className="block aspect-[2/3] w-10 shrink-0 overflow-hidden rounded-md bg-[var(--surface-hover)]">
+  <span className="block aspect-[2/3] w-10 shrink-0 overflow-hidden rounded-md bg-wash">
     {mediaId === null ? null : (
       <img
         src={artworkUrl(mediaId, 'poster', { isOfTitle, size: 'small' })}

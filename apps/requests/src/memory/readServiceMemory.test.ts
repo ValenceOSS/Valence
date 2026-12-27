@@ -75,7 +75,7 @@ describe('readServiceMemory', () => {
     const root = await aRoot({});
     const proc = await aRoot({
       ...aProcess(100, 1, 400_000),
-      ...aProcess(101, 100, 2_000_000, 'camoufox-bin'),
+      ...aProcess(101, 100, 2_000_000, 'camoucat-bin'),
       ...aProcess(102, 101, 150_000, 'Isolated Web Co'),
       ...aProcess(200, 1, 9_000_000, 'somebody else'),
       'self/stat': 'not a process',

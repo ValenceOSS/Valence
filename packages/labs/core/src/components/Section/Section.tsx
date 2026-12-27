@@ -15,6 +15,12 @@ const Section = ({
 }: SectionProps) => {
   const heading = useId();
   const shelf = size === 'shelf';
+  const drawnActions = (
+    <div className="flex flex-wrap items-center gap-2 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-0.5 [&_a]:whitespace-nowrap">
+      {actions}
+    </div>
+  );
+
   return (
     <section
       aria-labelledby={heading}
@@ -44,13 +50,14 @@ const Section = ({
           >
             {title}
           </h2>
-          {actions === undefined ? null : (
-            <div className="flex flex-wrap items-center gap-2 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-0.5 [&_a]:whitespace-nowrap">
-              {actions}
-            </div>
-          )}
+          {actions === undefined || tabs !== undefined ? null : drawnActions}
         </div>
-        {tabs === undefined ? null : <div className="-mb-px">{tabs}</div>}
+        {tabs === undefined ? null : (
+          <div className="-mb-px flex items-end justify-between gap-2">
+            <div className="min-w-0">{tabs}</div>
+            {actions === undefined ? null : <div className="pb-1.5">{drawnActions}</div>}
+          </div>
+        )}
       </header>
       {inset ? (
         <Card look="well" padding="sm" className="min-h-0 flex-1">

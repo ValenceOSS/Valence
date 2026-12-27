@@ -1920,7 +1920,7 @@ describe('requests for films and series, through the server', () => {
     );
   });
 
-  it('says a season the library already holds is here, whoever fetched it', async () => {
+  it('says a season the library already holds is here, whoever fetched it, and what it is matched to', async () => {
     const asking = await build({
       isOn: true,
       granted: ['requests.ask'],
@@ -1929,6 +1929,8 @@ describe('requests for films and series, through the server', () => {
         ...NO_DISCOVERY,
         lookup: {
           ...NO_DISCOVERY.lookup,
+          matchedSeasons: () =>
+            Promise.resolve(new Map([[1, { title: 'The Revival', year: 2024 }]])),
           episodesHeld: (tmdbId: string) =>
             Promise.resolve(tmdbId === '95396' ? new Map([[1, 2]]) : new Map<number, number>()),
         },
@@ -1946,7 +1948,13 @@ describe('requests for films and series, through the server', () => {
 
     expect(await (await asking.ask('/api/requests/catalogue/series/95396/seasons')).json()).toEqual(
       [
-        { season: 1, episodeCount: 2, firstAired: '2022-02-18', standing: 'library' },
+        {
+          season: 1,
+          episodeCount: 2,
+          firstAired: '2022-02-18',
+          standing: 'library',
+          matchedTo: { title: 'The Revival', year: 2024 },
+        },
         { season: 2, episodeCount: 1, firstAired: null, standing: 'askable' },
       ],
     );

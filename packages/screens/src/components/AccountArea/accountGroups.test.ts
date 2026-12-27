@@ -32,7 +32,7 @@ const groupsFor = (asked: Partial<Parameters<typeof accountGroups>[0]> = {}) =>
     pluginPages: [],
     counts: NONE_WAITING,
     ...asked,
-  }).map((group) => ({ label: group.label, ids: group.items.map((item) => item.id) }));
+  }).map((group) => ({ label: group.label, ids: group.items.map((item) => item.value) }));
 
 describe('accountGroups', () => {
   it('lists the profile on its own, then preferences, the account, and watching and sharing', () => {
@@ -141,7 +141,7 @@ describe('accountGroups', () => {
 
     expect(plugins?.label).toBe('Plugins');
     expect(plugins?.items).toEqual([
-      expect.objectContaining({ id: 'plugin.anilist.tracking', label: 'Anime tracking' }),
+      expect.objectContaining({ value: 'plugin.anilist.tracking', label: 'Anime tracking' }),
     ]);
   });
 

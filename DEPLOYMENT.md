@@ -181,16 +181,17 @@ set these on the requests service:
 | `DEFINITIONS_PATH`       | `definitions/v11`   |
 
 Some sites answer with Cloudflare's browser check rather than their pages. The
-requests service gets past it itself, with a headless Firefox built into its
-image — about 200 MB more to download — so there is nothing to set up. The
-browser starts only the first time a site answers with the check, that site's
-later requests are made from inside it, and it closes itself when no site has
-used it for about ten minutes. A site whose Cloudflare refuses your address
-outright ("Sorry, you have been blocked") cannot be got past by any browser,
-and its indexer says so.
+requests service gets past it itself, with a Firefox built into its image —
+about 470 MB of the download, with the fonts and system libraries it needs — so
+there is nothing to set up. The browser starts only the first time a site
+answers with the check, that site's later requests are made from inside it, and
+it closes itself when no site has used it for about ten minutes. A site whose
+Cloudflare refuses your address outright ("Sorry, you have been blocked") cannot
+be got past by any browser, and its indexer says so.
 
 Valence raises a warning, and sends the `requests.indexerFailing` webhook, when
-an enabled indexer fails three times in a row; five turn it off.
+an enabled indexer fails three times in a row; after five it rests, and a failed
+Cloudflare check or a `429` rests it from the first.
 `requests.indexerWorking` follows when it answers again.
 
 ### Download clients

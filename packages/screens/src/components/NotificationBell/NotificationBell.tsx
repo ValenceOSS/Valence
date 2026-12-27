@@ -1,8 +1,6 @@
-import { Icon } from '@ValenceUI/Icon';
-import { Inbox as InboxFilledIcon } from '@keyline-icons/react/fill';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Badge } from '@ValenceUI/Badge';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
+import { Inbox } from '@keyline-icons/react/fill';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
 import { NotificationList } from '@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList';
 import type { NotificationBellProps } from './NotificationBell.types';
 import { say } from '@ValenceI18n/say';
@@ -37,46 +35,27 @@ const NotificationBell = ({
   onFollow,
   isInTheWindowBar = false,
 }: NotificationBellProps) => (
-  <PopoverPanel
+  <Popover
     label={say('common.notifications')}
     side="bottom"
     align="center"
-    hasSurface={false}
-    isBare={!isInTheWindowBar}
-    isOverDialogs={isInTheWindowBar}
-    triggerLook={isInTheWindowBar ? 'smallIcon' : 'inline'}
+    padding="none"
+    className="w-[26rem] max-w-[min(26rem,calc(100vw-24px))]"
     onOpenChange={(isOpen) => {
       if (isOpen) {
         onOpen();
       }
     }}
     trigger={
-      <span
-        className={
-          isInTheWindowBar
-            ? 'relative flex size-6 items-center justify-center'
-            : 'relative flex size-8.5 items-center justify-center coarse:size-11'
-        }
-      >
-        <Icon of={InboxFilledIcon} size={isInTheWindowBar ? 15 : 20} />
-
-        {unread === 0 ? null : (
-          <Badge
-            tone="bright"
-            size={isInTheWindowBar ? 'sm' : 'count'}
-            className={
-              isInTheWindowBar
-                ? 'absolute -top-1 -end-1.5 h-3.5 min-w-3.5 justify-center rounded-full px-1 text-[0.5625rem] leading-none ring-2 ring-[var(--frame-back)]'
-                : 'absolute top-1 end-0.5 h-3.5 min-w-3.5 justify-center rounded-full px-1 text-[0.5625rem] leading-none ring-2 ring-[var(--frame-back)]'
-            }
-          >
-            <FormattedNumber
-              value={Math.min(unread, COUNTED_UP_TO)}
-              {...(unread > COUNTED_UP_TO ? { suffix: '+' } : {})}
-            />
-          </Badge>
-        )}
-      </span>
+      <Button
+        variant="ghost"
+        size={isInTheWindowBar ? 'xs' : 'md'}
+        icon={Inbox}
+        label={say('common.notifications')}
+        count={unread}
+        countMax={COUNTED_UP_TO}
+        countLabel={say('desktop.main.showTheUnreadCount.countUnread', { count: unread })}
+      />
     }
   >
     <NotificationList
@@ -88,7 +67,7 @@ const NotificationBell = ({
       onClearAll={onClearAll}
       onFollow={onFollow}
     />
-  </PopoverPanel>
+  </Popover>
 );
 
 NotificationBell.displayName = 'NotificationBell';

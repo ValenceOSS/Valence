@@ -27,7 +27,7 @@ describe('MarkedText', () => {
   it('links a web address, opening it in a new tab', () => {
     render(<MarkedText text="See https://example.org/notes" />);
 
-    const link = screen.getByRole('link', { name: 'https://example.org/notes' });
+    const link = screen.getByRole('link', { name: /^https:\/\/example\.org\/notes/ });
 
     expect(link).toHaveAttribute('href', 'https://example.org/notes');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -36,7 +36,7 @@ describe('MarkedText', () => {
   it('says where a link goes when its words say something else', async () => {
     render(<MarkedText text="[the bank](https://elsewhere.example/login)" />);
 
-    await userEvent.setup().hover(screen.getByRole('link', { name: 'the bank' }));
+    await userEvent.setup().hover(screen.getByRole('link', { name: /^the bank/ }));
 
     expect(await screen.findByText('https://elsewhere.example/login')).toBeInTheDocument();
   });

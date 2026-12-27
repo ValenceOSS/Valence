@@ -8,16 +8,16 @@ import {
   Minimize as MinimizeIcon,
 } from '@keyline-icons/react';
 import { Bookmark as BookmarkFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { useFullscreen } from '@ValenceScreens/reading/useFullscreen';
 import type { ReaderChromeProps } from './ReaderChrome.types';
 import { say } from '@ValenceI18n/say';
 
 const BAR_MOTION =
-  'transition-[translate,opacity] duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-opacity';
+  'transition-[translate,opacity] duration-200 ease-[var(--ease-out)] motion-reduce:transition-opacity';
 
 /**
  * What every reader has around its page: the way out, what is being read and where across the top
@@ -90,19 +90,17 @@ const ReaderChrome = ({
         <div className="flex items-center">
           <Button
             variant="ghost"
-            size="sm"
-            isIconOnly
+            shape="pill"
+            icon={ChevronLeftIcon}
             onClick={onClose}
             label={say('screens.readerChrome.closeTheReader')}
-          >
-            <Icon of={ChevronLeftIcon} size={20} />
-          </Button>
+          />
         </div>
 
         <div className="flex min-w-0 flex-col items-center text-center">
           <span className="max-w-full truncate text-sm font-semibold text-text">{title}</span>
           {place === null ? null : (
-            <span className="max-w-full truncate text-xs text-text-muted">{place}</span>
+            <span className="max-w-full truncate text-xs text-muted">{place}</span>
           )}
         </div>
 
@@ -112,57 +110,47 @@ const ReaderChrome = ({
           {mark === undefined ? null : (
             <Button
               variant="ghost"
-              size="sm"
-              isActive={mark.isMarked}
-              aria-label={
-                mark.isMarked ? say('common.removeBookmark') : say('common.bookmarkThisPage')
-              }
+              shape="pill"
+              {...(mark.isMarked ? { pressed: true } : {})}
+              icon={mark.isMarked ? BookmarkFilledIcon : BookmarkPlusIcon}
+              label={mark.isMarked ? say('common.removeBookmark') : say('common.bookmarkThisPage')}
               onClick={mark.onMark}
-            >
-              <Icon
-                of={BookmarkPlusIcon}
-                whenActive={BookmarkFilledIcon}
-                isActive={mark.isMarked}
-                size={18}
-              />
-            </Button>
+            />
           )}
 
           {bookmarks === undefined ? null : (
-            <PopoverPanel
-              tone="default"
+            <Popover
               align="end"
               label={say('common.bookmarks')}
-              isOpen={isListOpen}
+              open={isListOpen}
               onOpenChange={setIsListOpen}
+              padding="none"
+              className="w-[min(25rem,calc(100vw-1.5rem))] py-2"
               trigger={
-                <Icon
-                  of={BookmarkIcon}
-                  whenActive={BookmarkFilledIcon}
-                  isActive={isListOpen}
-                  size={20}
+                <Button
+                  variant="ghost"
+                  shape="pill"
+                  icon={isListOpen ? BookmarkFilledIcon : BookmarkIcon}
+                  label={say('common.bookmarks')}
                 />
               }
-              className="w-[min(25rem,calc(100vw-1.5rem))] p-0 py-2"
             >
               {bookmarks}
-            </PopoverPanel>
+            </Popover>
           )}
 
           {isAvailable ? (
             <Button
               variant="ghost"
-              size="sm"
-              isIconOnly
+              shape="pill"
+              icon={isFullscreen ? MinimizeIcon : MaximizeIcon}
               label={
                 isFullscreen
                   ? say('screens.readerChrome.leaveFullScreen')
                   : say('screens.readerChrome.fillTheScreen')
               }
               onClick={toggle}
-            >
-              <Icon of={isFullscreen ? MinimizeIcon : MaximizeIcon} size={20} />
-            </Button>
+            />
           ) : null}
         </div>
       </header>
@@ -185,10 +173,10 @@ const ReaderChrome = ({
           <>
             <div className="absolute top-16 bottom-16 start-0 flex w-1/3">
               <Button
-                variant="bare"
-                size="none"
-                hasTooltip={false}
-                label={isRightToLeft ? say('common.nextPage') : say('common.previousPage')}
+                variant="plain"
+                morph={false}
+                tooltip={false}
+                aria-label={isRightToLeft ? say('common.nextPage') : say('common.previousPage')}
                 className="h-full w-full items-center justify-start px-4"
                 onClick={isRightToLeft ? onForward : onBack}
               >
@@ -196,7 +184,7 @@ const ReaderChrome = ({
                   of={ChevronLeftIcon}
                   size={28}
                   className={cn(
-                    'text-text-muted transition-opacity duration-[var(--duration-fast)]',
+                    'text-muted transition-opacity duration-150',
                     isBarShown ? 'opacity-100' : 'opacity-0',
                   )}
                 />
@@ -205,10 +193,10 @@ const ReaderChrome = ({
 
             <div className="absolute top-16 bottom-16 end-0 flex w-1/3">
               <Button
-                variant="bare"
-                size="none"
-                hasTooltip={false}
-                label={isRightToLeft ? say('common.previousPage') : say('common.nextPage')}
+                variant="plain"
+                morph={false}
+                tooltip={false}
+                aria-label={isRightToLeft ? say('common.previousPage') : say('common.nextPage')}
                 className="h-full w-full items-center justify-end px-4"
                 onClick={isRightToLeft ? onBack : onForward}
               >
@@ -216,7 +204,7 @@ const ReaderChrome = ({
                   of={ChevronRightIcon}
                   size={28}
                   className={cn(
-                    'text-text-muted transition-opacity duration-[var(--duration-fast)]',
+                    'text-muted transition-opacity duration-150',
                     isBarShown ? 'opacity-100' : 'opacity-0',
                   )}
                 />

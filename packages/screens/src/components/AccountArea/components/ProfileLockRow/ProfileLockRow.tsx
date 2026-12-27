@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { ProfilePinDialog } from '@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog';
 import { say } from '@ValenceI18n/say';
 
@@ -34,7 +34,7 @@ const ProfileLockRow = () => {
     });
 
     if (refused !== null) {
-      notify.failed(refused);
+      failed(refused);
 
       return false;
     }
@@ -48,7 +48,7 @@ const ProfileLockRow = () => {
   const name = profile?.name ?? '';
 
   return (
-    <SettingRow
+    <ListRow
       title={say('screens.accountArea.profilePin')}
       description={say('screens.accountArea.askedForBeforeAnybodyCanWatchAsYou')}
     >
@@ -88,14 +88,16 @@ const ProfileLockRow = () => {
         onSave={(pin) => keepPin(pin)}
       />
 
-      <ConfirmDialog
+      <AlertDialog
         title={say('screens.householdProfiles.removeNamesPin', { name })}
         detail={say('screens.householdProfiles.anybodyCanThenChooseName', { name })}
         confirmLabel={say('screens.householdProfiles.removeThePin')}
-        isBusy={isBusy}
-        isOpen={isRemoving}
-        onClose={() => {
-          setIsRemoving(false);
+        busy={isBusy}
+        open={isRemoving}
+        onOpenChange={(open) => {
+          if (!open) {
+            setIsRemoving(false);
+          }
         }}
         onConfirm={() => {
           setIsBusy(true);
@@ -105,7 +107,7 @@ const ProfileLockRow = () => {
           });
         }}
       />
-    </SettingRow>
+    </ListRow>
   );
 };
 

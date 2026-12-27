@@ -1,17 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { Compass as CompassIcon } from '@keyline-icons/react';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Spinner } from '@ValenceUI/Spinner';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
+import { CatalogueTile } from '@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile';
 import type { CatalogueGridProps } from './CatalogueGrid.types';
-import { useIsTitleWatched } from '@ValenceScreens/requests/useIsTitleWatched';
-import { useStandingOrigin } from '@ValenceScreens/linking/useStandingOrigin';
-import { describeCatalogueCard } from '@ValenceScreens/components/AskableDialog/describeCatalogueCard';
 import { say } from '@ValenceI18n/say';
 
 const LEAST_CARD_WIDTH = 170;
@@ -33,8 +28,6 @@ const BEFORE_THE_END = '0px 0px 800px 0px';
  * @param onAsk - Called with the title to open, as its address names it.
  */
 const CatalogueGrid = ({ browsing, filters = {}, onAsk }: CatalogueGridProps) => {
-  const originOf = useStandingOrigin();
-  const isWatched = useIsTitleWatched();
   const pages = useInfiniteQuery(requestsQueries.catalogueBrowse(browsing, true, filters));
   const [end, setEnd] = useState<HTMLDivElement | null>(null);
 
@@ -67,9 +60,10 @@ const CatalogueGrid = ({ browsing, filters = {}, onAsk }: CatalogueGridProps) =>
 
   if (pages.isError) {
     return (
-      <CouldNotRead
-        said={say('common.whatThereIsToAskForCouldNotBeRead')}
-        isTryingAgain={pages.isFetching}
+      <ErrorState
+        size="section"
+        title={say('common.whatThereIsToAskForCouldNotBeRead')}
+        tryingAgain={pages.isFetching}
         onTryAgain={() => {
           void pages.refetch();
         }}
@@ -78,15 +72,17 @@ const CatalogueGrid = ({ browsing, filters = {}, onAsk }: CatalogueGridProps) =>
   }
 
   if (pages.data === undefined) {
-    return <Spinner isPageCentered label={say('common.readingWhatThereIsToAsk')} />;
+    return <Spinner center="page" label={say('common.readingWhatThereIsToAsk')} />;
   }
 
   const titles = pages.data.pages.flatMap((page) => page.titles);
 
   if (titles.length === 0) {
     return (
-      <NothingHere
-        of={CompassIcon}
+      <ErrorState
+        quiet
+        size="section"
+        icon={CompassIcon}
         title={say('screens.requestsPage.catalogueGrid.nothingToAskForHere')}
         detail={
           Object.keys(filters).length === 0
@@ -114,20 +110,7 @@ const CatalogueGrid = ({ browsing, filters = {}, onAsk }: CatalogueGridProps) =>
 
           const key = `${title.kind}:${title.id}`;
 
-          return (
-            <div key={key}>
-              <MediaCard
-                title={title.title}
-                subtitle={title.year?.toString() ?? ''}
-                {...describeCatalogueCard(title, isWatched(title))}
-                {...originOf(title.standing)}
-                {...(title.posterUrl === null ? {} : { imageUrl: title.posterUrl })}
-                onSelect={() => {
-                  onAsk(askingOf(title));
-                }}
-              />
-            </div>
-          );
+          return <CatalogueTile key={key} title={title} onAsk={onAsk} />;
         }}
       </VirtualGrid>
 

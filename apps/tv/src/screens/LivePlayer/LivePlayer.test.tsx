@@ -1,5 +1,6 @@
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { LIVE_LEFT } from '@ValenceClient/live/LIVE_LEFT';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
 import { rememberServerAddress } from '@ValenceClient/session/serverAddress';
 import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
@@ -7,6 +8,7 @@ import { aLiveProgramme } from '@ValenceClient/testing/aLiveProgramme';
 import { keepTheSessionToken } from '@ValenceTv/platform/theSessionToken';
 import { aFakeVideoPlayer as mockAFakeVideoPlayer } from '@ValenceTv/testing/aFakeVideoPlayer';
 import { LivePlayer } from '@ValenceTv/screens/LivePlayer/LivePlayer';
+import { startInsideAHalfHour } from '@ValenceTv/testing/startInsideAHalfHour';
 import type {
   LiveChannel,
   LiveLeaving,
@@ -149,7 +151,10 @@ const drawPlayer = async (
 };
 
 describe('LivePlayer', () => {
+  let putTheClockBack: () => void;
+
   beforeEach(() => {
+    putTheClockBack = startInsideAHalfHour();
     mockVideo.current = mockAFakeVideoPlayer();
     mockWatch.mockReset();
     mockWatch.mockImplementation((id) => Promise.resolve(aStream(`/api/live/relay/${id}`)));
@@ -158,11 +163,13 @@ describe('LivePlayer', () => {
       Promise.resolve(aStream(`/api/live/recording/${id}`)),
     );
     mockLeft.length = 0;
+    LIVE_LEFT.leaving = null;
     rememberServerAddress('https://valence.test');
     keepTheSessionToken('a-session');
   });
 
   afterEach(() => {
+    putTheClockBack();
     mockRemote.clear();
   });
 
@@ -406,7 +413,7 @@ describe('LivePlayer', () => {
       await drawPlayer(ARCHIVED.id, jest.fn(), jest.fn(), [ARCHIVED, NEWS], [EARLIER], EARLIER);
 
       await waitFor(() => {
-        expect(mockWatchRecording).toHaveBeenCalledWith(ARCHIVED.id, EARLIER, expect.anything());
+        expect(mockWatchRecording).toHaveBeenCalledWith(ARCHIVED.id, EARLIER, null);
       });
       expect(mockWatch).not.toHaveBeenCalled();
     });

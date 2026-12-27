@@ -125,6 +125,7 @@ const createMemoryAuth = (
     audioDbKey: '',
     omdbKey: '',
     fanartKey: '',
+    klipyKey: '',
     lastFmKey: '',
     youTubeKey: '',
     hardcoverKey: '',

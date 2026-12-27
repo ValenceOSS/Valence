@@ -1,23 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import {
-  Maximize,
-  Minimize,
-  RotateCcw10s,
-  RotateCw10s,
-  Volume,
-  VolumeOff,
-} from '@keyline-icons/react';
-import { Pause, Play } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { EmbeddedVideo } from '@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { minutesLeft } from '@ValenceLabs/core/components/ProgrammeGuide/minutesLeft';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { VideoSurface } from '@ValenceLabs/core/components/VideoSurface/VideoSurface';
 import { assignRef } from '@ValenceLabs/core/functions/assignRef';
 import { cn } from '@ValenceLabs/core/functions/cn';
+import { MediaPlayerControls } from '@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls';
+import { MediaPlayerHeading } from '@ValenceLabs/core/components/MediaPlayerHeading/MediaPlayerHeading';
 import { MEDIA_PLAYER_TIMES } from './MEDIA_PLAYER_TIMES';
 import { playTime } from './playTime';
 import type { MediaPlayerProps } from './MediaPlayer.types';
@@ -69,6 +59,19 @@ const MediaPlayer = ({
   timeline,
   startsPlaying = false,
   actions,
+  topActions,
+  fills = false,
+  onClose,
+  closeLabel = 'Back',
+  notice,
+  chapters = [],
+  stretches = [],
+  preview,
+  captions,
+  cue,
+  corner,
+  panel,
+  holdsControls = false,
   onEnded,
   playLabel = 'Play',
   pauseLabel = 'Pause',
@@ -104,7 +107,7 @@ const MediaPlayer = ({
   const [isShowingRemaining, setIsShowingRemaining] = useState(false);
   const position = timeline?.position ?? ownPosition;
   const duration = timeline?.duration ?? ownDuration;
-  const isShowingControls = !isPlaying || !isResting;
+  const isShowingControls = !isPlaying || !isResting || holdsControls;
   const isEmbedded = embedSrc !== null && embedSrc !== undefined;
   const isCovered = cover !== null && cover !== undefined;
 
@@ -271,8 +274,9 @@ const MediaPlayer = ({
       onPointerMove={wake}
       onPointerDown={wake}
       data-resting={isShowingControls ? undefined : ''}
+      data-fills={fills ? '' : undefined}
       className={cn(
-        'group/player relative isolate flex aspect-video w-full overflow-hidden rounded-xl bg-void text-(--player-ink) outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-ring data-resting:cursor-none',
+        'group/player relative isolate flex aspect-video w-full overflow-hidden rounded-xl data-fills:aspect-auto data-fills:size-full data-fills:rounded-none bg-void text-(--player-ink) outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-ring data-resting:cursor-none',
         className,
       )}
     >
@@ -329,156 +333,73 @@ const MediaPlayer = ({
         />
       ) : null}
 
-      <div
-        hidden={isCovered}
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col px-6 pt-5 pb-12 [background:var(--player-scrim-top)] [transition:opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] group-data-resting/player:opacity-0 motion-reduce:transition-none"
-      >
-        <p className="truncate text-lg leading-6 font-semibold">{label}</p>
-        {detail === undefined ? null : (
-          <p className="truncate text-sm text-(--player-ink-soft)">{detail}</p>
-        )}
-      </div>
-
-      <div
-        className={cn(
-          'absolute inset-x-0 bottom-0 z-10 flex flex-col gap-1 px-4 pt-14 pb-3 [background:var(--player-scrim)] [transition:opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] group-data-resting/player:opacity-0 motion-reduce:transition-none',
-          isShowingControls ? '' : 'invisible',
-        )}
-      >
-        {isLive ? (
-          <div className="flex h-8 items-center gap-3 px-2">
-            <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold tracking-wider uppercase">
-              <span
-                aria-hidden="true"
-                className="size-1.5 rounded-full bg-error [corner-shape:round] motion-safe:animate-pulse"
-              />
-              {liveLabel}
-            </span>
-            {live === null ? (
-              <span className="flex-1" />
-            ) : (
-              <>
-                <Progress
-                  label={programmeLabel}
-                  value={Math.min(
-                    Math.max(live.now - live.startsAt, 0),
-                    live.endsAt - live.startsAt,
-                  )}
-                  max={Math.max(live.endsAt - live.startsAt, 1)}
-                  thin
-                  full
-                  className="min-w-0 flex-1"
-                />
-                <span className="shrink-0 text-sm text-(--player-ink-soft) tabular-nums">
-                  {timeLeftLabel(minutesLeft(live.now, live.endsAt))}
-                </span>
-              </>
-            )}
-          </div>
-        ) : (
-          <Slider
-            aria-label={seekLabel}
-            tone="overlay"
-            min={0}
-            max={Math.max(duration, 1)}
-            step={1}
-            value={Math.min(position, Math.max(duration, 1))}
-            valueLabel={timeOf}
-            onValueChange={seekTo}
-            className="px-2"
-          />
-        )}
-
-        <div className="flex items-center gap-0.5 sm:gap-1">
-          <Button
-            variant="ghost"
-            size="lg"
-            shape="pill"
-            icon={isPlaying ? Pause : Play}
-            label={isPlaying ? pauseLabel : playLabel}
-            onClick={togglePlay}
-          />
-          {isLive ? null : (
-            <>
-              <Button
-                variant="ghost"
-                size="lg"
-                shape="pill"
-                icon={RotateCcw10s}
-                label={backLabel}
-                onClick={() => {
-                  seekTo(position - MEDIA_PLAYER_TIMES.jump);
-                }}
-              />
-              <Button
-                variant="ghost"
-                size="lg"
-                shape="pill"
-                icon={RotateCw10s}
-                label={aheadLabel}
-                onClick={() => {
-                  seekTo(position + MEDIA_PLAYER_TIMES.jump);
-                }}
-              />
-            </>
-          )}
-          <div className="group/volume flex items-center">
-            <Button
-              variant="ghost"
-              size="lg"
-              shape="pill"
-              icon={isMuted || volume === 0 ? VolumeOff : Volume}
-              label={isMuted ? unmuteLabel : muteLabel}
-              onClick={toggleMute}
-            />
-            <div className="grid grid-cols-[0fr] opacity-0 [transition:grid-template-columns_0.2s_cubic-bezier(0.23,1,0.32,1),opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] group-focus-within/volume:grid-cols-[1fr] group-focus-within/volume:opacity-100 group-hover/volume:grid-cols-[1fr] group-hover/volume:opacity-100 motion-reduce:transition-none">
-              <div className="min-w-0 overflow-hidden">
-                <Slider
-                  aria-label={volumeLabel}
-                  tone="overlay"
-                  slim
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={isMuted ? 0 : volume}
-                  valueLabel={(level) => `${Math.round(level * 100).toString()}%`}
-                  onValueChange={changeVolume}
-                  className="w-24 px-2"
-                />
-              </div>
-            </div>
-          </div>
-          {isLive ? null : (
-            <Button
-              variant="ghost"
-              size="sm"
-              shape="pill"
-              morph={false}
-              tooltip={false}
-              aria-label={isShowingRemaining ? showPlayedLabel : showRemainingLabel}
-              onClick={() => {
-                setIsShowingRemaining((was) => !was);
-              }}
-              className="shrink-0 text-[0.8125rem] font-medium tabular-nums"
-            >
-              {isShowingRemaining
-                ? `-${timeOf(Math.max(duration - position, 0))}`
-                : timeOf(position)}
-              <span className="text-(--player-ink-soft)">&nbsp;/ {timeOf(duration)}</span>
-            </Button>
-          )}
-          <span className="flex-1" />
-          {actions}
-          <Button
-            variant="ghost"
-            size="lg"
-            shape="pill"
-            icon={isFullScreen ? Minimize : Maximize}
-            label={isFullScreen ? leaveFullScreenLabel : fullScreenLabel}
-            onClick={toggleFullScreen}
-          />
+      {captions === undefined ? null : (
+        <div className="pointer-events-none absolute inset-x-0 bottom-8 z-5 flex justify-center px-6 [transition:translate_0.3s_cubic-bezier(0.23,1,0.32,1)] -translate-y-24 group-data-resting/player:translate-y-0 motion-reduce:transition-none">
+          {captions}
         </div>
-      </div>
+      )}
+      <MediaPlayerHeading
+        label={label}
+        isHidden={isCovered}
+        {...(detail === undefined ? {} : { detail })}
+        {...(notice === undefined ? {} : { notice })}
+        {...(topActions === undefined ? {} : { actions: topActions })}
+        {...(onClose === undefined ? {} : { onClose, closeLabel })}
+      />
+      {panel === undefined ? null : (
+        <div className="absolute end-4 top-20 z-20 max-h-[calc(100%-12rem)] overflow-auto">
+          {panel}
+        </div>
+      )}
+      {cue === undefined && corner === undefined ? null : (
+        <div className="absolute end-6 bottom-8 z-20 flex flex-col items-end gap-3 [transition:translate_0.3s_cubic-bezier(0.23,1,0.32,1)] -translate-y-24 group-data-resting/player:translate-y-0 motion-reduce:transition-none">
+          {corner}
+          {cue}
+        </div>
+      )}
+
+      <MediaPlayerControls
+        isShown={isShowingControls}
+        isPlaying={isPlaying}
+        isLive={isLive}
+        live={live}
+        position={position}
+        duration={duration}
+        volume={volume}
+        isMuted={isMuted}
+        isFullScreen={isFullScreen}
+        isShowingRemaining={isShowingRemaining}
+        chapters={chapters}
+        stretches={stretches}
+        {...(preview === undefined ? {} : { preview })}
+        actions={actions}
+        onTogglePlay={togglePlay}
+        onSeek={seekTo}
+        onVolumeChange={changeVolume}
+        onToggleMute={toggleMute}
+        onToggleFullScreen={toggleFullScreen}
+        onToggleRemaining={() => {
+          setIsShowingRemaining((was) => !was);
+        }}
+        labels={{
+          play: playLabel,
+          pause: pauseLabel,
+          mute: muteLabel,
+          unmute: unmuteLabel,
+          volume: volumeLabel,
+          seek: seekLabel,
+          back: backLabel,
+          ahead: aheadLabel,
+          fullScreen: fullScreenLabel,
+          leaveFullScreen: leaveFullScreenLabel,
+          live: liveLabel,
+          programme: programmeLabel,
+          showRemaining: showRemainingLabel,
+          showPlayed: showPlayedLabel,
+        }}
+        timeLeftLabel={timeLeftLabel}
+        timeOf={timeOf}
+      />
     </div>
   );
 };

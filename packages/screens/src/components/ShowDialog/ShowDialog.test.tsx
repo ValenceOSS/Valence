@@ -798,7 +798,9 @@ describe('ShowDialog', () => {
 
     expect(screen.getByText('1. A Fresh Start')).toBeInTheDocument();
     expect(screen.getByText('2. The Second')).toBeInTheDocument();
-    expect(screen.getAllByText('Not in any library')).toHaveLength(2);
+    expect(
+      within(screen.getByRole('list', { name: 'Episodes' })).getAllByText('Not in any library'),
+    ).toHaveLength(2);
   });
 
   it('offers nothing to play in a season it holds none of', async () => {

@@ -3,22 +3,24 @@ import { sayAgain } from '@ValenceI18n/sayAgain';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TabPanel } from '@ValenceUI/TabPanel';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
-import { useTravelDirection } from '@ValenceUI/useTravelDirection';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
 import { OBSERVABILITY_VIEWS } from '@ValenceClient/admin/ObservabilitySearchSchema';
 import { setQueueConcurrency, setQueuePaused } from '@ValenceClient/admin/fetchAdmin';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { useObservabilitySearch } from '@ValenceScreens/admin/useObservabilitySearch';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { JobRunner } from '@ValenceScreens/components/AdminArea/components/JobRunner/JobRunner';
 import { JobSchedulePage } from '@ValenceScreens/components/AdminArea/components/JobSchedulePage/JobSchedulePage';
 import { JobHealth } from './components/JobHealth/JobHealth';
@@ -26,8 +28,10 @@ import { JobHistory } from './components/JobHistory/JobHistory';
 import { JobTraceDialog } from './components/JobTraceDialog/JobTraceDialog';
 import { LogExplorer } from './components/LogExplorer/LogExplorer';
 import { QUEUE_CONCURRENCY_CHOICES } from './QUEUE_CONCURRENCY_CHOICES';
-import { SplitButton } from '@ValenceUI/SplitButton';
-import { Icon } from '@ValenceUI/Icon';
+import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
+import { ButtonSplit } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import type {
   ObservabilitySearch,
   ObservabilityView,
@@ -105,7 +109,6 @@ const ObservabilityPage = ({
   );
   const view = search.view ?? 'jobs';
   const [tracing, setTracing] = useState<string | null>(null);
-  const travel = useTravelDirection([...OBSERVABILITY_VIEWS], view);
   const working = useMemo(() => monitor?.queue.jobs ?? [], [monitor]);
   const libraries = useMemo(
     () => everyLibrary.filter((library) => (library.linkedServerId ?? null) === null),
@@ -140,18 +143,21 @@ const ObservabilityPage = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <DialogCompanion
+      <Dialog
         label={sayAgainIfAny(viewing?.label) ?? say('screens.observabilityPage.schedule')}
-        isOpen={viewing !== null}
-        onClose={onCloseSchedule}
+        open={viewing !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            onCloseSchedule();
+          }
+        }}
       >
         {viewing === null ? null : (
           <>
-            <DialogTitle
-              size="compact"
-              title={sayAgain(viewing.label)}
-              detail={sayAgain(viewing.description)}
-            />
+            <DialogHeader close closeLabel={say('common.close')}>
+              <DialogTitle>{sayAgain(viewing.label)}</DialogTitle>
+              <DialogSubtitle>{sayAgain(viewing.description)}</DialogSubtitle>
+            </DialogHeader>
 
             <DialogContent>
               <JobSchedulePage
@@ -166,10 +172,10 @@ const ObservabilityPage = ({
               />
             </DialogContent>
 
-            <DialogFooter dismiss={{ onChoose: onCloseSchedule }} />
+            <DialogFooter dismiss={{ label: say('common.cancel'), onChoose: onCloseSchedule }} />
           </>
         )}
-      </DialogCompanion>
+      </Dialog>
 
       <JobTraceDialog
         jobRunId={tracing}
@@ -188,11 +194,11 @@ const ObservabilityPage = ({
           }
         }}
       >
-        <PanelCard
+        <Card
           title={say('common.jobsLogs')}
           actions={
             <>
-              <span className="text-xs text-text-muted">
+              <span className="text-xs text-muted">
                 {monitor === null ? (
                   '—'
                 ) : (
@@ -205,9 +211,8 @@ const ObservabilityPage = ({
                         ·{' '}
                         <Button
                           variant="link"
-                          size="none"
-                          label={say('screens.observabilityPage.showTheJobsThatFailedIn')}
-                          hasTooltip={false}
+                          size="xs"
+                          aria-label={say('screens.observabilityPage.showTheJobsThatFailedIn')}
                           onClick={() => {
                             update({
                               view: 'jobs',
@@ -219,7 +224,7 @@ const ObservabilityPage = ({
                             });
                           }}
                         >
-                          <span className="text-xs text-danger">
+                          <span className="text-xs text-error">
                             <FormattedNumber value={failures} suffix=" failed" />
                           </span>
                         </Button>
@@ -237,57 +242,56 @@ const ObservabilityPage = ({
                     </Badge>
                   ) : null}
 
-                  <SplitButton
-                    tone="secondary"
-                    size="sm"
+                  <Button
+                    variant="secondary"
+                    size="xs"
+                    icon={monitor.queue.paused ? PlayFilledIcon : PauseFilledIcon}
                     onClick={() => {
                       void setQueuePaused(!monitor.queue.paused);
                     }}
-                    choiceLabel={say('screens.observabilityPage.queueConcurrency.jobsAtOnce')}
-                    choiceName={say('screens.observabilityPage.queueConcurrency.jobsAtOnce')}
-                    options={QUEUE_CONCURRENCY_CHOICES}
-                    selectedId={monitor.queue.concurrency.toString()}
-                    onSelect={(id) => {
-                      void setQueueConcurrency(Math.max(1, Number(id)));
-                    }}
-                    footer={
-                      <p className="max-w-56 text-xs font-normal leading-relaxed text-text-muted">
-                        {say(
-                          'screens.observabilityPage.queueConcurrency.moreJobsAtOnceFinishesBackground',
-                        )}
-                      </p>
-                    }
                   >
-                    {monitor.queue.paused ? say('common.resume') : say('common.pause')}
-                    <span className="text-text-muted">
-                      {`· ${monitor.queue.concurrency.toString()}${say('screens.observabilityPage.queueConcurrency.atATime')}`}
-                    </span>
-                    <Icon of={monitor.queue.paused ? PlayFilledIcon : PauseFilledIcon} size={14} />
-                  </SplitButton>
+                    <ButtonContainer>
+                      {monitor.queue.paused ? say('common.resume') : say('common.pause')}
+                      <span className="text-muted">
+                        {`· ${monitor.queue.concurrency.toString()}${say('screens.observabilityPage.queueConcurrency.atATime')}`}
+                      </span>
+                      <ButtonSplit
+                        label={say('screens.observabilityPage.queueConcurrency.jobsAtOnce')}
+                      >
+                        <DropdownRadioGroup
+                          value={monitor.queue.concurrency.toString()}
+                          onValueChange={(id: string) => {
+                            void setQueueConcurrency(Math.max(1, Number(id)));
+                          }}
+                        >
+                          {QUEUE_CONCURRENCY_CHOICES.map((choice) => (
+                            <DropdownRadioItem key={choice.id} value={choice.id} closeOnClick>
+                              {choice.label}
+                            </DropdownRadioItem>
+                          ))}
+                        </DropdownRadioGroup>
+                        <p className="max-w-56 px-2.5 py-1.5 text-xs leading-relaxed text-muted">
+                          {say(
+                            'screens.observabilityPage.queueConcurrency.moreJobsAtOnceFinishesBackground',
+                          )}
+                        </p>
+                      </ButtonSplit>
+                    </ButtonContainer>
+                  </Button>
                 </>
               )}
             </>
           }
-          below={
-            <TabRow
-              label={say('common.sections')}
-              tone="underlined"
-              size="sm"
-              value={view}
-              groups={[
-                {
-                  items: [
-                    { id: 'jobs', label: say('common.jobs') },
-                    { id: 'logs', label: say('screens.observabilityPage.logs') },
-                    { id: 'health', label: say('screens.observabilityPage.health') },
-                    { id: 'run', label: say('screens.observabilityPage.runSchedule') },
-                  ],
-                },
-              ]}
-            />
+          tabs={
+            <TabList label={say('common.sections')} look="underline" size="sm">
+              <Tab value="jobs">{say('common.jobs')}</Tab>
+              <Tab value="logs">{say('screens.observabilityPage.logs')}</Tab>
+              <Tab value="health">{say('screens.observabilityPage.health')}</Tab>
+              <Tab value="run">{say('screens.observabilityPage.runSchedule')}</Tab>
+            </TabList>
           }
         >
-          <TabPanel value="jobs" travel={travel}>
+          <TabPanel value="jobs">
             <JobHistory
               definitions={definitions}
               libraries={libraries}
@@ -299,7 +303,7 @@ const ObservabilityPage = ({
             />
           </TabPanel>
 
-          <TabPanel value="logs" travel={travel}>
+          <TabPanel value="logs">
             <LogExplorer
               definitions={definitions}
               search={search}
@@ -308,11 +312,11 @@ const ObservabilityPage = ({
             />
           </TabPanel>
 
-          <TabPanel value="health" travel={travel}>
+          <TabPanel value="health">
             <JobHealth definitions={definitions} search={search} onSearchChange={update} />
           </TabPanel>
 
-          <TabPanel value="run" travel={travel}>
+          <TabPanel value="run">
             <JobRunner
               working={working}
               definitions={definitions}
@@ -325,7 +329,7 @@ const ObservabilityPage = ({
               onOpenSchedule={onOpenSchedule}
             />
           </TabPanel>
-        </PanelCard>
+        </Card>
       </Tabs>
     </div>
   );

@@ -7,9 +7,9 @@ import {
   CircleMinus as CircleMinusIcon,
 } from '@keyline-icons/react/fill';
 import { Circle as CircleIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { GetStartedProps, GetStartedStep } from './GetStarted.types';
 import { say } from '@ValenceI18n/say';
 
@@ -61,17 +61,17 @@ const GetStarted = ({
       className="fixed end-4 bottom-4 z-30 flex w-[22rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[1.25rem] border border-[var(--surface-line)] bg-[var(--frame-panel)] text-text shadow-[var(--shadow-overlay)] [--card-shell:var(--frame-card)]"
     >
       <Button
-        variant="bare"
-        size="none"
-        label={title}
-        hasTooltip={false}
+        variant="plain"
+        morph={false}
+        tooltip={false}
+        aria-expanded={!isCollapsed}
         onClick={() => {
           onCollapsedChange(!isCollapsed);
         }}
-        className="flex w-full items-center justify-between gap-3 px-5 py-4 text-start"
+        className="[&&]:flex [&&]:w-full [&&]:rounded-none [&_.v-btn-text]:w-full [&_.v-btn-text]:items-center [&_.v-btn-text]:justify-between [&_.v-btn-text]:gap-3 [&_.v-btn-text]:text-start [&&]:px-5 [&&]:py-4"
       >
         <span className="font-sans text-base font-semibold">{title}</span>
-        <span className="flex items-center gap-2 text-sm text-text-muted">
+        <span className="flex items-center gap-2 text-sm text-muted">
           {isCollapsed
             ? say('screens.getStarted.finishedOfTotal', { finished, total: steps.length })
             : null}
@@ -103,15 +103,15 @@ const GetStarted = ({
                     className="border-b border-[var(--surface-line)] last:border-b-0"
                   >
                     <Button
-                      variant="bare"
-                      size="none"
-                      label={section.title}
-                      hasTooltip={false}
+                      variant="plain"
+                      morph={false}
+                      tooltip={false}
+                      aria-expanded={isOpen}
                       onClick={() => {
                         setOpenSection(isOpen ? '' : section.id);
                         setOpenStep(null);
                       }}
-                      className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start text-[0.9375rem] text-text-muted"
+                      className="[&&]:flex [&&]:w-full [&&]:rounded-none [&_.v-btn-text]:w-full [&_.v-btn-text]:items-center [&_.v-btn-text]:justify-between [&_.v-btn-text]:gap-3 [&_.v-btn-text]:text-start [&&]:px-5 [&&]:py-3.5 [&&]:text-[0.9375rem] [&&]:text-muted"
                     >
                       {section.title}
                       <Icon of={isOpen ? ChevronDownIcon : ChevronRightIcon} size={15} />
@@ -139,14 +139,14 @@ const GetStarted = ({
                                 )}
                               >
                                 <Button
-                                  variant="bare"
-                                  size="none"
-                                  label={step.title}
-                                  hasTooltip={false}
+                                  variant="plain"
+                                  morph={false}
+                                  tooltip={false}
+                                  aria-expanded={isStepOpen}
                                   onClick={() => {
                                     setOpenStep(isStepOpen ? '' : step.id);
                                   }}
-                                  className="flex w-full items-center gap-3 px-3 py-3 text-start"
+                                  className="[&&]:flex [&&]:w-full [&&]:rounded-[0.875rem] [&&]:px-3 [&&]:py-3 [&_.v-btn-text]:w-full [&_.v-btn-text]:items-center [&_.v-btn-text]:gap-3 [&_.v-btn-text]:text-start"
                                 >
                                   <span
                                     className={cn(
@@ -154,8 +154,8 @@ const GetStarted = ({
                                       step.status === 'done'
                                         ? 'text-success'
                                         : step.status === 'skipped'
-                                          ? 'text-text-muted'
-                                          : 'text-text-muted',
+                                          ? 'text-muted'
+                                          : 'text-muted',
                                     )}
                                   >
                                     <Icon
@@ -175,13 +175,13 @@ const GetStarted = ({
                                       'flex-1 text-[0.9375rem]',
                                       step.status === 'open'
                                         ? 'text-text'
-                                        : 'text-text-muted line-through decoration-text-muted',
+                                        : 'text-muted line-through decoration-muted',
                                     )}
                                   >
                                     {step.title}
                                   </span>
 
-                                  <span className="text-text-muted">
+                                  <span className="text-muted">
                                     <Icon
                                       of={isStepOpen ? ChevronDownIcon : ChevronRightIcon}
                                       size={14}
@@ -200,14 +200,16 @@ const GetStarted = ({
                                       className="overflow-hidden"
                                     >
                                       <div className="flex flex-col gap-3 pe-3 pb-3.5 ps-11">
-                                        <p className="font-body text-sm leading-snug text-text-muted">
+                                        <p className="font-body text-sm leading-snug text-muted">
                                           {step.description}
                                         </p>
 
                                         <div className="flex items-center gap-2">
                                           <Button
-                                            variant="confirm"
+                                            variant="primary"
                                             size="sm"
+                                            shape="pill"
+                                            morph={false}
                                             onClick={step.onAction}
                                           >
                                             {step.actionLabel}
@@ -215,6 +217,8 @@ const GetStarted = ({
                                           <Button
                                             variant="ghost"
                                             size="sm"
+                                            shape="pill"
+                                            morph={false}
                                             onClick={() => {
                                               onSkip(step.id);
                                               setOpenStep(null);
@@ -238,12 +242,12 @@ const GetStarted = ({
               })}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[var(--surface-line)] px-5 py-3 text-sm text-text-muted">
+            <div className="flex items-center justify-between border-t border-[var(--surface-line)] px-5 py-3 text-sm text-muted">
               <span>
                 <span className="text-text">{finished}</span>
                 {say('screens.getStarted.ofTotalCompleted', { total: steps.length })}
               </span>
-              <Button variant="ghost" size="xs" onClick={onSkipAll}>
+              <Button variant="ghost" size="xs" shape="pill" morph={false} onClick={onSkipAll}>
                 {say('screens.getStarted.skipAll')}
               </Button>
             </div>

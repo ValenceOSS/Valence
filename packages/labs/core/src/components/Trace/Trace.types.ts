@@ -9,6 +9,9 @@ type TraceStep = {
   status: TraceStatus;
   icon?: Glyph | undefined;
   detail?: ReactNode | undefined;
+  description?: ReactNode | undefined;
+  aside?: ReactNode | undefined;
+  onSelect?: (() => void) | undefined;
   defaultOpen?: boolean | undefined;
 };
 
@@ -17,6 +20,8 @@ type TraceProps = {
   steps: readonly TraceStep[];
   look?: 'log' | 'joined' | undefined;
   statusText?: Record<TraceStatus, string> | undefined;
+  shownAtFirst?: number | undefined;
+  moreText?: string | undefined;
   className?: string | undefined;
 };
 

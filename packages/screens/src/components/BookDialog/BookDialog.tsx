@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import { useQuery } from '@tanstack/react-query';
 import { chapterProgress } from '@ValenceClient/books/chapterProgress';
@@ -12,25 +12,28 @@ import {
   Info as InfoIcon,
   Share as ShareIcon,
   X as XIcon,
+  Heart as HeartIcon,
 } from '@keyline-icons/react';
-import { BookOpen as BookOpenFilledIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { ReadMore } from '@ValenceUI/ReadMore';
-import { useHasScrolledPast } from '@ValenceUI/useHasScrolledPast';
+import {
+  BookOpen as BookOpenFilledIcon,
+  Heart as HeartFilledIcon,
+} from '@keyline-icons/react/fill';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { ReadMore } from '@ValenceLabs/core/components/ReadMore/ReadMore';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
+import { useHasScrolledPast } from '@ValenceLabs/core/functions/useHasScrolledPast';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { RatingPanel } from '@ValenceScreens/components/RatingPanel/RatingPanel';
 import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
 import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
 import { listenLabel } from '@ValenceClient/books/listenLabel';
-import { KeepHeart } from '@ValenceScreens/components/KeepHeart/KeepHeart';
 import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
 import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
 import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
@@ -51,7 +54,7 @@ import { PutAsideDialog } from './components/PutAsideDialog/PutAsideDialog';
 import { useBookStandings } from '@ValenceClient/books/useBookStandings';
 import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import type { Book } from '@ValenceContracts/schemas/Book';
-import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
+import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundActions.types';
 import type { BookDialogProps } from './BookDialog.types';
 import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
 import { fullerOverview } from '@ValenceClient/books/fullerOverview';
@@ -164,7 +167,7 @@ const BookDialog = ({
   const [isPuttingAside, setIsPuttingAside] = useState(false);
   const standing = bookId === null ? undefined : standings.get(bookId);
   const isHeardBook = book?.hasAudio === true;
-  const standingAction: ActionBarAction | null =
+  const standingAction: RoundAction | null =
     book === null
       ? null
       : {
@@ -177,7 +180,7 @@ const BookDialog = ({
               : standing?.status === 'paused'
                 ? say('screens.bookDialog.didNotFinish')
                 : say('screens.bookDialog.markAs'),
-          icon: <Icon of={StandingIcon} size={18} />,
+          icon: StandingIcon,
           isChosen: standing !== undefined && standing.status !== 'dismissed',
           onChoose: () => {
             void leave(book.id, { status: 'finished' });
@@ -230,15 +233,14 @@ const BookDialog = ({
                 ]),
           ],
         };
-  const actions: ActionBarAction[] =
+  const actions: RoundAction[] =
     book === null
       ? []
       : [
           {
             id: 'keep',
-            isPinned: true,
             label: isKept ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep'),
-            icon: <KeepHeart isKept={isKept} size={18} />,
+            icon: isKept ? HeartFilledIcon : HeartIcon,
             onChoose: () => {
               onToggleKept(book);
             },
@@ -247,9 +249,8 @@ const BookDialog = ({
             ? [
                 {
                   id: 'listen',
-                  isPinned: true,
                   label: listenLabel(heard.data),
-                  icon: <Icon of={HeadphonesIcon} size={18} />,
+                  icon: HeadphonesIcon,
                   onChoose: listen,
                 },
               ]
@@ -261,9 +262,8 @@ const BookDialog = ({
             : [
                 {
                   id: 'share',
-                  isPinned: true,
                   label: say('common.share'),
-                  icon: <Icon of={ShareIcon} size={18} />,
+                  icon: ShareIcon,
                   onChoose: () => {
                     onShare(book);
                   },
@@ -293,21 +293,30 @@ const BookDialog = ({
 
   const primary =
     book === null ? null : isOnlyHeard ? (
-      <Button variant="confirm" size="lg" className="w-full" onClick={listen}>
-        <Icon of={HeadphonesIcon} size={18} />
+      <Button
+        variant="primary"
+        size="lg"
+        shape="pill"
+        icon={HeadphonesIcon}
+        morph={false}
+        className="w-full"
+        onClick={listen}
+      >
         {listenLabel(heard.data)}
       </Button>
     ) : (
       <Button
-        variant="confirm"
+        variant="primary"
         size="lg"
+        shape="pill"
+        icon={BookOpenFilledIcon}
+        morph={false}
         className="w-full"
         disabled={book.hasText === false}
         onClick={() => {
           onRead(book);
         }}
       >
-        <Icon of={BookOpenFilledIcon} size={18} />
         {isStarted
           ? say('common.continueReading')
           : where?.isFinished === true
@@ -319,36 +328,40 @@ const BookDialog = ({
   return (
     <Dialog
       label={book?.title ?? say('screens.bookDialog.aBook')}
-      isOpen={bookId !== null}
-      onClose={onClose}
+      open={bookId !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       size="stage"
-      edge={tint}
+      className="[&_.v-dialog-scroll]:p-3 sm:[&_.v-dialog-scroll]:p-4"
+      edge={tint ?? undefined}
     >
-      <DialogContent className="p-3 sm:p-4">
+      <DialogContent>
         <ScrolledTitle
           title={book?.title ?? ''}
           artwork={cover}
-          detail={<span className="text-xs text-text-muted">{facts.join(' · ')}</span>}
+          detail={<span className="text-xs text-muted">{facts.join(' · ')}</span>}
           isShowing={hasScrolledPast}
           tint={tint}
         >
           <Button
-            isIconOnly
-            variant="confirm"
+            variant="primary"
             size="sm"
+            icon={XIcon}
             label={say('common.close')}
             onClick={onClose}
-          >
-            <Icon of={XIcon} size={16} />
-          </Button>
+          />
         </ScrolledTitle>
 
         <TintedGround tint={tint}>
           {asked.isError ? (
             <div className="flex flex-col gap-4 pt-12">
-              <CouldNotRead
-                said={say('common.thatBookCouldNotBeRead')}
-                isTryingAgain={asked.isFetching}
+              <ErrorState
+                size="section"
+                title={say('common.thatBookCouldNotBeRead')}
+                tryingAgain={asked.isFetching}
                 onTryAgain={() => {
                   void asked.refetch();
                 }}
@@ -356,11 +369,11 @@ const BookDialog = ({
             </div>
           ) : book === null ? (
             <div className="flex gap-6 pt-14">
-              <Skeleton className="aspect-[2/3] w-36 shrink-0 sm:w-48" />
+              <Skeleton shape="card" className="aspect-[2/3] w-36 shrink-0 sm:w-48" />
               <div className="flex flex-1 flex-col justify-end gap-3">
-                <Skeleton className="h-4 w-24" />
-                <Skeleton className="h-9 w-3/4" />
-                <Skeleton className="h-4 w-1/2" />
+                <Skeleton shape="soft" className="h-4 w-24" />
+                <Skeleton shape="soft" className="h-9 w-3/4" />
+                <Skeleton shape="soft" className="h-4 w-1/2" />
               </div>
             </div>
           ) : (
@@ -370,7 +383,7 @@ const BookDialog = ({
                 corner={<ArtworkCloseButton onClose={onClose} />}
                 preview={
                   cover === null ? (
-                    <div aria-hidden className="absolute inset-0 bg-[var(--surface-hover)]" />
+                    <div aria-hidden className="absolute inset-0 bg-[var(--color-wash)]" />
                   ) : (
                     <div aria-hidden className="absolute inset-0 overflow-hidden">
                       <img
@@ -387,7 +400,7 @@ const BookDialog = ({
                     {cover === null ? (
                       <span
                         className={cn(
-                          'flex w-full items-center justify-center rounded-lg bg-surface-raised shadow-2xl',
+                          'flex w-full items-center justify-center rounded-lg bg-raised shadow-2xl',
                           coverShape,
                         )}
                       >
@@ -405,10 +418,7 @@ const BookDialog = ({
                   <div className="flex min-w-0 flex-1 flex-col gap-4">
                     <div className="flex flex-col gap-1.5">
                       {book.series === null || book.series === undefined ? null : (
-                        <DialogHeadlinePart
-                          as="span"
-                          className="text-sm font-medium text-on-scrim/80"
-                        >
+                        <DialogHeadlinePart as="span" className="text-sm font-medium text-mist/80">
                           {book.series.position === null
                             ? book.series.name
                             : `${book.series.name} · ${book.series.position.toString()}`}
@@ -418,19 +428,19 @@ const BookDialog = ({
                       <DialogHeadlinePart
                         as="h2"
                         isTitle
-                        className="max-w-[22ch] text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-on-scrim"
+                        className="max-w-[22ch] text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-mist"
                       >
                         {book.title}
                       </DialogHeadlinePart>
 
                       {book.subtitle === null || book.subtitle === undefined ? null : (
-                        <DialogHeadlinePart as="span" className="text-lg text-on-scrim/85">
+                        <DialogHeadlinePart as="span" className="text-lg text-mist/85">
                           {book.subtitle}
                         </DialogHeadlinePart>
                       )}
 
                       {book.authors === null || book.authors.length === 0 ? null : (
-                        <DialogHeadlinePart as="span" className="text-base text-on-scrim/85">
+                        <DialogHeadlinePart as="span" className="text-base text-mist/85">
                           {book.authors.join(', ')}
                         </DialogHeadlinePart>
                       )}
@@ -438,19 +448,19 @@ const BookDialog = ({
                       {book.narrators === null ||
                       book.narrators === undefined ||
                       book.narrators.length === 0 ? null : (
-                        <DialogHeadlinePart as="span" className="text-sm text-on-scrim/75">
+                        <DialogHeadlinePart as="span" className="text-sm text-mist/75">
                           {say('common.readByName', { name: book.narrators.join(', ') })}
                         </DialogHeadlinePart>
                       )}
                     </div>
 
                     {where === null ? null : (
-                      <DialogHeadlinePart className="max-w-[24rem] text-on-scrim">
-                        <ProgressBar
+                      <DialogHeadlinePart className="max-w-[24rem] text-mist">
+                        <Progress
                           label={say('screens.bookDialog.howFarThrough')}
                           value={Math.round(readingFractionOf(where) * 100)}
-                          isFull
-                          readout={
+                          full
+                          detail={
                             <span className="text-xs whitespace-nowrap">
                               {where.isFinished
                                 ? say('common.finished')
@@ -467,7 +477,7 @@ const BookDialog = ({
                       <RoundActions
                         label={say('screens.bookDialog.moreToDoWithThisBook')}
                         actions={actions}
-                        isCompact
+
                         className="md:ms-auto"
                       />
                     </DialogHeadlinePart>
@@ -479,25 +489,25 @@ const BookDialog = ({
 
               <DialogHeadline className="grid gap-x-12 gap-y-6 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,19rem)]">
                 <div className="flex min-w-0 flex-col gap-4">
-                  <DialogHeadlinePart className="text-base text-text-muted">
+                  <DialogHeadlinePart className="text-base text-muted">
                     {facts.join(' · ')}
                   </DialogHeadlinePart>
 
                   <DialogHeadlinePart>
                     {overview === null && about.isPending ? (
                       <div aria-hidden className="flex flex-col gap-2">
-                        <Skeleton className="h-4 w-full" />
-                        <Skeleton className="h-4 w-[92%]" />
-                        <Skeleton className="h-4 w-[70%]" />
+                        <Skeleton shape="text" lines={3} />
                       </div>
                     ) : overview === null ? (
-                      <p className="flex items-center gap-2 text-sm text-text-muted">
+                      <p className="flex items-center gap-2 text-sm text-muted">
                         <Icon of={InfoIcon} size={16} />
                         {say('screens.bookDialog.nothingIsWrittenAboutThisBook')}
                       </p>
                     ) : (
                       <ReadMore
                         lines={5}
+                        moreLabel={say('common.readMore')}
+                        lessLabel={say('common.readLess')}
                         className="max-w-[65ch] whitespace-pre-line text-base leading-relaxed text-text"
                       >
                         {overview}
@@ -519,7 +529,7 @@ const BookDialog = ({
                 <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
                   {known === null || known.firstPublished === null ? null : (
                     <p>
-                      <span className="text-text-muted">
+                      <span className="text-muted">
                         {say('screens.bookDialog.firstPublished')}:{' '}
                       </span>
                       <span className="text-text">{known.firstPublished.toString()}</span>
@@ -528,23 +538,21 @@ const BookDialog = ({
 
                   {(book.publisher ?? known?.publishers[0] ?? null) === null ? null : (
                     <p>
-                      <span className="text-text-muted">
-                        {say('screens.bookDialog.publisher')}:{' '}
-                      </span>
+                      <span className="text-muted">{say('screens.bookDialog.publisher')}: </span>
                       <span className="text-text">{book.publisher ?? known?.publishers[0]}</span>
                     </p>
                   )}
 
                   {book.language === null || book.language === undefined ? null : (
                     <p>
-                      <span className="text-text-muted">{say('common.language')}: </span>
+                      <span className="text-muted">{say('common.language')}: </span>
                       <span className="text-text">{book.language}</span>
                     </p>
                   )}
 
                   {known === null || known.rating === null ? null : (
                     <p>
-                      <span className="text-text-muted">
+                      <span className="text-muted">
                         {say('screens.bookDialog.readersRating')}:{' '}
                       </span>
                       <span className="text-text">
@@ -552,7 +560,7 @@ const BookDialog = ({
                           rating: known.rating.average.toFixed(1),
                         })}
                       </span>
-                      <span className="text-text-muted">
+                      <span className="text-muted">
                         {' · '}
                         {sayCount('screens.bookDialog.count.ratings', known.rating.count)}
                       </span>
@@ -560,7 +568,7 @@ const BookDialog = ({
                   )}
 
                   {known === null || known.readers === null ? null : (
-                    <p className="text-text-muted">
+                    <p className="text-muted">
                       {sayCount('screens.bookDialog.count.haveRead', known.readers.haveRead)}
                       {' · '}
                       {sayCount('screens.bookDialog.count.wantToRead', known.readers.wantToRead)}

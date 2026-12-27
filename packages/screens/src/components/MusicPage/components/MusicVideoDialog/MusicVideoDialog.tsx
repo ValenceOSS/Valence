@@ -1,6 +1,6 @@
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { EmbeddedVideo } from '@ValenceUI/EmbeddedVideo';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { EmbeddedVideo } from '@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo';
 import { catalogueTrailerUrl } from '@ValenceScreens/library/catalogueTrailerUrl';
 import { setMusicVideo, useMusicVideo } from '@ValenceScreens/music/musicVideo';
 import { say } from '@ValenceI18n/say';
@@ -19,13 +19,15 @@ const MusicVideoDialog = () => {
           ? say('screens.musicPage.musicVideoDialog.musicVideo')
           : say('screens.musicPage.musicVideoDialog.titleTheVideo', { title: video.title })
       }
-      isOpen={video !== null}
+      open={video !== null}
       className="sm:w-[min(64rem,94vw)]"
-      onClose={() => {
-        setMusicVideo(null);
+      onOpenChange={(open) => {
+        if (!open) {
+          setMusicVideo(null);
+        }
       }}
     >
-      <DialogContent className="p-0">
+      <DialogContent>
         {video === null ? null : (
           <EmbeddedVideo
             label={say('screens.musicPage.musicVideoDialog.titleTheVideo', { title: video.title })}

@@ -19,15 +19,14 @@ import {
   MusicNote as MusicNoteIcon,
   SlidersHorizontal as CustomiseIcon,
 } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
 import { arrangeMusicHome } from '@ValenceClient/music/arrangeMusicHome';
 import { chooseMusicHero } from '@ValenceClient/music/chooseMusicHero';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import type { MusicHero, MusicHomeSection } from '@ValenceContracts/schemas/MusicPreferences';
 import { CustomiseMusicHome } from './components/CustomiseMusicHome/CustomiseMusicHome';
-import { Button } from '@ValenceUI/Button';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { MixShelf } from '@ValenceScreens/components/MixShelf/MixShelf';
@@ -147,11 +146,11 @@ const MusicHome = () => {
 
   if (recent.length === 0 && mine.length === 0 && shared.length === 0) {
     return (
-      <NothingHere
-        of={MusicNoteIcon}
+      <EmptyState
+        icon={MusicNoteIcon}
         title={say('common.noMusicYet')}
         detail={say('common.onceAMusicLibraryHasBeen3')}
-        fills
+        size="page"
       />
     );
   }
@@ -290,15 +289,15 @@ const MusicHome = () => {
       />
     ),
   };
-  const customise = (variant: 'overlay' | 'ghost') => (
+  const customise = (variant: 'glass' | 'ghost') => (
     <Button
       variant={variant}
       size="sm"
+      icon={CustomiseIcon}
       onClick={() => {
         setIsCustomising(true);
       }}
     >
-      <Icon of={CustomiseIcon} size={16} />
       {say('screens.musicHome.customise')}
     </Button>
   );
@@ -312,7 +311,7 @@ const MusicHome = () => {
         </div>
       ) : (
         <div className="flex flex-col">
-          <MusicFeature slides={slides} onAsk={ask} corner={customise('overlay')} />
+          <MusicFeature slides={slides} onAsk={ask} corner={customise('glass')} />
         </div>
       )}
 

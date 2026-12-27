@@ -1,6 +1,6 @@
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import type { DiscordActivity } from '@ValenceClient/discord/aDiscordActivity';
-import type { DiscordStatusCardProps } from '@ValenceUI/DiscordStatusCard.types';
+import type { DiscordStatusCardProps } from '@ValenceScreens/components/DiscordSettings/components/DiscordStatusCard/DiscordStatusCard.types';
 import { say } from '@ValenceI18n/say';
 
 const LISTENING = 2;

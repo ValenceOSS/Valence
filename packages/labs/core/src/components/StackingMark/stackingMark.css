@@ -1,0 +1,162 @@
+@keyframes v-stacking-drop {
+  0% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  42% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  60% {
+    transform: translateY(0%) scaleY(0.9);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes v-stacking-loop-base {
+  0% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  7.35% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  10.5% {
+    transform: translateY(0%) scaleY(0.9);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  17.5% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  66.875% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
+  }
+  73.875% {
+    transform: translateY(0%) scaleY(0.9);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1);
+  }
+  77.025% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  84.375% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes v-stacking-loop-middle {
+  0% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  7.087% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  10.125% {
+    transform: translateY(0%) scaleY(0.9);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  16.875% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  58.75% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
+  }
+  65.5% {
+    transform: translateY(0%) scaleY(0.9);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1);
+  }
+  68.537% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  75.625% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes v-stacking-loop-top {
+  0% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  6.825% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  9.75% {
+    transform: translateY(0%) scaleY(0.9);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  16.25% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  51.875% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
+  }
+  58.375% {
+    transform: translateY(0%) scaleY(0.9);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1);
+  }
+  61.3% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  68.125% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: translateY(-55%) scaleY(1);
+    opacity: 0;
+  }
+}

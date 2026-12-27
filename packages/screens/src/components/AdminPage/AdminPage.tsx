@@ -1,35 +1,36 @@
-import { Badge } from '@ValenceUI/Badge';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { ObservabilitySearchSchema } from '@ValenceClient/admin/ObservabilitySearchSchema';
 import { mergeObservabilitySearch } from '@ValenceClient/admin/mergeObservabilitySearch';
 import { readObservabilityView } from '@ValenceScreens/components/ObservabilityPage/readObservabilityView';
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { fadeVariants, stillTransition } from '@ValenceUI/animations/reveal';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import {
   PanelLeft as PanelLeftIcon,
   PanelTop as PanelTopIcon,
   Pin as PinIcon,
   PinOff as PinOffIcon,
 } from '@keyline-icons/react';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import {
   readAdminNavPlace,
   saveAdminNavPlace,
 } from '@ValenceScreens/navigation/adminNavPlacePreference';
-import { Sidebar } from '@ValenceUI/Sidebar';
-import { ResizablePanel } from '@ValenceUI/ResizablePanel';
+import { Sidebar } from '@ValenceLabs/core/components/Sidebar/Sidebar';
+import { Resizable } from '@ValenceLabs/core/components/Resizable/Resizable';
 import { sidebarWidth } from '@ValenceScreens/navigation/sidebarWidth';
-import { SidebarToggle } from '@ValenceUI/SidebarToggle';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Tabs } from '@ValenceUI/Tabs';
+import { SidebarToggle } from '@ValenceLabs/core/components/SidebarToggle/SidebarToggle';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
+import { TabNav } from '@ValenceLabs/core/components/TabNav/TabNav';
 import { ADMIN_PAGE_ACTIONS } from '@ValenceScreens/components/AdminPage/ADMIN_PAGE_ACTIONS';
 import { ADMIN_NOTICES } from '@ValenceScreens/components/AdminPage/ADMIN_NOTICES';
-import { cn } from '@ValenceUI/cn';
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
@@ -117,6 +118,7 @@ const AdminPage = () => {
   const observability = ObservabilitySearchSchema.parse(search);
   const view = readObservabilityView(observability.view, panel);
   const [isCollapsed, setIsCollapsed] = useState(readSidebarCollapsed);
+  const pickedFromAMenu = useRef(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [folds, setFolds] = useState(readSidebarFolds);
   const [pinned, setPinned] = useState(readPinnedPanels);
@@ -151,14 +153,26 @@ const AdminPage = () => {
     sections.find((section) => section.items.some((one) => one.id === showing))?.label ?? null;
   const isPinned = pinned.includes(showing);
   const pinnedItems = pinned.flatMap((id) => items.filter((one) => one.id === id));
-  const withCount = <Item extends { id: string }>(item: Item) => ({
-    ...item,
+  const withCount = (item: { id: string; label: string; icon: Glyph; activeIcon: Glyph }) => ({
+    value: item.id,
+    label: item.label,
+    icon: item.icon,
+    activeIcon: item.activeIcon,
     href: `/admin/${item.id}`,
-    ...(busy.has(item.id) ? { isBusy: true } : {}),
     ...(counts[item.id] === undefined
       ? {}
-      : { count: counts[item.id]?.count ?? 0, isUrgent: counts[item.id]?.isUrgent ?? false }),
+      : { count: counts[item.id]?.count ?? 0, urgent: counts[item.id]?.isUrgent ?? false }),
   });
+
+  const fold = (id: string, isOpen: boolean) => {
+    setFolds((was) => {
+      const next = { ...was, [id]: isOpen };
+
+      saveSidebarFolds(next);
+
+      return next;
+    });
+  };
 
   const setClosed = (next: boolean) => {
     if (hasRoomForTheSidebar) {
@@ -403,7 +417,6 @@ const AdminPage = () => {
     <Button
       variant="subtle"
       size="sm"
-      isIconOnly
       label={
         navPlace === 'top'
           ? say('screens.adminPage.putTheSectionsDownTheSide')
@@ -416,9 +429,8 @@ const AdminPage = () => {
         saveAdminNavPlace(next);
       }}
       className="shrink-0"
-    >
-      <Icon of={navPlace === 'top' ? PanelLeftIcon : PanelTopIcon} size={15} />
-    </Button>
+      icon={navPlace === 'top' ? PanelLeftIcon : PanelTopIcon}
+    />
   );
 
   if (isLoading || !mayAdminister) {
@@ -437,14 +449,15 @@ const AdminPage = () => {
           void go({ to: '/admin/$panel', params: { panel: next } });
         }}
       >
-        <div className="mt-[var(--valence-window-bar)] flex min-h-[calc(100dvh-var(--valence-window-bar))] flex-col bg-[var(--frame-back)] [--admin-chrome:7.25rem]">
-          <header className="sticky top-[var(--valence-window-bar)] z-40 flex flex-col border-b border-[var(--surface-line)] bg-[color-mix(in_oklab,var(--frame-back)_72%,transparent)] backdrop-blur-xl backdrop-saturate-150">
-            <div className="flex h-16 items-center gap-1 border-b border-[var(--surface-line)] px-4 sm:px-6">
+        <div className="mt-[var(--valence-window-bar)] flex min-h-[calc(100dvh-var(--valence-window-bar))] flex-col bg-surface [--admin-chrome:7.25rem]">
+          <header className="sticky top-[var(--valence-window-bar)] z-40 flex flex-col border-b border-line bg-[color-mix(in_oklab,var(--color-surface)_72%,transparent)] backdrop-blur-xl backdrop-saturate-150">
+            <div className="flex h-16 items-center gap-1 border-b border-line px-4 sm:px-6">
               <Button
-                variant="bare"
-                size="none"
+                variant="plain"
+                morph={false}
                 label={say('screens.adminPage.backToValence')}
-                hasTooltip={false}
+                aria-label={say('screens.adminPage.backToValence')}
+                tooltip={false}
                 onClick={() => {
                   void go({ to: '/' });
                 }}
@@ -489,117 +502,97 @@ const AdminPage = () => {
               </span>
             </div>
 
-            <nav
-              aria-label={say('common.sections')}
-              className="valence-rail flex items-center gap-1 overflow-x-auto px-3 py-2"
-            >
-              {sections.map((section) => {
-                const [first] = section.items;
-
-                if (first === undefined) {
-                  return null;
+            <div className="flex items-center gap-3 overflow-x-auto px-3 py-2 [scrollbar-width:none]">
+              <TabNav
+                look="bar"
+                label={say('common.sections')}
+                value={
+                  sections.find((section) => section.items.some((item) => item.id === showing))
+                    ?.id ?? ''
                 }
-
-                const isHere = section.items.some((item) => item.id === showing);
-                const count = section.items.reduce(
-                  (sum, item) => sum + (counts[item.id]?.count ?? 0),
-                  0,
-                );
-                const isBusy = section.items.some((item) => busy.has(item.id));
-                const isUrgent = section.items.some(
-                  (item) => (counts[item.id]?.count ?? 0) > 0 && counts[item.id]?.isUrgent === true,
-                );
-                const name = section.label ?? first.label;
-                const nameOf = (item: (typeof section.items)[number]) =>
-                  item.label === say('screens.adminArea.adminSections.overview') &&
-                  section.label !== null
-                    ? section.label
-                    : item.label;
-                const area = (
-                  <Button
-                    variant="ghost"
-                    size="lg"
-                    isActive={isHere}
-                    {...(isHere ? { 'aria-current': 'page' as const } : {})}
-                    onClick={() => {
-                      void go({ to: '/admin/$panel', params: { panel: first.id } });
-                    }}
-                    className="shrink-0"
-                  >
-                    <Icon of={first.activeIcon} size={16} />
-                    {name}
-                    {count === 0 ? null : (
-                      <Badge size="count" tone={isUrgent ? 'danger' : 'quiet'}>
-                        {count.toLocaleString()}
-                      </Badge>
-                    )}
-                    {isBusy ? (
-                      <span className="flex scale-75 opacity-50">
-                        <Spinner size="xs" label={say('common.running')} />
-                      </span>
-                    ) : null}
-                  </Button>
-                );
-
-                return section.items.length < 2 ? (
-                  <span key={section.id} className="flex shrink-0">
-                    {area}
-                  </span>
-                ) : (
-                  <OptionMenu
-                    key={section.id}
-                    label={name}
-                    anchor={area}
-                    align="start"
-                    matchTriggerWidth={false}
-                    groups={[
-                      {
-                        name,
-                        options: section.items.map((item) => ({
-                          id: item.id,
-                          label: nameOf(item),
-                          icon: <Icon of={item.activeIcon} size={16} />,
-                          ...((counts[item.id]?.count ?? 0) === 0 && !busy.has(item.id)
-                            ? {}
-                            : {
-                                detail: (
-                                  <span className="flex items-center gap-2">
-                                    {(counts[item.id]?.count ?? 0) === 0 ? null : (
-                                      <Badge
-                                        size="count"
-                                        tone={
-                                          counts[item.id]?.isUrgent === true ? 'danger' : 'quiet'
-                                        }
-                                      >
-                                        {(counts[item.id]?.count ?? 0).toLocaleString()}
+                onNavigate={(place) => {
+                  if (pickedFromAMenu.current) {
+                    pickedFromAMenu.current = false;
+                    return;
+                  }
+                  const section = sections.find((one) => one.id === place);
+                  const [first] = section?.items ?? [];
+                  if (first === undefined || section?.items.some((item) => item.id === showing))
+                    return;
+                  void go({ to: '/admin/$panel', params: { panel: first.id } });
+                }}
+                items={sections.flatMap((section) => {
+                  const [first] = section.items;
+                  if (first === undefined) return [];
+                  const count = section.items.reduce(
+                    (sum, item) => sum + (counts[item.id]?.count ?? 0),
+                    0,
+                  );
+                  const isBusy = section.items.some((item) => busy.has(item.id));
+                  const isUrgent = section.items.some(
+                    (item) =>
+                      (counts[item.id]?.count ?? 0) > 0 && counts[item.id]?.isUrgent === true,
+                  );
+                  const nameOf = (item: (typeof section.items)[number]) =>
+                    item.label === say('screens.adminArea.adminSections.overview') &&
+                    section.label !== null
+                      ? section.label
+                      : item.label;
+                  return [
+                    {
+                      value: section.id,
+                      label: section.label ?? first.label,
+                      href: `/admin/${first.id}`,
+                      icon: first.activeIcon,
+                      badge:
+                        count > 0 ? (
+                          <Badge size="count" tone={isUrgent ? 'error' : 'quiet'}>
+                            {count.toLocaleString()}
+                          </Badge>
+                        ) : isBusy ? (
+                          <span className="flex scale-75 opacity-50">
+                            <Spinner size="xs" label={say('common.running')} />
+                          </span>
+                        ) : undefined,
+                      ...(section.items.length < 2
+                        ? {}
+                        : {
+                            menu: {
+                              label: section.label ?? first.label,
+                              value: showing,
+                              onValueChange: (id: string) => {
+                                pickedFromAMenu.current = true;
+                                void go({ to: '/admin/$panel', params: { panel: id } });
+                              },
+                              items: section.items.map((item) => {
+                                const waiting = counts[item.id]?.count ?? 0;
+                                return {
+                                  value: item.id,
+                                  label: nameOf(item),
+                                  href: `/admin/${item.id}`,
+                                  icon: item.activeIcon,
+                                  badge:
+                                    waiting > 0 ? (
+                                      <Badge size="count" tone="quiet">
+                                        {waiting.toLocaleString()}
                                       </Badge>
-                                    )}
-                                    {busy.has(item.id) ? (
-                                      <span className="flex opacity-60">
-                                        <Spinner size="sm" label={say('common.running')} />
-                                      </span>
-                                    ) : null}
-                                  </span>
-                                ),
+                                    ) : undefined,
+                                };
                               }),
-                        })),
-                        selectedId: showing,
-                        onSelect: (id) => {
-                          void go({ to: '/admin/$panel', params: { panel: id } });
-                        },
-                      },
-                    ]}
-                  />
-                );
-              })}
+                            },
+                          }),
+                    },
+                  ];
+                })}
+              />
 
               <span className="flex-1" />
               <h1 className="sr-only">{showingName}</h1>
               <div id={ADMIN_PAGE_ACTIONS} className="flex shrink-0 items-center gap-2" />
-            </nav>
+            </div>
           </header>
 
-          <div className="mx-2 mb-2 mt-2 flex min-w-0 flex-1 flex-col overflow-clip rounded-2xl border border-[var(--surface-line)] bg-[var(--frame-panel)] shadow-[var(--shadow-raised)] [--card-shell:var(--frame-card)]">
+          <div className="mx-2 mb-2 mt-2 flex min-w-0 flex-1 flex-col overflow-clip rounded-2xl border border-line bg-panel shadow-[var(--shadow-raise)]">
             <div className="flex-1 p-4">{area}</div>
           </div>
         </div>
@@ -614,7 +607,7 @@ const AdminPage = () => {
         void go({ to: '/admin/$panel', params: { panel: next } });
       }}
     >
-      <div className="relative mt-[var(--valence-window-bar)] flex min-h-[calc(100dvh-var(--valence-window-bar))] bg-[var(--frame-back)] [--admin-chrome:3.5rem]">
+      <div className="relative mt-[var(--valence-window-bar)] flex min-h-[calc(100dvh-var(--valence-window-bar))] bg-surface [--admin-chrome:3.5rem]">
         <AnimatePresence>
           {hasRoomForTheSidebar || !isDrawerOpen ? null : (
             <motion.div
@@ -627,8 +620,9 @@ const AdminPage = () => {
               className="fixed inset-x-0 bottom-0 top-[var(--valence-window-bar)] z-30"
             >
               <Button
-                variant="bare"
-                size="none"
+                variant="plain"
+                morph={false}
+                tooltip={false}
                 label={say('common.closeTheSidebar')}
                 onClick={() => {
                   setIsDrawerOpen(false);
@@ -648,74 +642,39 @@ const AdminPage = () => {
               ? 'sticky top-[var(--valence-window-bar)] z-30 h-[calc(100dvh-var(--valence-window-bar))] shrink-0 self-start'
               : cn(
                   'fixed bottom-0 start-0 top-[var(--valence-window-bar)] z-40',
-                  'transition-[translate,box-shadow] duration-[var(--duration-slow)] ease-[var(--ease-out)] motion-reduce:transition-none',
-                  isDrawerOpen
-                    ? 'translate-x-0 shadow-[var(--shadow-lifted)]'
-                    : '-translate-x-full',
+                  'transition-[translate,box-shadow] duration-300 ease-(--ease-out) motion-reduce:transition-none',
+                  isDrawerOpen ? 'translate-x-0 shadow-[var(--shadow-raise)]' : '-translate-x-full',
                 )
           }
         >
-          <ResizablePanel
+          <Resizable
             label={say('screens.adminPage.resizeTheSidebar')}
             edge="end"
             defaultWidth={sidebarWidth.read()}
             minWidth={sidebarWidth.narrowest}
             maxWidth={sidebarWidth.widest}
             onWidthChange={sidebarWidth.save}
-            isDisabled={!hasRoomForTheSidebar || isFolded}
+            disabled={!hasRoomForTheSidebar || isFolded}
             className="h-full w-auto"
           >
             <Sidebar
-              className="bg-[var(--frame-back)]"
+              className="bg-surface [--w:var(--panel-width)] [.v-resizable:not([data-phase=resting])_&]:[transition:none]"
               label={say('common.server')}
-              brand={
+              header={
                 <Button
-                  variant="bare"
-                  size="none"
+                  variant="plain"
+                  morph={false}
                   label={say('screens.adminPage.backToValence')}
+                  aria-label={say('screens.adminPage.backToValence')}
                   onClick={() => {
                     void go({ to: '/' });
                   }}
-                  hasTooltip={false}
+                  tooltip={false}
                   className="flex items-center rounded-md coarse:min-h-11"
                 >
                   <BrandMark hasMark marksPlace={MARKS_PLACE} />
                 </Button>
               }
-              groups={[
-                ...(pinnedItems.length === 0
-                  ? []
-                  : [
-                      {
-                        id: 'pinned',
-                        isOpen: folds.pinned ?? true,
-                        label: say('screens.observabilityPage.jobHistory.pinnedToTheTop'),
-                        items: pinnedItems.map(withCount),
-                      },
-                    ]),
-                ...sections.map((section) => ({
-                  id: section.id,
-                  isOpen:
-                    folds[section.id] ??
-                    (!section.isFoldedAtFirst || section.items.some((item) => item.id === showing)),
-                  ...(section.label === null ? {} : { label: section.label }),
-                  count: section.items.reduce(
-                    (sum, item) => sum + (counts[item.id]?.count ?? 0),
-                    0,
-                  ),
-                  items: section.items.map(withCount),
-                })),
-              ]}
-              onGroupOpenChange={(id, isOpen) => {
-                const next = { ...folds, [id]: isOpen };
-
-                setFolds(next);
-                saveSidebarFolds(next);
-              }}
-              value={showing}
-              onSelect={(next) => {
-                void go({ to: '/admin/$panel', params: { panel: next } });
-              }}
               lead={
                 <AdminSearch
                   sections={sections}
@@ -725,8 +684,39 @@ const AdminPage = () => {
                   }}
                 />
               }
-              isCollapsed={isFolded}
-              collapsedVariant="hidden"
+              groups={[
+                ...(pinnedItems.length === 0
+                  ? []
+                  : [
+                      {
+                        id: 'pinned',
+                        foldable: true,
+                        defaultOpen: folds.pinned ?? true,
+                        onOpenChange: (open: boolean) => {
+                          fold('pinned', open);
+                        },
+                        label: say('screens.observabilityPage.jobHistory.pinnedToTheTop'),
+                        items: pinnedItems.map(withCount),
+                      },
+                    ]),
+                ...sections.map((section) => ({
+                  id: section.id,
+                  foldable: section.label !== null,
+                  defaultOpen:
+                    folds[section.id] ??
+                    (!section.isFoldedAtFirst || section.items.some((item) => item.id === showing)),
+                  onOpenChange: (open: boolean) => {
+                    fold(section.id, open);
+                  },
+                  ...(section.label === null ? {} : { label: section.label }),
+                  items: section.items.map(withCount),
+                })),
+              ]}
+              value={showing}
+              onNavigate={(next) => {
+                void go({ to: '/admin/$panel', params: { panel: next } });
+              }}
+              state={isFolded ? 'hidden' : 'open'}
               footer={
                 <AdminStatusFooter
                   version={version}
@@ -740,18 +730,18 @@ const AdminPage = () => {
                 />
               }
             />
-          </ResizablePanel>
+          </Resizable>
         </motion.div>
 
         <div
           inert={!hasRoomForTheSidebar && isDrawerOpen}
           className={cn(
-            'flex min-w-0 flex-1 flex-col overflow-clip border-[var(--surface-line)] bg-[var(--frame-panel)] [--card-shell:var(--frame-card)]',
-            'md:my-2 md:me-2 md:rounded-2xl md:border md:shadow-[var(--shadow-raised)]',
+            'flex min-w-0 flex-1 flex-col overflow-clip border-line bg-panel',
+            'md:my-2 md:me-2 md:rounded-2xl md:border md:shadow-[var(--shadow-raise)]',
             isCollapsed ? 'md:ms-2' : '',
           )}
         >
-          <div className="sticky top-[var(--valence-window-bar)] z-40 flex min-h-14 items-center gap-3 border-b border-[var(--surface-line)] bg-[var(--frame-panel)] px-4 py-2.5">
+          <div className="sticky top-[var(--valence-window-bar)] z-40 flex min-h-14 items-center gap-3 border-b border-line bg-panel px-4 py-2.5">
             {isTheDesktopClient() ? null : (
               <SidebarToggle
                 isOpen={!isClosed}
@@ -764,7 +754,7 @@ const AdminPage = () => {
 
             <h1 className="flex min-w-0 flex-1 items-baseline gap-1.5 text-[0.9375rem]">
               {showingGroup === null || showingGroup === showingName ? null : (
-                <span className="shrink-0 text-text-muted">{showingGroup} /</span>
+                <span className="shrink-0 text-muted">{showingGroup} /</span>
               )}
               <span className="truncate font-sans font-semibold text-text">{showingName}</span>
             </h1>
@@ -800,7 +790,6 @@ const AdminPage = () => {
             <Button
               variant="subtle"
               size="sm"
-              isIconOnly
               label={
                 isPinned
                   ? say('screens.adminPage.unpinFromTheSidebar', { name: showingName })
@@ -814,9 +803,8 @@ const AdminPage = () => {
                 savePinnedPanels(next);
               }}
               className="shrink-0"
-            >
-              <Icon of={isPinned ? PinOffIcon : PinIcon} size={15} />
-            </Button>
+              icon={isPinned ? PinOffIcon : PinIcon}
+            />
           </div>
 
           <div className="flex-1 p-4">{area}</div>

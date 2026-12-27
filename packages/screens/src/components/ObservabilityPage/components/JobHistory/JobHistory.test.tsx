@@ -158,7 +158,7 @@ describe('JobHistory', () => {
     );
 
     expect(await screen.findByText('no such path')).toBeInTheDocument();
-    expect(screen.getByText('no such path')).toHaveClass('text-danger');
+    expect(screen.getByText('no such path')).toHaveClass('text-error');
   });
 
   it('says a stopped run was stopped, and why, without painting it as a failure', async () => {
@@ -185,8 +185,8 @@ describe('JobHistory', () => {
 
     const reason = await screen.findByText('The server restarted while this was running.');
 
-    expect(reason).toHaveClass('text-text-muted');
-    expect(reason).not.toHaveClass('text-danger');
+    expect(reason).toHaveClass('text-muted');
+    expect(reason).not.toHaveClass('text-error');
     expect(screen.getAllByText('Stopped').length).toBeGreaterThan(0);
   });
 
@@ -778,8 +778,8 @@ describe('JobHistory', () => {
 
       drawHistory();
       await screen.findByText('Generate missing previews');
-      await userEvent.click(screen.getByRole('button', { name: 'Order' }));
-      await userEvent.click(await screen.findByRole('menuitemradio', { name: /Longest first/ }));
+      await userEvent.click(screen.getByRole('combobox', { name: 'Order' }));
+      await userEvent.click(await screen.findByRole('option', { name: /Longest first/ }));
 
       await waitFor(() => {
         expect(askedHistory.mock.calls.at(-1)?.[0]).toMatchObject({ sort: 'longest' });

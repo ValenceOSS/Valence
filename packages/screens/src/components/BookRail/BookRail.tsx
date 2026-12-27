@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Rail } from '@ValenceUI/Rail';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
 import { SeriesDialog } from '@ValenceScreens/components/SeriesDialog/SeriesDialog';
@@ -27,10 +27,11 @@ const BookRail = ({ libraryId, title, onOpen }: BookRailProps) => {
 
   if (asked.isError) {
     return (
-      <Rail title={title}>
-        <CouldNotRead
-          said={say('screens.bookRail.thatShelfCouldNotBeRead')}
-          isTryingAgain={asked.isFetching}
+      <Rail title={title} cards="poster">
+        <ErrorState
+          size="compact"
+          title={say('screens.bookRail.thatShelfCouldNotBeRead')}
+          tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
@@ -41,9 +42,9 @@ const BookRail = ({ libraryId, title, onOpen }: BookRailProps) => {
 
   if (asked.data === undefined) {
     return (
-      <Rail title={title}>
+      <Rail title={title} cards="poster">
         {Array.from({ length: WAITING }, (_, at) => (
-          <Skeleton key={at} className="aspect-[2/3] w-40 shrink-0" />
+          <Skeleton key={at} shape="card" className="aspect-[2/3] w-full" />
         ))}
       </Rail>
     );

@@ -1,6 +1,5 @@
 import { FolderOpen as FolderOpenIcon, Search as SearchIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import type { EmptyLibraryProps } from './EmptyLibrary.types';
 import { say } from '@ValenceI18n/say';
 
@@ -24,8 +23,8 @@ const EmptyLibrary = ({
 }: EmptyLibraryProps) => {
   if (search !== '') {
     return (
-      <NothingHere
-        of={SearchIcon}
+      <EmptyState
+        icon={SearchIcon}
         title={say('screens.libraryBrowser.emptyLibrary.nothingMatchesSearch', { search })}
         detail={say('screens.libraryBrowser.emptyLibrary.tryFewerWordsOrADifferent')}
       />
@@ -33,8 +32,8 @@ const EmptyLibrary = ({
   }
 
   return (
-    <NothingHere
-      of={FolderOpenIcon}
+    <EmptyState
+      icon={FolderOpenIcon}
       title={
         !hasContentElsewhere
           ? say('screens.libraryBrowser.emptyLibrary.nothingHasBeenScannedYet')
@@ -46,11 +45,7 @@ const EmptyLibrary = ({
       {...(onManage === undefined
         ? {}
         : {
-            action: (
-              <Button variant="glossy" onClick={onManage}>
-                {say('common.scanIt')}
-              </Button>
-            ),
+            action: { label: say('common.scanIt'), onPress: onManage },
           })}
     />
   );

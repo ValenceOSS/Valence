@@ -5,8 +5,7 @@ import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { fetchProfilePlugins } from '@ValenceClient/profiles/fetchProfilePlugins';
-import { notify } from '@ValenceUI/notify';
-import type * as Notify from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { say } from '@ValenceI18n/say';
 import { ChildPlugins } from './ChildPlugins';
 
@@ -16,11 +15,7 @@ vi.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: vi.fn
 
 vi.mock('@ValenceClient/profiles/fetchProfilePlugins', () => ({ fetchProfilePlugins: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
-
-  return { ...original, notify: { ...original.notify, failed: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: vi.fn() }));
 
 const CHILD = { id: '00000000-0000-4000-8000-000000000003', name: 'Sam' };
 
@@ -51,7 +46,7 @@ beforeEach(() => {
   vi.mocked(useServerHas).mockReturnValue(true);
   vi.mocked(changeProfiles).mockReset().mockResolvedValue(null);
   vi.mocked(fetchProfilePlugins).mockReset().mockResolvedValue([GENTLE]);
-  vi.mocked(notify.failed).mockReset();
+  vi.mocked(failed).mockReset();
 });
 
 describe('ChildPlugins', () => {
@@ -95,7 +90,7 @@ describe('ChildPlugins', () => {
     await userEvent.click(await screen.findByRole('switch', { name: SWITCH }));
 
     await waitFor(() => {
-      expect(notify.failed).toHaveBeenCalledWith('No.');
+      expect(failed).toHaveBeenCalledWith('No.');
     });
     expect(screen.getByRole('switch', { name: SWITCH })).toBeChecked();
   });

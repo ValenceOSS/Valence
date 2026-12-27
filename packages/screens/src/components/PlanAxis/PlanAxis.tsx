@@ -1,5 +1,5 @@
-import { Badge } from '@ValenceUI/Badge';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import type { PlanAxisProps } from './PlanAxis.types';
 import { say } from '@ValenceI18n/say';
 
@@ -27,14 +27,14 @@ const WORDS: Record<string, string> = {
  */
 const PlanAxis = ({ name, kind, reason, ceiling = null }: PlanAxisProps) => (
   <>
-    <dt className="text-[0.6875rem] leading-5 text-text-muted">{name}</dt>
+    <dt className="text-[0.6875rem] leading-5 text-muted">{name}</dt>
     <dd className="flex min-w-0 items-center justify-end gap-1.5">
       {kind === null ? (
-        <span className="text-[0.75rem] leading-5 text-text-muted">{say('common.deciding')}</span>
+        <span className="text-[0.75rem] leading-5 text-muted">{say('common.deciding')}</span>
       ) : (
         <>
           {ceiling === null ? null : (
-            <span className="text-[0.6875rem] tabular-nums text-text-muted">{ceiling}</span>
+            <span className="text-[0.6875rem] tabular-nums text-muted">{ceiling}</span>
           )}
           <Badge tone={TONES[kind] ?? 'quiet'} size="sm">
             {WORDS[kind] ?? kind}
@@ -43,7 +43,7 @@ const PlanAxis = ({ name, kind, reason, ceiling = null }: PlanAxisProps) => (
       )}
     </dd>
     {reason === null ? null : (
-      <dd className="col-span-2 -mt-1 mb-1 text-[0.6875rem] leading-4 text-text-muted">{reason}</dd>
+      <dd className="col-span-2 -mt-1 mb-1 text-[0.6875rem] leading-4 text-muted">{reason}</dd>
     )}
   </>
 );

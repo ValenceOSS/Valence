@@ -1,7 +1,6 @@
-import { GROUP_LABEL } from '@ValenceUI/tokens/GROUP_LABEL';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { LiquidFill } from '@ValenceUI/LiquidFill';
-import type { LiquidTone } from '@ValenceUI/LiquidFill.types';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { LiquidFill } from '@ValenceScreens/components/LiquidFill/LiquidFill';
+import type { LiquidTone } from '@ValenceScreens/components/LiquidFill/LiquidFill.types';
 import { threadsOnEachCore } from './threadsOnEachCore';
 import type { CoreMapProps } from './CoreMap.types';
 import { say } from '@ValenceI18n/say';
@@ -18,7 +17,7 @@ const STRAINED_FROM = 80;
  * @returns The tone.
  */
 const toneFor = (percent: number): LiquidTone =>
-  percent >= STRAINED_FROM ? 'danger' : percent >= BUSY_FROM ? 'warning' : 'success';
+  percent >= STRAINED_FROM ? 'error' : percent >= BUSY_FROM ? 'warning' : 'success';
 
 /**
  * The processor drawn as it is built: a tile for each core, filled from the bottom as busy as each
@@ -70,11 +69,10 @@ const CoreMap = ({ cores, threads, groups, percents }: CoreMapProps) => {
       className="mt-1 flex flex-col"
     >
       {drawn.map((group) => (
-        <span
-          key={group.label}
-          className="flex flex-col gap-2 border-t border-[var(--surface-line)] px-2.5 py-2.5"
-        >
-          {drawn.length > 1 ? <span className={GROUP_LABEL}>{group.label}</span> : null}
+        <span key={group.label} className="flex flex-col gap-2 border-t border-line px-2.5 py-2.5">
+          {drawn.length > 1 ? (
+            <span className="text-[13px] font-medium text-muted">{group.label}</span>
+          ) : null}
 
           <span className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-1.5">
             {group.cores.map((logical) => {
@@ -84,7 +82,7 @@ const CoreMap = ({ cores, threads, groups, percents }: CoreMapProps) => {
               return (
                 <span
                   key={logical.join('-')}
-                  className="relative flex h-9 overflow-hidden rounded-md border border-[var(--surface-divider)] bg-[var(--surface-hover)]"
+                  className="relative flex h-9 overflow-hidden rounded-md border border-[var(--color-line)] bg-wash"
                 >
                   {own.map((percent, thread) => (
                     <span key={logical[thread]} className="relative flex-1">

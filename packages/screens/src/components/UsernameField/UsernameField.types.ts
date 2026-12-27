@@ -12,7 +12,6 @@ type UsernameFieldProps = {
   isLabelHidden?: boolean;
   onBlur?: () => void;
   onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
-  descriptionPlacement?: 'above' | 'below';
   className?: string;
 };
 

@@ -1,5 +1,5 @@
 {
-  "id": "c09dc6ee-86af-402a-a11a-6ee6bb0978df",
+  "id": "692a4882-d62e-432e-88c9-c47764f647c8",
   "prevId": "256a6ccf-2626-4476-9e77-9ea940a76f43",
   "version": "7",
   "dialect": "postgresql",
@@ -9939,73 +9939,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.plugin_kept_from_child": {
-      "name": "plugin_kept_from_child",
-      "schema": "",
-      "columns": {
-        "pluginId": {
-          "name": "pluginId",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "profileId": {
-          "name": "profileId",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "turnedOffAt": {
-          "name": "turnedOffAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "plugin_kept_from_child_pluginId_plugin_installation_id_fk": {
-          "name": "plugin_kept_from_child_pluginId_plugin_installation_id_fk",
-          "tableFrom": "plugin_kept_from_child",
-          "tableTo": "plugin_installation",
-          "columnsFrom": [
-            "pluginId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "plugin_kept_from_child_profileId_viewer_profile_id_fk": {
-          "name": "plugin_kept_from_child_profileId_viewer_profile_id_fk",
-          "tableFrom": "plugin_kept_from_child",
-          "tableTo": "viewer_profile",
-          "columnsFrom": [
-            "profileId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "plugin_kept_from_child_pluginId_profileId_pk": {
-          "name": "plugin_kept_from_child_pluginId_profileId_pk",
-          "columns": [
-            "pluginId",
-            "profileId"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.plugin_previous": {
       "name": "plugin_previous",
       "schema": "",
@@ -15047,6 +14980,12 @@
         },
         "avatarLook": {
           "name": "avatarLook",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "profileLook": {
+          "name": "profileLook",
           "type": "jsonb",
           "primaryKey": false,
           "notNull": false

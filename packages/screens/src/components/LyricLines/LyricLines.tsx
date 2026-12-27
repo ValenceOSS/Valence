@@ -1,11 +1,11 @@
 import { AudioLines as AudioLinesFilledIcon } from '@keyline-icons/react/fill';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { lyricStanding } from '@ValenceClient/music/lyricStanding';
-import { liquidSpring, stillTransition } from '@ValenceUI/animations/reveal';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import type { LyricLinesProps } from './LyricLines.types';
 import { say } from '@ValenceI18n/say';
 
@@ -171,10 +171,13 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
                 <p className={drawn}>{words}</p>
               ) : (
                 <Button
-                  variant="bare"
-                  size="none"
-                  hasTooltip={false}
-                  className={drawn}
+                  variant="plain"
+                  morph={false}
+                  tooltip={false}
+                  className={cn(
+                    'h-auto justify-start p-0 text-start [font-size:inherit] [&>.v-btn-text]:contents',
+                    drawn,
+                  )}
                   onClick={() => {
                     onSeek(atMs / 1000);
                   }}
@@ -190,15 +193,15 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
       {isDetached && at >= 0 ? (
         <div className="pointer-events-none sticky bottom-6 z-10 mt-6 flex justify-center">
           <Button
-            variant="confirm"
-            size="md"
+            shape="pill"
+            shadow
+            icon={AudioLinesFilledIcon}
             className="pointer-events-auto"
             onClick={() => {
               setIsDetached(false);
             }}
           >
             {say('screens.lyricLines.sync')}
-            <Icon of={AudioLinesFilledIcon} size={16} />
           </Button>
         </div>
       ) : null}

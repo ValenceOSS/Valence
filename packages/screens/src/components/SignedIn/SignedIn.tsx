@@ -49,7 +49,7 @@ import { whereThePartyTakes } from '@ValenceClient/party/whereThePartyTakes';
 import { signedInOnThisPage } from '@ValenceScreens/phone/signedInOnThisPage';
 import type { SignedInProps } from './SignedIn.types';
 import { say } from '@ValenceI18n/say';
-import { notify } from '@ValenceUI/notify';
+import { say as labsSay } from '@ValenceLabs/core/components/Toast/say';
 import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
@@ -237,7 +237,7 @@ const SignedIn = ({ title }: SignedInProps) => {
   useHomeForAnotherProfile(choice.state.kind === 'chosen' ? (watcher?.id ?? null) : null, replace);
 
   const warnTimeRunsLow = useCallback(() => {
-    notify.say(say('screens.screenTime.fiveMinutesOfScreenTimeLeft'));
+    labsSay(say('screens.screenTime.fiveMinutesOfScreenTimeLeft'));
   }, []);
 
   const screenTime = useScreenTime(

@@ -42,7 +42,7 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
  * @param about - One line under the heading saying what the shelf holds and why.
  * @param heading - What the playlists are.
  * @param playlists - The playlists.
- * @param layout - A rail to page through, or a grid that wraps, for a page that is only this.
+ * @param layout - A rail to page through, a grid that wraps, or a grid that is the whole page.
  * @param action - Anything to do with the whole shelf, beside its heading.
  * @param leading - A tile to put before the playlists, such as somebody's liked songs.
  * @param folders - Folders of playlists to put before them, each opening its own page.

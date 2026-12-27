@@ -3,12 +3,12 @@ import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { WhatsNewInValence } from '@ValenceScreens/components/AdminArea/components/WhatsNewInValence/WhatsNewInValence';
 import { WorkUnderWay } from '@ValenceScreens/components/AdminArea/components/WorkUnderWay/WorkUnderWay';
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { motion } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { TabPanel } from '@ValenceUI/TabPanel';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
 import { EncodingSettings } from './components/EncodingSettings/EncodingSettings';
 import { SettingsPanel } from './components/SettingsPanel/SettingsPanel';
 import { ArtistRequestsCard } from './components/ArtistRequestsCard/ArtistRequestsCard';
@@ -79,7 +79,9 @@ import {
   testWebhook,
 } from '@ValenceClient/admin/fetchWebhooks';
 import { AccountsPanel } from './components/AccountsPanel/AccountsPanel';
-import { fadeVariants, groupVariants, stillTransition } from '@ValenceUI/animations/reveal';
+import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
+import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import {
   watchMonitor,
   watchActiveSessions,
@@ -91,8 +93,7 @@ import {
   removeJobTrigger,
 } from '@ValenceClient/admin/fetchAdmin';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { TrendChart } from '@ValenceUI/TrendChart';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
@@ -105,17 +106,15 @@ import { StatStrip } from './components/StatStrip/StatStrip';
 import { ProcessorInfo } from './components/ProcessorInfo/ProcessorInfo';
 import { NetworkInfo } from './components/NetworkInfo/NetworkInfo';
 import { speedsOf } from './components/DownloadsPanel/speedsOf';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 import { MemoryInfo } from './components/MemoryInfo/MemoryInfo';
 import { EngineGraphs } from '@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs';
 import type { EngineReading } from '@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs.types';
 import { DriveList } from './components/DriveList/DriveList';
 import { DeviceLoadList } from './components/DeviceLoadList/DeviceLoadList';
 import { isSpreadingStreams } from './isSpreadingStreams';
-import { InfoRow } from '@ValenceUI/InfoRow';
-import { InfoNote } from '@ValenceUI/InfoNote';
+import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
+import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
 import type { LoadReading } from './components/OverviewPanel/components/LoadChart/LoadChart.types';
-import { LOAD_COLOURS } from './components/OverviewPanel/components/LoadChart/LOAD_COLOURS';
 import { bucketReadings } from './components/OverviewPanel/components/LoadChart/bucketReadings';
 import { ConcernsBell } from './components/ConcernsBell/ConcernsBell';
 import { AdminSetupGuide } from './components/AdminSetupGuide/AdminSetupGuide';
@@ -876,36 +875,38 @@ const AdminArea = ({
   const graphicsInfo = (
     <>
       {cardName === null ? null : (
-        <InfoRow label={say('screens.adminArea.hardware.card')}>{cardName}</InfoRow>
+        <ListFact label={say('screens.adminArea.hardware.card')}>{cardName}</ListFact>
       )}
 
       {spreadDevices === null ? null : <DeviceLoadList devices={spreadDevices} />}
 
       {engineHistory.length === 0 ? null : <EngineGraphs history={engineHistory} />}
 
-      <InfoRow label={say('screens.adminArea.hardwareEncoding')}>
+      <ListFact label={say('screens.adminArea.hardwareEncoding')}>
         {acceleration?.label ?? '—'}
-      </InfoRow>
-      <InfoRow label={say('screens.adminArea.hardwareChains')}>{chains?.label ?? '—'}</InfoRow>
-      <InfoRow label={say('screens.adminArea.hDRConversion')}>{toneMapping?.label ?? '—'}</InfoRow>
+      </ListFact>
+      <ListFact label={say('screens.adminArea.hardwareChains')}>{chains?.label ?? '—'}</ListFact>
+      <ListFact label={say('screens.adminArea.hDRConversion')}>
+        {toneMapping?.label ?? '—'}
+      </ListFact>
 
       {ffmpegLine === null ? null : (
-        <InfoRow label={say('screens.adminArea.transcoder')}>{ffmpegLine}</InfoRow>
+        <ListFact label={say('screens.adminArea.transcoder')}>{ffmpegLine}</ListFact>
       )}
 
       {toneMapping?.detail === null || toneMapping?.detail === undefined ? null : (
-        <InfoNote>{toneMapping.detail}</InfoNote>
+        <ListNote>{toneMapping.detail}</ListNote>
       )}
 
       {(resources?.graphicsNotes ?? []).length === 0 ? null : (
-        <InfoNote>
+        <ListNote>
           <span className="block text-text">{say('screens.adminArea.whyThereIsNoFigure')}</span>
           {(resources?.graphicsNotes ?? []).map((note) => (
             <span key={note} className="block">
               {note}
             </span>
           ))}
-        </InfoNote>
+        </ListNote>
       )}
     </>
   );
@@ -966,7 +967,7 @@ const AdminArea = ({
 
   return (
     <motion.div
-      variants={groupVariants}
+      variants={staggerVariants}
       initial="hidden"
       animate="shown"
       exit="gone"
@@ -1039,15 +1040,11 @@ const AdminArea = ({
                 <FormattedNumber value={Math.round(resources?.systemCpuPercent ?? 0)} suffix="%" />
               ),
               fraction: (resources?.systemCpuPercent ?? 0) / 100,
-              history: (
-                <TrendChart
-                  isCompact
-                  values={recent.processor}
-                  ceiling={100}
-                  colour={LOAD_COLOURS.processor}
-                  label={say('screens.adminArea.processor')}
-                />
-              ),
+              trend: recent.processor,
+
+              trendMax: 100,
+
+              tone: 'accent',
               ...(hardware === null
                 ? {}
                 : {
@@ -1067,15 +1064,11 @@ const AdminArea = ({
                 memory === null || memory.totalBytes <= 0
                   ? 0
                   : memory.usedBytes / memory.totalBytes,
-              history: (
-                <TrendChart
-                  isCompact
-                  values={recent.memory}
-                  ceiling={100}
-                  colour={LOAD_COLOURS.memory}
-                  label={say('screens.adminArea.memory')}
-                />
-              ),
+              trend: recent.memory.filter((value) => value !== null),
+
+              trendMax: 100,
+
+              tone: 'success',
               ...(hardware === null ? {} : { info: <MemoryInfo hardware={hardware} /> }),
             },
             {
@@ -1087,15 +1080,11 @@ const AdminArea = ({
               ...(recent.graphics.every((value) => value === null)
                 ? {}
                 : {
-                    history: (
-                      <TrendChart
-                        isCompact
-                        values={recent.graphics}
-                        ceiling={100}
-                        colour={LOAD_COLOURS.graphics}
-                        label={say('screens.adminArea.graphics')}
-                      />
-                    ),
+                    trend: recent.graphics.filter((value) => value !== null),
+
+                    trendMax: 100,
+
+                    tone: 'attention',
                   }),
               info: graphicsInfo,
             },
@@ -1119,15 +1108,11 @@ const AdminArea = ({
               ...(recent.storage.every((value) => value === null)
                 ? {}
                 : {
-                    history: (
-                      <TrendChart
-                        isCompact
-                        values={recent.storage}
-                        ceiling={Math.max(recent.storageCeiling, mediaDisk?.totalBytes ?? 0)}
-                        colour={LOAD_COLOURS.storage}
-                        label={say('screens.adminArea.storage')}
-                      />
-                    ),
+                    trend: recent.storage.filter((value) => value !== null),
+
+                    trendMax: Math.max(recent.storageCeiling, mediaDisk?.totalBytes ?? 0),
+
+                    tone: 'quiet',
                   }),
             },
             {
@@ -1136,41 +1121,22 @@ const AdminArea = ({
                 resources?.network === null || resources?.network === undefined ? (
                   '—'
                 ) : (
-                  <span className="inline-flex gap-3">
+                  <span className="flex flex-col text-[13px] leading-4 font-medium">
                     {speedsOf(
                       resources.network.receivedBytesPerSecond,
                       resources.network.sentBytesPerSecond,
                     )}
                   </span>
                 ),
-              ...(resources?.streamedBytesPerSecond === null ||
-              resources?.streamedBytesPerSecond === undefined
-                ? {}
-                : {
-                    detail: (
-                      <Sentence
-                        words="screens.adminArea.networkFigure.streamingAt"
-                        fillings={{
-                          speed: (
-                            <FormattedBytes bytes={resources.streamedBytesPerSecond} suffix="/s" />
-                          ),
-                        }}
-                      />
-                    ),
-                  }),
               ...(recent.received.every((value) => value === null)
                 ? {}
                 : {
-                    history: (
-                      <TrendChart
-                        isCompact
-                        values={recent.received}
-                        lines={[{ values: recent.sent, colour: LOAD_COLOURS.outbound }]}
-                        ceiling={recent.networkCeiling}
-                        colour={LOAD_COLOURS.inbound}
-                        label={say('common.network')}
-                      />
-                    ),
+                    trend: recent.received.map((value) => value ?? 0),
+                    secondTrend: recent.sent.map((value) => value ?? 0),
+                    secondTone: 'success',
+                    trendMax: recent.networkCeiling,
+
+                    tone: 'info',
                   }),
               info: (
                 <NetworkInfo
@@ -1188,7 +1154,7 @@ const AdminArea = ({
           role="alert"
           variants={fadeVariants}
           transition={stillTransition}
-          className="flex flex-wrap items-center gap-3 rounded-xl border border-danger/40 bg-danger/10 px-5 py-4 font-body text-sm text-text"
+          className="flex flex-wrap items-center gap-3 rounded-xl border border-error/40 bg-error/10 px-5 py-4 font-body text-sm text-text"
         >
           <Icon of={TriangleAlertIcon} size={18} tone="danger" className="shrink-0" />
           {say('screens.adminArea.someOfThisCouldNotBeRead')}

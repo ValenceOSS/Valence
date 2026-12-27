@@ -6,6 +6,8 @@ import { ServiceKeyRow } from './ServiceKeyRow';
 const notified = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));
 
 vi.mock('@ValenceUI/notify', () => ({ notify: notified }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notified.failed }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notified.worked }));
 
 const props = {
   title: 'OMDb',

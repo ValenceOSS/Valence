@@ -1,3 +1,3 @@
-const live = new Set<string>();
+const live = new Map<string, string>();
 
 export { live };

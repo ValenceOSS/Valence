@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { Shuffle as ShuffleIcon } from '@keyline-icons/react';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { DiscordStatusCard } from '@ValenceUI/DiscordStatusCard';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { DiscordStatusCard } from '@ValenceScreens/components/DiscordSettings/components/DiscordStatusCard/DiscordStatusCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { useDiscordSamples } from './useDiscordSamples';
 import { theDiscordPreview } from './theDiscordPreview';
@@ -49,9 +50,8 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
   );
 
   return (
-    <PanelCard
+    <Card
       title={say('screens.adminArea.mediaTitlePage.showInTheApp')}
-      isFlush
       actions={
         <PanelCardAction
           icon={ShuffleIcon}
@@ -65,23 +65,27 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
       }
     >
       <div className="flex flex-col items-center gap-5 px-4 pb-5 pt-4">
-        <SegmentedRow
+        <ToggleGroup
           size="sm"
-          tone="accent"
           label={say('screens.adminArea.mediaTitlePage.showInTheApp')}
-          items={STATES}
           value={state}
-          onSelect={(chosen) => {
+          onValueChange={(chosen) => {
             const from = STATES.findIndex((one) => one.id === state);
             const to = STATES.findIndex((one) => one.id === chosen);
 
             setDirection(to < from ? -1 : 1);
             setState(STATES[to]?.id ?? 'film');
           }}
-        />
+        >
+          {STATES.map((one) => (
+            <Toggle key={one.id} value={one.id}>
+              {one.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
 
         {activity === null ? (
-          <p className="py-6 text-sm text-text-muted">
+          <p className="py-6 text-sm text-muted">
             {say('screens.discordPreview.nothingShowsOnDiscord')}
           </p>
         ) : (
@@ -92,7 +96,7 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
           />
         )}
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 

@@ -8,10 +8,8 @@ import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
 import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileScreenTime';
 import type { ProfileScreenTime } from '@ValenceContracts/schemas/ScreenTime';
 import type * as FetchLibrary from '@ValenceClient/library/fetchLibrary';
-import { notify } from '@ValenceUI/notify';
 import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type * as Notify from '@ValenceUI/notify';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
@@ -54,11 +52,11 @@ vi.mock('@ValenceClient/screenTime/fetchProfileScreenTime', () => ({
   fetchProfileScreenTime: vi.fn(),
 }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
+const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 
-  return { ...original, notify: { ...original.notify, failed: vi.fn(), worked: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
+
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notify.worked }));
 
 const changed = vi.mocked(changeProfiles);
 

@@ -290,7 +290,9 @@ describe('MediaPlayer', () => {
     render(<MediaPlayer label="Northlight" isLive isDisabled cover={<span>Tuning in</span>} />);
 
     expect(screen.getByText('Tuning in')).toBeInTheDocument();
-    expect(screen.getByText('Northlight', { selector: 'p' }).parentElement).not.toBeVisible();
+    expect(
+      screen.getByRole('heading', { name: 'Northlight', hidden: true }).parentElement,
+    ).not.toBeVisible();
     expect(screen.getByText('Tuning in').parentElement).not.toHaveAttribute('data-over-picture');
     fireEvent.keyDown(screen.getByRole('region', { name: 'Northlight' }), { key: ' ' });
     expect(played).not.toHaveBeenCalled();
@@ -323,5 +325,66 @@ describe('MediaPlayer', () => {
 
   it('sets a display name so devtools can identify it', () => {
     expect(MediaPlayer.displayName).toBe('MediaPlayer');
+  });
+
+  it('goes back from a back button where it is given somewhere to go', () => {
+    const onClose = vi.fn();
+    render(
+      <MediaPlayer label="Arrival" src="/a.mp4" onClose={onClose} closeLabel="Back to Arrival" />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Back to Arrival' }));
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it('names the chapter playing beside the time', () => {
+    render(
+      <MediaPlayer
+        label="Arrival"
+        src="/a.mp4"
+        timeline={{ position: 700, duration: 6000, onSeek: vi.fn() }}
+        chapters={[
+          { start: 0, title: 'Opening' },
+          { start: 600, title: 'The shells' },
+          { start: 1200, title: 'Heptapods' },
+        ]}
+      />,
+    );
+    expect(screen.getByText('The shells')).toBeInTheDocument();
+    expect(screen.queryByText('Heptapods')).toBeNull();
+  });
+
+  it('holds what the caller lays over the picture: a notice, captions, a cue, a corner card, a panel and actions up top', () => {
+    render(
+      <MediaPlayer
+        label="Arrival"
+        src="/a.mp4"
+        notice={<p>Rated 12</p>}
+        captions={<p>Hello</p>}
+        cue={<button type="button">Skip intro</button>}
+        corner={<p>Up next</p>}
+        panel={<p>Stats</p>}
+        topActions={<button type="button">Cast</button>}
+      />,
+    );
+    for (const said of ['Rated 12', 'Hello', 'Up next', 'Stats']) {
+      expect(screen.getByText(said)).toBeInTheDocument();
+    }
+    expect(screen.getByRole('button', { name: 'Skip intro' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Cast' })).toBeInTheDocument();
+  });
+
+  it('fills the screen without a frame, and keeps its controls up while the caller holds them', () => {
+    vi.useFakeTimers();
+    render(<MediaPlayer label="Arrival" src="/a.mp4" fills holdsControls />);
+    const player = screen.getByRole('region', { name: 'Arrival' });
+    expect(player).toHaveAttribute('data-fills');
+    act(() => {
+      void pictureOf().play();
+    });
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+    expect(player).not.toHaveAttribute('data-resting');
+    vi.useRealTimers();
   });
 });

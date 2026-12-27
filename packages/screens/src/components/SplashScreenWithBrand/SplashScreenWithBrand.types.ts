@@ -1,4 +1,4 @@
-import type { SplashScreenProps } from '@ValenceUI/SplashScreen.types';
+import type { SplashScreenProps } from '@ValenceScreens/components/SplashScreen/SplashScreen.types';
 
 type SplashScreenWithBrandProps = Omit<SplashScreenProps, 'mark' | 'name'>;
 

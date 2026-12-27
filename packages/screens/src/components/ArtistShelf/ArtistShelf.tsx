@@ -28,12 +28,12 @@ const pictureOf = (artist: MusicArtist): string | null => {
 };
 
 /**
- * A shelf of artists under it, drawn round the way people are — or nothing at all
+ * A shelf of artists under it, drawn the way the albums beside them are — or nothing at all
  * where there are none.
  *
  * @param heading - What the artists are.
  * @param artists - The artists.
- * @param layout - A rail to page through, or a grid that wraps, for a page that is only this.
+ * @param layout - A rail to page through, a grid that wraps, or a grid that is the whole page.
  * @param action - Anything to do with the whole shelf, beside its heading.
  */
 const ArtistShelf = ({ heading, artists, layout = 'rail', action }: ArtistShelfProps) => {
@@ -58,12 +58,7 @@ const ArtistShelf = ({ heading, artists, layout = 'rail', action }: ArtistShelfP
             title={artist.name}
             detail={say('common.artist')}
             artwork={
-              <MusicArtwork
-                src={pictureOf(artist)}
-                label={artist.name}
-                shape="round"
-                className="w-full"
-              />
+              <MusicArtwork src={pictureOf(artist)} label={artist.name} className="w-full" />
             }
             onOpen={() => {
               open({ kind: 'artist', id: artist.id });
@@ -78,7 +73,6 @@ const ArtistShelf = ({ heading, artists, layout = 'rail', action }: ArtistShelfP
               open,
               addingTo,
             )}
-            shape="round"
           />
         ),
       }))}

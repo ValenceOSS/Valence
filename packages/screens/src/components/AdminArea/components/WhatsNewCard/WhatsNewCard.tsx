@@ -1,8 +1,10 @@
-import { ScrollFade } from '@ValenceUI/ScrollFade';
-import { Spinner } from '@ValenceUI/Spinner';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { useQuery } from '@tanstack/react-query';
 import { Film as FilmIcon } from '@keyline-icons/react/fill';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
@@ -89,38 +91,34 @@ const WhatsNewCard = ({
         onOpenPanel('media');
       }}
       fitsItsRow
+      isFlush
     >
       {isReadingLibraries ||
       (watched.length > 0 && added.isPending) ||
       requesting.isPending ||
       (requesting.data?.isEnabled === true && requests.isPending) ? (
-        <Spinner isCentered size="sm" label={say('common.loading')} />
+        <Spinner center="area" size="sm" label={say('common.loading')} />
       ) : arrivals.length === 0 ? (
-        <NothingHere
-          isCompact
-          of={FilmIcon}
+        <EmptyState
+          size="compact"
+          icon={FilmIcon}
           title={say('screens.adminArea.whatsNewCard.nothingHasArrivedYet')}
         />
       ) : (
-        <ScrollFade
+        <ScrollArea
           className="min-h-[12.5rem] flex-1 basis-0"
           label={say('screens.adminArea.updatesPanel.whatsNew')}
         >
-          <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
+          <List className="px-4">
             {arrivals.map((arrival) => (
-              <li key={arrival.id} className="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="truncate text-sm font-medium text-text">{arrival.title}</span>
-                  <span className="truncate text-xs text-text-muted">{arrival.detail}</span>
-                </span>
-
-                <span className="shrink-0 text-xs tabular-nums text-text-muted">
+              <ListRow key={arrival.id} title={arrival.title} description={arrival.detail}>
+                <span className="shrink-0 text-xs text-muted tabular-nums">
                   {describeSince(new Date(arrival.atMs).toISOString(), now)}
                 </span>
-              </li>
+              </ListRow>
             ))}
-          </ul>
-        </ScrollFade>
+          </List>
+        </ScrollArea>
       )}
     </DashboardRegion>
   );

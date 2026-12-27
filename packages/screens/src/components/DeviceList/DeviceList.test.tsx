@@ -40,7 +40,8 @@ vi.mock('@ValenceClient/admin/fetchAccountSessions', () => ({
 const failed = vi.hoisted(() => vi.fn<(message: string) => void>());
 const worked = vi.hoisted(() => vi.fn<(message: string) => void>());
 
-vi.mock('@ValenceUI/notify', () => ({ notify: { failed, worked } }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked }));
 
 const device = (overrides: Partial<Device> = {}): Device =>
   ReadDeviceSchema.parse({

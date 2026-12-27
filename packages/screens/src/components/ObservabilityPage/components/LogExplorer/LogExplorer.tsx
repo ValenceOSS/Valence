@@ -1,4 +1,13 @@
-import { Spinner } from '@ValenceUI/Spinner';
+import {
+  Copy as CopyFilledIcon,
+  Download as DownloadFilledIcon,
+  Radio as RadioIcon,
+  RefreshCw as RefreshCwIcon,
+  Search as SearchIcon,
+  Terminal as TerminalIcon,
+  X as XIcon,
+} from '@keyline-icons/react/fill';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -7,30 +16,24 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import {
-  Copy as CopyFilledIcon,
-  Download as DownloadFilledIcon,
-  Radio as RadioIcon,
-  RefreshCw as RefreshCwIcon,
-  Terminal as TerminalIcon,
-  X as XIcon,
-} from '@keyline-icons/react/fill';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { AppliedFilters } from '@ValenceUI/AppliedFilters';
-import { BarList } from '@ValenceUI/BarList';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { AppliedFilters } from '@ValenceLabs/core/components/AppliedFilters/AppliedFilters';
+import { BarList } from '@ValenceScreens/components/BarList/BarList';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { LogConsole } from '@ValenceScreens/components/ObservabilityPage/components/LogExplorer/components/LogConsole/LogConsole';
-import { Button } from '@ValenceUI/Button';
-import { HeadedSection } from '@ValenceUI/HeadedSection';
-import { Well } from '@ValenceUI/Well';
-import { FilterSplit } from '@ValenceUI/FilterSplit';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import { TimeBars } from '@ValenceUI/TimeBars';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
+import { TimeBars } from '@ValenceLabs/graphs/components/TimeBars/TimeBars';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { LOG_LEVELS, LOG_SOURCES } from '@ValenceContracts/schemas/Log';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { describeJobKind } from '@ValenceClient/admin/describeJobKind';
@@ -55,7 +58,7 @@ import { LogDetailDialog } from '@ValenceScreens/components/ObservabilityPage/co
 import { LogLine } from './components/LogLine/LogLine';
 import { timeRangeChoice } from '@ValenceScreens/components/ObservabilityPage/components/TimeRangeMenu/timeRangeChoice';
 import { LevelToggles } from '@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
+import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
 import type { LogView } from '@ValenceClient/admin/logView.types';
 import type { LogLevel, LogRecord, LogSort } from '@ValenceContracts/schemas/Log';
 import type { LogExplorerProps } from './LogExplorer.types';
@@ -333,7 +336,7 @@ const LogExplorer = ({
 
   const copyVisible = () => {
     void copy(logsAsText(records)).then(() => {
-      notify.worked(say('common.copiedToTheClipboard'));
+      worked(say('common.copiedToTheClipboard'));
     });
   };
 
@@ -348,7 +351,7 @@ const LogExplorer = ({
             <li
               key={`day-${record.id}`}
               role="separator"
-              className="bg-[var(--surface-hover)] px-3 py-1 text-[0.6875rem] font-medium text-text-muted"
+              className="bg-wash px-3 py-1 text-[0.6875rem] font-medium text-muted"
             >
               {describeLogDay(record.atMs)}
             </li>,
@@ -377,7 +380,7 @@ const LogExplorer = ({
         }}
         onCopy={() => {
           void copy(logLineAsText(record)).then(() => {
-            notify.worked(say('screens.observabilityPage.logExplorer.copiedTheLine'));
+            worked(say('screens.observabilityPage.logExplorer.copiedTheLine'));
           });
         }}
         onTrace={onTraceJob}
@@ -389,45 +392,31 @@ const LogExplorer = ({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <ScopedField
-          label={say('screens.observabilityPage.logExplorer.searchTheLog')}
-          isLabelHidden
-          placeholder={say('screens.observabilityPage.logExplorer.searchOrFilterWithLevelError')}
-          value={typed}
-          className="min-w-64 flex-1"
-          onValueChange={(next) => {
-            const applied = applyTypedSearch(next, view);
+        <div className="min-w-56 flex-1">
+          <Input
+            size="sm"
+            icon={SearchIcon}
+            type="search"
+            aria-label={say('screens.observabilityPage.logExplorer.searchTheLog')}
+            placeholder={say('screens.observabilityPage.logExplorer.searchOrFilterWithLevelError')}
+            value={typed}
+            onValueChange={(next) => {
+              const applied = applyTypedSearch(next, view);
 
-            setTyped(applied.typed);
+              setTyped(applied.typed);
 
-            if (applied.view !== view) {
-              said.current = applied.typed.trim();
-              onSearchChange(logSearchFromView(applied.view, applied.typed.trim()));
-              setAnchor();
-            }
-          }}
-          choices={[
-            timeRangeChoice(search, onSearchChange),
-            {
-              label: say('common.order'),
-              options: SORTS.map((sort) => ({
-                id: sort.id,
-                label: sort.label,
-                detail: sort.detail,
-              })),
-              value: view.sort,
-              onChange: (id) => {
-                const sort = SORTS.find((one) => one.id === id);
-
-                if (sort !== undefined) {
-                  change({ ...view, sort: sort.id });
-                }
-              },
-            },
-          ]}
-        />
+              if (applied.view !== view) {
+                said.current = applied.typed.trim();
+                onSearchChange(logSearchFromView(applied.view, applied.typed.trim()));
+                setAnchor();
+              }
+            }}
+          />
+        </div>
 
         <FilterSplit
+          size="sm"
+          scope={timeRangeChoice(search, onSearchChange)}
           label={say('screens.observabilityPage.logExplorer.filterTheLog')}
           groups={groups}
           selected={selection}
@@ -436,16 +425,35 @@ const LogExplorer = ({
           }}
         />
 
-        <div className={JOINED_LOOKS.track}>
+        <div className="w-40 shrink-0">
+          <Select
+            size="sm"
+            aria-label={say('common.order')}
+            value={view.sort}
+            onValueChange={(id) => {
+              const sort = SORTS.find((one) => one.id === id);
+
+              if (sort !== undefined) {
+                change({ ...view, sort: sort.id });
+              }
+            }}
+          >
+            {SORTS.map((one) => (
+              <SelectItem key={one.id} value={one.id} detail={one.detail}>
+                {one.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </div>
+
+        <ButtonGroup
+          label={say('screens.observabilityPage.logExplorer.filterTheLog')}
+          variant="secondary"
+        >
           <Button
-            variant="bare"
-            size="none"
-            aria-pressed={isLive}
-            className={cn(
-              JOINED_LOOKS.segment,
-              'inline-flex items-center',
-              isLive ? 'bg-[var(--surface-active)]' : '',
-            )}
+            variant="secondary"
+            size="sm"
+            pressed={isLive}
             onClick={() => {
               if (!isLive) {
                 void cache.cancelQueries({ queryKey: logPages.queryKey }).then(() => {
@@ -459,25 +467,23 @@ const LogExplorer = ({
 
               setIsLive(!isLive);
             }}
+            icon={RadioIcon}
           >
-            <Icon of={RadioIcon} size={15} />
             {say('common.live')}
           </Button>
 
           <Button
-            variant="bare"
-            size="none"
+            variant="secondary"
+            size="sm"
             label={say('screens.observabilityPage.logExplorer.readTheLogAgain')}
-            className={cn(JOINED_LOOKS.segment, 'inline-flex items-center px-2.5')}
             onClick={() => {
               setAnchor();
             }}
-          >
-            <Icon of={RefreshCwIcon} size={16} />
-          </Button>
+            icon={RefreshCwIcon}
+          />
 
           <PanelCardMenu
-            isSegment
+            size="sm"
             label={say('screens.mediaDetailDialog.moreToDoWithThis')}
             groups={[
               {
@@ -485,14 +491,14 @@ const LogExplorer = ({
                   {
                     id: 'copy',
                     label: say('screens.observabilityPage.logExplorer.copyTheseLines'),
-                    icon: <Icon of={CopyFilledIcon} size={15} />,
+                    icon: CopyFilledIcon,
                     isDisabled: records.length === 0,
                     onChoose: copyVisible,
                   },
                   {
                     id: 'download',
                     label: say('screens.observabilityPage.logExplorer.downloadTheseLines'),
-                    icon: <Icon of={DownloadFilledIcon} size={15} />,
+                    icon: DownloadFilledIcon,
                     isDisabled: records.length === 0,
                     onChoose: () => {
                       download(
@@ -528,7 +534,7 @@ const LogExplorer = ({
               },
             ]}
           />
-        </div>
+        </ButtonGroup>
       </div>
 
       {applied.size === 0 && view.zoom === null ? null : (
@@ -570,7 +576,7 @@ const LogExplorer = ({
         </div>
       )}
 
-      <Well className="flex flex-col gap-3">
+      <Card look="well" className="flex flex-col gap-3">
         <LevelToggles
           histogram={histogram}
           levels={view.levels}
@@ -580,7 +586,9 @@ const LogExplorer = ({
 
         {histogram === undefined ? null : (
           <TimeBars
-            hasLegend={false}
+            empty={say('ui.timeBars.nothingInThisTime')}
+            pickHint={say('ui.timeBars.dragAcrossTheBarsToZoom')}
+            legend={false}
             bars={histogram.buckets.map((bucket) => ({
               atMs: bucket.atMs,
               values: {
@@ -604,18 +612,15 @@ const LogExplorer = ({
             }}
           />
         )}
-      </Well>
+      </Card>
 
       <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <HeadedSection
-          isInset
+        <Section
+          inset
           title={say('screens.observabilityPage.logExplorer.logLines')}
           actions={
             <div className="flex items-center gap-3">
-              <span
-                aria-live="polite"
-                className="text-xs tabular-nums text-text-muted max-sm:hidden"
-              >
+              <span aria-live="polite" className="text-xs tabular-nums text-muted max-sm:hidden">
                 <Sentence
                   words="screens.observabilityPage.logExplorer.showingShownOfTotal"
                   fillings={{
@@ -625,18 +630,17 @@ const LogExplorer = ({
                 />
               </span>
 
-              <SegmentedRow
+              <ToggleGroup
                 label={say('common.view')}
                 size="xs"
-                items={[
-                  { id: 'table', label: say('screens.logExplorer.asATable') },
-                  { id: 'console', label: say('screens.logExplorer.asTheConsole') },
-                ]}
                 value={isConsole ? 'console' : 'table'}
-                onSelect={(id) => {
+                onValueChange={(id) => {
                   setIsConsole(id === 'console');
                 }}
-              />
+              >
+                <Toggle value="table">{say('screens.logExplorer.asATable')}</Toggle>
+                <Toggle value="console">{say('screens.logExplorer.asTheConsole')}</Toggle>
+              </ToggleGroup>
             </div>
           }
         >
@@ -646,12 +650,13 @@ const LogExplorer = ({
               className="max-h-[70svh] overflow-y-auto overscroll-contain lg:absolute lg:inset-0 lg:max-h-none"
             >
               {askedLogs.isPending ? (
-                <p className="py-6 text-sm text-text-muted">
+                <p className="py-6 text-sm text-muted">
                   {say('screens.observabilityPage.logExplorer.readingTheLog')}
                 </p>
               ) : records.length === 0 ? (
-                <NothingHere
-                  of={TerminalIcon}
+                <EmptyState
+                  size="compact"
+                  icon={TerminalIcon}
                   title={say('screens.observabilityPage.logExplorer.noLogLinesMatchThis')}
                   detail={say('screens.observabilityPage.logExplorer.tryALongerTimeRangeOr')}
                 />
@@ -660,17 +665,17 @@ const LogExplorer = ({
                   {isConsole ? <LogConsole records={records} isWrapped={isWrapped} /> : null}
                   <ul
                     aria-label={say('screens.observabilityPage.logExplorer.logLines')}
-                    className="flex flex-col gap-0.5 [&>li:nth-child(even):not([class*='bg-'])]:bg-[var(--surface-hover)]/50"
+                    className="flex flex-col gap-0.5 [&>li:nth-child(even):not([class*='bg-'])]:bg-wash/50"
                   >
                     {isConsole ? null : (
                       <li
                         aria-hidden
-                        className="sticky top-0 z-10 flex gap-4 border-b border-[var(--surface-line)] bg-[var(--card-shell)] px-3 py-2.5 text-[0.8125rem] text-text-muted"
+                        className="sticky top-0 z-10 flex gap-4 border-b border-line bg-raised px-3 py-2.5 text-[0.8125rem] text-muted"
                       >
                         <span className="w-28 shrink-0">
                           {say('screens.logExplorer.timeInZone', { zone: LOCAL_ZONE })}
                         </span>
-                        <span className="w-16 shrink-0">
+                        <span className="w-24 shrink-0">
                           {say('screens.logDetailDialog.level')}
                         </span>
                         <span className="hidden w-24 shrink-0 sm:block">
@@ -682,7 +687,7 @@ const LogExplorer = ({
 
                     {isConsole ? null : lines}
 
-                    <li ref={sentinel} className="flex justify-center py-3 text-xs text-text-muted">
+                    <li ref={sentinel} className="flex justify-center py-3 text-xs text-muted">
                       {isFetchingNextPage ? (
                         say('screens.observabilityPage.logExplorer.loadingMore')
                       ) : hasNextPage ? (
@@ -708,12 +713,12 @@ const LogExplorer = ({
               )}
             </div>
           </div>
-        </HeadedSection>
+        </Section>
 
         <div className="flex flex-col gap-6">
-          <HeadedSection isInset title={say('screens.observabilityPage.logExplorer.topSources')}>
+          <Section inset title={say('screens.observabilityPage.logExplorer.topSources')}>
             {askedFacets.isPending ? (
-              <Spinner isCentered size="sm" label={say('common.loading')} />
+              <Spinner center="area" size="sm" label={say('common.loading')} />
             ) : (
               <BarList
                 label={say('screens.observabilityPage.logExplorer.sourcesThatLoggedTheMost')}
@@ -729,11 +734,11 @@ const LogExplorer = ({
                 onChoose={narrowTo}
               />
             )}
-          </HeadedSection>
+          </Section>
 
-          <HeadedSection isInset title={say('screens.observabilityPage.logExplorer.topJobs')}>
+          <Section inset title={say('screens.observabilityPage.logExplorer.topJobs')}>
             {askedFacets.isPending ? (
-              <Spinner isCentered size="sm" label={say('common.loading')} />
+              <Spinner center="area" size="sm" label={say('common.loading')} />
             ) : (
               <BarList
                 label={say('screens.observabilityPage.logExplorer.kindsOfJobThatLoggedThe')}
@@ -749,7 +754,7 @@ const LogExplorer = ({
                 onChoose={narrowTo}
               />
             )}
-          </HeadedSection>
+          </Section>
         </div>
       </div>
 

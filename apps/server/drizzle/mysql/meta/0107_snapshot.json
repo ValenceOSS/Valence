@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "5654c158-fdff-4b2e-a0d3-76f4dc67c4ba",
+  "id": "be94796a-cc7e-477f-aceb-fe667382bd84",
   "prevId": "e46100da-45a9-46e1-8a7e-c28d4838f771",
   "tables": {
     "account": {
@@ -9561,73 +9561,6 @@
       "uniqueConstraints": {},
       "checkConstraint": {}
     },
-    "plugin_kept_from_child": {
-      "name": "plugin_kept_from_child",
-      "columns": {
-        "pluginId": {
-          "name": "pluginId",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "profileId": {
-          "name": "profileId",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "turnedOffAt": {
-          "name": "turnedOffAt",
-          "type": "datetime(3)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(current_timestamp(3))"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "plugin_kept_from_child_pluginId_plugin_installation_id_fk": {
-          "name": "plugin_kept_from_child_pluginId_plugin_installation_id_fk",
-          "tableFrom": "plugin_kept_from_child",
-          "tableTo": "plugin_installation",
-          "columnsFrom": [
-            "pluginId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "plugin_kept_from_child_profileId_viewer_profile_id_fk": {
-          "name": "plugin_kept_from_child_profileId_viewer_profile_id_fk",
-          "tableFrom": "plugin_kept_from_child",
-          "tableTo": "viewer_profile",
-          "columnsFrom": [
-            "profileId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "plugin_kept_from_child_pluginId_profileId_pk": {
-          "name": "plugin_kept_from_child_pluginId_profileId_pk",
-          "columns": [
-            "pluginId",
-            "profileId"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "checkConstraint": {}
-    },
     "plugin_previous": {
       "name": "plugin_previous",
       "columns": {
@@ -14512,6 +14445,13 @@
         },
         "avatarLook": {
           "name": "avatarLook",
+          "type": "json",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "profileLook": {
+          "name": "profileLook",
           "type": "json",
           "primaryKey": false,
           "notNull": false,

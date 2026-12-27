@@ -1,6 +1,6 @@
 import { CircleCheck as CircleCheckIcon } from '@keyline-icons/react/fill';
-import { BarList } from '@ValenceUI/BarList';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { BarList } from '@ValenceScreens/components/BarList/BarList';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { REASON_NAMES } from '@ValenceScreens/admin/REASON_NAMES';
 import { say } from '@ValenceI18n/say';
 import type { ConversionReasonsProps } from './ConversionReasons.types';
@@ -13,9 +13,9 @@ import type { ConversionReasonsProps } from './ConversionReasons.types';
  */
 const ConversionReasons = ({ reasons }: ConversionReasonsProps) =>
   reasons.length === 0 ? (
-    <NothingHere
-      isCompact
-      of={CircleCheckIcon}
+    <EmptyState
+      size="compact"
+      icon={CircleCheckIcon}
       title={say('screens.adminArea.playbackModeShare.everyPlayWentAsTheFileLies')}
     />
   ) : (

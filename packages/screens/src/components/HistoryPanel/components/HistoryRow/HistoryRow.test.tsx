@@ -28,7 +28,7 @@ describe('HistoryRow', () => {
     expect(screen.queryByRole('button', { name: 'Start again' })).toBeNull();
   });
 
-  it('draws Play as large as Resume, so the rows line up', () => {
+  it('draws Play the same size as Resume, so the rows line up', () => {
     render(
       <>
         <HistoryRow {...ROW} carryOn={{ ...CARRY_ON, label: 'Play' }} onForget={vi.fn()} />
@@ -36,22 +36,11 @@ describe('HistoryRow', () => {
       </>,
     );
 
-    expect(screen.getByRole('button', { name: /^Play/u })).toHaveClass('h-10');
-    expect(screen.getByRole('button', { name: /Resume from 22:00/u })).toHaveClass('h-10');
-  });
-
-  it('holds Play and Resume to the same width, whatever they say', () => {
-    render(
-      <>
-        <HistoryRow {...ROW} carryOn={{ ...CARRY_ON, label: 'Play' }} onForget={vi.fn()} />
-        <HistoryRow {...ROW} carryOn={{ ...CARRY_ON, onStartAgain: vi.fn() }} onForget={vi.fn()} />
-      </>,
+    expect(screen.getByRole('button', { name: /^Play/u })).toHaveAttribute('data-size', 'sm');
+    expect(screen.getByRole('button', { name: /Resume from 22:00/u })).toHaveAttribute(
+      'data-size',
+      'sm',
     );
-
-    const [play, resume] = screen.getAllByRole('listitem');
-
-    expect(play?.querySelector('.\\@\\[46rem\\]\\:w-\\[20rem\\]')).not.toBeNull();
-    expect(resume?.querySelector('.\\@\\[46rem\\]\\:w-\\[20rem\\]')).not.toBeNull();
   });
 
   it('carries on with it, starts it again, or removes it', async () => {

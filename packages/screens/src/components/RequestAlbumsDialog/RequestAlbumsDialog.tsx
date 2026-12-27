@@ -1,14 +1,18 @@
 import { useRef, useState } from 'react';
-import { Callout } from '@ValenceUI/Callout';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
-import { notify } from '@ValenceUI/notify';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { albumKeysOf } from '@ValenceClient/requests/albumKeysOf';
 import { askForEveryAlbum } from '@ValenceClient/requests/askForEveryAlbum';
 import { askForEverySong } from '@ValenceClient/requests/askForEverySong';
@@ -98,11 +102,11 @@ const RequestAlbumsDialog = ({
       reread();
 
       if (asked > 0) {
-        notify.worked(sayCount('common.count.albumsRequested', asked));
+        worked(sayCount('common.count.albumsRequested', asked));
       }
 
       if (refused > 0) {
-        notify.failed(sayCount('common.count.albumsCouldNotBeRequested', refused));
+        failed(sayCount('common.count.albumsCouldNotBeRequested', refused));
       }
 
       if (asking === opening.current) {
@@ -124,11 +128,11 @@ const RequestAlbumsDialog = ({
       reread();
 
       if (outcome.asked > 0) {
-        notify.worked(sayCount('common.count.songsRequested', outcome.asked));
+        worked(sayCount('common.count.songsRequested', outcome.asked));
       }
 
       if (outcome.refused > 0) {
-        notify.failed(sayCount('common.count.songsCouldNotBeRequested', outcome.refused));
+        failed(sayCount('common.count.songsCouldNotBeRequested', outcome.refused));
       }
 
       if (asking !== opening.current) {
@@ -149,136 +153,148 @@ const RequestAlbumsDialog = ({
   };
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={close}>
-      <DialogTitle
-        title={title}
-        detail={isSongs ? say('common.requestsEachMissingSongOnItsOwn') : detail}
-      />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+      focusFirst
+    >
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {isSongs ? say('common.requestsEachMissingSongOnItsOwn') : detail}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        {maySongs ? (
-          <SegmentedRow
-            label={say('common.songsOrWholeAlbums')}
-            size="sm"
-            items={[
-              { id: 'songs', label: say('common.songs2') },
-              { id: 'albums', label: say('client.music.levellingChoices.wholeAlbums') },
-            ]}
-            value={choice}
-            isDisabled={isBusy}
-            onSelect={(id) => {
-              setChoice(id === 'albums' ? 'albums' : 'songs');
-            }}
-          />
-        ) : null}
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          {maySongs ? (
+            <ToggleGroup
+              label={say('common.songsOrWholeAlbums')}
+              size="sm"
+              value={choice}
+              disabled={isBusy}
+              onValueChange={(id) => {
+                setChoice(id === 'albums' ? 'albums' : 'songs');
+              }}
+            >
+              <Toggle value="songs">{say('common.songs2')}</Toggle>
+              <Toggle value="albums">{say('client.music.levellingChoices.wholeAlbums')}</Toggle>
+            </ToggleGroup>
+          ) : null}
 
-        {!isSongs && notAlone > 0 ? (
-          <Callout title={sayCount('common.count.songsNotFoundOnTheirOwn', notAlone)} />
-        ) : null}
+          {!isSongs && notAlone > 0 ? (
+            <Alert title={sayCount('common.count.songsNotFoundOnTheirOwn', notAlone)} />
+          ) : null}
 
-        {isSongs ? (
-          <MissingSongList
-            songs={songs}
-            leftOut={songsLeftOut}
-            isAsking={songsDone !== null}
-            onToggle={(key) => {
-              setSongsLeftOut((before) => toggledIn(before, key));
-            }}
-          />
-        ) : failure !== null ? (
-          <CouldNotRead
-            said={failure.said}
-            isTryingAgain={failure.isTryingAgain}
-            onTryAgain={failure.onTryAgain}
-          />
-        ) : albums === undefined ? (
-          <Spinner
-            size="sm"
-            label={say('screens.missingSongDialog.lookingForItsAlbum')}
-            isCentered
-          />
-        ) : (
-          <ul className="flex flex-col gap-1">
-            {shown.map((album) => {
-              const { found } = album;
-              const named = found?.title ?? album.title;
-              const standing = found === null ? null : describeStanding(found.standing);
+          {isSongs ? (
+            <MissingSongList
+              songs={songs}
+              leftOut={songsLeftOut}
+              isAsking={songsDone !== null}
+              onToggle={(key) => {
+                setSongsLeftOut((before) => toggledIn(before, key));
+              }}
+            />
+          ) : failure !== null ? (
+            <ErrorState
+              title={failure.said}
+              tryingAgain={failure.isTryingAgain}
+              onTryAgain={failure.onTryAgain}
+            />
+          ) : albums === undefined ? (
+            <Spinner
+              size="sm"
+              label={say('screens.missingSongDialog.lookingForItsAlbum')}
+              center="area"
+            />
+          ) : (
+            <ul className="flex flex-col gap-1">
+              {shown.map((album) => {
+                const { found } = album;
+                const named = found?.title ?? album.title;
+                const standing = found === null ? null : describeStanding(found.standing);
 
-              return (
-                <li key={album.key} className="flex items-center gap-3 rounded-md px-2 py-1.5">
-                  <MusicArtwork
-                    src={album.coverUrl ?? found?.posterUrl ?? null}
-                    label={named}
-                    className="size-11 shrink-0"
-                  />
-
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-[0.9375rem] font-medium text-text">{named}</span>
-                    <span className="truncate text-[0.8125rem] text-text-muted">
-                      {[
-                        found?.subtitle ?? album.artist,
-                        sayCount('common.count.songs', album.songCount),
-                      ].join(' · ')}
-                    </span>
-                  </span>
-
-                  {!album.isMatched ? (
-                    <Spinner
-                      size="sm"
-                      label={say('screens.missingSongDialog.lookingForItsAlbum')}
+                return (
+                  <li key={album.key} className="flex items-center gap-3 rounded-md px-2 py-1.5">
+                    <MusicArtwork
+                      src={album.coverUrl ?? found?.posterUrl ?? null}
+                      label={named}
+                      className="size-11 shrink-0"
                     />
-                  ) : found === null ? (
-                    <span className="shrink-0 text-[0.8125rem] text-text-muted">
-                      {say('common.notFound')}
+
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-[0.9375rem] font-medium text-text">
+                        {named}
+                      </span>
+                      <span className="truncate text-[0.8125rem] text-muted">
+                        {[
+                          found?.subtitle ?? album.artist,
+                          sayCount('common.count.songs', album.songCount),
+                        ].join(' · ')}
+                      </span>
                     </span>
-                  ) : standing !== null ? (
-                    <span className="shrink-0 text-[0.8125rem] text-text-muted">
-                      {standing.label}
-                    </span>
-                  ) : (
-                    <Switch
-                      label={say('common.requestTitle', { title: named })}
-                      isLabelHidden
-                      isOn={isTicked(album.key)}
-                      disabled={isBusy}
-                      onToggle={() => {
-                        setFlipped((before) => toggledIn(before, album.key));
-                      }}
-                    />
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        )}
+
+                    {!album.isMatched ? (
+                      <Spinner
+                        size="sm"
+                        label={say('screens.missingSongDialog.lookingForItsAlbum')}
+                      />
+                    ) : found === null ? (
+                      <span className="shrink-0 text-[0.8125rem] text-muted">
+                        {say('common.notFound')}
+                      </span>
+                    ) : standing !== null ? (
+                      <span className="shrink-0 text-[0.8125rem] text-muted">{standing.label}</span>
+                    ) : (
+                      <Switch
+                        label={say('common.requestTitle', { title: named })}
+                        hideLabel
+                        checked={isTicked(album.key)}
+                        disabled={isBusy}
+                        onCheckedChange={() => {
+                          setFlipped((before) => toggledIn(before, album.key));
+                        }}
+                      />
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
       </DialogContent>
 
       {isSongs ? (
         <DialogFooter
           note={
             songsDone === null
-              ? null
+              ? undefined
               : say('common.requestingSongCurrentOfTotal', {
                   current: Math.min(songsDone + 1, songsTicked.length),
                   total: songsTicked.length,
                 })
           }
-          dismiss={{ onChoose: close }}
+          dismiss={{ label: say('common.cancel'), onChoose: close }}
           confirm={{
             label: sayCount('common.count.requestSongs', songsTicked.length),
-            isDisabled: songsTicked.length === 0,
-            isLoading: songsDone !== null,
+            disabled: songsTicked.length === 0,
+            loading: songsDone !== null,
             onChoose: sendSongs,
           }}
         />
       ) : (
         <DialogFooter
-          note={looking === 0 ? null : sayCount('common.count.stillLookingForAlbums', looking)}
-          dismiss={{ onChoose: close }}
+          note={looking === 0 ? undefined : sayCount('common.count.stillLookingForAlbums', looking)}
+          dismiss={{ label: say('common.cancel'), onChoose: close }}
           confirm={{
             label: sayCount('common.count.requestAlbums', ticked.length),
-            isDisabled: isMatching || ticked.length === 0 || songsDone !== null,
-            isLoading: isAsking,
+            disabled: isMatching || ticked.length === 0 || songsDone !== null,
+            loading: isAsking,
             onChoose: send,
           }}
         />

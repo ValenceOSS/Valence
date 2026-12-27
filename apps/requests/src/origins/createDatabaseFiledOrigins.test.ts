@@ -36,6 +36,7 @@ describe('createDatabaseFiledOrigins', () => {
         source: 'download',
         via: 'qBittorrent',
         release: 'Dune.2021.1080p.WEB-DL.H264-GROUP',
+        sentAt: download.sentAt,
       },
     });
     expect(await filed([])).toEqual({});

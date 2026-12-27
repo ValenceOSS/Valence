@@ -1,14 +1,19 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { DialogProps } from './Dialog.types';
 import { cn } from '@ValenceLabs/core/functions/cn';
+import { coverPage } from '@ValenceLabs/core/functions/coverPage';
 import { dialogBackdropStyles } from './dialogBackdropStyles';
 import { dialogFaceStyles } from './dialogFaceStyles';
 import { dialogStyles } from './dialogStyles';
 import { dialogViewportStyles } from './dialogViewportStyles';
+import { useSheetDrag } from './useSheetDrag';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
 import './dialog.css';
 
-/** A window over the page, framed twice like the app's panels, that fades and grows in and gives focus back where it came from when it closes. */
+/** A window over the page, framed twice like the app's panels, that fades and grows in, or as a sheet rises from the foot of the screen with a grabber that pulls it away, holds the page still while it is open and gives focus back where it came from when it closes. */
 const Dialog = ({
   open,
   onOpenChange,
@@ -21,7 +26,9 @@ const Dialog = ({
   label,
   className,
   container,
+  closeLabel = 'Close',
 }: DialogProps) => {
+  const home = usePortalContainer();
   const contained = container === undefined ? undefined : '';
   const popup = useRef<HTMLDivElement>(null);
   const hold = useCallback(
@@ -31,6 +38,14 @@ const Dialog = ({
     },
     [edge],
   );
+  const pull = useSheetDrag(popup, () => onOpenChange(false), size === 'sheet' && reduced());
+  useEffect(() => {
+    if (!open || container !== undefined) {
+      return undefined;
+    }
+
+    return coverPage();
+  }, [open, container]);
   return (
     <BaseDialog.Root
       open={open}
@@ -46,7 +61,7 @@ const Dialog = ({
         onOpenChange(next);
       }}
     >
-      <BaseDialog.Portal container={container}>
+      <BaseDialog.Portal container={container ?? home}>
         <BaseDialog.Backdrop
           className={dialogBackdropStyles()}
           data-instant={instant || undefined}
@@ -58,7 +73,7 @@ const Dialog = ({
         />
         <BaseDialog.Viewport
           className={dialogViewportStyles()}
-          data-size={size === 'full' ? size : undefined}
+          data-size={size === 'full' || size === 'sheet' ? size : undefined}
           data-instant={instant || undefined}
           data-contained={contained}
         >
@@ -72,7 +87,23 @@ const Dialog = ({
             data-edged={edge === undefined ? undefined : ''}
             data-contained={contained}
           >
-            <div className={dialogFaceStyles()}>{children}</div>
+            <div className={dialogFaceStyles()}>
+              {size === 'sheet' ? (
+                <Button
+                  variant="plain"
+                  aria-label={closeLabel}
+                  tooltip={false}
+                  {...pull}
+                  className="group/grabber absolute inset-x-0 top-0 z-20 mx-auto flex h-5 w-24 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-12 rounded-full bg-text/25 [transition:background-color_0.15s_var(--ease-out)] pointer-fine:group-hover/grabber:bg-text/50"
+                  />
+                </Button>
+              ) : null}
+              {children}
+            </div>
           </BaseDialog.Popup>
         </BaseDialog.Viewport>
       </BaseDialog.Portal>

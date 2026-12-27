@@ -29,7 +29,7 @@ vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
   }),
 }));
 
-vi.mock('@ValenceUI/useMatchesMedia', () => ({ useMatchesMedia: () => true }));
+vi.mock('@ValenceLabs/core/functions/useMatchesMedia', () => ({ useMatchesMedia: () => true }));
 
 vi.mock('@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles', () => ({
   HouseholdProfiles: ({ accountId }: HouseholdProfilesProps) => (

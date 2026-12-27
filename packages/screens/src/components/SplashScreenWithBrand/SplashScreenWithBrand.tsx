@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { SplashScreen } from '@ValenceUI/SplashScreen';
+import { SplashScreen } from '@ValenceScreens/components/SplashScreen/SplashScreen';
 import { BrandLogo } from '@ValenceScreens/components/BrandLogo/BrandLogo';
-import { StackingMark } from '@ValenceUI/StackingMark';
+import { StackingMark } from '@ValenceLabs/core/components/StackingMark/StackingMark';
 import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
 import type { SplashScreenWithBrandProps } from './SplashScreenWithBrand.types';
 import { say } from '@ValenceI18n/say';

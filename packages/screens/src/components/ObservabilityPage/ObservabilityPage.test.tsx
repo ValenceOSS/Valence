@@ -376,8 +376,7 @@ describe('ObservabilityPage', () => {
 
     await screen.findByText('no such encoder');
 
-    expect(container.querySelectorAll('.valence-card-shell')).toHaveLength(1);
-    expect(container.querySelectorAll('.valence-card-face')).toHaveLength(1);
+    expect(container.querySelectorAll('.v-card[data-look="shell"]')).toHaveLength(1);
   });
 
   it('has no blue button anywhere on it', async () => {

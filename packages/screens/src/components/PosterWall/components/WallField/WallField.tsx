@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { animate, useMotionValue, useMotionValueEvent, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { fisheyeAt } from '@ValenceScreens/components/PosterWall/fisheyeAt';
 import { nearestOnWall } from '@ValenceScreens/components/PosterWall/nearestOnWall';
 import { placeOnWall } from '@ValenceScreens/components/PosterWall/placeOnWall';
@@ -422,16 +422,11 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
               style={{ width: grid.tileWidth, height: grid.tileHeight }}
             >
               <Button
-                variant="bare"
-                size="none"
-                hasTooltip={false}
+                variant="plain"
+                tooltip={false}
                 label={say('common.openTitle', { title: title.title })}
                 tabIndex={isFocused ? 0 : -1}
-                className={cn(
-                  'size-full overflow-hidden rounded-xl bg-surface shadow-[var(--shadow-lifted)]',
-                  'transition-[box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-                  isFocused ? 'shadow-[0_0_0_3px_var(--color-text),var(--shadow-overlay)]' : '',
-                )}
+                className="block size-full rounded-xl"
                 onClick={() => {
                   if (wasDragged.current) {
                     return;
@@ -444,30 +439,37 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
                   }
                 }}
               >
-                {title.poster === null ? (
-                  <span className="flex size-full items-center justify-center p-3 text-center text-sm font-semibold text-text-muted">
-                    {title.title}
-                  </span>
-                ) : (
-                  <img
-                    src={title.poster}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    className="size-full object-cover"
-                  />
-                )}
+                <span
+                  className={cn(
+                    'block size-full overflow-hidden rounded-xl bg-surface shadow-(--shadow-raise) transition-[box-shadow] duration-150 ease-(--ease-out)',
+                    isFocused ? 'shadow-[0_0_0_3px_var(--color-text),var(--shadow-raise)]' : '',
+                  )}
+                >
+                  {title.poster === null ? (
+                    <span className="flex size-full items-center justify-center p-3 text-center text-sm font-semibold text-muted">
+                      {title.title}
+                    </span>
+                  ) : (
+                    <img
+                      src={title.poster}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      className="size-full object-cover"
+                    />
+                  )}
+                </span>
               </Button>
             </div>
           );
         })}
       </div>
 
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,var(--color-shade)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,var(--color-black)_100%)]" />
 
       {titles.length === 0 ? (
-        <div className="absolute inset-0 flex items-center justify-center text-text-muted">
+        <div className="absolute inset-0 flex items-center justify-center text-muted">
           {isReading ? <Spinner label={say('common.loading')} /> : say('screens.posterWall.empty')}
         </div>
       ) : null}

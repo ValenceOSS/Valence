@@ -29,6 +29,9 @@
     },
     {
       "path": "../labs/core"
+    },
+    {
+      "path": "../labs/graphs"
     }
   ]
 }

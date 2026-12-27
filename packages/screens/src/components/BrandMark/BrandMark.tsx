@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { WordReveal } from '@ValenceUI/WordReveal';
+import { WordReveal } from '@ValenceLabs/core/components/WordReveal/WordReveal';
 import { BrandLogo } from '@ValenceScreens/components/BrandLogo/BrandLogo';
-import { StackingMark } from '@ValenceUI/StackingMark';
-import { liquidSpring, stillTransition } from '@ValenceUI/animations/reveal';
+import { StackingMark } from '@ValenceLabs/core/components/StackingMark/StackingMark';
+import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import type { BrandMarkProps } from './BrandMark.types';
 import { useQuery } from '@tanstack/react-query';
 import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
@@ -21,6 +22,8 @@ const LOOKS = {
     word: 'ps-[0.25em] pe-[0.08em] text-base font-wordmark font-[800] tracking-[-0.045em]',
   },
 } as const;
+
+const LANDS_BY_MS = 1600;
 
 /**
  * The mark at the start of the bar, and the name beside it — the server's own, where an administrator
@@ -64,9 +67,15 @@ const BrandMark = ({ hasMark, marksPlace, size = 'md' }: BrandMarkProps) => {
       });
     });
 
+    const atTheLatest = window.setTimeout(() => {
+      isFlyingRef.current = false;
+      setHasLanded(true);
+    }, LANDS_BY_MS);
+
     return () => {
       cancelAnimationFrame(first);
       cancelAnimationFrame(second);
+      window.clearTimeout(atTheLatest);
     };
   }, [hasMark, hasLanded]);
 

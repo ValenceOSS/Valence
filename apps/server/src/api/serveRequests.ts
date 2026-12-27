@@ -461,10 +461,11 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const { tmdbId } = context.req.valid('param');
-    const [catalogue, requested, held] = await Promise.all([
+    const [catalogue, requested, held, matched] = await Promise.all([
       describeForRequest(tmdbId, 'series'),
       everyRequest(),
       discovery.lookup.episodesHeld(tmdbId.toString()),
+      discovery.lookup.matchedSeasons(tmdbId.toString()),
     ]);
 
     if (catalogue === null) {
@@ -483,7 +484,13 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
               (poster) => poster.season === row.season,
             )?.posterUrl;
 
-            return posterUrl === undefined ? row : { ...row, posterUrl };
+            const matchedTo = matched.get(row.season);
+
+            return {
+              ...row,
+              ...(posterUrl === undefined ? {} : { posterUrl }),
+              ...(matchedTo === undefined ? {} : { matchedTo }),
+            };
           })
         : courSeasonsOf(
             catalogue.episodes,
@@ -495,6 +502,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
                 (_unused, offset) => ({ season: file.season, episode: file.episode + offset }),
               ),
             ),
+            matched,
           ),
       200,
     );

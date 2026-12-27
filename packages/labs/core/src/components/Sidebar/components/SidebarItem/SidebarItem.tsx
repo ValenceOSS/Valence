@@ -3,16 +3,18 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Link } from '@ValenceLabs/core/components/Link/Link';
 import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { BrandGlyph } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph';
 import { countText } from '@ValenceLabs/core/components/Sidebar/countText';
 import type { SidebarItemProps } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
 
-/** One place in the sidebar: a link when it has an address, otherwise a button, with its icon, name and waiting count. */
+/** One place in the sidebar: a link when it has an address, otherwise a button, with its icon or brand mark, name and waiting count. */
 const SidebarItem = ({
   value,
   label,
   href,
   icon: Icon,
   activeIcon,
+  brand,
   count = 0,
   urgent = false,
   tone,
@@ -45,10 +47,14 @@ const SidebarItem = ({
           aria-hidden="true"
         />
       ) : null}
-      <Shown
-        className="size-[17px] shrink-0 [.v-side[data-layout=cards]_&]:size-[18px]"
-        aria-hidden="true"
-      />
+      {brand === undefined ? (
+        <Shown
+          className="size-[17px] shrink-0 [.v-side[data-layout=cards]_&]:size-[18px]"
+          aria-hidden="true"
+        />
+      ) : (
+        <BrandGlyph of={brand} size={17} className="shrink-0" />
+      )}
       <span className="min-w-0 overflow-hidden text-ellipsis [.v-side[data-state=rail]_&]:hidden">
         {label}
       </span>

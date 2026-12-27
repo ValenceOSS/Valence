@@ -22,7 +22,7 @@ const MARKS: Partial<Record<BadgeTone, Glyph>> = {
   ended: CircleMinus,
 };
 
-/** States one small fact beside what it's about, a status saying itself in both its colour and its mark, or only its mark when given a label instead of words. */
+/** States one small fact beside what it's about, a status saying itself in both its colour and its mark, or only its mark when given a label instead of words; work under way shines unless told not to. */
 const Badge = ({
   children,
   tone = 'quiet',
@@ -32,10 +32,11 @@ const Badge = ({
   label,
   size = 'sm',
   workingLabel = 'In progress',
-  shine = false,
+  shine: shineProp,
   className,
 }: BadgeProps) => {
   const custom = colour !== undefined;
+  const shine = shineProp ?? (tone === 'working' && !custom);
   const Mark = icon === null ? undefined : (icon ?? (custom ? undefined : MARKS[tone]));
   const working = tone === 'working' && !custom;
   const markOnly = children === undefined || children === null;

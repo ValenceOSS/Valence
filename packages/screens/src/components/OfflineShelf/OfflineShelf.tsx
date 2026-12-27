@@ -1,26 +1,15 @@
 import { useState } from 'react';
-import {
-  Bin as BinIcon,
-  CloudOff as CloudOffIcon,
-  MoreHorizontal as EllipsisIcon,
-} from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { Icon } from '@ValenceUI/Icon';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { Rail } from '@ValenceUI/Rail';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { describeKeeping, keptFraction } from '@ValenceCore/functions/describeKeeping';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { posterForAFile } from '@ValenceClient/downloads/keepingFiles';
+import { CloudOff as CloudOffIcon } from '@keyline-icons/react';
+import { useQueryClient } from '@tanstack/react-query';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { watchedOffline } from '@ValenceClient/offline/watchedOffline';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { KeptTile } from '@ValenceScreens/components/OfflineShelf/components/KeptTile/KeptTile';
 import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
 import type { OfflineShelfProps } from './OfflineShelf.types';
 import { say } from '@ValenceI18n/say';
-import { useQueryClient } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
 
 const MEANINGFUL = 0.01;
 
@@ -67,17 +56,11 @@ const OfflineShelf = ({ held, onWatch, onDrop, onPause }: OfflineShelfProps) => 
 
   if (held.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-        <Icon of={CloudOffIcon} size={32} tone="muted" />
-
-        <h2 className="font-body text-base text-text">
-          {say('screens.offlineShelf.nothingIsOnThisDevice')}
-        </h2>
-
-        <p className="max-w-sm font-body text-sm text-text-muted">
-          {say('screens.offlineShelf.downloadsAreFetchedHereWhileValence')}
-        </p>
-      </div>
+      <EmptyState
+        icon={CloudOffIcon}
+        title={say('screens.offlineShelf.nothingIsOnThisDevice')}
+        detail={say('screens.offlineShelf.downloadsAreFetchedHereWhileValence')}
+      />
     );
   }
 
@@ -85,115 +68,61 @@ const OfflineShelf = ({ held, onWatch, onDrop, onPause }: OfflineShelfProps) => 
 
   return (
     <div className="flex flex-col gap-10">
-      {byProgramme(held).map((group) => (
-        <Rail
-          key={group.title ?? 'films'}
-          title={group.title ?? say('common.films')}
-          sizesCards
-          cards="portrait"
-          className="-mx-4 sm:-mx-6"
-          {...(group.title === null
-            ? {}
-            : {
-                action: (
-                  <span className="font-body text-xs text-text-muted">
-                    {say('screens.offlineShelf.hereOfTotal', {
-                      here: group.items.filter((one) => one.state === 'here').length.toString(),
-                      total: group.items.length.toString(),
-                    })}
-                  </span>
-                ),
-              })}
-        >
-          {group.items.map((file, at) => {
-            const watched = gotTo.get(file.mediaId);
-            const fraction =
-              watched === undefined || watched.durationSeconds <= 0
-                ? 0
-                : watched.positionSeconds / watched.durationSeconds;
+      {byProgramme(held).map((group) => {
+        const title = group.title ?? say('common.films');
 
-            return (
-              <RevealItem
-                key={file.downloadId}
-                index={at}
-                className="group relative shrink-0 snap-start"
-              >
-                <MediaCard
-                  shape="poster"
-                  title={file.title}
-                  subtitle={
-                    file.state === 'here'
-                      ? `${file.quality === 'original' ? say('common.original') : file.quality} · ${formatBytes(file.bytes)}`
-                      : describeKeeping(file)
-                  }
-                  {...(file.hasPoster ? { imageUrl: posterForAFile(file.downloadId) } : {})}
-                  {...(fraction < MEANINGFUL ? {} : { watchedFraction: fraction })}
-                  onSelect={() => {
-                    if (file.state === 'here') {
-                      onWatch(file);
-                    }
+        return (
+          <Rail
+            key={group.title ?? 'films'}
+            title={title}
+            cards="poster"
+            turnLabels={{
+              group: say('ui.rail.turnTitle', { title }),
+              back: say('ui.rail.backAPageOfTitle', { title }),
+              forward: say('ui.rail.forwardAPageOfTitle', { title }),
+            }}
+            {...(group.title === null
+              ? {}
+              : {
+                  action: (
+                    <span className="text-xs text-muted tabular-nums">
+                      {say('screens.offlineShelf.hereOfTotal', {
+                        here: group.items.filter((one) => one.state === 'here').length.toString(),
+                        total: group.items.length.toString(),
+                      })}
+                    </span>
+                  ),
+                })}
+          >
+            {group.items.map((file) => {
+              const watched = gotTo.get(file.mediaId);
+              const fraction =
+                watched === undefined || watched.durationSeconds <= 0
+                  ? 0
+                  : watched.positionSeconds / watched.durationSeconds;
+
+              return (
+                <KeptTile
+                  key={file.downloadId}
+                  file={file}
+                  watchedFraction={fraction < MEANINGFUL ? null : fraction}
+                  onWatch={() => {
+                    onWatch(file);
+                  }}
+                  onPause={(isPaused) => {
+                    onPause(file, isPaused);
+                  }}
+                  onDelete={() => {
+                    setDeleting(file);
                   }}
                 />
+              );
+            })}
+          </Rail>
+        );
+      })}
 
-                {file.state !== 'fetching' ? null : (
-                  <ProgressBar
-                    value={keptFraction(file) ?? 0}
-                    max={1}
-                    label={say('screens.offlineShelf.fetchingTitle', { title: file.title })}
-                    className="mt-2"
-                  />
-                )}
-
-                <ActionMenu
-                  label={say('common.moreForTitle', { title: file.title })}
-                  align="end"
-                  size="sm"
-                  look="raised"
-                  className="absolute end-2 top-2 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 data-[state=open]:opacity-100"
-                  trigger={<Icon of={EllipsisIcon} size={16} />}
-                  groups={[
-                    {
-                      items: [
-                        ...(file.state === 'fetching' || file.state === 'paused'
-                          ? [
-                              {
-                                id: 'pause',
-                                label:
-                                  file.state === 'paused'
-                                    ? say('screens.offlineShelf.carryOnFetching')
-                                    : say('screens.offlineShelf.stopFetchingForNow'),
-                                icon: (
-                                  <Icon
-                                    of={file.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
-                                    size={16}
-                                  />
-                                ),
-                                onChoose: () => {
-                                  onPause(file, file.state !== 'paused');
-                                },
-                              },
-                            ]
-                          : []),
-                        {
-                          id: 'delete',
-                          label: say('screens.offlineShelf.deleteFromThisDevice'),
-                          icon: <Icon of={BinIcon} size={16} />,
-                          isDestructive: true,
-                          onChoose: () => {
-                            setDeleting(file);
-                          },
-                        },
-                      ],
-                    },
-                  ]}
-                />
-              </RevealItem>
-            );
-          })}
-        </Rail>
-      ))}
-
-      <ConfirmDialog
+      <AlertDialog
         title={
           deleting === null
             ? say('common.deleteIt')
@@ -201,10 +130,13 @@ const OfflineShelf = ({ held, onWatch, onDrop, onPause }: OfflineShelfProps) => 
         }
         detail={say('screens.offlineShelf.itIsRemovedFromThisDevice')}
         confirmLabel={say('common.delete')}
-        isDestructive
-        isOpen={deleting !== null}
-        onClose={() => {
-          setDeleting(null);
+        dismissLabel={say('common.cancel')}
+        destructive
+        open={deleting !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setDeleting(null);
+          }
         }}
         onConfirm={() => {
           if (deleting !== null) {

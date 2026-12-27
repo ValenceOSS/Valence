@@ -27,6 +27,30 @@ describe('freshenAfterMedia', () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['library'] });
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['requests'] });
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['viewing', 'because-you-watched'] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['viewing', 'progress', 'up-next'] });
+  });
+
+  it.each(['artwork', 'changed'] as const)(
+    'asks again for what comes next where titles were named as %s, and leaves how far through everything somebody is',
+    (what) => {
+      const progress = ['viewing', 'progress'];
+      const upNext = ['viewing', 'progress', 'up-next'];
+
+      cache.setQueryData(progress, []);
+      cache.setQueryData(upNext, []);
+      freshenAfterMedia(cache, { ...NOTHING, [what]: new Set(['one']) });
+
+      expect(cache.getQueryState(upNext)?.isInvalidated).toBe(true);
+      expect(cache.getQueryState(progress)?.isInvalidated).toBe(false);
+    },
+  );
+
+  it('leaves collections to be read again the next time one is opened', () => {
+    const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
+
+    freshenAfterMedia(cache, { ...NOTHING, changed: new Set(['one']) });
+
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['collections'], refetchType: 'none' });
   });
 
   it('notes new artwork and asks again for the library lists on screen, which would go on drawing the old picture', () => {

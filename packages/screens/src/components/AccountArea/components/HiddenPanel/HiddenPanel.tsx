@@ -1,16 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Eye as EyeIcon, EyeOff as EyeOffIcon, Folder as FolderIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { FramedPicture } from '@ValenceUI/FramedPicture';
-import { Icon } from '@ValenceUI/Icon';
-import { OriginMark } from '@ValenceUI/OriginMark';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
@@ -82,170 +85,177 @@ const HiddenPanel = () => {
   return (
     <>
       {shelves.length === 0 ? null : (
-        <PanelCard title={say('common.libraries')} isFlush>
-          <div className="flex flex-col gap-3 p-2">
-            {places.map((place) => (
-              <div key={place.key} className="flex flex-col gap-2">
-                {places.length === 1 ? null : (
-                  <span className="flex items-center gap-2 px-2 pt-1 text-xs font-medium text-text-muted">
-                    {place.mark === undefined ? null : <OriginMark {...place.mark} />}
+        <Card title={say('common.libraries')} padding="none">
+          {places.map((place) => (
+            <List key={place.key} inset>
+              {places.length === 1 ? null : (
+                <ListHeading>
+                  <span className="flex items-center gap-2">
+                    {place.mark === undefined ? null : (
+                      <Avatar
+                        name={place.mark.label}
+                        initials={place.mark.initial}
+                        colour={place.mark.colour}
+                        src={place.mark.pictureUrl ?? null}
+                        size="xs"
+                        tooltip={false}
+                      />
+                    )}
                     {place.name}
                   </span>
-                )}
+                </ListHeading>
+              )}
 
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {place.libraries.map((shelf) => {
-                    const isHidden = hiding.isHidden({ kind: 'library', subjectId: shelf.id });
-                    const what = kindOf(shelf.id);
-                    const look = what === null ? null : libraryLookOf(what.kind, what.flavour);
+              {place.libraries.map((shelf) => {
+                const isHidden = hiding.isHidden({ kind: 'library', subjectId: shelf.id });
+                const what = kindOf(shelf.id);
+                const look = what === null ? null : libraryLookOf(what.kind, what.flavour);
 
-                    return (
-                      <Button
-                        key={shelf.id}
-                        variant="ghost"
-                        size="none"
-                        label={
-                          isHidden
-                            ? say('screens.accountArea.hiddenPanel.bringTheNameLibraryBack', {
-                                name: shelf.name,
-                              })
-                            : say('screens.accountArea.hiddenPanel.hideTheWholeNameLibrary', {
-                                name: shelf.name,
-                              })
+                return (
+                  <ListRow
+                    key={shelf.id}
+                    title={shelf.name}
+                    {...(isHidden ? { description: say('common.hidden') } : {})}
+                    media={<IconTile of={look?.icon ?? FolderIcon} colour={look?.colour ?? null} />}
+                  >
+                    <Button
+                      variant={isHidden ? 'secondary' : 'ghost'}
+                      size="sm"
+                      icon={isHidden ? EyeIcon : EyeOffIcon}
+                      tooltip={false}
+                      aria-label={
+                        isHidden
+                          ? say('screens.accountArea.hiddenPanel.bringTheNameLibraryBack', {
+                              name: shelf.name,
+                            })
+                          : say('screens.accountArea.hiddenPanel.hideTheWholeNameLibrary', {
+                              name: shelf.name,
+                            })
+                      }
+                      onClick={() => {
+                        if (isHidden) {
+                          hiding.show({ kind: 'library', subjectId: shelf.id });
+
+                          return;
                         }
-                        className="h-auto justify-start gap-3 rounded-xl bg-[var(--surface-hover)] p-3 text-start"
-                        onClick={() => {
-                          if (isHidden) {
-                            hiding.show({ kind: 'library', subjectId: shelf.id });
 
-                            return;
-                          }
-
-                          hiding.askLibrary(shelf.id, shelf.name, what ?? undefined);
-                        }}
-                      >
-                        <span
-                          className={cn(
-                            'flex shrink-0 transition-opacity duration-[var(--duration-fast)]',
-                            isHidden ? 'opacity-40 grayscale' : '',
-                          )}
-                        >
-                          <IconTile of={look?.icon ?? FolderIcon} colour={look?.colour ?? null} />
-                        </span>
-
-                        <span
-                          className={cn(
-                            'min-w-0 flex-1 truncate text-sm font-semibold',
-                            isHidden ? 'text-text-muted line-through' : 'text-text',
-                          )}
-                        >
-                          {shelf.name}
-                        </span>
-
-                        <Icon of={isHidden ? EyeOffIcon : EyeIcon} size={16} tone="muted" />
-                      </Button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-        </PanelCard>
+                        hiding.askLibrary(shelf.id, shelf.name, what ?? undefined);
+                      }}
+                    >
+                      {isHidden
+                        ? say('screens.accountArea.hiddenPanel.unhide')
+                        : say('common.hide')}
+                    </Button>
+                  </ListRow>
+                );
+              })}
+            </List>
+          ))}
+        </Card>
       )}
 
       <ConfirmHiding hiding={hiding} />
 
-      <PanelCard title={say('screens.householdProfiles.singleTitles')} isFlush>
-        {kinds.length < 2 || chosen === undefined ? null : (
-          <Tabs value={chosen.kind} onValueChange={setShowing}>
-            <TabRow
-              label={say('screens.householdProfiles.singleTitles')}
-              tone="underlined"
-              size="sm"
-              value={chosen.kind}
-              groups={[
-                {
-                  items: kinds.map(({ kind }) => ({ id: kind, label: LIBRARY_KIND_NAMES[kind] })),
-                },
-              ]}
-              className="px-4 pt-1"
+      <Tabs value={chosen?.kind ?? ''} onValueChange={setShowing}>
+        <Card
+          title={say('screens.householdProfiles.singleTitles')}
+          {...(kinds.length < 2 || chosen === undefined
+            ? {}
+            : {
+                tabs: (
+                  <TabList
+                    label={say('screens.householdProfiles.singleTitles')}
+                    look="underline"
+                    size="sm"
+                  >
+                    {kinds.map(({ kind }) => (
+                      <Tab key={kind} value={kind}>
+                        {LIBRARY_KIND_NAMES[kind]}
+                      </Tab>
+                    ))}
+                  </TabList>
+                ),
+              })}
+        >
+          {asked.isError ? (
+            <ErrorState
+              title={say('screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead')}
+              tryingAgain={asked.isFetching}
+              onTryAgain={() => {
+                void asked.refetch();
+              }}
             />
-          </Tabs>
-        )}
+          ) : asked.isPending ? (
+            <Spinner
+              center="area"
+              label={say('screens.accountArea.hiddenPanel.readingWhatYouHaveHidden')}
+              size="sm"
+            />
+          ) : titles.length === 0 ? (
+            <EmptyState
+              icon={EyeOffIcon}
+              title={say('screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding')}
+              size="compact"
+            />
+          ) : (
+            <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
+              {titles.map((entry) => {
+                const hidden = saidWhen(entry.hiddenAt);
 
-        {asked.isError ? (
-          <CouldNotRead
-            said={say('screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead')}
-            isTryingAgain={asked.isFetching}
-            onTryAgain={() => {
-              void asked.refetch();
-            }}
-          />
-        ) : asked.isPending ? (
-          <Spinner
-            isCentered
-            label={say('screens.accountArea.hiddenPanel.readingWhatYouHaveHidden')}
-            size="sm"
-          />
-        ) : titles.length === 0 ? (
-          <p className="px-4 py-6 text-center text-sm text-text-muted">
-            {say('screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding')}
-          </p>
-        ) : (
-          <ul className="grid grid-cols-3 gap-3 p-3 sm:grid-cols-4 md:grid-cols-5">
-            {titles.map((entry) => {
-              const hidden = saidWhen(entry.hiddenAt);
+                return (
+                  <li
+                    key={`${entry.kind}:${entry.subjectId}`}
+                    className="flex min-w-0 flex-col gap-1.5"
+                  >
+                    <span className="group relative block aspect-[2/3] overflow-hidden rounded-lg bg-wash">
+                      {entry.artworkMediaId === null ? (
+                        <span className="block aspect-[2/3]" />
+                      ) : (
+                        <FramedPicture
+                          src={artworkUrl(entry.artworkMediaId, 'poster', {
+                            isOfTitle: entry.kind === 'series',
+                            size: 'small',
+                          })}
+                          frame={null}
+                          aspect={POSTER_ASPECT}
+                        />
+                      )}
 
-              return (
-                <li
-                  key={`${entry.kind}:${entry.subjectId}`}
-                  className="flex min-w-0 flex-col gap-1.5"
-                >
-                  <span className="group relative block aspect-[2/3] overflow-hidden rounded-lg bg-[var(--surface-hover)]">
-                    {entry.artworkMediaId === null ? (
-                      <span className="block aspect-[2/3]" />
-                    ) : (
-                      <FramedPicture
-                        src={artworkUrl(entry.artworkMediaId, 'poster', {
-                          isOfTitle: entry.kind === 'series',
-                          size: 'small',
-                        })}
-                        frame={null}
-                        aspect={POSTER_ASPECT}
-                      />
-                    )}
-
-                    <span className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-scrim to-transparent p-2 pt-8 opacity-0 transition-opacity duration-[var(--duration-fast)] group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
-                      <Button
-                        variant="overlay"
-                        size="sm"
-                        aria-label={say('common.bringTitleBack', { title: entry.title })}
-                        onClick={() => {
-                          hiding.show({ kind: entry.kind, subjectId: entry.subjectId });
-                        }}
-                      >
-                        {say('screens.accountArea.hiddenPanel.unhide')}
-                        <Icon of={EyeIcon} size={14} />
-                      </Button>
+                      <span className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-scrim to-transparent p-2 pt-8 opacity-0 transition-opacity duration-[var(--duration-fast)] group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+                        <Button
+                          variant="glass"
+                          size="sm"
+                          icon={EyeIcon}
+                          tooltip={false}
+                          aria-label={say('common.bringTitleBack', { title: entry.title })}
+                          onClick={() => {
+                            hiding.show({ kind: entry.kind, subjectId: entry.subjectId });
+                          }}
+                        >
+                          {say('screens.accountArea.hiddenPanel.unhide')}
+                        </Button>
+                      </span>
                     </span>
-                  </span>
 
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate text-sm font-semibold text-text">{entry.title}</span>
-                    <span className="truncate text-xs text-text-muted">
-                      {entry.kind === 'series'
-                        ? say('screens.accountArea.hiddenPanel.programme')
-                        : hidden === null
-                          ? null
-                          : say('common.hiddenHiddenAt', { hiddenAt: hidden })}
+                    <span className="flex min-w-0 flex-col">
+                      <span className="truncate text-sm font-semibold text-text">
+                        {entry.title}
+                      </span>
+                      <span className="truncate text-xs text-muted">
+                        {entry.kind === 'series'
+                          ? say('screens.accountArea.hiddenPanel.programme')
+                          : hidden === null
+                            ? null
+                            : say('common.hiddenHiddenAt', { hiddenAt: hidden })}
+                      </span>
                     </span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </PanelCard>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Card>
+      </Tabs>
     </>
   );
 };

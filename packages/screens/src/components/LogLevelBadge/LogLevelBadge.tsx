@@ -4,14 +4,14 @@ import {
   Info as InfoIcon,
   TriangleAlert as TriangleAlertIcon,
 } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import type { LogLevel } from '@ValenceContracts/schemas/Log';
 import type { LogLevelBadgeProps } from './LogLevelBadge.types';
 import { say } from '@ValenceI18n/say';
 
-const LOOKS: Record<LogLevel, { label: string; tone: BadgeTone; icon: IconGlyph }> = {
+const LOOKS: Record<LogLevel, { label: string; tone: BadgeTone; icon: Glyph }> = {
   debug: { label: say('screens.admin.describeLogLevel.debug'), tone: 'quiet', icon: BugIcon },
   info: { label: say('screens.admin.describeLogLevel.info'), tone: 'quiet', icon: InfoIcon },
   warn: {
@@ -19,7 +19,7 @@ const LOOKS: Record<LogLevel, { label: string; tone: BadgeTone; icon: IconGlyph 
     tone: 'warning',
     icon: TriangleAlertIcon,
   },
-  error: { label: say('screens.logLevelBadge.error'), tone: 'danger', icon: CircleXIcon },
+  error: { label: say('screens.logLevelBadge.error'), tone: 'error', icon: CircleXIcon },
 };
 
 /**

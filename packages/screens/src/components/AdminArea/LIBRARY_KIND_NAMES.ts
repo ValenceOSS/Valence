@@ -7,11 +7,11 @@ import {
   Tv as TvIcon,
 } from '@keyline-icons/react/fill';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import { say } from '@ValenceI18n/say';
 
 const LIBRARY_KIND_NAMES: Readonly<
-  Record<LibraryKind, { label: string; icon: IconGlyph; colour: string }>
+  Record<LibraryKind, { label: string; icon: Glyph; colour: string }>
 > = {
   movies: { label: say('common.films'), icon: FilmIcon, colour: 'var(--color-accent)' },
   shows: { label: say('common.series'), icon: TvIcon, colour: 'var(--color-success)' },

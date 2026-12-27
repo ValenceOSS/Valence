@@ -190,4 +190,18 @@ describe('FileInput', () => {
     rerender(<FileInput aria-label="Library" progress={0.5} uploadingText="Reading" />);
     expect(screen.getByText('Reading')).toBeInTheDocument();
   });
+  it('draws a tile with a badge and its words, taking a file dropped on it', async () => {
+    const onFilesChange = vi.fn();
+    const { container } = render(
+      <FileInput look="tile" aria-label="Picture" accept="image/*" onFilesChange={onFilesChange}>
+        Upload image
+      </FileInput>,
+    );
+    const tile = container.querySelector('.v-file-tile');
+    if (tile === null) throw new Error('no tile');
+    expect(screen.getByText('Upload image')).toBeInTheDocument();
+    expect(tile.querySelector('.v-tile-badge')).not.toBeNull();
+    await drop(tile, [still]);
+    expect(onFilesChange).toHaveBeenLastCalledWith([still]);
+  });
 });

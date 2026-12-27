@@ -57,6 +57,7 @@ const IndexerSchema = z.object({
   lastProblem: SaidSchema.nullable(),
   lastProblemCode: ProblemCodeFieldSchema,
   lastFailedAt: z.string().datetime().nullable(),
+  restsUntil: z.string().datetime().nullish(),
   turnedOffBecause: SaidSchema.nullable(),
   sourceAppId: z.string().uuid().nullable().default(null),
   sourceIndexerId: z.number().int().nullable().default(null),

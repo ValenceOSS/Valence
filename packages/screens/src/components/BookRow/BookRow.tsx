@@ -1,7 +1,6 @@
-import { Rail } from '@ValenceUI/Rail';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { RevealItem } from '@ValenceUI/RevealItem';
+import { RailCardRest } from '@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { describeOnShelf } from '@ValenceScreens/components/BookRow/describeOnShelf';
 import { gatherSeries } from '@ValenceClient/books/gatherSeries';
@@ -50,66 +49,57 @@ const BookRow = ({
   const isSquare = isHeard && heardShape === 'square';
 
   return (
-    <Rail
-      title={title}
-      {...(isSquare
-        ? {
-            sizesCards: true,
-            cards: 'large' as const,
-            className: SQUARE_LANES,
-          }
-        : {})}
-    >
+    <Rail title={title} cards="poster" {...(isSquare ? { className: SQUARE_LANES } : {})}>
       {(onOpenSeries === undefined
         ? books.map((book) => ({ kind: 'book' as const, book }))
         : gatherSeries(books)
-      ).map((shown, at) => {
+      ).map((shown) => {
         if (shown.kind === 'series') {
           const { series } = shown;
           const [first] = series.books;
           const authors = seriesAuthors(series);
+          const origin = first === undefined ? undefined : cardOrigin(first.libraryId).origin;
 
           return (
-            <RevealItem key={`series-${series.name}`} index={at} className="shrink-0">
-              <MediaCard
-                title={series.name}
-                shape="poster"
-                {...(first === undefined ? {} : { imageUrl: bookCoverUrl(first.id) })}
-                {...(first === undefined ? {} : cardOrigin(first.libraryId))}
-                subtitle={[sayCount('common.count.books', series.books.length), ...authors].join(
-                  ' · ',
-                )}
-                onSelect={() => {
-                  onOpenSeries?.(series);
-                }}
-                className="w-40"
-              />
-            </RevealItem>
+            <RailCardRest
+              key={`series-${series.name}`}
+              title={series.name}
+              shape="poster"
+              {...(first === undefined ? {} : { imageUrl: bookCoverUrl(first.id) })}
+              {...(origin === undefined ? {} : { marks: [origin] })}
+              subtitle={[sayCount('common.count.books', series.books.length), ...authors].join(
+                ' · ',
+              )}
+              onSelect={() => {
+                onOpenSeries?.(series);
+              }}
+            />
           );
         }
 
         const { book } = shown;
         const where = progress?.get(book.id);
         const place = placeInSeries(book);
+        const { origin } = cardOrigin(book.libraryId);
 
         return (
-          <RevealItem key={book.id} index={at} className="shrink-0">
-            <MediaCard
-              title={book.title}
-              shape={isSquare ? 'square' : 'poster'}
-              {...(isHeard ? { fitsWhole: true } : {})}
-              imageUrl={bookCoverUrl(book.id)}
-              {...cardOrigin(book.libraryId)}
-              subtitle={where?.detail ?? describeOnShelf(book)}
-              {...(where === undefined ? {} : { watchedFraction: where.fraction })}
-              {...(book.year === null ? {} : { eyebrow: book.year.toString() })}
-              {...(place === null ? {} : { badges: [{ label: place.word, hint: place.label }] })}
-              onSelect={() => {
-                onOpen(book);
-              }}
-              className={isSquare ? 'w-full' : 'w-40'}
-            />
-          </RevealItem>
+          <RailCardRest
+            key={book.id}
+            title={book.title}
+            shape={isSquare ? 'square' : 'poster'}
+            fitsWhole={isHeard}
+            imageUrl={bookCoverUrl(book.id)}
+            {...(origin === undefined ? {} : { marks: [origin] })}
+            subtitle={where?.detail ?? describeOnShelf(book)}
+            {...(where === undefined ? {} : { watchedFraction: where.fraction })}
+            {...(book.year === null ? {} : { eyebrow: book.year.toString() })}
+            {...(place === null
+              ? {}
+              : { badges: [{ label: place.word, tone: 'contrast' as const, hint: place.label }] })}
+            onSelect={() => {
+              onOpen(book);
+            }}
+          />
         );
       })}
     </Rail>

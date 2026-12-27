@@ -12,12 +12,12 @@ import {
   Clock as ClockIcon,
 } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { HoverHighlight } from '@ValenceLabs/core/components/HoverHighlight/HoverHighlight';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
+import { useSlidingHighlight } from '@ValenceLabs/core/functions/useSlidingHighlight';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { useFavourites } from '@ValenceClient/library/useFavourites';
@@ -169,11 +169,14 @@ const TrackList = ({
     return (
       <span className={className}>
         <Button
-          variant="subtle"
-          size="none"
-          hasTooltip={false}
-          {...(named === undefined ? {} : { label: named })}
-          className={cn('inline-flex items-center gap-1', direction === false ? '' : 'text-text')}
+          variant="plain"
+          morph={false}
+          tooltip={false}
+          {...(named === undefined ? {} : { 'aria-label': named })}
+          className={cn(
+            'gap-1 [font-size:inherit] pointer-fine:hover:text-text',
+            direction === false ? '' : 'text-text',
+          )}
           onClick={() => {
             column?.toggleSorting();
           }}
@@ -205,7 +208,7 @@ const TrackList = ({
 
     return (
       <>
-        <span className="relative flex size-8 items-center justify-center text-sm tabular-nums text-text-muted">
+        <span className="relative flex size-8 items-center justify-center text-sm tabular-nums text-muted">
           <span
             className={cn(
               'group-hover:opacity-0 group-has-[:focus-visible]:opacity-0',
@@ -220,16 +223,17 @@ const TrackList = ({
           </span>
 
           <Button
-            variant="bare"
-            size="none"
-            isIconOnly
+            variant="plain"
+            morph={false}
+            icon={isCurrent && state.isPlaying ? PauseFilledIcon : PlayFilledIcon}
             label={
               isCurrent && state.isPlaying
                 ? say('common.pauseTitle', { title: track.title })
                 : say('common.playTitle', { title: track.title })
             }
-            hasTooltip={false}
-            className="absolute inset-0 flex items-center justify-center text-text opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+            tooltip={false}
+            shape="pill"
+            className="absolute inset-0 size-auto text-text opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
             onClick={() => {
               if (isCurrent && state.isPlaying) {
                 player.pause();
@@ -239,9 +243,7 @@ const TrackList = ({
 
               onPlay(index);
             }}
-          >
-            <Icon of={isCurrent && state.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={16} />
-          </Button>
+          />
         </span>
 
         <span className="flex min-w-0 items-center gap-3">
@@ -256,11 +258,11 @@ const TrackList = ({
 
           <span className="flex min-w-0 flex-col">
             <Button
-              variant="bare"
-              size="none"
-              hasTooltip={false}
+              variant="plain"
+              morph={false}
+              tooltip={false}
               className={cn(
-                'truncate text-start text-[0.9375rem]',
+                'block min-w-0 truncate text-start text-[0.9375rem] [&>.v-btn-text]:inline',
                 isCurrent ? 'font-bold text-text' : 'font-medium text-text',
               )}
               onClick={() => {
@@ -270,11 +272,11 @@ const TrackList = ({
               {track.title}
             </Button>
 
-            <span className="flex min-w-0 flex-wrap items-center gap-x-1 text-[0.8125rem] text-text-muted">
+            <span className="flex min-w-0 flex-wrap items-center gap-x-1 text-[0.8125rem] text-muted">
               {track.isExplicit ? <ExplicitMark className="me-0.5" /> : null}
 
               {track.isLossless ? (
-                <span className="me-1 rounded-xs bg-hover px-1 text-[0.625rem] font-semibold uppercase tracking-wide">
+                <span className="me-1 rounded-mark bg-wash px-1 text-[0.625rem] font-semibold uppercase tracking-wide">
                   {say('common.lossless')}
                 </span>
               ) : null}
@@ -282,9 +284,10 @@ const TrackList = ({
               {track.artists.map((artist, at) => (
                 <span key={artist.id} className="truncate">
                   <Button
-                    variant="subtle"
-                    size="none"
-                    hasTooltip={false}
+                    variant="plain"
+                    morph={false}
+                    tooltip={false}
+                    className="[font-size:inherit] pointer-fine:hover:underline"
                     onClick={() => {
                       open({ kind: 'artist', id: artist.id });
                     }}
@@ -299,12 +302,12 @@ const TrackList = ({
         </span>
 
         {showsAlbum ? (
-          <span className="hidden min-w-0 truncate text-[0.8125rem] text-text-muted md:block">
+          <span className="hidden min-w-0 truncate text-[0.8125rem] text-muted md:block">
             <Button
-              variant="subtle"
-              size="none"
-              hasTooltip={false}
-              className="truncate"
+              variant="plain"
+              morph={false}
+              tooltip={false}
+              className="block max-w-full truncate [font-size:inherit] pointer-fine:hover:underline [&>.v-btn-text]:inline"
               onClick={() => {
                 open({ kind: 'album', id: track.album.id });
               }}
@@ -315,21 +318,20 @@ const TrackList = ({
         ) : null}
 
         <Button
-          variant="bare"
-          size="none"
-          isIconOnly
-          isActive={isLiked}
-          label={
+          variant="plain"
+          morph={false}
+          pressed={isLiked}
+          aria-label={
             isLiked
               ? say('common.unlikeTitle', { title: track.title })
               : say('common.likeTitle', { title: track.title })
           }
-          hasTooltip={false}
+          tooltip={false}
           className={cn(
-            'justify-self-end transition-opacity',
+            'size-8 justify-self-end rounded-full transition-opacity',
             isLiked
               ? 'text-text'
-              : 'text-text-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100',
+              : 'text-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100',
           )}
           onClick={() => {
             favourites.toggle(track.id);
@@ -338,13 +340,13 @@ const TrackList = ({
           <KeepHeart isKept={isLiked} size={16} />
         </Button>
 
-        <span className="text-end text-sm tabular-nums text-text-muted">
+        <span className="text-end text-sm tabular-nums text-muted">
           {formatDuration(track.durationSeconds)}
         </span>
 
         <TrackMenu
           track={track}
-          className="opacity-0 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+          className="opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100"
           {...(onRemove === undefined
             ? {}
             : {
@@ -396,7 +398,7 @@ const TrackList = ({
         </div>
       ) : null}
 
-      <HoverHighlight rect={rect} radius="md" />
+      <HoverHighlight rect={rect} />
 
       {isLong ? (
         <VirtualGrid
@@ -423,7 +425,7 @@ const TrackList = ({
                 role="listitem"
                 data-highlight
                 className={cn(
-                  'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
+                  'group relative grid items-center gap-3 rounded-tile px-3 py-2',
                   SONG_SEPARATOR,
                   columns,
                 )}
@@ -469,7 +471,7 @@ const TrackList = ({
                     }
                   }}
                   className={cn(
-                    'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
+                    'group relative grid items-center gap-3 rounded-tile px-3 py-2',
                     SONG_SEPARATOR,
                     isDraggable ? 'cursor-grab active:cursor-grabbing' : '',
                     columns,

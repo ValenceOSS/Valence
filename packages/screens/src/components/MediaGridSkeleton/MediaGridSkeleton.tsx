@@ -1,5 +1,5 @@
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { cn } from '@ValenceUI/cn';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { leastCardWidth } from '@ValenceScreens/library/leastCardWidth';
 import type { MediaGridSkeletonProps } from './MediaGridSkeleton.types';
 
@@ -27,10 +27,10 @@ const MediaGridSkeleton = ({ size, shape, label }: MediaGridSkeletonProps) => (
       <div key={card} aria-hidden className="flex flex-col gap-2">
         <Skeleton
           shape="card"
-          className={cn('w-full', shape === 'poster' ? 'aspect-[2/3]' : 'aspect-video')}
+          className={cn('h-auto w-full', shape === 'poster' ? 'aspect-[2/3]' : 'aspect-video')}
         />
-        <Skeleton className="h-3.5 w-3/4" />
-        <Skeleton className="h-3 w-1/3" />
+        <Skeleton shape="text" className="w-3/4" />
+        <Skeleton shape="text" className="w-1/3" />
       </div>
     ))}
   </div>

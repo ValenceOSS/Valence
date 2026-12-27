@@ -4,14 +4,17 @@ import { albumNamed } from '@ValenceClient/requests/albumNamed';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import { useQuery } from '@tanstack/react-query';
 import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
-import { Callout } from '@ValenceUI/Callout';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { askForSong } from '@ValenceClient/requests/askForSong';
 import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
@@ -89,7 +92,7 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
 
       if (outcome.kind === 'asked') {
         reread();
-        notify.worked(say('common.titleIsRequested', { title: asked.title }));
+        worked(say('common.titleIsRequested', { title: asked.title }));
         close();
       } else if (outcome.kind === 'notAlone' && !isOnItsAlbum) {
         setIsNotAlone(true);
@@ -105,92 +108,104 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
   };
 
   return (
-    <Dialog label={heading} isOpen={song !== null} onClose={close}>
+    <Dialog
+      label={heading}
+      open={song !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+      focusFirst
+    >
       {song === null ? null : (
         <>
-          <DialogTitle
-            title={heading}
-            detail={say(
-              isSong ? 'common.titleByArtistIsMissing' : 'common.titleByArtistIsNotInYourLibrary',
-              { title: song.title, artist: song.artist },
-            )}
-          />
+          <DialogHeader>
+            <DialogTitle>{heading}</DialogTitle>
+            <DialogSubtitle>
+              {say(
+                isSong ? 'common.titleByArtistIsMissing' : 'common.titleByArtistIsNotInYourLibrary',
+                { title: song.title, artist: song.artist },
+              )}
+            </DialogSubtitle>
+          </DialogHeader>
 
-          <DialogContent className="flex flex-col gap-4">
-            {maySongs && !isOnItsAlbum ? (
-              <SegmentedRow
-                label={say('common.songsOrWholeAlbums')}
-                size="sm"
-                items={[
-                  { id: 'song', label: say('common.thisSong') },
-                  { id: 'album', label: say('common.wholeAlbum') },
-                ]}
-                value={choice}
-                onSelect={(id) => {
-                  setChoice(id === 'album' ? 'album' : 'song');
-                }}
-              />
-            ) : null}
+          <DialogContent>
+            <div className="flex flex-col gap-4">
+              {maySongs && !isOnItsAlbum ? (
+                <ToggleGroup
+                  label={say('common.songsOrWholeAlbums')}
+                  size="sm"
+                  value={choice}
+                  onValueChange={(id) => {
+                    setChoice(id === 'album' ? 'album' : 'song');
+                  }}
+                >
+                  <Toggle value="song">{say('common.thisSong')}</Toggle>
+                  <Toggle value="album">{say('common.wholeAlbum')}</Toggle>
+                </ToggleGroup>
+              ) : null}
 
-            {isSong ? (
-              <>
-                <p className="text-sm text-text-muted">
-                  {song.album === null
-                    ? say('common.requestsTitleOnItsOwn', { title: song.title })
-                    : say('common.requestsTitleOnItsOwnFiledWithAlbum', {
-                        title: song.title,
-                        album: song.album,
-                      })}
-                </p>
-                {refusal === null ? null : (
-                  <p role="alert" className="text-sm font-medium text-text">
-                    {refusal}
+              {isSong ? (
+                <>
+                  <p className="text-sm text-muted">
+                    {song.album === null
+                      ? say('common.requestsTitleOnItsOwn', { title: song.title })
+                      : say('common.requestsTitleOnItsOwnFiledWithAlbum', {
+                          title: song.title,
+                          album: song.album,
+                        })}
                   </p>
-                )}
-              </>
-            ) : (
-              <>
-                {isNotAlone ? (
-                  <Callout title={say('error.server.thatSongCannotBeFoundOnItsOwn')} />
-                ) : null}
-                {found.isError ? (
-                  <p role="alert" className="text-sm text-text-muted">
-                    {whySearchFailed(found.error)}
-                  </p>
-                ) : albums === undefined || named !== null ? (
-                  <Spinner
-                    size="sm"
-                    label={say('screens.missingSongDialog.lookingForItsAlbum')}
-                    isCentered
-                  />
-                ) : albums.length === 0 ? (
-                  <p className="text-sm text-text-muted">{say('common.noAlbumWasFoundForIt')}</p>
-                ) : (
-                  <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                    {albums.map((album) => (
-                      <li key={album.id}>
-                        <AskableMusicTile
-                          title={album}
-                          onAsk={(asking) => {
-                            close();
-                            go({ asking });
-                          }}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </>
-            )}
+                  {refusal === null ? null : (
+                    <p role="alert" className="text-sm font-medium text-text">
+                      {refusal}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <>
+                  {isNotAlone ? (
+                    <Alert title={say('error.server.thatSongCannotBeFoundOnItsOwn')} />
+                  ) : null}
+                  {found.isError ? (
+                    <p role="alert" className="text-sm text-muted">
+                      {whySearchFailed(found.error)}
+                    </p>
+                  ) : albums === undefined || named !== null ? (
+                    <Spinner
+                      size="sm"
+                      label={say('screens.missingSongDialog.lookingForItsAlbum')}
+                      center="area"
+                    />
+                  ) : albums.length === 0 ? (
+                    <p className="text-sm text-muted">{say('common.noAlbumWasFoundForIt')}</p>
+                  ) : (
+                    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                      {albums.map((album) => (
+                        <li key={album.id}>
+                          <AskableMusicTile
+                            title={album}
+                            onAsk={(asking) => {
+                              close();
+                              go({ asking });
+                            }}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              )}
+            </div>
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ onChoose: close }}
+            dismiss={{ label: say('common.cancel'), onChoose: close }}
             {...(isSong
               ? {
                   confirm: {
                     label: say('common.requestThisSong'),
-                    isLoading: isAsking,
+                    loading: isAsking,
                     onChoose: () => {
                       send(song);
                     },

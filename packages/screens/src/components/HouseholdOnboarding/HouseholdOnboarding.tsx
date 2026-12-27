@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Image as ImageIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { GlassPanel } from '@ValenceUI/GlassPanel';
-import { PageDots } from '@ValenceUI/PageDots';
-import { TabPanel } from '@ValenceUI/TabPanel';
-import { Tabs } from '@ValenceUI/Tabs';
-import { TextField } from '@ValenceUI/TextField';
-import { useTravelDirection } from '@ValenceUI/useTravelDirection';
+import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Stepper } from '@ValenceLabs/core/components/Stepper/Stepper';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { householdQueries } from '@ValenceClient/query/householdQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -34,12 +33,15 @@ import { say } from '@ValenceI18n/say';
 
 const STEPS = ['name', 'picture', 'people', 'passkey'] as const;
 
-const LABELS = [
-  say('common.name'),
-  say('common.picture'),
-  say('common.profiles'),
-  say('screens.householdOnboarding.passkey'),
-];
+const LABELS = {
+  name: say('common.name'),
+  picture: say('common.picture'),
+  people: say('common.profiles'),
+  passkey: say('screens.householdOnboarding.passkey'),
+};
+
+const TITLE =
+  'text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text';
 
 const SAYS = {
   name: say('screens.householdOnboarding.everybodyWhoWatchesHereSharesThis'),
@@ -92,7 +94,7 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
   const me = useQuery(profileQueries.watching());
   const standing = useSignInStanding();
 
-  const travel = useTravelDirection([...STEPS], step);
+  const prefersReducedMotion = useReducedMotionConfig();
   const at = STEPS.indexOf(step);
 
   const readEverybodyAgain = async (): Promise<void> => {
@@ -196,164 +198,181 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
   const profile = me.data ?? null;
 
   return (
-    <main className="relative flex min-h-svh flex-col items-center gap-8 overflow-hidden px-6 pb-16 pt-[max(4rem,14vh)]">
+    <main className="relative isolate flex min-h-svh flex-col px-[clamp(1.5rem,6vw,6rem)] pt-6 pb-[clamp(2.5rem,10vh,6rem)]">
       <WayInBackground splashscreen={asking.data?.splashscreen ?? null} />
 
-      <WayInMark name={name} isSmall />
+      <header className="flex min-h-11 items-center">
+        <WayInMark name={name} isSmall />
+      </header>
 
-      <GlassPanel
-        elevation="floating"
-        radius="large"
-        className="flex w-full max-w-md flex-col gap-6 p-8"
-      >
-        <header className="flex flex-col gap-2 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight text-text">
-            {say('server.email.composeLinkEmail.setUpYourAccount')}
-          </h1>
+      <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
+        <Stepper
+          label={say('screens.householdOnboarding.settingUp')}
+          steps={STEPS.map((value) => ({ value, label: LABELS[value] }))}
+          current={step}
+          shape="bar"
+          stepText={(number, total) => say('common.stepNumberOfTotal', { number, total })}
+          className="w-full"
+        />
 
-          <p className="text-sm leading-relaxed text-text-muted">
+        <header className="flex flex-col gap-3">
+          <h1 className={TITLE}>{say('server.email.composeLinkEmail.setUpYourAccount')}</h1>
+
+          <p className="text-base text-muted">
             {step === 'passkey' ? PASSKEY_SAYS[standing] : SAYS[step]}
           </p>
         </header>
 
-        <Tabs value={step} onValueChange={() => undefined} className="flex w-full flex-col">
-          <TabPanel value="name" travel={travel}>
-            <div className="flex flex-col gap-5">
-              <TextField
-                label={say('screens.accountArea.profileSettings.displayName')}
-                value={called}
-                onValueChange={setCalled}
-                description={say(
-                  'screens.householdOnboarding.yoursYourFamilysWhateverTheTelevision',
-                )}
-                hasFocusOnMount
-                {...(wrong === null ? {} : { error: wrong })}
-              />
-
-              <Button
-                variant="glossy"
-                size="lg"
-                className="w-full"
-                isLoading={isSaving}
-                onClick={() => {
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={step}
+            variants={revealVariants(prefersReducedMotion)}
+            initial="hidden"
+            animate="shown"
+            exit="gone"
+            transition={revealTransition(prefersReducedMotion)}
+            className="w-full"
+          >
+            {step === 'name' ? (
+              <form
+                noValidate
+                className="flex flex-col items-start gap-5"
+                onSubmit={(event) => {
+                  event.preventDefault();
                   void keepTheName();
                 }}
               >
-                {say('common.continue')}
-              </Button>
-            </div>
-          </TabPanel>
+                <Field
+                  label={say('screens.accountArea.profileSettings.displayName')}
+                  description={say(
+                    'screens.householdOnboarding.yoursYourFamilysWhateverTheTelevision',
+                  )}
+                  className="w-full"
+                  {...(wrong === null ? {} : { error: wrong })}
+                >
+                  <Input
+                    size="lg"
+                    shape="pill"
+                    autoFocus
+                    value={called}
+                    onValueChange={setCalled}
+                  />
+                </Field>
 
-          <TabPanel value="picture" travel={travel}>
-            <div className="flex flex-col items-center gap-5">
-              {profile === null ? null : (
-                <ProfileFace
-                  profile={{
-                    ...profile,
-                    name: called.trim() === '' ? profile.name : called.trim(),
-                    ...(face === null ? {} : { avatar: face.avatar, colour: face.colour }),
-                  }}
-                  pending={face?.photo ?? null}
-                  className="size-24 text-3xl"
-                />
-              )}
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  shape="pill"
+                  morph={false}
+                  loading={isSaving}
+                >
+                  {say('common.continue')}
+                </Button>
+              </form>
+            ) : null}
 
-              {wrong === null ? null : (
-                <p role="alert" className="text-center text-sm text-danger">
-                  {wrong}
-                </p>
-              )}
+            {step === 'picture' ? (
+              <div className="flex flex-col items-start gap-5">
+                {profile === null ? null : (
+                  <ProfileFace
+                    profile={{
+                      ...profile,
+                      name: called.trim() === '' ? profile.name : called.trim(),
+                      ...(face === null ? {} : { avatar: face.avatar, colour: face.colour }),
+                    }}
+                    pending={face?.photo ?? null}
+                    className="size-24 text-3xl"
+                  />
+                )}
 
-              <Button
-                variant="secondary"
-                size="lg"
-                className="w-full"
-                isLoading={isSaving}
-                disabled={profile === null}
-                onClick={() => {
-                  setIsEditingFace(true);
-                }}
-              >
-                <Icon of={ImageIcon} size={18} />
-                {face === null
-                  ? say('common.chooseAPicture')
-                  : say('screens.householdOnboarding.pickAnother')}
-              </Button>
+                {wrong === null ? null : (
+                  <p role="alert" className="text-sm font-medium text-error-ink">
+                    {wrong}
+                  </p>
+                )}
 
-              <Button
-                variant="glossy"
-                size="lg"
-                className="w-full"
-                disabled={isSaving}
-                onClick={() => {
-                  goTo('people');
-                }}
-              >
-                {face === null ? say('common.notNow') : say('common.continue')}
-              </Button>
-            </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    shape="pill"
+                    morph={false}
+                    icon={ImageIcon}
+                    loading={isSaving}
+                    disabled={profile === null}
+                    onClick={() => {
+                      setIsEditingFace(true);
+                    }}
+                  >
+                    {face === null
+                      ? say('common.chooseAPicture')
+                      : say('screens.householdOnboarding.pickAnother')}
+                  </Button>
 
-            {profile === null ? null : (
-              <FaceEditor
-                isOpen={isEditingFace}
-                onClose={() => {
-                  setIsEditingFace(false);
-                }}
-                profile={profile}
-                start={face ?? { avatar: profile.avatar, photo: null, colour: profile.colour }}
-                onUse={(choice) => {
-                  void keepTheFace(choice);
+                  <Button
+                    variant="glass"
+                    size="lg"
+                    shape="pill"
+                    morph={false}
+                    disabled={isSaving}
+                    onClick={() => {
+                      goTo('people');
+                    }}
+                  >
+                    {face === null ? say('common.notNow') : say('common.continue')}
+                  </Button>
+                </div>
+
+                {profile === null ? null : (
+                  <FaceEditor
+                    isOpen={isEditingFace}
+                    onClose={() => {
+                      setIsEditingFace(false);
+                    }}
+                    profile={profile}
+                    start={face ?? { avatar: profile.avatar, photo: null, colour: profile.colour }}
+                    onUse={(choice) => {
+                      void keepTheFace(choice);
+                    }}
+                  />
+                )}
+              </div>
+            ) : null}
+
+            {step === 'people' ? (
+              <PeopleStep
+                onDone={() => {
+                  goTo('passkey');
                 }}
               />
-            )}
-          </TabPanel>
+            ) : null}
 
-          <TabPanel value="people" travel={travel}>
-            <PeopleStep
-              onDone={() => {
-                goTo('passkey');
-              }}
-            />
-          </TabPanel>
+            {step === 'passkey' ? (
+              <PasskeyStep
+                isFinishing={isSaving}
+                onFinish={() => {
+                  void finish();
+                }}
+              />
+            ) : null}
+          </motion.div>
+        </AnimatePresence>
 
-          <TabPanel value="passkey" travel={travel}>
-            <PasskeyStep
-              isFinishing={isSaving}
-              onFinish={() => {
-                void finish();
-              }}
-            />
-          </TabPanel>
-        </Tabs>
-
-        <div className="flex flex-col items-center gap-3">
-          {at === 0 ? null : (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                goTo(STEPS[at - 1] ?? 'name');
-              }}
-            >
-              {say('common.back')}
-            </Button>
-          )}
-
-          <PageDots
-            count={STEPS.length}
-            selectedIndex={at}
-            labels={LABELS}
-            label={say('screens.householdOnboarding.settingUp')}
-            onSelect={(index) => {
-              const earlier = STEPS[index];
-
-              if (index < at && earlier !== undefined) {
-                goTo(earlier);
-              }
+        {at === 0 ? null : (
+          <Button
+            variant="ghost"
+            size="sm"
+            shape="pill"
+            morph={false}
+            onClick={() => {
+              goTo(STEPS[at - 1] ?? 'name');
             }}
-          />
-        </div>
-      </GlassPanel>
+          >
+            {say('common.back')}
+          </Button>
+        )}
+      </div>
     </main>
   );
 };

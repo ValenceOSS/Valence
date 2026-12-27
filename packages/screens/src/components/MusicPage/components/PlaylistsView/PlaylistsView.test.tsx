@@ -72,6 +72,34 @@ describe('PlaylistsView', () => {
     expect(within(yours).getByText('1 playlist')).toBeInTheDocument();
   });
 
+  it('narrows to the names that hold what is typed, playlists in folders too', async () => {
+    const folder = { id: FOLDER_ID, parentId: null, name: 'Workouts' };
+
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/playlists': { playlists: [PLAYLIST, { ...PLAYLIST, id: GYM_ID, name: 'Gym' }] },
+        '/api/playlist-folders': {
+          folders: [folder],
+          filed: [{ playlistId: GYM_ID, folderId: FOLDER_ID }],
+        },
+      }),
+    );
+
+    renderInAnAddress(<PlaylistsView />);
+
+    const yours = await screen.findByRole('region', { name: 'Playlists' });
+
+    await within(yours).findByRole('button', { name: /^Workouts/ });
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search playlists' }), 'gym');
+
+    expect(await within(yours).findByRole('button', { name: /^Gym/ })).toBeInTheDocument();
+    expect(
+      within(yours).queryByRole('button', { name: /^Sunday morning/ }),
+    ).not.toBeInTheDocument();
+    expect(within(yours).queryByRole('button', { name: /^Liked Songs/ })).not.toBeInTheDocument();
+  });
+
   it('makes a new folder', async () => {
     const answers = answerMusicRequests({
       '/api/playlist-folders': { folders: [], filed: [] },
@@ -81,7 +109,8 @@ describe('PlaylistsView', () => {
 
     renderInAnAddress(<PlaylistsView />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'New folder' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'New' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'New folder' }));
     await userEvent.type(await screen.findByLabelText('Name'), 'Workouts');
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -98,7 +127,8 @@ describe('PlaylistsView', () => {
 
     renderInAnAddress(<PlaylistsView />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'New playlist' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'New' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'New playlist' }));
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
   });
@@ -106,16 +136,19 @@ describe('PlaylistsView', () => {
   it('starts a new smart playlist, where the server can make one', async () => {
     vi.stubGlobal('fetch', answerMusicRequests({}));
 
-    renderInAnAddress(<PlaylistsView />);
+    const { unmount } = renderInAnAddress(<PlaylistsView />);
 
-    await screen.findByRole('button', { name: 'New playlist' });
+    await userEvent.click(await screen.findByRole('button', { name: 'New' }));
+    await screen.findByRole('menuitem', { name: 'New playlist' });
 
-    expect(screen.queryByRole('button', { name: 'New smart playlist' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: 'New smart playlist' })).not.toBeInTheDocument();
 
+    unmount();
     held.hasSmart = true;
     renderInAnAddress(<PlaylistsView />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'New smart playlist' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'New' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'New smart playlist' }));
 
     expect(await screen.findByRole('dialog', { name: 'New smart playlist' })).toBeInTheDocument();
     held.hasSmart = false;

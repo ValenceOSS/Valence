@@ -50,7 +50,7 @@ describe('LevelToggles', () => {
     draw({ levels: ['warn', 'error'] });
 
     expect(screen.getByRole('button', { name: /Errors/ })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: /Info/ })).not.toHaveAttribute('aria-pressed');
+    expect(screen.getByRole('button', { name: /Info/ })).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('still counts a level that is off, so switching it off does not make it look empty', () => {

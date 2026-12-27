@@ -1004,7 +1004,7 @@ describe('LibraryBrowser', () => {
 
       const rail = await screen.findByRole('region', { name: 'Films' });
 
-      expect(rail.querySelector('ul')).toHaveClass('[--rail-per:3]', 'lg:[--rail-per:6]');
+      expect(rail.closest('[data-cards]')).toHaveAttribute('data-cards', 'poster');
     });
 
     it('opens on a hero while it has watched nothing, and leaves Coming up off', async () => {

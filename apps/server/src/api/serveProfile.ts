@@ -150,6 +150,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
       showsSeasonalRows,
       skipsIntros,
       language,
+      look,
     } = context.req.valid('json');
 
     const answer = await asked.management.update(
@@ -166,6 +167,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
         ...(showsSeasonalRows === undefined ? {} : { showsSeasonalRows }),
         ...(skipsIntros === undefined ? {} : { skipsIntros }),
         ...(language === undefined ? {} : { language }),
+        ...(look === undefined ? {} : { look }),
       },
     );
 

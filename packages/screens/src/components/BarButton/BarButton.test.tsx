@@ -23,7 +23,10 @@ describe('BarButton', () => {
   it('says when the thing it stands for is on', () => {
     render(<BarButton label="Stop shuffling" glyph={ShuffleIcon} isLit onClick={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Stop shuffling' })).toHaveClass('text-text');
+    expect(screen.getByRole('button', { name: 'Stop shuffling' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   it('draws its solid twin while lit, and the outline otherwise', () => {
@@ -53,14 +56,6 @@ describe('BarButton', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Shuffle' }));
 
     expect(onClick).not.toHaveBeenCalled();
-  });
-
-  it('moves its icon when pointed at without losing its name', async () => {
-    render(<BarButton label="Queue" glyph={ShuffleIcon} onClick={vi.fn()} />);
-
-    await userEvent.hover(screen.getByRole('button', { name: 'Queue' }));
-
-    expect(screen.getByRole('button', { name: 'Queue' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

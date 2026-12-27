@@ -5,6 +5,8 @@ type ToggleGroupLook = {
   look?: 'segmented' | 'tools' | undefined;
   size?: 'xs' | 'sm' | 'md' | undefined;
   fill?: boolean | undefined;
+  tone?: 'card' | undefined;
+  shape?: 'rounded' | 'pill' | undefined;
   disabled?: boolean | undefined;
   className?: string | undefined;
   children: ReactNode;

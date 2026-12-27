@@ -22,6 +22,11 @@ const RequestsSolverSchema = z.object({
   failed: z.number().int().min(0),
   lastPassedAt: z.string().datetime().nullable(),
   lastFailedAt: z.string().datetime().nullable(),
+  lastFailedSite: z
+    .string()
+    .nullable()
+    .optional()
+    .describe('The site the last failure was on, or left out by a service too old to say.'),
   problem: SaidSchema.nullable(),
   startProblem: SaidSchema.nullable(),
 });
@@ -34,6 +39,7 @@ const SOLVER_NOT_USED: z.infer<typeof RequestsSolverSchema> = {
   failed: 0,
   lastPassedAt: null,
   lastFailedAt: null,
+  lastFailedSite: null,
   problem: null,
   startProblem: null,
 };

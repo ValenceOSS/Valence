@@ -30,4 +30,14 @@ describe('ListRow', () => {
     expect(container.firstElementChild?.className).not.toContain('flex-wrap');
     expect(screen.getByRole('group').className).not.toContain('justify-stretch');
   });
+
+  it('sets what says more about it beside its title, outside the name its controls take', () => {
+    render(
+      <ListRow title="Language" info={<span>i</span>}>
+        <button type="button">English</button>
+      </ListRow>,
+    );
+    expect(screen.getByText('Language').nextElementSibling).toHaveTextContent('i');
+    expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
+  });
 });

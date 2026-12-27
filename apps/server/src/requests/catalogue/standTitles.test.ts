@@ -25,6 +25,7 @@ const aLookup = (
     series: held('series'),
     episodesHeld: () => Promise.resolve(new Map<number, number>()),
     seriesFiles: () => Promise.resolve([]),
+    matchedSeasons: () => Promise.resolve(new Map()),
     heldTitles: () => Promise.resolve([]),
     titleFiles: () => Promise.resolve({ folder: null, files: [] }),
     elsewhere: () => Promise.resolve(new Map()),

@@ -38,7 +38,7 @@ describe('TwoFactorChallenge', () => {
     await actor.click(screen.getByRole('button', { name: 'Verify' }));
 
     expect(verifyTotp).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toHaveTextContent('6 digits');
+    expect(screen.getByText(/6 digits/)).toBeInTheDocument();
   });
 
   it('checks a valid code against the authenticator', async () => {
@@ -46,7 +46,6 @@ describe('TwoFactorChallenge', () => {
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123456');
-    await actor.click(screen.getByRole('button', { name: 'Verify' }));
 
     await waitFor(() => {
       expect(verifyTotp).toHaveBeenCalledWith('123456');
@@ -59,7 +58,6 @@ describe('TwoFactorChallenge', () => {
     render(<TwoFactorChallenge onVerified={onVerified} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123456');
-    await actor.click(screen.getByRole('button', { name: 'Verify' }));
 
     await waitFor(() => {
       expect(onVerified).toHaveBeenCalledOnce();
@@ -73,10 +71,22 @@ describe('TwoFactorChallenge', () => {
     render(<TwoFactorChallenge onVerified={onVerified} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123456');
+
+    expect(await screen.findByText(/isn’t valid/)).toBeInTheDocument();
+    expect(onVerified).not.toHaveBeenCalled();
+  });
+
+  it('goes on its own once the sixth digit is in, and only once', async () => {
+    const actor = userEvent.setup();
+    verifyTotp.mockResolvedValue(true);
+    render(<TwoFactorChallenge onVerified={vi.fn()} />);
+
+    await actor.type(screen.getByLabelText('Authenticator code'), '123456');
     await actor.click(screen.getByRole('button', { name: 'Verify' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('isn’t valid');
-    expect(onVerified).not.toHaveBeenCalled();
+    await waitFor(() => {
+      expect(verifyTotp).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('switches to backup codes', async () => {
@@ -137,8 +147,7 @@ describe('TwoFactorChallenge', () => {
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123456');
-    await actor.click(screen.getByRole('button', { name: 'Verify' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/Couldn’t reach the server/);
+    expect(await screen.findByText(/Couldn’t reach the server/)).toBeInTheDocument();
   });
 });

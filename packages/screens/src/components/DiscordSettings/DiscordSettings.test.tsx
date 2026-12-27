@@ -4,11 +4,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
-import { notify } from '@ValenceUI/notify';
 import { DiscordSettings } from './DiscordSettings';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ProfileChange } from '@ValenceClient/profiles/ProfileChange';
-import type * as Notify from '@ValenceUI/notify';
 
 type ProfileList = { profiles: ViewerProfile[]; chosenProfileId: string | null };
 
@@ -30,11 +28,9 @@ const buildInfo = vi.hoisted(() =>
 
 vi.mock('@ValenceClient/about/theBuildInfo', () => ({ theBuildInfo: buildInfo }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
+const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-  return { ...original, notify: { ...original.notify, failed: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 
 vi.mock(
   '@ValenceScreens/components/DiscordSettings/components/DiscordPreview/useDiscordSamples',
@@ -81,7 +77,7 @@ describe('DiscordSettings', () => {
     const shown = screen.getByRole('switch', { name: 'Show what I’m playing on Discord' });
 
     await waitFor(() => {
-      expect(shown).toBeEnabled();
+      expect(shown).not.toHaveAttribute('aria-disabled', 'true');
     });
 
     expect(shown).not.toBeChecked();
@@ -94,7 +90,9 @@ describe('DiscordSettings', () => {
 
     renderInAnAddress(<DiscordSettings />);
 
-    expect(screen.getByRole('switch', { name: 'Show what I’m playing on Discord' })).toBeDisabled();
+    expect(
+      screen.getByRole('switch', { name: 'Show what I’m playing on Discord' }),
+    ).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('shows the preview and every setting once the profile watching shows on Discord', async () => {
@@ -102,7 +100,7 @@ describe('DiscordSettings', () => {
 
     expect(await screen.findByText('Preview')).toBeInTheDocument();
     expect(screen.getByText('Status')).toBeInTheDocument();
-    expect(screen.getByText('While paused')).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'While paused' })).toBeInTheDocument();
   });
 
   it('keeps turning it on the moment the switch is pressed', async () => {
@@ -113,7 +111,7 @@ describe('DiscordSettings', () => {
     const shown = screen.getByRole('switch', { name: 'Show what I’m playing on Discord' });
 
     await waitFor(() => {
-      expect(shown).toBeEnabled();
+      expect(shown).not.toHaveAttribute('aria-disabled', 'true');
     });
     await userEvent.click(shown);
 

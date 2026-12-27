@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { NoticeCard } from '@ValenceUI/NoticeCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { StepTrail } from '@ValenceUI/StepTrail';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { NoticeCard } from '@ValenceScreens/components/NoticeCard/NoticeCard';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { StepTrail } from '@ValenceScreens/components/StepTrail/StepTrail';
 import { describeScanPhase } from '@ValenceScreens/components/AdminArea/describeScanPhase';
 import { describeQueueKind } from '@ValenceScreens/components/AdminArea/describeQueueKind';
 import { summariseProgress } from '@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress';
-import type { StepTrailStep } from '@ValenceUI/StepTrail.types';
+import type { StepTrailStep } from '@ValenceScreens/components/StepTrail/StepTrail.types';
 import type { WorkUnderWayProps } from './WorkUnderWay.types';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { say } from '@ValenceI18n/say';
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { sayCount } from '@ValenceI18n/sayCount';
@@ -123,7 +124,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: isStill ? 0 : 0.25, ease: 'easeOut' }}
-            className="pointer-events-none fixed inset-0 -z-10 bg-[color-mix(in_oklab,var(--frame-back)_35%,transparent)] backdrop-blur-md"
+            className="pointer-events-none fixed inset-0 -z-10 bg-[color-mix(in_oklab,var(--color-surface)_35%,transparent)] backdrop-blur-md"
           />
         ) : null}
       </AnimatePresence>
@@ -145,17 +146,16 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
                   layoutId="work-under-way"
                   className="pointer-events-auto"
                   transition={morph}
-                  style={{ borderRadius: 999 }}
                   initial={isStill ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
                   <Button
-                    variant="raised"
+                    variant="secondary"
                     size="xl"
-                    isPill
                     label={title}
-                    hasTooltip={false}
+                    aria-label={title}
+                    tooltip={false}
                     onClick={() => {
                       setIsPointedAt(false);
                       setIsTucked(false);
@@ -217,12 +217,15 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
                       setIsTucked(true);
                     }}
                   >
-                    <div className="valence-scrollbar max-h-[45vh] overflow-y-auto">
+                    <ScrollArea
+                      label={say('screens.adminArea.workUnderWay.whatValenceIsDoing')}
+                      maxHeight="45vh"
+                    >
                       <StepTrail
                         label={say('screens.adminArea.workUnderWay.whatValenceIsDoing')}
                         steps={steps}
                       />
-                    </div>
+                    </ScrollArea>
                   </NoticeCard>
                 </motion.div>
               )}

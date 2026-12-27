@@ -1,3 +1,4 @@
+import { ProfileLookSchema } from './ProfileLook';
 import { WayInMessageSchema } from './WayInMessage';
 import { z } from 'zod';
 import { LetterFontSchema, PLUS_JAKARTA_SANS_AS_STORED } from './LetterFont';
@@ -118,6 +119,7 @@ const ViewerProfileSchema = z.object({
   mayJoinParties: z.boolean().default(true),
   mayChangeSettings: z.boolean().default(true),
   needsAPin: z.boolean().optional(),
+  look: ProfileLookSchema.optional(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -133,6 +135,7 @@ const ViewerProfileRequestSchema = z.object({
   showsSeasonalRows: z.boolean().optional(),
   skipsIntros: z.boolean().optional(),
   language: SpokenLanguageSchema.nullable().optional(),
+  look: ProfileLookSchema.optional(),
 });
 
 const ViewerProfileListSchema = z.object({

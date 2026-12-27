@@ -14,7 +14,7 @@ import { LanguageRow } from './LanguageRow';
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList: vi.fn() }));
 vi.mock('@ValenceClient/profiles/useProfileChange', () => ({ useProfileChange: vi.fn() }));
 
@@ -37,15 +37,7 @@ const watching = (profile: ViewerProfile): void => {
  *
  * @returns The choice.
  */
-const ready = async (): Promise<HTMLElement> => {
-  const choice = screen.getByRole('button', { name: 'Language' });
-
-  await waitFor(() => {
-    expect(choice).toBeEnabled();
-  });
-
-  return choice;
-};
+const ready = (): Promise<HTMLElement> => screen.findByRole('combobox', { name: 'Language' });
 
 beforeEach(() => {
   notify.failed.mockReset();
@@ -68,7 +60,7 @@ describe('LanguageRow', () => {
     renderInAnAddress(<LanguageRow />);
 
     await user.click(await ready());
-    await user.click(await screen.findByRole('menuitemradio', { name: languageName('fr') }));
+    await user.click(await screen.findByRole('option', { name: languageName('fr') }));
 
     expect(change).toHaveBeenCalledWith({ language: 'fr' });
   });
@@ -84,7 +76,7 @@ describe('LanguageRow', () => {
     expect(choice).toHaveTextContent(languageName('fr'));
 
     await user.click(choice);
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Same as this device' }));
+    await user.click(await screen.findByRole('option', { name: 'Same as this device' }));
 
     expect(change).toHaveBeenCalledWith({ language: null });
   });
@@ -107,7 +99,7 @@ describe('LanguageRow', () => {
     renderInAnAddress(<LanguageRow onKept={onKept} />);
 
     await user.click(await ready());
-    await user.click(await screen.findByRole('menuitemradio', { name: languageName('fr') }));
+    await user.click(await screen.findByRole('option', { name: languageName('fr') }));
 
     await waitFor(() => {
       expect(onKept).toHaveBeenCalledTimes(1);
@@ -121,7 +113,7 @@ describe('LanguageRow', () => {
     renderInAnAddress(<LanguageRow />);
 
     await user.click(await ready());
-    await user.click(await screen.findByRole('menuitemradio', { name: languageName('fr') }));
+    await user.click(await screen.findByRole('option', { name: languageName('fr') }));
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith('Couldn’t save your changes.');

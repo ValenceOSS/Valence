@@ -4,6 +4,8 @@ import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { RequestsSolver } from '@ValenceContracts/schemas/Requests';
 import type { Solver } from '@ValenceRequests/solver/createSolver';
 
+type Failure = { at: number; problem: Said };
+
 type CreateSolverWatchOptions = {
   isRunning: () => boolean;
   runningFor: () => number;
@@ -11,11 +13,27 @@ type CreateSolverWatchOptions = {
   now?: () => number;
 };
 
+const FAILURE_COUNTS_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Puts what went wrong in words somebody can be shown.
+ *
+ * @param cause - What was thrown.
+ * @returns The problem.
+ */
+const problemOf = (cause: Error | string): Said =>
+  cause instanceof IndexerFailure
+    ? cause.said
+    : sayVerbatim(cause instanceof Error ? cause.message : cause);
+
 /**
  * Keeps the last word on the browser that gets past Cloudflare's check: whether it is running, how
  * many sites it has open, how its requests have gone since the service started, and why it last
  * failed to start. The browser opens only when a site asks for it and closes when none has for a
  * while, so not running is not a fault; failing to start is.
+ *
+ * A failure is kept for the site it was on, until that site gets through or a day has passed, so
+ * one site that keeps failing is still named while the others get through.
  *
  * @param isRunning - Whether the browser is up now.
  * @param runningFor - How long it has been up, in milliseconds.
@@ -32,8 +50,7 @@ const createSolverWatch = ({
   let passed = 0;
   let failed = 0;
   let lastPassedAt: number | null = null;
-  let lastFailedAt: number | null = null;
-  let problem: Said | null = null;
+  const failures = new Map<string, Failure>();
   let startProblem: Said | null = null;
 
   const starting =
@@ -46,10 +63,7 @@ const createSolverWatch = ({
 
         return browser;
       } catch (cause) {
-        startProblem =
-          cause instanceof IndexerFailure
-            ? cause.said
-            : sayVerbatim(cause instanceof Error ? cause.message : String(cause));
+        startProblem = problemOf(cause instanceof Error ? cause : String(cause));
 
         throw cause;
       }
@@ -57,28 +71,44 @@ const createSolverWatch = ({
 
   const watching = (solver: Solver): Solver => ({
     fetch: async (request, cookies, session) => {
+      const site = new URL(request.url).hostname;
+
       try {
         const solution = await solver.fetch(request, cookies, session);
 
         passed += 1;
         lastPassedAt = now();
+        failures.delete(site);
 
         return solution;
       } catch (cause) {
         failed += 1;
-        lastFailedAt = now();
-        problem =
-          cause instanceof IndexerFailure
-            ? cause.said
-            : sayVerbatim(cause instanceof Error ? cause.message : String(cause));
+        failures.delete(site);
+        failures.set(site, {
+          at: now(),
+          problem: problemOf(cause instanceof Error ? cause : String(cause)),
+        });
 
         throw cause;
       }
     },
   });
 
+  const lastFailure = (): (Failure & { site: string }) | null => {
+    for (const [site, { at }] of failures) {
+      if (now() - at > FAILURE_COUNTS_MS) {
+        failures.delete(site);
+      }
+    }
+
+    const last = [...failures].at(-1);
+
+    return last === undefined ? null : { site: last[0], ...last[1] };
+  };
+
   const current = (): RequestsSolver => {
     const running = isRunning();
+    const failure = lastFailure();
 
     return {
       isRunning: running,
@@ -87,8 +117,9 @@ const createSolverWatch = ({
       passed,
       failed,
       lastPassedAt: lastPassedAt === null ? null : new Date(lastPassedAt).toISOString(),
-      lastFailedAt: lastFailedAt === null ? null : new Date(lastFailedAt).toISOString(),
-      problem,
+      lastFailedAt: failure === null ? null : new Date(failure.at).toISOString(),
+      lastFailedSite: failure?.site ?? null,
+      problem: failure?.problem ?? null,
       startProblem,
     };
   };

@@ -15,6 +15,43 @@ const A_SOLUTION = {
   userAgent: 'Firefox',
 };
 
+const ELSEWHERE = { ...A_REQUEST, url: 'https://other.test/search?q=a' };
+
+const AN_HOUR = 60 * 60 * 1000;
+
+/**
+ * A watched solver that only fails on the sites given, with a clock that can be moved on.
+ *
+ * @returns The watch, its solver, the sites that fail, and what moves the clock.
+ */
+const aWatchedSolver = () => {
+  const failing = new Set<string>();
+  let at = NOW;
+  const watch = createSolverWatch({
+    isRunning: () => true,
+    runningFor: () => 60_000,
+    sites: () => 2,
+    now: () => at,
+  });
+  const solver = watch.watching({
+    fetch: ({ url }) =>
+      failing.has(new URL(url).hostname)
+        ? Promise.reject(new Error(`Timed out on ${new URL(url).hostname}`))
+        : Promise.resolve(A_SOLUTION),
+  });
+
+  return {
+    watch,
+    failing,
+    ask: async (request: typeof A_REQUEST) => {
+      await solver.fetch(request, {}, 'search').catch(() => null);
+    },
+    later: (ms: number) => {
+      at += ms;
+    },
+  };
+};
+
 /**
  * A watch over a browser that is up or not, as told.
  *
@@ -66,8 +103,72 @@ describe('createSolverWatch', () => {
     expect(watch.current()).toMatchObject({
       failed: 1,
       lastFailedAt: '2026-09-28T12:00:00.000Z',
+      lastFailedSite: 'site.test',
       problem: 'Timed out at the check',
     });
+  });
+
+  it('still names the site that fails while another gets through', async () => {
+    const { watch, failing, ask, later } = aWatchedSolver();
+
+    failing.add('site.test');
+    await ask(A_REQUEST);
+    later(60_000);
+    await ask(ELSEWHERE);
+
+    expect(watch.current()).toMatchObject({
+      lastPassedAt: '2026-09-28T12:01:00.000Z',
+      lastFailedAt: '2026-09-28T12:00:00.000Z',
+      lastFailedSite: 'site.test',
+      problem: 'Timed out on site.test',
+    });
+  });
+
+  it('forgets a site’s failure once that site gets through', async () => {
+    const { watch, failing, ask } = aWatchedSolver();
+
+    failing.add('site.test');
+    await ask(A_REQUEST);
+    failing.clear();
+    await ask(A_REQUEST);
+
+    expect(watch.current()).toMatchObject({
+      failed: 1,
+      lastFailedAt: null,
+      lastFailedSite: null,
+      problem: null,
+    });
+  });
+
+  it('names whichever site failed last, and goes back to the other when that one recovers', async () => {
+    const { watch, failing, ask, later } = aWatchedSolver();
+
+    failing.add('site.test').add('other.test');
+    await ask(A_REQUEST);
+    await ask(ELSEWHERE);
+    later(60_000);
+    await ask(A_REQUEST);
+
+    expect(watch.current().lastFailedSite).toBe('site.test');
+
+    failing.delete('site.test');
+    await ask(A_REQUEST);
+
+    expect(watch.current().lastFailedSite).toBe('other.test');
+  });
+
+  it('forgets a failure after a day', async () => {
+    const { watch, failing, ask, later } = aWatchedSolver();
+
+    failing.add('site.test');
+    await ask(A_REQUEST);
+    later(24 * AN_HOUR);
+
+    expect(watch.current().lastFailedSite).toBe('site.test');
+
+    later(1);
+
+    expect(watch.current().lastFailedSite).toBeNull();
   });
 
   it('keeps why the browser would not start, until it next does', async () => {

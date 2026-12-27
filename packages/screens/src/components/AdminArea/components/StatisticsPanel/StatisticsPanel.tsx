@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
-import { BarList } from '@ValenceUI/BarList';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DataTable } from '@ValenceUI/DataTable';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { FreshnessNote } from '@ValenceUI/FreshnessNote';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TimeBars } from '@ValenceUI/TimeBars';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import { BarList } from '@ValenceScreens/components/BarList/BarList';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { FreshnessNote } from '@ValenceScreens/components/FreshnessNote/FreshnessNote';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { BarChart } from '@ValenceLabs/graphs/components/BarChart/BarChart';
+import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { Statistics, StatisticsRange } from '@ValenceContracts/schemas/Statistics';
 import { DashboardRegion } from '@ValenceScreens/components/DashboardRegion/DashboardRegion';
 import { StatStrip } from '@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip';
@@ -26,8 +26,6 @@ import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import type { StatisticsPanelProps } from './StatisticsPanel.types';
 
 type ClientRow = Statistics['clients'][number];
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 const atNoon = (day: string) => Date.parse(`${day}T12:00:00Z`);
 
@@ -56,13 +54,14 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
         header: say('common.device'),
         accessorFn: (row) => row.client,
         cell: ({ row }) => (
-          <Tooltip label={row.original.client}>
-            <span className="block max-w-[min(22rem,50vw)] truncate font-medium text-text">
-              {row.original.client === ''
+          <TruncatedText
+            text={
+              row.original.client === ''
                 ? say('screens.adminArea.statisticsPanel.anUnknownDevice')
-                : row.original.client}
-            </span>
-          </Tooltip>
+                : row.original.client
+            }
+            className="block max-w-[min(22rem,50vw)] font-medium text-text"
+          />
         ),
       },
       {
@@ -104,16 +103,16 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
       </AdminPageActions>
 
       {asked.isLoadingError ? (
-        <CouldNotRead
-          said={say('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
-          isTryingAgain={asked.isFetching}
+        <ErrorState
+          title={say('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
+          tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
       ) : statistics === undefined ? (
         <Spinner
-          isCentered
+          center="area"
           size="sm"
           label={say('screens.adminArea.statisticsPanel.readingTheStatistics')}
         />
@@ -145,22 +144,16 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
               title={say('screens.adminArea.statisticsPanel.playsEachDay')}
               className="md:col-span-2"
             >
-              <TimeBars
+              <BarChart
                 label={say('screens.adminArea.statisticsPanel.playsEachDay')}
-                bars={statistics.days.map((day) => ({
-                  atMs: atNoon(day.day),
-                  values: { plays: day.plays },
+
+                data={statistics.days.map((day) => ({
+                  label: shortDay(atNoon(day.day)),
+
+                  value: day.plays,
                 }))}
-                series={[
-                  {
-                    key: 'plays',
-                    label: say('screens.importWizard.importReportView.plays'),
-                    colour: 'var(--color-accent)',
-                  },
-                ]}
-                bucketMs={DAY_MS}
-                hasLegend={false}
-                formatTick={shortDay}
+
+                tone="accent"
               />
             </DashboardRegion>
 
@@ -168,22 +161,16 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
               title={say('screens.adminArea.statisticsPanel.addedEachWeek')}
               className="md:col-span-2 lg:col-span-1"
             >
-              <TimeBars
+              <BarChart
                 label={say('screens.adminArea.statisticsPanel.addedEachWeek')}
-                bars={statistics.added.map((week) => ({
-                  atMs: atNoon(week.week),
-                  values: { items: week.items },
+
+                data={statistics.added.map((week) => ({
+                  label: shortDay(atNoon(week.week)),
+
+                  value: week.items,
                 }))}
-                series={[
-                  {
-                    key: 'items',
-                    label: say('screens.adminArea.statisticsPanel.titlesAdded'),
-                    colour: 'var(--color-success)',
-                  },
-                ]}
-                bucketMs={7 * DAY_MS}
-                hasLegend={false}
-                formatTick={shortDay}
+
+                tone="success"
               />
             </DashboardRegion>
 
@@ -256,9 +243,7 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
                 columns={clientColumns}
                 rows={[...statistics.clients]}
                 getRowId={(row) => row.client}
-                emptyMessage={say(
-                  'screens.adminArea.playbackModeShare.nothingWasPlayedInThisRange',
-                )}
+                empty={say('screens.adminArea.playbackModeShare.nothingWasPlayedInThisRange')}
               />
             </DashboardRegion>
           </div>

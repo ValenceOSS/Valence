@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { PLAY_FACE } from '@ValenceUI/tokens/PLAY_FACE';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
 import { ArtworkBackButton } from '@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton';
@@ -74,8 +73,19 @@ const MissingEpisodeDialog = ({
   ];
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={onClose} size="stage" edge={tint}>
-      <DialogContent className="p-3 sm:p-4">
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      size="stage"
+      className="[&_.v-dialog-scroll]:p-3 sm:[&_.v-dialog-scroll]:p-4"
+      edge={tint ?? undefined}
+    >
+      <DialogContent>
         <TintedGround tint={tint}>
           <DialogArrival>
             <TitleHero
@@ -118,9 +128,9 @@ const MissingEpisodeDialog = ({
                 {onTheWay !== null || onRequest === undefined ? null : (
                   <DialogHeadlinePart className="w-full sm:w-[21rem]">
                     <Button
-                      variant="confirm"
-                      size="none"
-                      className={`w-full ${PLAY_FACE}`}
+                      variant="primary"
+                      size="lg"
+                      className="w-full"
                       onClick={() => {
                         onClose();
                         onRequest();
@@ -140,8 +150,8 @@ const MissingEpisodeDialog = ({
                 </DialogHeadlinePart>
 
                 <DialogHeadlinePart className="flex flex-col items-start gap-2.5">
-                  <span className="text-base text-text-muted">{facts.join(' · ')}</span>
-                  <Badge size="sm">
+                  <span className="text-base text-muted">{facts.join(' · ')}</span>
+                  <Badge size="sm" soft>
                     {onTheWay === null
                       ? say('common.notInTheLibrary')
                       : nameEpisodeOnTheWay(onTheWay)}
@@ -158,7 +168,7 @@ const MissingEpisodeDialog = ({
               <DialogHeadlinePart className="flex flex-col gap-4 text-sm leading-relaxed">
                 {cast.length === 0 ? null : (
                   <p>
-                    <span className="text-text-muted">{say('common.cast')}: </span>
+                    <span className="text-muted">{say('common.cast')}: </span>
                     <span className="text-text">
                       {cast
                         .slice(0, 3)
@@ -170,7 +180,7 @@ const MissingEpisodeDialog = ({
 
                 {genres.length === 0 ? null : (
                   <p>
-                    <span className="text-text-muted">{say('common.genres')}: </span>
+                    <span className="text-muted">{say('common.genres')}: </span>
                     <span className="text-text">{genres.slice(0, 3).join(', ')}</span>
                   </p>
                 )}

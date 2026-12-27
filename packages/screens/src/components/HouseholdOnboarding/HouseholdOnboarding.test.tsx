@@ -287,7 +287,11 @@ describe('setting a household up', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Back' }));
 
-    expect(await screen.findByLabelText(/Display name/)).toBeVisible();
+    const field = await screen.findByLabelText(/Display name/);
+
+    await waitFor(() => {
+      expect(field).toBeVisible();
+    });
   });
 
   it('remembers a passkey passed by, so getting started does not ask again at once', async () => {

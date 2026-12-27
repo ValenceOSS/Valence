@@ -14,16 +14,16 @@ const renderWithClient = (ui: React.ReactElement) =>
   render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>);
 
 describe('PageProblem', () => {
-  it('says on the splash screen that the page stopped, rather than showing nothing at all', () => {
+  it('says on the splash screen that the page stopped, rather than showing nothing at all', async () => {
     renderWithClient(<PageProblem />);
 
-    expect(screen.getByRole('alert')).toHaveTextContent('This page stopped working');
+    expect(await screen.findByRole('alert')).toHaveTextContent('This page stopped working');
   });
 
-  it('says why, by what kind of failure it was', () => {
+  it('says why, by what kind of failure it was', async () => {
     renderWithClient(<PageProblem error={new Error('TypeError: Failed to fetch')} />);
 
-    const alert = screen.getByRole('alert');
+    const alert = await screen.findByRole('alert');
     expect(alert.textContent).toMatch(/Can[\u0027\u2019]t reach Valence/);
   });
 
@@ -35,8 +35,14 @@ describe('PageProblem', () => {
 
     renderWithClient(<PageProblem />);
 
-    await actor.click(screen.getByRole('button', { name: 'Try again' }));
+    await actor.click(await screen.findByRole('button', { name: 'Try again' }));
 
     expect(reload).toHaveBeenCalled();
+  });
+
+  it('says what kind of error stopped it as its code', async () => {
+    renderWithClient(<PageProblem error={new TypeError('x is undefined')} />);
+
+    expect(await screen.findByText('TypeError')).toBeInTheDocument();
   });
 });

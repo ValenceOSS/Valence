@@ -431,12 +431,12 @@ describe('ProfileGate', () => {
 
     await arrive();
     await actor.click(screen.getByRole('button', { name: /Marques/ }));
-    await actor.click(screen.getByRole('button', { name: 'Someone else' }));
+    await actor.click(screen.getByRole('button', { name: 'Change profile' }));
 
     expect(screen.getByText('Who’s watching?')).toBeInTheDocument();
   });
 
-  it('says in words how to go back, above the portrait', async () => {
+  it('says in words how to go back, beneath the name', async () => {
     const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
@@ -444,11 +444,11 @@ describe('ProfileGate', () => {
     await arrive();
     await actor.click(screen.getByRole('button', { name: /Marques/ }));
 
-    const back = screen.getByRole('button', { name: 'Someone else' });
+    const back = screen.getByRole('button', { name: 'Change profile' });
     const name = screen.getByRole('heading', { name: 'Marques' });
 
-    expect(back).toHaveTextContent('Someone else');
-    expect(back.compareDocumentPosition(name) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(back).toHaveTextContent('Change profile');
+    expect(back.compareDocumentPosition(name) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
 
   it('goes back on escape, which is what everybody tries', async () => {
@@ -463,46 +463,63 @@ describe('ProfileGate', () => {
     expect(screen.getByText('Who’s watching?')).toBeInTheDocument();
   });
 
-  it('lays the pages of a large household side by side, in a strip that settles on whole pages', async () => {
-    serverWith(many(15));
+  it('shows the household five faces at a time, with a dot for each page', async () => {
+    serverWith(many(12));
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
     await arrive();
 
-    const first = screen.getByRole('button', { name: /Person 1$/ }).closest('ul');
-    const second = screen.getByRole('button', { name: /Person 15/ }).closest('ul');
-
-    expect(first).not.toBe(second);
-    expect(first?.querySelectorAll('button')).toHaveLength(10);
-    expect(first).toHaveClass('snap-start', 'snap-always');
-    expect(first?.parentElement).toHaveClass('overflow-x-auto', 'snap-x', 'snap-mandatory');
+    expect(screen.getByRole('button', { name: /Person 5$/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Person 6$/ })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Show page 3' })).toBeInTheDocument();
   });
 
-  it('scrolls on a whole page with the arrow', async () => {
-    serverWith(many(15));
+  it('turns to the next five faces from its dots', async () => {
+    serverWith(many(12));
 
     const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
     await arrive();
+    await actor.click(screen.getByRole('button', { name: 'Show page 2' }));
 
-    const first = screen.getByRole('button', { name: /Person 1$/ }).closest('ul');
-    const strip = first?.parentElement;
-    const scrollTo = vi.fn();
+    expect(await screen.findByRole('button', { name: /Person 6$/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Person 1$/ })).toBeNull();
+  });
 
-    if (first !== null && strip !== null && strip !== undefined) {
-      Object.defineProperty(strip, 'scrollWidth', { configurable: true, value: 1600 });
-      Object.defineProperty(strip, 'clientWidth', { configurable: true, value: 800 });
-      Object.defineProperty(first, 'offsetWidth', { configurable: true, value: 800 });
-      strip.scrollTo = scrollTo;
-      fireEvent.scroll(strip);
-    }
+  it('turns the page on a sideways swipe of the trackpad', async () => {
+    serverWith(many(12));
 
-    await actor.click(screen.getByRole('button', { name: 'Next' }));
+    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
-    expect(scrollTo).toHaveBeenCalledWith({ left: 800, behavior: 'smooth' });
+    await arrive();
+    fireEvent.wheel(screen.getByRole('button', { name: /Person 1$/ }), { deltaX: 80, deltaY: 0 });
+
+    expect(await screen.findByRole('button', { name: /Person 6$/ })).toBeInTheDocument();
+  });
+
+  it('keeps the browser from going back a page on that swipe', async () => {
+    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
+
+    await arrive();
+
+    expect(document.documentElement.style.overscrollBehaviorX).toBe('none');
+  });
+
+  it('lights the ring of the face being pointed at and nobody else', async () => {
+    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
+
+    await arrive();
+    fireEvent.pointerEnter(screen.getByRole('button', { name: /Sam/ }));
+
+    expect(
+      screen.getByRole('button', { name: /Sam/ }).querySelector('[data-slot="face-tile-ring"]'),
+    ).toHaveAttribute('data-lit');
+    expect(
+      screen.getByRole('button', { name: /Marques/ }).querySelector('[data-slot="face-tile-ring"]'),
+    ).not.toHaveAttribute('data-lit');
   });
 
   it('does not offer paging to a household that fits', async () => {
@@ -510,7 +527,7 @@ describe('ProfileGate', () => {
 
     await arrive();
 
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
   });
 
   it('moves through the faces from the keyboard, for somebody holding a remote', async () => {
@@ -544,16 +561,6 @@ describe('ProfileGate', () => {
     });
   });
 
-  it('says which version is running, since somebody self-hosting wants to know', async () => {
-    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
-
-    await arrive();
-
-    await waitFor(() => {
-      expect(screen.getByText(/1\.4\.2/)).toBeInTheDocument();
-    });
-  });
-
   it('calls the instance whatever it is called', async () => {
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} name="The Cinema" />);
 
@@ -581,9 +588,7 @@ describe('signing in with a passkey instead of a password', () => {
   it('offers a passkey when the browser has them', async () => {
     await askedForAPassword();
 
-    expect(
-      await screen.findByRole('button', { name: /Use a passkey instead/ }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Passkey/ })).toBeInTheDocument();
   });
 
   it('offers nothing of the sort when the browser has none', async () => {
@@ -597,7 +602,7 @@ describe('signing in with a passkey instead of a password', () => {
     await arrive();
     await actor.click(screen.getByRole('button', { name: /Marques/ }));
 
-    expect(screen.queryByRole('button', { name: /Use a passkey instead/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Passkey/ })).not.toBeInTheDocument();
   });
 
   it('lets somebody in when the passkey is accepted', async () => {
@@ -612,7 +617,7 @@ describe('signing in with a passkey instead of a password', () => {
 
     await arrive();
     await actor.click(screen.getByRole('button', { name: /Marques/ }));
-    await actor.click(screen.getByRole('button', { name: /Use a passkey instead/ }));
+    await actor.click(screen.getByRole('button', { name: /Passkey/ }));
 
     await waitFor(() => {
       expect(onSignedIn).toHaveBeenCalled();
@@ -624,7 +629,7 @@ describe('signing in with a passkey instead of a password', () => {
 
     passkeyMock.mockResolvedValue({ kind: 'failed', reason: 'That key is not for this account.' });
 
-    await actor.click(screen.getByRole('button', { name: /Use a passkey instead/ }));
+    await actor.click(screen.getByRole('button', { name: /Passkey/ }));
 
     expect(await screen.findByText('That key is not for this account.')).toBeInTheDocument();
   });
@@ -641,7 +646,7 @@ describe('signing in with a passkey instead of a password', () => {
 
     await arrive();
     await actor.click(screen.getByRole('button', { name: /Marques/ }));
-    await actor.click(screen.getByRole('button', { name: /Use a passkey instead/ }));
+    await actor.click(screen.getByRole('button', { name: /Passkey/ }));
 
     await waitFor(() => {
       expect(passkeyMock).toHaveBeenCalled();
@@ -828,7 +833,7 @@ describe('choosing a theme before signing in', () => {
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
     await arrive();
 
-    expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Theme: System' })).toBeInTheDocument();
   });
 
   it('takes the theme somebody picks without making them sign in first', async () => {
@@ -836,7 +841,7 @@ describe('choosing a theme before signing in', () => {
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
     await arrive();
 
-    await actor.click(screen.getByRole('button', { name: 'Light' }));
+    await actor.click(screen.getByRole('button', { name: 'Theme: System' }));
 
     expect(chosenTheme()).toBe('light');
   });

@@ -1,11 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { notify } from '@ValenceUI/notify';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { chooseNotificationPreference } from '@ValenceClient/notifications/chooseNotificationPreference';
 import { notificationQueries } from '@ValenceClient/query/notificationQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -116,49 +116,48 @@ const NotificationKinds = ({ isDimmed = false }: NotificationKindsProps) => {
         });
       }
 
-      notify.failed(say('screens.accountArea.notificationKinds.couldNotSave'));
+      failed(say('screens.accountArea.notificationKinds.couldNotSave'));
     });
   };
 
   return (
-    <PanelCard title={say('screens.accountArea.notificationKinds.whatYouAreToldAbout')} isFlush>
+    <Card title={say('screens.accountArea.notificationKinds.whatYouAreToldAbout')}>
       {settings.isError ? (
-        <CouldNotRead
-          className="p-4"
-          said={say('common.thatCouldNotBeRead')}
+        <ErrorState
+          title={say('common.thatCouldNotBeRead')}
           onTryAgain={() => {
             void settings.refetch();
           }}
         />
       ) : settings.data === undefined ? (
         <Spinner
-          isCentered
+          center="area"
           label={say('screens.accountArea.notificationKinds.whatYouAreToldAbout')}
           size="sm"
         />
       ) : (
-        <SettingList isInset className={isDimmed ? 'opacity-50' : ''}>
+        <List className={isDimmed ? 'opacity-50' : ''}>
           {shown.map((kind) => {
             const chosen = settings.data.preferences.find((one) => one.event === kind.event);
             const isOn = chosen === undefined || chosen.inApp;
 
             return (
-              <SettingRow key={kind.event} title={kind.title} description={kind.detail}>
+              <ListRow key={kind.event} title={kind.title} description={kind.detail}>
                 <Switch
                   label={kind.title}
-                  isLabelHidden
-                  isOn={isOn}
+                  hideLabel
+                  checked={isOn}
                   disabled={isDimmed}
-                  onToggle={() => {
+                  onCheckedChange={() => {
                     choose(kind.event, !isOn);
                   }}
                 />
-              </SettingRow>
+              </ListRow>
             );
           })}
-        </SettingList>
+        </List>
       )}
-    </PanelCard>
+    </Card>
   );
 };
 

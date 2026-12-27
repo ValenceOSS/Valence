@@ -1,4 +1,4 @@
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useQuery } from '@tanstack/react-query';
 import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
@@ -6,8 +6,8 @@ import { motion } from 'motion/react';
 import { ApiKeyPanel } from '@ValenceScreens/components/ApiKeyPanel/ApiKeyPanel';
 import { AppPasswordsPanel } from '@ValenceScreens/components/AppPasswordsPanel/AppPasswordsPanel';
 import { HistoryPanel } from '@ValenceScreens/components/HistoryPanel/HistoryPanel';
-import { SettingList } from '@ValenceUI/SettingList';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { HouseholdProfiles } from '@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles';
 import { HiddenPanel } from '@ValenceScreens/components/AccountArea/components/HiddenPanel/HiddenPanel';
 import { HomeSettings } from '@ValenceScreens/components/AccountArea/components/HomeSettings/HomeSettings';
@@ -49,6 +49,7 @@ const NO_APP_PLUGINS: PluginContributions['apps'] = [];
  * @param user - Whose account it is.
  * @param panel - Which page is showing.
  * @param onChanged - Told when something changed, so the shell can read the account again.
+ * @param onCustomise - Opens where the profile is dressed up, from the pencil on its picture.
  * @param pluginPages - The account pages plugins add, each drawn from the plugin's own building
  *   blocks.
  * @param appPlugins - The plugins that answer apps outside Valence, which take app passwords.
@@ -57,6 +58,7 @@ const AccountArea = ({
   user,
   panel,
   onChanged,
+  onCustomise,
   pluginPages = NO_PAGES,
   appPlugins = NO_APP_PLUGINS,
 }: AccountAreaProps) => {
@@ -68,72 +70,75 @@ const AccountArea = ({
   const page =
     panel === 'profile' ? (
       <>
-        <PanelCard isFlush>
-          <SettingList isInset>
-            <IdentityRows onKept={onChanged} />
+        <Card padding="none">
+          <List inset>
+            <IdentityRows
+              onKept={onChanged}
+              {...(onCustomise === undefined ? {} : { onCustomise })}
+            />
 
             {isDemo ? null : <ProfileLockRow />}
-          </SettingList>
-        </PanelCard>
+          </List>
+        </Card>
 
         <ProfileNumbers />
 
         {isTheOwner ? (
-          <PanelCard
+          <Card
             title={say('common.signingIn')}
-            isFlush
             actions={
               <PanelCardInfo
                 label={say('common.aboutName', { name: say('common.signingIn') })}
                 detail={say('screens.accountArea.onlyAnAdministratorCanChangeYourUsername')}
               />
             }
+            padding="none"
           >
-            <SettingList isInset>
+            <List inset>
               <SignInRows user={user} />
-            </SettingList>
-          </PanelCard>
+            </List>
+          </Card>
         ) : (
-          <PanelCard isFlush>
-            <SettingList isInset>
-              <SettingRow
+          <Card padding="none">
+            <List inset>
+              <ListRow
                 title={
                   watching.isKids ? say('screens.accountArea.parentAccount') : say('common.account')
                 }
               >
-                <span className="truncate text-sm text-text-muted">{user.name}</span>
-              </SettingRow>
-            </SettingList>
-          </PanelCard>
+                <span className="truncate text-sm text-muted">{user.name}</span>
+              </ListRow>
+            </List>
+          </Card>
         )}
       </>
     ) : panel === 'appearance' ? (
       <>
-        <PanelCard title={say('screens.accountArea.forThisProfile')} isFlush>
-          <SettingList isInset>
+        <Card title={say('screens.accountArea.forThisProfile')} padding="none">
+          <List inset>
             <LanguageRow onKept={onChanged} />
-          </SettingList>
-        </PanelCard>
+          </List>
+        </Card>
 
-        <PanelCard title={say('common.onThisDevice')} isFlush>
-          <SettingList isInset>
+        <Card title={say('common.onThisDevice')} padding="none">
+          <List inset>
             <DeviceLookRows />
-          </SettingList>
-        </PanelCard>
+          </List>
+        </Card>
       </>
     ) : panel === 'watching' ? (
       <>
-        <PanelCard title={say('screens.accountArea.forThisProfile')} isFlush>
-          <SettingList isInset>
+        <Card title={say('screens.accountArea.forThisProfile')} padding="none">
+          <List inset>
             <WhileWatchingRows />
-          </SettingList>
-        </PanelCard>
+          </List>
+        </Card>
 
-        <PanelCard title={say('common.onThisDevice')} isFlush>
-          <SettingList isInset>
+        <Card title={say('common.onThisDevice')} padding="none">
+          <List inset>
             <DevicePlaybackRows />
-          </SettingList>
-        </PanelCard>
+          </List>
+        </Card>
       </>
     ) : panel === 'home' ? (
       <HomeSettings />
@@ -154,33 +159,33 @@ const AccountArea = ({
     ) : panel === 'links' ? (
       <SharePanel />
     ) : panel === 'history' ? (
-      <PanelCard title={say('common.history')} isFlush>
+      <Card>
         <HistoryPanel />
-      </PanelCard>
+      </Card>
     ) : panel === 'hidden' ? (
       <HiddenPanel />
     ) : panel === 'security' ? (
       <>
         {isDemo ? null : (
-          <PanelCard title={say('common.signingIn')} isFlush>
-            <SettingList isInset>
+          <Card title={say('common.signingIn')}>
+            <List>
               <FirstPassword onChanged={onChanged} />
 
               <TwoFactorSetup isEnabled={user.twoFactorEnabled === true} onChanged={onChanged} />
 
               <PasskeySetup onChanged={onChanged} />
-            </SettingList>
-          </PanelCard>
+            </List>
+          </Card>
         )}
 
-        <PanelCard title={say('screens.accountArea.aPIKeys')} isFlush>
+        <Card title={say('screens.accountArea.aPIKeys')}>
           <ApiKeyPanel />
-        </PanelCard>
+        </Card>
 
         {appPlugins.length === 0 ? null : (
-          <PanelCard title={say('screens.appPasswordsPanel.appPasswords')} isFlush>
+          <Card title={say('screens.appPasswordsPanel.appPasswords')}>
             <AppPasswordsPanel plugins={appPlugins} />
-          </PanelCard>
+          </Card>
         )}
       </>
     ) : pluginPage === undefined ? null : (

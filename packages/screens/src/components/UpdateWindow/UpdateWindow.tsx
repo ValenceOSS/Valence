@@ -1,5 +1,5 @@
-import { Logo } from '@ValenceUI/Logo';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { useAppliedTheme } from '@ValenceScreens/theme/useAppliedTheme';
 import type { UpdateWindowProps } from './UpdateWindow.types';
 import { say } from '@ValenceI18n/say';
@@ -33,12 +33,12 @@ const UpdateWindow = ({ step, version }: UpdateWindowProps) => {
         <div className="flex flex-col items-center gap-1.5 text-center">
           <span className="text-[0.9375rem] font-semibold leading-tight">{title}</span>
 
-          <span className="text-[0.8125rem] font-medium leading-tight text-text-muted tabular-nums">
+          <span className="text-[0.8125rem] font-medium leading-tight text-muted tabular-nums">
             {say('screens.adminPage.valenceVersion', { version })}
           </span>
         </div>
 
-        <ProgressBar label={title} value={null} isFull isThin />
+        <Progress label={title} value={null} full thin />
       </div>
     </main>
   );

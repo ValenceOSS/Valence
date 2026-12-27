@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { notify } from '@ValenceUI/notify';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
@@ -48,14 +48,14 @@ const ChildPlugins = ({ profile, accountId, onChanging }: ChildPluginsProps) => 
     if (refused === null) {
       await cache.invalidateQueries({ queryKey: profileQueries.key });
     } else {
-      notify.failed(refused);
+      failed(refused);
     }
 
     setChanging(null);
   };
 
   return plugins.data === undefined || plugins.data.length === 0 ? null : (
-    <PanelCard
+    <Card
       title={say('common.plugins')}
       actions={
         <PanelCardInfo
@@ -63,32 +63,32 @@ const ChildPlugins = ({ profile, accountId, onChanging }: ChildPluginsProps) => 
           detail={say('screens.householdProfiles.theseSayTheySuitChildren', { name })}
         />
       }
-      isFlush
+      padding="none"
     >
-      <SettingList isInset>
+      <List inset>
         {plugins.data.map((plugin) => {
           const isOn = changing?.id === plugin.id ? changing.isAllowed : plugin.isAllowed;
 
           return (
-            <SettingRow key={plugin.id} title={plugin.name} description={plugin.description}>
+            <ListRow key={plugin.id} title={plugin.name} description={plugin.description}>
               <Switch
                 label={say('screens.householdProfiles.letNameUsePlugin', {
                   name,
                   plugin: plugin.name,
                 })}
-                isLabelHidden
-                isOn={isOn}
-                onToggle={() => {
+                hideLabel
+                checked={isOn}
+                onCheckedChange={() => {
                   onChanging(() => {
                     void allow(plugin.id, !isOn);
                   });
                 }}
               />
-            </SettingRow>
+            </ListRow>
           );
         })}
-      </SettingList>
-    </PanelCard>
+      </List>
+    </Card>
   );
 };
 

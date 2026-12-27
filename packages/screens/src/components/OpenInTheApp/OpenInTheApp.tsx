@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { X } from '@keyline-icons/react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { linkIntoTheApp } from '@ValenceCore/functions/linkIntoTheApp';
 import { say } from '@ValenceI18n/say';
@@ -86,42 +86,44 @@ const OpenInTheApp = () => {
   return (
     <aside
       aria-label={say('screens.openInTheApp.openInTheValenceApp')}
-      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-50 flex items-center gap-3 rounded-xl bg-surface-raised p-3 ps-4 shadow-lg ring-1 ring-line"
+      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-50"
     >
-      <p className="min-w-0 flex-1 text-sm text-text">
-        {say('screens.openInTheApp.haveTheValenceApp')}
-      </p>
+      <Card look="raised" padding="sm">
+        <div className="flex items-center gap-3 ps-1">
+          <p className="min-w-0 flex-1 text-sm text-text">
+            {say('screens.openInTheApp.haveTheValenceApp')}
+          </p>
 
-      <Button
-        variant="glossy"
-        size="sm"
-        onClick={() => {
-          window.location.href = linkIntoTheApp(
-            {
-              televisionCode:
-                window.location.pathname === '/device'
-                  ? new URLSearchParams(window.location.search).get('user_code')
-                  : null,
-            },
-            window.location.origin,
-          );
-        }}
-      >
-        {say('screens.openInTheApp.openInTheApp')}
-      </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => {
+              window.location.href = linkIntoTheApp(
+                {
+                  televisionCode:
+                    window.location.pathname === '/device'
+                      ? new URLSearchParams(window.location.search).get('user_code')
+                      : null,
+                },
+                window.location.origin,
+              );
+            }}
+          >
+            {say('screens.openInTheApp.openInTheApp')}
+          </Button>
 
-      <Button
-        isIconOnly
-        variant="ghost"
-        size="sm"
-        label={say('common.notNow')}
-        onClick={() => {
-          rememberPutAway();
-          setIsPutAway(true);
-        }}
-      >
-        <Icon of={XIcon} size={16} />
-      </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            icon={X}
+            label={say('common.notNow')}
+            onClick={() => {
+              rememberPutAway();
+              setIsPutAway(true);
+            }}
+          />
+        </div>
+      </Card>
     </aside>
   );
 };

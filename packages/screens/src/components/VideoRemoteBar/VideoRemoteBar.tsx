@@ -1,8 +1,9 @@
 import { Tv as TvIcon } from '@keyline-icons/react';
 import { Pause as PauseIcon, Play as PlayIcon } from '@keyline-icons/react/fill';
 import { useVideoRemote } from '@ValenceClient/video/useVideoRemote';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { VideoRemoteBarProps } from './VideoRemoteBar.types';
 import { say } from '@ValenceI18n/say';
 
@@ -24,17 +25,18 @@ const VideoRemoteBar = ({ onOpen }: VideoRemoteBarProps) => {
 
   return (
     <div className="pointer-events-none fixed bottom-4 start-4 z-40 pb-[env(safe-area-inset-bottom,0px)]">
-      <div className="valence-card-shell pointer-events-auto">
-        <div className="valence-card-face valence-card-face--raised flex items-center gap-2 p-2 pe-3">
+      <Card look="raised" padding="none" className="pointer-events-auto">
+        <div className="flex items-center gap-2 p-2 pe-3">
           <Button
-            variant="bare"
-            size="none"
-            label={say('screens.videoRemoteBar.openTheRemoteForLabel', { label: device.label })}
-            hasTooltip={false}
-            className="flex min-w-0 items-center gap-2"
+            variant="plain"
+            aria-label={say('screens.videoRemoteBar.openTheRemoteForLabel', {
+              label: device.label,
+            })}
+            tooltip={false}
+            className="flex h-auto min-w-0 items-center gap-2 px-0"
             onClick={onOpen}
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-hover">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-wash">
               <Icon of={TvIcon} size={20} />
             </span>
 
@@ -42,7 +44,7 @@ const VideoRemoteBar = ({ onOpen }: VideoRemoteBarProps) => {
               <span className="max-w-44 truncate text-[0.8125rem] font-semibold text-text">
                 {watching?.title ?? say('common.starting')}
               </span>
-              <span className="max-w-44 truncate text-xs text-text-muted">
+              <span className="max-w-44 truncate text-xs text-muted">
                 {say('screens.videoRemoteBar.onLabel', { label: device.label })}
               </span>
             </span>
@@ -51,17 +53,15 @@ const VideoRemoteBar = ({ onOpen }: VideoRemoteBarProps) => {
           <Button
             variant="ghost"
             size="sm"
-            isIconOnly
+            icon={isPlaying ? PauseIcon : PlayIcon}
             label={isPlaying ? say('common.pause') : say('common.play')}
             disabled={watching === null}
             onClick={() => {
               send({ kind: isPlaying ? 'pause' : 'resume' });
             }}
-          >
-            <Icon of={isPlaying ? PauseIcon : PlayIcon} size={16} />
-          </Button>
+          />
         </div>
-      </div>
+      </Card>
     </div>
   );
 };

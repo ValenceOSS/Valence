@@ -424,10 +424,10 @@ describe('MediaDetailDialog', () => {
     expect(screen.getByRole('dialog', { name: 'Arrival' })).toBeInTheDocument();
   });
 
-  it('offers to play in the confirming button a dialog answers with', () => {
+  it('offers to play in the primary button a dialog answers with', () => {
     renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-[var(--color-confirm)]');
+    expect(screen.getByRole('button', { name: 'Play' })).toHaveAttribute('data-variant', 'primary');
   });
 
   it('asks for the full-size lettering, so a logo is not stretched soft across the artwork', () => {
@@ -531,7 +531,7 @@ describe('MediaDetailDialog', () => {
     detailMock.mockReturnValue(new Promise(() => undefined));
     renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
 
-    expect(document.querySelectorAll('.animate-pulse').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('[data-shape]').length).toBeGreaterThan(0);
   });
 
   it('says which episode this is when it is one', async () => {
@@ -1054,7 +1054,7 @@ describe('the extras a film carries', () => {
       expect(screen.getAllByText('Scoring the film').length).toBeGreaterThan(0);
     });
 
-    await userEvent.setup().click(screen.getByText('Scoring the film'));
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Scoring the film' }));
 
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ id: 'extra-1' }), 0);
   });

@@ -26,6 +26,7 @@ type SiteResponse = {
   url: string;
   redirectedTo: string | null;
   contentType: string | null;
+  retryAfter: string | null;
   body: string;
   bytes: Uint8Array;
 };
@@ -172,6 +173,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       url: solution.url,
       redirectedTo: solution.url === from ? null : solution.url,
       contentType,
+      retryAfter: solution.headers['retry-after'] ?? null,
       body: readText(solution.bytes, contentType, options.encoding),
       bytes: solution.bytes,
     };
@@ -239,6 +241,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
             url: current.url,
             redirectedTo: next,
             contentType: response.headers.get('content-type'),
+            retryAfter: response.headers.get('retry-after'),
             body: '',
             bytes: new Uint8Array(),
           };
@@ -272,6 +275,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
         url: current.url,
         redirectedTo: current.url === request.url ? null : current.url,
         contentType: response.headers.get('content-type'),
+        retryAfter: response.headers.get('retry-after'),
         body,
         bytes,
       };

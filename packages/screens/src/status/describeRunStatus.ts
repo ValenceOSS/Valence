@@ -1,4 +1,4 @@
-import type { BadgeTone } from '@ValenceUI/Badge.types';
+import type { StatusTone } from '@ValenceClient/status/StatusTone';
 import type { JobRunRecord } from '@ValenceContracts/schemas/JobRun';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
@@ -12,7 +12,7 @@ import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
  */
 const describeRunStatus = (
   run: Pick<JobRunRecord, 'status' | 'issueCount'>,
-): { label: string; tone: BadgeTone } => {
+): { label: string; tone: StatusTone } => {
   const issues = run.issueCount ?? 0;
 
   return run.status === 'completed' && issues > 0

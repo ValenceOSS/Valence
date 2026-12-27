@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import { Logo } from '@ValenceUI/Logo';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
 import { chartCoverUrl } from '@ValenceClient/music/chartCoverUrl';
 import { cityCoverUrl } from '@ValenceClient/music/cityCoverUrl';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';

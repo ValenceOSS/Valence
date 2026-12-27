@@ -112,7 +112,14 @@ describe('seasonsOfTitle', () => {
       },
       items: [aRequestItem({ season: 1, episode: 2, cour: 2, absolute: 2, state: 'wanted' })],
     });
-    const cours = seasonsOfTitle(request, [aFile(1, 1)], []);
+    const matchedTo = { title: 'Another Show', year: 2024 };
+    const cours = seasonsOfTitle(
+      request,
+      [aFile(1, 1)],
+      [{ season: 1, episodeCount: 1, firstAired: null, standing: 'library', matchedTo }],
+    );
+
+    expect(cours.map((one) => one.matchedTo)).toEqual([undefined, matchedTo, undefined]);
 
     expect(cours.map((one) => [one.season, one.name])).toEqual([
       [0, null],

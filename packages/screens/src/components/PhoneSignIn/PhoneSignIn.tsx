@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useSearch } from '@tanstack/react-router';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { handBackToThePhone } from '@ValenceClient/phone/handBackToThePhone';
 import { signedInOnThisPage } from '@ValenceScreens/phone/signedInOnThisPage';
@@ -55,56 +56,61 @@ const PhoneSignIn = ({ name }: PhoneSignInProps) => {
     void handBack(challenge);
   });
 
+  const asked = challenge ?? null;
+
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center gap-6 px-6 py-16">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-medium text-text">
+    <main className="relative isolate flex min-h-svh flex-col justify-end px-[clamp(1.5rem,6vw,6rem)] pt-16 pb-[clamp(2.5rem,10vh,6rem)]">
+      <WayInBackground />
+
+      <div className="flex w-full max-w-xl flex-col items-start gap-6">
+        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
           {say('screens.phoneSignIn.signInTheApp')}
         </h1>
 
-        <p className="text-sm text-text-muted">
+        <p className="max-w-md text-base text-muted">
           {whoName === null
             ? say('screens.phoneSignIn.theNameAppAskedToSignInAsYou', { name })
             : say('screens.phoneSignIn.theNameAppAskedToSignInAsWho', { name, who: whoName })}
         </p>
-      </header>
 
-      {challenge === undefined ? (
-        <p className="text-base text-text">{say('screens.phoneSignIn.thisPageIsOpenedByThe')}</p>
-      ) : standing === 'handed' ? (
-        <p className="text-base text-text">{say('screens.phoneSignIn.signedInBackToTheApp')}</p>
-      ) : standing === 'failed' ? (
-        <div className="flex flex-col gap-4">
-          <p className="text-base text-text">{say('screens.phoneSignIn.thatDidNotWorkTryAgain')}</p>
-
-          <Button
-            variant="glossy"
-            size="lg"
-            onClick={() => {
-              void handBack(challenge);
-            }}
-          >
-            {say('common.tryAgain')}
-          </Button>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-4">
-          <p className="text-base text-text">
-            {say('screens.phoneSignIn.onlyContinueIfYouOpenedThis')}
+        {asked === null ? (
+          <p className="max-w-md text-base text-text">
+            {say('screens.phoneSignIn.thisPageIsOpenedByThe')}
           </p>
+        ) : standing === 'handed' ? (
+          <p className="max-w-md text-base text-text">
+            {say('screens.phoneSignIn.signedInBackToTheApp')}
+          </p>
+        ) : (
+          <>
+            <p
+              role={standing === 'failed' ? 'alert' : undefined}
+              className={
+                standing === 'failed'
+                  ? 'max-w-md text-base font-medium text-error-ink'
+                  : 'max-w-md text-base text-text'
+              }
+            >
+              {standing === 'failed'
+                ? say('screens.phoneSignIn.thatDidNotWorkTryAgain')
+                : say('screens.phoneSignIn.onlyContinueIfYouOpenedThis')}
+            </p>
 
-          <Button
-            variant="glossy"
-            size="lg"
-            isLoading={standing === 'handing'}
-            onClick={() => {
-              void handBack(challenge);
-            }}
-          >
-            {say('common.continue')}
-          </Button>
-        </div>
-      )}
+            <Button
+              variant="primary"
+              size="lg"
+              shape="pill"
+              morph={false}
+              loading={standing === 'handing'}
+              onClick={() => {
+                void handBack(asked);
+              }}
+            >
+              {standing === 'failed' ? say('common.tryAgain') : say('common.continue')}
+            </Button>
+          </>
+        )}
+      </div>
     </main>
   );
 };

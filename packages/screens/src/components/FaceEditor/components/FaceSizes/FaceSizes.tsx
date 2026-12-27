@@ -1,3 +1,4 @@
+import { Section } from '@ValenceLabs/core/components/Section/Section';
 import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
 import type { FaceSizesProps } from './FaceSizes.types';
 import { say } from '@ValenceI18n/say';
@@ -17,22 +18,18 @@ const FaceSizes = ({ name, colour, avatar, source, pending }: FaceSizesProps) =>
   const face = { name, colour, avatar, source, pending };
 
   return (
-    <div className="flex w-full flex-col gap-2.5">
-      <p className="text-[0.65rem] font-medium text-text-muted">
-        {say('screens.adminArea.mediaTitlePage.showInTheApp')}
-      </p>
-
+    <Section title={say('screens.adminArea.mediaTitlePage.showInTheApp')}>
       <div className="flex items-center justify-center gap-8">
         <FaceCircle {...face} shape="tile" className="size-12 text-lg" />
 
-        <div className="flex items-center gap-2 rounded-full bg-subtle py-1 ps-1 pe-3">
+        <div className="flex items-center gap-2 rounded-full bg-wash py-1 ps-1 pe-3">
           <FaceCircle {...face} className="size-7 text-[0.65rem]" />
           <span className="max-w-24 truncate text-xs text-text">{name}</span>
         </div>
 
         <FaceCircle {...face} className="size-9 text-xs ring-2 ring-line" />
       </div>
-    </div>
+    </Section>
   );
 };
 

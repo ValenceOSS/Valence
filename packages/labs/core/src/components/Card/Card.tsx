@@ -39,7 +39,7 @@ const Card = ({
           {title === undefined ? null : (
             <h3
               id={heading}
-              className="v-card-title m-0 min-w-0 flex-[1_1_auto] truncate font-sans text-[14px] leading-5 font-semibold tracking-[0] [.v-card[data-look=shell]_&]:text-[13px] [.v-card[data-look=shell]_&]:font-medium [.v-card[data-look=shell]_&]:text-muted [.v-card[data-look=shell]_.v-card-head[data-tabbed]_&]:text-[15px] [.v-card[data-look=shell]_.v-card-head[data-tabbed]_&]:text-text [.v-card[data-compact]_&&]:text-[12px]"
+              className="v-card-title m-0 min-w-0 flex-[1_1_auto] truncate font-sans text-[14px] leading-5 font-semibold tracking-[0] [.v-card[data-look=shell]_&]:text-[13px] [.v-card[data-look=shell]_&]:font-medium [.v-card[data-look=shell]_&]:text-muted [.v-card[data-compact]_&&]:text-[12px]"
             >
               {title}
             </h3>

@@ -1,7 +1,7 @@
 import { leastCardWidth } from '@ValenceScreens/library/leastCardWidth';
 import { cardArtworkOf } from '@ValenceClient/library/cardArtworkOf';
 import { useArtworkWarming } from '@ValenceScreens/library/useArtworkWarming';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
 import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
 import { groupCopies } from '@ValenceScreens/library/groupCopies';

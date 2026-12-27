@@ -30,6 +30,21 @@ describe('DropdownItem', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it('marks the one in force among choices that go nowhere', async () => {
+    render(
+      <Menu>
+        <DropdownItem current>Sam</DropdownItem>
+        <DropdownItem>Alex</DropdownItem>
+      </Menu>,
+    );
+    await open();
+    expect(await screen.findByRole('menuitem', { name: 'Sam' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByRole('menuitem', { name: 'Alex' })).not.toHaveAttribute('aria-current');
+  });
+
   it('shows its shortcut', async () => {
     render(
       <Menu>
@@ -53,5 +68,27 @@ describe('DropdownItem', () => {
       'href',
       '/settings',
     );
+  });
+
+  it('leaves a plain click on an address to the app, so the page does not load again', async () => {
+    const onClick = vi.fn();
+    let followed = true;
+    render(
+      <Menu>
+        <DropdownItem href="/settings" onClick={onClick}>
+          Settings
+        </DropdownItem>
+      </Menu>,
+    );
+    await open();
+    const item = await screen.findByRole('menuitem', { name: 'Settings' });
+    const watch = (event: MouseEvent) => {
+      followed = !event.defaultPrevented;
+    };
+    document.addEventListener('click', watch);
+    await userEvent.click(item);
+    document.removeEventListener('click', watch);
+    expect(onClick).toHaveBeenCalled();
+    expect(followed).toBe(false);
   });
 });

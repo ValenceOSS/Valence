@@ -1,7 +1,6 @@
-import { ChevronRight as ChevronRightFilledIcon } from '@keyline-icons/react/fill';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { cn } from '@ValenceUI/cn';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { DashboardRegionProps } from './DashboardRegion.types';
 
 /**
@@ -35,9 +34,9 @@ const DashboardRegion = ({
   children,
   className,
 }: DashboardRegionProps) => (
-  <PanelCard
+  <Card
     title={title}
-    isFlush={isFlush}
+    {...(isFlush ? { padding: 'none' as const } : {})}
     className={cn('h-full min-w-0', className)}
     {...(actions !== undefined
       ? { actions }
@@ -45,25 +44,27 @@ const DashboardRegion = ({
         ? {}
         : {
             actions: (
-              <PanelCardAction
-                icon={actionIcon ?? ChevronRightFilledIcon}
+              <Button
+                variant="secondary"
+                size="xs"
+                icon={actionIcon}
+                loading={isActionBusy}
+                disabled={isActionBusy}
                 onClick={onAction}
-                isDisabled={isActionBusy}
-                isLoading={isActionBusy}
               >
                 {action}
-              </PanelCardAction>
+              </Button>
             ),
           })}
   >
     {fitsItsRow ? (
-      <div className="relative flex min-h-60 flex-1 flex-col lg:min-h-0">
+      <div className="relative flex h-full min-h-60 flex-col lg:min-h-0">
         <div className="flex min-h-0 flex-1 flex-col lg:absolute lg:inset-0">{children}</div>
       </div>
     ) : (
-      <div className="flex flex-1 flex-col">{children}</div>
+      <div className="flex h-full flex-col">{children}</div>
     )}
-  </PanelCard>
+  </Card>
 );
 
 DashboardRegion.displayName = 'DashboardRegion';

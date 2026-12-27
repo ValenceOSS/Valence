@@ -32,7 +32,8 @@ const show = (tone: ToastTone, message: string, notice: Notice = {}) => {
     priority: tone === 'failed' ? ('high' as const) : ('low' as const),
     data,
   };
-  if (notice.id !== undefined && live.has(notice.id)) {
+  const where = notice.where ?? 'page';
+  if (notice.id !== undefined && live.get(notice.id) === where) {
     manager.update(notice.id, options);
     return notice.id;
   }
@@ -44,7 +45,7 @@ const show = (tone: ToastTone, message: string, notice: Notice = {}) => {
       live.delete(id);
     },
   });
-  live.add(id);
+  live.set(id, where);
   return id;
 };
 

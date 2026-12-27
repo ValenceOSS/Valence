@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
@@ -52,15 +52,17 @@ const PeopleStep = ({ onDone }: PeopleStepProps) => {
       />
 
       {problem === null ? null : (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm font-medium text-error-ink">
           {problem}
         </p>
       )}
 
       <Button
-        variant="glossy"
+        variant="primary"
         size="lg"
-        className="w-full"
+        shape="pill"
+        morph={false}
+        className="self-start"
         disabled={!list.isSuccess}
         onClick={onDone}
       >

@@ -3,6 +3,7 @@ import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink
 import { fetchReleaseLink } from '@ValenceRequests/indexers/fetchReleaseLink';
 import type { ReleaseLink } from '@ValenceRequests/indexers/fetchReleaseLink';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
+import { pauseAskedFor } from '@ValenceRequests/indexers/pauseAskedFor';
 import { indexerEndpoint } from '@ValenceRequests/indexers/indexerEndpoint';
 import { readCapabilities } from '@ValenceRequests/indexers/readCapabilities';
 import { readIndexerXml } from '@ValenceRequests/indexers/readIndexerXml';
@@ -192,7 +193,11 @@ const createIndexerClient = ({
     }
 
     if (response.status === 429) {
-      throw new IndexerFailure(saying('requests.indexers.indexerClient.theIndexerSaysItHasBeen'));
+      throw new IndexerFailure(
+        saying('requests.indexers.indexerClient.theIndexerSaysItHasBeen'),
+        null,
+        pauseAskedFor(response.headers.get('retry-after'), Date.now()),
+      );
     }
 
     if (!response.ok) {

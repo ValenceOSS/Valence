@@ -1,4 +1,4 @@
-import { HoverCard } from '@ValenceUI/HoverCard';
+import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
 import type { AccelerationNoteProps } from './AccelerationNote.types';
 
 /**
@@ -18,10 +18,10 @@ const AccelerationNote = ({
   align = 'end',
   isBlock = false,
 }: AccelerationNoteProps) => (
-  <HoverCard
+  <PreviewCard
     side={side}
     align={align}
-    isBlock={isBlock}
+    block={isBlock}
     detail={
       <div className="flex max-w-xs flex-col gap-2 text-xs leading-relaxed">
         <p>{acceleration.detail}</p>
@@ -31,7 +31,7 @@ const AccelerationNote = ({
     }
   >
     <span className={isBlock ? 'block truncate' : undefined}>{acceleration.label}</span>
-  </HoverCard>
+  </PreviewCard>
 );
 
 AccelerationNote.displayName = 'AccelerationNote';

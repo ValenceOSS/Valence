@@ -47,7 +47,7 @@ describe('LibraryReachList', () => {
     expect(screen.getByText(say('common.thereAreNoLibrariesYet'))).toBeInTheDocument();
   });
 
-  it('makes each library one whole row that opens its menu, holding its name and reach', () => {
+  it('names each library and gives it one button that opens its menu, saying its reach', () => {
     render(
       <LibraryReachList
         shelves={[LIMITED, { ...SHELF, id: 'shows', name: 'Shows' }]}
@@ -59,9 +59,8 @@ describe('LibraryReachList', () => {
     const films = screen.getByRole('button', { name: rowName('Films') });
 
     expect(screen.getAllByRole('button')).toHaveLength(2);
-    expect(films).toHaveTextContent('Films');
+    expect(screen.getByText('Films')).toBeInTheDocument();
     expect(films).toHaveTextContent(describeCeiling(12));
-    expect(films).toHaveClass('w-full');
   });
 
   it('sets each linked server’s libraries apart under its name, after this server’s own', () => {
