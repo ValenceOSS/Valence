@@ -748,20 +748,35 @@ const createDatabaseMediaRefs = (
         itemKinds.length === 0
           ? Promise.resolve([])
           : items(
-              and(inArray(library.kind, itemKinds), answersSearch(mediaItem.title, query)),
+              and(
+                inArray(library.kind, itemKinds),
+                answersSearch(query, { copies: [mediaItem.searchTitle], shown: [mediaItem.title] }),
+              ),
               viewer,
             ),
         wanted.includes('series')
-          ? seriesRefs(answersSearch(series.title, query), viewer)
+          ? seriesRefs(
+              answersSearch(query, { copies: [series.searchTitle], shown: [series.title] }),
+              viewer,
+            )
           : Promise.resolve([]),
         wanted.includes('artist')
-          ? artistRefs(answersSearch(musicArtist.name, query), viewer)
+          ? artistRefs(
+              answersSearch(query, { copies: [musicArtist.searchName], shown: [musicArtist.name] }),
+              viewer,
+            )
           : Promise.resolve([]),
         wanted.includes('album')
-          ? albumRefs(answersSearch(musicAlbum.title, query), viewer)
+          ? albumRefs(
+              answersSearch(query, { copies: [musicAlbum.searchTitle], shown: [musicAlbum.title] }),
+              viewer,
+            )
           : Promise.resolve([]),
         wanted.includes('book')
-          ? bookRefs(answersSearch(book.title, query), viewer)
+          ? bookRefs(
+              answersSearch(query, { copies: [book.searchTitle], shown: [book.title] }),
+              viewer,
+            )
           : Promise.resolve([]),
       ]);
 

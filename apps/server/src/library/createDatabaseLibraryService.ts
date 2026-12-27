@@ -1,5 +1,6 @@
-import { searchPatternOf } from '@ValenceCore/functions/searchPatternOf';
-import { matchesPattern } from '@ValenceDatabase/matchesPattern';
+import { searchCopyOf } from '#dialect/searchCopyOf';
+import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
+import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
 import { answersSearch } from '@ValenceServer/library/answersSearch';
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
 import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
@@ -282,17 +283,11 @@ const LIBRARY_COLUMNS = {
  * @param search - What was typed.
  * @returns The condition to add to the query.
  */
-const matchesSearch = (search: string) => {
-  const member = jsonObjectElements(mediaItem.castMembers, 'member', { name: 'text' });
-
-  return or(
-    answersSearch(mediaItem.title, search),
-    answersSearch(mediaItem.seriesTitle, search),
-    answersSearch(mediaItem.overview, search),
-    answersSearch(mediaItem.tagline, search),
-    sql`(select count(*) from ${member.rows} where ${answersSearch(member.field('name'), search)}) > 0`,
-  );
-};
+const matchesSearch = (search: string) =>
+  answersSearch(search, {
+    copies: [mediaItem.searchTitle, mediaItem.searchSeriesTitle, mediaItem.searchDetails],
+    shown: [mediaItem.title, mediaItem.seriesTitle, mediaItem.overview, mediaItem.tagline],
+  });
 
 type ReadAgainOutcome = {
   mediaIds: string[];
@@ -348,20 +343,31 @@ const UP_NEXT_LOOKS_BACK_MS = 365 * 24 * 60 * 60 * 1000;
  * @returns The rank, as a value the query can order by.
  */
 const searchRank = (search: string) => {
-  const pattern = searchPatternOf(search);
-  const names = [mediaItem.title, mediaItem.seriesTitle];
+  const typed = searchFormsOf(search);
 
-  if (pattern === null) {
-    return sql<number>`case when ${or(...names.map((name) => answersSearch(name, search)))} then 3 else 4 end`;
+  if (typed.joined === '') {
+    return sql<number>`case when ${answersSearch(search, {
+      copies: [],
+      shown: [mediaItem.title, mediaItem.seriesTitle],
+    })} then 3 else 4 end`;
   }
 
-  const any = (how: string) => or(...names.map((name) => matchesPattern(name, how)));
+  const { between } = SEARCH_PUNCTUATION;
+  const forms = [...new Set([typed.parted, typed.joined])].map(likeLiterally);
+  const any = (patternOf: (form: string) => string) =>
+    or(
+      ...forms.flatMap((form) =>
+        [mediaItem.searchTitle, mediaItem.searchSeriesTitle].map((copy) =>
+          like(copy, `%${patternOf(form)}%`),
+        ),
+      ),
+    );
 
   return sql<number>`case
-    when ${any(pattern.whole)} then 0
-    when ${any(pattern.starts)} then 1
-    when ${any(pattern.startsAWord)} then 2
-    when ${any(pattern.holds)} then 3
+    when ${any((form) => `${between}${form}${between}`)} then 0
+    when ${any((form) => `${between}${form}`)} then 1
+    when ${any((form) => ` ${form}`)} then 2
+    when ${any((form) => form)} then 3
     else 4
   end`;
 };
@@ -2478,7 +2484,11 @@ const createDatabaseLibraryService = ({
         .where(
           and(
             isNotNull(member.field('personId')),
-            answersSearch(member.field('name'), search),
+            answersSearch(search, { copies: [mediaItem.searchDetails], shown: [] }),
+            answersSearch(search, {
+              copies: [searchCopyOf(sql`${member.field('name')}`)],
+              shown: [member.field('name')],
+            }),
             isNull(mediaItem.extraKind),
             isNull(mediaItem.parentId),
             isNotATrack(db),

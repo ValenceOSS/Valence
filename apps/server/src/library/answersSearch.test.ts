@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { user } from '#dialect/Schema';
+import { library, series } from '#dialect/Schema';
 import { answersSearch } from './answersSearch';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 
@@ -26,9 +26,10 @@ let db: AnyValenceDatabase;
 
 beforeAll(async () => {
   db = await aMigratedDatabase();
+  await db.insert(library).values({ id: 'shows', name: 'Shows', kind: 'shows', path: '/shows' });
   await db
-    .insert(user)
-    .values(NAMES.map((name, at) => ({ id: `u${at}`, name, email: `${at}@example.com` })));
+    .insert(series)
+    .values(NAMES.map((title, at) => ({ id: `s${at}`, libraryId: 'shows', key: `${at}`, title })));
 }, 60_000);
 
 describe('answersSearch', () => {
@@ -61,18 +62,21 @@ describe('answersSearch', () => {
     ['nobody', []],
   ])('finds what "%s" names', async (typed, expected) => {
     const found = await db
-      .select({ name: user.name })
-      .from(user)
-      .where(answersSearch(user.name, typed));
+      .select({ name: series.title })
+      .from(series)
+      .where(answersSearch(typed, { copies: [series.searchTitle], shown: [series.title] }));
 
     expect(found.map((row) => row.name)).toEqual(expected);
   });
 
   it('reads a long name and a long search', async () => {
-    const long = `${'A sentence that goes on. '.repeat(10)}`;
+    const long = `${'A sentence that goes on. '.repeat(100)}`;
 
     await expect(
-      db.select({ id: user.id }).from(user).where(answersSearch(user.name, long)),
+      db
+        .select({ id: series.id })
+        .from(series)
+        .where(answersSearch(long, { copies: [series.searchTitle], shown: [series.title] })),
     ).resolves.toEqual([]);
   });
 });

@@ -1,5 +1,5 @@
 import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
-import { searchPatternOf } from '@ValenceCore/functions/searchPatternOf';
+import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
 
 const EXACT = 0;
 
@@ -10,6 +10,24 @@ const WORD_STARTS = 2;
 const CONTAINS = 3;
 
 const ELSEWHERE = 4;
+
+/**
+ * How well one form of a name answers the same form of what was typed.
+ *
+ * @param held - The name.
+ * @param wanted - What was typed.
+ * @returns The rank.
+ */
+const rankOfForm = (held: string, wanted: string): number =>
+  held === wanted
+    ? EXACT
+    : held.startsWith(wanted)
+      ? STARTS
+      : held.includes(` ${wanted}`)
+        ? WORD_STARTS
+        : held.includes(wanted)
+          ? CONTAINS
+          : ELSEWHERE;
 
 /**
  * How well a title answers a search, as a rank where lower is better: the title is exactly what was
@@ -24,29 +42,25 @@ const ELSEWHERE = 4;
  */
 const searchRankOf = (names: readonly (string | null | undefined)[], search: string): number => {
   const said = names.filter((name) => name !== null && name !== undefined);
-  const pattern = searchPatternOf(search);
+  const wanted = searchFormsOf(search);
 
-  if (pattern === null) {
+  if (wanted.joined === '') {
     return search.trim() !== '' && said.some((name) => holdsSearch(name, search))
       ? CONTAINS
       : ELSEWHERE;
   }
 
-  const isAnsweredBy = (how: string): boolean => {
-    const asked = new RegExp(how, 'u');
+  return Math.min(
+    ELSEWHERE,
+    ...said.map((name) => {
+      const held = searchFormsOf(name);
 
-    return said.some((name) => asked.test(name));
-  };
-
-  return isAnsweredBy(pattern.whole)
-    ? EXACT
-    : isAnsweredBy(pattern.starts)
-      ? STARTS
-      : isAnsweredBy(pattern.startsAWord)
-        ? WORD_STARTS
-        : isAnsweredBy(pattern.holds)
-          ? CONTAINS
-          : ELSEWHERE;
+      return Math.min(
+        rankOfForm(held.parted, wanted.parted),
+        rankOfForm(held.joined, wanted.joined),
+      );
+    }),
+  );
 };
 
 export { searchRankOf };

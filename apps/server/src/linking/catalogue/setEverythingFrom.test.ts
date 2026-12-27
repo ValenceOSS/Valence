@@ -4,11 +4,14 @@ import { series } from '#dialect/Schema';
 import { setEverythingFrom } from './setEverythingFrom';
 
 describe('setEverythingFrom', () => {
-  it('changes every column but the key to what was just written', () => {
+  it('changes every column but the key, and any the database works out, to what was just written', () => {
     const set = setEverythingFrom(series, ['id']);
-    const columns = Object.keys(getTableColumns(series));
+    const columns = Object.entries(getTableColumns(series))
+      .filter(([, column]) => column.generated === undefined)
+      .map(([name]) => name);
 
     expect(Object.keys(set).sort()).toEqual(columns.filter((name) => name !== 'id').sort());
+    expect(Object.keys(set)).not.toContain('searchTitle');
     expect(Object.values(set).every((value) => value instanceof SQL)).toBe(true);
   });
 

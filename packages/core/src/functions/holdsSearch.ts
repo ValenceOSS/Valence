@@ -1,4 +1,4 @@
-import { searchPatternOf } from '@ValenceCore/functions/searchPatternOf';
+import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
 
 /**
  * Whether a name holds what was typed, whatever the case, accents or punctuation of either. Typing
@@ -9,11 +9,15 @@ import { searchPatternOf } from '@ValenceCore/functions/searchPatternOf';
  * @returns Whether it holds it, or true where nothing was typed.
  */
 const holdsSearch = (name: string, search: string): boolean => {
-  const pattern = searchPatternOf(search);
+  const wanted = searchFormsOf(search);
 
-  return pattern === null
-    ? name.includes(search.trim())
-    : new RegExp(pattern.holds, 'u').test(name);
+  if (wanted.joined === '') {
+    return name.includes(search.trim());
+  }
+
+  const held = searchFormsOf(name);
+
+  return held.parted.includes(wanted.parted) || held.joined.includes(wanted.joined);
 };
 
 export { holdsSearch };

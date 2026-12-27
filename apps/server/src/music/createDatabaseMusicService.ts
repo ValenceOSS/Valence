@@ -683,8 +683,8 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         typed === ''
           ? undefined
           : or(
-              answersSearch(mediaItem.title, typed),
-              answersSearch(musicAlbum.title, typed),
+              answersSearch(typed, { copies: [mediaItem.searchTitle], shown: [mediaItem.title] }),
+              answersSearch(typed, { copies: [musicAlbum.searchTitle], shown: [musicAlbum.title] }),
               exists(
                 db
                   .select({ one: sql`1` })
@@ -693,7 +693,10 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
                   .where(
                     and(
                       eq(musicTrackArtist.mediaItemId, mediaItem.id),
-                      answersSearch(musicArtist.name, typed),
+                      answersSearch(typed, {
+                        copies: [musicArtist.searchName],
+                        shown: [musicArtist.name],
+                      }),
                     ),
                   ),
               ),
@@ -911,19 +914,22 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
       const [tracks, albums, artists] = await Promise.all([
         tracksWhere(
           viewer,
-          answersSearch(mediaItem.title, typed),
+          answersSearch(typed, { copies: [mediaItem.searchTitle], shown: [mediaItem.title] }),
           [asc(sql`length(${mediaItem.title})`), asc(mediaItem.title)],
           SEARCH_LIMIT,
         ),
         albumsWhere(
           viewer,
-          answersSearch(musicAlbum.title, typed),
+          answersSearch(typed, { copies: [musicAlbum.searchTitle], shown: [musicAlbum.title] }),
           [asc(sql`length(${musicAlbum.title})`)],
           SEARCH_LIMIT,
         ),
         artistsWhere(
           viewer,
-          and(isAnAct, answersSearch(musicArtist.name, typed)),
+          and(
+            isAnAct,
+            answersSearch(typed, { copies: [musicArtist.searchName], shown: [musicArtist.name] }),
+          ),
           [asc(sql`length(${musicArtist.name})`)],
           SEARCH_LIMIT,
         ),
