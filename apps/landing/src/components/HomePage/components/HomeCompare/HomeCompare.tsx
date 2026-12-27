@@ -63,7 +63,8 @@ const MARKS = {
  * with Valence's column tinted in its blue and the features gathered under headings that open and
  * close, the first open to begin with. Each mark says whether a server has the feature built in,
  * partly, paid for or through a plugin, not at all, or does not say, named again on hover, each licence shown as a badge, with the version of each server
- * compared under its name and a key beneath.
+ * compared under its name and a key beneath. On a narrow screen every column is squeezed to fit, the
+ * versions left out and the key written in words, so nothing has to be scrolled sideways.
  */
 const HomeCompare = () => {
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set(['cost']));
@@ -99,10 +100,10 @@ const HomeCompare = () => {
 
         <div className="overflow-x-auto">
           <TooltipScope>
-            <table className="w-full min-w-[44rem] border-collapse text-base">
+            <table className="w-full table-fixed border-collapse text-base md:table-auto">
               <thead>
                 <tr>
-                  <th scope="col" className="py-2 pe-4 text-start">
+                  <th scope="col" className="w-[34%] py-2 pe-2 text-start md:w-auto md:pe-4">
                     <span className="sr-only">Feature</span>
                   </th>
                   {SERVERS.map((server, index) => (
@@ -110,15 +111,15 @@ const HomeCompare = () => {
                       key={server.name}
                       scope="col"
                       className={cn(
-                        'w-[12%] px-4 py-4 text-start font-semibold',
+                        'px-0.5 py-3 text-center font-semibold md:w-[12%] md:px-4 md:py-4 md:text-start',
                         index === 0 ? 'rounded-t-lg bg-accent/15 text-accent' : 'text-text-muted',
                       )}
                     >
-                      <span className="flex items-center gap-2 text-lg">
+                      <span className="flex flex-col items-center gap-1 text-[0.6875rem] md:flex-row md:gap-2 md:text-lg">
                         <BrandGlyph of={server.mark} size={18} />
                         {server.name}
                       </span>
-                      <span className="block font-mono text-xs font-normal opacity-70">
+                      <span className="hidden font-mono text-xs font-normal opacity-70 md:block">
                         {server.version}
                       </span>
                     </th>
@@ -173,7 +174,7 @@ const HomeCompare = () => {
                           <th scope="row" className="p-0 text-start font-normal text-text-muted">
                             <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
                               <div className="min-h-0 overflow-hidden">
-                                <div className="py-3.5 pe-4 ps-6">
+                                <div className="py-3.5 pe-2 text-sm md:pe-4 md:ps-6 md:text-base">
                                   {row.feature}
                                   {'note' in row ? (
                                     <Button
@@ -206,7 +207,7 @@ const HomeCompare = () => {
                               >
                                 <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
                                   <div className="min-h-0 overflow-hidden">
-                                    <div className="flex items-center px-4 py-3.5">
+                                    <div className="flex flex-col items-center gap-1 py-3.5 md:flex-row md:gap-2 md:px-4">
                                       <Tooltip label={shown.said}>
                                         <span
                                           className={cn(
@@ -226,7 +227,7 @@ const HomeCompare = () => {
                                           tone={index === 0 ? 'accent' : 'quiet'}
                                           size="sm"
                                           icon={FileCheckIcon}
-                                          className="ms-2"
+                                          className="max-md:h-auto max-md:bg-transparent max-md:p-0 max-md:text-[0.625rem] max-md:[&_svg]:hidden"
                                         >
                                           {row.asides[index]}
                                         </Badge>
@@ -247,15 +248,33 @@ const HomeCompare = () => {
           </TooltipScope>
         </div>
 
+        <ul className="flex flex-col gap-2 text-sm text-text-muted md:hidden">
+          {Object.values(MARKS).map((mark) => (
+            <li key={mark.said} className="flex items-center gap-2">
+              <span className={cn('inline-flex', mark.tone)}>
+                <Icon of={mark.icon} size={16} />
+              </span>
+              {mark.said}
+            </li>
+          ))}
+        </ul>
+
         <div className="flex flex-wrap items-center gap-1 text-sm text-text-muted">
           {Object.values(MARKS).map((mark) => (
-            <Button key={mark.said} variant="subtle" size="sm" isIconOnly label={mark.said}>
+            <Button
+              key={mark.said}
+              variant="subtle"
+              size="sm"
+              isIconOnly
+              label={mark.said}
+              className="max-md:hidden"
+            >
               <span className={cn('inline-flex', mark.tone)}>
                 <Icon of={mark.icon} size={14} />
               </span>
             </Button>
           ))}
-          <span className="ms-3">From each server’s own docs, December 2026.</span>
+          <span className="md:ms-3">From each server’s own docs, December 2026.</span>
         </div>
       </div>
     </section>

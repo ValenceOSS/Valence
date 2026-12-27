@@ -49,7 +49,7 @@ const STAR_COUNT_FORMAT = new Intl.NumberFormat('en', {
 const FILLED_AT_PX = 80;
 
 const ON_HERO =
-  '[--color-text:var(--color-on-scrim)] [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_74%,transparent)] [--surface-hover:color-mix(in_oklab,white_14%,transparent)] [--surface-active:color-mix(in_oklab,white_22%,transparent)]';
+  '[--color-text:var(--color-on-scrim)] [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_74%,transparent)] [--surface-hover:color-mix(in_oklab,white_14%,transparent)] [--surface-active:color-mix(in_oklab,white_22%,transparent)] [--color-confirm:white] [--color-confirm-hover:var(--color-white-hover)] [--color-on-confirm:var(--color-on-white)]';
 
 const OPEN_INTENT_MS = 70;
 
