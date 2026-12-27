@@ -95,6 +95,7 @@ describe('DitherGradient', () => {
     const { unmount } = render(<DitherGradient isShown />);
 
     unmount();
+    see(true);
 
     expect(drawnOver(1000)).toBe(0);
   });

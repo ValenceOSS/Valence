@@ -106,6 +106,7 @@ const LINK = 'relative z-10 text-[0.9375rem] font-medium';
  * @param tools - What the site sets at the far end of the bar before the source and the Discord.
  * @param isShown - Whether it has faded in.
  * @param hasSpacer - Whether it holds its own height in the page beneath it.
+ * @param isOverHero - Whether the page opens on the blues, which the bar is set light against until it fills in.
  */
 const SiteNav = ({
   here,
@@ -116,6 +117,7 @@ const SiteNav = ({
   tools,
   isShown = true,
   hasSpacer = false,
+  isOverHero = true,
 }: SiteNavProps) => {
   const isStill = useReducedMotionConfig() === true;
   const [openId, setOpenIdNow] = useState<string | null>(null);
@@ -252,7 +254,7 @@ const SiteNav = ({
             <div
               className={cn(
                 'flex h-16 items-center gap-4 px-5',
-                isScrolled || isMenuOpen ? undefined : ON_HERO,
+                isOverHero && !isScrolled && !isMenuOpen ? ON_HERO : undefined,
               )}
             >
               <NavLink

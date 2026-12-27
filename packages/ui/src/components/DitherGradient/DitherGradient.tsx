@@ -153,7 +153,7 @@ const DitherGradient = ({
     const sight = new IntersectionObserver((entries) => {
       cancelAnimationFrame(frame);
 
-      if (entries.at(-1)?.isIntersecting === true) {
+      if (!isGone && entries.at(-1)?.isIntersecting === true) {
         frame = requestAnimationFrame(draw);
       }
     });

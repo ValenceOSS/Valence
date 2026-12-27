@@ -115,7 +115,7 @@ const HomeCompare = () => {
                         index === 0 ? 'rounded-t-lg bg-accent/15 text-accent' : 'text-text-muted',
                       )}
                     >
-                      <span className="flex flex-col items-center gap-1 text-[0.6875rem] md:flex-row md:gap-2 md:text-lg">
+                      <span className="flex flex-col items-center gap-1 text-[0.5625rem] min-[22.5rem]:text-[0.6875rem] md:flex-row md:gap-2 md:text-lg">
                         <BrandGlyph of={server.mark} size={18} />
                         {server.name}
                       </span>
