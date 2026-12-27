@@ -151,6 +151,8 @@ import { createOrphanedEdits } from '@ValenceServer/metadata/createOrphanedEdits
 import { findCandidates } from '@ValenceServer/metadata/findCandidates';
 import { createTitleMetadataService } from '@ValenceServer/metadata/createTitleMetadataService';
 import { seasonSourcesOfFile } from '@ValenceServer/library/seasonSourcesOfFile';
+import { createDatabaseHeldSeasonMatches } from '@ValenceServer/requests/seasonMatches/createDatabaseHeldSeasonMatches';
+import { outlivedSeasonMatches } from '@ValenceServer/requests/seasonMatches/outlivedSeasonMatches';
 import { existsSync, readFileSync } from 'node:fs';
 import { arch, cpus, platform, release, totalmem } from 'node:os';
 import { mkdir, readdir, readFile, rm, stat, unlink, utimes, writeFile } from 'node:fs/promises';
@@ -6137,6 +6139,34 @@ const heldEpisodes = createDatabaseHeldEpisodes(db);
 
 const arrivalLookup = createDatabaseCatalogueLookup(db);
 
+const heldSeasonMatches = createDatabaseHeldSeasonMatches(db);
+
+/**
+ * Forgets what a season was matched to once requests for the show itself have replaced every file
+ * it was said of, and reads those files again as the show's own episodes.
+ *
+ * @param requests - Every request.
+ */
+const forgetOutlivedSeasonMatches = async (requests: readonly MediaRequest[]): Promise<void> => {
+  const outlived = await outlivedSeasonMatches({
+    matches: await heldSeasonMatches(),
+    requests,
+    originsOf: async (paths) => {
+      const answer = await requestsClient?.filedOrigins(paths);
+
+      return answer?.kind === 'answered' ? answer.value : {};
+    },
+  });
+
+  for (const mediaId of outlived) {
+    await libraryService.chooseSeasonSource?.(mediaId, null);
+    log.info(
+      'requests',
+      `forgot what a season was matched to, since requests replaced its files: ${mediaId}`,
+    );
+  }
+};
+
 /**
  * Looks in the libraries for everything requested and still awaited, and marks what is there now
  * as arrived — so whatever a connected app imported, somebody put there by hand or another server
@@ -6173,6 +6203,8 @@ const matchArrivedRequests = async (): Promise<void> => {
       await tellOfVersion(arrived.value.request, version, arrivals.mediaId);
     }
   }
+
+  await forgetOutlivedSeasonMatches(listed.value);
 };
 
 const libraryHolds = createDatabaseLibraryHolds(db);

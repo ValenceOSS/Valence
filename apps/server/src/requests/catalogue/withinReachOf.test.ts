@@ -16,6 +16,7 @@ const aLookup = (): CatalogueLookup => ({
   series: () => Promise.resolve(new Map([['1399', 'series-they-are-refused']])),
   episodesHeld: () => Promise.resolve(new Map()),
   seriesFiles: () => Promise.resolve([]),
+  matchedSeasons: () => Promise.resolve(new Map()),
   heldTitles: () => Promise.resolve([]),
   titleFiles: () => Promise.resolve({ folder: null, files: [] }),
   elsewhere: () =>

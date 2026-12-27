@@ -46,6 +46,20 @@ describe('SeasonList', () => {
     expect(screen.getByText('Failed')).toBeInTheDocument();
   });
 
+  it('says which show a matched season’s files are from', () => {
+    const [first] = SEASONS;
+
+    render(
+      <SeasonList
+        seasons={
+          first === undefined ? [] : [{ ...first, matchedTo: { title: 'The Revival', year: 2024 } }]
+        }
+      />,
+    );
+
+    expect(screen.getByText('Files are from The Revival (2024)')).toBeInTheDocument();
+  });
+
   it("lists an anime's cours by name, with where each falls", async () => {
     const user = userEvent.setup();
 

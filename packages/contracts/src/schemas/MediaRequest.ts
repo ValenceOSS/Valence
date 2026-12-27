@@ -549,6 +549,7 @@ const CatalogueSeasonSchema = z.object({
   firstAired: CalendarDateSchema.nullable(),
   standing: SeasonStandingSchema.default('askable'),
   posterUrl: z.string().nullish(),
+  matchedTo: z.object({ title: z.string(), year: z.number().int().nullable() }).nullish(),
 });
 
 const MusicCatalogueHitSchema = z.object({

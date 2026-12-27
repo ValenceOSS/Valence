@@ -6,6 +6,7 @@ import { aLiveProgramme } from '@ValenceClient/testing/aLiveProgramme';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { LiveGuide } from '@ValenceTv/screens/LiveGuide/LiveGuide';
+import { startInsideAHalfHour } from '@ValenceTv/testing/startInsideAHalfHour';
 import type { LiveGuide as LiveGuideData } from '@ValenceContracts/schemas/LiveTv';
 
 const mockFocused = jest.fn<void, [string | undefined]>();
@@ -114,11 +115,15 @@ const restAMoment = () =>
   });
 
 describe('LiveGuide', () => {
+  let putTheClockBack: () => void;
+
   beforeEach(() => {
+    putTheClockBack = startInsideAHalfHour();
     jest.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
   });
 
   afterEach(() => {
+    putTheClockBack();
     jest.restoreAllMocks();
     mockRemote.clear();
   });

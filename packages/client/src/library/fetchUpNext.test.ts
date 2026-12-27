@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { artworkRevisions } from './artworkRevisions';
 import { fetchUpNext } from './fetchUpNext';
 
 const fetchMock = vi.fn();
@@ -46,6 +47,23 @@ describe('fetchUpNext', () => {
       [AN_EPISODE.id, '2026-10-02T00:00:00.000Z'],
     ]);
     expect(fetchMock).toHaveBeenCalledWith('/api/up-next', expect.anything());
+  });
+
+  it('learns which revision of each episode’s artwork to ask for', async () => {
+    fetchMock.mockResolvedValue(
+      said({
+        episodes: [
+          {
+            episode: { ...AN_EPISODE, artworkRevision: 42 },
+            lastWatchedAt: '2026-10-02T00:00:00.000Z',
+          },
+        ],
+      }),
+    );
+
+    await fetchUpNext();
+
+    expect(artworkRevisions.of(AN_EPISODE.id)).toBe(42);
   });
 
   it('fails where the server would not answer', async () => {

@@ -3,6 +3,7 @@ import { bookHasSomethingStillThere } from '@ValenceServer/visibility/bookHasSom
 import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
 import { artistHasSomethingStillThere } from '@ValenceServer/visibility/artistHasSomethingStillThere';
 import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
+import { isSeasonHeld } from '@ValenceServer/library/isSeasonHeld';
 import { isStillThere } from '@ValenceServer/visibility/isStillThere';
 import { hasSomethingStillThere } from '@ValenceServer/visibility/hasSomethingStillThere';
 import { concatenated } from '@ValenceDatabase/concatenated';
@@ -15,6 +16,7 @@ import {
   musicAlbum,
   musicArtist,
   musicTrack,
+  seasonSource,
   series,
 } from '#dialect/Schema';
 import { qualityOfTracks } from '@ValenceServer/requests/catalogue/qualityOfTracks';
@@ -162,6 +164,21 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
     return rows.flatMap(({ season, episode, ...rest }) =>
       season === null || episode === null ? [] : [{ ...rest, season, episode }],
     );
+  },
+
+  matchedSeasons: async (tmdbId) => {
+    const rows = await db
+      .select({
+        season: seasonSource.seasonNumber,
+        title: seasonSource.title,
+        year: seasonSource.year,
+      })
+      .from(seasonSource)
+      .innerJoin(series, eq(series.id, seasonSource.seriesId))
+      .innerJoin(library, eq(library.id, series.libraryId))
+      .where(and(eq(series.externalId, tmdbId), heldOnThisServer(), isSeasonHeld(db)));
+
+    return new Map(rows.map(({ season, ...show }) => [season, show]));
   },
 
   heldTitles: createDatabaseHeldTitles(db),
