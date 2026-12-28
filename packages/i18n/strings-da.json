@@ -41902,14 +41902,19 @@
     "context": "On the first-run setup page: under the heading of the first step."
   },
   {
-    "handler": "screens.setupWizard.welcomeStep.printedInTheServerLog",
-    "text": "Valence skrev den i sin log, da den startede, så kun den, der kører serveren, kan opsætte den.",
-    "context": "On the first-run setup page: the description under the setup code field on the first step."
+    "handler": "screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks",
+    "text": "Valence viser den i sin log og laver en ny, hver gang den starter, så kun den nyeste virker.",
+    "context": "On the first-run setup page: the description under the setup code field on the first step. “It” is the setup code."
   },
   {
     "handler": "screens.setupWizard.welcomeStep.setupCode",
     "text": "Opsætningskode",
     "context": "On the first-run setup page: the label of the field for the code the server printed in its log."
+  },
+  {
+    "handler": "screens.setupWizard.welcomeStep.showTheSetupCode",
+    "text": "Vis opsætningskoden",
+    "context": "On the first-run setup page: the title over a command to copy, which shows the setup code when it is run in a terminal."
   },
   {
     "handler": "screens.shareArea.askWhoeverSentItForA",

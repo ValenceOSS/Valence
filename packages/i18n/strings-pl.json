@@ -44026,14 +44026,19 @@
     "context": "On the first-run setup page: under the heading of the first step."
   },
   {
-    "handler": "screens.setupWizard.welcomeStep.printedInTheServerLog",
-    "text": "Valence wypisał go w logu przy starcie, więc konfigurować może tylko ten, kto uruchamia serwer.",
-    "context": "On the first-run setup page: the description under the setup code field on the first step."
+    "handler": "screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks",
+    "text": "Valence pokazuje go w logu i tworzy nowy przy każdym starcie, więc działa tylko najnowszy.",
+    "context": "On the first-run setup page: the description under the setup code field on the first step. “It” is the setup code."
   },
   {
     "handler": "screens.setupWizard.welcomeStep.setupCode",
     "text": "Kod konfiguracji",
     "context": "On the first-run setup page: the label of the field for the code the server printed in its log."
+  },
+  {
+    "handler": "screens.setupWizard.welcomeStep.showTheSetupCode",
+    "text": "Pokaż kod konfiguracji",
+    "context": "On the first-run setup page: the title over a command to copy, which shows the setup code when it is run in a terminal."
   },
   {
     "handler": "screens.shareArea.askWhoeverSentItForA",

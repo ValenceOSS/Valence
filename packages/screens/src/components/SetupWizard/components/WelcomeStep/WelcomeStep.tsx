@@ -8,6 +8,8 @@ import { TextField } from '@ValenceUI/TextField';
 import { popArrival } from '@ValenceUI/animations/reveal';
 import { say } from '@ValenceI18n/say';
 import { languageChoices } from '@ValenceClient/language/languageChoices';
+import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
+import { DOCKER_COMMANDS } from '@ValenceScreens/admin/DOCKER_COMMANDS';
 import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
 import { PosterDrift } from './components/PosterDrift/PosterDrift';
 import type { WelcomeStepProps } from './WelcomeStep.types';
@@ -16,9 +18,8 @@ const BUTTON_LEAD = 0.45;
 
 /**
  * The first step of setup: that nobody has an account here yet, what the next few minutes ask, the
- * language the server speaks to everybody who does not choose their own, the code from the server's
- * log that shows whoever is setting it up runs it, and the shelves waiting to
- * be filled.
+ * language the server speaks to everybody who does not choose their own, the code that shows whoever
+ * is setting it up runs it with the command that shows it, and the shelves waiting to be filled.
  *
  * @param language - The language chosen, or the choice to follow each device.
  * @param onLanguageChange - Told when another is chosen.
@@ -79,9 +80,15 @@ const WelcomeStep = ({
           onValueChange={onSetupCodeChange}
           autoComplete="off"
           hasFocusOnMount
-          description={say('screens.setupWizard.welcomeStep.printedInTheServerLog')}
+          description={say('screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks')}
           descriptionPlacement="below"
           {...(problem === null ? {} : { error: problem })}
+        />
+
+        <CopyableAddress
+          title={say('screens.setupWizard.welcomeStep.showTheSetupCode')}
+          detail={say('screens.adminArea.restoreBackupDialog.runThisBesideYourComposeFile')}
+          address={DOCKER_COMMANDS.setupCode}
         />
       </form>
     </SetupStepFrame>

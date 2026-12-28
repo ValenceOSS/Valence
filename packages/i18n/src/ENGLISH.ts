@@ -10533,9 +10533,10 @@ const ENGLISH = {
   'screens.setupWizard.welcomeStep.makeYourAccount': 'Create your account',
   'screens.setupWizard.welcomeStep.nobodyHasAnAccountHereYet':
     'No one has an account on this server yet. Create yours, set the addresses Valence is reached on and where your media is, and import from Jellyfin, Emby or Plex if you’re switching. You can change all of it later.',
-  'screens.setupWizard.welcomeStep.printedInTheServerLog':
-    'Valence printed it in its log when it started, so only whoever runs the server can set it up.',
+  'screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks':
+    'Valence shows it in its log and makes a new one each time it starts, so only the latest works.',
   'screens.setupWizard.welcomeStep.setupCode': 'Setup code',
+  'screens.setupWizard.welcomeStep.showTheSetupCode': 'Show the setup code',
   'screens.shareArea.askWhoeverSentItForA': 'Ask the person who sent it for a new one.',
   'screens.shareArea.openingWhatWasSharedWithYou': 'Opening the shared item on {name}',
   'screens.shareArea.sharedWithYouOnName': 'Shared with you on {name}',
