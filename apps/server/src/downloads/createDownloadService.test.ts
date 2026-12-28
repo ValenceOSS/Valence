@@ -438,6 +438,25 @@ describe('what a download is offered at', { timeout: STARTING_THE_DATABASE_MS },
     expect(at720?.savesSpace).toBe(false);
   });
 
+  it('says the original is converted where its own sound is, whatever track a phone would stream', async () => {
+    const { service } = await build([], {
+      ...FILM,
+      audioStreams: [
+        { index: 1, codec: 'dts', channels: 8, language: 'eng', isDefault: true, isAtmos: false },
+        { index: 2, codec: 'ac3', channels: 6, language: 'eng', isDefault: false, isAtmos: false },
+      ],
+    });
+
+    const offer = await service.offer(MEDIA_ID, {
+      ...keepingProfile(),
+      prefersUntouchedSound: true,
+    });
+
+    expect(offer?.options.find((option) => option.quality === 'original')?.wouldTranscode).toBe(
+      true,
+    );
+  });
+
   it('still offers a smaller picture of a film that has room to lose', async () => {
     const { service } = await build([]);
 

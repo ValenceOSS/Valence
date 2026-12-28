@@ -15,6 +15,11 @@ describe('wordsBesideTheFormat', () => {
     expect(wordsBesideTheFormat(title, ['English', 'eng', 'e']).trim()).toBe('');
   });
 
+  it('takes out a language name of several words, and only where all of it is there', () => {
+    expect(wordsBesideTheFormat('Tiếng Việt DTS 7.1', ['Tiếng Việt', 'Vietnamese'])).toBe('');
+    expect(wordsBesideTheFormat('Tiếng 5.1', ['Tiếng Việt'])).toBe('tiếng');
+  });
+
   it('finds nothing where there is no title', () => {
     expect(wordsBesideTheFormat(null, [])).toBe('');
   });

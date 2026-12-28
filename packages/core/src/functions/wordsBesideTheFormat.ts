@@ -54,6 +54,19 @@ const FORMAT_WORDS = new Set([
 ]);
 
 /**
+ * Breaks a title or a name into its words, in lower case.
+ *
+ * @param text - The text.
+ * @returns The words, in order.
+ */
+const wordsOf = (text: string): string[] =>
+  text
+    .normalize('NFC')
+    .toLowerCase()
+    .split(/[^\p{L}\p{M}\p{N}]+/u)
+    .filter((word) => word !== '');
+
+/**
  * What a soundtrack's title says apart from its format, so two tracks can be told to be the same
  * recording: `DTS-HD Master Audio 7.1` and `Dolby Digital 5.1` both come to nothing, while a
  * commentary, a described track or a regional dub keeps the words that set it apart.
@@ -66,15 +79,27 @@ const wordsBesideTheFormat = (
   title: string | null | undefined,
   languageNames: readonly string[],
 ): string => {
-  const said = new Set(languageNames.map((name) => name.toLowerCase()));
+  const names = languageNames
+    .map(wordsOf)
+    .filter((name) => name.length > 0)
+    .sort((left, right) => right.length - left.length);
+  const words = wordsOf(title ?? '');
+  const left: string[] = [];
 
-  return (title ?? '')
-    .toLowerCase()
-    .split(/[^\p{L}\p{M}\p{N}]+/u)
-    .filter(
-      (word) => word !== '' && !/^\d+(?:ch|kbps|khz|bit)?$/.test(word) && !FORMAT_WORDS.has(word),
-    )
-    .filter((word) => !said.has(word))
+  for (let at = 0; at < words.length;) {
+    const name = names.find((candidate) =>
+      candidate.every((word, offset) => words[at + offset] === word),
+    );
+
+    if (name === undefined) {
+      left.push(...words.slice(at, at + 1));
+    }
+
+    at += name?.length ?? 1;
+  }
+
+  return left
+    .filter((word) => !/^\d+(?:ch|kbps|khz|bit)?$/.test(word) && !FORMAT_WORDS.has(word))
     .join(' ');
 };
 

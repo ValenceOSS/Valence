@@ -259,7 +259,12 @@ const createDownloadService = ({
       }
 
       const { item } = found;
-      const asIs = negotiatePlayback(item, deviceProfile, null, null);
+      const asIs = negotiatePlayback(
+        item,
+        { ...deviceProfile, prefersUntouchedSound: false },
+        null,
+        null,
+      );
 
       const original = {
         quality: 'original' as const,

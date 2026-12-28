@@ -1,4 +1,5 @@
 import { describeLanguage, readLanguage, selectAudioStream } from './describeTrack';
+import { languageInEnglish } from './languageInEnglish';
 import { whySoundIsRefused } from './whySoundIsRefused';
 import { wordsBesideTheFormat } from './wordsBesideTheFormat';
 import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
@@ -28,9 +29,7 @@ const whatSetsApart = (stream: AudioStream): string => {
     stream.language ?? '',
     code ?? '',
     describeLanguage(stream.language) ?? '',
-    code === null
-      ? ''
-      : (new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' }).of(code) ?? ''),
+    code === null ? '' : (languageInEnglish(code) ?? ''),
   ]);
 };
 
@@ -38,7 +37,7 @@ const whatSetsApart = (stream: AudioStream): string => {
  * Picks which soundtrack to play: the one a viewer chose, or else the file's own in the language
  * preferred. A device that would sooner have a soundtrack untouched is given another one where the
  * file's own is surround it cannot play and the other is the same recording it can: in the same
- * language, titled no differently beside its format, and with every channel up to 5.1. That is the
+ * language, titled no differently beside its format, and with at least 5.1 or as many channels. That is the
  * Dolby Digital track a disc carries beside its DTS one. A commentary, a described track or a dub
  * for another country is never taken for it.
  *
