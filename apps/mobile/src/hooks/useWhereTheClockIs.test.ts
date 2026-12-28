@@ -68,6 +68,20 @@ describe('useWhereTheClockIs', () => {
     expect(await theClockOnceAsked()).toBe(109);
   });
 
+  it('finds the clock at the right of an open iPhone Duo, whose camera is further down', async () => {
+    holdAWindowOf(669, 951);
+    jest.mocked(useSafeAreaInsets).mockReturnValue({ top: 82, bottom: 34, left: 0, right: 0 });
+    jest.mocked(theTopRow).mockResolvedValue({
+      hasAHinge: true,
+      cameras: [
+        { x: 21, y: 215.67, width: 37, height: 58 },
+        { x: 525, y: 0, width: 144, height: 82 },
+      ],
+    });
+
+    expect(await theClockOnceAsked()).toBe(144);
+  });
+
   it('says nothing where the phone sets aside something at the left of the row', async () => {
     jest.mocked(theTopRow).mockResolvedValue({
       hasAHinge: true,
