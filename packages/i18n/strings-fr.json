@@ -42260,16 +42260,6 @@
     "context": "The label of a qr code in the two factor setup."
   },
   {
-    "handler": "screens.updateWindow.finishingUpdate",
-    "text": "Finalisation de la mise à jour",
-    "context": "Heading of the small window the desktop app shows as it opens for the first time after installing an update."
-  },
-  {
-    "handler": "screens.updateWindow.installingUpdate",
-    "text": "Installation de la mise à jour",
-    "context": "Heading of the small window the desktop app shows while it closes to install an update it has downloaded."
-  },
-  {
     "handler": "screens.usernameField.lettersDigitsDotsAndUnderscores",
     "text": "De {least} à {most} lettres, chiffres, points et tirets bas.",
     "context": "The rule for a username, beneath the username field. {least} and {most} are the shortest and longest it may be."

@@ -1,5 +1,13 @@
 import { join } from 'node:path';
-import { app, BrowserWindow, ipcMain, nativeTheme, net, powerSaveBlocker } from 'electron';
+import {
+  app,
+  autoUpdater as systemUpdater,
+  BrowserWindow,
+  ipcMain,
+  nativeTheme,
+  net,
+  powerSaveBlocker,
+} from 'electron';
 import type { Tray } from 'electron';
 import { autoUpdater } from 'electron-updater';
 import { answerAboutThisLaunch } from '@ValenceDesktop/main/answerAboutThisLaunch';
@@ -12,9 +20,7 @@ import {
 import { openTheWindow } from '@ValenceDesktop/main/openTheWindow';
 import { showTheAppIcon } from '@ValenceDesktop/main/showTheAppIcon';
 import { APP_ICON_KEY } from '@ValenceClient/shell/APP_ICON_KEY';
-import { openTheUpdateWindow } from '@ValenceDesktop/main/openTheUpdateWindow';
 import { theInstallMark } from '@ValenceDesktop/main/theInstallMark';
-import { wait } from '@ValenceCore/functions/wait';
 import { openTheDebuggingPort } from '@ValenceDesktop/main/openTheDebuggingPort';
 import { recordMemoryUse } from '@ValenceDesktop/main/recordMemoryUse';
 import { theApplicationMenu } from '@ValenceDesktop/main/theApplicationMenu';
@@ -63,6 +69,7 @@ import { theHeldFolder } from '@ValenceDesktop/main/theHeldFolder';
 import { theHeldIndex } from '@ValenceDesktop/main/theHeldIndex';
 import { theHeldLibrary } from '@ValenceDesktop/main/theHeldLibrary';
 import { theServerReach } from '@ValenceDesktop/main/theServerReach';
+import { forgetTheLastInstall } from '@ValenceDesktop/main/forgetTheLastInstall';
 import { followTheUpdates } from '@ValenceDesktop/main/followTheUpdates';
 import type { FollowedUpdates } from '@ValenceDesktop/main/followTheUpdates';
 import { theUpdateLog } from '@ValenceDesktop/main/theUpdateLog';
@@ -81,7 +88,6 @@ import { theComputersName } from '@ValenceDesktop/main/theComputersName';
 import { SET_UNREAD_BADGE } from '@ValenceDesktop/main/notificationChannels';
 import { SHOW_THE_WINDOW_CONTROLS } from '@ValenceDesktop/main/windowChannels';
 import { showTheWindowControls } from '@ValenceDesktop/main/showTheWindowControls';
-import { answerAboutTheFrame } from '@ValenceDesktop/main/answerAboutTheFrame';
 import { answerAboutTheScreen } from '@ValenceDesktop/main/answerAboutTheScreen';
 import { z } from 'zod';
 import { say } from '@ValenceI18n/say';
@@ -93,8 +99,6 @@ import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
 const WHERE_IT_HAS_ALWAYS_BEEN = say('common.valence');
 
 const ASK_AGAIN_EVERY = 15_000;
-
-const SHOW_THE_UPDATE_FOR = 1200;
 
 /**
  * Asks Valence for something from out here, where none of a page's rules apply.
@@ -270,16 +274,6 @@ const start = async (): Promise<void> => {
     );
   }
 
-  const finishing =
-    installed === app.getVersion()
-      ? openTheUpdateWindow('finishing', installed)
-          .then(async (window) => {
-            await wait(SHOW_THE_UPDATE_FOR);
-
-            return window;
-          })
-          .catch(() => null)
-      : null;
   carryTheSessionToTheSocket();
 
   answerAboutPreferences((key) => {
@@ -431,19 +425,9 @@ const start = async (): Promise<void> => {
           theWindow.webContents.send(UPDATE_CHANGED, update);
         }
       },
-      beforeInstalling: async (version) => {
-        const over =
-          theWindow === null || theWindow.isDestroyed() ? undefined : theWindow.getBounds();
-
-        await openTheUpdateWindow('installing', version, over);
-
-        if (theWindow !== null && !theWindow.isDestroyed()) {
-          theWindow.hide();
-        }
-
+      beforeInstalling: (version) => {
+        forgetTheLastInstall(systemUpdater);
         installMark.leave(version);
-
-        await wait(SHOW_THE_UPDATE_FOR);
       },
     });
 
@@ -505,8 +489,8 @@ const start = async (): Promise<void> => {
     isADevBuild: isADevBuild(app.isPackaged, app.getVersion()),
   });
 
-  const openAWindow = (showAfter?: Promise<void>): BrowserWindow => {
-    const window = openTheWindow(showAfter);
+  const openAWindow = (): BrowserWindow => {
+    const window = openTheWindow();
 
     showTheAppIcon(window, thePreferenceFile().read(APP_ICON_KEY));
 
@@ -515,8 +499,6 @@ const start = async (): Promise<void> => {
     areControlsShown = true;
 
     theWindowsOwnMenu(window);
-
-    answerAboutTheFrame(window);
 
     answerAboutTheScreen(window, powerSaveBlocker);
 
@@ -552,13 +534,7 @@ const start = async (): Promise<void> => {
     tray?.destroy();
   });
 
-  theWindow = openAWindow(finishing?.then(() => undefined));
-
-  theWindow.once('show', () => {
-    void finishing?.then((window) => {
-      window?.close();
-    });
-  });
+  theWindow = openAWindow();
 
   await findAValence();
   await showTheApplication(theWindow);

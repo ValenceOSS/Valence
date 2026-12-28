@@ -15,7 +15,7 @@ type FollowTheUpdatesNeeds = {
   updater: Updater;
   every?: number;
   onChange: (update: DesktopUpdate) => void;
-  beforeInstalling: (version: string) => Promise<void>;
+  beforeInstalling: (version: string) => void;
   log: (line: string) => void;
 };
 
@@ -36,10 +36,11 @@ const CHECK_EVERY = 6 * 60 * 60 * 1000;
  * nothing is downloaded until somebody asks for it. Once they have, the download runs with its
  * progress on show, and the moment it is on disk the client restarts into it: they have already said
  * yes, and asking them twice is asking them to click the same thing again. Whatever has to happen
- * before the restart, such as putting up something to look at while the installer runs, is waited
- * for first, and a failure in it does not stop the install.
+ * before the restart, such as leaving word for the next launch, is done first, and a failure in it is
+ * written down and does not stop the install.
  *
- * A download that fails says so and can be asked for again. A check that fails is written down and
+ * A download that fails says so and can be asked for again, and so does an install that fails while
+ * this client is still running. A check that fails is written down and
  * otherwise left to the next one, since a laptop that is offline has not found a broken release.
  *
  * Somebody can also ask for a check themselves. It looks straight away and starts the wait for the
@@ -61,6 +62,7 @@ const followTheUpdates = ({
   let timer: ReturnType<typeof setTimeout> | null = null;
   let stopped = false;
   let isChecking = false;
+  let isInstalling = false;
 
   const become = (next: DesktopUpdate): void => {
     update = next;
@@ -93,16 +95,26 @@ const followTheUpdates = ({
 
   updater.on('update-downloaded', (info) => {
     log(`Downloaded ${info.version}, restarting to install it`);
+    isInstalling = true;
 
-    void beforeInstalling(info.version)
-      .catch(() => undefined)
-      .finally(() => {
-        updater.quitAndInstall(true, true);
-      });
+    try {
+      beforeInstalling(info.version);
+    } catch (error) {
+      log(
+        `Could not prepare to install: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+
+    updater.quitAndInstall(true, true);
   });
 
   updater.on('error', (error) => {
     log(`Failed: ${error.message}`);
+
+    if (isInstalling && update.kind === 'downloading') {
+      isInstalling = false;
+      become({ kind: 'failed', version: update.version });
+    }
   });
 
   const checkOnce = (): void => {
@@ -147,6 +159,7 @@ const followTheUpdates = ({
       const { version } = update;
 
       log(`Asked to download ${version}`);
+      isInstalling = false;
       become({ kind: 'downloading', version, percent: 0 });
 
       void updater.downloadUpdate().catch(() => {

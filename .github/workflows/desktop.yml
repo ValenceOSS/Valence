@@ -240,7 +240,9 @@ jobs:
       # release, and its version names the channel, so the builder writes dev.yml beside it rather
       # than latest.yml and the app it builds asks for that. The updater only takes what is newer
       # than what it is running, which is why desktop-dev.yml counts its builds up rather than
-      # naming them after a commit.
+      # naming them after a commit. GitHub answers a request for several parts of a file at once with
+      # a 501, so the updater is told to ask for them one at a time, as it does by itself for a
+      # release. Otherwise every update falls back to downloading the whole app.
       - name: Stamp the release's version on it
         shell: bash
         working-directory: apps/desktop
@@ -249,7 +251,7 @@ jobs:
             npm pkg set version="${TAG#v}"
           elif [ -n "$DEV_VERSION" ]; then
             npm pkg set version="$DEV_VERSION"
-            npm pkg set --json "build.publish={\"provider\":\"generic\",\"url\":\"https://github.com/${REPO}/releases/download/desktop-dev\",\"channel\":\"dev\"}"
+            npm pkg set --json "build.publish={\"provider\":\"generic\",\"url\":\"https://github.com/${REPO}/releases/download/desktop-dev\",\"channel\":\"dev\",\"useMultipleRangeRequest\":false}"
           else
             npm pkg set version="0.0.0-dev"
           fi
