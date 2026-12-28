@@ -102,9 +102,10 @@ const build = (
         bookId === BOOK_ID
           ? {
               book: A_BOOK,
-              seconds: 36_050,
+              seconds: 36_000,
               files: ['Taylor/We Are Legion.m4b'],
               asin: null,
+              chapters: [],
               ...subject,
             }
           : null,
@@ -130,7 +131,14 @@ const build = (
     find: vi.fn((_source, id: string) =>
       Promise.resolve(found.find((one) => one.id === id) ?? null),
     ),
-    chapters: vi.fn(() => Promise.resolve({ chapters: CHAPTERS, runtimeSeconds: 36_000 })),
+    chapters: vi.fn(() =>
+      Promise.resolve({
+        chapters: CHAPTERS,
+        runtimeSeconds: 36_000,
+        introSeconds: 0,
+        outroSeconds: 0,
+      }),
+    ),
     picture: vi.fn(() => Promise.resolve(new Uint8Array([1, 2, 3]))),
   };
   const app = createApp({
@@ -209,7 +217,7 @@ describe('serveAudiobookMatching', () => {
       author: 'Ada Writer',
     });
     expect(read.matches.map((match) => match.id)).toEqual(['B000000001', 'B000000002']);
-    expect(read.filesSeconds).toBe(36_050);
+    expect(read.filesSeconds).toBe(36_000);
     expect(read.files).toEqual(['Taylor/We Are Legion.m4b']);
     expect(text).not.toContain('overview');
   });
@@ -412,7 +420,7 @@ describe('serveAudiobookMatching', () => {
 
     expect(read.outcome).toBe('review');
     expect(read.candidates.map((one) => one.id)).toEqual(['B000000001', 'B2']);
-    expect(read.filesSeconds).toBe(36_050);
+    expect(read.filesSeconds).toBe(36_000);
     expect(read.files).toEqual(['Taylor/We Are Legion.m4b']);
     expect(built.books.setMatchState).toHaveBeenCalledWith(BOOK_ID, 'review');
     expect(built.books.applyAudiobookMatch).not.toHaveBeenCalled();

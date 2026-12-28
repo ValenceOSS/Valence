@@ -1180,6 +1180,8 @@ const mediaItem = mysqlTable(
     audioStreams: jsonColumn('audioStreams').notNull(),
     subtitleStreams: jsonColumn('subtitleStreams').notNull(),
     chapters: jsonColumn('chapters'),
+    foundChapters: jsonColumn('foundChapters'),
+    chapterEdits: jsonColumn('chapterEdits'),
     parentId: identifier('parentId').references((): AnyMySqlColumn => mediaItem.id, {
       onDelete: 'cascade',
     }),
@@ -1436,6 +1438,8 @@ const book = mysqlTable(
     language: varchar('language', { length: 64 }),
     keptFields: jsonColumn('keptFields'),
     matchedChapters: jsonColumn('matchedChapters'),
+    foundChapters: jsonColumn('foundChapters'),
+    chapterEdits: jsonColumn('chapterEdits'),
     matchState: varchar('matchState', { length: 16, enum: AUDIOBOOK_MATCH_STATES }),
     isAbridged: boolean('isAbridged'),
     isCorrected: boolean('isCorrected').notNull().default(false),

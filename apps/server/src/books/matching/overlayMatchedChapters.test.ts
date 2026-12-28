@@ -41,8 +41,27 @@ describe('overlayMatchedChapters', () => {
       chapter('C', 1300, 2000),
     ]);
 
-    expect(laid[1]?.marks).toEqual([chapter('C', 300, 1000)]);
+    expect(laid[1]?.marks).toEqual([
+      { ...chapter('B', 0, 300), continues: true },
+      chapter('C', 300, 1000),
+    ]);
     expect(laid[0]?.title).toBe('Part 1');
+  });
+
+  it('carries a chapter on through every file it runs over', () => {
+    const files = [1, 2, 3].map((at) => ({
+      title: `Track ${at.toString()}`,
+      durationSeconds: 100,
+      marks: [],
+    }));
+
+    expect(
+      overlayMatchedChapters(files, [chapter('All of it', 0, 300)]).map((file) => file.marks),
+    ).toEqual([
+      [chapter('All of it', 0, 100)],
+      [{ ...chapter('All of it', 0, 100), continues: true }],
+      [{ ...chapter('All of it', 0, 100), continues: true }],
+    ]);
   });
 
   it('leaves files alone that no longer last as long as the chapters, as another edition would', () => {

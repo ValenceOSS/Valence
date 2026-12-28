@@ -78,6 +78,10 @@ const ChapterMarkSchema = z.object({
   title: z.string(),
   startSeconds: z.number().nonnegative(),
   endSeconds: z.number().nonnegative(),
+  continues: z
+    .boolean()
+    .optional()
+    .describe('Whether this is the rest of a chapter that started in the file before.'),
 });
 
 const BookChapterSchema = z.object({

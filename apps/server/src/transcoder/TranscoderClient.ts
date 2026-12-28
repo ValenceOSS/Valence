@@ -211,6 +211,8 @@ const CreditFramesSchema = z.object({
 
 const SubtitleTrackSchema = z.object({ content: z.string() });
 
+const SpokenSchema = z.object({ text: z.string() });
+
 const PictureSubtitleSchema = z.discriminatedUnion('state', [
   z.object({ state: z.literal('ready'), content: z.string() }),
   z.object({ state: z.literal('working') }),
@@ -488,6 +490,13 @@ type Transcoder = {
     streamIndex: number;
     language: string | null;
   }) => Promise<z.infer<typeof PictureSubtitleSchema>>;
+  hearMoment?: (request: {
+    inputPath: string;
+    startSeconds: number;
+    durationSeconds: number;
+    model: SubtitleSettings['whisperModel'];
+    language: string | null;
+  }) => Promise<string>;
   generateSubtitle?: (request: {
     inputPath: MediaInput;
     audioStreamIndex: number | null;
@@ -1204,6 +1213,9 @@ const createTranscoderClient = ({
       GeneratedSubtitleSchema.parse(
         await (await postRender('/subtitles/generated', request)).json(),
       ),
+
+    hearMoment: async (request) =>
+      SpokenSchema.parse(await (await postRender('/speech/heard', request)).json()).text,
 
     requestDownload: async (request) =>
       DownloadFileSchema.parse(await (await postJson('/downloads', request)).json()),

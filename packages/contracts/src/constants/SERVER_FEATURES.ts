@@ -26,6 +26,7 @@ const SERVER_FEATURES = [
   'home.leavesOutSections',
   'profiles.parentalControls',
   'profiles.childPlugins',
+  'chapters.titles',
 ] as const;
 
 export { SERVER_FEATURES };

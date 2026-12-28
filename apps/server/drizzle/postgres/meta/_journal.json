@@ -1429,6 +1429,13 @@
       "when": 1798418877687,
       "tag": "0203_copies_for_searching",
       "breakpoints": true
+    },
+    {
+      "idx": 204,
+      "version": "7",
+      "when": 1798465770889,
+      "tag": "0204_better_chapter_titles",
+      "breakpoints": true
     }
   ]
 }

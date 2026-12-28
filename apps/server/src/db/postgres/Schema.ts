@@ -1198,6 +1198,8 @@ const mediaItem = pgTable(
     audioStreams: jsonb('audioStreams').notNull(),
     subtitleStreams: jsonb('subtitleStreams').notNull(),
     chapters: jsonb('chapters'),
+    foundChapters: jsonb('foundChapters'),
+    chapterEdits: jsonb('chapterEdits'),
     parentId: text('parentId').references((): AnyPgColumn => mediaItem.id, {
       onDelete: 'cascade',
     }),
@@ -1452,6 +1454,8 @@ const book = pgTable(
     language: text('language'),
     keptFields: jsonb('keptFields'),
     matchedChapters: jsonb('matchedChapters'),
+    foundChapters: jsonb('foundChapters'),
+    chapterEdits: jsonb('chapterEdits'),
     matchState: text('matchState', { enum: AUDIOBOOK_MATCH_STATES }),
     isAbridged: boolean('isAbridged'),
     isCorrected: boolean('isCorrected').notNull().default(false),

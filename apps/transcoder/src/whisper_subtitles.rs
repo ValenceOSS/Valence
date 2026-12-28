@@ -82,6 +82,29 @@ pub struct GeneratedSubtitleRequest {
     pub translate: bool,
 }
 
+/// A moment of a recording to be listened to, such as the start of an
+/// audiobook's chapter.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpokenRequest {
+    #[serde(deserialize_with = "crate::path_map::deserialize_input")]
+    pub input_path: String,
+    pub start_seconds: f64,
+    pub duration_seconds: f64,
+    pub model: WhisperModel,
+    /// The language spoken, as a two-letter code, or nothing to have Whisper
+    /// work it out.
+    #[serde(default)]
+    pub language: Option<String>,
+}
+
+/// What was said in a moment of a recording.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Spoken {
+    pub text: String,
+}
+
 /// Where a listen has got to.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase", tag = "state")]
@@ -168,7 +191,7 @@ impl GeneratedSubtitleRegistry {
 
         tokio::spawn(async move {
             let permit = registry.slots.clone().acquire_owned().await;
-            let outcome = listen(&ffmpeg, &models, &path, &request).await;
+            let outcome = listen(&ffmpeg, &models, &path, &request, None).await;
 
             match outcome {
                 Ok((vtt, language)) => {
@@ -196,6 +219,71 @@ impl GeneratedSubtitleRegistry {
 
         GeneratedSubtitleState::Working
     }
+
+    /// Listens to one moment of a recording and answers with what was said,
+    /// after whatever film is being listened to now, and keeps nothing.
+    ///
+    /// # Errors
+    ///
+    /// When the model cannot be fetched, the sound cannot be read, or whisper
+    /// stops without finishing.
+    pub async fn hear(
+        &self,
+        ffmpeg: &str,
+        artefact_root: &Path,
+        request: &SpokenRequest,
+    ) -> Result<Spoken, String> {
+        let _permit = self
+            .slots
+            .acquire()
+            .await
+            .map_err(|failure| failure.to_string())?;
+        let models = artefact_root.join(MODELS);
+        let whole = GeneratedSubtitleRequest {
+            input_path: request.input_path.clone(),
+            audio_stream_index: None,
+            model: request.model,
+            language: request.language.clone(),
+            translate: false,
+        };
+        let moment = Moment {
+            start_seconds: request.start_seconds.max(0.0),
+            duration_seconds: request.duration_seconds.clamp(1.0, LONGEST_MOMENT_SECONDS),
+        };
+        let (vtt, _) = listen(
+            ffmpeg,
+            &models,
+            Path::new(&request.input_path),
+            &whole,
+            Some(moment),
+        )
+        .await?;
+
+        Ok(Spoken {
+            text: words_of(&vtt),
+        })
+    }
+}
+
+/// The longest moment that is listened to in one go: a request holds the one
+/// place there is to listen, so it never holds it for a whole recording.
+const LONGEST_MOMENT_SECONDS: f64 = 60.0;
+
+/// The part of a recording to take the sound of.
+#[derive(Debug, Clone, Copy)]
+pub struct Moment {
+    pub start_seconds: f64,
+    pub duration_seconds: f64,
+}
+
+/// The words of a `WebVTT` file alone, without its heading or its times.
+#[must_use]
+pub fn words_of(vtt: &str) -> String {
+    vtt.lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && *line != "WEBVTT" && !line.contains("-->"))
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 /// The whisper.cpp to run.
@@ -319,12 +407,21 @@ fn scratch(models: &Path) -> PathBuf {
 pub fn sound_arguments(
     input: &Path,
     audio_stream_index: Option<u32>,
+    moment: Option<Moment>,
     output: &Path,
 ) -> Vec<String> {
-    crate::joined_input::opened(vec![
-        "-nostdin".to_owned(),
-        "-v".to_owned(),
-        "error".to_owned(),
+    let mut arguments = vec!["-nostdin".to_owned(), "-v".to_owned(), "error".to_owned()];
+
+    if let Some(moment) = moment {
+        arguments.extend([
+            "-ss".to_owned(),
+            format!("{:.3}", moment.start_seconds),
+            "-t".to_owned(),
+            format!("{:.3}", moment.duration_seconds),
+        ]);
+    }
+
+    arguments.extend([
         "-i".to_owned(),
         input.display().to_string(),
         "-map".to_owned(),
@@ -338,7 +435,9 @@ pub fn sound_arguments(
         "pcm_s16le".to_owned(),
         "-y".to_owned(),
         output.display().to_string(),
-    ])
+    ]);
+
+    crate::joined_input::opened(arguments)
 }
 
 /// The arguments that have whisper.cpp listen to a sound file and write what
@@ -417,6 +516,7 @@ async fn listen(
     models: &Path,
     path: &Path,
     request: &GeneratedSubtitleRequest,
+    moment: Option<Moment>,
 ) -> Result<(String, Option<String>), String> {
     let model = model_at(models, request.model).await?;
     let directory = scratch(models);
@@ -425,7 +525,7 @@ async fn listen(
         .await
         .map_err(|failure| failure.to_string())?;
 
-    let outcome = listen_in(ffmpeg, &model, &directory, path, request).await;
+    let outcome = listen_in(ffmpeg, &model, &directory, path, request, moment).await;
     let _ = tokio::fs::remove_dir_all(&directory).await;
 
     outcome
@@ -438,10 +538,16 @@ async fn listen_in(
     directory: &Path,
     path: &Path,
     request: &GeneratedSubtitleRequest,
+    moment: Option<Moment>,
 ) -> Result<(String, Option<String>), String> {
     let sound = directory.join("sound.wav");
     let taken = Command::new(ffmpeg)
-        .args(sound_arguments(path, request.audio_stream_index, &sound))
+        .args(sound_arguments(
+            path,
+            request.audio_stream_index,
+            moment,
+            &sound,
+        ))
         .kill_on_drop(true)
         .output()
         .await
@@ -548,12 +654,40 @@ mod tests {
         let arguments = sound_arguments(
             Path::new("/media/film.mkv"),
             Some(2),
+            None,
             Path::new("/tmp/s.wav"),
         );
 
         assert!(arguments.windows(2).any(|pair| pair == ["-map", "0:2"]));
         assert!(arguments.windows(2).any(|pair| pair == ["-ar", "16000"]));
         assert!(arguments.windows(2).any(|pair| pair == ["-ac", "1"]));
+    }
+
+    #[test]
+    fn takes_only_the_moment_asked_for() {
+        let arguments = sound_arguments(
+            Path::new("/books/book.m4b"),
+            None,
+            Some(Moment {
+                start_seconds: 90.5,
+                duration_seconds: 20.0,
+            }),
+            Path::new("/tmp/s.wav"),
+        );
+        let seek = arguments.iter().position(|one| one == "-ss");
+        let input = arguments.iter().position(|one| one == "-i");
+
+        assert!(seek < input);
+        assert!(arguments.windows(2).any(|pair| pair == ["-ss", "90.500"]));
+        assert!(arguments.windows(2).any(|pair| pair == ["-t", "20.000"]));
+    }
+
+    #[test]
+    fn reads_the_words_without_their_times() {
+        assert_eq!(
+            words_of("WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nChapter seven.\n\n00:00:01.000 --> 00:00:02.000\nThe Storm.\n"),
+            "Chapter seven. The Storm."
+        );
     }
 
     #[test]

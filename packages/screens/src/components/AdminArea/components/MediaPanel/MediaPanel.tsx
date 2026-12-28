@@ -252,6 +252,8 @@ const INDENTS: readonly string[] = ['', 'ps-9', 'ps-[4.5rem]'];
  * @param onCorrect - Called with the item whose match is to be corrected.
  * @param onChooseArtwork - Called with what to choose artwork for, where offered.
  * @param onCorrectAlbum - Called with the album whose match is to be corrected, where offered.
+ * @param onEditChapters - Called with the audiobook whose chapter titles are to be edited, where
+ *   offered.
  * @param onCorrectBook - Called with the book whose match is to be corrected, where offered.
  * @param onChooseMoment - Called with the item whose preview moment is to be chosen.
  * @param onRebuildArtefacts - Called with the item whose previews and thumbnails are to be remade,
@@ -290,6 +292,7 @@ const MediaPanel = ({
   onChooseArtwork,
   onCorrectAlbum,
   onCorrectBook,
+  onEditChapters,
   onChooseMoment,
   onRebuildArtefacts,
   openedTitle = null,
@@ -757,6 +760,13 @@ const MediaPanel = ({
               : () => {
                   onCorrectBook(book);
                 },
+          ...(onEditChapters !== undefined && (book.layout === 'audio' || book.hasAudio === true)
+            ? {
+                onEditChapters: () => {
+                  onEditChapters(book);
+                },
+              }
+            : {}),
           place:
             paths[book.id] === undefined
               ? null
@@ -768,7 +778,17 @@ const MediaPanel = ({
     }
 
     return [];
-  }, [albums, books, chosen, libraryPath, onCorrectAlbum, onCorrectBook, paths, tracksOf]);
+  }, [
+    albums,
+    books,
+    chosen,
+    libraryPath,
+    onCorrectAlbum,
+    onCorrectBook,
+    onEditChapters,
+    paths,
+    tracksOf,
+  ]);
 
   const isMusicShelf = chosen?.kind === 'music';
   const matchCounts = useMemo(() => {

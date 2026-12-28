@@ -940,6 +940,21 @@ describe('every question the client asks the media service', () => {
     expect(asked[0]?.url).toContain('/subtitles/generated');
   });
 
+  it('asks what Whisper hears in a moment of a recording', async () => {
+    const { client, asked } = scripted({ body: { text: 'Chapter seven. The Storm.' } });
+
+    await expect(
+      client.hearMoment?.({
+        inputPath: '/a.m4b',
+        startSeconds: 60,
+        durationSeconds: 20,
+        model: 'base',
+        language: null,
+      }),
+    ).resolves.toBe('Chapter seven. The Storm.');
+    expect(asked[0]?.url).toContain('/speech/heard');
+  });
+
   it('reads what the service says about how it is doing', async () => {
     const { client, asked } = scripted({ body: { sessions: 2 } });
 
