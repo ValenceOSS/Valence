@@ -66,6 +66,38 @@ describe('TheResults', () => {
     });
   });
 
+  it('keeps what it found while the next answer is on its way', async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const results = (asked: string) => (
+      <QueryClientProvider client={client}>
+        <TheResults
+          asked={asked}
+          kind={null}
+          libraryIds={['one']}
+          howFarThrough={() => 0}
+          onLookAt={jest.fn()}
+          onLookAtShow={jest.fn()}
+        />
+      </QueryClientProvider>
+    );
+
+    jest.mocked(fetchLibraryItems).mockResolvedValueOnce({ items: [ARRIVAL], total: 1 });
+
+    const drawn = await render(results('arr'));
+
+    await waitFor(() => {
+      expect(drawn.getByLabelText('Arrival')).toBeTruthy();
+    });
+
+    jest.mocked(fetchLibraryItems).mockImplementation(() => new Promise(() => undefined));
+    await drawn.rerender(results('arri'));
+
+    await waitFor(() => {
+      expect(fetchLibraryItems).toHaveBeenCalledTimes(2);
+    });
+    expect(drawn.getByLabelText('Arrival')).toBeTruthy();
+  });
+
   it('shows what it found', async () => {
     jest.mocked(fetchLibraryItems).mockResolvedValue({ items: [ARRIVAL], total: 1 });
 
