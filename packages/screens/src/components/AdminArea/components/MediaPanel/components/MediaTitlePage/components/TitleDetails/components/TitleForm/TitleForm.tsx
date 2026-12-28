@@ -246,7 +246,7 @@ const TitleForm = ({
             }),
             ...(after === undefined ? [] : [{ id: 'title-after', label: after.label }]),
           ]}
-          className="sticky top-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,3.5rem)+1rem)] hidden self-start pt-1.5 @5xl:flex"
+          className="sticky top-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)] hidden self-start pt-1.5 @5xl:flex"
         />
 
         <div className="flex min-w-0 flex-col gap-5">
@@ -257,7 +257,7 @@ const TitleForm = ({
               <div
                 key={card.id}
                 id={id}
-                className="scroll-mt-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,3.5rem)+1rem)]"
+                className="scroll-mt-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)]"
               >
                 <PanelCard
                   title={card.title}
@@ -303,7 +303,7 @@ const TitleForm = ({
           {after === undefined ? null : (
             <div
               id="title-after"
-              className="scroll-mt-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,3.5rem)+1rem)]"
+              className="scroll-mt-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)]"
             >
               {after.content}
             </div>

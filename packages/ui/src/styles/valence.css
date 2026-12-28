@@ -664,6 +664,8 @@ body {
   --valence-window-bar-height: 2rem;
   --valence-window-bar-clearance: 0.5rem;
   --valence-window-bar-lead: 0.5rem;
+  --valence-bar-over-page: var(--valence-window-bar);
+  --valence-page-height: calc(100dvh - var(--valence-window-bar));
 }
 
 :root[data-valence-desktop='true'] {
@@ -707,6 +709,8 @@ body {
 :root[data-valence-scroller='body'] {
   --valence-page-frame: 0.5rem;
   --valence-page-round: 0.75rem;
+  --valence-bar-over-page: 0px;
+  --valence-page-height: calc(100dvh - var(--valence-window-bar) - var(--valence-page-frame));
   height: 100%;
   overflow: hidden;
 }
@@ -776,7 +780,8 @@ body {
   border-color: transparent;
 }
 
-[data-valence-desktop='true'][data-valence-on-the-frame] [data-slot='window-bar'] {
+[data-valence-desktop='true'][data-valence-on-the-frame]:not([data-valence-platform='darwin'])
+  [data-slot='window-bar'] {
   background: var(--frame-back);
 }
 

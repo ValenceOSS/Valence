@@ -435,7 +435,7 @@ const AdminPage = () => {
 
   if (isLoading || !mayAdminister) {
     return (
-      <div className="mt-[var(--valence-window-bar)] flex h-[calc(100dvh-var(--valence-window-bar))] items-center justify-center">
+      <div className="mt-[var(--valence-bar-over-page)] flex h-[var(--valence-page-height)] items-center justify-center">
         <Spinner size="lg" label={say('screens.adminPage.readingWhatYouMayDo')} />
       </div>
     );
@@ -449,8 +449,8 @@ const AdminPage = () => {
           void go({ to: '/admin/$panel', params: { panel: next } });
         }}
       >
-        <div className="mt-[var(--valence-window-bar)] flex min-h-[calc(100dvh-var(--valence-window-bar))] flex-col bg-surface [--admin-chrome:7.25rem]">
-          <header className="sticky top-[var(--valence-window-bar)] z-40 flex flex-col border-b border-line bg-[color-mix(in_oklab,var(--color-surface)_72%,transparent)] backdrop-blur-xl backdrop-saturate-150">
+        <div className="mt-[var(--valence-bar-over-page)] flex min-h-[var(--valence-page-height)] flex-col bg-surface [--admin-chrome:7.25rem]">
+          <header className="sticky top-[var(--valence-bar-over-page)] z-40 flex flex-col border-b border-line bg-[color-mix(in_oklab,var(--color-surface)_72%,transparent)] backdrop-blur-xl backdrop-saturate-150">
             <div className="flex h-16 items-center gap-1 border-b border-line px-4 sm:px-6">
               <Button
                 variant="plain"
@@ -607,7 +607,7 @@ const AdminPage = () => {
         void go({ to: '/admin/$panel', params: { panel: next } });
       }}
     >
-      <div className="relative mt-[var(--valence-window-bar)] flex min-h-[calc(100dvh-var(--valence-window-bar))] bg-surface [--admin-chrome:3.5rem]">
+      <div className="relative mt-[var(--valence-bar-over-page)] flex min-h-[var(--valence-page-height)] bg-surface [--admin-chrome:3.5rem]">
         <AnimatePresence>
           {hasRoomForTheSidebar || !isDrawerOpen ? null : (
             <motion.div
@@ -639,7 +639,7 @@ const AdminPage = () => {
           inert={!hasRoomForTheSidebar && !isDrawerOpen}
           className={
             hasRoomForTheSidebar
-              ? 'sticky top-[var(--valence-window-bar)] z-30 h-[calc(100dvh-var(--valence-window-bar))] shrink-0 self-start'
+              ? 'sticky top-[var(--valence-bar-over-page)] z-30 h-[var(--valence-page-height)] shrink-0 self-start'
               : cn(
                   'fixed bottom-0 start-0 top-[var(--valence-window-bar)] z-40',
                   'transition-[translate,box-shadow] duration-300 ease-(--ease-out) motion-reduce:transition-none',
@@ -741,7 +741,7 @@ const AdminPage = () => {
             isCollapsed ? 'md:ms-2' : '',
           )}
         >
-          <div className="sticky top-[var(--valence-window-bar)] z-40 flex min-h-14 items-center gap-3 border-b border-line bg-panel px-4 py-2.5">
+          <div className="sticky top-[var(--valence-bar-over-page)] z-40 flex min-h-14 items-center gap-3 border-b border-line bg-panel px-4 py-2.5">
             {isTheDesktopClient() ? null : (
               <SidebarToggle
                 isOpen={!isClosed}
