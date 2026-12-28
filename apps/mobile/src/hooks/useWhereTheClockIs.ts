@@ -12,13 +12,16 @@ const CLOCK_TAKES = 140;
  * every other phone puts its clock at the left. The phone sets that corner aside, the whole height
  * of the row, with the camera inside it where there is one, and that corner is believed, since it
  * already leaves room around the clock; a camera set aside on its own, which shows nothing until it
- * is used, is not. Where nothing is set aside, the clock is taken to reach as far as it usually
- * does, and held so it shows no status along the top, there is no row to share. The phone is asked
- * again whenever the window changes, as it does when the phone is folded or unfolded, and once the
- * app is in front, since a phone asked while the app is still opening cannot always say.
+ * is used, is not. Anything in the row that starts left of the middle, such as the island of a phone
+ * that does not fold, means the clock is at the left, whatever the phone says of a hinge. Where
+ * nothing is set aside, the clock is taken to reach as far as it usually does, and held so it shows
+ * no status along the top, there is no row to share. The phone is asked again whenever the window
+ * changes, as it does when the phone is folded or unfolded, and once the app is in front, since a
+ * phone asked while the app is still opening cannot always say.
  *
  * @returns How far in from the right the status reaches, or nothing on a phone that keeps its
- *   clock at the left, that sets aside something at the left of the row, or that shows no status.
+ *   clock at the left, that sets aside something in the left half of the row, or that shows no
+ *   status.
  */
 const useWhereTheClockIs = (): number | null => {
   const { width, height } = useWindowDimensions();
@@ -52,7 +55,7 @@ const useWhereTheClockIs = (): number | null => {
     (setAside) => setAside.y <= 0 && setAside.y + setAside.height >= room.top,
   );
 
-  if (inTheRow.some((setAside) => setAside.x + setAside.width / 2 < width / 2)) {
+  if (inTheRow.some((setAside) => setAside.x < width / 2)) {
     return null;
   }
 

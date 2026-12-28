@@ -51,7 +51,8 @@ private final class TopRowReading {
   private var listening: UIInteraction?
 
   /// Reads the row and resolves the promise with it once the hinge has answered, or once it has
-  /// had long enough to.
+  /// had long enough to. A hinge whose status is unknown is no answer, since a phone that does not
+  /// fold gives one each time the app comes back to the front.
   static func read(into promise: Promise) {
     let window = UIApplication.shared.connectedScenes
       .compactMap { $0 as? UIWindowScene }
@@ -80,6 +81,9 @@ private final class TopRowReading {
       ]
     }
     let hinge = UIHingeInteraction { [self] _, update in
+      guard update.hinge?.status != .unknown else {
+        return
+      }
       finish(hasAHinge: update.hinge != nil, cameras: cameras, window: window, promise: promise)
     }
     listening = hinge
