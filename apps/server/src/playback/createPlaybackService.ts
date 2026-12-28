@@ -5,7 +5,6 @@ import { isDirectPlay } from '@ValenceCore/functions/isDirectPlay';
 import { chooseSource } from '@ValenceCore/functions/chooseSource';
 import type { ChosenSource } from '@ValenceCore/functions/chooseSource';
 import { audioStreamInLanguage } from '@ValenceCore/functions/audioStreamInLanguage';
-import { audioStreamMatching } from '@ValenceCore/functions/audioStreamMatching';
 import { sourcesOf } from '@ValenceCore/functions/sourcesOf';
 import { sdrRungFor } from '@ValenceCore/functions/sdrRungFor';
 import type { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
@@ -293,6 +292,7 @@ const createPlaybackService = ({
         requestedQuality: requestedQuality ?? 'original',
         preferredAudioLanguage,
         askedAudioLanguage,
+        chosenAudioStream: chosenTrack ?? null,
         chosenSubtitleStreamIndex,
         subtitleBurnIn,
         converted: converted ?? null,
@@ -325,6 +325,7 @@ const createPlaybackService = ({
                   requestedQuality: qualityCeiling ?? 'original',
                   preferredAudioLanguage,
                   askedAudioLanguage,
+                  chosenAudioStream: chosenTrack ?? null,
                   chosenSubtitleStreamIndex,
                   subtitleBurnIn,
                 }),
@@ -339,6 +340,7 @@ const createPlaybackService = ({
           ? sdrRungFor(chosen, profile, {
               preferredAudioLanguage,
               askedAudioLanguage,
+              chosenAudioStream: chosenTrack ?? null,
               chosenSubtitleStreamIndex,
               subtitleBurnIn,
             })
@@ -382,12 +384,9 @@ const createPlaybackService = ({
       const accel = await forcedAccel();
       const able = await capabilities();
       const trackIn = (weighed: ChosenSource): number | null =>
-        audioStreamIndex === undefined
-          ? weighed.plan.audio.streamIndex
-          : weighed.source.isOriginal || chosenTrack === undefined
-            ? audioStreamIndex
-            : (audioStreamMatching(chosenTrack, weighed.source.item.audioStreams)?.index ??
-              weighed.plan.audio.streamIndex);
+        audioStreamIndex !== undefined && chosenTrack === undefined
+          ? audioStreamIndex
+          : weighed.plan.audio.streamIndex;
       const specFor = (weighed: ChosenSource) => {
         const item = weighed.source.item;
         const track = trackIn(weighed);

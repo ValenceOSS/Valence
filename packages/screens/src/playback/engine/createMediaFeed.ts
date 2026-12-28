@@ -5,6 +5,7 @@ import {
   ConversionCanceledError,
   Mp4OutputFormat,
   Output,
+  Quality,
   StreamTarget,
 } from 'mediabunny';
 import { chooseSoundRoute } from './chooseSoundRoute';
@@ -219,6 +220,7 @@ const createMediaFeed = async ({
           parameter: 'flac',
           numberOfChannels: 8,
           isReordered: false,
+          bitrate: null,
         };
   const pictureCodec = picture === null ? null : await picture.getCodecParameterString();
   const source = new MediaSource();
@@ -367,6 +369,9 @@ const createMediaFeed = async ({
             : {
                 codec: sound.codec,
                 ...(sound.codec === 'flac' ? {} : { sampleRate: SAMPLE_RATE }),
+                ...(sound.bitrate === null
+                  ? {}
+                  : { quality: new Quality({ bitrate: sound.bitrate }) }),
                 forceTranscode: true,
                 ...(sound.codec === 'flac'
                   ? { numberOfChannels: sound.numberOfChannels, sampleFormat: 's16' }

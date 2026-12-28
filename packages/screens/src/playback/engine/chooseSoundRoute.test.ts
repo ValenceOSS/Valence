@@ -40,6 +40,7 @@ describe('chooseSoundRoute', () => {
       parameter: 'flac',
       numberOfChannels: 8,
       isReordered: false,
+      bitrate: null,
     });
     expect(canEncodeAudio).toHaveBeenCalledWith('flac', { numberOfChannels: 8 });
   });
@@ -55,6 +56,7 @@ describe('chooseSoundRoute', () => {
       parameter: 'mp4a.40.2',
       numberOfChannels: 6,
       isReordered: true,
+      bitrate: 384_000,
     });
   });
 
@@ -77,6 +79,7 @@ describe('chooseSoundRoute', () => {
       parameter: 'opus',
       numberOfChannels: 2,
       isReordered: false,
+      bitrate: 192_000,
     });
   });
 });

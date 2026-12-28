@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMediaFeed } from '@ValenceScreens/playback/engine/createMediaFeed';
-import { BufferSource, Input } from 'mediabunny';
+import { BufferSource, Input, Quality } from 'mediabunny';
 import type { InputAudioTrack } from 'mediabunny';
 
-const init = vi.fn<(options: object) => Promise<object>>();
+type ConversionAsked = { audio?: (candidate: { id: number }) => object };
+
+const init = vi.fn<(options: ConversionAsked) => Promise<object>>();
 
 const targets = vi.hoisted((): WritableStream<{ data: Uint8Array }>[] => []);
 
@@ -13,10 +15,13 @@ vi.mock('mediabunny', () => ({
   BufferSource: class {},
   canEncodeAudio: (codec: string) => Promise.resolve(codec === 'flac'),
   Input: class {},
-  Conversion: { init: (options: object) => init(options) },
+  Conversion: { init: (options: ConversionAsked) => init(options) },
   ConversionCanceledError: class extends Error {},
   Mp4OutputFormat: class {},
   Output: class {},
+  Quality: class {
+    constructor(readonly asked: object) {}
+  },
   StreamTarget: class {
     constructor(writable: WritableStream<{ data: Uint8Array }>) {
       targets.push(writable);
@@ -158,16 +163,25 @@ describe('createMediaFeed', () => {
 
     vi.stubGlobal('MediaSource', source.MediaSource);
     vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:sound', revokeObjectURL: vi.fn() });
+    init.mockResolvedValue({ isValid: true, execute: () => Promise.resolve(), cancel: vi.fn() });
 
-    await createMediaFeed({
+    const track = aTrack('dtsc');
+    const feed = await createMediaFeed({
       element: document.createElement('video'),
       input: anInput(),
       duration: 60,
-      track: aTrack('dtsc'),
+      track,
       onFault: vi.fn(),
     });
 
+    await feed.startAt(0);
+
     expect(source.asked).toEqual(['audio/mp4; codecs="opus"']);
+
+    expect(init.mock.calls[0]?.[0].audio?.(track)).toMatchObject({
+      codec: 'opus',
+      quality: new Quality({ bitrate: 192_000 }),
+    });
   });
 
   it('keeps the sound lossless as FLAC where the element takes FLAC', async () => {

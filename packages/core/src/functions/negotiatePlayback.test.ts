@@ -57,6 +57,35 @@ const tenBitHevc: DeviceProfile = {
 };
 
 describe('negotiatePlayback', () => {
+  it.each([
+    [512, 2, 128, 384],
+    [2000, 6, 500, 1500],
+    [8000, 6, 768, 7232],
+  ])(
+    'keeps converted sound and picture together within a limit of %i kb/s',
+    (maxBitrateKbps, channels, soundKbps, pictureKbps) => {
+      const plan = negotiatePlayback(
+        {
+          ...media,
+          audioStreams: [
+            {
+              index: 1,
+              codec: 'dts',
+              channels: 6,
+              language: 'eng',
+              isDefault: true,
+              isAtmos: false,
+            },
+          ],
+        },
+        { ...profile, maxBitrateKbps },
+      );
+
+      expect(plan.audio).toMatchObject({ kind: 'transcode', channels, maxBitrateKbps: soundKbps });
+      expect(plan.video).toMatchObject({ kind: 'transcode', maxBitrateKbps: pictureKbps });
+    },
+  );
+
   it('passes every axis through when the client supports the source', () => {
     const plan = negotiatePlayback(media, profile);
 
@@ -572,7 +601,45 @@ describe('negotiatePlayback', () => {
     it('keeps AAC for a client that did not ask', () => {
       const plan = negotiatePlayback(dts, { ...apple, surroundAudioCodec: undefined });
 
-      expect(plan.audio).toMatchObject({ kind: 'transcode', codec: 'aac', maxBitrateKbps: 384 });
+      expect(plan.audio).toMatchObject({ kind: 'transcode', codec: 'aac', maxBitrateKbps: 768 });
+    });
+
+    it('plans for the track a viewer chose rather than the file’s own', () => {
+      const both: MediaItem = {
+        ...media,
+        audioStreams: [
+          { index: 1, codec: 'dts', channels: 8, language: 'eng', isDefault: true, isAtmos: false },
+          {
+            index: 2,
+            codec: 'eac3',
+            channels: 6,
+            language: 'eng',
+            isDefault: false,
+            isAtmos: false,
+          },
+        ],
+      };
+      const choosing = (index: number) =>
+        negotiatePlayback(both, apple, null, null, null, null, null, index).audio;
+
+      expect(choosing(1)).toMatchObject({ kind: 'transcode', streamIndex: 1, channels: 8 });
+      expect(choosing(2)).toMatchObject({ kind: 'passthrough', streamIndex: 2 });
+    });
+
+    it('folds surround into stereo at a quality step that holds sound to 128 kb/s', () => {
+      const plan = negotiatePlayback(dts, apple, {
+        maxWidth: 854,
+        maxHeight: 480,
+        maxVideoBitrateKbps: 1000,
+        maxAudioBitrateKbps: 128,
+      });
+
+      expect(plan.audio).toMatchObject({
+        kind: 'transcode',
+        codec: 'aac',
+        channels: 2,
+        maxBitrateKbps: 128,
+      });
     });
 
     it('keeps AAC where the encode is stereo', () => {
@@ -591,7 +658,12 @@ describe('negotiatePlayback', () => {
 
       const plan = negotiatePlayback(wide, apple);
 
-      expect(plan.audio).toMatchObject({ kind: 'transcode', codec: 'aac', channels: 8 });
+      expect(plan.audio).toMatchObject({
+        kind: 'transcode',
+        codec: 'aac',
+        channels: 8,
+        maxBitrateKbps: 1024,
+      });
     });
 
     it('keeps AAC where the viewer pinned a quality, at the ceiling it sets', () => {

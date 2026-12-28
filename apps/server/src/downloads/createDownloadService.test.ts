@@ -438,6 +438,42 @@ describe('what a download is offered at', { timeout: STARTING_THE_DATABASE_MS },
     expect(at720?.savesSpace).toBe(false);
   });
 
+  it.each([
+    ['dts', 'ac3', true],
+    ['ac3', 'aac', true],
+    ['aac', 'ac3', false],
+  ] as const)(
+    'goes by the file it would make, not what a phone can stream, for %s beside %s',
+    async (own, beside, isConverted) => {
+      const { service } = await build([], {
+        ...FILM,
+        audioStreams: [
+          { index: 1, codec: own, channels: 6, language: 'eng', isDefault: true, isAtmos: false },
+          {
+            index: 2,
+            codec: beside,
+            channels: 6,
+            language: 'eng',
+            isDefault: false,
+            isAtmos: false,
+          },
+        ],
+      });
+
+      const offer = await service.offer(MEDIA_ID, {
+        ...keepingProfile(),
+        prefersUntouchedSound: true,
+        directPlayProfiles: [
+          { container: 'mp4', videoCodecs: ['h264', 'hevc'], audioCodecs: ['aac', 'ac3', 'eac3'] },
+        ],
+      });
+
+      expect(offer?.options.find((option) => option.quality === 'original')?.wouldTranscode).toBe(
+        isConverted,
+      );
+    },
+  );
+
   it('still offers a smaller picture of a film that has room to lose', async () => {
     const { service } = await build([]);
 
