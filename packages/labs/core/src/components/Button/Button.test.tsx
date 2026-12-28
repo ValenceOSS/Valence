@@ -111,6 +111,15 @@ describe('Button', () => {
     );
     expect(screen.getByText('99+')).toBeInTheDocument();
   });
+  it('marks a count with a dot where it is too small an icon to hold the number', () => {
+    const { container } = render(
+      <Button size="xs" icon={Play} label="Inbox" count={120} countLabel="120 unread" />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Inbox, 120 unread' })).toHaveTextContent('');
+    expect(container.querySelector('[data-slot="count-dot"]')).not.toBeNull();
+  });
+
   it('speaks its count and progress with its label when it is only an icon', () => {
     const { rerender } = render(<Button icon={Play} label="Inbox" count={120} progress={42} />);
     expect(screen.getByRole('button', { name: 'Inbox, 120 new, Watched 42%' })).toBeInTheDocument();

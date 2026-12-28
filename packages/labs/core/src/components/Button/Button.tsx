@@ -75,6 +75,7 @@ const Button = ({
   const hasText = content.length > 0;
   const counted = count !== undefined && count > 0;
   const iconOnly = !hasText && Boolean(Icon);
+  const isTooSmallToCount = iconOnly && size === 'xs';
   const look = (onlyIcon: boolean) => ({
     className: cn(
       buttonStyles({
@@ -177,7 +178,14 @@ const Button = ({
           <Progress label={progressLabel} value={progress} thin />
         </span>
       )}
-      {counted ? (
+      {counted && isTooSmallToCount ? (
+        <span
+          data-slot="count-dot"
+          className="pointer-events-none absolute start-[calc(var(--h)*0.7)] top-[calc(var(--h)*0.12)] size-1.5 rounded-full bg-text [corner-shape:round]"
+          aria-hidden="true"
+        />
+      ) : null}
+      {counted && !isTooSmallToCount ? (
         <span
           className={cn(
             'pointer-events-none absolute top-[calc(var(--h)*-0.06)] flex [direction:ltr] [&>.v-badge]:[box-shadow:0_0_0_2px_var(--ring,var(--color-surface))]',
