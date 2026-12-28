@@ -131,9 +131,9 @@ The three workflows that build images all hand the building to `image.yml`. It b
 | ---------------------- | ------------------- | -------------------------------------------------------------------- |
 | `X.Y.Z`, `X.Y` and `X` | `release.yml`       | A release, pinned at three levels. `1.2.3` also moves `1.2` and `1`. |
 | `latest`               | `release.yml`       | The newest release                                                   |
-| `X.Y.Z-dev`            | `dev-image.yml`     | The build of `main` for the release being prepared                   |
-| `dev`                  | `dev-image.yml`     | The newest build of `main`                                           |
-| `sha-<short>`          | `dev-image.yml`     | The exact commit, for pulling what a specific merge produced         |
+| `X.Y.Z-dev`            | `dev-image.yml`     | The newest dev build for the release being prepared                  |
+| `dev`                  | `dev-image.yml`     | The newest dev build, which can be behind `main`                     |
+| `sha-<short>`          | `dev-image.yml`     | One commit of `main`. Only commits somebody built have one           |
 | `<short>-nightly`      | `nightly-image.yml` | A build somebody asked for by hand                                   |
 | `pr-<number>-nightly`  | `nightly-image.yml` | A build of a specific pull request, when one was named               |
 | `buildcache-<arch>`    | `image.yml`         | The layer cache for one architecture. Not an image to run            |
@@ -142,7 +142,7 @@ The app reports its version from the `VALENCE_VERSION` build argument, which the
 
 ### Dev images
 
-`dev-image.yml` (**Deploy: Dev image**) runs when somebody asks for it, from **Run workflow** on its page under the Actions tab or with `gh workflow run dev-image.yml`, and only on `main`. It works out the next version by reading the title of the open release pull request, and where there is none it adds one to the patch number of the manifest version. Then it pushes `<next>-dev`, `dev` and `sha-<short>` for both images. This is what makes `main` testable by pulling an image, without waiting for a release. The desktop app's dev channel works the same way, from `desktop-dev.yml` (**Deploy: Desktop dev channel**).
+`dev-image.yml` (**Deploy: Dev image**) runs when somebody asks for it, from **Run workflow** on its page under the Actions tab or with `gh workflow run dev-image.yml`, and only on `main`. It works out the next version by reading the title of the open release pull request, and where there is none it adds one to the patch number of the manifest version. Then it pushes `<next>-dev`, `dev` and `sha-<short>` for both images. This is what makes `main` testable by pulling an image, without waiting for a release. Nothing is built when a pull request merges, so a merged change isn't in `dev` until somebody runs the workflow again. The desktop app's dev channel works the same way, from `desktop-dev.yml` (**Deploy: Desktop dev channel**).
 
 ### Preview images
 

@@ -110,7 +110,9 @@ const UpdatesPanel = () => {
             value: check.current,
             detail: isBehind ? (
               <Badge size="sm" tone="warning">
-                {say('screens.adminArea.updatesPanel.anUpdateIsOut')}
+                {check.isNewer
+                  ? say('screens.adminArea.updatesPanel.anUpdateIsOut')
+                  : say('screens.adminArea.updatesPanel.aNewerDevBuildIsOut')}
               </Badge>
             ) : check.latest === null && (dev?.newest ?? null) === null ? undefined : (
               <Badge size="sm" tone="success">

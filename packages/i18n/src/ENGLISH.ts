@@ -7743,6 +7743,7 @@ const ENGLISH = {
     '{origin} is no longer listed. You stay signed in, but signing in again from here won’t work.',
   'screens.adminArea.updatesPanel.aBackupIsTakenBeforeTheDatabaseChanges':
     'A backup is taken before the update changes the database, so you can go back.',
+  'screens.adminArea.updatesPanel.aNewerDevBuildIsOut': 'A newer dev build is out',
   'screens.adminArea.updatesPanel.anUpdateIsOut': 'An update is out',
   'screens.adminArea.updatesPanel.builtWhen': 'Built {when}',
   'screens.adminArea.updatesPanel.cameOutWhen': 'Came out {when}',
@@ -7754,10 +7755,10 @@ const ENGLISH = {
     'And {count} more commit on GitHub',
   'screens.adminArea.updatesPanel.devBuildCard.count.andMore.other':
     'And {count} more commits on GitHub',
-  'screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.one':
-    '{count} commit on main since this build',
-  'screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.other':
-    '{count} commits on main since this build',
+  'screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.one':
+    '{count} new commit in the newest dev build',
+  'screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.other':
+    '{count} new commits in the newest dev build',
   'screens.adminArea.updatesPanel.devBuildCard.shaWhen': '{sha} · {when}',
   'screens.adminArea.updatesPanel.devBuildCard.thisBuildHasCommitsNotOnMain':
     'This build also has commits that aren’t on main, so it may differ from the newest dev build in other ways.',

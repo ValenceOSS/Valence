@@ -2,8 +2,9 @@ name: 'Deploy: Desktop dev channel'
 
 # Builds the desktop app from main when somebody asks, from the Run workflow button or with
 # `gh workflow run desktop-dev.yml`, and hangs it on the dev channel's
-# release, so a desktop app installed from there updates itself to whatever has just landed — the
-# desktop app's equivalent of the `dev` image.
+# release, so a desktop app installed from there updates itself to the newest dev build — the
+# desktop app's equivalent of the `dev` image. Nothing is built when a change merges, so the
+# channel can be behind main.
 #
 # The channel is one release, tagged `desktop-dev` and marked as a prerelease, which every build
 # replaces with a release of its own: the installers, and the dev.yml, dev-mac.yml and dev-linux*.yml
@@ -35,8 +36,8 @@ jobs:
       contents: read
       pull-requests: read
 
-  # A newer merge makes a build under way pointless, so it cancels it, and a build started by hand
-  # from a branch cancels only builds of that branch. Publishing is never
+  # A newer build of a branch makes one under way pointless, so it cancels it, and leaves builds of
+  # other branches alone. Publishing is never
   # cancelled: it moves the tag and replaces the files one at a time, and stopping it partway would
   # leave the channel naming a build it no longer holds. A publish that is running finishes, and the
   # next waits for it.
@@ -99,9 +100,9 @@ jobs:
             -q .body)"
 
           {
-            echo "**Valence ${VERSION}, a development build of main at \`${GITHUB_SHA::7}\`.** Not a release: it can break, and it updates itself to the next build of main."
+            echo "**Valence ${VERSION}, a development build of main at \`${GITHUB_SHA::7}\`.** Not a release: it can break."
             echo
-            echo "Install it once from here and it keeps itself up to date. Go back to releases by installing the latest release over it."
+            echo "Install it once from here and it updates itself when a new development build is made. Builds are made by hand, not after every change, so this one can be behind main. Go back to releases by installing the latest release over it."
             echo
             echo "${merged}"
           } > notes.md

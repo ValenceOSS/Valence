@@ -25,7 +25,7 @@ describe('DevBuildCard', () => {
   it('links each change by its title, and names its commit', () => {
     render(<DevBuildCard dev={DEV} now={Date.parse('2026-11-03T15:00:00Z')} />);
 
-    expect(screen.getByText('1 commit on main since this build')).toBeInTheDocument();
+    expect(screen.getByText('1 new commit in the newest dev build')).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: 'fix: admin badges count what their pages list (#797)' }),
     ).toHaveAttribute('href', 'https://github.com/ValenceOSS/Valence/commit/1806279');

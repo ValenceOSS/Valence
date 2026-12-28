@@ -30563,6 +30563,11 @@
     "context": "Explains a step. On the admin area’s updates page."
   },
   {
+    "handler": "screens.adminArea.updatesPanel.aNewerDevBuildIsOut",
+    "text": "A newer dev build is out",
+    "context": "A badge on the updates page in the admin area, for a server running a dev build that a newer one has replaced."
+  },
+  {
     "handler": "screens.adminArea.updatesPanel.anUpdateIsOut",
     "text": "Há uma atualização disponível",
     "context": "A badge when a newer release is out. On the admin area’s updates page."
@@ -30603,14 +30608,14 @@
     "context": "Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.one",
-    "text": "{count} commit na main desde esta build",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
+    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.one",
+    "text": "{count} new commit in the newest dev build",
+    "context": "Heading over the commits the newest dev build has and this server’s doesn’t. Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.other",
-    "text": "{count} commits na main desde esta build",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
+    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.other",
+    "text": "{count} new commits in the newest dev build",
+    "context": "Heading over the commits the newest dev build has and this server’s doesn’t. Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
     "handler": "screens.adminArea.updatesPanel.devBuildCard.shaWhen",
