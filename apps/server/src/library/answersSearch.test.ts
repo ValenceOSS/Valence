@@ -24,6 +24,7 @@ const NAMES = [
   'ℂity ᴬlpha',
   'שָׁלוֹם',
   'سَلَام',
+  'Cafe\u0301 Example',
 ];
 
 let db: AnyValenceDatabase;
@@ -69,6 +70,7 @@ describe('answersSearch', () => {
     ['שָׁלוֹם', ['שָׁלוֹם']],
     ['سلام', ['سَلَام']],
     ['سَلَام', ['سَلَام']],
+    ['cafe example', ['Cafe\u0301 Example']],
     ['heart', []],
     ['nobody', []],
   ])('finds what "%s" names', async (typed, expected) => {
@@ -77,7 +79,7 @@ describe('answersSearch', () => {
       .from(series)
       .where(answersSearch(typed, { copies: [series.searchTitle], shown: [series.title] }));
 
-    expect(found.map((row) => row.name)).toEqual(expected);
+    expect(found.map((row) => row.name).sort()).toEqual([...expected].sort());
   });
 
   it('reads a long name and a long search', async () => {
