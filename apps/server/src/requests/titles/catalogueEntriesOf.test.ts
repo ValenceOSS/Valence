@@ -1,4 +1,5 @@
 import { saying } from '@ValenceI18n/saying';
+import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import { describe, expect, it } from 'vitest';
 import { aShownRequest } from '@ValenceServer/testing/aShownRequest';
@@ -259,6 +260,24 @@ describe('catalogueEntriesOf', () => {
     expect(entryFor([gone, aShownRequestItem({ state: 'downloading' })])).toMatchObject({
       status: 'downloading',
     });
+  });
+
+  it('calls a title gone from the library failed where its request has a problem of its own', () => {
+    const [entry] = catalogueEntriesOf(
+      [],
+      [
+        aShownRequest({
+          state: 'failed',
+          problem: sayVerbatim('It is not answering'),
+          items: [
+            aShownRequestItem({ state: 'failed', problem: saying('common.noLongerInTheLibrary') }),
+          ],
+        }),
+      ],
+    );
+
+    expect(entry).toMatchObject({ status: 'failed' });
+    expect(entry?.isGone).toBeUndefined();
   });
 
   it('does not call a film gone while its first version is here', () => {

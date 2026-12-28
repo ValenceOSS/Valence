@@ -13,8 +13,9 @@ const aRequest = (
   state: MediaRequestState,
   approval: MediaRequest['approval'] = 'approved',
   updatedAt = '2026-09-19T10:00:00.000Z',
-): Pick<MediaRequest, 'state' | 'items' | 'approval' | 'updatedAt'> => ({
+): Pick<MediaRequest, 'state' | 'problem' | 'items' | 'approval' | 'updatedAt'> => ({
   state,
+  problem: null,
   items: [],
   approval,
   updatedAt,

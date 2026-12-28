@@ -58,8 +58,8 @@ const asRowChanges = ({
  * What each request is waiting for — a film, or each of a series' episodes — kept in the service's
  * own schema. Several at once are written together, in one commit however many there are, as a
  * series can have a thousand episodes and each commit waits for the database's disk; those given the
- * very same changes are changed in one statement. What is to be changed is held in one order first,
- * so two lots of changes to the same episodes take turns.
+ * very same changes are changed in one statement. What is to be changed or removed is held in one
+ * order first, so two lots of changes to the same episodes take turns.
  *
  * @param db - The database.
  * @returns The store.
@@ -147,9 +147,19 @@ const createDatabaseRequestItemStore = (db: RequestsDatabase): RequestItemStore 
   },
 
   removeAll: async (ids) => {
-    if (ids.length > 0) {
-      await db.delete(requestItem).where(inArray(requestItem.id, [...ids]));
+    if (ids.length === 0) {
+      return;
     }
+
+    await db.transaction(async (within) => {
+      await within
+        .select({ id: requestItem.id })
+        .from(requestItem)
+        .where(inArray(requestItem.id, [...ids]))
+        .orderBy(requestItem.id)
+        .for('update');
+      await within.delete(requestItem).where(inArray(requestItem.id, [...ids]));
+    });
   },
 });
 

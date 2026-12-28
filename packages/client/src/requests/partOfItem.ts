@@ -4,9 +4,8 @@ import type { TitlePart } from '@ValenceClient/requests/TitlePart.types';
 
 /**
  * Where one episode, album or film a request waits for stands, as a title page draws it: waiting on
- * approval, not followed, here, on its way, failed, gone from the
- * library, being searched for, waiting to be searched for,
- * searched for with nothing found, or not out yet.
+ * approval, not followed, here, on its way, failed, gone from the library, being searched for,
+ * waiting to be searched for, searched for with nothing found, or not out yet.
  *
  * @param item - What the request waits for.
  * @param approval - Whether the request is approved.

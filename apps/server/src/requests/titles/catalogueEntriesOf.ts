@@ -1,3 +1,4 @@
+import { hasRequestFailed } from '@ValenceContracts/functions/hasRequestFailed';
 import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
 import { nameKey } from '@ValenceServer/music/nameKey';
 import { askersOf } from '@ValenceContracts/functions/askersOf';
@@ -52,8 +53,8 @@ const matchKeyOf = (
 
 /**
  * Where a request stands, for the Catalogue's status: waiting on approval, failed somewhere,
- * downloading, gone from the library, still waiting its turn to be searched for or to come out, searched for without
- * anything being found, or in the library.
+ * downloading, gone from the library, still waiting its turn to be searched for or to come out,
+ * searched for without anything being found, or in the library.
  *
  * @param request - The request.
  * @returns Its status, or nothing for a refused one; a film is gone only where its first version is.
@@ -80,7 +81,7 @@ const statusOfRequest = (request: MediaRequest): TitleStatus | null => {
   if (
     items.some((item) => (item.versionProfileId ?? null) === null && isGoneFromTheLibrary(item))
   ) {
-    return 'gone';
+    return hasRequestFailed(request) ? 'failed' : 'gone';
   }
 
   const wanted = items.filter(

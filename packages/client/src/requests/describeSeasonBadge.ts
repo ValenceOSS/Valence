@@ -8,7 +8,8 @@ import { REQUEST_STATE_NAMES } from '@ValenceContracts/constants/REQUEST_STATE_N
 
 /**
  * Sums up where a season of a request has got to from its episodes: whether it is all here, what is
- * on its way, what could not be found, what has left the library, and what has not aired, with how many of them are here.
+ * on its way, what could not be found, what has left the library, and what has not aired, with how
+ * many of them are here.
  *
  * @param items - The season's episodes.
  * @param today - What to treat as today, as `YYYY-MM-DD`, so the phrasing can be tested.

@@ -23,7 +23,7 @@ const SEARCHING = new Set(['wanted', 'waiting', 'searching']);
  * @returns The summary.
  */
 const workOf = (
-  requests: readonly Pick<MediaRequest, 'state' | 'items' | 'approval' | 'updatedAt'>[],
+  requests: readonly Pick<MediaRequest, 'state' | 'problem' | 'items' | 'approval' | 'updatedAt'>[],
   queue: {
     clients: readonly Pick<DownloadClientState, 'name' | 'isReachable' | 'isEnabled' | 'problem'>[];
     downloads: readonly Pick<QueuedDownload, 'downloadBytesPerSecond'>[];

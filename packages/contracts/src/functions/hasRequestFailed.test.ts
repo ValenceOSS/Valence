@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { saying } from '@ValenceI18n/saying';
+import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { hasRequestFailed } from './hasRequestFailed';
 import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
 
@@ -31,9 +32,21 @@ describe('hasRequestFailed', () => {
   it('leaves out a request whose title only left the library', () => {
     const gone = anEpisode(saying('common.noLongerInTheLibrary'));
 
-    expect(hasRequestFailed({ state: 'failed', items: [gone] })).toBe(false);
-    expect(hasRequestFailed({ state: 'failed', items: [gone, anEpisode(null)] })).toBe(true);
-    expect(hasRequestFailed({ state: 'failed', items: [] })).toBe(true);
-    expect(hasRequestFailed({ state: 'wanted', items: [] })).toBe(false);
+    expect(hasRequestFailed({ state: 'failed', problem: null, items: [gone] })).toBe(false);
+    expect(
+      hasRequestFailed({ state: 'failed', problem: null, items: [gone, anEpisode(null)] }),
+    ).toBe(true);
+    expect(hasRequestFailed({ state: 'failed', problem: null, items: [] })).toBe(true);
+    expect(hasRequestFailed({ state: 'wanted', problem: null, items: [] })).toBe(false);
+  });
+
+  it('counts a request with a problem of its own, though its title has left the library', () => {
+    const problem = saying('common.noLongerInTheLibrary');
+    const items = [anEpisode(problem)];
+
+    expect(hasRequestFailed({ state: 'failed', problem, items })).toBe(false);
+    expect(
+      hasRequestFailed({ state: 'failed', problem: sayVerbatim('It is not answering'), items }),
+    ).toBe(true);
   });
 });
