@@ -11,7 +11,7 @@ const SLACK_SECONDS = 1;
  * nothing if it goes on saying so. A film that has stopped moving, or was moved elsewhere, is
  * believed at once.
  *
- * @param before - The last reading, or null where this is the first.
+ * @param before - The last reading, or null where this is the first or the film was not playing on from it.
  * @param reading - The reading just sent.
  * @param elapsedMs - How long since the last one.
  * @returns The reading, with the buffer it can be taken to have.

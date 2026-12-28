@@ -173,6 +173,7 @@ const createPresenceService = (
   const listeners = new Set<() => void>();
   const progressedAt = new Map<string, number>();
   const healthHeardAt = new Map<string, number>();
+  const unheardSources = new Set<string>();
 
   const announce = () => {
     for (const listener of listeners) {
@@ -220,6 +221,7 @@ const createPresenceService = (
     connection.entry.playback = null;
     progressedAt.delete(connection.entry.clientId);
     healthHeardAt.delete(connection.entry.clientId);
+    unheardSources.delete(connection.entry.clientId);
     watchers.onPlaybackStopped?.(viewing(connection.entry, playback));
   };
 
@@ -333,6 +335,7 @@ const createPresenceService = (
       };
 
       connection.entry.playback = started;
+      unheardSources.add(clientId);
 
       if (!isTheSameViewing) {
         progressedAt.set(clientId, now());
@@ -370,12 +373,15 @@ const createPresenceService = (
       playback.isPlaying = isPlaying;
 
       if (health !== undefined) {
+        const isPlayingOn = wasPlaying && isPlaying && !unheardSources.has(clientId);
+
         playback.health = settleBuffer(
-          playback.health,
+          isPlayingOn ? playback.health : null,
           health,
           at - (healthHeardAt.get(clientId) ?? at),
         );
         healthHeardAt.set(clientId, at);
+        unheardSources.delete(clientId);
       }
 
       if (isDue || wasPlaying !== isPlaying) {

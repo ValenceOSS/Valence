@@ -427,6 +427,42 @@ describe('createPresenceService', () => {
     expect(buffered).toEqual([10, 9, 10]);
   });
 
+  it.each([
+    ['another source of the same film starts', true],
+    ['a paused film is moved a little', false],
+  ])('believes nothing is buffered where %s', (_, isAnotherSource) => {
+    let nowMs = 0;
+    const presence = createPresenceService({}, () => nowMs);
+    const saying = (positionSeconds: number, bufferedAheadSeconds: number) => ({
+      positionSeconds,
+      durationSeconds: 7200,
+      bufferedAheadSeconds,
+      presentedWidth: 3840,
+      presentedHeight: 2160,
+    });
+
+    presence.connect({
+      clientId: 'tab-1',
+      socketId: 'socket-1',
+      accountId: null,
+      profileId: null,
+      profileName: null,
+      deviceLabel: 'iPhone',
+      send: vi.fn(),
+    });
+    presence.startPlayback('tab-1', PLAYBACK);
+    presence.heartbeatPlayback('tab-1', isAnotherSource, saying(600, 10));
+
+    if (isAnotherSource) {
+      presence.startPlayback('tab-1', PLAYBACK);
+    }
+
+    nowMs = 1000;
+    presence.heartbeatPlayback('tab-1', isAnotherSource, saying(601, 0));
+
+    expect(presence.list()[0]?.playback?.health?.bufferedAheadSeconds).toBe(0);
+  });
+
   it('has no health to report until a heartbeat carries one', () => {
     const presence = createPresenceService();
 
