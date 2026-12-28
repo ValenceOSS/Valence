@@ -2,6 +2,7 @@ import { searchCopyOf } from '#dialect/searchCopyOf';
 import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
 import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
 import { copyHoldsEveryWord } from '@ValenceServer/library/copyHoldsEveryWord';
+import { nearestNames } from '@ValenceCore/functions/nearestNames';
 import { copyHoldsWords } from '@ValenceServer/library/copyHoldsWords';
 import { answersSearch } from '@ValenceServer/library/answersSearch';
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
@@ -1356,9 +1357,10 @@ const createDatabaseLibraryService = ({
      * Reads the page of what was asked for that also answers the search, if there is one.
      *
      * @param answering - The condition the search matches on.
+     * @param leading - What to put first, before the order asked for.
      * @returns The rows, and how many there are in all where that is counted.
      */
-    const pageOf = async (answering: SQL | undefined) => {
+    const pageOf = async (answering: SQL | undefined, leading: readonly SQL[] = []) => {
       const filters = and(...asked, answering);
       const firsts =
         options.showsOnce === true ? firstOfEachShow(db, filters, standingFor(options)) : null;
@@ -1380,7 +1382,7 @@ const createDatabaseLibraryService = ({
           ? listed.where(filters)
           : listed.innerJoin(firsts, eq(firsts.id, mediaItem.id))
         )
-          .orderBy(...orderingFor(options))
+          .orderBy(...leading, ...orderingFor(options))
           .limit(options.limit)
           .offset(options.offset),
         isCounted
@@ -1409,11 +1411,40 @@ const createDatabaseLibraryService = ({
       ).length > 0;
 
     const typed = options.search?.trim() ?? '';
+
+    /**
+     * Reads the page for a search nothing answers as it was typed: the names nearest to it, for
+     * somebody whose finger slipped, then what is described that way.
+     *
+     * @returns The rows, and how many there are in all where that is counted.
+     */
+    const pageOfNearest = async () => {
+      const name = sql<string>`coalesce(${mediaItem.seriesTitle}, ${mediaItem.title})`;
+      const names = await db
+        .selectDistinct({ name })
+        .from(mediaItem)
+        .where(and(...asked));
+      const nearest = nearestNames(
+        names.map((row) => row.name),
+        typed,
+      );
+
+      if (nearest.length === 0) {
+        return pageOf(describesSearch(typed));
+      }
+
+      const isNear = inArray(name, nearest);
+
+      return pageOf(or(isNear, describesSearch(typed)), [
+        asc(sql`case when ${isNear} then 0 else 1 end`),
+      ]);
+    };
+
     const answering = typed === '' ? undefined : matchesSearch(typed, options.showsOnce === true);
     const first = await pageOf(answering);
     const isNamed =
       typed === '' || first.rows.length > 0 || (options.offset > 0 && (await hasAny(answering)));
-    const { rows, total } = isNamed ? first : await pageOf(describesSearch(typed));
+    const { rows, total } = isNamed ? first : await pageOfNearest();
     const region = isDetailed ? (await certificationRegion()).trim().toUpperCase() : null;
 
     const items = rows.map(({ overview, tagline, certifications, ...row }) => ({

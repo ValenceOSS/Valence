@@ -834,6 +834,35 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
     await expect(titles('mountain')).resolves.toEqual([]);
   });
 
+  it('forgives a slip of the keyboard only where nothing answers what was typed', async () => {
+    const { db, service } = await aLibrary();
+    /**
+     * Searches the films.
+     *
+     * @param words - What was typed.
+     * @returns The titles found.
+     */
+    const titles = async (words: string) =>
+      titlesIn(await service.listItems(SERVER, FILMS_ID, { search: words, limit: 10, offset: 0 }));
+
+    await db
+      .insert(mediaItem)
+      .values([
+        aFilm('told', 'Another Night', { overview: 'Somebody finds the lanten.' }),
+        aFilm('meant', 'The Lantern-Keeper'),
+        aFilm('typed', 'Lanterns'),
+      ]);
+
+    await expect(titles('lantern keper')).resolves.toEqual(['The Lantern-Keeper']);
+    await expect(titles('lanten')).resolves.toEqual([
+      'Lanterns',
+      'The Lantern-Keeper',
+      'Another Night',
+    ]);
+    await expect(titles('lanterns')).resolves.toEqual(['Lanterns']);
+    await expect(titles('wantern')).resolves.toEqual([]);
+  });
+
   it('finds and ranks titles whatever their punctuation and accents', async () => {
     const { db, service } = await aLibrary();
 

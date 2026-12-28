@@ -1,4 +1,5 @@
 import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
+import { nearestNames } from '@ValenceCore/functions/nearestNames';
 import { holdsWords } from '@ValenceCore/functions/holdsWords';
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
 import { searchRankOf } from '@ValenceCore/functions/searchRankOf';
@@ -407,13 +408,27 @@ const itemsIn = (
         options.minYourStars === undefined ||
         (state.starsFor?.(item.id) ?? 0) >= options.minYourStars,
     );
-  const answers = asked.some((item) => matchesSearch(item, search, options.showsOnce === true))
-    ? matchesSearch
-    : describesSearch;
+  const nearest = new Set(
+    nearestNames(
+      [...new Set(asked.map((item) => item.metadata.seriesTitle ?? item.title))],
+      search,
+    ),
+  );
+  const isNear = (item: MediaDetail): boolean =>
+    nearest.has(item.metadata.seriesTitle ?? item.title);
+  const isAnswered = asked.some((item) => matchesSearch(item, search, options.showsOnce === true));
+  const answers = (item: MediaDetail): boolean =>
+    isAnswered
+      ? matchesSearch(item, search, options.showsOnce === true)
+      : isNear(item) || describesSearch(item, search);
   const matching = asked
-    .filter((item) => search === '' || answers(item, search, options.showsOnce === true))
+    .filter((item) => search === '' || answers(item))
     .sort((left, right) => {
       if (search !== '') {
+        if (!isAnswered && isNear(left) !== isNear(right)) {
+          return isNear(left) ? -1 : 1;
+        }
+
         const ranked =
           searchRankOf([left.metadata.seriesTitle ?? left.title], search) -
           searchRankOf([right.metadata.seriesTitle ?? right.title], search);

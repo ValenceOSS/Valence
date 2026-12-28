@@ -475,6 +475,23 @@ describe('searching a library', () => {
       'A Reacher Story',
     ]);
   });
+
+  it('forgives a slip of the keyboard only where nothing answers what was typed', async () => {
+    const service = createMemoryLibraryService({
+      libraries: [theLibrary],
+      media: [
+        film({ id: 'meant', title: 'The Lantern-Keeper' }),
+        film({ id: 'other', title: 'Another Night' }),
+      ],
+    });
+    const search = async (words: string) =>
+      (
+        await service.listItems(asTheServer, LIBRARY_ID, { ...everything, search: words })
+      )?.items.map((item) => item.title);
+
+    await expect(search('lantren keper')).resolves.toEqual(['The Lantern-Keeper']);
+    await expect(search('wantern')).resolves.toEqual([]);
+  });
 });
 
 describe('reading every library at once', () => {
