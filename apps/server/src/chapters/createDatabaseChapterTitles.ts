@@ -39,7 +39,7 @@ const fits = (lastsSeconds: number, keptSeconds: number): boolean =>
   lastsSeconds === 0 || lastsAsLong(lastsSeconds, keptSeconds);
 
 /**
- * What an administrator chose and typed, without typed titles its files no longer last as long as.
+ * What an administrator chose and typed, without edited chapters its files no longer last as long as.
  *
  * @param kept - What the database holds.
  * @param lastsSeconds - How long the files last.
@@ -57,8 +57,8 @@ const standingEdits = (
 };
 
 /**
- * Keeps the chapter titles of audiobooks, films and episodes in the database: reads them as everybody
- * sees them, keeps what an administrator typed or chose, and hands the search for titles what still
+ * Keeps the chapters of audiobooks, films and episodes in the database: reads them as everybody
+ * sees them, keeps what an administrator edited or chose, and hands the search for titles what still
  * wants some. What is kept sits beside the chapters the files mark, which are never changed.
  *
  * @param db - The database.
@@ -195,6 +195,7 @@ const createDatabaseChapterTitles = (
           chapters: held.choose(held.edits),
           use: held.edits.use,
           isEdited: held.edits.edited !== null,
+          lastsSeconds: held.lastsSeconds,
           foundBy: held.foundBy,
         };
 
@@ -203,7 +204,7 @@ const createDatabaseChapterTitles = (
    *
    * @param held - The title, as read.
    * @param change - The change.
-   * @returns What to keep, or nothing where there is not a title for every chapter.
+   * @returns What to keep, or nothing where the chapters are out of order.
    */
   const editsFor = (
     held: NonNullable<Awaited<ReturnType<typeof readMedia>>>,
@@ -212,7 +213,6 @@ const createDatabaseChapterTitles = (
     editsWith(
       {
         beneath: held.choose({ ...NOTHING_CHOSEN, use: change.use }),
-        shown: held.choose({ ...held.edits, use: change.use }),
         lastsSeconds: held.lastsSeconds,
       },
       change,
@@ -237,7 +237,7 @@ const createDatabaseChapterTitles = (
       const edits = editsFor(held, change);
 
       if (edits === null) {
-        return 'countDiffers';
+        return 'outOfOrder';
       }
 
       await db.update(book).set({ chapterEdits: edits }).where(eq(book.id, bookId));
@@ -255,7 +255,7 @@ const createDatabaseChapterTitles = (
       const edits = editsFor(held, change);
 
       if (edits === null) {
-        return 'countDiffers';
+        return 'outOfOrder';
       }
 
       await db.update(mediaItem).set({ chapterEdits: edits }).where(eq(mediaItem.id, mediaId));

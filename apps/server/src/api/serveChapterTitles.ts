@@ -18,7 +18,7 @@ const NO_SUCH_BOOK = refuse('error.common.noSuchBook');
 
 const NO_SUCH_MEDIA = refuse('error.common.noSuchMediaItem');
 
-const COUNT_DIFFERS = refuse('error.chapters.theChaptersHaveChanged');
+const OUT_OF_ORDER = refuse('error.chapters.theChapterTimesAreOutOfOrder');
 
 /**
  * Registers the endpoints chapter titles are edited through: an administrator's settings for how they
@@ -81,8 +81,8 @@ const serveChapterTitles = (app: OpenAPIHono, context: AppContext): void => {
       asked.req.valid('json'),
     );
 
-    if (saved === 'countDiffers') {
-      return asked.json(COUNT_DIFFERS, 409);
+    if (saved === 'outOfOrder') {
+      return asked.json(OUT_OF_ORDER, 409);
     }
 
     if (saved === 'unknown') {
@@ -116,8 +116,8 @@ const serveChapterTitles = (app: OpenAPIHono, context: AppContext): void => {
       asked.req.valid('json'),
     );
 
-    if (saved === 'countDiffers') {
-      return asked.json(COUNT_DIFFERS, 409);
+    if (saved === 'outOfOrder') {
+      return asked.json(OUT_OF_ORDER, 409);
     }
 
     if (saved === 'unknown') {

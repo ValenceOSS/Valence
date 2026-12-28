@@ -45,6 +45,7 @@ const SUBJECT: BookMatchSubject = {
   seconds: 200,
   files: ['Harbour Lights.m4b'],
   asin: null,
+  chapters: [],
 };
 
 const CHAPTERS = [{ title: 'Dawn', startSeconds: 0, endSeconds: 200 }];
@@ -53,7 +54,9 @@ const catalogue = (overrides: Partial<AudiobookCatalogue> = {}): AudiobookCatalo
   sources: () => Promise.resolve(['audible']),
   search: vi.fn(() => Promise.resolve([FOUND])),
   find: vi.fn(() => Promise.resolve(null)),
-  chapters: vi.fn(() => Promise.resolve({ runtimeSeconds: 200, chapters: CHAPTERS })),
+  chapters: vi.fn(() =>
+    Promise.resolve({ runtimeSeconds: 200, chapters: CHAPTERS, introSeconds: 0, outroSeconds: 0 }),
+  ),
   picture: () => Promise.resolve(null),
   ...overrides,
 });

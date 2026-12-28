@@ -3,11 +3,28 @@ import type { AudiobookCatalogue } from './AudiobookCatalogue';
 import type { AudiobookFound } from './AudiobookFound';
 import type { BookMatchSubject } from './BookMatchSubject';
 import type { MatchedChapter } from './MatchedChapter';
+import type { RecordingChapters } from './RecordingChapters';
+import { snapToOwnChapters } from './snapToOwnChapters';
+import { titlesOnOwnChapters } from './titlesOnOwnChapters';
+import { withoutBranding } from './withoutBranding';
+
+const SAME_COPY_WITHIN_SECONDS = 15;
 
 /**
- * The chapters a recording can give an audiobook: those Audnexus keeps for its ASIN, where the
- * recording lasts as long as the files, since chapter times from another edition would land in the
- * wrong places.
+ * How long a recording lasts, by its length or else by where its last chapter ends.
+ *
+ * @param recording - The recording.
+ * @returns Its length in seconds.
+ */
+const lengthOf = (recording: RecordingChapters): number =>
+  recording.runtimeSeconds ?? recording.chapters.at(-1)?.endSeconds ?? 0;
+
+/**
+ * The chapters a recording can give an audiobook: those Audnexus keeps for its ASIN, with or without
+ * Audible's own opening and closing words, whichever lasts closest to the files. Where the files mark
+ * the same chapters they keep their own times and take only the titles. Otherwise the recording's
+ * times are used, and only where it lasts almost exactly as long, since those of another copy would
+ * land in the wrong places.
  *
  * @param catalogue - The catalogues.
  * @param subject - The audiobook.
@@ -19,15 +36,33 @@ const chaptersForRecording = async (
   subject: BookMatchSubject,
   found: AudiobookFound,
 ): Promise<MatchedChapter[] | null> => {
-  if (found.asin === null || subject.seconds === null) {
+  const { seconds, chapters: own } = subject;
+
+  if (found.asin === null || seconds === null) {
     return null;
   }
 
-  const read = await catalogue.chapters(found.asin);
+  const sold = await catalogue.chapters(found.asin);
 
-  return read !== null && lastsAsLong(subject.seconds, read.runtimeSeconds ?? found.runtimeSeconds)
-    ? read.chapters
-    : null;
+  if (sold === null) {
+    return null;
+  }
+
+  const bare = withoutBranding(sold);
+  const read =
+    Math.abs(lengthOf(bare) - seconds) < Math.abs(lengthOf(sold) - seconds) ? bare : sold;
+  const lasts = lengthOf(read);
+
+  if (!lastsAsLong(seconds, lasts)) {
+    return null;
+  }
+
+  return (
+    titlesOnOwnChapters(own, seconds, read.chapters, lasts) ??
+    (Math.abs(lasts - seconds) <= SAME_COPY_WITHIN_SECONDS
+      ? snapToOwnChapters(own, seconds, read.chapters)
+      : null)
+  );
 };
 
 export { chaptersForRecording };

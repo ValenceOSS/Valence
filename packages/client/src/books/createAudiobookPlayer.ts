@@ -105,35 +105,38 @@ const IDLE: AudiobookPlayerState = {
 /**
  * The chapters an audiobook is listened to by: the ones an m4b marks inside itself where it marks
  * them, and otherwise one a track, each placed in the whole book so moving between them is moving
- * through the book.
+ * through the book. A chapter that runs on from one track into the next is one chapter.
  *
  * @param tracks - The book's tracks, in order.
  * @returns Its chapters, in order.
  */
 const chaptersOf = (tracks: readonly AudiobookTrack[]): AudiobookChapter[] => {
-  let before = 0;
+  const chapters: AudiobookChapter[] = [];
+  let starts = 0;
 
-  return tracks.flatMap((track, trackAt) => {
-    const starts = before;
+  for (const [trackAt, track] of tracks.entries()) {
+    for (const mark of track.marks.length === 0
+      ? [{ title: track.title, startSeconds: 0, endSeconds: track.durationSeconds }]
+      : track.marks) {
+      const last = chapters.at(-1);
+      const bookEndSeconds = starts + mark.endSeconds;
 
-    before += track.durationSeconds;
-
-    return track.marks.length === 0
-      ? [
-          {
-            title: track.title,
-            trackAt,
-            bookStartSeconds: starts,
-            bookEndSeconds: starts + track.durationSeconds,
-          },
-        ]
-      : track.marks.map((mark) => ({
+      if (mark.continues === true && last !== undefined) {
+        chapters[chapters.length - 1] = { ...last, bookEndSeconds };
+      } else {
+        chapters.push({
           title: mark.title,
           trackAt,
           bookStartSeconds: starts + mark.startSeconds,
-          bookEndSeconds: starts + mark.endSeconds,
-        }));
-  });
+          bookEndSeconds,
+        });
+      }
+    }
+
+    starts += track.durationSeconds;
+  }
+
+  return chapters;
 };
 
 /**

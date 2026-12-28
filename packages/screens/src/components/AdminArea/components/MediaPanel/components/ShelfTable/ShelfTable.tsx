@@ -216,7 +216,7 @@ const ShelfTable = ({
               : [
                   {
                     id: 'chapter-titles',
-                    label: say('screens.adminArea.chapterTitles.chapterTitles'),
+                    label: say('screens.adminArea.chapterTitles.editTitles'),
                     icon: <Icon of={PenFilledIcon} size={15} />,
                     onChoose: row.original.onEditChapters,
                   },

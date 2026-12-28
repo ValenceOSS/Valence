@@ -11722,9 +11722,9 @@
     "context": "Error returned when a child's profile asks for the release calendar or a link to subscribe to it."
   },
   {
-    "handler": "error.chapters.theChaptersHaveChanged",
-    "text": "The chapters have changed since you opened them. Close this and open it again.",
-    "context": "Shown to an administrator saving chapter titles they typed, when the title has a different number of chapters now."
+    "handler": "error.chapters.theChapterTimesAreOutOfOrder",
+    "text": "Each chapter has to start after the one before it, and before the end.",
+    "context": "Shown to an administrator saving chapters whose times are out of order."
   },
   {
     "handler": "error.collections.aChildsProfileCannotMakeCollections",
@@ -21257,24 +21257,34 @@
     "context": "The detail in the admin area (from `certificationRegions`)."
   },
   {
+    "handler": "screens.adminArea.chapterTitles.addAChapter",
+    "text": "Add a chapter",
+    "context": "A button in the chapters dialog that adds one at the end."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.addAChapterAfter",
+    "text": "Add a chapter after this one",
+    "context": "A menu entry on a chapter in the chapters dialog."
+  },
+  {
     "handler": "screens.adminArea.chapterTitles.chapterTitles",
     "text": "Chapter titles",
-    "context": "Heading of the settings card and dialog about the titles of chapters, and the menu entry that opens the dialog."
+    "context": "Heading of the settings card about how titles are found for chapters."
   },
   {
     "handler": "screens.adminArea.chapterTitles.chapterTitlesSaved",
     "text": "Chapter titles saved",
-    "context": "Shown when an administrator saves chapter titles."
+    "context": "Shown when an administrator saves an audiobook, film or episode’s chapters."
   },
   {
     "handler": "screens.adminArea.chapterTitles.editTitles",
     "text": "Edit chapter titles",
-    "context": "A button on a film or episode that opens the chapter titles dialog."
+    "context": "A button on a film or episode and an audiobook’s menu entry that open the chapters dialog, and the dialog’s heading."
   },
   {
     "handler": "screens.adminArea.chapterTitles.forgetTypedTitles",
     "text": "Remove the edits",
-    "context": "A button in the chapter titles dialog that goes back to the titles from before they were edited by hand."
+    "context": "A button in the chapters dialog that goes back to the chapters from before they were edited by hand."
   },
   {
     "handler": "screens.adminArea.chapterTitles.foundByValence",
@@ -21332,6 +21342,11 @@
     "context": "Explains the “Look online” switch."
   },
   {
+    "handler": "screens.adminArea.chapterTitles.moveEveryChapterBy",
+    "text": "Move every chapter by",
+    "context": "Names the field in the chapters dialog for how many seconds later all chapters should start. A number below zero moves them earlier."
+  },
+  {
     "handler": "screens.adminArea.chapterTitles.noChapters",
     "text": "No chapters",
     "context": "Shown where a film, episode or audiobook has no chapters."
@@ -21340,6 +21355,11 @@
     "handler": "screens.adminArea.chapterTitles.nothingFoundYet",
     "text": "Valence has found no other titles.",
     "context": "Shown beneath the choice of chapter titles when there are no found ones to choose."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.playChapterNumber",
+    "text": "Play from chapter {number}",
+    "context": "Names the button that plays an audiobook from where a chapter starts, to check its time. {number} is the chapter’s number, such as 7."
   },
   {
     "handler": "screens.adminArea.chapterTitles.preferFoundTitles",
@@ -21367,9 +21387,14 @@
     "context": "Shown when a setting on the “Chapter titles” card saves."
   },
   {
+    "handler": "screens.adminArea.chapterTitles.seconds",
+    "text": "seconds",
+    "context": "The unit after the number in the “Move every chapter by” field."
+  },
+  {
     "handler": "screens.adminArea.chapterTitles.someWereTypedByHand",
     "text": "These titles were edited by hand.",
-    "context": "Shown in the chapter titles dialog when an administrator has typed titles."
+    "context": "Shown in the chapters dialog when an administrator has edited them."
   },
   {
     "handler": "screens.adminArea.chapterTitles.splitAtScenes",
@@ -21385,6 +21410,16 @@
     "handler": "screens.adminArea.chapterTitles.splitWhereScenesChange",
     "text": "Valence made chapters where the scenes change.",
     "context": "Says where the found chapters came from."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.startOfChapterNumber",
+    "text": "Start of chapter {number}",
+    "context": "Names the field the time a chapter starts is typed in. {number} is the chapter’s number, such as 7."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.startsAfterTheOneBefore",
+    "text": "Type a time such as 1:23 or 1:02:03, after the chapter before and before the end.",
+    "context": "Shown beneath a chapter in the chapters dialog when its time can’t be used."
   },
   {
     "handler": "screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeRead",

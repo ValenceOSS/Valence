@@ -35,7 +35,7 @@ On the **Media** page, choose **Wrong match?** from an audiobook's actions menu.
 
 Above the results, the dialog says how long your files last and where they are: the file's path where the book is one file, or the folder holding them and how many there are. Each recording found shows its cover, who wrote and reads it, which catalogue it came from, its series, year, language and publisher, and how long it lasts. A recording within 3% of your files' length is marked **Same length**, and one that is not says how much longer or shorter it is, since another length usually means another edition. A shortened reading is marked **Abridged**.
 
-Choose a recording to compare it with the book, field by field: title, subtitle, authors, narrators, series, description, genres, year, publisher, language and cover. Fields that would change are ticked; untick any you want to keep. Fields that would stay the same are hidden until you turn on **Show unchanged**. The cover can stay as it is, or come from the recording or any other recording the search found, shown large in a row you can scroll through, closest first. Where the recording lasts as long as your files, its chapter names are offered too. Valence takes the names, never the timings, so a book kept as one file gets chapter marks and a folder of tracks gets its tracks named.
+Choose a recording to compare it with the book, field by field: title, subtitle, authors, narrators, series, description, genres, year, publisher, language and cover. Fields that would change are ticked; untick any you want to keep. Fields that would stay the same are hidden until you turn on **Show unchanged**. The cover can stay as it is, or come from the recording or any other recording the search found, shown large in a row you can scroll through, closest first. Where the recording's chapters fit your files, they are offered too, by the same rules as [chapter titles](#chapter-titles) found online.
 
 What a match fills in is kept when the library is scanned again, and **Match automatically** leaves a matched book alone. To change a matched book, match it again by hand, or choose **Use metadata from files** on the dialog's first step, which forgets the match and reads the files again.
 
@@ -54,7 +54,7 @@ Every book's page, audiobook or not, also tells of its author, its rating, more 
 Many audiobooks call their chapters "Chapter 1" or "Track 03". For those, Valence looks for better titles after a scan that changed something and once a night, in the **Find chapter titles** job, and uses the first it finds:
 
 1. The contents of the same book as an EPUB, in any of your libraries. The two need as many chapters as each other, or chapter numbers to go by.
-2. The chapter list for the recording from Audnexus, once Audible has been searched for it by the ASIN in the folder's name or by title and author. It is used only where one recording clearly fits and lasts within 3% as long as your files. A book kept as one file with no chapters gets its chapters this way too.
+2. The chapter list for the recording from Audnexus, once Audible has been searched for it by the ASIN in the folder's name or by title and author. It is used only where one recording clearly fits. Where your files mark the same chapters, they keep their own times and take only the titles, as long as the recording lasts within 3% as long. Otherwise the recording's times are used too, and only where it lasts within 15 seconds as long, so a book kept as one file with no chapters gets its chapters this way. The words Audible adds at the start and end of a recording are allowed for, whether or not your files have them.
 3. What the narrator says at the start of each chapter, such as "Chapter seven. The Storm.", heard by Whisper.
 
 A book left without titles is looked for again after a month, or as soon as an EPUB of it is added.
@@ -67,7 +67,13 @@ A book where at least half the chapters have names of their own is left alone. Y
 - **Look online** sends the title and author of audiobooks that need chapter titles to Audible, and the recording's ASIN to Audnexus. That is the ones with unnamed chapters, and every audiobook with **Prefer found titles** on. On by default.
 - **Listen for spoken titles** has Whisper listen to the first 20 seconds of each chapter where nothing else has the titles. Off by default, since it is slow on a server without much power. It uses the model chosen on the **Subtitles** panel, and needs a media service with Whisper.
 
-To change one book's titles, choose **Chapter titles** from its actions menu on the **Media** page. **Titles to use** picks between **Automatic**, **From the files** and **Found by Valence**, and each chapter has a field to type its title in. Emptying a field goes back to the title from before it was typed, and **Remove the edits** goes back to the titles from before they were typed. Titles from [matching](#matching-them) the book are used over the other found ones, and matching it again with its chapters replaces what was typed.
+To change one book's chapters, choose **Edit chapters** from its actions menu on the **Media** page. **Titles to use** picks between **Automatic**, **From the files** and **Found by Valence**. Each chapter has fields for when it starts and its title, and:
+
+- The play button plays from where the chapter starts, so you can check its time. Nobody's place in the book moves.
+- The chapter's menu adds a chapter after it or removes it.
+- **Move every chapter by** moves them all by a number of seconds, or earlier with a number below zero. The first always stays at the start.
+
+Emptying a title goes back to the one from before it was edited, and **Remove the edits** goes back to all the chapters from before. Chapters from [matching](#matching-them) the book are used over the other found ones, and matching it again with its chapters replaces your edits.
 
 ## Listening
 

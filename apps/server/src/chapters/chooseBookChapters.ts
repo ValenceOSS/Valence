@@ -1,3 +1,4 @@
+import { say } from '@ValenceI18n/say';
 import { overlayMatchedChapters } from '@ValenceServer/books/matching/overlayMatchedChapters';
 import type { MatchedChapter } from '@ValenceServer/books/matching/MatchedChapter';
 import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
@@ -9,6 +10,8 @@ import type { FoundChapters } from './KeptFoundSchema';
 import { lastsAsLong } from './lastsAsLong';
 import { secondsOfFiles } from './secondsOfFiles';
 
+const EDITED_LEEWAY_SECONDS = 0.1;
+
 type BookChapterSources = {
   edits: ChapterEdits;
   matched: readonly MatchedChapter[];
@@ -16,6 +19,18 @@ type BookChapterSources = {
   bookNames: readonly string[];
   prefersFound: boolean;
 };
+
+/**
+ * What a chapter is called: its title, or its number where it has none.
+ *
+ * @param title - Its title, where it has one.
+ * @param at - Where it comes, counting from nought.
+ * @returns What to call it.
+ */
+const chapterNamed = (title: string | null, at: number): string =>
+  title === null || title.trim() === ''
+    ? say('server.books.chapterNumbered', { number: (at + 1).toString() })
+    : title;
 
 /**
  * Gives an audiobook's files the chapters everybody should see: the ones typed by hand first; then
@@ -34,19 +49,28 @@ const chooseBookChapters = <File extends HeardFile>(
 ): File[] => {
   const own = chaptersAcross(files);
   const lasts = secondsOfFiles(files);
-  const laid = (chapters: readonly VideoChapter[], keptLasts: number): File[] | null =>
+  const laid = (
+    chapters: readonly VideoChapter[],
+    keptLasts: number,
+    leewaySeconds?: number,
+  ): File[] | null =>
     chapters.length > 0 && (lasts === 0 || lastsAsLong(lasts, keptLasts))
       ? overlayMatchedChapters(
           files,
           chapters.map((chapter, at) => ({
-            title: chapter.title ?? '',
+            title: chapterNamed(chapter.title, at),
             startSeconds: chapter.startSeconds,
             endSeconds: at === chapters.length - 1 && lasts > 0 ? lasts : chapter.endSeconds,
           })),
+          leewaySeconds,
         )
       : null;
   const asTheyAre = [...files];
-  const edited = laid(edits.edited?.chapters ?? [], edits.edited?.lastsSeconds ?? 0);
+  const edited = laid(
+    edits.edited?.chapters ?? [],
+    edits.edited?.lastsSeconds ?? 0,
+    EDITED_LEEWAY_SECONDS,
+  );
 
   if (edited !== null) {
     return edited;

@@ -29,6 +29,21 @@ describe('audiobookChaptersOf', () => {
     ]);
   });
 
+  it('counts a chapter that runs on into the next file once, as long as all of it', () => {
+    const one = aFile(1, { marks: [{ title: 'The road', startSeconds: 0, endSeconds: 600 }] });
+    const two = aFile(2, {
+      marks: [
+        { title: 'The road', startSeconds: 0, endSeconds: 40, continues: true },
+        { title: 'Home', startSeconds: 40, endSeconds: 600 },
+      ],
+    });
+
+    expect(audiobookChaptersOf([one, two])).toEqual([
+      { key: `${one.id}:0`, title: 'The road', durationSeconds: 640 },
+      { key: `${two.id}:1`, title: 'Home', durationSeconds: 560 },
+    ]);
+  });
+
   it('takes each file as a chapter, in order, where none are marked', () => {
     expect(audiobookChaptersOf([aFile(2), aFile(1)]).map(({ title }) => title)).toEqual([
       'Part 1',

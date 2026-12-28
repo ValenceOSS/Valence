@@ -2379,8 +2379,8 @@ const ENGLISH = {
   'error.buckets.thatBucketCouldNotBeRead':
     'That bucket couldn’t be read. It needs a name, a bucket and an access key, and a secret the first time.',
   'error.calendar.aChildsProfileHasNoCalendar': 'A child profile has no calendar.',
-  'error.chapters.theChaptersHaveChanged':
-    'The chapters have changed since you opened them. Close this and open it again.',
+  'error.chapters.theChapterTimesAreOutOfOrder':
+    'Each chapter has to start after the one before it, and before the end.',
   'error.collections.aChildsProfileCannotMakeCollections':
     'A child profile can’t make or change collections.',
   'error.collections.aCollectionForYourselfNeedsRules':
@@ -4773,9 +4773,11 @@ const ENGLISH = {
   'screens.adminArea.certificationRegions.unitedKingdom': 'United Kingdom',
   'screens.adminArea.certificationRegions.unitedStates': 'United States',
   'screens.adminArea.certificationRegions.uPG121518': 'U, PG, 12, 15, 18',
+  'screens.adminArea.chapterTitles.addAChapter': 'Add a chapter',
+  'screens.adminArea.chapterTitles.addAChapterAfter': 'Add a chapter after this one',
   'screens.adminArea.chapterTitles.chapterTitles': 'Chapter titles',
-  'screens.adminArea.chapterTitles.chapterTitlesSaved': 'Chapter titles saved',
-  'screens.adminArea.chapterTitles.editTitles': 'Edit chapter titles',
+  'screens.adminArea.chapterTitles.chapterTitlesSaved': 'Chapters saved',
+  'screens.adminArea.chapterTitles.editTitles': 'Edit chapters',
   'screens.adminArea.chapterTitles.forgetTypedTitles': 'Remove the edits',
   'screens.adminArea.chapterTitles.foundByValence': 'Found by Valence',
   'screens.adminArea.chapterTitles.foundInTheEbook':
@@ -4792,20 +4794,26 @@ const ENGLISH = {
   'screens.adminArea.chapterTitles.lookOnAudible': 'Look online',
   'screens.adminArea.chapterTitles.lookOnAudibleDetail':
     'Look up audiobooks that need chapter titles by their title and author, on Audible and Audnexus. A matching ebook in your libraries is always tried first.',
+  'screens.adminArea.chapterTitles.moveEveryChapterBy': 'Move every chapter by',
   'screens.adminArea.chapterTitles.noChapters': 'No chapters',
   'screens.adminArea.chapterTitles.nothingFoundYet': 'Valence has found no other titles.',
+  'screens.adminArea.chapterTitles.playChapterNumber': 'Play from chapter {number}',
   'screens.adminArea.chapterTitles.preferFoundTitles': 'Prefer found titles',
   'screens.adminArea.chapterTitles.preferFoundTitlesDetail':
     'Use the titles Valence finds for an audiobook even where its files name their chapters.',
   'screens.adminArea.chapterTitles.readingTheChapterSettings': 'Reading the chapter settings',
   'screens.adminArea.chapterTitles.readingTheChapterTitles': 'Reading the chapter titles',
   'screens.adminArea.chapterTitles.savedTheChapterSettings': 'Saved the chapter settings',
-  'screens.adminArea.chapterTitles.someWereTypedByHand': 'These titles were edited by hand.',
+  'screens.adminArea.chapterTitles.seconds': 'seconds',
+  'screens.adminArea.chapterTitles.someWereTypedByHand': 'These chapters were edited by hand.',
   'screens.adminArea.chapterTitles.splitAtScenes': 'Split films and episodes at scene changes',
   'screens.adminArea.chapterTitles.splitAtScenesDetail':
     'Give films and episodes without chapters numbered ones, about ten minutes apart. Valence reads each file through once to find them.',
   'screens.adminArea.chapterTitles.splitWhereScenesChange':
     'Valence made chapters where the scenes change.',
+  'screens.adminArea.chapterTitles.startOfChapterNumber': 'Start of chapter {number}',
+  'screens.adminArea.chapterTitles.startsAfterTheOneBefore':
+    'Type a time such as 1:23 or 1:02:03, after the chapter before and before the end.',
   'screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeRead':
     'The chapter settings could not be read.',
   'screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeSaved':

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchChapterTitles } from './fetchChapterTitles';
 
-const TITLES = { chapters: [], use: 'automatic', isEdited: false, foundBy: null };
+const TITLES = { chapters: [], use: 'automatic', isEdited: false, lastsSeconds: 60, foundBy: null };
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -3,54 +3,61 @@ import { editsWith } from './editsWith';
 
 const beneath = [
   { title: 'Chapter 1', startSeconds: 0, endSeconds: 10 },
-  { title: null, startSeconds: 10, endSeconds: 20 },
+  { title: null, startSeconds: 10, endSeconds: 25 },
 ];
 
-const untouched = { beneath, shown: beneath, lastsSeconds: 25 };
+const untouched = { beneath, lastsSeconds: 25 };
+
+const sent = (...chapters: [title: string, startSeconds: number][]) => ({
+  use: 'automatic' as const,
+  chapters: chapters.map(([title, startSeconds]) => ({ title, startSeconds })),
+});
 
 describe('editsWith', () => {
-  it('keeps typed titles, and the one beneath where a field is empty', () => {
-    expect(editsWith(untouched, { use: 'found', titles: [' ', ' The Storm '] })).toEqual({
-      use: 'found',
+  it('keeps titles and times, each chapter running until the next', () => {
+    expect(editsWith(untouched, sent(['One', 0], ['The Storm', 12], [' Dusk ', 20]))).toEqual({
+      use: 'automatic',
       edited: {
         lastsSeconds: 25,
-        chapters: [beneath[0], { title: 'The Storm', startSeconds: 10, endSeconds: 20 }],
+        chapters: [
+          { title: 'One', startSeconds: 0, endSeconds: 12 },
+          { title: 'The Storm', startSeconds: 12, endSeconds: 20 },
+          { title: 'Dusk', startSeconds: 20, endSeconds: 25 },
+        ],
       },
     });
   });
 
-  it('keeps nothing where nothing differs, or the typed ones are given up', () => {
-    expect(editsWith(untouched, { use: 'files', titles: ['Chapter 1', ''] })).toEqual({
-      use: 'files',
-      edited: null,
-    });
-    expect(editsWith(untouched, { use: 'files', titles: null })).toEqual({
-      use: 'files',
-      edited: null,
-    });
-  });
-
-  it('keeps what was typed before for a chapter not sent, and gives it up for one sent empty', () => {
-    const shown = [
-      { title: 'Dawn', startSeconds: 0, endSeconds: 10 },
-      { title: 'Dusk', startSeconds: 10, endSeconds: 20 },
-    ];
-
+  it('takes the title beneath where one is empty, and none where no chapter starts there', () => {
     expect(
-      editsWith({ beneath, shown, lastsSeconds: 25 }, { use: 'files', titles: ['', null] }),
-    ).toEqual({ use: 'files', edited: { lastsSeconds: 25, chapters: [beneath[0], shown[1]] } });
+      editsWith(untouched, sent(['', 0], ['', 5]))?.edited?.chapters.map((one) => one.title),
+    ).toEqual(['Chapter 1', null]);
   });
 
-  it('goes on editing chapters whose set beneath has gone', () => {
+  it('keeps nothing where nothing differs, or the edits are given up', () => {
+    const nothing = { use: 'automatic', edited: null };
+
+    expect(editsWith(untouched, sent(['Chapter 1', 0], ['', 10]))).toEqual(nothing);
+    expect(editsWith(untouched, { use: 'automatic', chapters: null })).toEqual(nothing);
+  });
+
+  it('starts the first chapter where the title does', () => {
+    expect(editsWith(untouched, sent(['One', 7], ['Two', 9]))?.edited?.chapters[0]).toEqual({
+      title: 'One',
+      startSeconds: 0,
+      endSeconds: 9,
+    });
+  });
+
+  it('refuses chapters out of order, together, or starting after the end', () => {
+    expect(editsWith(untouched, sent(['One', 0], ['Two', 9], ['Three', 5]))).toBeNull();
+    expect(editsWith(untouched, sent(['One', 0], ['Two', 0]))).toBeNull();
+    expect(editsWith(untouched, sent(['One', 0], ['Two', 25]))).toBeNull();
+  });
+
+  it('does not check the end where the length is not known', () => {
     expect(
-      editsWith(
-        { beneath: [], shown: beneath, lastsSeconds: 25 },
-        { use: 'automatic', titles: [null, 'Dusk'] },
-      )?.edited?.chapters.map((chapter) => chapter.title),
-    ).toEqual(['Chapter 1', 'Dusk']);
-  });
-
-  it('refuses titles that are not one for each chapter', () => {
-    expect(editsWith(untouched, { use: 'files', titles: ['One'] })).toBeNull();
+      editsWith({ beneath: [], lastsSeconds: 0 }, sent(['One', 0], ['Two', 90]))?.edited?.chapters,
+    ).toHaveLength(2);
   });
 });

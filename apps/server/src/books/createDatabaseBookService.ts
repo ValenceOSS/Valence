@@ -6,6 +6,7 @@ import { AudiobookMatchStateSchema } from '@ValenceContracts/schemas/AudiobookMa
 import { asinOfPath } from './matching/asinOfPath';
 import { fieldsIn } from './matching/fieldsIn';
 import { matchSourceOf } from './matching/matchSourceOf';
+import { chaptersAcross } from '@ValenceServer/chapters/chaptersAcross';
 import { chooseBookChapters } from '@ValenceServer/chapters/chooseBookChapters';
 import { KeptEditsSchema } from '@ValenceServer/chapters/KeptEditsSchema';
 import { KeptFoundSchema } from '@ValenceServer/chapters/KeptFoundSchema';
@@ -1673,11 +1674,14 @@ const createDatabaseBookService = (
       const files = await db
         .select({
           format: bookChapter.format,
+          title: bookChapter.title,
           durationSeconds: bookChapter.durationSeconds,
+          marks: bookChapter.marks,
           path: bookChapter.path,
         })
         .from(bookChapter)
-        .where(and(eq(bookChapter.bookId, bookId), isNull(bookChapter.missingSince)));
+        .where(and(eq(bookChapter.bookId, bookId), isNull(bookChapter.missingSince)))
+        .orderBy(asc(bookChapter.number));
       const [shelf] = await db
         .select({ path: library.path })
         .from(library)
@@ -1700,6 +1704,12 @@ const createDatabaseBookService = (
           )
           .toSorted((one, other) => one.localeCompare(other)),
         asin: kept ?? asinOfPath(row.path),
+        chapters: chaptersAcross(
+          heard.map((file) => ({
+            ...file,
+            marks: MarksSchema.parse(JsonValueSchema.catch(null).parse(file.marks ?? null)),
+          })),
+        ),
       };
     },
 

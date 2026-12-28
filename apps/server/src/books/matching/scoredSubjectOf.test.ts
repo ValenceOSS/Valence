@@ -24,6 +24,7 @@ describe('scoredSubjectOf', () => {
         seconds: 200,
         files: [],
         asin: 'B000000001',
+        chapters: [],
       }),
     ).toEqual({
       title: 'Harbour Lights',

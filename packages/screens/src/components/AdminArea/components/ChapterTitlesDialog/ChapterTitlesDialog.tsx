@@ -14,7 +14,8 @@ import { saveChapterTitles } from '@ValenceClient/admin/saveChapterTitles';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { playbackQueries } from '@ValenceClient/query/playbackQueries';
-import { clockToTheTenth } from '@ValenceScreens/admin/clockToTheTenth';
+import { tracksOf } from '@ValenceClient/books/tracksOf';
+import { useTrackPreview } from '@ValenceScreens/listening/useTrackPreview';
 import { CHAPTER_USES } from '@ValenceContracts/schemas/ChapterTitles';
 import type {
   ChapterTitles,
@@ -22,7 +23,12 @@ import type {
   SaveChapterTitles,
 } from '@ValenceContracts/schemas/ChapterTitles';
 import { say } from '@ValenceI18n/say';
+import type { ChapterDraft } from './ChapterDraft.types';
 import type { ChapterTitlesDialogProps } from './ChapterTitlesDialog.types';
+import { ChapterRow } from './components/ChapterRow/ChapterRow';
+import { draftsOf } from './draftsOf';
+import { isOutOfPlace } from './isOutOfPlace';
+import { movedBy } from './movedBy';
 
 const USE_LABELS: Record<ChapterUse, string> = {
   automatic: say('common.automatic'),
@@ -56,9 +62,10 @@ const wordsForFound = (foundBy: string | null): string => {
 };
 
 /**
- * Edits the chapter titles of one audiobook, film or episode: a field for each chapter, and, while
- * none are typed by hand, which set of titles it uses. A field left empty keeps the title the chapter
- * had.
+ * Edits the chapters of one audiobook, film or episode: when each starts and what it is called, with
+ * ways to add, remove and move them, and, while none are edited by hand, which set of titles it uses.
+ * An audiobook's can be played from where each starts. A title left empty goes back to the one the
+ * chapter had.
  *
  * @param of - The audiobook, film or episode, or nothing while the dialog is closed.
  * @param name - What it is called.
@@ -70,18 +77,55 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
     ...adminQueries.chapterTitles(of ?? { kind: 'media', id: '' }),
     enabled: of !== null,
   });
-  const [typed, setTyped] = useState<ReadonlyMap<number, string>>(new Map());
+  const [drafted, setDrafted] = useState<ChapterDraft[] | null>(null);
+  const [addedKey, setAddedKey] = useState<string | null>(null);
+  const [moveBy, setMoveBy] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const held = asked.data;
-  const heading = say('screens.adminArea.chapterTitles.chapterTitles');
+  const heading = say('screens.adminArea.chapterTitles.editTitles');
+  const bookId = of?.kind === 'books' ? of.id : '';
+  const book = useQuery({ ...bookQueries.one(bookId), enabled: bookId !== '' });
+  const tracks = tracksOf(book.data?.chapters ?? []);
+  const preview = useTrackPreview(bookId, tracks);
+  const rows = drafted ?? draftsOf(held?.chapters ?? []);
+  const lastsSeconds = held?.lastsSeconds ?? 0;
+  const areInPlace = rows.every((_row, at) => !isOutOfPlace(rows, at, lastsSeconds));
+  const seconds = moveBy.trim() === '' ? 0 : Number(moveBy);
+
+  const forgetDrafts = () => {
+    setDrafted(null);
+    setAddedKey(null);
+    setMoveBy('');
+    preview.stop();
+  };
 
   const close = () => {
     if (isSaving) {
       return;
     }
 
-    setTyped(new Map());
+    forgetDrafts();
     onClose();
+  };
+
+  const addAt = (at: number) => {
+    const key = crypto.randomUUID();
+    const added: ChapterDraft =
+      at === 0
+        ? { key, title: '', clock: '0:00', startSeconds: 0 }
+        : { key, title: '', clock: '', startSeconds: null };
+
+    setDrafted([...rows.slice(0, at), added, ...rows.slice(at)]);
+    setAddedKey(key);
+  };
+
+  const removeAt = (at: number) => {
+    setDrafted(
+      rows
+        .filter((_row, one) => one !== at)
+        .map((row, one) => (one === 0 ? { ...row, clock: '0:00', startSeconds: 0 } : row)),
+    );
+    preview.stop();
   };
 
   const save = async (change: SaveChapterTitles): Promise<ChapterTitles | null> => {
@@ -95,7 +139,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
       const answer = await saveChapterTitles(of, change);
 
       cache.setQueryData(adminQueries.chapterTitles(of).queryKey, answer);
-      setTyped(new Map());
+      forgetDrafts();
       void cache.invalidateQueries({
         queryKey: of.kind === 'books' ? bookQueries.key : playbackQueries.chapters(of.id).queryKey,
       });
@@ -148,7 +192,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                   size="sm"
                   disabled={isSaving}
                   onClick={() => {
-                    void save({ use: held.use, titles: null });
+                    void save({ use: held.use, chapters: null });
                   }}
                 >
                   {say('screens.adminArea.chapterTitles.forgetTypedTitles')}
@@ -161,12 +205,12 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                   size="sm"
                   items={USES}
                   value={held.use}
-                  isDisabled={isSaving || typed.size > 0}
+                  isDisabled={isSaving || drafted !== null}
                   onSelect={(id) => {
                     const use = CHAPTER_USES.find((one) => one === id);
 
                     if (use !== undefined && use !== held.use) {
-                      void save({ use, titles: null });
+                      void save({ use, chapters: null });
                     }
                   }}
                 />
@@ -178,41 +222,96 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
               </div>
             )}
 
-            {held.chapters.length === 0 ? (
+            {rows.length === 0 ? (
               <p className="text-sm text-text-muted">
                 {say('screens.adminArea.chapterTitles.noChapters')}
               </p>
             ) : (
-              <ol className="flex flex-col gap-2">
-                {held.chapters.map((chapter, at) => {
-                  const number = (at + 1).toString();
+              <>
+                {rows.length < 2 ? null : (
+                  <div className="flex items-end gap-2">
+                    <TextField
+                      label={say('screens.adminArea.chapterTitles.moveEveryChapterBy')}
+                      size="sm"
+                      className="w-56"
+                      inputMode="text"
+                      placeholder="0"
+                      unit={say('screens.adminArea.chapterTitles.seconds')}
+                      disabled={isSaving}
+                      value={moveBy}
+                      onValueChange={setMoveBy}
+                    />
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      disabled={isSaving || !Number.isFinite(seconds) || seconds === 0}
+                      onClick={() => {
+                        setDrafted(movedBy(rows, seconds));
+                        setMoveBy('');
+                        preview.stop();
+                      }}
+                    >
+                      {say('common.move')}
+                    </Button>
+                  </div>
+                )}
+                <ol className="flex flex-col gap-2">
+                  {rows.map((row, at) => {
+                    const { startSeconds } = row;
 
-                  return (
-                    <li key={number} className="flex items-center gap-3">
-                      <span className="w-20 shrink-0 text-end text-xs tabular-nums text-text-muted">
-                        {clockToTheTenth(chapter.startSeconds)}
-                      </span>
-                      <TextField
-                        label={say('screens.adminArea.chapterTitles.titleOfChapterNumber', {
-                          number,
-                        })}
-                        isLabelHidden
-                        size="sm"
-                        className="min-w-0 flex-1"
-                        placeholder={
-                          (held.isEdited ? null : chapter.title) ??
-                          say('server.books.chapterNumbered', { number })
-                        }
-                        value={typed.get(at) ?? chapter.title ?? ''}
-                        onValueChange={(value) => {
-                          setTyped((before) => new Map(before).set(at, value));
+                    return (
+                      <ChapterRow
+                        key={row.key}
+                        chapter={row}
+                        number={at + 1}
+                        isWrong={isOutOfPlace(rows, at, lastsSeconds)}
+                        isNew={row.key === addedKey}
+                        isPlaying={preview.playing === row.key}
+                        isDisabled={isSaving}
+                        onChange={(change) => {
+                          setDrafted(
+                            rows.map((one) => (one.key === row.key ? { ...one, ...change } : one)),
+                          );
                         }}
+                        onPlay={
+                          tracks.length === 0
+                            ? null
+                            : () => {
+                                if (preview.playing === row.key) {
+                                  preview.stop();
+                                } else if (startSeconds !== null) {
+                                  preview.play(row.key, startSeconds);
+                                }
+                              }
+                        }
+                        onAddAfter={() => {
+                          addAt(at + 1);
+                        }}
+                        onRemove={
+                          rows.length < 2
+                            ? null
+                            : () => {
+                                removeAt(at);
+                              }
+                        }
                       />
-                    </li>
-                  );
-                })}
-              </ol>
+                    );
+                  })}
+                </ol>
+              </>
             )}
+
+            <Button
+              variant="secondary"
+              size="sm"
+              className="self-start"
+              disabled={isSaving}
+              onClick={() => {
+                addAt(rows.length);
+              }}
+            >
+              {say('screens.adminArea.chapterTitles.addAChapter')}
+            </Button>
           </div>
         )}
       </DialogContent>
@@ -222,15 +321,18 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
         confirm={{
           label: say('common.save'),
           isLoading: isSaving,
-          isDisabled: held === undefined || typed.size === 0,
+          isDisabled: drafted === null || !areInPlace,
           onChoose: () => {
-            if (held === undefined) {
+            if (held === undefined || drafted === null) {
               return;
             }
 
             void save({
               use: held.use,
-              titles: held.chapters.map((_chapter, at) => typed.get(at) ?? null),
+              chapters: drafted.map((row) => ({
+                title: row.title,
+                startSeconds: row.startSeconds ?? 0,
+              })),
             }).then((answer) => {
               if (answer !== null) {
                 onClose();

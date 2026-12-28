@@ -37,7 +37,7 @@ const readBookChapterTitlesRoute = createRoute({
   method: 'get',
   path: '/api/books/{bookId}/chapter-titles',
   tags: ['Books'],
-  summary: 'Read an audiobook’s chapter titles for editing, and where they come from',
+  summary: 'Read an audiobook’s chapters for editing, and where they come from',
   request: { params: bookParams },
   responses: { 200: titles, 404: refused('No such audiobook, or not for this person to change') },
 });
@@ -46,12 +46,12 @@ const saveBookChapterTitlesRoute = createRoute({
   method: 'put',
   path: '/api/books/{bookId}/chapter-titles',
   tags: ['Books'],
-  summary: 'Type an audiobook’s chapter titles by hand, or choose which found ones it uses',
+  summary: 'Edit an audiobook’s chapters by hand, or choose which found ones it uses',
   request: { params: bookParams, body: change },
   responses: {
     200: titles,
     404: refused('No such audiobook, or not for this person to change'),
-    409: refused('There is not a title for every chapter'),
+    409: refused('The chapters are out of order, or one starts after the end'),
   },
 });
 
@@ -59,7 +59,7 @@ const readMediaChapterTitlesRoute = createRoute({
   method: 'get',
   path: '/api/media/{mediaId}/chapter-titles',
   tags: ['Playback'],
-  summary: 'Read a film or episode’s chapter titles for editing, and where they come from',
+  summary: 'Read a film or episode’s chapters for editing, and where they come from',
   request: { params: mediaParams },
   responses: { 200: titles, 404: refused('No such item, or not for this person to change') },
 });
@@ -68,12 +68,12 @@ const saveMediaChapterTitlesRoute = createRoute({
   method: 'put',
   path: '/api/media/{mediaId}/chapter-titles',
   tags: ['Playback'],
-  summary: 'Type a film or episode’s chapter titles by hand, or choose which chapters it uses',
+  summary: 'Edit a film or episode’s chapters by hand, or choose which chapters it uses',
   request: { params: mediaParams, body: change },
   responses: {
     200: titles,
     404: refused('No such item, or not for this person to change'),
-    409: refused('There is not a title for every chapter'),
+    409: refused('The chapters are out of order, or one starts after the end'),
   },
 });
 

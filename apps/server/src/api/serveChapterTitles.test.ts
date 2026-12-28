@@ -23,6 +23,7 @@ const TITLES: ChapterTitles = {
   chapters: [{ title: 'Dawn', startSeconds: 0, endSeconds: 60 }],
   use: 'automatic',
   isEdited: false,
+  lastsSeconds: 60,
   foundBy: null,
 };
 
@@ -41,7 +42,7 @@ const signedIn = async (...permissionsHeld: ('media.override' | 'server.settings
     saveBook: vi.fn<ChapterTitlesService['saveBook']>((_id, change) =>
       Promise.resolve({ ...TITLES, use: change.use }),
     ),
-    saveMedia: vi.fn<ChapterTitlesService['saveMedia']>(() => Promise.resolve('countDiffers')),
+    saveMedia: vi.fn<ChapterTitlesService['saveMedia']>(() => Promise.resolve('outOfOrder')),
   };
   const onChaptersWanted = vi.fn();
   const app = createApp({
@@ -91,7 +92,7 @@ describe('serveChapterTitles', () => {
 
     expect((await ask(`/api/books/${ID}/chapter-titles`)).status).toBe(404);
     expect(
-      (await ask(`/api/media/${ID}/chapter-titles`, { use: 'files', titles: null })).status,
+      (await ask(`/api/media/${ID}/chapter-titles`, { use: 'files', chapters: null })).status,
     ).toBe(404);
     expect((await ask('/api/admin/chapters')).status).toBe(403);
     expect(chapterTitles.ofBook).not.toHaveBeenCalled();
@@ -103,7 +104,7 @@ describe('serveChapterTitles', () => {
 
     await expect((await ask(`/api/books/${ID}/chapter-titles`)).json()).resolves.toEqual(TITLES);
 
-    const saved = await ask(`/api/books/${ID}/chapter-titles`, { use: 'found', titles: null });
+    const saved = await ask(`/api/books/${ID}/chapter-titles`, { use: 'found', chapters: null });
 
     await expect(saved.json()).resolves.toMatchObject({ use: 'found' });
     expect(onChaptersWanted).toHaveBeenCalledOnce();
@@ -114,7 +115,12 @@ describe('serveChapterTitles', () => {
 
     expect((await ask(`/api/media/${ID}/chapter-titles`)).status).toBe(404);
     expect(
-      (await ask(`/api/media/${ID}/chapter-titles`, { use: 'files', titles: ['One'] })).status,
+      (
+        await ask(`/api/media/${ID}/chapter-titles`, {
+          use: 'files',
+          chapters: [{ title: 'One', startSeconds: 0 }],
+        })
+      ).status,
     ).toBe(409);
   });
 

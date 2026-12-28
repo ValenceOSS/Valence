@@ -14,7 +14,11 @@ const MOST_CHAPTERS = 5000;
 const ChapterTitlesSchema = z.object({
   chapters: VideoChapterListSchema,
   use: ChapterUseSchema,
-  isEdited: z.boolean().describe('Whether any of the titles were typed by hand.'),
+  isEdited: z.boolean().describe('Whether any of the chapters were edited by hand.'),
+  lastsSeconds: z
+    .number()
+    .nonnegative()
+    .describe('How long the audiobook, film or episode lasts, none where that is not known.'),
   foundBy: z
     .string()
     .nullable()
@@ -23,11 +27,22 @@ const ChapterTitlesSchema = z.object({
 
 const SaveChapterTitlesSchema = z.object({
   use: ChapterUseSchema,
-  titles: z
-    .array(z.string().max(1000).nullable())
+  chapters: z
+    .array(
+      z.object({
+        title: z
+          .string()
+          .max(1000)
+          .describe('Its title, or empty for the one it had before any edits.'),
+        startSeconds: z.number().nonnegative(),
+      }),
+    )
+    .min(1)
     .max(MOST_CHAPTERS)
     .nullable()
-    .describe('A title for every chapter, in order, or null to forget what was typed.'),
+    .describe(
+      'Every chapter, in order, the first starting where the title does, or null to forget what was edited.',
+    ),
 });
 
 type ChapterUse = z.infer<typeof ChapterUseSchema>;

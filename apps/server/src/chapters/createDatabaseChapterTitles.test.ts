@@ -81,7 +81,13 @@ describe('createDatabaseChapterTitles', () => {
       });
 
       await expect(
-        service.saveBook('book', { use: 'automatic', titles: ['Daybreak', null] }),
+        service.saveBook('book', {
+          use: 'automatic',
+          chapters: [
+            { title: 'Daybreak', startSeconds: 0 },
+            { title: 'Dusk', startSeconds: 100 },
+          ],
+        }),
       ).resolves.toMatchObject({
         isEdited: true,
         chapters: [{ title: 'Daybreak' }, { title: 'Dusk' }],
@@ -93,9 +99,51 @@ describe('createDatabaseChapterTitles', () => {
       await expect(service.audiobookIds()).resolves.toEqual(['book']);
       await expect(service.audiobook('book')).resolves.toBeNull();
 
-      await expect(service.saveBook('book', { use: 'files', titles: null })).resolves.toMatchObject(
-        { isEdited: false, chapters: [{ title: 'Track 1' }, { title: 'Track 2' }] },
-      );
+      await expect(
+        service.saveBook('book', { use: 'files', chapters: null }),
+      ).resolves.toMatchObject({
+        isEdited: false,
+        chapters: [{ title: 'Track 1' }, { title: 'Track 2' }],
+      });
+    },
+    STARTING_DATABASE_MS,
+  );
+
+  it(
+    'moves, adds and removes an audiobook’s chapters, wherever its files begin',
+    async () => {
+      const { db, service } = await aService();
+      const saved = await service.saveBook('book', {
+        use: 'automatic',
+        chapters: [
+          { title: 'Dawn', startSeconds: 0 },
+          { title: 'Noon', startSeconds: 40 },
+          { title: 'Dusk', startSeconds: 150 },
+        ],
+      });
+      const chapters = [
+        { title: 'Dawn', startSeconds: 0, endSeconds: 40 },
+        { title: 'Noon', startSeconds: 40, endSeconds: 150 },
+        { title: 'Dusk', startSeconds: 150, endSeconds: 200 },
+      ];
+
+      expect(saved).toMatchObject({ isEdited: true, lastsSeconds: 200, chapters });
+
+      const read = await createDatabaseBookService(db, '/tmp').read('book');
+
+      expect(read?.chapters[1]?.marks).toEqual([
+        { title: 'Noon', startSeconds: 0, endSeconds: 50, continues: true },
+        { title: 'Dusk', startSeconds: 50, endSeconds: 100 },
+      ]);
+
+      await expect(
+        service.saveBook('book', {
+          use: 'automatic',
+          chapters: [{ title: 'All of it', startSeconds: 0 }],
+        }),
+      ).resolves.toMatchObject({
+        chapters: [{ title: 'All of it', startSeconds: 0, endSeconds: 200 }],
+      });
     },
     STARTING_DATABASE_MS,
   );
@@ -105,7 +153,13 @@ describe('createDatabaseChapterTitles', () => {
     async () => {
       const { db, service } = await aService();
 
-      await service.saveBook('book', { use: 'automatic', titles: ['One', 'Two'] });
+      await service.saveBook('book', {
+        use: 'automatic',
+        chapters: [
+          { title: 'One', startSeconds: 0 },
+          { title: 'Two', startSeconds: 100 },
+        ],
+      });
       await db.update(bookChapter).set({ durationSeconds: 300 });
 
       await expect(service.ofBook('book')).resolves.toMatchObject({
@@ -118,14 +172,20 @@ describe('createDatabaseChapterTitles', () => {
   );
 
   it(
-    'refuses titles for a different number of chapters, and things that are not there',
+    'refuses chapters starting after the end, and things that are not there',
     async () => {
       const { service } = await aService();
 
-      await expect(service.saveBook('book', { use: 'automatic', titles: ['One'] })).resolves.toBe(
-        'countDiffers',
-      );
-      await expect(service.saveMedia('nothing', { use: 'files', titles: null })).resolves.toBe(
+      await expect(
+        service.saveBook('book', {
+          use: 'automatic',
+          chapters: [
+            { title: 'One', startSeconds: 0 },
+            { title: 'Two', startSeconds: 500 },
+          ],
+        }),
+      ).resolves.toBe('outOfOrder');
+      await expect(service.saveMedia('nothing', { use: 'files', chapters: null })).resolves.toBe(
         'unknown',
       );
       await expect(service.ofBook('nothing')).resolves.toBeNull();
@@ -139,7 +199,10 @@ describe('createDatabaseChapterTitles', () => {
       const { db, service } = await aService();
 
       await expect(
-        service.saveMedia('film', { use: 'automatic', titles: ['The Harbour'] }),
+        service.saveMedia('film', {
+          use: 'automatic',
+          chapters: [{ title: 'The Harbour', startSeconds: 0 }],
+        }),
       ).resolves.toMatchObject({ isEdited: true, chapters: [{ title: 'The Harbour' }] });
 
       const [row] = await db
@@ -151,7 +214,7 @@ describe('createDatabaseChapterTitles', () => {
       expect((await service.videos(true)).map((video) => video.id)).toEqual(['bare']);
       await expect(service.videos(false)).resolves.toEqual([]);
 
-      await service.saveMedia('film', { use: 'found', titles: null });
+      await service.saveMedia('film', { use: 'found', chapters: null });
       expect((await service.videos(false)).map((video) => video.id)).toEqual(['film']);
     },
     STARTING_DATABASE_MS,

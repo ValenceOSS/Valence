@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { saveChapterTitles } from './saveChapterTitles';
 
-const TITLES = { chapters: [], use: 'files', isEdited: false, foundBy: null };
+const TITLES = { chapters: [], use: 'files', isEdited: false, lastsSeconds: 60, foundBy: null };
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -16,12 +16,12 @@ describe('saveChapterTitles', () => {
     vi.stubGlobal('fetch', fetching);
 
     await expect(
-      saveChapterTitles({ kind: 'media', id: 'm' }, { use: 'files', titles: null }),
+      saveChapterTitles({ kind: 'media', id: 'm' }, { use: 'files', chapters: null }),
     ).resolves.toEqual(TITLES);
     expect(fetching.mock.calls[0]?.[0]).toBe('/api/media/m/chapter-titles');
     expect(fetching.mock.calls[0]?.[1]).toMatchObject({
       method: 'PUT',
-      body: JSON.stringify({ use: 'files', titles: null }),
+      body: JSON.stringify({ use: 'files', chapters: null }),
     });
   });
 
@@ -32,7 +32,10 @@ describe('saveChapterTitles', () => {
     );
 
     await expect(
-      saveChapterTitles({ kind: 'books', id: 'b' }, { use: 'files', titles: ['One'] }),
+      saveChapterTitles(
+        { kind: 'books', id: 'b' },
+        { use: 'files', chapters: [{ title: 'One', startSeconds: 0 }] },
+      ),
     ).rejects.toThrow('They changed.');
   });
 });

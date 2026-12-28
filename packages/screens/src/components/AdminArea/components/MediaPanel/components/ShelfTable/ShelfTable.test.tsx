@@ -66,7 +66,7 @@ describe('ShelfTable', () => {
     );
 
     await user.click(screen.getByRole('button', { name: 'Actions for Blue' }));
-    await user.click(screen.getByRole('menuitem', { name: /Chapter titles/ }));
+    await user.click(screen.getByRole('menuitem', { name: /Edit chapters/ }));
 
     expect(onEditChapters).toHaveBeenCalled();
   });
