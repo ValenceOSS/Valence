@@ -54,7 +54,7 @@ const FORMAT_WORDS = new Set([
 ]);
 
 /**
- * Breaks a title or a name into its words, in lower case.
+ * Breaks a title or a name into its words, in lower case, with `E-AC-3` kept as one.
  *
  * @param text - The text.
  * @returns The words, in order.
@@ -63,6 +63,7 @@ const wordsOf = (text: string): string[] =>
   text
     .normalize('NFC')
     .toLowerCase()
+    .replace(/(^|[^\p{L}\p{M}\p{N}])e[-\s]?ac[-\s]?3/gu, '$1eac3')
     .split(/[^\p{L}\p{M}\p{N}]+/u)
     .filter((word) => word !== '');
 

@@ -9,7 +9,6 @@ import { compareToOriginal } from '@ValenceCore/functions/compareToOriginal';
 import { describeQualityMeaning } from '@ValenceCore/functions/describeQualityMeaning';
 import { estimateDownloadBytes } from '@ValenceCore/functions/estimateDownloadBytes';
 import { listAvailableQualitySteps } from '@ValenceCore/functions/listAvailableQualitySteps';
-import { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
 import { originalLabel } from '@ValenceCore/functions/originalLabel';
 import { planToSessionSpec } from '@ValenceCore/functions/planToSessionSpec';
 import { savesEnough } from '@ValenceCore/functions/savesEnough';
@@ -104,6 +103,26 @@ const createDownloadService = ({
   forcedAccel,
 }: CreateDownloadServiceOptions): DownloadService => {
   /**
+   * Plans the file a download is made from, which is one any device can keep rather than one the
+   * device asking could stream.
+   *
+   * @param found - The item and where it lives.
+   * @param quality - The quality asked for.
+   * @returns The file to make it from and what is done to it, or null where none will do.
+   */
+  const planToKeep = (
+    found: NonNullable<Awaited<ReturnType<MediaForDownload['findForPlayback']>>>,
+    quality: DownloadQuality,
+  ) =>
+    chooseSource({
+      sources: sourcesOf(found),
+      profile: media.keepingProfile(),
+      requestedQuality: quality,
+      neverSmaller: true,
+      preferredAudioLanguage: found.defaultAudioLanguage ?? null,
+    });
+
+  /**
    * What the transcoder should be asked for, and what to call the result.
    *
    * @param mediaId - The item.
@@ -122,13 +141,7 @@ const createDownloadService = ({
       return null;
     }
 
-    const chosen = chooseSource({
-      sources: sourcesOf(found),
-      profile: media.keepingProfile(),
-      requestedQuality: quality,
-      neverSmaller: true,
-      preferredAudioLanguage: found.defaultAudioLanguage ?? null,
-    });
+    const chosen = planToKeep(found, quality);
 
     if (chosen === null) {
       return null;
@@ -231,13 +244,7 @@ const createDownloadService = ({
     found: NonNullable<Awaited<ReturnType<MediaForDownload['findForPlayback']>>>,
     quality: DownloadQuality,
   ): number | null => {
-    const chosen = chooseSource({
-      sources: sourcesOf(found),
-      profile: media.keepingProfile(),
-      requestedQuality: quality,
-      neverSmaller: true,
-      preferredAudioLanguage: found.defaultAudioLanguage ?? null,
-    });
+    const chosen = planToKeep(found, quality);
 
     if (chosen === null) {
       return null;
@@ -251,7 +258,7 @@ const createDownloadService = ({
   };
 
   const service: DownloadService = {
-    offer: async (mediaId, deviceProfile): Promise<DownloadOffer | null> => {
+    offer: async (mediaId): Promise<DownloadOffer | null> => {
       const found = await media.findForPlayback(mediaId);
 
       if (found === null) {
@@ -259,12 +266,7 @@ const createDownloadService = ({
       }
 
       const { item } = found;
-      const asIs = negotiatePlayback(
-        item,
-        { ...deviceProfile, prefersUntouchedSound: false },
-        null,
-        null,
-      );
+      const asIs = planToKeep(found, 'original')?.plan;
 
       const original = {
         quality: 'original' as const,
@@ -272,7 +274,7 @@ const createDownloadService = ({
         meaning: describeQualityMeaning('original'),
         bytes: found.sizeBytes > 0 ? found.sizeBytes : null,
         comparison: null,
-        wouldTranscode: asIs.video.kind === 'transcode' || asIs.audio.kind === 'transcode',
+        wouldTranscode: asIs?.video.kind === 'transcode' || asIs?.audio.kind === 'transcode',
         savesSpace: true,
       };
 

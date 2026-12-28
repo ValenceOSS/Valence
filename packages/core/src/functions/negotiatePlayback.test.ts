@@ -57,6 +57,35 @@ const tenBitHevc: DeviceProfile = {
 };
 
 describe('negotiatePlayback', () => {
+  it.each([
+    [512, 2, 128, 384],
+    [2000, 6, 500, 1500],
+    [8000, 6, 768, 7232],
+  ])(
+    'keeps converted sound and picture together within a limit of %i kb/s',
+    (maxBitrateKbps, channels, soundKbps, pictureKbps) => {
+      const plan = negotiatePlayback(
+        {
+          ...media,
+          audioStreams: [
+            {
+              index: 1,
+              codec: 'dts',
+              channels: 6,
+              language: 'eng',
+              isDefault: true,
+              isAtmos: false,
+            },
+          ],
+        },
+        { ...profile, maxBitrateKbps },
+      );
+
+      expect(plan.audio).toMatchObject({ kind: 'transcode', channels, maxBitrateKbps: soundKbps });
+      expect(plan.video).toMatchObject({ kind: 'transcode', maxBitrateKbps: pictureKbps });
+    },
+  );
+
   it('passes every axis through when the client supports the source', () => {
     const plan = negotiatePlayback(media, profile);
 

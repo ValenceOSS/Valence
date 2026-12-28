@@ -114,6 +114,13 @@ describe('soundToPlay', () => {
     expect(soundToPlay([dts, lower, dolby, wide], phone)?.index).toBe(4);
   });
 
+  it.each(['E-AC-3 5.1', 'EAC3 5.1', 'E-AC-3 5.1 @ 640 kbps'])(
+    'plays a Dolby Digital Plus track titled "%s"',
+    (title) => {
+      expect(soundToPlay([dts, { ...dolby, codec: 'eac3', title }], phone)?.index).toBe(2);
+    },
+  );
+
   it('knows a language by a name of several words', () => {
     const own = { ...dts, language: 'vie', title: 'Tiếng Việt DTS 7.1' };
     const other = { ...dolby, language: 'vie', title: 'Vietnamese AC3 5.1' };

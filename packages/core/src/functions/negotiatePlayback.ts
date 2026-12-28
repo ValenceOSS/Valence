@@ -12,6 +12,7 @@ import type {
 import type { QualityClamp } from './resolveQualityStep';
 import { aacKbpsFor } from './aacKbpsFor';
 import { channelsWithin } from './channelsWithin';
+import { soundShareOf } from './soundShareOf';
 import { soundToPlay } from './soundToPlay';
 import { whySoundIsRefused } from './whySoundIsRefused';
 import { isImageSubtitle } from './isImageSubtitle';
@@ -174,6 +175,8 @@ const conversionRangeFor = (
  * @param profile - What the device says it can play.
  * @param qualityClamp - What the viewer pinned quality to, where they pinned it.
  * @param converted - What the client asked to have converted after a copy of it failed to play.
+ * @param soundKbps - What converted sound takes of the device's bitrate limit, which the picture
+ *   leaves room for, or nothing where the sound is copied.
  * @returns The video decision, its reason, and the ceiling being encoded to where one applies.
  */
 const decideVideo = (
@@ -181,6 +184,7 @@ const decideVideo = (
   profile: DeviceProfile,
   qualityClamp?: QualityClamp | null,
   converted?: Converted | null,
+  soundKbps = 0,
 ): VideoDecision => {
   const fallback = profile.transcodingProfiles[0];
   const targetCodec = fallback === undefined ? 'h264' : fallback.videoCodec;
@@ -192,6 +196,10 @@ const decideVideo = (
     clamp === null
       ? stated
       : Math.min(stated ?? clamp.maxVideoBitrateKbps, clamp.maxVideoBitrateKbps);
+  const pictureKbps =
+    maxBitrateKbps === null || stated === null
+      ? maxBitrateKbps
+      : Math.min(maxBitrateKbps, Math.max(1, stated - soundKbps));
   const maxWidth = clamp === null ? profile.maxWidth : clamp.maxWidth;
   const maxHeight = clamp === null ? profile.maxHeight : clamp.maxHeight;
 
@@ -222,7 +230,7 @@ const decideVideo = (
             sourceBitrateKbps: media.bitrateKbps,
             sourceCodec: media.videoCodec,
             targetCodec,
-            ceilingKbps: maxBitrateKbps,
+            ceilingKbps: pictureKbps,
             sourceWidth: media.width,
             sourceHeight: media.height,
             maxWidth,
@@ -230,7 +238,7 @@ const decideVideo = (
           })
         : Math.min(
             ladderBitrateFor({ media, targetCodec, maxWidth, maxHeight }),
-            maxBitrateKbps ?? Number.POSITIVE_INFINITY,
+            pictureKbps ?? Number.POSITIVE_INFINITY,
           ),
     maxWidth,
     maxHeight,
@@ -432,7 +440,8 @@ const DOLBY_DIGITAL_PLUS_KBPS = 640;
  * iPhone or an Apple TV in the codec Apple wants surround in, at 640 kb/s. Not where the viewer
  * pinned a quality, whose audio ceiling AAC fills better, nor where the client could not play what it
  * was sent, which might have been exactly that. AAC is given a bitrate that grows with the channels
- * it carries, and surround is folded into stereo under a ceiling too low for it.
+ * it carries, and surround is folded into stereo under a ceiling too low for it. Where the device or
+ * the account has a bitrate limit, converted sound is held to a share of it.
  *
  * @param stream - The soundtrack being played, where the file has one.
  * @param profile - What the device says it can play.
@@ -448,6 +457,11 @@ const decideAudio = (
 ): AudioDecision => {
   const fallback = profile.transcodingProfiles[0];
   const compressedBitrateKbps = qualityClamp?.maxAudioBitrateKbps ?? null;
+  const shareKbps = soundShareOf(profile.maxBitrateKbps ?? null);
+  const mostKbps =
+    compressedBitrateKbps === null || shareKbps === null
+      ? (compressedBitrateKbps ?? shareKbps)
+      : Math.min(compressedBitrateKbps, shareKbps);
 
   if (stream === undefined) {
     return {
@@ -460,10 +474,7 @@ const decideAudio = (
     };
   }
 
-  const channels = channelsWithin(
-    Math.min(stream.channels, profile.maxAudioChannels),
-    compressedBitrateKbps,
-  );
+  const channels = channelsWithin(Math.min(stream.channels, profile.maxAudioChannels), mostKbps);
   const surroundCodec =
     compressedBitrateKbps === null && converted !== 'pictureAndSound'
       ? surroundCodecFor(profile, channels)
@@ -483,9 +494,11 @@ const decideAudio = (
       streamIndex: stream.index,
       codec: targetCodec,
       channels,
-      maxBitrateKbps:
+      maxBitrateKbps: Math.min(
         compressedBitrateKbps ??
-        (surroundCodec === null ? aacKbpsFor(channels) : DOLBY_DIGITAL_PLUS_KBPS),
+          (surroundCodec === null ? aacKbpsFor(channels) : DOLBY_DIGITAL_PLUS_KBPS),
+        mostKbps ?? Number.POSITIVE_INFINITY,
+      ),
       reason: refused,
     };
   }
@@ -496,7 +509,7 @@ const decideAudio = (
       streamIndex: stream.index,
       codec: targetCodec,
       channels,
-      maxBitrateKbps: compressedBitrateKbps,
+      maxBitrateKbps: mostKbps ?? compressedBitrateKbps,
       reason: {
         code: 'UserForcedTranscode',
         detail: saying('core.negotiatePlayback.qualityStepCompressesAudioToCompressedBitrateKbps', {
@@ -664,11 +677,19 @@ const negotiatePlayback = (
       converted === 'pictureAndSound' || (qualityClamp?.maxAudioBitrateKbps ?? null) !== null,
   });
 
+  const audio = decideAudio(sound, profile, qualityClamp, converted);
+
   return {
     mediaId: media.id,
     container: decideContainer(media, profile, sound),
-    video: decideVideo(media, profile, qualityClamp, converted),
-    audio: decideAudio(sound, profile, qualityClamp, converted),
+    video: decideVideo(
+      media,
+      profile,
+      qualityClamp,
+      converted,
+      audio.kind === 'transcode' ? audio.maxBitrateKbps : 0,
+    ),
+    audio,
     subtitles: decideSubtitles(
       media,
       profile,

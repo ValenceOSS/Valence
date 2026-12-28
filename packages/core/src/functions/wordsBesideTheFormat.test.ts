@@ -12,7 +12,7 @@ describe('wordsBesideTheFormat', () => {
     'Surround 5.1 48kHz',
     '',
   ])('finds nothing beside the format in "%s"', (title) => {
-    expect(wordsBesideTheFormat(title, ['English', 'eng', 'e']).trim()).toBe('');
+    expect(wordsBesideTheFormat(title, ['English', 'eng']).trim()).toBe('');
   });
 
   it('takes out a language name of several words, and only where all of it is there', () => {
@@ -28,6 +28,7 @@ describe('wordsBesideTheFormat', () => {
     ['Commentary with the director 5.1', 'commentary with the director'],
     ['Audio Description', 'description'],
     ['VFQ DTS 5.1', 'vfq'],
+    ['Version E 5.1', 'version e'],
     ['Коментар 5.1', 'коментар'],
   ])('keeps what sets "%s" apart', (title, left) => {
     expect(wordsBesideTheFormat(title, ['English'])).toBe(left);
