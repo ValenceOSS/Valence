@@ -1,5 +1,9 @@
 const FORMAT_WORDS = new Set([
   'dts',
+  'dtshd',
+  'dtshdma',
+  'dtsx',
+  'hdma',
   'hd',
   'ma',
   'hra',
@@ -22,6 +26,7 @@ const FORMAT_WORDS = new Set([
   'ac',
   'eac3',
   'ddp',
+  'ddpa',
   'dd',
   'aac',
   'lc',
@@ -56,16 +61,16 @@ const FORMAT_WORDS = new Set([
 const DOLBY_DIGITAL = /(^|[^\p{L}\p{M}\p{N}])(e?)[-\s]?ac[-\s]?3(?!\p{N})/gu;
 
 const MEASURE =
-  /(^|[^\p{L}\p{M}\p{N}])\d+(?:\.\d+)*[-\s]*(?:channels?|ch|[km]bps|[km]b(?:it)?\/s|k?hz|bits?)(?!\p{L})/gu;
+  /(^|[^\p{N}.])\d+(?:\.\d+)*[-\s]*(?:channels?|ch|[km]bps|[km]b(?:it)?\/s|k?hz|bits?)(?!\p{L})/gu;
 
-const LAYOUT = /(^|[^\p{L}\p{M}\p{N}.])\d{1,2}\.\d(?:\.\d)?(?!\.?\p{N})/gu;
+const SURROUND_LAYOUT = /(^|[^\p{N}.])(?:[3-7]\.[01]|9\.1|22\.2)(?:\.[2-6])?(?!\.?\p{N})/gu;
 
 const TRACK_NUMBER = /(^|[^\p{L}\p{M}\p{N}])track[-\s#]*\d+(?!\p{N})/gu;
 
 /**
- * Breaks a title or a name into its words, in lower case. A channel layout, a bitrate, a sample
- * rate, a bit depth and a track number are left out, while any other number, such as the year of a
- * mix, is a word like the rest.
+ * Breaks a title or a name into its words, in lower case. A surround layout, a bitrate, a sample
+ * rate, a bit depth and a track number are left out, while any other number, such as the year or
+ * version of a mix, is a word like the rest.
  *
  * @param text - The text.
  * @returns The words, in order.
@@ -75,8 +80,8 @@ const wordsOf = (text: string): string[] =>
     .normalize('NFC')
     .toLowerCase()
     .replace(DOLBY_DIGITAL, '$1$2ac3')
-    .replace(MEASURE, '$1')
-    .replace(LAYOUT, '$1')
+    .replace(MEASURE, '$1 ')
+    .replace(SURROUND_LAYOUT, '$1 ')
     .replace(TRACK_NUMBER, '$1')
     .split(/[^\p{L}\p{M}\p{N}]+/u)
     .filter((word) => word !== '');

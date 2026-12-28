@@ -121,6 +121,18 @@ describe('soundToPlay', () => {
     },
   );
 
+  it('plays a track whose title runs its format into its layout', () => {
+    const own = { ...dts, title: 'DTS-HD MA5.1' };
+
+    expect(soundToPlay([own, { ...dolby, title: 'DD5.1' }], phone)?.index).toBe(2);
+  });
+
+  it('keeps the file’s own version rather than another', () => {
+    const own = { ...dts, title: 'Version 1.2 DTS 7.1' };
+
+    expect(soundToPlay([own, { ...dolby, title: 'Version 1.3 AC3 5.1' }], phone)?.index).toBe(1);
+  });
+
   it('keeps the file’s own mix rather than one from another year', () => {
     const own = { ...dts, title: 'Original 1977 Mix DTS 7.1' };
 
