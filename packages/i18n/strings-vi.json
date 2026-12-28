@@ -42240,16 +42240,6 @@
     "context": "The label of a qr code in the two factor setup."
   },
   {
-    "handler": "screens.updateWindow.finishingUpdate",
-    "text": "Đang hoàn tất cập nhật",
-    "context": "Heading of the small window the desktop app shows as it opens for the first time after installing an update."
-  },
-  {
-    "handler": "screens.updateWindow.installingUpdate",
-    "text": "Đang cài đặt cập nhật",
-    "context": "Heading of the small window the desktop app shows while it closes to install an update it has downloaded."
-  },
-  {
     "handler": "screens.usernameField.lettersDigitsDotsAndUnderscores",
     "text": "Từ {least} đến {most} ký tự gồm chữ cái, chữ số, dấu chấm và dấu gạch dưới.",
     "context": "The rule for a username, beneath the username field. {least} and {most} are the shortest and longest it may be."

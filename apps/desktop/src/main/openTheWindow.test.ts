@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const show = vi.fn();
 
+const answerAboutTheFrame = vi.fn();
+
 let drawn: () => void = () => undefined;
 
 vi.mock('electron', () => ({
@@ -11,8 +13,6 @@ vi.mock('electron', () => ({
     webContents = { setWindowOpenHandler: vi.fn(), on: vi.fn() };
 
     show = show;
-
-    isDestroyed = () => false;
 
     setBackgroundColor = vi.fn();
 
@@ -28,41 +28,31 @@ vi.mock('@ValenceDesktop/main/theNativeModule', () => ({
   theNativeModule: () => ({ hideTheTitleBarLine: vi.fn() }),
 }));
 
+vi.mock('@ValenceDesktop/main/answerAboutTheFrame', () => ({ answerAboutTheFrame }));
+
 vi.mock('@ValenceDesktop/main/serveTheApplication', () => ({ ORIGIN: 'valence://app' }));
 
 const { openTheWindow } = await import('./openTheWindow');
 
 beforeEach(() => {
   show.mockClear();
+  answerAboutTheFrame.mockClear();
 });
 
 describe('openTheWindow', () => {
-  it('shows the window once its page has drawn', async () => {
+  it('shows the window once its page has drawn', () => {
     openTheWindow();
-    drawn();
-
-    await vi.waitFor(() => {
-      expect(show).toHaveBeenCalledOnce();
-    });
-  });
-
-  it('waits for what it is told to before showing, so the update window is seen first', async () => {
-    let letItShow: () => void = () => undefined;
-
-    openTheWindow(
-      new Promise<void>((resolve) => {
-        letItShow = resolve;
-      }),
-    );
-    drawn();
-    await Promise.resolve();
 
     expect(show).not.toHaveBeenCalled();
 
-    letItShow();
+    drawn();
 
-    await vi.waitFor(() => {
-      expect(show).toHaveBeenCalledOnce();
-    });
+    expect(show).toHaveBeenCalledOnce();
+  });
+
+  it('answers for the frame before anything is loaded, since the preload script stops until it is told', () => {
+    const window = openTheWindow();
+
+    expect(answerAboutTheFrame).toHaveBeenCalledExactlyOnceWith(window);
   });
 });
