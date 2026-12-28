@@ -2848,8 +2848,8 @@ const ENGLISH = {
   'kodi.profiles.nameWithAPin': '{name} (PIN)',
   'kodi.profiles.thatProfileCouldNotBeChosen': 'Couldn’t choose that profile. Try again.',
   'kodi.repository.description':
-    'Install Valence’s add-on from here, and Kodi updates it by itself whenever Valence has a new release.',
-  'kodi.repository.summary': 'Keeps Valence’s add-on up to date',
+    'Install Valence’s add-on from here. Kodi gets new releases from here too, and installs them or tells you about them, depending on your add-on settings.',
+  'kodi.repository.summary': 'Valence’s add-on and its new releases',
   'kodi.settings.qualityDetail':
     'The most Valence sends to this Kodi. Original plays each file as it is wherever Kodi can.',
   'kodi.settings.upTo1080p': 'Up to 1080p',

@@ -2,7 +2,7 @@ name: 'Deploy: Desktop dev channel'
 
 # Builds the desktop app from main when somebody asks, from the Run workflow button or with
 # `gh workflow run desktop-dev.yml`, and hangs it on the dev channel's
-# release, so a desktop app installed from there updates itself to the newest dev build — the
+# release, so a desktop app installed from there is offered the newest dev build — the
 # desktop app's equivalent of the `dev` image. Nothing is built when a change merges, so the
 # channel can be behind main.
 #
@@ -102,7 +102,7 @@ jobs:
           {
             echo "**Valence ${VERSION}, a development build of main at \`${GITHUB_SHA::7}\`.** Not a release: it can break."
             echo
-            echo "Install it once from here and it updates itself when a new development build is made. Builds are made by hand, not after every change, so this one can be behind main. Go back to releases by installing the latest release over it."
+            echo "When a newer development build is made, the app offers it, and installs it only when you choose to update. Builds are made by hand, not after every change, so this one can be behind main. Go back to releases by installing the latest release over it."
             echo
             echo "${merged}"
           } > notes.md

@@ -12019,12 +12019,12 @@
   },
   {
     "handler": "kodi.repository.description",
-    "text": "Install Valence’s add-on from here, and Kodi updates it by itself whenever Valence has a new release.",
+    "text": "Install Valence’s add-on from here. Kodi gets new releases from here too, and installs them or tells you about them, depending on your add-on settings.",
     "context": "The description of Valence’s add-on repository, shown in Kodi’s add-on browser."
   },
   {
     "handler": "kodi.repository.summary",
-    "text": "Keeps Valence’s add-on up to date",
+    "text": "Valence’s add-on and its new releases",
     "context": "The one-line summary of Valence’s add-on repository, shown in Kodi’s add-on browser. The repository is what Kodi installs Valence’s add-on from and updates it from."
   },
   {

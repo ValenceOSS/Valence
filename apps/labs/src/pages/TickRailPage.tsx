@@ -33,7 +33,7 @@ const GUIDE = [
   {
     id: 'updates',
     title: 'Updates',
-    detail: 'How Valence updates itself, and how to hold it back.',
+    detail: 'How to update Valence, and how to go back.',
   },
 ] as const;
 
