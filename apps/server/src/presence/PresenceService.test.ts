@@ -396,6 +396,106 @@ describe('createPresenceService', () => {
     expect(presence.list()).toMatchObject([{ playback: { isPlaying: false } }]);
   });
 
+  describe('a player that says nothing is buffered', () => {
+    const watchingOne = () => {
+      let nowMs = 0;
+      const presence = createPresenceService({}, () => nowMs);
+
+      presence.connect({
+        clientId: 'tab-1',
+        socketId: 'socket-1',
+        accountId: null,
+        profileId: null,
+        profileName: null,
+        deviceLabel: 'iPhone',
+        send: vi.fn(),
+      });
+      presence.startPlayback('tab-1', PLAYBACK);
+
+      return {
+        presence,
+        beat: (isPlaying: boolean, positionSeconds: number, bufferedAheadSeconds: number) => {
+          nowMs += 1000;
+          presence.heartbeatPlayback('tab-1', isPlaying, {
+            positionSeconds,
+            durationSeconds: 7200,
+            bufferedAheadSeconds,
+            presentedWidth: 3840,
+            presentedHeight: 2160,
+          });
+        },
+        buffered: () => presence.list()[0]?.playback?.health?.bufferedAheadSeconds,
+      };
+    };
+
+    it('is not listed as empty while the film plays on', () => {
+      const { beat, buffered } = watchingOne();
+
+      beat(true, 600, 10);
+      beat(true, 601, 0);
+      expect(buffered()).toBe(9);
+
+      beat(true, 602, 10);
+      expect(buffered()).toBe(10);
+    });
+
+    it('is listed as empty, and said to be, once the film stops moving', () => {
+      const { presence, beat, buffered } = watchingOne();
+
+      beat(true, 600, 10);
+      beat(true, 601, 0);
+
+      const told = vi.fn();
+
+      presence.watch(told);
+      beat(true, 601, 0);
+
+      expect(buffered()).toBe(0);
+      expect(told).toHaveBeenCalledOnce();
+    });
+
+    it('is believed where another source of the same film starts', () => {
+      const { presence, beat, buffered } = watchingOne();
+
+      beat(true, 600, 10);
+      presence.startPlayback('tab-1', PLAYBACK);
+      beat(true, 601, 0);
+
+      expect(buffered()).toBe(0);
+    });
+
+    it('is believed where a paused film is moved a little', () => {
+      const { beat, buffered } = watchingOne();
+
+      beat(false, 600, 10);
+      beat(false, 601, 0);
+
+      expect(buffered()).toBe(0);
+    });
+
+    it('is believed after a pause it said nothing about its buffer in', () => {
+      const { presence, beat, buffered } = watchingOne();
+
+      beat(true, 600, 10);
+      presence.heartbeatPlayback('tab-1', false);
+      presence.heartbeatPlayback('tab-1', true);
+      beat(true, 601, 0);
+
+      expect(buffered()).toBe(0);
+    });
+
+    it('is believed after an administrator paused it and let it go on', () => {
+      const { presence, beat, buffered } = watchingOne();
+
+      beat(true, 600, 10);
+      presence.pause('tab-1', 'Paused by an administrator');
+      presence.resume('tab-1');
+      beat(true, 601, 0);
+
+      expect(buffered()).toBe(0);
+    });
+  });
+
   it('has no health to report until a heartbeat carries one', () => {
     const presence = createPresenceService();
 
