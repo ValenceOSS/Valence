@@ -1,9 +1,12 @@
 import { memo } from 'react';
-import { Rail } from '@ValenceUI/Rail';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
+import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
 import { say } from '@ValenceI18n/say';
-import { DrawnWhenNear } from '@ValenceUI/DrawnWhenNear';
-import { RoundArtCard } from '@ValenceUI/RoundArtCard';
+import { DrawnWhenNear } from '@ValenceLabs/core/components/DrawnWhenNear/DrawnWhenNear';
+import { RoundArtCard } from '@ValenceLabs/core/components/RoundArtCard/RoundArtCard';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
@@ -76,57 +79,54 @@ const LibraryRailFace = ({
         : undefined;
   const action =
     genre === undefined || onKeepGenreOffHome === undefined ? undefined : (
-      <ActionMenu
+      <Button
+        variant="ghost"
+        size="xs"
+        icon={MoreHorizontalIcon}
         label={say('screens.libraryBrowser.libraryRail.titleRowOptions', { title: rail.title })}
-        size="sm"
-        align="end"
-        groups={[
-          {
-            items: [
-              {
-                id: 'hide',
-                label: say('common.hideGenreFromHome', { genre }),
-                onChoose: () => {
-                  onKeepGenreOffHome(genre);
-                },
-              },
-            ],
-          },
-        ]}
-      />
+      >
+        <ButtonMenu align="end">
+          <DropdownItem
+            onClick={() => {
+              onKeepGenreOffHome(genre);
+            }}
+          >
+            {say('common.hideGenreFromHome', { genre })}
+          </DropdownItem>
+        </ButtonMenu>
+      </Button>
     );
 
   if (isRound) {
     return (
       <DrawnWhenNear>
         {() => (
-          <Rail title={rail.title} sizesCards cards="wide" className="-mx-4 sm:-mx-6">
+          <Rail title={rail.title} cards="wide">
             {rail.items.map((media, at) => (
-              <div key={media.id} className="shrink-0 snap-start">
-                <RoundArtCard
-                  title={media.seriesTitle ?? media.title}
-                  {...(media.hasBackdrop || media.hasPoster
-                    ? {
-                        imageUrl: media.hasBackdrop
-                          ? artworkUrl(media.id, 'backdrop', { isOfTitle: true, size: 'medium' })
-                          : artworkUrl(media.id, 'poster', { size: 'medium' }),
-                      }
-                    : {})}
-                  {...(media.hasLogo
-                    ? { logoUrl: artworkUrl(media.id, 'logo', { size: 'medium' }) }
-                    : {})}
-                  isLazy={at >= EAGER_CARDS}
-                  onSelect={() => {
-                    if (onOpenShow === undefined) {
-                      onInspect(media);
-
-                      return;
+              <RoundArtCard
+                key={media.id}
+                title={media.seriesTitle ?? media.title}
+                {...(media.hasBackdrop || media.hasPoster
+                  ? {
+                      imageUrl: media.hasBackdrop
+                        ? artworkUrl(media.id, 'backdrop', { isOfTitle: true, size: 'medium' })
+                        : artworkUrl(media.id, 'poster', { size: 'medium' }),
                     }
+                  : {})}
+                {...(media.hasLogo
+                  ? { logoUrl: artworkUrl(media.id, 'logo', { size: 'medium' }) }
+                  : {})}
+                isLazy={at >= EAGER_CARDS}
+                onSelect={() => {
+                  if (onOpenShow === undefined) {
+                    onInspect(media);
 
-                    onOpenShow(media);
-                  }}
-                />
-              </div>
+                    return;
+                  }
+
+                  onOpenShow(media);
+                }}
+              />
             ))}
           </Rail>
         )}
@@ -139,11 +139,9 @@ const LibraryRailFace = ({
       {() => (
         <Rail
           title={rail.title}
-          sizesCards
           cards={isPosters ? 'poster' : 'wide'}
-          className="-mx-4 sm:-mx-6"
-          {...(openTitle === undefined ? {} : { onOpenTitle: openTitle })}
-          {...(leadsTo === undefined ? {} : { titleHref: leadsTo })}
+          {...(openTitle === undefined ? {} : { onOpen: openTitle })}
+          {...(leadsTo === undefined ? {} : { href: leadsTo })}
           {...(action === undefined ? {} : { action })}
         >
           {rail.items.map((media, at) => {
@@ -154,27 +152,26 @@ const LibraryRailFace = ({
             const watched = progress.get(media.id);
 
             return (
-              <div key={media.id} className="shrink-0 snap-start">
-                <RailCard
-                  media={media}
-                  look={isHome && showOf === undefined && !isPosters ? 'art' : 'card'}
-                  {...(isPosters ? { shape: 'poster' as const } : {})}
-                  isLazy={at >= EAGER_CARDS}
-                  isSeries={isShow}
-                  {...(flag === null ? {} : { flag })}
-                  {...((isShow && !isCarryingOn) || watched === undefined
-                    ? {}
-                    : { watchedFraction: watchedFraction(watched) })}
-                  {...(isShow || resume === null ? {} : { resumeSeconds: Math.floor(resume) })}
-                  onPlay={isShow ? onPlayShow : onPlayFilm}
-                  onInspect={onInspect}
-                  {...(onOpenShow === undefined ? {} : { onOpenShow })}
-                  {...(isKept === undefined ? {} : { isKept: isKept(media.id) })}
-                  {...(onToggleKept === undefined ? {} : { onToggleKept })}
-                  {...(onHide === undefined ? {} : { onHide })}
-                  {...(onDismiss === undefined ? {} : { onDismiss })}
-                />
-              </div>
+              <RailCard
+                key={media.id}
+                media={media}
+                look={isHome && showOf === undefined && !isPosters ? 'art' : 'card'}
+                {...(isPosters ? { shape: 'poster' as const } : {})}
+                isLazy={at >= EAGER_CARDS}
+                isSeries={isShow}
+                {...(flag === null ? {} : { flag })}
+                {...((isShow && !isCarryingOn) || watched === undefined
+                  ? {}
+                  : { watchedFraction: watchedFraction(watched) })}
+                {...(isShow || resume === null ? {} : { resumeSeconds: Math.floor(resume) })}
+                onPlay={isShow ? onPlayShow : onPlayFilm}
+                onInspect={onInspect}
+                {...(onOpenShow === undefined ? {} : { onOpenShow })}
+                {...(isKept === undefined ? {} : { isKept: isKept(media.id) })}
+                {...(onToggleKept === undefined ? {} : { onToggleKept })}
+                {...(onHide === undefined ? {} : { onHide })}
+                {...(onDismiss === undefined ? {} : { onDismiss })}
+              />
             );
           })}
         </Rail>

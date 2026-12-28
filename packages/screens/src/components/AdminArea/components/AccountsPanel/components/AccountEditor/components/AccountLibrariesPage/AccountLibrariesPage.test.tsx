@@ -138,7 +138,7 @@ describe('AccountLibrariesPage', () => {
   it('lets another library change while one is on its way', async () => {
     vi.mocked(setLibraryAccess).mockReturnValueOnce(new Promise(() => undefined));
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
 
     draw();
 

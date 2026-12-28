@@ -143,6 +143,28 @@ describe('the plugin sandbox', () => {
     });
   });
 
+  it('tells a home row whose it is, and whether that is a child', async () => {
+    const sandbox = await start();
+
+    sandbox.tell(
+      load(`globalThis.valencePlugin = {
+        rows: { calm: async ({ profileId, isChild }) => ({ items: [profileId, String(isChild)] }) },
+      };`),
+    );
+    await sandbox.next('loaded');
+    sandbox.tell({
+      type: 'invoke',
+      id: 2,
+      handler: 'row',
+      args: JSON.stringify({ id: 'calm', profileId: 'p1', isChild: true }),
+    });
+
+    expect(await sandbox.next('answer')).toMatchObject({
+      ok: true,
+      value: '{"items":["p1","true"]}',
+    });
+  });
+
   it('calls a download client and a source by id, and says when one lacks a method', async () => {
     const sandbox = await start();
 

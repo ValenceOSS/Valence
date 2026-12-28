@@ -1,4 +1,4 @@
-import { BarList } from '@ValenceUI/BarList';
+import { BarList } from '@ValenceScreens/components/BarList/BarList';
 import { say } from '@ValenceI18n/say';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import type { MostWatchedListProps } from './MostWatchedList.types';

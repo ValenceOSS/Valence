@@ -28,7 +28,7 @@ import { useServerIsLost } from '@ValenceClient/offline/useServerIsLost';
 import '@ValenceDesktop/TheWindow.types';
 import { useThisAppIsTurnedOff } from '@ValenceClient/about/useThisAppIsTurnedOff';
 import { ProblemCard } from '@ValenceScreens/components/ProblemCard/ProblemCard';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Ban as BanIcon } from '@keyline-icons/react';
 import { say } from '@ValenceI18n/say';
 

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Search as SearchIcon } from '@keyline-icons/react';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { TextField } from '@ValenceUI/TextField';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
 import { ArtistShelf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
@@ -64,17 +65,17 @@ const MusicSearchView = ({ query }: MusicSearchViewProps) => {
   return (
     <div className="flex flex-col gap-12 pt-2 pb-12">
       <div className={MUSIC_LANES.page}>
-        <TextField
-          label={say('common.searchMusic')}
-          isLabelHidden
-          type="search"
-          size="lg"
-          hasFocusOnMount
-          placeholder={say('screens.musicPage.musicSearchView.whatDoYouWantToListen')}
-          value={typed}
-          onValueChange={setTyped}
-          className="max-w-2xl"
-        />
+        <Field label={say('common.searchMusic')} hideLabel className="max-w-2xl">
+          <Input
+            type="search"
+            size="lg"
+            icon={SearchIcon}
+            autoFocus
+            placeholder={say('screens.musicPage.musicSearchView.whatDoYouWantToListen')}
+            value={typed}
+            onValueChange={setTyped}
+          />
+        </Field>
       </div>
 
       {query.trim() === '' ? (
@@ -98,8 +99,8 @@ const MusicSearchView = ({ query }: MusicSearchViewProps) => {
         </div>
       ) : isEmpty ? (
         <>
-          <NothingHere
-            of={SearchIcon}
+          <EmptyState
+            icon={SearchIcon}
             title={say('screens.musicPage.musicSearchView.nothingInYourLibraryMatchesQuery', {
               query,
             })}

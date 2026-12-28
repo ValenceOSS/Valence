@@ -95,6 +95,7 @@ const createProwlarrSync = ({
           lastProblem: null,
           lastProblemCode: null,
           lastFailedAt: null,
+          restsUntil: null,
           turnedOffBecause: null,
           sourceAppId: app.id,
           sourceIndexerId: one.id,

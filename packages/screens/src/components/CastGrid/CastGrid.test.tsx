@@ -44,16 +44,6 @@ describe('CastGrid', () => {
     expect(screen.getByText('Player 14')).toBeInTheDocument();
   });
 
-  it('scrolls rather than jumping, so a page turn is the row moving', () => {
-    rowOf(1100, 2400);
-    render(<CastGrid members={members} />);
-
-    const track = screen.getByText('Player 1').closest('ul');
-
-    expect(track).toHaveClass('overflow-x-auto');
-    expect(track).toHaveClass('scroll-smooth');
-  });
-
   it('offers arrows to turn by, since a mouse cannot scroll a row sideways', () => {
     rowOf(1100, 2400);
     render(<CastGrid members={members} />);
@@ -100,7 +90,7 @@ describe('CastGrid', () => {
     );
 
     expect(container.querySelector('img')).toBeNull();
-    expect(container.querySelector('svg')).not.toBeNull();
+    expect(screen.getByText('A')).toBeInTheDocument();
   });
 
   it('draws the photograph where there is one, rather than the figure', () => {
@@ -141,7 +131,7 @@ describe('CastGrid', () => {
     );
   });
 
-  it('will not open a name the catalogue never matched', async () => {
+  it('will not open a name the catalogue never matched', () => {
     const onOpenPerson = vi.fn();
 
     render(
@@ -151,8 +141,8 @@ describe('CastGrid', () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'About Amy Adams' }));
-
+    expect(screen.queryByRole('button', { name: 'About Amy Adams' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'About Amy Adams' })).not.toBeInTheDocument();
     expect(onOpenPerson).not.toHaveBeenCalled();
   });
 

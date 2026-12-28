@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { FaceFlight } from '@ValenceScreens/components/FaceFlight/FaceFlight';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import type { FaceLeaving } from '@ValenceScreens/components/FaceFlight/FaceFlight.types';
@@ -49,13 +49,14 @@ import { whereThePartyTakes } from '@ValenceClient/party/whereThePartyTakes';
 import { signedInOnThisPage } from '@ValenceScreens/phone/signedInOnThisPage';
 import type { SignedInProps } from './SignedIn.types';
 import { say } from '@ValenceI18n/say';
-import { notify } from '@ValenceUI/notify';
+import { say as labsSay } from '@ValenceLabs/core/components/Toast/say';
 import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
 import { switchProfile } from '@ValenceClient/profiles/switchProfile';
 import { ScreenTimeIsUp } from '@ValenceScreens/components/ScreenTimeIsUp/ScreenTimeIsUp';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import { useFramesHaveSettled } from '@ValenceScreens/motion/useFramesHaveSettled';
 import { useSignOut } from '@ValenceScreens/session/useSignOut';
 import { isNewerThanTheServer } from '@ValenceClient/playback/isNewerThanTheServer';
 
@@ -88,6 +89,9 @@ const HANDED_ON = ['/device', PHONE_SIGN_IN];
  * profile or its account's owner gives more time, and whatever was playing here is paused, as an
  * episode played straight from its publisher is beyond the server to stop; its last five minutes
  * are announced once.
+ *
+ * The pages are first drawn a slice at a time, in the gaps between frames, so the splash screen over
+ * them keeps moving while they are made, and it opens its name only once that work is done.
  *
  * @param title - What this instance is called.
  */
@@ -152,14 +156,28 @@ const SignedIn = ({ title }: SignedInProps) => {
     enabled: user !== null && choice.state.kind === 'chosen',
   });
 
+  const warnTimeRunsLow = useCallback(() => {
+    labsSay(say('screens.screenTime.fiveMinutesOfScreenTimeLeft'));
+  }, []);
+
+  const screenTime = useScreenTime(
+    user !== null && choice.state.kind === 'chosen',
+    warnTimeRunsLow,
+  );
+
+  const isSettling = useDeferredValue(screenTime.isSettling) || screenTime.isSettling;
+
   const isWaiting =
     session.isPending ||
     isPageReading ||
+    isSettling ||
     (user !== null &&
       (choice.state.kind === 'reading' ||
         settingUp.isPending ||
         serverSetup.isPending ||
         (serverSetup.data?.isFlowOpen === true && mine.isPending)));
+
+  const isReady = useFramesHaveSettled(!isWaiting);
 
   const [phase, setPhase] = useState<'holding' | 'fading' | 'gone'>('holding');
   const [hasIntroPlayed, setHasIntroPlayed] = useState(false);
@@ -173,7 +191,7 @@ const SignedIn = ({ title }: SignedInProps) => {
   const isHoldingTheScreen = phase === 'holding';
 
   useEffect(() => {
-    if (phase === 'gone' || isWaiting || !hasIntroPlayed) {
+    if (phase === 'gone' || !isReady || !hasIntroPlayed) {
       return;
     }
 
@@ -186,7 +204,7 @@ const SignedIn = ({ title }: SignedInProps) => {
     return () => {
       clearTimeout(goes);
     };
-  }, [isWaiting, phase, hasIntroPlayed]);
+  }, [isReady, phase, hasIntroPlayed]);
 
   useBrowsingPresence(user !== null);
   useTellTheServerWhatIsHeld();
@@ -235,15 +253,6 @@ const SignedIn = ({ title }: SignedInProps) => {
   }, [watcher?.id]);
 
   useHomeForAnotherProfile(choice.state.kind === 'chosen' ? (watcher?.id ?? null) : null, replace);
-
-  const warnTimeRunsLow = useCallback(() => {
-    notify.say(say('screens.screenTime.fiveMinutesOfScreenTimeLeft'));
-  }, []);
-
-  const screenTime = useScreenTime(
-    user !== null && choice.state.kind === 'chosen',
-    warnTimeRunsLow,
-  );
 
   useEffect(() => {
     if (screenTime.isLockedOut) {
@@ -482,8 +491,7 @@ const SignedIn = ({ title }: SignedInProps) => {
                 void signOut();
               }}
             />
-          ) : screenTime.isSettling ? null : screenTime.isLockedOut &&
-            screenTime.standing !== null ? (
+          ) : isSettling ? null : screenTime.isLockedOut && screenTime.standing !== null ? (
             <ScreenTimeIsUp
               standing={screenTime.standing}
               watcher={watcher}
@@ -547,7 +555,7 @@ const SignedIn = ({ title }: SignedInProps) => {
 
       {phase === 'gone' ? null : (
         <SplashScreenWithBrand
-          isReady={!isWaiting}
+          isReady={isReady}
           marksPlace={MARKS_PLACE}
           hasMark={phase === 'holding'}
           isLeaving={phase === 'fading'}

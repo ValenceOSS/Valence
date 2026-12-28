@@ -1,4 +1,4 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { PreviewWindow } from './components/PreviewWindow/PreviewWindow';
 import type { ThemePreviewProps } from './ThemePreview.types';
 
@@ -10,7 +10,7 @@ import type { ThemePreviewProps } from './ThemePreview.types';
  * @param theme - Which theme to picture.
  */
 const ThemePreview = ({ theme }: ThemePreviewProps) => (
-  <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg ring-1 ring-[var(--surface-line)]">
+  <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg ring-1 ring-line">
     <PreviewWindow
       shade={theme === 'dark' ? 'dark' : 'light'}
       className={cn(

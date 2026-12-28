@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { ChevronRight } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { FramedPicture } from '@ValenceUI/FramedPicture';
-import { Icon } from '@ValenceUI/Icon';
-import { Logo } from '@ValenceUI/Logo';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { ServerChoiceProps } from './ServerChoice.types';
 import { say } from '@ValenceI18n/say';
 
@@ -33,11 +33,13 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
   return (
     <Button
       type="button"
-      variant="secondary"
-      size="none"
+      variant="ghost"
+      size="lg"
+      morph={false}
+      tooltip={false}
       className={cn(
-        'relative w-full items-center gap-3 overflow-hidden rounded-xl px-4 py-3 text-start',
-        hasBackdrop && 'text-on-scrim',
+        'relative overflow-hidden [&&]:h-auto [&&]:w-full [&&]:justify-start [&&]:rounded-none [&&]:px-4 [&&]:py-3 [&&]:text-start [&_.v-btn-text]:flex [&_.v-btn-text]:w-full [&_.v-btn-text]:items-center [&_.v-btn-text]:gap-3 [&+&]:border-t [&+&]:border-line',
+        hasBackdrop && '[&&]:text-on-scrim',
       )}
       disabled={isDisabled}
       aria-label={choice.detail === undefined ? choice.label : `${choice.label}, ${choice.detail}`}
@@ -59,7 +61,7 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
       )}
 
       {logo === null || missing.has(logo) ? (
-        <span className="relative flex size-7 shrink-0 items-center justify-center">
+        <span className="relative flex size-9 shrink-0 items-center justify-center rounded-[calc(18px*var(--round))] bg-wash">
           <Logo
             size={18}
             {...(hasBackdrop ? { isCurrentColour: true } : { isSolid: true })}
@@ -70,7 +72,7 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
         <span
           role="img"
           aria-label={say('common.logoOfName', { name: choice.label })}
-          className="relative size-7 shrink-0 overflow-hidden rounded-md"
+          className="relative size-9 shrink-0 overflow-hidden rounded-[calc(18px*var(--round))]"
         >
           <FramedPicture
             src={logo}

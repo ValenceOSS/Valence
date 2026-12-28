@@ -1,10 +1,11 @@
+import { useState } from 'react';
 import {
   Heart as HeartFilledIcon,
   ListMusic as ListMusicFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Rail } from '@ValenceUI/Rail';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { MusicBackdrop } from '@ValenceScreens/components/MusicBackdrop/MusicBackdrop';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import type { QuickPick, QuickPicksProps } from './QuickPicks.types';
@@ -47,28 +48,28 @@ const columnsOf = (picks: readonly QuickPick[]): QuickPick[][] =>
  */
 const QuickPicks = ({ picks }: QuickPicksProps) => {
   const { open } = useMusicNavigation();
+  const [failed, setFailed] = useState<readonly string[]>([]);
 
   return picks.length === 0 ? null : (
     <Rail
       title={say('screens.musicHome.section.quickPicks')}
-      isTitleHidden
+      titleHidden
       turns="dots"
-      sizesCards
       cards="banner"
       className="[--rail-lane:var(--music-lane)] sm:[--rail-lane:var(--music-lane)]"
     >
       {columnsOf(picks).map((column) => (
-        <li key={column.map((pick) => pick.key).join('|')} className="flex flex-col gap-3">
+        <div key={column.map((pick) => pick.key).join('|')} className="flex flex-col gap-3">
           {column.map((pick) => (
             <span
               key={pick.key}
-              className="block overflow-hidden rounded-lg bg-[var(--card-shell)] shadow-[var(--shadow-raised)]"
+              className="block overflow-hidden rounded-tile bg-raised shadow-[var(--shadow-raise)] ring-1 ring-line"
             >
               <Button
-                variant="bare"
-                size="none"
-                hasTooltip={false}
-                className="group relative isolate flex h-18 w-full items-center overflow-hidden text-start"
+                variant="plain"
+                morph={false}
+                tooltip={false}
+                className="group relative isolate flex h-18 w-full items-center justify-start overflow-hidden rounded-none p-0 text-start whitespace-normal [&>.v-btn-text]:contents"
                 onClick={() => {
                   open(pick.to);
                 }}
@@ -76,8 +77,8 @@ const QuickPicks = ({ picks }: QuickPicksProps) => {
                 <MusicBackdrop src={pick.artworkUrl} />
                 <span aria-hidden className="absolute inset-0 bg-[image:var(--pick-wash)]" />
 
-                <span className="relative flex aspect-square h-full shrink-0 items-center justify-center overflow-hidden bg-surface-raised text-text-muted">
-                  {pick.artworkUrl === null ? (
+                <span className="relative flex aspect-square h-full shrink-0 items-center justify-center overflow-hidden bg-raised text-muted">
+                  {pick.artworkUrl === null || failed.includes(pick.artworkUrl) ? (
                     <Icon
                       of={pick.isLiked === true ? HeartFilledIcon : ListMusicFilledIcon}
                       size={24}
@@ -88,6 +89,13 @@ const QuickPicks = ({ picks }: QuickPicksProps) => {
                       alt=""
                       loading="lazy"
                       className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      onError={() => {
+                        const gone = pick.artworkUrl;
+
+                        if (gone !== null) {
+                          setFailed((before) => [...before, gone]);
+                        }
+                      }}
                     />
                   )}
                 </span>
@@ -103,7 +111,7 @@ const QuickPicks = ({ picks }: QuickPicksProps) => {
               </Button>
             </span>
           ))}
-        </li>
+        </div>
       ))}
     </Rail>
   );

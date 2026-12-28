@@ -490,9 +490,9 @@ describe('JobRunner', () => {
 
     await press(user, 'Run Reset and rebuild');
 
-    expect(screen.getByRole('button', { name: 'Reset and rebuild on every library' })).toHaveClass(
-      'bg-danger',
-    );
+    expect(
+      screen.getByRole('button', { name: 'Reset and rebuild on every library' }),
+    ).toHaveAttribute('data-variant', 'error');
   });
 
   it('does not offer to stop a job that is not running', async () => {

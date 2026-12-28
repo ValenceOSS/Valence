@@ -1,5 +1,5 @@
 import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
+import type { StatusTone } from '@ValenceClient/status/StatusTone';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -12,7 +12,7 @@ import { say } from '@ValenceI18n/say';
  */
 const describeJobStatus = (
   status: 'queued' | 'running' | 'stopping' | 'stopped' | 'finished' | 'completed' | 'failed',
-): { label: string; tone: BadgeTone } => {
+): { label: string; tone: StatusTone } => {
   switch (status) {
     case 'queued':
       return STATUS_LOOK.queued;

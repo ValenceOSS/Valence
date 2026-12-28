@@ -302,6 +302,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           hasAudioDbKey: current.audioDbKey !== '',
           hasOmdbKey: current.omdbKey !== '',
           hasFanartKey: current.fanartKey !== '',
+          hasKlipyKey: current.klipyKey !== '',
           hasLastFmKey: current.lastFmKey !== '',
           musicBrainz: current.musicBrainz,
           musicBrainzIsReachable:
@@ -403,6 +404,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       ...(patch.audioDbKey === undefined ? {} : { audioDbKey: patch.audioDbKey }),
       ...(patch.omdbKey === undefined ? {} : { omdbKey: patch.omdbKey }),
       ...(patch.fanartKey === undefined ? {} : { fanartKey: patch.fanartKey }),
+      ...(patch.klipyKey === undefined ? {} : { klipyKey: patch.klipyKey }),
       ...(patch.lastFmKey === undefined ? {} : { lastFmKey: patch.lastFmKey }),
       ...(patch.youTubeKey === undefined ? {} : { youTubeKey: patch.youTubeKey }),
       ...(patch.hardcoverKey === undefined ? {} : { hardcoverKey: patch.hardcoverKey }),
@@ -501,6 +503,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
         hasAudioDbKey: updated.audioDbKey !== '',
         hasOmdbKey: updated.omdbKey !== '',
         hasFanartKey: updated.fanartKey !== '',
+        hasKlipyKey: updated.klipyKey !== '',
         hasLastFmKey: updated.lastFmKey !== '',
         musicBrainz: updated.musicBrainz,
         hasYouTubeKey: updated.youTubeKey !== '',

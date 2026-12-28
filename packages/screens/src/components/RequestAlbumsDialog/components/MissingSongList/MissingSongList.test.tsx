@@ -46,6 +46,9 @@ describe('MissingSongList', () => {
 
     rerender(<MissingSongList songs={SONGS} leftOut={new Set()} isAsking onToggle={onToggle} />);
 
-    expect(screen.getByRole('switch', { name: 'Request Jóga' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Request Jóga' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 });

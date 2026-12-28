@@ -16,7 +16,7 @@ Each release attaches the desktop app for the three platforms on the [releases p
 | macOS    | `Valence-<version>-arm64.dmg` and `Valence-<version>-x64.dmg`              | `arm64` for Apple silicon, `x64` for Intel.                                                                 |
 | Linux    | `Valence-<version>-x86_64.AppImage` and `Valence-<version>-arm64.AppImage` | `x86_64` for Intel and AMD, `arm64` for ARM64. Mark it executable, then run it.                             |
 
-Each updates itself to the next release for the same processor. A Windows on Arm PC that has the `x64` app, which runs there under emulation, keeps updating to `x64`: install the `arm64` one over it to switch. Older releases have only the `x64` builds for Windows and Linux, named without the processor.
+The app looks for a new release when it starts and every few hours after, and offers it as **Update to** and the version. Nothing is downloaded until you press that; then it downloads, installs and restarts. It gets the release for the same processor. A Windows on Arm PC that has the `x64` app, which runs there under emulation, is offered `x64` each time: install the `arm64` one over it to switch. Older releases have only the `x64` builds for Windows and Linux, named without the processor.
 
 <Callout title="The apps are not signed yet" tone="warning">
   There are no code signing certificates, so Windows SmartScreen may warn that the publisher is

@@ -150,6 +150,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
       showsSeasonalRows,
       skipsIntros,
       language,
+      look,
     } = context.req.valid('json');
 
     const answer = await asked.management.update(
@@ -166,6 +167,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
         ...(showsSeasonalRows === undefined ? {} : { showsSeasonalRows }),
         ...(skipsIntros === undefined ? {} : { skipsIntros }),
         ...(language === undefined ? {} : { language }),
+        ...(look === undefined ? {} : { look }),
       },
     );
 
@@ -396,6 +398,43 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
       kind,
       subjectId,
     });
+
+    return answer.kind === 'done'
+      ? context.body(null, 204)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.plugins, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const answer = await asked.management.plugins(
+      asked.manager,
+      context.req.valid('param').profileId,
+    );
+
+    return answer.kind === 'done'
+      ? context.json(answer.body, 200)
+      : context.json(answer.body, answer.status);
+  });
+
+  app.openapi(ownProfileRoutes.allowPlugin, async (context) => {
+    const asked = await asManager(context.req.raw.headers);
+
+    if ('refusal' in asked) {
+      return context.json(asked.refusal, asked.status);
+    }
+
+    const { profileId, pluginId } = context.req.valid('param');
+    const answer = await asked.management.allowPlugin(
+      asked.manager,
+      profileId,
+      pluginId,
+      context.req.valid('json').isAllowed,
+    );
 
     return answer.kind === 'done'
       ? context.body(null, 204)

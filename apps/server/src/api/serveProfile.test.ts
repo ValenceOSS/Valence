@@ -349,6 +349,10 @@ describe('a profile that is not the owner', () => {
       await ask(context, cookie, 'GET', `/api/profiles/${kidId}/libraries`),
       await ask(context, cookie, 'PUT', `/api/profiles/${kidId}/libraries/${FILMS}`),
       await ask(context, cookie, 'GET', `/api/profiles/${kidId}/titles`),
+      await ask(context, cookie, 'GET', `/api/profiles/${kidId}/plugins`),
+      await ask(context, cookie, 'PUT', `/api/profiles/${kidId}/plugins/gentle`, {
+        isAllowed: true,
+      }),
       await ask(context, cookie, 'PUT', `/api/profiles/${kidId}/titles`, {
         kind: 'item',
         subjectId: ARRIVAL,
@@ -362,7 +366,7 @@ describe('a profile that is not the owner', () => {
     ];
 
     expect(answers.map((answer) => answer.status)).toEqual([
-      403, 403, 403, 403, 403, 403, 403, 403, 403,
+      403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403,
     ]);
   });
 
@@ -492,6 +496,21 @@ describe('the account’s owner', () => {
         .status,
     ).toBe(204);
     expect(await titles()).toEqual({ exceptions: [] });
+  });
+
+  it('chooses plugins only for a child’s profile, from those suitable for children', async () => {
+    const context = build();
+    const { cookie, kidId } = await aHousehold(context);
+    const plugins = `/api/profiles/${kidId}/plugins`;
+
+    expect((await ask(context, cookie, 'GET', plugins)).status).toBe(409);
+
+    await context.profiles.setControls(kidId, { isKids: true });
+
+    expect(await (await ask(context, cookie, 'GET', plugins)).json()).toEqual({ plugins: [] });
+    expect(
+      (await ask(context, cookie, 'PUT', `${plugins}/unknown`, { isAllowed: false })).status,
+    ).toBe(404);
   });
 
   it('has no single title to allow or deny that the library does not hold', async () => {

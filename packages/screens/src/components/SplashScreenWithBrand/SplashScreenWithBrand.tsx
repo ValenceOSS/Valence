@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { SplashScreen } from '@ValenceUI/SplashScreen';
+import { SplashScreen } from '@ValenceScreens/components/SplashScreen/SplashScreen';
 import { BrandLogo } from '@ValenceScreens/components/BrandLogo/BrandLogo';
-import { StackingMark } from '@ValenceUI/StackingMark';
+import { SplashMark } from '@ValenceScreens/components/SplashMark/SplashMark';
 import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
 import type { SplashScreenWithBrandProps } from './SplashScreenWithBrand.types';
 import { say } from '@ValenceI18n/say';
@@ -39,12 +39,12 @@ const SplashScreenWithBrand = ({ label, ...props }: SplashScreenWithBrandProps) 
     <SplashScreen
       {...props}
       name={name}
+      hasOwnEntrance={(brand?.logo ?? null) === null}
       mark={
         (brand?.logo ?? null) === null ? (
-          <StackingMark
+          <SplashMark
             isLooping={props.isReady !== true && (props.failure ?? null) === null}
             label={name}
-            className="h-16"
           />
         ) : (
           <BrandLogo logo={brand?.logo ?? null} size={MARK_SIZE} label={name} />

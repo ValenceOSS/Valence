@@ -11,9 +11,9 @@ describe('DesktopShot', () => {
     ).toBeInTheDocument();
   });
 
-  it('draws a page passed in inside the real app instead', () => {
+  it('draws what is passed in inside the window instead', () => {
     render(
-      <DesktopShot isShown here="music">
+      <DesktopShot isShown>
         <p>The music page</p>
       </DesktopShot>,
     );

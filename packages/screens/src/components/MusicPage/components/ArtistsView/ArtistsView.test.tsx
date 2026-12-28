@@ -33,9 +33,12 @@ describe('ArtistsView', () => {
 
     renderInAnAddress(<ArtistsView />);
 
-    expect(await screen.findByRole('button', { name: 'A–Z' })).toBeInTheDocument();
+    const sort = await screen.findByRole('button', { name: 'Sort artists by' });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Recently added' }));
+    expect(sort).toHaveTextContent('A–Z');
+
+    await userEvent.click(sort);
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Recently added' }));
 
     await vi.waitFor(() => {
       expect(
@@ -51,7 +54,8 @@ describe('ArtistsView', () => {
 
     renderInAnAddress(<ArtistsView />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Following' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Which artists to show' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Following' }));
 
     expect(await screen.findByText('Not following any artists yet')).toBeInTheDocument();
   });
@@ -62,7 +66,7 @@ describe('ArtistsView', () => {
     renderInAnAddress(<ArtistsView />);
 
     expect(await screen.findByText(/Couldn’t load your artists/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Following' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Which artists to show' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

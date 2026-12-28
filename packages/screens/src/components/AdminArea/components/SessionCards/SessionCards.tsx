@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Tv as EmptyTvIcon, User as UserIcon } from '@keyline-icons/react/fill';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Icon } from '@ValenceUI/Icon';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
@@ -10,6 +10,7 @@ import { SessionLane } from '@ValenceScreens/components/AdminArea/components/Ses
 import { groupSessionsByViewer } from '@ValenceScreens/components/AdminArea/groupSessionsByViewer';
 import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 import type { SessionCardsProps } from './SessionCards.types';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { say } from '@ValenceI18n/say';
 
 const CARD_WIDTHS: Readonly<Record<MediaGridSize, string>> = {
@@ -47,13 +48,13 @@ const SessionCards = ({
 
   if (sessions.length === 0) {
     return (
-      <div className="valence-card-face p-4">
-        <NothingHere
-          of={EmptyTvIcon}
+      <Card look="raised">
+        <EmptyState
+          icon={EmptyTvIcon}
           title={say('screens.adminArea.activityPanel.nobodyHasTheAppOpenRight')}
-          isCompact
+          size="compact"
         />
-      </div>
+      </Card>
     );
   }
 
@@ -70,7 +71,7 @@ const SessionCards = ({
         size={size}
         face={
           account === undefined ? (
-            <span className="flex size-6.5 shrink-0 items-center justify-center rounded-full bg-[var(--surface-hover)] text-text-muted">
+            <span className="flex size-6.5 shrink-0 items-center justify-center rounded-full bg-wash text-muted">
               <Icon of={UserIcon} size={15} />
             </span>
           ) : (

@@ -1,10 +1,9 @@
-import { X as XIcon } from '@keyline-icons/react/fill';
 import { sayAgain } from '@ValenceI18n/sayAgain';
-import { Icon } from '@ValenceUI/Icon';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Button } from '@ValenceUI/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { describeTranscodeReuse } from '@ValenceCore/functions/describeTranscodeReuse';
 import { namesOfSession } from '@ValenceScreens/devices/namesOfSession';
@@ -54,20 +53,23 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
           : say('common.paused');
 
   return (
-    <DialogCompanion label={say('common.streamStats')} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        title={say('common.streamStats')}
-        detail={
-          playback === null
-            ? say('screens.adminArea.sessionStatsDialog.nothingRightNow')
-            : [titleOfSession(session), episode].filter((part) => part !== null).join(' · ')
+    <Dialog
+      label={say('common.streamStats')}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
         }
-      >
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={onClose}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+      }}
+    >
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{say('common.streamStats')}</DialogTitle>
+        <DialogSubtitle>
+          {playback === null
+            ? say('screens.adminArea.sessionStatsDialog.nothingRightNow')
+            : [titleOfSession(session), episode].filter((part) => part !== null).join(' · ')}
+        </DialogSubtitle>
+      </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-2 text-xs">
@@ -191,7 +193,7 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
           )}
         </div>
       </DialogContent>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

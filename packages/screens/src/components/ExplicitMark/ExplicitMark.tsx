@@ -1,4 +1,4 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { ExplicitMarkProps } from './ExplicitMark.types';
 import { say } from '@ValenceI18n/say';
 
@@ -14,7 +14,7 @@ const ExplicitMark = ({ className }: ExplicitMarkProps) => (
     aria-label={say('screens.explicitMark.explicit')}
     title={say('screens.explicitMark.explicit')}
     className={cn(
-      'inline-flex size-4 shrink-0 items-center justify-center rounded-xs bg-text-muted/80 text-[0.625rem] font-bold leading-none text-surface',
+      'inline-flex size-4 shrink-0 items-center justify-center rounded-xs bg-muted text-[0.625rem] font-bold leading-none text-surface',
       className,
     )}
   >

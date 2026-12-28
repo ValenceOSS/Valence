@@ -1,17 +1,22 @@
 import { useState } from 'react';
 import { saidByTheServer } from '@ValenceClient/query/saidByTheServer';
 import { useQuery } from '@tanstack/react-query';
-import { ChoiceList } from '@ValenceUI/ChoiceList';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Badge } from '@ValenceUI/Badge';
-import { SelectField } from '@ValenceUI/SelectField';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { cn } from '@ValenceUI/cn';
-import { notify } from '@ValenceUI/notify';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { findSubtitles } from '@ValenceClient/library/findSubtitles';
 import { readSubtitleFinding } from '@ValenceClient/library/readSubtitleFinding';
 import { fetchFoundSubtitle } from '@ValenceClient/library/fetchFoundSubtitle';
@@ -22,8 +27,7 @@ import { SUBTITLE_SITE_NAMES } from '@ValenceClient/library/SUBTITLE_SITE_NAMES'
 import { SUBTITLE_LANGUAGES } from '@ValenceContracts/constants/SUBTITLE_LANGUAGES';
 import { SUBTITLE_CRITERIA } from '@ValenceContracts/schemas/SubtitleFinding';
 import type { FoundSubtitle, SubtitleFinding } from '@ValenceContracts/schemas/SubtitleFinding';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
-import type { Choice } from '@ValenceUI/ChoiceList.types';
+import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import type { FindSubtitlesDialogProps } from './FindSubtitlesDialog.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
@@ -88,7 +92,7 @@ const checksOf = (subtitle: FoundSubtitle): Check[] => {
 
 const CHECK_TONES = {
   matches: 'success',
-  misses: 'danger',
+  misses: 'error',
   unknowns: 'ended',
   warns: 'warning',
 } as const satisfies Record<Check['look'], BadgeTone>;
@@ -102,7 +106,7 @@ const CHECK_TONES = {
  * @param isFirst - Whether it heads the list, the best of them.
  * @returns The row.
  */
-const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean): Choice => {
+const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean) => {
   const checks = checksOf(subtitle);
   const note = subtitle.reasons.includes('madeForThisFile')
     ? SUBTITLE_REASON_LABELS.madeForThisFile
@@ -130,14 +134,14 @@ const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean): Choice => {
     aside: (
       <span className="flex h-full flex-col items-end justify-between gap-3">
         <span className="flex flex-col items-end gap-1">
-          <span className="flex items-center gap-1.5 text-xs text-text-muted">
+          <span className="flex items-center gap-1.5 text-xs text-muted">
             {subtitle.isHearingImpaired ? (
               <Badge>{say('screens.findSubtitlesDialog.sdh')}</Badge>
             ) : null}
             {SUBTITLE_SITE_NAMES[subtitle.source]}
           </span>
           {subtitle.downloads === null ? null : (
-            <span className="text-xs tabular-nums text-text-muted">
+            <span className="text-xs tabular-nums text-muted">
               {sayCount('common.count.downloads', subtitle.downloads)}
             </span>
           )}
@@ -265,7 +269,7 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
           return;
         }
 
-        notify.worked(
+        worked(
           say('screens.findSubtitlesDialog.savedName', {
             name: languageName(language),
           }),
@@ -279,94 +283,135 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
   };
 
   return (
-    <DialogCompanion label={title} isOpen={media !== null} onClose={close}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={say('screens.findSubtitlesDialog.savedBesideTheVideo')}
-      />
+    <Dialog
+      label={title}
+      open={media !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+    >
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>{say('screens.findSubtitlesDialog.savedBesideTheVideo')}</DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        {finding.data !== undefined && !canSearch ? null : (
-          <div className="flex items-end justify-between gap-4">
-            <SelectField
-              label={say('common.language')}
-              options={languages}
-              value={language}
-              onSelect={(code) => {
-                setChosen(code);
-                setPicked(null);
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          {finding.data !== undefined && !canSearch ? null : (
+            <div className="flex items-end justify-between gap-4">
+              <Field label={say('common.language')} className="w-56">
+                <Select
+                  value={language}
+                  onValueChange={(code) => {
+                    if (code !== null) {
+                      setChosen(code);
+                      setPicked(null);
+                      setProblem(null);
+                    }
+                  }}
+                >
+                  {languages.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </Select>
+              </Field>
+
+              <span className="flex flex-col items-end gap-0.5 pb-2.5 text-end text-muted">
+                {finding.data === undefined || finding.data.sites.length === 0 ? null : (
+                  <span className="text-xs">{searchesOf(finding.data)}</span>
+                )}
+                {subtitles.length === 0 ? null : (
+                  <span className="text-sm tabular-nums">
+                    {sayCount('common.count.results', subtitles.length)}
+                  </span>
+                )}
+              </span>
+            </div>
+          )}
+
+          {finding.data !== undefined && !canSearch ? (
+            <p className="text-sm text-muted">{whyNotOf(finding.data)}</p>
+          ) : found.isError ? (
+            <ErrorState
+              size="compact"
+              title={say('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
+              {...(saidByTheServer(found.error) === null
+                ? {}
+                : { detail: saidByTheServer(found.error) ?? '' })}
+              tryingAgain={found.isFetching}
+              onTryAgain={() => {
+                void found.refetch();
+              }}
+            />
+          ) : finding.isPending || found.data === undefined ? (
+            <div className="flex flex-col gap-1.5">
+              {Array.from({ length: WAITING_ROWS }, (_, at) => (
+                <Skeleton
+                  key={at}
+                  {...(at === 0 ? { label: say('screens.findSubtitlesDialog.looking') } : {})}
+                  className="h-[4.5rem] w-full"
+                />
+              ))}
+            </div>
+          ) : !found.data.isSetUp ? (
+            <p className="text-sm text-muted">
+              {say('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}
+            </p>
+          ) : subtitles.length === 0 ? (
+            <p className="text-sm text-muted">
+              {say('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
+            </p>
+          ) : (
+            <RadioGroup
+              label={say('screens.findSubtitlesDialog.subtitlesFound')}
+              hideLabel
+              look="rows"
+              value={chosenSubtitle === null ? null : keyOf(chosenSubtitle)}
+              onValueChange={(key: string) => {
+                setPicked(key);
                 setProblem(null);
               }}
-              className="w-56"
-            />
+            >
+              {subtitles.map((subtitle, at) => {
+                const choice = choiceOf(subtitle, at === 0);
 
-            <span className="flex flex-col items-end gap-0.5 pb-2.5 text-end text-text-muted">
-              {finding.data === undefined || finding.data.sites.length === 0 ? null : (
-                <span className="text-xs">{searchesOf(finding.data)}</span>
-              )}
-              {subtitles.length === 0 ? null : (
-                <span className="text-sm tabular-nums">
-                  {sayCount('common.count.results', subtitles.length)}
-                </span>
-              )}
-            </span>
-          </div>
-        )}
-
-        {finding.data !== undefined && !canSearch ? (
-          <p className="text-sm text-text-muted">{whyNotOf(finding.data)}</p>
-        ) : found.isError ? (
-          <CouldNotRead
-            said={say('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
-            why={saidByTheServer(found.error)}
-            isTryingAgain={found.isFetching}
-            onTryAgain={() => {
-              void found.refetch();
-            }}
-          />
-        ) : finding.isPending || found.data === undefined ? (
-          <div className="flex flex-col gap-1.5">
-            {Array.from({ length: WAITING_ROWS }, (_, at) => (
-              <Skeleton
-                key={at}
-                {...(at === 0 ? { label: say('screens.findSubtitlesDialog.looking') } : {})}
-                className="h-[4.5rem] w-full"
-              />
-            ))}
-          </div>
-        ) : !found.data.isSetUp ? (
-          <p className="text-sm text-text-muted">
-            {say('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}
-          </p>
-        ) : subtitles.length === 0 ? (
-          <p className="text-sm text-text-muted">
-            {say('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
-          </p>
-        ) : (
-          <ChoiceList
-            label={say('screens.findSubtitlesDialog.subtitlesFound')}
-            choices={subtitles.map((subtitle, at) => choiceOf(subtitle, at === 0))}
-            value={chosenSubtitle === null ? null : keyOf(chosenSubtitle)}
-            onChoose={(key) => {
-              setPicked(key);
-              setProblem(null);
-            }}
-          />
-        )}
+                return (
+                  <Radio
+                    key={choice.id}
+                    value={choice.id}
+                    label={choice.title}
+                    description={
+                      <>
+                        {choice.note === undefined ? null : (
+                          <span className="block text-xs text-muted">{choice.note}</span>
+                        )}
+                        {choice.detail}
+                      </>
+                    }
+                    aside={choice.aside}
+                  />
+                );
+              })}
+            </RadioGroup>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        note={problem}
-        dismiss={{ onChoose: close }}
+        {...(problem === null ? {} : { note: problem })}
+        dismiss={{ label: say('common.cancel'), onChoose: close }}
         confirm={{
           label: say('screens.findSubtitlesDialog.addSubtitles'),
           onChoose: add,
-          isLoading: isAdding,
-          isDisabled: chosenSubtitle === null,
+          loading: isAdding,
+          disabled: chosenSubtitle === null,
         }}
       />
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

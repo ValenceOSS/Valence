@@ -1,6 +1,5 @@
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { durationWheels } from '@ValenceClient/screenTime/durationWheels';
 import type { DurationMenusProps } from './DurationMenus.types';
 import { say } from '@ValenceI18n/say';
@@ -25,28 +24,22 @@ const DurationMenus = ({ minutes, mostHours, onChange }: DurationMenusProps) => 
     sayOne: (each: number) => string,
     choose: (each: number) => number,
   ) => (
-    <OptionMenu
-      label={label}
-      groups={[
-        {
-          name: label,
-          selectedId: String(chosen),
-          onSelect: (id) => {
-            onChange(kept(choose(Number.parseInt(id, 10))));
-          },
-          options: choices.map((each) => ({ id: String(each), label: sayOne(each) })),
-        },
-      ]}
-      trigger={
-        <>
-          <span className="truncate">{sayOne(chosen)}</span>
-          <Icon of={ChevronsUpDownIcon} size={14} className="shrink-0" />
-        </>
-      }
-      triggerShape="field"
-      align="center"
+    <Select
+      aria-label={label}
+      value={String(chosen)}
+      onValueChange={(id) => {
+        if (id !== null) {
+          onChange(kept(choose(Number.parseInt(id, 10))));
+        }
+      }}
       className="min-w-0 flex-1"
-    />
+    >
+      {choices.map((each) => (
+        <SelectItem key={each} value={String(each)}>
+          {sayOne(each)}
+        </SelectItem>
+      ))}
+    </Select>
   );
 
   return (

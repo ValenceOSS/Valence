@@ -1,13 +1,14 @@
 import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
 import type { ReactNode } from 'react';
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
+
+type AgeChoice = { id: string; label: string; detail?: string | undefined };
 
 type LibraryReachListProps<Shelf extends LibraryReach> = {
   shelves: readonly Shelf[];
   whose: string;
   onChange: (shelf: Shelf, changes: Partial<LibraryReach>) => void;
-  agesFor?: (shelf: Shelf) => MenuOption[];
+  agesFor?: (shelf: Shelf) => readonly AgeChoice[];
   changing?: ReadonlySet<string>;
   isInset?: boolean;
   describe?: (shelf: Shelf) => string | null;

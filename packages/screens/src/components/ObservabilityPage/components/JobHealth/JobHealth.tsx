@@ -1,13 +1,14 @@
+import { Search as SearchIcon } from '@keyline-icons/react/fill';
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { useMemo, useState } from 'react';
-import { FilterSplit } from '@ValenceUI/FilterSplit';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
+import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Badge } from '@ValenceUI/Badge';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Well } from '@ValenceUI/Well';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { JobRunMix } from '@ValenceScreens/components/ObservabilityPage/components/JobRunMix/JobRunMix';
 import { useAnchoredNow } from '@ValenceScreens/admin/useAnchoredNow';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
@@ -18,7 +19,7 @@ import { describeJobKind } from '@ValenceClient/admin/describeJobKind';
 import { ElapsedTime } from '@ValenceScreens/components/ElapsedTime/ElapsedTime';
 import { describeLogDay, describeLogTime } from '@ValenceClient/admin/describeLogTime';
 import { successRate, toneOfSuccessRate } from '@ValenceScreens/admin/successRate';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { JobKindStats } from '@ValenceContracts/schemas/JobRun';
 import type { JobHealthProps } from './JobHealth.types';
 import { say } from '@ValenceI18n/say';
@@ -130,7 +131,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
         header: say('screens.observabilityPage.jobHealth.runs'),
         accessorFn: (kind) => kind.runs,
         cell: ({ row }) => (
-          <span className="tabular-nums text-text-muted">
+          <span className="tabular-nums text-muted">
             <FormattedNumber value={row.original.runs} />
             {row.original.running > 0 ? (
               <>
@@ -149,7 +150,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
         cell: ({ row }) => (
           <span
             className={
-              row.original.failed > 0 ? 'tabular-nums text-danger' : 'tabular-nums text-text-muted'
+              row.original.failed > 0 ? 'tabular-nums text-error' : 'tabular-nums text-muted'
             }
           >
             <FormattedNumber value={row.original.failed} />
@@ -162,7 +163,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
         header: say('screens.observabilityPage.jobHealth.typicalRun'),
         accessorFn: (kind) => kind.medianMs ?? -1,
         cell: ({ row }) => (
-          <span className="whitespace-nowrap tabular-nums text-text-muted">
+          <span className="whitespace-nowrap tabular-nums text-muted">
             {row.original.medianMs === null ? '—' : <ElapsedTime ms={row.original.medianMs} />}
           </span>
         ),
@@ -173,7 +174,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
         header: say('screens.observabilityPage.jobHealth.slowestRun'),
         accessorFn: (kind) => kind.slowestMs ?? -1,
         cell: ({ row }) => (
-          <span className="whitespace-nowrap tabular-nums text-text-muted">
+          <span className="whitespace-nowrap tabular-nums text-muted">
             {row.original.slowestMs === null ? '—' : <ElapsedTime ms={row.original.slowestMs} />}
           </span>
         ),
@@ -183,7 +184,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
         header: say('screens.observabilityPage.jobHealth.lastRun'),
         accessorFn: (kind) => kind.lastAtMs ?? 0,
         cell: ({ row }) => (
-          <span className="whitespace-nowrap tabular-nums text-text-muted">
+          <span className="whitespace-nowrap tabular-nums text-muted">
             {row.original.lastAtMs === null
               ? '—'
               : `${describeLogDay(row.original.lastAtMs)}, ${describeLogTime(row.original.lastAtMs)}`}
@@ -197,17 +198,21 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <ScopedField
-          label={say('screens.observabilityPage.jobHealth.findAKindOfJob')}
-          isLabelHidden
-          placeholder={say('screens.observabilityPage.jobHealth.searchByJob')}
-          value={typed}
-          onValueChange={setTyped}
-          choices={[timeRangeChoice(search, onSearchChange)]}
-          className="min-w-56 flex-1"
-        />
+        <div className="min-w-56 flex-1">
+          <Input
+            size="sm"
+            icon={SearchIcon}
+            type="search"
+            aria-label={say('screens.observabilityPage.jobHealth.findAKindOfJob')}
+            placeholder={say('screens.observabilityPage.jobHealth.searchByJob')}
+            value={typed}
+            onValueChange={setTyped}
+          />
+        </div>
 
         <FilterSplit
+          size="sm"
+          scope={timeRangeChoice(search, onSearchChange)}
           label={say('screens.observabilityPage.jobHealth.filterTheKinds')}
           groups={FILTERS}
           selected={chosen}
@@ -215,7 +220,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
         />
       </div>
 
-      <Well>
+      <Card look="well">
         <JobRunMix
           completed={totals.completed}
           failed={totals.failed}
@@ -225,7 +230,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
             value: totals.slowest === 0 ? '—' : <ElapsedTime ms={totals.slowest} />,
           }}
         />
-      </Well>
+      </Card>
 
       <DataTable
         className="m-0 in-[.valence-card-face]:-mx-4 in-[.valence-card-face]:-mb-4"
@@ -239,7 +244,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
         }}
         height="fill"
         pageSize={12}
-        emptyMessage={
+        empty={
           asked.isPending
             ? say('screens.observabilityPage.jobHealth.readingHowTheJobsHaveGone')
             : say('screens.observabilityPage.jobHealth.noJobHasRunInThis')

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
 import { say } from '@ValenceI18n/say';
 import type { PluginThemeRowProps } from './PluginThemeRow.types';
@@ -38,27 +38,19 @@ const PluginThemeRow = ({ choice, onChoose }: PluginThemeRowProps) => {
   const selected = options.some((option) => option.id === choice) ? (choice ?? OWN) : OWN;
 
   return (
-    <SettingRow
+    <ListRow
       title={say('common.colours')}
       description={say('screens.accountArea.pluginThemeRow.aThemeFromAPluginReplaces')}
     >
-      <OptionMenu
+      <SettingChoice
         label={say('common.colours')}
-        triggerShape="field"
-        align="end"
-        trigger={options.find((option) => option.id === selected)?.label ?? say('common.valence')}
-        groups={[
-          {
-            name: say('common.colours'),
-            options,
-            selectedId: selected,
-            onSelect: (id) => {
-              onChoose(id === OWN ? null : id);
-            },
-          },
-        ]}
+        options={options}
+        selectedId={selected}
+        onSelect={(id) => {
+          onChoose(id === OWN ? null : id);
+        }}
       />
-    </SettingRow>
+    </ListRow>
   );
 };
 

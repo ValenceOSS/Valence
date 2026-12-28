@@ -13,7 +13,7 @@ describe('TitlesRow', () => {
 
     const row = screen.getByRole('button', { name: new RegExp(BLOCKED, 'u') });
 
-    expect(row).toHaveTextContent(BLOCKED);
+    expect(screen.getByText(BLOCKED)).toBeInTheDocument();
     expect(row).toHaveTextContent(sayCount('common.count.titles', 3));
   });
 

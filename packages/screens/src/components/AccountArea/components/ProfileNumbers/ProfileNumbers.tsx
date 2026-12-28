@@ -1,3 +1,5 @@
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { ChartColumn as ChartIcon } from '@keyline-icons/react';
 import { useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import {
@@ -5,10 +7,9 @@ import {
   Film as FilmIcon,
   MusicNote as MusicNoteIcon,
 } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import {
@@ -54,9 +55,9 @@ const ProfileNumbers = () => {
   );
 
   return (
-    <PanelCard
+    <Card
       title={say('common.statistics')}
-      isFlush
+      padding="none"
       actions={
         <PanelCardChoice
           label={say('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
@@ -73,28 +74,25 @@ const ProfileNumbers = () => {
       }
     >
       {rows.length === 0 ? (
-        <p className="p-4 text-sm text-text-muted">
-          {say('screens.accountArea.nothingInThisTime')}
-        </p>
+        <EmptyState
+          icon={ChartIcon}
+          title={say('screens.accountArea.nothingInThisTime')}
+          size="compact"
+        />
       ) : (
-        <SettingList isInset>
+        <List inset>
           {rows.map((row) => (
-            <SettingRow
-              key={row.id}
-              title={row.title}
-              icon={<Icon of={row.icon} size={18} />}
-              description={row.line}
-            >
+            <ListRow key={row.id} title={row.title} icon={row.icon} description={row.line}>
               {row.time === null ? null : (
                 <span className="text-[0.9375rem] font-semibold text-text tabular-nums">
                   {row.time}
                 </span>
               )}
-            </SettingRow>
+            </ListRow>
           ))}
-        </SettingList>
+        </List>
       )}
-    </PanelCard>
+    </Card>
   );
 };
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { FilterBar } from '@ValenceUI/FilterBar';
+import { FilterMenu } from '@ValenceLabs/core/components/FilterMenu/FilterMenu';
 import { RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
@@ -14,9 +14,10 @@ import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscography';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
+import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
 import type { ArtistDiscographyProps } from './ArtistDiscography.types';
 import { say } from '@ValenceI18n/say';
+import { sayCount } from '@ValenceI18n/sayCount';
 
 /**
  * Whether a release passes the filters chosen: in the library or missing from it, and of the types
@@ -137,8 +138,12 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
       layout="grid"
       count={shown.length}
       action={
-        <FilterBar
+        <FilterMenu
           label={say('screens.musicPage.artistDiscography.filterTheDiscography')}
+          showsWords
+          filtersLabel={say('common.filters')}
+          clearLabel={say('ui.filterMenu.clearFilters')}
+          countLabel={(count) => sayCount('common.countFiltersOn', count)}
           groups={groups}
           selected={chosen}
           onChange={setChosen}

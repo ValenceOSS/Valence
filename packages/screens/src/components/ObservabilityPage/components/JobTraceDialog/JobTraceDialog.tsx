@@ -1,20 +1,23 @@
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { TimeBars } from '@ValenceUI/TimeBars';
-import { HeadedSection } from '@ValenceUI/HeadedSection';
-import { Well } from '@ValenceUI/Well';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { TimeBars } from '@ValenceLabs/graphs/components/TimeBars/TimeBars';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { LevelToggles } from '@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles';
-import { notify } from '@ValenceUI/notify';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { LOG_LEVELS } from '@ValenceContracts/schemas/Log';
 import type { LogLevel } from '@ValenceContracts/schemas/Log';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
@@ -42,7 +45,7 @@ const BARS = 40;
 const LIVE_EVERY_MS = 2000;
 
 const FACT =
-  'flex flex-col gap-1.5 border-[var(--surface-line)] px-4 py-3 max-sm:odd:border-e sm:not-first:border-s max-sm:nth-[n+3]:border-t';
+  'flex flex-col gap-1.5 border-line px-4 py-3 max-sm:odd:border-e sm:not-first:border-s max-sm:nth-[n+3]:border-t';
 
 const FACT_NAME = 'text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-text/50';
 
@@ -145,42 +148,45 @@ const JobTraceDialog = ({
   return (
     <Dialog
       label={say('screens.observabilityPage.jobTraceDialog.jobTrace')}
-      isOpen={jobRunId !== null}
-      onClose={onClose}
+      open={jobRunId !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       size="stage"
     >
-      <DialogTitle
-        title={label}
-        detail={
-          jobRunId === null
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{label}</DialogTitle>
+        <DialogSubtitle>
+          {jobRunId === null
             ? undefined
-            : say('screens.observabilityPage.jobTraceDialog.runJobRunId', { jobRunId })
-        }
-        size="compact"
-      />
+            : say('screens.observabilityPage.jobTraceDialog.runJobRunId', { jobRunId })}
+        </DialogSubtitle>
+      </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-5">
           {askedRun.isPending ? (
-            <p className="text-sm text-text-muted">
+            <p className="text-sm text-muted">
               {say('screens.observabilityPage.jobTraceDialog.readingTheRun')}
             </p>
           ) : run === null ? (
-            <Callout
+            <Alert
               title={say('screens.observabilityPage.jobTraceDialog.thisRunIsNoLongerIn')}
               tone="quiet"
             >
               {say('screens.observabilityPage.jobTraceDialog.runsAreKeptForAMonth')}
-            </Callout>
+            </Alert>
           ) : (
             <>
-              <Well isFlush className="overflow-hidden">
+              <Card look="well" padding="none" className="overflow-hidden">
                 <dl className="grid grid-cols-2 sm:grid-cols-4">
                   <div className={FACT}>
                     <dt className={FACT_NAME}>{say('common.status')}</dt>
                     <dd>
                       {status === null ? null : (
-                        <Badge size="sm" tone={status.tone}>
+                        <Badge size="sm" tone={STATUS_BADGE_TONES[status.tone]}>
                           {status.label}
                         </Badge>
                       )}
@@ -228,8 +234,8 @@ const JobTraceDialog = ({
                 </dl>
 
                 {progress === null ? null : (
-                  <div className="flex flex-col gap-2 border-t border-[var(--surface-line)] px-4 py-3">
-                    <span className="text-xs text-text-muted">
+                  <div className="flex flex-col gap-2 border-t border-line px-4 py-3">
+                    <span className="text-xs text-muted">
                       <span className="font-medium text-text">
                         {describeWords(sayAgain(progress.phase))}
                       </span>
@@ -243,29 +249,29 @@ const JobTraceDialog = ({
                       />
                     </span>
 
-                    <ProgressBar
+                    <Progress
                       label={say('screens.observabilityPage.jobTraceDialog.labelProgress', {
                         label,
                       })}
                       value={progress.total === 0 ? null : progress.processed}
                       max={Math.max(progress.total, 1)}
-                      isFull
+                      full
                     />
                   </div>
                 )}
-              </Well>
+              </Card>
 
               {run.errorMessage === null ? null : (
-                <Callout
+                <Alert
                   title={say('screens.observabilityPage.jobTraceDialog.howItFailed')}
-                  tone="danger"
+                  tone="error"
                 >
                   {sayAgain(run.errorMessage)}
-                </Callout>
+                </Alert>
               )}
 
               {issues.length === 0 ? null : (
-                <Callout
+                <Alert
                   title={sayCount(
                     'screens.observabilityPage.jobTraceDialog.issuesWereRecorded',
                     issues.length,
@@ -280,13 +286,13 @@ const JobTraceDialog = ({
                       </li>
                     ))}
                   </ul>
-                </Callout>
+                </Alert>
               )}
             </>
           )}
 
           {bars === undefined || bars.buckets.length === 0 ? null : (
-            <Well className="flex flex-col gap-3">
+            <Card look="well" className="flex flex-col gap-3">
               <LevelToggles
                 histogram={bars}
                 levels={levels}
@@ -295,7 +301,8 @@ const JobTraceDialog = ({
               />
 
               <TimeBars
-                hasLegend={false}
+                empty={say('ui.timeBars.nothingInThisTime')}
+                legend={false}
                 bars={bars.buckets.map((bucket) => ({
                   atMs: bucket.atMs,
                   values: {
@@ -315,14 +322,14 @@ const JobTraceDialog = ({
                 formatTick={(atMs) => describeLogTick(atMs, bars.untilMs - bars.fromMs)}
                 formatSpan={describeLogSpan}
               />
-            </Well>
+            </Card>
           )}
 
-          <HeadedSection
-            isInset
+          <Section
+            inset
             title={say('screens.observabilityPage.logExplorer.logLines')}
             actions={
-              <span aria-live="polite" className="text-xs tabular-nums text-text-muted">
+              <span aria-live="polite" className="text-xs tabular-nums text-muted">
                 <Sentence
                   words="screens.observabilityPage.logExplorer.showingShownOfTotal"
                   fillings={{
@@ -335,11 +342,11 @@ const JobTraceDialog = ({
           >
             <div className="-m-3 sm:-m-4">
               {askedLines.isPending ? (
-                <p className="px-4 py-6 text-sm text-text-muted">
+                <p className="px-4 py-6 text-sm text-muted">
                   {say('screens.observabilityPage.jobTraceDialog.readingWhatItLogged')}
                 </p>
               ) : shownLines.length === 0 ? (
-                <p className="px-4 py-6 text-sm text-text-muted">
+                <p className="px-4 py-6 text-sm text-muted">
                   {say('screens.observabilityPage.jobTraceDialog.thisRunLoggedNothingOrWhat')}
                 </p>
               ) : (
@@ -347,7 +354,7 @@ const JobTraceDialog = ({
                   aria-label={say(
                     'screens.observabilityPage.jobTraceDialog.whatThisRunLoggedInOrder',
                   )}
-                  className="flex max-h-[45vh] flex-col divide-y divide-[var(--surface-line)] overflow-y-auto overscroll-contain font-mono text-xs"
+                  className="flex max-h-[45vh] flex-col divide-y divide-line overflow-y-auto overscroll-contain font-mono text-xs"
                 >
                   {shownLines.map((line) => {
                     const look = describeLogLevel(line.level);
@@ -358,7 +365,7 @@ const JobTraceDialog = ({
                         className="flex items-start gap-2.5 border-s-2 px-3 py-1.5"
                         style={{ borderLeftColor: look.colour }}
                       >
-                        <span className="w-24 shrink-0 whitespace-nowrap text-end tabular-nums text-text-muted">
+                        <span className="w-24 shrink-0 whitespace-nowrap text-end tabular-nums text-muted">
                           {`+${describeElapsed(Math.max(0, line.atMs - startedAt))}`}
                         </span>
 
@@ -384,7 +391,7 @@ const JobTraceDialog = ({
                 </ol>
               )}
             </div>
-          </HeadedSection>
+          </Section>
         </div>
       </DialogContent>
 
@@ -392,7 +399,7 @@ const JobTraceDialog = ({
         dismiss={{ label: say('common.close'), onChoose: onClose }}
         confirm={{
           label: say('screens.observabilityPage.jobTraceDialog.openInTheLog'),
-          isDisabled: jobRunId === null,
+          disabled: jobRunId === null,
           onChoose: () => {
             if (jobRunId !== null) {
               onOpenInLogs(jobRunId);
@@ -405,7 +412,7 @@ const JobTraceDialog = ({
           disabled={lines.length === 0}
           onClick={() => {
             void copy(logsAsText(lines)).then(() => {
-              notify.worked(say('screens.observabilityPage.jobTraceDialog.copiedTheTrace'));
+              worked(say('screens.observabilityPage.jobTraceDialog.copiedTheTrace'));
             });
           }}
         >

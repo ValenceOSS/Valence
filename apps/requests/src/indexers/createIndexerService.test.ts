@@ -49,6 +49,7 @@ const anIndexer = (overrides: Partial<IndexerRecord> = {}): IndexerRecord => ({
   lastProblem: null,
   lastProblemCode: null,
   lastFailedAt: null,
+  restsUntil: null,
   turnedOffBecause: null,
   sourceAppId: null,
   sourceIndexerId: null,
@@ -649,13 +650,13 @@ describe('createIndexerService', () => {
       new Date(NOW.getTime() - minutesAgo * 60_000).toISOString();
     const resting = { failures: 6, turnedOffBecause: sayVerbatim('Resting'), isEnabled: true };
     const { service: early, client: notAsked } = aService([
-      anIndexer({ ...resting, lastFailedAt: failedAt(10) }),
+      anIndexer({ ...resting, lastFailedAt: failedAt(10), restsUntil: failedAt(-5) }),
     ]);
     const {
       service: rested,
       client: asked,
       store,
-    } = aService([anIndexer({ ...resting, lastFailedAt: failedAt(20) })]);
+    } = aService([anIndexer({ ...resting, lastFailedAt: failedAt(20), restsUntil: failedAt(5) })]);
 
     await early.search({ query: 'x' });
     await rested.search({ query: 'x' });
@@ -666,6 +667,76 @@ describe('createIndexerService', () => {
       failures: 0,
       turnedOffBecause: null,
     });
+  });
+
+  it('rests an indexer from its first failure when that carries a pause, without calling it failing', async () => {
+    const { service, client, store } = aService(
+      [anIndexer()],
+      aClient({
+        search: () => {
+          throw new IndexerFailure(sayVerbatim('Timed out'), 'CloudflareCheckFailed', {
+            ms: 60_000,
+            isExact: false,
+          });
+        },
+      }),
+    );
+
+    await service.search({ query: 'x' });
+    await service.search({ query: 'x' });
+
+    expect(client.search).toHaveBeenCalledTimes(1);
+    expect(await store.find(anIndexer().id)).toMatchObject({
+      failures: 1,
+      restsUntil: new Date(NOW.getTime() + 60_000).toISOString(),
+      turnedOffBecause: null,
+    });
+    expect((await service.health()).failing).toEqual([]);
+  });
+
+  it('rests an indexer the same way when a test of it fails', async () => {
+    const { service, store } = aService(
+      [anIndexer({ failures: 1 })],
+      aClient({
+        capabilities: new IndexerFailure(sayVerbatim('Timed out'), 'CloudflareCheckFailed', {
+          ms: 60_000,
+          isExact: false,
+        }),
+      }),
+    );
+
+    await service.test(anIndexer().id);
+
+    expect((await store.find(anIndexer().id))?.restsUntil).toBe(
+      new Date(NOW.getTime() + 5 * 60_000).toISOString(),
+    );
+  });
+
+  it('keeps a rest already set when a failure without one of its own follows', async () => {
+    const restsUntil = new Date(NOW.getTime() + 60_000).toISOString();
+    const { service, store } = aService(
+      [anIndexer({ failures: 1, restsUntil })],
+      aClient({ capabilities: new IndexerFailure(sayVerbatim('The site returned 500')) }),
+    );
+
+    await service.test(anIndexer().id);
+
+    expect(await store.find(anIndexer().id)).toMatchObject({ failures: 2, restsUntil });
+  });
+
+  it('ends a rest when a test passes, or when somebody switches it off and on', async () => {
+    const paused = anIndexer({
+      failures: 1,
+      restsUntil: new Date(NOW.getTime() + 60_000).toISOString(),
+    });
+    const tested = aService([paused]);
+    const switched = aService([paused]);
+
+    await tested.service.test(paused.id);
+    await switched.service.change(paused.id, { isEnabled: false });
+
+    expect((await tested.store.find(paused.id))?.restsUntil).toBeNull();
+    expect((await switched.store.find(paused.id))?.restsUntil).toBeNull();
   });
 
   it('asks an indexer switched off for its failures by an earlier version again, once rested', async () => {

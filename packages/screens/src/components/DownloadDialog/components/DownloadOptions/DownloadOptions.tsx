@@ -1,6 +1,7 @@
 import { TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react';
-import { Callout } from '@ValenceUI/Callout';
-import { ChoiceList } from '@ValenceUI/ChoiceList';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { judgeFreeSpace } from '@ValenceCore/functions/judgeFreeSpace';
 import { say } from '@ValenceI18n/say';
@@ -31,55 +32,74 @@ const DownloadOptions = ({
 
   return (
     <>
-      <ChoiceList
+      <RadioGroup
         label={say('screens.downloadDialog.howLargeToMakeIt')}
+        hideLabel
+        look="rows"
         value={picked?.quality ?? null}
-        onChoose={(id) => {
+        onValueChange={(id) => {
           const found = options.find((option) => option.quality === id);
 
           if (found !== undefined) {
             onChoose(found.quality);
           }
         }}
-        choices={options.map((option) => ({
-          id: option.quality,
-          title: option.label,
-          detail: option.meaning,
-          ...(option.isAboveLimit
-            ? { note: say('common.aboveYourLimit') }
+      >
+        {options.map((option) => {
+          const note = option.isAboveLimit
+            ? say('common.aboveYourLimit')
             : option.wouldTranscode
-              ? { note: say('screens.downloadDialog.converted') }
-              : {}),
-          isDisabled: !option.savesSpace || option.isAboveLimit,
-          aside: (
-            <span className="flex max-w-40 flex-col items-end gap-0.5">
-              <span className="text-sm font-semibold tabular-nums text-text">
-                {option.bytes === null
-                  ? say('screens.downloadDialog.sizeUnknown')
-                  : isOfASeries
-                    ? say('screens.downloadDialog.aboutSize', { size: formatBytes(option.bytes) })
-                    : formatBytes(option.bytes)}
-              </span>
+              ? say('screens.downloadDialog.converted')
+              : null;
 
-              {option.comparison === null ? null : (
-                <span className="text-xs text-text-muted">{option.comparison}</span>
-              )}
-            </span>
-          ),
-        }))}
-      />
+          return (
+            <Radio
+              key={option.quality}
+              value={option.quality}
+              label={option.label}
+              description={
+                note === null ? (
+                  option.meaning
+                ) : (
+                  <>
+                    {option.meaning} · <span>{note}</span>
+                  </>
+                )
+              }
+              disabled={!option.savesSpace || option.isAboveLimit}
+              aside={
+                <span className="flex max-w-40 flex-col items-end gap-0.5">
+                  <span className="text-sm font-semibold text-text tabular-nums">
+                    {option.bytes === null
+                      ? say('screens.downloadDialog.sizeUnknown')
+                      : isOfASeries
+                        ? say('screens.downloadDialog.aboutSize', {
+                            size: formatBytes(option.bytes),
+                          })
+                        : formatBytes(option.bytes)}
+                  </span>
+
+                  {option.comparison === null ? null : (
+                    <span className="text-xs text-muted">{option.comparison}</span>
+                  )}
+                </span>
+              }
+            />
+          );
+        })}
+      </RadioGroup>
 
       {verdict === 'unknown' ? null : verdict === 'fits' ? (
-        <p className="mt-4 font-body text-sm text-text-muted">
+        <p className="mt-4 text-sm text-muted">
           {say('screens.downloadDialog.valueAndThisDeviceHasValue2', {
             value: formatBytes(picked?.bytes ?? 0),
             value2: formatBytes(freeBytes ?? 0),
           })}
         </p>
       ) : (
-        <Callout
+        <Alert
           className="mt-4"
-          tone={verdict === 'willNotFit' ? 'danger' : 'warning'}
+          tone={verdict === 'willNotFit' ? 'error' : 'warning'}
           icon={TriangleAlertIcon}
           title={
             verdict === 'willNotFit'
@@ -96,7 +116,7 @@ const DownloadOptions = ({
                 value: formatBytes(picked?.bytes ?? 0),
                 value2: formatBytes(freeBytes ?? 0),
               })}
-        </Callout>
+        </Alert>
       )}
     </>
   );

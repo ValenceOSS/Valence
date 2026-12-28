@@ -54,7 +54,7 @@ const Field = ({
       {...rest}
       {...(check === undefined ? {} : { validate: check })}
       invalid={invalid ?? (error === undefined ? undefined : true)}
-      className={cn('group/field v-field grid min-w-0 gap-1.5', className)}
+      className={cn('group/field v-field flex min-w-0 flex-col gap-1.5', className)}
     >
       <div
         className="flex min-h-5 items-center gap-2 data-hidden:absolute data-hidden:size-px data-hidden:overflow-hidden data-hidden:[clip-path:inset(50%)] data-hidden:whitespace-nowrap"

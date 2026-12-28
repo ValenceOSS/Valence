@@ -180,7 +180,7 @@ describe('a series that was shared', () => {
 
     opened({ onPlay });
 
-    await userEvent.click(await screen.findByText('2. Hands'));
+    await userEvent.click(await screen.findByRole('button', { name: 'Play Hands' }));
 
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ title: 'Hands' }), 0);
   });

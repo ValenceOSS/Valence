@@ -42,6 +42,7 @@ const PluginSummarySchema = z.object({
   iconUrl: z.string().nullable(),
   trust: PluginTrustSchema,
   permissions: z.array(PluginPermissionSchema),
+  isSuitableForChildren: z.boolean().default(false),
   pages: z.array(
     z.object({ id: z.string(), title: z.string(), placement: z.enum(['account', 'admin']) }),
   ),

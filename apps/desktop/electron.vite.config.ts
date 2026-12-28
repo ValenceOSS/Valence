@@ -2,8 +2,7 @@ import { defineConfig } from 'electron-vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { commitBuiltFrom } from '@valence/core/src/functions/commitBuiltFrom.ts';
-
-const NOT_BUNDLED = [/^electron$/, /^conf$/, /^better-auth(\/.*)?$/, /^@better-auth\/.*/, /^zod$/];
+import { NOT_BUNDLED } from './src/build/NOT_BUNDLED.ts';
 
 const FROM_THE_ROOT = { name: 'valence:from-the-root', config: () => ({ base: '/' }) };
 
@@ -41,7 +40,7 @@ export default defineConfig({
     build: {
       outDir: 'dist',
       target: 'chrome138',
-      rolldownOptions: { input: { index: 'index.html', update: 'update.html' } },
+      rolldownOptions: { input: 'index.html' },
     },
   },
 });

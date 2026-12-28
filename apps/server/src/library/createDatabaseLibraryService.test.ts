@@ -759,7 +759,128 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
       offset: 0,
     });
 
-    expect(titlesIn(found)).toEqual(['Reacher', 'Reacher Returns', 'A Reacher Story', 'Big Night']);
+    expect(titlesIn(found)).toEqual(['Reacher', 'Reacher Returns', 'A Reacher Story']);
+  });
+
+  it('gives a show one place in a search, so its episodes never push out a film', async () => {
+    const { db, service } = await aLibrary();
+    const episode = (id: string, seasonNumber: number, episodeNumber: number) =>
+      aFilm(id, `Part ${id}`, { seriesTitle: 'Superb', seasonNumber, episodeNumber, rating: 9 });
+
+    await db
+      .insert(mediaItem)
+      .values([
+        episode('special', 0, 1),
+        episode('later', 1, 2),
+        episode('opening', 1, 1),
+        aFilm('superhuman', 'Superhuman', { rating: 5 }),
+      ]);
+
+    const found = await service.listItems(SERVER, FILMS_ID, {
+      search: 'super',
+      limit: 2,
+      offset: 0,
+      showsOnce: true,
+    });
+
+    expect(found?.items.map((item) => item.id)).toEqual(['opening', 'superhuman']);
+    expect(found?.total).toBe(2);
+  });
+
+  it('finds a name by its words in any order', async () => {
+    const { db, service } = await aLibrary();
+
+    await db
+      .insert(mediaItem)
+      .values([
+        aFilm('road', 'The Long Road to Example Town'),
+        aFilm('example', 'Example Road'),
+        aFilm('river', 'The Long River'),
+      ]);
+
+    const found = await service.listItems(SERVER, FILMS_ID, {
+      search: 'example road',
+      limit: 10,
+      offset: 0,
+    });
+
+    expect(titlesIn(found)).toEqual(['Example Road', 'The Long Road to Example Town']);
+  });
+
+  it('takes letters inside a name in the cast or a description for nothing', async () => {
+    const { db, service } = await aLibrary();
+    /**
+     * Searches the films, a page of one at a time.
+     *
+     * @param search - What was typed.
+     * @param offset - Where the page starts.
+     * @returns The titles found.
+     */
+    const titles = async (search: string, offset = 0) =>
+      titlesIn(await service.listItems(SERVER, FILMS_ID, { search, limit: 1, offset }));
+
+    await db
+      .insert(mediaItem)
+      .values([
+        aFilm('named', 'Wallpaper'),
+        aFilm('played', 'Braves', { castMembers: [{ personId: 9, name: 'Sam Wallace' }] }),
+        aFilm('told', 'Heights', { overview: 'A mountaineer climbs a wall.' }),
+      ]);
+
+    await expect(titles('wall')).resolves.toEqual(['Wallpaper']);
+    await expect(titles('wall', 1)).resolves.toEqual([]);
+    await expect(titles('wallace')).resolves.toEqual(['Braves']);
+    await expect(titles('mountaineer')).resolves.toEqual(['Heights']);
+    await expect(titles('mountain')).resolves.toEqual([]);
+  });
+
+  it('forgives a slip of the keyboard only where nothing answers what was typed', async () => {
+    const { db, service } = await aLibrary();
+    /**
+     * Searches the films.
+     *
+     * @param words - What was typed.
+     * @returns The titles found.
+     */
+    const titles = async (words: string) =>
+      titlesIn(await service.listItems(SERVER, FILMS_ID, { search: words, limit: 10, offset: 0 }));
+
+    await db
+      .insert(mediaItem)
+      .values([
+        aFilm('told', 'Another Night', { overview: 'Somebody finds the lanten.' }),
+        aFilm('meant', 'The Lantern-Keeper'),
+        aFilm('typed', 'Lanterns'),
+      ]);
+
+    await expect(titles('lantern keper')).resolves.toEqual(['The Lantern-Keeper']);
+    await expect(titles('lanten')).resolves.toEqual([
+      'Lanterns',
+      'The Lantern-Keeper',
+      'Another Night',
+    ]);
+    await expect(titles('lanterns')).resolves.toEqual(['Lanterns']);
+    await expect(titles('wantern')).resolves.toEqual([]);
+  });
+
+  it('finds and ranks titles whatever their punctuation and accents', async () => {
+    const { db, service } = await aLibrary();
+
+    await db
+      .insert(mediaItem)
+      .values([
+        aFilm('named', 'Big Night', { overview: 'Somebody meets Mr. Éxample.' }),
+        aFilm('second', 'The Return of Mr. Éxample'),
+        aFilm('first', 'Mr. Éxample'),
+      ]);
+
+    const search = (words: string) =>
+      service.listItems(SERVER, FILMS_ID, { search: words, limit: 10, offset: 0 });
+    const inOrder = ['Mr. Éxample', 'The Return of Mr. Éxample'];
+
+    expect(titlesIn(await search('mr example'))).toEqual(inOrder);
+    expect(titlesIn(await search('mr. éxample'))).toEqual(inOrder);
+    expect(titlesIn(await search('.'))).not.toContain('Arrival');
   });
 
   it('filters by a genre, and counts what matched', async () => {
@@ -1176,6 +1297,30 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
       { personId: 1, name: 'Amy Adams', imageUrl: null, titleCount: 1 },
     ]);
     await expect(service.findPeople(SERVER, 'nobody', 10)).resolves.toEqual([]);
+  });
+
+  it('finds people whatever the accents and punctuation of their names, counting each once', async () => {
+    const { db, service } = await aLibrary();
+
+    await db.insert(mediaItem).values([
+      aFilm('first', 'First', {
+        overview: 'Bob Stone comes home.',
+        castMembers: [
+          { personId: 7, name: 'Zoë O’Neil-Hart', character: 'One', imageUrl: 'zoe.jpg' },
+          { personId: 8, name: 'Someone Else', character: 'Two' },
+          { personId: null, name: 'Zoe Nobody', character: 'Three' },
+        ],
+      }),
+      aFilm('second', 'Second', {
+        castMembers: [{ personId: 7, name: "Zoe O'Neil Hart", character: 'One' }],
+      }),
+    ]);
+
+    const [found, ...others] = await service.findPeople(SERVER, 'zoe oneil hart', 10);
+
+    expect(others).toEqual([]);
+    expect(found).toMatchObject({ personId: 7, imageUrl: 'zoe.jpg', titleCount: 2 });
+    await expect(service.findPeople(SERVER, 'bob stone', 10)).resolves.toEqual([]);
   });
 
   it('refuses a library once however often it is refused', async () => {
@@ -1824,6 +1969,18 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
       expect.objectContaining({ seasonNumber: 7, externalId: '900', externalSeason: 1 }),
     ]);
     expect(detail?.shape?.map((one) => one.seasonNumber)).toEqual([6, 7]);
+  });
+
+  it('says where a show’s files follow another order, and nothing where they follow its own', async () => {
+    const { db, service } = await aRevivedShow();
+
+    expect(await service.getShow(SERVER, SHOWS_ID, 'old')).not.toHaveProperty('isInAnotherOrder');
+
+    await db.update(series).set({ episodeOrder: 'dvd' });
+
+    await expect(service.getShow(SERVER, SHOWS_ID, 'old')).resolves.toMatchObject({
+      isInAnotherOrder: true,
+    });
   });
 
   it('goes back to the show’s own season', async () => {

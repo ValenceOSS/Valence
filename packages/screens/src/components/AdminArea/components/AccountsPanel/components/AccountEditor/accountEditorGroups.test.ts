@@ -10,7 +10,7 @@ import { accountEditorGroups } from './accountEditorGroups';
  * @returns Each group's page ids, in order.
  */
 const pagesFor = (may: { manageAccounts: boolean; giveRoles: boolean }) =>
-  accountEditorGroups(may).map((group) => group.items.map((item) => item.id));
+  accountEditorGroups(may).map((group) => group.items.map((item) => item.value));
 
 describe('accountEditorGroups', () => {
   it('lists every page for an administrator who may manage accounts and give roles', () => {

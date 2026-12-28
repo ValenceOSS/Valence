@@ -15,7 +15,7 @@ describe('IconTile', () => {
   it('is quiet grey where it has no colour of its own', () => {
     const { container } = render(<IconTile of={FilmIcon} colour={null} />);
 
-    expect(container.firstElementChild).toHaveClass('text-text-muted');
+    expect(container.firstElementChild).toHaveClass('text-muted');
   });
 
   it('shows a mark of its own in place of an icon, in its colour', () => {

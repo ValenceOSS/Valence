@@ -1,6 +1,6 @@
 import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { MixArtwork } from '@ValenceScreens/components/MixArtwork/MixArtwork';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
@@ -35,8 +35,8 @@ const RecentlyPlayedArtwork = ({ item, isTile = false, className }: RecentlyPlay
         role="img"
         aria-label={entry.name}
         className={cn(
-          'flex items-center justify-center bg-surface-raised text-text-muted',
-          isTile ? 'aspect-square w-full rounded-xl' : '',
+          'flex items-center justify-center bg-raised text-muted',
+          isTile ? 'aspect-square w-full rounded-tile' : '',
           className,
         )}
       >

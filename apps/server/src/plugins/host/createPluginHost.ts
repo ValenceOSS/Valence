@@ -3,13 +3,11 @@ import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalE
 import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
 import type { WatchProgressService } from '@ValenceServer/progress/WatchProgressService';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { PluginHost } from '@ValenceServer/plugins/broker/PluginHost';
+import type { PluginHost, PluginPerson } from '@ValenceServer/plugins/broker/PluginHost';
 import type { WebhookOccurrence } from '@ValenceServer/events/EventBus';
 import type { FavouriteService } from '@ValenceServer/favourites/FavouriteService';
 import type { RatingService } from '@ValenceServer/ratings/RatingService';
 import type { MusicService } from '@ValenceServer/music/MusicService';
-
-type Profile = { id: string; name: string; accountId: string };
 
 const MOST_FAVOURITES = 2000;
 
@@ -28,7 +26,7 @@ const profileOfViewer = (viewer: Viewer): string => {
 };
 
 type CreatePluginHostOptions = {
-  readProfile: (profileId: string) => Promise<Profile | null>;
+  readProfile: (profileId: string) => Promise<PluginPerson | null>;
   lockedLibraries: () => Promise<readonly string[]>;
   media: PluginHost['library'];
   music: PluginHost['music'];

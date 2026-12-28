@@ -1,20 +1,15 @@
 import { useState } from 'react';
 import { useUnderTheWindowBar } from '@ValenceScreens/desktop/useUnderTheWindowBar';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { Icon } from '@ValenceUI/Icon';
-import { Plus } from '@keyline-icons/react';
-import { TextField } from '@ValenceUI/TextField';
-import { Logo } from '@ValenceUI/Logo';
-import { MoodBackground } from '@ValenceUI/MoodBackground';
-import {
-  easeOut,
-  revealVariants,
-  revealTransition,
-  spring,
-  staggerVariants,
-} from '@ValenceUI/animations/reveal';
+import { motion, useReducedMotionConfig } from 'motion/react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { ArrowRight } from '@keyline-icons/react';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
+import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
+import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
+import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
 import { readServerAddress } from '@ValenceClient/session/readServerAddress';
 import { reachServer } from './reachServer';
 import { ServerChoices } from './components/ServerChoices/ServerChoices';
@@ -25,8 +20,6 @@ import { readServerBrand } from '@ValenceClient/session/readServerBrand';
 import { useServerBrands } from '@ValenceClient/session/useServerBrands';
 import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
 import type { ServerChoice } from './components/ServerChoices/ServerChoices.types';
-
-const LEAVES_MS = 120;
 
 /**
  * An address as somebody would say it, without the part a browser adds for them.
@@ -64,17 +57,15 @@ const withoutScheme = (address: string): string => address.replace(/^https?:\/\/
  * list after the ones on this machine, since this machine is on the network too and somebody choosing
  * wants one place to look. Both have answered before being offered, so pressing one connects.
  *
- * Found servers sit on one side and those used before on the other, split by a rule; where there
- * is only one of them, it is a single column with no rule.
+ * Found servers and those used before are each a list under their own heading, in one column.
  *
  * So, too, is one this client was pointed at before, since typing an address twice is typing it once
  * too many. Those have not necessarily answered lately, so pressing one tries it the way the box
  * would, and says so where it no longer answers. One already offered as found is not offered again.
  * Each server's choice carries the picture behind its sign-in screen, blurred, where it has one.
  *
- * Where there are servers to choose from, the box to type an address waits behind Another address,
- * since most people pick one; where there are none, or an address is already in the box or did not
- * answer, the box is shown as it is.
+ * The box to type an address sits under the lists, always there for a Valence somewhere else, and
+ * takes the cursor only where there is nothing to choose.
  *
  * The foot names this build, where the client has one, for whoever is about to report that something
  * here did not work.
@@ -112,12 +103,9 @@ const ConnectToServer = ({
       : say('screens.connectToServer.valenceAtCouldNotReachCouldNotBe', { couldNotReach }),
   );
   const [asking, setAsking] = useState(false);
-  const [isTyping, setIsTyping] = useState(false);
   const prefersReducedMotion = useReducedMotionConfig();
 
   const arrives = revealTransition(prefersReducedMotion);
-  const swaps = prefersReducedMotion === true ? { duration: 0 } : spring;
-  const leaves = { duration: prefersReducedMotion === true ? 0 : LEAVES_MS / 1000, ease: easeOut };
 
   const tryAddress = async (address: string) => {
     setProblem(null);
@@ -128,7 +116,6 @@ const ConnectToServer = ({
     setAsking(false);
 
     if (!answered) {
-      setIsTyping(true);
       setProblem(say('common.nothingAnsweredAtAddressCheckThe', { address }));
 
       return;
@@ -151,7 +138,6 @@ const ConnectToServer = ({
 
   const offered = new Set([...found, ...nearby.map((one) => one.address)]);
   const usedBefore = recent.filter((address) => !offered.has(address));
-  const hasChoices = offered.size > 0 || usedBefore.length > 0;
   const isFoundOffered = offered.size > 0;
   const { names, brands } = useServerBrands([...offered, ...usedBefore], readBrand);
   const backdrops = useServerBackdrops([...offered, ...usedBefore], readBackdrop);
@@ -185,140 +171,98 @@ const ConnectToServer = ({
   };
 
   return (
-    <main className="relative flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pb-28 pt-16">
-      <MoodBackground isDrifting />
+    <main className="relative isolate flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pt-16 pb-28 font-sans [--font-body:var(--font-sans)] [--font-display:var(--font-sans)] [--font-sans:Outfit,ui-sans-serif,system-ui,sans-serif] [--sans:var(--font-sans)]">
+      <WayInBackground look="spotlight" />
 
       <motion.div
         variants={staggerVariants}
         initial="hidden"
         animate="shown"
-        className="flex w-full max-w-4xl flex-col items-center gap-8"
+        className="flex w-full max-w-md flex-col items-center gap-7"
       >
         <motion.span variants={revealVariants(prefersReducedMotion)} transition={arrives}>
-          <Logo size={44} hasEdge isAnimated label={say('common.valence')} />
+          <WayInMark name={say('common.valence')} isSmall />
         </motion.span>
 
-        <motion.div
+        <motion.h1
           variants={revealVariants(prefersReducedMotion)}
           transition={revealTransition(prefersReducedMotion, 'heavy')}
-          className="flex flex-col items-center gap-2 text-center"
+          className="text-center text-3xl leading-tight font-semibold tracking-[-0.03em] text-balance text-text sm:text-4xl"
         >
-          <h1 className="text-balance text-[clamp(1.75rem,5vw,3rem)] font-semibold leading-tight tracking-[-0.04em] text-text">
-            {say('common.whichValenceIsYours')}
-          </h1>
-        </motion.div>
+          {say('common.whichValenceIsYours')}
+        </motion.h1>
 
-        <div className="flex w-full flex-col items-center gap-8 md:flex-row md:items-stretch md:justify-center md:gap-10">
-          {isFoundOffered ? (
-            <div className="flex w-full max-w-sm flex-col gap-6">
-              <ServerChoices
-                title={say('common.foundOnYourNetwork')}
-                choices={[
-                  ...found.map((address) => choiceOf(address)),
-                  ...nearby.map((one) =>
-                    choiceOf(one.address, nameWithoutItsPort(one.name, one.address)),
-                  ),
-                ]}
-                onChoose={onConnected}
-                isDisabled={asking}
-              />
-            </div>
-          ) : null}
+        {isFoundOffered ? (
+          <ServerChoices
+            title={say('common.foundOnYourNetwork')}
+            choices={[
+              ...found.map((address) => choiceOf(address)),
+              ...nearby.map((one) =>
+                choiceOf(one.address, nameWithoutItsPort(one.name, one.address)),
+              ),
+            ]}
+            onChoose={onConnected}
+            isDisabled={asking}
+          />
+        ) : null}
 
-          {isFoundOffered && usedBefore.length > 0 ? (
-            <div
-              role="separator"
-              aria-orientation="vertical"
-              className="hidden w-px shrink-0 bg-[var(--surface-line)] md:block"
-            />
-          ) : null}
+        {usedBefore.length > 0 ? (
+          <ServerChoices
+            title={say('common.recentlyUsed')}
+            choices={usedBefore.map((address) =>
+              choiceOf(address, names.has(address) ? (names.get(address) ?? null) : undefined),
+            )}
+            onChoose={(address) => {
+              setTyped(address);
+              void tryAddress(address);
+            }}
+            isDisabled={asking}
+          />
+        ) : null}
 
-          {usedBefore.length > 0 ? (
-            <div className="flex w-full max-w-sm flex-col gap-6">
-              <ServerChoices
-                title={say('common.recentlyUsed')}
-                choices={usedBefore.map((address) =>
-                  choiceOf(address, names.has(address) ? (names.get(address) ?? null) : undefined),
-                )}
-                onChoose={(address) => {
-                  setTyped(address);
-                  void tryAddress(address);
-                }}
-                isDisabled={asking}
-              />
-            </div>
-          ) : null}
-        </div>
-
-        <motion.div
+        <motion.form
           variants={revealVariants(prefersReducedMotion)}
           transition={arrives}
-          className="w-full max-w-sm"
+          noValidate
+          className="w-full"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void connect();
+          }}
         >
-          <AnimatedHeight>
-            <AnimatePresence mode="wait" initial={false}>
-              {isTyping || !hasChoices || typed !== '' || problem !== null ? (
-                <motion.form
-                  key="box"
-                  noValidate
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, transition: leaves }}
-                  transition={swaps}
-                  className="flex w-full flex-col gap-4"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    void connect();
-                  }}
-                >
-                  <TextField
-                    label={say('common.serverAddress')}
-                    value={typed}
-                    onValueChange={(value) => {
-                      setTyped(value);
-                      setIsTyping(true);
-                    }}
-                    placeholder="valence.example.com"
-                    size="lg"
-                    hasFocusOnMount
-                    description={say('common.theAddressYouWouldOpenIn')}
-                    descriptionPlacement="below"
-                    {...(problem === null ? {} : { error: problem })}
-                  />
-
-                  <Button type="submit" variant="glossy" size="lg" isLoading={asking}>
-                    {asking ? say('screens.connectToServer.lookingForIt') : say('common.connect')}
-                  </Button>
-                </motion.form>
-              ) : (
-                <motion.div
-                  key="another"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.97, transition: leaves }}
-                  transition={swaps}
-                  className="w-full"
-                >
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="lg"
-                    className="w-full justify-center"
-                    onClick={() => {
-                      setIsTyping(true);
-                    }}
-                  >
-                    {say('common.anotherAddress')}
-                    <Icon of={Plus} />
-                  </Button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </AnimatedHeight>
-        </motion.div>
+          <Field
+            label={say('common.serverAddress')}
+            description={say('common.theAddressYouWouldOpenIn')}
+            {...(problem === null ? {} : { error: problem })}
+          >
+            <Input
+              value={typed}
+              onValueChange={setTyped}
+              placeholder="valence.example.com"
+              size="lg"
+              autoComplete="url"
+              inputMode="url"
+              {...(isFoundOffered || usedBefore.length > 0 ? {} : { autoFocus: true })}
+              end={
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="sm"
+                  icon={ArrowRight}
+                  label={
+                    asking ? say('screens.connectToServer.lookingForIt') : say('common.connect')
+                  }
+                  tooltip={false}
+                  morph={false}
+                  loading={asking}
+                />
+              }
+            />
+          </Field>
+        </motion.form>
       </motion.div>
 
-      <p className="absolute inset-x-6 bottom-8 truncate text-center text-xs text-text-muted/60">
+      <p className="absolute inset-x-6 bottom-8 truncate text-center text-xs text-text/40">
         {build ?? '© Valence'}
       </p>
     </main>

@@ -1,4 +1,4 @@
-import type { BadgeTone } from '@ValenceUI/Badge.types';
+import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import type { LogLevel } from '@ValenceContracts/schemas/Log';
 import { say } from '@ValenceI18n/say';
 
@@ -15,7 +15,7 @@ const describeLogLevel = (level: LogLevel): { label: string; tone: BadgeTone; co
       return {
         label: say('screens.admin.describeLogLevel.debug'),
         tone: 'quiet',
-        colour: 'var(--color-text-muted)',
+        colour: 'var(--color-muted)',
       };
     case 'info':
       return {
@@ -28,8 +28,8 @@ const describeLogLevel = (level: LogLevel): { label: string; tone: BadgeTone; co
     case 'error':
       return {
         label: say('screens.admin.describeLogLevel.errors'),
-        tone: 'danger',
-        colour: 'var(--color-danger)',
+        tone: 'error',
+        colour: 'var(--color-error)',
       };
   }
 };

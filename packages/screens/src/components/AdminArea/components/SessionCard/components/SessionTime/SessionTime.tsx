@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { TruncatedText } from '@ValenceUI/TruncatedText';
+import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { useRunningPosition } from '@ValenceScreens/admin/useRunningPosition';
 import type { SessionTimeProps } from './SessionTime.types';

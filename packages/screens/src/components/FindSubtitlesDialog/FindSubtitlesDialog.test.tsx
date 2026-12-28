@@ -31,8 +31,6 @@ vi.mock('@ValenceClient/library/fetchFoundSubtitle', () => ({
     fetchFoundSubtitle(mediaId, choice),
 }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify: { worked: vi.fn(), failed: vi.fn() } }));
-
 const READY: SubtitleFinding = {
   state: 'ready',
   sites: ['subdl'],

@@ -32,11 +32,11 @@ type ApplicationMenuNeeds = {
  * what a person debugging wants and not what somebody watching a film needs in their View menu.
  *
  * Checking for updates sits under About on the Mac, where a Mac application keeps it, and only in a
- * build that updates itself. Windows and Linux have no menu bar to show, and keep it in the tray.
+ * build that can be updated from inside. Windows and Linux have no menu bar to show, and keep it in the tray.
  *
  * @param needs - What to do when somebody asks for a different server; whether to offer the
  *   developer tools, which an installed build does not; what to do when somebody asks for a release
- *   now, where this build can update itself; and which system this is.
+ *   now, where this build can be updated from inside; and which system this is.
  * @returns The menu, already set.
  */
 const theApplicationMenu = ({

@@ -21,7 +21,10 @@ const useKeepFace = () => {
         return refused;
       }
 
-      const isKept = await change({ avatar: choice.avatar, colour: choice.colour });
+      const isKept = await change({
+        avatar: choice.avatar,
+        colour: choice.colour,
+      });
 
       return isKept ? null : say('common.thoseChangesWereNotSaved');
     },

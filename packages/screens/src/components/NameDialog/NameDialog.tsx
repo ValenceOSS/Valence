@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { Form } from '@ValenceUI/Form';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import type { NameDialogProps } from './NameDialog.types';
 import { say } from '@ValenceI18n/say';
 
@@ -32,12 +34,23 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
   const wanted = name.trim();
 
   return (
-    <DialogCompanion label={title} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle size="compact" title={title} />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader compact closeLabel={say('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
       <Form
-        label={title}
-        isDialog
+        aria-label={title}
+        noValidate
+        className="contents"
         onSubmit={(event) => {
           event.preventDefault();
 
@@ -56,26 +69,29 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
         }}
       >
         <DialogContent>
-          <TextField
-            label={say('common.name')}
-            value={name}
-            onValueChange={setName}
-            autoComplete="off"
-            hasFocusOnMount
-          />
+          <Field label={say('common.name')}>
+            <Input
+              value={name}
+              onValueChange={(next) => {
+                setName(next);
+              }}
+              autoComplete="off"
+              autoFocus
+            />
+          </Field>
         </DialogContent>
 
         <DialogFooter
           dismiss={{ label: say('common.cancel'), onChoose: onClose }}
           confirm={{
             label: say('common.save'),
-            isSubmit: true,
-            isLoading: isSaving,
-            isDisabled: wanted === '' || wanted.length > longest,
+            submit: true,
+            loading: isSaving,
+            disabled: wanted === '' || wanted.length > longest,
           }}
         />
       </Form>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

@@ -13,7 +13,7 @@ describe('LogLevelBadge', () => {
   it('puts a mark beside every level, quiet ones included', () => {
     const { container } = render(<LogLevelBadge level="debug" />);
 
-    expect(container.querySelector('.valence-icon')).not.toBeNull();
+    expect(container.querySelector('svg')).not.toBeNull();
   });
 
   it('calls a warning a warning, and an error an error', () => {

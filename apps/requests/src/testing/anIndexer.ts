@@ -30,6 +30,7 @@ const anIndexer = (overrides: Partial<Indexer> = {}): Indexer => ({
   lastProblem: null,
   lastProblemCode: null,
   lastFailedAt: null,
+  restsUntil: null,
   turnedOffBecause: null,
   sourceAppId: null,
   sourceIndexerId: null,

@@ -1,7 +1,5 @@
 import { PageCard } from '@ValenceScreens/components/PageCard/PageCard';
-import { RAIL } from '@ValenceUI/tokens/rail';
-import { cn } from '@ValenceUI/cn';
-import { riseDelay } from '@ValenceUI/animations/riseDelay';
+import { Rise } from '@ValenceLabs/core/components/Rise/Rise';
 import { MediaGridSkeleton } from '@ValenceScreens/components/MediaGridSkeleton/MediaGridSkeleton';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LockedLibrary } from '@ValenceScreens/components/LockedLibrary/LockedLibrary';
@@ -16,7 +14,7 @@ import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import type { Arrangement } from '@ValenceClient/library/browseArrangementPreference';
 import { nameBrowseOrder } from '@ValenceClient/library/nameBrowseOrder';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import {
   ArrowDownWideNarrow as SortIcon,
@@ -27,9 +25,12 @@ import {
   ListFilter as ListFilterIcon,
   Tv as TvIcon,
 } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { howToFillIt } from '@ValenceClient/library/howToFillIt';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
@@ -43,14 +44,16 @@ import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
 import { MediaGrid } from '@ValenceScreens/components/MediaGrid/MediaGrid';
 import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
 import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import type { BrowseAreaProps, BrowseKind } from './BrowseArea.types';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
-import { AppliedFilters } from '@ValenceUI/AppliedFilters';
-import { FilterBar } from '@ValenceUI/FilterBar';
+import { AppliedFilters } from '@ValenceLabs/core/components/AppliedFilters/AppliedFilters';
+import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
+import { SegmentTrack } from '@ValenceLabs/core/components/SegmentTrack/SegmentTrack';
 import { useLibraryFilters } from '@ValenceClient/library/useLibraryFilters';
 import { say } from '@ValenceI18n/say';
+import { sayCount } from '@ValenceI18n/sayCount';
 import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
 
 const PAGE_SIZE = 120;
@@ -60,7 +63,7 @@ const PAGES: Record<
   {
     title: string;
     empty: string;
-    of: IconGlyph;
+    of: Glyph;
     emptyIsAbout: 'oneLibrary' | 'everyLibrary' | 'nothingScanned';
   }
 > = {
@@ -321,7 +324,6 @@ const BrowseArea = ({
 
                 {isFilterable || isReading || items.length === 0 ? null : (
                   <GridSizeChooser
-                    look="joined"
                     value={size}
                     onValueChange={(next) => {
                       setSize(next);
@@ -334,67 +336,71 @@ const BrowseArea = ({
 
             {isFilterable ? (
               <div className="flex items-center gap-3">
-                <FilterBar
-                  label={say('screens.browseArea.filterTitle', { title: page.title.toLowerCase() })}
-                  groups={filters.groups}
-                  selected={filters.selected}
-                  onChange={filters.change}
-                  menus={
-                    isReading || items.length === 0
-                      ? []
-                      : [
-                          {
-                            label: say('screens.browseArea.orderTitle', {
-                              title: page.title.toLowerCase(),
-                            }),
-                            trigger: (
-                              <>
-                                <Icon of={SortIcon} size={16} />
-                                {nameBrowseOrder(arrangement.order)}
-                              </>
-                            ),
-                            groups: [
-                              {
-                                name: say('common.order'),
-                                options: BrowseOrderSchema.options.map((order) => ({
-                                  id: order,
-                                  label: nameBrowseOrder(order),
-                                })),
-                                selectedId: arrangement.order,
-                                onSelect: (id) => {
-                                  const chosen = BrowseOrderSchema.safeParse(id);
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  {filters.groups.length === 0 ? null : (
+                    <FilterSplit
+                      label={say('screens.browseArea.filterTitle', {
+                        title: page.title.toLowerCase(),
+                      })}
+                      countLabel={(count) => sayCount('common.countFiltersOn', count)}
+                      groups={filters.groups}
+                      selected={filters.selected}
+                      onChange={filters.change}
+                    />
+                  )}
 
-                                  if (chosen.success) {
-                                    arrange({ ...arrangement, order: chosen.data });
-                                  }
-                                },
-                              },
-                              {
-                                name: say('common.show'),
-                                options: [
-                                  { id: 'everything', label: say('common.everything') },
-                                  {
-                                    id: 'unwatched',
-                                    label: say('common.onlyWhatYouHaveNotWatched'),
-                                  },
-                                ],
-                                selectedId: arrangement.isHidingWatched
-                                  ? 'unwatched'
-                                  : 'everything',
-                                onSelect: (id) => {
-                                  arrange({ ...arrangement, isHidingWatched: id === 'unwatched' });
-                                },
-                              },
-                            ],
-                          },
-                        ]
-                  }
-                  className="flex-1"
-                />
+                  <span className="flex-1" />
+
+                  {isReading || items.length === 0 ? null : (
+                    <SegmentTrack
+                      label={say('screens.browseArea.orderTitle', {
+                        title: page.title.toLowerCase(),
+                      })}
+                    >
+                      <Button variant="ghost" size="xs" icon={SortIcon} tooltip={false}>
+                        {nameBrowseOrder(arrangement.order)}
+                        <ButtonMenu align="end">
+                          <DropdownGroup label={say('common.order')}>
+                            <DropdownRadioGroup
+                              value={arrangement.order}
+                              onValueChange={(id: string) => {
+                                const chosen = BrowseOrderSchema.safeParse(id);
+
+                                if (chosen.success) {
+                                  arrange({ ...arrangement, order: chosen.data });
+                                }
+                              }}
+                            >
+                              {BrowseOrderSchema.options.map((order) => (
+                                <DropdownRadioItem key={order} value={order} closeOnClick>
+                                  {nameBrowseOrder(order)}
+                                </DropdownRadioItem>
+                              ))}
+                            </DropdownRadioGroup>
+                          </DropdownGroup>
+                          <DropdownGroup label={say('common.show')}>
+                            <DropdownRadioGroup
+                              value={arrangement.isHidingWatched ? 'unwatched' : 'everything'}
+                              onValueChange={(id: string) => {
+                                arrange({ ...arrangement, isHidingWatched: id === 'unwatched' });
+                              }}
+                            >
+                              <DropdownRadioItem value="everything" closeOnClick>
+                                {say('common.everything')}
+                              </DropdownRadioItem>
+                              <DropdownRadioItem value="unwatched" closeOnClick>
+                                {say('common.onlyWhatYouHaveNotWatched')}
+                              </DropdownRadioItem>
+                            </DropdownRadioGroup>
+                          </DropdownGroup>
+                        </ButtonMenu>
+                      </Button>
+                    </SegmentTrack>
+                  )}
+                </div>
 
                 {isReading || items.length === 0 ? null : (
                   <GridSizeChooser
-                    look="joined"
                     className="shrink-0"
                     value={size}
                     onValueChange={(next) => {
@@ -418,6 +424,9 @@ const BrowseArea = ({
                     filters.change(next);
                   }}
                   onClear={filters.clear}
+                  label={say('ui.appliedFilters.appliedFilters')}
+                  removeLabel={(said) => say('ui.appliedFilters.removeSaid', { said })}
+                  clearLabel={say('common.clearAll')}
                 />
 
                 {!canMakeSmart ||
@@ -425,11 +434,12 @@ const BrowseArea = ({
                   <Button
                     variant="secondary"
                     size="sm"
+                    icon={ListFilterIcon}
+                    tooltip={false}
                     onClick={() => {
                       setIsSavingAsSmart(true);
                     }}
                   >
-                    <Icon of={ListFilterIcon} size={16} />
                     {say('common.saveAsSmartCollection')}
                   </Button>
                 )}
@@ -438,7 +448,7 @@ const BrowseArea = ({
           </>
         }
       >
-        <div className={cn(RAIL.inset, 'flex flex-col gap-6')}>
+        <div className="flex flex-col gap-6 px-(--rail-lane)">
           {locked.map((entry) => (
             <LockedLibrary key={entry.id} library={entry} />
           ))}
@@ -453,91 +463,77 @@ const BrowseArea = ({
             />
           ) : null}
 
-          <section
-            aria-label={page.title}
-            className="valence-rise flex flex-col gap-5"
-            style={riseDelay(1)}
-          >
-            {libraries.isError || found.isError ? (
-              <CouldNotRead
-                said={say('screens.browseArea.titleCouldNotBeRead', { title: page.title })}
-                isTryingAgain={libraries.isFetching || found.isFetching}
-                onTryAgain={() => {
-                  void libraries.refetch();
-                  void found.refetch();
-                }}
-              />
-            ) : isReading ? (
-              <MediaGridSkeleton
-                size={size}
-                shape={kind === 'films' || kind === 'shows' ? 'poster' : 'wide'}
-                label={say('common.loadingTitle', { title: page.title.toLowerCase() })}
-              />
-            ) : items.length === 0 && books.length === 0 ? (
-              hasNoLibraries ? (
-                <NothingHere
-                  of={FolderOpenIcon}
-                  title={say('common.noLibrariesYet')}
-                  detail={howToFillIt('noLibraries', onAddLibrary !== undefined)}
-                  {...(onAddLibrary === undefined
-                    ? {}
-                    : {
-                        action: (
-                          <Button variant="glossy" onClick={onAddLibrary}>
-                            {say('common.addALibrary')}
-                          </Button>
-                        ),
-                      })}
+          <Rise step={1}>
+            <section aria-label={page.title} className="flex flex-col gap-5">
+              {libraries.isError || found.isError ? (
+                <ErrorState
+                  title={say('screens.browseArea.titleCouldNotBeRead', { title: page.title })}
+                  tryingAgain={libraries.isFetching || found.isFetching}
+                  onTryAgain={() => {
+                    void libraries.refetch();
+                    void found.refetch();
+                  }}
                 />
-              ) : page.emptyIsAbout === 'nothingScanned' ? (
-                <NothingHere of={page.of} title={page.empty} />
-              ) : (
-                <NothingHere
-                  of={page.of}
-                  title={page.empty}
-                  detail={howToFillIt(page.emptyIsAbout, onAddLibrary !== undefined)}
-                  {...(onAddLibrary === undefined
-                    ? {}
-                    : {
-                        action: (
-                          <Button variant="glossy" onClick={onAddLibrary}>
-                            {say('common.scanIt')}
-                          </Button>
-                        ),
-                      })}
+              ) : isReading ? (
+                <MediaGridSkeleton
+                  size={size}
+                  shape={kind === 'films' || kind === 'shows' ? 'poster' : 'wide'}
+                  label={say('common.loadingTitle', { title: page.title.toLowerCase() })}
                 />
-              )
-            ) : (
-              <>
-                {items.length === 0 ? null : (
-                  <MediaGrid
-                    items={shown}
-                    size={size}
-                    isSeries={kind === 'shows'}
-                    shape={kind === 'films' || kind === 'shows' ? 'poster' : 'wide'}
-                    {...(onOpenShow === undefined ? {} : { onOpenShow })}
-                    onPlay={onPlay}
-                    onInspect={onInspect}
-                    {...(watchedFractionFor === undefined ? {} : { watchedFractionFor })}
-                    {...(unwatched === null
+              ) : items.length === 0 && books.length === 0 ? (
+                hasNoLibraries ? (
+                  <EmptyState
+                    icon={FolderOpenIcon}
+                    title={say('common.noLibrariesYet')}
+                    detail={howToFillIt('noLibraries', onAddLibrary !== undefined)}
+                    {...(onAddLibrary === undefined
                       ? {}
-                      : {
-                          unwatchedFor: (media: MediaSummary) =>
-                            unwatched.get(media.seriesId ?? media.seriesTitle ?? ''),
-                        })}
-                    {...(resumeFor === undefined ? {} : { resumeFor })}
-                    {...(isKept === undefined ? {} : { isKept })}
-                    {...(onToggleKept === undefined ? {} : { onToggleKept })}
-                    {...(onHide === undefined ? {} : { onHide })}
+                      : { action: { label: say('common.addALibrary'), onPress: onAddLibrary } })}
                   />
-                )}
+                ) : page.emptyIsAbout === 'nothingScanned' ? (
+                  <EmptyState icon={page.of} title={page.empty} />
+                ) : (
+                  <EmptyState
+                    icon={page.of}
+                    title={page.empty}
+                    detail={howToFillIt(page.emptyIsAbout, onAddLibrary !== undefined)}
+                    {...(onAddLibrary === undefined
+                      ? {}
+                      : { action: { label: say('common.scanIt'), onPress: onAddLibrary } })}
+                  />
+                )
+              ) : (
+                <>
+                  {items.length === 0 ? null : (
+                    <MediaGrid
+                      items={shown}
+                      size={size}
+                      isSeries={kind === 'shows'}
+                      shape={kind === 'films' || kind === 'shows' ? 'poster' : 'wide'}
+                      {...(onOpenShow === undefined ? {} : { onOpenShow })}
+                      onPlay={onPlay}
+                      onInspect={onInspect}
+                      {...(watchedFractionFor === undefined ? {} : { watchedFractionFor })}
+                      {...(unwatched === null
+                        ? {}
+                        : {
+                            unwatchedFor: (media: MediaSummary) =>
+                              unwatched.get(media.seriesId ?? media.seriesTitle ?? ''),
+                          })}
+                      {...(resumeFor === undefined ? {} : { resumeFor })}
+                      {...(isKept === undefined ? {} : { isKept })}
+                      {...(onToggleKept === undefined ? {} : { onToggleKept })}
+                      {...(onHide === undefined ? {} : { onHide })}
+                    />
+                  )}
 
-                {books.length === 0 || onOpenBook === undefined ? null : (
-                  <BookRow title={say('common.books')} books={books} onOpen={onOpenBook} />
-                )}
-              </>
-            )}
-          </section>
+                  {books.length === 0 || onOpenBook === undefined ? null : (
+                    <BookRow title={say('common.books')} books={books} onOpen={onOpenBook} />
+                  )}
+                </>
+              )}
+            </section>
+          </Rise>
         </div>
       </PageCard>
 

@@ -129,6 +129,7 @@ const indexer = requestsSchema.table(
     lastProblem: jsonb('last_problem').$type<Said>(),
     lastProblemCode: text('last_problem_code').$type<ProblemCode>(),
     lastFailedAt: timestamp('last_failed_at', { withTimezone: true }),
+    restsUntil: timestamp('rests_until', { withTimezone: true }),
     turnedOffBecause: jsonb('turned_off_because').$type<Said>(),
     sourceAppId: uuid('source_app_id'),
     sourceIndexerId: integer('source_indexer_id'),

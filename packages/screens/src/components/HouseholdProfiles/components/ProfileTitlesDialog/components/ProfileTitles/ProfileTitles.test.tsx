@@ -10,8 +10,6 @@ import { aLibrary } from '@ValenceClient/testing/aLibrary';
 import { aMediaSummary } from '@ValenceClient/testing/aMediaSummary';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { say } from '@ValenceI18n/say';
-import { notify } from '@ValenceUI/notify';
-import type * as Notify from '@ValenceUI/notify';
 import type * as FetchLibrary from '@ValenceClient/library/fetchLibrary';
 import { ProfileTitles } from './ProfileTitles';
 import type { ProfileTitlesProps } from './ProfileTitles.types';
@@ -26,11 +24,9 @@ vi.mock('@ValenceClient/library/fetchLibrary', async (importOriginal) => ({
   fetchItemsAcross: vi.fn(),
 }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
+const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-  return { ...original, notify: { ...original.notify, failed: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 
 const changed = vi.mocked(changeProfiles);
 

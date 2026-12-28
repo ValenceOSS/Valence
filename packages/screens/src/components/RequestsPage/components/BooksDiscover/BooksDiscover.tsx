@@ -1,18 +1,13 @@
 import { useDeferredValue, useState } from 'react';
 import { saidByTheServer } from '@ValenceClient/query/saidByTheServer';
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen as BookOpenIcon } from '@keyline-icons/react';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
+import { BookOpen as BookOpenIcon, Search as SearchIcon } from '@keyline-icons/react';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
 import { AskableBookTile } from '@ValenceScreens/components/RequestsPage/components/AskableBookTile/AskableBookTile';
-import { Reveal } from '@ValenceUI/Reveal';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { RevealGrid } from '@ValenceScreens/components/RequestsPage/components/RevealGrid/RevealGrid';
-import { SHELF_STEP } from '@ValenceScreens/components/RequestsPage/SHELF_STEP';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { BooksDiscoverProps } from './BooksDiscover.types';
 import { say } from '@ValenceI18n/say';
@@ -31,19 +26,23 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
   const found = useQuery(requestsQueries.askableSearch(query, 'book'));
 
   const grid = (titles: readonly CatalogueTitle[], label: string) => (
-    <RevealGrid label={label}>
-      {titles.map((title, at) => (
-        <RevealItem key={title.id} index={at}>
+    <ul
+      aria-label={label}
+      className="grid list-none grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+    >
+      {titles.map((title) => (
+        <li key={title.id}>
           <AskableBookTile title={title} onAsk={onAsk} />
-        </RevealItem>
+        </li>
       ))}
-    </RevealGrid>
+    </ul>
   );
 
   const search = (
-    <TextField
-      label={say('common.searchForABook')}
-      isLabelHidden
+    <Input
+      aria-label={say('common.searchForABook')}
+      type="search"
+      icon={SearchIcon}
       value={typed}
       onValueChange={setTyped}
       placeholder={say('screens.requestsPage.booksDiscover.searchForABookOrAn')}
@@ -57,19 +56,25 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
         {search}
 
         {found.isError ? (
-          <CouldNotRead
-            said={say('screens.requestsPage.booksDiscover.theBooksCouldNotBeRead')}
-            why={saidByTheServer(found.error)}
-            isTryingAgain={found.isFetching}
+          <ErrorState
+            size="section"
+            title={say('screens.requestsPage.booksDiscover.theBooksCouldNotBeRead')}
+            detail={saidByTheServer(found.error) ?? undefined}
+            tryingAgain={found.isFetching}
             onTryAgain={() => {
               void found.refetch();
             }}
           />
         ) : found.data === undefined ? (
-          <Spinner isCentered label={say('screens.requestsPage.booksDiscover.searchingForBooks')} />
+          <Spinner
+            center="area"
+            label={say('screens.requestsPage.booksDiscover.searchingForBooks')}
+          />
         ) : found.data.length === 0 ? (
-          <NothingHere
-            of={BookOpenIcon}
+          <ErrorState
+            quiet
+            size="section"
+            icon={BookOpenIcon}
             title={say('screens.requestsPage.booksDiscover.noBooksFound')}
             detail={say('screens.requestsPage.booksDiscover.tryTheTitleOrTheAuthor')}
           />
@@ -82,9 +87,10 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
 
   if (discovered.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.requestsPage.booksDiscover.whatBooksThereAreToAskCouldNotBeRead')}
-        isTryingAgain={discovered.isFetching}
+      <ErrorState
+        size="section"
+        title={say('screens.requestsPage.booksDiscover.whatBooksThereAreToAskCouldNotBeRead')}
+        tryingAgain={discovered.isFetching}
         onTryAgain={() => {
           void discovered.refetch();
         }}
@@ -95,7 +101,7 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
   if (discovered.data === undefined) {
     return (
       <Spinner
-        isPageCentered
+        center="page"
         label={say('screens.requestsPage.booksDiscover.readingWhatBooksThereAreTo')}
       />
     );
@@ -110,20 +116,20 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
       {search}
 
       {shelves.length === 0 ? (
-        <NothingHere
-          of={BookOpenIcon}
+        <ErrorState
+          quiet
+          size="section"
+          icon={BookOpenIcon}
           title={say('screens.requestsPage.booksDiscover.noBooksToAskFor')}
           detail={say('screens.requestsPage.booksDiscover.openLibraryCouldNotBeReached')}
         />
       ) : (
-        shelves.map((shelf, at) => (
-          <Reveal key={shelf.id} delay={at * SHELF_STEP}>
-            <section aria-label={shelf.title} className="flex flex-col gap-4">
-              <h2 className="text-2xl font-semibold tracking-tight text-text">{shelf.title}</h2>
+        shelves.map((shelf) => (
+          <section key={shelf.id} aria-label={shelf.title} className="flex flex-col gap-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-text">{shelf.title}</h2>
 
-              {grid(shelf.titles, shelf.title)}
-            </section>
-          </Reveal>
+            {grid(shelf.titles, shelf.title)}
+          </section>
         ))
       )}
     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FramedPicture } from '@ValenceUI/FramedPicture';
+import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
 import { posterForAFile } from '@ValenceClient/downloads/keepingFiles';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import type { DownloadPosterProps } from './DownloadPoster.types';
@@ -23,7 +23,7 @@ const DownloadPoster = ({ downloadId, mediaId, isEpisode, hasKeptPoster }: Downl
     : artworkUrl(mediaId, 'poster', { isOfTitle: isEpisode, size: 'small' });
 
   return (
-    <span className="w-10 shrink-0 overflow-hidden rounded-md bg-[var(--surface-hover)]">
+    <span className="w-10 shrink-0 overflow-hidden rounded-[calc(20px*var(--round))] bg-wash">
       {isMissing ? (
         <span className="block aspect-[2/3]" />
       ) : (

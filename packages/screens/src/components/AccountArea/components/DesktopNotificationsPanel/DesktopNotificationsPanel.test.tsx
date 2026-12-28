@@ -29,11 +29,14 @@ describe('DesktopNotificationsPanel', () => {
     const kind = await screen.findByRole('switch', { name: 'New in the library' });
     const desktop = screen.getByRole('switch', { name: 'Desktop notifications' });
 
-    expect(kind).toBeDisabled();
+    expect(kind).toHaveAttribute('aria-disabled', 'true');
 
     await userEvent.click(desktop);
 
-    expect(screen.getByRole('switch', { name: 'New in the library' })).toBeEnabled();
+    expect(screen.getByRole('switch', { name: 'New in the library' })).not.toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     expect(areDeviceNoticesOn()).toBe(true);
   });
 

@@ -56,7 +56,7 @@ import {
   Video as VideoFilledIcon,
   Webhook as WebhookFilledIcon,
 } from '@keyline-icons/react/fill';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import { say } from '@ValenceI18n/say';
 
 const ADMIN_SECTIONS = [
@@ -257,8 +257,8 @@ type AdminPanelId = (typeof ADMIN_SECTIONS)[number]['items'][number]['id'];
 const ADMIN_PANELS: readonly {
   id: AdminPanelId;
   label: string;
-  icon: IconGlyph;
-  activeIcon?: IconGlyph;
+  icon: Glyph;
+  activeIcon?: Glyph;
 }[] = ADMIN_SECTIONS.flatMap((section) => [...section.items]);
 
 export type { AdminPanelId };

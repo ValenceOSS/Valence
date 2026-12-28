@@ -1,47 +1,50 @@
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
-import { cn } from '@ValenceUI/cn';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Link } from '@ValenceLabs/core/components/Link/Link';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
 import { glyphFor } from '@ValenceSDK/surface/glyphFor';
 import { PLUGIN_ICONS } from '@ValenceScreens/components/PluginSurface/PLUGIN_ICONS';
 import { PluginMedia } from '@ValenceScreens/components/PluginSurface/components/PluginMedia/PluginMedia';
 import { PluginBlockList } from '@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList';
-import { PLUGIN_FRAME } from '@ValenceScreens/components/PluginSurface/PLUGIN_FRAME';
 import { PluginRow } from '@ValenceScreens/components/PluginSurface/components/PluginRow/PluginRow';
 import type { PluginBlockProps } from './PluginBlock.types';
 import { say } from '@ValenceI18n/say';
 
 const TEXT_TONES = {
   default: 'text-text',
-  muted: 'text-text-muted',
-  danger: 'text-danger',
+  muted: 'text-muted',
+  danger: 'text-error',
   success: 'text-success',
 } as const;
 
 const NOTICE_TONES = {
-  info: 'quiet',
-  success: 'quiet',
+  info: 'info',
+  success: 'success',
   warning: 'warning',
-  danger: 'danger',
+  danger: 'error',
 } as const;
 
 const BUTTON_TONES = {
-  primary: 'confirm',
+  primary: 'primary',
   secondary: 'secondary',
-  danger: 'danger',
+  danger: 'error',
 } as const;
 
 /**
- * One building block of a plugin's page, drawn with Valence's own components. Everything a plugin
- * sends is shown as text; nothing is read as markup, a link only ever opens an HTTPS address in a
- * new tab, and a picture only ever comes from this server. A switch the plugin gave an action acts
- * as it flips; any other waits to be sent with a press.
+ * One building block of a plugin's page, drawn with labs components. Everything a plugin sends is
+ * shown as text; nothing is read as markup, a link only ever opens an HTTPS address in a new tab,
+ * and a picture only ever comes from this server. A switch the plugin gave an action acts as it
+ * flips; any other waits to be sent with a press.
  *
  * @param pluginId - The plugin that drew it.
  * @param block - The block.
@@ -67,7 +70,7 @@ const PluginBlock = ({
       return (
         <p
           className={cn(
-            'whitespace-pre-line text-sm leading-relaxed',
+            'text-sm leading-relaxed whitespace-pre-line',
             TEXT_TONES[block.tone ?? 'default'],
           )}
         >
@@ -76,9 +79,9 @@ const PluginBlock = ({
       );
     case 'notice':
       return (
-        <Callout title={block.title ?? block.text} tone={NOTICE_TONES[block.tone]}>
-          {block.title === undefined ? null : block.text}
-        </Callout>
+        <Alert title={block.title ?? block.text} tone={NOTICE_TONES[block.tone]}>
+          {block.title === undefined ? undefined : block.text}
+        </Alert>
       );
     case 'row':
       return <PluginRow pluginId={pluginId} row={block} onAct={onAct} isActing={isActing} />;
@@ -86,111 +89,87 @@ const PluginBlock = ({
       return (
         <Button
           variant={BUTTON_TONES[block.tone ?? 'secondary']}
+          shape="pill"
           disabled={isActing}
           className="self-start"
+          {...(block.icon === undefined ? {} : { icon: glyphFor(PLUGIN_ICONS, block.icon) })}
           onClick={() => {
             onAct(block.action);
           }}
         >
-          {block.icon === undefined ? null : (
-            <Icon of={glyphFor(PLUGIN_ICONS, block.icon)} size={16} />
-          )}
           {block.label}
         </Button>
       );
     case 'toggle':
       return (
-        <div className="flex flex-col gap-1 px-4 py-3">
+        <ListRow
+          title={block.label}
+          {...(block.help === undefined ? {} : { description: block.help })}
+        >
           <Switch
             label={block.label}
-            isLabelWrapped
-            className="text-sm font-medium text-text"
-            isOn={fields[block.field] === true}
+            hideLabel
+            checked={fields[block.field] === true}
             disabled={isActing && block.action !== undefined}
-            onToggle={() => {
-              const isOn = fields[block.field] !== true;
-
+            onCheckedChange={(isOn) => {
               if (block.action === undefined) {
                 onField(block.field, isOn);
               } else {
                 onFlip(block.field, isOn, block.action);
               }
             }}
-            {...(block.help === undefined
-              ? {}
-              : { describedBy: `${pluginId}-${block.field}-help` })}
           />
-
-          {block.help === undefined ? null : (
-            <span
-              id={`${pluginId}-${block.field}-help`}
-              className="pe-[4.25rem] text-xs text-text-muted"
-            >
-              {block.help}
-            </span>
-          )}
-        </div>
+        </ListRow>
       );
     case 'textField': {
       const value = fields[block.field];
 
       return (
-        <TextField
-          label={block.label}
-          type={block.isSecret === true ? 'password' : 'text'}
-          value={typeof value === 'string' ? value : ''}
-          autoComplete={block.isSecret === true ? 'new-password' : 'off'}
-          {...(block.placeholder === undefined ? {} : { placeholder: block.placeholder })}
-          onValueChange={(next) => {
-            onField(block.field, next);
-          }}
-        />
+        <Field label={block.label}>
+          <Input
+            type={block.isSecret === true ? 'password' : 'text'}
+            value={typeof value === 'string' ? value : ''}
+            autoComplete={block.isSecret === true ? 'new-password' : 'off'}
+            {...(block.placeholder === undefined ? {} : { placeholder: block.placeholder })}
+            onValueChange={(next) => {
+              onField(block.field, next);
+            }}
+          />
+        </Field>
       );
     }
     case 'select': {
       const value = fields[block.field];
-      const selected = typeof value === 'string' ? value : '';
 
       return (
-        <div className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-text">{block.label}</span>
-
-          <OptionMenu
-            label={block.label}
-            triggerShape="field"
-            align="start"
-            trigger={
-              block.options.find((option) => option.value === selected)?.label ?? block.label
-            }
-            groups={[
-              {
-                name: block.label,
-                options: block.options.map((option) => ({ id: option.value, label: option.label })),
-                selectedId: selected,
-                onSelect: (id) => {
-                  onField(block.field, id);
-                },
-              },
-            ]}
-          />
-        </div>
+        <Field label={block.label}>
+          <Select
+            value={typeof value === 'string' && value !== '' ? value : null}
+            placeholder={block.label}
+            onValueChange={(next) => {
+              if (next !== null) {
+                onField(block.field, next);
+              }
+            }}
+          >
+            {block.options.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </Field>
       );
     }
     case 'progress':
       return (
-        <div className="flex flex-col gap-1.5">
-          {block.label === undefined ? null : (
-            <span className="text-sm text-text">{block.label}</span>
-          )}
-
-          <ProgressBar
-            label={block.label ?? say('common.progress')}
-            value={Math.round(block.value * 100)}
-            max={100}
-            isFull
-            readout={`${Math.round(block.value * 100).toString()}%`}
-          />
-        </div>
+        <Progress
+          label={block.label ?? say('common.progress')}
+          showLabel={block.label !== undefined}
+          showValue
+          value={Math.round(block.value * 100)}
+          max={100}
+        />
       );
     case 'image':
       return (
@@ -198,24 +177,28 @@ const PluginBlock = ({
           src={pluginImageUrl(pluginId, block.image)}
           alt={block.alt}
           loading="lazy"
-          className="max-h-72 w-auto self-start rounded-lg object-contain"
+          className="max-h-72 w-auto self-start rounded-[calc(24px*var(--round))] object-contain"
         />
       );
     case 'link':
       return (
-        <Link href={block.url} className="self-start text-sm">
+        <Link
+          href={block.url}
+          newTabText={say('common.opensInANewTab')}
+          className="self-start text-sm"
+        >
           {block.label}
         </Link>
       );
     case 'media':
       return <PluginMedia mediaId={block.mediaId} />;
     case 'divider':
-      return <hr className="border-border/60" />;
+      return <Separator />;
     case 'section':
       return (
         <section className="flex flex-col gap-3">
           {block.title === undefined ? null : (
-            <h4 className="text-xs font-semibold text-text-muted">{block.title}</h4>
+            <h4 className="text-xs font-semibold text-muted">{block.title}</h4>
           )}
 
           <PluginBlockList
@@ -233,10 +216,10 @@ const PluginBlock = ({
       return (
         <section className="flex flex-col gap-1">
           {block.title === undefined ? null : (
-            <h4 className="text-xs font-semibold text-text-muted">{block.title}</h4>
+            <h4 className="text-xs font-semibold text-muted">{block.title}</h4>
           )}
 
-          <div className={PLUGIN_FRAME}>
+          <List>
             {block.rows.map((row, at) => (
               <PluginRow
                 key={`${row.label}-${at.toString()}`}
@@ -246,7 +229,7 @@ const PluginBlock = ({
                 isActing={isActing}
               />
             ))}
-          </div>
+          </List>
         </section>
       );
   }

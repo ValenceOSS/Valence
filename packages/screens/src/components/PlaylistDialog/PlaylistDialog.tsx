@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { createPlaylist, updatePlaylist } from '@ValenceClient/music/fetchPlaylists';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { draftOfSongRules } from '@ValenceClient/smart/draftOfSongRules';
@@ -122,59 +124,73 @@ const PlaylistDialog = ({
   };
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle title={title} />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      focusFirst
+    >
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        <TextField
-          label={say('common.name')}
-          value={name}
-          hasFocusOnMount
-          {...(problem === null ? {} : { error: problem })}
-          onValueChange={(next) => {
-            setName(next);
-            setProblem(null);
-          }}
-        />
-
-        <TextField
-          label={say('common.description')}
-          value={description}
-          placeholder={say('common.description')}
-          onValueChange={setDescription}
-        />
-
-        {isSmart && !hasRulesItReads ? (
-          <p className="text-[0.8125rem] text-text-muted">
-            {say('common.theseRulesComeFromANewerValence')}
-          </p>
-        ) : isSmart ? (
-          <SmartRulesEditor of="songs" draft={rules} isChecked={isChecked} onChange={setRules} />
-        ) : (
-          <>
-            <Switch
-              label={say('common.theOrderMatters')}
-              isOn={isOrdered}
-              onToggle={() => {
-                setIsOrdered((was) => !was);
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          <Field label={say('common.name')} {...(problem === null ? {} : { error: problem })}>
+            <Input
+              value={name}
+              autoFocus
+              onValueChange={(next) => {
+                setName(next);
+                setProblem(null);
               }}
             />
+          </Field>
 
-            <p className="-mt-2 text-[0.8125rem] text-text-muted">
-              {say('common.forChaptersASeriesInRelease')}
+          <Field label={say('common.description')}>
+            <Input
+              value={description}
+              placeholder={say('common.description')}
+              onValueChange={setDescription}
+            />
+          </Field>
+
+          {isSmart && !hasRulesItReads ? (
+            <p className="text-[0.8125rem] text-muted">
+              {say('common.theseRulesComeFromANewerValence')}
             </p>
-          </>
-        )}
+          ) : isSmart ? (
+            <SmartRulesEditor of="songs" draft={rules} isChecked={isChecked} onChange={setRules} />
+          ) : (
+            <>
+              <Switch
+                label={say('common.theOrderMatters')}
+                checked={isOrdered}
+                onCheckedChange={() => {
+                  setIsOrdered((was) => !was);
+                }}
+              />
+
+              <p className="-mt-2 text-[0.8125rem] text-muted">
+                {say('common.forChaptersASeriesInRelease')}
+              </p>
+            </>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
         confirm={{
           label: isNew ? say('common.create') : say('common.save'),
           onChoose: () => {
             void save();
           },
-          isLoading: isSaving,
+          loading: isSaving,
         }}
       />
     </Dialog>

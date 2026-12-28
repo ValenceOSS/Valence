@@ -9,7 +9,8 @@ type RailCardRestProps = {
   title: string;
   eyebrow?: string | undefined;
   subtitle: ReactNode;
-  shape: RailCardShape;
+  shape: RailCardShape | 'square';
+  fitsWhole?: boolean | undefined;
   imageUrl?: string | undefined;
   badges?: readonly (string | RailCardBadge)[] | undefined;
   marks?: readonly CardOrigin[] | undefined;

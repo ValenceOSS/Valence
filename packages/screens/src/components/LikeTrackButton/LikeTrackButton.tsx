@@ -27,7 +27,6 @@ const LikeTrackButton = ({
     <BarButton
       label={isLiked ? say('common.unlikeTitle', { title }) : say('common.likeTitle', { title })}
       face={<KeepHeart isKept={isLiked} size={18} />}
-      gesture="fill"
       isLit={isLiked}
       isDisabled={isDisabled}
       {...(className === undefined ? {} : { className })}

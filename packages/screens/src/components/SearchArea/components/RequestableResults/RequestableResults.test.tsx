@@ -40,7 +40,7 @@ describe('RequestableResults', () => {
 
     expect(screen.getByRole('heading', { name: 'Available to request' })).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /Dune2021/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Dune, 2021/ }));
 
     expect(onAsk).toHaveBeenCalledWith('film:438631');
   });

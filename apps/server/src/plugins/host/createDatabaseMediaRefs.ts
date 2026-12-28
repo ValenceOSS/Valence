@@ -1,3 +1,6 @@
+import { namedExactly } from '@ValenceServer/library/namedExactly';
+import { searchRankOf } from '@ValenceCore/functions/searchRankOf';
+import { answersSearch } from '@ValenceServer/library/answersSearch';
 import { bookHasSomethingStillThere } from '@ValenceServer/visibility/bookHasSomethingStillThere';
 import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalError';
 import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
@@ -25,8 +28,6 @@ import {
   series,
 } from '#dialect/Schema';
 import { AUDIOBOOK_FORMATS } from '@ValenceContracts/schemas/Book';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
 import { isTheTrackNamed } from '@ValenceServer/music/isTheTrackNamed';
 import type { MediaDetails, MediaRef } from '@ValenceSDK/host/ValenceHost';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
@@ -48,7 +49,7 @@ const EVERY_KIND: readonly MediaRef['kind'][] = [
 
 const PageMarkSchema = z.tuple([z.string(), z.string(), z.string()]);
 
-type Page = { limit: number; after: { title: string; id: string } | null };
+type Page = { limit: number; after: { title: string; id: string } | null; first?: SQL[] };
 
 const FIRST_FEW: Page = { limit: MOST_FOUND, after: null };
 
@@ -300,7 +301,7 @@ const createDatabaseMediaRefs = (
           pastMark(mediaItem.title, mediaItem.id, page.after),
         ),
       )
-      .orderBy(asc(mediaItem.title), asc(mediaItem.id))
+      .orderBy(...(page.first ?? []), asc(mediaItem.title), asc(mediaItem.id))
       .limit(page.limit);
 
     return withCredits(rows.flatMap((row) => asItemRef(row) ?? []));
@@ -321,7 +322,7 @@ const createDatabaseMediaRefs = (
       })
       .from(series)
       .where(and(where, seriesInSight(viewer), pastMark(series.title, series.id, page.after)))
-      .orderBy(asc(series.title), asc(series.id))
+      .orderBy(...(page.first ?? []), asc(series.title), asc(series.id))
       .limit(page.limit);
 
     return rows.map((row) => ({
@@ -358,7 +359,7 @@ const createDatabaseMediaRefs = (
       .where(
         and(where, artistInSight(viewer), pastMark(musicArtist.name, musicArtist.id, page.after)),
       )
-      .orderBy(asc(musicArtist.name), asc(musicArtist.id))
+      .orderBy(...(page.first ?? []), asc(musicArtist.name), asc(musicArtist.id))
       .limit(page.limit);
 
     return rows.map((row) => ({
@@ -394,7 +395,7 @@ const createDatabaseMediaRefs = (
       .where(
         and(where, albumInSight(viewer), pastMark(musicAlbum.title, musicAlbum.id, page.after)),
       )
-      .orderBy(asc(musicAlbum.title), asc(musicAlbum.id))
+      .orderBy(...(page.first ?? []), asc(musicAlbum.title), asc(musicAlbum.id))
       .limit(page.limit);
 
     return rows.map((row) => ({
@@ -421,7 +422,7 @@ const createDatabaseMediaRefs = (
       .select({ id: book.id, title: book.title, year: book.year })
       .from(book)
       .where(and(where, bookInSight(viewer), pastMark(book.title, book.id, page.after)))
-      .orderBy(asc(book.title), asc(book.id))
+      .orderBy(...(page.first ?? []), asc(book.title), asc(book.id))
       .limit(page.limit);
 
     if (rows.length === 0) {
@@ -744,33 +745,66 @@ const createDatabaseMediaRefs = (
     },
     search: async (query, kinds, viewer) => {
       const wanted: readonly MediaRef['kind'][] = kinds.length === 0 ? EVERY_KIND : kinds;
-      const pattern = `%${likeLiterally(query)}%`;
       const itemKinds = libraryKindsFor(wanted);
+      /**
+       * The first few of one kind, those called exactly what was asked for ahead of the rest.
+       *
+       * @param copy - The copy of the name kept for searching.
+       * @param shown - The name.
+       * @returns The page to read.
+       */
+      const exactFirst = (copy: AnyColumn, shown: AnyColumn): Page => ({
+        ...FIRST_FEW,
+        first: [asc(sql`case when ${namedExactly(query, { copy, shown })} then 0 else 1 end`)],
+      });
       const found = await Promise.all([
         itemKinds.length === 0
           ? Promise.resolve([])
           : items(
               and(
                 inArray(library.kind, itemKinds),
-                containsInsensitively(mediaItem.title, pattern),
+                answersSearch(query, { copies: [mediaItem.searchTitle], shown: [mediaItem.title] }),
               ),
               viewer,
+              false,
+              exactFirst(mediaItem.searchTitle, mediaItem.title),
             ),
         wanted.includes('series')
-          ? seriesRefs(containsInsensitively(series.title, pattern), viewer)
+          ? seriesRefs(
+              answersSearch(query, { copies: [series.searchTitle], shown: [series.title] }),
+              viewer,
+              exactFirst(series.searchTitle, series.title),
+            )
           : Promise.resolve([]),
         wanted.includes('artist')
-          ? artistRefs(containsInsensitively(musicArtist.name, pattern), viewer)
+          ? artistRefs(
+              answersSearch(query, { copies: [musicArtist.searchName], shown: [musicArtist.name] }),
+              viewer,
+              exactFirst(musicArtist.searchName, musicArtist.name),
+            )
           : Promise.resolve([]),
         wanted.includes('album')
-          ? albumRefs(containsInsensitively(musicAlbum.title, pattern), viewer)
+          ? albumRefs(
+              answersSearch(query, { copies: [musicAlbum.searchTitle], shown: [musicAlbum.title] }),
+              viewer,
+              exactFirst(musicAlbum.searchTitle, musicAlbum.title),
+            )
           : Promise.resolve([]),
         wanted.includes('book')
-          ? bookRefs(containsInsensitively(book.title, pattern), viewer)
+          ? bookRefs(
+              answersSearch(query, { copies: [book.searchTitle], shown: [book.title] }),
+              viewer,
+              exactFirst(book.searchTitle, book.title),
+            )
           : Promise.resolve([]),
       ]);
 
-      return found.flat().slice(0, MOST_FOUND);
+      return found
+        .flat()
+        .map((ref) => ({ ref, isExact: searchRankOf([ref.title], query) === 0 }))
+        .sort((left, right) => Number(right.isExact) - Number(left.isExact))
+        .slice(0, MOST_FOUND)
+        .map(({ ref }) => ref);
     },
     findByExternalId: async (source, id, viewer) => {
       switch (source) {

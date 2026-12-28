@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { PlaylistCover } from './PlaylistCover';
 
@@ -28,6 +28,21 @@ describe('PlaylistCover', () => {
 
     expect(cover(container)).toHaveLength(0);
     expect(screen.getByText('CH')).toBeInTheDocument();
+  });
+
+  it('draws the initials in place of a cover that will not load', () => {
+    const { container } = render(
+      <PlaylistCover name="Sunday morning" albumIds={[]} artwork="https://covers.test/gone.png" />,
+    );
+    const [image] = cover(container);
+
+    expect(image).toBeDefined();
+
+    if (image !== undefined) {
+      fireEvent.error(image);
+    }
+
+    expect(cover(container)).toHaveLength(0);
   });
 
   it('sets a display name so devtools can identify it', () => {

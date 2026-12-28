@@ -2,19 +2,15 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
-import { notify } from '@ValenceUI/notify';
 import { ForgetProfileButton } from './ForgetProfileButton';
-import type * as Notify from '@ValenceUI/notify';
 
 const removeProfile = vi.hoisted(() => vi.fn<(profileId: string) => Promise<boolean>>());
 
 vi.mock('@ValenceClient/profiles/fetchProfiles', () => ({ removeProfile }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
+const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-  return { ...original, notify: { ...original.notify, failed: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 
 const SAM = aViewerProfile({ id: 'p-sam', name: 'Sam', isOwner: false });
 

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { SelectField } from '@ValenceUI/SelectField';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
 import { languageChoices } from '@ValenceClient/language/languageChoices';
@@ -23,7 +23,7 @@ const LanguageRow = ({ onKept }: LanguageRowProps) => {
   const serverLanguage = readLanguagesInUse().server;
 
   return (
-    <SettingRow
+    <ListRow
       title={say('common.language')}
       description={say('screens.accountArea.short.language')}
       info={
@@ -33,25 +33,23 @@ const LanguageRow = ({ onKept }: LanguageRowProps) => {
         />
       }
     >
-      <SelectField
-        label={say('common.language')}
-        isLabelHidden
-        size="sm"
-        options={languageChoices(
-          serverLanguage === null
-            ? undefined
-            : say('screens.accountArea.profileSettings.sameAsTheServer', {
-                language: languageName(serverLanguage),
-              }),
-        )}
-        value={profile?.language ?? SAME_AS_THE_DEVICE}
-        isDisabled={profile === null}
-        onSelect={(chosen) => {
-          keep({ language: isLanguage(chosen) ? chosen : null });
-        }}
-        className="w-56"
-      />
-    </SettingRow>
+      {profile === null ? null : (
+        <SettingChoice
+          label={say('common.language')}
+          options={languageChoices(
+            serverLanguage === null
+              ? undefined
+              : say('screens.accountArea.profileSettings.sameAsTheServer', {
+                  language: languageName(serverLanguage),
+                }),
+          )}
+          selectedId={profile.language ?? SAME_AS_THE_DEVICE}
+          onSelect={(chosen) => {
+            keep({ language: isLanguage(chosen) ? chosen : null });
+          }}
+        />
+      )}
+    </ListRow>
   );
 };
 

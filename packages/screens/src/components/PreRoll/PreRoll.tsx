@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { VideoSurface } from '@ValenceUI/VideoSurface';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { VideoSurface } from '@ValenceLabs/core/components/VideoSurface/VideoSurface';
 import type { PreRollProps } from './PreRoll.types';
 import { say } from '@ValenceI18n/say';
 

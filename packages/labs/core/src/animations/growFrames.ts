@@ -31,10 +31,10 @@ const growFrames = (el: HTMLElement, trigger: HTMLElement): Keyframe[] => {
           b: r.bottom,
         }
       : {
-          l: cx - r.width * 0.3,
-          r: cx + r.width * 0.3,
-          t: cy - r.height * 0.3,
-          b: cy + r.height * 0.3,
+          l: vertical ? cx - r.width * 0.3 : side === 'right' ? r.right : r.left,
+          r: vertical ? cx + r.width * 0.3 : side === 'right' ? r.right : r.left,
+          t: vertical ? (side === 'bottom' ? r.bottom : r.top) : cy - r.height * 0.3,
+          b: vertical ? (side === 'bottom' ? r.bottom : r.top) : cy + r.height * 0.3,
         };
   const frame = (pw: number, ph: number, rr: number, scale: number, offset: number): Keyframe => {
     const L = lerp(s.l, m.left, pw);
@@ -66,7 +66,9 @@ const growFrames = (el: HTMLElement, trigger: HTMLElement): Keyframe[] => {
   };
   el.style.setProperty(
     'transform-origin',
-    nested && !vertical ? `${edge - m.left}px ${cy - m.top}px` : `${cx - m.left}px ${cy - m.top}px`,
+    nested && !vertical
+      ? `${edge - m.left}px ${cy - m.top}px`
+      : `${(s.l + s.r) / 2 - m.left}px ${(s.t + s.b) / 2 - m.top}px`,
   );
   const half = (rad + cornerOf(el)) / 2;
   const mid = vertical ? frame(0.7, 0.35, half, 0.97, 0.3) : frame(0.35, 0.7, half, 0.97, 0.3);

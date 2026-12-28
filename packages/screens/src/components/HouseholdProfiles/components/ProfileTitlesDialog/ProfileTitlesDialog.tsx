@@ -1,10 +1,11 @@
 import { ArrowLeft as ArrowLeftIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { ProfileTitles } from './components/ProfileTitles/ProfileTitles';
 import type { ProfileTitlesDialogProps } from './ProfileTitlesDialog.types';
 import { say } from '@ValenceI18n/say';
@@ -36,37 +37,54 @@ const ProfileTitlesDialog = ({
   );
 
   return (
-    <DialogCompanion label={title} isOpen={profile !== null} onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        icon={
-          <Button variant="ghost" size="sm" isIconOnly label={say('common.back')} onClick={onClose}>
-            <Icon of={ArrowLeftIcon} size={16} />
-          </Button>
+    <Dialog
+      label={title}
+      open={profile !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
         }
-        title={title}
-        detail={say(
-          isBlocking
-            ? 'screens.householdProfiles.nameCannotWatchThese'
-            : 'screens.householdProfiles.nameCanWatchThese',
-          { name },
-        )}
-        isDetailWrapped
-      />
+      }}
+    >
+      <DialogHeader
+        compact
+        actions={
+          <Button
+            variant="ghost"
+            size="sm"
+            icon={ArrowLeftIcon}
+            label={say('common.back')}
+            tooltip={false}
+            onClick={onClose}
+          />
+        }
+      >
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {say(
+            isBlocking
+              ? 'screens.householdProfiles.nameCannotWatchThese'
+              : 'screens.householdProfiles.nameCanWatchThese',
+            { name },
+          )}
+        </DialogSubtitle>
+      </DialogHeader>
 
       {profile === null ? null : (
-        <DialogContent className="flex flex-col gap-4">
-          <ProfileTitles
-            profile={profile}
-            {...(accountId === undefined ? {} : { accountId })}
-            effect={effect}
-            {...(onChanging === undefined ? {} : { onChanging })}
-          />
+        <DialogContent>
+          <div className="flex flex-col gap-4">
+            <ProfileTitles
+              profile={profile}
+              {...(accountId === undefined ? {} : { accountId })}
+              effect={effect}
+              {...(onChanging === undefined ? {} : { onChanging })}
+            />
+          </div>
         </DialogContent>
       )}
 
       <DialogFooter dismiss={{ label: say('common.done'), onChoose: onClose }} />
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

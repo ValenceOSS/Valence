@@ -17,6 +17,7 @@ import { readSearchResults } from '@ValenceRequests/cardigann/readSearchResults'
 import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
 import { renderTemplate } from '@ValenceRequests/cardigann/renderTemplate';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
+import { pauseAskedFor } from '@ValenceRequests/indexers/pauseAskedFor';
 import type { Release, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
 import type {
   CardigannDefinition,
@@ -141,7 +142,7 @@ const createCardigannIndexer = ({
       await wait();
     }
 
-    return client.send(request, {
+    const response = await client.send(request, {
       session,
       encoding: definition.encoding,
       timeoutSeconds,
@@ -150,6 +151,18 @@ const createCardigannIndexer = ({
       trustedHosts: [new URL(siteLink).host],
       isTheSite,
     });
+
+    if (response.status === 429) {
+      throw new IndexerFailure(
+        saying('requests.cardigann.cardigannIndexer.theSiteAnsweredStatus', {
+          status: response.status.toString(),
+        }),
+        null,
+        pauseAskedFor(response.retryAfter, now()),
+      );
+    }
+
+    return response;
   };
 
   const headersFor = (variables: Record<string, TemplateValue>, block: Record<string, string>) =>

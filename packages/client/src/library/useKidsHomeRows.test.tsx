@@ -7,23 +7,26 @@ import type { ReactNode } from 'react';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
 
-const { acrossMock, showMock, collectionsMock, collectionMock, upNextMock } = vi.hoisted(() => ({
-  acrossMock:
-    vi.fn<
-      (
-        libraryIds: readonly string[],
-        options: { kind?: 'films' | 'shows'; ids?: string[] },
-        isCounted?: boolean,
-      ) => Promise<{ items: MediaSummary[]; total: number }>
-    >(),
-  showMock: vi.fn(),
-  collectionsMock: vi.fn(),
-  collectionMock: vi.fn(),
-  upNextMock: vi.fn(),
-}));
+const { acrossMock, showMock, collectionsMock, collectionMock, upNextMock, pluginRowsMock } =
+  vi.hoisted(() => ({
+    acrossMock:
+      vi.fn<
+        (
+          libraryIds: readonly string[],
+          options: { kind?: 'films' | 'shows'; ids?: string[] },
+          isCounted?: boolean,
+        ) => Promise<{ items: MediaSummary[]; total: number }>
+      >(),
+    showMock: vi.fn(),
+    collectionsMock: vi.fn(),
+    collectionMock: vi.fn(),
+    upNextMock: vi.fn(),
+    pluginRowsMock: vi.fn(),
+  }));
 
 vi.mock('@ValenceClient/about/useServerHas', () => ({
-  useServerHas: (feature: string) => feature === 'library.upNext',
+  useServerHas: (feature: string) =>
+    feature === 'library.upNext' || feature === 'profiles.childPlugins',
 }));
 vi.mock('@ValenceClient/library/fetchLibrary', () => ({
   fetchItemsAcross: acrossMock,
@@ -41,6 +44,9 @@ vi.mock('@ValenceClient/collections/fetchCollections', () => ({
   fetchCollection: collectionMock,
 }));
 vi.mock('@ValenceClient/library/fetchUpNext', () => ({ fetchUpNext: upNextMock }));
+vi.mock('@ValenceClient/plugins/fetchPluginHomeRows', () => ({
+  fetchPluginHomeRows: pluginRowsMock,
+}));
 
 const VIEWER = 'kid-1';
 
@@ -127,6 +133,8 @@ beforeEach(() => {
   });
   upNextMock.mockReset();
   upNextMock.mockResolvedValue([]);
+  pluginRowsMock.mockReset();
+  pluginRowsMock.mockResolvedValue({ rows: [] });
 });
 
 describe('useKidsHomeRows', () => {
@@ -235,5 +243,27 @@ describe('useKidsHomeRows', () => {
     });
 
     expect(result.current.rails.map((rail) => rail.id)).toEqual(['collection:dinos']);
+  });
+
+  it('ends with the rows of the plugins that may serve them', async () => {
+    pluginRowsMock.mockResolvedValue({
+      rows: [
+        {
+          pluginId: 'gentle',
+          pluginName: 'Gentle picks',
+          rowId: 'calm',
+          title: 'Calm',
+          items: films('calm', 1),
+        },
+      ],
+    });
+
+    const { result } = renderHook(() => useKidsHomeRows(VIEWER, [LIBRARY], new Map(), true, true), {
+      wrapper: inACache,
+    });
+
+    await waitFor(() => {
+      expect(result.current.rails.at(-1)?.id).toBe('plugin:gentle:calm');
+    });
   });
 });

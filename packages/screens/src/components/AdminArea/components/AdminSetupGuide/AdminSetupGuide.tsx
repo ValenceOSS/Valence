@@ -1,8 +1,8 @@
 import { Check as CheckIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Card } from '@ValenceUI/Card';
-import { Icon } from '@ValenceUI/Icon';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { ReactNode } from 'react';
 import type { AdminSetupGuideProps } from './AdminSetupGuide.types';
 import { say } from '@ValenceI18n/say';
@@ -53,7 +53,7 @@ const AdminSetupGuide = ({
       detail: say('screens.adminArea.adminSetupGuide.aLibraryIsAFolderOf'),
       isDone: hasLibrary,
       actions: (
-        <Button variant="glossy" size="sm" onClick={onAddLibrary}>
+        <Button variant="primary" size="sm" onClick={onAddLibrary}>
           {say('common.addLibrary')}
         </Button>
       ),
@@ -90,7 +90,7 @@ const AdminSetupGuide = ({
         <Button
           variant="secondary"
           size="sm"
-          isLoading={isScanning}
+          loading={isScanning}
           disabled={!hasLibrary}
           onClick={onScanAll}
         >
@@ -104,8 +104,7 @@ const AdminSetupGuide = ({
 
   return (
     <Card
-      as="section"
-      aria-label={say('screens.setupWizard.setUpValence')}
+      label={say('screens.setupWizard.setUpValence')}
       padding="md"
       className="flex flex-col gap-4"
     >
@@ -114,7 +113,7 @@ const AdminSetupGuide = ({
           <h2 className="text-base font-semibold text-text">
             {say('screens.setupWizard.setUpValence')}
           </h2>
-          <p className="text-sm text-text-muted">
+          <p className="text-sm text-muted">
             {say('screens.adminArea.adminSetupGuide.threeStepsAndYourMediaIs')}
           </p>
         </div>
@@ -130,14 +129,12 @@ const AdminSetupGuide = ({
             key={step.id}
             aria-current={step.id === next ? 'step' : undefined}
             className={`flex flex-col gap-3 rounded-lg border p-3 sm:flex-row sm:items-center ${
-              step.id === next
-                ? 'border-[var(--surface-divider)] bg-[var(--surface-hover)]'
-                : 'border-transparent'
+              step.id === next ? 'border-line bg-wash' : 'border-transparent'
             }`}
           >
             <span
               className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
-                step.isDone ? 'bg-success/15 text-success' : 'bg-surface-raised text-text-muted'
+                step.isDone ? 'bg-success/15 text-success' : 'bg-raised text-muted'
               }`}
             >
               {step.isDone ? <Icon of={CheckIcon} size={14} /> : (index + 1).toString()}
@@ -153,7 +150,7 @@ const AdminSetupGuide = ({
                 ) : null}
               </span>
 
-              <span className="text-sm text-text-muted">{step.detail}</span>
+              <span className="text-sm text-muted">{step.detail}</span>
             </div>
 
             {step.isDone ? null : (

@@ -85,7 +85,7 @@ describe('TrackList', () => {
       fireEvent.pointerMove(row);
     }
 
-    expect(document.querySelector('.bg-\\[var\\(--surface-hover\\)\\]')).toBeInTheDocument();
+    expect(document.querySelector('.bg-wash[data-on]')).toBeInTheDocument();
   });
 
   it('lists every song, named for anybody not looking at it', () => {

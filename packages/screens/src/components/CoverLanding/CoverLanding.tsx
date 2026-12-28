@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { landCover, leaveCover, useCoverFlight } from '@ValenceScreens/music/coverFlight';
 import type { CoverLandingProps } from './CoverLanding.types';
 

@@ -1,6 +1,8 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
+import { useRef, useState } from 'react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { OtpInput } from '@ValenceLabs/core/components/OtpInput/OtpInput';
 import { verifyBackupCode, verifyTotp } from '@ValenceClient/session/auth';
 import type { ChallengeMode, TwoFactorChallengeProps } from './TwoFactorChallenge.types';
 import { say } from '@ValenceI18n/say';
@@ -18,11 +20,17 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isChecking = useRef(false);
+  const hasPassed = useRef(false);
 
   const isTotp = mode === 'totp';
 
-  const submit = async () => {
-    const trimmed = code.trim();
+  const submit = async (entered = code) => {
+    const trimmed = entered.trim();
+
+    if (isChecking.current || hasPassed.current) {
+      return;
+    }
 
     if (trimmed.length === 0) {
       setError(
@@ -44,6 +52,7 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
 
     setError(null);
     setIsSubmitting(true);
+    isChecking.current = true;
 
     try {
       const accepted = isTotp ? await verifyTotp(trimmed) : await verifyBackupCode(trimmed);
@@ -56,10 +65,12 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
         return;
       }
 
+      hasPassed.current = true;
       onVerified();
     } catch {
       setError(say('common.couldNotReachTheServerCheck'));
     } finally {
+      isChecking.current = false;
       setIsSubmitting(false);
     }
   };
@@ -67,45 +78,75 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
   return (
     <form
       noValidate
-      className="flex w-full flex-col gap-4"
+      className="flex w-full flex-col items-start gap-4"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
       }}
     >
-      <p className="text-center text-sm text-text-muted">
+      <p className="text-sm text-muted">
         {isTotp
           ? say('common.enterTheCurrentCodeFromYour')
           : say('common.enterOneOfTheBackupCodes')}
       </p>
 
-      <TextField
+      <Field
         label={isTotp ? say('common.authenticatorCode') : say('common.backupCode')}
-        value={code}
-        onValueChange={setCode}
-        autoComplete="one-time-code"
-        placeholder={isTotp ? '123456' : ''}
-        size="lg"
-
+        hideLabel
+        className="w-full"
         {...(error === null ? {} : { error })}
-      />
-
-      <Button type="submit" variant="glossy" size="lg" isLoading={isSubmitting}>
-        {say('screens.twoFactorChallenge.verify')}
-      </Button>
-
-      <Button
-        type="button"
-        variant="ghost"
-        size="sm"
-        onClick={() => {
-          setMode(isTotp ? 'backup' : 'totp');
-          setCode('');
-          setError(null);
-        }}
       >
-        {isTotp ? say('common.useABackupCodeInstead') : say('common.useMyAuthenticatorAppInstead')}
-      </Button>
+        {isTotp ? (
+          <OtpInput
+            length={TOTP_LENGTH}
+            size="lg"
+            autoFocus
+            value={code}
+            onValueChange={(typed) => {
+              setCode(typed);
+              setError(null);
+            }}
+            onComplete={(typed) => {
+              void submit(typed);
+            }}
+            autoComplete="one-time-code"
+          />
+        ) : (
+          <Input
+            size="lg"
+            shape="pill"
+            autoFocus
+            value={code}
+            onValueChange={(typed) => {
+              setCode(typed);
+              setError(null);
+            }}
+            autoComplete="one-time-code"
+            placeholder={say('common.backupCode')}
+          />
+        )}
+      </Field>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="submit" variant="primary" shape="pill" morph={false} loading={isSubmitting}>
+          {say('screens.twoFactorChallenge.verify')}
+        </Button>
+
+        <Button
+          type="button"
+          variant="ghost"
+          morph={false}
+          onClick={() => {
+            setMode(isTotp ? 'backup' : 'totp');
+            setCode('');
+            setError(null);
+          }}
+        >
+          {isTotp
+            ? say('common.useABackupCodeInstead')
+            : say('common.useMyAuthenticatorAppInstead')}
+        </Button>
+      </div>
     </form>
   );
 };

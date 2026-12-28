@@ -1,13 +1,16 @@
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { MonitorSmartphone as DevicesIcon } from '@keyline-icons/react';
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { ScrollFade } from '@ValenceUI/ScrollFade';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { LogOut as LogOutFilledIcon } from '@keyline-icons/react/fill';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { DeviceRow } from './components/DeviceRow/DeviceRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import {
   endDevice,
   endOtherDevices,
@@ -21,7 +24,8 @@ import {
 } from '@ValenceClient/admin/fetchAccountSessions';
 import type { DeviceListProps } from './DeviceList.types';
 import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { namesOfSignedInDevice } from '@ValenceClient/account/namesOfSignedInDevice';
 import { RenameDeviceDialog } from './components/RenameDeviceDialog/RenameDeviceDialog';
 import type { Device } from '@ValenceClient/account/fetchDevices';
@@ -109,8 +113,8 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       {here.length === 0 ? null : (
-        <PanelCard title={say('common.thisDevice')} isFlush>
-          <ul>
+        <Card title={say('common.thisDevice')} padding="none">
+          <List inset>
             {here.map((device) => (
               <DeviceRow
                 key={device.id}
@@ -119,16 +123,16 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
                 onEnd={null}
               />
             ))}
-          </ul>
-        </PanelCard>
+          </List>
+        </Card>
       )}
 
-      <PanelCard
+      <Card
         className="min-h-0 flex-1"
+        padding="none"
         title={
           isAnother ? say('common.signedIn') : say('screens.accountArea.deviceList.otherDevices')
         }
-        isFlush
         actions={
           elsewhere.length === 0 || isDemo ? undefined : (
             <PanelCardAction
@@ -144,7 +148,7 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
           )
         }
       >
-        <ConfirmDialog
+        <AlertDialog
           title={say('common.signThisDeviceOut')}
           detail={
             ending === null
@@ -154,10 +158,12 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
                 })
           }
           confirmLabel={say('common.signItOut')}
-          isDestructive
-          isOpen={ending !== null}
-          onClose={() => {
-            setEnding(null);
+          destructive
+          open={ending !== null}
+          onOpenChange={(open) => {
+            if (!open) {
+              setEnding(null);
+            }
           }}
           onConfirm={() => {
             const device = ending;
@@ -173,13 +179,13 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
                 }
 
                 if (why === null) {
-                  notify.worked(
+                  worked(
                     say('screens.accountsPanel.accountDevices.nameIsSignedOut', {
                       name: namesOfSignedInDevice(device).device,
                     }),
                   );
                 } else {
-                  notify.failed(why);
+                  failed(why);
                 }
 
                 read();
@@ -201,14 +207,14 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
             }
 
             if (!(await renameDevice(renaming.id, name))) {
-              notify.failed(say('screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed'));
+              failed(say('screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed'));
             }
 
             read();
           }}
         />
 
-        <ConfirmDialog
+        <AlertDialog
           title={
             isAnother
               ? say('screens.adminArea.accountsPanel.signThisAccountOutEverywhere')
@@ -223,11 +229,13 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
                 )
           }
           confirmLabel={say('common.signThemOut')}
-          isDestructive
-          isBusy={isWorking}
-          isOpen={isEndingRest}
-          onClose={() => {
-            setIsEndingRest(false);
+          destructive
+          busy={isWorking}
+          open={isEndingRest}
+          onOpenChange={(open) => {
+            if (!open) {
+              setIsEndingRest(false);
+            }
           }}
           onConfirm={() => {
             setIsWorking(true);
@@ -238,9 +246,9 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
 
               if (isAnother) {
                 if (why === null) {
-                  notify.worked(say('screens.adminArea.accountsPanel.signedThemOutEverywhere'));
+                  worked(say('screens.adminArea.accountsPanel.signedThemOutEverywhere'));
                 } else {
-                  notify.failed(why);
+                  failed(why);
                 }
               }
 
@@ -250,20 +258,20 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
         />
 
         {devices === null && hasFailed ? (
-          <CouldNotRead
-            said={
+          <ErrorState
+            title={
               isAnother
                 ? say(
                     'screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead',
                   )
                 : say('screens.accountArea.deviceList.yourDevicesCouldNotBeRead')
             }
-            isTryingAgain={isReading}
+            tryingAgain={isReading}
             onTryAgain={read}
           />
         ) : devices === null ? (
           <Spinner
-            isCentered
+            center="area"
             label={
               isAnother
                 ? say('screens.accountsPanel.accountDevices.readingThisAccountsDevices')
@@ -272,19 +280,20 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
             size="sm"
           />
         ) : elsewhere.length === 0 ? (
-          <p className="px-4 py-6 text-center text-sm text-text-muted">
-            {isAnother
-              ? say('screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn')
-              : devices.length === 0
-                ? say('screens.accountArea.deviceList.nothingIsSignedInWhichCannot')
-                : say('screens.accountArea.deviceList.signedInNowhereElse')}
-          </p>
+          <EmptyState
+            icon={DevicesIcon}
+            title={
+              isAnother
+                ? say('screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn')
+                : devices.length === 0
+                  ? say('screens.accountArea.deviceList.nothingIsSignedInWhichCannot')
+                  : say('screens.accountArea.deviceList.signedInNowhereElse')
+            }
+            size="compact"
+          />
         ) : (
-          <ScrollFade className="flex-1 rounded-none">
-            <ul
-              aria-label={say('screens.accountArea.deviceList.whereYouAreSignedIn')}
-              className="flex flex-col divide-y divide-[var(--surface-line)]"
-            >
+          <ScrollArea fade={24} className="min-h-0 flex-1">
+            <List inset>
               {elsewhere.map((device) => (
                 <DeviceRow
                   key={device.id}
@@ -293,10 +302,10 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
                   onEnd={isDemo ? null : setEnding}
                 />
               ))}
-            </ul>
-          </ScrollFade>
+            </List>
+          </ScrollArea>
         )}
-      </PanelCard>
+      </Card>
     </div>
   );
 };

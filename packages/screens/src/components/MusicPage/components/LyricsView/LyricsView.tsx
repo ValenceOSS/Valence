@@ -1,6 +1,6 @@
 import { Mic as MicIcon, MusicNote as MusicNoteIcon } from '@keyline-icons/react';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { CoverGlow } from '@ValenceScreens/components/CoverGlow/CoverGlow';
 import { LyricLines } from '@ValenceScreens/components/LyricLines/LyricLines';
@@ -26,11 +26,11 @@ const LyricsView = () => {
 
   if (shown === null) {
     return (
-      <NothingHere
-        of={MusicNoteIcon}
+      <EmptyState
+        icon={MusicNoteIcon}
         title={say('common.nothingIsPlaying')}
         detail={say('common.playASongToFollowIts')}
-        fills
+        size="page"
       />
     );
   }
@@ -46,7 +46,7 @@ const LyricsView = () => {
   }
 
   if (lyrics === null || lyrics.lines.length === 0) {
-    return <NothingHere of={MicIcon} title={say('common.noLyricsFound')} fills />;
+    return <EmptyState icon={MicIcon} title={say('common.noLyricsFound')} size="page" />;
   }
 
   return (

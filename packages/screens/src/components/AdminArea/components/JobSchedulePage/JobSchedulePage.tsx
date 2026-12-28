@@ -1,7 +1,6 @@
-import { Icon } from '@ValenceUI/Icon';
 import { Plus as PlusIcon, X as XIcon } from '@keyline-icons/react/fill';
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { AddTriggerDialog } from '@ValenceScreens/components/AdminArea/components/AddTriggerDialog/AddTriggerDialog';
 import { describeTrigger } from '@ValenceClient/admin/describeTrigger';
 import { describeTriggerInZone } from '@ValenceClient/admin/describeTriggerInZone';
@@ -33,7 +32,7 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-xs font-medium text-text-muted">
+          <h3 className="text-xs font-medium text-muted">
             {say('screens.adminArea.jobSchedulePage.triggers')}
           </h3>
 
@@ -43,14 +42,14 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
             onClick={() => {
               setIsAdding(true);
             }}
+            icon={PlusIcon}
           >
-            <Icon of={PlusIcon} size={16} />
             {say('common.addTrigger')}
           </Button>
         </div>
 
         {timezone === null ? null : (
-          <p className="text-xs text-text-muted">
+          <p className="text-xs text-muted">
             {timezone === viewerZone
               ? say('screens.adminArea.jobSchedulePage.timesAreTimezoneTheSameClock', { timezone })
               : say('screens.adminArea.jobSchedulePage.timesAreTimezoneYouAreReading', {
@@ -61,11 +60,11 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
         )}
 
         {triggers.length === 0 ? (
-          <p className="rounded-lg border border-[var(--surface-line)] px-4 py-3 text-sm text-text-muted">
+          <p className="rounded-lg border border-line px-4 py-3 text-sm text-muted">
             {say('screens.adminArea.jobSchedulePage.noTriggersThisOnlyRunsWhen')}
           </p>
         ) : (
-          <ul className="flex flex-col divide-y divide-[var(--surface-line)] overflow-hidden rounded-lg border border-[var(--surface-line)]">
+          <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-lg border border-line">
             {triggers.map((entry) => {
               const elsewhere =
                 timezone === null
@@ -83,7 +82,7 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
                     <span className="text-sm text-text">{describeTrigger(entry.trigger)}</span>
 
                     {elsewhere === null ? null : (
-                      <span className="text-xs text-text-muted">{elsewhere}</span>
+                      <span className="text-xs text-muted">{elsewhere}</span>
                     )}
                   </span>
 
@@ -96,9 +95,8 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
                     onClick={() => {
                       onRemove(entry.id);
                     }}
-                  >
-                    <Icon of={XIcon} size={16} />
-                  </Button>
+                    icon={XIcon}
+                  ></Button>
                 </li>
               );
             })}

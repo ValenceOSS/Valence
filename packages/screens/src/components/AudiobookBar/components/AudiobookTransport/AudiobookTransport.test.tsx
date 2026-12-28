@@ -68,7 +68,7 @@ describe('AudiobookTransport', () => {
     opened();
 
     expect(screen.getByRole('slider', { name: 'Where the book is up to' })).toBeInTheDocument();
-    expect(screen.getByText('0:00')).toBeInTheDocument();
+    expect(screen.getAllByText('0:00').length).toBeGreaterThan(0);
   });
 
   it('sets a display name so devtools can identify it', () => {

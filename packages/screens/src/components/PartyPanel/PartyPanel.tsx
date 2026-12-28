@@ -37,7 +37,8 @@ import { PartyChat } from '@ValenceScreens/components/PartyChat/PartyChat';
 import { whereTheRoomIs } from '@ValenceCore/functions/whereTheRoomIs';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { TOGETHER_WITHIN_SECONDS } from '@ValenceCore/functions/whoIsHoldingUp';
-import { PROFILE_COLOURS, profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
+import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
+import { pictureOfProfile } from '@ValenceScreens/profiles/pictureOfProfile';
 import { describeDrift } from '@ValenceClient/party/describeDrift';
 import { ROLE_NAMES } from '@ValenceClient/party/ROLE_NAMES';
 import { PARTY_WORDS } from '@ValenceClient/party/PARTY_WORDS';
@@ -119,15 +120,6 @@ const describeTogetherness = (
  * @param person - Their profile, where this server has one.
  * @returns The address, or null.
  */
-const pictureOf = (person: Askable | undefined) =>
-  person?.updatedAt === undefined || person.avatar === undefined || person.avatar.kind === 'initial'
-    ? null
-    : profileAvatarUrl({
-        id: person.id,
-        updatedAt: person.updatedAt,
-        pictureUrl: person.pictureUrl,
-      });
-
 /**
  * Somebody's avatar, with their profile picture and colour where this server has a profile for them,
  * and their initials otherwise, as for somebody from a linked server.
@@ -143,7 +135,7 @@ const faceOf = (name: string, person: Askable | undefined, size: AvatarSize = 's
     size={size}
     tooltip={false}
     colour={person?.colour ?? PROFILE_COLOURS[0]}
-    src={pictureOf(person)}
+    src={pictureOfProfile(person)}
   />
 );
 
@@ -447,7 +439,7 @@ const PartyPanel = ({
               id: member.connectionId,
               atSeconds: whereTheRoomIs(member, atMs),
               name: member.name,
-              picture: pictureOf(person),
+              picture: pictureOfProfile(person),
               colour: person?.colour ?? PROFILE_COLOURS[0],
               label:
                 drift === null

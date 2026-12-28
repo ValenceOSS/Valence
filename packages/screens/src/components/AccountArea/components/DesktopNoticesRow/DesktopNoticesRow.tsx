@@ -1,5 +1,5 @@
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import type { DesktopNoticesRowProps } from './DesktopNoticesRow.types';
 import { say } from '@ValenceI18n/say';
 
@@ -10,17 +10,17 @@ import { say } from '@ValenceI18n/say';
  * @param onToggle - Told to turn it the other way.
  */
 const DesktopNoticesRow = ({ isOn, onToggle }: DesktopNoticesRowProps) => (
-  <SettingRow
+  <ListRow
     title={say('screens.accountArea.profileSettings.desktopNotifications')}
     description={say('screens.accountArea.profileSettings.showsANoticeOnThisComputer')}
   >
     <Switch
       label={say('screens.accountArea.profileSettings.desktopNotifications')}
-      isLabelHidden
-      isOn={isOn}
-      onToggle={onToggle}
+      hideLabel
+      checked={isOn}
+      onCheckedChange={onToggle}
     />
-  </SettingRow>
+  </ListRow>
 );
 
 DesktopNoticesRow.displayName = 'DesktopNoticesRow';

@@ -6,7 +6,7 @@ order: 6
 
 A plugin can offer rows for the home page, such as what is trending elsewhere or what a friend is watching. The plugin only says which titles go in a row. Valence draws the cards on the web, the phone and the television, exactly like its own rows, and labels the row with the plugin's name.
 
-Nobody sees a plugin's row until they turn it on, under **Account → Profile → Home rows from plugins** on the web or the desktop app; once on, it shows on their phone and television too. Turning a row on gives the plugin nothing else: while it fills that person's row it may read the library as them, and nothing more, and it doesn't count as using the plugin.
+A [child profile](/plugins/manifest#child-profiles) sees every row of a plugin that is suitable for children, unless a parent turned the plugin off for them. Nobody else sees a plugin's row until they turn it on, under **Account → Profile → Home rows from plugins** on the web or the desktop app; once on, it shows on their phone and television too. Turning a row on gives the plugin nothing else: while it fills that person's row it may read the library as them, and nothing more, and it doesn't count as using the plugin.
 
 ## Declare it
 
@@ -55,4 +55,4 @@ An answer is refused whole if it holds more than 40 ids, an id over 200 characte
 
 The home page never waits on a plugin. Valence draws each row from what the plugin last answered for that person, and asks again in the background once that answer is half an hour old, or as soon as somebody turns the row on. So a newly chosen row appears the next time the home page is read, and a plugin that is slow simply keeps its last row. A plugin that fails, or answers with something it may not, shows no row for that half hour, then is asked again.
 
-The handler is told the person the row is for, may read the library as them, and has the usual 30 seconds. Valence asks one plugin for one row at a time.
+The handler is told the person the row is for and whether that `isChild`, may read the library as them, and has the usual 30 seconds. Valence asks one plugin for one row at a time.

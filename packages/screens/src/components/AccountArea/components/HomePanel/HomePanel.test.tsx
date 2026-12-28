@@ -44,7 +44,7 @@ const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
 vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: serverHas }));
 vi.mock('@ValenceClient/library/useStockedKinds', () => ({ useStockedKinds: stocked }));
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 vi.mock('@ValenceClient/home/useHomePreferences', () => ({ useHomePreferences: () => home }));
 vi.mock('@ValenceClient/library/fetchLibrary', () => ({ fetchLibraries }));
 vi.mock('@ValenceClient/library/fetchFacets', () => ({ fetchFacets }));
@@ -159,7 +159,7 @@ describe('HomePanel', () => {
 
     const { unmount } = renderInAShell(<HomePanel />);
 
-    expect(await screen.findByRole('button', { name: 'Genres to leave off' })).toHaveTextContent(
+    expect(await screen.findByRole('combobox', { name: 'Genres to leave off' })).toHaveTextContent(
       'Animation',
     );
 
@@ -167,7 +167,7 @@ describe('HomePanel', () => {
     home.preferences = { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] };
     renderInAShell(<HomePanel />);
 
-    expect(await screen.findByRole('button', { name: 'Genres to leave off' })).toHaveTextContent(
+    expect(await screen.findByRole('combobox', { name: 'Genres to leave off' })).toHaveTextContent(
       'None',
     );
   });
@@ -177,8 +177,8 @@ describe('HomePanel', () => {
 
     renderInAShell(<HomePanel />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Genres to leave off' }));
-    await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Drama' }));
+    await userEvent.click(await screen.findByRole('combobox', { name: 'Genres to leave off' }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Drama' }));
 
     expect(lastChange()).toEqual({ leftOutGenres: ['Drama'] });
   });
@@ -228,7 +228,7 @@ describe('HomePanel', () => {
 
     renderInAShell(<HomePanel />);
 
-    await screen.findByRole('button', { name: 'Genres to leave off' });
+    await screen.findByRole('combobox', { name: 'Genres to leave off' });
 
     expect(screen.queryByRole('switch', { name: 'Show Music on home' })).toBeNull();
   });

@@ -125,7 +125,7 @@ describe('PluginSettingsDialog', () => {
     );
 
     expect(screen.getByText('Create an app with the redirect address.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'example.com/apps' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^example\.com\/apps/u })).toHaveAttribute(
       'href',
       'https://example.com/apps',
     );
@@ -194,7 +194,7 @@ describe('PluginSettingsDialog', () => {
       />,
     );
 
-    expect(screen.getByText(address)).toBeInTheDocument();
+    expect(screen.getByDisplayValue(address)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Copy' }));
 
@@ -224,7 +224,7 @@ describe('PluginSettingsDialog', () => {
 
     expect(screen.getByText('Spotify changes')).toBeInTheDocument();
     expect(
-      screen.getByText(
+      screen.getByDisplayValue(
         'https://valence.test/api/plugins/anilist/hooks/spotify/abcdefghijklmnopqrstuvwxyz012345',
       ),
     ).toBeInTheDocument();

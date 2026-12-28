@@ -1,17 +1,20 @@
+import { ListGroup } from '@ValenceLabs/core/components/ListGroup/ListGroup';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import { useQuery } from '@tanstack/react-query';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Switch } from '@ValenceUI/Switch';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { ChoiceList } from '@ValenceUI/ChoiceList';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
 import { DiscordPreview } from '@ValenceScreens/components/DiscordSettings/components/DiscordPreview/DiscordPreview';
-import { DiscordLogoPreview } from '@ValenceUI/DiscordLogoPreview';
+import { DiscordLogoPreview } from '@ValenceScreens/components/DiscordSettings/components/DiscordLogoPreview/DiscordLogoPreview';
 import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
 import { theDiscordLogo } from '@ValenceClient/discord/theDiscordLogo';
 import {
@@ -124,63 +127,57 @@ const DiscordSettings = () => {
     <>
       {!isShown ? null : <DiscordPreview settings={presence} />}
 
-      <PanelCard title={say('screens.adminArea.webhookFields.discord')} isFlush>
-        <SettingList isInset>
-          <SettingRow
+      <Card title={say('screens.adminArea.webhookFields.discord')} padding="none">
+        <List inset>
+          <ListRow
             title={say('screens.accountArea.profileSettings.showWhatIAmPlayingOn')}
             description={say('screens.accountArea.profileSettings.theTitleAndTheSeriesAnd')}
           >
             <Switch
               label={say('screens.accountArea.profileSettings.showWhatIAmPlayingOn')}
-              isLabelHidden
-              isOn={isShown}
+              hideLabel
+              checked={isShown}
               disabled={profile === null}
-              onToggle={() => {
+              onCheckedChange={() => {
                 keep({ showsWhatIamWatching: !isShown });
               }}
             />
-          </SettingRow>
+          </ListRow>
 
           {!isShown ? null : (
             <>
-              <SettingRow
+              <ListRow
                 title={say('common.status')}
                 description={say(
                   'screens.discordSettings.showsValenceOrTheTitleOfWhatYoureWatching',
                 )}
               >
-                <SegmentedRow
+                <ToggleGroup
                   size="sm"
-                  tone="accent"
                   label={say('common.status')}
-                  items={STATUS_CHOICES}
                   value={presence.statusShows}
-                  onSelect={(chosen) => {
+                  onValueChange={(chosen) => {
                     change({
                       statusShows: DiscordPresenceSchema.shape.statusShows.parse(chosen),
                     });
                   }}
-                />
-              </SettingRow>
+                >
+                  {STATUS_CHOICES.map((one) => (
+                    <Toggle key={one.id} value={one.id}>
+                      {one.label}
+                    </Toggle>
+                  ))}
+                </ToggleGroup>
+              </ListRow>
 
-              <div className="flex flex-col gap-3 py-4">
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-[0.9375rem] font-semibold leading-tight text-text">
-                    {say('screens.adminArea.artworkPicker.logo')}
-                  </span>
-                  <span className="font-body text-[0.8125rem] leading-snug text-text-muted">
-                    {say('screens.discordSettings.theValenceLogoShownOnYour')}
-                  </span>
-                </div>
-
-                <ChoiceList
+              <ListGroup
+                title={say('screens.adminArea.artworkPicker.logo')}
+                description={say('screens.discordSettings.theValenceLogoShownOnYour')}
+              >
+                <RadioGroup
                   look="tiles"
                   label={say('screens.adminArea.artworkPicker.logo')}
-                  choices={logosOffered.map((choice) => ({
-                    id: choice.id,
-                    title: choice.label,
-                    picture: <DiscordLogoPreview logo={theDiscordLogo(choice, true)} />,
-                  }))}
+                  hideLabel
                   value={
                     logosOffered.find(
                       (choice) =>
@@ -188,7 +185,7 @@ const DiscordSettings = () => {
                         choice.showsDevLogo === (isADevBuild && presence.showsDevLogo),
                     )?.id ?? null
                   }
-                  onChoose={(chosen) => {
+                  onValueChange={(chosen) => {
                     const choice = logosOffered.find((one) => one.id === chosen);
 
                     if (choice !== undefined) {
@@ -199,70 +196,83 @@ const DiscordSettings = () => {
                       );
                     }
                   }}
-                />
-              </div>
+                >
+                  {logosOffered.map((choice) => (
+                    <Radio
+                      key={choice.id}
+                      value={choice.id}
+                      label={choice.label}
+                      picture={<DiscordLogoPreview logo={theDiscordLogo(choice, true)} />}
+                    />
+                  ))}
+                </RadioGroup>
+              </ListGroup>
 
-              <SettingRow
+              <ListRow
                 title={say('common.time')}
                 description={say('screens.discordSettings.countsDownTheTimeLeftOr')}
               >
-                <SegmentedRow
+                <ToggleGroup
                   size="sm"
-                  tone="accent"
                   label={say('common.time')}
-                  items={TIME_CHOICES}
                   value={presence.time}
-                  onSelect={(chosen) => {
+                  onValueChange={(chosen) => {
                     change({ time: DiscordPresenceSchema.shape.time.parse(chosen) });
                   }}
-                />
-              </SettingRow>
+                >
+                  {TIME_CHOICES.map((one) => (
+                    <Toggle key={one.id} value={one.id}>
+                      {one.label}
+                    </Toggle>
+                  ))}
+                </ToggleGroup>
+              </ListRow>
 
               {HOW_IT_LOOKS.map(({ key, title, description }) => (
-                <SettingRow key={key} title={title} description={description}>
+                <ListRow key={key} title={title} description={description}>
                   <Switch
                     label={title}
-                    isLabelHidden
-                    isOn={presence[key]}
-                    onToggle={() => {
+                    hideLabel
+                    checked={presence[key]}
+                    onCheckedChange={() => {
                       flip(key);
                     }}
                   />
-                </SettingRow>
+                </ListRow>
               ))}
             </>
           )}
-        </SettingList>
-      </PanelCard>
+        </List>
+      </Card>
 
       {!isShown ? null : (
-        <PanelCard
+        <Card
           title={say('common.whatToShow')}
-          isFlush
           actions={
             <PanelCardInfo
               label={say('common.aboutName', { name: say('common.whatToShow') })}
               detail={say('screens.discordSettings.choosesWhatCanAppearInYour')}
             />
           }
+          padding="none"
         >
-          <SettingList isInset>
+          <List inset>
             {WHAT_IS_SHOWN.filter(({ kind }) =>
               (libraries.data ?? []).some((library) => library.kind === kind),
             ).map(({ key, title, kind }) => {
               const look = libraryLookOf(kind, null);
 
               return (
-                <SettingRow
+                <ListRow
                   key={key}
                   title={title}
-                  icon={<IconTile of={look.icon} colour={look.colour} />}
+                  media={<IconTile of={look.icon} colour={look.colour} />}
                 >
                   <Switch
                     label={title}
-                    isLabelHidden
-                    isOn={key === 'sharesAnime' ? isSharingAnime : presence[key]}
-                    onToggle={() => {
+                    hideLabel
+                    checked={key === 'sharesAnime' ? isSharingAnime : presence[key]}
+                    onCheckedChange={() => {
                       if (key === 'sharesAnime') {
                         change({ sharesAnime: !isSharingAnime });
                       } else {
@@ -270,7 +280,7 @@ const DiscordSettings = () => {
                       }
                     }}
                   />
-                </SettingRow>
+                </ListRow>
               );
             })}
 
@@ -280,16 +290,16 @@ const DiscordSettings = () => {
                 const look = libraryLookOf(library.kind, library.flavour ?? null);
 
                 return (
-                  <SettingRow
+                  <ListRow
                     key={library.id}
                     title={library.name}
-                    icon={<IconTile of={look.icon} colour={look.colour} />}
+                    media={<IconTile of={look.icon} colour={look.colour} />}
                   >
                     <Switch
                       label={library.name}
-                      isLabelHidden
-                      isOn={false}
-                      onToggle={() => {
+                      hideLabel
+                      checked={false}
+                      onCheckedChange={() => {
                         change({
                           hiddenLibraryIds: presence.hiddenLibraryIds.filter(
                             (id) => id !== library.id,
@@ -297,11 +307,11 @@ const DiscordSettings = () => {
                         });
                       }}
                     />
-                  </SettingRow>
+                  </ListRow>
                 );
               })}
-          </SettingList>
-        </PanelCard>
+          </List>
+        </Card>
       )}
     </>
   );

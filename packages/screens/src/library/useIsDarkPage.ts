@@ -1,4 +1,4 @@
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
+import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
 import { useTheme } from '@ValenceClient/shell/useTheme';
 
 /**

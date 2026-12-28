@@ -122,7 +122,10 @@ describe('NotificationKinds', () => {
   it('shows the switches dimmed and fixed where what they choose among is off', async () => {
     renderInAShell(<NotificationKinds isDimmed />);
 
-    expect(await screen.findByRole('switch', { name: 'New in the library' })).toBeDisabled();
+    expect(await screen.findByRole('switch', { name: 'New in the library' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('sets a display name so devtools can identify it', () => {

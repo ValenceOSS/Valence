@@ -1,11 +1,9 @@
-import { cn } from '@ValenceUI/cn';
-import { GROUP_LABEL } from '@ValenceUI/tokens/GROUP_LABEL';
 import { HardDrive as HardDriveIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { InfoNote } from '@ValenceUI/InfoNote';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { DriveListProps } from './DriveList.types';
 import { say } from '@ValenceI18n/say';
@@ -20,7 +18,7 @@ import { say } from '@ValenceI18n/say';
  */
 const DriveList = ({ hardware, activity }: DriveListProps) => (
   <>
-    <span className={cn('block px-2.5 pb-0.5 pt-1', GROUP_LABEL)}>
+    <span className="block px-2.5 pt-1 pb-0.5 text-[13px] font-medium text-muted">
       {say('screens.adminArea.hardware.drives')}
     </span>
 
@@ -42,7 +40,7 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate font-medium text-text">{drive.model ?? drive.name}</span>
 
-              <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
+              <span className="inline-flex items-center gap-1.5 text-xs text-muted">
                 <span>{drive.name}</span>
                 {how.map((part) => (
                   <span key={part} className="inline-flex items-center gap-1.5">
@@ -56,16 +54,16 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
                 <span className="mt-1.5 flex flex-col gap-1">
                   {now.usedBytes === null || now.filesystemBytes === null ? null : (
                     <>
-                      <ProgressBar
+                      <Progress
                         label={say('screens.adminArea.hardware.usedOfSize', {
                           used: formatBytes(now.usedBytes),
                           size: formatBytes(now.filesystemBytes),
                         })}
                         value={(now.usedBytes / Math.max(now.filesystemBytes, 1)) * 100}
-                        isFull
-                        isThin
+                        full
+                        thin
                       />
-                      <span className="text-xs tabular-nums text-text-muted">
+                      <span className="text-xs tabular-nums text-muted">
                         <Sentence
                           words="screens.adminArea.hardware.usedOfSize"
                           fillings={{
@@ -77,7 +75,7 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
                     </>
                   )}
 
-                  <span className="flex gap-3 text-xs tabular-nums text-text-muted">
+                  <span className="flex gap-3 text-xs tabular-nums text-muted">
                     <Sentence
                       words="screens.adminArea.hardware.readAt"
                       fillings={{
@@ -104,7 +102,7 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
     </ul>
 
     {hardware.sataPorts === null || hardware.sataPorts.total === 0 ? null : (
-      <span className="block px-2.5 pb-1 pt-0.5 text-xs text-text-muted">
+      <span className="block px-2.5 pb-1 pt-0.5 text-xs text-muted">
         {say('screens.adminArea.hardware.freeOfSataPorts', {
           free: (hardware.sataPorts.total - hardware.sataPorts.inUse).toLocaleString(),
           total: hardware.sataPorts.total.toLocaleString(),
@@ -113,7 +111,7 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
     )}
 
     {hardware.surroundings === 'virtualMachine' ? (
-      <InfoNote>{say('screens.adminArea.hardware.insideAVirtualMachine')}</InfoNote>
+      <ListNote>{say('screens.adminArea.hardware.insideAVirtualMachine')}</ListNote>
     ) : null}
   </>
 );

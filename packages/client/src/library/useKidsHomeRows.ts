@@ -4,6 +4,8 @@ import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { streamQueries } from '@ValenceClient/query/streamQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import { pluginQueries } from '@ValenceClient/query/pluginQueries';
+import { rowsFromPlugins } from '@ValenceClient/library/rowsFromPlugins';
 import { kidsHomeRows } from '@ValenceClient/library/kidsHomeRows';
 import { favouriteShowsOf } from '@ValenceClient/library/favouriteShowsOf';
 import { carryingOn } from '@ValenceClient/library/carryingOn';
@@ -56,7 +58,7 @@ const byLatest = (left: WatchProgress, right: WatchProgress): number =>
 /**
  * Asks the server for a kids’ front page's rows and puts them together: carrying on, the
  * programmes they watch most, the collections they may see, the best programmes and films they may
- * see, with no endless rows beneath them.
+ * see, and the rows of any plugin that may serve them, with no endless rows beneath.
  *
  * @param viewerId - Whose front page it is, or null while that is not yet known, which waits to ask.
  * @param watchable - The libraries holding something to watch.
@@ -179,6 +181,12 @@ const useKidsHomeRows = (
     enabled: canAsk,
   });
 
+  const hasPluginRows = useServerHas('profiles.childPlugins');
+  const fromPlugins = useQuery({
+    ...pluginQueries.homeRows(),
+    enabled: canAsk && hasPluginRows === true,
+  });
+
   const rails = useMemo(
     () =>
       kidsHomeRows({
@@ -217,6 +225,7 @@ const useKidsHomeRows = (
         }),
         shows: [...(bestShows.data ?? NOTHING)],
         films: [...(bestFilms.data ?? NOTHING)],
+        fromPlugins: rowsFromPlugins(fromPlugins.data?.rows, watchable),
       }),
     [
       resumingIds,
@@ -231,6 +240,8 @@ const useKidsHomeRows = (
       isWatchable,
       bestShows.data,
       bestFilms.data,
+      fromPlugins.data,
+      watchable,
     ],
   );
 

@@ -6,10 +6,10 @@ import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests
 import { PodcastView } from './PodcastView';
 
 const play = vi.hoisted(() => vi.fn());
-const notify = vi.hoisted(() => ({ say: vi.fn() }));
+const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
 vi.mock('@ValenceClient/podcasts/usePlayEpisode', () => ({ usePlayEpisode: () => play }));
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 
 const SHOW = {
   key: 'itunes:1',
@@ -131,7 +131,7 @@ describe('PodcastView', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Following' }));
 
     await vi.waitFor(() => {
-      expect(notify.say).toHaveBeenCalledWith('That couldn’t be saved. Try again.');
+      expect(notify.failed).toHaveBeenCalledWith('That couldn’t be saved. Try again.');
     });
   });
 

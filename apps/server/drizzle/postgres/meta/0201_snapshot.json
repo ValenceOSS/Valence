@@ -1,5 +1,5 @@
 {
-  "id": "06eb0b7a-1cba-46c5-a345-0380e3dce857",
+  "id": "692a4882-d62e-432e-88c9-c47764f647c8",
   "prevId": "256a6ccf-2626-4476-9e77-9ea940a76f43",
   "version": "7",
   "dialect": "postgresql",
@@ -1230,18 +1230,6 @@
         },
         "matchedChapters": {
           "name": "matchedChapters",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "foundChapters": {
-          "name": "foundChapters",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "chapterEdits": {
-          "name": "chapterEdits",
           "type": "jsonb",
           "primaryKey": false,
           "notNull": false
@@ -6013,18 +6001,6 @@
         },
         "chapters": {
           "name": "chapters",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "foundChapters": {
-          "name": "foundChapters",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "chapterEdits": {
-          "name": "chapterEdits",
           "type": "jsonb",
           "primaryKey": false,
           "notNull": false
@@ -15004,6 +14980,12 @@
         },
         "avatarLook": {
           "name": "avatarLook",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "profileLook": {
+          "name": "profileLook",
           "type": "jsonb",
           "primaryKey": false,
           "notNull": false

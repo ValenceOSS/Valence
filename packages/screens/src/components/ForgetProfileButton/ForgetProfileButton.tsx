@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Bin as BinIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { removeProfile } from '@ValenceClient/profiles/fetchProfiles';
 import { say } from '@ValenceI18n/say';
 import type { ForgetProfileButtonProps } from './ForgetProfileButton.types';
@@ -25,8 +24,9 @@ const ForgetProfileButton = ({ profile, onForgotten }: ForgetProfileButtonProps)
     <Button
       variant="ghost"
       size="xs"
-      isIconOnly
-      isLoading={isForgetting}
+      shape="pill"
+      icon={BinIcon}
+      loading={isForgetting}
       label={say('common.forgetName', { name: profile.name })}
       onClick={() => {
         setIsForgetting(true);
@@ -34,7 +34,7 @@ const ForgetProfileButton = ({ profile, onForgotten }: ForgetProfileButtonProps)
           setIsForgetting(false);
 
           if (!isGone) {
-            notify.failed(say('common.thoseChangesWereNotSaved'));
+            failed(say('common.thoseChangesWereNotSaved'));
 
             return;
           }
@@ -42,9 +42,7 @@ const ForgetProfileButton = ({ profile, onForgotten }: ForgetProfileButtonProps)
           onForgotten();
         });
       }}
-    >
-      <Icon of={BinIcon} size={16} />
-    </Button>
+    />
   );
 };
 

@@ -1,6 +1,6 @@
 import { User as UserIcon } from '@keyline-icons/react/duotone';
-import { Icon } from '@ValenceUI/Icon';
-import { ReadMore } from '@ValenceUI/ReadMore';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { ReadMore } from '@ValenceLabs/core/components/ReadMore/ReadMore';
 import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
 import type { AuthorAboutProps } from './AuthorAbout.types';
 import { say } from '@ValenceI18n/say';
@@ -24,7 +24,7 @@ const AuthorAbout = ({ author }: AuthorAboutProps) => {
     <DialogSection heading={say('screens.bookDialog.aboutTheAuthor')}>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
         {author.photoUrl === null ? (
-          <span className="flex aspect-[2/3] w-32 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-hover)] sm:w-40">
+          <span className="flex aspect-[2/3] w-32 shrink-0 items-center justify-center rounded-xl bg-wash sm:w-40">
             <Icon of={UserIcon} size={40} tone="muted" />
           </span>
         ) : (
@@ -38,7 +38,7 @@ const AuthorAbout = ({ author }: AuthorAboutProps) => {
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex flex-col gap-0.5">
             <span className="text-lg font-semibold text-text">{author.name}</span>
-            <span className="text-sm text-text-muted">
+            <span className="text-sm text-muted">
               {[
                 lived,
                 author.workCount === null ? null : sayCount('common.count.books', author.workCount),
@@ -49,7 +49,12 @@ const AuthorAbout = ({ author }: AuthorAboutProps) => {
           </div>
 
           {author.bio === null ? null : (
-            <ReadMore lines={7} className="text-[0.95rem] leading-relaxed text-text">
+            <ReadMore
+              lines={7}
+              moreLabel={say('common.readMore')}
+              lessLabel={say('common.readLess')}
+              className="text-[0.95rem] leading-relaxed text-text"
+            >
               {author.bio}
             </ReadMore>
           )}

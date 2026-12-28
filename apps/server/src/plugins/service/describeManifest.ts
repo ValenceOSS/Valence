@@ -18,6 +18,7 @@ const describeManifest = (manifest: PluginManifest): Omit<PluginSummary, 'trust'
   iconUrl:
     manifest.icon === undefined ? null : `/api/plugins/${manifest.id}/assets/${manifest.icon}`,
   permissions: manifest.permissions,
+  isSuitableForChildren: manifest.suitableForChildren === true,
   pages: manifest.contributes.pages.map(({ id, title, placement }) => ({ id, title, placement })),
   panels: manifest.contributes.panels.map(({ id, title, on }) => ({ id, title, on })),
   themes: manifest.contributes.themes.map(({ id, name }) => ({ id, name })),

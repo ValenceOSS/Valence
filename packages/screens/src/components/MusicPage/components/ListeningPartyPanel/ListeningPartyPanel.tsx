@@ -1,7 +1,5 @@
 import { Headphones as HeadphonesIcon, Users as UsersIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { PartyPanel } from '@ValenceScreens/components/PartyPanel/PartyPanel';
 import { listeningInvitationTo } from '@ValenceClient/party/listeningInvitationTo';
@@ -56,8 +54,8 @@ const ListeningPartyPanel = ({ player: given }: ListeningPartyPanelProps) => {
 
   if (watchParty.party !== null) {
     return (
-      <NothingHere
-        of={UsersIcon}
+      <EmptyState
+        icon={UsersIcon}
         title={say('common.listeningPartyPanel.youAreInAWatchParty')}
         detail={say('common.listeningPartyPanel.leaveItBeforeStartingAParty')}
       />
@@ -67,29 +65,25 @@ const ListeningPartyPanel = ({ player: given }: ListeningPartyPanelProps) => {
   const song = state.current;
 
   return (
-    <NothingHere
-      of={HeadphonesIcon}
+    <EmptyState
+      icon={HeadphonesIcon}
       title={say('common.listeningPartyPanel.listenTogether')}
       detail={
         song === null
           ? say('common.listeningPartyPanel.playSomethingThenStartAParty')
           : say('common.listeningPartyPanel.everybodyHearsWhatYouPlayWhere')
       }
-      action={
-        <Button
-          variant="glossy"
-          size="sm"
-          disabled={song === null}
-          onClick={() => {
-            if (song !== null) {
-              watchParty.open(song.id, 'listen');
-            }
-          }}
-        >
-          <Icon of={UsersIcon} size={16} />
-          {say('common.listeningPartyPanel.startAListeningParty')}
-        </Button>
-      }
+      {...(song === null
+        ? {}
+        : {
+            action: {
+              label: say('common.listeningPartyPanel.startAListeningParty'),
+              icon: UsersIcon,
+              onPress: () => {
+                watchParty.open(song.id, 'listen');
+              },
+            },
+          })}
     />
   );
 };

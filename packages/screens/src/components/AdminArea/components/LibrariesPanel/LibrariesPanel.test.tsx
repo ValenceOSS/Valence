@@ -329,11 +329,11 @@ describe('LibrariesPanel', () => {
 
       await user.click(screen.getByRole('button', { name: 'Library actions' }));
 
-      expect(screen.getByRole('menuitem', { name: /Scan all libraries/ })).toHaveAttribute(
+      expect(await screen.findByRole('menuitem', { name: /Scan all libraries/ })).toHaveAttribute(
         'aria-disabled',
         'true',
       );
-      expect(screen.getByRole('menuitem', { name: /Reset and rebuild/ })).toHaveAttribute(
+      expect(await screen.findByRole('menuitem', { name: /Reset and rebuild/ })).toHaveAttribute(
         'aria-disabled',
         'true',
       );
@@ -351,11 +351,11 @@ describe('LibrariesPanel', () => {
 
       await user.click(screen.getByRole('button', { name: 'Library actions' }));
 
-      expect(screen.getByRole('menuitem', { name: /Scan all libraries/ })).toHaveAttribute(
+      expect(await screen.findByRole('menuitem', { name: /Scan all libraries/ })).toHaveAttribute(
         'aria-disabled',
         'true',
       );
-      expect(screen.getByRole('menuitem', { name: /Reset and rebuild/ })).toHaveAttribute(
+      expect(await screen.findByRole('menuitem', { name: /Reset and rebuild/ })).toHaveAttribute(
         'aria-disabled',
         'true',
       );
@@ -367,7 +367,7 @@ describe('LibrariesPanel', () => {
       render(<LibrariesPanel {...props} libraries={[library()]} onScanAll={onScanAll} />);
 
       await user.click(screen.getByRole('button', { name: 'Library actions' }));
-      await user.click(screen.getByRole('menuitem', { name: /Scan all libraries/ }));
+      await user.click(await screen.findByRole('menuitem', { name: /Scan all libraries/ }));
 
       expect(onScanAll).toHaveBeenCalled();
     });
@@ -378,7 +378,7 @@ describe('LibrariesPanel', () => {
       render(<LibrariesPanel {...props} libraries={[library()]} onResetAll={onResetAll} />);
 
       await user.click(screen.getByRole('button', { name: 'Library actions' }));
-      await user.click(screen.getByRole('menuitem', { name: /Reset and rebuild/ }));
+      await user.click(await screen.findByRole('menuitem', { name: /Reset and rebuild/ }));
 
       expect(onResetAll).not.toHaveBeenCalled();
       expect(screen.getByRole('dialog')).toBeInTheDocument();

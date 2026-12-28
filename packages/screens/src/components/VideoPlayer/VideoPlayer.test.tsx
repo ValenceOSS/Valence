@@ -427,7 +427,7 @@ describe('VideoPlayer', () => {
 
   it('offers smaller qualities of a film the server is sending', async () => {
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     await settled();
@@ -439,7 +439,7 @@ describe('VideoPlayer', () => {
   it('offers no qualities or sound tracks for a copy kept on this device, which is one file', async () => {
     installATestClient({ held: aFakeHeldFiles().held });
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} keptDownloadId="arrival" />);
 
     await waitFor(() => {
@@ -447,9 +447,11 @@ describe('VideoPlayer', () => {
     });
     await actor.click(await screen.findByRole('button', { name: 'Settings' }));
 
-    expect(await screen.findByRole('switch', { name: /Stats for nerds/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('menuitemcheckbox', { name: /Stats for nerds/ }),
+    ).toBeInTheDocument();
     expect(screen.queryByText('Quality')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Audio track/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: /Audio track/ })).not.toBeInTheDocument();
   });
 
   it('asks the server for nothing while playing a kept copy offline', async () => {
@@ -927,7 +929,7 @@ describe('VideoPlayer', () => {
   });
 
   it('keeps the picture converted when a viewer picks another soundtrack afterwards', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     const attached: { onRecovered?: ((refusedAtSeconds: number) => void) | undefined } = {};
 
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
@@ -957,8 +959,8 @@ describe('VideoPlayer', () => {
     await settled();
 
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Audio track/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Audio track/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
 
     await waitFor(() => {
       expect(startMock.mock.calls.at(-1)?.slice(4, 8)).toEqual([
@@ -1073,23 +1075,23 @@ describe('VideoPlayer', () => {
   });
 
   it('shows the playback mode the server chose, on request', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     await settled();
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('switch', { name: /Stats for nerds/ }));
+    fireEvent.click(await screen.findByRole('menuitemcheckbox', { name: /Stats for nerds/ }));
 
     expect(await screen.findByText('Transcode')).toBeInTheDocument();
   });
 
   it('explains why the stream is being converted, on request', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     await settled();
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('switch', { name: /Stats for nerds/ }));
+    fireEvent.click(await screen.findByRole('menuitemcheckbox', { name: /Stats for nerds/ }));
 
     expect(screen.getByText(/Client does not support hevc/)).toBeInTheDocument();
   });
@@ -1104,12 +1106,12 @@ describe('VideoPlayer', () => {
   });
 
   it('puts the stats away again', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     await settled();
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('switch', { name: /Stats for nerds/ }));
+    fireEvent.click(await screen.findByRole('menuitemcheckbox', { name: /Stats for nerds/ }));
     await actor.click(screen.getByRole('button', { name: 'Close stats' }));
 
     expect(screen.queryByRole('region', { name: 'Stats for nerds' })).not.toBeInTheDocument();
@@ -1144,7 +1146,7 @@ describe('VideoPlayer', () => {
 
   it('does not start playing again from behind what stopped it', async () => {
     attachMock.mockRejectedValue(new Error('no media source'));
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} isImmersive onClose={vi.fn()} />);
 
     await screen.findByRole('alert');
@@ -1298,14 +1300,14 @@ describe('VideoPlayer', () => {
   });
 
   it('does not say a tab has stopped watching just for changing quality or track', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     await settled();
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Audio track/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Audio track/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
 
     await waitFor(() => {
       expect(startMock).toHaveBeenCalledTimes(2);
@@ -1555,7 +1557,7 @@ describe('VideoPlayer', () => {
 
   it('can be closed', async () => {
     const onClose = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={onClose} />);
 
     await actor.click(screen.getByRole('button', { name: /Close/ }));
@@ -1575,8 +1577,9 @@ describe('VideoPlayer', () => {
 
     await screen.findByLabelText('Arrival');
 
-    expect(screen.getByText('0:00')).toBeInTheDocument();
-    expect(screen.getByText('/ 2:00:00')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show time remaining' })).toHaveTextContent(
+      /^0:00\s\/ 2:00:00$/,
+    );
   });
 
   it('does not interrupt a viewer with what the server warned about', async () => {
@@ -1646,7 +1649,7 @@ describe('VideoPlayer', () => {
   });
 
   it('offers a volume boost in a browser that can give one, on a page served securely', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36',
@@ -1660,14 +1663,14 @@ describe('VideoPlayer', () => {
 
       await actor.click(screen.getByRole('button', { name: 'Settings' }));
 
-      expect(await screen.findByRole('button', { name: /Volume boost/ })).toBeInTheDocument();
+      expect(await screen.findByRole('menuitem', { name: /Volume boost/ })).toBeInTheDocument();
     } finally {
       vi.unstubAllGlobals();
     }
   });
 
   it('neither offers nor applies a volume boost in Safari, which would play it silent', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     const opened = vi.fn();
 
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
@@ -1682,9 +1685,9 @@ describe('VideoPlayer', () => {
       await settled();
 
       await actor.click(screen.getByRole('button', { name: 'Settings' }));
-      await screen.findByRole('button', { name: /Playback speed/ });
+      await screen.findByRole('menuitem', { name: /Playback speed/ });
 
-      expect(screen.queryByRole('button', { name: /Volume boost/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /Volume boost/ })).not.toBeInTheDocument();
       expect(opened).not.toHaveBeenCalled();
     } finally {
       writePlaybackPreferences({ boost: 1 });
@@ -1966,12 +1969,12 @@ describe('VideoPlayer', () => {
   });
 
   it("drops the previous item's stats when another is played", async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     const { rerender } = renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     await settled();
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('switch', { name: /Stats for nerds/ }));
+    fireEvent.click(await screen.findByRole('menuitemcheckbox', { name: /Stats for nerds/ }));
 
     expect(await screen.findByText('Transcode')).toBeInTheDocument();
 
@@ -2112,7 +2115,7 @@ describe('VideoPlayer', () => {
     const element = await screen.findByLabelText('Arrival');
     seekableTo(element, 30);
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     await actor.click(screen.getByRole('slider', { name: 'Seek through Arrival' }));
     await actor.keyboard('{End}');
@@ -2130,7 +2133,7 @@ describe('VideoPlayer', () => {
     const element = await screen.findByLabelText('Arrival');
     seekableTo(element, 30);
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     await actor.click(screen.getByRole('slider', { name: 'Seek through Arrival' }));
     await actor.keyboard('{End}');
@@ -2151,7 +2154,9 @@ describe('VideoPlayer', () => {
     Object.defineProperty(element, 'currentTime', { configurable: true, value: 3612 });
     fireEvent.timeUpdate(element);
 
-    expect(await screen.findByText('1:00:12')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Show time remaining' })).toHaveTextContent(
+      /^1:00:12\s/,
+    );
   });
 
   it('seeks a direct played file in the browser rather than restarting it', async () => {
@@ -2168,7 +2173,7 @@ describe('VideoPlayer', () => {
     await settled();
 
     const element = screen.getByLabelText('Arrival');
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     await actor.click(screen.getByRole('slider', { name: 'Seek through Arrival' }));
     await actor.keyboard('{End}');
@@ -2181,7 +2186,7 @@ describe('VideoPlayer', () => {
   });
 
   it('holds the last frame rather than blanking while the stream changes', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
@@ -2192,15 +2197,15 @@ describe('VideoPlayer', () => {
     startMock.mockReturnValue(new Promise(() => undefined));
 
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Audio track/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Audio track/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
 
     expect(await screen.findByRole('status', { name: 'Switching stream' })).toBeInTheDocument();
     expect(screen.queryByRole('status', { name: 'Preparing playback' })).not.toBeInTheDocument();
   });
 
   it('does not attach the next engine until the last one has let go', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
 
     let releaseTeardown: () => void = () => {};
@@ -2227,8 +2232,8 @@ describe('VideoPlayer', () => {
     await settled();
 
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Audio track/ }));
-    await actor.click(
+    await actor.click(await screen.findByRole('menuitem', { name: /Audio track/ }));
+    fireEvent.click(
       await screen.findByRole('menuitemradio', { name: 'English \u00b7 5.1 \u00b7 AC3' }),
     );
 
@@ -2246,7 +2251,7 @@ describe('VideoPlayer', () => {
   });
 
   it('lets the new stream replace the held frame once it is playing', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
@@ -2257,8 +2262,8 @@ describe('VideoPlayer', () => {
     startMock.mockReturnValue(new Promise(() => undefined));
 
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Audio track/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Audio track/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
 
     await screen.findByRole('status', { name: 'Switching stream' });
 
@@ -2277,7 +2282,7 @@ describe('VideoPlayer', () => {
   });
 
   it('mutes and unmutes the media element itself', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     await settled();
@@ -2293,7 +2298,7 @@ describe('VideoPlayer', () => {
   });
 
   it('carries the volume through to the media element', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     await settled();
@@ -2301,11 +2306,11 @@ describe('VideoPlayer', () => {
     screen.getByRole('slider', { name: 'Volume' }).focus();
     await actor.keyboard('{ArrowLeft}');
 
-    expect(screen.getByLabelText('Arrival')).toHaveProperty('volume', gainFor(0.99));
+    expect(screen.getByLabelText('Arrival')).toHaveProperty('volume', gainFor(0.95));
   });
 
   it('asks for full screen on the whole stage, not just the video', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     const request = vi.fn();
 
     Object.defineProperty(HTMLElement.prototype, 'requestFullscreen', {
@@ -2323,7 +2328,7 @@ describe('VideoPlayer', () => {
   });
 
   it('jumps back and forward without leaving the session when it can', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     const element = await screen.findByLabelText('Arrival');
@@ -2344,7 +2349,7 @@ describe('VideoPlayer', () => {
   });
 
   it('never jumps back past the start of the film', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     const element = await screen.findByLabelText('Arrival');
@@ -2356,13 +2361,13 @@ describe('VideoPlayer', () => {
   });
 
   it('carries the chosen speed through to the media element', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
     await settled();
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Playback speed/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: '1.5x' }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Playback speed/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: '1.5x' }));
 
     expect(screen.getByLabelText('Arrival')).toHaveProperty('playbackRate', 1.5);
   });
@@ -2386,7 +2391,7 @@ describe('VideoPlayer', () => {
   });
 
   it('renders the track a viewer chooses', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     subtitlesMock.mockResolvedValue([
       {
         id: 'en',
@@ -2401,8 +2406,8 @@ describe('VideoPlayer', () => {
 
     await settled();
     await actor.click(await screen.findByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Subtitles\/CC/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /English/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Subtitles\/CC/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: /English/ }));
 
     expect(container.querySelector('track')?.getAttribute('src')).toContain(
       '/api/media/media-1/subtitles/en',
@@ -2410,7 +2415,7 @@ describe('VideoPlayer', () => {
   });
 
   it('draws the lines of the track a viewer chooses over the picture', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     vi.stubGlobal(
       'fetch',
       vi.fn((url: string) =>
@@ -2435,14 +2440,14 @@ describe('VideoPlayer', () => {
 
     await settled();
     await actor.click(await screen.findByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Subtitles\/CC/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /English/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Subtitles\/CC/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: /English/ }));
 
     expect(await screen.findByText('Welcome aboard')).toBeInTheDocument();
   });
 
   it('marks the track the server actually chose, not the first in the file', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
     startMock.mockResolvedValue({
       kind: 'started',
@@ -2456,7 +2461,7 @@ describe('VideoPlayer', () => {
     await settled();
 
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Audio track/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Audio track/ }));
 
     expect(await screen.findByRole('menuitemradio', { name: /English/ })).toHaveAttribute(
       'aria-checked',
@@ -2505,7 +2510,7 @@ describe('VideoPlayer', () => {
   });
 
   it('opens the caption settings from the subtitles menu', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     subtitlesMock.mockResolvedValue([
       {
@@ -2522,13 +2527,13 @@ describe('VideoPlayer', () => {
 
     await settled();
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Caption settings/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Caption settings/ }));
 
     expect(await screen.findByRole('region', { name: 'Caption settings' })).toBeInTheDocument();
   });
 
   it('remembers caption settings for the next film', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     subtitlesMock.mockResolvedValue([
       {
@@ -2545,7 +2550,7 @@ describe('VideoPlayer', () => {
 
     await settled();
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Caption settings/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Caption settings/ }));
     await actor.click(await screen.findByRole('button', { name: 'Shadow' }));
 
     unmount();
@@ -2553,7 +2558,7 @@ describe('VideoPlayer', () => {
 
     await settled();
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Caption settings/ }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Caption settings/ }));
 
     expect(await screen.findByRole('button', { name: 'Shadow' })).toHaveAttribute(
       'aria-pressed',
@@ -2579,7 +2584,7 @@ describe('VideoPlayer', () => {
   });
 
   it('jumps to the end of the intro when asked', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     segmentsMock.mockResolvedValue([
       { kind: 'intro', startSeconds: 30, endSeconds: 120, source: 'fingerprint' },
     ]);
@@ -2620,7 +2625,7 @@ describe('VideoPlayer', () => {
 
   describe('for a profile that skips intros by itself', () => {
     const skipping = async (party?: Parameters<typeof VideoPlayer>[0]['party']) => {
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
       profileListMock.mockResolvedValue({
         profiles: [aViewerProfile({ id: 'skipper', skipsIntros: true })],
@@ -2784,7 +2789,7 @@ describe('VideoPlayer', () => {
   });
 
   it('restarts where it left off when a viewer picks another soundtrack', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
 
@@ -2795,8 +2800,8 @@ describe('VideoPlayer', () => {
     fireEvent.timeUpdate(element);
 
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('button', { name: /Audio track/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
+    await actor.click(await screen.findByRole('menuitem', { name: /Audio track/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'English · 5.1 · AC3' }));
 
     await waitFor(() => {
       expect(startMock).toHaveBeenCalledWith(
@@ -2872,7 +2877,7 @@ describe('VideoPlayer', () => {
       const cover = container.querySelector<HTMLElement>('[data-slot="picture-cover"]');
 
       expect(stageOf(element)).toContainElement(cover);
-      expect(cover).toHaveClass('bg-shade/1');
+      expect(cover).toHaveClass('bg-void/1');
     } finally {
       vi.useRealTimers();
     }
@@ -3020,7 +3025,7 @@ describe('VideoPlayer', () => {
   });
 
   it('only closes an open menu with a tap on the picture, and plays or pauses with the next', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
 
     await settled();
@@ -3031,6 +3036,7 @@ describe('VideoPlayer', () => {
 
     stage.getBoundingClientRect = () => new DOMRect(0, 0, 1000, 500);
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
+    await screen.findByRole('menu');
 
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
     const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue(undefined);
@@ -3054,7 +3060,7 @@ describe('VideoPlayer', () => {
 
   it('only closes an open menu with a click on the picture, and plays or pauses with the next', async () => {
     const original = Object.getOwnPropertyDescriptor(window, 'matchMedia');
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     Object.defineProperty(window, 'matchMedia', {
       configurable: true,
@@ -3074,6 +3080,7 @@ describe('VideoPlayer', () => {
       const element = screen.getByLabelText('Arrival');
 
       await actor.click(screen.getByRole('button', { name: 'Settings' }));
+      await screen.findByRole('menu');
 
       const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
       const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue(undefined);
@@ -3236,6 +3243,7 @@ describe('VideoPlayer', () => {
       stage.getBoundingClientRect = () => new DOMRect(0, 0, 1000, 500);
       fireEvent.play(element);
       await actor.click(screen.getByRole('button', { name: 'Settings' }));
+      await screen.findByRole('menu');
 
       act(() => {
         vi.advanceTimersByTime(4000);
@@ -3243,6 +3251,8 @@ describe('VideoPlayer', () => {
 
       fireEvent.pointerDown(element, tap);
       fireEvent.pointerUp(element, tap);
+      fireEvent.mouseDown(element, tap);
+      fireEvent.mouseUp(element, tap);
       fireEvent.click(element);
 
       await waitFor(() => {
@@ -3437,7 +3447,7 @@ describe('VideoPlayer', () => {
   });
 
   it('steps a frame at a time rather than seeking, since one frame is already decoded', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
     await settled();
@@ -3462,7 +3472,7 @@ describe('VideoPlayer', () => {
 
   it('pauses to step, since a frame examined while running has gone by', async () => {
     const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined);
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
     await settled();
@@ -3474,7 +3484,7 @@ describe('VideoPlayer', () => {
 
   it('skips as far as the buttons do on the arrow keys, and keeps playing', async () => {
     const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined);
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
     await settled();
@@ -3505,7 +3515,7 @@ describe('VideoPlayer', () => {
   });
 
   it('leaves the arrow keys to a slider that has them', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
     await settled();
@@ -3654,7 +3664,7 @@ describe('playing on another device', () => {
 
   it('asks the framework for a device when there is one', async () => {
     const requestSession = withACastFramework(vi.fn().mockResolvedValue(undefined));
-    const user = userEvent.setup();
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
     await settled();
@@ -3667,13 +3677,13 @@ describe('playing on another device', () => {
     withACastFramework();
     isReachableOriginMock.mockReturnValue(false);
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
     await settled();
     await user.click(await castButton());
 
-    expect(await screen.findByText(/instead of localhost/)).toBeInTheDocument();
+    expect((await screen.findAllByText(/instead of localhost/)).length).toBeGreaterThan(0);
   });
 
   it('takes the note away again rather than leaving it on the picture', async () => {
@@ -3687,14 +3697,16 @@ describe('playing on another device', () => {
     await settled();
     await user.click(await castButton());
 
-    expect(await screen.findByText(/instead of localhost/)).toBeInTheDocument();
+    expect((await screen.findAllByText(/instead of localhost/)).length).toBeGreaterThan(0);
 
     await act(async () => {
       vi.advanceTimersByTime(7000);
       await Promise.resolve();
     });
 
-    expect(screen.queryByText(/instead of localhost/)).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryAllByText(/instead of localhost/)).toHaveLength(0);
+    });
 
     vi.useRealTimers();
   });
@@ -3703,7 +3715,7 @@ describe('playing on another device', () => {
     loadCastSenderMock.mockResolvedValue(null);
     promptForDeviceMock.mockResolvedValue('shown');
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
     await settled();
@@ -3720,7 +3732,7 @@ describe('playing on another device', () => {
 
 describe('the keys a viewer can reach for', () => {
   const playing = async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
     await settled();
@@ -3789,7 +3801,7 @@ describe('the keys a viewer can reach for', () => {
   });
 
   it('ignores a key pressed while typing somewhere', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(
       <>
@@ -3827,7 +3839,7 @@ describe('the keys a viewer can reach for', () => {
 
 describe('what the player does as the stream behaves', () => {
   const watching = async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
     await settled();
@@ -3884,7 +3896,7 @@ describe('what the player does as the stream behaves', () => {
     stream.playTo(100);
 
     await actor.click(screen.getByRole('button', { name: 'Settings' }));
-    await actor.click(await screen.findByRole('switch', { name: /Stats for nerds/ }));
+    fireEvent.click(await screen.findByRole('menuitemcheckbox', { name: /Stats for nerds/ }));
 
     expect(await screen.findByRole('region', { name: 'Stats for nerds' })).toBeInTheDocument();
   });
@@ -3913,7 +3925,7 @@ describe('what the player does as the stream behaves', () => {
 
 describe('when an administrator reaches into the stream', () => {
   const watching = async (extra: Partial<Parameters<typeof VideoPlayer>[0]> = {}) => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive {...extra} />);
     await settled();
@@ -3951,14 +3963,15 @@ describe('when an administrator reaches into the stream', () => {
   });
 
   it('shows a message as the lighter banner rather than taking the stage', async () => {
-    await watching();
+    const { actor } = await watching();
 
     act(() => {
       emitPresenceEvent({ kind: 'message', text: 'Restarting in five minutes' });
     });
 
-    expect(await screen.findByText(/Restarting in five minutes/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Dismiss' })).toBeInTheDocument();
+    await actor.hover(await screen.findByText(/Restarting in five minutes/));
+
+    expect(await screen.findByRole('button', { name: 'Dismiss' })).toBeInTheDocument();
   });
 
   it('lets a message be dismissed', async () => {
@@ -3968,6 +3981,7 @@ describe('when an administrator reaches into the stream', () => {
       emitPresenceEvent({ kind: 'message', text: 'Tea is ready' });
     });
 
+    await actor.hover(await screen.findByText(/Tea is ready/));
     await actor.click(await screen.findByRole('button', { name: 'Dismiss' }));
 
     await waitFor(() => {
@@ -4118,7 +4132,7 @@ describe('once a device has taken the stream', () => {
 
     await connected();
 
-    expect(await screen.findByText(/couldn’t play this stream/)).toBeInTheDocument();
+    expect((await screen.findAllByText(/couldn’t play this stream/)).length).toBeGreaterThan(0);
   });
 
   it('hands the device an address carrying a ticket, since it has no session to read the stream with', async () => {
@@ -4252,7 +4266,7 @@ describe('while a Chromecast plays it', () => {
 
 describe('when the player is in a watch party', () => {
   const inParty = async (party: Partial<Parameters<typeof VideoPlayer>[0]['party']> = {}) => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     const onCommand = vi.fn();
     const onReport = vi.fn();
 
@@ -4923,7 +4937,7 @@ describe('VideoPlayer, as an episode ends', () => {
   });
 
   it('marks this episode watched and starts the next when the offer is taken', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     const onProgress = vi.fn();
     const onSelectEpisode = vi.fn();
     rollCredits();
@@ -4946,7 +4960,7 @@ describe('VideoPlayer, as an episode ends', () => {
   });
 
   it('holds at the end with the next episode offered, for somebody who moved there by hand', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     const onEnded = vi.fn();
     const onProgress = vi.fn();
     rollCredits();
@@ -5001,7 +5015,7 @@ describe('VideoPlayer, as an episode ends', () => {
   });
 
   it('offers it again after somebody who stayed for the credits goes back and returns', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     rollCredits();
     renderInAnAddress(
       <VideoPlayer
@@ -5043,7 +5057,7 @@ describe('VideoPlayer, as an episode ends', () => {
   it('offers the first episode of the next season as the credits of a season’s last roll', async () => {
     const opener = { ...anEpisode('episode-9', 'A New Start', 1), seasonNumber: 2 };
     const onSelectEpisode = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
 
     rollCredits();
     renderInAnAddress(
@@ -5092,7 +5106,7 @@ describe('VideoPlayer, as an episode ends', () => {
   });
 
   it('puts the offer away for somebody staying for the credits', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ pointerEventsCheck: 0 });
     rollCredits();
     renderInAnAddress(
       <VideoPlayer

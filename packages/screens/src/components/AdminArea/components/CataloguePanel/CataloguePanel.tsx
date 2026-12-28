@@ -383,7 +383,7 @@ const CataloguePanel = ({
       />
 
       <div className="flex flex-col gap-4">
-        <div className="sticky top-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,0px))] z-20 -mx-4 -mt-4 flex flex-col gap-3 rounded-t-xl bg-[var(--card-face)] px-4 pb-3 pt-4">
+        <div className="sticky top-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,0px))] z-20 -mx-4 -mt-4 flex flex-col gap-3 rounded-t-xl bg-[var(--card-face)] px-4 pb-3 pt-4">
           <div className="flex flex-wrap items-center gap-2">
             <ScopedField
               label={say('common.findATitle')}

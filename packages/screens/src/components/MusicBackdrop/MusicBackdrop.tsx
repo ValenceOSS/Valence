@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { BackdropLook, MusicBackdropProps } from './MusicBackdrop.types';
 
 const LOOKS: Readonly<Record<BackdropLook, string>> = {

@@ -9,7 +9,7 @@ import './sidebar.css';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { reduced } from '@ValenceLabs/core/animations/reduced';
 
-/** The app's side navigation, with a header and footer around its places: groups of places with a wash that follows the pointer, a rail it can tuck into, and edges that fade while it scrolls. */
+/** The app's side navigation, with a header, a lead such as a search under it, and a footer around its places: groups of places with a wash that follows the pointer, a rail it can tuck into, and edges that fade while it scrolls. */
 const Sidebar = ({
   label,
   groups,
@@ -21,6 +21,7 @@ const Sidebar = ({
   layout = 'list',
   placement = 'side',
   header,
+  lead,
   footer,
   className,
 }: SidebarProps) => {
@@ -77,6 +78,9 @@ const Sidebar = ({
             <SidebarToggle open={!rail} onToggle={() => onStateChange(rail ? 'open' : 'rail')} />
           )}
         </div>
+      )}
+      {lead === undefined || top || rail ? null : (
+        <div className="w-(--w) shrink-0 [padding:8px_12px_0]">{lead}</div>
       )}
       <div
         ref={scroller}

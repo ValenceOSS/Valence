@@ -1,12 +1,15 @@
-import { Icon } from '@ValenceUI/Icon';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { Bin as BinIcon, Plus as PlusIcon } from '@keyline-icons/react';
 import { Key as KeyIcon } from '@keyline-icons/react/duotone';
-import { cn } from '@ValenceUI/cn';
 import { SecretShownOnce } from '@ValenceScreens/components/SecretShownOnce/SecretShownOnce';
-import { Button } from '@ValenceUI/Button';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { Switch } from '@ValenceUI/Switch';
-import { Badge } from '@ValenceUI/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { describeKeyLastUsed } from '@ValenceClient/account/describeKeyLastUsed';
 import type { ApiKeyListProps } from './ApiKeyList.types';
 import { say } from '@ValenceI18n/say';
@@ -41,10 +44,8 @@ const ApiKeyList = ({
   onToggle,
   onAskRevoke,
 }: ApiKeyListProps) => (
-  <div className="flex flex-col gap-4 px-5 py-4">
-    <p className="max-w-prose font-body text-[0.8125rem] leading-snug text-text-muted">
-      {say('screens.apiKeyPanel.aKeyLetsSomethingThatIs')}
-    </p>
+  <div className="flex flex-col gap-4">
+    <ListNote>{say('screens.apiKeyPanel.aKeyLetsSomethingThatIs')}</ListNote>
 
     {made === null ? null : (
       <SecretShownOnce
@@ -62,61 +63,51 @@ const ApiKeyList = ({
         onCreate();
       }}
     >
-      <ScopedField
-        label={say('screens.apiKeyPanel.whatIsThisKeyFor')}
-        type="text"
-        isLabelHidden
-        value={name}
-        placeholder={say('screens.apiKeyPanel.homeAssistant')}
-        onValueChange={onNameChange}
-        submit={{
-          label: say('screens.apiKeyPanel.createKey'),
-          icon: PlusIcon,
-          isBusy: isMaking,
-          isDisabled: name.trim() === '',
-        }}
-      />
+      <Field label={say('screens.apiKeyPanel.whatIsThisKeyFor')} hideLabel>
+        <Input
+          value={name}
+          placeholder={say('screens.apiKeyPanel.homeAssistant')}
+          onValueChange={(next) => {
+            onNameChange(next);
+          }}
+          end={
+            <Button
+              type="submit"
+              variant="primary"
+              size="sm"
+              icon={PlusIcon}
+              morph={false}
+              loading={isMaking}
+              disabled={name.trim() === ''}
+            >
+              {say('screens.apiKeyPanel.createKey')}
+            </Button>
+          }
+        />
+      </Field>
     </form>
 
     {keys.length === 0 ? (
-      <p className="text-sm text-text-muted">{say('screens.apiKeyPanel.noKeysYet')}</p>
+      <EmptyState icon={KeyIcon} title={say('screens.apiKeyPanel.noKeysYet')} size="compact" />
     ) : (
-      <ul className="-mx-5 -mb-4 flex flex-col divide-y divide-[var(--surface-line)] border-t border-[var(--surface-line)]">
+      <List>
         {keys.map((key) => (
-          <li key={key.id} className="flex items-center gap-3 px-5 py-3">
-            <span
-              className={cn(
-                'flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-raised transition-opacity duration-150',
-                key.enabled ? 'text-text' : 'text-text-muted opacity-60',
-              )}
-            >
-              <Icon of={KeyIcon} size={18} />
-            </span>
-
-            <span className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="flex min-w-0 items-center gap-2">
-                <span
-                  className={cn(
-                    'truncate text-sm font-medium',
-                    key.enabled ? 'text-text' : 'text-text-muted',
-                  )}
-                >
-                  {key.name}
-                </span>
-
+          <ListRow
+            key={key.id}
+            icon={KeyIcon}
+            title={key.name}
+            description={
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <code className="font-mono">
+                  {key.start ?? ''}
+                  {MASK}
+                </code>
+                <span>{describeKeyLastUsed(key.lastRequestAt)}</span>
                 {key.enabled ? null : (
                   <Badge size="sm" tone="quiet">
                     {say('common.off')}
                   </Badge>
                 )}
-              </span>
-
-              <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text-muted">
-                <code className="rounded-md bg-surface-raised px-1.5 py-0.5 font-mono text-[0.6875rem] tracking-wide text-text-muted">
-                  {key.start ?? ''}
-                  {MASK}
-                </code>
-                <span>{describeKeyLastUsed(key.lastRequestAt)}</span>
                 {key.rateLimit === null ? null : (
                   <Badge size="sm" tone="outline">
                     {say('screens.apiKeyPanel.maxPerEverySecondsS', {
@@ -133,35 +124,34 @@ const ApiKeyList = ({
                   </Badge>
                 )}
               </span>
-            </span>
-
+            }
+            inline
+          >
             <Switch
               label={
                 key.enabled
                   ? say('common.turnNameOff', { name: key.name })
                   : say('common.turnNameOn', { name: key.name })
               }
-              isLabelHidden
-              isOn={key.enabled}
-              onToggle={() => {
+              hideLabel
+              checked={key.enabled}
+              onCheckedChange={() => {
                 onToggle(key);
               }}
             />
 
             <Button
-              isIconOnly
               variant="ghost"
               size="sm"
               label={say('screens.apiKeyPanel.revokeName', { name: key.name })}
               onClick={() => {
                 onAskRevoke(key);
               }}
-            >
-              <Icon of={BinIcon} size={16} tone="danger" />
-            </Button>
-          </li>
+              icon={BinIcon}
+            />
+          </ListRow>
         ))}
-      </ul>
+      </List>
     )}
   </div>
 );

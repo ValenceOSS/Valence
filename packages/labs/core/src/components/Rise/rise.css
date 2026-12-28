@@ -1,0 +1,11 @@
+@keyframes v-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+@keyframes v-rise-fade {
+  from {
+    opacity: 0;
+  }
+}

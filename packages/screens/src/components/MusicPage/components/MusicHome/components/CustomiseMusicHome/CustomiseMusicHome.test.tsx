@@ -50,7 +50,8 @@ describe('CustomiseMusicHome', () => {
   it('hides a section, keeping the order as it stands', async () => {
     const requests = opened();
 
-    await userEvent.click(await screen.findByRole('switch', { name: 'Show Quick picks' }));
+    await screen.findByRole('table', { name: 'Hidden' });
+    await userEvent.click(screen.getByRole('switch', { name: 'Show Quick picks' }));
 
     expect(patched(requests)[0]).toContain('"hidden":["recents","quickPicks"]');
   });

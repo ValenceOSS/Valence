@@ -16,12 +16,9 @@ describe('PhotoFilters', () => {
     );
 
     expect(container.querySelectorAll('img')).toHaveLength(13);
-    expect(screen.getByRole('button', { name: 'Greyscale' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(screen.getByRole('radio', { name: 'Greyscale' })).toBeChecked();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Inverted' }));
+    await userEvent.click(screen.getByRole('radio', { name: 'Inverted' }));
 
     expect(onChoose).toHaveBeenCalledWith('inverted');
   });

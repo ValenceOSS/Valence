@@ -127,9 +127,9 @@ describe('RunLibraryJobDialog', () => {
 
     expect(screen.getByRole('heading', { name: 'Reset and rebuild?' })).toBeInTheDocument();
     expect(screen.getByText(/can’t be undone/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Reset and rebuild on every library' })).toHaveClass(
-      'bg-danger',
-    );
+    expect(
+      screen.getByRole('button', { name: 'Reset and rebuild on every library' }),
+    ).toHaveAttribute('data-variant', 'error');
   });
 
   it('lets the operator back out', async () => {

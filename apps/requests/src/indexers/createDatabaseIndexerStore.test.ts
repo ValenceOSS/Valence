@@ -27,6 +27,7 @@ const AN_INDEXER: IndexerRecord = {
   lastProblem: null,
   lastProblemCode: null,
   lastFailedAt: null,
+  restsUntil: null,
   turnedOffBecause: null,
   sourceAppId: null,
   sourceIndexerId: null,
@@ -95,5 +96,16 @@ describe('createDatabaseIndexerStore', () => {
 
     expect(await store.remove(AN_INDEXER.id)).toBe(true);
     expect(await store.list()).toEqual([]);
+  });
+
+  it('keeps until when an indexer rests, and clears it again', async () => {
+    const store = createDatabaseIndexerStore(await aScratchDatabase());
+    const restsUntil = '2026-09-19T01:00:00.000Z';
+
+    await store.insert({ ...AN_INDEXER, restsUntil });
+
+    expect((await store.find(AN_INDEXER.id))?.restsUntil).toBe(restsUntil);
+    expect((await store.update(AN_INDEXER.id, { failures: 1 }))?.restsUntil).toBe(restsUntil);
+    expect((await store.update(AN_INDEXER.id, { restsUntil: null }))?.restsUntil).toBeNull();
   });
 });

@@ -1,11 +1,14 @@
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Form } from '@ValenceUI/Form';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { DAY_NAMES } from '@ValenceClient/admin/describeTrigger';
 import { AddTriggerFormSchema } from './AddTriggerFormSchema';
 import { INTERVAL_UNITS } from './INTERVAL_UNITS';
@@ -14,6 +17,15 @@ import type { AddTriggerDialogProps } from './AddTriggerDialog.types';
 import { say } from '@ValenceI18n/say';
 
 const DAYS = DAY_NAMES.map((name, index) => ({ id: index.toString(), label: name }));
+
+/**
+ * The error a field shows, spread onto it only where there is one.
+ *
+ * @param error - What is wrong with the field, if anything.
+ * @returns The prop to spread.
+ */
+const errorOf = (error: string | undefined): { error?: string } =>
+  error === undefined ? {} : { error };
 
 /**
  * Adds one trigger to a job: pick what kind it is — daily, weekly, on an interval, or when the server
@@ -37,75 +49,123 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
   );
   const { type, unit } = form.values;
 
+  const { error: timeError, ...timeInput } = form.text('time');
+  const { error: everyError, ...everyInput } = form.text('every');
+  const time = { error: timeError, input: timeInput };
+  const every = { error: everyError, input: everyInput };
+
   return (
-    <DialogCompanion label={say('common.addTrigger')} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle size="compact" title={say('common.addTrigger')} />
+    <Dialog
+      label={say('common.addTrigger')}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{say('common.addTrigger')}</DialogTitle>
+      </DialogHeader>
 
-      <Form label={say('common.addTrigger')} onSubmit={form.submit} isDialog>
-        <DialogContent className="flex flex-col gap-5">
-          <SelectField
-            label={say('screens.adminArea.addTriggerDialog.triggerType')}
-            options={[...TRIGGER_TYPES]}
-            value={type}
-            onSelect={(id) => {
-              form.set('type', TRIGGER_TYPES.find((one) => one.id === id)?.id ?? 'daily');
-            }}
-          />
-
-          {type === 'weekly' ? (
-            <SelectField
-              label={say('screens.adminArea.addTriggerDialog.day')}
-              options={DAYS}
-              value={form.values.dayOfWeek}
-              onSelect={(id) => {
-                form.set('dayOfWeek', id);
-              }}
-            />
-          ) : null}
-
-          {type === 'daily' || type === 'weekly' ? (
-            <TextField label={say('common.time')} type="time" {...form.text('time')} />
-          ) : null}
-
-          {type === 'interval' ? (
-            <div className="grid grid-cols-2 items-start gap-3">
-              <TextField
-                label={say('screens.adminArea.addTriggerDialog.every')}
-                type="number"
-                min={1}
-                max={unit === 'minutes' ? 59 : 23}
-                {...form.text('every')}
-              />
-
-              <SelectField
-                label={say('screens.adminArea.addTriggerDialog.unit')}
-                options={[...INTERVAL_UNITS]}
-                value={unit}
-                onSelect={(id) => {
-                  form.set('unit', INTERVAL_UNITS.find((one) => one.id === id)?.id ?? 'hours');
+      <Form
+        aria-label={say('common.addTrigger')}
+        noValidate
+        className="contents"
+        onSubmit={form.submit}
+      >
+        <DialogContent>
+          <div className="flex flex-col gap-5">
+            <Field label={say('screens.adminArea.addTriggerDialog.triggerType')}>
+              <Select
+                value={type}
+                onValueChange={(id) => {
+                  form.set('type', TRIGGER_TYPES.find((one) => one.id === id)?.id ?? 'daily');
                 }}
-              />
-            </div>
-          ) : null}
+              >
+                {TRIGGER_TYPES.map((one) => (
+                  <SelectItem key={one.id} value={one.id}>
+                    {one.label}
+                  </SelectItem>
+                ))}
+              </Select>
+            </Field>
 
-          {type === 'startup' ? (
-            <p className="font-body text-sm text-text-muted">
-              {say('screens.adminArea.addTriggerDialog.runsOnceEveryTimeTheServer')}
-            </p>
-          ) : null}
+            {type === 'weekly' ? (
+              <Field label={say('screens.adminArea.addTriggerDialog.day')}>
+                <Select
+                  value={form.values.dayOfWeek}
+                  onValueChange={(id) => {
+                    if (id !== null) {
+                      form.set('dayOfWeek', id);
+                    }
+                  }}
+                >
+                  {DAYS.map((one) => (
+                    <SelectItem key={one.id} value={one.id}>
+                      {one.label}
+                    </SelectItem>
+                  ))}
+                </Select>
+              </Field>
+            ) : null}
+
+            {type === 'daily' || type === 'weekly' ? (
+              <Field label={say('common.time')} {...errorOf(time.error)}>
+                <Input type="time" {...time.input} />
+              </Field>
+            ) : null}
+
+            {type === 'interval' ? (
+              <div className="grid grid-cols-2 items-start gap-3">
+                <Field
+                  label={say('screens.adminArea.addTriggerDialog.every')}
+                  {...errorOf(every.error)}
+                >
+                  <Input
+                    type="number"
+                    min={1}
+                    max={unit === 'minutes' ? 59 : 23}
+                    {...every.input}
+                  />
+                </Field>
+
+                <Field label={say('screens.adminArea.addTriggerDialog.unit')}>
+                  <Select
+                    value={unit}
+                    onValueChange={(id) => {
+                      form.set('unit', INTERVAL_UNITS.find((one) => one.id === id)?.id ?? 'hours');
+                    }}
+                  >
+                    {INTERVAL_UNITS.map((one) => (
+                      <SelectItem key={one.id} value={one.id}>
+                        {one.label}
+                      </SelectItem>
+                    ))}
+                  </Select>
+                </Field>
+              </div>
+            ) : null}
+
+            {type === 'startup' ? (
+              <p className="font-body text-sm text-muted">
+                {say('screens.adminArea.addTriggerDialog.runsOnceEveryTimeTheServer')}
+              </p>
+            ) : null}
+          </div>
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ onChoose: onClose, isDisabled: isSaving }}
+          dismiss={{ label: say('common.cancel'), onChoose: onClose, disabled: isSaving }}
           confirm={{
             label: say('common.add'),
-            isSubmit: true,
-            isDisabled: isSaving,
-            isLoading: isSaving,
+            submit: true,
+            disabled: isSaving,
+            loading: isSaving,
           }}
         />
       </Form>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

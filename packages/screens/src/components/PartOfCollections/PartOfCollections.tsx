@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Layers as LayersIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
@@ -35,11 +34,11 @@ const PartOfCollections = ({ subject }: PartOfCollectionsProps) => {
             key={collection.id}
             variant="secondary"
             size="sm"
+            icon={LayersIcon}
             onClick={() => {
               go({ collection: collection.id, inspecting: null, show: null });
             }}
           >
-            <Icon of={LayersIcon} size={16} />
             {collection.name}
           </Button>
         ))}

@@ -1,4 +1,4 @@
-import type { MoodLight } from '@ValenceUI/MoodBackground.types';
+import type { MoodLight } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 
 type HeroProps = {

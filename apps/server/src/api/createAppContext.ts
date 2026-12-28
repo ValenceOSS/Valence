@@ -971,6 +971,7 @@ const createAppContext = (options: CreateAppOptions) => {
 
             return server?.state === 'linked' ? server.name : null;
           },
+          plugins: () => plugins,
           onRemoved: (profileId) => {
             plugins?.profilesRemoved([profileId]);
           },

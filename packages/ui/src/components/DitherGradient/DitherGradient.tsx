@@ -8,6 +8,8 @@ import type { DitherGradientProps } from './DitherGradient.types';
 
 const SQUARE_PX = 4;
 
+const DRAWS_EVERY_MS = 1000 / 12;
+
 const WORD_WEIGHT = 700;
 
 const WORD_FILLS = 0.98;
@@ -21,8 +23,9 @@ type Lettering = { font: string; x: number; y: number };
  * at the bottom right, drawn in squares large enough to see, or, given a word, cut to that word in
  * capitals set as large as the space allows and sitting at its top, running light to dark without
  * the darkest blue so every letter stands off the page. It fades in when asked to show,
- * and drifts slowly for as long as it is on the page, unless whoever is reading asked for stillness,
- * who sees it still and at once.
+ * and drifts slowly for as long as it is in sight, unless whoever is reading asked for stillness,
+ * who sees it still and at once. The drift is slow enough to be drawn a dozen times a second, which
+ * leaves the computer free for everything else.
  *
  * @param isShown - Whether it has faded in.
  * @param word - The word to cut the gradient to, or nothing to fill the whole space.
@@ -57,6 +60,7 @@ const DitherGradient = ({
     let lettering: Lettering | null = null;
     let frame = 0;
     let isGone = false;
+    let drawnAt = 0;
     const startedAt = performance.now();
 
     const paint = (now: number) => {
@@ -138,9 +142,21 @@ const DitherGradient = ({
     };
 
     const draw = (now: number) => {
-      paint(now);
       frame = requestAnimationFrame(draw);
+
+      if (now - drawnAt >= DRAWS_EVERY_MS) {
+        drawnAt = now;
+        paint(now);
+      }
     };
+
+    const sight = new IntersectionObserver((entries) => {
+      cancelAnimationFrame(frame);
+
+      if (!isGone && entries.at(-1)?.isIntersecting === true) {
+        frame = requestAnimationFrame(draw);
+      }
+    });
 
     const watcher = new ResizeObserver(size);
     watcher.observe(canvas);
@@ -155,13 +171,14 @@ const DitherGradient = ({
     }
 
     if (!isStill) {
-      frame = requestAnimationFrame(draw);
+      sight.observe(canvas);
     }
 
     return () => {
       isGone = true;
       cancelAnimationFrame(frame);
       watcher.disconnect();
+      sight.disconnect();
     };
   }, [isFromTop, isStill, stops, word]);
 

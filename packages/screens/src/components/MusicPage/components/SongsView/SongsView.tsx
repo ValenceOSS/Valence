@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import { SpacedTime } from '@ValenceUI/SpacedTime';
-import { useIsStuck } from '@ValenceScreens/library/useIsStuck';
+import { SpacedTime } from '@ValenceLabs/core/components/SpacedTime/SpacedTime';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
   ArrowDownWideNarrow as SortIcon,
@@ -9,14 +8,13 @@ import {
   Shuffle as ShuffleIcon,
 } from '@keyline-icons/react';
 import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { FilterBar } from '@ValenceUI/FilterBar';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Spinner } from '@ValenceUI/Spinner';
-import { SplitButton } from '@ValenceUI/SplitButton';
-import { TextField } from '@ValenceUI/TextField';
-import { cn } from '@ValenceUI/cn';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { FilterMenu } from '@ValenceLabs/core/components/FilterMenu/FilterMenu';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { MUSIC_SONG_SORTS } from '@ValenceContracts/constants/MUSIC_SONG_SORTS';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -26,9 +24,12 @@ import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useLoadsMoreNearTheEnd } from '@ValenceScreens/scrolling/useLoadsMoreNearTheEnd';
 import type { MusicSongSort } from '@ValenceContracts/schemas/MusicSongs';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
+import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
 import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
 import { say } from '@ValenceI18n/say';
+import { MusicMenuButton } from '@ValenceScreens/components/MusicMenuButton/MusicMenuButton';
+import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
 import { sayCount } from '@ValenceI18n/sayCount';
 
 const SEARCH_SETTLES_MS = 250;
@@ -42,7 +43,6 @@ const SOURCE = { kind: 'tracks', id: null, name: say('common.songs2') } as const
  * read a page at a time as the list is scrolled, so a library of tens of thousands opens at once.
  */
 const SongsView = () => {
-  const { stickRef, isStuck } = useIsStuck();
   const [typed, setTyped] = useState('');
   const [sort, setSort] = useState<MusicSongSort>('title');
   const [order, setOrder] = useState<'asc' | 'desc'>('asc');
@@ -107,9 +107,9 @@ const SongsView = () => {
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('common.theSongsCouldNotBeRead')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={say('common.theSongsCouldNotBeRead')}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -119,121 +119,128 @@ const SongsView = () => {
 
   return (
     <article className="flex flex-col">
-      <div ref={stickRef} aria-hidden className="h-px" />
-      <header
-        className={cn(
-          'sticky top-0 z-20 mb-2 flex flex-wrap items-center gap-2 bg-[var(--frame-panel)] py-2.5 transition-shadow duration-200',
-          isStuck ? 'shadow-[var(--shadow-raised)]' : '',
-          MUSIC_LANES.page,
-        )}
-      >
-        <h2 className="flex shrink-0 items-baseline gap-x-2 text-base font-semibold tracking-tight text-text">
-          {say('common.songs2')}
-          {first === undefined ? null : (
-            <span className="hidden text-xs font-normal text-text-muted/70 md:inline">
+      <MusicTopBar
+        count={
+          first === undefined ? undefined : (
+            <>
               {sayCount('common.count.songs', first.total)} ·{' '}
               <SpacedTime time={formatDuration(first.totalSeconds)} />
-            </span>
-          )}
-        </h2>
-
-        <TextField
+            </>
+          )
+        }
+        end={
+          <>
+            <ButtonGroup
+              label={say('screens.musicPage.songsView.playTheSongs')}
+              variant="secondary"
+            >
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={PlayFilledIcon}
+                label={say('common.play')}
+                disabled={tracks.length === 0}
+                onClick={() => {
+                  player.play(tracks, 0, { source: SOURCE });
+                }}
+              />
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={ShuffleIcon}
+                label={say('screens.musicPage.songsView.shuffleTheSongs')}
+                disabled={tracks.length === 0}
+                onClick={() => {
+                  player.play(tracks, Math.floor(Math.random() * tracks.length), {
+                    source: SOURCE,
+                    isShuffled: true,
+                  });
+                }}
+              />
+            </ButtonGroup>
+          </>
+        }
+      >
+        <Field
           label={say('screens.musicPage.songsView.searchTheSongs')}
-          isLabelHidden
-          isPill
-          size="md"
-          value={typed}
-          placeholder={say('screens.musicPage.songsView.titleArtistOrAlbum')}
-          icon={<Icon of={SearchIcon} size={16} />}
-          className="w-full sm:w-auto sm:max-w-56 sm:flex-[1_1_10rem]"
-          onValueChange={setTyped}
-        />
-
-        <FilterBar
-          label={say('screens.musicPage.songsView.filterTheSongs')}
-          groups={filterGroups}
-          selected={chosen}
-          onChange={setChosen}
-          menus={[
-            {
-              label: say('screens.musicPage.songsView.sortTheSongs'),
-              trigger: (
-                <>
-                  <Icon of={SortIcon} size={16} />
-                  {sortNames[sort]}
-                </>
-              ),
-              groups: [
-                {
-                  name: say('common.order'),
-                  options: MUSIC_SONG_SORTS.map((one) => ({ id: one, label: sortNames[one] })),
-                  selectedId: sort,
-                  onSelect: (id) => {
-                    const picked = MUSIC_SONG_SORTS.find((one) => one === id);
-
-                    if (picked !== undefined) {
-                      setSort(picked);
-                      setOrder(
-                        picked === 'added' || picked === 'plays' || picked === 'year'
-                          ? 'desc'
-                          : 'asc',
-                      );
-                    }
-                  },
-                },
-                {
-                  name: say('screens.musicPage.songsView.direction'),
-                  options: [
-                    {
-                      id: 'asc',
-                      label: say('screens.definitionSettingsFields.describeOptionLabel.ascending'),
-                    },
-                    {
-                      id: 'desc',
-                      label: say('screens.definitionSettingsFields.describeOptionLabel.descending'),
-                    },
-                  ],
-                  selectedId: order,
-                  onSelect: (id) => {
-                    setOrder(id === 'desc' ? 'desc' : 'asc');
-                  },
-                },
-              ],
-            },
-          ]}
-          className="min-w-0 flex-1"
-        />
-
-        <SplitButton
-          size="md"
-          endTone="secondary"
-          isDisabled={tracks.length === 0}
-          className="shrink-0"
-          onClick={() => {
-            player.play(tracks, 0, { source: SOURCE });
-          }}
-          then={{
-            label: say('screens.musicPage.songsView.shuffleTheSongs'),
-            icon: <Icon of={ShuffleIcon} size={16} />,
-            onClick: () => {
-              player.play(tracks, Math.floor(Math.random() * tracks.length), {
-                source: SOURCE,
-                isShuffled: true,
-              });
-            },
-          }}
+          hideLabel
+          className="w-full sm:w-64 sm:flex-none"
         >
-          <Icon of={PlayFilledIcon} size={16} />
-          {say('common.play')}
-        </SplitButton>
-      </header>
+          <Input
+            type="search"
+            size="sm"
+            icon={SearchIcon}
+            value={typed}
+            placeholder={say('screens.musicPage.songsView.titleArtistOrAlbum')}
+            onValueChange={setTyped}
+          />
+        </Field>
+        <ButtonGroup
+          label={say('screens.musicPage.songsView.howTheSongsAreShown')}
+          variant="secondary"
+        >
+          <FilterMenu
+            label={say('screens.musicPage.songsView.filterTheSongs')}
+            showsWords
+            filtersLabel={say('common.filters')}
+            clearLabel={say('ui.filterMenu.clearFilters')}
+            countLabel={(count) => sayCount('common.countFiltersOn', count)}
+            variant="secondary"
+            groups={filterGroups}
+            selected={chosen}
+            onChange={setChosen}
+          />
 
-      <div className={`pb-3 ${MUSIC_LANES.tracks}`}>
+          <MusicMenuButton
+            label={say('screens.musicPage.songsView.sortTheSongs')}
+            icon={SortIcon}
+            shows={sortNames[sort]}
+            choices={[
+              {
+                label: say('common.order'),
+                value: sort,
+                options: MUSIC_SONG_SORTS.map((one) => ({ id: one, label: sortNames[one] })),
+                onChange: (id) => {
+                  const picked = MUSIC_SONG_SORTS.find((one) => one === id);
+
+                  if (picked !== undefined) {
+                    setSort(picked);
+                    setOrder(
+                      picked === 'added' || picked === 'plays' || picked === 'year'
+                        ? 'desc'
+                        : 'asc',
+                    );
+                  }
+                },
+              },
+              {
+                label: say('screens.musicPage.songsView.direction'),
+                value: order,
+                options: [
+                  {
+                    id: 'asc',
+                    label: say('screens.definitionSettingsFields.describeOptionLabel.ascending'),
+                  },
+                  {
+                    id: 'desc',
+                    label: say('screens.definitionSettingsFields.describeOptionLabel.descending'),
+                  },
+                ],
+                onChange: (id) => {
+                  setOrder(id === 'desc' ? 'desc' : 'asc');
+                },
+              },
+            ]}
+          />
+        </ButtonGroup>
+      </MusicTopBar>
+
+      <div className={`pt-2 pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
-          <Spinner isPageCentered label={say('screens.musicPage.songsView.readingTheSongs')} />
+          <Spinner center="page" label={say('screens.musicPage.songsView.readingTheSongs')} />
         ) : tracks.length === 0 ? (
-          <NothingHere
-            of={MusicNoteIcon}
+          <EmptyState
+            icon={MusicNoteIcon}
             title={say('screens.musicPage.songsView.noSongsMatch')}
             detail={say('screens.musicPage.songsView.tryOtherWordsOrFilters')}
           />

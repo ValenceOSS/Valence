@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Lock as LockIcon } from '@keyline-icons/react';
-import { ScopedField } from '@ValenceUI/ScopedField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { confirmItIsYou } from '@ValenceClient/session/auth';
 import type { ConfirmItIsYouProps } from './ConfirmItIsYou.types';
 import { say } from '@ValenceI18n/say';
@@ -43,26 +45,31 @@ const ConfirmItIsYou = ({ onConfirmed }: ConfirmItIsYouProps) => {
         void confirm();
       }}
     >
-      <ScopedField
+      <Field
         label={say('common.password')}
-        type="password"
-        value={password}
-        onValueChange={setPassword}
-        autoComplete="current-password"
         description={say('screens.passkeySetup.confirmItIsYou.youSignedInAWhileAgo')}
-        submit={{
-          label: say('common.confirm'),
-          icon: LockIcon,
-          isDisabled: password === '',
-          isBusy: isConfirming,
-        }}
-      />
-
-      {problem === null ? null : (
-        <p role="alert" className="text-sm text-danger">
-          {problem}
-        </p>
-      )}
+        {...(problem === null ? {} : { error: problem })}
+      >
+        <Input
+          type="password"
+          value={password}
+          onValueChange={setPassword}
+          autoComplete="current-password"
+          end={
+            <Button
+              type="submit"
+              variant="primary"
+              size="sm"
+              icon={LockIcon}
+              morph={false}
+              disabled={password === ''}
+              loading={isConfirming}
+            >
+              {say('common.confirm')}
+            </Button>
+          }
+        />
+      </Field>
     </form>
   );
 };

@@ -12,7 +12,7 @@ describe('processTreeIn', () => {
   it('finds a process and everything under it, however deep, and nothing else', async () => {
     const proc = await aFolderOf({
       ...aProcess(100, 1),
-      ...aProcess(101, 100, 'camoufox-bin'),
+      ...aProcess(101, 100, 'camoucat-bin'),
       ...aProcess(102, 101, 'Isolated Web Co'),
       ...aProcess(200, 1, 'somebody else'),
       'self/stat': 'not a process',

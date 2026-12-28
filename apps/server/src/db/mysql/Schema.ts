@@ -1,4 +1,8 @@
+import { searchCopyOf } from '@ValenceServer/db/mysql/searchCopyOf';
+import { namesWithin } from '@ValenceServer/db/mysql/namesWithin';
+import { searchCopy } from '@ValenceDatabase/mysql/columns/searchCopy';
 import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
+import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
@@ -249,6 +253,7 @@ const viewerProfile = mysqlTable(
     avatarSeed: mediumtext('avatarSeed'),
     photoPath: mediumtext('photoPath'),
     avatarLook: jsonColumn('avatarLook').$type<Avatar>(),
+    profileLook: jsonColumn('profileLook').$type<ProfileLook>(),
     askStillWatchingAfter: int('askStillWatchingAfter').notNull().default(4),
     showsWhatIamWatching: boolean('showsWhatIamWatching').notNull().default(false),
     discordPresence: jsonColumn('discordPresence').$type<DiscordPresence>(),
@@ -1106,6 +1111,7 @@ const series = mysqlTable(
     key: varchar('key', { length: 4096 }).notNull(),
     keyHash: hashOf('keyHash', 'key'),
     title: mediumtext('title').notNull(),
+    searchTitle: searchCopy('searchTitle', searchCopyOf(sql`${sql.identifier('title')}`)),
     externalId: mediumtext('externalId'),
     anilistId: int('anilistId'),
     malId: int('malId'),
@@ -1147,6 +1153,7 @@ const mediaItem = mysqlTable(
     path: varchar('path', { length: 4096 }).notNull(),
     pathHash: hashOf('pathHash', 'path'),
     title: varchar('title', { length: 768 }).notNull(),
+    searchTitle: searchCopy('searchTitle', searchCopyOf(sql`${sql.identifier('title')}`)),
     sortTitle: varchar('sortTitle', { length: 768 }),
     originalTitle: mediumtext('originalTitle'),
     year: int('year'),
@@ -1195,6 +1202,10 @@ const mediaItem = mysqlTable(
     rottenTomatoes: int('rottenTomatoes'),
     seriesId: identifier('seriesId').references(() => series.id, { onDelete: 'set null' }),
     seriesTitle: varchar('seriesTitle', { length: 512 }),
+    searchSeriesTitle: searchCopy(
+      'searchSeriesTitle',
+      searchCopyOf(sql`${sql.identifier('seriesTitle')}`),
+    ),
     seriesSortTitle: varchar('seriesSortTitle', { length: 512 }),
     certifications: jsonColumn('certifications'),
     contentAdvice: jsonColumn('contentAdvice'),
@@ -1209,6 +1220,14 @@ const mediaItem = mysqlTable(
     studios: jsonColumn('studios'),
     networks: jsonColumn('networks'),
     castMembers: jsonColumn('castMembers'),
+    searchDetails: searchCopy(
+      'searchDetails',
+      searchCopyOf(sql`${sql.identifier('overview')}`, sql`${sql.identifier('tagline')}`),
+    ),
+    searchCast: searchCopy(
+      'searchCast',
+      searchCopyOf(namesWithin(sql`${sql.identifier('castMembers')}`)),
+    ),
     rating: float('rating'),
     posterUrl: mediumtext('posterUrl'),
     backdropUrl: mediumtext('backdropUrl'),
@@ -1401,6 +1420,7 @@ const book = mysqlTable(
     path: varchar('path', { length: 4096 }).notNull(),
     pathHash: hashOf('pathHash', 'path'),
     title: varchar('title', { length: 768 }).notNull(),
+    searchTitle: searchCopy('searchTitle', searchCopyOf(sql`${sql.identifier('title')}`)),
     layout: mediumtext('layout').notNull(),
     direction: mediumtext('direction').notNull(),
     year: int('year'),
@@ -1562,6 +1582,7 @@ const musicArtist = mysqlTable(
       .notNull()
       .references(() => library.id, { onDelete: 'cascade' }),
     name: mediumtext('name').notNull(),
+    searchName: searchCopy('searchName', searchCopyOf(sql`${sql.identifier('name')}`)),
     nameKey: varchar('nameKey', { length: 512 }).notNull(),
     sortName: varchar('sortName', { length: 512 }).notNull(),
     musicbrainzId: mediumtext('musicbrainzId'),
@@ -1609,6 +1630,7 @@ const musicAlbum = mysqlTable(
       .notNull()
       .references(() => musicArtist.id, { onDelete: 'cascade' }),
     title: mediumtext('title').notNull(),
+    searchTitle: searchCopy('searchTitle', searchCopyOf(sql`${sql.identifier('title')}`)),
     titleKey: varchar('titleKey', { length: 512 }).notNull(),
     year: int('year'),
     genres: jsonColumn('genres'),
@@ -2450,6 +2472,20 @@ const pluginHomeRow = mysqlTable(
   (table) => [primaryKey({ columns: [table.pluginId, table.profileId, table.rowId] })],
 );
 
+const pluginKeptFromChild = mysqlTable(
+  'plugin_kept_from_child',
+  {
+    pluginId: identifier('pluginId')
+      .notNull()
+      .references(() => pluginInstallation.id, { onDelete: 'cascade' }),
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    turnedOffAt: momentNow('turnedOffAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.pluginId, table.profileId] })],
+);
+
 const collection = mysqlTable(
   'collection',
   {
@@ -2818,6 +2854,7 @@ export {
   pluginCredential,
   pluginProfile,
   pluginHomeRow,
+  pluginKeptFromChild,
   pluginSecret,
   accountActivity,
   watchHistory,

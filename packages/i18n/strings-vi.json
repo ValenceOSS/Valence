@@ -3101,6 +3101,11 @@
     "context": "A button on a profile's picture in account settings that opens the picture editor."
   },
   {
+    "handler": "common.changeProfile",
+    "text": "Change profile",
+    "context": "The label of a button beside the password or PIN field of the web sign-in and profile picker, which goes back to choosing a different profile."
+  },
+  {
     "handler": "common.changeServer",
     "text": "Đổi máy chủ…",
     "context": "The label of the desktop app's menu item that goes back to choosing which Valence server to use, under the Valence menu and under File."
@@ -3909,6 +3914,16 @@
     "handler": "common.countEpisodesLeft.other",
     "text": "Còn {count} tập",
     "context": "Read aloud by screen readers as the name, used in the poster of the phone app and in the media card of the television app. {count} is a number."
+  },
+  {
+    "handler": "common.countFiltersOn.one",
+    "text": "{count} filter on",
+    "context": "Read out with a filter button, how many of its filters are on. {count} is how many, which decides the plural."
+  },
+  {
+    "handler": "common.countFiltersOn.other",
+    "text": "{count} filters on",
+    "context": "Read out with a filter button, how many of its filters are on. {count} is how many, which decides the plural."
   },
   {
     "handler": "common.countNewNotifications.one",
@@ -5955,6 +5970,11 @@
     "handler": "common.openName",
     "text": "Mở {name}",
     "context": "The label in the music (from `musicMenuFor`). {name} is filled in by the app."
+  },
+  {
+    "handler": "common.opensInANewTab",
+    "text": "(opens in a new tab)",
+    "context": "Read out after a link that opens in a new browser tab, for screen readers only."
   },
   {
     "handler": "common.openThePlayer",
@@ -10540,6 +10560,11 @@
     "context": "An error the server answers with (HTTP 403) in the app on the server (from `serveFolder`)."
   },
   {
+    "handler": "error.gifs.unreachable",
+    "text": "GIFs aren’t available right now.",
+    "context": "A refusal from the server when somebody looks for a GIF to use as their picture but GIFs are off on this server or KLIPY, the GIF service, could not be reached."
+  },
+  {
     "handler": "error.history.noSuchViewingForThisProfile",
     "text": "Không có mục lịch sử xem nào của hồ sơ này.",
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `serveHistory`)."
@@ -11390,6 +11415,11 @@
     "context": "An error the server answers with (HTTP 403) when a kids' profile asks for something kept from kids, such as podcasts."
   },
   {
+    "handler": "error.profiles.onlyAChildHasPluginsKeptAway",
+    "text": "Plugins can only be chosen for a child’s profile.",
+    "context": "An error the server answers with (HTTP 409) when somebody tries to choose which plugins a profile may use and it is not a child's (from `createProfileManagement`)."
+  },
+  {
     "handler": "error.profiles.onlyTheOwnerCanDoThat",
     "text": "Chỉ chủ tài khoản mới có thể làm việc đó.",
     "context": "An error the server answers with (HTTP 403) when a profile other than the account owner's tries to change the account, its other profiles or its sign-in (from `createProfileGate`)."
@@ -11991,12 +12021,12 @@
   },
   {
     "handler": "kodi.repository.description",
-    "text": "Install Valence’s add-on from here, and Kodi updates it by itself whenever Valence has a new release.",
+    "text": "Install Valence’s add-on from here. Kodi gets new releases from here too, and installs them or tells you about them, depending on your add-on settings.",
     "context": "The description of Valence’s add-on repository, shown in Kodi’s add-on browser."
   },
   {
     "handler": "kodi.repository.summary",
-    "text": "Keeps Valence’s add-on up to date",
+    "text": "Valence’s add-on and its new releases",
     "context": "The one-line summary of Valence’s add-on repository, shown in Kodi’s add-on browser. The repository is what Kodi installs Valence’s add-on from and updates it from."
   },
   {
@@ -19815,6 +19845,16 @@
     "context": "Shown behind the bell at the top of the admin area when nothing is wrong."
   },
   {
+    "handler": "screens.adminArea.concernsBell.countNeedAttention.one",
+    "text": "{count} thing needs attention",
+    "context": "Read aloud for the count on the admin area's attention bell. {count} is how many things need looking at, which decides the plural."
+  },
+  {
+    "handler": "screens.adminArea.concernsBell.countNeedAttention.other",
+    "text": "{count} things need attention",
+    "context": "Read aloud for the count on the admin area's attention bell. {count} is how many things need looking at, which decides the plural."
+  },
+  {
     "handler": "screens.adminArea.confirmedCountReEncodes.one",
     "text": "Đã giữ {count} bản mã hóa lại mới và xóa bản gốc của chúng.",
     "context": "Shown after confirming re-encodes awaiting review in the admin area."
@@ -25185,6 +25225,31 @@
     "context": "Shown when the Hardcover key is saved in the admin area."
   },
   {
+    "handler": "screens.adminArea.onlineServicesCard.klipy",
+    "text": "KLIPY",
+    "context": "Name of the KLIPY GIF service in the admin's online services card, and of its key in the audit log. A product name; keep it as is."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.klipyAbout",
+    "text": "GIFs to use as profile pictures",
+    "context": "What the KLIPY key adds, in the online services card."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.klipyDetail",
+    "text": "With a key from KLIPY, people can search for a GIF to use as their profile picture. Without one, they can still upload their own.",
+    "context": "Description of the KLIPY key in the online services card."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.klipyKeyCouldNotBeSaved",
+    "text": "Couldn’t save the KLIPY key.",
+    "context": "A notice when the KLIPY key could not be saved in the online services card."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.klipyKeySaved",
+    "text": "KLIPY key saved.",
+    "context": "A notice once the KLIPY key is saved in the online services card."
+  },
+  {
     "handler": "screens.adminArea.onlineServicesCard.lastFmAbout",
     "text": "Finds artists like the ones each person plays, for the New to You mix, from what millions of listeners play together.",
     "context": "What the Last.fm key is for, in the admin area's online services."
@@ -25710,6 +25775,11 @@
     "context": "Tab of plugins in the catalogue not yet installed. {count} is how many."
   },
   {
+    "handler": "screens.adminArea.pluginsPanel.browseAvailablePlugins",
+    "text": "See available plugins",
+    "context": "Button on the empty Installed tab of the admin plugins page that switches to the Available tab."
+  },
+  {
     "handler": "screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts",
     "text": "Chọn tệp .vplugin, cùng tệp .sig nếu có.",
     "context": "Shown in the plugins panel in the admin area."
@@ -25735,9 +25805,9 @@
     "context": "Text shown in the plugins panel in the admin area."
   },
   {
-    "handler": "screens.adminArea.pluginsPanel.noPluginsYetPluginsRunIn",
-    "text": "Chưa có plugin nào. Plugin chạy trong sandbox trên máy chủ này và chỉ làm được những gì bạn cho phép khi cài đặt.",
-    "context": "Text shown in the plugins panel in the admin area."
+    "handler": "screens.adminArea.pluginsPanel.noPluginsYet",
+    "text": "No plugins yet",
+    "context": "Title of the empty Installed tab on the admin plugins page."
   },
   {
     "handler": "screens.adminArea.pluginsPanel.officialPlugins",
@@ -25753,6 +25823,11 @@
     "handler": "screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust",
     "text": "Plugin từ khóa bạn tin cậy",
     "context": "The admin area's Plugins panel: the heading of the catalogue when a key the server trusts, not Valence, signed it (from `PluginsPanel`)."
+  },
+  {
+    "handler": "screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis",
+    "text": "Plugins run in a sandbox on this server and can only do what you allow when you install them.",
+    "context": "Explanation under the title of the empty Installed tab on the admin plugins page."
   },
   {
     "handler": "screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking",
@@ -29055,6 +29130,11 @@
     "context": "The label of a icon in the stat strip in the admin area. {label} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.statStrip.recentLabel",
+    "text": "Recent {label} readings",
+    "context": "Read aloud for the small line of recent readings on a figure in the admin area's stat strip. {label} is what the figure measures, such as processor."
+  },
+  {
     "handler": "screens.adminArea.stoppedThatStream",
     "text": "Đã dừng luồng đó.",
     "context": "Shown in the admin area."
@@ -30340,6 +30420,11 @@
     "context": "The heading of the list of an anime's cours (its runs of episodes, each usually a season of about twelve) on its page in Requests › Catalogue, in place of Seasons."
   },
   {
+    "handler": "screens.adminArea.titlePage.seasonList.filesAreFromName",
+    "text": "Files are from {name}",
+    "context": "Shown under a season in the admin Catalogue whose files somebody matched to a season of another show, so a request for this season would bring different episodes. {name} is that show, such as \"The Office (2005)\"."
+  },
+  {
     "handler": "screens.adminArea.titlePage.seasonList.followName",
     "text": "Theo dõi {name}",
     "context": "The label of the switch that follows a season or album, for screen readers. {name} is which."
@@ -30625,6 +30710,11 @@
     "context": "Explains a step. On the admin area’s updates page."
   },
   {
+    "handler": "screens.adminArea.updatesPanel.aNewerDevBuildIsOut",
+    "text": "A newer dev build is out",
+    "context": "A badge on the updates page in the admin area, for a server running a dev build that a newer one has replaced."
+  },
+  {
     "handler": "screens.adminArea.updatesPanel.anUpdateIsOut",
     "text": "Có bản cập nhật mới",
     "context": "A badge when a newer release is out. On the admin area’s updates page."
@@ -30665,14 +30755,14 @@
     "context": "Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.one",
-    "text": "{count} commit trên main kể từ bản dựng này",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
+    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.one",
+    "text": "{count} new commit in the newest dev build",
+    "context": "Heading over the commits the newest dev build has and this server’s doesn’t. Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.other",
-    "text": "{count} commit trên main kể từ bản dựng này",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
+    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.other",
+    "text": "{count} new commits in the newest dev build",
+    "context": "Heading over the commits the newest dev build has and this server’s doesn’t. Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
     "handler": "screens.adminArea.updatesPanel.devBuildCard.shaWhen",
@@ -32670,6 +32760,16 @@
     "context": "A day on the release calendar's month view with more on it than fits; pressing it opens that day's week. {count} is a number above 1."
   },
   {
+    "handler": "screens.calendarPage.goToADate",
+    "text": "Go to a date",
+    "context": "The button on the release calendar that opens a month to pick a day from, turning the timeline to that day."
+  },
+  {
+    "handler": "screens.calendarPage.months",
+    "text": "Months",
+    "context": "On the release calendar's timeline, the choice to show the days a month at a glance, only Mondays named."
+  },
+  {
     "handler": "screens.calendarPage.narrowTheCalendar",
     "text": "Lọc lịch",
     "context": "The name of the release calendar's filter menu."
@@ -32683,6 +32783,21 @@
     "handler": "screens.calendarPage.theCalendarCouldNotBeRead",
     "text": "Không tải được lịch",
     "context": "The release calendar, when the server could not be asked what comes out."
+  },
+  {
+    "handler": "screens.calendarPage.timescale",
+    "text": "Timescale",
+    "context": "The name, read by assistive technology, of the choice between showing the release calendar's timeline a week or a month at a glance."
+  },
+  {
+    "handler": "screens.calendarPage.weeks",
+    "text": "Weeks",
+    "context": "On the release calendar's timeline, the choice to show the days a week at a glance, each day named."
+  },
+  {
+    "handler": "screens.calendarPage.yours",
+    "text": "Yours",
+    "context": "In the release calendar's filter menu, under whose requests to show: only the requests of the person looking, as against everyone's."
   },
   {
     "handler": "screens.chartArtwork.topSize",
@@ -33645,6 +33760,16 @@
     "context": "The title in the explicit mark."
   },
   {
+    "handler": "screens.faceEditor.chooseGif",
+    "text": "Choose GIF",
+    "context": "A tile in the profile picture dialog that opens a search of GIFs to use, and that search's title."
+  },
+  {
+    "handler": "screens.faceEditor.drawAnAvatar",
+    "text": "Draw an avatar",
+    "context": "A tile in the profile picture dialog that makes the picture a drawn character, and that view's title."
+  },
+  {
     "handler": "screens.faceEditor.drawnStudio.adventurer",
     "text": "Adventurer",
     "context": "Shown in the drawn studio in the face editor."
@@ -33690,6 +33815,16 @@
     "context": "Shown in the drawn studio in the face editor."
   },
   {
+    "handler": "screens.faceEditor.editCurrentPicture",
+    "text": "Edit current picture",
+    "context": "A tile in the profile picture dialog that places the picture already saved in its circle again."
+  },
+  {
+    "handler": "screens.faceEditor.editImage",
+    "text": "Edit image",
+    "context": "Title of the profile picture dialog's view where an uploaded picture is placed in its circle and given a filter."
+  },
+  {
     "handler": "screens.faceEditor.faceModes.avatar",
     "text": "Ảnh đại diện",
     "context": "The label in the face editor (from `faceModes`)."
@@ -33703,6 +33838,26 @@
     "handler": "screens.faceEditor.faceModes.photo",
     "text": "Ảnh",
     "context": "The label in the face editor (from `faceModes`)."
+  },
+  {
+    "handler": "screens.faceEditor.gifs.couldNotGetIt",
+    "text": "Couldn’t get that GIF. Try another one.",
+    "context": "A notice when the GIF somebody chose for their picture could not be downloaded."
+  },
+  {
+    "handler": "screens.faceEditor.gifs.nothingFound",
+    "text": "No GIFs found.",
+    "context": "Shown in the GIF search when nothing matches what was typed."
+  },
+  {
+    "handler": "screens.faceEditor.gifs.searchKlipy",
+    "text": "Search KLIPY",
+    "context": "Placeholder of the GIF search field. KLIPY is the GIF service; its terms require this exact wording, so keep KLIPY as is."
+  },
+  {
+    "handler": "screens.faceEditor.gifs.trending",
+    "text": "Trending GIFs",
+    "context": "The first tile in the GIF search, showing the most popular GIFs right now."
   },
   {
     "handler": "screens.faceEditor.kindOfFace",
@@ -33723,6 +33878,11 @@
     "handler": "screens.faceEditor.letterStudio.flamingo",
     "text": "Flamingo",
     "context": "The name of one of the ready gradients a letter face can be painted with, said for its swatch."
+  },
+  {
+    "handler": "screens.faceEditor.letterStudio.gradient",
+    "text": "Gradient",
+    "context": "Read out as the name of the row of ready-made gradients a letter face can be painted in, in the face editor."
   },
   {
     "handler": "screens.faceEditor.letterStudio.lagoon",
@@ -33818,6 +33978,31 @@
     "handler": "screens.faceEditor.photoFilters.warm",
     "text": "Ấm",
     "context": "The name of a filter a profile photo can be drawn in, under a small picture of the photo in that filter, in the face editor."
+  },
+  {
+    "handler": "screens.faceEditor.selectAnImage",
+    "text": "Select an image",
+    "context": "Title of the dialog where somebody picks where their profile picture comes from: an upload, a GIF, a drawing or a letter."
+  },
+  {
+    "handler": "screens.faceEditor.steps.frame",
+    "text": "Frame",
+    "context": "The second step of the face editor, where a photo is placed and filtered, or a drawn or letter face is given its colours."
+  },
+  {
+    "handler": "screens.faceEditor.steps.label",
+    "text": "Setting your picture",
+    "context": "Read out as the name of the steps in the face editor, where a profile picture is chosen, framed and named."
+  },
+  {
+    "handler": "screens.faceEditor.uploadImage",
+    "text": "Upload image",
+    "context": "A tile in the profile picture dialog that uploads a picture from the device."
+  },
+  {
+    "handler": "screens.faceEditor.useALetter",
+    "text": "Use a letter",
+    "context": "A tile in the profile picture dialog that makes the picture the profile's initial, and that view's title."
   },
   {
     "handler": "screens.faceEditor.useThisFace",
@@ -34530,6 +34715,11 @@
     "context": "In the parental controls dialog: the label, for screen readers, of the switch for watch parties. {name} is the profile's name."
   },
   {
+    "handler": "screens.householdProfiles.letNameUsePlugin",
+    "text": "Let {name} use {plugin}",
+    "context": "In a child's parental controls: the label, for screen readers, of the switch for one plugin. {name} is the profile's name and {plugin} the plugin's."
+  },
+  {
     "handler": "screens.householdProfiles.limitNamesScreenTime",
     "text": "Limit {name}’s screen time",
     "context": "Read out for the switch that turns screen time on or off for a profile, in its screen-time dialog. {name} is the profile's name."
@@ -34698,6 +34888,11 @@
     "handler": "screens.householdProfiles.theProfilesOnThisAccount",
     "text": "Các hồ sơ trong tài khoản này. Thay đổi ở đây có hiệu lực ngay, và chủ tài khoản cũng có thể thay đổi chúng.",
     "context": "The text above the list of an account's profiles in the admin area's account editor."
+  },
+  {
+    "handler": "screens.householdProfiles.theseSayTheySuitChildren",
+    "text": "These plugins say they are suitable for children. {name} can’t use any others.",
+    "context": "In a child's parental controls, above the plugins the owner can turn on and off for them. {name} is the profile's name."
   },
   {
     "handler": "screens.householdProfiles.turningItOffLiftsEveryLimit",
@@ -35588,6 +35783,16 @@
     "handler": "screens.indexersPanel.describeIndexerState.notTried",
     "text": "Chưa kiểm tra",
     "context": "The label in the indexers panel (from `describeIndexerState`)."
+  },
+  {
+    "handler": "screens.indexersPanel.describeIndexerState.problemSkippedUntilWhen",
+    "text": "{problem}. Searches skip it until {when}.",
+    "context": "Under an indexer that has just failed and is being left alone for a while, in Requests › Indexers. {problem} is why it failed, without a full stop; {when} is a date and time, such as Dec 24, 2026, 9:38 PM."
+  },
+  {
+    "handler": "screens.indexersPanel.describeIndexerState.reasonSkippedUntilWhen",
+    "text": "{reason} Searches skip it until {when}.",
+    "context": "Under an indexer resting after several failures in a row, in Requests › Indexers. {reason} is one or more whole sentences saying why, each with its full stop; {when} is a date and time, such as Dec 24, 2026, 9:38 PM."
   },
   {
     "handler": "screens.indexersPanel.describeIndexerState.resting",
@@ -36800,6 +37005,11 @@
     "context": "Line under the title of the Compilations page in the music section when the library has none."
   },
   {
+    "handler": "screens.musicPage.albumsView.howTheAlbumsAreShown",
+    "text": "How the albums are shown",
+    "context": "The name of the group of buttons above every album in the library that put them in order, for somebody using a screen reader."
+  },
+  {
     "handler": "screens.musicPage.albumsView.noCompilationsYet",
     "text": "No compilations yet",
     "context": "Title of the Compilations page in the music section when the library has none."
@@ -36808,6 +37018,16 @@
     "handler": "screens.musicPage.albumsView.readingYourAlbums",
     "text": "Đang tải album của bạn",
     "context": "The label of a skeleton in the albums view in the music page."
+  },
+  {
+    "handler": "screens.musicPage.albumsView.searchTheAlbums",
+    "text": "Search the albums",
+    "context": "The name of the search field above every album in the library, for somebody using a screen reader."
+  },
+  {
+    "handler": "screens.musicPage.albumsView.titleOrArtist",
+    "text": "Title or artist",
+    "context": "The hint in the search field above every album in the library: what it searches."
   },
   {
     "handler": "screens.musicPage.albumView.nothingOnThisAlbumYouCan",
@@ -37100,6 +37320,11 @@
     "context": "The label of a skeleton in the playlists view in the music page."
   },
   {
+    "handler": "screens.musicPage.playlistsView.searchPlaylists",
+    "text": "Search playlists",
+    "context": "The search field above somebody's playlists and folders, and its hint."
+  },
+  {
     "handler": "screens.musicPage.playlistView.alsoInThisPlaylist",
     "text": "Cũng có trong danh sách phát này",
     "context": "A heading in the playlist view in the music page."
@@ -37205,6 +37430,11 @@
     "context": "On the Songs page of the music section, which lists every song in the library. The label of the bar of filters above the list."
   },
   {
+    "handler": "screens.musicPage.songsView.howTheSongsAreShown",
+    "text": "How the songs are shown",
+    "context": "The name of the joined Filters and sort buttons above every song in the library, for somebody using a screen reader."
+  },
+  {
     "handler": "screens.musicPage.songsView.lossy",
     "text": "Lossy",
     "context": "On the Songs page of the music section, which lists every song in the library. A filter keeping only songs whose files are lossy, such as MP3 or AAC."
@@ -37218,6 +37448,11 @@
     "handler": "screens.musicPage.songsView.only",
     "text": "Only",
     "context": "On the Songs page of the music section, which lists every song in the library. The heading of a group of filters, such as keeping only liked songs."
+  },
+  {
+    "handler": "screens.musicPage.songsView.playTheSongs",
+    "text": "Play the songs",
+    "context": "The name of the joined Play and Shuffle buttons above every song in the library, for somebody using a screen reader."
   },
   {
     "handler": "screens.musicPage.songsView.readingTheSongs",
@@ -38015,6 +38250,11 @@
     "context": "How many of a programme's episodes are on this device, beside its name on the offline shelf. {here} and {total} are numbers."
   },
   {
+    "handler": "screens.offlineShelf.howMuchOfTitleIsWatched",
+    "text": "How much of {title} you’ve watched",
+    "context": "Label of the thin bar on a poster on the offline shelf showing how far through it somebody got."
+  },
+  {
     "handler": "screens.offlineShelf.itIsRemovedFromThisDevice",
     "text": "Nội dung đã bị gỡ khỏi thiết bị này. Bạn có thể tải lại khi kết nối được tới Valence.",
     "context": "The detail of a confirm dialog in the offline shelf."
@@ -38810,6 +39050,11 @@
     "context": "What a source a plugin adds does, under its name, in the dialog shown before installing a plugin."
   },
   {
+    "handler": "screens.pluginsPanel.installReviewDialog.childrenCanUseIt",
+    "text": "Its author says so. Child profiles can use it once it is installed, unless a parent turns it off in their parental controls.",
+    "context": "When installing a plugin that says it is suitable for children: what that means."
+  },
+  {
     "handler": "screens.pluginsPanel.installReviewDialog.installAnyway",
     "text": "Vẫn cài đặt",
     "context": "Shown in the install review dialog in the plugins panel."
@@ -38858,6 +39103,11 @@
     "handler": "screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust",
     "text": "Được ký bởi một khóa bạn tin cậy",
     "context": "The admin area's Plugins panel: the heading of a note before installing a plugin a trusted key signed (from `InstallReviewDialog`)."
+  },
+  {
+    "handler": "screens.pluginsPanel.installReviewDialog.suitableForChildren",
+    "text": "Suitable for children",
+    "context": "When installing a plugin that says it is suitable for children: the title of a note about it."
   },
   {
     "handler": "screens.pluginsPanel.installReviewDialog.thisReplacesVersionReplacesVersionKeepingIts",
@@ -39555,6 +39805,106 @@
     "context": "Shown in the profiles panel (from `describeProfile`). {until} is filled in by the app."
   },
   {
+    "handler": "screens.profileStudio.addTheme",
+    "text": "Add a theme",
+    "context": "The tile that lights the profile with two colours of its own."
+  },
+  {
+    "handler": "screens.profileStudio.avatarAndBorder",
+    "text": "Avatar & border",
+    "context": "A section of the profile editing panel holding the picture and the border around it."
+  },
+  {
+    "handler": "screens.profileStudio.border",
+    "text": "Border",
+    "context": "Name of the list of borders to draw around a profile picture."
+  },
+  {
+    "handler": "screens.profileStudio.borders.dashed",
+    "text": "Dashed",
+    "context": "A border kind: a dashed line around the profile picture."
+  },
+  {
+    "handler": "screens.profileStudio.borders.double",
+    "text": "Double",
+    "context": "A border kind: two rings around the profile picture, one in each colour."
+  },
+  {
+    "handler": "screens.profileStudio.borders.ring",
+    "text": "Ring",
+    "context": "A border kind: one solid ring around the profile picture."
+  },
+  {
+    "handler": "screens.profileStudio.bottomColour",
+    "text": "Bottom colour",
+    "context": "The colour at the bottom of the profile's theme."
+  },
+  {
+    "handler": "screens.profileStudio.changeBorder",
+    "text": "Change border",
+    "context": "The tile that opens the choices of border drawn around the profile picture."
+  },
+  {
+    "handler": "screens.profileStudio.changeNameStyle",
+    "text": "Change name style",
+    "context": "The tile showing the name as styled, which opens the choices of font, colour and effect."
+  },
+  {
+    "handler": "screens.profileStudio.effect",
+    "text": "Effect",
+    "context": "Name of the choice of effect around a name's letters."
+  },
+  {
+    "handler": "screens.profileStudio.effects.glow",
+    "text": "Glow",
+    "context": "A light around a name's letters, or a border that glows."
+  },
+  {
+    "handler": "screens.profileStudio.nameStyle",
+    "text": "Display name style",
+    "context": "A section of the profile editing panel for how the name is written."
+  },
+  {
+    "handler": "screens.profileStudio.oneColour",
+    "text": "One colour",
+    "context": "Writes a name in a single colour rather than a gradient."
+  },
+  {
+    "handler": "screens.profileStudio.paint",
+    "text": "Colouring",
+    "context": "Name of the choice between one colour and a gradient for a name."
+  },
+  {
+    "handler": "screens.profileStudio.removeBorder",
+    "text": "Remove border",
+    "context": "Button in the corner of the border tile that takes the border away."
+  },
+  {
+    "handler": "screens.profileStudio.removeNameStyle",
+    "text": "Remove name style",
+    "context": "Button in the corner of the name style tile that writes the name plainly again."
+  },
+  {
+    "handler": "screens.profileStudio.saved",
+    "text": "Profile saved.",
+    "context": "A notice once the profile's picture, border, name style and theme were saved."
+  },
+  {
+    "handler": "screens.profileStudio.secondColour",
+    "text": "Second colour",
+    "context": "The second colour of a gradient or a two-coloured border."
+  },
+  {
+    "handler": "screens.profileStudio.topColour",
+    "text": "Top colour",
+    "context": "The colour at the top of the profile's theme."
+  },
+  {
+    "handler": "screens.profileStudio.unsaved",
+    "text": "Careful — you have unsaved changes!",
+    "context": "Shown at the foot of the profile editing panel once something was changed but not saved."
+  },
+  {
     "handler": "screens.radio.addAStation",
     "text": "Add a station",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the title of the dialog that adds a station of somebody's own."
@@ -39798,6 +40148,11 @@
     "handler": "screens.radio.thatFileIsTooBig",
     "text": "That file is too big to be a list of stations.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown when the file chosen to import is too large."
+  },
+  {
+    "handler": "screens.radio.whichStationsAreShown",
+    "text": "Which stations are shown",
+    "context": "The name of the joined genre and country buttons above the radio stations, for somebody using a screen reader."
   },
   {
     "handler": "screens.radio.whoTheIconIsFor",
@@ -40768,6 +41123,16 @@
     "handler": "screens.requestsPanel.describeRequestsSolver.lastFailedWhenProblem",
     "text": "Lần lỗi gần nhất {when}: {problem}.",
     "context": "Describes the browser that gets past Cloudflare's check, in the admin's requests panel, when its last try failed. {when} is how long ago, such as \"5 minutes ago\"; {problem} is why, or \"no reason given\"."
+  },
+  {
+    "handler": "screens.requestsPanel.describeRequestsSolver.noSitesGettingThrough",
+    "text": "No sites getting through",
+    "context": "The status, on a badge, of the browser that gets past Cloudflare's check, in the admin's requests panel, when it starts but every site it has tried lately failed. Keep it short."
+  },
+  {
+    "handler": "screens.requestsPanel.describeRequestsSolver.siteLastFailedWhenProblem",
+    "text": "{site} last failed {when}: {problem}.",
+    "context": "Under the status of the browser that gets past Cloudflare's check, in the admin's requests panel. {site} is the address of the site that failed, such as \"example.com\"; {when} is the date and time, such as \"14 Dec 2026, 09:30\"; {problem} is why, or \"no reason given\"."
   },
   {
     "handler": "screens.requestsPanel.describeRequestsVpn.down",
@@ -42043,16 +42408,6 @@
     "handler": "screens.twoFactorSetup.twoFactorSetupQRCode",
     "text": "Mã QR thiết lập xác thực hai bước",
     "context": "The label of a qr code in the two factor setup."
-  },
-  {
-    "handler": "screens.updateWindow.finishingUpdate",
-    "text": "Đang hoàn tất cập nhật",
-    "context": "Heading of the small window the desktop app shows as it opens for the first time after installing an update."
-  },
-  {
-    "handler": "screens.updateWindow.installingUpdate",
-    "text": "Đang cài đặt cập nhật",
-    "context": "Heading of the small window the desktop app shows while it closes to install an update it has downloaded."
   },
   {
     "handler": "screens.usernameField.lettersDigitsDotsAndUnderscores",
@@ -45173,6 +45528,11 @@
     "handler": "server.service.contributionCalls.nameSentALinkToHost",
     "text": "{name} đã gửi một liên kết đến {host}, máy chủ mà nó không được phép tải về.",
     "context": "A problem on the server when a plugin hands over a link to a host outside the ones its links permission lists (from `createContributionCalls`). {name} is the plugin's name, {host} the host."
+  },
+  {
+    "handler": "server.service.pluginService.aChildCannotConnectAnAccount",
+    "text": "A child profile can’t connect an outside account.",
+    "context": "Shown in place of a plugin’s page when a child presses one of its connect buttons, under “The account wasn’t connected”."
   },
   {
     "handler": "server.service.pluginService.anAdministratorHasNotGivenName",

@@ -1,8 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Heart as HeartIcon } from '@keyline-icons/react';
 import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { useFavouriteStation } from '@ValenceScreens/radio/useFavouriteStation';
 import type { StationHeartProps } from './StationHeart.types';
@@ -26,10 +25,11 @@ const StationHeart = ({ station, className }: StationHeartProps) => {
   return (
     <Button
       variant="ghost"
-      size="xs"
-      isIconOnly
+      size="sm"
+      shape="pill"
+      icon={isFavourite ? HeartFilledIcon : HeartIcon}
       label={isFavourite ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep')}
-      {...(className === undefined ? {} : { className })}
+      className={className}
       onClick={() => {
         favourite(
           kept ?? {
@@ -50,9 +50,7 @@ const StationHeart = ({ station, className }: StationHeartProps) => {
           !isFavourite,
         );
       }}
-    >
-      <Icon of={isFavourite ? HeartFilledIcon : HeartIcon} size={16} />
-    </Button>
+    />
   );
 };
 

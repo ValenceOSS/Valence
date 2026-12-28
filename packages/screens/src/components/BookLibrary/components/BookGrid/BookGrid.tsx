@@ -1,5 +1,5 @@
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
+import { RailCardRest } from '@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { placeInSeries } from '@ValenceClient/books/placeInSeries';
 import { describeOnShelf } from '@ValenceScreens/components/BookRow/describeOnShelf';
@@ -38,21 +38,29 @@ const BookGrid = ({ books, label, onOpen, size = 'medium', isHeard = false }: Bo
         const book = books[at];
         const place = book === undefined ? null : placeInSeries(book);
 
-        return book === undefined ? null : (
-          <MediaCard
+        if (book === undefined) {
+          return null;
+        }
+
+        const { origin } = cardOrigin(book.libraryId);
+
+        return (
+          <RailCardRest
             key={book.id}
             title={book.title}
             shape={shape}
-            {...(isHeard ? { fitsWhole: true } : {})}
+            fitsWhole={isHeard}
             imageUrl={bookCoverUrl(book.id)}
-            {...cardOrigin(book.libraryId)}
+            {...(origin === undefined ? {} : { marks: [origin] })}
             subtitle={describeOnShelf(book)}
             {...(book.year === null ? {} : { eyebrow: book.year.toString() })}
-            {...(place === null ? {} : { badges: [{ label: place.word, hint: place.label }] })}
+            {...(place === null
+              ? {}
+              : { badges: [{ label: place.word, tone: 'contrast' as const, hint: place.label }] })}
+            isLazy
             onSelect={() => {
               onOpen(book);
             }}
-            className={BOOK_CARD_SIZES[size].className}
           />
         );
       }}
