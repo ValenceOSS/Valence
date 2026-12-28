@@ -52,6 +52,7 @@ describe('useFramesHaveSettled', () => {
     [0, 17, 34, 51].forEach(drawAt);
 
     expect(result.current).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it('does not wait for ever on a device that never draws quickly', () => {
@@ -64,6 +65,7 @@ describe('useFramesHaveSettled', () => {
       vi.advanceTimersByTime(500);
     });
     expect(result.current).toBe(true);
+    expect(next).toBeNull();
   });
 
   it('starts again where what arrived is taken back', () => {

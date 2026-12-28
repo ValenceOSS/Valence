@@ -1,5 +1,6 @@
 import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
 import { cn } from '@ValenceLabs/core/functions/cn';
+import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { loopLayer } from './loopLayer';
@@ -48,9 +49,11 @@ const timing = (after: number, takes: number): CSSProperties & Record<`--${strin
  * dropping in and settling onto the stack with a little give, once, or over and over, with the
  * stack leaving between turns the way it came in played backwards. Told to stop looping, it settles
  * from wherever it has got to rather than stacking from the beginning again. Whoever asked for less
- * motion sees the mark already stacked.
+ * motion sees the mark already stacked, and it stays as it is where they stop asking after it has
+ * come to rest.
  *
  * @param isLooping - Whether it stacks, holds and lifts away again for ever, for a screen that waits.
+ * @param wasLooping - Whether the mark it carries on from was still looping, so it settles from there.
  * @param isStacked - Whether it is simply there, already stacked, where it was seen stacking elsewhere.
  * @param isCurrentColour - Whether it takes the colour of the text around it rather than the ink.
  * @param delay - How long to wait before the first layer drops, in seconds.
@@ -61,6 +64,7 @@ const timing = (after: number, takes: number): CSSProperties & Record<`--${strin
  */
 const StackingMark = ({
   isLooping = false,
+  wasLooping = false,
   isStacked = false,
   isCurrentColour = false,
   delay = 0,
@@ -70,16 +74,29 @@ const StackingMark = ({
 }: StackingMarkProps) => {
   const stack = useRef<HTMLSpanElement>(null);
   const hasSettled = useRef(false);
-  const [hasLooped, setHasLooped] = useState(isLooping);
+  const keepsTimeFrom = useRef<number | undefined>(undefined);
+  const [hasLooped, setHasLooped] = useState(isLooping || wasLooping);
+  const [isAtRest, setIsAtRest] = useState(false);
+  const prefersLessMotion = useMatchesMedia('(prefers-reduced-motion: reduce)');
 
   if (isLooping && !hasLooped) {
     setHasLooped(true);
   }
 
+  if (isLooping && isAtRest) {
+    setIsAtRest(false);
+  }
+
+  if (hasLooped && !isLooping && prefersLessMotion && !isAtRest) {
+    setIsAtRest(true);
+  }
+
   useLayoutEffect(() => {
-    if (startedAt === undefined) {
+    if (startedAt === undefined || startedAt === keepsTimeFrom.current) {
       return;
     }
+
+    keepsTimeFrom.current = startedAt;
 
     for (const layer of stack.current?.children ?? []) {
       if (typeof layer.getAnimations === 'function') {
@@ -117,7 +134,7 @@ const StackingMark = ({
           style={timing(delay + band.after, band.takes)}
           className={cn(
             'absolute inset-0 origin-bottom',
-            isStacked ? '' : hasLooped ? band.loop : band.once,
+            isStacked || isAtRest ? '' : hasLooped ? band.loop : band.once,
           )}
         >
           <Logo

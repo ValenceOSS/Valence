@@ -27,7 +27,13 @@ const useFramesHaveSettled = (hasArrived: boolean): boolean => {
     let quick = 0;
     let last: number | null = null;
 
+    const stopWatching = () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(atTheLatest);
+    };
+
     const settle = () => {
+      stopWatching();
       setHasSettled(true);
     };
 
@@ -42,12 +48,12 @@ const useFramesHaveSettled = (hasArrived: boolean): boolean => {
       }
     };
 
-    frame = requestAnimationFrame(watch);
     const atTheLatest = setTimeout(settle, WAITS_AT_MOST_MS);
 
+    frame = requestAnimationFrame(watch);
+
     return () => {
-      cancelAnimationFrame(frame);
-      clearTimeout(atTheLatest);
+      stopWatching();
       setHasSettled(false);
     };
   }, [hasArrived]);

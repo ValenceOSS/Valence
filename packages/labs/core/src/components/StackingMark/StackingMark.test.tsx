@@ -1,6 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StackingMark } from './StackingMark';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('StackingMark', () => {
   it('draws the three layers of the mark, base first', () => {
@@ -54,6 +58,33 @@ describe('StackingMark', () => {
     expect(container.firstElementChild?.firstElementChild?.className).toContain(
       'v-stacking-loop-base',
     );
+  });
+
+  it('takes up the loop of the mark it carries on from, so it settles rather than jumping', () => {
+    const { container } = render(<StackingMark wasLooping startedAt={0} />);
+
+    expect(container.firstElementChild?.firstElementChild?.className).toContain(
+      'v-stacking-loop-base',
+    );
+  });
+
+  it('stays still once it has come to rest, though less motion stops being asked for', () => {
+    const query = Object.assign(new EventTarget(), { matches: true });
+
+    vi.stubGlobal('matchMedia', () => query);
+
+    const { container, rerender } = render(<StackingMark isLooping />);
+    const base = container.firstElementChild?.firstElementChild;
+
+    rerender(<StackingMark />);
+    act(() => {
+      query.matches = false;
+      query.dispatchEvent(new Event('change'));
+    });
+    expect(base?.className).not.toContain('v-stacking');
+
+    rerender(<StackingMark isLooping />);
+    expect(base?.className).toContain('v-stacking-loop-base');
   });
 
   it('is simply there where it was seen stacking elsewhere', () => {

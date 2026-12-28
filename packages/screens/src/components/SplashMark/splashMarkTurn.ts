@@ -1,5 +1,6 @@
-const splashMarkTurn: { startedAt: number; leftAt: number | null } = {
+const splashMarkTurn: { startedAt: number; isLooping: boolean; leftAt: number | null } = {
   startedAt: 0,
+  isLooping: false,
   leftAt: Number.NEGATIVE_INFINITY,
 };
 

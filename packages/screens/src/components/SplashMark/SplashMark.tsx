@@ -8,20 +8,21 @@ const HANDED_OVER_WITHIN_MS = 250;
 /**
  * Valence's mark stacking on a splash screen. One splash screen often takes over from another while
  * the app starts, and the mark on the second carries on from where the first had got to rather than
- * stacking from the beginning again.
+ * stacking from the beginning again, settling from there where it has nothing to wait for.
  *
  * @param isLooping - Whether what is being waited for is still on its way.
  * @param label - What it is read out as.
  */
 const SplashMark = ({ isLooping, label }: SplashMarkProps) => {
-  const [startedAt] = useState(() => {
+  const [turn] = useState(() => {
     const now = performance.now();
 
     if (splashMarkTurn.leftAt !== null && now - splashMarkTurn.leftAt > HANDED_OVER_WITHIN_MS) {
       splashMarkTurn.startedAt = now;
+      splashMarkTurn.isLooping = false;
     }
 
-    return splashMarkTurn.startedAt;
+    return { startedAt: splashMarkTurn.startedAt, wasLooping: splashMarkTurn.isLooping };
   });
 
   useEffect(() => {
@@ -32,8 +33,18 @@ const SplashMark = ({ isLooping, label }: SplashMarkProps) => {
     };
   }, []);
 
+  useEffect(() => {
+    splashMarkTurn.isLooping = isLooping;
+  }, [isLooping]);
+
   return (
-    <StackingMark isLooping={isLooping} startedAt={startedAt} label={label} className="h-16" />
+    <StackingMark
+      isLooping={isLooping}
+      wasLooping={turn.wasLooping}
+      startedAt={turn.startedAt}
+      label={label}
+      className="h-16"
+    />
   );
 };
 

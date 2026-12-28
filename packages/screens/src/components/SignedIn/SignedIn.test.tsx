@@ -1,5 +1,5 @@
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadEveryPage } from '@ValenceScreens/testing/loadEveryPage';
 import { renderTheApp } from '@ValenceScreens/testing/renderTheApp';
@@ -10,6 +10,8 @@ import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPrese
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
+
+const LONGER_THAN_THE_REST_TAKES_MS = 1500;
 
 const fetchMock = vi.fn();
 
@@ -271,6 +273,12 @@ describe('SignedIn', () => {
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledWith('/api/profiles/screen-time', expect.anything());
     });
+    await act(async () => {
+      await new Promise((passed) => {
+        setTimeout(passed, LONGER_THAN_THE_REST_TAKES_MS);
+      });
+    });
+    expect(screen.getByRole('progressbar', { hidden: true })).toBeInTheDocument();
     expect(container.querySelector('[data-splash-name]')).toHaveStyle({ width: '0px' });
     expect(screen.queryByRole('navigation', { name: 'Sections' })).not.toBeInTheDocument();
 

@@ -1,5 +1,6 @@
 type StackingMarkProps = {
   isLooping?: boolean;
+  wasLooping?: boolean;
   isStacked?: boolean;
   isCurrentColour?: boolean;
   delay?: number;
