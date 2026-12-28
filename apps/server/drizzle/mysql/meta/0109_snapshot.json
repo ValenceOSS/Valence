@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "77d5899e-952e-4f61-ad96-f874b5d10c34",
+  "id": "f1902a1f-7921-476e-abc1-ec3d54a7af2e",
   "prevId": "61a3db46-63c9-4934-a56d-cf3d823fe57b",
   "tables": {
     "account": {
@@ -1154,7 +1154,7 @@
           "notNull": false,
           "autoincrement": false,
           "generated": {
-            "as": "concat('¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '\\\\s+', ' ')), '¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '\\\\s+', ' ')), '¦')",
+            "as": "concat('', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '[\\\\s ﻿]+', ' ')), '', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '[\\\\s ﻿]+', ' ')), '')",
             "type": "stored"
           }
         },
@@ -5597,7 +5597,7 @@
           "notNull": false,
           "autoincrement": false,
           "generated": {
-            "as": "concat('¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '\\\\s+', ' ')), '¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '\\\\s+', ' ')), '¦')",
+            "as": "concat('', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '[\\\\s ﻿]+', ' ')), '', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '[\\\\s ﻿]+', ' ')), '')",
             "type": "stored"
           }
         },
@@ -5916,7 +5916,7 @@
           "notNull": false,
           "autoincrement": false,
           "generated": {
-            "as": "concat('¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`seriesTitle` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '\\\\s+', ' ')), '¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`seriesTitle` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '\\\\s+', ' ')), '¦')",
+            "as": "concat('', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`seriesTitle` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '[\\\\s ﻿]+', ' ')), '', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`seriesTitle` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '[\\\\s ﻿]+', ' ')), '')",
             "type": "stored"
           }
         },
@@ -6025,7 +6025,18 @@
           "notNull": false,
           "autoincrement": false,
           "generated": {
-            "as": "concat('¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower(concat(coalesce((`overview` collate utf8mb4_unicode_520_ci), ''), '¦', coalesce((`tagline` collate utf8mb4_unicode_520_ci), ''), '¦', coalesce((replace(json_extract(`castMembers`, '$[*].name'), '\", \"', '¦') collate utf8mb4_unicode_520_ci), ''), '¦')), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '\\\\s+', ' ')), '¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower(concat(coalesce((`overview` collate utf8mb4_unicode_520_ci), ''), '¦', coalesce((`tagline` collate utf8mb4_unicode_520_ci), ''), '¦', coalesce((replace(json_extract(`castMembers`, '$[*].name'), '\", \"', '¦') collate utf8mb4_unicode_520_ci), ''), '¦')), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '\\\\s+', ' ')), '¦')",
+            "as": "concat('', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower(concat(coalesce((`overview` collate utf8mb4_unicode_520_ci), ''), '', coalesce((`tagline` collate utf8mb4_unicode_520_ci), ''), '')), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '[\\\\s ﻿]+', ' ')), '', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower(concat(coalesce((`overview` collate utf8mb4_unicode_520_ci), ''), '', coalesce((`tagline` collate utf8mb4_unicode_520_ci), ''), '')), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '[\\\\s ﻿]+', ' ')), '')",
+            "type": "stored"
+          }
+        },
+        "searchCast": {
+          "name": "searchCast",
+          "type": "mediumtext character set utf8mb4 collate utf8mb4_unicode_520_ci",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "generated": {
+            "as": "concat('', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((replace(json_extract(`castMembers`, '$[*].name'), '\", \"', '') collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '[\\\\s ﻿]+', ' ')), '', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((replace(json_extract(`castMembers`, '$[*].name'), '\", \"', '') collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '[\\\\s ﻿]+', ' ')), '')",
             "type": "stored"
           }
         },
@@ -7190,7 +7201,7 @@
           "notNull": false,
           "autoincrement": false,
           "generated": {
-            "as": "concat('¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '\\\\s+', ' ')), '¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '\\\\s+', ' ')), '¦')",
+            "as": "concat('', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '[\\\\s ﻿]+', ' ')), '', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '[\\\\s ﻿]+', ' ')), '')",
             "type": "stored"
           }
         },
@@ -7372,7 +7383,7 @@
           "notNull": false,
           "autoincrement": false,
           "generated": {
-            "as": "concat('¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`name` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '\\\\s+', ' ')), '¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`name` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '\\\\s+', ' ')), '¦')",
+            "as": "concat('', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`name` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '[\\\\s ﻿]+', ' ')), '', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`name` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '[\\\\s ﻿]+', ' ')), '')",
             "type": "stored"
           }
         },
@@ -12637,7 +12648,7 @@
           "notNull": false,
           "autoincrement": false,
           "generated": {
-            "as": "concat('¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '\\\\s+', ' ')), '¦', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '\\\\s+', ' ')), '¦')",
+            "as": "concat('', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ' '), '[\\\\s ﻿]+', ' ')), '', trim(regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(regexp_replace(replace(lower((`title` collate utf8mb4_unicode_520_ci)), '&', ' and '), '[''‘’‚‛′`´ʼʻ＇]+', ''), 'ø', 'o'), 'ł', 'l'), 'đ', 'd'), 'ı', 'i'), 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss'), '[!\"#$%()*+,./:;<=>-@_{|}~\\\\\\\\\\\\[\\\\]\\\\^\\\\-¡¿«»·•¦†‡§©®™‐‑‒–—―−⁄“”„‟‹›…‧・、。「」『』【】！？：；～（），．－]+', ''), '[\\\\s ﻿]+', ' ')), '')",
             "type": "stored"
           }
         },

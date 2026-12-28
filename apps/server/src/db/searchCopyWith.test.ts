@@ -24,12 +24,14 @@ describe('searchCopyWith', () => {
     const copy = written(sql`title`);
 
     expect(copy.params).toEqual([]);
-    expect(copy.sql).toMatch(/^join\('¦', trim\(.*lower\(title\).*\), '¦', trim\(.*\), '¦'\)$/);
+    expect(copy.sql).toMatch(
+      /^join\('\ue000', trim\(.*lower\(title\).*\), '\ue000', trim\(.*\), '\ue000'\)$/,
+    );
   });
 
   it('keeps several texts apart, and reads a missing one as empty', () => {
     expect(written(sql`a`, sql`b`).sql).toContain(
-      "lower(join(coalesce(a, ''), '¦', coalesce(b, ''), '¦'))",
+      "lower(join(coalesce(a, ''), '\ue000', coalesce(b, ''), '\ue000'))",
     );
   });
 });

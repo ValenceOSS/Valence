@@ -285,7 +285,12 @@ const LIBRARY_COLUMNS = {
  */
 const matchesSearch = (search: string) =>
   answersSearch(search, {
-    copies: [mediaItem.searchTitle, mediaItem.searchSeriesTitle, mediaItem.searchDetails],
+    copies: [
+      mediaItem.searchTitle,
+      mediaItem.searchSeriesTitle,
+      mediaItem.searchDetails,
+      mediaItem.searchCast,
+    ],
     shown: [mediaItem.title, mediaItem.seriesTitle, mediaItem.overview, mediaItem.tagline],
   });
 
@@ -2470,23 +2475,22 @@ const createDatabaseLibraryService = ({
         name: 'text',
         imageUrl: 'text',
       });
-      const titles = sql<number>`count(distinct coalesce(${mediaItem.seriesId}, ${mediaItem.id}))`;
-      const name = sql<string>`max(${member.field('name')})`;
-
-      const rows = await db
+      const credited = db
         .select({
-          personId: sql<number>`${member.field('personId')}`.mapWith(Number),
-          name,
-          imageUrl: sql<string | null>`max(${member.field('imageUrl')})`,
-          titleCount: titles.mapWith(Number),
+          personId: sql<number>`${member.field('personId')}`.as('personId'),
+          name: sql<string>`${member.field('name')}`.as('name'),
+          imageUrl: sql<string | null>`max(${member.field('imageUrl')})`.as('imageUrl'),
+          titleCount:
+            sql<number>`count(distinct coalesce(${mediaItem.seriesId}, ${mediaItem.id}))`.as(
+              'titleCount',
+            ),
         })
         .from(sql`${mediaItem}, ${member.rows}`)
         .where(
           and(
-            isNotNull(member.field('personId')),
-            answersSearch(search, { copies: [mediaItem.searchDetails], shown: [] }),
+            sql`${member.field('personId')} > 0`,
             answersSearch(search, {
-              copies: [searchCopyOf(sql`${member.field('name')}`)],
+              copies: [mediaItem.searchCast],
               shown: [member.field('name')],
             }),
             isNull(mediaItem.extraKind),
@@ -2495,11 +2499,28 @@ const createDatabaseLibraryService = ({
             visibleToViewer(db, viewer),
           ),
         )
-        .groupBy(member.field('personId'))
+        .groupBy(member.field('personId'), member.field('name'))
+        .as('credited');
+      const titles = sql<number>`sum(${credited.titleCount})`;
+      const name = sql<string>`max(${credited.name})`;
+
+      return db
+        .select({
+          personId: sql<number>`${credited.personId}`.mapWith(Number),
+          name,
+          imageUrl: sql<string | null>`max(${credited.imageUrl})`,
+          titleCount: titles.mapWith(Number),
+        })
+        .from(credited)
+        .where(
+          answersSearch(search, {
+            copies: [searchCopyOf(sql`${credited.name}`)],
+            shown: [sql`${credited.name}`],
+          }),
+        )
+        .groupBy(credited.personId)
         .orderBy(desc(titles), asc(name))
         .limit(limit);
-
-      return rows.filter((row) => row.personId > 0);
     },
 
     findByPerson: async (viewer, personId) => {

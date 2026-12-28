@@ -1198,6 +1198,30 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
     await expect(service.findPeople(SERVER, 'nobody', 10)).resolves.toEqual([]);
   });
 
+  it('finds people whatever the accents and punctuation of their names, counting each once', async () => {
+    const { db, service } = await aLibrary();
+
+    await db.insert(mediaItem).values([
+      aFilm('first', 'First', {
+        overview: 'Bob Stone comes home.',
+        castMembers: [
+          { personId: 7, name: 'Zoë O’Neil-Hart', character: 'One', imageUrl: 'zoe.jpg' },
+          { personId: 8, name: 'Someone Else', character: 'Two' },
+          { personId: null, name: 'Zoe Nobody', character: 'Three' },
+        ],
+      }),
+      aFilm('second', 'Second', {
+        castMembers: [{ personId: 7, name: "Zoe O'Neil Hart", character: 'One' }],
+      }),
+    ]);
+
+    const [found, ...others] = await service.findPeople(SERVER, 'zoe oneil hart', 10);
+
+    expect(others).toEqual([]);
+    expect(found).toMatchObject({ personId: 7, imageUrl: 'zoe.jpg', titleCount: 2 });
+    await expect(service.findPeople(SERVER, 'bob stone', 10)).resolves.toEqual([]);
+  });
+
   it('refuses a library once however often it is refused', async () => {
     const { service } = await aLibrary();
 

@@ -1236,11 +1236,10 @@ const mediaItem = pgTable(
     networks: jsonb('networks'),
     castMembers: jsonb('castMembers'),
     searchDetails: text('searchDetails').generatedAlwaysAs(
-      searchCopyOf(
-        sql`${sql.identifier('overview')}`,
-        sql`${sql.identifier('tagline')}`,
-        namesWithin(sql`${sql.identifier('castMembers')}`),
-      ),
+      searchCopyOf(sql`${sql.identifier('overview')}`, sql`${sql.identifier('tagline')}`),
+    ),
+    searchCast: text('searchCast').generatedAlwaysAs(
+      searchCopyOf(namesWithin(sql`${sql.identifier('castMembers')}`)),
     ),
     rating: real('rating'),
     posterUrl: text('posterUrl'),

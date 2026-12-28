@@ -8,7 +8,7 @@ import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
 describe('searchCopyOf', () => {
   it('holds the same two forms as for what was typed', async () => {
     const db = await aMigratedDatabase();
-    const title = '…The  Spider-Man’s & Co. [One] \\ 😀 (Two)!';
+    const title = '…The  Spider-Man’s & Co. [One] \\ 😀 ¦ A\u1680B\ufeffC (Two)!';
     const typed = searchFormsOf(title);
 
     await db.insert(library).values({ id: 'l', name: 'Shows', kind: 'shows', path: '/shows' });
@@ -23,10 +23,10 @@ describe('searchCopyOf', () => {
       .from(series);
 
     expect(typed).toEqual({
-      parted: 'the spider mans and co one 😀 two',
-      joined: 'the spidermans and co one 😀 two',
+      parted: 'the spider mans and co one 😀 a b c two',
+      joined: 'the spidermans and co one 😀 a b c two',
     });
-    expect(row?.kept).toBe(`¦${typed.parted}¦${typed.joined}¦`);
+    expect(row?.kept).toBe(`\ue000${typed.parted}\ue000${typed.joined}\ue000`);
     expect(row?.live).toBe(row?.kept);
     expect(row?.several).toContain(typed.parted);
   }, 60_000);

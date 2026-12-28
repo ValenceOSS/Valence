@@ -20,6 +20,6 @@ describe('namesWithin', () => {
       })
       .from(series);
 
-    expect(row).toEqual({ names: '["Amy Adams¦Zoë B."]', none: null });
+    expect(row).toEqual({ names: '["Amy Adams\ue000Zoë B."]', none: null });
   }, 60_000);
 });

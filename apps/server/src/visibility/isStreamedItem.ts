@@ -1,4 +1,4 @@
-import { and, eq, exists, sql } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import { library, mediaItem } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
@@ -11,11 +11,9 @@ import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
  * @returns The condition, over `media_item`.
  */
 const isStreamedItem = (db: AnyValenceDatabase): SQL =>
-  exists(
-    db
-      .select({ one: sql`1` })
-      .from(library)
-      .where(and(eq(library.id, mediaItem.libraryId), eq(library.isStreamed, true))),
+  inArray(
+    mediaItem.libraryId,
+    db.select({ id: library.id }).from(library).where(eq(library.isStreamed, true)),
   );
 
 export { isStreamedItem };

@@ -1220,11 +1220,11 @@ const mediaItem = mysqlTable(
     castMembers: jsonColumn('castMembers'),
     searchDetails: searchCopy(
       'searchDetails',
-      searchCopyOf(
-        sql`${sql.identifier('overview')}`,
-        sql`${sql.identifier('tagline')}`,
-        namesWithin(sql`${sql.identifier('castMembers')}`),
-      ),
+      searchCopyOf(sql`${sql.identifier('overview')}`, sql`${sql.identifier('tagline')}`),
+    ),
+    searchCast: searchCopy(
+      'searchCast',
+      searchCopyOf(namesWithin(sql`${sql.identifier('castMembers')}`)),
     ),
     rating: float('rating'),
     posterUrl: mediumtext('posterUrl'),
