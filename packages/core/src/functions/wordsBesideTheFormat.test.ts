@@ -10,6 +10,12 @@ describe('wordsBesideTheFormat', () => {
     'E-AC-3 5.1 @ 640 kbps',
     'English 5.1',
     'Surround 5.1 48kHz',
+    'AC-3 5.1',
+    'AC3 5.1ch 448 kb/s',
+    'DTS-HD MA 7.1 / 48 kHz / 4123 kbps / 24-bit',
+    'TrueHD 7.1.4 Atmos',
+    'FLAC 44.1kHz 6 channels',
+    'Track 2 (DTS 5.1)',
     '',
   ])('finds nothing beside the format in "%s"', (title) => {
     expect(wordsBesideTheFormat(title, ['English', 'eng']).trim()).toBe('');
@@ -29,6 +35,8 @@ describe('wordsBesideTheFormat', () => {
     ['Audio Description', 'description'],
     ['VFQ DTS 5.1', 'vfq'],
     ['Version E 5.1', 'version e'],
+    ['Original 1977 Mix DTS 7.1', 'original 1977 mix'],
+    ['Mix 2 AC-3 5.1 640kbps', 'mix 2'],
     ['Коментар 5.1', 'коментар'],
   ])('keeps what sets "%s" apart', (title, left) => {
     expect(wordsBesideTheFormat(title, ['English'])).toBe(left);

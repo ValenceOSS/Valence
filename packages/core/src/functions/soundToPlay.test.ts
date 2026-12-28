@@ -121,6 +121,17 @@ describe('soundToPlay', () => {
     },
   );
 
+  it('keeps the file’s own mix rather than one from another year', () => {
+    const own = { ...dts, title: 'Original 1977 Mix DTS 7.1' };
+
+    expect(soundToPlay([own, { ...dolby, title: 'Original 1997 Mix AC3 5.1' }], phone)?.index).toBe(
+      1,
+    );
+    expect(soundToPlay([own, { ...dolby, title: 'Original 1977 Mix AC3 5.1' }], phone)?.index).toBe(
+      2,
+    );
+  });
+
   it('knows a language by a name of several words', () => {
     const own = { ...dts, language: 'vie', title: 'Tiếng Việt DTS 7.1' };
     const other = { ...dolby, language: 'vie', title: 'Vietnamese AC3 5.1' };

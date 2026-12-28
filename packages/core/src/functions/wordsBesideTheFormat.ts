@@ -53,8 +53,19 @@ const FORMAT_WORDS = new Set([
   'track',
 ]);
 
+const DOLBY_DIGITAL = /(^|[^\p{L}\p{M}\p{N}])(e?)[-\s]?ac[-\s]?3(?!\p{N})/gu;
+
+const MEASURE =
+  /(^|[^\p{L}\p{M}\p{N}])\d+(?:\.\d+)*[-\s]*(?:channels?|ch|[km]bps|[km]b(?:it)?\/s|k?hz|bits?)(?!\p{L})/gu;
+
+const LAYOUT = /(^|[^\p{L}\p{M}\p{N}.])\d{1,2}\.\d(?:\.\d)?(?!\.?\p{N})/gu;
+
+const TRACK_NUMBER = /(^|[^\p{L}\p{M}\p{N}])track[-\s#]*\d+(?!\p{N})/gu;
+
 /**
- * Breaks a title or a name into its words, in lower case, with `E-AC-3` kept as one.
+ * Breaks a title or a name into its words, in lower case. A channel layout, a bitrate, a sample
+ * rate, a bit depth and a track number are left out, while any other number, such as the year of a
+ * mix, is a word like the rest.
  *
  * @param text - The text.
  * @returns The words, in order.
@@ -63,7 +74,10 @@ const wordsOf = (text: string): string[] =>
   text
     .normalize('NFC')
     .toLowerCase()
-    .replace(/(^|[^\p{L}\p{M}\p{N}])e[-\s]?ac[-\s]?3/gu, '$1eac3')
+    .replace(DOLBY_DIGITAL, '$1$2ac3')
+    .replace(MEASURE, '$1')
+    .replace(LAYOUT, '$1')
+    .replace(TRACK_NUMBER, '$1')
     .split(/[^\p{L}\p{M}\p{N}]+/u)
     .filter((word) => word !== '');
 
@@ -99,9 +113,7 @@ const wordsBesideTheFormat = (
     at += name?.length ?? 1;
   }
 
-  return left
-    .filter((word) => !/^\d+(?:ch|kbps|khz|bit)?$/.test(word) && !FORMAT_WORDS.has(word))
-    .join(' ');
+  return left.filter((word) => !FORMAT_WORDS.has(word)).join(' ');
 };
 
 export { wordsBesideTheFormat };
