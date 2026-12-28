@@ -165,7 +165,7 @@ pnpm --filter @valence/requests browser
 
 ## First administrator
 
-A fresh database has no accounts. Open `http://localhost:5173` and the web client shows first-run setup, which calls `GET /api/setup/status` and then `POST /api/setup`. Its first step asks for the setup code the server prints in your terminal when it starts and every five minutes until there is an account. `pnpm --filter @valence/server setup-code` shows it too. Setup creates the administrator, records your trusted origins and marks setup complete. A second attempt answers `409`, so it cannot be used to add accounts later. Afterwards, add libraries from the admin area. See [First run](/use/first-run) and [Libraries](/use/libraries) for the viewer's side.
+A fresh database has no accounts. Open `http://localhost:5173` and the web client shows first-run setup, which calls `GET /api/setup/status` and then `POST /api/setup`. Its first step asks for the setup code the server prints in your terminal when it starts and every five minutes until there is an account. `pnpm --filter @valence/server setup-code` shows it too, as long as `PROFILE_IMAGE_DIR` in your `.env` is in a folder you can write to, since the code is kept beside it. Setup creates the administrator, records your trusted origins and marks setup complete. A second attempt answers `409`, so it cannot be used to add accounts later. Afterwards, add libraries from the admin area. See [First run](/use/first-run) and [Libraries](/use/libraries) for the viewer's side.
 
 ## Media for development
 

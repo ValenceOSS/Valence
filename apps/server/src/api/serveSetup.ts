@@ -74,6 +74,8 @@ const serveSetup = (app: OpenAPIHono, context: AppContext): void => {
         return context.json(refuse('error.setup.theAdministratorAccountCouldNotBe'), 400);
       }
 
+      await setupCode?.finish?.();
+
       const userId = signedUp.data.user.id;
       const held = email ?? placeholderEmailOf(userId);
 
@@ -94,8 +96,6 @@ const serveSetup = (app: OpenAPIHono, context: AppContext): void => {
         language,
         ...(ownerAccountId === null ? {} : { ownerAccountId }),
       });
-
-      await setupCode?.finish?.();
 
       for (const cookie of created.headers.getSetCookie()) {
         context.header('set-cookie', cookie, { append: true });

@@ -5,6 +5,8 @@ import { drawSetupCodeBanner } from '@ValenceServer/setup/drawSetupCodeBanner';
 
 const REPEATS_EVERY_MS = 5 * 60 * 1000;
 
+const RETRIES_AFTER_MS = 5 * 1000;
+
 type SetupCodeNoticeOptions = {
   code: string;
   path: string;
@@ -19,7 +21,8 @@ type SetupCodeNoticeOptions = {
  * is kept in the database and read over the network.
  *
  * @param options - The code, where to keep it, how to count accounts, and what to tell.
- * @returns A way to start, and a way to stop and remove the file once there is an account.
+ * @returns A way to put this run's code in place of an older one before the server answers anybody, a
+ * way to start showing it, and a way to stop and remove it once there is an account.
  */
 const createSetupCodeNotice = ({
   code,
@@ -30,21 +33,33 @@ const createSetupCodeNotice = ({
 }: SetupCodeNoticeOptions) => {
   let timer: NodeJS.Timeout | null = null;
   let isFinished = false;
+  let isKept = false;
+  let isShown = false;
+
+  const warnOfCounting = (reason: string): void => {
+    log.warn('server', `Whether anybody has an account could not be read: ${reason}`);
+  };
+
+  const remove = async (): Promise<void> => {
+    await rm(path, { force: true }).catch((error: Error) => {
+      log.warn('server', `The old setup code could not be removed: ${error.message}`);
+    });
+  };
 
   const finish = async (): Promise<void> => {
     isFinished = true;
 
     if (timer !== null) {
-      clearInterval(timer);
+      clearTimeout(timer);
       timer = null;
     }
 
-    await rm(path, { force: true }).catch((error: Error) => {
-      log.warn('server', `The used setup code could not be removed: ${error.message}`);
-    });
+    await remove();
   };
 
   const keep = async (): Promise<void> => {
+    isKept = true;
+
     try {
       await mkdir(dirname(path), { recursive: true });
       await rm(path, { force: true });
@@ -57,39 +72,59 @@ const createSetupCodeNotice = ({
     }
   };
 
-  const remind = async (): Promise<void> => {
-    if ((await countUsers()) > 0) {
-      await finish();
-    } else if (!isFinished) {
-      toConsole(drawSetupCodeBanner(code));
+  const prepare = async (): Promise<void> => {
+    await remove();
+
+    try {
+      if ((await countUsers()) === 0) {
+        await keep();
+      }
+    } catch (error) {
+      warnOfCounting(error instanceof Error ? error.message : String(error));
     }
   };
 
-  const start = async (): Promise<void> => {
-    if ((await countUsers()) > 0) {
-      await finish();
+  const tell = async (): Promise<number | null> => {
+    try {
+      if ((await countUsers()) > 0) {
+        await finish();
 
-      return;
+        return null;
+      }
+    } catch (error) {
+      warnOfCounting(error instanceof Error ? error.message : String(error));
+
+      return isShown ? REPEATS_EVERY_MS : RETRIES_AFTER_MS;
     }
 
-    await keep();
+    if (!isKept && !isFinished) {
+      await keep();
+    }
 
     if (isFinished) {
-      await finish();
+      await remove();
 
-      return;
+      return null;
     }
 
     toConsole(drawSetupCodeBanner(code));
-    timer = setInterval(() => {
-      void remind().catch((error: Error) => {
-        log.warn('server', `Whether anybody has an account could not be read: ${error.message}`);
-      });
-    }, REPEATS_EVERY_MS);
-    timer.unref();
+    isShown = true;
+
+    return REPEATS_EVERY_MS;
   };
 
-  return { start, finish };
+  const start = async (): Promise<void> => {
+    const nextMs = await tell();
+
+    if (nextMs !== null && !isFinished) {
+      timer = setTimeout(() => {
+        void start();
+      }, nextMs);
+      timer.unref();
+    }
+  };
+
+  return { prepare, start, finish };
 };
 
 export { createSetupCodeNotice };

@@ -11,7 +11,7 @@ const FIVE_MINUTES_MS = 5 * 60 * 1000;
 let folder = '';
 
 beforeEach(async () => {
-  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   folder = await mkdtemp(join(tmpdir(), 'valence-setup-notice-'));
 });
 
@@ -47,6 +47,11 @@ describe('createSetupCodeNotice', () => {
     await writeFile(path, 'AAAA-AAAA-AAAA-AAAA\n', { mode: 0o644 });
 
     const { notice, toConsole, warn } = aNotice(path, () => Promise.resolve(0));
+
+    await notice.prepare();
+
+    expect(await readFile(path, 'utf8')).toBe(`${CODE}\n`);
+    expect(toConsole).not.toHaveBeenCalled();
 
     await notice.start();
 
@@ -127,6 +132,33 @@ describe('createSetupCodeNotice', () => {
     expect(warn).toHaveBeenCalledOnce();
     expect(JSON.stringify(warn.mock.calls)).not.toContain(CODE);
 
+    await notice.finish();
+  });
+
+  it('removes an older code and soon tries again where accounts cannot be counted at first', async () => {
+    const path = join(folder, 'setup-code');
+    const countUsers = vi
+      .fn<() => Promise<number>>()
+      .mockResolvedValue(0)
+      .mockRejectedValueOnce(new Error('the database is away'))
+      .mockRejectedValueOnce(new Error('the database is away'));
+    const { notice, toConsole } = aNotice(path, countUsers);
+
+    await writeFile(path, 'AAAA-AAAA-AAAA-AAAA\n');
+    await notice.prepare();
+
+    await expect(stat(path)).rejects.toThrow('ENOENT');
+
+    await notice.start();
+
+    expect(toConsole).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(5000);
+    await vi.waitFor(() => {
+      expect(toConsole).toHaveBeenCalledOnce();
+    });
+
+    expect(await readFile(path, 'utf8')).toBe(`${CODE}\n`);
     await notice.finish();
   });
 

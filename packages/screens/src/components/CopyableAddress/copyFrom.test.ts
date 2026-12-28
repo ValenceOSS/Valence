@@ -31,6 +31,18 @@ describe('copyFrom', () => {
     expect(writeText).toHaveBeenCalledWith('docker compose pull');
   });
 
+  it('copies what it selects where the clipboard refuses', async () => {
+    const execCommand = vi.fn(() => true);
+
+    vi.stubGlobal('navigator', {
+      clipboard: { writeText: () => Promise.reject(new Error('not allowed')) },
+    });
+    Object.defineProperty(document, 'execCommand', { value: execCommand, configurable: true });
+
+    expect(await copyFrom(aField())).toBe(true);
+    expect(execCommand).toHaveBeenCalledWith('copy');
+  });
+
   it.each([true, false])(
     'copies what it selects on a page served over HTTP, answering %s as the browser does',
     async (isCopied) => {

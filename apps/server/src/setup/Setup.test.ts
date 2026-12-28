@@ -194,6 +194,19 @@ describe('setup completion', () => {
     expect(finish).toHaveBeenCalledOnce();
   });
 
+  it('puts the code away once there is an account, even where the rest of setup fails', async () => {
+    const setup = createSetupCode();
+    const finish = vi.fn(() => Promise.resolve());
+    const { app, promoteToAdmin } = buildApp(0, { matches: setup.matches, finish });
+
+    promoteToAdmin.mockRejectedValueOnce(new Error('the database is away'));
+
+    const response = await app.request(postSetup({ ...adminPayload, setupCode: setup.code }));
+
+    expect(response.status).toBe(500);
+    expect(finish).toHaveBeenCalledOnce();
+  });
+
   it('still makes the administrator after a stranger tried to sign up first', async () => {
     const { app, store, promoteToAdmin } = buildApp(0);
 

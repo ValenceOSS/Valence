@@ -9108,6 +9108,8 @@ const serving = {
   serverOptions: { keepAliveTimeout: KEEPS_IDLE_CONNECTIONS_MS },
 };
 
+await setupCodeNotice.prepare();
+
 const server = serve(serving, (info) => {
   const origin = `http://localhost:${info.port.toString()}`;
 
@@ -9117,9 +9119,7 @@ const server = serve(serving, (info) => {
     log.info('server', `First-run setup at ${origin}`);
   }
 
-  void setupCodeNotice.start().catch((error: Error) => {
-    log.warn('server', `Whether anybody has an account could not be read: ${error.message}`);
-  });
+  void setupCodeNotice.start();
 
   log.info('server', `API description at ${origin}/api/openapi.json`);
   log.info('server', `Media service dialled at ${env.TRANSCODER_URL}`);
