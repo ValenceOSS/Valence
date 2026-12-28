@@ -34,6 +34,10 @@ describe('compressedAudioFor', () => {
     expect(compressedAudioFor(track(6), 128).maxBitrateKbps).toBe(128);
   });
 
+  it('folds surround into stereo under a ceiling too low for it', () => {
+    expect(compressedAudioFor(track(6), 128).channels).toBe(2);
+  });
+
   it('never raises a track to meet a ceiling above what it would have had', () => {
     expect(compressedAudioFor(track(2), 640).maxBitrateKbps).toBe(192);
   });

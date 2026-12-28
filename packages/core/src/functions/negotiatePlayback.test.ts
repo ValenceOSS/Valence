@@ -597,6 +597,22 @@ describe('negotiatePlayback', () => {
       expect(choosing(2)).toMatchObject({ kind: 'passthrough', streamIndex: 2 });
     });
 
+    it('folds surround into stereo at a quality step that holds sound to 128 kb/s', () => {
+      const plan = negotiatePlayback(dts, apple, {
+        maxWidth: 854,
+        maxHeight: 480,
+        maxVideoBitrateKbps: 1000,
+        maxAudioBitrateKbps: 128,
+      });
+
+      expect(plan.audio).toMatchObject({
+        kind: 'transcode',
+        codec: 'aac',
+        channels: 2,
+        maxBitrateKbps: 128,
+      });
+    });
+
     it('keeps AAC where the encode is stereo', () => {
       const plan = negotiatePlayback(dts, { ...apple, maxAudioChannels: 2 });
 

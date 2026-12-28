@@ -11,6 +11,7 @@ import type {
 } from '@ValenceContracts/schemas/PlaybackPlan';
 import type { QualityClamp } from './resolveQualityStep';
 import { aacKbpsFor } from './aacKbpsFor';
+import { channelsWithin } from './channelsWithin';
 import { soundToPlay } from './soundToPlay';
 import { whySoundIsRefused } from './whySoundIsRefused';
 import { isImageSubtitle } from './isImageSubtitle';
@@ -431,7 +432,7 @@ const DOLBY_DIGITAL_PLUS_KBPS = 640;
  * iPhone or an Apple TV in the codec Apple wants surround in, at 640 kb/s. Not where the viewer
  * pinned a quality, whose audio ceiling AAC fills better, nor where the client could not play what it
  * was sent, which might have been exactly that. AAC is given a bitrate that grows with the channels
- * it carries.
+ * it carries, and surround is folded into stereo under a ceiling too low for it.
  *
  * @param stream - The soundtrack being played, where the file has one.
  * @param profile - What the device says it can play.
@@ -459,7 +460,10 @@ const decideAudio = (
     };
   }
 
-  const channels = Math.min(stream.channels, profile.maxAudioChannels);
+  const channels = channelsWithin(
+    Math.min(stream.channels, profile.maxAudioChannels),
+    compressedBitrateKbps,
+  );
   const surroundCodec =
     compressedBitrateKbps === null && converted !== 'pictureAndSound'
       ? surroundCodecFor(profile, channels)

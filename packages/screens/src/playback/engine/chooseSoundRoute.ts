@@ -5,6 +5,10 @@ const SURROUND = 6;
 
 const SAMPLE_RATE = 48_000;
 
+const AAC_SURROUND_BITRATE = 384_000;
+
+const OPUS_STEREO_BITRATE = 192_000;
+
 const FLAC_TYPE = 'audio/mp4; codecs="flac"';
 
 type SoundRoute =
@@ -15,6 +19,7 @@ type SoundRoute =
       parameter: string;
       numberOfChannels: number;
       isReordered: boolean;
+      bitrate: number | null;
     };
 
 /**
@@ -24,7 +29,9 @@ type SoundRoute =
  * every channel in the order the decoders hand them over, 7.1 included, at the sixteen bits a sample
  * the element accepts FLAC in. Where the element does not
  * take FLAC, 5.1 stays 5.1 as AAC when this browser encodes six channels of it in a known order, and
- * everything else is folded into stereo Opus.
+ * everything else is folded into stereo Opus. Both are given a bitrate, since the encoder's own choice
+ * takes no account of how many channels there are, and it is the one the browser was asked to prove it
+ * encodes at.
  *
  * @param track - The sound track.
  * @param plays - What the element plays through Media Source Extensions.
@@ -51,6 +58,7 @@ const chooseSoundRoute = async (
       parameter: 'flac',
       numberOfChannels: channels,
       isReordered: false,
+      bitrate: null,
     };
   }
 
@@ -66,6 +74,7 @@ const chooseSoundRoute = async (
       parameter: 'mp4a.40.2',
       numberOfChannels: SURROUND,
       isReordered: aacOrder === 'aac',
+      bitrate: AAC_SURROUND_BITRATE,
     };
   }
 
@@ -75,6 +84,7 @@ const chooseSoundRoute = async (
     parameter: 'opus',
     numberOfChannels: 2,
     isReordered: false,
+    bitrate: OPUS_STEREO_BITRATE,
   };
 };
 
