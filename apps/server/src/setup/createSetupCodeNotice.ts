@@ -35,6 +35,8 @@ const createSetupCodeNotice = ({
   let isFinished = false;
   let isKept = false;
   let isShown = false;
+  let hasWarnedOfKeeping = false;
+  let keeping: Promise<void> = Promise.resolve();
 
   const warnOfCounting = (reason: string): void => {
     log.warn('server', `Whether anybody has an account could not be read: ${reason}`);
@@ -54,22 +56,33 @@ const createSetupCodeNotice = ({
       timer = null;
     }
 
+    await keeping;
     await remove();
   };
 
-  const keep = async (): Promise<void> => {
-    isKept = true;
-
+  const write = async (): Promise<void> => {
     try {
       await mkdir(dirname(path), { recursive: true });
       await rm(path, { force: true });
       await writeFile(path, `${code}\n`, { mode: 0o600, flag: 'wx' });
+      isKept = true;
     } catch (error) {
+      if (hasWarnedOfKeeping) {
+        return;
+      }
+
+      hasWarnedOfKeeping = true;
       log.warn(
         'server',
         `The setup code could not be kept for the setup-code command, so it is only on the console: ${error instanceof Error ? error.message : String(error)}`,
       );
     }
+  };
+
+  const keep = (): Promise<void> => {
+    keeping = write();
+
+    return keeping;
   };
 
   const prepare = async (): Promise<void> => {
@@ -102,8 +115,6 @@ const createSetupCodeNotice = ({
     }
 
     if (isFinished) {
-      await remove();
-
       return null;
     }
 

@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -160,6 +160,54 @@ describe('createSetupCodeNotice', () => {
 
     expect(await readFile(path, 'utf8')).toBe(`${CODE}\n`);
     await notice.finish();
+  });
+
+  it('keeps the code once the folder can be written to, having warned only once', async () => {
+    const config = join(folder, 'config');
+    const path = join(config, 'setup-code');
+
+    await writeFile(config, '');
+
+    const { notice, toConsole, warn } = aNotice(path, () => Promise.resolve(0));
+    const warningsOfKeeping = () =>
+      warn.mock.calls.filter((call) => JSON.stringify(call).includes('could not be kept'));
+
+    await notice.prepare();
+    await notice.start();
+
+    expect(warningsOfKeeping()).toHaveLength(1);
+
+    await rm(config);
+    await mkdir(config);
+    await vi.advanceTimersByTimeAsync(FIVE_MINUTES_MS);
+    await vi.waitFor(() => {
+      expect(toConsole).toHaveBeenCalledTimes(2);
+    });
+
+    expect(await readFile(path, 'utf8')).toBe(`${CODE}\n`);
+    await notice.finish();
+  });
+
+  it('has removed the file by the time it is finished, where it was still being written', async () => {
+    const path = join(folder, 'setup-code');
+    let answer: (users: number) => void = () => {};
+    const { notice } = aNotice(
+      path,
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+    const starting = notice.start();
+
+    answer(0);
+    await Promise.resolve();
+    await Promise.resolve();
+    await notice.finish();
+
+    await expect(stat(path)).rejects.toThrow('ENOENT');
+    await starting;
+    await expect(stat(path)).rejects.toThrow('ENOENT');
   });
 
   it('keeps going where accounts could not be counted once', async () => {
