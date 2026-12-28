@@ -22,6 +22,22 @@ describe('markTheDocument', () => {
     expect(within.querySelector('html')?.dataset['valencePlatform']).toBe('darwin');
   });
 
+  it('marks the theme chosen on this computer, so the first frame is already in it', () => {
+    const within = document.implementation.createHTMLDocument();
+
+    markTheDocument(within, 'darwin', 'dark');
+
+    expect(within.querySelector('html')?.dataset['theme']).toBe('dark');
+  });
+
+  it('leaves the theme to the computer where none was chosen', () => {
+    const within = document.implementation.createHTMLDocument();
+
+    markTheDocument(within, 'darwin');
+
+    expect(within.querySelector('html')?.dataset['theme']).toBeUndefined();
+  });
+
   it('does not throw where the page has not been parsed yet, which is when a preload runs', () => {
     expect(() => {
       markTheDocument(anUnparsedDocument(), 'win32');

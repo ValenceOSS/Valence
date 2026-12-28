@@ -9,6 +9,7 @@ type SplashScreenProps = {
   name?: string;
   label?: string;
   mark?: ReactNode;
+  hasOwnEntrance?: boolean;
   isReady?: boolean;
   failure?: SplashFailure | null;
   failureView?: ReactNode;

@@ -46,6 +46,22 @@ describe('StackingMark', () => {
     expect(base).toHaveStyle({ '--after': '0.5s' });
   });
 
+  it('keeps its looping animation once told to stop, so it settles rather than starting again', () => {
+    const { container, rerender } = render(<StackingMark isLooping />);
+
+    rerender(<StackingMark />);
+
+    expect(container.firstElementChild?.firstElementChild?.className).toContain(
+      'v-stacking-loop-base',
+    );
+  });
+
+  it('is simply there where it was seen stacking elsewhere', () => {
+    const { container } = render(<StackingMark isStacked />);
+
+    expect(container.firstElementChild?.firstElementChild?.className).not.toContain('v-stacking');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(StackingMark.displayName).toBe('StackingMark');
   });

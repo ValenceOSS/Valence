@@ -64,6 +64,20 @@ describe('SplashScreen', () => {
     expect(ground).toHaveClass('pointer-events-none');
   });
 
+  it('leaves the name in place to fade when the mark is handed on, rather than dropping it', () => {
+    const { rerender } = render(<SplashScreen name="Home Cinema" isReady />);
+
+    rerender(<SplashScreen name="Home Cinema" isReady hasMark={false} isLeaving />);
+
+    expect(screen.getByText('Home Cinema')).toBeInTheDocument();
+  });
+
+  it('does not raise a mark that animates its own arrival', () => {
+    render(<SplashScreen name="Home Cinema" mark={<i data-testid="mark" />} hasOwnEntrance />);
+
+    expect(screen.getByTestId('mark').parentElement).not.toHaveStyle({ opacity: '0' });
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(SplashScreen.displayName).toBe('SplashScreen');
   });

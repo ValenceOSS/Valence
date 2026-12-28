@@ -108,12 +108,14 @@ const serverWith = (
     profiles = [ONLY],
     chosenProfileId = ONLY.id,
     screenTime = null,
+    screenTimeAnswer = null,
   }: {
     isFlowOpen?: boolean;
     isAdministrator?: boolean;
     profiles?: ViewerProfile[];
     chosenProfileId?: string | null;
     screenTime?: ScreenTimeStanding | null;
+    screenTimeAnswer?: Promise<Response> | null;
   } = {},
 ) => {
   fetchMock.mockImplementation((asked: string) => {
@@ -137,6 +139,10 @@ const serverWith = (
 
     if (input.startsWith('/api/profiles/everyone')) {
       return Promise.resolve(ok({ profiles: [] }));
+    }
+
+    if (input === '/api/profiles/screen-time' && screenTimeAnswer !== null) {
+      return screenTimeAnswer;
     }
 
     if (input === '/api/profiles/screen-time' && screenTime !== null) {
@@ -249,6 +255,28 @@ describe('SignedIn', () => {
 
     expect(await screen.findByRole('heading', { name: 'That’s it for today' })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Sections' })).not.toBeInTheDocument();
+  });
+
+  it('keeps the splash screen waiting until it knows how screen time stands', async () => {
+    let answer: (response: Response) => void = () => undefined;
+
+    serverWith({ user: OPERATOR }, true, {
+      screenTimeAnswer: new Promise((settle) => {
+        answer = settle;
+      }),
+    });
+
+    const { container } = renderTheApp();
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith('/api/profiles/screen-time', expect.anything());
+    });
+    expect(container.querySelector('[data-splash-name]')).toHaveStyle({ width: '0px' });
+    expect(screen.queryByRole('navigation', { name: 'Sections' })).not.toBeInTheDocument();
+
+    answer(ok(null));
+
+    expect(await screen.findByRole('navigation', { name: 'Sections' })).toBeInTheDocument();
   });
 
   it('stops the music and the audiobook once screen time is up', async () => {

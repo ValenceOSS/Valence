@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { layoutBoxOf } from './layoutBoxOf';
 
 /**
@@ -23,6 +23,8 @@ const lay = (
 describe('layoutBoxOf', () => {
   afterEach(() => {
     document.body.replaceChildren();
+    document.body.removeAttribute('style');
+    vi.restoreAllMocks();
   });
 
   it('adds up the offsets of the element and every parent it is laid out in', () => {
@@ -37,6 +39,18 @@ describe('layoutBoxOf', () => {
     Object.defineProperty(parent, 'offsetParent', { value: null });
 
     expect(layoutBoxOf(child)).toEqual({ top: 80, left: 25, width: 200, height: 40 });
+  });
+
+  it('starts from a body fixed in place, below a window’s own bar', () => {
+    const lone = document.createElement('div');
+
+    document.body.append(lone);
+    document.body.style.position = 'fixed';
+    lay(lone, { top: 64, left: 24, width: 100, height: 20 });
+    Object.defineProperty(lone, 'offsetParent', { value: null });
+    vi.spyOn(document.body, 'getBoundingClientRect').mockReturnValue(new DOMRect(8, 38, 900, 600));
+
+    expect(layoutBoxOf(lone)).toEqual({ top: 102, left: 32, width: 100, height: 20 });
   });
 
   it('ignores transforms, so a box mid-animation is measured where it will rest', () => {

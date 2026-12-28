@@ -94,6 +94,17 @@ describe('BrandMark', () => {
     expect(container.querySelector('span.opacity-0')).not.toBeNull();
   });
 
+  it('arrives already stacked where a screen held over the app was seen stacking it', () => {
+    const { container, rerender } = render(
+      <BrandMark hasMark={false} marksPlace="valence-mark" />,
+      { wrapper: CacheScope },
+    );
+
+    rerender(<BrandMark hasMark marksPlace="valence-mark" />);
+
+    expect(container.innerHTML).not.toContain('v-stacking-drop');
+  });
+
   it('writes the word large in the bar, and smaller where a sidebar asks', () => {
     const { container, rerender } = render(<BrandMark hasMark marksPlace="valence-mark" />, {
       wrapper: CacheScope,
