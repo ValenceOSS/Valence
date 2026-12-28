@@ -47,7 +47,7 @@ const televisionEverywhere: ChangelogEntry = {
         'Captions come in five weights and eight fonts.',
         'The desktop app draws its own minimise, maximise and close on Windows and Linux.',
         'Choose exactly how your Discord status looks, with a preview of each state.',
-        'A dev channel for the desktop app that updates itself to every build of main.',
+        'A dev channel for the desktop app, which offers you each new dev build.',
         'Direct play reads straight from disk, many times faster on a NAS.',
         'Grid posters are a third of the size they were.',
         'The landing site and documentation have a new look, and the desktop app can be downloaded from the home page.',

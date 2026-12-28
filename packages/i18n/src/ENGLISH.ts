@@ -2848,8 +2848,8 @@ const ENGLISH = {
   'kodi.profiles.nameWithAPin': '{name} (PIN)',
   'kodi.profiles.thatProfileCouldNotBeChosen': 'Couldn’t choose that profile. Try again.',
   'kodi.repository.description':
-    'Install Valence’s add-on from here, and Kodi updates it by itself whenever Valence has a new release.',
-  'kodi.repository.summary': 'Keeps Valence’s add-on up to date',
+    'Install Valence’s add-on from here. Kodi gets new releases from here too, and installs them or tells you about them, depending on your add-on settings.',
+  'kodi.repository.summary': 'Valence’s add-on and its new releases',
   'kodi.settings.qualityDetail':
     'The most Valence sends to this Kodi. Original plays each file as it is wherever Kodi can.',
   'kodi.settings.upTo1080p': 'Up to 1080p',
@@ -7743,6 +7743,7 @@ const ENGLISH = {
     '{origin} is no longer listed. You stay signed in, but signing in again from here won’t work.',
   'screens.adminArea.updatesPanel.aBackupIsTakenBeforeTheDatabaseChanges':
     'A backup is taken before the update changes the database, so you can go back.',
+  'screens.adminArea.updatesPanel.aNewerDevBuildIsOut': 'A newer dev build is out',
   'screens.adminArea.updatesPanel.anUpdateIsOut': 'An update is out',
   'screens.adminArea.updatesPanel.builtWhen': 'Built {when}',
   'screens.adminArea.updatesPanel.cameOutWhen': 'Came out {when}',
@@ -7754,10 +7755,10 @@ const ENGLISH = {
     'And {count} more commit on GitHub',
   'screens.adminArea.updatesPanel.devBuildCard.count.andMore.other':
     'And {count} more commits on GitHub',
-  'screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.one':
-    '{count} commit on main since this build',
-  'screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.other':
-    '{count} commits on main since this build',
+  'screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.one':
+    '{count} new commit in the newest dev build',
+  'screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.other':
+    '{count} new commits in the newest dev build',
   'screens.adminArea.updatesPanel.devBuildCard.shaWhen': '{sha} · {when}',
   'screens.adminArea.updatesPanel.devBuildCard.thisBuildHasCommitsNotOnMain':
     'This build also has commits that aren’t on main, so it may differ from the newest dev build in other ways.',

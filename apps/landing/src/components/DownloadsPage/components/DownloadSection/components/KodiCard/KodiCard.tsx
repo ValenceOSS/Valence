@@ -20,7 +20,7 @@ import type { KodiCardProps } from './KodiCard.types';
 const KodiCard = ({ repository, tone = 'back' }: KodiCardProps) => (
   <DownloadCard
     title="Valence’s add-on for Kodi"
-    description="Signs in with a code from your phone, plays in Kodi’s own player, and keeps your place in Valence. Kodi keeps it up to date by itself."
+    description="Signs in with a code from your phone, plays in Kodi’s own player, and keeps your place in Valence. New releases come through Kodi, as your add-on settings allow."
     mark={<Icon of={MonitorIcon} size={28} />}
     tone={tone}
   >

@@ -12011,12 +12011,12 @@
   },
   {
     "handler": "kodi.repository.description",
-    "text": "Install Valence’s add-on from here, and Kodi updates it by itself whenever Valence has a new release.",
+    "text": "Install Valence’s add-on from here. Kodi gets new releases from here too, and installs them or tells you about them, depending on your add-on settings.",
     "context": "The description of Valence’s add-on repository, shown in Kodi’s add-on browser."
   },
   {
     "handler": "kodi.repository.summary",
-    "text": "Keeps Valence’s add-on up to date",
+    "text": "Valence’s add-on and its new releases",
     "context": "The one-line summary of Valence’s add-on repository, shown in Kodi’s add-on browser. The repository is what Kodi installs Valence’s add-on from and updates it from."
   },
   {
@@ -30545,6 +30545,11 @@
     "context": "Explains a step. On the admin area’s updates page."
   },
   {
+    "handler": "screens.adminArea.updatesPanel.aNewerDevBuildIsOut",
+    "text": "A newer dev build is out",
+    "context": "A badge on the updates page in the admin area, for a server running a dev build that a newer one has replaced."
+  },
+  {
     "handler": "screens.adminArea.updatesPanel.anUpdateIsOut",
     "text": "Có bản cập nhật mới",
     "context": "A badge when a newer release is out. On the admin area’s updates page."
@@ -30585,14 +30590,14 @@
     "context": "Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.one",
-    "text": "{count} commit trên main kể từ bản dựng này",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
+    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.one",
+    "text": "{count} new commit in the newest dev build",
+    "context": "Heading over the commits the newest dev build has and this server’s doesn’t. Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.other",
-    "text": "{count} commit trên main kể từ bản dựng này",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
+    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.other",
+    "text": "{count} new commits in the newest dev build",
+    "context": "Heading over the commits the newest dev build has and this server’s doesn’t. Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
     "handler": "screens.adminArea.updatesPanel.devBuildCard.shaWhen",
