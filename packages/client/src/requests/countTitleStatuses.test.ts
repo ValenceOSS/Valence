@@ -9,6 +9,7 @@ describe('countTitleStatuses', () => {
         aCatalogueEntry({ status: 'failed' }),
         aCatalogueEntry({ status: 'failed' }),
         aCatalogueEntry({ status: 'library' }),
+        aCatalogueEntry({ status: 'gone' }),
       ]),
     ).toEqual({
       library: 1,
@@ -17,6 +18,7 @@ describe('countTitleStatuses', () => {
       missing: 0,
       toApprove: 0,
       failed: 2,
+      gone: 1,
       notFollowed: 0,
     });
   });

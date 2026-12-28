@@ -15,6 +15,7 @@ const PART_ORDER: readonly TitlePart[] = [
   'queued',
   'missing',
   'failed',
+  'gone',
   'toApprove',
   'waiting',
   'notFollowed',

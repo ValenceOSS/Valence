@@ -674,13 +674,18 @@ const createRequestsClient = ({
       call(`${withRequest(id)}/arrivals`, (body) => MediaRequestArrivedSchema.parse(body), {
         method: 'POST',
         body: arrivals,
+        waitMs: CLIENT_TIMEOUT_MS,
       }),
 
     requestLeft: (
       id: string,
       departure: MediaRequestDeparture,
     ): Promise<RequestsAnswer<MediaRequest>> =>
-      call(`${withRequest(id)}/left`, readRequest, { method: 'POST', body: departure }),
+      call(`${withRequest(id)}/left`, readRequest, {
+        method: 'POST',
+        body: departure,
+        waitMs: CLIENT_TIMEOUT_MS,
+      }),
 
     listArrApps: (): Promise<RequestsAnswer<ArrApp[]>> =>
       call('/api/arr-apps', (body) => z.array(ArrAppSchema).parse(body)),
@@ -741,7 +746,11 @@ const createRequestsClient = ({
       id: string,
       update: RequestCatalogueUpdate,
     ): Promise<RequestsAnswer<MediaRequest>> =>
-      call(`${withRequest(id)}/catalogue`, readRequest, { method: 'PUT', body: update }),
+      call(`${withRequest(id)}/catalogue`, readRequest, {
+        method: 'PUT',
+        body: update,
+        waitMs: CLIENT_TIMEOUT_MS,
+      }),
 
     releasesForDraft: (draft: MediaRequestDraft): Promise<RequestsAnswer<ReleaseSearchOutcome>> =>
       call('/api/requests/releases', (body) => ReleaseSearchOutcomeSchema.parse(body), {
@@ -879,7 +888,7 @@ const createRequestsClient = ({
       call(
         `${withRequest(id)}/files/delete`,
         (body) => z.object({ folders: z.array(z.string()) }).parse(body),
-        { method: 'POST' },
+        { method: 'POST', waitMs: REFRESH_TIMEOUT_MS },
       ),
 
     joinRequest: (id: string, asker: Requester): Promise<RequestsAnswer<MediaRequest>> =>
@@ -932,6 +941,7 @@ const createRequestsClient = ({
     removeRequest: (id: string, isDeletingDownloads = false): Promise<RequestsAnswer<null>> =>
       call(`${withRequest(id)}${isDeletingDownloads ? '?deleteDownloads=true' : ''}`, () => null, {
         method: 'DELETE',
+        waitMs: CLIENT_TIMEOUT_MS,
       }),
 
     followedRequests: (): Promise<RequestsAnswer<FollowedRequest[]>> =>

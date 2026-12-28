@@ -21,6 +21,7 @@ const EPISODES_SPACED_OUT = 60;
 
 const WORST_FIRST: readonly (TitlePart | 'notAsked')[] = [
   'failed',
+  'gone',
   'downloading',
   'searching',
   'queued',

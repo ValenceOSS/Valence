@@ -1,3 +1,4 @@
+import { saying } from '@ValenceI18n/saying';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { describe, expect, it } from 'vitest';
 import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
@@ -171,5 +172,13 @@ describe('describeRequestBadge', () => {
         (state) => describeRequestBadge(aMediaRequest({ state })).label,
       ),
     ).toEqual(['Searching', 'Downloading', 'Importing', 'Importing', 'In the library']);
+  });
+
+  it('says a title’s files are missing, rather than that it failed, once it left the library', () => {
+    expect(
+      describeRequestBadge(
+        aMediaRequest({ state: 'failed', problem: saying('common.noLongerInTheLibrary') }),
+      ),
+    ).toEqual({ label: 'Files missing', tone: 'ended', detail: 'No longer in the library' });
   });
 });

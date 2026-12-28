@@ -1,3 +1,4 @@
+import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import type { MediaRequestState } from '@ValenceContracts/schemas/MediaRequest';
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
@@ -11,7 +12,8 @@ const UNDER_WAY = ['downloading', 'filing', 'filed', 'chosen', 'searching'] as c
  * approval or refused before anything else; then whatever is under way, the furthest along first;
  * then anything that failed, anything still wanted, and available once all that could be is.
  * Episodes that have not aired yet do not hold back a series that is otherwise all there, and a
- * film's further versions do not hold back a film whose first version is here.
+ * film's further versions do not hold back a film whose first version is here. What went wrong
+ * fetching something is said before what has only left the library.
  *
  * @param request - The request.
  * @param items - Its films or episodes.
@@ -60,7 +62,9 @@ const describeRequestState = (
     return { state, problem: request.problem, problemCode: request.problemCode };
   }
 
-  const telling = items.find((item) => item.state === state && item.problem !== null);
+  const standing = items.filter((item) => item.state === state);
+  const wrong = standing.filter((item) => !isGoneFromTheLibrary(item));
+  const telling = (wrong.length === 0 ? standing : wrong).find((item) => item.problem !== null);
 
   return { state, problem: telling?.problem ?? null, problemCode: telling?.problemCode ?? null };
 };

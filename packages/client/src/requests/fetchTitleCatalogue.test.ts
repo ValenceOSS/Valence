@@ -55,4 +55,15 @@ describe('fetchTitleCatalogue', () => {
       '/api/admin/requests/catalogue/files?kind=series&catalogueId=42',
     );
   });
+
+  it('reads a title the server marks gone as gone rather than failed', async () => {
+    answering({
+      entries: [
+        { ...ENTRY, status: 'failed', isGone: true },
+        { ...ENTRY, status: 'failed' },
+      ],
+    });
+
+    expect((await fetchTitleCatalogue()).map(({ status }) => status)).toEqual(['gone', 'failed']);
+  });
 });

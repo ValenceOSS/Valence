@@ -10,6 +10,7 @@ describe('TITLE_STATUS_NAMES', () => {
       missing: 'Not found',
       toApprove: 'To approve',
       failed: 'Failed',
+      gone: 'Files missing',
       notFollowed: 'Not followed',
     });
   });

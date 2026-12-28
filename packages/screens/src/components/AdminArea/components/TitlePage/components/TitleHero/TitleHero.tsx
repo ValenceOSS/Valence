@@ -37,67 +37,73 @@ const TitleHero = ({
   overview,
   askedBy,
   actions,
-}: TitleHeroProps) => (
-  <section className="valence-card-shell flex flex-col overflow-hidden">
-    <div className="valence-card-face relative overflow-hidden p-0">
-      {backdropUrl === null ? null : (
-        <img
-          alt=""
-          src={backdropUrl}
-          className="absolute inset-0 size-full object-cover opacity-40"
-        />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-r from-[var(--card-face)] via-[var(--card-face)]/85 to-[var(--card-face)]/30" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[var(--card-face)] via-transparent to-transparent" />
+}: TitleHeroProps) => {
+  const { badge, icon } = TITLE_STATUS_TONES[status];
 
-      <div className="relative flex flex-col gap-6 p-5 sm:flex-row sm:gap-7 sm:p-7">
-        {artUrl === null ? null : (
+  return (
+    <section className="valence-card-shell flex flex-col overflow-hidden">
+      <div className="valence-card-face relative overflow-hidden p-0">
+        {backdropUrl === null ? null : (
           <img
             alt=""
-            src={artUrl}
-            className={cn(
-              'w-32 shrink-0 self-start object-cover shadow-[var(--shadow-lifted)] ring-1 ring-line sm:w-48',
-              ART_SHAPES[art],
-            )}
+            src={backdropUrl}
+            className="absolute inset-0 size-full object-cover opacity-40"
           />
         )}
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--card-face)] via-[var(--card-face)]/85 to-[var(--card-face)]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--card-face)] via-transparent to-transparent" />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-6 self-stretch">
-          {askedBy}
-
-          <div className="flex flex-col gap-3">
-            <h1 className="flex flex-wrap items-baseline gap-3">
-              <span className="text-3xl font-semibold tracking-tight text-text sm:text-4xl">
-                {title}
-              </span>
-              {year === null ? null : (
-                <span className="text-xl font-medium text-text-muted sm:text-2xl">{year}</span>
+        <div className="relative flex flex-col gap-6 p-5 sm:flex-row sm:gap-7 sm:p-7">
+          {artUrl === null ? null : (
+            <img
+              alt=""
+              src={artUrl}
+              className={cn(
+                'w-32 shrink-0 self-start object-cover shadow-[var(--shadow-lifted)] ring-1 ring-line sm:w-48',
+                ART_SHAPES[art],
               )}
-            </h1>
+            />
+          )}
 
-            <span className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
-              <Badge tone={TITLE_STATUS_TONES[status].badge}>{TITLE_STATUS_NAMES[status]}</Badge>
-              {facts.map((fact, at) => (
-                <span key={fact} className="flex items-center gap-2">
-                  {at === 0 ? null : <span aria-hidden>·</span>}
-                  {fact}
+          <div className="flex min-w-0 flex-1 flex-col gap-6 self-stretch">
+            {askedBy}
+
+            <div className="flex flex-col gap-3">
+              <h1 className="flex flex-wrap items-baseline gap-3">
+                <span className="text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+                  {title}
                 </span>
-              ))}
-            </span>
+                {year === null ? null : (
+                  <span className="text-xl font-medium text-text-muted sm:text-2xl">{year}</span>
+                )}
+              </h1>
 
-            {overview === null ? null : (
-              <p className="line-clamp-3 max-w-2xl text-sm leading-relaxed text-text-muted">
-                {overview}
-              </p>
-            )}
+              <span className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
+                <Badge tone={badge} {...(icon === undefined ? {} : { icon })}>
+                  {TITLE_STATUS_NAMES[status]}
+                </Badge>
+                {facts.map((fact, at) => (
+                  <span key={fact} className="flex items-center gap-2">
+                    {at === 0 ? null : <span aria-hidden>·</span>}
+                    {fact}
+                  </span>
+                ))}
+              </span>
+
+              {overview === null ? null : (
+                <p className="line-clamp-3 max-w-2xl text-sm leading-relaxed text-text-muted">
+                  {overview}
+                </p>
+              )}
+            </div>
+
+            <span className="mt-auto flex flex-wrap items-center gap-2">{actions}</span>
           </div>
-
-          <span className="mt-auto flex flex-wrap items-center gap-2">{actions}</span>
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 TitleHero.displayName = 'TitleHero';
 

@@ -18,6 +18,7 @@ const TITLE_PART_LOOKS: Readonly<
   },
   toApprove: { label: TITLE_STATUS_NAMES.toApprove, tone: 'highlight', cell: 'bg-highlight' },
   failed: { label: TITLE_STATUS_NAMES.failed, tone: 'danger', cell: 'bg-danger' },
+  gone: { label: TITLE_STATUS_NAMES.gone, tone: 'ended', cell: 'bg-text-muted/40' },
   notFollowed: { label: TITLE_STATUS_NAMES.notFollowed, tone: 'quiet', cell: 'bg-on-scrim/30' },
   waiting: {
     label: say('common.notOutYet'),

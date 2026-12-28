@@ -1,3 +1,5 @@
+import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
+import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
@@ -63,6 +65,14 @@ const describeItemBadge = (
     case 'available':
       return { ...STATUS_LOOK.done, label: REQUEST_STATE_NAMES.available, detail: null };
     case 'failed':
+      if (isGoneFromTheLibrary(item)) {
+        return {
+          ...STATUS_LOOK.stopped,
+          label: TITLE_STATUS_NAMES.gone,
+          detail: say('common.noLongerInTheLibrary'),
+        };
+      }
+
       return {
         ...STATUS_LOOK.failed,
         label: say('common.failed'),
