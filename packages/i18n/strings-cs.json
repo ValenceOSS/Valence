@@ -44030,14 +44030,19 @@
     "context": "On the first-run setup page: under the heading of the first step."
   },
   {
-    "handler": "screens.setupWizard.welcomeStep.printedInTheServerLog",
-    "text": "Valence jej při spuštění vypsal do protokolu, takže ho může nastavit jen ten, kdo server provozuje.",
-    "context": "On the first-run setup page: the description under the setup code field on the first step."
+    "handler": "screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks",
+    "text": "Valence jej vypisuje do protokolu a při každém spuštění vytvoří nový, takže funguje jen ten nejnovější.",
+    "context": "On the first-run setup page: the description under the setup code field on the first step. “It” is the setup code."
   },
   {
     "handler": "screens.setupWizard.welcomeStep.setupCode",
     "text": "Kód pro nastavení",
     "context": "On the first-run setup page: the label of the field for the code the server printed in its log."
+  },
+  {
+    "handler": "screens.setupWizard.welcomeStep.showTheSetupCode",
+    "text": "Zobrazit kód pro nastavení",
+    "context": "On the first-run setup page: the title over a command to copy, which shows the setup code when it is run in a terminal."
   },
   {
     "handler": "screens.shareArea.askWhoeverSentItForA",

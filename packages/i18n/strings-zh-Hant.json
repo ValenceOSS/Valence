@@ -41898,14 +41898,19 @@
     "context": "On the first-run setup page: under the heading of the first step."
   },
   {
-    "handler": "screens.setupWizard.welcomeStep.printedInTheServerLog",
-    "text": "Valence 啟動時已將它印在記錄檔中，因此只有執行伺服器的人才能設定。",
-    "context": "On the first-run setup page: the description under the setup code field on the first step."
+    "handler": "screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks",
+    "text": "Valence 會在記錄檔中顯示它，並在每次啟動時產生新的設定碼，因此只有最新的有效。",
+    "context": "On the first-run setup page: the description under the setup code field on the first step. “It” is the setup code."
   },
   {
     "handler": "screens.setupWizard.welcomeStep.setupCode",
     "text": "設定碼",
     "context": "On the first-run setup page: the label of the field for the code the server printed in its log."
+  },
+  {
+    "handler": "screens.setupWizard.welcomeStep.showTheSetupCode",
+    "text": "顯示設定碼",
+    "context": "On the first-run setup page: the title over a command to copy, which shows the setup code when it is run in a terminal."
   },
   {
     "handler": "screens.shareArea.askWhoeverSentItForA",

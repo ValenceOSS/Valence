@@ -1,8 +1,10 @@
+import { useRef } from 'react';
 import { CircleCheck as CircleCheckIcon, Copy as CopyIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { useCopied } from '@ValenceLabs/core/functions/useCopied';
+import { copyFrom } from './copyFrom';
 import type { CopyableAddressProps } from './CopyableAddress.types';
 import { say } from '@ValenceI18n/say';
 
@@ -16,10 +18,12 @@ import { say } from '@ValenceI18n/say';
  */
 const CopyableAddress = ({ title, detail, address }: CopyableAddressProps) => {
   const { copied, markCopied } = useCopied();
+  const field = useRef<HTMLInputElement>(null);
 
   return (
     <Field label={title} description={detail}>
       <Input
+        ref={field}
         readOnly
         code
         value={address}
@@ -31,7 +35,13 @@ const CopyableAddress = ({ title, detail, address }: CopyableAddressProps) => {
             icon={copied ? CircleCheckIcon : CopyIcon}
             label={copied ? say('common.copied') : say('common.copy')}
             onClick={() => {
-              void navigator.clipboard.writeText(address).then(markCopied);
+              if (field.current !== null) {
+                void copyFrom(field.current).then((isCopied) => {
+                  if (isCopied) {
+                    markCopied();
+                  }
+                });
+              }
             }}
           />
         }

@@ -41914,14 +41914,19 @@
     "context": "On the first-run setup page: under the heading of the first step."
   },
   {
-    "handler": "screens.setupWizard.welcomeStep.printedInTheServerLog",
-    "text": "Το Valence το τύπωσε στο αρχείο καταγραφής του όταν ξεκίνησε, οπότε μόνο όποιος διαχειρίζεται τον διακομιστή μπορεί να το ρυθμίσει.",
-    "context": "On the first-run setup page: the description under the setup code field on the first step."
+    "handler": "screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks",
+    "text": "Το Valence τον εμφανίζει στο αρχείο καταγραφής του και δημιουργεί νέον σε κάθε εκκίνηση, οπότε λειτουργεί μόνο ο πιο πρόσφατος.",
+    "context": "On the first-run setup page: the description under the setup code field on the first step. “It” is the setup code."
   },
   {
     "handler": "screens.setupWizard.welcomeStep.setupCode",
     "text": "Κωδικός εγκατάστασης",
     "context": "On the first-run setup page: the label of the field for the code the server printed in its log."
+  },
+  {
+    "handler": "screens.setupWizard.welcomeStep.showTheSetupCode",
+    "text": "Εμφάνιση του κωδικού εγκατάστασης",
+    "context": "On the first-run setup page: the title over a command to copy, which shows the setup code when it is run in a terminal."
   },
   {
     "handler": "screens.shareArea.askWhoeverSentItForA",

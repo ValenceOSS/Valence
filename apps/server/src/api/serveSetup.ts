@@ -95,6 +95,8 @@ const serveSetup = (app: OpenAPIHono, context: AppContext): void => {
         ...(ownerAccountId === null ? {} : { ownerAccountId }),
       });
 
+      await setupCode?.finish?.();
+
       for (const cookie of created.headers.getSetCookie()) {
         context.header('set-cookie', cookie, { append: true });
       }

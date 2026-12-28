@@ -29,7 +29,10 @@ const adminPayload = {
   cookieSecure: false,
 };
 
-const buildApp = (initialUserCount = 0, setupCode?: { matches: (typed: string) => boolean }) => {
+const buildApp = (
+  initialUserCount = 0,
+  setupCode?: { matches: (typed: string) => boolean; finish?: () => Promise<void> },
+) => {
   const { auth, settings, store } = createMemoryAuth();
   const state: { users: number; countsAccounts: (() => number) | null } = {
     users: initialUserCount,
@@ -166,7 +169,8 @@ describe('setup completion', () => {
 
   it('makes nobody the administrator without the code the server printed in its log', async () => {
     const setup = createSetupCode();
-    const { app, store, promoteToAdmin } = buildApp(0, setup);
+    const finish = vi.fn(() => Promise.resolve());
+    const { app, store, promoteToAdmin } = buildApp(0, { matches: setup.matches, finish });
 
     for (const setupCode of [undefined, '', 'AAAA-AAAA-AAAA-AAAA']) {
       const response = await app.request(
@@ -179,6 +183,7 @@ describe('setup completion', () => {
 
     expect(store.user).toHaveLength(0);
     expect(promoteToAdmin).not.toHaveBeenCalled();
+    expect(finish).not.toHaveBeenCalled();
 
     const made = await app.request(
       postSetup({ ...adminPayload, setupCode: setup.code.toLowerCase() }),
@@ -186,6 +191,7 @@ describe('setup completion', () => {
 
     expect(made.status).toBe(200);
     expect(promoteToAdmin).toHaveBeenCalledWith('admin@valence.test');
+    expect(finish).toHaveBeenCalledOnce();
   });
 
   it('still makes the administrator after a stranger tried to sign up first', async () => {

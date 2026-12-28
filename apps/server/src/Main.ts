@@ -90,6 +90,8 @@ import type { FoundRelease } from '@ValenceServer/requests/catalogue/FoundReleas
 import { findArtistOnMusicBrainz } from '@ValenceServer/music/web/findArtistOnMusicBrainz';
 import { createDatabaseMediaOriginStore } from '@ValenceServer/origins/createDatabaseMediaOriginStore';
 import { createSetupCode } from '@ValenceServer/setup/createSetupCode';
+import { createSetupCodeNotice } from '@ValenceServer/setup/createSetupCodeNotice';
+import { setupCodePath } from '@ValenceServer/setup/setupCodePath';
 import { auditExpiry } from '@ValenceServer/audit/auditExpiry';
 import { createFanartProvider } from '@ValenceServer/fanart/createFanartProvider';
 import { createNfoWriter } from '@ValenceServer/nfo/createNfoWriter';
@@ -1238,6 +1240,16 @@ const log = createLogger({
   onRecord: (record) => {
     realtime.publish('logs', asJsonLog(record), { kind: 'everyone' });
   },
+});
+
+const setupCodeNotice = createSetupCodeNotice({
+  code: setupCode.code,
+  path: setupCodePath(env.PROFILE_IMAGE_DIR),
+  countUsers,
+  toConsole: (text) => {
+    theConsole.asOwn(() => process.stdout.write(text));
+  },
+  log,
 });
 
 process.on('unhandledRejection', (reason) => {
@@ -7653,7 +7665,7 @@ const app = createApp({
   streamMeter,
   presence,
   countUsers,
-  setupCode,
+  setupCode: { matches: setupCode.matches, finish: setupCodeNotice.finish },
   promoteToAdmin,
   library: libraryService,
   playback: createLinkedPlayback(
@@ -9105,13 +9117,8 @@ const server = serve(serving, (info) => {
     log.info('server', `First-run setup at ${origin}`);
   }
 
-  void countUsers().then((accounts) => {
-    if (accounts === 0) {
-      log.warn(
-        'server',
-        `Nobody has an account here yet. To set Valence up, open it in a browser and enter this setup code: ${setupCode.code}`,
-      );
-    }
+  void setupCodeNotice.start().catch((error: Error) => {
+    log.warn('server', `Whether anybody has an account could not be read: ${error.message}`);
   });
 
   log.info('server', `API description at ${origin}/api/openapi.json`);

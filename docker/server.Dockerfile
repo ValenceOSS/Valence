@@ -219,6 +219,10 @@ COPY --from=web-build /build/apps/web/dist ./apps/web/dist
 COPY --from=web-build /build/apps/tv/web-dist ./apps/tv/web-dist
 COPY --from=web-build /build/apps/server/dist ./apps/server/dist
 
+# `docker compose exec valence setup-code`, for whoever runs the server.
+RUN chmod +x apps/server/dist/SetupCode.js \
+  && ln -s /app/apps/server/dist/SetupCode.js /usr/local/bin/setup-code
+
 # /media is mounted read-only by compose. Flux never writes to a user's
 # library: no sidecars, no renames, nothing.
 RUN mkdir -p /config /config/profiles /cache/artefacts /cache/buckets /transcodes /media /buckets
