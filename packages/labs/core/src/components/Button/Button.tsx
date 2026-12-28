@@ -181,7 +181,7 @@ const Button = ({
       {counted && isTooSmallToCount ? (
         <span
           data-slot="count-dot"
-          className="pointer-events-none absolute start-[calc(var(--h)*0.7)] top-[calc(var(--h)*0.12)] size-1.5 rounded-full bg-text [corner-shape:round]"
+          className="pointer-events-none absolute start-[calc(var(--h)*0.7)] top-[calc(var(--h)*0.12)] size-1.5 rounded-full bg-(--mark) [corner-shape:round]"
           aria-hidden="true"
         />
       ) : null}

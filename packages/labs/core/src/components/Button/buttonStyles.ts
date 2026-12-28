@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 const buttonStyles = cva(
   [
     'v-btn group/btn relative inline-flex h-(--h) shrink-0 cursor-pointer appearance-none items-center justify-center gap-2 rounded-(--radius) border border-transparent px-(--px) py-0 whitespace-nowrap select-none',
-    '[--ease-quint:cubic-bezier(0.22,1,0.36,1)] [--fs:14px] [--h:36px] [--on-tone:var(--color-surface)] [--px:14px] [--radius:calc(var(--h)*var(--round))] [--tone:var(--color-text)]',
+    '[--ease-quint:cubic-bezier(0.22,1,0.36,1)] [--fs:14px] [--h:36px] [--mark:var(--tone)] [--on-tone:var(--color-surface)] [--px:14px] [--radius:calc(var(--h)*var(--round))] [--tone:var(--color-text)]',
     'font-(family-name:--sans) text-(length:--fs) leading-none font-medium',
     'transition-[background-color,color,border-color,transform,box-shadow] duration-[0.15s,0.15s,0.15s,var(--bounce-dur),0.15s] ease-[ease,ease,ease,var(--bounce-ease),ease]',
     'motion-reduce:transition-[background-color,color,border-color] motion-reduce:duration-150 motion-reduce:ease-[ease]',
@@ -21,27 +21,27 @@ const buttonStyles = cva(
     variants: {
       variant: {
         primary: [
-          '[--tone:var(--color-primary)] [--on-tone:var(--color-on-primary)] bg-(--tone) text-(--on-tone)',
+          '[--tone:var(--color-primary)] [--on-tone:var(--color-on-primary)] [--mark:var(--on-tone)] bg-(--tone) text-(--on-tone)',
           'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_86%,var(--color-surface))]',
           '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_80%,var(--on-tone))]',
         ].join(' '),
         error: [
-          '[--tone:var(--color-error)] [--on-tone:var(--color-error-on)] bg-(--tone) text-(--on-tone)',
+          '[--tone:var(--color-error)] [--on-tone:var(--color-error-on)] [--mark:var(--on-tone)] bg-(--tone) text-(--on-tone)',
           'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_91%,var(--color-black))]',
           '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_84%,var(--color-black))]',
         ].join(' '),
         success: [
-          '[--tone:var(--color-success)] [--on-tone:var(--color-success-on)] bg-(--tone) text-(--on-tone)',
+          '[--tone:var(--color-success)] [--on-tone:var(--color-success-on)] [--mark:var(--on-tone)] bg-(--tone) text-(--on-tone)',
           'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_91%,var(--color-black))]',
           '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_84%,var(--color-black))]',
         ].join(' '),
         warning: [
-          '[--tone:var(--color-warning)] [--on-tone:var(--color-warning-on)] bg-(--tone) text-(--on-tone)',
+          '[--tone:var(--color-warning)] [--on-tone:var(--color-warning-on)] [--mark:var(--on-tone)] bg-(--tone) text-(--on-tone)',
           'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_91%,var(--color-black))]',
           '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_84%,var(--color-black))]',
         ].join(' '),
         info: [
-          '[--tone:var(--color-info)] [--on-tone:var(--color-info-on)] bg-(--tone) text-(--on-tone)',
+          '[--tone:var(--color-info)] [--on-tone:var(--color-info-on)] [--mark:var(--on-tone)] bg-(--tone) text-(--on-tone)',
           'pointer-fine:hover:not-data-disabled:bg-[color-mix(in_oklab,var(--tone)_91%,var(--color-black))]',
           '[&:is([data-pressed],[data-popup-open])]:bg-[color-mix(in_oklab,var(--tone)_84%,var(--color-black))]',
         ].join(' '),

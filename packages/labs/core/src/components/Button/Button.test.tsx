@@ -120,6 +120,25 @@ describe('Button', () => {
     expect(container.querySelector('[data-slot="count-dot"]')).not.toBeNull();
   });
 
+  it('draws the dot in the colour that stands out from a filled button', () => {
+    const { container } = render(
+      <>
+        <Button size="xs" variant="primary" icon={Play} label="Filled" count={1} />
+        <Button size="xs" variant="ghost" icon={Play} label="Clear" count={1} />
+      </>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Filled, 1 new' })).toHaveClass(
+      '[--mark:var(--on-tone)]',
+    );
+    expect(screen.getByRole('button', { name: 'Clear, 1 new' })).toHaveClass(
+      '[--mark:var(--tone)]',
+    );
+    container.querySelectorAll('[data-slot="count-dot"]').forEach((dot) => {
+      expect(dot).toHaveClass('bg-(--mark)');
+    });
+  });
+
   it('speaks its count and progress with its label when it is only an icon', () => {
     const { rerender } = render(<Button icon={Play} label="Inbox" count={120} progress={42} />);
     expect(screen.getByRole('button', { name: 'Inbox, 120 new, Watched 42%' })).toBeInTheDocument();
