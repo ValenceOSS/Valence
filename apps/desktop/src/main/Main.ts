@@ -417,6 +417,8 @@ const start = async (): Promise<void> => {
       autoUpdater.setFeedURL({ provider: 'generic', url: testFeed });
     }
 
+    const forgetTheInstall = forgetTheLastInstall(systemUpdater);
+
     const followed = followTheUpdates({
       updater: autoUpdater,
       log,
@@ -426,7 +428,7 @@ const start = async (): Promise<void> => {
         }
       },
       beforeInstalling: (version) => {
-        forgetTheLastInstall(systemUpdater);
+        forgetTheInstall();
         installMark.leave(version);
       },
     });
