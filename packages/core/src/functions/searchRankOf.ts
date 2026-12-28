@@ -1,4 +1,6 @@
-import { foldForSearch } from '@ValenceCore/functions/foldForSearch';
+import { holdsEveryWord } from '@ValenceCore/functions/holdsEveryWord';
+import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
+import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
 
 const EXACT = 0;
 
@@ -8,44 +10,66 @@ const WORD_STARTS = 2;
 
 const CONTAINS = 3;
 
-const ELSEWHERE = 4;
+const EVERY_WORD = 4;
+
+const ELSEWHERE = 5;
+
+/**
+ * How well one form of a name answers one form of what was typed.
+ *
+ * @param held - The name.
+ * @param wanted - What was typed.
+ * @returns The rank.
+ */
+const rankOfForm = (held: string, wanted: string): number =>
+  held === wanted
+    ? EXACT
+    : held.startsWith(wanted)
+      ? STARTS
+      : held.includes(` ${wanted}`)
+        ? WORD_STARTS
+        : held.includes(wanted)
+          ? CONTAINS
+          : ELSEWHERE;
 
 /**
  * How well a title answers a search, as a rank where lower is better: the title is exactly what was
  * typed, then it starts with it, then one of its words starts with it, then it holds it anywhere,
- * and last, a title that only matched on its description or cast. The best of the names given wins,
- * so an episode is ranked by its series as well as its own title.
+ * then it holds every word of it in another order, and last, a title that only matched on something
+ * else, such as its cast. The best of the names given wins. Case, accents and punctuation count for
+ * nothing.
  *
- * @param names - The title, and any other name it goes by, such as its series.
+ * @param names - The title, and any other name it goes by.
  * @param search - What was typed.
- * @returns The rank, from 0 for an exact title to 4 for no match in any name.
+ * @returns The rank, from 0 for an exact title to 5 for no match in any name.
  */
 const searchRankOf = (names: readonly (string | null | undefined)[], search: string): number => {
-  const wanted = foldForSearch(search);
+  const said = names.filter((name) => name !== null && name !== undefined);
+  const wanted = searchFormsOf(search);
 
-  if (wanted === '') {
-    return ELSEWHERE;
+  if (wanted.joined === '') {
+    const typed = search.trim();
+
+    return typed === '' || !said.some((name) => holdsSearch(name, search))
+      ? ELSEWHERE
+      : said.some((name) => name.trim() === typed)
+        ? EXACT
+        : CONTAINS;
   }
 
-  return names.reduce<number>((best, name) => {
-    if (name === null || name === undefined) {
-      return best;
-    }
+  return Math.min(
+    ELSEWHERE,
+    ...said.map((name) => {
+      const held = searchFormsOf(name);
 
-    const folded = foldForSearch(name);
-    const rank =
-      folded === wanted
-        ? EXACT
-        : folded.startsWith(wanted)
-          ? STARTS
-          : folded.includes(` ${wanted}`)
-            ? WORD_STARTS
-            : folded.includes(wanted)
-              ? CONTAINS
-              : ELSEWHERE;
-
-    return Math.min(best, rank);
-  }, ELSEWHERE);
+      return Math.min(
+        ...[held.parted, held.joined].flatMap((name) =>
+          [wanted.parted, wanted.joined].map((typed) => rankOfForm(name, typed)),
+        ),
+        holdsEveryWord(name, search) ? EVERY_WORD : ELSEWHERE,
+      );
+    }),
+  );
 };
 
 export { searchRankOf };

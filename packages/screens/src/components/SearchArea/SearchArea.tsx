@@ -9,7 +9,8 @@ import { Rise } from '@ValenceLabs/core/components/Rise/Rise';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { cn } from '@ValenceLabs/core/functions/cn';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useSettled } from '@ValenceClient/timing/useSettled';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
 import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
@@ -36,6 +37,8 @@ import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSpli
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
+
+const LIBRARY_SETTLES_AFTER_MS = 120;
 
 const SETTLE_MILLISECONDS = 250;
 
@@ -74,7 +77,8 @@ const REQUESTABLE: Record<SearchKind, ReadonlySet<DiscoverKind> | null | undefin
  * of each kind while it is still on its way. A field on its own answers "what is this called", and
  * most of the time somebody is asking something looser — a kind of thing, a decade, an evening's
  * worth of something. Both are asked of the server rather than of the page, since a library is
- * longer than one page of it.
+ * longer than one page of it. What was found stays while the next answer is on its way and is changed
+ * in place, so the results follow the typing rather than going and coming back with every letter.
  *
  * @param search - What is in the search box.
  * @param onSearchChange - Told what was typed.
@@ -172,19 +176,13 @@ const SearchArea = ({
     [liveSearch, kind, filters.asked],
   );
 
-  const [settled, setSettled] = useState(asked);
+  const settled = useSettled(asked, LIBRARY_SETTLES_AFTER_MS);
+  const catalogueSearch = useSettled(liveSearch, SETTLE_MILLISECONDS);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setSettled(asked);
-    }, SETTLE_MILLISECONDS);
-
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [asked]);
-
-  const found = useQuery(libraryQueries.across(libraryIds, settled));
+  const found = useQuery({
+    ...libraryQueries.across(libraryIds, settled),
+    ...(libraryIds.length === 0 ? {} : { placeholderData: keepPreviousData }),
+  });
 
   const originOf = useOriginOf();
   const items = useMemo(() => collapseToShows(found.data ?? []), [found.data]);
@@ -210,6 +208,7 @@ const SearchArea = ({
   const foundMusic = useQuery({
     ...musicQueries.search(settled.search ?? ''),
     enabled: wantsMusic,
+    placeholderData: keepPreviousData,
   });
 
   const music = wantsMusic
@@ -221,6 +220,7 @@ const SearchArea = ({
   const foundBooks = useQuery({
     ...bookQueries.find({ search: settled.search ?? '' }),
     enabled: wantsBooks,
+    placeholderData: keepPreviousData,
   });
 
   const everyBook = wantsBooks ? (foundBooks.data ?? []) : [];
@@ -232,6 +232,7 @@ const SearchArea = ({
   const foundPeople = useQuery({
     ...libraryQueries.people(settled.search ?? ''),
     enabled: wantsPeople,
+    placeholderData: keepPreviousData,
   });
 
   const people = wantsPeople ? (foundPeople.data ?? []) : [];
@@ -253,13 +254,16 @@ const SearchArea = ({
 
   const howMany = counts[kind];
 
+  const isAnswered = (query: { isPending: boolean; isPlaceholderData: boolean }) =>
+    !query.isPending && !query.isPlaceholderData;
+
   const isReading =
     libraries.isPending ||
     (libraryIds.length > 0 &&
-      (found.isPending ||
-        (wantsBooks && foundBooks.isPending) ||
-        (wantsMusic && foundMusic.isPending) ||
-        (wantsPeople && foundPeople.isPending) ||
+      (!isAnswered(found) ||
+        (wantsBooks && !isAnswered(foundBooks)) ||
+        (wantsMusic && !isAnswered(foundMusic)) ||
+        (wantsPeople && !isAnswered(foundPeople)) ||
         asked !== settled));
 
   useEffect(() => {
@@ -288,7 +292,8 @@ const SearchArea = ({
   const isEverything = kind === 'everything';
   const wanted = REQUESTABLE[kind];
   const isAsking = onAsk !== undefined && hasWords && wanted !== null;
-  const catalogue = useDiscoverSearch(isAsking ? (settled.search ?? '') : '');
+  const catalogue = useDiscoverSearch(isAsking ? catalogueSearch : '');
+  const isCatalogueComing = catalogue.isPending || (isAsking && catalogueSearch !== liveSearch);
   const isShowing = (some: SearchKind) => (isEverything || kind === some) && counts[some] > 0;
   const seeAll = (some: SearchKind) =>
     isEverything
@@ -378,7 +383,7 @@ const SearchArea = ({
           )}
 
           <span className="ms-auto text-sm text-muted">
-            {isReading || (howMany === 0 && catalogue.isPending) ? (
+            {isReading || (howMany === 0 && isCatalogueComing) ? (
               <Spinner label={say('common.searching')} size="sm" />
             ) : howMany === 0 ? (
               say('screens.searchArea.nothingHere')
@@ -448,7 +453,7 @@ const SearchArea = ({
                           )
                     }
                   />
-                ) : howMany === 0 && catalogue.isPending ? null : howMany === 0 ? (
+                ) : howMany === 0 && isCatalogueComing ? null : howMany === 0 ? (
                   <p className="max-w-prose text-muted">
                     {(kind === 'books' || kind === 'audiobooks') && !hasWords
                       ? say('screens.searchArea.typeTheNameOfABook')
@@ -528,7 +533,7 @@ const SearchArea = ({
                 {onAsk === undefined || !isAsking ? null : (
                   <Rise step={EVERY_KIND.length}>
                     <RequestableResults
-                      query={settled.search ?? ''}
+                      query={catalogueSearch}
                       onAsk={onAsk}
                       {...(wanted === undefined ? {} : { kinds: wanted })}
                       {...(onSeeAllRequestable === undefined

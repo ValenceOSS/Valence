@@ -1,3 +1,4 @@
+import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
 import { askersOf } from '@ValenceContracts/functions/askersOf';
 import { describeRequestBadge } from '@ValenceClient/requests/describeRequestBadge';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
@@ -38,7 +39,6 @@ const filterRequests = (
   const libraries = tickedIn(selected, 'library:');
   const askers = tickedIn(selected, 'who:');
   const qualities = tickedIn(selected, NOT_JUDGED);
-  const words = search.trim().toLowerCase();
 
   return requests.filter(
     (request) =>
@@ -47,12 +47,9 @@ const filterRequests = (
       (libraries.length === 0 || libraries.includes(request.libraryId)) &&
       (askers.length === 0 || askersOf(request).some((asker) => askers.includes(asker.id))) &&
       (qualities.length === 0 || qualities.includes(request.profileName ?? '')) &&
-      (words === '' ||
-        request.title.toLowerCase().includes(words) ||
+      (holdsSearch(request.title, search) ||
         askersOf(request).some((asker) =>
-          [asker.name, asker.askingProfile?.name ?? ''].some((name) =>
-            name.toLowerCase().includes(words),
-          ),
+          [asker.name, asker.askingProfile?.name ?? ''].some((name) => holdsSearch(name, search)),
         )),
   );
 };

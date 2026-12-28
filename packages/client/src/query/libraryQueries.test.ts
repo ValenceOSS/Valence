@@ -146,6 +146,25 @@ describe('libraryQueries', () => {
     expect(fetchLibraryItems).not.toHaveBeenCalled();
   });
 
+  it('asks for each show once in a search, so its episodes never fill the answer', async () => {
+    fetchItemsAcross.mockResolvedValueOnce({
+      items: [
+        { id: 'long', title: 'Pilot', seriesTitle: 'The Superb Show' },
+        { id: 'named', title: 'Super', seriesTitle: null },
+      ],
+      total: 2,
+    });
+
+    const found = await aCache().fetchQuery(libraryQueries.across(['films'], { search: 'super' }));
+
+    expect(found.map((item) => item.id)).toEqual(['named', 'long']);
+    expect(fetchItemsAcross).toHaveBeenCalledWith(
+      ['films'],
+      { search: 'super', showsOnce: true },
+      false,
+    );
+  });
+
   it('asks each library in turn where too many titles are named to fit in one address', async () => {
     const ids = Array.from({ length: 151 }, (_, at) => `title-${at.toString()}`);
 

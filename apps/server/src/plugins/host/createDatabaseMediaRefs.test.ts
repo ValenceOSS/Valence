@@ -492,6 +492,40 @@ describe('createDatabaseMediaRefs', { timeout: STARTING_POSTGRES_MS }, () => {
     });
   });
 
+  it('puts what is called exactly what was asked for ahead of a page of names holding it', async () => {
+    const db = await aMigratedDatabase();
+    const titles = [...Array.from({ length: 26 }, (_, at) => `A Swat Story ${at}`), 'S.W.A.T.'];
+
+    await db.insert(library).values({ id: 'books', name: 'Books', kind: 'books', path: '/books' });
+    await db.insert(book).values(
+      titles.map((title) => ({
+        id: title,
+        libraryId: 'books',
+        path: `/books/${title}`,
+        title,
+        layout: 'reflow' as const,
+        direction: 'leftToRight' as const,
+      })),
+    );
+    await db.insert(bookChapter).values(
+      titles.map((title) => ({
+        id: title,
+        bookId: title,
+        path: `/books/${title}/book.epub`,
+        number: 1,
+        title,
+        format: 'epub' as const,
+        sizeBytes: 1,
+        modifiedAtMs: 1,
+      })),
+    );
+
+    const found = await createDatabaseMediaRefs(db).search('swat', [], asTheServer);
+
+    expect(found).toHaveLength(25);
+    expect(found[0]?.title).toBe('S.W.A.T.');
+  });
+
   it('finds a book by part of its title', async () => {
     const refs = await aLibrary();
 
@@ -541,7 +575,7 @@ describe('createDatabaseMediaRefs', { timeout: STARTING_POSTGRES_MS }, () => {
     expect((await refs.search('100%', ['film'], asTheServer)).map((ref) => ref.id)).toEqual([
       'percent',
     ]);
-    await expect(refs.search('_rrival', ['film'], asTheServer)).resolves.toEqual([]);
+    await expect(refs.search('a_rival', ['film'], asTheServer)).resolves.toEqual([]);
   });
 
   it('finds a track by its title and artist whatever the case', async () => {

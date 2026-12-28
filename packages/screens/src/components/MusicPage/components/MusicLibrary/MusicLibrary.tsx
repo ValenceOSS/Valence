@@ -1,3 +1,4 @@
+import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
 import { useEffect, useRef, useState } from 'react';
 import { useScrollHeldAsItShrinks } from '@ValenceScreens/scrolling/useScrollHeldAsItShrinks';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
@@ -263,9 +264,7 @@ const MusicLibrary = () => {
       : []),
   ] satisfies { label: string; to: MusicView; of: typeof HomeIcon; lit: typeof HomeIcon }[];
 
-  const typed = filter.trim().toLowerCase();
-  const matching = (entries: Entry[]) =>
-    entries.filter((entry) => typed === '' || entry.name.toLowerCase().includes(typed));
+  const matching = (entries: Entry[]) => entries.filter((entry) => holdsSearch(entry.name, filter));
 
   const playlistEntry = (playlist: PlaylistSummary): Entry => {
     const to = { kind: 'playlist', id: playlist.id } as const;
@@ -380,7 +379,7 @@ const MusicLibrary = () => {
         />
       ),
       entries:
-        typed === ''
+        filter.trim() === ''
           ? treeEntries(editing.tree.folders, editing.tree.playlists)
           : matching((playlists.data ?? []).map(playlistEntry)),
     },
@@ -433,7 +432,7 @@ const MusicLibrary = () => {
       <li
         key={entry.key}
         className="flex flex-col"
-        draggable={entry.dragsPlaylist !== undefined && typed === ''}
+        draggable={entry.dragsPlaylist !== undefined && filter.trim() === ''}
         onDragStart={(event) => {
           if (entry.dragsPlaylist !== undefined) {
             event.dataTransfer.setData(PLAYLIST_DRAGGED, entry.dragsPlaylist);

@@ -229,6 +229,39 @@ describe('SearchArea', () => {
     });
   });
 
+  it('keeps what was found on the page until the next answer comes', async () => {
+    const user = userEvent.setup();
+    const answer: { give: (page: Page) => void } = { give: () => undefined };
+
+    renderInAnAddress(
+      <HeldSearchArea search="arr" onSearchChange={vi.fn()} onPlay={vi.fn()} onInspect={vi.fn()} />,
+    );
+
+    expect((await screen.findAllByText('Arrival')).length).toBeGreaterThan(0);
+
+    fetchLibraryItems.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          answer.give = resolve;
+        }),
+    );
+    await user.type(screen.getByRole('searchbox'), 'a');
+    await waitFor(() => {
+      expect(fetchLibraryItems).toHaveBeenCalledWith(
+        'library-1',
+        expect.objectContaining({ search: 'arra' }),
+      );
+    });
+
+    expect(screen.getAllByText('Arrival').length).toBeGreaterThan(0);
+    expect(screen.getByLabelText(/^Searching/)).toBeInTheDocument();
+
+    answer.give({ items: [item('b', 'Arrakis')], total: 1 });
+
+    expect((await screen.findAllByText('Arrakis')).length).toBeGreaterThan(0);
+    expect(screen.queryByText('Arrival')).not.toBeInTheDocument();
+  });
+
   it('narrows to one kind of thing on request', async () => {
     const user = userEvent.setup();
 

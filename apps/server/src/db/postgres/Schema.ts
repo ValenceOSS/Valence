@@ -1,3 +1,5 @@
+import { searchCopyOf } from '@ValenceServer/db/postgres/searchCopyOf';
+import { namesWithin } from '@ValenceServer/db/postgres/namesWithin';
 import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
 import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
@@ -1124,6 +1126,9 @@ const series = pgTable(
       .references(() => library.id, { onDelete: 'cascade' }),
     key: text('key').notNull(),
     title: text('title').notNull(),
+    searchTitle: text('searchTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('title')}`),
+    ),
     externalId: text('externalId'),
     anilistId: integer('anilistId'),
     malId: integer('malId'),
@@ -1164,6 +1169,9 @@ const mediaItem = pgTable(
       .references(() => library.id, { onDelete: 'cascade' }),
     path: text('path').notNull(),
     title: text('title').notNull(),
+    searchTitle: text('searchTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('title')}`),
+    ),
     sortTitle: text('sortTitle'),
     originalTitle: text('originalTitle'),
     year: integer('year'),
@@ -1210,6 +1218,9 @@ const mediaItem = pgTable(
     rottenTomatoes: integer('rottenTomatoes'),
     seriesId: text('seriesId').references(() => series.id, { onDelete: 'set null' }),
     seriesTitle: text('seriesTitle'),
+    searchSeriesTitle: text('searchSeriesTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('seriesTitle')}`),
+    ),
     seriesSortTitle: text('seriesSortTitle'),
     certifications: jsonb('certifications'),
     contentAdvice: jsonb('contentAdvice'),
@@ -1224,6 +1235,12 @@ const mediaItem = pgTable(
     studios: jsonb('studios'),
     networks: jsonb('networks'),
     castMembers: jsonb('castMembers'),
+    searchDetails: text('searchDetails').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('overview')}`, sql`${sql.identifier('tagline')}`),
+    ),
+    searchCast: text('searchCast').generatedAlwaysAs(
+      searchCopyOf(namesWithin(sql`${sql.identifier('castMembers')}`)),
+    ),
     rating: real('rating'),
     posterUrl: text('posterUrl'),
     backdropUrl: text('backdropUrl'),
@@ -1415,6 +1432,9 @@ const book = pgTable(
       .references(() => library.id, { onDelete: 'cascade' }),
     path: text('path').notNull(),
     title: text('title').notNull(),
+    searchTitle: text('searchTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('title')}`),
+    ),
     layout: text('layout').notNull(),
     direction: text('direction').notNull(),
     year: integer('year'),
@@ -1573,6 +1593,7 @@ const musicArtist = pgTable(
       .notNull()
       .references(() => library.id, { onDelete: 'cascade' }),
     name: text('name').notNull(),
+    searchName: text('searchName').generatedAlwaysAs(searchCopyOf(sql`${sql.identifier('name')}`)),
     nameKey: text('nameKey').notNull(),
     sortName: text('sortName').notNull(),
     musicbrainzId: text('musicbrainzId'),
@@ -1620,6 +1641,9 @@ const musicAlbum = pgTable(
       .notNull()
       .references(() => musicArtist.id, { onDelete: 'cascade' }),
     title: text('title').notNull(),
+    searchTitle: text('searchTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('title')}`),
+    ),
     titleKey: text('titleKey').notNull(),
     year: integer('year'),
     genres: jsonb('genres'),
