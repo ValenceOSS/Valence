@@ -9,6 +9,7 @@ import type { PlaybackHardware } from '@ValenceContracts/schemas/PlaybackHardwar
 import type { MusicCommand } from '@ValenceContracts/schemas/MusicRemote';
 import type { VideoCommand } from '@ValenceContracts/schemas/VideoRemote';
 import type { BookCommand } from '@ValenceContracts/schemas/BookRemote';
+import { settleBuffer } from './settleBuffer';
 
 type PresencePlayback = {
   mediaId: string;
@@ -369,7 +370,11 @@ const createPresenceService = (
       playback.isPlaying = isPlaying;
 
       if (health !== undefined) {
-        playback.health = health;
+        playback.health = settleBuffer(
+          playback.health,
+          health,
+          at - (healthHeardAt.get(clientId) ?? at),
+        );
         healthHeardAt.set(clientId, at);
       }
 

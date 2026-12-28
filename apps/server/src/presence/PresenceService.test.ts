@@ -396,6 +396,37 @@ describe('createPresenceService', () => {
     expect(presence.list()).toMatchObject([{ playback: { isPlaying: false } }]);
   });
 
+  it('does not list an empty buffer for a moment a player lost sight of what it had loaded', () => {
+    let nowMs = 0;
+    const presence = createPresenceService({}, () => nowMs);
+
+    presence.connect({
+      clientId: 'tab-1',
+      socketId: 'socket-1',
+      accountId: null,
+      profileId: null,
+      profileName: null,
+      deviceLabel: 'iPhone',
+      send: vi.fn(),
+    });
+    presence.startPlayback('tab-1', PLAYBACK);
+
+    const buffered = [10, 0, 10].map((bufferedAheadSeconds, second) => {
+      nowMs = second * 1000;
+      presence.heartbeatPlayback('tab-1', true, {
+        positionSeconds: 600 + second,
+        durationSeconds: 7200,
+        bufferedAheadSeconds,
+        presentedWidth: 3840,
+        presentedHeight: 2160,
+      });
+
+      return presence.list()[0]?.playback?.health?.bufferedAheadSeconds;
+    });
+
+    expect(buffered).toEqual([10, 9, 10]);
+  });
+
   it('has no health to report until a heartbeat carries one', () => {
     const presence = createPresenceService();
 
