@@ -2225,6 +2225,11 @@
     "context": "Shown in the season standing names in the requests."
   },
   {
+    "handler": "client.requests.titleStatusNames.filesMissing",
+    "text": "Files missing",
+    "context": "A status of a title, a season or an episode that was requested: it was in the library, but its files are no longer there, such as after they were deleted from the disk. On a badge, so keep it short."
+  },
+  {
     "handler": "client.requests.titleStatusNames.missing",
     "text": "Lipsă",
     "context": "A status of a title in the admin Catalogue: something it follows isn't in the library and isn't downloading yet."

@@ -1,3 +1,4 @@
+import { saying } from '@ValenceI18n/saying';
 import { describe, expect, it } from 'vitest';
 import { standTitles } from './standTitles';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
@@ -268,5 +269,13 @@ describe('standTitles', () => {
     );
 
     expect(stood[0]?.standing.status).toBe('library');
+  });
+
+  it('marks a request whose title left the library', async () => {
+    const [stood] = await standTitles([aTitle('film', '438631')], aLookup({}), [
+      aRequest({ state: 'failed', problem: saying('common.noLongerInTheLibrary') }),
+    ]);
+
+    expect(stood?.standing).toMatchObject({ requestState: 'failed', isGone: true });
   });
 });

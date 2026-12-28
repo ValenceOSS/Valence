@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { hasRequestFailed } from '@ValenceContracts/functions/hasRequestFailed';
 import { menuGroupsOf } from '@ValenceUI/menuGroupsOf';
 import { librariesByPlace } from '@ValenceClient/library/librariesByPlace';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
@@ -196,9 +197,7 @@ const CataloguePanel = ({
   });
   const counts = countTitleStatuses(inTab);
   const failedRequests = new Set<string | null>(
-    (requests.data ?? [])
-      .filter((request) => request.state === 'failed')
-      .map((request) => request.id),
+    (requests.data ?? []).filter(hasRequestFailed).map((request) => request.id),
   );
   const chosenRequests = (requests.data ?? []).filter((request) =>
     shown.some((entry) => chosen.has(entry.key) && entry.requestId === request.id),

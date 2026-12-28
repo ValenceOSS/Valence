@@ -580,6 +580,7 @@ const ENGLISH = {
   'client.requests.releaseTypeNames.single': 'Single',
   'client.requests.releaseTypeNames.singles': 'Singles',
   'client.requests.seasonStandingNames.notRequested': 'Not requested',
+  'client.requests.titleStatusNames.filesMissing': 'Files missing',
   'client.requests.titleStatusNames.missing': 'Missing',
   'client.requests.titleStatusNames.notFollowed': 'Not followed',
   'client.requests.titleStatusNames.toApprove': 'To approve',

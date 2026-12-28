@@ -1,3 +1,4 @@
+import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
 import { nameKey } from '@ValenceServer/music/nameKey';
 import { askersOf } from '@ValenceContracts/functions/askersOf';
 import type {
@@ -51,11 +52,11 @@ const matchKeyOf = (
 
 /**
  * Where a request stands, for the Catalogue's status: waiting on approval, failed somewhere,
- * downloading, still waiting its turn to be searched for or to come out, searched for without
+ * downloading, gone from the library, still waiting its turn to be searched for or to come out, searched for without
  * anything being found, or in the library.
  *
  * @param request - The request.
- * @returns Its status, or nothing for a refused one.
+ * @returns Its status, or nothing for a refused one; a film is gone only where its first version is.
  */
 const statusOfRequest = (request: MediaRequest): TitleStatus | null => {
   if (request.approval === 'refused') {
@@ -68,12 +69,18 @@ const statusOfRequest = (request: MediaRequest): TitleStatus | null => {
 
   const { items } = request;
 
-  if (items.some((item) => item.state === 'failed')) {
+  if (items.some((item) => item.state === 'failed' && !isGoneFromTheLibrary(item))) {
     return 'failed';
   }
 
   if (items.some((item) => ON_ITS_WAY.has(item.state))) {
     return 'downloading';
+  }
+
+  if (
+    items.some((item) => (item.versionProfileId ?? null) === null && isGoneFromTheLibrary(item))
+  ) {
+    return 'gone';
   }
 
   const wanted = items.filter(
@@ -95,7 +102,8 @@ const statusOfRequest = (request: MediaRequest): TitleStatus | null => {
  * The admin Catalogue: every title the libraries hold and every title asked for, one entry each,
  * with where it stands. A title held but never asked for is not followed. A refused request adds
  * nothing of its own, though what it was for may still be held. A title held in two libraries is
- * listed once. Films and series in an anime library are under Anime.
+ * listed once. A title gone from the library is sent as failed and marked gone beside it, as an app
+ * older than the server knows no such status. Films and series in an anime library are under Anime.
  *
  * @param held - What the libraries hold.
  * @param requests - Every request.
@@ -175,7 +183,8 @@ const catalogueEntriesOf = (
       year: request?.year ?? title?.year ?? null,
       art: title?.art ?? null,
       posterUrl: request?.posterUrl ?? null,
-      status,
+      status: status === 'gone' ? 'failed' : status,
+      ...(status === 'gone' ? { isGone: true } : {}),
       held: heldNow,
       total: Math.max(heldNow, request?.items.length ?? 0, title === null ? 0 : 1),
       isAudio: title?.isAudio ?? false,

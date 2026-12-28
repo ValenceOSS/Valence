@@ -1,4 +1,5 @@
 import {
+  CircleDashed as CircleDashedIcon,
   CircleMinus as CircleMinusIcon,
   CircleQuestion as CircleQuestionIcon,
 } from '@keyline-icons/react/fill';
@@ -16,6 +17,7 @@ const TITLE_STATUS_TONES: Readonly<
   missing: { badge: 'warning', meter: 'gap' },
   toApprove: { badge: 'highlight', meter: 'highlight', icon: CircleQuestionIcon },
   failed: { badge: 'danger', meter: 'danger' },
+  gone: { badge: 'ended', meter: 'quiet', icon: CircleDashedIcon },
   notFollowed: { badge: 'quiet', meter: 'quiet', icon: CircleMinusIcon },
 };
 

@@ -1,4 +1,6 @@
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
+import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
+import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { describeCalendarDay } from '@ValenceClient/requests/describeCalendarDay';
@@ -155,6 +157,14 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
     case 'available':
       return { ...STATUS_LOOK.done, label: REQUEST_STATE_NAMES.available, detail: null };
     case 'failed':
+      if (isGoneFromTheLibrary(request)) {
+        return {
+          ...STATUS_LOOK.stopped,
+          label: TITLE_STATUS_NAMES.gone,
+          detail: say('common.noLongerInTheLibrary'),
+        };
+      }
+
       return {
         ...STATUS_LOOK.failed,
         label: REQUEST_STATE_NAMES.failed,

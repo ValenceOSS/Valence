@@ -1,4 +1,5 @@
 import { askersOf } from '@ValenceContracts/functions/askersOf';
+import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
 import { nameKey } from '@ValenceServer/music/nameKey';
 import { isNamedTitleId } from '@ValenceServer/requests/catalogue/isNamedTitleId';
 import type { CatalogueStanding, CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
@@ -176,6 +177,7 @@ const standTitles = async (
               mediaId: request.mediaId,
               requestId: request.id,
               requestState: request.state,
+              ...(isGoneFromTheLibrary(request) ? { isGone: true } : {}),
               askedBy: askersOf(request),
             },
     };

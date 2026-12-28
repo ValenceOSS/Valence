@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { createMemoryRecordStore } from '@ValenceRequests/stores/createMemoryRecordStore';
 import { aProfile } from '@ValenceRequests/testing/aProfile';
 import { anAnimeShow } from '@ValenceRequests/testing/anAnimeShow';
+import { aScratchDatabase } from '#dialect/aScratchDatabase';
+import { createDatabaseMediaRequestStore } from './createDatabaseMediaRequestStore';
+import { createDatabaseRequestItemStore } from './createDatabaseRequestItemStore';
 import { createRequestService } from './createRequestService';
 import type { MediaRequestDraft } from '@ValenceContracts/schemas/MediaRequest';
 import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
@@ -1000,13 +1003,51 @@ describe('createRequestService', () => {
     });
   });
 
-  it('removes a request and what it waited for', async () => {
-    const { service, items } = aService();
+  it('removes a request and what it waited for, and says where there is none', async () => {
+    const db = await aScratchDatabase();
+    const items = createDatabaseRequestItemStore(db);
+    const service = createRequestService({
+      requests: createDatabaseMediaRequestStore(db),
+      items,
+      now: () => AT,
+    });
     const { request } = await service.add(SEVERANCE);
 
+    expect(await items.list()).toHaveLength(1);
     expect(await service.remove(request.id)).toBe(true);
     expect(await items.list()).toEqual([]);
     expect(await service.find(request.id)).toBeNull();
+    expect(await service.remove(request.id)).toBe(false);
+  });
+
+  it('writes a series’ episodes together, however many there are', async () => {
+    const { service, items } = aService();
+    const episodes = Array.from({ length: 300 }, (_, at) => ({
+      season: 1,
+      episode: at + 1,
+      title: 'An Episode',
+      airDate: '2022-02-18',
+    }));
+    const insert = vi.spyOn(items, 'insert');
+    const update = vi.spyOn(items, 'update');
+    const { request } = await service.add({
+      ...SEVERANCE,
+      catalogue: { ...SEVERANCE.catalogue, episodes },
+    });
+
+    await service.arrivedInLibrary(request.id, { mediaId: 'show', episodes });
+    expect((await items.list()).every((item) => item.state === 'available')).toBe(true);
+
+    await service.left(request.id, null);
+    expect((await items.list()).every((item) => item.state === 'failed')).toBe(true);
+
+    await service.retry(request.id);
+    expect((await items.list()).every((item) => item.state === 'wanted')).toBe(true);
+
+    await service.fulfil(request.id);
+    expect((await items.list()).every((item) => item.state === 'available')).toBe(true);
+    expect(insert).not.toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
   });
 });
 

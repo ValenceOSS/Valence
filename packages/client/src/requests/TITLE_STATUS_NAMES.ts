@@ -8,6 +8,7 @@ const TITLE_STATUS_NAMES: Readonly<Record<TitleStatus, string>> = {
   missing: say('common.notFound'),
   toApprove: say('client.requests.titleStatusNames.toApprove'),
   failed: say('common.failed'),
+  gone: say('client.requests.titleStatusNames.filesMissing'),
   notFollowed: say('client.requests.titleStatusNames.notFollowed'),
 };
 

@@ -1,3 +1,5 @@
+import { saying } from '@ValenceI18n/saying';
+import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import { describe, expect, it } from 'vitest';
 import { aShownRequest } from '@ValenceServer/testing/aShownRequest';
 import { aShownRequestItem } from '@ValenceServer/testing/aShownRequestItem';
@@ -239,5 +241,44 @@ describe('catalogueEntriesOf', () => {
         status: 'queued',
       }),
     ]);
+  });
+
+  it('marks a title gone from the library, still failed for an app that knows no better', () => {
+    const gone = aShownRequestItem({
+      state: 'failed',
+      problem: saying('common.noLongerInTheLibrary'),
+    });
+    const entryFor = (items: MediaRequest['items']) =>
+      catalogueEntriesOf([], [aShownRequest({ items })])[0];
+
+    expect(entryFor([gone])).toMatchObject({ status: 'failed', isGone: true });
+    expect(entryFor([gone, aShownRequestItem({ state: 'wanted' })])).toMatchObject({
+      isGone: true,
+    });
+    expect(entryFor([gone, aShownRequestItem({ state: 'failed' })])?.isGone).toBeUndefined();
+    expect(entryFor([gone, aShownRequestItem({ state: 'downloading' })])).toMatchObject({
+      status: 'downloading',
+    });
+  });
+
+  it('does not call a film gone while its first version is here', () => {
+    const [entry] = catalogueEntriesOf(
+      [],
+      [
+        aShownRequest({
+          items: [
+            aShownRequestItem({ state: 'available' }),
+            aShownRequestItem({
+              state: 'failed',
+              problem: saying('common.noLongerInTheLibrary'),
+              versionProfileId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
+            }),
+          ],
+        }),
+      ],
+    );
+
+    expect(entry).toMatchObject({ status: 'library' });
+    expect(entry?.isGone).toBeUndefined();
   });
 });

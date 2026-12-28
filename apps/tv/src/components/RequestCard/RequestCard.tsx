@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
 import { nameTheStanding } from '@ValenceClient/requests/nameTheStanding';
 import { REQUEST_POSTER } from '@ValenceTv/components/RequestCard/REQUEST_POSTER';
 import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
@@ -37,6 +38,7 @@ const RequestCard = ({
     mediaId: request.mediaId,
     requestId: request.id,
     requestState: request.state,
+    isGone: isGoneFromTheLibrary(request),
   });
   const where =
     going === null

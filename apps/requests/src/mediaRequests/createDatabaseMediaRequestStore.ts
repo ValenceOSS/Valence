@@ -1,5 +1,5 @@
 import { countAffected } from '@ValenceDatabase/countAffected';
-import { eq } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { mediaRequest } from '#dialect/Schema';
 import type { RequestsDatabase } from '#dialect/RequestsDatabase';
 import type {
@@ -24,7 +24,8 @@ const asRecord = (row: MediaRequestRow): MediaRequestRecord => ({
 });
 
 /**
- * Requests for films and series, kept in the service's own schema.
+ * Requests for films and series, kept in the service's own schema. Removing one takes everything it
+ * waits for with it, as the schema says.
  *
  * @param db - The database.
  * @returns The store.
@@ -70,6 +71,12 @@ const createDatabaseMediaRequestStore = (db: RequestsDatabase): MediaRequestStor
 
   remove: async (id) =>
     countAffected(await db.delete(mediaRequest).where(eq(mediaRequest.id, id))) > 0,
+
+  removeAll: async (ids) => {
+    if (ids.length > 0) {
+      await db.delete(mediaRequest).where(inArray(mediaRequest.id, [...ids]));
+    }
+  },
 });
 
 export { createDatabaseMediaRequestStore };
