@@ -172,6 +172,38 @@ describe('createDatabaseChapterTitles', () => {
   );
 
   it(
+    'looks for titles for a matched book only while its match does no more than number them',
+    async () => {
+      const { db, service } = await aService();
+      const matched = (...titles: string[]) =>
+        db.update(book).set({
+          matchedChapters: titles.map((title, at) => ({
+            title,
+            startSeconds: at * 100,
+            endSeconds: (at + 1) * 100,
+          })),
+        });
+
+      await matched('Dawn', 'Dusk');
+      await expect(service.audiobook('book')).resolves.toBeNull();
+      await expect(service.ofBook('book')).resolves.toMatchObject({ foundBy: 'catalogue' });
+
+      await matched('Chapter 1', 'Chapter 2');
+      await expect(service.audiobook('book')).resolves.toMatchObject({ id: 'book' });
+      await expect(
+        service.saveBook('book', { use: 'found', chapters: null }),
+      ).resolves.toMatchObject({ foundBy: null, chapters: [{ title: 'Chapter 1' }, {}] });
+
+      await service.keepForBook('book', { ...FOUND, foundBy: 'contents' });
+      await expect(service.ofBook('book')).resolves.toMatchObject({
+        foundBy: 'contents',
+        chapters: FOUND.chapters,
+      });
+    },
+    STARTING_DATABASE_MS,
+  );
+
+  it(
     'refuses chapters starting after the end, and things that are not there',
     async () => {
       const { service } = await aService();

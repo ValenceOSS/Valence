@@ -7,6 +7,7 @@ import { book, bookChapter, mediaItem } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { ChapterSettings } from '@ValenceContracts/schemas/ChapterSettings';
 import type { ChapterTitles, SaveChapterTitles } from '@ValenceContracts/schemas/ChapterTitles';
+import { areChaptersNamed } from './areChaptersNamed';
 import { chaptersAcross } from './chaptersAcross';
 import { chooseBookChapters } from './chooseBookChapters';
 import { chooseVideoChapters } from './chooseVideoChapters';
@@ -14,8 +15,8 @@ import { editsWith } from './editsWith';
 import { KeptEditsSchema } from './KeptEditsSchema';
 import { KeptFoundSchema } from './KeptFoundSchema';
 import type { ChapterEdits } from './KeptEditsSchema';
-import { lastsAsLong } from './lastsAsLong';
 import { secondsOfFiles } from './secondsOfFiles';
+import { stillFits } from './stillFits';
 import type { ChapterFindingStore, VideoToSplit } from './ChapterFindingStore';
 import type { ChapterTitlesService } from './ChapterTitlesService';
 
@@ -26,17 +27,6 @@ const NamesSchema = z.array(z.string()).catch([]);
 const VIDEOS_READ_AT_ONCE = 500;
 
 const NOTHING_CHOSEN: ChapterEdits = { use: 'automatic', edited: null };
-
-/**
- * Whether chapters kept for something still line up with it, taken as so where its length is not
- * known.
- *
- * @param lastsSeconds - How long it lasts.
- * @param keptSeconds - How long it lasted when they were kept.
- * @returns Whether they do.
- */
-const fits = (lastsSeconds: number, keptSeconds: number): boolean =>
-  lastsSeconds === 0 || lastsAsLong(lastsSeconds, keptSeconds);
 
 /**
  * What an administrator chose and typed, without edited chapters its files no longer last as long as.
@@ -51,7 +41,7 @@ const standingEdits = (
 ): ChapterEdits => {
   const edits = KeptEditsSchema.parse(kept);
 
-  return edits.edited !== null && !fits(lastsSeconds, edits.edited.lastsSeconds)
+  return edits.edited !== null && !stillFits(lastsSeconds, edits.edited.lastsSeconds)
     ? { ...edits, edited: null }
     : edits;
 };
@@ -114,29 +104,26 @@ const createDatabaseChapterTitles = (
     const { prefersFound } = await readSettings();
     const lastsSeconds = secondsOfFiles(files);
     const matched = MarksSchema.parse(row.matchedChapters);
-    const isMatched =
-      matched.length > 0 && fits(lastsSeconds, Math.max(...matched.map((one) => one.endSeconds)));
     const found = KeptFoundSchema.parse(row.foundChapters);
-    const sources = {
-      matched,
-      found,
-      prefersFound,
-      bookNames: [row.title, ...(row.seriesName === null ? [] : [row.seriesName])],
-    };
+    const bookNames = [row.title, ...(row.seriesName === null ? [] : [row.seriesName])];
+    const isNamedByMatch =
+      areChaptersNamed(matched, bookNames) &&
+      stillFits(lastsSeconds, Math.max(...matched.map((one) => one.endSeconds)));
+    const sources = { matched, found, prefersFound, bookNames };
 
     return {
       toName: {
         id: bookId,
         title: row.title,
-        bookNames: sources.bookNames,
+        bookNames,
         authors: NamesSchema.parse(row.authors),
         files: files.map((file) => ({ ...file, durationSeconds: file.durationSeconds ?? 0 })),
         found,
       },
-      isMatched,
+      isNamedByMatch,
       lastsSeconds,
       edits: standingEdits(row.chapterEdits, lastsSeconds),
-      foundBy: isMatched ? 'catalogue' : (found?.foundBy ?? null),
+      foundBy: isNamedByMatch ? 'catalogue' : (found?.foundBy ?? null),
       choose: (edits: ChapterEdits) =>
         chaptersAcross(chooseBookChapters(files, { ...sources, edits })),
     };
@@ -283,7 +270,7 @@ const createDatabaseChapterTitles = (
       return held === null ||
         held.edits.edited !== null ||
         held.edits.use === 'files' ||
-        held.isMatched
+        held.isNamedByMatch
         ? null
         : { ...held.toName, wantsFound: held.edits.use === 'found' };
     },

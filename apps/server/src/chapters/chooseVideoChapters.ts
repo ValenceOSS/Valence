@@ -2,6 +2,7 @@ import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
 import type { ChapterEdits } from './KeptEditsSchema';
 import type { FoundChapters } from './KeptFoundSchema';
 import { lastsAsLong } from './lastsAsLong';
+import { stillFits } from './stillFits';
 
 type VideoChapterSources = {
   lastsSeconds: number;
@@ -23,7 +24,7 @@ const chooseVideoChapters = (
   own: readonly VideoChapter[],
   { lastsSeconds, edits, found, splitsAtScenes }: VideoChapterSources,
 ): VideoChapter[] => {
-  if (edits.edited !== null && lastsAsLong(lastsSeconds, edits.edited.lastsSeconds)) {
+  if (edits.edited !== null && stillFits(lastsSeconds, edits.edited.lastsSeconds)) {
     return edits.edited.chapters;
   }
 

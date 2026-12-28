@@ -246,6 +246,29 @@ describe('createDatabaseBookService', { timeout: STARTING_POSTGRES_MS }, () => {
     expect((await service.find(SERVER, {}))[0]?.title).toBe('dune');
   });
 
+  it('drops edits made over a match’s chapters with the match, and keeps the others', async () => {
+    const { db, service } = await aShelf();
+    const id = (await service.upsertBook(DUNE)) ?? '';
+    const chapters = [{ title: 'Arrival', startSeconds: 0, endSeconds: 600 }];
+    const readEdits = async () => (await db.select().from(book).where(eq(book.id, id)))[0];
+    const edit = (use: 'automatic' | 'files') => ({
+      use,
+      edited: { lastsSeconds: 600, chapters },
+    });
+
+    await db.update(book).set({ chapterEdits: edit('automatic') });
+    await service.forgetCorrection(id);
+    expect((await readEdits())?.chapterEdits).toEqual(edit('automatic'));
+
+    await db.update(book).set({ chapterEdits: edit('files'), matchedChapters: chapters });
+    await service.forgetCorrection(id);
+    expect((await readEdits())?.chapterEdits).toEqual(edit('files'));
+
+    await db.update(book).set({ chapterEdits: edit('automatic'), matchedChapters: chapters });
+    await service.forgetCorrection(id);
+    expect((await readEdits())?.chapterEdits).toBeNull();
+  });
+
   it('falls back to the folder art when the cover inside an audiobook will not draw', async () => {
     const { db, service, cacheDir } = await aShelf();
     const folder = join(cacheDir, 'Dune');

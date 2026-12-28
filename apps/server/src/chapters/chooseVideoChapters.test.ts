@@ -42,4 +42,15 @@ describe('chooseVideoChapters', () => {
       }),
     ).toEqual(typed);
   });
+
+  it('keeps typed titles for a film whose length is not known', () => {
+    expect(
+      chooseVideoChapters(own, {
+        lastsSeconds: 0,
+        found: null,
+        splitsAtScenes: false,
+        edits: { use: 'automatic', edited: { lastsSeconds: 0, chapters: typed } },
+      }),
+    ).toEqual(typed);
+  });
 });

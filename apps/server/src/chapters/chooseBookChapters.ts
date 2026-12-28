@@ -7,8 +7,8 @@ import { chaptersAcross } from './chaptersAcross';
 import type { HeardFile } from './chaptersAcross';
 import type { ChapterEdits } from './KeptEditsSchema';
 import type { FoundChapters } from './KeptFoundSchema';
-import { lastsAsLong } from './lastsAsLong';
 import { secondsOfFiles } from './secondsOfFiles';
+import { stillFits } from './stillFits';
 
 const EDITED_LEEWAY_SECONDS = 0.1;
 
@@ -36,7 +36,8 @@ const chapterNamed = (title: string | null, at: number): string =>
  * Gives an audiobook's files the chapters everybody should see: the ones typed by hand first; then
  * whichever of the files' own and the found ones an administrator chose for this book; and with
  * nothing chosen, the ones a match gave it, then the found ones where the files name none of their
- * own or the server prefers found ones. Chapters that no longer last as long as the files are passed
+ * own or the server prefers found ones. A match that only numbers its chapters gives way to found
+ * ones with names. Chapters that no longer last as long as the files are passed
  * over, as when the files were swapped for another edition.
  *
  * @param files - The book's audio files, in order.
@@ -54,7 +55,7 @@ const chooseBookChapters = <File extends HeardFile>(
     keptLasts: number,
     leewaySeconds?: number,
   ): File[] | null =>
-    chapters.length > 0 && (lasts === 0 || lastsAsLong(lasts, keptLasts))
+    chapters.length > 0 && stillFits(lasts, keptLasts)
       ? overlayMatchedChapters(
           files,
           chapters.map((chapter, at) => ({
@@ -82,13 +83,17 @@ const chooseBookChapters = <File extends HeardFile>(
 
   const fromMatch = laid(matched, Math.max(0, ...matched.map((chapter) => chapter.endSeconds)));
 
-  if (fromMatch !== null) {
+  const fromFinding = laid(found?.chapters ?? [], found?.lastsSeconds ?? 0);
+  const isBetterNamed =
+    areChaptersNamed(found?.chapters ?? [], bookNames) && !areChaptersNamed(matched, bookNames);
+
+  if (fromMatch !== null && (fromFinding === null || !isBetterNamed)) {
     return fromMatch;
   }
 
   return edits.use === 'found' || prefersFound || !areChaptersNamed(own, bookNames)
-    ? (laid(found?.chapters ?? [], found?.lastsSeconds ?? 0) ?? asTheyAre)
-    : asTheyAre;
+    ? (fromFinding ?? asTheyAre)
+    : (fromMatch ?? asTheyAre);
 };
 
 export type { BookChapterSources };

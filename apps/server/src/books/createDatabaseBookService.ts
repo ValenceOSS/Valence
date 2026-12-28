@@ -1636,6 +1636,14 @@ const createDatabaseBookService = (
     },
 
     forgetCorrection: async (bookId) => {
+      const [held] = await db
+        .select({ matchedChapters: book.matchedChapters, chapterEdits: book.chapterEdits })
+        .from(book)
+        .where(eq(book.id, bookId))
+        .limit(1);
+      const isEditedOverMatch =
+        MarksSchema.parse(JsonValueSchema.catch(null).parse(held?.matchedChapters ?? null)).length >
+          0 && KeptEditsSchema.parse(held?.chapterEdits).use !== 'files';
       const changed = await db
         .update(book)
         .set({
@@ -1647,7 +1655,7 @@ const createDatabaseBookService = (
           language: null,
           keptFields: null,
           matchedChapters: null,
-          chapterEdits: null,
+          ...(isEditedOverMatch ? { chapterEdits: null } : {}),
           matchState: null,
           isAbridged: null,
           updatedAt: new Date(),

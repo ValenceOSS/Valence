@@ -56,6 +56,19 @@ describe('chooseBookChapters', () => {
     expect(titlesOf(named, { found: other, matched })).toEqual(['Matched one', 'Matched two']);
   });
 
+  it('takes found names over a match that only numbers its chapters', () => {
+    const matched = called('Chapter 1', 'Chapter 2');
+    const numbered = found(called('Part 1', 'Part 2'));
+
+    expect(titlesOf(unnamed, { found: other, matched })).toEqual(['Found one', 'Found two']);
+    expect(titlesOf(named, { found: other, matched })).toEqual(['Chapter 1', 'Chapter 2']);
+    expect(titlesOf(unnamed, { found: numbered, matched })).toEqual(['Chapter 1', 'Chapter 2']);
+    expect(titlesOf(unnamed, { matched })).toEqual(['Chapter 1', 'Chapter 2']);
+    expect(
+      titlesOf(named, { found: other, matched, edits: { use: 'found', edited: null } }),
+    ).toEqual(['Found one', 'Found two']);
+  });
+
   it('puts titles typed by hand over everything', () => {
     expect(
       titlesOf(named, {
