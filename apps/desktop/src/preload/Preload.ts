@@ -137,7 +137,7 @@ const computerName = z
   .catch(null)
   .parse(ipcRenderer.sendSync(WHAT_THIS_COMPUTER_IS_CALLED));
 
-markTheDocument(document, process.platform);
+markTheDocument(document, process.platform, held['valence.theme']);
 
 document.addEventListener('valence:change-server', () => {
   ipcRenderer.send(CHANGE_SERVER);

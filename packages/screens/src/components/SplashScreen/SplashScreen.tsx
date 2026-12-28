@@ -1,5 +1,11 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotionConfig,
+} from 'motion/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
@@ -16,15 +22,17 @@ import { say } from '@ValenceI18n/say';
 
 const OURS = 'valence';
 
+const HELD_BY_A_SPLASH = 'splash';
+
 const MARK_RISES_MILLISECONDS = 220;
 
 const NAME_PAUSE_MILLISECONDS = 450;
 
 const CARD_RADIUS = 20;
 
-const INSET = `inset(12px round ${CARD_RADIUS.toString()}px)`;
+const INSET = `inset(12px 12px 12px 12px round ${CARD_RADIUS.toString()}px)`;
 
-const EDGE_TO_EDGE = 'inset(0px round 0px)';
+const EDGE_TO_EDGE = 'inset(0px 0px 0px 0px round 0px)';
 
 const CARD_OPENS_SECONDS = 1.2;
 
@@ -35,6 +43,8 @@ const RING_FADES_MILLISECONDS = 300;
 const TICK_DRAWS_MILLISECONDS = 420;
 
 const FADES_MILLISECONDS = 260;
+
+const NAME_FADES_MILLISECONDS = 160;
 
 const NAME_AT_MILLISECONDS = MARK_RISES_MILLISECONDS + NAME_PAUSE_MILLISECONDS;
 
@@ -89,7 +99,8 @@ const countSplash = (kind: 'failing' | 'waiting', change: 1 | -1) => {
  * by letter, as it does at the top of the home page, and holds a moment before the page is shown. That only holds while the platform is called Valence: an operator who
  * has renamed it gets the name set instead, since the mark is not theirs to stand for.
  *
- * Everything sits on a rounded card inset from the edges of the screen. It fills the screen edge to
+ * Everything sits on a rounded card inset from the edges of the page, which in a desktop window is
+ * what lies below the window's own bar. It fills the page edge to
  * edge while it waits, and as the name opens out its edges draw in to their place and its corners round,
  * rather than the whole card shrinking. When it leaves, the ground around the card fades to show
  * the page, and where the page has a card at the top marked as the place to land — the home page's
@@ -97,11 +108,14 @@ const countSplash = (kind: 'failing' | 'waiting', change: 1 | -1) => {
  * Where that card rests is measured once the page has laid itself out, leaving out the slide the
  * page arrives with, so the splash card lands where the card will be rather than where it was
  * partway through arriving.
+ * The edges are moved a frame at a time from here rather than handed to the browser to animate, since
+ * Chromium stops drawing a clip it animates itself partway in, and then jumps to where it ends.
  * While it leaves it sinks beneath the bar along the top, so the mark flying to its place there is
- * never covered by the card it left.
+ * never covered by the card it left, and the name it leaves behind fades quickly where it stands.
  *
  * A splash screen drawn in place of another carries on the opening from where it had got to, so
- * the hand-over between them never shows the mark rising twice.
+ * the hand-over between them never shows the mark rising twice, and the two marks count as one that
+ * never moved, rather than the second fading in over the first.
  *
  * The ground it holds is opaque until the mark has finished travelling, and only then fades. A
  * screen that vanishes the moment the mark sets off shows the page arriving underneath a logo still
@@ -110,6 +124,8 @@ const countSplash = (kind: 'failing' | 'waiting', change: 1 | -1) => {
  * @param name - What the platform is called, which may have been renamed by an operator.
  * @param label - What is being waited for, read out to anybody who cannot see the screen.
  * @param mark - What is held up beside the name, where it is not Valence's own mark.
+ * @param hasOwnEntrance - Whether the mark animates its own arrival, so it is not also raised into
+ *   place.
  * @param isReady - Whether what was being waited for has arrived, which opens the name and turns the status mark's
  *   running arc into a tick and then fades it.
  * @param failure - Why what was being waited for could not be had, which turns the mark into a
@@ -138,6 +154,7 @@ const SplashScreen = ({
   failureView,
   onTryAgain,
   isTryingAgain = false,
+  hasOwnEntrance = false,
   marksPlace,
   hasMark = true,
   isLeaving = false,
@@ -238,6 +255,7 @@ const SplashScreen = ({
     };
   }, [hasNameOpened, isRingFull, prefersReducedMotion, onIntroDone]);
 
+  const ground = useRef<HTMLDivElement>(null);
   const [landing, setLanding] = useState<{ clip: string | null } | null>(null);
 
   useEffect(() => {
@@ -251,13 +269,14 @@ const SplashScreen = ({
     const land = () => {
       const found = document.querySelector('[data-splash-lands]');
       const target = found instanceof HTMLElement ? layoutBoxOf(found) : null;
-      const isOnScreen = target !== null && target.top < window.innerHeight && target.height > 0;
+      const within = ground.current?.getBoundingClientRect() ?? new DOMRect();
+      const isOnScreen = target !== null && target.top < within.bottom && target.height > 0;
 
       if (!isOnScreen || prefersReducedMotion === true) {
         setLanding({ clip: null });
       } else {
         setLanding({
-          clip: `inset(${Math.max(0, target.top).toString()}px ${Math.max(0, window.innerWidth - target.left - target.width).toString()}px ${Math.max(0, window.innerHeight - target.top - target.height).toString()}px ${Math.max(0, target.left).toString()}px round ${CARD_RADIUS.toString()}px)`,
+          clip: `inset(${Math.max(0, target.top - within.top).toString()}px ${Math.max(0, within.right - target.left - target.width).toString()}px ${Math.max(0, within.bottom - target.top - target.height).toString()}px ${Math.max(0, target.left - within.left).toString()}px round ${CARD_RADIUS.toString()}px)`,
         });
       }
 
@@ -282,16 +301,41 @@ const SplashScreen = ({
     };
   }, [isLeaving, prefersReducedMotion, onLeft]);
 
+  const landsOn = isLeaving ? (landing?.clip ?? null) : null;
+  const isLanding = landsOn !== null;
+  const edges = landsOn ?? (isNameShown || isLeaving ? INSET : EDGE_TO_EDGE);
+  const clipPath = useMotionValue(
+    prefersReducedMotion === true || hadLanded ? edges : EDGE_TO_EDGE,
+  );
+
+  useEffect(() => {
+    const drawingIn = animate(
+      clipPath,
+      edges,
+      prefersReducedMotion === true
+        ? stillTransition
+        : {
+            duration: isLanding ? LANDS_MILLISECONDS / 1000 : CARD_OPENS_SECONDS,
+            ease: [0.22, 1, 0.36, 1],
+          },
+    );
+
+    return () => {
+      drawingIn.stop();
+    };
+  }, [clipPath, edges, isLanding, prefersReducedMotion]);
+
   if (hasSteppedOut) {
     return null;
   }
 
   return (
     <div
+      ref={ground}
       role="status"
       aria-label={label}
       aria-busy={!hasFailed}
-      className={`fixed inset-0 ${isLeaving ? 'pointer-events-none z-20' : 'z-50'}`}
+      className={`valence-below-the-bar ${isLeaving ? 'pointer-events-none z-20' : 'z-50'}`}
     >
       <motion.div
         aria-hidden
@@ -302,40 +346,18 @@ const SplashScreen = ({
       />
 
       <motion.div
-        initial={
-          fadesIn
-            ? { clipPath: EDGE_TO_EDGE, opacity: 0 }
-            : prefersReducedMotion === true || hadLanded
-              ? false
-              : { clipPath: EDGE_TO_EDGE }
-        }
-        animate={
-          !isLeaving || landing === null
-            ? { clipPath: isNameShown || isLeaving ? INSET : EDGE_TO_EDGE, opacity: 1 }
-            : landing.clip === null
-              ? { clipPath: INSET, opacity: 0 }
-              : { clipPath: landing.clip, opacity: 0 }
-        }
+        initial={fadesIn ? { opacity: 0 } : false}
+        animate={{ opacity: isLeaving && landing !== null ? 0 : 1 }}
         transition={
           prefersReducedMotion === true
             ? stillTransition
-            : isLeaving && landing !== null && landing.clip !== null
-              ? {
-                  clipPath: { duration: LANDS_MILLISECONDS / 1000, ease: [0.22, 1, 0.36, 1] },
-                  opacity: {
-                    delay: LANDS_MILLISECONDS / 1000,
-                    duration: FADES_MILLISECONDS / 1000,
-                    ease: 'easeOut',
-                  },
-                }
-              : isLeaving && landing?.clip === null
-                ? { duration: FADES_MILLISECONDS / 1000, ease: 'easeOut' }
-                : {
-                    duration: CARD_OPENS_SECONDS,
-                    ease: [0.22, 1, 0.36, 1],
-                    opacity: { duration: FADES_MILLISECONDS / 1000, ease: 'easeOut' },
-                  }
+            : {
+                delay: isLanding ? LANDS_MILLISECONDS / 1000 : 0,
+                duration: FADES_MILLISECONDS / 1000,
+                ease: 'easeOut',
+              }
         }
+        style={{ clipPath }}
         className="absolute inset-0 flex items-center justify-center bg-surface"
       >
         <AnimatePresence>
@@ -343,8 +365,11 @@ const SplashScreen = ({
             <motion.span
               key="mark"
               {...(marksPlace === undefined ? {} : { layoutId: marksPlace })}
+              layoutDependency={HELD_BY_A_SPLASH}
               initial={
-                isCarryingOn ? false : { opacity: 0, y: prefersReducedMotion === true ? 0 : 10 }
+                isCarryingOn || hasOwnEntrance
+                  ? false
+                  : { opacity: 0, y: prefersReducedMotion === true ? 0 : 10 }
               }
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: prefersReducedMotion === true ? 0 : -10 }}
@@ -375,27 +400,37 @@ const SplashScreen = ({
           )}
         </AnimatePresence>
 
-        {!hasMark ? null : (
-          <motion.span
-            aria-hidden
-            className={cn(
-              'max-w-[calc(100vw-7.5rem)] overflow-hidden whitespace-nowrap font-wordmark font-[800] tracking-[-0.045em]',
-              hasNameOpened ? 'text-ellipsis' : '',
-              name.length > SHORT_NAME_LENGTH ? 'text-4xl sm:text-6xl' : 'text-6xl',
-            )}
-            data-splash-name=""
-            initial={{ width: nameWidthAtHandover }}
-            animate={{ width: isNameShown ? 'auto' : 0 }}
-            transition={prefersReducedMotion === true ? { duration: 0 } : openSpring}
-            onAnimationComplete={() => {
-              if (isNameShown) {
-                setHasNameOpened(true);
-              }
-            }}
-          >
-            <span className="ps-[0.25em]">{name}</span>
-          </motion.span>
-        )}
+        <AnimatePresence>
+          {!hasMark ? null : (
+            <motion.span
+              key="name"
+              aria-hidden
+              className={cn(
+                'max-w-[calc(100vw-7.5rem)] overflow-hidden whitespace-nowrap font-wordmark font-[800] tracking-[-0.045em]',
+                hasNameOpened ? 'text-ellipsis' : '',
+                name.length > SHORT_NAME_LENGTH ? 'text-4xl sm:text-6xl' : 'text-6xl',
+              )}
+              data-splash-name=""
+              initial={{ width: nameWidthAtHandover }}
+              animate={{ width: isNameShown ? 'auto' : 0 }}
+              exit={{
+                opacity: 0,
+                transition:
+                  prefersReducedMotion === true
+                    ? stillTransition
+                    : { duration: NAME_FADES_MILLISECONDS / 1000, ease: 'easeOut' },
+              }}
+              transition={prefersReducedMotion === true ? { duration: 0 } : openSpring}
+              onAnimationComplete={() => {
+                if (isNameShown) {
+                  setHasNameOpened(true);
+                }
+              }}
+            >
+              <span className="ps-[0.25em]">{name}</span>
+            </motion.span>
+          )}
+        </AnimatePresence>
 
         <AnimatePresence>
           {!hasMark || isReady || failure !== null ? null : (
