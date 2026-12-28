@@ -1,6 +1,8 @@
 import { searchCopyOf } from '#dialect/searchCopyOf';
 import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
 import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
+import { copyHoldsEveryWord } from '@ValenceServer/library/copyHoldsEveryWord';
+import { copyHoldsWords } from '@ValenceServer/library/copyHoldsWords';
 import { answersSearch } from '@ValenceServer/library/answersSearch';
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
 import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
@@ -50,7 +52,7 @@ import {
   or,
   sql,
 } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
+import type { Column, SQL } from 'drizzle-orm';
 import { truth } from '@ValenceDatabase/truth';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import { floorDivided } from '@ValenceDatabase/floorDivided';
@@ -275,24 +277,50 @@ const LIBRARY_COLUMNS = {
 };
 
 /**
- * Builds the condition a typed search matches on: the title, the series title, the description, the
- * tagline and the cast. Somebody typing into a search box is naming whatever they can remember, and
- * the title is only sometimes it — an actor's name and half a plot are both perfectly ordinary ways
- * to look for a film.
+ * The condition that a film, or the show an episode is of, meets by its name. An episode's own title
+ * is not its name here, since a search lists it as its show.
+ *
+ * @param meets - The condition, given the copy of the name kept for searching.
+ * @returns The condition, over either name.
+ */
+const byName = (meets: (copy: Column) => SQL | undefined) =>
+  or(
+    meets(mediaItem.searchSeriesTitle),
+    and(isNull(mediaItem.seriesTitle), meets(mediaItem.searchTitle)),
+  );
+
+/**
+ * Builds the condition a typed search matches on: the name of the film or show, an episode's title
+ * and the cast. A name may hold what was typed anywhere, while somebody in the cast has to have it as
+ * a word of their name, or a few letters would bring back titles that seem to have nothing to do with
+ * them. The title of an episode only has to have a word starting with it, unless the episode is
+ * listed as its show, which does not say why it is there.
+ *
+ * @param search - What was typed.
+ * @param isListedAsShow - Whether an episode is listed as its show.
+ * @returns The condition to add to the query.
+ */
+const matchesSearch = (search: string, isListedAsShow: boolean) =>
+  searchFormsOf(search).joined === ''
+    ? answersSearch(search, { copies: [], shown: [mediaItem.title, mediaItem.seriesTitle] })
+    : or(
+        byName((copy) => answersSearch(search, { copies: [copy], shown: [] })),
+        copyHoldsWords(mediaItem.searchTitle, search, isListedAsShow ? 'whole' : 'started'),
+        copyHoldsWords(mediaItem.searchCast, search, 'whole'),
+      );
+
+/**
+ * Builds the condition a search falls back to where nothing is called what was typed and nobody of
+ * that name is in anything: the words are in a description or a tagline, for somebody who remembers
+ * what a film was about and not what it was called.
  *
  * @param search - What was typed.
  * @returns The condition to add to the query.
  */
-const matchesSearch = (search: string) =>
-  answersSearch(search, {
-    copies: [
-      mediaItem.searchTitle,
-      mediaItem.searchSeriesTitle,
-      mediaItem.searchDetails,
-      mediaItem.searchCast,
-    ],
-    shown: [mediaItem.title, mediaItem.seriesTitle, mediaItem.overview, mediaItem.tagline],
-  });
+const describesSearch = (search: string) =>
+  searchFormsOf(search).joined === ''
+    ? answersSearch(search, { copies: [], shown: [mediaItem.overview, mediaItem.tagline] })
+    : copyHoldsWords(mediaItem.searchDetails, search, 'whole');
 
 type ReadAgainOutcome = {
   mediaIds: string[];
@@ -339,10 +367,9 @@ const UP_NEXT_SHOWN = 20;
 const UP_NEXT_LOOKS_BACK_MS = 365 * 24 * 60 * 60 * 1000;
 
 /**
- * How well an item's title answers a search, as the database works it out: 0 where the title or its
- * series is exactly what was typed, 1 where it starts with it, 2 where one of its words does, 3
- * where it holds it anywhere, and 4 where only the description, tagline or cast matched. The same
- * ranks as `searchRankOf`, so the page leads with what the client would put first.
+ * How well an item answers a search, as the database works it out: 0 to 4 for how well its name
+ * does, or its show's for an episode, by the same ranks as `searchRankOf`, 5 where only an episode's
+ * own title does, and 6 for anything else.
  *
  * @param search - What was typed.
  * @returns The rank, as a value the query can order by.
@@ -353,29 +380,44 @@ const searchRank = (search: string) => {
   if (typed.joined === '') {
     return sql<number>`case when ${answersSearch(search, {
       copies: [],
-      shown: [mediaItem.title, mediaItem.seriesTitle],
-    })} then 3 else 4 end`;
+      shown: [sql`coalesce(${mediaItem.seriesTitle}, ${mediaItem.title})`],
+    })} then 3 else 6 end`;
   }
 
   const { between } = SEARCH_PUNCTUATION;
   const forms = [...new Set([typed.parted, typed.joined])].map(likeLiterally);
-  const any = (patternOf: (form: string) => string) =>
-    or(
-      ...forms.flatMap((form) =>
-        [mediaItem.searchTitle, mediaItem.searchSeriesTitle].map((copy) =>
-          like(copy, `%${patternOf(form)}%`),
-        ),
-      ),
-    );
+  const named = (patternOf: (form: string) => string) =>
+    byName((copy) => or(...forms.map((form) => like(copy, `%${patternOf(form)}%`))));
 
   return sql<number>`case
-    when ${any((form) => `${between}${form}${between}`)} then 0
-    when ${any((form) => `${between}${form}`)} then 1
-    when ${any((form) => ` ${form}`)} then 2
-    when ${any((form) => form)} then 3
-    else 4
+    when ${named((form) => `${between}${form}${between}`)} then 0
+    when ${named((form) => `${between}${form}`)} then 1
+    when ${named((form) => ` ${form}`)} then 2
+    when ${named((form) => form)} then 3
+    when ${byName((copy) => copyHoldsEveryWord(copy, search))} then 4
+    when ${copyHoldsWords(mediaItem.searchTitle, search, 'started')} then 5
+    else 6
   end`;
 };
+
+/**
+ * Decides which episode stands for its show where each show is listed once: the first in the order
+ * the listing is asked in, or for a search, the earliest of those that answer it best, specials
+ * last, so choosing a show somebody searched for starts it from the beginning.
+ *
+ * @param options - What the caller asked for.
+ * @returns The ordering, as the clauses to apply in turn.
+ */
+const standingFor = (options: ListItemsOptions) =>
+  options.search === undefined || options.search.trim() === ''
+    ? orderingFor(options)
+    : [
+        asc(searchRank(options.search)),
+        asc(sql`case when ${mediaItem.seasonNumber} = 0 then 1 else 0 end`),
+        nullsLast(mediaItem.seasonNumber, 'asc'),
+        nullsLast(mediaItem.episodeNumber, 'asc'),
+        asc(mediaItem.id),
+      ];
 
 /**
  * Decides how a page of items is ordered. Ordering by a viewer's own rating puts the highest first
@@ -1264,9 +1306,6 @@ const createDatabaseLibraryService = ({
       ),
       isNotATrack(db),
       visibleToViewer(db, viewer, { includesStreamed: asksForStreamed }),
-      ...(options.search === undefined || options.search.trim() === ''
-        ? []
-        : [matchesSearch(options.search)]),
       ...(options.kind === undefined
         ? []
         : options.kind === 'shows'
@@ -1312,36 +1351,69 @@ const createDatabaseLibraryService = ({
     ];
 
     const isDetailed = options.withDetails === true;
-    const filters = and(...asked);
-    const firsts =
-      options.showsOnce === true ? firstOfEachShow(db, filters, orderingFor(options)) : null;
-    const listed = db
-      .select({
-        ...SUMMARY_COLUMNS,
-        sizeBytes: mediaItem.sizeBytes,
-        parentId: mediaItem.parentId,
-        versionLabel: mediaItem.versionLabel,
-        overview: isDetailed ? mediaItem.overview : sql<string | null>`null`,
-        tagline: isDetailed ? mediaItem.tagline : sql<string | null>`null`,
-        certifications: isDetailed ? mediaItem.certifications : sql<null>`null`,
-      })
-      .from(mediaItem)
-      .$dynamic();
 
-    const [rows, totals] = await Promise.all([
-      (firsts === null
-        ? listed.where(filters)
-        : listed.innerJoin(firsts, eq(firsts.id, mediaItem.id))
-      )
-        .orderBy(...orderingFor(options))
-        .limit(options.limit)
-        .offset(options.offset),
-      isCounted
-        ? firsts === null
-          ? db.select({ total: count() }).from(mediaItem).where(filters)
-          : db.select({ total: count() }).from(firsts)
-        : null,
-    ]);
+    /**
+     * Reads the page of what was asked for that also answers the search, if there is one.
+     *
+     * @param answering - The condition the search matches on.
+     * @returns The rows, and how many there are in all where that is counted.
+     */
+    const pageOf = async (answering: SQL | undefined) => {
+      const filters = and(...asked, answering);
+      const firsts =
+        options.showsOnce === true ? firstOfEachShow(db, filters, standingFor(options)) : null;
+      const listed = db
+        .select({
+          ...SUMMARY_COLUMNS,
+          sizeBytes: mediaItem.sizeBytes,
+          parentId: mediaItem.parentId,
+          versionLabel: mediaItem.versionLabel,
+          overview: isDetailed ? mediaItem.overview : sql<string | null>`null`,
+          tagline: isDetailed ? mediaItem.tagline : sql<string | null>`null`,
+          certifications: isDetailed ? mediaItem.certifications : sql<null>`null`,
+        })
+        .from(mediaItem)
+        .$dynamic();
+
+      const [rows, totals] = await Promise.all([
+        (firsts === null
+          ? listed.where(filters)
+          : listed.innerJoin(firsts, eq(firsts.id, mediaItem.id))
+        )
+          .orderBy(...orderingFor(options))
+          .limit(options.limit)
+          .offset(options.offset),
+        isCounted
+          ? firsts === null
+            ? db.select({ total: count() }).from(mediaItem).where(filters)
+            : db.select({ total: count() }).from(firsts)
+          : null,
+      ]);
+
+      return { rows, total: totals?.[0]?.total ?? null };
+    };
+
+    /**
+     * Whether anything asked for answers the search by its name or its cast.
+     *
+     * @param answering - The condition the search matches on.
+     * @returns Whether there is anything.
+     */
+    const hasAny = async (answering: SQL | undefined) =>
+      (
+        await db
+          .select({ id: mediaItem.id })
+          .from(mediaItem)
+          .where(and(...asked, answering))
+          .limit(1)
+      ).length > 0;
+
+    const typed = options.search?.trim() ?? '';
+    const answering = typed === '' ? undefined : matchesSearch(typed, options.showsOnce === true);
+    const first = await pageOf(answering);
+    const isNamed =
+      typed === '' || first.rows.length > 0 || (options.offset > 0 && (await hasAny(answering)));
+    const { rows, total } = isNamed ? first : await pageOf(describesSearch(typed));
     const region = isDetailed ? (await certificationRegion()).trim().toUpperCase() : null;
 
     const items = rows.map(({ overview, tagline, certifications, ...row }) => ({
@@ -1357,7 +1429,7 @@ const createDatabaseLibraryService = ({
           }),
     })) satisfies MediaSummary[];
 
-    return { read, items, total: totals?.[0]?.total ?? options.offset + items.length };
+    return { read, items, total: total ?? options.offset + items.length };
   };
 
   /**

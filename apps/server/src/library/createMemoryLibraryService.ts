@@ -1,4 +1,5 @@
 import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
+import { holdsWords } from '@ValenceCore/functions/holdsWords';
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
 import { searchRankOf } from '@ValenceCore/functions/searchRankOf';
 import { randomUUID } from 'node:crypto';
@@ -277,22 +278,31 @@ const seriesIdOf = (state: MemoryState, item: MediaDetail): string | null => {
 };
 
 /**
- * Matches a typed search against an item, in step with what the database version searches: title,
- * series title, description, tagline and cast. A memory service that searched differently would let
- * every test of the HTTP surface pass while describing behaviour the real server does not have.
+ * Whether an item answers a search by its name, or its show's for an episode, by an episode's own
+ * title or by its cast, in step with the database version.
  *
  * @param item - The item being tested.
  * @param search - What was typed.
- * @returns Whether the item matches.
+ * @param isListedAsShow - Whether an episode is listed as its show.
+ * @returns Whether it does.
  */
-const matchesSearch = (item: MediaDetail, search: string): boolean =>
-  [
-    item.title,
-    item.metadata.seriesTitle ?? '',
-    item.metadata.overview ?? '',
-    item.metadata.tagline ?? '',
-    ...(item.metadata.cast ?? []).map((member) => member.name),
-  ].some((against) => holdsSearch(against, search));
+const matchesSearch = (item: MediaDetail, search: string, isListedAsShow: boolean): boolean =>
+  holdsSearch(item.metadata.seriesTitle ?? item.title, search) ||
+  holdsWords(item.title, search, isListedAsShow ? 'whole' : 'started') ||
+  (item.metadata.cast ?? []).some((member) => holdsWords(member.name, search, 'whole'));
+
+/**
+ * Whether an item's description or tagline holds what was typed, which a search falls back to where
+ * nothing answers it otherwise.
+ *
+ * @param item - The item being tested.
+ * @param search - What was typed.
+ * @returns Whether it does.
+ */
+const describesSearch = (item: MediaDetail, search: string): boolean =>
+  [item.metadata.overview, item.metadata.tagline].some((said) =>
+    holdsWords(said ?? '', search, 'whole'),
+  );
 
 /**
  * Tells whether an item holds a track of the audio asked for, in step with the database version.
@@ -366,10 +376,9 @@ const itemsIn = (
 ): MediaDetail[] => {
   const search = options.search ?? '';
 
-  const matching = state.media
+  const asked = state.media
     .filter((item) => libraryIds.includes(item.libraryId))
     .filter((item) => visible(state, viewer, item))
-    .filter((item) => search === '' || matchesSearch(item, search))
     .filter(
       (item) =>
         options.kind === undefined ||
@@ -397,12 +406,17 @@ const itemsIn = (
       (item) =>
         options.minYourStars === undefined ||
         (state.starsFor?.(item.id) ?? 0) >= options.minYourStars,
-    )
+    );
+  const answers = asked.some((item) => matchesSearch(item, search, options.showsOnce === true))
+    ? matchesSearch
+    : describesSearch;
+  const matching = asked
+    .filter((item) => search === '' || answers(item, search, options.showsOnce === true))
     .sort((left, right) => {
       if (search !== '') {
         const ranked =
-          searchRankOf([left.title, left.metadata.seriesTitle], search) -
-          searchRankOf([right.title, right.metadata.seriesTitle], search);
+          searchRankOf([left.metadata.seriesTitle ?? left.title], search) -
+          searchRankOf([right.metadata.seriesTitle ?? right.title], search);
 
         if (ranked !== 0) {
           return ranked;

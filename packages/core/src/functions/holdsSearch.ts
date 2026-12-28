@@ -1,8 +1,9 @@
+import { holdsEveryWord } from '@ValenceCore/functions/holdsEveryWord';
 import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
 
 /**
- * Whether a name holds what was typed, whatever the case, accents or punctuation of either. Typing
- * nothing but punctuation looks for exactly that.
+ * Whether a name holds what was typed, whatever the case, accents or punctuation of either, or holds
+ * every word of it in another order. Typing nothing but punctuation looks for exactly that.
  *
  * @param name - The name.
  * @param search - What was typed.
@@ -17,7 +18,11 @@ const holdsSearch = (name: string, search: string): boolean => {
 
   const held = searchFormsOf(name);
 
-  return held.parted.includes(wanted.parted) || held.joined.includes(wanted.joined);
+  return (
+    held.parted.includes(wanted.parted) ||
+    held.joined.includes(wanted.joined) ||
+    holdsEveryWord(name, search)
+  );
 };
 
 export { holdsSearch };

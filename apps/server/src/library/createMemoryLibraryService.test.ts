@@ -417,6 +417,33 @@ describe('deleting a library', () => {
 });
 
 describe('searching a library', () => {
+  it('looks in descriptions only where nothing is called what was typed', async () => {
+    const service = createMemoryLibraryService({
+      libraries: [theLibrary],
+      media: [
+        film({
+          id: 'night',
+          title: 'Big Night',
+          metadata: {
+            hasPoster: false,
+            hasBackdrop: false,
+            hasLogo: false,
+            overview: 'A drifter called Reacher comes to town.',
+          },
+        }),
+        film({ id: 'reacher', title: 'Reacher' }),
+      ],
+    });
+    const titles = async (search: string) =>
+      (await service.listItems(asTheServer, LIBRARY_ID, { ...everything, search }))?.items.map(
+        (item) => item.title,
+      );
+
+    await expect(titles('reacher')).resolves.toEqual(['Reacher']);
+    await expect(titles('drifter')).resolves.toEqual(['Big Night']);
+    await expect(titles('drift')).resolves.toEqual([]);
+  });
+
   it('puts the titles that answer a search best first, rather than in alphabetical order', async () => {
     const service = createMemoryLibraryService({
       libraries: [theLibrary],
@@ -446,7 +473,6 @@ describe('searching a library', () => {
       'Reacher',
       'Reacher Returns',
       'A Reacher Story',
-      'Big Night',
     ]);
   });
 });

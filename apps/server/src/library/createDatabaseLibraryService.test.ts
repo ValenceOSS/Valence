@@ -759,7 +759,79 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
       offset: 0,
     });
 
-    expect(titlesIn(found)).toEqual(['Reacher', 'Reacher Returns', 'A Reacher Story', 'Big Night']);
+    expect(titlesIn(found)).toEqual(['Reacher', 'Reacher Returns', 'A Reacher Story']);
+  });
+
+  it('gives a show one place in a search, so its episodes never push out a film', async () => {
+    const { db, service } = await aLibrary();
+    const episode = (id: string, seasonNumber: number, episodeNumber: number) =>
+      aFilm(id, `Part ${id}`, { seriesTitle: 'Superb', seasonNumber, episodeNumber, rating: 9 });
+
+    await db
+      .insert(mediaItem)
+      .values([
+        episode('special', 0, 1),
+        episode('later', 1, 2),
+        episode('opening', 1, 1),
+        aFilm('superhuman', 'Superhuman', { rating: 5 }),
+      ]);
+
+    const found = await service.listItems(SERVER, FILMS_ID, {
+      search: 'super',
+      limit: 2,
+      offset: 0,
+      showsOnce: true,
+    });
+
+    expect(found?.items.map((item) => item.id)).toEqual(['opening', 'superhuman']);
+    expect(found?.total).toBe(2);
+  });
+
+  it('finds a name by its words in any order', async () => {
+    const { db, service } = await aLibrary();
+
+    await db
+      .insert(mediaItem)
+      .values([
+        aFilm('road', 'The Long Road to Example Town'),
+        aFilm('example', 'Example Road'),
+        aFilm('river', 'The Long River'),
+      ]);
+
+    const found = await service.listItems(SERVER, FILMS_ID, {
+      search: 'example road',
+      limit: 10,
+      offset: 0,
+    });
+
+    expect(titlesIn(found)).toEqual(['Example Road', 'The Long Road to Example Town']);
+  });
+
+  it('takes letters inside a name in the cast or a description for nothing', async () => {
+    const { db, service } = await aLibrary();
+    /**
+     * Searches the films, a page of one at a time.
+     *
+     * @param search - What was typed.
+     * @param offset - Where the page starts.
+     * @returns The titles found.
+     */
+    const titles = async (search: string, offset = 0) =>
+      titlesIn(await service.listItems(SERVER, FILMS_ID, { search, limit: 1, offset }));
+
+    await db
+      .insert(mediaItem)
+      .values([
+        aFilm('named', 'Wallpaper'),
+        aFilm('played', 'Braves', { castMembers: [{ personId: 9, name: 'Sam Wallace' }] }),
+        aFilm('told', 'Heights', { overview: 'A mountaineer climbs a wall.' }),
+      ]);
+
+    await expect(titles('wall')).resolves.toEqual(['Wallpaper']);
+    await expect(titles('wall', 1)).resolves.toEqual([]);
+    await expect(titles('wallace')).resolves.toEqual(['Braves']);
+    await expect(titles('mountaineer')).resolves.toEqual(['Heights']);
+    await expect(titles('mountain')).resolves.toEqual([]);
   });
 
   it('finds and ranks titles whatever their punctuation and accents', async () => {
@@ -775,7 +847,7 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
 
     const search = (words: string) =>
       service.listItems(SERVER, FILMS_ID, { search: words, limit: 10, offset: 0 });
-    const inOrder = ['Mr. Éxample', 'The Return of Mr. Éxample', 'Big Night'];
+    const inOrder = ['Mr. Éxample', 'The Return of Mr. Éxample'];
 
     expect(titlesIn(await search('mr example'))).toEqual(inOrder);
     expect(titlesIn(await search('mr. éxample'))).toEqual(inOrder);
