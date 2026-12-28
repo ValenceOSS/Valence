@@ -932,6 +932,7 @@ const createRequestsClient = ({
     removeRequest: (id: string, isDeletingDownloads = false): Promise<RequestsAnswer<null>> =>
       call(`${withRequest(id)}${isDeletingDownloads ? '?deleteDownloads=true' : ''}`, () => null, {
         method: 'DELETE',
+        waitMs: REFRESH_TIMEOUT_MS,
       }),
 
     followedRequests: (): Promise<RequestsAnswer<FollowedRequest[]>> =>

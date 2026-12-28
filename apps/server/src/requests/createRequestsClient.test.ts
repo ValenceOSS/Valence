@@ -1146,6 +1146,28 @@ describe('createRequestsClient with requests for films and series', () => {
     expect((await aClient(204, null).client.removeRequest(REQUEST.id)).kind).toBe('answered');
   });
 
+  it('gives a request removal the longer wait a refresh gets', async () => {
+    const fetch = vi.fn(
+      (_url: string, init: { signal: AbortSignal }) =>
+        new Promise<Response>((resolve, reject) => {
+          const timer = setTimeout(() => resolve(new Response(null, { status: 204 })), 50);
+
+          init.signal.addEventListener('abort', () => {
+            clearTimeout(timer);
+            reject(init.signal.reason);
+          });
+        }),
+    );
+    const client = createRequestsClient({
+      address: 'http://requests:8421',
+      secret: A_SECRET,
+      fetch,
+      timeoutMs: 10,
+    });
+
+    expect(await client.removeRequest(REQUEST.id)).toEqual({ kind: 'answered', value: null });
+  });
+
   it('lists a handed-off request’s releases from its app, and sends a pick there', async () => {
     const outcome = { releases: [], indexers: [], judgements: [], pickedId: null };
     const listing = aClient(200, outcome);
