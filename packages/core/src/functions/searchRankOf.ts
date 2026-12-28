@@ -15,7 +15,7 @@ const EVERY_WORD = 4;
 const ELSEWHERE = 5;
 
 /**
- * How well one form of a name answers the same form of what was typed.
+ * How well one form of a name answers one form of what was typed.
  *
  * @param held - The name.
  * @param wanted - What was typed.
@@ -48,9 +48,13 @@ const searchRankOf = (names: readonly (string | null | undefined)[], search: str
   const wanted = searchFormsOf(search);
 
   if (wanted.joined === '') {
-    return search.trim() !== '' && said.some((name) => holdsSearch(name, search))
-      ? CONTAINS
-      : ELSEWHERE;
+    const typed = search.trim();
+
+    return typed === '' || !said.some((name) => holdsSearch(name, search))
+      ? ELSEWHERE
+      : said.some((name) => name.trim() === typed)
+        ? EXACT
+        : CONTAINS;
   }
 
   return Math.min(
@@ -59,8 +63,9 @@ const searchRankOf = (names: readonly (string | null | undefined)[], search: str
       const held = searchFormsOf(name);
 
       return Math.min(
-        rankOfForm(held.parted, wanted.parted),
-        rankOfForm(held.joined, wanted.joined),
+        ...[held.parted, held.joined].flatMap((name) =>
+          [wanted.parted, wanted.joined].map((typed) => rankOfForm(name, typed)),
+        ),
         holdsEveryWord(name, search) ? EVERY_WORD : ELSEWHERE,
       );
     }),

@@ -23,7 +23,7 @@ const searchCopyWith = (
   texts: readonly SQL[],
   { joined, replaced, withoutAccents }: SearchCopyWriter,
 ): SQL => {
-  const { apostrophes, marks, spaces, between } = SEARCH_PUNCTUATION;
+  const { ampersands, apostrophes, marks, spaces, between } = SEARCH_PUNCTUATION;
   const mark = sql.raw(`'${between}'`);
   const [only, ...others] = texts;
   const whole =
@@ -33,7 +33,9 @@ const searchCopyWith = (
   const plain = PLAIN_LETTERS.reduce(
     (text, [letter, spelled]) =>
       sql`replace(${text}, ${sql.raw(`'${letter}'`)}, ${sql.raw(`'${spelled}'`)})`,
-    withoutAccents(replaced(sql`replace(lower(${whole}), '&', ' and ')`, apostrophes, '')),
+    sql`lower(${withoutAccents(
+      replaced(replaced(sql`lower(${whole})`, ampersands, ' and '), apostrophes, ''),
+    )})`,
   );
   const tidied = (by: string) => sql`trim(${replaced(replaced(plain, marks, by), spaces, ' ')})`;
 

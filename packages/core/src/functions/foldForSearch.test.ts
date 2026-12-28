@@ -10,6 +10,11 @@ describe('foldForSearch', () => {
     expect(foldForSearch('Røyksopp Æon Straße')).toBe('royksopp aeon strasse');
   });
 
+  it('drops the vowel marks of Hebrew and Arabic', () => {
+    expect(foldForSearch('שָׁלוֹם')).toBe('שלום');
+    expect(foldForSearch('سَلَام')).toBe('سلام');
+  });
+
   it('keeps apart the letters of other scripts that a mark tells apart', () => {
     expect(foldForSearch('ガ')).not.toBe(foldForSearch('カ'));
   });

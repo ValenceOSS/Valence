@@ -1,8 +1,7 @@
 import { sql } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
+import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
 import { searchCopyWith } from '@ValenceServer/db/searchCopyWith';
-
-const ACCENTS = '[\\u0300-\\u036f]+';
 
 /**
  * Writes some text as a piece of SQL holding it.
@@ -34,7 +33,7 @@ const searchCopyOf = (...texts: SQL[]): SQL =>
     joined: (parts) => sql`(${sql.join([...parts], sql` || `)})`,
     replaced,
     withoutAccents: (text) =>
-      sql`normalize(${replaced(sql`normalize(${text}, NFKD)`, ACCENTS, '')}, NFKC)`,
+      sql`normalize(${replaced(sql`normalize(${text}, NFKD)`, SEARCH_PUNCTUATION.accents, '')}, NFKC)`,
   });
 
 export { searchCopyOf };

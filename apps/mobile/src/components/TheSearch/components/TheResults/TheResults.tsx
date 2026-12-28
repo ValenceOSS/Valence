@@ -45,7 +45,7 @@ const TheResultsSection = ({
       limit: AS_MANY_AS_ARE_WORTH_SHOWING,
       ...(kind === null ? {} : { kind }),
     }),
-    placeholderData: keepPreviousData,
+    ...(libraryIds.length === 0 ? {} : { placeholderData: keepPreviousData }),
   });
 
   if (found.isPending || (found.isPlaceholderData && found.data.length === 0)) {

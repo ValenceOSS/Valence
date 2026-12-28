@@ -72,7 +72,7 @@ const slipsInARun = (words: readonly string[], typed: string, mostWords: number)
 /**
  * How many slips of the keyboard what was typed is from a name, for a search that found nothing
  * called exactly that: letters missed, doubled, swapped or mistaken, in the whole of it or in any of
- * its words, which may be in another order. Case, accents and punctuation are not slips.
+ * its words, which may be in another order, each standing for one word typed. Case, accents and punctuation are not slips.
  *
  * @param name - The name.
  * @param wanted - What was typed, tidied for searching.
@@ -91,16 +91,19 @@ const slipsFrom = (name: string, wanted: SearchForms): number | null => {
     return whole;
   }
 
+  const left = [...words];
   let slips = 0;
 
-  for (const word of wanted.parted.split(' ')) {
-    const inThis = slipsInARun(words, word, 1);
+  for (const word of wanted.parted.split(' ').sort((one, other) => other.length - one.length)) {
+    const each = left.map((one) => slipsInARun([one], word, 1));
+    const fewest = Math.min(...each);
 
-    if (inThis > slipsAllowed(word)) {
+    if (fewest > slipsAllowed(word)) {
       return null;
     }
 
-    slips += inThis;
+    left.splice(each.indexOf(fewest), 1);
+    slips += fewest;
   }
 
   return slips;

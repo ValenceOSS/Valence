@@ -19,9 +19,9 @@ const holdsSearch = (name: string, search: string): boolean => {
   const held = searchFormsOf(name);
 
   return (
-    held.parted.includes(wanted.parted) ||
-    held.joined.includes(wanted.joined) ||
-    holdsEveryWord(name, search)
+    [held.parted, held.joined].some(
+      (form) => form.includes(wanted.parted) || form.includes(wanted.joined),
+    ) || holdsEveryWord(name, search)
   );
 };
 

@@ -18,6 +18,11 @@ describe('searchFormsOf', () => {
     expect(searchFormsOf('Law & Order').parted).toBe('law and order');
   });
 
+  it('reads any width of ampersand the same, and one typed alone as punctuation', () => {
+    expect(searchFormsOf('Law ＆ Order').parted).toBe('law and order');
+    expect(searchFormsOf('& &')).toEqual({ parted: '', joined: '' });
+  });
+
   it('drops accents', () => {
     expect(searchFormsOf('Amélie').joined).toBe('amelie');
   });

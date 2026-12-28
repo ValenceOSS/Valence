@@ -379,10 +379,13 @@ const searchRank = (search: string) => {
   const typed = searchFormsOf(search);
 
   if (typed.joined === '') {
-    return sql<number>`case when ${answersSearch(search, {
-      copies: [],
-      shown: [sql`coalesce(${mediaItem.seriesTitle}, ${mediaItem.title})`],
-    })} then 3 else 6 end`;
+    const name = sql`coalesce(${mediaItem.seriesTitle}, ${mediaItem.title})`;
+
+    return sql<number>`case
+      when ${name} = ${search.trim()} then 0
+      when ${answersSearch(search, { copies: [], shown: [name] })} then 3
+      else 6
+    end`;
   }
 
   const { between } = SEARCH_PUNCTUATION;

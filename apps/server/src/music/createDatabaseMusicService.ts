@@ -1,3 +1,4 @@
+import { namedExactly } from '@ValenceServer/library/namedExactly';
 import { answersSearch } from '@ValenceServer/library/answersSearch';
 import { addToGroup } from '@ValenceCore/functions/addToGroup';
 import { IN_ALBUM_ORDER } from '@ValenceServer/music/IN_ALBUM_ORDER';
@@ -911,17 +912,34 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         return { tracks: [], albums: [], artists: [] };
       }
 
+      /**
+       * Puts what is called exactly what was typed ahead of what only holds it.
+       *
+       * @param copy - The copy of the name kept for searching.
+       * @param shown - The name.
+       * @returns The ordering.
+       */
+      const exactFirst = (copy: Column, shown: Column) =>
+        asc(sql`case when ${namedExactly(typed, { copy, shown })} then 0 else 1 end`);
+
       const [tracks, albums, artists] = await Promise.all([
         tracksWhere(
           viewer,
           answersSearch(typed, { copies: [mediaItem.searchTitle], shown: [mediaItem.title] }),
-          [asc(sql`length(${mediaItem.title})`), asc(mediaItem.title)],
+          [
+            exactFirst(mediaItem.searchTitle, mediaItem.title),
+            asc(sql`length(${mediaItem.title})`),
+            asc(mediaItem.title),
+          ],
           SEARCH_LIMIT,
         ),
         albumsWhere(
           viewer,
           answersSearch(typed, { copies: [musicAlbum.searchTitle], shown: [musicAlbum.title] }),
-          [asc(sql`length(${musicAlbum.title})`)],
+          [
+            exactFirst(musicAlbum.searchTitle, musicAlbum.title),
+            asc(sql`length(${musicAlbum.title})`),
+          ],
           SEARCH_LIMIT,
         ),
         artistsWhere(
@@ -930,7 +948,10 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
             isAnAct,
             answersSearch(typed, { copies: [musicArtist.searchName], shown: [musicArtist.name] }),
           ),
-          [asc(sql`length(${musicArtist.name})`)],
+          [
+            exactFirst(musicArtist.searchName, musicArtist.name),
+            asc(sql`length(${musicArtist.name})`),
+          ],
           SEARCH_LIMIT,
         ),
       ]);

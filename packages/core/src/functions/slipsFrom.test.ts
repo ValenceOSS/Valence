@@ -9,6 +9,7 @@ describe('slipsFrom', () => {
     ['Superhuman', 'superhumna', 1],
     ['The Long Road to Example Town', 'exmaple raod', 2],
     ['Example Town', 'exampletown', 0],
+    ['Lantern Lantern', 'lanternn lantern', 1],
     ['Amélie Example', 'ameli exmple', 2],
   ])('takes %s for what was meant by %s', (name, search, slips) => {
     expect(slipsFrom(name, searchFormsOf(search))).toBe(slips);
@@ -20,6 +21,7 @@ describe('slipsFrom', () => {
     ['Example Town', 'something else'],
     ['Example Town', '?'],
     ['?', 'example'],
+    ['Lantern Town', 'lanternn lantern'],
     ['Party Example', 'warty'],
     ['Examination', 'exan'],
   ])('does not take %s for what was meant by %s', (name, search) => {

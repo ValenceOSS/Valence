@@ -20,6 +20,10 @@ const NAMES = [
   '100% [Wolf] \\ C^2',
   'The Art',
   'R&B',
+  'Salt ＆ Pepper',
+  'ℂity ᴬlpha',
+  'שָׁלוֹם',
+  'سَلَام',
 ];
 
 let db: AnyValenceDatabase;
@@ -58,6 +62,13 @@ describe('answersSearch', () => {
     ['%', ['100% [Wolf] \\ C^2']],
     ['100 wolf c 2', ['100% [Wolf] \\ C^2']],
     ['r and b', ['R&B']],
+    ['salt and pepper', ['Salt ＆ Pepper']],
+    ['&', ['Law & Order', 'R&B']],
+    ['city alpha', ['ℂity ᴬlpha']],
+    ['שלום', ['שָׁלוֹם']],
+    ['שָׁלוֹם', ['שָׁלוֹם']],
+    ['سلام', ['سَلَام']],
+    ['سَلَام', ['سَلَام']],
     ['heart', []],
     ['nobody', []],
   ])('finds what "%s" names', async (typed, expected) => {

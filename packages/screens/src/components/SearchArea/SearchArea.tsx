@@ -181,7 +181,7 @@ const SearchArea = ({
 
   const found = useQuery({
     ...libraryQueries.across(libraryIds, settled),
-    placeholderData: keepPreviousData,
+    ...(libraryIds.length === 0 ? {} : { placeholderData: keepPreviousData }),
   });
 
   const originOf = useOriginOf();

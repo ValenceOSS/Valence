@@ -1,10 +1,11 @@
+import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
 import { PLAIN_LETTERS } from '@ValenceCore/functions/PLAIN_LETTERS';
 
-const ACCENTS = /[\u0300-\u036f]+/gu;
+const ACCENTS = new RegExp(`${SEARCH_PUNCTUATION.accents}|[ʻʼ]`, 'gu');
 
 /**
- * Folds what was typed and what it is compared with to the same shape: lower case, accents
- * dropped, letters such as "ø" and "æ" spelled plainly, and runs of spaces made one, so "Amélie" is
+ * Folds what was typed and what it is compared with to the same shape: lower case, accents and the
+ * vowel marks of Hebrew and Arabic dropped, letters such as "ø" and "æ" spelled plainly, and runs of spaces made one, so "Amélie" is
  * found by "amelie" and "the  office" by "the office".
  *
  * @param said - The words to fold.

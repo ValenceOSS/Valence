@@ -7,6 +7,7 @@ describe('holdsSearch', () => {
     expect(holdsSearch('Mr Example', 'MR. EXAMPLE')).toBe(true);
     expect(holdsSearch('Amélie', 'amelie')).toBe(true);
     expect(holdsSearch('Spider-Man', 'spiderman')).toBe(true);
+    expect(holdsSearch('Spider-Man: Homecoming', 'derman:home')).toBe(true);
   });
 
   it('does not find a name that does not hold what was typed', () => {
@@ -20,5 +21,7 @@ describe('holdsSearch', () => {
   it('looks for punctuation typed alone', () => {
     expect(holdsSearch('Who?', '?')).toBe(true);
     expect(holdsSearch('Arrival', '?')).toBe(false);
+    expect(holdsSearch('Candy', '&')).toBe(false);
+    expect(holdsSearch('R&B', '&')).toBe(true);
   });
 });
