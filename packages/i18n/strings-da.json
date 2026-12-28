@@ -19317,12 +19317,12 @@
   },
   {
     "handler": "screens.adminArea.chapterTitles.chapterTitlesSaved",
-    "text": "Chapter titles saved",
+    "text": "Chapters saved",
     "context": "Shown when an administrator saves an audiobook, film or episode’s chapters."
   },
   {
     "handler": "screens.adminArea.chapterTitles.editTitles",
-    "text": "Edit chapter titles",
+    "text": "Edit chapters",
     "context": "A button on a film or episode and an audiobook’s menu entry that open the chapters dialog, and the dialog’s heading."
   },
   {
@@ -19437,7 +19437,7 @@
   },
   {
     "handler": "screens.adminArea.chapterTitles.someWereTypedByHand",
-    "text": "These titles were edited by hand.",
+    "text": "These chapters were edited by hand.",
     "context": "Shown in the chapters dialog when an administrator has edited them."
   },
   {

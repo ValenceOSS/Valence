@@ -26,7 +26,7 @@ describe('TitleChapters', () => {
     render(<TitleChapters mediaId="film" name="A film" />, { wrapper: CacheScope });
 
     expect(await screen.findByText('1 chapter')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Edit chapter titles' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Edit chapters' }));
 
     expect(await screen.findByLabelText('Title of chapter 1')).toHaveValue('Dawn');
   });
