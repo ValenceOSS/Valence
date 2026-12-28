@@ -645,6 +645,25 @@ describe('createPlaybackService', () => {
     expect(startedSpecs).toMatchObject([{ audioStreamIndex: 2 }]);
   });
 
+  it('plans for the track the viewer chose, not the one the file plays by itself', async () => {
+    const { service, startedSpecs } = harness(null, false, {
+      ...bilingual,
+      videoCodec: 'h264',
+      audioStreams: [
+        { index: 1, codec: 'dts', channels: 8, language: 'eng', isDefault: true, isAtmos: false },
+        { index: 2, codec: 'aac', channels: 6, language: 'eng', isDefault: false, isAtmos: false },
+      ],
+    });
+
+    await service.start(MEDIA_ID, capableProfile, 0, 2);
+    await service.start(MEDIA_ID, capableProfile, 0, 1);
+
+    expect(startedSpecs).toMatchObject([
+      { audioStreamIndex: 2, audio: { kind: 'copy' } },
+      { audioStreamIndex: 1, audio: { kind: 'encode', encoder: 'aac' } },
+    ]);
+  });
+
   it('hands the file over as it is where the viewer chose the track it plays by itself, over the forced language', async () => {
     const { service, startedSpecs } = harness('en');
 

@@ -572,7 +572,29 @@ describe('negotiatePlayback', () => {
     it('keeps AAC for a client that did not ask', () => {
       const plan = negotiatePlayback(dts, { ...apple, surroundAudioCodec: undefined });
 
-      expect(plan.audio).toMatchObject({ kind: 'transcode', codec: 'aac', maxBitrateKbps: 384 });
+      expect(plan.audio).toMatchObject({ kind: 'transcode', codec: 'aac', maxBitrateKbps: 768 });
+    });
+
+    it('plans for the track a viewer chose rather than the file’s own', () => {
+      const both: MediaItem = {
+        ...media,
+        audioStreams: [
+          { index: 1, codec: 'dts', channels: 8, language: 'eng', isDefault: true, isAtmos: false },
+          {
+            index: 2,
+            codec: 'eac3',
+            channels: 6,
+            language: 'eng',
+            isDefault: false,
+            isAtmos: false,
+          },
+        ],
+      };
+      const choosing = (index: number) =>
+        negotiatePlayback(both, apple, null, null, null, null, null, index).audio;
+
+      expect(choosing(1)).toMatchObject({ kind: 'transcode', streamIndex: 1, channels: 8 });
+      expect(choosing(2)).toMatchObject({ kind: 'passthrough', streamIndex: 2 });
     });
 
     it('keeps AAC where the encode is stereo', () => {
@@ -591,7 +613,12 @@ describe('negotiatePlayback', () => {
 
       const plan = negotiatePlayback(wide, apple);
 
-      expect(plan.audio).toMatchObject({ kind: 'transcode', codec: 'aac', channels: 8 });
+      expect(plan.audio).toMatchObject({
+        kind: 'transcode',
+        codec: 'aac',
+        channels: 8,
+        maxBitrateKbps: 1024,
+      });
     });
 
     it('keeps AAC where the viewer pinned a quality, at the ceiling it sets', () => {
