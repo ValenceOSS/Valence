@@ -1,10 +1,14 @@
 import { useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SelectField } from '@ValenceUI/SelectField';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { chooseExtra } from '@ValenceClient/admin/chooseExtra';
 import { EXTRA_KIND_LABELS, EXTRA_KINDS } from '@ValenceContracts/schemas/Library';
 import type { ExtraChoiceDialogProps } from './ExtraChoiceDialog.types';
@@ -51,12 +55,12 @@ const ExtraChoiceDialog = ({ file, title, onClose, onChanged }: ExtraChoiceDialo
     setIsBusy(false);
 
     if (answer.kind === 'refused') {
-      notify.failed(answer.reason);
+      failed(answer.reason);
 
       return;
     }
 
-    notify.worked(say('screens.adminArea.episodeNumberDialog.readingItAgain'));
+    worked(say('screens.adminArea.episodeNumberDialog.readingItAgain'));
     onChanged(answer.jobId);
     onClose();
   };
@@ -64,29 +68,46 @@ const ExtraChoiceDialog = ({ file, title, onClose, onChanged }: ExtraChoiceDialo
   return (
     <Dialog
       label={say('screens.adminArea.extraChoice.whatIsThisFile', { file: file?.name ?? '' })}
-      isOpen={file !== null}
-      onClose={onClose}
+      open={file !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        size="compact"
-        title={say('screens.adminArea.extraChoice.whatIsThisFile', { file: file?.name ?? '' })}
-      />
-      <DialogContent className="flex flex-col gap-4">
-        <p className="font-body text-sm text-text-muted">
-          {say('screens.adminArea.extraChoice.keptThroughEveryScan', { title: title.name })}
-        </p>
-        <SelectField
-          label={say('screens.adminArea.extraChoice.whatItIs')}
-          options={OPTIONS}
-          value={kind}
-          onSelect={setKind}
-        />
+      <DialogHeader compact close closeLabel={say('common.close')}>
+        <DialogTitle>
+          {say('screens.adminArea.extraChoice.whatIsThisFile', { file: file?.name ?? '' })}
+        </DialogTitle>
+      </DialogHeader>
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          <p className="font-body text-sm text-muted">
+            {say('screens.adminArea.extraChoice.keptThroughEveryScan', { title: title.name })}
+          </p>
+          <Field label={say('screens.adminArea.extraChoice.whatItIs')}>
+            <Select
+              value={kind}
+              onValueChange={(id) => {
+                if (id !== null) {
+                  setKind(id);
+                }
+              }}
+            >
+              {OPTIONS.map((option) => (
+                <SelectItem key={option.id} value={option.id}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </Select>
+          </Field>
+        </div>
       </DialogContent>
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
         confirm={{
           label: say('screens.adminArea.fixMatchDialog.apply'),
-          isLoading: isBusy,
+          loading: isBusy,
           onChoose: () => {
             void apply();
           },

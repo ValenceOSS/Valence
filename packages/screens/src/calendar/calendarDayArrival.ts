@@ -1,4 +1,4 @@
-import { bounceSpring } from '@ValenceUI/animations/reveal';
+import { bounceSpring } from '@ValenceLabs/core/animations/bounceSpring';
 import type { MotionProps } from 'motion/react';
 
 const REST = { opacity: 1, y: 0, scale: 1 };

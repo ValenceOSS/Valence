@@ -5,8 +5,7 @@ import {
 } from '@keyline-icons/react';
 import { addDays } from '@ValenceCore/functions/addDays';
 import { nameTheMonth } from '@ValenceClient/calendar/nameTheMonth';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { CalendarDayGrid } from '@ValenceScreens/components/DayPickerPanel/components/CalendarDayGrid/CalendarDayGrid';
 import { say } from '@ValenceI18n/say';
 import type { DayPickerPanelProps } from './DayPickerPanel.types';
@@ -33,25 +32,21 @@ const DayPickerPanel = ({ picked, today, onPick, footer }: DayPickerPanelProps) 
           <Button
             variant="ghost"
             size="sm"
-            isIconOnly
             label={say('common.previous')}
             onClick={() => {
               setMonth(`${addDays(first, -1).slice(0, 7)}-01`);
             }}
-          >
-            <Icon of={ChevronLeftIcon} size={16} />
-          </Button>
+            icon={ChevronLeftIcon}
+          ></Button>
           <Button
             variant="ghost"
             size="sm"
-            isIconOnly
             label={say('common.next')}
             onClick={() => {
               setMonth(`${addDays(first, 31).slice(0, 7)}-01`);
             }}
-          >
-            <Icon of={ChevronRightIcon} size={16} />
-          </Button>
+            icon={ChevronRightIcon}
+          ></Button>
         </span>
       </div>
 

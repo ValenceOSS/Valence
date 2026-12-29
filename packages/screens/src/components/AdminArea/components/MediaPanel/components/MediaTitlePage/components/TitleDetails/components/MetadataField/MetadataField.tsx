@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { TagField } from '@ValenceUI/TagField';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { TagsField } from '@ValenceScreens/components/TagsField/TagsField';
 import { textOfValue } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/textOfValue';
 import { OpenOnSite } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/OpenOnSite/OpenOnSite';
 import { addressOfId } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/addressOfId';
 import { ContentRatingField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/ContentRatingField/ContentRatingField';
-import { TextField } from '@ValenceUI/TextField';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { TextArea } from '@ValenceLabs/core/components/TextArea/TextArea';
 import { placeholderOf } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/placeholderOf';
 import { DateField } from '@ValenceScreens/components/DateField/DateField';
-import { notify } from '@ValenceUI/notify';
 import { WORD_FIELDS } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/WORD_FIELDS';
 import { SourcedField } from '@ValenceScreens/components/AdminArea/components/SourcedField/SourcedField';
 import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
@@ -73,7 +75,7 @@ const MetadataField = ({
       setBusy(false);
 
       if (!outcome.isSaved) {
-        notify.failed(outcome.reason);
+        failed(outcome.reason);
       }
     });
   };
@@ -87,9 +89,9 @@ const MetadataField = ({
           ? `https://www.youtube.com/watch?v=${shown}`
           : null;
   const control = isWords ? (
-    <TagField
+    <TagsField
       label={label}
-      isLabelHidden
+      hideLabel
       disabled={isLocked}
       {...(hint === undefined ? {} : { placeholder: hint })}
       values={Array.isArray(shown) ? shown.filter((one) => typeof one === 'string') : []}
@@ -119,31 +121,45 @@ const MetadataField = ({
       }}
     />
   ) : (
-    <TextField
-      label={label}
-      isLabelHidden
-      value={textOfValue(shown)}
-      type={NUMBERS.includes(field) ? 'number' : 'text'}
-      disabled={isLocked}
-      {...(hint === undefined ? {} : { placeholder: hint })}
-      {...(LONG.includes(field) ? { rows: field === 'note' ? 1 : 3, isGrowing: true } : {})}
-      {...(field === 'rating' ? { min: 0, max: 10 } : {})}
-      {...(field === 'rottenTomatoes' ? { min: 0, max: 100 } : {})}
-      {...(field === 'rating' ? { unit: '/ 10' } : field === 'rottenTomatoes' ? { unit: '%' } : {})}
-      {...(address === null
-        ? {}
-        : {
-            inside: (
+    <Field label={label} hideLabel>
+      {LONG.includes(field) ? (
+        <TextArea
+          value={textOfValue(shown)}
+          disabled={isLocked}
+          rows={field === 'note' ? 1 : 3}
+          grow
+          {...(hint === undefined ? {} : { placeholder: hint })}
+          onChange={(event) => {
+            setShown(valueOfTyped(field, event.currentTarget.value));
+          }}
+        />
+      ) : (
+        <Input
+          value={textOfValue(shown)}
+          type={NUMBERS.includes(field) ? 'number' : 'text'}
+          disabled={isLocked}
+          {...(hint === undefined ? {} : { placeholder: hint })}
+          {...(field === 'rating' ? { min: 0, max: 10 } : {})}
+          {...(field === 'rottenTomatoes' ? { min: 0, max: 100 } : {})}
+          {...(field === 'rating'
+            ? { unit: '/ 10' }
+            : field === 'rottenTomatoes'
+              ? { unit: '%' }
+              : {})}
+          end={
+            address === null ? undefined : (
               <OpenOnSite
                 href={address}
                 label={say('screens.adminArea.titleDetails.openOnSite', { site: label })}
               />
-            ),
-          })}
-      onValueChange={(typed) => {
-        setShown(valueOfTyped(field, typed));
-      }}
-    />
+            )
+          }
+          onValueChange={(typed) => {
+            setShown(valueOfTyped(field, typed));
+          }}
+        />
+      )}
+    </Field>
   );
 
   return (

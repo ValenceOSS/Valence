@@ -1,7 +1,6 @@
 import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { describeTimeLeft } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft';
 import { speedsOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
@@ -32,27 +31,25 @@ const DownloadRow = ({ download, onStop }: DownloadRowProps) => {
             {download.releaseTitle}
           </span>
           {speeds.length === 0 ? null : (
-            <span className="flex shrink-0 gap-2 text-xs tabular-nums text-text-muted">
-              {speeds}
-            </span>
+            <span className="flex shrink-0 gap-2 text-xs tabular-nums text-muted">{speeds}</span>
           )}
           {queued?.secondsLeft === null || queued?.secondsLeft === undefined ? null : (
-            <span className="shrink-0 text-xs tabular-nums text-text-muted">
+            <span className="shrink-0 text-xs tabular-nums text-muted">
               {describeTimeLeft(queued.secondsLeft)}
             </span>
           )}
         </span>
 
-        <ProgressBar
+        <Progress
           label={say('screens.offlineShelf.fetchingTitle', {
             title: download.releaseTitle,
           })}
           value={percent}
-          isFull
-          isThin
+          full
+          thin
         />
 
-        <span className="flex flex-wrap items-center gap-x-2 truncate text-xs text-text-muted">
+        <span className="flex flex-wrap items-center gap-x-2 truncate text-xs text-muted">
           {queued?.state === 'paused' ? (
             <span className="font-medium text-highlight">{say('common.paused')}</span>
           ) : queued?.wasPaused === true ? (
@@ -79,14 +76,12 @@ const DownloadRow = ({ download, onStop }: DownloadRowProps) => {
       <Button
         variant="ghost"
         size="sm"
-        isIconOnly
         label={say('screens.adminArea.titlePage.downloadRow.stopDownload')}
         onClick={() => {
           onStop(download);
         }}
-      >
-        <Icon of={XIcon} size={15} />
-      </Button>
+        icon={XIcon}
+      ></Button>
     </li>
   );
 };

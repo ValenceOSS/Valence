@@ -19746,6 +19746,11 @@
     "context": "The label of a button in the correction picker in the admin area."
   },
   {
+    "handler": "screens.adminArea.coverCarousel.browseName",
+    "text": "Browse {name}",
+    "context": "The name of the previous and next buttons that step through the covers on offer in a cover carousel. {name} is what the covers are for, such as Cover."
+  },
+  {
     "handler": "screens.adminArea.customHeadersCard.addHeader",
     "text": "Lägg till rubrik",
     "context": "Adds a header row to a Custom webhook."
@@ -21351,6 +21356,41 @@
     "context": "In the side of the admin’s file manager that says what is chosen. Beside how much several chosen things take on the disk between them."
   },
   {
+    "handler": "screens.adminArea.fileManager.asColumns",
+    "text": "Columns",
+    "context": "The button that shows the open folder beside every folder above it, a column each. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.asGrid",
+    "text": "Grid",
+    "context": "The button that shows a folder as large tiles. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.asList",
+    "text": "List",
+    "context": "The button that shows a folder as lines under sortable headings. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.dropToUploadHere",
+    "text": "Drop to upload here",
+    "context": "Shown over the folder while files from the computer are dragged onto it, to say letting go uploads them. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.goForward",
+    "text": "Forward",
+    "context": "The toolbar button that goes forward again to a folder left with Back. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.nothingHasBeenPutHereYet",
+    "text": "Nothing has been put here yet.",
+    "context": "Under “This folder is empty.” when an open folder holds nothing. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.viewAs",
+    "text": "View as",
+    "context": "Names the buttons that switch how a folder is shown: as a list, tiles or columns. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
     "handler": "screens.adminArea.filesPanel.changed",
     "text": "Ändrad",
     "context": "Shown in the files panel in the admin area."
@@ -21374,11 +21414,6 @@
     "handler": "screens.adminArea.filesPanel.count.orphanedFiles.other",
     "text": "{count} föräldralösa filer",
     "context": "Button in the media list's Folders view that shows only the subtitle, NFO and picture files whose video has gone. Pressed again it shows every file."
-  },
-  {
-    "handler": "screens.adminArea.filesPanel.delete",
-    "text": "Ta bort…",
-    "context": "The label in the files panel in the admin area."
   },
   {
     "handler": "screens.adminArea.filesPanel.deleteThis",
@@ -21419,11 +21454,6 @@
     "handler": "screens.adminArea.filesPanel.madeTheFolderName",
     "text": "Skapade mappen {name}.",
     "context": "Shown in the files panel in the admin area. {name} is filled in by the app."
-  },
-  {
-    "handler": "screens.adminArea.filesPanel.move",
-    "text": "Flytta…",
-    "context": "The label in the files panel in the admin area."
   },
   {
     "handler": "screens.adminArea.filesPanel.movedName",
@@ -21651,11 +21681,6 @@
     "context": "The label of a button in the folder browser in the admin area."
   },
   {
-    "handler": "screens.adminArea.folderBrowser.chooseAPlaceToStart",
-    "text": "Välj en startplats",
-    "context": "Shown in the folder browser in the admin area."
-  },
-  {
     "handler": "screens.adminArea.folderBrowser.findAFolder",
     "text": "Sök efter mappar",
     "context": "The label of a text field in the folder browser in the admin area."
@@ -21709,6 +21734,11 @@
     "handler": "screens.adminArea.folderBrowser.noFoldersInHere",
     "text": "Den här mappen har inga undermappar.",
     "context": "Text shown in the folder browser in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.folderBrowser.openAFolderToUseIt",
+    "text": "Open a folder to use it.",
+    "context": "The foot of the folder browser before any folder is open, saying the folder you are in is the one used."
   },
   {
     "handler": "screens.adminArea.folderBrowser.readingTheFolders",
@@ -21774,6 +21804,11 @@
     "handler": "screens.adminArea.folderView.inAFolderScansSkip",
     "text": "Den ligger i en mapp som skanningar hoppar över, till exempel en med extramaterial eller metadata.",
     "context": "The reason in the folder view's details pane for a video in a folder that scans skip."
+  },
+  {
+    "handler": "screens.adminArea.folderView.itMayHaveBeenMovedOrDeleted",
+    "text": "It may have been moved or deleted on the server.",
+    "context": "Under the note that a folder the admin opened in the file manager is not there."
   },
   {
     "handler": "screens.adminArea.folderView.itsVideoIsGone",
@@ -22226,6 +22261,11 @@
     "context": "The label of a text field in the indexer dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.indexerDialog.customAddress",
+    "text": "Custom address",
+    "context": "In the indexer dialog, the choice of an address the site's definition does not list, and the field it is typed into."
+  },
+  {
     "handler": "screens.adminArea.indexerDialog.followTheTracker",
     "text": "Följ trackerns regler",
     "context": "The label in the indexer dialog in the admin area."
@@ -22349,6 +22389,11 @@
     "handler": "screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas",
     "text": "Den hemliga nyckeln på din Anna’s Archive-kontosida. Sökning fungerar bäst när du är inloggad, och nedladdning kräver ett medlemskap.",
     "context": "The description of the account key field in the indexer dialog in the admin area, when the indexer is Anna’s Archive."
+  },
+  {
+    "handler": "screens.adminArea.indexerDialog.theSitesAddressWhenItIsNotListed",
+    "text": "The site's address, for a mirror or a new domain its definition doesn't list yet.",
+    "context": "Shown under the custom address field in the indexer dialog in the admin area."
   },
   {
     "handler": "screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger",
@@ -22794,16 +22839,6 @@
     "handler": "screens.adminArea.libraryLockRow.newSecret",
     "text": "Nytt lösenord eller PIN-kod",
     "context": "The field for a library's new password or PIN (from `LibraryLockRow`)."
-  },
-  {
-    "handler": "screens.adminArea.libraryLockRow.setALock",
-    "text": "Set a lock",
-    "context": "A button on a library's settings in the admin area that opens a small form for putting a password or PIN on the library."
-  },
-  {
-    "handler": "screens.adminArea.libraryLockRow.takeTheLockAway",
-    "text": "Ta bort låset",
-    "context": "The button that removes a library's lock (from `LibraryLockRow`)."
   },
   {
     "handler": "screens.adminArea.libraryLockRow.unlockedForGood",
@@ -24043,7 +24078,7 @@
   {
     "handler": "screens.adminArea.liveTvPanel.scanNow",
     "text": "Skanna nu",
-    "context": "Menu item that reads a live TV source again now."
+    "context": "Button that reads a live TV source again now."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.signedInAsUsername",
@@ -28954,6 +28989,11 @@
     "handler": "screens.adminArea.statStrip.aboutLabel",
     "text": "Om {label}",
     "context": "The label of a icon in the stat strip in the admin area. {label} is filled in by the app."
+  },
+  {
+    "handler": "screens.adminArea.statStrip.ofTotal",
+    "text": "/ {total}",
+    "context": "Beside a figure in the admin area's stat strip, how much there is in all, such as 19 GB / 36 GB. {total} is the whole amount, such as 36 GB."
   },
   {
     "handler": "screens.adminArea.statStrip.recentLabel",
@@ -40147,6 +40187,16 @@
     "context": "Shown in the reencode dialog."
   },
   {
+    "handler": "screens.reencodeDialog.count.reEncode.one",
+    "text": "Re-encode {count}",
+    "context": "The confirm button of the reencode dialog, starting the work on the chosen file. {count} is a number."
+  },
+  {
+    "handler": "screens.reencodeDialog.count.reEncode.other",
+    "text": "Re-encode {count}",
+    "context": "The confirm button of the reencode dialog, starting the work on the chosen files. {count} is a number."
+  },
+  {
     "handler": "screens.reencodeDialog.eachOriginalIsKeptUntilYou",
     "text": "Originalen tas inte bort förrän du har sett varje omkodning och bekräftat den, och att avvisa en återställer originalet i ett steg. När du bekräftar är allt omkodaren kasserade förlorat för alltid.",
     "context": "The detail of a confirm dialog in the reencode dialog."
@@ -42100,6 +42150,11 @@
     "handler": "screens.streamStats.statsSummary.atAGlance",
     "text": "Ett ögonkast",
     "context": "Read aloud by screen readers as the name in the stats summary in the stream stats."
+  },
+  {
+    "handler": "screens.tagsField.addWord",
+    "text": "Add “{word}”",
+    "context": "The last choice while typing a tag, genre or other word that is not in the list yet. {word} is what was typed."
   },
   {
     "handler": "screens.televisionHandoff.askForAnotherCode",

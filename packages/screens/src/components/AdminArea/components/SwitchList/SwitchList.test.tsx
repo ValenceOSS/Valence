@@ -30,7 +30,7 @@ describe('SwitchList', () => {
       />,
     );
 
-    expect(screen.getByRole('switch', { name: 'Admins' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Admins' })).toHaveAttribute('aria-disabled', 'true');
 
     await userEvent.click(screen.getByRole('switch', { name: 'Family' }));
 

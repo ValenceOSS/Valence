@@ -1,4 +1,4 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
 import type { AskerFaceProps } from './AskerFace.types';
 
@@ -16,7 +16,7 @@ const AskerFace = ({ asker, accounts, size }: AskerFaceProps) => {
   return (
     <span
       className={cn(
-        'flex shrink-0 overflow-hidden rounded-full ring-2 ring-[var(--card-face)]',
+        'flex shrink-0 overflow-hidden rounded-full',
         size === 'sm' ? 'size-6 [&>*]:size-6' : 'size-8',
       )}
     >

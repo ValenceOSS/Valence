@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Switch } from '@ValenceUI/Switch';
-import { cn } from '@ValenceUI/cn';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
 import { describeCourSpan } from '@ValenceClient/requests/describeCourSpan';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
 import { SearchButtons } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/SearchButtons/SearchButtons';
 import { EpisodeTable } from '@ValenceScreens/components/AdminArea/components/EpisodeTable/EpisodeTable';
@@ -87,25 +87,25 @@ const SeasonList = ({
   );
 
   return (
-    <PanelCard
+    <Card
       title={
         isCoursed
           ? say('screens.adminArea.titlePage.seasonList.cours')
           : say('screens.seasonChooser.seasons')
       }
-      isFlush
+      padding="none"
       actions={
         followsNew === null ? null : (
           <span className="flex items-center gap-2.5">
-            <span aria-hidden className="text-sm text-text-muted">
+            <span aria-hidden className="text-sm text-muted">
               {say('common.getNewSeasonsAsTheyCome')}
             </span>
             <Switch
               label={say('common.getNewSeasonsAsTheyCome')}
-              isLabelHidden
-              isOn={followsNew}
+              hideLabel
+              checked={followsNew}
               disabled={isFollowing}
-              onToggle={() => {
+              onCheckedChange={() => {
                 onFollowsNew?.(!followsNew);
               }}
             />
@@ -113,7 +113,7 @@ const SeasonList = ({
         )
       }
     >
-      <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
+      <ul className="flex flex-col divide-y divide-line">
         {seasons.map((season) => {
           const name = season.name ?? nameSeason(season.season);
           const span =
@@ -129,10 +129,12 @@ const SeasonList = ({
             <li key={season.season} className="flex flex-col">
               <span className="flex flex-wrap items-center gap-4 py-3 ps-5 pe-3">
                 <Button
-                  variant="bare"
-                  size="none"
+                  variant="plain"
+                  size="xs"
                   aria-expanded={isOpen}
-                  label={say(
+                  tooltip={false}
+                  morph={false}
+                  aria-label={say(
                     isOpen
                       ? 'screens.adminArea.mediaPanel.hideTheEpisodesInName'
                       : 'screens.adminArea.mediaPanel.showTheEpisodesInName',
@@ -142,7 +144,7 @@ const SeasonList = ({
                     setOpen(isOpen ? null : season.season);
                   }}
                   className={cn(
-                    'flex shrink-0 items-center gap-2 text-start',
+                    'flex h-auto shrink-0 items-center justify-start gap-2 text-start whitespace-normal [&>.v-btn-text]:contents',
                     isCoursed || isNamed ? 'w-56' : 'w-28',
                   )}
                 >
@@ -157,7 +159,7 @@ const SeasonList = ({
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-sm font-medium text-text">{name}</span>
                     {span === null ? null : (
-                      <span className="truncate text-xs tabular-nums text-text-muted">{span}</span>
+                      <span className="truncate text-xs tabular-nums text-muted">{span}</span>
                     )}
                   </span>
                 </Button>
@@ -177,7 +179,7 @@ const SeasonList = ({
                   ))}
                 </span>
 
-                <span className="w-16 shrink-0 text-end text-sm tabular-nums text-text-muted">
+                <span className="w-16 shrink-0 text-end text-sm tabular-nums text-muted">
                   {say('screens.adminArea.titlePage.seasonList.heldOfTotal', {
                     held: held.toString(),
                     total: season.episodes.length.toString(),
@@ -201,17 +203,17 @@ const SeasonList = ({
                 {onFollow === undefined ? null : (
                   <Switch
                     label={say('screens.adminArea.titlePage.seasonList.followName', { name })}
-                    isLabelHidden
-                    isOn={season.isFollowed}
+                    hideLabel
+                    checked={season.isFollowed}
                     disabled={isFollowing}
-                    onToggle={() => {
+                    onCheckedChange={() => {
                       onFollow(season, !season.isFollowed);
                     }}
                   />
                 )}
 
                 {actions.length === 0 ? null : (
-                  <ActionMenu
+                  <GroupedMenu
                     label={say('common.actionsForName', { name })}
                     groups={[{ items: actions }]}
                   />
@@ -219,7 +221,7 @@ const SeasonList = ({
               </span>
 
               {isOpen && season.episodes.length > 0 ? (
-                <div className="border-t border-[var(--surface-line)]">
+                <div className="border-t border-line">
                   <EpisodeTable
                     label={name}
                     season={season.season}
@@ -241,7 +243,7 @@ const SeasonList = ({
           );
         })}
       </ul>
-    </PanelCard>
+    </Card>
   );
 };
 

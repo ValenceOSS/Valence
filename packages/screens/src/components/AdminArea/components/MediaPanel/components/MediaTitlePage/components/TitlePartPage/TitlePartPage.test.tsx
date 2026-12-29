@@ -19,10 +19,10 @@ const drawn = (change: Partial<ComponentProps<typeof TitlePartPage>> = {}) => {
       aside="S01E02"
       imageUrl={null}
       trail={[
-        { id: 'media', label: 'Media' },
-        { id: 'show', label: 'A Show' },
-        { id: 'season', label: 'Season 1' },
-        { id: 'here', label: 'The Second' },
+        { value: 'media', label: 'Media' },
+        { value: 'show', label: 'A Show' },
+        { value: 'season', label: 'Season 1' },
+        { value: 'here', label: 'The Second' },
       ]}
       onTrail={onTrail}
       badges={<span>1080p</span>}

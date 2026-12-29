@@ -7,7 +7,7 @@ describe('TITLE_PART_LOOKS', () => {
     expect(TITLE_PART_LOOKS.notAsked).toMatchObject({ label: 'Not asked for', tone: 'quiet' });
   });
 
-  it('colours a failed episode as danger', () => {
-    expect(TITLE_PART_LOOKS.failed).toMatchObject({ tone: 'danger', cell: 'bg-danger' });
+  it('colours a failed episode as an error', () => {
+    expect(TITLE_PART_LOOKS.failed).toMatchObject({ tone: 'error', cell: 'bg-error' });
   });
 });

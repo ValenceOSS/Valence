@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { InfoHeading } from '@ValenceUI/InfoHeading';
-import { InfoRow } from '@ValenceUI/InfoRow';
+import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
+import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import type { BookFactsProps } from './BookFacts.types';
 import { say } from '@ValenceI18n/say';
@@ -27,37 +27,37 @@ const BookFacts = ({ bookId, fileName }: BookFactsProps) => {
 
   return (
     <section className="flex flex-col">
-      <InfoHeading>
+      <ListHeading>
         {book.layout === 'audio' ? say('common.audiobook') : say('common.book')}
-      </InfoHeading>
+      </ListHeading>
       {book.authors === null || book.authors.length === 0 ? null : (
-        <InfoRow label={say('screens.bookLibrary.author')}>{book.authors.join(', ')}</InfoRow>
+        <ListFact label={say('screens.bookLibrary.author')}>{book.authors.join(', ')}</ListFact>
       )}
       {narrators.length === 0 ? null : (
-        <InfoRow label={say('screens.adminArea.fileStreams.narrator')}>
+        <ListFact label={say('screens.adminArea.fileStreams.narrator')}>
           {narrators.join(', ')}
-        </InfoRow>
+        </ListFact>
       )}
       {book.series === null || book.series === undefined ? null : (
-        <InfoRow label={say('common.series')}>
+        <ListFact label={say('common.series')}>
           {book.series.position === null
             ? book.series.name
             : say('screens.adminArea.fileStreams.seriesAndPosition', {
                 series: book.series.name,
                 position: book.series.position.toString(),
               })}
-        </InfoRow>
+        </ListFact>
       )}
       {book.year === null ? null : (
-        <InfoRow label={say('common.year')}>{book.year.toString()}</InfoRow>
+        <ListFact label={say('common.year')}>{book.year.toString()}</ListFact>
       )}
       {format === null ? null : (
-        <InfoRow label={say('screens.adminArea.webhookFields.shape')}>{format}</InfoRow>
+        <ListFact label={say('screens.adminArea.webhookFields.shape')}>{format}</ListFact>
       )}
       {book.chapterCount === 0 ? null : (
-        <InfoRow label={say('common.chapters')}>
+        <ListFact label={say('common.chapters')}>
           {sayCount('common.count.chapters', book.chapterCount)}
-        </InfoRow>
+        </ListFact>
       )}
     </section>
   );

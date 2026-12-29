@@ -95,6 +95,7 @@ import {
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
+import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -103,9 +104,9 @@ import { useKeptAnswers } from '@ValenceClient/query/useKeptAnswers';
 import { useLookAgainWhenShown } from '@ValenceClient/query/useLookAgainWhenShown';
 import { freshnessOf } from '@ValenceClient/query/freshnessOf';
 import { StatStrip } from './components/StatStrip/StatStrip';
+import { rateFigure } from './components/StatStrip/rateFigure';
 import { ProcessorInfo } from './components/ProcessorInfo/ProcessorInfo';
 import { NetworkInfo } from './components/NetworkInfo/NetworkInfo';
-import { speedsOf } from './components/DownloadsPanel/speedsOf';
 import { MemoryInfo } from './components/MemoryInfo/MemoryInfo';
 import { EngineGraphs } from '@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs';
 import type { EngineReading } from '@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs.types';
@@ -1036,9 +1037,8 @@ const AdminArea = ({
           stats={[
             {
               label: say('screens.adminArea.processor'),
-              value: (
-                <FormattedNumber value={Math.round(resources?.systemCpuPercent ?? 0)} suffix="%" />
-              ),
+              value: <FormattedNumber value={Math.round(resources?.systemCpuPercent ?? 0)} />,
+              unit: '%',
               fraction: (resources?.systemCpuPercent ?? 0) / 100,
               trend: recent.processor,
 
@@ -1060,6 +1060,13 @@ const AdminArea = ({
             {
               label: say('screens.adminArea.memory'),
               value: memory === null ? '—' : <FormattedBytes bytes={memory.usedBytes} />,
+              ...(memory === null || memory.totalBytes <= 0
+                ? {}
+                : {
+                    unit: say('screens.adminArea.statStrip.ofTotal', {
+                      total: formatBytes(memory.totalBytes),
+                    }),
+                  }),
               fraction:
                 memory === null || memory.totalBytes <= 0
                   ? 0
@@ -1074,6 +1081,7 @@ const AdminArea = ({
             {
               label: say('screens.adminArea.graphics'),
               value: graphicsFigure.value,
+              ...(graphicsFigure.unit === undefined ? {} : { unit: graphicsFigure.unit }),
               ...(graphicsFigure.fraction === undefined
                 ? {}
                 : { fraction: graphicsFigure.fraction }),
@@ -1102,6 +1110,13 @@ const AdminArea = ({
               ...(mediaDisk === null || mediaDisk.totalBytes <= 0
                 ? {}
                 : {
+                    unit: say('screens.adminArea.statStrip.ofTotal', {
+                      total: formatBytes(mediaDisk.totalBytes),
+                    }),
+                  }),
+              ...(mediaDisk === null || mediaDisk.totalBytes <= 0
+                ? {}
+                : {
                     fraction:
                       (mediaDisk.totalBytes - mediaDisk.availableBytes) / mediaDisk.totalBytes,
                   }),
@@ -1117,17 +1132,12 @@ const AdminArea = ({
             },
             {
               label: say('common.network'),
-              value:
-                resources?.network === null || resources?.network === undefined ? (
-                  '—'
-                ) : (
-                  <span className="flex flex-col text-[13px] leading-4 font-medium">
-                    {speedsOf(
-                      resources.network.receivedBytesPerSecond,
-                      resources.network.sentBytesPerSecond,
-                    )}
-                  </span>
-                ),
+              ...(resources?.network === null || resources?.network === undefined
+                ? { value: '—' }
+                : rateFigure(
+                    resources.network.receivedBytesPerSecond,
+                    resources.network.sentBytesPerSecond,
+                  )),
               ...(recent.received.every((value) => value === null)
                 ? {}
                 : {

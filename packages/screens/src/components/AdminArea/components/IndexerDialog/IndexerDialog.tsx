@@ -41,6 +41,8 @@ import type { IndexerDialogProps } from './IndexerDialog.types';
 import type { TryVerdict } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types';
 import { say } from '@ValenceI18n/say';
 
+const CUSTOM_URL = 'custom';
+
 const KEEPING: readonly { id: IndexerForm['removesWhenDone']; label: string }[] = [
   { id: 'tracker', label: say('screens.adminArea.indexerDialog.followTheTracker') },
   { id: 'always', label: say('screens.adminArea.indexerDialog.alwaysDelete') },
@@ -112,6 +114,7 @@ const IndexerDialog = ({
   const [kindShown, setKindShown] = useState(formFor(indexer, start).kind);
   const [tab, setTab] = useState<(typeof TABS)[number]>('site');
   const [direction, setDirection] = useState(1);
+  const [isCustomUrl, setIsCustomUrl] = useState(false);
   const prefersReducedMotion = useReducedMotionConfig();
 
   const isSite = kindShown === 'cardigann';
@@ -167,11 +170,12 @@ const IndexerDialog = ({
     setTried(null);
     setVerdict(null);
     setProblem(null);
+    setIsCustomUrl(false);
   }
 
   const url = values.url === '' && definition !== null ? (definition.links[0] ?? '') : values.url;
-  const links =
-    definition === null ? [] : [...new Set([...definition.links, ...(url === '' ? [] : [url])])];
+  const isOwnUrl =
+    isCustomUrl || (definition !== null && url !== '' && !definition.links.includes(url));
   const categories: readonly IndexerCategory[] =
     tried?.capabilities?.categories ??
     indexer?.capabilities?.categories ??
@@ -414,13 +418,45 @@ const IndexerDialog = ({
                           >
                             <SettingChoice
                               label={say('common.address')}
-                              options={links.map((link) => ({ id: link, label: link }))}
-                              selectedId={url}
+                              options={[
+                                ...definition.links.map((link) => ({ id: link, label: link })),
+                                {
+                                  id: CUSTOM_URL,
+                                  label: say('screens.adminArea.indexerDialog.customAddress'),
+                                },
+                              ]}
+                              selectedId={isOwnUrl ? CUSTOM_URL : url}
                               onSelect={(next) => {
-                                change({ url: next });
+                                setIsCustomUrl(next === CUSTOM_URL);
+
+                                if (next !== CUSTOM_URL) {
+                                  change({ url: next });
+                                }
                               }}
                             />
                           </SettingRow>
+                          {isOwnUrl ? (
+                            <SettingRow
+                              title={say('screens.adminArea.indexerDialog.customAddress')}
+                              description={say(
+                                'screens.adminArea.indexerDialog.theSitesAddressWhenItIsNotListed',
+                              )}
+                            >
+                              <TextField
+                                label={say('screens.adminArea.indexerDialog.customAddress')}
+                                isLabelHidden
+                                size="sm"
+                                className="w-56"
+                                type="url"
+                                value={values.url}
+                                onValueChange={(next) => {
+                                  change({ url: next });
+                                }}
+                                placeholder={definition.links[0] ?? ''}
+                                autoComplete="off"
+                              />
+                            </SettingRow>
+                          ) : null}
                         </DefinitionSettingsFields>
                       )
                     ) : (

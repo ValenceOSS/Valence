@@ -1,18 +1,18 @@
 import { describeCastChange } from './describeCastChange';
 import { useQuery } from '@tanstack/react-query';
 import { History as HistoryIcon } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DataTable } from '@ValenceUI/DataTable';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import { describeTitleValue } from '@ValenceScreens/components/AdminArea/components/SourcedField/describeTitleValue';
 import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
 import { useTitleChange } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/useTitleChange';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { TitleChange } from '@ValenceContracts/schemas/TitleEdit';
 import type { TitleHistoryProps } from './TitleHistory.types';
 import { say } from '@ValenceI18n/say';
@@ -54,9 +54,9 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
     {
       id: 'when',
       header: say('screens.observabilityPage.jobHistory.when'),
-      meta: { shrinks: true },
+      meta: { end: true },
       cell: ({ row }) => (
-        <span className="whitespace-nowrap text-text-muted">
+        <span className="whitespace-nowrap text-muted">
           {describeSince(row.original.at, Date.now())}
         </span>
       ),
@@ -64,13 +64,13 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
     {
       id: 'who',
       header: say('screens.webhookFields.webhookPanes.who'),
-      meta: { shrinks: true, hidesOnPhones: true },
+      meta: { end: true, hidesOnPhones: true },
       cell: ({ row }) => <span className="whitespace-nowrap">{row.original.by ?? '—'}</span>,
     },
     {
       id: 'change',
       header: say('common.change'),
-      meta: { shrinks: true, hidesOnPhones: true },
+      meta: { end: true, hidesOnPhones: true },
       cell: ({ row }) => nameOfAction(row.original.action),
     },
     {
@@ -107,9 +107,9 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
       id: 'act',
       header: '',
       enableSorting: false,
-      meta: { shrinks: true },
+      meta: { end: true },
       cell: ({ row }) => (
-        <ActionMenu
+        <GroupedMenu
           label={say('common.actionsForName', { name: nameOfAction(row.original.action) })}
           groups={[
             {
@@ -130,22 +130,24 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
   ];
 
   return (
-    <PanelCard title={say('common.history')} isFlush>
+    <Card title={say('common.history')} padding="none">
       {history.isPending ? (
-        <Spinner isCentered size="sm" label={say('common.loading')} />
+        <Spinner center="area" size="sm" label={say('common.loading')} />
       ) : history.isError ? (
-        <CouldNotRead
-          said={say('screens.adminArea.titleHistory.theHistoryCouldNotBeRead')}
-          why={history.error.message}
+        <ErrorState
+          tryAgainLabel={say('common.tryAgain')}
+          size="compact"
+          title={say('screens.adminArea.titleHistory.theHistoryCouldNotBeRead')}
+          {...(history.error.message ? { detail: history.error.message } : {})}
           onTryAgain={() => {
             void history.refetch();
           }}
-          isTryingAgain={history.isFetching}
+          tryingAgain={history.isFetching}
         />
       ) : history.data.changes.length === 0 ? (
-        <NothingHere
-          of={HistoryIcon}
-          isCompact
+        <EmptyState
+          icon={HistoryIcon}
+          size="compact"
           title={say('screens.adminArea.titleHistory.nothingChangedYet')}
         />
       ) : (
@@ -157,7 +159,7 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
           pageSize={25}
         />
       )}
-    </PanelCard>
+    </Card>
   );
 };
 

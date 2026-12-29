@@ -1,15 +1,19 @@
 import { useState } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
 import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialog/FramePictureDialog';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SelectField } from '@ValenceUI/SelectField';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
 import { chooseArtwork } from '@ValenceClient/library/chooseArtwork';
 import { fetchArtworkChoices } from '@ValenceClient/library/fetchArtworkChoices';
@@ -122,7 +126,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
     artworkRevisions.bump([mediaId, ...subject.mediaIds]);
     await cache.invalidateQueries({ queryKey: ['artwork-choices', mediaId, part ?? null] });
     await cache.invalidateQueries({ queryKey: libraryQueries.key });
-    notify.worked(said);
+    worked(said);
     onChanged(jobId);
   };
 
@@ -134,7 +138,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
     setBusy(null);
 
     if ('problem' in outcome) {
-      notify.failed(outcome.problem);
+      failed(outcome.problem);
 
       return;
     }
@@ -155,7 +159,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
     setBusy(null);
 
     if ('problem' in outcome) {
-      notify.failed(outcome.problem);
+      failed(outcome.problem);
 
       return;
     }
@@ -185,39 +189,63 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <SegmentedRow
+        <ToggleGroup
           label={say('screens.adminArea.artworkPicker.whichPicture')}
-          items={
-            part === undefined
-              ? KINDS
-              : part.episode === null
-                ? [{ id: 'poster', label: say('screens.adminArea.artworkChooser.seasonPoster') }]
-                : [{ id: 'backdrop', label: say('screens.adminArea.artworkChooser.episodeStill') }]
-          }
           value={kind}
-          onSelect={(next) => {
-            setKind(next === 'backdrop' ? 'backdrop' : next === 'logo' ? 'logo' : 'poster');
+          onValueChange={(next) => {
+            if (next !== '') {
+              ((next) => {
+                setKind(next === 'backdrop' ? 'backdrop' : next === 'logo' ? 'logo' : 'poster');
+              })(next);
+            }
           }}
-        />
+        >
+          {(part === undefined
+            ? KINDS
+            : part.episode === null
+              ? [{ id: 'poster', label: say('screens.adminArea.artworkChooser.seasonPoster') }]
+              : [{ id: 'backdrop', label: say('screens.adminArea.artworkChooser.episodeStill') }]
+          ).map((item) => (
+            <Toggle key={item.id} value={item.id}>
+              {item.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
         <div className="flex flex-wrap items-end gap-2">
-          <SelectField
-            label={say('common.order')}
-            isLabelHidden
-            size="sm"
-            options={ORDERS}
-            value={order}
-            onSelect={(next) => {
-              setOrder(ARTWORK_ORDERS.find((one) => one === next) ?? 'catalogue');
-            }}
-          />
+          <Field label={say('common.order')} hideLabel>
+            <Select
+              size="sm"
+              value={order}
+              onValueChange={(id) => {
+                if (id !== null) {
+                  ((next) => {
+                    setOrder(ARTWORK_ORDERS.find((one) => one === next) ?? 'catalogue');
+                  })(id);
+                }
+              }}
+            >
+              {ORDERS.map((option) => (
+                <SelectItem key={option.id} value={option.id}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </Select>
+          </Field>
           {part === undefined ? (
-            <FilePicker
-              label={say('screens.adminArea.artworkChooser.uploadAPicture')}
+            <FileInput
+              aria-label={say('screens.adminArea.artworkChooser.uploadAPicture')}
               accept="image/jpeg,image/png,image/webp"
               variant="secondary"
               size="sm"
-              isLoading={busy === 'upload'}
-              onPick={(file) => {
+              loading={busy === 'upload'}
+              value={[]}
+              onFilesChange={(files) => {
+                const file = files[0];
+
+                if (file === undefined) {
+                  return;
+                }
+
                 if (kind === 'logo') {
                   void upload(file);
                 } else {
@@ -226,7 +254,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
               }}
             >
               {say('screens.adminArea.artworkChooser.uploadAPicture')}
-            </FilePicker>
+            </FileInput>
           ) : null}
           <FramePictureDialog
             file={framing}
@@ -245,11 +273,11 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
 
       {choices.isPending ? (
         <Spinner
-          isCentered
+          center="area"
           label={say('screens.adminArea.artworkPicker.askingTheCatalogueWhatItHas')}
         />
       ) : readOk === null ? (
-        <p className="font-body text-sm text-text-muted">
+        <p className="font-body text-sm text-muted">
           {read !== undefined && 'problem' in read
             ? read.problem
             : say('error.library.catalogueCouldNotBeAsked')}
@@ -262,7 +290,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
               <Button
                 variant="ghost"
                 size="sm"
-                isLoading={busy === 'automatic'}
+                loading={busy === 'automatic'}
                 onClick={() => {
                   void choose(null, 'automatic');
                 }}
@@ -311,7 +339,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
 
           {onDisk.length === 0 ? null : (
             <section className="flex flex-col gap-2">
-              <h3 className="font-body text-sm font-medium text-text-muted">
+              <h3 className="font-body text-sm font-medium text-muted">
                 {say('screens.adminArea.artworkChooser.besideItsFiles')}
               </h3>
               <ul className={`grid gap-3 ${COLUMNS[kind]}`}>
@@ -337,11 +365,11 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
           )}
 
           <section className="flex flex-col gap-2">
-            <h3 className="font-body text-sm font-medium text-text-muted">
+            <h3 className="font-body text-sm font-medium text-muted">
               {say('screens.adminArea.artworkChooser.fromTheCatalogue')}
             </h3>
             {offered.length === 0 ? (
-              <p className="font-body text-sm text-text-muted">{say(WORDS[kind].none)}</p>
+              <p className="font-body text-sm text-muted">{say(WORDS[kind].none)}</p>
             ) : (
               <ul className={`grid gap-3 ${COLUMNS[kind]}`}>
                 {offered.map(({ option, rank }) => (
@@ -360,7 +388,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
                         void choose(option.url, option.url);
                       }}
                     />
-                    <span className="font-body text-xs tabular-nums text-text-muted">
+                    <span className="font-body text-xs tabular-nums text-muted">
                       {say('screens.adminArea.artworkChooser.pictureSize', {
                         width: option.width.toString(),
                         height: option.height.toString(),

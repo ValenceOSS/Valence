@@ -1,13 +1,16 @@
 import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { notify } from '@ValenceUI/notify';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SelectField } from '@ValenceUI/SelectField';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import {
@@ -151,7 +154,7 @@ const ApproveRequestDialog = ({
           return;
         }
 
-        notify.worked(
+        worked(
           isEditing
             ? say('screens.adminArea.approveRequestDialog.savedTitle', { title: request.title })
             : say('common.approvedTitle', { title: request.title }),
@@ -165,85 +168,117 @@ const ApproveRequestDialog = ({
   };
 
   return (
-    <DialogCompanion label={title} isOpen={request !== null} onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        {...(isEditing
-          ? {}
-          : { detail: say('screens.adminArea.approveRequestDialog.itIsSearchedForAsSoon') })}
-      />
+    <Dialog
+      label={title}
+      open={request !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader compact close closeLabel={say('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        {isMusic ? null : (
-          <SelectField
-            label={say('common.quality')}
-            description={say('common.theProfileItsReleasesAreJudged')}
-            options={qualities}
-            value={profileId ?? THE_LIBRARYS}
-            onSelect={(next) => {
-              setProfileId(next === THE_LIBRARYS ? null : next);
-            }}
-            placeholder={say('common.theLibrarysOwnProfile')}
-          />
-        )}
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          {isMusic ? null : (
+            <Field
+              label={say('common.quality')}
+              description={say('common.theProfileItsReleasesAreJudged')}
+            >
+              <Select
+                value={profileId ?? THE_LIBRARYS}
+                placeholder={say('common.theLibrarysOwnProfile')}
+                onValueChange={(id) => {
+                  if (id !== null) {
+                    ((next) => {
+                      setProfileId(next === THE_LIBRARYS ? null : next);
+                    })(id);
+                  }
+                }}
+              >
+                {qualities.map((option) => (
+                  <SelectItem key={option.id} value={option.id}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </Select>
+            </Field>
+          )}
 
-        {places.length < 2 ? null : (
-          <SelectField
-            label={say('common.library')}
-            description={say('screens.adminArea.approveRequestDialog.whereItIsFiledOnceIt')}
-            options={places}
-            value={libraryId ?? ''}
-            onSelect={setLibraryId}
-            placeholder={say('screens.adminArea.approveRequestDialog.chooseALibrary')}
-          />
-        )}
+          {places.length < 2 ? null : (
+            <Field
+              label={say('common.library')}
+              description={say('screens.adminArea.approveRequestDialog.whereItIsFiledOnceIt')}
+            >
+              <Select
+                value={libraryId ?? ''}
+                placeholder={say('screens.adminArea.approveRequestDialog.chooseALibrary')}
+                onValueChange={(id) => {
+                  if (id !== null) {
+                    setLibraryId(id);
+                  }
+                }}
+              >
+                {places.map((option) => (
+                  <SelectItem key={option.id} value={option.id}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </Select>
+            </Field>
+          )}
 
-        {request?.kind !== 'artist' ? null : (
-          <ReleaseTypeChooser
-            value={releaseTypes ?? [...DEFAULT_RELEASE_TYPES]}
-            onChange={setReleaseTypes}
-          />
-        )}
+          {request?.kind !== 'artist' ? null : (
+            <ReleaseTypeChooser
+              value={releaseTypes ?? [...DEFAULT_RELEASE_TYPES]}
+              onChange={setReleaseTypes}
+            />
+          )}
 
-        {!isMusic ? null : (
-          <Checkbox
-            label={say('screens.adminArea.approveRequestDialog.upgradeLossyAlbumsToLossless')}
-            description={say('screens.adminArea.approveRequestDialog.albumsYouHaveAsMp3AreFetched')}
-            checked={isLossless}
-            onCheckedChange={setIsLossless}
-          />
-        )}
+          {!isMusic ? null : (
+            <Checkbox
+              label={say('screens.adminArea.approveRequestDialog.upgradeLossyAlbumsToLossless')}
+              description={say(
+                'screens.adminArea.approveRequestDialog.albumsYouHaveAsMp3AreFetched',
+              )}
+              checked={isLossless}
+              onCheckedChange={setIsLossless}
+            />
+          )}
 
-        {request?.kind !== 'book' ? null : (
-          <BookFormatChooser
-            value={into === undefined ? shownFormats : bookFormatsFor(shownFormats, into.kind)}
-            onChange={setBookFormats}
-            {...(into === undefined ? {} : { offered: bookFormatsHeldBy(into.kind) })}
-          />
-        )}
+          {request?.kind !== 'book' ? null : (
+            <BookFormatChooser
+              value={into === undefined ? shownFormats : bookFormatsFor(shownFormats, into.kind)}
+              onChange={setBookFormats}
+              {...(into === undefined ? {} : { offered: bookFormatsHeldBy(into.kind) })}
+            />
+          )}
 
-        {request?.kind !== 'series' || request.tmdbId === null ? null : (
-          <SeasonChooser
-            tmdbId={request.tmdbId}
-            seasons={seasons}
-            onChange={setSeasons}
-            followsNew={followsNew}
-            onFollowsNew={setFollowsNew}
-          />
-        )}
+          {request?.kind !== 'series' || request.tmdbId === null ? null : (
+            <SeasonChooser
+              tmdbId={request.tmdbId}
+              seasons={seasons}
+              onChange={setSeasons}
+              followsNew={followsNew}
+              onFollowsNew={setFollowsNew}
+            />
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        note={problem}
-        dismiss={{ onChoose: onClose }}
+        note={problem ?? undefined}
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
         confirm={{
           label: isEditing ? say('common.save') : say('common.approve'),
           onChoose: approve,
-          isLoading: isApproving,
+          loading: isApproving,
         }}
       />
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

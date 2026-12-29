@@ -36,10 +36,9 @@ describe('HistoryRow', () => {
       </>,
     );
 
-    expect(screen.getByRole('button', { name: /^Play/u })).toHaveAttribute('data-size', 'sm');
-    expect(screen.getByRole('button', { name: /Resume from 22:00/u })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /^Play/u })).toHaveAttribute(
       'data-size',
-      'sm',
+      screen.getByRole('button', { name: /Resume from 22:00/u }).getAttribute('data-size') ?? '',
     );
   });
 

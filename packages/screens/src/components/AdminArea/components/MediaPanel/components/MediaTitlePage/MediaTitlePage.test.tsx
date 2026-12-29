@@ -170,7 +170,7 @@ describe('MediaTitlePage', () => {
     expect(unmatch).not.toHaveBeenCalled();
 
     await user.click(
-      within(await screen.findByRole('dialog')).getByRole('button', { name: 'Unmatch' }),
+      within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Unmatch' }),
     );
 
     expect(unmatch).toHaveBeenCalledWith('film');
@@ -239,9 +239,7 @@ describe('MediaTitlePage', () => {
     expect(await screen.findByText('Film.en.srt')).toBeInTheDocument();
     expect(screen.getByText('HEVC')).toBeInTheDocument();
     expect(screen.queryByText('Other.mkv')).not.toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: 'Current folder' })).toHaveTextContent(
-      'Film (2020)',
-    );
+    expect(screen.getByRole('navigation', { name: 'Files' })).toHaveTextContent('Film (2020)');
   });
 
   it('goes back to every title', async () => {

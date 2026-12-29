@@ -1,4 +1,4 @@
-import type { BadgeTone } from '@ValenceUI/Badge.types';
+import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import type { FileStatus } from '@ValenceContracts/schemas/LibraryFiles';
 import { say } from '@ValenceI18n/say';
 
@@ -9,7 +9,7 @@ const FILE_STATUS_LOOKS: Readonly<Record<FileStatus, { label: string; tone: Badg
   leftOut: { label: say('screens.adminArea.folderView.excluded'), tone: 'quiet' },
   sample: { label: say('contracts.schemas.library.sample'), tone: 'quiet' },
   skipped: { label: say('screens.adminArea.preTranscodingCard.passedOver'), tone: 'quiet' },
-  unreadable: { label: say('screens.adminArea.mediaPanel.unreadable'), tone: 'danger' },
+  unreadable: { label: say('screens.adminArea.mediaPanel.unreadable'), tone: 'error' },
   notReadYet: { label: say('screens.adminArea.folderView.notReadYet'), tone: 'quiet' },
   sidecar: { label: say('screens.adminArea.folderView.withItsVideo'), tone: 'quiet' },
   orphaned: { label: say('screens.adminArea.folderView.itsVideoIsGone'), tone: 'warning' },

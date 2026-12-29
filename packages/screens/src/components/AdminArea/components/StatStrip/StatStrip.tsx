@@ -1,6 +1,6 @@
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Sparkline } from '@ValenceLabs/graphs/components/Sparkline/Sparkline';
+import { DitherSparkline } from '@ValenceLabs/graphs/components/DitherSparkline/DitherSparkline';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import type { StatStripProps } from './StatStrip.types';
 import { say } from '@ValenceI18n/say';
@@ -25,8 +25,9 @@ const ALARMS_FROM = 0.9;
 
 /**
  * The figures that stay on screen whatever else is being read, each a small card with what it
- * measures and, beside the figure, a line of its recent readings or, where there are none, a bar
- * for how full it is.
+ * measures, the figure told large with its unit beside it, and along the bottom edge a line of its
+ * recent readings over dithered squares of its colour or, where there are none, a bar for how full
+ * it is.
  *
  * @param stats - The figures to show, in the order they should read.
  */
@@ -55,10 +56,15 @@ const StatStrip = ({ stats }: StatStripProps) => (
               ),
             })}
       >
-        <div className="flex min-w-0 items-center gap-4 px-3 py-2.5">
-          <div className="flex min-w-0 flex-[1_0_auto] flex-col">
-            <span className="truncate text-lg leading-6 font-semibold tracking-tight text-text tabular-nums">
+        <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-(--r)">
+          <div className="flex min-w-0 flex-col px-3 pt-2">
+            <span className="flex min-w-0 items-baseline gap-1.5 truncate text-2xl leading-8 font-semibold tracking-tight text-text tabular-nums">
               {stat.value}
+              {stat.unit === undefined ? null : (
+                <span className="truncate text-sm font-normal tracking-normal text-muted">
+                  {stat.unit}
+                </span>
+              )}
             </span>
             {stat.detail === undefined ? null : (
               <span className="w-0 min-w-full truncate text-[11px] leading-4 text-muted">
@@ -66,42 +72,31 @@ const StatStrip = ({ stats }: StatStripProps) => (
               </span>
             )}
           </div>
-          {stat.trend === undefined || stat.trend.length < 2 ? null : (
-            <div className="relative ms-auto h-9 w-20 min-w-10 shrink sm:w-24">
-              <Sparkline
-                label={say('screens.adminArea.statStrip.recentLabel', { label: stat.label })}
-                points={stat.trend}
-                max={stat.trendMax}
-                tone={stat.tone}
-                className="absolute inset-0 size-full"
+          {stat.trend === undefined || stat.trend.length < 2 ? (
+            stat.fraction === undefined ? null : (
+              <Progress
+                label={stat.label}
+                value={Math.round(stat.fraction * 100)}
+                thin
+                tone={
+                  stat.fraction >= ALARMS_FROM
+                    ? 'error'
+                    : stat.fraction >= WARNS_FROM
+                      ? 'warning'
+                      : 'primary'
+                }
+                className="mt-auto px-3 pt-3 pb-3"
               />
-              {stat.secondTrend === undefined || stat.secondTrend.length < 2 ? null : (
-                <div aria-hidden="true" className="absolute inset-0">
-                  <Sparkline
-                    label={say('screens.adminArea.statStrip.recentLabel', { label: stat.label })}
-                    points={stat.secondTrend}
-                    max={stat.trendMax}
-                    tone={stat.secondTone}
-                    className="size-full"
-                  />
-                </div>
-              )}
-            </div>
-          )}
-          {(stat.trend !== undefined && stat.trend.length >= 2) ||
-          stat.fraction === undefined ? null : (
-            <Progress
-              label={stat.label}
-              value={Math.round(stat.fraction * 100)}
-              thin
-              tone={
-                stat.fraction >= ALARMS_FROM
-                  ? 'error'
-                  : stat.fraction >= WARNS_FROM
-                    ? 'warning'
-                    : 'primary'
-              }
-              className="ms-auto w-[55%] max-w-48 shrink-0"
+            )
+          ) : (
+            <DitherSparkline
+              label={say('screens.adminArea.statStrip.recentLabel', { label: stat.label })}
+              points={stat.trend}
+              max={stat.trendMax}
+              tone={stat.tone}
+              secondPoints={stat.secondTrend}
+              secondTone={stat.secondTone}
+              className="mt-auto h-12 shrink-0"
             />
           )}
         </div>

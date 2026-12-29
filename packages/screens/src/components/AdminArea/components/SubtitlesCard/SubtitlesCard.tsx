@@ -1,20 +1,21 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { MultiSelectField } from '@ValenceUI/MultiSelectField';
-import { SelectField } from '@ValenceUI/SelectField';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { saveSubtitleSetup } from '@ValenceClient/admin/saveSubtitleSetup';
 import { SUBTITLE_LANGUAGES } from '@ValenceContracts/constants/SUBTITLE_LANGUAGES';
 import { failureOfMissing } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import type { SubtitleSetup } from '@ValenceContracts/schemas/SubtitleFinding';
 import type { SubtitleSettings } from '@ValenceContracts/schemas/SubtitleSettings';
 import { SourceRow } from './components/SourceRow/SourceRow';
@@ -147,23 +148,25 @@ const SubtitlesCard = () => {
 
   if (asked.isError || setup === undefined) {
     return (
-      <PanelCard title={title}>
+      <Card title={title}>
         {asked.isError ? (
-          <CouldNotRead
-            said={say('screens.adminArea.subtitlesCard.theSubtitleSettingsCouldNotBe')}
-            isTryingAgain={asked.isFetching}
+          <ErrorState
+            size="compact"
+            title={say('screens.adminArea.subtitlesCard.theSubtitleSettingsCouldNotBe')}
+            tryingAgain={asked.isFetching}
+            tryAgainLabel={say('common.tryAgain')}
             onTryAgain={() => {
               void asked.refetch();
             }}
           />
         ) : (
           <Spinner
-            isCentered
+            center="area"
             size="sm"
             label={say('screens.adminArea.subtitlesCard.readingTheSubtitleSettings')}
           />
         )}
-      </PanelCard>
+      </Card>
     );
   }
 
@@ -196,46 +199,51 @@ const SubtitlesCard = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <PanelCard
+      <Card
         title={title}
-        isFlush
+        padding="none"
         actions={about(
           title,
           say('screens.adminArea.subtitlesCard.findSubtitlesForWhatYourLibraries'),
         )}
       >
-        <SettingList isInset>
-          <SettingRow
+        <List inset>
+          <ListRow
             title={say('screens.adminArea.subtitlesCard.languages')}
             description={say('screens.adminArea.subtitlesCard.languagesDetail')}
           >
-            <MultiSelectField
-              label={say('screens.adminArea.subtitlesCard.languages')}
-              isLabelHidden
+            <Select
+              multiple
+              aria-label={say('screens.adminArea.subtitlesCard.languages')}
               size="sm"
               placeholder={say('common.none')}
-              options={LANGUAGE_CHOICES}
               value={shown.languages}
-              onChange={(languages) => {
+              onValueChange={(languages) => {
                 void save({ languages });
               }}
               className="w-56 max-w-full"
-            />
-          </SettingRow>
+            >
+              {LANGUAGE_CHOICES.map((option) => (
+                <SelectItem key={option.id} value={option.id}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </Select>
+          </ListRow>
 
-          <SettingRow
+          <ListRow
             title={say('screens.adminArea.subtitlesCard.fetchAutomatically')}
             description={say('screens.adminArea.subtitlesCard.fetchAutomaticallyDetail')}
           >
             <Switch
               label={say('screens.adminArea.subtitlesCard.fetchAutomatically')}
-              isLabelHidden
-              isOn={shown.isAutomatic}
-              onToggle={() => {
+              hideLabel
+              checked={shown.isAutomatic}
+              onCheckedChange={() => {
                 void save({ isAutomatic: !shown.isAutomatic });
               }}
             />
-          </SettingRow>
+          </ListRow>
 
           {shown.isAutomatic
             ? (['film', 'episode'] as const).map((which) => {
@@ -246,11 +254,11 @@ const SubtitlesCard = () => {
                     : say('screens.adminArea.subtitlesCard.episodeMatch');
 
                 return (
-                  <SettingRow
+                  <ListRow
                     key={which}
                     title={label}
                     info={about(
-                      'match',
+                      label,
                       say('screens.adminArea.subtitlesCard.onlyTakesASubtitleThatScores'),
                     )}
                     description={
@@ -259,27 +267,35 @@ const SubtitlesCard = () => {
                         : say('screens.adminArea.subtitlesCard.episodeMatchDetail')
                     }
                   >
-                    <SelectField
-                      label={label}
-                      isLabelHidden
+                    <Select
+                      aria-label={label}
                       size="sm"
                       className="w-56 max-w-full"
-                      options={matchChoicesFor(value)}
                       value={value.toString()}
-                      onSelect={(id) => {
-                        void save(
-                          which === 'film'
-                            ? { filmMinimumScore: Number(id) }
-                            : { episodeMinimumScore: Number(id) },
-                        );
+                      onValueChange={(next) => {
+                        if (next !== null) {
+                          ((id) => {
+                            void save(
+                              which === 'film'
+                                ? { filmMinimumScore: Number(id) }
+                                : { episodeMinimumScore: Number(id) },
+                            );
+                          })(next);
+                        }
                       }}
-                    />
-                  </SettingRow>
+                    >
+                      {matchChoicesFor(value).map((option) => (
+                        <SelectItem key={option.id} value={option.id}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </Select>
+                  </ListRow>
                 );
               })
             : null}
 
-          <SettingRow
+          <ListRow
             title={say('screens.adminArea.subtitlesCard.writeSubtitlesWithWhisper')}
             info={about(
               say('screens.adminArea.subtitlesCard.whisper'),
@@ -295,75 +311,91 @@ const SubtitlesCard = () => {
           >
             <Switch
               label={say('screens.adminArea.subtitlesCard.writeSubtitlesWithWhisper')}
-              isLabelHidden
-              isOn={shown.writesSubtitles}
+              hideLabel
+              checked={shown.writesSubtitles}
               disabled={!setup.canWriteSubtitles && !shown.writesSubtitles}
-              onToggle={() => {
+              onCheckedChange={() => {
                 void save({ writesSubtitles: !shown.writesSubtitles });
               }}
             />
-          </SettingRow>
+          </ListRow>
 
           {shown.writesSubtitles ? (
             <>
-              <SettingRow
+              <ListRow
                 title={say('screens.adminArea.hardware.model')}
                 description={say('screens.adminArea.subtitlesCard.modelDetail')}
               >
-                <SelectField
-                  label={say('screens.adminArea.hardware.model')}
-                  isLabelHidden
+                <Select
+                  aria-label={say('screens.adminArea.hardware.model')}
                   size="sm"
                   className="w-56 max-w-full"
-                  options={MODEL_CHOICES}
                   value={shown.whisperModel}
-                  onSelect={(id) => {
-                    const picked = MODEL_CHOICES.find((choice) => choice.id === id);
+                  onValueChange={(next) => {
+                    if (next !== null) {
+                      ((id) => {
+                        const picked = MODEL_CHOICES.find((choice) => choice.id === id);
 
-                    if (picked !== undefined) {
-                      void save({ whisperModel: picked.id });
+                        if (picked !== undefined) {
+                          void save({ whisperModel: picked.id });
+                        }
+                      })(next);
                     }
                   }}
-                />
-              </SettingRow>
+                >
+                  {MODEL_CHOICES.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </Select>
+              </ListRow>
 
-              <SettingRow
+              <ListRow
                 title={say('screens.adminArea.subtitlesCard.languageSpoken')}
                 description={say('screens.adminArea.subtitlesCard.languageSpokenDetail')}
               >
-                <SelectField
-                  label={say('screens.adminArea.subtitlesCard.languageSpoken')}
-                  isLabelHidden
+                <Select
+                  aria-label={say('screens.adminArea.subtitlesCard.languageSpoken')}
                   size="sm"
                   className="w-56 max-w-full"
-                  options={HEARD_CHOICES}
                   value={shown.whisperLanguage ?? AUTO}
-                  onSelect={(id) => {
-                    void save({ whisperLanguage: id === AUTO ? null : id });
+                  onValueChange={(next) => {
+                    if (next !== null) {
+                      ((id) => {
+                        void save({ whisperLanguage: id === AUTO ? null : id });
+                      })(next);
+                    }
                   }}
-                />
-              </SettingRow>
+                >
+                  {HEARD_CHOICES.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </Select>
+              </ListRow>
 
-              <SettingRow
+              <ListRow
                 title={say('screens.adminArea.subtitlesCard.writeThemInEnglish')}
                 description={say('screens.adminArea.subtitlesCard.translatesWhatIsSaidIntoEnglish')}
               >
                 <Switch
                   label={say('screens.adminArea.subtitlesCard.writeThemInEnglish')}
-                  isLabelHidden
-                  isOn={shown.translatesToEnglish}
-                  onToggle={() => {
+                  hideLabel
+                  checked={shown.translatesToEnglish}
+                  onCheckedChange={() => {
                     void save({ translatesToEnglish: !shown.translatesToEnglish });
                   }}
                 />
-              </SettingRow>
+              </ListRow>
             </>
           ) : null}
-        </SettingList>
-      </PanelCard>
+        </List>
+      </Card>
 
-      <PanelCard title={say('common.sources')} isFlush>
-        <SettingList isInset>
+      <Card title={say('common.sources')} padding="none">
+        <List inset>
           <SourceRow
             title={say('screens.adminArea.subtitlesCard.openSubtitles')}
             description={
@@ -413,46 +445,49 @@ const SubtitlesCard = () => {
             }}
             fields={
               <>
-                <TextField
-                  label={say('common.aPIKey')}
-                  type="password"
-                  autoComplete="off"
-                  size="sm"
-                  placeholder={
-                    setup.hasOpenSubtitlesKey
-                      ? say('screens.adminArea.emailCard.savedLeaveEmptyToKeep')
-                      : ''
-                  }
-                  value={secrets.openSubtitlesKey}
-                  onValueChange={(openSubtitlesKey) => {
-                    setSecrets((was) => ({ ...was, openSubtitlesKey }));
-                  }}
-                />
-                <div className="grid items-start gap-3 sm:grid-cols-2">
-                  <TextField
-                    label={say('common.username')}
+                <Field label={say('common.aPIKey')}>
+                  <Input
+                    type="password"
                     autoComplete="off"
                     size="sm"
-                    value={username}
-                    onValueChange={(openSubtitlesUsername) => {
-                      setSecrets((was) => ({ ...was, openSubtitlesUsername }));
-                    }}
-                  />
-                  <TextField
-                    label={say('common.password')}
-                    type="password"
-                    autoComplete="new-password"
-                    size="sm"
                     placeholder={
-                      setup.hasOpenSubtitlesPassword
+                      setup.hasOpenSubtitlesKey
                         ? say('screens.adminArea.emailCard.savedLeaveEmptyToKeep')
                         : ''
                     }
-                    value={secrets.openSubtitlesPassword}
-                    onValueChange={(openSubtitlesPassword) => {
-                      setSecrets((was) => ({ ...was, openSubtitlesPassword }));
+                    value={secrets.openSubtitlesKey}
+                    onValueChange={(openSubtitlesKey) => {
+                      setSecrets((was) => ({ ...was, openSubtitlesKey }));
                     }}
                   />
+                </Field>
+                <div className="grid items-start gap-3 sm:grid-cols-2">
+                  <Field label={say('common.username')}>
+                    <Input
+                      autoComplete="off"
+                      size="sm"
+                      value={username}
+                      onValueChange={(openSubtitlesUsername) => {
+                        setSecrets((was) => ({ ...was, openSubtitlesUsername }));
+                      }}
+                    />
+                  </Field>
+                  <Field label={say('common.password')}>
+                    <Input
+                      type="password"
+                      autoComplete="new-password"
+                      size="sm"
+                      placeholder={
+                        setup.hasOpenSubtitlesPassword
+                          ? say('screens.adminArea.emailCard.savedLeaveEmptyToKeep')
+                          : ''
+                      }
+                      value={secrets.openSubtitlesPassword}
+                      onValueChange={(openSubtitlesPassword) => {
+                        setSecrets((was) => ({ ...was, openSubtitlesPassword }));
+                      }}
+                    />
+                  </Field>
                 </div>
               </>
             }
@@ -482,20 +517,21 @@ const SubtitlesCard = () => {
               });
             }}
             fields={
-              <TextField
-                label={say('common.aPIKey')}
-                type="password"
-                autoComplete="off"
-                size="sm"
-                value={secrets.subdlKey}
-                onValueChange={(subdlKey) => {
-                  setSecrets((was) => ({ ...was, subdlKey }));
-                }}
-              />
+              <Field label={say('common.aPIKey')}>
+                <Input
+                  type="password"
+                  autoComplete="off"
+                  size="sm"
+                  value={secrets.subdlKey}
+                  onValueChange={(subdlKey) => {
+                    setSecrets((was) => ({ ...was, subdlKey }));
+                  }}
+                />
+              </Field>
             }
           />
-        </SettingList>
-      </PanelCard>
+        </List>
+      </Card>
     </div>
   );
 };

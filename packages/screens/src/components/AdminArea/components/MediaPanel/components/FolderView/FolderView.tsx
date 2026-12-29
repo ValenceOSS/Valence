@@ -1,31 +1,28 @@
-import { SelectionBar } from '@ValenceUI/SelectionBar';
 import { useCallback, useDeferredValue, useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Bin as BinFilledIcon,
-  ChevronUp as ChevronUpIcon,
   EyeOff as EyeOffFilledIcon,
-  File as FileIcon,
   FileArrowUp as FileArrowUpFilledIcon,
-  Folder as FolderIcon,
   FolderOpen as FolderOpenFilledIcon,
   FolderPlus as FolderPlusFilledIcon,
+  HardDrive as HardDriveIcon,
   Move as MoveFilledIcon,
   PenLine as PenLineFilledIcon,
+  Search as SearchIcon,
 } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
-import { Breadcrumbs } from '@ValenceUI/Breadcrumbs';
-import { Button } from '@ValenceUI/Button';
-import { OriginBadge } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/OriginBadge/OriginBadge';
-import { FILE_STATUS_LOOKS } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/FILE_STATUS_LOOKS';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
+import { GroupedMenuItems } from '@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { FileManager } from '@ValenceLabs/core/components/FileManager/FileManager';
+import type {
+  FileColumn,
+  FileEntry,
+  FileManagerLabels,
+  FileManagerView,
+} from '@ValenceLabs/core/components/FileManager/FileManager.types';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { createFolder } from '@ValenceClient/admin/createFolder';
 import { changeLibraryFile } from '@ValenceClient/admin/changeLibraryFile';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
@@ -33,7 +30,9 @@ import { RequestFailed } from '@ValenceClient/query/RequestFailed';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { LeaveOutDialog } from '@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog';
 import type { LeaveOutTarget } from '@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog.types';
+import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
 import { libraryHolding } from './libraryHolding';
+import { fileKindOf } from './fileKindOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfThrown } from '@ValenceScreens/admin/failureOf';
 import { FolderSize } from './components/FolderSize/FolderSize';
@@ -42,13 +41,44 @@ import { NameEntryDialog } from './components/NameEntryDialog/NameEntryDialog';
 import { MoveEntryDialog } from './components/MoveEntryDialog/MoveEntryDialog';
 import { FileDetails } from './components/FileDetails/FileDetails';
 import { trailInLibrary } from './trailInLibrary';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { LibraryEntry } from '@ValenceContracts/schemas/LibraryFiles';
-import type { FolderPlace, FolderViewProps } from './FolderView.types';
+import type { FolderColumn, FolderViewProps } from './FolderView.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
-const NO_COLUMNS: readonly DataTableColumn<LibraryEntry>[] = [];
+const NO_COLUMNS: readonly FolderColumn[] = [];
+
+/**
+ * What the file manager calls each of its parts, in the words of whoever is reading.
+ *
+ * @returns Its labels.
+ */
+const labelsOf = (): Partial<FileManagerLabels> => ({
+  back: say('common.back'),
+  forward: say('screens.adminArea.fileManager.goForward'),
+  up: say('common.upAFolder'),
+  search: say('screens.adminArea.filesPanel.findInThisFolder'),
+  views: say('screens.adminArea.fileManager.viewAs'),
+  list: say('screens.adminArea.fileManager.asList'),
+  grid: say('screens.adminArea.fileManager.asGrid'),
+  columns: say('screens.adminArea.fileManager.asColumns'),
+  inspector: say('common.details'),
+  places: say('common.libraries'),
+  name: say('common.name'),
+  size: say('common.size'),
+  changed: say('screens.adminArea.filesPanel.changed'),
+  loading: say('screens.adminArea.filesPanel.readingTheFolder'),
+  empty: say('screens.adminArea.filesPanel.thisFolderIsEmpty'),
+  emptyDetail: say('screens.adminArea.fileManager.nothingHasBeenPutHereYet'),
+  dropToUpload: say('screens.adminArea.fileManager.dropToUploadHere'),
+  holds: say('common.holds'),
+  items: (count) => sayCount('common.count.items', count),
+  actionsFor: (name) => say('common.actionsForName', { name }),
+  selected: (count) => sayCount('common.count.selected', count),
+  selectAll: (count) => sayCount('ui.selectionBar.count.selectAll', count),
+  clear: say('common.clear'),
+  actions: say('common.actions'),
+});
 
 /**
  * Media's folder view, the file manager: what is in each library's folders, as it sits on the disk, with everything an
@@ -95,7 +125,8 @@ const FolderView = ({
   actionsOf,
   hidesTitles = false,
 }: FolderViewProps) => {
-  const [at, setAt] = useState<string | null>(openAt ?? root);
+  const [pickedAt, setAt] = useState<string | null>(openAt ?? root);
+  const at = pickedAt ?? (root === null ? (libraries[0]?.path ?? null) : null);
   const [wasHanded, setWasHanded] = useState(openAt);
   const [ownTyped, setTyped] = useState('');
   const typed = search ?? ownTyped;
@@ -108,16 +139,21 @@ const FolderView = ({
   const [isDeleting, setIsDeleting] = useState(false);
   const [isNamingFolder, setIsNamingFolder] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [view, setView] = useState<FileManagerView>('list');
+  const [uploadInto, setUploadInto] = useState('');
+  const [dropped, setDropped] = useState<readonly File[] | undefined>(undefined);
   const [leaving, setLeaving] = useState<LeaveOutTarget | null>(null);
   const [isOnlyOrphans, setIsOnlyOrphans] = useState(false);
-  const [places, setPlaces] = useState<ReadonlyMap<string, FolderPlace>>(new Map());
   const cache = useQueryClient();
 
   const asked = useQuery(adminQueries.libraryFolder(at));
   const searched = useQuery({ ...adminQueries.libraryFileSearch(words, at), enabled: isSearching });
 
   const folder = asked.data ?? null;
-  const library = libraries.find((one) => one.id === folder?.libraryId) ?? null;
+  const library =
+    libraries.find((one) => one.id === folder?.libraryId) ??
+    libraries.find((one) => one.path === at) ??
+    (at === null ? null : libraryHolding(at, libraries));
   const status = asked.error instanceof RequestFailed ? asked.error.status : null;
   const listed = useMemo(
     () =>
@@ -128,7 +164,6 @@ const FolderView = ({
   );
   const orphanCount = listed.filter((entry) => entry.status === 'orphaned').length;
   const rows = isOnlyOrphans ? listed.filter((entry) => entry.status === 'orphaned') : listed;
-  const isAtRoot = at === null || (root !== null && at === root);
   const isInLibrary =
     at !== null && folder?.libraryPath !== null && folder?.libraryPath !== undefined;
   const inLibrary =
@@ -137,14 +172,6 @@ const FolderView = ({
       : folder.path.slice(folder.libraryPath.length).replace(/^[\\/]+/, '');
 
   const chosen = rows.filter((entry) => chosenPaths.has(entry.path));
-  const placeKey = isSearching ? `search:${at ?? ''}` : (at ?? '');
-  const place = places.get(placeKey) ?? { sorting: null, page: 0 };
-  const keepPlace = (changed: Partial<FolderPlace>) => {
-    setPlaces((current) =>
-      new Map(current).set(placeKey, { ...(current.get(placeKey) ?? place), ...changed }),
-    );
-  };
-
   const show = useCallback((path: string | null) => {
     setTyped('');
     setChosenPaths(new Set());
@@ -159,20 +186,21 @@ const FolderView = ({
     [show, onOpen],
   );
 
-  const shownPath = (path: string): string => {
-    const holding = libraryHolding(path, libraries);
+  const shownPath = useCallback(
+    (path: string): string => {
+      const holding = libraryHolding(path, libraries);
 
-    return holding === null
-      ? path
-      : `${holding.name}/${path.slice(holding.path.length).replace(/^[\\/]+/, '')}`;
-  };
+      return holding === null
+        ? path
+        : `${holding.name}/${path.slice(holding.path.length).replace(/^[\\/]+/, '')}`;
+    },
+    [libraries],
+  );
 
   if (wasHanded !== openAt) {
     setWasHanded(openAt);
 
-    if (openAt !== null || root !== null) {
-      show(openAt ?? root);
-    }
+    show(openAt ?? root);
   }
 
   const refresh = async () => {
@@ -243,7 +271,7 @@ const FolderView = ({
             {
               id: 'leave-out',
               label: say('common.leaveOutOfTheLibrary'),
-              icon: <Icon of={EyeOffFilledIcon} size={15} />,
+              icon: EyeOffFilledIcon,
               onChoose: () => {
                 setLeaving({
                   libraryId: holding.id,
@@ -259,472 +287,260 @@ const FolderView = ({
     [libraries],
   );
 
-  const columns = useMemo<DataTableColumn<LibraryEntry>[]>(
-    () => [
-      {
-        id: 'choose',
-        header: () => (
-          <Checkbox
-            label={say('screens.adminArea.filesPanel.chooseEverythingHere')}
-            isLabelHidden
-            checked={rows.length > 0 && rows.every((entry) => chosenPaths.has(entry.path))}
-            isMixed={
-              rows.some((entry) => chosenPaths.has(entry.path)) &&
-              !rows.every((entry) => chosenPaths.has(entry.path))
-            }
-            onCheckedChange={(isChecked) => {
-              setChosenPaths(new Set(isChecked ? rows.map((entry) => entry.path) : []));
-            }}
-          />
+  const byPath = useMemo(() => new Map(rows.map((entry) => [entry.path, entry])), [rows]);
+
+  const fileOf = useCallback(
+    (entry: LibraryEntry): FileEntry => ({
+      id: entry.path,
+      name: entry.name,
+      kind: fileKindOf(entry.name, entry.isFolder),
+      size:
+        entry.isFolder && isInLibrary ? (
+          <FolderSize path={entry.path} />
+        ) : entry.sizeBytes === null ? undefined : (
+          formatBytes(entry.sizeBytes)
         ),
-        enableSorting: false,
-        meta: { shrinks: true },
-        cell: ({ row }) => (
-          <span
-            className="flex items-center"
-            onClick={(event) => {
-              event.stopPropagation();
-            }}
-          >
-            <Checkbox
-              label={say('screens.adminArea.filesPanel.chooseName', { name: row.original.name })}
-              isLabelHidden
-              checked={chosenPaths.has(row.original.path)}
-              onCheckedChange={(isChecked) => {
-                setChosenPaths((was) => {
-                  const next = new Set(was);
-
-                  if (isChecked) {
-                    next.add(row.original.path);
-                  } else {
-                    next.delete(row.original.path);
-                  }
-
-                  return next;
-                });
-              }}
-            />
-          </span>
-        ),
-      },
-      {
-        id: 'name',
-        header: say('common.name'),
-        accessorFn: (entry) => entry.name,
-        meta: { fills: true },
-        cell: ({ row }) => (
-          <span className="flex min-w-0 items-center gap-2.5">
-            <Icon
-              of={row.original.isFolder ? FolderIcon : FileIcon}
-              size={16}
-              tone="muted"
-              className="shrink-0"
-            />
-
-            <span className="flex min-w-0 flex-col">
-              {row.original.isFolder ? (
-                <Button
-                  variant="subtle"
-                  size="none"
-                  className="block max-w-full self-start truncate text-start font-medium text-text hover:underline"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    open(row.original.path);
-                  }}
-                >
-                  {row.original.name}
-                </Button>
-              ) : (
-                <span className="truncate font-medium text-text">{row.original.name}</span>
-              )}
-
-              {isSearching ? (
-                <span className="truncate font-body text-xs text-text-muted">
-                  {row.original.path}
-                </span>
-              ) : null}
-            </span>
-          </span>
-        ),
-      },
-      ...(hidesTitles
-        ? []
-        : ([
-            {
-              id: 'title',
-              header: say('common.title'),
-              meta: { hidesOnPhones: true },
-              enableSorting: false,
-              cell: ({ row }) => {
-                const { title, titleId } = row.original;
-
-                return title === null || title === undefined ? (
-                  <span className="text-text-muted">—</span>
-                ) : titleId === null || titleId === undefined || onOpenTitle === undefined ? (
-                  <span className="block max-w-56 truncate text-text">{title}</span>
-                ) : (
-                  <Button
-                    variant="subtle"
-                    size="none"
-                    label={say('common.openTitle', { title })}
-                    className="max-w-56 justify-start underline-offset-4 hover:underline"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onOpenTitle(titleId);
-                    }}
-                  >
-                    <span className="truncate">{title}</span>
-                  </Button>
-                );
-              },
-            },
-          ] satisfies DataTableColumn<LibraryEntry>[])),
-      {
-        id: 'status',
-        header: say('common.status'),
-        enableSorting: false,
-        cell: ({ row }) => {
-          const { status } = row.original;
-
-          return status === null || status === undefined ? null : (
-            <Badge size="sm" tone={FILE_STATUS_LOOKS[status].tone}>
-              {FILE_STATUS_LOOKS[status].label}
-            </Badge>
-          );
-        },
-      },
-      {
-        id: 'origin',
-        header: say('screens.adminArea.folderView.from'),
-        meta: { showsOnlyWhenWide: true },
-        enableSorting: false,
-        cell: ({ row }) => {
-          const { origin } = row.original;
-
-          return origin === null || origin === undefined ? null : <OriginBadge origin={origin} />;
-        },
-      },
-      ...moreColumns,
-      {
-        id: 'size',
-        header: say('common.size'),
-        meta: { hidesOnPhones: true },
-        accessorFn: (entry) =>
-          entry.isFolder
-            ? (cache.getQueryData(adminQueries.folderMeasure(entry.path).queryKey)?.sizeBytes ?? -1)
-            : (entry.sizeBytes ?? -1),
-        cell: ({ row }) =>
-          row.original.isFolder && isInLibrary ? (
-            <FolderSize path={row.original.path} />
-          ) : (
-            <span className="whitespace-nowrap tabular-nums text-text-muted">
-              {row.original.sizeBytes === null ? '—' : formatBytes(row.original.sizeBytes)}
-            </span>
-          ),
-      },
-      {
-        id: 'modified',
-        header: say('screens.adminArea.filesPanel.changed'),
-        meta: { hidesOnPhones: true },
-        accessorFn: (entry) => entry.modifiedAt ?? '',
-        cell: ({ row }) => (
-          <span className="tabular-nums text-text-muted">
-            {row.original.modifiedAt === null
-              ? '—'
-              : new Date(row.original.modifiedAt).toLocaleDateString()}
-          </span>
-        ),
-      },
-      {
-        id: 'actions',
-        header: '',
-        enableSorting: false,
-        cell: ({ row }) =>
-          at === null && !isSearching ? null : (
-            <span className="flex justify-end">
-              <ActionMenu
-                label={say('common.actionsForName', { name: row.original.name })}
-                groups={[
-                  {
-                    items: [
-                      ...(row.original.isFolder
-                        ? [
-                            {
-                              id: 'open',
-                              label: say('common.open'),
-                              icon: <Icon of={FolderOpenFilledIcon} size={15} />,
-                              onChoose: () => {
-                                open(row.original.path);
-                              },
-                            },
-                          ]
-                        : []),
-                      {
-                        id: 'rename',
-                        label: say('screens.adminArea.filesPanel.rename'),
-                        icon: <Icon of={PenLineFilledIcon} size={15} />,
-                        onChoose: () => {
-                          setRenaming(row.original);
-                        },
-                      },
-                      {
-                        id: 'move',
-                        label: say('screens.adminArea.filesPanel.move'),
-                        icon: <Icon of={MoveFilledIcon} size={15} />,
-                        onChoose: () => {
-                          setMoving([row.original]);
-                        },
-                      },
-                    ],
-                  },
-                  ...(actionsOf?.(row.original) ?? []).map((items) => ({ items })),
-                  {
-                    items: [
-                      ...leaveOutItemsFor(row.original),
-                      ...(mayDelete
-                        ? [
-                            {
-                              id: 'delete',
-                              label: say('screens.adminArea.filesPanel.delete'),
-                              icon: <Icon of={BinFilledIcon} size={15} />,
-                              isDestructive: true,
-                              onChoose: () => {
-                                setCondemned([row.original]);
-                              },
-                            },
-                          ]
-                        : []),
-                    ],
-                  },
-                ].filter((group) => group.items.length > 0)}
-              />
-            </span>
-          ),
-      },
-    ],
-    [
-      actionsOf,
-      at,
-      cache,
-      chosenPaths,
-      hidesTitles,
-      isInLibrary,
-      isSearching,
-      leaveOutItemsFor,
-      mayDelete,
-      moreColumns,
-      onOpenTitle,
-      open,
-      rows,
-    ],
+      sizeBytes: entry.isFolder
+        ? cache.getQueryData(adminQueries.folderMeasure(entry.path).queryKey)?.sizeBytes
+        : (entry.sizeBytes ?? undefined),
+      changed:
+        entry.modifiedAt === null ? undefined : new Date(entry.modifiedAt).toLocaleDateString(),
+      changedAt: entry.modifiedAt === null ? undefined : Date.parse(entry.modifiedAt),
+      note: isSearching ? (
+        <span className="truncate text-xs text-muted">{shownPath(entry.path)}</span>
+      ) : undefined,
+    }),
+    [cache, isInLibrary, isSearching, shownPath],
   );
 
+  const entries = useMemo(() => rows.map(fileOf), [rows, fileOf]);
+
+  const trail = useMemo(
+    () =>
+      at === null || library === null
+        ? []
+        : trailInLibrary(folder?.path ?? at, library.path, library.name)
+            .filter(
+              (segment) =>
+                root === null || segment.path === root || segment.path.startsWith(`${root}/`),
+            )
+            .map((segment) => ({ value: segment.path, label: segment.label })),
+    [at, folder, library, root],
+  );
+
+  const above = useQueries({
+    queries: (view === 'columns' ? trail.slice(0, -1) : []).map((crumb) =>
+      adminQueries.libraryFolder(crumb.value === '' ? null : crumb.value),
+    ),
+  });
+
+  const levels = trail.slice(0, -1).map((crumb, index) => {
+    const read = above[index];
+
+    return {
+      id: crumb.value,
+      loading: read?.isPending === true,
+      entries: (read?.data?.entries ?? [])
+        .filter((entry) => entry.isFolder || keeps === undefined || keeps(entry))
+        .map(fileOf),
+    };
+  });
+
+  const menuGroupsOf = (entry: LibraryEntry) =>
+    [
+      {
+        items: [
+          ...(entry.isFolder
+            ? [
+                {
+                  id: 'open',
+                  label: say('common.open'),
+                  icon: FolderOpenFilledIcon,
+                  onChoose: () => {
+                    open(entry.path);
+                  },
+                },
+              ]
+            : []),
+          {
+            id: 'rename',
+            label: say('screens.adminArea.filesPanel.rename'),
+            icon: PenLineFilledIcon,
+            onChoose: () => {
+              setRenaming(entry);
+            },
+          },
+          {
+            id: 'move',
+            label: say('common.move'),
+            icon: MoveFilledIcon,
+            onChoose: () => {
+              setMoving([entry]);
+            },
+          },
+        ],
+      },
+      ...(actionsOf?.(entry) ?? []).map((items) => ({ items })),
+      {
+        items: [
+          ...leaveOutItemsFor(entry),
+          ...(mayDelete
+            ? [
+                {
+                  id: 'delete',
+                  label: say('common.delete'),
+                  icon: BinFilledIcon,
+                  isDestructive: true,
+                  onChoose: () => {
+                    setCondemned([entry]);
+                  },
+                },
+              ]
+            : []),
+        ],
+      },
+    ].filter((group) => group.items.length > 0);
+
+  const extraColumns: FileColumn[] = [
+    ...(hidesTitles || at === null
+      ? []
+      : [
+          {
+            id: 'title',
+            header: say('common.title'),
+            size: 176,
+            sortValue: (shown: FileEntry) => byPath.get(shown.id)?.title ?? '',
+            cell: (shown: FileEntry) => {
+              const entry = byPath.get(shown.id);
+              const title = entry?.title;
+              const titleId = entry?.titleId;
+
+              return title === null || title === undefined ? (
+                <span className="text-muted">—</span>
+              ) : titleId === null || titleId === undefined || onOpenTitle === undefined ? (
+                <span className="truncate text-text">{title}</span>
+              ) : (
+                <Button
+                  variant="link"
+                  size="xs"
+                  aria-label={say('common.openTitle', { title })}
+                  className="max-w-full min-w-0 justify-start"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onOpenTitle(titleId);
+                  }}
+                  onDoubleClick={(event) => {
+                    event.stopPropagation();
+                  }}
+                >
+                  <span className="truncate">{title}</span>
+                </Button>
+              );
+            },
+          },
+        ]),
+    ...moreColumns.map((column) => ({
+      id: column.id,
+      header: column.header,
+      size: column.size,
+      cell: (shown: FileEntry) => {
+        const entry = byPath.get(shown.id);
+
+        return entry === undefined ? null : column.cell(entry);
+      },
+    })),
+  ];
+
+  const entriesOf = (ids: readonly string[]) =>
+    ids.flatMap((id) => {
+      const entry = byPath.get(id);
+
+      return entry === undefined ? [] : [entry];
+    });
+
+  const canChange = at !== null || isSearching;
+  const isPending = isSearching ? searched.isPending : asked.isPending;
+
   return (
-    <div className="flex flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--surface-line)] px-4 py-2.5">
-        <Button
-          isIconOnly
-          variant="secondary"
-          size="xs"
-          label={say('common.upAFolder')}
-          disabled={isAtRoot}
-          onClick={() => {
-            open(folder?.parent ?? null);
-          }}
-        >
-          <Icon of={ChevronUpIcon} size={14} />
-        </Button>
-
-        <Breadcrumbs
-          label={say('common.whereYouAre')}
-          crumbs={[
-            ...(root === null ? [{ id: '', label: say('common.libraries') }] : []),
-            ...(at === null ||
-            folder?.path === null ||
-            folder?.path === undefined ||
-            library === null
-              ? []
-              : trailInLibrary(folder.path, library.path, library.name)
-                  .filter(
-                    (segment) =>
-                      root === null || segment.path === root || segment.path.startsWith(`${root}/`),
-                  )
-                  .map((segment) => ({ id: segment.path, label: segment.label }))),
-          ]}
-          onChoose={(id) => {
-            open(id === '' ? null : id);
-          }}
-          className="min-w-0 flex-1 max-sm:basis-[calc(100%-2.5rem)]"
-        />
-
-        {orphanCount > 0 || isOnlyOrphans ? (
-          <Button
-            variant="secondary"
-            size="xs"
-            isActive={isOnlyOrphans}
-            onClick={() => {
-              setIsOnlyOrphans(!isOnlyOrphans);
-            }}
-          >
-            {sayCount('screens.adminArea.filesPanel.count.orphanedFiles', orphanCount)}
-          </Button>
-        ) : null}
-
-        {chosen.length > 1 && (at !== null || isSearching) ? (
-          <SelectionBar
-            count={chosen.length}
-            onClear={() => {
-              setChosenPaths(new Set());
-            }}
-            className="shrink-0"
-          >
-            <Button
-              variant="secondary"
-              size="xs"
-              onClick={() => {
-                setMoving(chosen);
-              }}
-            >
-              <Icon of={MoveFilledIcon} size={14} />
-              {say('screens.adminArea.filesPanel.move')}
-            </Button>
-
-            {mayDelete ? (
-              <Button
-                variant="secondary"
-                size="xs"
-                onClick={() => {
-                  setCondemned(chosen);
-                }}
-              >
-                <Icon of={BinFilledIcon} size={14} />
-                {say('screens.adminArea.filesPanel.delete')}
-              </Button>
-            ) : null}
-          </SelectionBar>
-        ) : null}
-
-        {isInLibrary ? (
-          <span className="flex shrink-0 gap-2">
-            <Button
-              variant="secondary"
-              size="xs"
-              onClick={() => {
-                setIsNamingFolder(true);
-              }}
-            >
-              <Icon of={FolderPlusFilledIcon} size={14} />
-              {say('common.newFolder')}
-            </Button>
-
-            <Button
-              variant="secondary"
-              size="xs"
-              onClick={() => {
-                setIsUploading(true);
-              }}
-            >
-              <Icon of={FileArrowUpFilledIcon} size={14} />
-              {say('screens.adminArea.filesPanel.uploadHere')}
-            </Button>
-          </span>
-        ) : null}
-
-        {search === undefined ? (
-          <TextField
-            label={say('screens.adminArea.filesPanel.findAFileOrFolder')}
-            isLabelHidden
-            type="search"
-            size="sm"
-            placeholder={
-              at === null
-                ? say('screens.adminArea.filesPanel.findInEveryLibrary')
-                : say('screens.adminArea.filesPanel.findInThisFolder')
-            }
-            value={typed}
-            onValueChange={setTyped}
-            className="w-64 max-w-full"
-          />
-        ) : null}
-      </div>
-
-      {(isSearching ? searched.isPending : asked.isPending) ? (
-        <Spinner
-          isCentered
-          size="sm"
-          label={
-            isSearching
-              ? say('screens.adminArea.filesPanel.lookingForFiles')
-              : say('screens.adminArea.filesPanel.readingTheFolder')
-          }
-        />
-      ) : !isSearching && status === 404 ? (
-        <p className="p-5 text-sm text-text-muted">
-          {say('screens.adminArea.filesPanel.thatFolderIsNotThereAny')}
-        </p>
-      ) : !isSearching && status === 403 ? (
-        <p className="p-5 text-sm text-text-muted">
-          {say('error.common.valenceIsNotAllowedToRead')}
-        </p>
-      ) : (isSearching ? searched.isError : asked.isError) ? (
-        <CouldNotRead
-          said={
-            isSearching
-              ? say('common.theSearchCouldNotBeRead')
-              : say('screens.adminArea.filesPanel.theFolderCouldNotBeRead')
-          }
-          isTryingAgain={isSearching ? searched.isFetching : asked.isFetching}
-          onTryAgain={() => {
-            void (isSearching ? searched.refetch() : asked.refetch());
-          }}
-        />
-      ) : (
-        <div className="flex min-h-0 flex-1 max-lg:flex-col">
-          <div className="min-h-0 min-w-0 flex-1">
-            <DataTable
-              height="fills"
-              label={
-                isSearching ? say('screens.adminArea.filesPanel.filesFound') : say('common.files')
+    <div className="flex h-[calc(100dvh-5.5rem)] min-h-[32rem] flex-col [&>section]:flex-1">
+      <FileManager
+        label={say('common.files')}
+        trail={trail}
+        onNavigate={(id) => {
+          open(id === '' ? null : id);
+        }}
+        entries={entries}
+        levels={levels}
+        view={view}
+        onViewChange={setView}
+        loading={isPending}
+        error={
+          isPending ? undefined : !isSearching && status === 404 ? (
+            <ErrorState
+              size="section"
+              title={say('screens.adminArea.filesPanel.thatFolderIsNotThereAny')}
+              detail={say('screens.adminArea.folderView.itMayHaveBeenMovedOrDeleted')}
+            />
+          ) : !isSearching && status === 403 ? (
+            <ErrorState
+              size="section"
+              quiet
+              title={say('error.common.valenceIsNotAllowedToRead')}
+            />
+          ) : (isSearching ? searched.isError : asked.isError) ? (
+            <ErrorState
+              tryAgainLabel={say('common.tryAgain')}
+              size="compact"
+              title={
+                isSearching
+                  ? say('common.theSearchCouldNotBeRead')
+                  : say('screens.adminArea.filesPanel.theFolderCouldNotBeRead')
               }
-              columns={
-                at === null
-                  ? columns.filter(
-                      (column) =>
-                        !['choose', 'size', 'modified', 'title', 'status', 'origin'].includes(
-                          column.id ?? '',
-                        ),
-                    )
-                  : columns
-              }
-              rows={rows}
-              pageSize={50}
-              sorting={place.sorting}
-              onSortingChange={(sorting) => {
-                keepPlace({ sorting, page: 0 });
+              tryingAgain={isSearching ? searched.isFetching : asked.isFetching}
+              onTryAgain={() => {
+                void (isSearching ? searched.refetch() : asked.refetch());
               }}
-              sortsHeldRows
-              page={place.page}
-              onPageChange={(page) => {
-                keepPlace({ page });
-              }}
-              getRowId={(entry) => entry.path}
-              onChooseRow={(entry) => {
-                setChosenPaths(
-                  chosenPaths.size === 1 && chosenPaths.has(entry.path)
-                    ? new Set()
-                    : new Set([entry.path]),
-                );
-              }}
-              emptyMessage={
+            />
+          ) : undefined
+        }
+        empty={
+          isSearching || at === null ? (
+            <EmptyState
+              icon={isSearching ? SearchIcon : HardDriveIcon}
+              size="compact"
+              className="m-auto"
+              title={
                 isSearching
                   ? say('screens.adminArea.filesPanel.nothingHereIsCalledThat')
-                  : at === null
-                    ? say('common.thereAreNoLibrariesYet')
-                    : say('screens.adminArea.filesPanel.thisFolderIsEmpty')
+                  : say('common.thereAreNoLibrariesYet')
               }
             />
-          </div>
+          ) : undefined
+        }
+        columns={extraColumns}
+        selected={chosen.map((entry) => entry.path)}
+        onSelectedChange={(ids) => {
+          setChosenPaths(new Set(ids));
+        }}
+        onOpen={(shown) => {
+          const titleId = byPath.get(shown.id)?.titleId;
 
+          if (titleId !== null && titleId !== undefined) {
+            onOpenTitle?.(titleId);
+          }
+        }}
+        menuOf={
+          canChange
+            ? (shown) => {
+                const entry = byPath.get(shown.id);
+
+                return entry === undefined ? null : (
+                  <GroupedMenuItems groups={menuGroupsOf(entry)} />
+                );
+              }
+            : undefined
+        }
+        inspect={(picked) => (
           <FileDetails
             kind={library?.kind ?? null}
             where={
@@ -741,23 +557,138 @@ const FolderView = ({
                     holds: rows.length,
                   }
             }
-            selected={chosen}
+            selected={entriesOf(picked.map((one) => one.id))}
             {...(onOpenTitle === undefined ? {} : { onOpenTitle })}
             shownPath={shownPath}
             onClear={() => {
               setChosenPaths(new Set());
             }}
           />
-        </div>
-      )}
+        )}
+        {...(search === undefined
+          ? {
+              search: typed,
+              onSearchChange: setTyped,
+            }
+          : {})}
+        places={
+          root === null
+            ? libraries.map((one) => ({
+                id: one.path,
+                label: one.name,
+                icon: libraryLookOf(one.kind, one.flavour).icon,
+              }))
+            : undefined
+        }
+        onMove={
+          canChange
+            ? (ids, into) => {
+                void changeEach(entriesOf(ids), { kind: 'move', into }, (name) =>
+                  say('screens.adminArea.filesPanel.movedName', { name }),
+                ).then((left) => {
+                  setChosenPaths(new Set(left.map((entry) => entry.path)));
+                });
+              }
+            : undefined
+        }
+        onDropFiles={
+          isInLibrary
+            ? (files, into) => {
+                const holding = libraryHolding(into, libraries);
 
-      {(isSearching ? searched.data?.isTruncated : folder?.isTruncated) === true ? (
-        <p className="px-5 pb-4 text-xs text-text-muted">
-          {isSearching
-            ? say('screens.adminArea.filesPanel.showingTheNearestMatchesOpenA')
-            : say('screens.adminArea.filesPanel.showingTheFirst2000Things')}
-        </p>
-      ) : null}
+                if (holding === null) {
+                  return;
+                }
+
+                setUploadInto(into.slice(holding.path.length).replace(/^[\\/]+/, ''));
+                setDropped(files);
+                setIsUploading(true);
+              }
+            : undefined
+        }
+        actions={
+          <>
+            {orphanCount > 0 || isOnlyOrphans ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                pressed={isOnlyOrphans}
+                onClick={() => {
+                  setIsOnlyOrphans(!isOnlyOrphans);
+                }}
+              >
+                {sayCount('screens.adminArea.filesPanel.count.orphanedFiles', orphanCount)}
+              </Button>
+            ) : null}
+            {isInLibrary ? (
+              <>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon={FolderPlusFilledIcon}
+                  onClick={() => {
+                    setIsNamingFolder(true);
+                  }}
+                >
+                  {say('common.newFolder')}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon={FileArrowUpFilledIcon}
+                  onClick={() => {
+                    setUploadInto(inLibrary);
+                    setDropped(undefined);
+                    setIsUploading(true);
+                  }}
+                >
+                  {say('screens.adminArea.filesPanel.uploadHere')}
+                </Button>
+              </>
+            ) : null}
+          </>
+        }
+        selectionActions={
+          canChange
+            ? (picked) => (
+                <>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    icon={MoveFilledIcon}
+                    onClick={() => {
+                      setMoving(entriesOf(picked.map((one) => one.id)));
+                    }}
+                  >
+                    {say('common.move')}
+                  </Button>
+                  {mayDelete ? (
+                    <Button
+                      variant="secondary-danger"
+                      size="sm"
+                      icon={BinFilledIcon}
+                      onClick={() => {
+                        setCondemned(entriesOf(picked.map((one) => one.id)));
+                      }}
+                    >
+                      {say('common.delete')}
+                    </Button>
+                  ) : null}
+                </>
+              )
+            : undefined
+        }
+        footer={
+          (isSearching ? searched.data?.isTruncated : folder?.isTruncated) === true ? (
+            <p className="text-xs text-muted">
+              {isSearching
+                ? say('screens.adminArea.filesPanel.showingTheNearestMatchesOpenA')
+                : say('screens.adminArea.filesPanel.showingTheFirst2000Things')}
+            </p>
+          ) : undefined
+        }
+        labels={labelsOf()}
+      />
 
       <LeaveOutDialog
         target={leaving}
@@ -851,8 +782,8 @@ const FolderView = ({
         }}
       />
 
-      <ConfirmDialog
-        isOpen={condemned !== null}
+      <AlertDialog
+        open={condemned !== null}
         title={
           condemned === null
             ? say('screens.adminArea.filesPanel.deleteThis')
@@ -869,10 +800,12 @@ const FolderView = ({
             : say('screens.adminArea.filesPanel.theFileIsDeletedFromThe')
         }
         confirmLabel={say('common.delete')}
-        isDestructive
-        isBusy={isDeleting}
-        onClose={() => {
-          setCondemned(null);
+        destructive
+        busy={isDeleting}
+        onOpenChange={(open) => {
+          if (!open) {
+            setCondemned(null);
+          }
         }}
         onConfirm={() => {
           if (condemned === null) {
@@ -893,9 +826,11 @@ const FolderView = ({
 
       <UploadMediaDialog
         library={isUploading ? library : null}
-        folder={inLibrary}
+        folder={uploadInto}
+        dropped={dropped}
         onClose={() => {
           setIsUploading(false);
+          setDropped(undefined);
         }}
         onUploaded={(uploaded) => {
           onScan(uploaded.id);

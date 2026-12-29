@@ -4916,6 +4916,7 @@ const ENGLISH = {
   'screens.adminArea.correctionPicker.itWillSayWhatItsFiles':
     'It will use the details from its files after the next scan.',
   'screens.adminArea.correctionPicker.useWhatTheFilesSay': 'Use metadata from files',
+  'screens.adminArea.coverCarousel.browseName': 'Browse {name}',
   'screens.adminArea.customHeadersCard.addHeader': 'Add header',
   'screens.adminArea.customHeadersCard.aNameIsLettersNumbersAndDashes':
     'A name is letters, numbers and dashes, and can’t be one Valence sets itself, such as Content-Type. Neither part can hold a line break.',
@@ -5349,12 +5350,18 @@ const ENGLISH = {
   'screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy':
     'Shares its space with another copy',
   'screens.adminArea.fileDetails.together': 'Together',
+  'screens.adminArea.fileManager.asColumns': 'Columns',
+  'screens.adminArea.fileManager.asGrid': 'Grid',
+  'screens.adminArea.fileManager.asList': 'List',
+  'screens.adminArea.fileManager.dropToUploadHere': 'Drop to upload here',
+  'screens.adminArea.fileManager.goForward': 'Forward',
+  'screens.adminArea.fileManager.nothingHasBeenPutHereYet': 'Nothing has been put here yet.',
+  'screens.adminArea.fileManager.viewAs': 'View as',
   'screens.adminArea.filesPanel.changed': 'Changed',
   'screens.adminArea.filesPanel.chooseEverythingHere': 'Choose everything here',
   'screens.adminArea.filesPanel.chooseName': 'Choose {name}',
   'screens.adminArea.filesPanel.count.orphanedFiles.one': '{count} orphaned file',
   'screens.adminArea.filesPanel.count.orphanedFiles.other': '{count} orphaned files',
-  'screens.adminArea.filesPanel.delete': 'Delete…',
   'screens.adminArea.filesPanel.deleteThis': 'Delete this?',
   'screens.adminArea.filesPanel.filesFound': 'Files found',
   'screens.adminArea.filesPanel.findAFileOrFolder': 'Search files and folders',
@@ -5363,7 +5370,6 @@ const ENGLISH = {
   'screens.adminArea.filesPanel.inTheCatalogue': 'In the catalogue',
   'screens.adminArea.filesPanel.lookingForFiles': 'Searching for files',
   'screens.adminArea.filesPanel.madeTheFolderName': 'Created folder {name}.',
-  'screens.adminArea.filesPanel.move': 'Move…',
   'screens.adminArea.filesPanel.movedName': 'Moved {name}.',
   'screens.adminArea.filesPanel.nothingHereIsCalledThat': 'No files or folders match that name.',
   'screens.adminArea.filesPanel.notInLibrary': 'Not in library',
@@ -5414,7 +5420,6 @@ const ENGLISH = {
   'screens.adminArea.fixMatchDialog.tryWithoutTheYear': 'Try without the year',
   'screens.adminArea.folderBrowser.anime': 'anime',
   'screens.adminArea.folderBrowser.cancelTheNewFolder': 'Cancel new folder',
-  'screens.adminArea.folderBrowser.chooseAPlaceToStart': 'Choose a starting location',
   'screens.adminArea.folderBrowser.findAFolder': 'Search folders',
   'screens.adminArea.folderBrowser.findAFolderInHereOr': 'Search this folder, or enter a path',
   'screens.adminArea.folderBrowser.findAFolderOrTypeA': 'Search folders, or enter a path',
@@ -5426,6 +5431,7 @@ const ENGLISH = {
   'screens.adminArea.folderBrowser.madeTheFolderNewName': 'Created folder {newName}.',
   'screens.adminArea.folderBrowser.noFolderHereIsCalledThat': 'No folders match that name.',
   'screens.adminArea.folderBrowser.noFoldersInHere': 'This folder has no subfolders.',
+  'screens.adminArea.folderBrowser.openAFolderToUseIt': 'Open a folder to use it.',
   'screens.adminArea.folderBrowser.readingTheFolders': 'Loading folders',
   'screens.adminArea.folderBrowser.showingTheFirstFolders.one': 'Showing the first {count} folder.',
   'screens.adminArea.folderBrowser.showingTheFirstFolders.other':
@@ -5443,6 +5449,8 @@ const ENGLISH = {
   'screens.adminArea.folderView.from': 'Came from',
   'screens.adminArea.folderView.inAFolderScansSkip':
     'It’s in a folder scans skip, such as one of extras or metadata.',
+  'screens.adminArea.folderView.itMayHaveBeenMovedOrDeleted':
+    'It may have been moved or deleted on the server.',
   'screens.adminArea.folderView.itsVideoIsGone': 'Its video is gone',
   'screens.adminArea.folderView.looksLikeASample': 'It looks like a sample, which scans skip.',
   'screens.adminArea.folderView.notAVideo': 'Not a video',
@@ -5556,6 +5564,7 @@ const ENGLISH = {
     'Any Torznab or Newznab indexer: a usenet indexer, a tracker, or a feed from Jackett or Prowlarr.',
   'screens.adminArea.indexerDialog.captcha': 'Captcha',
   'screens.adminArea.indexerDialog.charactersInThePicture': 'Captcha text',
+  'screens.adminArea.indexerDialog.customAddress': 'Custom address',
   'screens.adminArea.indexerDialog.followTheTracker': 'Follow tracker rules',
   'screens.adminArea.indexerDialog.howLongToWaitForAn': 'How long to wait for a response.',
   'screens.adminArea.indexerDialog.itAnsweredAndCanSearchByWords':
@@ -5591,6 +5600,8 @@ const ENGLISH = {
     'The indexer’s URL, or the Torznab feed URL from Jackett or Prowlarr.',
   'screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas':
     'The secret key on your Anna’s Archive account page. Searching works best signed in, and downloading needs a membership.',
+  'screens.adminArea.indexerDialog.theSitesAddressWhenItIsNotListed':
+    "The site's address, for a mirror or a new domain its definition doesn't list yet.",
   'screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger':
     'This indexer’s definition is no longer in the catalogue.',
   'screens.adminArea.indexerDialog.timeoutSeconds': 'Timeout (seconds)',
@@ -5712,8 +5723,6 @@ const ENGLISH = {
   'screens.adminArea.libraryLockRow.lockIt': 'Lock it',
   'screens.adminArea.libraryLockRow.locksAgainAfter': 'Locks again after',
   'screens.adminArea.libraryLockRow.newSecret': 'New password or PIN',
-  'screens.adminArea.libraryLockRow.setALock': 'Set a lock',
-  'screens.adminArea.libraryLockRow.takeTheLockAway': 'Take the lock away',
   'screens.adminArea.libraryLockRow.unlockedForGood': 'Lock taken away.',
   'screens.adminArea.libraryPicker.chosenOfCount': '{chosen} of {count} chosen',
   'screens.adminArea.libraryPicker.selectAll': 'Select all',
@@ -6064,7 +6073,7 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.readNameCountChannels': 'Read {count} channels from {name}.',
   'screens.adminArea.liveTvPanel.removeThisSource': 'Remove this source?',
   'screens.adminArea.liveTvPanel.samsungTvPlusGuide': 'Samsung TV Plus guide',
-  'screens.adminArea.liveTvPanel.scanNow': 'Scan now',
+  'screens.adminArea.liveTvPanel.scanNow': 'Rescan',
   'screens.adminArea.liveTvPanel.signedInAsUsername': 'Signed in as {username}',
   'screens.adminArea.liveTvPanel.streamAddress': 'Stream address',
   'screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou':
@@ -7338,6 +7347,7 @@ const ENGLISH = {
   'screens.adminArea.statisticsRangeChoice.last90Days': 'Last 90 days',
   'screens.adminArea.statisticsRangeChoice.lastYear': 'Last year',
   'screens.adminArea.statStrip.aboutLabel': 'About {label}',
+  'screens.adminArea.statStrip.ofTotal': '/ {total}',
   'screens.adminArea.statStrip.recentLabel': 'Recent {label} readings',
   'screens.adminArea.stoppedThatStream': 'Stopped that stream.',
   'screens.adminArea.stoppedTheReEncode': 'Stopped the re-encode.',
@@ -10055,6 +10065,8 @@ const ENGLISH = {
   'screens.reencodeDialog.compressTheLosslessAudioToo': 'Compress the lossless audio too',
   'screens.reencodeDialog.costsDiskAndBuysAHousehold':
     'Uses more disk space, but the server won’t need to transcode these files during playback.',
+  'screens.reencodeDialog.count.reEncode.one': 'Re-encode {count}',
+  'screens.reencodeDialog.count.reEncode.other': 'Re-encode {count}',
   'screens.reencodeDialog.eachOriginalIsKeptUntilYou':
     'Originals aren’t deleted until you’ve watched each encode and confirmed it, and rejecting one restores the original in one step. Once you confirm, anything the encoder discarded is lost for good.',
   'screens.reencodeDialog.everyEncodeWaitingToBeJudged':
@@ -10566,6 +10578,7 @@ const ENGLISH = {
   'screens.status.doneWithIssuesFilter': 'Done with issues',
   'screens.streamStats.planAxis.burnIn': 'burn in',
   'screens.streamStats.statsSummary.atAGlance': 'At a glance',
+  'screens.tagsField.addWord': 'Add “{word}”',
   'screens.televisionHandoff.askForAnotherCode': 'Get a new code',
   'screens.televisionHandoff.askingForACode': 'Getting a code',
   'screens.televisionHandoff.nobodyShouldHaveToSpellA':

@@ -47,7 +47,7 @@ describe('ShelfTable', () => {
     );
 
     await user.click(screen.getByRole('button', { name: 'Actions for Blue' }));
-    await user.click(screen.getByRole('menuitem', { name: /Wrong match/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Wrong match/ }));
 
     expect(onCorrect).toHaveBeenCalled();
   });

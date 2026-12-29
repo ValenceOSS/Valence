@@ -1,13 +1,16 @@
 import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { notify } from '@ValenceUI/notify';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceUI/Form';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { RefuseFormSchema } from './RefuseFormSchema';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { refuseMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
 import type { RefuseRequestDialogProps } from './RefuseRequestDialog.types';
 import { say } from '@ValenceI18n/say';
@@ -56,9 +59,7 @@ const RefuseRequestDialog = ({
       return refusal?.message ?? say('screens.adminArea.refuseRequestDialog.itCouldNotBeRefused');
     }
 
-    notify.worked(
-      say('screens.adminArea.refuseRequestDialog.refusedTitle', { title: request.title }),
-    );
+    worked(say('screens.adminArea.refuseRequestDialog.refusedTitle', { title: request.title }));
     reset({ reason: '' });
     onRefused(value);
     onClose();
@@ -67,19 +68,31 @@ const RefuseRequestDialog = ({
   });
 
   return (
-    <DialogCompanion label={title} isOpen={request !== null} onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={say('screens.adminArea.refuseRequestDialog.nothingIsFetchedForItIt')}
-      />
+    <Dialog
+      label={title}
+      open={request !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader compact close closeLabel={say('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {say('screens.adminArea.refuseRequestDialog.nothingIsFetchedForItIt')}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <Form label={title} onSubmit={form.submit} isDialog>
+      <Form
+        aria-label={title}
+        onSubmit={form.submit}
+        noValidate
+        className="flex min-h-0 max-w-none flex-1 flex-col"
+      >
         <DialogContent>
-          <TextField
+          <Field
             label={say('common.why')}
-            {...form.text('reason')}
-            placeholder={say('screens.adminArea.refuseRequestDialog.optional')}
             description={
               isMany
                 ? say('screens.adminArea.refuseRequestDialog.shownToEverybodyWhoRequestedOne')
@@ -89,21 +102,27 @@ const RefuseRequestDialog = ({
                       name: nameOfAskerFor(request.requestedBy, null),
                     })
             }
-          />
+            error={form.text('reason').error}
+          >
+            <Input
+              {...form.text('reason')}
+              placeholder={say('screens.adminArea.refuseRequestDialog.optional')}
+            />
+          </Field>
         </DialogContent>
 
         <DialogFooter
-          note={form.problem}
-          dismiss={{ onChoose: onClose }}
+          note={form.problem ?? undefined}
+          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
           confirm={{
             label: say('common.refuse'),
-            isSubmit: true,
-            isLoading: form.isSubmitting,
-            isDestructive: true,
+            submit: true,
+            loading: form.isSubmitting,
+            destructive: true,
           }}
         />
       </Form>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

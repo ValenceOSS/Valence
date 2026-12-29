@@ -1,5 +1,5 @@
 import { Headphones as HeadphonesIcon } from '@keyline-icons/react/fill';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { describeLength } from '@ValenceClient/books/describeLength';
 import { whereFilesAre } from '@ValenceClient/books/whereFilesAre';
@@ -36,14 +36,14 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: Re
 
   return (
     <div className="flex flex-col gap-5">
-      <ProgressBar
+      <Progress
         label={say('screens.adminArea.audiobookMatchDialog.reviewDetail')}
         value={at}
         max={of}
-        isFull
-        isThin
-        readout={
-          <span className="text-xs whitespace-nowrap text-text-muted tabular-nums">
+        full
+        thin
+        detail={
+          <span className="text-xs whitespace-nowrap text-muted tabular-nums">
             {say('common.doneOfTotal', { done: at.toLocaleString(), total: of.toLocaleString() })}
           </span>
         }
@@ -62,16 +62,16 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: Re
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className="truncate text-base font-medium text-text">{book.title}</span>
           {about.length === 0 ? null : (
-            <span className="truncate text-sm text-text-muted">{about.join(' · ')}</span>
+            <span className="truncate text-sm text-muted">{about.join(' · ')}</span>
           )}
           {where.length === 0 ? null : (
-            <span className="break-all text-xs text-text-muted">{where.join(' · ')}</span>
+            <span className="break-all text-xs text-muted">{where.join(' · ')}</span>
           )}
         </span>
       </div>
 
       {candidates.length === 0 ? (
-        <p className="text-sm text-text-muted">
+        <p className="text-sm text-muted">
           {say('screens.adminArea.audiobookMatchDialog.nothingForThisOne')}
         </p>
       ) : (

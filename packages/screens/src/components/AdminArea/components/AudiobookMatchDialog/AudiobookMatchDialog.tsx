@@ -6,20 +6,21 @@ import {
   Headphones as HeadphonesIcon,
   Layers as LayersIcon,
   Search as SearchIcon,
-  X as XIcon,
 } from '@keyline-icons/react/fill';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Form } from '@ValenceUI/Form';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
+import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
+import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import {
   applyAudiobookMatch,
   previewAudiobookMatch,
@@ -31,7 +32,7 @@ import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { RecordingCompare } from './components/RecordingCompare/RecordingCompare';
 import { RecordingList } from './components/RecordingList/RecordingList';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
 import type {
   AudiobookField,
   AudiobookMatch,
@@ -274,31 +275,30 @@ const AudiobookMatchDialog = ({
   return (
     <Dialog
       label={book?.title ?? ''}
-      isOpen={book !== null}
-      onClose={close}
+      open={book !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
       holdsOutsideClicks={isSaving}
       {...(step === 'compare' ? { size: 'stage' as const } : {})}
     >
-      <DialogTitle
-        size="compact"
-        title={book?.title ?? ''}
-        detail={
-          step === 'search' && place !== undefined
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{book?.title ?? ''}</DialogTitle>
+        <DialogSubtitle>
+          {step === 'search' && place !== undefined
             ? place.id === 'all'
               ? say('screens.adminArea.audiobookMatchDialog.searchingEverySource')
               : say('screens.requestDetailDialog.requestHistoryTab.searchingName', {
                   name: place.label(),
                 })
-            : say('screens.adminArea.audiobookMatchDialog.chooseTheRecording')
-        }
-      >
-        <Button isIconOnly variant="ghost" size="sm" label={say('common.close')} onClick={close}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+            : say('screens.adminArea.audiobookMatchDialog.chooseTheRecording')}
+        </DialogSubtitle>
+      </DialogHeader>
 
       <Form
-        label={book?.title ?? ''}
+        aria-label={book?.title ?? ''}
         onSubmit={(event) => {
           event.preventDefault();
 
@@ -308,7 +308,8 @@ const AudiobookMatchDialog = ({
             apply();
           }
         }}
-        isDialog
+        noValidate
+        className="flex min-h-0 max-w-none flex-1 flex-col"
       >
         <DialogContent>
           <AnimatedHeight>
@@ -349,23 +350,22 @@ const AudiobookMatchDialog = ({
                 ) : step === 'search' ? (
                   <>
                     <div className="flex items-center gap-2">
-                      <TextField
-                        label={say('common.search')}
-                        isLabelHidden
-                        type="search"
-                        placeholder={say('screens.adminArea.audiobookMatchDialog.searchWords')}
-                        icon={<Icon of={SearchIcon} size={15} tone="muted" />}
-                        value={words}
-                        onValueChange={setWords}
-                        className="min-w-0 flex-1"
-                      />
-                      <Button type="submit" variant="secondary" isLoading={isSearching}>
+                      <Field label={say('common.search')} hideLabel className="min-w-0 flex-1">
+                        <Input
+                          type="search"
+                          placeholder={say('screens.adminArea.audiobookMatchDialog.searchWords')}
+                          icon={SearchIcon}
+                          value={words}
+                          onValueChange={setWords}
+                        />
+                      </Field>
+                      <Button type="submit" variant="secondary" loading={isSearching}>
                         {say('common.search')}
                       </Button>
                     </div>
 
                     {isSearching && found === null ? (
-                      <Spinner isCentered size="sm" label={say('common.search')} />
+                      <Spinner center="area" size="sm" label={say('common.search')} />
                     ) : found !== null && found.matches.length === 0 ? (
                       <div className="flex flex-col gap-2">
                         <RecordingList
@@ -374,7 +374,7 @@ const AudiobookMatchDialog = ({
                           files={found.files}
                           onChoose={choose}
                         />
-                        <p className="text-sm text-text-muted">
+                        <p className="text-sm text-muted">
                           {say('screens.adminArea.audiobookMatchDialog.noRecordings')}
                         </p>
                       </div>
@@ -416,26 +416,26 @@ const AudiobookMatchDialog = ({
         </DialogContent>
 
         <DialogFooter
-          note={problem}
+          note={problem ?? undefined}
           {...(step === 'where'
             ? isMatched
               ? {
                   dismiss: {
                     label: say('screens.adminArea.correctionPicker.useWhatTheFilesSay'),
                     onChoose: unmatch,
-                    isDisabled: isSaving,
+                    disabled: isSaving,
                   },
                 }
               : {}
             : step === 'search'
               ? { dismiss: { label: say('common.back'), onChoose: back } }
               : {
-                  dismiss: { label: say('common.back'), onChoose: back, isDisabled: isSaving },
+                  dismiss: { label: say('common.back'), onChoose: back, disabled: isSaving },
                   confirm: {
                     label: say('screens.adminArea.fixMatchDialog.apply'),
-                    isSubmit: true,
-                    isLoading: isSaving,
-                    isDisabled: taken.size === 0,
+                    submit: true,
+                    loading: isSaving,
+                    disabled: taken.size === 0,
                   },
                 })}
         />

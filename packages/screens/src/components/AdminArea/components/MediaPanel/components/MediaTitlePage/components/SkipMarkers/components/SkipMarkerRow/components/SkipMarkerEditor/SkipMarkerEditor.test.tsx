@@ -60,8 +60,8 @@ describe('SkipMarkerEditor', () => {
       ],
     });
 
-    await user.click(screen.getByRole('button', { name: 'Fill from a chapter' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Opening, 1:35 to 3:05.5' }));
+    await user.click(screen.getByRole('combobox', { name: 'Fill from a chapter' }));
+    await user.click(await screen.findByRole('option', { name: 'Opening, 1:35 to 3:05.5' }));
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(onSave).toHaveBeenCalledWith({ startSeconds: 95, endSeconds: 185.5 }, false);

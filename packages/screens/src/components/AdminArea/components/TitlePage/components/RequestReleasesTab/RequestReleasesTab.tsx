@@ -1,13 +1,14 @@
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { notify } from '@ValenceUI/notify';
 import { useCallback, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
-import { FilterMenu } from '@ValenceUI/FilterMenu';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { FilterMenu } from '@ValenceLabs/core/components/FilterMenu/FilterMenu';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { pickMediaRelease } from '@ValenceClient/requests/fetchMediaRequests';
 import { ReleasePickTable } from '@ValenceScreens/components/AdminArea/components/ReleasePickTable/ReleasePickTable';
@@ -63,7 +64,7 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
             return;
           }
 
-          notify.worked(say('screens.requestDetailDialog.requestReleasesTab.fetchingThatRelease'));
+          worked(say('screens.requestDetailDialog.requestReleasesTab.fetchingThatRelease'));
           onPicked(value);
         })
         .finally(() => {
@@ -77,9 +78,11 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
 
   if (found.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.requestDetailDialog.requestReleasesTab.theReleasesCouldNotBeRead')}
-        isTryingAgain={found.isFetching}
+      <ErrorState
+        tryAgainLabel={say('common.tryAgain')}
+        size="compact"
+        title={say('screens.requestDetailDialog.requestReleasesTab.theReleasesCouldNotBeRead')}
+        tryingAgain={found.isFetching}
         onTryAgain={() => {
           void found.refetch();
         }}
@@ -99,14 +102,17 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
           setTyped(asked === '' ? null : asked);
         }}
       >
-        <TextField
+        <Field
           label={say('screens.adminArea.releaseSearchPanel.searchFor')}
-          type="search"
-          value={typing}
-          onValueChange={setTyping}
-          placeholder={say('screens.requestDetailDialog.requestReleasesTab.typeYourOwnSearch')}
           className="min-w-0 flex-1"
-        />
+        >
+          <Input
+            type="search"
+            value={typing}
+            onValueChange={setTyping}
+            placeholder={say('screens.requestDetailDialog.requestReleasesTab.typeYourOwnSearch')}
+          />
+        </Field>
         <Button type="submit" variant="secondary" size="sm">
           {say('common.search')}
         </Button>
@@ -125,7 +131,7 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
       </form>
 
       {problem === null ? null : (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm text-error">
           {problem}
         </p>
       )}
@@ -137,7 +143,7 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
           ) : (
             <FilterMenu
               label={say('common.indexers')}
-              hasLabel
+              showsWords
               groups={[{ name: say('common.indexers'), options: offered }]}
               selected={new Set(chosenIndexers ?? offered.map((option) => option.id))}
               onChange={(next) => {
@@ -166,7 +172,7 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
       )}
 
       {found.data === undefined || sorted === null ? (
-        <Spinner isCentered label={say('common.askingEveryIndexer')} size="sm" />
+        <Spinner center="area" label={say('common.askingEveryIndexer')} size="sm" />
       ) : (
         <ReleasePickTable
           isHereAlready={

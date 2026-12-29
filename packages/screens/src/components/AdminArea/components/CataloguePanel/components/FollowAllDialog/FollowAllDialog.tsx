@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { titlesToFollow } from '@ValenceClient/requests/titlesToFollow';
 import { followEveryTitle } from '@ValenceClient/requests/followEveryTitle';
 import { countStillWanted } from '@ValenceClient/requests/countStillWanted';
@@ -24,7 +25,7 @@ const COUNTED: Readonly<Record<CatalogueEntry['kind'], CountedKey | null>> = {
   bookSeries: null,
 };
 
-const LIST = 'divide-y divide-[var(--surface-line)] rounded-xl border border-[var(--surface-line)]';
+const LIST = 'divide-y divide-line rounded-xl border border-line';
 
 const ROW = 'flex items-center justify-between gap-6 px-4 py-3';
 
@@ -128,8 +129,19 @@ const FollowAllDialog = ({
     ];
 
     return (
-      <Dialog label={title} isOpen={isOpen} onClose={close} className="sm:w-[min(30rem,92vw)]">
-        <DialogTitle title={title} />
+      <Dialog
+        label={title}
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            close();
+          }
+        }}
+        className="sm:w-[min(30rem,92vw)]"
+      >
+        <DialogHeader close closeLabel={say('common.close')}>
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
 
         <DialogContent>
           <div className="flex flex-col gap-4 text-sm">
@@ -137,12 +149,12 @@ const FollowAllDialog = ({
               {rows.map(({ key, count }) => (
                 <li key={key} className={ROW}>
                   <span className="text-text">{say(key)}</span>
-                  <span className="tabular-nums text-text-muted">{count}</span>
+                  <span className="tabular-nums text-muted">{count}</span>
                 </li>
               ))}
             </ul>
 
-            <p className="text-text-muted">
+            <p className="text-muted">
               {say('screens.adminArea.cataloguePanel.followAllDialog.searchedForOnTheSchedule')}
             </p>
           </div>
@@ -160,22 +172,31 @@ const FollowAllDialog = ({
   });
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={close} className="sm:w-[min(30rem,92vw)]">
-      <DialogTitle title={title} />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+      className="sm:w-[min(30rem,92vw)]"
+    >
+      <DialogHeader close closeLabel={say('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
       <DialogContent>
         {following !== null ? (
-          <ProgressBar
-            isFull
+          <Progress
+            full
             label={progress}
-            readout={
-              <span className="shrink-0 text-sm tabular-nums text-text-muted">{progress}</span>
-            }
+            detail={<span className="shrink-0 text-sm tabular-nums text-muted">{progress}</span>}
             value={done}
             max={Math.max(following.length, 1)}
           />
         ) : titles.length === 0 ? (
-          <p className="text-sm text-text-muted">
+          <p className="text-sm text-muted">
             {say('screens.adminArea.cataloguePanel.followAllDialog.nothingToFollow')}
           </p>
         ) : (
@@ -184,7 +205,7 @@ const FollowAllDialog = ({
               {byLibrary.map(({ library, counts }) => (
                 <li key={library.id} className={ROW}>
                   <span className="min-w-0 truncate font-medium text-text">{library.name}</span>
-                  <span className="flex shrink-0 flex-wrap justify-end gap-x-3 tabular-nums text-text-muted">
+                  <span className="flex shrink-0 flex-wrap justify-end gap-x-3 tabular-nums text-muted">
                     {counts.map((count) => (
                       <span key={count}>{count}</span>
                     ))}
@@ -193,7 +214,7 @@ const FollowAllDialog = ({
               ))}
             </ul>
 
-            <div className="flex flex-col gap-2 text-text-muted">
+            <div className="flex flex-col gap-2 text-muted">
               <p>{say('screens.adminArea.cataloguePanel.followAllDialog.whatIsFetched')}</p>
               <p>{say('screens.adminArea.cataloguePanel.followAllDialog.nobodyIsNotified')}</p>
               {elsewhere === 0 ? null : (
@@ -211,7 +232,7 @@ const FollowAllDialog = ({
 
       {following === null ? (
         <DialogFooter
-          dismiss={{ onChoose: close }}
+          dismiss={{ label: say('common.cancel'), onChoose: close }}
           {...(titles.length === 0
             ? {}
             : {
@@ -229,7 +250,7 @@ const FollowAllDialog = ({
           dismiss={{
             label: say('common.stop'),
             onChoose: close,
-            isDisabled: isStopping,
+            disabled: isStopping,
           }}
         />
       )}

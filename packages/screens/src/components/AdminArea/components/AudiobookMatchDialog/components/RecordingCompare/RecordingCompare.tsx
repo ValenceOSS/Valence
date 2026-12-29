@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Switch } from '@ValenceUI/Switch';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { AUDIOBOOK_SOURCE_NAMES } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AUDIOBOOK_SOURCE_NAMES';
 import { CoverCarousel } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/CoverCarousel/CoverCarousel';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { AudiobookField, AudiobookMatchRow } from '@ValenceContracts/schemas/AudiobookMatch';
 import type { RecordingCompareProps } from './RecordingCompare.types';
 import { say } from '@ValenceI18n/say';
@@ -106,13 +106,13 @@ const RecordingCompare = ({
         id: 'take',
         header: '',
         enableSorting: false,
-        meta: { shrinks: true },
+        meta: { end: true },
         cell: ({ row }) => (
           <Checkbox
             label={say('screens.adminArea.fixMatchDialog.takeTheNewField', {
               field: LABELS[row.original.field](),
             })}
-            isLabelHidden
+            hideLabel
             checked={taken.has(row.original.field)}
             disabled={row.original.next === null || row.original.next === row.original.current}
             onCheckedChange={(isTaken) => {
@@ -136,7 +136,7 @@ const RecordingCompare = ({
         header: say('screens.adminArea.fixMatchDialog.current'),
         enableSorting: false,
         cell: ({ row }) => (
-          <span className="line-clamp-2 max-w-64 text-sm text-text-muted">
+          <span className="line-clamp-2 max-w-64 text-sm text-muted">
             {row.original.current ?? '—'}
           </span>
         ),
@@ -172,21 +172,21 @@ const RecordingCompare = ({
       />
 
       <span className="flex items-center justify-end gap-2.5">
-        <span aria-hidden className="text-sm text-text-muted">
+        <span aria-hidden className="text-sm text-muted">
           {say('screens.adminArea.fixMatchDialog.showUnchanged')}
         </span>
         <Switch
           label={say('screens.adminArea.fixMatchDialog.showUnchanged')}
-          isLabelHidden
-          isOn={showsUnchanged}
-          onToggle={() => {
+          hideLabel
+          checked={showsUnchanged}
+          onCheckedChange={() => {
             setShowsUnchanged(!showsUnchanged);
           }}
         />
       </span>
 
       {shown.length === 0 ? (
-        <p className="font-body text-sm text-text-muted">
+        <p className="font-body text-sm text-muted">
           {say('screens.adminArea.fixMatchDialog.nothingWouldChange')}
         </p>
       ) : (

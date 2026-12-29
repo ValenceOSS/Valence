@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { scoreOfMatch } from '@ValenceClient/admin/scoreOfMatch';
 import { fetchTitleCandidates } from '@ValenceClient/admin/fetchTitleCandidates';
 import { correctMatch } from '@ValenceClient/library/fetchLibrary';
@@ -127,22 +127,22 @@ const MatchReview = ({ titles, onMatched, onDone }: MatchReviewProps) => {
         <span className="font-body text-sm font-medium text-text">
           {namedWithYear(title.name, title.year)}
         </span>
-        <span className="font-body text-xs tabular-nums text-text-muted">
+        <span className="font-body text-xs tabular-nums text-muted">
           {say('screens.adminArea.quickMatch.atOfCount', {
             at: (at + 1).toLocaleString(),
             count: titles.length.toLocaleString(),
           })}
         </span>
       </div>
-      <p className="font-body text-sm text-text-muted">
+      <p className="font-body text-sm text-muted">
         {say('screens.adminArea.quickMatch.chooseWhatItIs')}
       </p>
       {here === undefined ? (
         <Spinner size="sm" label={say('screens.adminArea.quickMatch.lookingNow')} />
       ) : here.kind === 'failed' ? (
-        <p className="font-body text-sm text-danger">{here.problem}</p>
+        <p className="font-body text-sm text-error">{here.problem}</p>
       ) : here.matches.length === 0 ? (
-        <p className="font-body text-sm text-text-muted">
+        <p className="font-body text-sm text-muted">
           {say('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', { query: title.name })}
         </p>
       ) : (
@@ -183,7 +183,7 @@ const MatchReview = ({ titles, onMatched, onDone }: MatchReviewProps) => {
         <Button
           variant="secondary"
           size="sm"
-          isLoading={isAcceptingRest}
+          loading={isAcceptingRest}
           onClick={() => {
             void acceptRest();
           }}

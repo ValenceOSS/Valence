@@ -400,7 +400,6 @@ const AdminPage = () => {
             mediaView: 'folders',
             ...(path === null ? {} : { folder: path }),
           },
-          replace: true,
         });
       }}
       onJobChange={(next) => {

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { failed as toastFailed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft as ChevronLeftIcon } from '@keyline-icons/react';
 import {
@@ -9,13 +11,10 @@ import {
   Search as SearchFilledIcon,
   SearchList as SearchListFilledIcon,
 } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { qualityStepOf } from '@ValenceCore/functions/qualityStepOf';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
@@ -42,7 +41,7 @@ import { seasonsOfTitle } from '@ValenceClient/requests/seasonsOfTitle';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
 import { nameSearchScope } from '@ValenceClient/requests/nameSearchScope';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { ApproveRequestDialog } from '@ValenceScreens/components/AdminArea/components/ApproveRequestDialog/ApproveRequestDialog';
 import { RefuseRequestDialog } from '@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseRequestDialog';
 import { RequestBlocklistTab } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestBlocklistTab/RequestBlocklistTab';
@@ -76,7 +75,10 @@ import type {
   RequestItem,
   SearchScope,
 } from '@ValenceContracts/schemas/MediaRequest';
-import type { ActionMenuGroup, ActionMenuItem } from '@ValenceUI/ActionMenu.types';
+import type {
+  MenuGroup,
+  MenuChoice,
+} from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 import type { TitleFact } from './components/TitleDetails/TitleDetails.types';
 import type { TitlePageProps } from './TitlePage.types';
 import { say } from '@ValenceI18n/say';
@@ -188,9 +190,9 @@ const TitlePage = ({
     void doing()
       .then(({ refusal }) => {
         if (refusal === null) {
-          notify.worked(done);
+          worked(done);
         } else {
-          notify.failed(refusal.message === '' ? failed : refusal.message);
+          toastFailed(refusal.message === '' ? failed : refusal.message);
         }
       })
       .then(reread)
@@ -211,13 +213,15 @@ const TitlePage = ({
       : [];
 
   if (catalogue.isPending) {
-    return <Spinner isCentered size="sm" label={say('screens.adminArea.cataloguePanel.reading')} />;
+    return (
+      <Spinner center="area" size="sm" label={say('screens.adminArea.cataloguePanel.reading')} />
+    );
   }
 
   if (entry === null) {
     return (
       <div className="flex flex-col items-center gap-3 py-16 text-center">
-        <p className="text-sm text-text-muted">
+        <p className="text-sm text-muted">
           {say('screens.adminArea.titlePage.thatTitleIsNoLongerHere')}
         </p>
         <Button variant="secondary" size="sm" onClick={onBack}>
@@ -321,14 +325,12 @@ const TitlePage = ({
     void stopRequestDownload(request.id, download.downloadId, { next, isDeletingFiles })
       .then(({ refusal }) => {
         if (refusal !== null) {
-          notify.failed(refusal.message);
+          toastFailed(refusal.message);
 
           return;
         }
 
-        notify.worked(
-          say('screens.adminArea.titlePage.stoppedTitle', { title: download.releaseTitle }),
-        );
+        worked(say('screens.adminArea.titlePage.stoppedTitle', { title: download.releaseTitle }));
         setStopping(null);
 
         if (next === 'byHand') {
@@ -351,12 +353,12 @@ const TitlePage = ({
     void removeMediaRequest(request.id, true, isDeletingFiles)
       .then((refusal) => {
         if (refusal !== null) {
-          notify.failed(refusal.message);
+          toastFailed(refusal.message);
 
           return;
         }
 
-        notify.worked(say('screens.adminArea.downloadsPanel.removedTitle', { title: entry.title }));
+        worked(say('screens.adminArea.downloadsPanel.removedTitle', { title: entry.title }));
         setIsRemoving(false);
       })
       .then(reread)
@@ -366,14 +368,14 @@ const TitlePage = ({
   };
 
   const libraryMediaId = entry.mediaId;
-  const artwork: ActionMenuItem[] =
+  const artwork: MenuChoice[] =
     onChooseArtwork === undefined || libraryMediaId === null
       ? []
       : [
           {
             id: 'artwork',
             label: say('common.artwork'),
-            icon: <Icon of={ImageFilledIcon} size={15} />,
+            icon: ImageFilledIcon,
             onChoose: () => {
               onChooseArtwork({
                 mediaId: libraryMediaId,
@@ -385,7 +387,7 @@ const TitlePage = ({
           },
         ];
 
-  const menu: ActionMenuGroup[] =
+  const menu: MenuGroup[] =
     request === null
       ? artwork.length === 0
         ? []
@@ -397,7 +399,7 @@ const TitlePage = ({
                 id: 'edit',
                 label: say('common.edit'),
                 detail: say('screens.adminArea.titlePage.itsQualityLibraryAndSeasons'),
-                icon: <Icon of={PenFilledIcon} size={15} />,
+                icon: PenFilledIcon,
                 onChoose: () => {
                   setIsEditing(true);
                 },
@@ -407,7 +409,7 @@ const TitlePage = ({
                 id: 'fulfil',
                 label: say('screens.adminArea.titlePage.markAsAdded'),
                 detail: say('screens.adminArea.titlePage.sayItIsHereAlready'),
-                icon: <Icon of={CheckFilledIcon} size={15} />,
+                icon: CheckFilledIcon,
                 isDisabled: request.approval !== 'approved' || entry.status === 'library',
                 onChoose: () => {
                   act(
@@ -424,7 +426,7 @@ const TitlePage = ({
               {
                 id: 'remove',
                 label: say('common.forget'),
-                icon: <Icon of={BinFilledIcon} size={15} />,
+                icon: BinFilledIcon,
                 isDestructive: true,
                 onChoose: () => {
                   setIsRemoving(true);
@@ -452,9 +454,9 @@ const TitlePage = ({
     request === null ? (
       askOfEntry(entry) === null ? null : (
         <Button
-          variant="confirm"
+          variant="primary"
           size="md"
-          isLoading={isBusy}
+          loading={isBusy}
           onClick={() => {
             follow();
           }}
@@ -467,9 +469,9 @@ const TitlePage = ({
         {request.approval === 'awaiting' ? (
           <>
             <Button
-              variant="confirm"
+              variant="primary"
               size="md"
-              isLoading={isBusy}
+              loading={isBusy}
               onClick={() => {
                 act(
                   async () => ({ refusal: (await approveMediaRequest(request.id)).refusal }),
@@ -493,9 +495,9 @@ const TitlePage = ({
           </>
         ) : (
           <Button
-            variant="confirm"
+            variant="primary"
             size="md"
-            isLoading={isBusy}
+            loading={isBusy}
             onClick={() => {
               act(
                 async () => ({ refusal: (await retryMediaRequest(request.id)).refusal }),
@@ -503,8 +505,8 @@ const TitlePage = ({
                 failedToSay,
               );
             }}
+            icon={SearchFilledIcon}
           >
-            <Icon of={SearchFilledIcon} size={15} />
             {say('screens.adminArea.titlePage.searchMissing')}
           </Button>
         )}
@@ -516,8 +518,8 @@ const TitlePage = ({
             onClick={() => {
               setSearching({ scope: null });
             }}
+            icon={SearchListFilledIcon}
           >
-            <Icon of={SearchListFilledIcon} size={15} />
             {say('screens.adminArea.titlePage.interactiveSearch')}
           </Button>
         )}
@@ -527,21 +529,18 @@ const TitlePage = ({
           .map((item) => (
             <Button
               key={item.id}
-              variant={item.isDestructive === true ? 'ghost' : 'secondary'}
+              variant={item.isDestructive === true ? 'secondary-danger' : 'secondary'}
               size="md"
               disabled={item.isDisabled === true}
               onClick={item.onChoose}
-              className={cn(
-                'hidden lg:inline-flex',
-                item.isDestructive === true ? 'text-danger' : '',
-              )}
+              icon={item.icon}
+              className="hidden lg:inline-flex"
             >
-              {item.icon}
               {item.label}
             </Button>
           ))}
 
-        <ActionMenu
+        <GroupedMenu
           label={say('common.actionsForTitle', { title: entry.title })}
           groups={menu}
           className="lg:hidden"
@@ -681,8 +680,13 @@ const TitlePage = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <Button variant="ghost" size="sm" onClick={onBack} className="self-start">
-        <Icon of={ChevronLeftIcon} size={15} />
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={onBack}
+        className="self-start"
+        icon={ChevronLeftIcon}
+      >
         {say('common.catalogue')}
       </Button>
 
@@ -786,14 +790,14 @@ const TitlePage = ({
       )}
 
       {kind === 'album' && tracks.length > 0 ? (
-        <PanelCard title={say('screens.adminArea.titlePage.trackTable.tracks')} isFlush>
+        <Card title={say('screens.adminArea.titlePage.trackTable.tracks')} padding="none">
           <TrackTable
             tracks={tracks}
             files={files.data?.files ?? []}
             missing={entry.status === 'library' ? 'missing' : entry.status}
             {...(onOpenFolder === undefined ? {} : { onOpenFolder })}
           />
-        </PanelCard>
+        </Card>
       ) : null}
 
       {request === null || request.anime === null || request.anime === undefined ? null : (
@@ -948,13 +952,13 @@ const TitlePage = ({
       ) : null}
 
       {kind === 'book' && request !== null && request.items.length > 0 ? (
-        <PanelCard title={say('screens.adminArea.profileEditor.formats')}>
+        <Card title={say('screens.adminArea.profileEditor.formats')}>
           <BookFormats
             items={request.items}
             approval={request.approval}
             narrations={request.narrations ?? []}
           />
-        </PanelCard>
+        </Card>
       ) : null}
 
       {kind === 'artist' && request !== null && request.items.length > 0 ? (
@@ -990,20 +994,20 @@ const TitlePage = ({
 
       {request === null ? null : (
         <>
-          <PanelCard title={say('screens.adminArea.adminSections.activity')}>
+          <Card title={say('screens.adminArea.adminSections.activity')}>
             <div className="max-h-96 overflow-y-auto">
               <RequestHistoryTab request={request} />
             </div>
-          </PanelCard>
+          </Card>
 
-          <PanelCard title={say('screens.adminArea.requestDetailDialog.neverAgain')}>
+          <Card title={say('screens.adminArea.requestDetailDialog.neverAgain')}>
             <RequestBlocklistTab
               request={request}
               onLifted={() => {
                 void reread();
               }}
             />
-          </PanelCard>
+          </Card>
         </>
       )}
 

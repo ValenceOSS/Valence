@@ -9,27 +9,27 @@ import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparator
 import type { HigherProfileAsks } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { useState } from 'react';
-import { X as XIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
+import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
+import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
-import { useHeldWhileClosing } from '@ValenceUI/Dialog.useHeldWhileClosing';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { FolderField } from '@ValenceScreens/components/FolderField/FolderField';
+import { useHeldWhileClosing } from '@ValenceLabs/core/components/Dialog/useHeldWhileClosing';
 import { readLanguage, LANGUAGE_NAMES } from '@ValenceCore/functions/describeTrack';
 import { updateLibrary } from '@ValenceClient/library/fetchLibrary';
 import { arrKindOf } from '@ValenceContracts/functions/arrKindOf';
@@ -313,10 +313,14 @@ const LibrarySettingsDialog = ({
   ];
 
   return (
-    <DialogCompanion
+    <Dialog
       label={say('common.nameSettings', { name: library.name })}
-      isOpen={isOpen}
-      onClose={close}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
     >
       <Tabs
         value={tab}
@@ -327,539 +331,535 @@ const LibrarySettingsDialog = ({
           setTab(chosen);
         }}
       >
-        <DialogTitle
-          size="compact"
-          className="border-b-0 pb-0"
-          title={library.name}
-          detail={library.path}
-          icon={
+        <DialogHeader
+          close
+          closeLabel={say('common.close')}
+          below={
+            confirming === null ? (
+              <TabList label={say('common.whatToChange')} look="underline">
+                <Tab value="library">{say('common.library')}</Tab>
+                <Tab value="requests">{say('common.requests')}</Tab>
+                <Tab value="files">{say('common.files')}</Tab>
+              </TabList>
+            ) : null
+          }
+        >
+          <div className="flex items-center gap-3">
             <IconTile
               of={libraryLookOf(holds ?? library.kind, library.flavour).icon}
               colour={libraryLookOf(holds ?? library.kind, library.flavour).colour}
             />
-          }
-          below={
-            confirming === null ? (
-              <TabRow
-                tone="underlined"
-                size="sm"
-                label={say('common.whatToChange')}
-                groups={[
-                  {
-                    items: [
-                      { id: 'library', label: say('common.library') },
-                      { id: 'requests', label: say('common.requests') },
-                      { id: 'files', label: say('common.files') },
-                    ],
-                  },
-                ]}
-                value={tab}
-                className="-mx-5 px-5"
-              />
-            ) : null
-          }
-        >
-          <Button
-            isIconOnly
-            variant="ghost"
-            size="sm"
-            label={say('common.close')}
-            disabled={isSaving}
-            onClick={close}
-          >
-            <Icon of={XIcon} size={16} />
-          </Button>
-        </DialogTitle>
+            <div className="flex min-w-0 flex-col">
+              <DialogTitle>{library.name}</DialogTitle>
+              <DialogSubtitle>{library.path}</DialogSubtitle>
+            </div>
+          </div>
+        </DialogHeader>
 
         {confirming === null ? (
           <>
-            <DialogContent className="flex flex-col gap-4">
-              <AnimatedHeight>
-                <AnimatePresence mode="popLayout" custom={direction} initial={false}>
-                  <motion.div
-                    key={tab}
-                    custom={direction}
-                    variants={stepSlide(prefersReducedMotion)}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={revealTransition(prefersReducedMotion)}
-                    className="flex flex-col gap-4"
-                  >
-                    {tab === 'library' ? (
-                      <SettingList>
-                        {isBookKind(library.kind) || isEpisodicKind(library.kind) ? (
-                          <SettingRow
-                            title={say('common.holds')}
-                            info={
-                              <SettingInfo
-                                name={say('common.holds')}
-                                detail={
-                                  isBookKind(library.kind)
-                                    ? say(
-                                        'screens.adminArea.librarySettingsDialog.audiobookLibrariesAreListenedTo',
-                                      )
-                                    : library.kind === 'shows' &&
-                                        library.flavour !== null &&
-                                        library.flavour !== undefined &&
-                                        library.flavour !== ''
-                                      ? `${say('screens.adminArea.librarySettingsDialog.animeLibrariesKeepJapaneseAnimation')} ${say('screens.adminArea.librarySettingsDialog.thisLibraryWasAddedAsFlavour', { flavour: library.flavour })}`
-                                      : say(
-                                          'screens.adminArea.librarySettingsDialog.animeLibrariesKeepJapaneseAnimation',
-                                        )
-                                }
-                              />
-                            }
-                          >
-                            <SettingChoice
-                              label={say('common.holds')}
-                              selectedId={holds ?? library.kind}
-                              onSelect={(chosen) => {
-                                setHolds(
-                                  isBookKind(library.kind)
-                                    ? chosen === 'audiobooks'
-                                      ? 'audiobooks'
-                                      : 'books'
-                                    : chosen === 'anime'
-                                      ? 'anime'
-                                      : 'shows',
-                                );
-                              }}
-                              options={
-                                isBookKind(library.kind)
-                                  ? [
-                                      { id: 'books', label: say('common.books') },
-                                      {
-                                        id: 'audiobooks',
-                                        label: say('screens.adminArea.cataloguePanel.audiobooks'),
-                                      },
-                                    ]
-                                  : [
-                                      { id: 'shows', label: say('common.series') },
-                                      { id: 'anime', label: say('common.anime') },
-                                    ]
-                              }
-                            />
-                          </SettingRow>
-                        ) : null}
-
-                        {(holds ?? library.kind) === 'audiobooks' ? (
-                          <SettingRow
-                            title={say('screens.adminArea.librarySettingsDialog.coverShape')}
-                            info={
-                              <SettingInfo
-                                name={say('screens.adminArea.librarySettingsDialog.coverShape')}
-                                detail={say(
-                                  'screens.adminArea.librarySettingsDialog.coversAreDrawnInThisShape',
-                                )}
-                              />
-                            }
-                          >
-                            <SettingChoice
-                              label={say('screens.adminArea.librarySettingsDialog.coverShape')}
-                              selectedId={coverShape}
-                              onSelect={(chosen) => {
-                                setCoverShape(chosen === 'book' ? 'book' : 'square');
-                              }}
-                              options={[
-                                {
-                                  id: 'square',
-                                  label: say('screens.adminArea.librarySettingsDialog.square'),
-                                },
-                                { id: 'book', label: say('common.book') },
-                              ]}
-                            />
-                          </SettingRow>
-                        ) : null}
-
-                        {library.kind === 'music' || isBookKind(library.kind) ? null : (
-                          <>
-                            <SettingRow
-                              title={say(
-                                'screens.adminArea.librarySettingsDialog.metadataLanguage',
-                              )}
+            <DialogContent>
+              <div className="flex flex-col gap-4">
+                <AnimatedHeight>
+                  <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+                    <motion.div
+                      key={tab}
+                      custom={direction}
+                      variants={stepSlide(prefersReducedMotion)}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      transition={revealTransition(prefersReducedMotion)}
+                      className="flex flex-col gap-4"
+                    >
+                      {tab === 'library' ? (
+                        <List>
+                          {isBookKind(library.kind) || isEpisodicKind(library.kind) ? (
+                            <ListRow
+                              title={say('common.holds')}
                               info={
                                 <SettingInfo
-                                  name={say(
-                                    'screens.adminArea.librarySettingsDialog.metadataLanguage',
-                                  )}
+                                  name={say('common.holds')}
+                                  detail={
+                                    isBookKind(library.kind)
+                                      ? say(
+                                          'screens.adminArea.librarySettingsDialog.audiobookLibrariesAreListenedTo',
+                                        )
+                                      : library.kind === 'shows' &&
+                                          library.flavour !== null &&
+                                          library.flavour !== undefined &&
+                                          library.flavour !== ''
+                                        ? `${say('screens.adminArea.librarySettingsDialog.animeLibrariesKeepJapaneseAnimation')} ${say('screens.adminArea.librarySettingsDialog.thisLibraryWasAddedAsFlavour', { flavour: library.flavour })}`
+                                        : say(
+                                            'screens.adminArea.librarySettingsDialog.animeLibrariesKeepJapaneseAnimation',
+                                          )
+                                  }
+                                />
+                              }
+                            >
+                              <SettingChoice
+                                label={say('common.holds')}
+                                selectedId={holds ?? library.kind}
+                                onSelect={(chosen) => {
+                                  setHolds(
+                                    isBookKind(library.kind)
+                                      ? chosen === 'audiobooks'
+                                        ? 'audiobooks'
+                                        : 'books'
+                                      : chosen === 'anime'
+                                        ? 'anime'
+                                        : 'shows',
+                                  );
+                                }}
+                                options={
+                                  isBookKind(library.kind)
+                                    ? [
+                                        { id: 'books', label: say('common.books') },
+                                        {
+                                          id: 'audiobooks',
+                                          label: say('screens.adminArea.cataloguePanel.audiobooks'),
+                                        },
+                                      ]
+                                    : [
+                                        { id: 'shows', label: say('common.series') },
+                                        { id: 'anime', label: say('common.anime') },
+                                      ]
+                                }
+                              />
+                            </ListRow>
+                          ) : null}
+
+                          {(holds ?? library.kind) === 'audiobooks' ? (
+                            <ListRow
+                              title={say('screens.adminArea.librarySettingsDialog.coverShape')}
+                              info={
+                                <SettingInfo
+                                  name={say('screens.adminArea.librarySettingsDialog.coverShape')}
                                   detail={say(
-                                    'screens.adminArea.librarySettingsDialog.tmdbIsAskedInThisLanguage',
+                                    'screens.adminArea.librarySettingsDialog.coversAreDrawnInThisShape',
                                   )}
                                 />
                               }
                             >
                               <SettingChoice
-                                label={say(
-                                  'screens.adminArea.librarySettingsDialog.metadataLanguage',
-                                )}
-                                selectedId={metadataLanguage}
-                                onSelect={setMetadataLanguage}
-                                options={metadataOptions}
+                                label={say('screens.adminArea.librarySettingsDialog.coverShape')}
+                                selectedId={coverShape}
+                                onSelect={(chosen) => {
+                                  setCoverShape(chosen === 'book' ? 'book' : 'square');
+                                }}
+                                options={[
+                                  {
+                                    id: 'square',
+                                    label: say('screens.adminArea.librarySettingsDialog.square'),
+                                  },
+                                  { id: 'book', label: say('common.book') },
+                                ]}
                               />
-                            </SettingRow>
+                            </ListRow>
+                          ) : null}
 
-                            {(holds ?? library.kind) === 'shows' ? null : (
-                              <SettingRow
+                          {library.kind === 'music' || isBookKind(library.kind) ? null : (
+                            <>
+                              <ListRow
                                 title={say(
-                                  'screens.adminArea.librarySettingsDialog.useOriginalTitles',
+                                  'screens.adminArea.librarySettingsDialog.metadataLanguage',
                                 )}
                                 info={
                                   <SettingInfo
                                     name={say(
+                                      'screens.adminArea.librarySettingsDialog.metadataLanguage',
+                                    )}
+                                    detail={say(
+                                      'screens.adminArea.librarySettingsDialog.tmdbIsAskedInThisLanguage',
+                                    )}
+                                  />
+                                }
+                              >
+                                <SettingChoice
+                                  label={say(
+                                    'screens.adminArea.librarySettingsDialog.metadataLanguage',
+                                  )}
+                                  selectedId={metadataLanguage}
+                                  onSelect={setMetadataLanguage}
+                                  options={metadataOptions}
+                                />
+                              </ListRow>
+
+                              {(holds ?? library.kind) === 'shows' ? null : (
+                                <ListRow
+                                  title={say(
+                                    'screens.adminArea.librarySettingsDialog.useOriginalTitles',
+                                  )}
+                                  info={
+                                    <SettingInfo
+                                      name={say(
+                                        'screens.adminArea.librarySettingsDialog.useOriginalTitles',
+                                      )}
+                                      detail={
+                                        (holds ?? library.kind) === 'anime'
+                                          ? say(
+                                              'screens.adminArea.librarySettingsDialog.namesEachSeriesByItsOriginal',
+                                            )
+                                          : say(
+                                              'screens.adminArea.librarySettingsDialog.namesEachTitleByItsOriginal',
+                                            )
+                                      }
+                                    />
+                                  }
+                                >
+                                  <Switch
+                                    label={say(
                                       'screens.adminArea.librarySettingsDialog.useOriginalTitles',
                                     )}
-                                    detail={
-                                      (holds ?? library.kind) === 'anime'
-                                        ? say(
-                                            'screens.adminArea.librarySettingsDialog.namesEachSeriesByItsOriginal',
-                                          )
-                                        : say(
-                                            'screens.adminArea.librarySettingsDialog.namesEachTitleByItsOriginal',
-                                          )
-                                    }
+                                    hideLabel
+                                    checked={usesOriginalTitle}
+                                    onCheckedChange={() => {
+                                      setUsesOriginalTitle(!usesOriginalTitle);
+                                    }}
+                                  />
+                                </ListRow>
+                              )}
+                            </>
+                          )}
+
+                          {library.kind === 'music' ? (
+                            <>
+                              <ListRow
+                                title={say(
+                                  'screens.adminArea.librarySettingsDialog.lookUpArtworkOnline',
+                                )}
+                                info={
+                                  <SettingInfo
+                                    name={say(
+                                      'screens.adminArea.librarySettingsDialog.lookUpArtworkOnline',
+                                    )}
+                                    detail={say(
+                                      'screens.adminArea.librarySettingsDialog.looksForCoversAndPhotos',
+                                    )}
                                   />
                                 }
                               >
                                 <Switch
                                   label={say(
-                                    'screens.adminArea.librarySettingsDialog.useOriginalTitles',
-                                  )}
-                                  isLabelHidden
-                                  isOn={usesOriginalTitle}
-                                  onToggle={() => {
-                                    setUsesOriginalTitle(!usesOriginalTitle);
-                                  }}
-                                />
-                              </SettingRow>
-                            )}
-                          </>
-                        )}
-
-                        {library.kind === 'music' ? (
-                          <>
-                            <SettingRow
-                              title={say(
-                                'screens.adminArea.librarySettingsDialog.lookUpArtworkOnline',
-                              )}
-                              info={
-                                <SettingInfo
-                                  name={say(
                                     'screens.adminArea.librarySettingsDialog.lookUpArtworkOnline',
                                   )}
-                                  detail={say(
-                                    'screens.adminArea.librarySettingsDialog.looksForCoversAndPhotos',
-                                  )}
+                                  hideLabel
+                                  checked={looksUpArtwork}
+                                  onCheckedChange={() => {
+                                    setLooksUpArtwork(!looksUpArtwork);
+                                  }}
                                 />
-                              }
-                            >
-                              <Switch
-                                label={say(
-                                  'screens.adminArea.librarySettingsDialog.lookUpArtworkOnline',
-                                )}
-                                isLabelHidden
-                                isOn={looksUpArtwork}
-                                onToggle={() => {
-                                  setLooksUpArtwork(!looksUpArtwork);
-                                }}
-                              />
-                            </SettingRow>
-                            <SettingRow
-                              title={say('screens.adminArea.librarySettingsDialog.splitArtistsOn')}
-                              info={
-                                <SettingInfo
-                                  name={say(
-                                    'screens.adminArea.librarySettingsDialog.splitArtistsOn',
-                                  )}
-                                  detail={say(
-                                    'screens.adminArea.librarySettingsDialog.splitsArtistsDetail',
-                                  )}
-                                />
-                              }
-                            >
-                              <SettingChoice
-                                label={say(
+                              </ListRow>
+                              <ListRow
+                                title={say(
                                   'screens.adminArea.librarySettingsDialog.splitArtistsOn',
                                 )}
-                                selectedId={splitsArtistsOn}
-                                onSelect={(chosen) => {
-                                  setSplitsArtistsOn(
-                                    ARTIST_SEPARATORS.find((one) => one === chosen) ?? 'listed',
-                                  );
-                                }}
-                                options={SEPARATOR_OPTIONS}
-                              />
-                            </SettingRow>
-                          </>
-                        ) : null}
+                                info={
+                                  <SettingInfo
+                                    name={say(
+                                      'screens.adminArea.librarySettingsDialog.splitArtistsOn',
+                                    )}
+                                    detail={say(
+                                      'screens.adminArea.librarySettingsDialog.splitsArtistsDetail',
+                                    )}
+                                  />
+                                }
+                              >
+                                <SettingChoice
+                                  label={say(
+                                    'screens.adminArea.librarySettingsDialog.splitArtistsOn',
+                                  )}
+                                  selectedId={splitsArtistsOn}
+                                  onSelect={(chosen) => {
+                                    setSplitsArtistsOn(
+                                      ARTIST_SEPARATORS.find((one) => one === chosen) ?? 'listed',
+                                    );
+                                  }}
+                                  options={SEPARATOR_OPTIONS}
+                                />
+                              </ListRow>
+                            </>
+                          ) : null}
 
-                        {isVideoKind(library.kind) ? (
-                          <SettingRow
-                            title={say(
-                              'screens.adminArea.librarySettingsDialog.forceDefaultAudioTrack',
-                            )}
-                            info={
-                              <SettingInfo
-                                name={say(
-                                  'screens.adminArea.librarySettingsDialog.forceDefaultAudioTrack',
-                                )}
-                                detail={say(
-                                  'screens.adminArea.librarySettingsDialog.previewsAndPlaybackPreferThisLanguage',
-                                )}
-                              />
-                            }
-                          >
-                            <SettingChoice
-                              label={say(
+                          {isVideoKind(library.kind) ? (
+                            <ListRow
+                              title={say(
                                 'screens.adminArea.librarySettingsDialog.forceDefaultAudioTrack',
                               )}
-                              selectedId={selected}
-                              onSelect={setSelected}
-                              options={languageOptions}
-                            />
-                          </SettingRow>
-                        ) : null}
-                        <LibraryLockRow libraryId={library.id} hasLock={library.hasLock === true} />
-                      </SettingList>
-                    ) : null}
-
-                    {tab === 'requests' ? (
-                      <>
-                        <SettingList>
-                          <SettingRow
-                            title={say('screens.adminArea.librarySettingsDialog.takesRequests')}
-                            info={
-                              <SettingInfo
-                                name={say('screens.adminArea.librarySettingsDialog.takesRequests')}
-                                detail={say(
-                                  'screens.adminArea.librarySettingsDialog.whetherWhatPeopleAskForCan',
-                                )}
-                              />
-                            }
-                          >
-                            <Switch
-                              label={say('screens.adminArea.librarySettingsDialog.takesRequests')}
-                              isLabelHidden
-                              isOn={takesRequests}
-                              onToggle={() => {
-                                setTakesRequests(!takesRequests);
-                              }}
-                            />
-                          </SettingRow>
-
-                          {!takesRequests || isHandedOff || isBookKind(library.kind) ? null : (
-                            <SettingRow
-                              title={say(
-                                'screens.adminArea.librarySettingsDialog.qualityProfileForRequests',
-                              )}
+                              info={
+                                <SettingInfo
+                                  name={say(
+                                    'screens.adminArea.librarySettingsDialog.forceDefaultAudioTrack',
+                                  )}
+                                  detail={say(
+                                    'screens.adminArea.librarySettingsDialog.previewsAndPlaybackPreferThisLanguage',
+                                  )}
+                                />
+                              }
                             >
                               <SettingChoice
                                 label={say(
+                                  'screens.adminArea.librarySettingsDialog.forceDefaultAudioTrack',
+                                )}
+                                selectedId={selected}
+                                onSelect={setSelected}
+                                options={languageOptions}
+                              />
+                            </ListRow>
+                          ) : null}
+                          <LibraryLockRow
+                            libraryId={library.id}
+                            hasLock={library.hasLock === true}
+                          />
+                        </List>
+                      ) : null}
+
+                      {tab === 'requests' ? (
+                        <>
+                          <List>
+                            <ListRow
+                              title={say('screens.adminArea.librarySettingsDialog.takesRequests')}
+                              info={
+                                <SettingInfo
+                                  name={say(
+                                    'screens.adminArea.librarySettingsDialog.takesRequests',
+                                  )}
+                                  detail={say(
+                                    'screens.adminArea.librarySettingsDialog.whetherWhatPeopleAskForCan',
+                                  )}
+                                />
+                              }
+                            >
+                              <Switch
+                                label={say('screens.adminArea.librarySettingsDialog.takesRequests')}
+                                hideLabel
+                                checked={takesRequests}
+                                onCheckedChange={() => {
+                                  setTakesRequests(!takesRequests);
+                                }}
+                              />
+                            </ListRow>
+
+                            {!takesRequests || isHandedOff || isBookKind(library.kind) ? null : (
+                              <ListRow
+                                title={say(
                                   'screens.adminArea.librarySettingsDialog.qualityProfileForRequests',
                                 )}
-                                selectedId={requestProfileId}
-                                onSelect={setRequestProfileId}
-                                options={[
-                                  {
-                                    id: THE_BEST,
-                                    label: say(
-                                      'screens.adminArea.librarySettingsDialog.whicheverProfileNamesThisLibrary',
-                                    ),
-                                  },
-                                  ...profiles
-                                    .filter(
-                                      (profile) =>
-                                        profile.kind ===
-                                        (library.kind === 'music' ? 'music' : 'video'),
-                                    )
-                                    .map((profile) => ({ id: profile.id, label: profile.name })),
-                                ]}
-                              />
-                            </SettingRow>
-                          )}
+                              >
+                                <SettingChoice
+                                  label={say(
+                                    'screens.adminArea.librarySettingsDialog.qualityProfileForRequests',
+                                  )}
+                                  selectedId={requestProfileId}
+                                  onSelect={setRequestProfileId}
+                                  options={[
+                                    {
+                                      id: THE_BEST,
+                                      label: say(
+                                        'screens.adminArea.librarySettingsDialog.whicheverProfileNamesThisLibrary',
+                                      ),
+                                    },
+                                    ...profiles
+                                      .filter(
+                                        (profile) =>
+                                          profile.kind ===
+                                          (library.kind === 'music' ? 'music' : 'video'),
+                                      )
+                                      .map((profile) => ({ id: profile.id, label: profile.name })),
+                                  ]}
+                                />
+                              </ListRow>
+                            )}
 
-                          {!takesRequests || isHandedOff || isBookKind(library.kind) ? null : (
-                            <SettingRow
-                              title={say(
-                                'screens.adminArea.librarySettingsDialog.higherQualityRequests',
-                              )}
-                              info={
-                                <SettingInfo
-                                  name={say(
+                            {!takesRequests || isHandedOff || isBookKind(library.kind) ? null : (
+                              <ListRow
+                                title={say(
+                                  'screens.adminArea.librarySettingsDialog.higherQualityRequests',
+                                )}
+                                info={
+                                  <SettingInfo
+                                    name={say(
+                                      'screens.adminArea.librarySettingsDialog.higherQualityRequests',
+                                    )}
+                                    detail={say(
+                                      'screens.adminArea.librarySettingsDialog.whenSomebodyAsksForATitle',
+                                    )}
+                                  />
+                                }
+                              >
+                                <SettingChoice
+                                  label={say(
                                     'screens.adminArea.librarySettingsDialog.higherQualityRequests',
                                   )}
+                                  selectedId={higherProfileAsks}
+                                  onSelect={(next) => {
+                                    const chosen = HIGHER_PROFILE_ASK_CHOICES.find(
+                                      (choice) => choice.id === next,
+                                    );
+
+                                    if (chosen !== undefined) {
+                                      setHigherProfileAsks(chosen.id);
+                                    }
+                                  }}
+                                  options={HIGHER_PROFILE_ASK_CHOICES.filter(
+                                    (choice) => choice.id !== 'both' || library.kind === 'movies',
+                                  ).map(({ id, label }) => ({ id, label }))}
+                                />
+                              </ListRow>
+                            )}
+
+                            {!takesRequests ||
+                            isHandedOff ||
+                            !isEpisodicKind(library.kind) ? null : (
+                              <ListRow
+                                title={say(
+                                  'screens.adminArea.librarySettingsDialog.keepNewEpisodesWithTheShow',
+                                )}
+                                info={
+                                  <SettingInfo
+                                    name={say(
+                                      'screens.adminArea.librarySettingsDialog.keepNewEpisodesWithTheShow',
+                                    )}
+                                    detail={say(
+                                      'screens.adminArea.librarySettingsDialog.putsNewSeasonsOfAShow',
+                                    )}
+                                  />
+                                }
+                              >
+                                <Switch
+                                  label={say(
+                                    'screens.adminArea.librarySettingsDialog.keepNewEpisodesWithTheShow',
+                                  )}
+                                  hideLabel
+                                  checked={keepsShowsTogether}
+                                  onCheckedChange={() => {
+                                    setKeepsShowsTogether(!keepsShowsTogether);
+                                  }}
+                                />
+                              </ListRow>
+                            )}
+                          </List>
+
+                          {!takesRequests ||
+                          arrKind === null ||
+                          (!canHandOff && !isHandedOff) ? null : (
+                            <FulfilmentFields
+                              kind={arrKind}
+                              apps={arrApps}
+                              form={fulfilment}
+                              onChange={(next) => {
+                                setFulfilment((current) => ({ ...current, ...next }));
+                                setError(null);
+                              }}
+                            />
+                          )}
+
+                          {!takesRequests || isHandedOff ? null : (
+                            <FolderField
+                              label={say(
+                                'screens.adminArea.librarySettingsDialog.whereRequestsAreFiled',
+                              )}
+                              description={say(
+                                'screens.adminArea.librarySettingsDialog.aFolderOfItsOwnFor',
+                              )}
+                              value={requestPath}
+                              onValueChange={setRequestPath}
+                              placeholder={library.path}
+                            />
+                          )}
+                        </>
+                      ) : null}
+
+                      {tab === 'files' ? (
+                        <>
+                          <List>
+                            <ListRow
+                              title={say('screens.adminArea.librarySettingsDialog.filesAtOnce')}
+                              info={
+                                <SettingInfo
+                                  name={say('screens.adminArea.librarySettingsDialog.filesAtOnce')}
                                   detail={say(
-                                    'screens.adminArea.librarySettingsDialog.whenSomebodyAsksForATitle',
+                                    'screens.adminArea.librarySettingsDialog.howManyOfThisLibrarysFiles',
                                   )}
                                 />
                               }
                             >
                               <SettingChoice
-                                label={say(
-                                  'screens.adminArea.librarySettingsDialog.higherQualityRequests',
-                                )}
-                                selectedId={higherProfileAsks}
-                                onSelect={(next) => {
-                                  const chosen = HIGHER_PROFILE_ASK_CHOICES.find(
-                                    (choice) => choice.id === next,
-                                  );
-
-                                  if (chosen !== undefined) {
-                                    setHigherProfileAsks(chosen.id);
-                                  }
-                                }}
-                                options={HIGHER_PROFILE_ASK_CHOICES.filter(
-                                  (choice) => choice.id !== 'both' || library.kind === 'movies',
-                                ).map(({ id, label }) => ({ id, label }))}
+                                label={say('screens.adminArea.librarySettingsDialog.filesAtOnce')}
+                                selectedId={atOnce}
+                                onSelect={setAtOnce}
+                                options={AT_ONCE_OPTIONS}
                               />
-                            </SettingRow>
-                          )}
+                            </ListRow>
 
-                          {!takesRequests || isHandedOff || !isEpisodicKind(library.kind) ? null : (
-                            <SettingRow
-                              title={say(
-                                'screens.adminArea.librarySettingsDialog.keepNewEpisodesWithTheShow',
-                              )}
-                              info={
-                                <SettingInfo
-                                  name={say(
-                                    'screens.adminArea.librarySettingsDialog.keepNewEpisodesWithTheShow',
-                                  )}
-                                  detail={say(
-                                    'screens.adminArea.librarySettingsDialog.putsNewSeasonsOfAShow',
-                                  )}
-                                />
-                              }
-                            >
-                              <Switch
-                                label={say(
-                                  'screens.adminArea.librarySettingsDialog.keepNewEpisodesWithTheShow',
-                                )}
-                                isLabelHidden
-                                isOn={keepsShowsTogether}
-                                onToggle={() => {
-                                  setKeepsShowsTogether(!keepsShowsTogether);
-                                }}
-                              />
-                            </SettingRow>
-                          )}
-                        </SettingList>
-
-                        {!takesRequests ||
-                        arrKind === null ||
-                        (!canHandOff && !isHandedOff) ? null : (
-                          <FulfilmentFields
-                            kind={arrKind}
-                            apps={arrApps}
-                            form={fulfilment}
-                            onChange={(next) => {
-                              setFulfilment((current) => ({ ...current, ...next }));
-                              setError(null);
-                            }}
-                          />
-                        )}
-
-                        {!takesRequests || isHandedOff ? null : (
-                          <TextField
-                            label={say(
-                              'screens.adminArea.librarySettingsDialog.whereRequestsAreFiled',
-                            )}
-                            value={requestPath}
-                            onValueChange={setRequestPath}
-                            placeholder={library.path}
-                            description={say(
-                              'screens.adminArea.librarySettingsDialog.aFolderOfItsOwnFor',
-                            )}
-                          />
-                        )}
-                      </>
-                    ) : null}
-
-                    {tab === 'files' ? (
-                      <>
-                        <SettingList>
-                          <SettingRow
-                            title={say('screens.adminArea.librarySettingsDialog.filesAtOnce')}
-                            info={
-                              <SettingInfo
-                                name={say('screens.adminArea.librarySettingsDialog.filesAtOnce')}
-                                detail={say(
-                                  'screens.adminArea.librarySettingsDialog.howManyOfThisLibrarysFiles',
-                                )}
-                              />
-                            }
-                          >
-                            <SettingChoice
-                              label={say('screens.adminArea.librarySettingsDialog.filesAtOnce')}
-                              selectedId={atOnce}
-                              onSelect={setAtOnce}
-                              options={AT_ONCE_OPTIONS}
-                            />
-                          </SettingRow>
-
-                          {library.kind === 'music' ? (
-                            <SettingRow
-                              title={say('screens.adminArea.librarySettingsDialog.measureLoudness')}
-                              info={
-                                <SettingInfo
-                                  name={say(
-                                    'screens.adminArea.librarySettingsDialog.measureLoudness',
-                                  )}
-                                  detail={say(
-                                    'screens.adminArea.librarySettingsDialog.measuresSongsWithoutReplayGain',
-                                  )}
-                                />
-                              }
-                            >
-                              <Switch
-                                label={say(
+                            {library.kind === 'music' ? (
+                              <ListRow
+                                title={say(
                                   'screens.adminArea.librarySettingsDialog.measureLoudness',
                                 )}
-                                isLabelHidden
-                                isOn={measuresLoudness}
-                                onToggle={() => {
-                                  setMeasuresLoudness(!measuresLoudness);
-                                }}
-                              />
-                            </SettingRow>
-                          ) : null}
-                          {library.kind === 'music' || isBookKind(library.kind) ? null : (
-                            <SettingRow
-                              title={say('screens.adminArea.librarySettingsDialog.writeNfoFiles')}
-                              info={
-                                <SettingInfo
-                                  name={say(
+                                info={
+                                  <SettingInfo
+                                    name={say(
+                                      'screens.adminArea.librarySettingsDialog.measureLoudness',
+                                    )}
+                                    detail={say(
+                                      'screens.adminArea.librarySettingsDialog.measuresSongsWithoutReplayGain',
+                                    )}
+                                  />
+                                }
+                              >
+                                <Switch
+                                  label={say(
+                                    'screens.adminArea.librarySettingsDialog.measureLoudness',
+                                  )}
+                                  hideLabel
+                                  checked={measuresLoudness}
+                                  onCheckedChange={() => {
+                                    setMeasuresLoudness(!measuresLoudness);
+                                  }}
+                                />
+                              </ListRow>
+                            ) : null}
+                            {library.kind === 'music' || isBookKind(library.kind) ? null : (
+                              <ListRow
+                                title={say('screens.adminArea.librarySettingsDialog.writeNfoFiles')}
+                                info={
+                                  <SettingInfo
+                                    name={say(
+                                      'screens.adminArea.librarySettingsDialog.writeNfoFiles',
+                                    )}
+                                    detail={say(
+                                      'screens.adminArea.librarySettingsDialog.writesWhatYouEditBeside',
+                                    )}
+                                  />
+                                }
+                              >
+                                <Switch
+                                  label={say(
                                     'screens.adminArea.librarySettingsDialog.writeNfoFiles',
                                   )}
-                                  detail={say(
-                                    'screens.adminArea.librarySettingsDialog.writesWhatYouEditBeside',
-                                  )}
+                                  hideLabel
+                                  checked={writesNfo}
+                                  onCheckedChange={() => {
+                                    setWritesNfo(!writesNfo);
+                                  }}
                                 />
-                              }
-                            >
-                              <Switch
-                                label={say('screens.adminArea.librarySettingsDialog.writeNfoFiles')}
-                                isLabelHidden
-                                isOn={writesNfo}
-                                onToggle={() => {
-                                  setWritesNfo(!writesNfo);
-                                }}
-                              />
-                            </SettingRow>
-                          )}
-                          <LeftOutList libraryId={library.id} libraryPath={library.path} />
-                        </SettingList>
-                      </>
-                    ) : null}
-                  </motion.div>
-                </AnimatePresence>
-              </AnimatedHeight>
+                              </ListRow>
+                            )}
+                            <LeftOutList libraryId={library.id} libraryPath={library.path} />
+                          </List>
+                        </>
+                      ) : null}
+                    </motion.div>
+                  </AnimatePresence>
+                </AnimatedHeight>
 
-              {error === null ? null : (
-                <p role="alert" className="text-sm text-danger">
-                  {error}
-                </p>
-              )}
+                {error === null ? null : (
+                  <p role="alert" className="text-sm text-error">
+                    {error}
+                  </p>
+                )}
+              </div>
             </DialogContent>
 
             <DialogFooter
@@ -868,15 +868,15 @@ const LibrarySettingsDialog = ({
                 onChoose: () => {
                   void save();
                 },
-                isLoading: isSaving,
-                isDisabled: !isChanged,
+                loading: isSaving,
+                disabled: !isChanged,
               }}
             />
           </>
         ) : (
           <>
             <DialogContent>
-              <p className="text-sm text-text-muted">
+              <p className="text-sm text-muted">
                 {say('screens.adminArea.librarySettingsDialog.thisWillStartAPreviewGeneration', {
                   name: library.name,
                   label: confirming.label,
@@ -899,7 +899,7 @@ const LibrarySettingsDialog = ({
           </>
         )}
       </Tabs>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

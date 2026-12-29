@@ -1,5 +1,5 @@
 import { Link as LinkIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { wordsOfOrigin } from '@ValenceScreens/admin/wordsOfOrigin';
 import type { OriginBadgeProps } from './OriginBadge.types';
 

@@ -39,7 +39,7 @@ describe('NameEntryDialog', () => {
     await actor.click(screen.getByRole('button', { name: 'Rename' }));
 
     expect(onName).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(await screen.findByText('Enter a name.')).toBeInTheDocument();
   });
 
   it('says the new name, trimmed', async () => {

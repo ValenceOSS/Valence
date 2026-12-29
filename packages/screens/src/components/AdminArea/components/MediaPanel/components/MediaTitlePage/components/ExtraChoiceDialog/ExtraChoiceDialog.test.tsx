@@ -25,8 +25,8 @@ describe('ExtraChoiceDialog', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: /What it is/u }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Behind the scenes' }));
+    await user.click(screen.getByRole('combobox', { name: /What it is/u }));
+    await user.click(await screen.findByRole('option', { name: 'Behind the scenes' }));
     await user.click(screen.getByRole('button', { name: 'Apply' }));
 
     await waitFor(() => {

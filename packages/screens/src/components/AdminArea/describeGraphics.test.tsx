@@ -16,7 +16,8 @@ describe('describeGraphics', () => {
       engines: null,
     });
 
-    expect(render(<>{tile.value}</>).container).toHaveTextContent('88%');
+    expect(render(<>{tile.value}</>).container).toHaveTextContent('88');
+    expect(tile.unit).toBe('%');
     expect(tile.detail).toBe('encoder, not whole GPU');
   });
 
@@ -29,7 +30,8 @@ describe('describeGraphics', () => {
       engines: null,
     });
 
-    expect(render(<>{tile.value}</>).container).toHaveTextContent('90%');
+    expect(render(<>{tile.value}</>).container).toHaveTextContent('90');
+    expect(tile.unit).toBe('%');
   });
 
   it('falls back to the whole card and says that is what it is', () => {
@@ -41,7 +43,8 @@ describe('describeGraphics', () => {
       engines: null,
     });
 
-    expect(render(<>{tile.value}</>).container).toHaveTextContent('41%');
+    expect(render(<>{tile.value}</>).container).toHaveTextContent('41');
+    expect(tile.unit).toBe('%');
     expect(tile.detail).toBe('whole GPU, not encoder');
   });
 
@@ -143,7 +146,8 @@ describe('describeGraphics', () => {
       engines: null,
     });
 
-    expect(render(<>{tile.value}</>).container).toHaveTextContent('62%');
+    expect(render(<>{tile.value}</>).container).toHaveTextContent('62');
+    expect(tile.unit).toBe('%');
     expect(tile.detail).toBe('video engine (Valence)');
   });
 

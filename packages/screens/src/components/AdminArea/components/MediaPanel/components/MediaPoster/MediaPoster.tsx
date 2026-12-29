@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ImageX as ImageXIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { MediaPosterProps } from './MediaPoster.types';
 import { say } from '@ValenceI18n/say';
 
@@ -21,7 +21,7 @@ const MediaPoster = ({ src, isSquare = false, isWide = false, className }: Media
   return (
     <span
       className={cn(
-        'relative flex w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[var(--surface-hover)]',
+        'relative flex w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-wash',
         isSquare ? 'aspect-square' : isWide ? 'aspect-video' : 'aspect-[2/3]',
         className,
       )}

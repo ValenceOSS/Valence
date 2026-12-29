@@ -2,16 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus as PlusIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Badge } from '@ValenceUI/Badge';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SelectField } from '@ValenceUI/SelectField';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { freshnessOf } from '@ValenceClient/query/freshnessOf';
 import { useLookAgainWhenShown } from '@ValenceClient/query/useLookAgainWhenShown';
@@ -28,9 +29,10 @@ import {
 import { failureOfAnswer, failureOfMissing } from '@ValenceScreens/admin/failureOf';
 import { readBitrate } from '@ValenceScreens/admin/readBitrate';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
+import { FreshnessNote } from '@ValenceScreens/components/FreshnessNote/FreshnessNote';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker';
 import { StatStrip } from '@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip';
@@ -257,32 +259,32 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
 
   if (asked.isLoadingError) {
     return (
-      <PanelCard title={say('common.preTranscoding')}>
-        <p className="text-sm text-text-muted">
+      <Card title={say('common.preTranscoding')}>
+        <p className="text-sm text-muted">
           {say('screens.adminArea.preTranscodingCard.preTranscodingCouldNotBeRead')}
         </p>
-      </PanelCard>
+      </Card>
     );
   }
 
   if (asked.isPending) {
     return (
-      <PanelCard title={say('common.preTranscoding')}>
+      <Card title={say('common.preTranscoding')}>
         <Spinner
-          isCentered
+          center="area"
           size="sm"
           label={say('screens.adminArea.preTranscodingCard.readingThePreTranscodingSettings')}
         />
-      </PanelCard>
+      </Card>
     );
   }
 
   return (
-    <PanelCard
+    <Card
       title={say('common.preTranscoding')}
-      freshness={freshnessOf([asked], isLookingAgain)}
       actions={
         <>
+          <FreshnessNote {...freshnessOf([asked], isLookingAgain)} />
           {saved.isEnabled ? (
             <>
               <PanelCardAction
@@ -311,9 +313,9 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
           ) : null}
           <Switch
             label={say('common.preTranscoding')}
-            isLabelHidden
-            isOn={draft.isEnabled}
-            onToggle={() => {
+            hideLabel
+            checked={draft.isEnabled}
+            onCheckedChange={() => {
               change({ isEnabled: !draft.isEnabled });
             }}
           />
@@ -356,14 +358,14 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
         )}
 
         {current === null ? null : (
-          <ProgressBar
+          <Progress
             label={say('screens.adminArea.preTranscodingCard.makingACopyOfTitle', {
               title: current.title,
             })}
             value={current.state === 'queued' ? 0 : current.progress}
             max={1}
-            readout={
-              <span className="font-body text-xs text-text-muted">
+            detail={
+              <span className="font-body text-xs text-muted">
                 {say('screens.adminArea.preTranscodingCard.makingACopyOfTitle', {
                   title: current.title,
                 })}
@@ -376,9 +378,9 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
           />
         )}
 
-        <SettingList>
+        <List>
           <div className={draft.libraryIds === null ? 'flex flex-col' : 'flex flex-col pb-4'}>
-            <SettingRow
+            <ListRow
               title={say('common.libraries')}
               description={
                 draft.libraryIds === null
@@ -386,22 +388,31 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
                   : say('screens.adminArea.preTranscodingCard.onlyTheLibrariesChosenBelow')
               }
             >
-              <SegmentedRow
+              <ToggleGroup
                 label={say('common.libraries')}
                 size="sm"
-                tone="accent"
-                items={[
+                value={draft.libraryIds === null ? 'all' : 'chosen'}
+                onValueChange={(next) => {
+                  if (next !== '') {
+                    ((id) => {
+                      change({
+                        libraryIds:
+                          id === 'all' ? null : videoLibraries.map((library) => library.id),
+                      });
+                    })(next);
+                  }
+                }}
+              >
+                {[
                   { id: 'all', label: say('common.all') },
                   { id: 'chosen', label: say('common.choose') },
-                ]}
-                value={draft.libraryIds === null ? 'all' : 'chosen'}
-                onSelect={(id) => {
-                  change({
-                    libraryIds: id === 'all' ? null : videoLibraries.map((library) => library.id),
-                  });
-                }}
-              />
-            </SettingRow>
+                ].map((item) => (
+                  <Toggle key={item.id} value={item.id}>
+                    {item.label}
+                  </Toggle>
+                ))}
+              </ToggleGroup>
+            </ListRow>
 
             {draft.libraryIds === null ? null : (
               <LibraryPicker
@@ -415,7 +426,7 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
           </div>
 
           <div className="flex flex-col">
-            <SettingRow
+            <ListRow
               title={say('screens.adminArea.preTranscodingCard.versions')}
               info={
                 <PanelCardInfo
@@ -429,6 +440,7 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
               <Button
                 variant="secondary"
                 size="sm"
+                icon={PlusIcon}
                 disabled={rungs.length >= MOST_PRE_TRANSCODE_TARGETS}
                 onClick={() => {
                   changeRungs((before) => [
@@ -437,10 +449,9 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
                   ]);
                 }}
               >
-                <Icon of={PlusIcon} size={14} />
                 {say('screens.adminArea.preTranscodingCard.addAVersion')}
               </Button>
-            </SettingRow>
+            </ListRow>
 
             <LadderTable
               rungs={tableRungs}
@@ -467,7 +478,7 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
             />
           </div>
 
-          <SettingRow
+          <ListRow
             title={say('screens.adminArea.preTranscodingCard.compressLosslessAudio')}
             info={
               <PanelCardInfo
@@ -480,9 +491,9 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
           >
             <Switch
               label={say('screens.adminArea.preTranscodingCard.compressLosslessAudio')}
-              isLabelHidden
-              isOn={compressesAudio}
-              onToggle={() => {
+              hideLabel
+              checked={compressesAudio}
+              onCheckedChange={() => {
                 changeRungs((before) =>
                   before.map((rung) => ({
                     ...rung,
@@ -491,9 +502,9 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
                 );
               }}
             />
-          </SettingRow>
+          </ListRow>
 
-          <SettingRow
+          <ListRow
             title={say('screens.adminArea.preTranscodingCard.keepTheOriginal')}
             description={
               draft.keepsOriginal
@@ -508,9 +519,9 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
             )}
             <Switch
               label={say('screens.adminArea.preTranscodingCard.keepTheOriginal')}
-              isLabelHidden
-              isOn={draft.keepsOriginal}
-              onToggle={() => {
+              hideLabel
+              checked={draft.keepsOriginal}
+              onCheckedChange={() => {
                 if (draft.keepsOriginal) {
                   setIsConfirmingDelete(true);
 
@@ -520,9 +531,9 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
                 change({ keepsOriginal: true });
               }}
             />
-          </SettingRow>
+          </ListRow>
 
-          <SettingRow
+          <ListRow
             title={say('screens.observabilityPage.jobHealth.runs')}
             info={
               <PanelCardInfo
@@ -541,67 +552,93 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
           >
             {draft.schedule === 'window' ? (
               <>
-                <SelectField
-                  label={say('screens.adminArea.preTranscodingCard.startingAt')}
-                  isLabelHidden
+                <Select
+                  aria-label={say('screens.adminArea.preTranscodingCard.startingAt')}
                   size="sm"
-                  options={HOUR_CHOICES}
+                  className="w-24"
                   value={draft.windowStartHour.toString()}
-                  onSelect={(id) => {
-                    change({ windowStartHour: Number(id) });
+                  onValueChange={(next) => {
+                    if (next !== null) {
+                      ((id) => {
+                        change({ windowStartHour: Number(id) });
+                      })(next);
+                    }
                   }}
-                  className="w-24"
-                />
+                >
+                  {HOUR_CHOICES.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </Select>
 
-                <span className="text-sm text-text-muted">–</span>
+                <span className="text-sm text-muted">–</span>
 
-                <SelectField
-                  label={say('screens.adminArea.preTranscodingCard.endingAt')}
-                  isLabelHidden
+                <Select
+                  aria-label={say('screens.adminArea.preTranscodingCard.endingAt')}
                   size="sm"
-                  options={HOUR_CHOICES}
-                  value={draft.windowEndHour.toString()}
-                  onSelect={(id) => {
-                    change({ windowEndHour: Number(id) });
-                  }}
                   className="w-24"
-                />
+                  value={draft.windowEndHour.toString()}
+                  onValueChange={(next) => {
+                    if (next !== null) {
+                      ((id) => {
+                        change({ windowEndHour: Number(id) });
+                      })(next);
+                    }
+                  }}
+                >
+                  {HOUR_CHOICES.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </Select>
               </>
             ) : null}
 
-            <SegmentedRow
+            <ToggleGroup
               label={say('screens.observabilityPage.jobHealth.runs')}
               size="sm"
-              tone="accent"
-              items={[
+              value={draft.schedule}
+              onValueChange={(next) => {
+                if (next !== '') {
+                  ((id) => {
+                    change({ schedule: id === 'untilDone' ? 'untilDone' : 'window' });
+                  })(next);
+                }
+              }}
+            >
+              {[
                 { id: 'window', label: say('screens.adminArea.preTranscodingCard.quietHours') },
                 { id: 'untilDone', label: say('screens.adminArea.preTranscodingCard.anyTime') },
-              ]}
-              value={draft.schedule}
-              onSelect={(id) => {
-                change({ schedule: id === 'untilDone' ? 'untilDone' : 'window' });
-              }}
-            />
-          </SettingRow>
-        </SettingList>
+              ].map((item) => (
+                <Toggle key={item.id} value={item.id}>
+                  {item.label}
+                </Toggle>
+              ))}
+            </ToggleGroup>
+          </ListRow>
+        </List>
 
-        <ConfirmDialog
-          isOpen={isConfirmingDelete}
-          isDestructive
+        <AlertDialog
+          open={isConfirmingDelete}
+          onOpenChange={(open) => {
+            if (!open) {
+              setIsConfirmingDelete(false);
+            }
+          }}
+          destructive
           title={say('screens.adminArea.preTranscodingCard.deleteOriginalsAsk')}
           detail={say('screens.adminArea.preTranscodingCard.deleteOriginalsDetail')}
           confirmLabel={say('screens.adminArea.preTranscodingCard.deleteOriginals')}
           dismissLabel={say('common.keepThem')}
-          onClose={() => {
-            setIsConfirmingDelete(false);
-          }}
           onConfirm={() => {
             setIsConfirmingDelete(false);
             change({ keepsOriginal: false });
           }}
         />
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 

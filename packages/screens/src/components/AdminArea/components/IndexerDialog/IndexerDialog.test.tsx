@@ -286,7 +286,7 @@ describe('IndexerDialog', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('The indexer rejected the API key');
     expect(
-      screen.getByRole('button', { name: 'Test' }).querySelector('.text-danger'),
+      screen.getByRole('button', { name: 'Test' }).querySelector('.text-error'),
     ).not.toBeNull();
   });
 
@@ -306,12 +306,12 @@ describe('IndexerDialog', () => {
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Test' }));
 
-    expect(screen.getByRole('status', { name: 'Working' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-busy', 'true');
 
     answer({ value: WORKING, refusal: null });
 
     await waitFor(() => {
-      expect(screen.queryByRole('status', { name: 'Working' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Test' })).not.toHaveAttribute('aria-busy');
     });
   });
 
@@ -582,6 +582,38 @@ describe('IndexerDialog', () => {
       );
     });
 
+    it('adds it at a custom address its definition does not list', async () => {
+      const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
+      const { onSaved } = openSite();
+
+      await user.type(await screen.findByRole('textbox', { name: /Username/ }), 'ada');
+      await user.type(screen.getByLabelText(/Password/), 'hunter2');
+      expect(screen.queryByRole('textbox', { name: 'Custom address' })).not.toBeInTheDocument();
+      await user.click(screen.getByRole('combobox', { name: 'Address' }));
+      await user.click(await screen.findByRole('option', { name: 'Custom address' }));
+      await user.type(
+        screen.getByRole('textbox', { name: 'Custom address' }),
+        'https://russian.new.example/',
+      );
+      await user.click(screen.getByRole('button', { name: 'Add indexer' }));
+
+      await waitFor(() => {
+        expect(onSaved).toHaveBeenCalled();
+      });
+      expect(addIndexer).toHaveBeenCalledWith(
+        expect.objectContaining({ url: 'https://russian.new.example/' }),
+      );
+    });
+
+    it('opens one saved at a custom address with that address to change', async () => {
+      openSite({ ...KEPT_SITE, url: 'https://russian.new.example/' });
+
+      expect(await screen.findByRole('textbox', { name: 'Custom address' })).toHaveValue(
+        'https://russian.new.example/',
+      );
+      expect(screen.getByRole('combobox', { name: 'Address' })).toHaveTextContent('Custom address');
+    });
+
     it('keeps a setting typed while it was being tried', async () => {
       let answer: (tried: Awaited<ReturnType<typeof Indexers.tryIndexer>>) => void = () =>
         undefined;
@@ -604,7 +636,7 @@ describe('IndexerDialog', () => {
       await user.type(username, 'a');
       answer({ value: WORKING, refusal: null });
       await waitFor(() => {
-        expect(screen.queryByRole('status', { name: 'Working' })).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Test' })).not.toHaveAttribute('aria-busy');
       });
       await user.click(screen.getByRole('button', { name: 'Add indexer' }));
 

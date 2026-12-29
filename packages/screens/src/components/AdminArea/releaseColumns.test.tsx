@@ -1,7 +1,7 @@
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { DataTable } from '@ValenceUI/DataTable';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
 import { releaseColumns } from './releaseColumns';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 import type { Judgement } from '@ValenceContracts/schemas/QualityProfile';

@@ -7,7 +7,8 @@ import { RefreshTitleDialog } from './RefreshTitleDialog';
 const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
 
 vi.mock('@ValenceClient/admin/refreshTitle', () => ({ refreshTitle: refresh }));
-vi.mock('@ValenceUI/notify', () => ({ notify: { worked: vi.fn(), failed: vi.fn() } }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: vi.fn() }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: vi.fn() }));
 
 /**
  * Opens the dialog on a film.

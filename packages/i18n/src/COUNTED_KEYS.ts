@@ -235,6 +235,7 @@ const COUNTED_KEYS = [
   'screens.radio.count.stationsAdded',
   'screens.railCard.episodesLeft',
   'screens.ratingPanel.fromCountRating',
+  'screens.reencodeDialog.count.reEncode',
   'screens.reencodeDialog.everythingShown',
   'screens.reencodeDialog.everythingShownChosenElsewhere',
   'screens.reencodeDialog.fileGroup.countFilesSize',

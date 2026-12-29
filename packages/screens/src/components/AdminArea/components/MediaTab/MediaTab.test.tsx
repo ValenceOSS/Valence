@@ -26,7 +26,7 @@ vi.mock('@ValenceClient/playback/fetchTrickplay', () => ({ fetchTrickplay: trick
 
 const notifyMock = vi.hoisted(() => ({ say: vi.fn(), worked: vi.fn(), failed: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify: notifyMock }));
+vi.mock('@ValenceLabs/core/components/Toast/say', () => ({ say: notifyMock.say }));
 
 vi.mock('@ValenceClient/query/adminQueries', () => ({
   adminQueries: {

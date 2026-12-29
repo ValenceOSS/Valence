@@ -1,5 +1,5 @@
-import { Badge } from '@ValenceUI/Badge';
-import { cn } from '@ValenceUI/cn';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
 import type { TitleHeroProps } from './TitleHero.types';
@@ -71,11 +71,11 @@ const TitleHero = ({
                 {title}
               </span>
               {year === null ? null : (
-                <span className="text-xl font-medium text-text-muted sm:text-2xl">{year}</span>
+                <span className="text-xl font-medium text-muted sm:text-2xl">{year}</span>
               )}
             </h1>
 
-            <span className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
+            <span className="flex flex-wrap items-center gap-2 text-sm text-muted">
               <Badge tone={TITLE_STATUS_TONES[status].badge}>{TITLE_STATUS_NAMES[status]}</Badge>
               {facts.map((fact, at) => (
                 <span key={fact} className="flex items-center gap-2">
@@ -86,7 +86,7 @@ const TitleHero = ({
             </span>
 
             {overview === null ? null : (
-              <p className="line-clamp-3 max-w-2xl text-sm leading-relaxed text-text-muted">
+              <p className="line-clamp-3 max-w-2xl text-sm leading-relaxed text-muted">
                 {overview}
               </p>
             )}

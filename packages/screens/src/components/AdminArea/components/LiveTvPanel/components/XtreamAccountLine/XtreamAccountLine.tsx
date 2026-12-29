@@ -19,9 +19,7 @@ const XtreamAccountLine = ({ source }: XtreamAccountLineProps) => {
   const account = fresh.data ?? source.account;
 
   return account === null ? null : (
-    <span
-      className={account.status === 'active' ? 'text-xs text-text-muted' : 'text-xs text-danger'}
-    >
+    <span className={account.status === 'active' ? 'text-xs text-muted' : 'text-xs text-error'}>
       {describeXtreamAccount(account)}
     </span>
   );

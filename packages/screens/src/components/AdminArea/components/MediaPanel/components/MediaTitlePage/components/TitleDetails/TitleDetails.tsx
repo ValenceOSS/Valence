@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { TitleForm } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/TitleForm/TitleForm';
 import type { TitleDetailsProps } from './TitleDetails.types';
@@ -19,18 +19,20 @@ import { say } from '@ValenceI18n/say';
 const TitleDetails = ({ mediaId, scope, onShowHistory, onFixMatch, after }: TitleDetailsProps) => {
   const metadata = useQuery(adminQueries.titleMetadata(mediaId, scope));
   if (metadata.isPending) {
-    return <Spinner isCentered size="sm" label={say('common.loading')} />;
+    return <Spinner center="area" size="sm" label={say('common.loading')} />;
   }
 
   if (metadata.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.adminArea.titleDetails.theDetailsCouldNotBeRead')}
-        why={metadata.error.message}
+      <ErrorState
+        tryAgainLabel={say('common.tryAgain')}
+        size="compact"
+        title={say('screens.adminArea.titleDetails.theDetailsCouldNotBeRead')}
+        {...(metadata.error.message ? { detail: metadata.error.message } : {})}
         onTryAgain={() => {
           void metadata.refetch();
         }}
-        isTryingAgain={metadata.isFetching}
+        tryingAgain={metadata.isFetching}
       />
     );
   }

@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { X as XIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Form } from '@ValenceUI/Form';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
+
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { changeLiveSource } from '@ValenceClient/live/changeLiveSource';
 import { describeXtreamAccount } from '@ValenceClient/live/describeXtreamAccount';
 import { readXtreamSourceCategories } from '@ValenceClient/live/readXtreamSourceCategories';
@@ -105,38 +104,42 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
   return (
     <Dialog
       label={say('screens.adminArea.liveTvPanel.chooseCategories')}
-      isOpen={source !== null}
-      onClose={close}
+      open={source !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
     >
-      <DialogTitle title={say('screens.adminArea.liveTvPanel.chooseCategories')}>
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={close}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+      <DialogHeader compact close closeLabel={say('common.close')}>
+        <DialogTitle>{say('screens.adminArea.liveTvPanel.chooseCategories')}</DialogTitle>
+      </DialogHeader>
 
       <Form
-        label={say('screens.adminArea.liveTvPanel.chooseCategories')}
+        aria-label={say('screens.adminArea.liveTvPanel.chooseCategories')}
         onSubmit={(event) => {
           event.preventDefault();
           save();
         }}
-        isDialog
+        className="flex min-h-0 max-w-none flex-1 flex-col"
       >
         <DialogContent>
           {read.isError ? (
-            <CouldNotRead
-              said={say('common.thatCouldNotBeRead')}
-              why={read.error.message}
-              isTryingAgain={read.isFetching}
+            <ErrorState
+              size="compact"
+              title={say('common.thatCouldNotBeRead')}
+              detail={read.error.message}
+              tryAgainLabel={say('common.tryAgain')}
+              tryingAgain={read.isFetching}
               onTryAgain={() => {
                 void read.refetch();
               }}
             />
           ) : read.data === undefined ? (
-            <Spinner isCentered size="sm" label={say('common.reading')} />
+            <Spinner center="area" size="sm" label={say('common.reading')} />
           ) : (
             <div className="flex flex-col gap-4">
-              <p className="text-xs text-text-muted">{describeXtreamAccount(read.data.account)}</p>
+              <p className="text-xs text-muted">{describeXtreamAccount(read.data.account)}</p>
               <XtreamCategoryPicker
                 categories={read.data.categories}
                 chosen={chosen}
@@ -147,7 +150,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
                 isDisabled={isSaving}
               />
               {problem === null ? null : (
-                <p role="alert" className="text-sm text-danger">
+                <p role="alert" className="text-sm text-error">
                   {problem}
                 </p>
               )}
@@ -156,12 +159,12 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ onChoose: close }}
+          dismiss={{ label: say('common.cancel'), onChoose: close }}
           confirm={{
             label: say('common.save'),
-            isSubmit: true,
-            isLoading: isSaving,
-            isDisabled: read.data === undefined,
+            submit: true,
+            loading: isSaving,
+            disabled: read.data === undefined,
           }}
         />
       </Form>

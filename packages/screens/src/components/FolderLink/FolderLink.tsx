@@ -1,6 +1,5 @@
 import { FolderOpen as FolderOpenIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import type { FolderLinkProps } from './FolderLink.types';
 import { say } from '@ValenceI18n/say';
 
@@ -14,15 +13,15 @@ import { say } from '@ValenceI18n/say';
  */
 const FolderLink = ({ shown, folder, onOpen }: FolderLinkProps) => (
   <Button
-    variant="subtle"
-    size="none"
-    className="min-w-0 max-w-full justify-start gap-1 text-xs underline-offset-4 hover:underline"
-    label={say('screens.folderLink.openFolderInFiles', { folder })}
+    variant="plain"
+    morph={false}
+    className="max-w-full min-w-0 justify-start gap-1 underline-offset-4 [--fs:12px] pointer-fine:hover:underline"
+    aria-label={say('screens.folderLink.openFolderInFiles', { folder })}
     onClick={() => {
       onOpen(folder);
     }}
+    icon={FolderOpenIcon}
   >
-    <Icon of={FolderOpenIcon} size={12} />
     <span className="truncate">{shown}</span>
   </Button>
 );

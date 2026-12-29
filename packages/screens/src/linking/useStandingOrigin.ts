@@ -3,7 +3,7 @@ import { inkFor } from '@ValenceClient/library/inkFor';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
 import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaCardOrigin } from '@ValenceUI/MediaCard.types';
+import type { StandingOrigin } from './useStandingOrigin.types';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -17,7 +17,7 @@ import { say } from '@ValenceI18n/say';
 const useStandingOrigin = () => {
   const faces = useQuery(linkingQueries.faces());
 
-  return (standing: CatalogueStanding): { origin?: MediaCardOrigin } => {
+  return (standing: CatalogueStanding): { origin?: StandingOrigin } => {
     const name = standing.status === 'linked' ? (standing.fromServer ?? null) : null;
 
     if (name === null) {

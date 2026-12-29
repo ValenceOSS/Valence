@@ -1,3 +1,4 @@
+import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { GroupedMenuItems } from '@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems';
@@ -8,7 +9,7 @@ import type { GroupedMenuProps } from './GroupedMenu.types';
  *
  * @param label - What the button is called where it shows only a picture, and what its menu is.
  * @param groups - The choices, group by group; an empty group is left out.
- * @param icon - The button's picture.
+ * @param icon - The button's picture, three dots where it has no words.
  * @param align - Which edge of the button the menu lines up with.
  * @param children - Words on the button.
  */
@@ -34,7 +35,7 @@ const GroupedMenu = ({
       size={size}
       shape={shape}
       shadow={shadow}
-      icon={icon}
+      icon={icon ?? (children === undefined ? MoreHorizontalIcon : undefined)}
       disabled={disabled === true || shown.length === 0}
       className={className}
       {...(children === undefined ? { label } : { 'aria-label': label })}

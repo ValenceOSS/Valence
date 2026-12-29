@@ -1,11 +1,15 @@
 import { useState } from 'react';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { moveMedia } from '@ValenceClient/library/fetchLibrary';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SelectField } from '@ValenceUI/SelectField';
-import { notify } from '@ValenceUI/notify';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import type { MoveToLibraryDialogProps } from './MoveToLibraryDialog.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
@@ -45,46 +49,63 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
         });
 
   return (
-    <DialogCompanion
+    <Dialog
       label={title}
-      isOpen={target !== null}
-      onClose={() => {
-        setProblem(null);
-        onClose();
+      open={target !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          setProblem(null);
+          onClose();
+        }
       }}
     >
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={target === null ? '' : sayCount('common.count.files', target.items.length)}
-      />
+      <DialogHeader compact close closeLabel={say('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {target === null ? '' : sayCount('common.count.files', target.items.length)}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        <p className="text-sm leading-relaxed text-text-muted">
-          {say('screens.adminArea.moveToLibraryDialog.theFilesMoveIntoThatLibrary')}
-        </p>
-
-        {offered.length === 0 ? (
-          <p className="text-sm text-text-muted">
-            {say('screens.adminArea.moveToLibraryDialog.thereIsNoOtherLibrary')}
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          <p className="text-sm leading-relaxed text-muted">
+            {say('screens.adminArea.moveToLibraryDialog.theFilesMoveIntoThatLibrary')}
           </p>
-        ) : (
-          <SelectField
-            label={say('common.whichLibrary')}
-            options={offered.map((library) => ({ id: library.id, label: library.name }))}
-            value={libraryId}
-            onSelect={setChosen}
-          />
-        )}
+
+          {offered.length === 0 ? (
+            <p className="text-sm text-muted">
+              {say('screens.adminArea.moveToLibraryDialog.thereIsNoOtherLibrary')}
+            </p>
+          ) : (
+            <Field label={say('common.whichLibrary')}>
+              <Select
+                value={libraryId}
+                onValueChange={(id) => {
+                  if (id !== null) {
+                    setChosen(id);
+                  }
+                }}
+              >
+                {offered
+                  .map((library) => ({ id: library.id, label: library.name }))
+                  .map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+              </Select>
+            </Field>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        note={problem}
-        dismiss={{ onChoose: onClose }}
+        note={problem ?? undefined}
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
         confirm={{
           label: say('common.move'),
-          isDisabled: target === null || libraryId === '',
-          isLoading: isMoving,
+          disabled: target === null || libraryId === '',
+          loading: isMoving,
           onChoose: () => {
             if (target === null || libraryId === '') {
               return;
@@ -104,7 +125,7 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
                   return;
                 }
 
-                notify.worked(
+                worked(
                   say('screens.adminArea.moveToLibraryDialog.nameMovedToLibrary', {
                     name: target.name,
                     library: offered.find((library) => library.id === libraryId)?.name ?? '',
@@ -118,7 +139,7 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
           },
         }}
       />
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

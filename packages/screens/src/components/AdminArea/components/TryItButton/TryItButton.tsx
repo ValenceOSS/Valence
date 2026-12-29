@@ -1,6 +1,6 @@
 import { Check as CheckIcon, X as XIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { TryItButtonProps } from './TryItButton.types';
 import { say } from '@ValenceI18n/say';
 
@@ -15,11 +15,11 @@ import { say } from '@ValenceI18n/say';
  * @param onTry - Called to try it.
  */
 const TryItButton = ({ isTrying, verdict, isDisabled = false, onTry }: TryItButtonProps) => (
-  <Button variant="secondary" disabled={isDisabled} isLoading={isTrying} onClick={onTry}>
+  <Button variant="secondary" disabled={isDisabled} loading={isTrying} onClick={onTry}>
     {verdict === null || isTrying ? null : (
       <Icon
         of={verdict === 'working' ? CheckIcon : XIcon}
-        className={verdict === 'working' ? 'text-success' : 'text-danger'}
+        className={verdict === 'working' ? 'text-success' : 'text-error'}
       />
     )}
     {say('common.test')}

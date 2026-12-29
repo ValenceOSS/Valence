@@ -15,6 +15,7 @@ type UploadMediaDialogProps = {
   folder?: string;
   onClose: () => void;
   onUploaded: (library: Library) => void;
+  dropped?: readonly File[] | undefined;
 };
 
 export type { QueuedUpload, UploadMediaDialogProps, UploadStatus };

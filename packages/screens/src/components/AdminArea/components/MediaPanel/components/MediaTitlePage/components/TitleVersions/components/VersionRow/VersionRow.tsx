@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import type { VersionRowProps } from './VersionRow.types';
 import { say } from '@ValenceI18n/say';
 
@@ -40,26 +41,29 @@ const VersionRow = ({
       <span className="min-w-0 flex-1 truncate font-body text-sm text-text" title={file}>
         {file}
       </span>
-      <TextField
+      <Field
         label={say('screens.adminArea.titleVersions.nameOfVersion', { file })}
-        isLabelHidden
-        size="sm"
-        placeholder={say('screens.adminArea.titleVersions.noName')}
-        value={typed}
-        onValueChange={setTyped}
-        onBlur={settle}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter') {
-            settle();
-          }
-        }}
+        hideLabel
         className="w-56 max-w-full"
-      />
+      >
+        <Input
+          size="sm"
+          placeholder={say('screens.adminArea.titleVersions.noName')}
+          value={typed}
+          onValueChange={setTyped}
+          onBlur={settle}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              settle();
+            }
+          }}
+        />
+      </Field>
       {onSplit === undefined ? null : (
         <Button
           variant="ghost"
           size="sm"
-          label={say('screens.adminArea.titleVersions.splitOffName', { file })}
+          aria-label={say('screens.adminArea.titleVersions.splitOffName', { file })}
           onClick={onSplit}
         >
           {say('screens.adminArea.titleVersions.splitOff')}
@@ -71,7 +75,7 @@ const VersionRow = ({
             {say('screens.adminArea.titleVersions.playsByDefault')}
           </Badge>
         ) : (
-          <Button variant="secondary" size="sm" isLoading={isBusy} onClick={onDefault}>
+          <Button variant="secondary" size="sm" loading={isBusy} onClick={onDefault}>
             {say('screens.adminArea.titleVersions.playThisByDefault')}
           </Button>
         )}

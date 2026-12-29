@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Calendar as CalendarIcon } from '@keyline-icons/react';
 import { localDayOf } from '@ValenceCore/functions/localDayOf';
 import { formatCalendarDate } from '@ValenceCore/functions/formatCalendarDate';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
-import { cn } from '@ValenceUI/cn';
-import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { DayPickerPanel } from '@ValenceScreens/components/DayPickerPanel/DayPickerPanel';
 import { say } from '@ValenceI18n/say';
 import type { DateFieldProps } from './DateField.types';
@@ -42,25 +42,28 @@ const DateField = ({
   };
 
   return (
-    <div data-slot="field" className={cn('flex min-w-0 flex-col gap-2', className)}>
-      <span className={cn(FIELD_TEXT.label, isLabelHidden ? 'sr-only' : '')}>{label}</span>
-
-      <PopoverPanel
+    <Field label={label} hideLabel={isLabelHidden} className={className}>
+      <Popover
         label={label}
-        triggerLook="field"
-        isDisabled={isDisabled}
         side="bottom"
         align="start"
-        isOpen={isOpen}
+        open={isOpen}
         onOpenChange={setIsOpen}
         className="w-80"
         trigger={
-          <>
-            <span className={cn('truncate tabular-nums', value === '' ? 'text-text-muted' : '')}>
+          <Button
+            variant="secondary"
+            aria-label={label}
+            disabled={isDisabled}
+            tooltip={false}
+            morph={false}
+            className="w-full justify-between font-normal [&>.v-btn-text]:contents"
+          >
+            <span className={cn('truncate tabular-nums', value === '' ? 'text-muted' : '')}>
               {value === '' ? (placeholder ?? '') : formatCalendarDate(value)}
             </span>
             <Icon of={CalendarIcon} size={15} tone="muted" className="shrink-0" />
-          </>
+          </Button>
         }
       >
         <DayPickerPanel
@@ -92,8 +95,8 @@ const DateField = ({
             </span>
           }
         />
-      </PopoverPanel>
-    </div>
+      </Popover>
+    </Field>
   );
 };
 

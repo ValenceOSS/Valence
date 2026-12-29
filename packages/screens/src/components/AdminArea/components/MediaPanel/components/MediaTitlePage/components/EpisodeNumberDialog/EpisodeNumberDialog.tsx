@@ -1,11 +1,14 @@
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { pinEpisode } from '@ValenceClient/admin/pinEpisode';
 import type { EpisodePinRequest } from '@ValenceContracts/schemas/EpisodeOrder';
 import type { EpisodeNumberDialogProps } from './EpisodeNumberDialog.types';
@@ -53,12 +56,12 @@ const EpisodeNumberDialog = ({
     setIsBusy(false);
 
     if (answer.kind === 'refused') {
-      notify.failed(answer.reason);
+      failed(answer.reason);
 
       return;
     }
 
-    notify.worked(say('screens.adminArea.episodeNumberDialog.readingItAgain'));
+    worked(say('screens.adminArea.episodeNumberDialog.readingItAgain'));
     onChanged(answer.jobId);
     onClose();
   };
@@ -66,59 +69,54 @@ const EpisodeNumberDialog = ({
   return (
     <Dialog
       label={say('screens.adminArea.episodeNumberDialog.whichEpisodeIsThisFile')}
-      isOpen={isOpen}
-      onClose={onClose}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        size="compact"
-        title={say('screens.adminArea.episodeNumberDialog.whichEpisodeIsThisFile')}
-      />
-      <DialogContent className="flex flex-col gap-4">
-        <p className="font-body text-sm text-text-muted">
-          {say('screens.adminArea.episodeNumberDialog.itsNameSaysOtherwise')}
-        </p>
-        <div className="grid grid-cols-2 gap-3">
-          <TextField
-            label={say('common.season')}
-            type="number"
-            min={0}
-            value={seasonTyped}
-            onValueChange={setSeasonTyped}
-          />
-          <TextField
-            label={say('common.episode')}
-            type="number"
-            min={1}
-            value={episodeTyped}
-            onValueChange={setEpisodeTyped}
-          />
-        </div>
-        <TextField
-          label={say('screens.adminArea.episodeNumberDialog.lastEpisode')}
-          type="number"
-          min={1}
-          value={endTyped}
-          onValueChange={setEndTyped}
-        />
-        <div>
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={isBusy}
-            onClick={() => {
-              void send(null);
-            }}
-          >
-            {say('screens.adminArea.episodeNumberDialog.useTheFileName')}
-          </Button>
+      <DialogHeader compact close closeLabel={say('common.close')}>
+        <DialogTitle>
+          {say('screens.adminArea.episodeNumberDialog.whichEpisodeIsThisFile')}
+        </DialogTitle>
+      </DialogHeader>
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          <p className="font-body text-sm text-muted">
+            {say('screens.adminArea.episodeNumberDialog.itsNameSaysOtherwise')}
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={say('common.season')}>
+              <Input type="number" min={0} value={seasonTyped} onValueChange={setSeasonTyped} />
+            </Field>
+            <Field label={say('common.episode')}>
+              <Input type="number" min={1} value={episodeTyped} onValueChange={setEpisodeTyped} />
+            </Field>
+          </div>
+          <Field label={say('screens.adminArea.episodeNumberDialog.lastEpisode')}>
+            <Input type="number" min={1} value={endTyped} onValueChange={setEndTyped} />
+          </Field>
+          <div>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={isBusy}
+              onClick={() => {
+                void send(null);
+              }}
+            >
+              {say('screens.adminArea.episodeNumberDialog.useTheFileName')}
+            </Button>
+          </div>
         </div>
       </DialogContent>
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
         confirm={{
           label: say('screens.adminArea.fixMatchDialog.apply'),
-          isDisabled: !isReadable,
-          isLoading: isBusy,
+          disabled: !isReadable,
+          loading: isBusy,
           onChoose: () => {
             void send({ seasonNumber, episodeNumber, episodeNumberEnd: end });
           },

@@ -89,10 +89,10 @@ describe('AddLibraryDialog', () => {
     await actor.click(screen.getByRole('button', { name: 'Browse' }));
     await actor.click(await screen.findByRole('button', { name: '/media' }));
     await screen.findByText('This folder has no subfolders.');
-    await actor.click(screen.getByRole('button', { name: 'Use this folder' }));
+    await actor.click(screen.getByRole('button', { name: 'Done' }));
 
     expect(screen.getByLabelText('Path')).toHaveValue('/media');
-    expect(screen.queryByRole('button', { name: 'Use this folder' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Done' })).not.toBeInTheDocument();
   });
 
   it('is hidden when closed', () => {

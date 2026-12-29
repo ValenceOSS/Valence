@@ -1,5 +1,5 @@
-import { Badge } from '@ValenceUI/Badge';
-import { cn } from '@ValenceUI/cn';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { describeNarration } from '@ValenceClient/requests/describeNarration';
 import { partOfItem } from '@ValenceClient/requests/partOfItem';
 import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
@@ -45,7 +45,7 @@ const BookFormats = ({ items, approval, narrations }: BookFormatsProps) => (
             ))}
           </span>
           {narration === undefined ? null : (
-            <span className="text-xs text-text-muted">{describeNarration(narration)}</span>
+            <span className="text-xs text-muted">{describeNarration(narration)}</span>
           )}
           <Badge size="sm" tone={look.tone}>
             {look.label}

@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { BackdropScrim } from '@ValenceUI/BackdropScrim';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { MediaPoster } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster';
 import type { MediaTitleHeroProps } from './MediaTitleHero.types';
 
@@ -48,7 +47,7 @@ const MediaTitleHero = ({
       <section className="valence-card-shell">
         <div className="valence-card-face @container overflow-hidden p-0">
           {hasBanner ? (
-            <div className="relative h-40 overflow-hidden bg-[var(--surface-line)] @xl:h-56">
+            <div className="relative h-40 overflow-hidden bg-line @xl:h-56">
               <img
                 src={banner}
                 alt=""
@@ -64,7 +63,10 @@ const MediaTitleHero = ({
                   setFailed(banner);
                 }}
               />
-              <BackdropScrim />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-void/80 via-void/25 to-transparent"
+              />
             </div>
           ) : null}
 
@@ -73,7 +75,7 @@ const MediaTitleHero = ({
               <MediaPoster
                 src={posterUrl}
                 className={cn(
-                  'relative w-28 shrink-0 self-start shadow-[var(--shadow-overlay)] @xl:w-36',
+                  'relative w-28 shrink-0 self-start shadow-[var(--shadow-raise)] @xl:w-36',
                   hasBanner ? '-mt-16 @xl:-mt-24' : 'mt-5 @xl:mt-7',
                 )}
               />
@@ -91,13 +93,13 @@ const MediaTitleHero = ({
                     {name}
                   </span>
                   {aside === null ? null : (
-                    <span className="text-xl font-medium tabular-nums text-text-muted @xl:text-2xl">
+                    <span className="text-xl font-medium tabular-nums text-muted @xl:text-2xl">
                       {aside}
                     </span>
                   )}
                 </h1>
 
-                <span className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
+                <span className="flex flex-wrap items-center gap-2 text-sm text-muted">
                   {badges}
                 </span>
               </div>
@@ -107,13 +109,13 @@ const MediaTitleHero = ({
           </div>
 
           {facts.length === 0 ? null : (
-            <dl className="grid grid-cols-2 border-t border-[var(--surface-line)] @lg:grid-cols-3 @4xl:grid-flow-col @4xl:grid-cols-none @4xl:auto-cols-fr">
+            <dl className="grid grid-cols-2 border-t border-line @lg:grid-cols-3 @4xl:grid-flow-col @4xl:grid-cols-none @4xl:auto-cols-fr">
               {facts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="flex min-w-0 flex-col gap-0.5 border-[var(--surface-line)] px-5 py-3 @xl:px-7 @4xl:border-s @4xl:first:border-s-0"
+                  className="flex min-w-0 flex-col gap-0.5 border-line px-5 py-3 @xl:px-7 @4xl:border-s @4xl:first:border-s-0"
                 >
-                  <dt className="text-xs text-text-muted">{fact.label}</dt>
+                  <dt className="text-xs text-muted">{fact.label}</dt>
                   <dd className="truncate text-sm font-medium text-text tabular-nums">
                     {fact.value}
                   </dd>
@@ -124,7 +126,7 @@ const MediaTitleHero = ({
         </div>
       </section>
 
-      <div className="border-b border-[var(--surface-line)]">{tabs}</div>
+      <div className="border-b border-line">{tabs}</div>
 
       {children}
     </div>

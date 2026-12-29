@@ -1,12 +1,12 @@
 import { useState } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { X as XIcon, FolderPlus as FolderPlusFilledIcon } from '@keyline-icons/react/fill';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { dropFromCollection } from '@ValenceClient/collections/fetchCollections';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { AddToCollectionDialog } from '@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog';
 import type { TitleCollectionsProps } from './TitleCollections.types';
 import { say } from '@ValenceI18n/say';
@@ -46,19 +46,19 @@ const TitleCollections = ({ subject, name }: TitleCollectionsProps) => {
     void cache.invalidateQueries({ queryKey: collectionQueries.key });
 
     if (isGone) {
-      notify.worked(
+      worked(
         say('screens.adminArea.titleCollections.titleIsNoLongerInName', {
           title: name,
           name: collectionName,
         }),
       );
     } else {
-      notify.failed(say('screens.adminArea.titleCollections.thatCouldNotBeTakenOut'));
+      failed(say('screens.adminArea.titleCollections.thatCouldNotBeTakenOut'));
     }
   };
 
   return (
-    <PanelCard
+    <Card
       title={say('common.collections')}
       actions={
         <Button
@@ -67,14 +67,14 @@ const TitleCollections = ({ subject, name }: TitleCollectionsProps) => {
           onClick={() => {
             setIsAdding(true);
           }}
+          icon={FolderPlusFilledIcon}
         >
-          <Icon of={FolderPlusFilledIcon} size={14} />
           {say('screens.adminArea.mediaPanel.addToACollection')}
         </Button>
       }
     >
       {collections.length === 0 ? (
-        <p className="text-[0.8125rem] text-text-muted">
+        <p className="text-[0.8125rem] text-muted">
           {say('screens.adminArea.titleCollections.inNoCollectionYet')}
         </p>
       ) : (
@@ -82,13 +82,12 @@ const TitleCollections = ({ subject, name }: TitleCollectionsProps) => {
           {collections.map((collection) => (
             <li
               key={collection.id}
-              className="flex h-7 items-center gap-1 rounded-full bg-[var(--surface-hover)] py-0.5 ps-3 pe-1 text-[0.8125rem] text-text"
+              className="flex h-7 items-center gap-1 rounded-full bg-wash py-0.5 ps-3 pe-1 text-[0.8125rem] text-text"
             >
               {collection.name}
               <Button
                 variant="ghost"
                 size="xs"
-                isIconOnly
                 label={say('screens.adminArea.titleCollections.takeItOutOfName', {
                   name: collection.name,
                 })}
@@ -96,9 +95,8 @@ const TitleCollections = ({ subject, name }: TitleCollectionsProps) => {
                 onClick={() => {
                   void drop(collection.id, collection.name);
                 }}
-              >
-                <Icon of={XIcon} size={13} />
-              </Button>
+                icon={XIcon}
+              ></Button>
             </li>
           ))}
         </ul>
@@ -111,7 +109,7 @@ const TitleCollections = ({ subject, name }: TitleCollectionsProps) => {
           setIsAdding(false);
         }}
       />
-    </PanelCard>
+    </Card>
   );
 };
 

@@ -142,8 +142,8 @@ describe('AddLiveSourceDialog with an Xtream provider', () => {
       delay: null,
     });
     await userEvent.type(screen.getByLabelText('Password'), 'secret', { delay: null });
-    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^VLC/u }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
+    await userEvent.click(await screen.findByRole('option', { name: /^VLC/u }));
     await userEvent.click(screen.getByRole('button', { name: 'Choose categories' }));
 
     expect(readXtreamCategories).toHaveBeenCalledWith(

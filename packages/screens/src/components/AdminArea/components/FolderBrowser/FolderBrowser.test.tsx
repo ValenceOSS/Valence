@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RequestFailed } from '@ValenceClient/query/RequestFailed';
@@ -69,16 +69,17 @@ beforeEach(() => {
 const draw = (start = '') => {
   const onChoose = vi.fn();
   const onCancel = vi.fn();
+  const onBrowse = vi.fn();
 
   render(
     <QueryClientProvider
       client={new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } })}
     >
-      <FolderBrowser start={start} onChoose={onChoose} onCancel={onCancel} />
+      <FolderBrowser start={start} onChoose={onChoose} onCancel={onCancel} onBrowse={onBrowse} />
     </QueryClientProvider>,
   );
 
-  return { onChoose, onCancel };
+  return { onChoose, onCancel, onBrowse };
 };
 
 describe('FolderBrowser', () => {
@@ -101,18 +102,14 @@ describe('FolderBrowser', () => {
     expect(await screen.findByRole('button', { name: '/media' })).toBeInTheDocument();
   });
 
-  it('opens a folder when it is pressed, and goes back up a level', async () => {
+  it('opens a folder when it is pressed, telling each folder opened', async () => {
     const user = userEvent.setup({ delay: null });
-
-    draw('/media');
+    const { onBrowse } = draw('/media');
 
     await user.click(await screen.findByRole('button', { name: 'films' }));
 
     expect(await screen.findByText('This folder has no subfolders.')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Parent folder' }));
-
-    expect(await screen.findByRole('button', { name: 'shows' })).toBeInTheDocument();
+    expect(onBrowse).toHaveBeenLastCalledWith('/media/films');
   });
 
   it('steps back along the trail to a folder on the way down', async () => {
@@ -238,11 +235,11 @@ describe('FolderBrowser, finding a folder', () => {
     await screen.findByRole('button', { name: 'films' });
     await actor.type(screen.getByLabelText('Search folders'), 'fil');
 
-    const found = await screen.findByRole('list', { name: 'Folders found' });
+    await screen.findByText('/media/films');
 
     expect(searchFoldersMock).toHaveBeenLastCalledWith('fil', '/media');
 
-    await actor.click(within(found).getByRole('button', { name: /films/ }));
+    await actor.click(screen.getByRole('button', { name: /films/ }));
 
     expect(await screen.findByText('This folder has no subfolders.')).toBeInTheDocument();
     expect(screen.getByLabelText('Search folders')).toHaveValue('');

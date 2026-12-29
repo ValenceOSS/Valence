@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown as ChevronDownIcon, ChevronUp as ChevronUpIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { MOST_STREAMS_PER_DEVICE } from '@ValenceContracts/schemas/DevicePlacement';
 import { nameOfAccel } from '@ValenceScreens/admin/nameOfAccel';
 import { say } from '@ValenceI18n/say';
@@ -46,7 +45,7 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
     : say('screens.adminArea.devicePlacement.encodersNotChecked');
 
   return (
-    <SettingRow
+    <ListRow
       title={device.name}
       description={
         device.accels.length === 0
@@ -57,13 +56,12 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
             })
       }
     >
-      <span className="text-xs text-text-muted">
+      <span className="text-xs text-muted">
         {say('screens.adminArea.devicePlacement.mostStreams')}
       </span>
 
-      <TextField
-        label={say('screens.adminArea.devicePlacement.mostStreamsOn', { device: device.name })}
-        isLabelHidden
+      <Input
+        aria-label={say('screens.adminArea.devicePlacement.mostStreamsOn', { device: device.name })}
         type="number"
         inputMode="numeric"
         min={1}
@@ -93,40 +91,36 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
       />
 
       <Button
-        variant="subtle"
+        variant="ghost"
         size="sm"
-        isIconOnly
+        icon={ChevronUpIcon}
         label={say('screens.adminArea.devicePlacement.moveDeviceUp', { device: device.name })}
         disabled={isFirst}
         onClick={() => {
           onMove(-1);
         }}
-      >
-        <Icon of={ChevronUpIcon} size={15} />
-      </Button>
+      />
 
       <Button
-        variant="subtle"
+        variant="ghost"
         size="sm"
-        isIconOnly
+        icon={ChevronDownIcon}
         label={say('screens.adminArea.devicePlacement.moveDeviceDown', { device: device.name })}
         disabled={isLast}
         onClick={() => {
           onMove(1);
         }}
-      >
-        <Icon of={ChevronDownIcon} size={15} />
-      </Button>
+      />
 
       <Switch
         label={say('screens.adminArea.devicePlacement.useDevice', { device: device.name })}
-        isLabelHidden
-        isOn={device.isOn}
-        onToggle={() => {
+        hideLabel
+        checked={device.isOn}
+        onCheckedChange={() => {
           onChange({ id: device.id, isOn: !device.isOn, maxStreams: device.maxStreams });
         }}
       />
-    </SettingRow>
+    </ListRow>
   );
 };
 

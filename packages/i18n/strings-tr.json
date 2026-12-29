@@ -19754,6 +19754,11 @@
     "context": "The label of a button in the correction picker in the admin area."
   },
   {
+    "handler": "screens.adminArea.coverCarousel.browseName",
+    "text": "Browse {name}",
+    "context": "The name of the previous and next buttons that step through the covers on offer in a cover carousel. {name} is what the covers are for, such as Cover."
+  },
+  {
     "handler": "screens.adminArea.customHeadersCard.addHeader",
     "text": "Başlık ekle",
     "context": "Adds a header row to a Custom webhook."
@@ -21359,6 +21364,41 @@
     "context": "In the side of the admin’s file manager that says what is chosen. Beside how much several chosen things take on the disk between them."
   },
   {
+    "handler": "screens.adminArea.fileManager.asColumns",
+    "text": "Columns",
+    "context": "The button that shows the open folder beside every folder above it, a column each. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.asGrid",
+    "text": "Grid",
+    "context": "The button that shows a folder as large tiles. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.asList",
+    "text": "List",
+    "context": "The button that shows a folder as lines under sortable headings. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.dropToUploadHere",
+    "text": "Drop to upload here",
+    "context": "Shown over the folder while files from the computer are dragged onto it, to say letting go uploads them. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.goForward",
+    "text": "Forward",
+    "context": "The toolbar button that goes forward again to a folder left with Back. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.nothingHasBeenPutHereYet",
+    "text": "Nothing has been put here yet.",
+    "context": "Under “This folder is empty.” when an open folder holds nothing. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
+    "handler": "screens.adminArea.fileManager.viewAs",
+    "text": "View as",
+    "context": "Names the buttons that switch how a folder is shown: as a list, tiles or columns. In the admin’s file manager, Media’s folders shown like a desktop file browser."
+  },
+  {
     "handler": "screens.adminArea.filesPanel.changed",
     "text": "Değişti",
     "context": "Shown in the files panel in the admin area."
@@ -21382,11 +21422,6 @@
     "handler": "screens.adminArea.filesPanel.count.orphanedFiles.other",
     "text": "{count} sahipsiz dosya",
     "context": "Button in the media list's Folders view that shows only the subtitle, NFO and picture files whose video has gone. Pressed again it shows every file."
-  },
-  {
-    "handler": "screens.adminArea.filesPanel.delete",
-    "text": "Sil…",
-    "context": "The label in the files panel in the admin area."
   },
   {
     "handler": "screens.adminArea.filesPanel.deleteThis",
@@ -21427,11 +21462,6 @@
     "handler": "screens.adminArea.filesPanel.madeTheFolderName",
     "text": "{name} klasörü oluşturuldu.",
     "context": "Shown in the files panel in the admin area. {name} is filled in by the app."
-  },
-  {
-    "handler": "screens.adminArea.filesPanel.move",
-    "text": "Taşı…",
-    "context": "The label in the files panel in the admin area."
   },
   {
     "handler": "screens.adminArea.filesPanel.movedName",
@@ -21659,11 +21689,6 @@
     "context": "The label of a button in the folder browser in the admin area."
   },
   {
-    "handler": "screens.adminArea.folderBrowser.chooseAPlaceToStart",
-    "text": "Bir başlangıç konumu seç",
-    "context": "Shown in the folder browser in the admin area."
-  },
-  {
     "handler": "screens.adminArea.folderBrowser.findAFolder",
     "text": "Klasörlerde ara",
     "context": "The label of a text field in the folder browser in the admin area."
@@ -21717,6 +21742,11 @@
     "handler": "screens.adminArea.folderBrowser.noFoldersInHere",
     "text": "Bu klasörün alt klasörü yok.",
     "context": "Text shown in the folder browser in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.folderBrowser.openAFolderToUseIt",
+    "text": "Open a folder to use it.",
+    "context": "The foot of the folder browser before any folder is open, saying the folder you are in is the one used."
   },
   {
     "handler": "screens.adminArea.folderBrowser.readingTheFolders",
@@ -21782,6 +21812,11 @@
     "handler": "screens.adminArea.folderView.inAFolderScansSkip",
     "text": "Taramaların atladığı bir klasörde, örneğin ekstralar veya üst veri klasöründe.",
     "context": "The reason in the folder view's details pane for a video in a folder that scans skip."
+  },
+  {
+    "handler": "screens.adminArea.folderView.itMayHaveBeenMovedOrDeleted",
+    "text": "It may have been moved or deleted on the server.",
+    "context": "Under the note that a folder the admin opened in the file manager is not there."
   },
   {
     "handler": "screens.adminArea.folderView.itsVideoIsGone",
@@ -22234,6 +22269,11 @@
     "context": "The label of a text field in the indexer dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.indexerDialog.customAddress",
+    "text": "Custom address",
+    "context": "In the indexer dialog, the choice of an address the site's definition does not list, and the field it is typed into."
+  },
+  {
     "handler": "screens.adminArea.indexerDialog.followTheTracker",
     "text": "İzleyici kurallarını takip et",
     "context": "The label in the indexer dialog in the admin area."
@@ -22357,6 +22397,11 @@
     "handler": "screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas",
     "text": "Anna’s Archive hesap sayfanızdaki gizli anahtar. Arama giriş yapılmış olarak en iyi çalışır; indirme için üyelik gerekir.",
     "context": "The description of the account key field in the indexer dialog in the admin area, when the indexer is Anna’s Archive."
+  },
+  {
+    "handler": "screens.adminArea.indexerDialog.theSitesAddressWhenItIsNotListed",
+    "text": "The site's address, for a mirror or a new domain its definition doesn't list yet.",
+    "context": "Shown under the custom address field in the indexer dialog in the admin area."
   },
   {
     "handler": "screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger",
@@ -22802,16 +22847,6 @@
     "handler": "screens.adminArea.libraryLockRow.newSecret",
     "text": "Yeni şifre veya PIN",
     "context": "The field for a library's new password or PIN (from `LibraryLockRow`)."
-  },
-  {
-    "handler": "screens.adminArea.libraryLockRow.setALock",
-    "text": "Set a lock",
-    "context": "A button on a library's settings in the admin area that opens a small form for putting a password or PIN on the library."
-  },
-  {
-    "handler": "screens.adminArea.libraryLockRow.takeTheLockAway",
-    "text": "Kilidi kaldır",
-    "context": "The button that removes a library's lock (from `LibraryLockRow`)."
   },
   {
     "handler": "screens.adminArea.libraryLockRow.unlockedForGood",
@@ -24051,7 +24086,7 @@
   {
     "handler": "screens.adminArea.liveTvPanel.scanNow",
     "text": "Şimdi tara",
-    "context": "Menu item that reads a live TV source again now."
+    "context": "Button that reads a live TV source again now."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.signedInAsUsername",
@@ -28962,6 +28997,11 @@
     "handler": "screens.adminArea.statStrip.aboutLabel",
     "text": "{label} hakkında",
     "context": "The label of a icon in the stat strip in the admin area. {label} is filled in by the app."
+  },
+  {
+    "handler": "screens.adminArea.statStrip.ofTotal",
+    "text": "/ {total}",
+    "context": "Beside a figure in the admin area's stat strip, how much there is in all, such as 19 GB / 36 GB. {total} is the whole amount, such as 36 GB."
   },
   {
     "handler": "screens.adminArea.statStrip.recentLabel",
@@ -40155,6 +40195,16 @@
     "context": "Shown in the reencode dialog."
   },
   {
+    "handler": "screens.reencodeDialog.count.reEncode.one",
+    "text": "Re-encode {count}",
+    "context": "The confirm button of the reencode dialog, starting the work on the chosen file. {count} is a number."
+  },
+  {
+    "handler": "screens.reencodeDialog.count.reEncode.other",
+    "text": "Re-encode {count}",
+    "context": "The confirm button of the reencode dialog, starting the work on the chosen files. {count} is a number."
+  },
+  {
     "handler": "screens.reencodeDialog.eachOriginalIsKeptUntilYou",
     "text": "Her bir yeniden kodlamayı izleyip onaylayana kadar özgün dosyalar silinmez; birini reddetmek özgün dosyayı tek adımda geri yükler. Onayladıktan sonra kodlayıcının attığı her şey kalıcı olarak kaybolur.",
     "context": "The detail of a confirm dialog in the reencode dialog."
@@ -42108,6 +42158,11 @@
     "handler": "screens.streamStats.statsSummary.atAGlance",
     "text": "Bir bakışta",
     "context": "Read aloud by screen readers as the name in the stats summary in the stream stats."
+  },
+  {
+    "handler": "screens.tagsField.addWord",
+    "text": "Add “{word}”",
+    "context": "The last choice while typing a tag, genre or other word that is not in the list yet. {word} is what was typed."
   },
   {
     "handler": "screens.televisionHandoff.askForAnotherCode",

@@ -1,4 +1,4 @@
-import { Link } from '@ValenceUI/Link';
+import { Link } from '@ValenceLabs/core/components/Link/Link';
 import type { HandedToNoteProps } from './HandedToNote.types';
 import { say } from '@ValenceI18n/say';
 
@@ -13,7 +13,7 @@ const HandedToNote = ({ handedTo }: HandedToNoteProps) => (
     aria-label={say('screens.adminArea.titlePage.handedToNote.handledByName', {
       name: handedTo.appName,
     })}
-    className="flex flex-col gap-2 rounded-2xl border border-[var(--surface-line)] bg-surface-raised p-5 sm:flex-row sm:items-center"
+    className="flex flex-col gap-2 rounded-2xl border border-line bg-raised p-5 sm:flex-row sm:items-center"
   >
     <p className="flex-1 text-sm text-text">
       {say('screens.adminArea.titlePage.handedToNote.nameSearchesDownloadsAndImports', {
@@ -22,7 +22,11 @@ const HandedToNote = ({ handedTo }: HandedToNoteProps) => (
     </p>
 
     {handedTo.link === null ? null : (
-      <Link href={handedTo.link} className="text-sm font-medium text-accent">
+      <Link
+        href={handedTo.link}
+        newTabText={say('common.opensInANewTab')}
+        className="text-sm font-medium text-accent"
+      >
         {say('screens.adminArea.titlePage.handedToNote.openInName', { name: handedTo.appName })}
       </Link>
     )}

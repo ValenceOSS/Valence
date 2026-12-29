@@ -1,7 +1,9 @@
 import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
 import { useQuery } from '@tanstack/react-query';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
-import { CountMark } from '@ValenceUI/CountMark';
+import { AvatarCount } from '@ValenceLabs/core/components/AvatarCount/AvatarCount';
+import { AvatarGroup } from '@ValenceLabs/core/components/AvatarGroup/AvatarGroup';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import { AskerFace } from './components/AskerFace/AskerFace';
@@ -32,10 +34,10 @@ const AskerStrip = ({ request }: AskerStripProps) => {
   const [one, ...rest] = named.map((asker) => nameOfAskerFor(asker, null));
 
   return (
-    <span className="flex w-fit max-w-full items-center gap-3 rounded-full border border-[var(--surface-line)] bg-[var(--surface-hover)] py-1.5 ps-1.5 pe-4 backdrop-blur-xl">
+    <span className="flex w-fit max-w-full items-center gap-3 rounded-full border border-line bg-wash py-1.5 ps-1.5 pe-4 backdrop-blur-xl">
       <AskerFace asker={first} accounts={accounts} size="md" />
 
-      <span className="min-w-0 truncate text-sm text-text-muted">
+      <span className="min-w-0 truncate text-sm text-muted">
         {say('screens.adminArea.titlePage.titleHero.askedForByNameWhen', {
           name: nameOfAskerFor(first, null),
           when: describeSince(request.createdAt, Date.now()),
@@ -44,20 +46,23 @@ const AskerStrip = ({ request }: AskerStripProps) => {
 
       {one === undefined ? null : (
         <>
-          <span aria-hidden className="h-4 w-px shrink-0 bg-[var(--surface-line)]" />
+          <span aria-hidden className="h-4 w-px shrink-0 bg-line" />
 
-          <PopoverPanel
+          <Popover
             label={say('screens.adminArea.titlePage.askerStrip.everybodyWhoWantsIt')}
-            heading={sayCount(
+            title={sayCount(
               'screens.adminArea.titlePage.askerStrip.countPeopleWantThis',
               others.length + 1,
             )}
-            triggerLook="inline"
             align="start"
             className="w-72"
             trigger={
-              <span className="flex min-w-0 items-center gap-2 py-0.5 pe-1 hover:text-text">
-                <span className="flex shrink-0 -space-x-1.5">
+              <Button variant="plain" size="sm" tooltip={false} className="min-w-0">
+                <AvatarGroup
+                  label={say('screens.adminArea.titlePage.askerStrip.everybodyWhoWantsIt')}
+                  size="xs"
+                  className="shrink-0"
+                >
                   {drawn.map((asker) => (
                     <AskerFace
                       key={`${asker.id}/${asker.askingProfile?.profileId ?? ''}`}
@@ -67,17 +72,17 @@ const AskerStrip = ({ request }: AskerStripProps) => {
                     />
                   ))}
                   {leftOut === 0 ? null : (
-                    <CountMark
+                    <AvatarCount
                       count={leftOut}
                       label={sayCount(
                         'screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt',
                         leftOut,
                       )}
-                      className="shadow-none ring-2 ring-[var(--card-face)]"
+                      size="xs"
                     />
                   )}
-                </span>
-                <span className="truncate text-sm text-text-muted underline decoration-[var(--surface-line)] underline-offset-4">
+                </AvatarGroup>
+                <span className="truncate text-sm text-muted underline decoration-[var(--surface-line)] underline-offset-4">
                   {sayCount('common.namesWantItToo', others.length, {
                     names: sayAgain(
                       others.length > NAMED
@@ -90,7 +95,7 @@ const AskerStrip = ({ request }: AskerStripProps) => {
                     ),
                   })}
                 </span>
-              </span>
+              </Button>
             }
           >
             <ul className="flex flex-col gap-1">
@@ -105,7 +110,7 @@ const AskerStrip = ({ request }: AskerStripProps) => {
                       {nameOfAskerFor(asker, null)}
                     </span>
                     {at === 0 ? (
-                      <span className="text-xs text-text-muted">
+                      <span className="text-xs text-muted">
                         {say('screens.adminArea.titlePage.askerStrip.askedFirst')}
                       </span>
                     ) : null}
@@ -113,7 +118,7 @@ const AskerStrip = ({ request }: AskerStripProps) => {
                 </li>
               ))}
             </ul>
-          </PopoverPanel>
+          </Popover>
         </>
       )}
     </span>

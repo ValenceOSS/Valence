@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { readScanState } from '@ValenceClient/library/fetchLibrary';
 import { say } from '@ValenceI18n/say';
 import { sayAgain } from '@ValenceI18n/sayAgain';
@@ -82,8 +82,8 @@ const ScanFollower = ({ jobId, name, onSettled }: ScanFollowerProps) => {
             : (seen.phase ?? say('common.queued'))}
       </span>
 
-      <ProgressBar
-        isFull
+      <Progress
+        full
         label={say('screens.importWizard.scanFollower.scanningName', { name })}
         value={seen.state === 'completed' ? 100 : fraction}
         max={100}

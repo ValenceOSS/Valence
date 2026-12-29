@@ -3,11 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { aCatalogueEntry } from '@ValenceClient/testing/aCatalogueEntry';
 import { CatalogueGrid } from './CatalogueGrid';
-import type * as Grid from '@ValenceUI/VirtualGrid';
+import type * as Grid from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
 
 const askedFor: number[] = [];
 
-vi.mock('@ValenceUI/VirtualGrid', async (original) => {
+vi.mock('@ValenceLabs/core/components/VirtualGrid/VirtualGrid', async (original) => {
   const { VirtualGrid } = await original<typeof Grid>();
 
   return {
@@ -112,9 +112,10 @@ describe('CatalogueGrid', () => {
       ],
     });
 
-    expect(screen.getAllByRole('img', { name: 'Downloading · 3 of 10' })).toHaveLength(2);
-    expect(screen.getAllByRole('img', { name: 'Available' })).toHaveLength(1);
-    expect(screen.getAllByRole('img', { name: 'Downloading · 0 of 8' })).toHaveLength(1);
+    expect(screen.getByRole('progressbar', { name: 'Downloading · 3 of 10' })).toBeInTheDocument();
+    expect(screen.getAllByRole('progressbar')).toHaveLength(1);
+    expect(screen.getByRole('img', { name: 'Available' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Downloading · 0 of 8' })).toBeInTheDocument();
   });
 
   it('marks where each title stands without words, saying it in full only to be read out', () => {
