@@ -12,7 +12,7 @@ const KEYS = [
 
 describe('keysNamedIn', () => {
   it('finds the keys a source names in any quotes, and nothing it does not', () => {
-    const code = `say('common.save'); say("ui.siteFooter.gitHub"); const x = \`common.cancel\`; 'not.a.key';`;
+    const code = `t('common.save'); t("ui.siteFooter.gitHub"); const x = \`common.cancel\`; 'not.a.key';`;
 
     expect([...keysNamedIn(code, KEYS)].toSorted()).toEqual([
       'common.cancel',
@@ -22,9 +22,8 @@ describe('keysNamedIn', () => {
   });
 
   it('keeps the forms beneath a counted key the source names', () => {
-    expect([...keysNamedIn(`sayCount('client.items.countItems', n)`, KEYS)].toSorted()).toEqual([
-      'client.items.countItems.one',
-      'client.items.countItems.other',
-    ]);
+    expect([...keysNamedIn(`t('client.items.countItems', { count: n })`, KEYS)].toSorted()).toEqual(
+      ['client.items.countItems.one', 'client.items.countItems.other'],
+    );
   });
 });

@@ -9,7 +9,7 @@ import type { TheTracksProps } from './TheTracks.types';
 import { Download } from '@keyline-icons/react-native';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   number: {
@@ -43,13 +43,13 @@ const TheTracks = ({ tracks, label, onRequest }: TheTracksProps) => {
 
   return (
     <View style={styles.whole}>
-      <Words size="heading">{say('common.songs2')}</Words>
+      <Words size="heading">{t('common.songs2')}</Words>
 
       {discs.map((disc) => (
         <View key={disc}>
           {discs.length < 2 ? null : (
             <Words size="small" tone="muted">
-              {say('screens.albumTracks.discNumber', { number: disc.toString() })}
+              {t('screens.albumTracks.discNumber', { number: disc.toString() })}
             </Words>
           )}
 
@@ -80,7 +80,7 @@ const TheTracks = ({ tracks, label, onRequest }: TheTracksProps) => {
                 {onRequest === undefined ? null : (
                   <Button
                     tone="bare"
-                    label={say('common.requestTitle', { title: track.title })}
+                    label={t('common.requestTitle', { title: track.title })}
                     onPress={() => {
                       onRequest(track);
                     }}

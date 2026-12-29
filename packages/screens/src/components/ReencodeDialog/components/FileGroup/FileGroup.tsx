@@ -7,8 +7,7 @@ import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { FileGroupProps } from './FileGroup.types';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How large a file is, or that nobody recorded it.
@@ -19,7 +18,7 @@ import { sayCount } from '@ValenceI18n/sayCount';
 const describeSize = (sizeBytes: number | null | undefined): string =>
   typeof sizeBytes === 'number' && sizeBytes > 0
     ? formatBytes(sizeBytes)
-    : say('screens.reencodeDialog.fileGroup.sizeNotRecorded');
+    : t('screens.reencodeDialog.fileGroup.sizeNotRecorded');
 
 /**
  * What one file inside a thing is called: the episode by its number where it has one, the cut by
@@ -30,7 +29,7 @@ const describeSize = (sizeBytes: number | null | undefined): string =>
  */
 const withinGroup = (item: MediaSummary): string => {
   if (typeof item.seasonNumber === 'number' && typeof item.episodeNumber === 'number') {
-    return say('screens.reencodeDialog.fileGroup.sSeasonNumberEEpisodeNumberTitle', {
+    return t('screens.reencodeDialog.fileGroup.sSeasonNumberEEpisodeNumberTitle', {
       seasonNumber: item.seasonNumber.toString(),
       episodeNumber: describeEpisodeNumbers(item.episodeNumber, item.episodeNumberEnd),
       title: item.title,
@@ -99,10 +98,10 @@ const FileGroup = ({ group, chosen, refusalFor, onToggle }: FileGroupProps) => {
         <RowFoldButton
           label={
             isOpen
-              ? say('screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf', {
+              ? t('screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf', {
                   title: group.title,
                 })
-              : say('screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf', {
+              : t('screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf', {
                   title: group.title,
                 })
           }
@@ -114,13 +113,10 @@ const FileGroup = ({ group, chosen, refusalFor, onToggle }: FileGroupProps) => {
 
         <Checkbox
           label={group.title}
-          description={sayCount(
-            'screens.reencodeDialog.fileGroup.countFilesSize',
-            group.items.length,
-            {
-              size: describeSize(group.sizeBytes),
-            },
-          )}
+          description={t('screens.reencodeDialog.fileGroup.countFilesSize', {
+            size: describeSize(group.sizeBytes),
+            count: group.items.length,
+          })}
           checked={takenCount === group.items.length}
           indeterminate={takenCount > 0 && takenCount < group.items.length}
           onCheckedChange={(next) => {

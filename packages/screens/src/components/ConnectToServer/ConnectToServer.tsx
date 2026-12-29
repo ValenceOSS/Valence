@@ -14,7 +14,7 @@ import { readServerAddress } from '@ValenceClient/session/readServerAddress';
 import { reachServer } from './reachServer';
 import { ServerChoices } from './components/ServerChoices/ServerChoices';
 import type { ConnectToServerProps } from './ConnectToServer.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
 import { readServerBrand } from '@ValenceClient/session/readServerBrand';
 import { useServerBrands } from '@ValenceClient/session/useServerBrands';
@@ -100,7 +100,7 @@ const ConnectToServer = ({
   const [problem, setProblem] = useState<string | null>(
     couldNotReach === undefined
       ? null
-      : say('screens.connectToServer.valenceAtCouldNotReachCouldNotBe', { couldNotReach }),
+      : t('screens.connectToServer.valenceAtCouldNotReachCouldNotBe', { couldNotReach }),
   );
   const [asking, setAsking] = useState(false);
   const prefersReducedMotion = useReducedMotionConfig();
@@ -116,7 +116,7 @@ const ConnectToServer = ({
     setAsking(false);
 
     if (!answered) {
-      setProblem(say('common.nothingAnsweredAtAddressCheckThe', { address }));
+      setProblem(t('common.nothingAnsweredAtAddressCheckThe', { address }));
 
       return;
     }
@@ -157,7 +157,7 @@ const ConnectToServer = ({
     return isKnown
       ? {
           address,
-          label: called ?? say('common.valence'),
+          label: called ?? t('common.valence'),
           detail: withoutScheme(address),
           logo: brand?.logo ?? null,
           backdrop: backdrops.get(address) ?? null,
@@ -181,7 +181,7 @@ const ConnectToServer = ({
         className="flex w-full max-w-md flex-col items-center gap-7"
       >
         <motion.span variants={revealVariants(prefersReducedMotion)} transition={arrives}>
-          <WayInMark name={say('common.valence')} isSmall />
+          <WayInMark name={t('common.valence')} isSmall />
         </motion.span>
 
         <motion.h1
@@ -189,12 +189,12 @@ const ConnectToServer = ({
           transition={revealTransition(prefersReducedMotion, 'heavy')}
           className="text-center text-3xl leading-tight font-semibold tracking-[-0.03em] text-balance text-text sm:text-4xl"
         >
-          {say('common.whichValenceIsYours')}
+          {t('common.whichValenceIsYours')}
         </motion.h1>
 
         {isFoundOffered ? (
           <ServerChoices
-            title={say('common.foundOnYourNetwork')}
+            title={t('common.foundOnYourNetwork')}
             choices={[
               ...found.map((address) => choiceOf(address)),
               ...nearby.map((one) =>
@@ -208,7 +208,7 @@ const ConnectToServer = ({
 
         {usedBefore.length > 0 ? (
           <ServerChoices
-            title={say('common.recentlyUsed')}
+            title={t('common.recentlyUsed')}
             choices={usedBefore.map((address) =>
               choiceOf(address, names.has(address) ? (names.get(address) ?? null) : undefined),
             )}
@@ -231,8 +231,8 @@ const ConnectToServer = ({
           }}
         >
           <Field
-            label={say('common.serverAddress')}
-            description={say('common.theAddressYouWouldOpenIn')}
+            label={t('common.serverAddress')}
+            description={t('common.theAddressYouWouldOpenIn')}
             {...(problem === null ? {} : { error: problem })}
           >
             <Input
@@ -249,9 +249,7 @@ const ConnectToServer = ({
                   variant="primary"
                   size="sm"
                   icon={ArrowRight}
-                  label={
-                    asking ? say('screens.connectToServer.lookingForIt') : say('common.connect')
-                  }
+                  label={asking ? t('screens.connectToServer.lookingForIt') : t('common.connect')}
                   tooltip={false}
                   morph={false}
                   loading={asking}

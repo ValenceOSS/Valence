@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { DEFAULT_DOWNLOAD_CATEGORIES } from '@ValenceContracts/schemas/DownloadClient';
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryRecordStore } from '@ValenceRequests/stores/createMemoryRecordStore';
@@ -180,7 +180,7 @@ describe('createDownloadClientService', () => {
         anAdapter(() =>
           Promise.reject(
             new DownloadClientFailure(
-              sayVerbatim('qBittorrent refused the password'),
+              verbatimMessage('qBittorrent refused the password'),
               'DownloadClientLoginRefused',
             ),
           ),

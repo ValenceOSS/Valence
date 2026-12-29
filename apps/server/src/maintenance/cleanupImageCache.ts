@@ -1,6 +1,6 @@
 import { takeTurns } from '@ValenceServer/monitor/takeTurns';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { join } from 'node:path';
 import { PICTURE_FOLDERS } from '@ValenceServer/pictures/PICTURE_FOLDERS';
 import { framedNameOf } from '@ValenceServer/pictures/framedNameOf';
@@ -20,7 +20,7 @@ type CleanupImageCacheOptions = {
   listKeptPictures: () => Promise<(string | null)[]>;
   musicDir?: string;
   listMusicArtwork?: () => Promise<(string | null)[]>;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (phase: SweepPhase, processed: number, total: number) => void;
 };
 
@@ -85,7 +85,7 @@ const sweep = async (
           removed += 1;
         })
         .catch((error: Error) => {
-          onProblem?.(name, sayVerbatim(error.message));
+          onProblem?.(name, verbatimMessage(error.message));
         });
     }
 

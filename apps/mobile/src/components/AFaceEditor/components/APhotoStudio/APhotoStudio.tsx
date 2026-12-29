@@ -13,7 +13,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { isUnframed } from '@ValenceCore/pictures/isUnframed';
 import type { APhotoStudioProps } from './APhotoStudio.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
 
 const UNFRAMED = { zoom: 1, x: 0, y: 0 };
@@ -71,7 +71,7 @@ const APhotoStudio = ({ frame, uri, filter, onPick, onFrame, onFilter }: APhotoS
         <Icon of={ImageIcon} size={14} colour={colours.textMuted} />
         <View style={styles.slider}>
           <Slider
-            label={say('common.zoom')}
+            label={t('common.zoom')}
             value={frame.zoom - 1}
             furthest={MOST_FRAME_ZOOM - 1}
             colour={colours.text}
@@ -98,7 +98,7 @@ const APhotoStudio = ({ frame, uri, filter, onPick, onFrame, onFilter }: APhotoS
               void choose();
             }}
           >
-            {hasPicture ? say('common.chooseAnother') : say('common.chooseAPicture')}
+            {hasPicture ? t('common.chooseAnother') : t('common.chooseAPicture')}
           </Button>
         </View>
         <View style={styles.half}>
@@ -111,7 +111,7 @@ const APhotoStudio = ({ frame, uri, filter, onPick, onFrame, onFilter }: APhotoS
               onFrame(UNFRAMED);
             }}
           >
-            {say('common.resetPosition')}
+            {t('common.resetPosition')}
           </Button>
         </View>
       </View>

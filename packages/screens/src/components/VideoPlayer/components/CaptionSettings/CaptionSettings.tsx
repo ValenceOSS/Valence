@@ -17,24 +17,24 @@ import { CAPTION_COLOURS } from '@ValenceCore/tokens/CAPTION_COLOURS';
 import { CaptionField } from './components/CaptionField/CaptionField';
 import { toCueDeclarations } from '@ValenceScreens/playback/captionStyle';
 import type { CaptionSettingsProps } from './CaptionSettings.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FONTS = CAPTION_FONTS.map((font) => ({ id: font, label: nameCaptionFont(font) }));
 
 const WEIGHTS = CAPTION_WEIGHTS.map((weight) => ({ id: weight, label: nameCaptionWeight(weight) }));
 
 const OUTLINE_NAMES = [
-  say('screens.videoPlayer.captionSettings.thin'),
-  say('common.medium'),
-  say('screens.videoPlayer.captionSettings.thick'),
-  say('common.heavy'),
+  t('screens.videoPlayer.captionSettings.thin'),
+  t('common.medium'),
+  t('screens.videoPlayer.captionSettings.thick'),
+  t('common.heavy'),
 ] as const;
 
 const EDGES = [
-  { id: 'none', label: say('common.none') },
-  { id: 'outline', label: say('common.outline') },
-  { id: 'shadow', label: say('common.shadow') },
-  { id: 'raised', label: say('common.raised') },
+  { id: 'none', label: t('common.none') },
+  { id: 'outline', label: t('common.outline') },
+  { id: 'shadow', label: t('common.shadow') },
+  { id: 'raised', label: t('common.raised') },
 ] as const;
 
 /**
@@ -57,24 +57,24 @@ const colourName = (id: string): string =>
  */
 const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => (
   <section
-    aria-label={say('common.captionSettings')}
+    aria-label={t('common.captionSettings')}
     className="flex w-full flex-col gap-5 text-sm text-text"
   >
     <div className="flex h-20 items-end justify-center overflow-hidden rounded-lg bg-wash p-3">
       <p
-        aria-label={say('screens.videoPlayer.captionSettings.captionPreview')}
+        aria-label={t('screens.videoPlayer.captionSettings.captionPreview')}
         className="line-clamp-2 rounded-sm px-1.5 text-center leading-snug [box-decoration-break:clone]"
         style={{
           ...toCueDeclarations(style),
           fontSize: `calc(0.75rem * ${(style.fontScale / 100).toString()})`,
         }}
       >
-        {say('screens.videoPlayer.captionSettings.theQuickBrownFox')}
+        {t('screens.videoPlayer.captionSettings.theQuickBrownFox')}
       </p>
     </div>
 
-    <CaptionField label={say('common.font')}>
-      <Field label={say('screens.videoPlayer.captionSettings.captionFont')} hideLabel>
+    <CaptionField label={t('common.font')}>
+      <Field label={t('screens.videoPlayer.captionSettings.captionFont')} hideLabel>
         <Select
           value={style.fontFamily}
           onValueChange={(id) => {
@@ -93,9 +93,9 @@ const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => 
       </Field>
     </CaptionField>
 
-    <CaptionField label={say('common.weight')}>
+    <CaptionField label={t('common.weight')}>
       <ToggleGroup
-        label={say('common.weight')}
+        label={t('common.weight')}
         size="sm"
         fill
         value={style.fontWeight}
@@ -114,9 +114,9 @@ const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => 
       </ToggleGroup>
     </CaptionField>
 
-    <CaptionField label={say('common.size')}>
+    <CaptionField label={t('common.size')}>
       <Slider
-        aria-label={say('screens.videoPlayer.captionSettings.captionSize')}
+        aria-label={t('screens.videoPlayer.captionSettings.captionSize')}
         value={style.fontScale}
         min={CAPTION_SIZES.smallest}
         max={CAPTION_SIZES.largest}
@@ -128,10 +128,10 @@ const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => 
       />
     </CaptionField>
 
-    <CaptionField label={say('common.textColour')} value={colourName(style.color)}>
+    <CaptionField label={t('common.textColour')} value={colourName(style.color)}>
       <RadioGroup
         look="swatches"
-        label={say('screens.videoPlayer.captionSettings.captionTextColour')}
+        label={t('screens.videoPlayer.captionSettings.captionTextColour')}
         hideLabel
         value={style.color}
         onValueChange={(id) => {
@@ -144,10 +144,10 @@ const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => 
       </RadioGroup>
     </CaptionField>
 
-    <CaptionField label={say('common.background')} value={colourName(style.backgroundColor)}>
+    <CaptionField label={t('common.background')} value={colourName(style.backgroundColor)}>
       <RadioGroup
         look="swatches"
-        label={say('screens.videoPlayer.captionSettings.captionBackgroundColour')}
+        label={t('screens.videoPlayer.captionSettings.captionBackgroundColour')}
         hideLabel
         value={style.backgroundColor}
         onValueChange={(id) => {
@@ -160,9 +160,9 @@ const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => 
       </RadioGroup>
     </CaptionField>
 
-    <CaptionField label={say('common.backgroundOpacity')}>
+    <CaptionField label={t('common.backgroundOpacity')}>
       <Slider
-        aria-label={say('screens.videoPlayer.captionSettings.captionBackgroundOpacity')}
+        aria-label={t('screens.videoPlayer.captionSettings.captionBackgroundOpacity')}
         value={Math.round(style.backgroundOpacity * 100)}
         max={100}
         step={5}
@@ -173,9 +173,9 @@ const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => 
       />
     </CaptionField>
 
-    <CaptionField label={say('common.edge')}>
+    <CaptionField label={t('common.edge')}>
       <ToggleGroup
-        label={say('screens.videoPlayer.captionSettings.captionEdge')}
+        label={t('screens.videoPlayer.captionSettings.captionEdge')}
         size="sm"
         fill
         value={style.edgeStyle}
@@ -195,9 +195,9 @@ const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => 
     </CaptionField>
 
     {style.edgeStyle !== 'outline' ? null : (
-      <CaptionField label={say('screens.videoPlayer.captionSettings.outlineThickness')}>
+      <CaptionField label={t('screens.videoPlayer.captionSettings.outlineThickness')}>
         <Slider
-          aria-label={say('screens.videoPlayer.captionSettings.captionOutlineThickness')}
+          aria-label={t('screens.videoPlayer.captionSettings.captionOutlineThickness')}
           value={style.outlineThickness - 1}
           max={3}
           step={1}
@@ -210,7 +210,7 @@ const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => 
     )}
 
     <Button variant="secondary" size="sm" icon={RotateCcw} onClick={onReset} className="self-start">
-      {say('screens.videoPlayer.captionSettings.resetToDefaults')}
+      {t('screens.videoPlayer.captionSettings.resetToDefaults')}
     </Button>
   </section>
 );

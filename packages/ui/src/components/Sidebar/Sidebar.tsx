@@ -6,7 +6,7 @@ import { SidebarGroup } from '@ValenceUI/SidebarGroup';
 import { cn } from '@ValenceUI/cn';
 import { scrollDeltaToReveal } from './scrollDeltaToReveal';
 import type { SidebarProps } from './Sidebar.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const REVEAL_MARGIN = 56;
 
@@ -178,7 +178,7 @@ const Sidebar = ({
           {onCollapsedChange === undefined ? null : (
             <SidebarToggle
               isOpen={!isRail}
-              label={isRail ? say('common.openTheSidebar') : say('common.closeTheSidebar')}
+              label={isRail ? t('common.openTheSidebar') : t('common.closeTheSidebar')}
               onToggle={() => {
                 onCollapsedChange(!isRail);
               }}

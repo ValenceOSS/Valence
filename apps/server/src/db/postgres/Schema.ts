@@ -23,7 +23,7 @@ import {
   timestamp,
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
@@ -647,7 +647,7 @@ const preparedDownload = pgTable(
     bytesPerSecond: bigint('bytesPerSecond', { mode: 'number' }),
     secondsLeft: integer('secondsLeft'),
     sizeBytes: bigint('sizeBytes', { mode: 'number' }),
-    failure: jsonb('failure').$type<Said>(),
+    failure: jsonb('failure').$type<Message>(),
     askedFromClientId: text('askedFromClientId'),
     askedAt: timestamp('askedAt').notNull().defaultNow(),
     readyAt: timestamp('readyAt'),
@@ -794,7 +794,7 @@ const jobRun = pgTable(
     startedAt: timestamp('startedAt'),
     finishedAt: timestamp('finishedAt'),
     progress: jsonb('progress'),
-    errorMessage: jsonb('errorMessage').$type<Said>(),
+    errorMessage: jsonb('errorMessage').$type<Message>(),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
   },
   (table) => [
@@ -811,7 +811,7 @@ const jobRunIssue = pgTable(
       .notNull()
       .references(() => jobRun.id, { onDelete: 'cascade' }),
     path: text('path').notNull(),
-    reason: jsonb('reason').$type<Said>().notNull(),
+    reason: jsonb('reason').$type<Message>().notNull(),
     atMs: bigint('atMs', { mode: 'number' }).notNull(),
   },
   (table) => [index('job_run_issue_run_idx').on(table.jobRunId)],
@@ -1384,7 +1384,7 @@ const reencodeRequest = pgTable(
     producedBytes: bigint('producedBytes', { mode: 'number' }),
     progress: integer('progress').notNull().default(0),
     bytesPerSecond: bigint('bytesPerSecond', { mode: 'number' }),
-    failure: jsonb('failure').$type<Said>(),
+    failure: jsonb('failure').$type<Message>(),
     askedBy: text('askedBy'),
     askedAt: timestamp('askedAt').notNull().defaultNow(),
     startedAt: timestamp('startedAt'),
@@ -1419,7 +1419,7 @@ const preTranscodeRefusal = pgTable(
       .references(() => mediaItem.id, { onDelete: 'cascade' }),
     target: text('target').notNull(),
     code: text('code').notNull(),
-    detail: jsonb('detail').$type<Said>().notNull(),
+    detail: jsonb('detail').$type<Message>().notNull(),
     refusedAt: timestamp('refusedAt').notNull().defaultNow(),
   },
   (table) => [primaryKey({ columns: [table.mediaItemId, table.target] })],
@@ -2188,8 +2188,8 @@ const notification = pgTable(
       .references(() => user.id, { onDelete: 'cascade' }),
     profileId: text('profileId').references(() => viewerProfile.id, { onDelete: 'cascade' }),
     event: text('event').notNull(),
-    title: jsonb('title').$type<Said>().notNull(),
-    body: jsonb('body').$type<Said>().notNull(),
+    title: jsonb('title').$type<Message>().notNull(),
+    body: jsonb('body').$type<Message>().notNull(),
     link: text('link'),
     picture: jsonb('picture').$type<NotificationPicture>(),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
@@ -2334,7 +2334,7 @@ const pluginInstallation = pgTable('plugin_installation', {
   installedBy: text('installedBy').references(() => user.id, { onDelete: 'set null' }),
   installedAt: timestamp('installedAt').notNull().defaultNow(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
-  problem: jsonb('problem').$type<Said>(),
+  problem: jsonb('problem').$type<Message>(),
 });
 
 const pluginStorage = pgTable(
@@ -2566,7 +2566,7 @@ const emailSend = pgTable(
     recipient: text('recipient').notNull(),
     idempotencyKey: text('idempotencyKey').notNull().unique(),
     state: text('state').notNull(),
-    failure: jsonb('failure').$type<Said>(),
+    failure: jsonb('failure').$type<Message>(),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
   },
   (table) => [
@@ -2606,7 +2606,7 @@ const importRun = pgTable(
     options: jsonb('options').notNull().default({}),
     cursor: jsonb('cursor'),
     report: jsonb('report'),
-    failure: jsonb('failure').$type<Said>(),
+    failure: jsonb('failure').$type<Message>(),
     jobId: text('jobId'),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
     startedAt: timestamp('startedAt'),
@@ -2665,7 +2665,7 @@ const liveSource = pgTable('live_source', {
   playlist: text('playlist'),
   channelCount: integer('channelCount').notNull().default(0),
   refreshedAt: timestamp('refreshedAt'),
-  problem: jsonb('problem').$type<Said>(),
+  problem: jsonb('problem').$type<Message>(),
   xtream: jsonb('xtream').$type<XtreamSettings>(),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 });

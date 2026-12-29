@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -14,26 +14,26 @@ const DAY = 24 * HOUR;
  */
 const describeCountdown = (remaining: number): string => {
   if (remaining < SECOND) {
-    return say('screens.jobRunner.describeCountdown.dueNow');
+    return t('screens.jobRunner.describeCountdown.dueNow');
   }
 
   const pad = (value: number): string => value.toString().padStart(2, '0');
 
   if (remaining < HOUR) {
-    return say('screens.jobRunner.describeCountdown.inValueMValue2S', {
+    return t('screens.jobRunner.describeCountdown.inValueMValue2S', {
       value: Math.floor(remaining / MINUTE).toString(),
       value2: pad(Math.floor((remaining % MINUTE) / SECOND)),
     });
   }
 
   if (remaining < DAY) {
-    return say('screens.jobRunner.describeCountdown.inValueHValue2M', {
+    return t('screens.jobRunner.describeCountdown.inValueHValue2M', {
       value: Math.floor(remaining / HOUR).toString(),
       value2: pad(Math.floor((remaining % HOUR) / MINUTE)),
     });
   }
 
-  return say('screens.jobRunner.describeCountdown.inValueDValue2H', {
+  return t('screens.jobRunner.describeCountdown.inValueDValue2H', {
     value: Math.floor(remaining / DAY).toString(),
     value2: Math.floor((remaining % DAY) / HOUR).toString(),
   });

@@ -4,7 +4,7 @@ import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
 import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ReadingHeroProps } from './ReadingHero.types';
 
 /**
@@ -21,7 +21,7 @@ const ReadingHero = ({ reading, onOpen }: ReadingHeroProps) => {
 
   return (
     <section
-      aria-label={say('common.continueReading')}
+      aria-label={t('common.continueReading')}
       className="valence-card-shell flex flex-col gap-6 p-5 sm:flex-row sm:items-end sm:gap-8 sm:p-7"
     >
       <img
@@ -32,7 +32,7 @@ const ReadingHero = ({ reading, onOpen }: ReadingHeroProps) => {
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <span className="text-xs font-medium uppercase tracking-[0.08em] text-muted">
-          {say('screens.readingHero.youAreReading')}
+          {t('screens.readingHero.youAreReading')}
         </span>
         <div className="flex min-w-0 flex-col gap-1">
           <h2 className="text-2xl font-semibold tracking-[-0.01em] text-balance text-text sm:text-3xl">
@@ -58,7 +58,7 @@ const ReadingHero = ({ reading, onOpen }: ReadingHeroProps) => {
               onOpen(book);
             }}
           >
-            {say('common.continueReading')}
+            {t('common.continueReading')}
           </Button>
         </div>
       </div>

@@ -14,7 +14,7 @@ import type {
   PlaylistSummary,
   UpdatePlaylist,
 } from '@ValenceContracts/schemas/Playlist';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Sends a change to the playlists and reads back whether it was taken.
@@ -186,7 +186,7 @@ const savePlaylistArtwork = async (
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.thatPictureCouldNotBeSent');
+    return t('common.thatPictureCouldNotBeSent');
   }
 
   if (response.ok) {
@@ -195,7 +195,7 @@ const savePlaylistArtwork = async (
 
   const said = RefusalSchema.safeParse(await response.json().catch(() => null));
 
-  return said.success ? said.data.error : say('common.thatPictureCouldNotBeUsed');
+  return said.success ? said.data.error : t('common.thatPictureCouldNotBeUsed');
 };
 
 /**

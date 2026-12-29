@@ -24,8 +24,7 @@ import { nameOfSession } from '@ValenceScreens/admin/nameOfSession';
 import { titleOfSession } from '@ValenceScreens/admin/titleOfSession';
 import { SessionProgress } from '@ValenceScreens/components/AdminArea/components/SessionTable/components/SessionProgress/SessionProgress';
 import { groupSessionsByViewer } from '@ValenceScreens/components/AdminArea/groupSessionsByViewer';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
 import type { SessionRow, SessionTableProps } from './SessionTable.types';
@@ -40,9 +39,9 @@ import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedM
  */
 const whyNoMessage = (session: ActiveSession): string | null =>
   session.clientKind === 'tv'
-    ? say('screens.adminArea.sessionCard.theTvAppCannotShowMessages')
+    ? t('screens.adminArea.sessionCard.theTvAppCannotShowMessages')
     : session.playback === null
-      ? say('screens.adminArea.sessionCard.messagesShowOnlyWhileWatching')
+      ? t('screens.adminArea.sessionCard.messagesShowOnlyWhileWatching')
       : null;
 
 /**
@@ -112,7 +111,7 @@ const SessionTable = ({
             isPlaying
               ? {
                   id: 'pause',
-                  label: say('common.pause'),
+                  label: t('common.pause'),
                   icon: PauseFilledIcon,
                   isDisabled: isBusy,
                   onChoose: () => {
@@ -121,7 +120,7 @@ const SessionTable = ({
                 }
               : {
                   id: 'play',
-                  label: say('common.play'),
+                  label: t('common.play'),
                   icon: PlayFilledIcon,
                   isDisabled: isBusy,
                   onChoose: () => {
@@ -134,7 +133,7 @@ const SessionTable = ({
         : [
             {
               id: 'message',
-              label: say('screens.adminArea.sessionCard.message'),
+              label: t('screens.adminArea.sessionCard.message'),
               icon: MessageSquareIcon,
               isDisabled: isBusy || whyNoMessage(session) !== null,
               ...(whyNoMessage(session) === null ? {} : { detail: whyNoMessage(session) ?? '' }),
@@ -148,7 +147,7 @@ const SessionTable = ({
         : [
             {
               id: 'stop',
-              label: say('common.stop'),
+              label: t('common.stop'),
               icon: StopIcon,
               isDestructive: true,
               isDisabled: isBusy,
@@ -164,7 +163,7 @@ const SessionTable = ({
         : [
             {
               id: 'signOut',
-              label: say('common.signThisOut'),
+              label: t('common.signThisOut'),
               icon: LogOutFilledIcon,
               isDestructive: true,
               isDisabled: isBusy,
@@ -205,7 +204,7 @@ const SessionTable = ({
     (): DataTableColumn<SessionRow>[] => [
       {
         id: 'viewer',
-        header: say('screens.adminArea.sessionTable.viewer'),
+        header: t('screens.adminArea.sessionTable.viewer'),
         accessorFn: (shown) => shown.group?.label ?? nameOfSession(shown.session),
         cell: ({ row }) => {
           if (row.depth > 0) {
@@ -223,7 +222,7 @@ const SessionTable = ({
                 <span className="font-medium text-text">{name}</span>
                 {group === null ? null : (
                   <span className="text-xs text-muted">
-                    {sayCount('common.count.sessions', group.count)}
+                    {t('common.count.sessions', { count: group.count })}
                   </span>
                 )}
               </span>
@@ -233,7 +232,7 @@ const SessionTable = ({
       },
       {
         id: 'watching',
-        header: say('common.watching'),
+        header: t('common.watching'),
         accessorFn: (shown) => titleOfSession(shown.session),
         cell: ({ row }) => {
           if (row.original.group !== null) {
@@ -254,8 +253,8 @@ const SessionTable = ({
                 {isDoingSomething(row.original.session)
                   ? titleOfSession(row.original.session)
                   : row.original.session.remoteFor === null
-                    ? say('screens.adminArea.sessionCard.nothingPlaying')
-                    : say('screens.videoRemote.remoteForLabel', {
+                    ? t('screens.adminArea.sessionCard.nothingPlaying')
+                    : t('screens.videoRemote.remoteForLabel', {
                         label: row.original.session.remoteFor.label,
                       })}
               </span>
@@ -266,7 +265,7 @@ const SessionTable = ({
                 <span className="flex min-w-0 items-center gap-1 text-xs text-muted">
                   <Icon of={CastIcon} size={12} className="shrink-0" />
                   <span className="truncate">
-                    {say('screens.adminArea.sessionCard.controlledFromLabel', {
+                    {t('screens.adminArea.sessionCard.controlledFromLabel', {
                       label: row.original.session.controlledFrom.label,
                     })}
                   </span>
@@ -279,7 +278,7 @@ const SessionTable = ({
       {
         id: 'device',
         meta: { hidesOnPhones: true },
-        header: say('common.device'),
+        header: t('common.device'),
         accessorFn: (shown) => namesOfSession(shown.session).device,
         cell: ({ row }) =>
           row.original.group !== null ? null : (
@@ -292,7 +291,7 @@ const SessionTable = ({
               />
               {row.original.session.clientId === platformInUse().thisClientId() ? (
                 <Badge size="sm" tone="accent">
-                  {say('common.thisDevice')}
+                  {t('common.thisDevice')}
                 </Badge>
               ) : null}
             </span>
@@ -300,7 +299,7 @@ const SessionTable = ({
       },
       {
         id: 'state',
-        header: say('common.state'),
+        header: t('common.state'),
         enableSorting: false,
         cell: ({ row }) => {
           if (row.original.group !== null) {
@@ -316,10 +315,10 @@ const SessionTable = ({
             <span className="whitespace-nowrap text-muted">
               {isActive
                 ? isPlaying
-                  ? say('common.playing')
-                  : say('common.paused')
+                  ? t('common.playing')
+                  : t('common.paused')
                 : reading !== null
-                  ? say('common.reading')
+                  ? t('common.reading')
                   : '—'}
             </span>
           );
@@ -328,7 +327,7 @@ const SessionTable = ({
       {
         id: 'progress',
         meta: { hidesOnPhones: true },
-        header: say('common.progress'),
+        header: t('common.progress'),
         enableSorting: false,
         cell: ({ row }) =>
           row.original.group !== null ? null : <SessionProgress session={row.original.session} />,
@@ -336,7 +335,7 @@ const SessionTable = ({
       {
         id: 'delivery',
         meta: { hidesOnPhones: true },
-        header: say('tv.player.streamStats.delivery'),
+        header: t('tv.player.streamStats.delivery'),
         enableSorting: false,
         cell: ({ row }) => {
           if (row.original.group !== null) {
@@ -355,7 +354,7 @@ const SessionTable = ({
             </span>
           ) : listening !== null ? (
             <Badge size="sm">
-              {listening.delivery === 'encoded' ? say('common.encoding') : say('common.direct')}
+              {listening.delivery === 'encoded' ? t('common.encoding') : t('common.direct')}
             </Badge>
           ) : (
             <span className="text-muted">—</span>
@@ -380,7 +379,7 @@ const SessionTable = ({
             <span className="flex justify-end">
               <GroupedMenu
                 icon={MoreHorizontalIcon}
-                label={say('common.actionsForName', { name: nameOfSession(session) })}
+                label={t('common.actionsForName', { name: nameOfSession(session) })}
                 groups={[{ items }]}
               />
             </span>
@@ -393,7 +392,7 @@ const SessionTable = ({
 
   return (
     <DataTable
-      label={say('common.sessions')}
+      label={t('common.sessions')}
       columns={
         sessions.some(isDoingSomething)
           ? columns
@@ -403,7 +402,7 @@ const SessionTable = ({
       getRowId={(shown) => shown.id}
       getSubRows={(shown) => (shown.parts.length === 0 ? undefined : shown.parts)}
       openAtFirst
-      empty={say('screens.adminArea.activityPanel.nobodyHasTheAppOpenRight')}
+      empty={t('screens.adminArea.activityPanel.nobodyHasTheAppOpenRight')}
     />
   );
 };

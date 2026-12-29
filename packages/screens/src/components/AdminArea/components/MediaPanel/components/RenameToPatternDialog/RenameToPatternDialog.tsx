@@ -19,8 +19,7 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { differingTailsOf } from '@ValenceScreens/components/AdminArea/components/MediaPanel/differingTailsOf';
 import type { PatternRenameState } from '@ValenceContracts/schemas/PatternRename';
 import type { RenameToPatternDialogProps } from './RenameToPatternDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const LEFT_NOTES = [
   ['same', 'screens.adminArea.renameToPattern.count.alreadyNamed'],
@@ -56,7 +55,7 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
     mutationFn: (ids: readonly string[]) => renameToPattern(ids, whenTaken),
     onSuccess: async (result) => {
       await cache.invalidateQueries({ queryKey: adminQueries.key });
-      worked(sayCount('screens.adminArea.renameToPattern.count.renamedFiles', result.renamed));
+      worked(t('screens.adminArea.renameToPattern.count.renamedFiles', { count: result.renamed }));
       close();
     },
     onError: (error) => {
@@ -76,7 +75,7 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
 
   return (
     <Dialog
-      label={say('screens.adminArea.renameToPattern.renameToTheNamingPattern')}
+      label={t('screens.adminArea.renameToPattern.renameToTheNamingPattern')}
       open={mediaIds !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -86,20 +85,18 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
       size="stage"
       holdsOutsideClicks={renaming.isPending}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
-        <DialogTitle>
-          {say('screens.adminArea.renameToPattern.renameToTheNamingPattern')}
-        </DialogTitle>
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.renameToPattern.renameToTheNamingPattern')}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         <div className="flex flex-col gap-4">
           <p className="font-body text-sm text-muted">
-            {say('screens.adminArea.renameToPattern.eachFileMovesToTheName')}
+            {t('screens.adminArea.renameToPattern.eachFileMovesToTheName')}
           </p>
           {plan.isPending && mediaIds !== null ? (
             <Spinner
               size="sm"
-              label={say('screens.adminArea.renameToPattern.workingOutTheNewNames')}
+              label={t('screens.adminArea.renameToPattern.workingOutTheNewNames')}
             />
           ) : plan.isError ? (
             <p className="font-body text-sm text-error">{plan.error.message}</p>
@@ -107,13 +104,13 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
             <>
               {movable.length === 0 ? (
                 <p className="font-body text-sm text-text">
-                  {say('screens.adminArea.renameToPattern.nothingToRename')}
+                  {t('screens.adminArea.renameToPattern.nothingToRename')}
                 </p>
               ) : (
                 <div className="flex flex-col gap-2">
                   {isAnyTaken ? (
                     <Field
-                      label={say('screens.adminArea.renameToPattern.whenTheNameIsTaken')}
+                      label={t('screens.adminArea.renameToPattern.whenTheNameIsTaken')}
                       className="max-w-xs"
                     >
                       <Select
@@ -130,11 +127,11 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
                         {[
                           {
                             id: 'skip',
-                            label: say('screens.adminArea.renameToPattern.leaveTheFileAsItIs'),
+                            label: t('screens.adminArea.renameToPattern.leaveTheFileAsItIs'),
                           },
                           {
                             id: 'number',
-                            label: say('screens.adminArea.renameToPattern.addANumberToTheName'),
+                            label: t('screens.adminArea.renameToPattern.addANumberToTheName'),
                           },
                         ].map((option) => (
                           <SelectItem key={option.id} value={option.id}>
@@ -145,7 +142,7 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
                     </Field>
                   ) : null}
                   <Checkbox
-                    label={say('screens.adminArea.renameToPattern.everyFileBelow')}
+                    label={t('screens.adminArea.renameToPattern.everyFileBelow')}
                     checked={tickedCount === movable.length}
                     indeterminate={tickedCount > 0 && tickedCount < movable.length}
                     onCheckedChange={(isTicked) => {
@@ -186,15 +183,14 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
                             <span className="flex flex-wrap items-center gap-2">
                               {file.state === 'taken' ? (
                                 <Badge size="sm" tone="warning">
-                                  {say('screens.adminArea.renameToPattern.nameTaken')}
+                                  {t('screens.adminArea.renameToPattern.nameTaken')}
                                 </Badge>
                               ) : null}
                               {file.sidecars === 0 ? null : (
                                 <span className="font-body text-xs text-muted">
-                                  {sayCount(
-                                    'screens.adminArea.renameToPattern.count.filesKeptBesideIt',
-                                    file.sidecars,
-                                  )}
+                                  {t('screens.adminArea.renameToPattern.count.filesKeptBesideIt', {
+                                    count: file.sidecars,
+                                  })}
                                 </span>
                               )}
                             </span>
@@ -208,7 +204,7 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
               {LEFT_NOTES.map(([state, note]) =>
                 countOf(state) === 0 ? null : (
                   <p key={state} className="font-body text-sm text-muted">
-                    {sayCount(note, countOf(state))}
+                    {t(note, { count: countOf(state) })}
                   </p>
                 ),
               )}
@@ -217,15 +213,14 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
         </div>
       </DialogContent>
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: close }}
+        dismiss={{ label: t('common.cancel'), onChoose: close }}
         {...(chosen.length === 0
           ? {}
           : {
               confirm: {
-                label: sayCount(
-                  'screens.adminArea.renameToPattern.count.renameFiles',
-                  chosen.length,
-                ),
+                label: t('screens.adminArea.renameToPattern.count.renameFiles', {
+                  count: chosen.length,
+                }),
                 onChoose: () => {
                   renaming.mutate(chosen.map((file) => file.mediaId));
                 },

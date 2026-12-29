@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -221,7 +221,7 @@ describe('PluginsPanel', () => {
     fetchInstalledPlugins.mockResolvedValue({ plugins: [], redirectUri: null, trustedKeys: [] });
     fetchPluginCatalogue.mockResolvedValue({
       isReachable: false,
-      problem: sayVerbatim('GitHub did not answer.'),
+      problem: verbatimMessage('GitHub did not answer.'),
       signedBy: null,
       plugins: [],
     });

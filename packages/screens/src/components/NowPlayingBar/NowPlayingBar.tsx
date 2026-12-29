@@ -58,7 +58,7 @@ import type { Variants } from 'motion/react';
 import type { NowPlayingBarProps } from './NowPlayingBar.types';
 import { BarButton } from '@ValenceScreens/components/BarButton/BarButton';
 import { MusicTransport } from '@ValenceScreens/components/MusicTransport/MusicTransport';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 
 const TRACK_SHIFT = 6;
@@ -193,7 +193,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
         transition={arriving}
         className="fixed inset-x-0 bottom-0 z-40 bg-raised pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <section aria-label={say('common.nowPlaying')} className="relative text-text">
+        <section aria-label={t('common.nowPlaying')} className="relative text-text">
           <div className="flex flex-col">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 sm:px-4 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,1.6fr)_minmax(0,1fr)]">
               <div className="relative flex min-w-0 items-center gap-3">
@@ -209,7 +209,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                     <Button
                       variant="plain"
                       morph={false}
-                      aria-label={say('screens.nowPlayingBar.openTheImmersiveView')}
+                      aria-label={t('screens.nowPlayingBar.openTheImmersiveView')}
                       tooltip={false}
                       disabled={isIdle}
                       className="h-auto shrink-0 p-0 [&>.v-btn-text]:contents"
@@ -283,7 +283,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
               </div>
 
               <GroupedMenu
-                label={say('screens.nowPlayingBar.moreMusicControls')}
+                label={t('screens.nowPlayingBar.moreMusicControls')}
                 className="lg:hidden"
                 icon={MoreHorizontalIcon}
                 groups={[
@@ -291,7 +291,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                     items: [
                       {
                         id: 'lyrics',
-                        label: say('common.lyrics'),
+                        label: t('common.lyrics'),
                         icon: MicFilledIcon,
                         isDisabled: isIdle,
                         onChoose: () => {
@@ -300,7 +300,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       },
                       {
                         id: 'queue',
-                        label: say('common.queue'),
+                        label: t('common.queue'),
                         icon: QueueFilledIcon,
                         onChoose: () => {
                           togglePanel('queue');
@@ -308,7 +308,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       },
                       {
                         id: 'party',
-                        label: say('common.listeningParty'),
+                        label: t('common.listeningParty'),
                         icon: UsersFilledIcon,
                         onChoose: () => {
                           togglePanel('party');
@@ -316,7 +316,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       },
                       {
                         id: 'devices',
-                        label: say('common.playOnAnotherDevice'),
+                        label: t('common.playOnAnotherDevice'),
                         icon: DevicesFilledIcon,
                         onChoose: () => {
                           togglePanel('devices');
@@ -324,7 +324,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       },
                       {
                         id: 'mute',
-                        label: state.isMuted ? say('common.unmute') : say('common.mute'),
+                        label: state.isMuted ? t('common.unmute') : t('common.mute'),
                         icon: volume === 0 ? VolumeXIcon : VolumeIcon,
                         keepsOpen: true,
                         onChoose: () => {
@@ -338,7 +338,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
 
               <div className="hidden items-center justify-end gap-1 lg:flex">
                 <BarButton
-                  label={say('common.lyrics')}
+                  label={t('common.lyrics')}
                   glyph={MicIcon}
                   litGlyph={MicFilledIcon}
                   isLit={panel === 'lyrics'}
@@ -349,7 +349,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 />
 
                 <BarButton
-                  label={say('common.queue')}
+                  label={t('common.queue')}
                   glyph={QueueIcon}
                   litGlyph={QueueFilledIcon}
                   isLit={panel === 'queue'}
@@ -359,7 +359,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 />
 
                 <BarButton
-                  label={say('common.listeningParty')}
+                  label={t('common.listeningParty')}
                   glyph={UsersIcon}
                   litGlyph={UsersFilledIcon}
                   isLit={panel === 'party' || listening !== null}
@@ -369,7 +369,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 />
 
                 <BarButton
-                  label={say('common.playOnAnotherDevice')}
+                  label={t('common.playOnAnotherDevice')}
                   glyph={DevicesIcon}
                   litGlyph={DevicesFilledIcon}
                   isLit={panel === 'devices' || shown.remote !== null}
@@ -381,14 +381,14 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 <Button
                   variant="ghost"
                   size="sm"
-                  aria-label={say('screens.nowPlayingBar.streamingQuality')}
+                  aria-label={t('screens.nowPlayingBar.streamingQuality')}
                   tooltip={false}
                   morph={false}
                   className="shrink-0 px-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-muted"
                 >
                   {describeAudioQuality(state.playingQuality ?? state.quality, state.current).label}
                   <ButtonMenu align="end">
-                    <DropdownGroup label={say('common.quality')}>
+                    <DropdownGroup label={t('common.quality')}>
                       <DropdownRadioGroup
                         value={state.quality}
                         onValueChange={(id: string) => {
@@ -410,7 +410,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                         })}
                       </DropdownRadioGroup>
                     </DropdownGroup>
-                    <DropdownGroup label={say('client.music.levellingChoices.volumeLevelling')}>
+                    <DropdownGroup label={t('client.music.levellingChoices.volumeLevelling')}>
                       <DropdownRadioGroup
                         value={state.levelling}
                         onValueChange={(id: string) => {
@@ -432,7 +432,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                         ))}
                       </DropdownRadioGroup>
                     </DropdownGroup>
-                    <DropdownGroup label={say('client.music.crossfadeChoices.crossfade')}>
+                    <DropdownGroup label={t('client.music.crossfadeChoices.crossfade')}>
                       <DropdownRadioGroup
                         value={state.crossfadeSeconds.toString()}
                         onValueChange={(id: string) => {
@@ -454,7 +454,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 </Button>
 
                 <BarButton
-                  label={state.isMuted ? say('common.unmute') : say('common.mute')}
+                  label={state.isMuted ? t('common.unmute') : t('common.mute')}
                   glyph={volume === 0 ? VolumeXIcon : volume < 0.5 ? VolumeLowIcon : VolumeIcon}
                   onClick={() => {
                     player.toggleMute();
@@ -462,7 +462,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 />
 
                 <Slider
-                  aria-label={say('common.volume')}
+                  aria-label={t('common.volume')}
                   slim
                   value={Math.round(volume * 100)}
                   max={100}
@@ -490,11 +490,11 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                     <Icon of={UsersIcon} size={14} />
                     {isFollowing
                       ? listening.hostName === null
-                        ? say('screens.nowPlayingBar.listeningAlongWithTheHost')
-                        : say('screens.nowPlayingBar.listeningAlongWithHostName', {
+                        ? t('screens.nowPlayingBar.listeningAlongWithTheHost')
+                        : t('screens.nowPlayingBar.listeningAlongWithHostName', {
                             hostName: listening.hostName,
                           })
-                      : say('screens.nowPlayingBar.hostingAListeningPartyLengthHere', {
+                      : t('screens.nowPlayingBar.hostingAListeningPartyLengthHere', {
                           length: listening.party.members.length.toString(),
                         })}
                   </div>
@@ -511,7 +511,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 >
                   <div className="flex items-center justify-end gap-2 bg-on-scrim px-4 py-1 text-xs font-semibold text-shade">
                     <Icon of={DevicesIcon} size={14} />
-                    {say('common.playingOnLabel', { label: shown.remote.label })}
+                    {t('common.playingOnLabel', { label: shown.remote.label })}
                   </div>
                 </motion.div>
               )}

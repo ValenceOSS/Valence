@@ -10,7 +10,7 @@ import {
   readOpenPlaylistFolders,
   saveOpenPlaylistFolders,
 } from '@ValenceScreens/music/openPlaylistFolders';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
@@ -77,7 +77,6 @@ import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import type { DragEvent, ReactNode } from 'react';
 import type { MusicView } from '@ValenceClient/music/musicView';
-import { say } from '@ValenceI18n/say';
 
 type Entry = {
   key: string;
@@ -200,34 +199,34 @@ const MusicLibrary = () => {
   const stock = useStockedKinds();
   const isKids = useIsWatchingKids();
   const places = [
-    { label: say('common.home'), to: { kind: 'home' }, of: HomeIcon, lit: HomeFilledIcon },
+    { label: t('common.home'), to: { kind: 'home' }, of: HomeIcon, lit: HomeFilledIcon },
     {
-      label: say('common.likedSongs2'),
+      label: t('common.likedSongs2'),
       to: { kind: 'liked' },
       of: HeartIcon,
       lit: HeartFilledIcon,
     },
     {
-      label: say('common.songs2'),
+      label: t('common.songs2'),
       to: { kind: 'songs' } as const,
       of: SongsIcon,
       lit: SongsFilledIcon,
     },
-    { label: say('common.albums'), to: { kind: 'albums' }, of: AlbumsIcon, lit: AlbumsFilledIcon },
+    { label: t('common.albums'), to: { kind: 'albums' }, of: AlbumsIcon, lit: AlbumsFilledIcon },
     {
-      label: say('common.artists'),
+      label: t('common.artists'),
       to: { kind: 'artists' },
       of: ArtistsIcon,
       lit: ArtistsFilledIcon,
     },
     {
-      label: say('client.requests.releaseTypeNames.compilations'),
+      label: t('client.requests.releaseTypeNames.compilations'),
       to: { kind: 'compilations' },
       of: CompilationsIcon,
       lit: CompilationsFilledIcon,
     },
     {
-      label: say('common.playlists'),
+      label: t('common.playlists'),
       to: { kind: 'playlists' },
       of: PlaylistsIcon,
       lit: PlaylistsFilledIcon,
@@ -236,7 +235,7 @@ const MusicLibrary = () => {
       ? []
       : [
           {
-            label: say('common.podcasts'),
+            label: t('common.podcasts'),
             to: { kind: 'podcasts' } as const,
             of: PodcastIcon,
             lit: PodcastIcon,
@@ -246,7 +245,7 @@ const MusicLibrary = () => {
       ? []
       : [
           {
-            label: say('screens.mixArtwork.station'),
+            label: t('screens.mixArtwork.station'),
             to: { kind: 'radio' } as const,
             of: RadioIcon,
             lit: RadioIcon,
@@ -255,7 +254,7 @@ const MusicLibrary = () => {
     ...(stock?.audiobooks === true
       ? [
           {
-            label: say('screens.adminArea.cataloguePanel.audiobooks'),
+            label: t('screens.adminArea.cataloguePanel.audiobooks'),
             to: { kind: 'audiobooks' } as const,
             of: HeadphonesIcon,
             lit: HeadphonesFilledIcon,
@@ -274,8 +273,8 @@ const MusicLibrary = () => {
       name: playlist.name,
       detail:
         playlist.owner === null
-          ? say('screens.musicPage.musicLibrary.playlistOfARemovedProfile')
-          : say('screens.musicPage.musicLibrary.playlistOwner', { owner: playlist.owner.name }),
+          ? t('screens.musicPage.musicLibrary.playlistOfARemovedProfile')
+          : t('screens.musicPage.musicLibrary.playlistOwner', { owner: playlist.owner.name }),
       artwork: <PlaylistArt playlist={playlist} className={COVER} />,
       view: to,
       dragsPlaylist: playlist.id,
@@ -293,7 +292,7 @@ const MusicLibrary = () => {
     ...folders.map((one): Entry => ({
       key: `folder-${one.folder.id}`,
       name: one.folder.name,
-      detail: sayCount('common.count.playlists', one.count),
+      detail: t('common.count.playlists', { count: one.count }),
       artwork: (
         <PlaylistCover
           name={one.folder.name}
@@ -326,11 +325,11 @@ const MusicLibrary = () => {
     takesPlaylists?: boolean;
   }[] = [
     {
-      heading: say('common.playlists'),
+      heading: t('common.playlists'),
       takesPlaylists: true,
       action: (
         <GroupedMenu
-          label={say('common.create')}
+          label={t('common.create')}
           icon={PlusIcon}
           size="sm"
           align="end"
@@ -339,7 +338,7 @@ const MusicLibrary = () => {
               items: [
                 {
                   id: 'byHand',
-                  label: say('common.newPlaylist'),
+                  label: t('common.newPlaylist'),
                   icon: PlusIcon,
                   onChoose: () => {
                     setMaking('byHand');
@@ -349,7 +348,7 @@ const MusicLibrary = () => {
                   ? [
                       {
                         id: 'smart',
-                        label: say('common.newSmartPlaylist'),
+                        label: t('common.newSmartPlaylist'),
                         icon: ListFilterIcon,
                         onChoose: () => {
                           setMaking('smart');
@@ -359,7 +358,7 @@ const MusicLibrary = () => {
                   : []),
                 {
                   id: 'folder',
-                  label: say('common.newFolder'),
+                  label: t('common.newFolder'),
                   icon: FolderPlusIcon,
                   onChoose: () => {
                     editing.startNewFolder(null);
@@ -367,7 +366,7 @@ const MusicLibrary = () => {
                 },
                 {
                   id: 'import',
-                  label: say('screens.playlistImport.importAPlaylist'),
+                  label: t('screens.playlistImport.importAPlaylist'),
                   icon: ImportIcon,
                   onChoose: () => {
                     setIsImporting(true);
@@ -384,12 +383,12 @@ const MusicLibrary = () => {
           : matching((playlists.data ?? []).map(playlistEntry)),
     },
     {
-      heading: say('common.following'),
+      heading: t('common.following'),
       entries: matching(
         (followed.data ?? []).map((artist) => ({
           key: `artist-${artist.id}`,
           name: artist.name,
-          detail: say('common.artist'),
+          detail: t('common.artist'),
           artwork: (
             <MusicArtwork
               src={pictureOf(artist)}
@@ -403,7 +402,7 @@ const MusicLibrary = () => {
       ),
     },
     {
-      heading: say('screens.musicPage.musicHome.recentlyPlayed'),
+      heading: t('screens.musicPage.musicHome.recentlyPlayed'),
       entries: matching(
         (recentlyPlayed.data ?? []).map((item) => {
           const entry = recentlyPlayedEntryOf(item);
@@ -479,7 +478,7 @@ const MusicLibrary = () => {
                 </span>
                 {isPlayingFrom(entry.view, state) ? (
                   <Equaliser
-                    label={say('common.playing')}
+                    label={t('common.playing')}
                     isMoving={state.isPlaying}
                     className="me-1.5 shrink-0 text-text"
                   />
@@ -500,10 +499,10 @@ const MusicLibrary = () => {
               tooltip={false}
               aria-label={
                 openFolders.has(entry.folderId)
-                  ? say('screens.music.playlistFolders.hideWhatIsInName', {
+                  ? t('screens.music.playlistFolders.hideWhatIsInName', {
                       name: entry.name,
                     })
-                  : say('screens.music.playlistFolders.showWhatIsInName', {
+                  : t('screens.music.playlistFolders.showWhatIsInName', {
                       name: entry.name,
                     })
               }
@@ -548,7 +547,7 @@ const MusicLibrary = () => {
   };
 
   return (
-    <nav aria-label={say('common.yourLibrary')} className="flex h-full min-h-0 flex-col">
+    <nav aria-label={t('common.yourLibrary')} className="flex h-full min-h-0 flex-col">
       <div
         ref={containerRef}
         className="valence-scrollbar relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-2 pb-6"
@@ -588,12 +587,12 @@ const MusicLibrary = () => {
           </ul>
 
           <div className="relative pt-3 pb-1">
-            <Field label={say('screens.searchArea.everythingYouOwn')} hideLabel>
+            <Field label={t('screens.searchArea.everythingYouOwn')} hideLabel>
               <Input
                 type="search"
                 size="sm"
                 icon={SearchIcon}
-                placeholder={say('screens.searchArea.everythingYouOwn')}
+                placeholder={t('screens.searchArea.everythingYouOwn')}
                 value={filter}
                 onValueChange={setFilter}
               />

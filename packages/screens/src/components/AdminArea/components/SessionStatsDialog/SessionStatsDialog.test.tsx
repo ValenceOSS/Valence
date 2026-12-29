@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -10,7 +10,7 @@ import type { PlaybackPlan, Reason } from '@ValenceContracts/schemas/PlaybackPla
 
 const reason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 const PLAN: PlaybackPlan = {
@@ -18,7 +18,10 @@ const PLAN: PlaybackPlan = {
   container: {
     kind: 'remux',
     target: 'mp4',
-    reason: { code: 'ContainerNotSupported', detail: sayVerbatim('Client does not support mkv') },
+    reason: {
+      code: 'ContainerNotSupported',
+      detail: verbatimMessage('Client does not support mkv'),
+    },
   },
   video: {
     kind: 'transcode',
@@ -27,7 +30,10 @@ const PLAN: PlaybackPlan = {
     maxBitrateKbps: 8000,
     maxWidth: 1920,
     maxHeight: 1080,
-    reason: { code: 'VideoCodecNotSupported', detail: sayVerbatim('Client does not support hevc') },
+    reason: {
+      code: 'VideoCodecNotSupported',
+      detail: verbatimMessage('Client does not support hevc'),
+    },
   },
   audio: { kind: 'passthrough', streamIndex: 1, reason },
   subtitles: { kind: 'none', reason },
@@ -118,8 +124,8 @@ describe('SessionStatsDialog', () => {
       watching(
         {},
         {
-          device: sayVerbatim('Dan’s MacBook Pro'),
-          client: sayVerbatim('Chrome on macOS'),
+          device: verbatimMessage('Dan’s MacBook Pro'),
+          client: verbatimMessage('Chrome on macOS'),
         },
       ),
     );

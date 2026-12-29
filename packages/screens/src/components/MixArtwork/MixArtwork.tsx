@@ -8,7 +8,7 @@ import { useCardInks } from '@ValenceScreens/music/useCardInks';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { artworkColourOf } from '@ValenceScreens/library/artworkColourOf';
 import type { MixArtworkProps } from './MixArtwork.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FRAME =
   '@container relative block aspect-square w-full overflow-hidden rounded-xl bg-[color-mix(in_oklab,var(--color-text)_11%,var(--color-surface))]';
@@ -37,7 +37,7 @@ const FADE_UP = {
  * @returns The name, less a closing mix where it has one.
  */
 const withoutMix = (title: string): string => {
-  const word = ` ${say('screens.mixArtwork.mix')}`;
+  const word = ` ${t('screens.mixArtwork.mix')}`;
 
   return title.toLocaleLowerCase().endsWith(word.toLocaleLowerCase()) && title.length > word.length
     ? title.slice(0, -word.length)
@@ -109,7 +109,7 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
           <span className="absolute end-[6cqi] top-[6.25cqi] flex items-center gap-[2cqi] text-text">
             {reachesBeyond ? <Icon of={GlobeIcon} className="size-[6cqi]" /> : null}
             <span className="text-[6cqi] font-bold uppercase leading-none tracking-[0.04em] text-text">
-              {say('screens.mixArtwork.station')}
+              {t('screens.mixArtwork.station')}
             </span>
           </span>
 
@@ -159,7 +159,7 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
           >
             {reachesBeyond ? <Icon of={GlobeIcon} className="size-[6cqi]" /> : null}
             <span className="text-[6cqi] font-bold uppercase leading-none tracking-[0.04em]">
-              {badge ?? say('screens.mixArtwork.mix')}
+              {badge ?? t('screens.mixArtwork.mix')}
             </span>
           </span>
 
@@ -170,7 +170,7 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
             )}
           >
             <span className="line-clamp-2 min-w-0 text-[10cqi] font-bold leading-[1.02] tracking-[-0.02em]">
-              {mix.kind === 'daily' ? say('screens.mixArtwork.dailyMix') : withoutMix(mix.title)}
+              {mix.kind === 'daily' ? t('screens.mixArtwork.dailyMix') : withoutMix(mix.title)}
             </span>
             {mix.kind === 'daily' ? (
               <span className="text-[16cqi] font-bold leading-none tracking-[-0.04em] tabular-nums">

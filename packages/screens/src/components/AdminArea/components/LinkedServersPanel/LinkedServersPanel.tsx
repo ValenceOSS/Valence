@@ -6,7 +6,7 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { ThisServerCard } from './components/ThisServerCard/ThisServerCard';
 import { LinkedServerList } from './components/LinkedServerList/LinkedServerList';
 import { LinkedServerPage } from './components/LinkedServerPage/LinkedServerPage';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { LinkedServersPanelProps } from './LinkedServersPanel.types';
 
 const ASKS_AGAIN_MS = 15_000;
@@ -35,7 +35,7 @@ const LinkedServersPanel = ({ openedServer, onOpenServer }: LinkedServersPanelPr
   if (asked.isError) {
     return (
       <CouldNotRead
-        said={say('screens.adminArea.linkedServersPanel.linkedServersCouldNotBeRead')}
+        said={t('screens.adminArea.linkedServersPanel.linkedServersCouldNotBeRead')}
         isTryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -49,7 +49,7 @@ const LinkedServersPanel = ({ openedServer, onOpenServer }: LinkedServersPanelPr
       <Spinner
         isCentered
         size="sm"
-        label={say('screens.adminArea.linkedServersPanel.readingLinkedServers')}
+        label={t('screens.adminArea.linkedServersPanel.readingLinkedServers')}
       />
     );
   }

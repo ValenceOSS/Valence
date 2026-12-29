@@ -21,7 +21,7 @@ import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
 import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
 import type { AskForThePasswordProps } from './AskForThePassword.types';
 import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NAMED_AFTER = 100;
 
@@ -136,7 +136,7 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
         foot={
           <ARising after={NAMED_AFTER} turn={2}>
             <Button tone="ghost" icon={ChevronLeft} onPress={onBack}>
-              {say('common.somebodyElse')}
+              {t('common.somebodyElse')}
             </Button>
           </ARising>
         }
@@ -152,7 +152,7 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
             <ARising after={NAMED_AFTER} turn={1} stretches>
               <View style={styles.asking}>
                 <TextField
-                  label={say('common.name')}
+                  label={t('common.name')}
                   value={profile.name}
                   onValueChange={() => undefined}
                   fills="username"
@@ -160,10 +160,10 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
                 />
 
                 <TextField
-                  label={say('common.password')}
+                  label={t('common.password')}
                   value={password}
                   onValueChange={setPassword}
-                  placeholder={say('common.password')}
+                  placeholder={t('common.password')}
                   isLabelHidden
                   isSecret
                   onSubmit={() => {
@@ -182,11 +182,11 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
                     void tryIt();
                   }}
                 >
-                  {say('screens.profileGate.signIn')}
+                  {t('screens.profileGate.signIn')}
                 </Button>
 
                 <UseAPasskey
-                  label={say('common.useAPasskeyInstead')}
+                  label={t('common.useAPasskeyInstead')}
                   onIn={onIn}
                   profileId={profile.id}
                   isWide
@@ -194,11 +194,11 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
 
                 {!canReset ? (
                   <Words size="small" tone="muted" isCentred>
-                    {say('common.askYourServerAdminForANewPassword')}
+                    {t('common.askYourServerAdminForANewPassword')}
                   </Words>
                 ) : reset === 'sent' ? (
                   <Words size="small" tone="muted" isCentred>
-                    {say('phone.askForThePassword.aLinkIsOnItsWay', { name: profile.name })}
+                    {t('phone.askForThePassword.aLinkIsOnItsWay', { name: profile.name })}
                   </Words>
                 ) : (
                   <Button
@@ -208,13 +208,13 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
                       void askForAReset();
                     }}
                   >
-                    {say('common.forgotYourPassword')}
+                    {t('common.forgotYourPassword')}
                   </Button>
                 )}
 
                 {reset === 'failed' ? (
                   <Words tone="danger" isCentred>
-                    {say('error.common.thatCouldNotBeDone')}
+                    {t('error.common.thatCouldNotBeDone')}
                   </Words>
                 ) : null}
               </View>

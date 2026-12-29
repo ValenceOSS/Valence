@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -70,8 +70,8 @@ const aJudgement = (
   },
   score,
   isRejected: rejections.length > 0,
-  rejections: rejections.map(sayVerbatim),
-  reasons: reasons.map(sayVerbatim),
+  rejections: rejections.map(verbatimMessage),
+  reasons: reasons.map(verbatimMessage),
 });
 const sendRelease = vi.fn<typeof Queue.sendRelease>();
 
@@ -175,7 +175,7 @@ const FOUND: ReleaseSearchOutcome = {
       indexerName: 'Flaky',
       found: 0,
       tookMs: 30000,
-      problem: sayVerbatim('The indexer didn’t respond within 30 seconds'),
+      problem: verbatimMessage('The indexer didn’t respond within 30 seconds'),
       problemCode: null,
     },
   ],

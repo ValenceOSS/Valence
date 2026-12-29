@@ -19,7 +19,7 @@ import { makeAppPassword } from '@ValenceClient/plugins/makeAppPassword';
 import { removeAppPassword } from '@ValenceClient/plugins/removeAppPassword';
 import { describeKeyLastUsed } from '@ValenceClient/account/describeKeyLastUsed';
 import type { AppPassword, MadeAppPassword } from '@ValenceContracts/schemas/Plugin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AppPasswordSectionProps } from './AppPasswordSection.types';
 
 const MOST_LABEL_CHARACTERS = 60;
@@ -54,7 +54,7 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
     return (
       <Spinner
         center="area"
-        label={say('screens.appPasswordsPanel.readingYourAppPasswords')}
+        label={t('screens.appPasswordsPanel.readingYourAppPasswords')}
         size="sm"
       />
     );
@@ -63,7 +63,7 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
   if (read.isError) {
     return (
       <ErrorState
-        title={say('screens.appPasswordsPanel.yourAppPasswordsCouldNotBeRead')}
+        title={t('screens.appPasswordsPanel.yourAppPasswordsCouldNotBeRead')}
         onTryAgain={() => {
           void read.refetch();
         }}
@@ -74,13 +74,11 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
   return (
     <Section title={pluginName}>
       <div className="flex flex-col gap-4">
-        <ListNote>
-          {say('screens.appPasswordsPanel.appsSignInToPluginName', { pluginName })}
-        </ListNote>
+        <ListNote>{t('screens.appPasswordsPanel.appsSignInToPluginName', { pluginName })}</ListNote>
 
         <CopyableAddress
-          title={say('screens.appPasswordsPanel.address')}
-          detail={say('screens.appPasswordsPanel.giveThisAddressToTheApp', {
+          title={t('screens.appPasswordsPanel.address')}
+          detail={t('screens.appPasswordsPanel.giveThisAddressToTheApp', {
             routes: read.data.routes.map((route) => route.title).join(', '),
           })}
           address={read.data.address}
@@ -88,10 +86,10 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
 
         {made === null ? null : (
           <SecretShownOnce
-            warning={say('screens.appPasswordsPanel.copyThePasswordNow')}
+            warning={t('screens.appPasswordsPanel.copyThePasswordNow')}
             details={[
-              { id: 'login', name: say('common.username'), value: made.password.login },
-              { id: 'secret', name: say('common.password'), value: made.secret },
+              { id: 'login', name: t('common.username'), value: made.password.login },
+              { id: 'secret', name: t('common.password'), value: made.secret },
             ]}
             copied={copied}
             onCopy={(id, value) => {
@@ -127,10 +125,10 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
               });
           }}
         >
-          <Field label={say('screens.appPasswordsPanel.whatIsItFor')} hideLabel>
+          <Field label={t('screens.appPasswordsPanel.whatIsItFor')} hideLabel>
             <Input
               value={label}
-              placeholder={say('screens.appPasswordsPanel.myPhone')}
+              placeholder={t('screens.appPasswordsPanel.myPhone')}
               onValueChange={(value) => {
                 setLabel(value.slice(0, MOST_LABEL_CHARACTERS));
               }}
@@ -144,7 +142,7 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
                   loading={isMaking}
                   disabled={label.trim() === ''}
                 >
-                  {say('screens.appPasswordsPanel.makeAppPassword')}
+                  {t('screens.appPasswordsPanel.makeAppPassword')}
                 </Button>
               }
             />
@@ -160,7 +158,7 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
         {read.data.passwords.length === 0 ? (
           <EmptyState
             icon={KeyIcon}
-            title={say('screens.appPasswordsPanel.noAppPasswordsYet')}
+            title={t('screens.appPasswordsPanel.noAppPasswordsYet')}
             size="compact"
           />
         ) : (
@@ -181,7 +179,7 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
                 <Button
                   variant="ghost"
                   size="sm"
-                  label={say('screens.appPasswordsPanel.removeLabel', { label: password.label })}
+                  label={t('screens.appPasswordsPanel.removeLabel', { label: password.label })}
                   onClick={() => {
                     setRemoving(password);
                   }}
@@ -193,16 +191,16 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
         )}
 
         <AlertDialog
-          title={say('screens.appPasswordsPanel.removeThisAppPassword')}
+          title={t('screens.appPasswordsPanel.removeThisAppPassword')}
           detail={
             removing === null
               ? ''
-              : say('screens.appPasswordsPanel.labelStopsWorking', {
+              : t('screens.appPasswordsPanel.labelStopsWorking', {
                   label: removing.label,
                   pluginName,
                 })
           }
-          confirmLabel={say('common.removeIt')}
+          confirmLabel={t('common.removeIt')}
           destructive
           busy={isRemoving}
           open={removing !== null}

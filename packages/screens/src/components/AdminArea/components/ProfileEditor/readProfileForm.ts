@@ -8,7 +8,7 @@ import type {
   VideoQualityId,
 } from '@ValenceContracts/schemas/QualityProfile';
 import type { FormatDraft } from './components/CustomFormats/CustomFormats.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AnimeAudioPolicy } from '@ValenceContracts/schemas/AnimeAudioPolicy';
 
 type ProfileForm = {
@@ -41,7 +41,7 @@ type ProfileForm = {
 type ProfileTab = 'quality' | 'matching' | 'access';
 
 const DEFAULTS = QualityProfileDraftSchema.parse({
-  name: say('screens.profileEditor.readProfileForm.new'),
+  name: t('screens.profileEditor.readProfileForm.new'),
   kind: 'video',
 });
 

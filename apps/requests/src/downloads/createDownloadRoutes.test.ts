@@ -1,5 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { DEFAULT_DOWNLOAD_CATEGORIES } from '@ValenceContracts/schemas/DownloadClient';
 import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
 import { describe, expect, it, vi } from 'vitest';
@@ -102,13 +102,13 @@ const theRoutes = () => {
   const queue = {
     queue: vi.fn(() => Promise.resolve(QUEUE)),
     send: vi.fn((): Promise<QueuedDownload | NotSent> => Promise.resolve(DOWNLOAD)),
-    pause: vi.fn((id: string): Promise<QueuedDownload | { refused: Said } | null> =>
+    pause: vi.fn((id: string): Promise<QueuedDownload | { refused: Message } | null> =>
       Promise.resolve(id === DOWNLOAD.id ? DOWNLOAD : null),
     ),
-    resume: vi.fn((): Promise<QueuedDownload | { refused: Said } | null> =>
-      Promise.resolve({ refused: sayVerbatim('It is gone') }),
+    resume: vi.fn((): Promise<QueuedDownload | { refused: Message } | null> =>
+      Promise.resolve({ refused: verbatimMessage('It is gone') }),
     ),
-    remove: vi.fn((id: string): Promise<boolean | { refused: Said }> =>
+    remove: vi.fn((id: string): Promise<boolean | { refused: Message }> =>
       Promise.resolve(id === DOWNLOAD.id),
     ),
     watch: vi.fn(),
@@ -250,7 +250,7 @@ describe('createDownloadRoutes', () => {
       const { ask, queue } = theRoutes();
 
       queue.send.mockResolvedValueOnce({
-        refused: sayVerbatim('No torrent client is set up and turned on'),
+        refused: verbatimMessage('No torrent client is set up and turned on'),
         problemCode: null,
         isTheRelease: false,
       });
@@ -288,7 +288,7 @@ describe('createDownloadRoutes', () => {
       expect((await ask('/downloads/other', 'DELETE')).status).toBe(404);
 
       queue.remove.mockResolvedValueOnce({
-        refused: sayVerbatim('Couldn’t connect to qBittorrent'),
+        refused: verbatimMessage('Couldn’t connect to qBittorrent'),
       });
 
       expect((await ask(`/downloads/${DOWNLOAD.id}`, 'DELETE')).status).toBe(400);

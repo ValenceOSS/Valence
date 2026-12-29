@@ -1,7 +1,7 @@
 import { Picker, Section, Text, Toggle } from '@expo/ui/swift-ui';
 import { pickerStyle, tag } from '@expo/ui/swift-ui/modifiers';
 import type { ATextSettingsProps } from './ATextSettings.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The text reader's settings, as sections of the reader's sheet: whether the book turns as pages or
@@ -32,7 +32,7 @@ const ATextSettings = ({
   onMargin,
 }: ATextSettingsProps) => (
   <>
-    <Section title={say('phone.aReader.aReaderSheet.turningPages')}>
+    <Section title={t('phone.aReader.aReaderSheet.turningPages')}>
       <Picker
         selection={isScrolling ? 'scroll' : 'pages'}
         onSelectionChange={(chosen) => {
@@ -40,19 +40,19 @@ const ATextSettings = ({
         }}
         modifiers={[pickerStyle('segmented')]}
       >
-        <Text modifiers={[tag('pages')]}>{say('common.pages')}</Text>
-        <Text modifiers={[tag('scroll')]}>{say('common.scroll')}</Text>
+        <Text modifiers={[tag('pages')]}>{t('common.pages')}</Text>
+        <Text modifiers={[tag('scroll')]}>{t('common.scroll')}</Text>
       </Picker>
       {isScrolling ? null : (
         <Toggle
-          label={say('screens.pageReader.animateTurningPages')}
+          label={t('screens.pageReader.animateTurningPages')}
           isOn={isAnimated}
           onIsOnChange={onAnimated}
         />
       )}
     </Section>
 
-    <Section title={say('phone.aReader.aTextReader.lineSpacing')}>
+    <Section title={t('phone.aReader.aTextReader.lineSpacing')}>
       <Picker
         selection={spacing}
         onSelectionChange={(chosen) => {
@@ -68,7 +68,7 @@ const ATextSettings = ({
       </Picker>
     </Section>
 
-    <Section title={say('common.margins')}>
+    <Section title={t('common.margins')}>
       <Picker
         selection={margin}
         onSelectionChange={(chosen) => {

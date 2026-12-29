@@ -1,5 +1,5 @@
 import { statfs } from 'node:fs/promises';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { asTheServer } from '@ValenceServer/visibility/asTheServer';
 import type { ArrAsked, ArrEmulation, ArrKind } from '@ValenceServer/arrEmulation/ArrEmulation';
 import type { AppContext } from '@ValenceServer/api/AppContext';
@@ -62,7 +62,7 @@ const arrEmulationOf = (
       return {
         kind: 'refused',
         status: 403,
-        message: say('server.arrEmulation.chooseTheAccountSeerrAsksAs'),
+        message: t('server.arrEmulation.chooseTheAccountSeerrAsksAs'),
       };
     }
 

@@ -1,19 +1,19 @@
 import type { CSSProperties } from 'react';
 import type { SubtitleSpan } from '@ValenceClient/playback/fetchSubtitleCues';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const KNOWN_FONTS: Record<string, string> = {
-  arial: say('screens.playback.toSpanStyle.arialHelveticaSansSerif'),
-  helvetica: say('screens.playback.toSpanStyle.helveticaArialSansSerif'),
-  impact: say('screens.playback.toSpanStyle.impactHaettenschweilerSansSerif'),
-  verdana: say('screens.playback.toSpanStyle.verdanaGenevaSansSerif'),
-  tahoma: say('screens.playback.toSpanStyle.tahomaGenevaSansSerif'),
-  georgia: say('common.georgiaTimesNewRomanSerif'),
-  times: say('screens.playback.toSpanStyle.timesNewRomanTimesSerif'),
-  'times new roman': say('screens.playback.toSpanStyle.timesNewRomanTimesSerif'),
-  courier: say('screens.playback.toSpanStyle.courierNewCourierMonospace'),
-  'courier new': say('screens.playback.toSpanStyle.courierNewCourierMonospace'),
-  'comic sans ms': say('screens.playback.toSpanStyle.comicSansMSCursive'),
+  arial: t('screens.playback.toSpanStyle.arialHelveticaSansSerif'),
+  helvetica: t('screens.playback.toSpanStyle.helveticaArialSansSerif'),
+  impact: t('screens.playback.toSpanStyle.impactHaettenschweilerSansSerif'),
+  verdana: t('screens.playback.toSpanStyle.verdanaGenevaSansSerif'),
+  tahoma: t('screens.playback.toSpanStyle.tahomaGenevaSansSerif'),
+  georgia: t('common.georgiaTimesNewRomanSerif'),
+  times: t('screens.playback.toSpanStyle.timesNewRomanTimesSerif'),
+  'times new roman': t('screens.playback.toSpanStyle.timesNewRomanTimesSerif'),
+  courier: t('screens.playback.toSpanStyle.courierNewCourierMonospace'),
+  'courier new': t('screens.playback.toSpanStyle.courierNewCourierMonospace'),
+  'comic sans ms': t('screens.playback.toSpanStyle.comicSansMSCursive'),
   'trebuchet ms': '"Trebuchet MS", Helvetica, sans-serif',
 };
 

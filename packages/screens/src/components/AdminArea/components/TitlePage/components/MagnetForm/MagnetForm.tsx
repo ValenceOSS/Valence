@@ -7,7 +7,7 @@ import { pickMediaRelease } from '@ValenceClient/requests/fetchMediaRequests';
 import { releaseFromMagnet } from '@ValenceClient/requests/releaseFromMagnet';
 import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
 import type { MagnetFormProps } from './MagnetForm.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a magnet link for a title is named before anybody says otherwise: the season or episode it
@@ -62,7 +62,7 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
           setIsOpen(true);
         }}
       >
-        {say('screens.adminArea.titlePage.magnetForm.addAMagnetLink')}
+        {t('screens.adminArea.titlePage.magnetForm.addAMagnetLink')}
       </Button>
     );
   }
@@ -77,7 +77,7 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
         const release = releaseFromMagnet(magnet, shown);
 
         if (release === null) {
-          setProblem(say('screens.adminArea.titlePage.magnetForm.thatIsNotAMagnetLink'));
+          setProblem(t('screens.adminArea.titlePage.magnetForm.thatIsNotAMagnetLink'));
 
           return;
         }
@@ -89,15 +89,13 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
             if (value === null) {
               setProblem(
                 refusal?.message ??
-                  say(
-                    'screens.requestDetailDialog.requestReleasesTab.thatReleaseCouldNotBeFetched',
-                  ),
+                  t('screens.requestDetailDialog.requestReleasesTab.thatReleaseCouldNotBeFetched'),
               );
 
               return;
             }
 
-            worked(say('screens.adminArea.titlePage.magnetForm.downloadingTheMagnetLink'));
+            worked(t('screens.adminArea.titlePage.magnetForm.downloadingTheMagnetLink'));
             onPicked(value);
           })
           .finally(() => {
@@ -106,26 +104,26 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
       }}
     >
       <Field
-        label={say('screens.adminArea.titlePage.magnetForm.magnetLink')}
+        label={t('screens.adminArea.titlePage.magnetForm.magnetLink')}
         {...(problem === null ? {} : { error: problem })}
       >
         <Input
           value={magnet}
           onValueChange={setMagnet}
-          placeholder={say('screens.adminArea.titlePage.magnetForm.aMagnetLinkLooksLike')}
+          placeholder={t('screens.adminArea.titlePage.magnetForm.aMagnetLinkLooksLike')}
           autoFocus
         />
       </Field>
 
       <Field
-        label={say('screens.adminArea.titlePage.magnetForm.whatItHolds')}
-        description={say('screens.adminArea.titlePage.magnetForm.itsNameSaysWhichEpisodes')}
+        label={t('screens.adminArea.titlePage.magnetForm.whatItHolds')}
+        description={t('screens.adminArea.titlePage.magnetForm.itsNameSaysWhichEpisodes')}
       >
         <Input value={shown} onValueChange={setName} />
       </Field>
 
       <Button type="submit" variant="secondary" size="sm" className="self-end" loading={isSending}>
-        {say('common.downloadIt')}
+        {t('common.downloadIt')}
       </Button>
     </form>
   );

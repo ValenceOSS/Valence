@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { createDatabaseEmailSendStore } from './createDatabaseEmailSendStore';
 
 const STARTING_DATABASE_MS = 60_000;
 
-const REFUSED = sayVerbatim('550 mailbox unavailable');
+const REFUSED = verbatimMessage('550 mailbox unavailable');
 
 describe('createDatabaseEmailSendStore', () => {
   it(

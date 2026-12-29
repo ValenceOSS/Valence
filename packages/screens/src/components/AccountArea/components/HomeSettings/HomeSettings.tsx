@@ -9,7 +9,7 @@ import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
 import { HomePanel } from '@ValenceScreens/components/AccountArea/components/HomePanel/HomePanel';
 import { PluginHomeRowsPanel } from '@ValenceScreens/components/AccountArea/components/PluginHomeRowsPanel/PluginHomeRowsPanel';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Everything about what the profile watching sees on its home page: the seasonal rows, which
@@ -23,20 +23,20 @@ const HomeSettings = () => {
 
   return (
     <>
-      <Card title={say('screens.accountArea.homeSettings.rows')} padding="none">
+      <Card title={t('screens.accountArea.homeSettings.rows')} padding="none">
         <List inset>
           <ListRow
-            title={say('screens.accountArea.profileSettings.seasonalRows')}
-            description={say('screens.accountArea.short.seasonalRows')}
+            title={t('screens.accountArea.profileSettings.seasonalRows')}
+            description={t('screens.accountArea.short.seasonalRows')}
             info={
               <SettingInfo
-                name={say('screens.accountArea.profileSettings.seasonalRows')}
-                detail={say('screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage')}
+                name={t('screens.accountArea.profileSettings.seasonalRows')}
+                detail={t('screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage')}
               />
             }
           >
             <Switch
-              label={say('screens.accountArea.profileSettings.seasonalRows')}
+              label={t('screens.accountArea.profileSettings.seasonalRows')}
               hideLabel
               checked={isShowingSeasonal}
               disabled={profile === null}

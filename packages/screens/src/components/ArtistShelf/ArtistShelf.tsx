@@ -10,7 +10,7 @@ import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import type { MusicArtist } from '@ValenceContracts/schemas/Music';
 import type { ArtistShelfProps } from './ArtistShelf.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Where an artist's picture comes from: their own where one is kept, otherwise the cover of their
@@ -56,7 +56,7 @@ const ArtistShelf = ({ heading, artists, layout = 'rail', action }: ArtistShelfP
         tile: (
           <MusicTile
             title={artist.name}
-            detail={say('common.artist')}
+            detail={t('common.artist')}
             artwork={
               <MusicArtwork src={pictureOf(artist)} label={artist.name} className="w-full" />
             }

@@ -90,13 +90,13 @@ import { SHOW_THE_WINDOW_CONTROLS } from '@ValenceDesktop/main/windowChannels';
 import { showTheWindowControls } from '@ValenceDesktop/main/showTheWindowControls';
 import { answerAboutTheScreen } from '@ValenceDesktop/main/answerAboutTheScreen';
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { readServerBrand } from '@ValenceClient/session/readServerBrand';
 import { pictureAsADataAddress } from '@ValenceDesktop/main/pictureAsADataAddress';
 import { backdropAddressOf } from '@ValenceClient/session/backdropAddressOf';
 import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
 
-const WHERE_IT_HAS_ALWAYS_BEEN = say('common.valence');
+const WHERE_IT_HAS_ALWAYS_BEEN = t('common.valence');
 
 const ASK_AGAIN_EVERY = 15_000;
 
@@ -113,7 +113,7 @@ const ASK_AGAIN_EVERY = 15_000;
  */
 const askValence: AskingTheServer = (where, how) => net.fetch(where, how);
 
-app.setName(say('common.valence'));
+app.setName(t('common.valence'));
 
 /**
  * Keeps this client's own files where they already are, under the application's first name.

@@ -1,6 +1,6 @@
 import { describeLogTime } from '@ValenceClient/admin/describeLogTime';
 import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { LogConsoleProps } from './LogConsole.types';
 
 /**
@@ -29,13 +29,13 @@ const LogConsole = ({ records, isWrapped }: LogConsoleProps) => {
     <CodeBlock
       code={printed.join('\n')}
       language="text"
-      label={say('screens.logExplorer.asTheConsole')}
+      label={t('screens.logExplorer.asTheConsole')}
       numbers
       marked={marked}
       wrap={isWrapped}
       copy
-      copyLabel={say('common.copy')}
-      copiedLabel={say('common.copied')}
+      copyLabel={t('common.copy')}
+      copiedLabel={t('common.copied')}
     />
   );
 };

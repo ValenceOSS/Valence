@@ -6,7 +6,7 @@ import { MarkedText } from '@ValenceScreens/components/MarkedText/MarkedText';
 import type { AlertTone } from '@ValenceLabs/core/components/Alert/Alert.types';
 import type { AnnouncementSeverity } from '@ValenceContracts/schemas/Announcement';
 import type { AnnouncementNoticeProps } from './AnnouncementNotice.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CLAMP_REMS = 5.5;
 
@@ -70,11 +70,11 @@ const AnnouncementNotice = ({
   return (
     <div className="w-full">
       <Alert
-        title={say('screens.announcementBanner.announcement')}
+        title={t('screens.announcementBanner.announcement')}
         tone={TONES[severity]}
         {...(onDismiss === undefined
           ? {}
-          : { action: { label: say('common.dismiss'), onPress: onDismiss } })}
+          : { action: { label: t('common.dismiss'), onPress: onDismiss } })}
       >
         <span
           className={cn('flex flex-col items-start break-words', isPlaceholder && 'text-muted')}
@@ -100,7 +100,7 @@ const AnnouncementNotice = ({
                 setIsOpen((open) => !open);
               }}
             >
-              {isOpen ? say('screens.announcementNotice.showLess') : say('common.showMore')}
+              {isOpen ? t('screens.announcementNotice.showLess') : t('common.showMore')}
             </Button>
           ) : null}
         </span>

@@ -1,5 +1,5 @@
-import { say } from '@ValenceI18n/say';
-import { sayingAll } from '@ValenceI18n/sayingAll';
+import { t } from '@ValenceI18n/t';
+import { toListMessage } from '@ValenceI18n/toListMessage';
 
 const SHORTEST_RANGE = 3;
 
@@ -45,20 +45,20 @@ const describeSeasons = (seasons: readonly number[]): string | null => {
   const [first, ...rest] = runsOf(regular);
 
   if (first === undefined) {
-    return hasSpecials ? say('common.specials') : null;
+    return hasSpecials ? t('common.specials') : null;
   }
 
   if (rest.length === 0 && regular.length === 1) {
     return hasSpecials
-      ? say('server.webhooks.notice.specialsAndSeason', { season: first })
-      : say('screens.mediaPanel.gatherTitles.seasonSeason', { season: first });
+      ? t('server.webhooks.notice.specialsAndSeason', { season: first })
+      : t('screens.mediaPanel.gatherTitles.seasonSeason', { season: first });
   }
 
-  const listed = sayingAll([first, ...rest]).message;
+  const listed = toListMessage([first, ...rest]).message;
 
   return hasSpecials
-    ? say('server.webhooks.notice.specialsAndSeasons', { seasons: listed })
-    : say('server.webhooks.notice.seasons', { seasons: listed });
+    ? t('server.webhooks.notice.specialsAndSeasons', { seasons: listed })
+    : t('server.webhooks.notice.seasons', { seasons: listed });
 };
 
 export { describeSeasons };

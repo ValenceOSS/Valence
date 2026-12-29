@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
 const MailErrorSchema = z.object({
   code: z.string().optional(),
@@ -19,25 +19,25 @@ const UNREACHABLE = new Set(['ECONNECTION', 'ESOCKET', 'ETIMEDOUT', 'EDNS', 'ECO
  * @param host - The mail server it was sent through.
  * @returns The reason, to record and to show an administrator.
  */
-const describeSendFailure = (thrown: Error, host: string): Said => {
+const describeSendFailure = (thrown: Error, host: string): Message => {
   const error = MailErrorSchema.safeParse(thrown);
   const code = error.success ? error.data.code : undefined;
   const answer = error.success ? (error.data.response ?? thrown.message) : thrown.message;
 
   if (code !== undefined && UNREACHABLE.has(code)) {
-    return saying('server.email.describeSendFailure.couldNotReachTheMailServer', { host });
+    return toMessage('server.email.describeSendFailure.couldNotReachTheMailServer', { host });
   }
 
   if (code === 'EAUTH') {
-    return saying('server.email.describeSendFailure.theMailServerRefusedTheSignIn', { host });
+    return toMessage('server.email.describeSendFailure.theMailServerRefusedTheSignIn', { host });
   }
 
   if (answer === '') {
-    return saying('server.email.describeSendFailure.theEmailCouldNotBeSent');
+    return toMessage('server.email.describeSendFailure.theEmailCouldNotBeSent');
   }
 
-  return saying('server.email.describeSendFailure.theMailServerAnswered', {
-    answer: sayVerbatim(answer),
+  return toMessage('server.email.describeSendFailure.theMailServerAnswered', {
+    answer: verbatimMessage(answer),
   });
 };
 

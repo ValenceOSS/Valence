@@ -14,8 +14,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { STAR_LIT } from '@ValenceMobile/theme/STAR_LIT';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { ABookAboutProps } from './ABookAbout.types';
 
 const MOST_SUBJECTS = 6;
@@ -92,18 +91,16 @@ const ABookAbout = ({
           known.firstPublished === null
             ? null
             : {
-                label: say('screens.bookDialog.firstPublished'),
+                label: t('screens.bookDialog.firstPublished'),
                 value: known.firstPublished.toString(),
               },
           known.publishers[0] === undefined
             ? null
-            : { label: say('screens.bookDialog.publisher'), value: known.publishers[0] },
+            : { label: t('screens.bookDialog.publisher'), value: known.publishers[0] },
           known.languages.length === 0
             ? null
-            : { label: say('common.language'), value: known.languages.join(', ') },
-          known.pages === null
-            ? null
-            : { label: say('common.pages'), value: known.pages.toString() },
+            : { label: t('common.language'), value: known.languages.join(', ') },
+          known.pages === null ? null : { label: t('common.pages'), value: known.pages.toString() },
         ].filter((fact) => fact !== null);
   const readers = known?.readers ?? null;
   const writer = known?.author ?? null;
@@ -111,8 +108,8 @@ const ABookAbout = ({
     writer === null || writer.born === null
       ? null
       : writer.died === null
-        ? say('screens.bookDialog.bornOn', { date: writer.born })
-        : say('screens.bookDialog.livedFromTo', { born: writer.born, died: writer.died });
+        ? t('screens.bookDialog.bornOn', { date: writer.born })
+        : t('screens.bookDialog.livedFromTo', { born: writer.born, died: writer.died });
 
   return (
     <View style={styles.whole}>
@@ -121,19 +118,19 @@ const ABookAbout = ({
           <View style={styles.rating}>
             <Icon of={StarFilled} size={16} colour={STAR_LIT} />
             <Words isStrong>
-              {say('screens.bookDialog.ratingOutOfFive', {
+              {t('screens.bookDialog.ratingOutOfFive', {
                 rating: known.rating.average.toFixed(1),
               })}
             </Words>
             <Words tone="muted">
               {[
-                sayCount('screens.bookDialog.count.ratings', known.rating.count),
+                t('screens.bookDialog.count.ratings', { count: known.rating.count }),
                 readers === null
                   ? null
-                  : sayCount('screens.bookDialog.count.haveRead', readers.haveRead),
+                  : t('screens.bookDialog.count.haveRead', { count: readers.haveRead }),
                 readers === null
                   ? null
-                  : sayCount('screens.bookDialog.count.wantToRead', readers.wantToRead),
+                  : t('screens.bookDialog.count.wantToRead', { count: readers.wantToRead }),
               ]
                 .filter((part) => part !== null)
                 .join(' · ')}
@@ -145,7 +142,7 @@ const ABookAbout = ({
 
       {said === null ? (
         about.isPending ? null : (
-          <Words tone="muted">{say('screens.bookDialog.nothingIsWrittenAboutThisBook')}</Words>
+          <Words tone="muted">{t('screens.bookDialog.nothingIsWrittenAboutThisBook')}</Words>
         )
       ) : (
         <AnOverview>{said}</AnOverview>
@@ -177,7 +174,7 @@ const ABookAbout = ({
         <>
           <AHairline />
           <View style={styles.section}>
-            <Words size="heading">{say('screens.bookDialog.aboutTheAuthor')}</Words>
+            <Words size="heading">{t('screens.bookDialog.aboutTheAuthor')}</Words>
             <View style={styles.author}>
               <View style={[styles.photo, { backgroundColor: colours.surfaceRaised }]}>
                 {writer.photoUrl === null ? (
@@ -197,7 +194,7 @@ const ABookAbout = ({
                   lived,
                   writer.workCount === null
                     ? null
-                    : sayCount('common.count.books', writer.workCount),
+                    : t('common.count.books', { count: writer.workCount }),
                 ]
                   .filter((part) => part !== null)
                   .map((part) => (
@@ -213,9 +210,7 @@ const ABookAbout = ({
       )}
 
       {known === null || onAsk === undefined || known.byAuthor.length === 0 ? null : (
-        <AShelf
-          title={say('screens.bookDialog.moreByName', { name: writer?.name ?? author ?? '' })}
-        >
+        <AShelf title={t('screens.bookDialog.moreByName', { name: writer?.name ?? author ?? '' })}>
           {known.byAuthor.map((one) => (
             <ACatalogueCard key={one.id} title={one} onAsk={onAsk} wide={CARD_WIDE} />
           ))}
@@ -223,7 +218,7 @@ const ABookAbout = ({
       )}
 
       {known === null || onAsk === undefined || known.alike.length === 0 ? null : (
-        <AShelf title={say('screens.bookDialog.booksLikeThis')}>
+        <AShelf title={t('screens.bookDialog.booksLikeThis')}>
           {known.alike.map((one) => (
             <ACatalogueCard key={one.id} title={one} onAsk={onAsk} wide={CARD_WIDE} />
           ))}
@@ -233,10 +228,10 @@ const ABookAbout = ({
       {known === null ? null : (
         <Words size="small" tone="muted">
           {known.source === 'audible'
-            ? say('screens.bookDialog.fromAudible')
+            ? t('screens.bookDialog.fromAudible')
             : known.source === 'hardcover'
-              ? say('screens.bookDialog.fromHardcover')
-              : say('screens.bookDialog.fromOpenLibrary')}
+              ? t('screens.bookDialog.fromHardcover')
+              : t('screens.bookDialog.fromOpenLibrary')}
         </Words>
       )}
     </View>

@@ -32,7 +32,7 @@ import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoi
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { SettingMenu } from '@ValenceScreens/components/AdminArea/components/SettingMenu/SettingMenu';
 import { certificationRegions } from '@ValenceScreens/components/AdminArea/certificationRegions';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { Brand, BrandSettings } from '@ValenceContracts/schemas/Brand';
 import type { ServerCardProps } from './ServerCard.types';
 
@@ -94,8 +94,8 @@ const ServerCard = ({ overview }: ServerCardProps) => {
         return saved !== null;
       }),
     {
-      done: say('screens.adminArea.brandCard.brandSaved'),
-      failed: say('screens.adminArea.brandCard.brandCouldNotBeSaved'),
+      done: t('screens.adminArea.brandCard.brandSaved'),
+      failed: t('screens.adminArea.brandCard.brandCouldNotBeSaved'),
       delayMs: TYPING_SETTLES_MS,
     },
   );
@@ -104,8 +104,8 @@ const ServerCard = ({ overview }: ServerCardProps) => {
     settings?.roundness ?? 'default',
     saveRoundness,
     {
-      done: say('screens.adminArea.settingsPanel.roundnessSaved'),
-      failed: say('screens.adminArea.settingsPanel.roundnessCouldNotBeSaved'),
+      done: t('screens.adminArea.settingsPanel.roundnessSaved'),
+      failed: t('screens.adminArea.settingsPanel.roundnessCouldNotBeSaved'),
       onSaved: reread,
     },
   );
@@ -114,8 +114,8 @@ const ServerCard = ({ overview }: ServerCardProps) => {
     settings?.language ?? null,
     saveServerLanguage,
     {
-      done: say('screens.adminArea.serverCard.languageSaved'),
-      failed: say('screens.adminArea.serverCard.languageCouldNotBeSaved'),
+      done: t('screens.adminArea.serverCard.languageSaved'),
+      failed: t('screens.adminArea.serverCard.languageCouldNotBeSaved'),
       onSaved: reread,
     },
   );
@@ -124,8 +124,8 @@ const ServerCard = ({ overview }: ServerCardProps) => {
     settings?.certificationRegion ?? 'GB',
     saveCertificationRegion,
     {
-      done: say('screens.adminArea.settingsPanel.certificationRegionSaved'),
-      failed: say('screens.adminArea.settingsPanel.theCertificationRegionCouldNotBe'),
+      done: t('screens.adminArea.settingsPanel.certificationRegionSaved'),
+      failed: t('screens.adminArea.settingsPanel.theCertificationRegionCouldNotBe'),
       onSaved: reread,
     },
   );
@@ -134,9 +134,9 @@ const ServerCard = ({ overview }: ServerCardProps) => {
     void saveBrandLogo(file).then((saved) => {
       tellOutcome(
         file === null
-          ? say('screens.adminArea.serverCard.logoRemoved')
-          : say('screens.adminArea.brandCard.logoSaved'),
-        saved === null ? say('screens.adminArea.brandCard.logoCouldNotBeSaved') : null,
+          ? t('screens.adminArea.serverCard.logoRemoved')
+          : t('screens.adminArea.brandCard.logoSaved'),
+        saved === null ? t('screens.adminArea.brandCard.logoCouldNotBeSaved') : null,
       );
 
       if (saved !== null) {
@@ -146,18 +146,18 @@ const ServerCard = ({ overview }: ServerCardProps) => {
   };
 
   return (
-    <PanelCard title={say('common.server')} isFlush>
+    <PanelCard title={t('common.server')} isFlush>
       <SettingList isInset>
         <SettingRow
-          title={say('common.name')}
-          description={say('screens.adminArea.serverCard.nameDetail')}
+          title={t('common.name')}
+          description={t('screens.adminArea.serverCard.nameDetail')}
         >
           <TextField
-            label={say('common.name')}
+            label={t('common.name')}
             isLabelHidden
             size="sm"
             value={shownBrand.name ?? ''}
-            placeholder={say('common.valence')}
+            placeholder={t('common.valence')}
             onValueChange={(name) => {
               changeBrand({ ...shownBrand, name });
             }}
@@ -166,15 +166,15 @@ const ServerCard = ({ overview }: ServerCardProps) => {
         </SettingRow>
 
         <SettingRow
-          title={say('common.description')}
-          description={say('screens.adminArea.serverCard.descriptionDetail')}
+          title={t('common.description')}
+          description={t('screens.adminArea.serverCard.descriptionDetail')}
         >
           <TextField
-            label={say('common.description')}
+            label={t('common.description')}
             isLabelHidden
             size="sm"
             value={shownBrand.description ?? ''}
-            placeholder={say('screens.adminArea.serverCard.aValenceServer')}
+            placeholder={t('screens.adminArea.serverCard.aValenceServer')}
             onValueChange={(description) => {
               changeBrand({ ...shownBrand, description });
             }}
@@ -183,8 +183,8 @@ const ServerCard = ({ overview }: ServerCardProps) => {
         </SettingRow>
 
         <SettingRow
-          title={say('screens.adminArea.artworkPicker.logo')}
-          description={say('screens.adminArea.serverCard.logoDetail')}
+          title={t('screens.adminArea.artworkPicker.logo')}
+          description={t('screens.adminArea.serverCard.logoDetail')}
         >
           {brand.logo === null ? null : (
             <img src={brand.logo} alt="" width={32} height={32} className="rounded-md" />
@@ -197,24 +197,24 @@ const ServerCard = ({ overview }: ServerCardProps) => {
                 changeLogo(null);
               }}
             >
-              {say('common.forget')}
+              {t('common.forget')}
             </Button>
           )}
           <FilePicker
-            label={say('screens.adminArea.brandCard.uploadALogo')}
+            label={t('screens.adminArea.brandCard.uploadALogo')}
             accept={LOGO_TYPES}
             variant="secondary"
             size="sm"
             onPick={changeLogo}
           >
             <Icon of={ImageIcon} size={15} />
-            {brand.logo === null ? say('common.upload') : say('common.replace')}
+            {brand.logo === null ? t('common.upload') : t('common.replace')}
           </FilePicker>
         </SettingRow>
 
         <SettingRow
-          title={say('common.accentColour')}
-          description={say('screens.adminArea.serverCard.accentDetail')}
+          title={t('common.accentColour')}
+          description={t('screens.adminArea.serverCard.accentDetail')}
         >
           {shownBrand.accent === null ? null : (
             <Button
@@ -224,11 +224,11 @@ const ServerCard = ({ overview }: ServerCardProps) => {
                 changeBrand({ ...shownBrand, accent: null });
               }}
             >
-              {say('screens.jobRunner.describeJobGroup.reset')}
+              {t('screens.jobRunner.describeJobGroup.reset')}
             </Button>
           )}
           <ColourChoice
-            label={say('common.accentColour')}
+            label={t('common.accentColour')}
             value={shownBrand.accent ?? VALENCE_ACCENT}
             isCompact
             onChange={(accent) => {
@@ -238,11 +238,11 @@ const ServerCard = ({ overview }: ServerCardProps) => {
         </SettingRow>
 
         <SettingRow
-          title={say('screens.adminArea.serverCard.corners')}
-          description={say('screens.adminArea.serverCard.cornersDetail')}
+          title={t('screens.adminArea.serverCard.corners')}
+          description={t('screens.adminArea.serverCard.cornersDetail')}
         >
           <SegmentedRow
-            label={say('screens.adminArea.serverCard.corners')}
+            label={t('screens.adminArea.serverCard.corners')}
             size="sm"
             tone="accent"
             items={ROUNDNESS_CHOICES}
@@ -258,13 +258,13 @@ const ServerCard = ({ overview }: ServerCardProps) => {
         </SettingRow>
 
         <SettingRow
-          title={say('common.language')}
-          description={say('screens.adminArea.serverCard.languageDetail')}
+          title={t('common.language')}
+          description={t('screens.adminArea.serverCard.languageDetail')}
         >
           <SettingMenu
-            label={say('common.language')}
+            label={t('common.language')}
             value={language ?? SAME_AS_THE_DEVICE}
-            options={languageChoices(say('screens.adminArea.serverCard.eachDevicesOwn'))}
+            options={languageChoices(t('screens.adminArea.serverCard.eachDevicesOwn'))}
             onSelect={(id) => {
               changeLanguage(isLanguage(id) ? id : null);
             }}
@@ -272,20 +272,20 @@ const ServerCard = ({ overview }: ServerCardProps) => {
         </SettingRow>
 
         <SettingRow
-          title={say('screens.adminArea.describeLibraryPart.ageRatings')}
+          title={t('screens.adminArea.describeLibraryPart.ageRatings')}
           info={
             <PanelCardInfo
-              label={say('screens.adminArea.statStrip.aboutLabel', {
-                label: say('screens.adminArea.describeLibraryPart.ageRatings'),
+              label={t('screens.adminArea.statStrip.aboutLabel', {
+                label: t('screens.adminArea.describeLibraryPart.ageRatings'),
               })}
-              detail={say('screens.adminArea.serverCard.ageRatingsAbout')}
+              detail={t('screens.adminArea.serverCard.ageRatingsAbout')}
               align="start"
             />
           }
-          description={say('screens.adminArea.serverCard.ageRatingsDetail')}
+          description={t('screens.adminArea.serverCard.ageRatingsDetail')}
         >
           <SettingMenu
-            label={say('screens.adminArea.describeLibraryPart.ageRatings')}
+            label={t('screens.adminArea.describeLibraryPart.ageRatings')}
             value={region}
             options={certificationRegions}
             onSelect={changeRegion}

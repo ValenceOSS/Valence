@@ -33,8 +33,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { AudiobookPlayerState } from '@ValenceClient/books/createAudiobookPlayer';
 import type { ListeningPanel } from '@ValenceClient/books/listeningChoices';
 import type { ListeningProps } from './Listening.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
@@ -59,17 +58,16 @@ const sleepLabel = ({ sleep }: AudiobookPlayerState, now: number): string | null
   }
 
   return sleep.kind === 'endOfChapter'
-    ? say('common.endOfChapter')
-    : sayCount(
-        'common.count.minutesShort',
-        Math.max(Math.ceil((sleep.endsAtMs - now) / 60_000), 1),
-      );
+    ? t('common.endOfChapter')
+    : t('common.count.minutesShort', {
+        count: Math.max(Math.ceil((sleep.endsAtMs - now) / 60_000), 1),
+      });
 };
 
 const TITLES: Record<ListeningPanel, string> = {
-  speed: say('common.speed'),
-  sleep: say('common.sleepTimer'),
-  chapters: say('common.chapters'),
+  speed: t('common.speed'),
+  sleep: t('common.sleepTimer'),
+  chapters: t('common.chapters'),
 };
 
 /**
@@ -167,7 +165,7 @@ const Listening = ({ onEmpty, onBack }: ListeningProps) => {
         <View style={styles.back}>
           <Button
             ref={setBackButton}
-            label={say('common.back')}
+            label={t('common.back')}
             icon={ChevronLeft}
             variant="overlay"
             size="md"
@@ -214,14 +212,13 @@ const Listening = ({ onEmpty, onBack }: ListeningProps) => {
             />
 
             <Text style={styles.left}>
-              {state.problem ??
-                say('tv.listening.leftLeftInTheBook', { left: describeLength(left) })}
+              {state.problem ?? t('tv.listening.leftLeftInTheBook', { left: describeLength(left) })}
             </Text>
 
             <View style={styles.transport}>
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.chapterBefore')}
+                label={t('common.chapterBefore')}
                 icon={SkipBack}
                 variant="ghost"
                 isIconOnly
@@ -232,7 +229,7 @@ const Listening = ({ onEmpty, onBack }: ListeningProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.backBackSecondsSeconds', {
+                label={t('common.backBackSecondsSeconds', {
                   backSeconds: LISTENING_CHOICES.backSeconds.toString(),
                 })}
                 icon={Rewind}
@@ -245,7 +242,7 @@ const Listening = ({ onEmpty, onBack }: ListeningProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={state.isPlaying ? say('common.pause') : say('common.play')}
+                label={state.isPlaying ? t('common.pause') : t('common.play')}
                 icon={state.isPlaying ? Pause : Play}
                 variant="ghost"
                 size="xl"
@@ -256,7 +253,7 @@ const Listening = ({ onEmpty, onBack }: ListeningProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.onForwardSecondsSeconds', {
+                label={t('common.onForwardSecondsSeconds', {
                   forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
                 })}
                 icon={FastForward}
@@ -269,7 +266,7 @@ const Listening = ({ onEmpty, onBack }: ListeningProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.nextChapter')}
+                label={t('common.nextChapter')}
                 icon={SkipForward}
                 variant="ghost"
                 isIconOnly
@@ -293,7 +290,7 @@ const Listening = ({ onEmpty, onBack }: ListeningProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={sleeping ?? say('common.sleepTimer')}
+                label={sleeping ?? t('common.sleepTimer')}
                 icon={sleeping === null ? Moon : MoonFilled}
                 variant={sleeping === null ? 'ghost' : 'soft'}
                 size="md"
@@ -303,7 +300,7 @@ const Listening = ({ onEmpty, onBack }: ListeningProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.chapters')}
+                label={t('common.chapters')}
                 icon={ListOrdered}
                 variant="ghost"
                 size="md"

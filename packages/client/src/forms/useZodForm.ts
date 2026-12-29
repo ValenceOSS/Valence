@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { z } from 'zod';
 import type { TextFieldBinding, ZodForm, ZodFormHelpers } from './useZodForm.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Holds what a form has been given and judges it against a schema as it changes, so every field can
@@ -137,7 +137,7 @@ const useZodForm = <Values extends object, Output>(
           setProblem(refused === undefined || refused === '' ? null : refused);
         },
         () => {
-          setProblem(say('common.thatCouldNotBeSaved'));
+          setProblem(t('common.thatCouldNotBeSaved'));
         },
       )
       .finally(() => {

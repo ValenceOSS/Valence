@@ -8,7 +8,7 @@ import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
 import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { HistoryCardProps } from './HistoryCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SHADOW_REACH = 12;
@@ -55,11 +55,11 @@ const HistoryCard = ({
 }: HistoryCardProps) => {
   const { latest } = watched;
   const height = Math.round((width * 9) / 16);
-  const what = latest.seriesTitle ?? latest.title ?? say('common.something');
+  const what = latest.seriesTitle ?? latest.title ?? t('common.something');
   const when = [
     latest.seriesTitle === null ? null : latest.title,
     describeWhen(new Date(latest.lastWatchedAt), new Date()),
-    latest.isFinished ? say('common.finished') : null,
+    latest.isFinished ? t('common.finished') : null,
   ]
     .filter((part) => part !== null)
     .join(' · ');

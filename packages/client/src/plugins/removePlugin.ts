@@ -1,6 +1,6 @@
 import { changeOnServer } from '@ValenceClient/query/changeOnServer';
 import { pluginPath } from '@ValenceClient/plugins/pluginPath';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Uninstalls a plugin, and with it everything it kept and every account connected to it.
@@ -12,7 +12,7 @@ const removePlugin = async (pluginId: string): Promise<void> => {
   await changeOnServer(
     pluginPath(pluginId),
     { method: 'DELETE' },
-    say('client.plugins.removePlugin.thatPluginCouldNotBeRemoved'),
+    t('client.plugins.removePlugin.thatPluginCouldNotBeRemoved'),
   );
 };
 

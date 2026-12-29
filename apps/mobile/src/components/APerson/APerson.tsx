@@ -26,7 +26,7 @@ import { GROUND } from '@ValenceMobile/theme/GROUND';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { CatalogueTitle, PersonCredit } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { APersonProps } from './APerson.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NO_WORK: readonly CatalogueTitle[] = [];
 
@@ -87,7 +87,7 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
     return (
       <Screen centres onBack={onBack}>
         <Words tone="muted" isCentred>
-          {say('common.anythingAboutThemCouldNotBeRead')}
+          {t('common.anythingAboutThemCouldNotBeRead')}
         </Words>
         <Button
           tone="ghost"
@@ -96,7 +96,7 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
             void credits.refetch();
           }}
         >
-          {say('common.tryAgain')}
+          {t('common.tryAgain')}
         </Button>
       </Screen>
     );
@@ -110,7 +110,7 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
     );
   }
 
-  const name = who?.name ?? say('common.somebody');
+  const name = who?.name ?? t('common.somebody');
   const films = credits.data?.films ?? [];
   const shows = credits.data?.shows ?? [];
   const episodes = credits.data?.episodes ?? [];
@@ -122,17 +122,17 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
     (title) => title.standing.status !== 'library' && title.standing.status !== 'linked',
   );
   const held = [
-    { title: say('common.films'), items: films, asProgramme: false, isStill: false },
-    { title: say('common.programmes'), items: shows, asProgramme: true, isStill: false },
-    { title: say('common.episodes'), items: episodes, asProgramme: false, isStill: true },
+    { title: t('common.films'), items: films, asProgramme: false, isStill: false },
+    { title: t('common.programmes'), items: shows, asProgramme: true, isStill: false },
+    { title: t('common.episodes'), items: episodes, asProgramme: false, isStill: true },
   ].filter((shelf) => shelf.items.length > 0);
   const toAskFor = [
     {
-      title: films.length === 0 ? say('common.films') : say('screens.personDialog.moreFilms'),
+      title: films.length === 0 ? t('common.films') : t('screens.personDialog.moreFilms'),
       items: kinds.has('film') ? notHeld.filter((title) => title.kind === 'film') : NO_WORK,
     },
     {
-      title: shows.length === 0 ? say('common.programmes') : say('screens.personDialog.moreShows'),
+      title: shows.length === 0 ? t('common.programmes') : t('screens.personDialog.moreShows'),
       items: kinds.has('series') ? notHeld.filter((title) => title.kind === 'series') : NO_WORK,
     },
   ].filter((shelf) => shelf.items.length > 0);
@@ -144,10 +144,10 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
     <>
       <View style={styles.part}>
         <Words size="lead" isStrong>
-          {say('screens.personDialog.biography')}
+          {t('screens.personDialog.biography')}
         </Words>
         {biography === null ? (
-          <Words tone="muted">{say('screens.personDialog.noBiographyProvided')}</Words>
+          <Words tone="muted">{t('screens.personDialog.noBiographyProvided')}</Words>
         ) : (
           <AnOverview>{biography}</AnOverview>
         )}
@@ -172,14 +172,14 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
 
       {catalogued.isError ? (
         <View style={styles.part}>
-          <Words tone="muted">{say('phone.aPerson.theirWorkCouldNotBeRead')}</Words>
+          <Words tone="muted">{t('phone.aPerson.theirWorkCouldNotBeRead')}</Words>
           <Button
             tone="ghost"
             onPress={() => {
               void catalogued.refetch();
             }}
           >
-            {say('common.tryAgain')}
+            {t('common.tryAgain')}
           </Button>
         </View>
       ) : (

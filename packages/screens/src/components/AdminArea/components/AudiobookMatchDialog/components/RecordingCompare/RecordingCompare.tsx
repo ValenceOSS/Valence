@@ -8,22 +8,21 @@ import { CoverCarousel } from '@ValenceScreens/components/AdminArea/components/A
 import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { AudiobookField, AudiobookMatchRow } from '@ValenceContracts/schemas/AudiobookMatch';
 import type { RecordingCompareProps } from './RecordingCompare.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const LABELS: Readonly<Record<AudiobookField, () => string>> = {
-  title: () => say('common.title'),
-  subtitle: () => say('screens.adminArea.audiobookMatchDialog.subtitle'),
-  authors: () => say('screens.adminArea.audiobookMatchDialog.authors'),
-  narrators: () => say('screens.adminArea.audiobookMatchDialog.narrators'),
-  series: () => say('common.series'),
-  overview: () => say('common.description'),
-  genres: () => say('common.genres'),
-  year: () => say('common.year'),
-  publisher: () => say('screens.bookDialog.publisher'),
-  language: () => say('common.language'),
-  cover: () => say('screens.adminArea.audiobookMatchDialog.cover'),
-  chapters: () => say('common.chapters'),
+  title: () => t('common.title'),
+  subtitle: () => t('screens.adminArea.audiobookMatchDialog.subtitle'),
+  authors: () => t('screens.adminArea.audiobookMatchDialog.authors'),
+  narrators: () => t('screens.adminArea.audiobookMatchDialog.narrators'),
+  series: () => t('common.series'),
+  overview: () => t('common.description'),
+  genres: () => t('common.genres'),
+  year: () => t('common.year'),
+  publisher: () => t('screens.bookDialog.publisher'),
+  language: () => t('common.language'),
+  cover: () => t('screens.adminArea.audiobookMatchDialog.cover'),
+  chapters: () => t('common.chapters'),
 };
 
 const OWN = 'own';
@@ -61,8 +60,8 @@ const RecordingCompare = ({
       key: OWN,
       choice: null,
       src: bookCoverUrl(bookId),
-      caption: say('screens.adminArea.fixMatchDialog.current'),
-      label: say('screens.adminArea.audiobookMatchDialog.keepTheCurrentCover'),
+      caption: t('screens.adminArea.fixMatchDialog.current'),
+      label: t('screens.adminArea.audiobookMatchDialog.keepTheCurrentCover'),
     },
     ...(preview.match.coverUrl === null
       ? []
@@ -71,8 +70,8 @@ const RecordingCompare = ({
             key: `${preview.match.source}:${preview.match.id}`,
             choice: { source: preview.match.source, id: preview.match.id },
             src: preview.match.coverUrl,
-            caption: say('screens.adminArea.audiobookMatchDialog.thisRecording'),
-            label: say('screens.adminArea.audiobookMatchDialog.coverFromName', {
+            caption: t('screens.adminArea.audiobookMatchDialog.thisRecording'),
+            label: t('screens.adminArea.audiobookMatchDialog.coverFromName', {
               name: preview.match.title,
             }),
           },
@@ -91,10 +90,10 @@ const RecordingCompare = ({
         caption:
           one.narrators.length === 0
             ? AUDIOBOOK_SOURCE_NAMES[one.source]()
-            : say('screens.adminArea.audiobookMatchDialog.readByNames', {
+            : t('screens.adminArea.audiobookMatchDialog.readByNames', {
                 names: one.narrators.join(', '),
               }),
-        label: say('screens.adminArea.audiobookMatchDialog.coverFromName', { name: one.title }),
+        label: t('screens.adminArea.audiobookMatchDialog.coverFromName', { name: one.title }),
       })),
   ];
   const chosen =
@@ -109,7 +108,7 @@ const RecordingCompare = ({
         meta: { end: true },
         cell: ({ row }) => (
           <Checkbox
-            label={say('screens.adminArea.fixMatchDialog.takeTheNewField', {
+            label={t('screens.adminArea.fixMatchDialog.takeTheNewField', {
               field: LABELS[row.original.field](),
             })}
             hideLabel
@@ -123,7 +122,7 @@ const RecordingCompare = ({
       },
       {
         id: 'field',
-        header: say('screens.adminArea.fixMatchDialog.field'),
+        header: t('screens.adminArea.fixMatchDialog.field'),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="text-sm whitespace-nowrap text-text">
@@ -133,7 +132,7 @@ const RecordingCompare = ({
       },
       {
         id: 'current',
-        header: say('screens.adminArea.fixMatchDialog.current'),
+        header: t('screens.adminArea.fixMatchDialog.current'),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="line-clamp-2 max-w-64 text-sm text-muted">
@@ -143,12 +142,12 @@ const RecordingCompare = ({
       },
       {
         id: 'next',
-        header: say('screens.profileEditor.readProfileForm.new'),
+        header: t('screens.profileEditor.readProfileForm.new'),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="line-clamp-2 max-w-72 text-sm text-text">
             {row.original.field === 'chapters' && row.original.next !== null
-              ? sayCount('common.count.chapters', Number.parseInt(row.original.next, 10))
+              ? t('common.count.chapters', { count: Number.parseInt(row.original.next, 10) })
               : (row.original.next ?? '—')}
           </span>
         ),
@@ -160,7 +159,7 @@ const RecordingCompare = ({
   return (
     <div className="flex flex-col gap-4">
       <CoverCarousel
-        label={say('screens.adminArea.audiobookMatchDialog.cover')}
+        label={t('screens.adminArea.audiobookMatchDialog.cover')}
         choices={choices}
         chosen={chosen}
         onChoose={(key) => {
@@ -173,10 +172,10 @@ const RecordingCompare = ({
 
       <span className="flex items-center justify-end gap-2.5">
         <span aria-hidden className="text-sm text-muted">
-          {say('screens.adminArea.fixMatchDialog.showUnchanged')}
+          {t('screens.adminArea.fixMatchDialog.showUnchanged')}
         </span>
         <Switch
-          label={say('screens.adminArea.fixMatchDialog.showUnchanged')}
+          label={t('screens.adminArea.fixMatchDialog.showUnchanged')}
           hideLabel
           checked={showsUnchanged}
           onCheckedChange={() => {
@@ -187,11 +186,11 @@ const RecordingCompare = ({
 
       {shown.length === 0 ? (
         <p className="font-body text-sm text-muted">
-          {say('screens.adminArea.fixMatchDialog.nothingWouldChange')}
+          {t('screens.adminArea.fixMatchDialog.nothingWouldChange')}
         </p>
       ) : (
         <DataTable
-          label={say('screens.adminArea.fixMatchDialog.stepCompare')}
+          label={t('screens.adminArea.fixMatchDialog.stepCompare')}
           columns={columns}
           rows={shown}
           getRowId={(row) => row.field}

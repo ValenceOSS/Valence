@@ -7,7 +7,7 @@ import { saveControlsConnectedApps } from '@ValenceClient/admin/fetchAdmin';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Whether Valence works the connected apps libraries hand their requests to, from a title's page,
@@ -23,15 +23,15 @@ const ConnectedAppsControl = () => {
   return (
     <SettingList isInset>
       <SettingRow
-        title={say(
+        title={t(
           'screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence',
         )}
-        description={say(
+        description={t(
           'screens.adminArea.arrAppsPanel.connectedAppsControl.letsYouSearchAConnectedApps',
         )}
       >
         <Switch
-          label={say(
+          label={t(
             'screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence',
           )}
           isLabelHidden
@@ -46,12 +46,12 @@ const ConnectedAppsControl = () => {
             void saveControlsConnectedApps(next)
               .then((saved) => {
                 tellOutcome(
-                  say(
+                  t(
                     'screens.adminArea.arrAppsPanel.connectedAppsControl.connectedAppsSettingSaved',
                   ),
                   failureOfAnswer(
                     saved,
-                    say(
+                    t(
                       'screens.adminArea.arrAppsPanel.connectedAppsControl.theConnectedAppsSettingCouldNot',
                     ),
                   ),

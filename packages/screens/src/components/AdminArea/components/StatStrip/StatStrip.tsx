@@ -3,7 +3,7 @@ import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { DitherSparkline } from '@ValenceLabs/graphs/components/DitherSparkline/DitherSparkline';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import type { StatStripProps } from './StatStrip.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const COLUMN_CLASSES: Record<number, string> = {
   1: 'lg:grid-cols-1',
@@ -49,7 +49,7 @@ const StatStrip = ({ stats }: StatStripProps) => (
           : {
               actions: (
                 <PanelCardInfo
-                  label={say('screens.adminArea.statStrip.aboutLabel', { label: stat.label })}
+                  label={t('screens.adminArea.statStrip.aboutLabel', { label: stat.label })}
                   detail={stat.info}
                   isList
                 />
@@ -90,7 +90,7 @@ const StatStrip = ({ stats }: StatStripProps) => (
             )
           ) : (
             <DitherSparkline
-              label={say('screens.adminArea.statStrip.recentLabel', { label: stat.label })}
+              label={t('screens.adminArea.statStrip.recentLabel', { label: stat.label })}
               points={stat.trend}
               max={stat.trendMax}
               tone={stat.tone}

@@ -32,7 +32,7 @@ import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
 import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
 import type { TitleCandidates } from '@ValenceContracts/schemas/TitleList';
 import type { FixMatchDialogProps } from './FixMatchDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const YEAR = /\b(?:19|20)\d{2}\b/gu;
 
@@ -195,7 +195,7 @@ const FixMatchDialog = ({
       return;
     }
 
-    worked(say('common.correctedTheMatch'));
+    worked(t('common.correctedTheMatch'));
     onCorrected(outcome.jobId);
     onClose();
   };
@@ -212,12 +212,12 @@ const FixMatchDialog = ({
     setIsForgetting(false);
 
     if (outcome === null) {
-      failed(say('common.thatCouldNotBePutBack'));
+      failed(t('common.thatCouldNotBePutBack'));
 
       return;
     }
 
-    worked(say('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
+    worked(t('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
     onCorrected(outcome.jobId);
     onClose();
   };
@@ -226,7 +226,7 @@ const FixMatchDialog = ({
 
   return (
     <Dialog
-      label={say('screens.adminArea.mediaTitlePage.fixMatch')}
+      label={t('screens.adminArea.mediaTitlePage.fixMatch')}
       open={media !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -236,16 +236,16 @@ const FixMatchDialog = ({
       size="stage"
       holdsOutsideClicks={chosen !== null}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
-        <DialogTitle>{say('screens.adminArea.mediaTitlePage.fixMatch')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.mediaTitlePage.fixMatch')}</DialogTitle>
         <DialogSubtitle>
           <span className="flex min-w-0 flex-col gap-0.5">
             <span>
               {[
                 isComparing ? `${name} → ${chosen.title}` : name,
                 isComparing
-                  ? say('screens.adminArea.fixMatchDialog.stepCompare')
-                  : say('screens.adminArea.fixMatchDialog.stepFind'),
+                  ? t('screens.adminArea.fixMatchDialog.stepCompare')
+                  : t('screens.adminArea.fixMatchDialog.stepFind'),
               ].join(' · ')}
             </span>
             {where === null ? null : (
@@ -261,17 +261,17 @@ const FixMatchDialog = ({
         <div className="flex flex-col gap-5">
           {isComparing ? (
             preview.isPending ? (
-              <Spinner center="area" size="sm" label={say('common.askingTheCatalogue')} />
+              <Spinner center="area" size="sm" label={t('common.askingTheCatalogue')} />
             ) : preview.isError ? (
               <ErrorState
                 size="compact"
-                title={say('error.common.theCatalogueDoesNotKnowThat')}
+                title={t('error.common.theCatalogueDoesNotKnowThat')}
                 detail={preview.error.message}
                 onTryAgain={() => {
                   void preview.refetch();
                 }}
                 tryingAgain={preview.isFetching}
-                tryAgainLabel={say('common.tryAgain')}
+                tryAgainLabel={t('common.tryAgain')}
               />
             ) : media === null ? null : (
               <MatchCompare
@@ -310,13 +310,13 @@ const FixMatchDialog = ({
                     type="search"
                     aria-label={
                       kind === 'tv'
-                        ? say('screens.adminArea.matchPicker.searchForASeries')
-                        : say('screens.adminArea.matchPicker.searchForAFilm')
+                        ? t('screens.adminArea.matchPicker.searchForASeries')
+                        : t('screens.adminArea.matchPicker.searchForAFilm')
                     }
                     placeholder={
                       kind === 'tv'
-                        ? say('screens.adminArea.matchPicker.searchForASeries')
-                        : say('screens.adminArea.matchPicker.searchForAFilm')
+                        ? t('screens.adminArea.matchPicker.searchForASeries')
+                        : t('screens.adminArea.matchPicker.searchForAFilm')
                     }
                     value={query}
                     onValueChange={setQuery}
@@ -324,7 +324,7 @@ const FixMatchDialog = ({
                     className="min-w-56 flex-1"
                   />
                   <Select
-                    aria-label={say('common.kind')}
+                    aria-label={t('common.kind')}
                     value={kind}
                     onValueChange={(value) => {
                       if (value !== null) {
@@ -338,8 +338,8 @@ const FixMatchDialog = ({
                       }
                     }}
                   >
-                    <SelectItem value="movie">{say('common.film')}</SelectItem>
-                    <SelectItem value="tv">{say('common.show')}</SelectItem>
+                    <SelectItem value="movie">{t('common.film')}</SelectItem>
+                    <SelectItem value="tv">{t('common.show')}</SelectItem>
                   </Select>
                   <Button
                     type="submit"
@@ -348,13 +348,13 @@ const FixMatchDialog = ({
                     loading={isSearching}
                     icon={SearchIcon}
                   >
-                    {say('common.search')}
+                    {t('common.search')}
                   </Button>
                 </div>
               </form>
 
               {isSearching ? (
-                <Spinner size="sm" label={say('common.askingTheCatalogue')} />
+                <Spinner size="sm" label={t('common.askingTheCatalogue')} />
               ) : found === null ? null : 'problem' in found ? (
                 <p role="alert" className="font-body text-sm text-muted">
                   {found.problem}
@@ -362,7 +362,7 @@ const FixMatchDialog = ({
               ) : found.matches.length === 0 ? (
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="font-body text-sm text-muted">
-                    {say('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', {
+                    {t('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', {
                       query: found.query,
                     })}
                   </p>
@@ -375,7 +375,7 @@ const FixMatchDialog = ({
                         void look(withoutYear, kind);
                       }}
                     >
-                      {say('screens.adminArea.fixMatchDialog.tryWithoutTheYear')}
+                      {t('screens.adminArea.fixMatchDialog.tryWithoutTheYear')}
                     </Button>
                   )}
                 </div>
@@ -393,7 +393,7 @@ const FixMatchDialog = ({
                   />
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs tabular-nums text-muted">
-                      {say('screens.observabilityPage.logExplorer.showingShownOfTotal', {
+                      {t('screens.observabilityPage.logExplorer.showingShownOfTotal', {
                         shown: found.matches.length.toLocaleString(),
                         total: Math.max(found.total, found.matches.length).toLocaleString(),
                       })}
@@ -407,7 +407,7 @@ const FixMatchDialog = ({
                           void lookFurther();
                         }}
                       >
-                        {say('common.showMore')}
+                        {t('common.showMore')}
                       </Button>
                     ) : null}
                   </div>
@@ -429,7 +429,7 @@ const FixMatchDialog = ({
                 setChosen(null);
               }}
             >
-              {say('common.back')}
+              {t('common.back')}
             </Button>
           ) : (
             <Button
@@ -441,15 +441,15 @@ const FixMatchDialog = ({
                 void forget();
               }}
             >
-              {say('screens.adminArea.matchPicker.forgetTheCorrection')}
+              {t('screens.adminArea.matchPicker.forgetTheCorrection')}
             </Button>
           )
         }
-        dismiss={{ onChoose: onClose, label: say('common.cancel') }}
+        dismiss={{ onChoose: onClose, label: t('common.cancel') }}
         confirm={
           isComparing
             ? {
-                label: say('screens.adminArea.fixMatchDialog.apply'),
+                label: t('screens.adminArea.fixMatchDialog.apply'),
                 onChoose: () => {
                   void apply();
                 },

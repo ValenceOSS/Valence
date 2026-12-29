@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { PROFILE_COLOUR_NAMES } from '@ValenceClient/profiles/PROFILE_COLOUR_NAMES';
 
 /**
@@ -13,7 +13,7 @@ const colourName = (colour: string): string => {
     ([ready]) => ready === colour.toLowerCase(),
   );
 
-  return found === undefined ? colour : say(found[1]);
+  return found === undefined ? colour : t(found[1]);
 };
 
 export { colourName };

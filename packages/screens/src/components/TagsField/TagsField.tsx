@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Combobox } from '@ValenceLabs/core/components/Combobox/Combobox';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { sameWord } from './sameWord';
 import type { TagsFieldProps } from './TagsField.types';
 
@@ -39,8 +39,8 @@ const TagsField = ({
         value={values}
         placeholder={placeholder}
         disabled={disabled}
-        emptyText={say('common.nothingMatchesThat')}
-        addText={(word) => say('screens.tagsField.addWord', { word })}
+        emptyText={t('common.nothingMatchesThat')}
+        addText={(word) => t('screens.tagsField.addWord', { word })}
         onValueChange={(next) => {
           const kept: string[] = [];
 

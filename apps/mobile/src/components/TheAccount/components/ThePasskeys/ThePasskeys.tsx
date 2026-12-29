@@ -10,7 +10,7 @@ import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { PASSKEYS } from '@ValenceMobile/components/TheAccount/PASSKEYS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   act: { padding: 10 },
@@ -35,11 +35,11 @@ const ThePasskeys = () => {
         {passkeys.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
         {(passkeys.data ?? []).length === 0 && !passkeys.isPending ? (
-          <Words tone="muted">{say('phone.theAccount.theSecurity.noPasskeysYetAddOneFrom')}</Words>
+          <Words tone="muted">{t('phone.theAccount.theSecurity.noPasskeysYetAddOneFrom')}</Words>
         ) : null}
 
         {(passkeys.data ?? []).map((passkey) => {
-          const name = passkey.name ?? say('phone.theAccount.theSecurity.aPasskey');
+          const name = passkey.name ?? t('phone.theAccount.theSecurity.aPasskey');
           const added =
             passkey.createdAt === null || passkey.createdAt === undefined
               ? null
@@ -51,17 +51,17 @@ const ThePasskeys = () => {
                 <Words>{name}</Words>
                 {added === null ? null : (
                   <Words size="small" tone="muted">
-                    {say('phone.theAccount.theSecurity.addedCreatedAt', { createdAt: added })}
+                    {t('phone.theAccount.theSecurity.addedCreatedAt', { createdAt: added })}
                   </Words>
                 )}
               </View>
 
               <Button
                 tone="bare"
-                label={say('common.renameName', { name })}
+                label={t('common.renameName', { name })}
                 onPress={() => {
                   Alert.prompt(
-                    say('phone.theAccount.theSecurity.renamePasskey'),
+                    t('phone.theAccount.theSecurity.renamePasskey'),
                     undefined,
                     (next) => {
                       if (next.trim() !== '') {
@@ -82,15 +82,15 @@ const ThePasskeys = () => {
 
               <Button
                 tone="bare"
-                label={say('common.forgetName', { name })}
+                label={t('common.forgetName', { name })}
                 onPress={() => {
                   Alert.alert(
-                    say('common.removeName', { name }),
-                    say('phone.theAccount.theSecurity.itWillNoLongerSignYou'),
+                    t('common.removeName', { name }),
+                    t('phone.theAccount.theSecurity.itWillNoLongerSignYou'),
                     [
-                      { text: say('common.keepIt'), style: 'cancel' },
+                      { text: t('common.keepIt'), style: 'cancel' },
                       {
-                        text: say('common.removeIt'),
+                        text: t('common.removeIt'),
                         style: 'destructive',
                         onPress: () => {
                           void deletePasskey(passkey.id).then(async () =>

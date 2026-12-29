@@ -21,17 +21,17 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import { useCollection } from './useCollection';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { MusicCollectionProps } from './MusicCollection.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COVER = 360;
 
 const KINDS = {
-  album: say('common.album'),
-  artist: say('common.artist'),
-  playlist: say('common.playlist'),
-  liked: say('common.playlist'),
-  mix: say('common.mixByValence'),
+  album: t('common.album'),
+  artist: t('common.artist'),
+  playlist: t('common.playlist'),
+  liked: t('common.playlist'),
+  mix: t('common.mixByValence'),
 } as const;
 
 /**
@@ -108,7 +108,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
 
         <View style={styles.actions}>
           <Button
-            label={say('common.play')}
+            label={t('common.play')}
             icon={Play}
             variant="primary"
             hasPreferredFocus
@@ -118,7 +118,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
             }}
           />
           <Button
-            label={say('common.shuffle')}
+            label={t('common.shuffle')}
             icon={Shuffle}
             variant="secondary"
             isDisabled={collection.tracks.length === 0 || collection.isOrdered}
@@ -153,7 +153,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                 collection.tracks.length + collection.missing.length > collection.rowsAtFirst ? (
                   <View style={styles.more}>
                     <Button
-                      label={isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                      label={isAllOfIt ? t('common.showFewer') : t('common.showAll')}
                       variant="soft"
                       isPill
                       onPress={() => {
@@ -165,7 +165,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                 {collection.albums.length === 0 ? null : (
                   <View style={styles.footer}>
                     <MusicShelf
-                      title={say('common.albums')}
+                      title={t('common.albums')}
                       items={collection.albums}
                       onOpen={onOpen}
                     />
@@ -186,11 +186,11 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                       />
                     </View>
                     {item.song.isRequested ? (
-                      <Text style={styles.requested}>{say('common.requested')}</Text>
+                      <Text style={styles.requested}>{t('common.requested')}</Text>
                     ) : mayRequestMusic ? (
                       <Button
-                        label={say('common.request')}
-                        spokenLabel={say('common.requestTitle', { title: item.song.title })}
+                        label={t('common.request')}
+                        spokenLabel={t('common.requestTitle', { title: item.song.title })}
                         icon={Download}
                         variant="soft"
                         isPill

@@ -3,8 +3,7 @@ import { Play } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { NextEpisodeCardProps } from './NextEpisodeCard.types';
 
 const ARRIVES = { duration: 0.35, ease: [0.23, 1, 0.32, 1] } as const;
@@ -59,10 +58,10 @@ const NextEpisodeCard = ({
 
         <div className="flex min-w-0 flex-col gap-0.5">
           <p className="flex items-baseline gap-2 text-xs font-medium text-(--player-ink-soft)">
-            {say('common.nextEpisode')}
+            {t('common.nextEpisode')}
             {isCounting && prefersReducedMotion ? (
               <span className="tabular-nums">
-                {sayCount('common.startsInCountSeconds', Math.ceil(offer.secondsLeft))}
+                {t('common.startsInCountSeconds', { count: Math.ceil(offer.secondsLeft) })}
               </span>
             ) : null}
           </p>
@@ -90,11 +89,11 @@ const NextEpisodeCard = ({
               transition={COUNTS_BETWEEN_TICKS}
             />
           ) : null}
-          {say('common.playNextEpisode')}
+          {t('common.playNextEpisode')}
         </Button>
 
         <Button variant="glass" shape="pill" onClick={onWatchCredits}>
-          {say('common.watchCredits')}
+          {t('common.watchCredits')}
         </Button>
       </div>
     </motion.div>

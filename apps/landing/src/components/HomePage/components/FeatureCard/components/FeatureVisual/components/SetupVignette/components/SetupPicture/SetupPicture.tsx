@@ -2,30 +2,30 @@ import { Button } from '@ValenceUI/Button';
 import { Stepper } from '@ValenceUI/Stepper';
 import { TextField } from '@ValenceUI/TextField';
 import { cn } from '@ValenceUI/cn';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ACTING } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/ACTING';
 import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
 import type { SetupPictureProps } from './SetupPicture.types';
 
 const STEPS = [
-  { id: 'account', label: say('screens.accountDialog.yourAccount') },
-  { id: 'access', label: say('common.access') },
-  { id: 'libraries', label: say('common.libraries') },
-  { id: 'done', label: say('common.done') },
+  { id: 'account', label: t('screens.accountDialog.yourAccount') },
+  { id: 'access', label: t('common.access') },
+  { id: 'libraries', label: t('common.libraries') },
+  { id: 'done', label: t('common.done') },
 ] as const;
 
 const PAGES = [
   {
-    title: say('common.access'),
-    label: say('screens.setupWizard.trustedOrigins'),
+    title: t('common.access'),
+    label: t('screens.setupWizard.trustedOrigins'),
     value: 'https://watch.home.lan',
-    go: say('screens.setupWizard.accessStep.createMyAccount'),
+    go: t('screens.setupWizard.accessStep.createMyAccount'),
   },
   {
-    title: say('screens.setupWizard.addLibrariesStep.yourLibraries'),
-    label: say('common.addALibrary'),
+    title: t('screens.setupWizard.addLibrariesStep.yourLibraries'),
+    label: t('common.addALibrary'),
     value: '/srv/media/films',
-    go: say('common.continue'),
+    go: t('common.continue'),
   },
 ] as const;
 
@@ -38,7 +38,7 @@ const PAGES = [
 const SetupPicture = ({ isOnLibraries = false }: SetupPictureProps) => (
   <div className="valence-float flex h-[19rem] w-[42rem] flex-col gap-6 rounded-xl p-6">
     <Stepper
-      label={say('screens.setupWizard.setUpValence')}
+      label={t('screens.setupWizard.setUpValence')}
       steps={STEPS}
       current={isOnLibraries ? 'libraries' : 'access'}
       shape="bar"

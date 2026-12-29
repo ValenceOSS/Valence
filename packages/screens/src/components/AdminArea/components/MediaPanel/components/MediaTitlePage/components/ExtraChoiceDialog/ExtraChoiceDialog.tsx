@@ -12,15 +12,15 @@ import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { chooseExtra } from '@ValenceClient/admin/chooseExtra';
 import { EXTRA_KIND_LABELS, EXTRA_KINDS } from '@ValenceContracts/schemas/Library';
 import type { ExtraChoiceDialogProps } from './ExtraChoiceDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NOT_AN_EXTRA = 'none';
 
 const BY_NAME = 'names';
 
 const OPTIONS = [
-  { id: BY_NAME, label: say('screens.adminArea.extraChoice.asItsNameAndFolderSay') },
-  { id: NOT_AN_EXTRA, label: say('screens.adminArea.extraChoice.notAnExtra') },
+  { id: BY_NAME, label: t('screens.adminArea.extraChoice.asItsNameAndFolderSay') },
+  { id: NOT_AN_EXTRA, label: t('screens.adminArea.extraChoice.notAnExtra') },
   ...EXTRA_KINDS.map((kind) => ({ id: kind, label: EXTRA_KIND_LABELS[kind] })),
 ];
 
@@ -60,14 +60,14 @@ const ExtraChoiceDialog = ({ file, title, onClose, onChanged }: ExtraChoiceDialo
       return;
     }
 
-    worked(say('screens.adminArea.episodeNumberDialog.readingItAgain'));
+    worked(t('screens.adminArea.episodeNumberDialog.readingItAgain'));
     onChanged(answer.jobId);
     onClose();
   };
 
   return (
     <Dialog
-      label={say('screens.adminArea.extraChoice.whatIsThisFile', { file: file?.name ?? '' })}
+      label={t('screens.adminArea.extraChoice.whatIsThisFile', { file: file?.name ?? '' })}
       open={file !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -75,17 +75,17 @@ const ExtraChoiceDialog = ({ file, title, onClose, onChanged }: ExtraChoiceDialo
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
+      <DialogHeader compact close closeLabel={t('common.close')}>
         <DialogTitle>
-          {say('screens.adminArea.extraChoice.whatIsThisFile', { file: file?.name ?? '' })}
+          {t('screens.adminArea.extraChoice.whatIsThisFile', { file: file?.name ?? '' })}
         </DialogTitle>
       </DialogHeader>
       <DialogContent>
         <div className="flex flex-col gap-4">
           <p className="font-body text-sm text-muted">
-            {say('screens.adminArea.extraChoice.keptThroughEveryScan', { title: title.name })}
+            {t('screens.adminArea.extraChoice.keptThroughEveryScan', { title: title.name })}
           </p>
-          <Field label={say('screens.adminArea.extraChoice.whatItIs')}>
+          <Field label={t('screens.adminArea.extraChoice.whatItIs')}>
             <Select
               value={kind}
               onValueChange={(id) => {
@@ -104,9 +104,9 @@ const ExtraChoiceDialog = ({ file, title, onClose, onChanged }: ExtraChoiceDialo
         </div>
       </DialogContent>
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: say('screens.adminArea.fixMatchDialog.apply'),
+          label: t('screens.adminArea.fixMatchDialog.apply'),
           loading: isBusy,
           onChoose: () => {
             void apply();

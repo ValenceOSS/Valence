@@ -25,7 +25,7 @@ import { MOST_CROSSFADE_SECONDS } from '@ValenceClient/music/musicPreferences';
 import type { MusicLevelling, MusicPreferences } from '@ValenceClient/music/musicPreferences';
 import type { AudioQuality, MusicTrack } from '@ValenceContracts/schemas/Music';
 import type { MusicCommand, MusicNowPlaying } from '@ValenceContracts/schemas/MusicRemote';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { MOST_TRACKS_PLAYED_REMOTELY } from '@ValenceContracts/constants/MOST_TRACKS_PLAYED_REMOTELY';
 import { MOST_TRACKS_QUEUED_REMOTELY } from '@ValenceContracts/constants/MOST_TRACKS_QUEUED_REMOTELY';
 import { inGroupsOf } from '@ValenceCore/functions/inGroupsOf';
@@ -131,7 +131,7 @@ const RESTART_AFTER_SECONDS = 3;
 
 const REPORT_EVERY_MS = 1000;
 
-const COULD_NOT_PLAY = say('common.thatTrackWouldNotPlay');
+const COULD_NOT_PLAY = t('common.thatTrackWouldNotPlay');
 
 const RADIO_RUNS_LOW_AT = 3;
 
@@ -139,11 +139,11 @@ const MOST_RECONNECTS = 3;
 
 const RECONNECT_AFTER_MS = 2000;
 
-const RECONNECTING = say('client.music.reconnectingToTheStation');
+const RECONNECTING = t('client.music.reconnectingToTheStation');
 
-const STATION_LOST = say('client.music.theStationStoppedAnswering');
+const STATION_LOST = t('client.music.theStationStoppedAnswering');
 
-const EPISODE_LOST = say('client.music.thatEpisodeWouldNotPlay');
+const EPISODE_LOST = t('client.music.thatEpisodeWouldNotPlay');
 
 /**
  * Where an episode is played from: straight from where it is published where that is served

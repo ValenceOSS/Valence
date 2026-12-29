@@ -7,7 +7,7 @@ import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { handBackToThePhone } from '@ValenceClient/phone/handBackToThePhone';
 import { signedInOnThisPage } from '@ValenceScreens/phone/signedInOnThisPage';
 import type { PhoneSignInProps } from './PhoneSignIn.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Standing = 'asking' | 'handing' | 'handed' | 'failed';
 
@@ -64,22 +64,22 @@ const PhoneSignIn = ({ name }: PhoneSignInProps) => {
 
       <div className="flex w-full max-w-xl flex-col items-start gap-6">
         <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
-          {say('screens.phoneSignIn.signInTheApp')}
+          {t('screens.phoneSignIn.signInTheApp')}
         </h1>
 
         <p className="max-w-md text-base text-muted">
           {whoName === null
-            ? say('screens.phoneSignIn.theNameAppAskedToSignInAsYou', { name })
-            : say('screens.phoneSignIn.theNameAppAskedToSignInAsWho', { name, who: whoName })}
+            ? t('screens.phoneSignIn.theNameAppAskedToSignInAsYou', { name })
+            : t('screens.phoneSignIn.theNameAppAskedToSignInAsWho', { name, who: whoName })}
         </p>
 
         {asked === null ? (
           <p className="max-w-md text-base text-text">
-            {say('screens.phoneSignIn.thisPageIsOpenedByThe')}
+            {t('screens.phoneSignIn.thisPageIsOpenedByThe')}
           </p>
         ) : standing === 'handed' ? (
           <p className="max-w-md text-base text-text">
-            {say('screens.phoneSignIn.signedInBackToTheApp')}
+            {t('screens.phoneSignIn.signedInBackToTheApp')}
           </p>
         ) : (
           <>
@@ -92,8 +92,8 @@ const PhoneSignIn = ({ name }: PhoneSignInProps) => {
               }
             >
               {standing === 'failed'
-                ? say('screens.phoneSignIn.thatDidNotWorkTryAgain')
-                : say('screens.phoneSignIn.onlyContinueIfYouOpenedThis')}
+                ? t('screens.phoneSignIn.thatDidNotWorkTryAgain')
+                : t('screens.phoneSignIn.onlyContinueIfYouOpenedThis')}
             </p>
 
             <Button
@@ -106,7 +106,7 @@ const PhoneSignIn = ({ name }: PhoneSignInProps) => {
                 void handBack(asked);
               }}
             >
-              {standing === 'failed' ? say('common.tryAgain') : say('common.continue')}
+              {standing === 'failed' ? t('common.tryAgain') : t('common.continue')}
             </Button>
           </>
         )}

@@ -5,8 +5,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { StatusRing } from '@ValenceUI/StatusRing';
 import { cn } from '@ValenceUI/cn';
 import type { NoticeCardProps, NoticeTone } from './NoticeCard.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const SECOND_MS = 1000;
 
@@ -155,7 +154,7 @@ const NoticeCard = ({
           size="xs"
           isIconOnly
           isPill
-          label={say('common.dismiss')}
+          label={t('common.dismiss')}
           onClick={onDismiss}
           className="shrink-0"
         >
@@ -206,7 +205,7 @@ const NoticeCard = ({
             variant="subtle"
             size="xs"
             isIconOnly
-            label={say('common.dismiss')}
+            label={t('common.dismiss')}
             onClick={onDismiss}
             className="-mt-0.5 shrink-0"
           >
@@ -223,9 +222,9 @@ const NoticeCard = ({
             <span />
           ) : (
             <p className="text-text-muted">
-              {countdown.lead ?? say('ui.noticeCard.thisWillCloseIn')}{' '}
+              {countdown.lead ?? t('ui.noticeCard.thisWillCloseIn')}{' '}
               <span className={cn('tabular-nums', isDanger ? 'text-danger' : 'text-text')}>
-                {sayCount('common.count.seconds', left)}
+                {t('common.count.seconds', { count: left })}
               </span>
             </p>
           )}

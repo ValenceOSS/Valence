@@ -14,7 +14,7 @@ import { AddTriggerFormSchema } from './AddTriggerFormSchema';
 import { INTERVAL_UNITS } from './INTERVAL_UNITS';
 import { TRIGGER_TYPES } from './TRIGGER_TYPES';
 import type { AddTriggerDialogProps } from './AddTriggerDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const DAYS = DAY_NAMES.map((name, index) => ({ id: index.toString(), label: name }));
 
@@ -56,7 +56,7 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
 
   return (
     <Dialog
-      label={say('common.addTrigger')}
+      label={t('common.addTrigger')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -64,19 +64,19 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
-        <DialogTitle>{say('common.addTrigger')}</DialogTitle>
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{t('common.addTrigger')}</DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={say('common.addTrigger')}
+        aria-label={t('common.addTrigger')}
         noValidate
         className="contents"
         onSubmit={form.submit}
       >
         <DialogContent>
           <div className="flex flex-col gap-5">
-            <Field label={say('screens.adminArea.addTriggerDialog.triggerType')}>
+            <Field label={t('screens.adminArea.addTriggerDialog.triggerType')}>
               <Select
                 value={type}
                 onValueChange={(id) => {
@@ -92,7 +92,7 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
             </Field>
 
             {type === 'weekly' ? (
-              <Field label={say('screens.adminArea.addTriggerDialog.day')}>
+              <Field label={t('screens.adminArea.addTriggerDialog.day')}>
                 <Select
                   value={form.values.dayOfWeek}
                   onValueChange={(id) => {
@@ -111,7 +111,7 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
             ) : null}
 
             {type === 'daily' || type === 'weekly' ? (
-              <Field label={say('common.time')} {...errorOf(time.error)}>
+              <Field label={t('common.time')} {...errorOf(time.error)}>
                 <Input type="time" {...time.input} />
               </Field>
             ) : null}
@@ -119,7 +119,7 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
             {type === 'interval' ? (
               <div className="grid grid-cols-2 items-start gap-3">
                 <Field
-                  label={say('screens.adminArea.addTriggerDialog.every')}
+                  label={t('screens.adminArea.addTriggerDialog.every')}
                   {...errorOf(every.error)}
                 >
                   <Input
@@ -130,7 +130,7 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
                   />
                 </Field>
 
-                <Field label={say('screens.adminArea.addTriggerDialog.unit')}>
+                <Field label={t('screens.adminArea.addTriggerDialog.unit')}>
                   <Select
                     value={unit}
                     onValueChange={(id) => {
@@ -149,16 +149,16 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
 
             {type === 'startup' ? (
               <p className="font-body text-sm text-muted">
-                {say('screens.adminArea.addTriggerDialog.runsOnceEveryTimeTheServer')}
+                {t('screens.adminArea.addTriggerDialog.runsOnceEveryTimeTheServer')}
               </p>
             ) : null}
           </div>
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: say('common.cancel'), onChoose: onClose, disabled: isSaving }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose, disabled: isSaving }}
           confirm={{
-            label: say('common.add'),
+            label: t('common.add'),
             submit: true,
             disabled: isSaving,
             loading: isSaving,

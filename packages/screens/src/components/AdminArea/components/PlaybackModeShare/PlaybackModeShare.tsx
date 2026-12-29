@@ -3,7 +3,7 @@ import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { ShareBar } from '@ValenceLabs/core/components/ShareBar/ShareBar';
 import { PLAYBACK_MODES } from '@ValenceContracts/functions/describePlaybackMode';
 import { PLAYBACK_DELIVERIES } from '@ValenceScreens/admin/PLAYBACK_DELIVERIES';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PlaybackModeShareProps } from './PlaybackModeShare.types';
 
 const SHARE = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 0 });
@@ -22,14 +22,14 @@ const PlaybackModeShare = ({ modes }: PlaybackModeShareProps) => {
       <EmptyState
         size="compact"
         icon={PlayIcon}
-        title={say('screens.adminArea.playbackModeShare.nothingWasPlayedInThisRange')}
+        title={t('screens.adminArea.playbackModeShare.nothingWasPlayedInThisRange')}
       />
     );
   }
 
   return (
     <ShareBar
-      label={say('screens.adminArea.playbackModeShare.howPlaysReachedTheirDevices')}
+      label={t('screens.adminArea.playbackModeShare.howPlaysReachedTheirDevices')}
       headline={false}
       format={(amount, share) => `${amount.toLocaleString()} · ${SHARE.format(share)}`}
       parts={PLAYBACK_MODES.filter((mode) => modes[mode] > 0).map((mode) => ({

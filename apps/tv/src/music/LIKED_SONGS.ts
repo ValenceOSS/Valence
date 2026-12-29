@@ -1,11 +1,11 @@
 import type { MusicItem } from '@ValenceTv/music/MusicItem';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LIKED_SONGS: MusicItem = {
   kind: 'liked',
   id: 'liked',
-  title: say('common.likedSongs2'),
-  detail: say('common.everySongYouHaveLiked'),
+  title: t('common.likedSongs2'),
+  detail: t('common.everySongYouHaveLiked'),
   art: null,
   view: { kind: 'liked' },
 };

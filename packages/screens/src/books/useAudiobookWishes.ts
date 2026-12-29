@@ -7,7 +7,7 @@ import type {
   AudiobookFollow,
   AudiobookHidden,
 } from '@ValenceContracts/schemas/AudiobookPreferences';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What somebody has said about the audiobooks suggested to them — the series and authors they
@@ -25,7 +25,7 @@ const useAudiobookWishes = () => {
   const after = useCallback(
     (isSaved: boolean, done: string) => {
       if (!isSaved) {
-        toast(say('common.thatCouldNotBeSavedTryAgain'));
+        toast(t('common.thatCouldNotBeSavedTryAgain'));
 
         return;
       }
@@ -45,8 +45,8 @@ const useAudiobookWishes = () => {
         after(
           isSaved,
           isFollowed
-            ? say('screens.audiobookDiscover.nowFollowingName', { name: wanted.name })
-            : say('screens.audiobookDiscover.noLongerFollowingName', { name: wanted.name }),
+            ? t('screens.audiobookDiscover.nowFollowingName', { name: wanted.name })
+            : t('screens.audiobookDiscover.noLongerFollowingName', { name: wanted.name }),
         );
       });
     },
@@ -59,8 +59,8 @@ const useAudiobookWishes = () => {
         after(
           isSaved,
           isHidden
-            ? say('screens.audiobookDiscover.wontSuggestName', { name: unwanted.name })
-            : say('screens.audiobookDiscover.willSuggestNameAgain', { name: unwanted.name }),
+            ? t('screens.audiobookDiscover.wontSuggestName', { name: unwanted.name })
+            : t('screens.audiobookDiscover.willSuggestNameAgain', { name: unwanted.name }),
         );
       });
     },

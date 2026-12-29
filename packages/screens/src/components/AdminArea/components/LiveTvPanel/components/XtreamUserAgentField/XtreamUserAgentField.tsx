@@ -6,7 +6,7 @@ import { Select } from '@ValenceLabs/core/components/Select/Select';
 import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { XTREAM_USER_AGENTS } from './XTREAM_USER_AGENTS';
 import type { XtreamUserAgentFieldProps } from './XtreamUserAgentField.types';
 
@@ -62,8 +62,8 @@ const XtreamUserAgentField = ({ initial, onChange }: XtreamUserAgentFieldProps) 
   return (
     <>
       <Field
-        label={say('screens.adminArea.xtreamUserAgentField.userAgent')}
-        description={say(
+        label={t('screens.adminArea.xtreamUserAgentField.userAgent')}
+        description={t(
           'screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn',
         )}
       >
@@ -82,19 +82,19 @@ const XtreamUserAgentField = ({ initial, onChange }: XtreamUserAgentFieldProps) 
             value="valence"
             detail={ourVersion === null ? undefined : valenceUserAgent(ourVersion)}
           >
-            {say('common.valence')}
+            {t('common.valence')}
           </SelectItem>
           <SelectItem value="vlc" detail={XTREAM_USER_AGENTS.vlc}>
-            {say('screens.adminArea.xtreamUserAgentField.vlc')}
+            {t('screens.adminArea.xtreamUserAgentField.vlc')}
           </SelectItem>
           <SelectItem value="chrome" detail={XTREAM_USER_AGENTS.chrome}>
-            {say('common.chrome')}
+            {t('common.chrome')}
           </SelectItem>
-          <SelectItem value="custom">{say('screens.adminArea.addLibraryDialog.custom')}</SelectItem>
+          <SelectItem value="custom">{t('screens.adminArea.addLibraryDialog.custom')}</SelectItem>
         </Select>
       </Field>
       {choice === 'custom' ? (
-        <Field label={say('screens.adminArea.xtreamUserAgentField.userAgentToSend')}>
+        <Field label={t('screens.adminArea.xtreamUserAgentField.userAgentToSend')}>
           <Input
             value={typed}
             onValueChange={(value) => {

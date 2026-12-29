@@ -1,6 +1,6 @@
 import { Stroller as StrollerIcon } from '@keyline-icons/react';
 import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a kids' profile sees in place of a page that is kept from it, such as live TV, podcasts or a
@@ -10,7 +10,7 @@ const NotOnAKidsProfile = () => (
   <EmptyState
     size="page"
     icon={StrollerIcon}
-    title={say('error.profiles.notOnAKidsProfile')}
+    title={t('error.profiles.notOnAKidsProfile')}
     className="flex-1"
   />
 );

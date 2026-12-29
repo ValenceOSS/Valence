@@ -15,7 +15,7 @@ import { rememberLiveLeft } from '@ValenceClient/live/rememberLiveLeft';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
 import { attachShaka } from '@ValenceScreens/playback/attachShaka';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { recoverTheLiveStream } from '@ValenceClient/live/recoverTheLiveStream';
 import { seekInARecording } from '@ValenceClient/live/seekInARecording';
 import { LIVE_STALLS_AFTER_MS } from '@ValenceClient/live/LIVE_STALLS_AFTER_MS';
@@ -131,7 +131,7 @@ const LivePlayer = ({
     };
     const givingUp = setTimeout(() => {
       if (element === null || element.readyState < 3) {
-        fail(say('screens.liveTvPage.itSentNoPictures'));
+        fail(t('screens.liveTvPage.itSentNoPictures'));
       }
     }, GIVES_UP_AFTER_MS);
     const stall: { timer: ReturnType<typeof setTimeout> | null } = { timer: null };
@@ -170,7 +170,7 @@ const LivePlayer = ({
           setTunedAgain((times) => times + 1);
         },
         onGaveUp: () => {
-          fail(say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+          fail(t('screens.liveTvPage.thatChannelCouldNotBePlayed'));
         },
       });
     };
@@ -209,7 +209,7 @@ const LivePlayer = ({
       }
 
       if (sent.value === null) {
-        fail(sent.refusal?.message ?? say('error.live.thatChannelCouldNotBeStarted'));
+        fail(sent.refusal?.message ?? t('error.live.thatChannelCouldNotBeStarted'));
 
         return;
       }
@@ -235,20 +235,20 @@ const LivePlayer = ({
 
           fail(
             fault.httpStatus === 404 || fault.httpStatus === 410
-              ? say('screens.liveTvPage.itIsNotBroadcastingNow')
+              ? t('screens.liveTvPage.itIsNotBroadcastingNow')
               : fault.httpStatus === 401 || fault.httpStatus === 403 || fault.httpStatus === 451
-                ? say('error.live.theBroadcasterRefusedIt')
+                ? t('error.live.theBroadcasterRefusedIt')
                 : fault.category === NETWORK
-                  ? say('screens.liveTvPage.itStoppedAnswering')
+                  ? t('screens.liveTvPage.itStoppedAnswering')
                   : fault.category === MANIFEST
-                    ? say('screens.liveTvPage.itsDescriptionCannotBeRead')
-                    : say('screens.liveTvPage.yourBrowserCannotPlayIt'),
+                    ? t('screens.liveTvPage.itsDescriptionCannotBeRead')
+                    : t('screens.liveTvPage.yourBrowserCannotPlayIt'),
           );
         },
       }).catch(() => null);
 
       if (attached === null) {
-        fail(say('screens.liveTvPage.yourBrowserCannotPlayIt'));
+        fail(t('screens.liveTvPage.yourBrowserCannotPlayIt'));
 
         return;
       }
@@ -299,7 +299,7 @@ const LivePlayer = ({
           `${liveClockTime(shown.startsAt)} – ${liveClockTime(shown.endsAt)}`,
           upNext === null || recording !== null
             ? null
-            : say('screens.liveTvPage.nextTimeTitle', {
+            : t('screens.liveTvPage.nextTimeTitle', {
                 time: liveClockTime(upNext.startsAt),
                 title: upNext.title,
               }),
@@ -354,9 +354,9 @@ const LivePlayer = ({
         state === 'failed' ? (
           <ErrorState
             size="section"
-            title={say('screens.liveTvPage.thatChannelCouldNotBePlayed')}
+            title={t('screens.liveTvPage.thatChannelCouldNotBePlayed')}
             {...(why === null ? {} : { detail: why })}
-            tryAgainLabel={say('common.tryAgain')}
+            tryAgainLabel={t('common.tryAgain')}
             onTryAgain={() => {
               setState('starting');
               setTunedAgain((times) => times + 1);
@@ -372,7 +372,7 @@ const LivePlayer = ({
               size="lg"
               shape="pill"
               icon={HistoryIcon}
-              label={say('screens.liveTvPage.catchUp')}
+              label={t('screens.liveTvPage.catchUp')}
               onClick={onCatchUp}
             />
           )}
@@ -385,33 +385,33 @@ const LivePlayer = ({
             pressed={channel.isFavourite}
             label={
               channel.isFavourite
-                ? say('screens.liveTvPage.stopKeepingName', { name: channel.name })
-                : say('screens.liveTvPage.keepName', { name: channel.name })
+                ? t('screens.liveTvPage.stopKeepingName', { name: channel.name })
+                : t('screens.liveTvPage.keepName', { name: channel.name })
             }
             onClick={onToggleFavourite}
           />
         </>
       }
-      playLabel={say('common.play')}
-      pauseLabel={say('common.pause')}
-      muteLabel={say('common.mute')}
-      unmuteLabel={say('common.unmute')}
-      volumeLabel={say('common.volume')}
-      seekLabel={say('common.moveThroughTitle', { title: shown?.title ?? name })}
-      backLabel={say('screens.videoPlayer.playerControls.backSKIPSECONDSSeconds', {
+      playLabel={t('common.play')}
+      pauseLabel={t('common.pause')}
+      muteLabel={t('common.mute')}
+      unmuteLabel={t('common.unmute')}
+      volumeLabel={t('common.volume')}
+      seekLabel={t('common.moveThroughTitle', { title: shown?.title ?? name })}
+      backLabel={t('screens.videoPlayer.playerControls.backSKIPSECONDSSeconds', {
         SKIP_SECONDS: MEDIA_PLAYER_TIMES.jump,
       })}
-      aheadLabel={say('screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds', {
+      aheadLabel={t('screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds', {
         SKIP_SECONDS: MEDIA_PLAYER_TIMES.jump,
       })}
-      fullScreenLabel={say('screens.readerChrome.fillTheScreen')}
-      leaveFullScreenLabel={say('screens.readerChrome.leaveFullScreen')}
-      liveLabel={say('common.live')}
-      loadingLabel={say('screens.liveTvPage.tuningInName', { name: channel.name })}
-      programmeLabel={say('screens.liveTvPage.howFarThrough')}
-      showRemainingLabel={say('screens.videoPlayer.playerControls.showTheTimeRemaining')}
-      showPlayedLabel={say('screens.videoPlayer.playerControls.showTheTimePlayed')}
-      timeLeftLabel={(minutes) => say('screens.podcasts.minutesLeft', { minutes })}
+      fullScreenLabel={t('screens.readerChrome.fillTheScreen')}
+      leaveFullScreenLabel={t('screens.readerChrome.leaveFullScreen')}
+      liveLabel={t('common.live')}
+      loadingLabel={t('screens.liveTvPage.tuningInName', { name: channel.name })}
+      programmeLabel={t('screens.liveTvPage.howFarThrough')}
+      showRemainingLabel={t('screens.videoPlayer.playerControls.showTheTimeRemaining')}
+      showPlayedLabel={t('screens.videoPlayer.playerControls.showTheTimePlayed')}
+      timeLeftLabel={(minutes) => t('screens.podcasts.minutesLeft', { minutes })}
       className={cn('rounded-[calc(32px*var(--round))]', className)}
     />
   );

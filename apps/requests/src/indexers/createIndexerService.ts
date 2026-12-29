@@ -1,4 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { randomUUID } from 'node:crypto';
 import { IndexerDraftSchema, ReleaseSearchSchema } from '@ValenceContracts/schemas/Indexer';
 import { settingsOf } from '@ValenceRequests/cardigann/settingsOf';
@@ -28,7 +29,6 @@ import type { IndexerClient } from '@ValenceRequests/indexers/createIndexerClien
 import type { IndexerRecord, IndexerStore } from '@ValenceRequests/indexers/IndexerRecord';
 import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
 import type { ReleaseSearcher } from '@ValenceRequests/indexers/ReleaseSearcher';
-import { saying } from '@ValenceI18n/saying';
 import { withoutRepeats } from '@ValenceRequests/releases/withoutRepeats';
 import type { Pause } from '@ValenceRequests/indexers/Pause';
 import { restAfter } from '@ValenceRequests/indexers/restAfter';
@@ -52,7 +52,7 @@ const TURN_OFF_AFTER = 5;
 
 const FAILING_AFTER = 3;
 
-const UNASKABLE = saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked');
+const UNASKABLE = toMessage('requests.indexers.indexerService.theIndexerCouldNotBeAsked');
 
 const CAPTCHA = 'CAPTCHA';
 
@@ -214,7 +214,7 @@ const createIndexerService = ({
 
   const failed = async (
     record: IndexerRecord,
-    problem: Said,
+    problem: Message,
     problemCode: ProblemCode | null,
     pause: Pause | null,
   ) => {
@@ -231,7 +231,7 @@ const createIndexerService = ({
       ...(rest === null ? {} : { restsUntil: new Date(at + rest).toISOString() }),
       ...(failures >= turnOffAfter
         ? {
-            turnedOffBecause: saying(
+            turnedOffBecause: toMessage(
               'requests.indexers.indexerService.restingAfterFailuresFailuresIn',
               { failures: failures.toString(), problem },
             ),
@@ -305,7 +305,7 @@ const createIndexerService = ({
 
       return {
         isWorking: false,
-        problem: error instanceof IndexerFailure ? error.said : UNASKABLE,
+        problem: error instanceof IndexerFailure ? error.translatable : UNASKABLE,
         problemCode: error instanceof IndexerFailure ? error.problemCode : null,
         capabilities: null,
         captcha: error instanceof CaptchaNeeded ? { image: error.image } : null,
@@ -321,8 +321,8 @@ const createIndexerService = ({
       return {
         problem:
           read.definitionId === null
-            ? saying('requests.indexers.noDefinitionNamedAtAll')
-            : saying('requests.indexers.noDefinitionNamed', { definition: read.definitionId }),
+            ? toMessage('requests.indexers.noDefinitionNamedAtAll')
+            : toMessage('requests.indexers.noDefinitionNamed', { definition: read.definitionId }),
       };
     }
 
@@ -339,7 +339,7 @@ const createIndexerService = ({
           .map(shown),
       ),
 
-    add: async (draft: IndexerDraft): Promise<Indexer | { refused: Said }> => {
+    add: async (draft: IndexerDraft): Promise<Indexer | { refused: Message }> => {
       const prepared = await fromDraft(draft, null);
 
       if ('problem' in prepared) {
@@ -561,7 +561,7 @@ const createIndexerService = ({
               },
             };
           } catch (error) {
-            const problem = error instanceof IndexerFailure ? error.said : UNASKABLE;
+            const problem = error instanceof IndexerFailure ? error.translatable : UNASKABLE;
             const problemCode = error instanceof IndexerFailure ? error.problemCode : null;
 
             await failed(
@@ -621,7 +621,7 @@ const createIndexerService = ({
                 indexerName: searcher.name,
                 found: 0,
                 tookMs: Date.now() - started,
-                problem: error instanceof IndexerFailure ? error.said : UNASKABLE,
+                problem: error instanceof IndexerFailure ? error.translatable : UNASKABLE,
                 problemCode: error instanceof IndexerFailure ? error.problemCode : null,
               },
             };
@@ -707,7 +707,7 @@ const createIndexerService = ({
                     id: record.id,
                     name: record.name,
                     problem:
-                      record.lastProblem ?? saying('requests.indexers.indexerService.failing'),
+                      record.lastProblem ?? toMessage('requests.indexers.indexerService.failing'),
                     problemCode: record.lastProblemCode ?? 'IndexerFailing',
                   },
                 ]

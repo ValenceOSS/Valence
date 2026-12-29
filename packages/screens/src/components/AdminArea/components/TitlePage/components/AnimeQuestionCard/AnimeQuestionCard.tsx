@@ -4,7 +4,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
 import { describeAnimeReading } from '@ValenceClient/requests/describeAnimeReading';
 import type { AnimeQuestionCardProps } from './AnimeQuestionCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Where an anime release waits on the operator because its numbers could mean more than one set of
@@ -27,11 +27,11 @@ const AnimeQuestionCard = ({ question, isBusy, onAnswer, onDismiss }: AnimeQuest
     >
       <span className="flex flex-col gap-1">
         <span className="text-sm font-medium text-text">
-          {say('screens.adminArea.titlePage.animeQuestionCard.whichEpisodeIsThis')}
+          {t('screens.adminArea.titlePage.animeQuestionCard.whichEpisodeIsThis')}
         </span>
         <span className="break-all font-mono text-xs text-muted">{question.release.title}</span>
         <span className="text-sm text-muted">
-          {say('screens.adminArea.titlePage.animeQuestionCard.itCouldBeEither')}
+          {t('screens.adminArea.titlePage.animeQuestionCard.itCouldBeEither')}
         </span>
       </span>
 
@@ -50,7 +50,7 @@ const AnimeQuestionCard = ({ question, isBusy, onAnswer, onDismiss }: AnimeQuest
             </Button>
             {reading.numbering === question.guess ? (
               <Badge size="sm" tone="quiet">
-                {say('screens.adminArea.titlePage.animeQuestionCard.bestGuess')}
+                {t('screens.adminArea.titlePage.animeQuestionCard.bestGuess')}
               </Badge>
             ) : null}
           </span>
@@ -62,7 +62,7 @@ const AnimeQuestionCard = ({ question, isBusy, onAnswer, onDismiss }: AnimeQuest
           <span />
         ) : (
           <Checkbox
-            label={say('screens.adminArea.titlePage.animeQuestionCard.readGroupsReleasesThisWay', {
+            label={t('screens.adminArea.titlePage.animeQuestionCard.readGroupsReleasesThisWay', {
               group: question.group,
             })}
             checked={isRemembered}
@@ -71,7 +71,7 @@ const AnimeQuestionCard = ({ question, isBusy, onAnswer, onDismiss }: AnimeQuest
           />
         )}
         <Button variant="ghost" size="sm" disabled={isBusy} onClick={onDismiss}>
-          {say('screens.adminArea.titlePage.animeQuestionCard.notThisOne')}
+          {t('screens.adminArea.titlePage.animeQuestionCard.notThisOne')}
         </Button>
       </span>
     </section>

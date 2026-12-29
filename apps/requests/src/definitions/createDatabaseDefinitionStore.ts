@@ -1,6 +1,6 @@
 import { upsert } from '@ValenceDatabase/upsert';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { indexerDefinition, setting } from '#dialect/Schema';
@@ -12,7 +12,7 @@ const STATE_KEY = 'definitions';
 const StateSchema = z.object({
   updatedAt: z.string().nullable().default(null),
   problem: z
-    .union([SaidSchema, z.string().transform(sayVerbatim)])
+    .union([MessageSchema, z.string().transform(verbatimMessage)])
     .nullable()
     .default(null),
 });

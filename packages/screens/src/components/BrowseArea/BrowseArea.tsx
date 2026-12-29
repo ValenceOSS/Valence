@@ -52,8 +52,7 @@ import { AppliedFilters } from '@ValenceLabs/core/components/AppliedFilters/Appl
 import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
 import { SegmentTrack } from '@ValenceLabs/core/components/SegmentTrack/SegmentTrack';
 import { useLibraryFilters } from '@ValenceClient/library/useLibraryFilters';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
 
 const PAGE_SIZE = 120;
@@ -68,26 +67,26 @@ const PAGES: Record<
   }
 > = {
   shows: {
-    title: say('common.shows'),
-    empty: say('common.noShowsYet'),
+    title: t('common.shows'),
+    empty: t('common.noShowsYet'),
     emptyIsAbout: 'oneLibrary',
     of: TvIcon,
   },
   films: {
-    title: say('common.films'),
-    empty: say('common.noFilmsYet'),
+    title: t('common.films'),
+    empty: t('common.noFilmsYet'),
     emptyIsAbout: 'oneLibrary',
     of: FilmIcon,
   },
   new: {
-    title: say('common.newPopular'),
-    empty: say('screens.browseArea.nothingNewYet'),
+    title: t('common.newPopular'),
+    empty: t('screens.browseArea.nothingNewYet'),
     emptyIsAbout: 'everyLibrary',
     of: FlameIcon,
   },
   favourites: {
-    title: say('common.favourites'),
-    empty: say('screens.browseArea.nothingHasBeenFavouritedYet'),
+    title: t('common.favourites'),
+    empty: t('screens.browseArea.nothingHasBeenFavouritedYet'),
     emptyIsAbout: 'nothingScanned',
     of: HeartIcon,
   },
@@ -339,10 +338,10 @@ const BrowseArea = ({
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   {filters.groups.length === 0 ? null : (
                     <FilterSplit
-                      label={say('screens.browseArea.filterTitle', {
+                      label={t('screens.browseArea.filterTitle', {
                         title: page.title.toLowerCase(),
                       })}
-                      countLabel={(count) => sayCount('common.countFiltersOn', count)}
+                      countLabel={(count) => t('common.countFiltersOn', { count })}
                       groups={filters.groups}
                       selected={filters.selected}
                       onChange={filters.change}
@@ -353,14 +352,14 @@ const BrowseArea = ({
 
                   {isReading || items.length === 0 ? null : (
                     <SegmentTrack
-                      label={say('screens.browseArea.orderTitle', {
+                      label={t('screens.browseArea.orderTitle', {
                         title: page.title.toLowerCase(),
                       })}
                     >
                       <Button variant="ghost" size="xs" icon={SortIcon} tooltip={false}>
                         {nameBrowseOrder(arrangement.order)}
                         <ButtonMenu align="end">
-                          <DropdownGroup label={say('common.order')}>
+                          <DropdownGroup label={t('common.order')}>
                             <DropdownRadioGroup
                               value={arrangement.order}
                               onValueChange={(id: string) => {
@@ -378,7 +377,7 @@ const BrowseArea = ({
                               ))}
                             </DropdownRadioGroup>
                           </DropdownGroup>
-                          <DropdownGroup label={say('common.show')}>
+                          <DropdownGroup label={t('common.show')}>
                             <DropdownRadioGroup
                               value={arrangement.isHidingWatched ? 'unwatched' : 'everything'}
                               onValueChange={(id: string) => {
@@ -386,10 +385,10 @@ const BrowseArea = ({
                               }}
                             >
                               <DropdownRadioItem value="everything" closeOnClick>
-                                {say('common.everything')}
+                                {t('common.everything')}
                               </DropdownRadioItem>
                               <DropdownRadioItem value="unwatched" closeOnClick>
-                                {say('common.onlyWhatYouHaveNotWatched')}
+                                {t('common.onlyWhatYouHaveNotWatched')}
                               </DropdownRadioItem>
                             </DropdownRadioGroup>
                           </DropdownGroup>
@@ -424,9 +423,9 @@ const BrowseArea = ({
                     filters.change(next);
                   }}
                   onClear={filters.clear}
-                  label={say('ui.appliedFilters.appliedFilters')}
-                  removeLabel={(said) => say('ui.appliedFilters.removeSaid', { said })}
-                  clearLabel={say('common.clearAll')}
+                  label={t('ui.appliedFilters.appliedFilters')}
+                  removeLabel={(said) => t('ui.appliedFilters.removeSaid', { said })}
+                  clearLabel={t('common.clearAll')}
                 />
 
                 {!canMakeSmart ||
@@ -440,7 +439,7 @@ const BrowseArea = ({
                       setIsSavingAsSmart(true);
                     }}
                   >
-                    {say('common.saveAsSmartCollection')}
+                    {t('common.saveAsSmartCollection')}
                   </Button>
                 )}
               </div>
@@ -467,7 +466,7 @@ const BrowseArea = ({
             <section aria-label={page.title} className="flex flex-col gap-5">
               {libraries.isError || found.isError ? (
                 <ErrorState
-                  title={say('screens.browseArea.titleCouldNotBeRead', { title: page.title })}
+                  title={t('screens.browseArea.titleCouldNotBeRead', { title: page.title })}
                   tryingAgain={libraries.isFetching || found.isFetching}
                   onTryAgain={() => {
                     void libraries.refetch();
@@ -478,17 +477,17 @@ const BrowseArea = ({
                 <MediaGridSkeleton
                   size={size}
                   shape={kind === 'films' || kind === 'shows' ? 'poster' : 'wide'}
-                  label={say('common.loadingTitle', { title: page.title.toLowerCase() })}
+                  label={t('common.loadingTitle', { title: page.title.toLowerCase() })}
                 />
               ) : items.length === 0 && books.length === 0 ? (
                 hasNoLibraries ? (
                   <EmptyState
                     icon={FolderOpenIcon}
-                    title={say('common.noLibrariesYet')}
+                    title={t('common.noLibrariesYet')}
                     detail={howToFillIt('noLibraries', onAddLibrary !== undefined)}
                     {...(onAddLibrary === undefined
                       ? {}
-                      : { action: { label: say('common.addALibrary'), onPress: onAddLibrary } })}
+                      : { action: { label: t('common.addALibrary'), onPress: onAddLibrary } })}
                   />
                 ) : page.emptyIsAbout === 'nothingScanned' ? (
                   <EmptyState icon={page.of} title={page.empty} />
@@ -499,7 +498,7 @@ const BrowseArea = ({
                     detail={howToFillIt(page.emptyIsAbout, onAddLibrary !== undefined)}
                     {...(onAddLibrary === undefined
                       ? {}
-                      : { action: { label: say('common.scanIt'), onPress: onAddLibrary } })}
+                      : { action: { label: t('common.scanIt'), onPress: onAddLibrary } })}
                   />
                 )
               ) : (
@@ -528,7 +527,7 @@ const BrowseArea = ({
                   )}
 
                   {books.length === 0 || onOpenBook === undefined ? null : (
-                    <BookRow title={say('common.books')} books={books} onOpen={onOpenBook} />
+                    <BookRow title={t('common.books')} books={books} onOpen={onOpenBook} />
                   )}
                 </>
               )}

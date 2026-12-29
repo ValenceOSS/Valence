@@ -12,7 +12,7 @@ import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
 import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
 import type { RecentViewing } from '@ValenceContracts/schemas/RecentViewing';
 
@@ -27,11 +27,11 @@ const dayOf = (at: string): string => {
   );
 
   if (days === 0) {
-    return say('common.today');
+    return t('common.today');
   }
 
   if (days === 1) {
-    return say('client.history.describeWhen.yesterday');
+    return t('client.history.describeWhen.yesterday');
   }
 
   if (days < 7) {
@@ -71,7 +71,7 @@ const WatchHistoryCard = () => {
     ...new Map(
       viewings.map((viewing) => [
         viewing.profileId,
-        viewing.profileName ?? say('screens.admin.nameOfSession.unknownViewer'),
+        viewing.profileName ?? t('screens.admin.nameOfSession.unknownViewer'),
       ]),
     ),
   ];
@@ -84,7 +84,7 @@ const WatchHistoryCard = () => {
     return [
       {
         id: 'title',
-        header: say('common.title'),
+        header: t('common.title'),
         accessorFn: (viewing) => viewing.seriesTitle ?? viewing.title ?? '',
         cell: ({ row }) => {
           const viewing = row.original;
@@ -111,7 +111,7 @@ const WatchHistoryCard = () => {
       },
       {
         id: 'person',
-        header: say('common.person'),
+        header: t('common.person'),
         accessorFn: (viewing) => viewing.profileName ?? '',
         cell: ({ row }) => {
           const account = accounts.get(row.original.accountId ?? '');
@@ -124,7 +124,7 @@ const WatchHistoryCard = () => {
                 </span>
               )}
               <span className="truncate text-text">
-                {row.original.profileName ?? say('screens.admin.nameOfSession.unknownViewer')}
+                {row.original.profileName ?? t('screens.admin.nameOfSession.unknownViewer')}
               </span>
             </span>
           );
@@ -133,7 +133,7 @@ const WatchHistoryCard = () => {
       {
         id: 'device',
         meta: { hidesOnPhones: true },
-        header: say('common.device'),
+        header: t('common.device'),
         accessorFn: (viewing) => viewing.deviceLabel ?? '',
         cell: ({ row }) => {
           const label = row.original.deviceLabel;
@@ -153,20 +153,20 @@ const WatchHistoryCard = () => {
       },
       {
         id: 'watched',
-        header: say('screens.adminArea.watchHistoryCard.watchedFor'),
+        header: t('screens.adminArea.watchHistoryCard.watchedFor'),
         accessorFn: (viewing) => viewing.secondsWatched,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
             {row.original.secondsWatched < 60
-              ? say('screens.adminArea.watchHistoryCard.underAMinute')
+              ? t('screens.adminArea.watchHistoryCard.underAMinute')
               : hoursInWords(row.original.secondsWatched / 3600)}
-            {row.original.isFinished ? ` · ${say('common.finished')}` : ''}
+            {row.original.isFinished ? ` · ${t('common.finished')}` : ''}
           </span>
         ),
       },
       {
         id: 'when',
-        header: say('screens.observabilityPage.jobHistory.when'),
+        header: t('screens.observabilityPage.jobHistory.when'),
         accessorFn: (viewing) => viewing.lastWatchedAt,
         cell: ({ row }) => (
           <span
@@ -185,14 +185,14 @@ const WatchHistoryCard = () => {
 
   return (
     <Card
-      title={say('common.watchHistory')}
+      title={t('common.watchHistory')}
       padding="none"
       actions={
         viewers.length < 2 ? undefined : (
           <div className="w-40">
             <Select
               size="sm"
-              aria-label={say('common.person')}
+              aria-label={t('common.person')}
               value={viewer}
               onValueChange={(id) => {
                 if (id !== null) {
@@ -200,7 +200,7 @@ const WatchHistoryCard = () => {
                 }
               }}
             >
-              <SelectItem value={EVERYONE}>{say('common.everyone')}</SelectItem>
+              <SelectItem value={EVERYONE}>{t('common.everyone')}</SelectItem>
               {viewers.map(([id, name]) => (
                 <SelectItem key={id} value={id}>
                   {name}
@@ -214,18 +214,18 @@ const WatchHistoryCard = () => {
       {asked.isLoadingError ? (
         <ErrorState
           size="compact"
-          title={say('common.whatItHasDoneCouldNotBeRead')}
-          tryAgainLabel={say('common.tryAgain')}
+          title={t('common.whatItHasDoneCouldNotBeRead')}
+          tryAgainLabel={t('common.tryAgain')}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
       ) : asked.isPending ? (
-        <Spinner center="area" size="sm" label={say('common.loading')} />
+        <Spinner center="area" size="sm" label={t('common.loading')} />
       ) : (
         <DataTable
-          label={say('common.watchHistory')}
+          label={t('common.watchHistory')}
           columns={
             viewers.length < 2 && viewer === EVERYONE
               ? columns.filter((column) => column.id !== 'person')
@@ -236,7 +236,7 @@ const WatchHistoryCard = () => {
           height="fill"
           pageSize={10}
           look="flush"
-          empty={say('screens.adminArea.watchHistoryCard.nothingWatchedYet')}
+          empty={t('screens.adminArea.watchHistoryCard.nothingWatchedYet')}
         />
       )}
     </Card>

@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { Menu, Tray, app, nativeImage } from 'electron';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SIZE = 16;
 
@@ -41,10 +41,10 @@ const theTray = (
 
   const tray = new Tray(picture);
 
-  tray.setToolTip(say('common.valence'));
+  tray.setToolTip(t('common.valence'));
   tray.setContextMenu(
     Menu.buildFromTemplate([
-      { label: say('common.checkForUpdates'), click: checkForUpdates },
+      { label: t('common.checkForUpdates'), click: checkForUpdates },
       { type: 'separator' },
       { role: 'quit' },
     ]),

@@ -4,7 +4,7 @@ import { Alert } from 'react-native';
 import { describeHiding } from '@ValenceClient/library/describeHiding';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import type { Hiding } from '@ValenceClient/library/useHidden';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks, in the system's own alert on a phone or a television, before something is hidden, whenever
@@ -36,14 +36,14 @@ const useConfirmHiding = (hiding: Hiding, onHidden?: () => void): void => {
 
     Alert.alert(title, detail, [
       {
-        text: say('common.keepIt'),
+        text: t('common.keepIt'),
         style: 'cancel',
         onPress: () => {
           answers.current.hiding.dismiss();
         },
       },
       {
-        text: say('common.hideIt'),
+        text: t('common.hideIt'),
         style: 'destructive',
         onPress: () => {
           answers.current.hiding.confirm();

@@ -2,7 +2,7 @@ import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
 import type { CatalogueEntry } from '@ValenceContracts/schemas/AdminCatalogue';
 import type { MediaTileMeter } from '@ValenceLabs/core/components/MediaTile/MediaTile.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The bar under a Catalogue poster: coloured by where the title stands, and filled to how much of
@@ -22,7 +22,7 @@ const meterOf = (entry: CatalogueEntry): MediaTileMeter => {
     tone: TITLE_STATUS_TONES[entry.status].meter,
     label:
       entry.total > 1
-        ? say('screens.adminArea.cataloguePanel.statusHeldOfTotal', {
+        ? t('screens.adminArea.cataloguePanel.statusHeldOfTotal', {
             status,
             held: entry.held.toString(),
             total: entry.total.toString(),

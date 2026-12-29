@@ -5,7 +5,7 @@ import { anArrApp } from '@ValenceRequests/arrApps/testing/anArrApp';
 import { aFakeArr } from '@ValenceRequests/arrApps/testing/aFakeArr';
 import type { IndexerRecord } from '@ValenceRequests/indexers/IndexerRecord';
 import { createMemoryRecordStore } from '@ValenceRequests/stores/createMemoryRecordStore';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { createProwlarrSync } from './createProwlarrSync';
 
 const PROWLARR = anArrApp({
@@ -246,7 +246,7 @@ describe('createProwlarrSync', () => {
       apiKey: 'prowlarr-key',
       categories: [2000, 5000],
       isEnabled: false,
-      turnedOffBecause: sayVerbatim('Turned off after 5 failures'),
+      turnedOffBecause: verbatimMessage('Turned off after 5 failures'),
       sourceAppId: PROWLARR.id,
       sourceIndexerId: 1,
       libraryIds: [],

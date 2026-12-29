@@ -1,4 +1,5 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { notify } from '@ValenceUI/notify';
 import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -26,25 +27,24 @@ import type {
 } from '@ValenceContracts/schemas/IndexerDefinition';
 import type { IndexerCatalogueDialogProps } from './IndexerCatalogueDialog.types';
 import { Card } from '@ValenceUI/Card';
-import { say } from '@ValenceI18n/say';
 
 const PRIVACIES = [
-  { id: 'any', label: say('common.any') },
-  { id: 'public', label: say('screens.adminArea.indexerCatalogueDialog.public') },
-  { id: 'semi-private', label: say('screens.admin.indexerPrivacy.semiPrivate') },
-  { id: 'private', label: say('screens.adminArea.indexerCatalogueDialog.private') },
+  { id: 'any', label: t('common.any') },
+  { id: 'public', label: t('screens.adminArea.indexerCatalogueDialog.public') },
+  { id: 'semi-private', label: t('screens.admin.indexerPrivacy.semiPrivate') },
+  { id: 'private', label: t('screens.adminArea.indexerCatalogueDialog.private') },
 ] as const;
 
 const GENERIC: readonly { id: 'torznab' | 'newznab'; name: string; description: string }[] = [
   {
     id: 'torznab',
-    name: say('screens.adminArea.indexerCatalogueDialog.genericTorznab'),
-    description: say('screens.adminArea.indexerCatalogueDialog.anyTorrentIndexerWithATorznab'),
+    name: t('screens.adminArea.indexerCatalogueDialog.genericTorznab'),
+    description: t('screens.adminArea.indexerCatalogueDialog.anyTorrentIndexerWithATorznab'),
   },
   {
     id: 'newznab',
-    name: say('screens.adminArea.indexerCatalogueDialog.genericNewznab'),
-    description: say('screens.adminArea.indexerCatalogueDialog.anyUsenetIndexerWithANewznab'),
+    name: t('screens.adminArea.indexerCatalogueDialog.genericNewznab'),
+    description: t('screens.adminArea.indexerCatalogueDialog.anyUsenetIndexerWithANewznab'),
   },
 ];
 
@@ -85,7 +85,7 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
     () => [
       {
         id: 'name',
-        header: say('common.site'),
+        header: t('common.site'),
         accessorFn: (definition) => definition.name,
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col gap-0.5">
@@ -96,13 +96,13 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
       },
       {
         id: 'language',
-        header: say('common.language'),
+        header: t('common.language'),
         accessorFn: (definition) => definition.language,
         cell: ({ row }) => <span className="text-xs text-text-muted">{row.original.language}</span>,
       },
       {
         id: 'privacy',
-        header: say('screens.adminArea.indexerCatalogueDialog.privacy'),
+        header: t('screens.adminArea.indexerCatalogueDialog.privacy'),
         accessorFn: (definition) => definition.privacy,
         cell: ({ row }) => (
           <Badge size="sm" tone={INDEXER_PRIVACY_LOOKS[row.original.privacy].tone}>
@@ -112,7 +112,7 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
       },
       {
         id: 'categories',
-        header: say('screens.adminArea.indexerCatalogueDialog.has'),
+        header: t('screens.adminArea.indexerCatalogueDialog.has'),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="flex flex-wrap gap-1">
@@ -135,13 +135,11 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
     void refreshCatalogue()
       .then((fresh) => {
         cache.setQueryData(requestsQueries.catalogue().queryKey, fresh);
-        notify.worked(say('screens.adminArea.indexerCatalogueDialog.broughtTheCatalogueUpToDate'));
+        notify.worked(t('screens.adminArea.indexerCatalogueDialog.broughtTheCatalogueUpToDate'));
       })
       .catch(() => {
-        notify.failed(
-          say('screens.adminArea.indexerCatalogueDialog.theCatalogueCouldNotBeBrought'),
-        );
-        setProblem(say('screens.adminArea.indexerCatalogueDialog.theCatalogueCouldNotBeBrought'));
+        notify.failed(t('screens.adminArea.indexerCatalogueDialog.theCatalogueCouldNotBeBrought'));
+        setProblem(t('screens.adminArea.indexerCatalogueDialog.theCatalogueCouldNotBeBrought'));
       })
       .finally(() => {
         setIsRefreshing(false);
@@ -154,7 +152,7 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
     options: readonly string[],
     onChange: (next: string) => void,
   ) => ({
-    label: say('screens.adminArea.indexerCatalogueDialog.filterByLabel', {
+    label: t('screens.adminArea.indexerCatalogueDialog.filterByLabel', {
       label: label.toLowerCase(),
     }),
     value,
@@ -162,7 +160,7 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
     options: [
       {
         id: '',
-        label: say('screens.adminArea.indexerCatalogueDialog.anyLabel', {
+        label: t('screens.adminArea.indexerCatalogueDialog.anyLabel', {
           label: label.toLowerCase(),
         }),
       },
@@ -172,15 +170,15 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
 
   return (
     <DialogCompanion
-      label={say('common.addAnIndexer')}
+      label={t('common.addAnIndexer')}
       isOpen={isOpen}
       onClose={onClose}
       size="stage"
     >
       <DialogTitle
         size="compact"
-        title={say('common.addAnIndexer')}
-        detail={say('screens.adminArea.indexerCatalogueDialog.chooseTheSiteToSearchOr')}
+        title={t('common.addAnIndexer')}
+        detail={t('screens.adminArea.indexerCatalogueDialog.chooseTheSiteToSearchOr')}
       />
 
       <DialogContent className="flex min-h-0 flex-col gap-4 overflow-hidden">
@@ -202,24 +200,24 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
         </div>
 
         <ScopedField
-          label={say('screens.adminArea.indexerCatalogueDialog.findASite')}
+          label={t('screens.adminArea.indexerCatalogueDialog.findASite')}
           value={words}
           onValueChange={setWords}
-          placeholder={say('screens.adminArea.indexerCatalogueDialog.searchByNameOrDescription')}
+          placeholder={t('screens.adminArea.indexerCatalogueDialog.searchByNameOrDescription')}
           choices={[
             choiceOf(
-              say('screens.adminArea.indexerCatalogueDialog.category'),
+              t('screens.adminArea.indexerCatalogueDialog.category'),
               category,
               categories,
               setCategory,
             ),
-            choiceOf(say('common.language'), language, languages, setLanguage),
+            choiceOf(t('common.language'), language, languages, setLanguage),
           ]}
           className="shrink-0"
         />
 
         <SegmentedRow
-          label={say('screens.adminArea.indexerCatalogueDialog.privacy')}
+          label={t('screens.adminArea.indexerCatalogueDialog.privacy')}
           size="sm"
           className="shrink-0 self-start"
           items={PRIVACIES}
@@ -235,18 +233,18 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
 
         {asked.isError ? (
           <CouldNotRead
-            said={say('common.theCatalogueCouldNotBeRead')}
+            said={t('common.theCatalogueCouldNotBeRead')}
             isTryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
             }}
           />
         ) : asked.isPending ? (
-          <Spinner isCentered label={say('common.readingTheCatalogue')} size="sm" />
+          <Spinner isCentered label={t('common.readingTheCatalogue')} size="sm" />
         ) : (
           <Card padding="none" className="flex min-h-0 flex-1 flex-col overflow-hidden">
             <DataTable
-              label={say('screens.adminArea.indexerCatalogueDialog.sites')}
+              label={t('screens.adminArea.indexerCatalogueDialog.sites')}
               columns={columns}
               rows={shown}
               height="parent"
@@ -258,8 +256,8 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
               }}
               emptyMessage={
                 asked.data.definitions.length === 0
-                  ? say('screens.adminArea.indexerCatalogueDialog.theCatalogueIsEmptyBringIt')
-                  : say('screens.adminArea.indexerCatalogueDialog.noSiteMatchesTryFewerWords')
+                  ? t('screens.adminArea.indexerCatalogueDialog.theCatalogueIsEmptyBringIt')
+                  : t('screens.adminArea.indexerCatalogueDialog.noSiteMatchesTryFewerWords')
               }
             />
           </Card>
@@ -267,12 +265,12 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
       </DialogContent>
 
       <DialogFooter
-        note={problem ?? sayAgainIfAny(asked.data?.problem)}
+        note={problem ?? translateMessageIfAny(asked.data?.problem)}
         dismiss={{ onChoose: onClose }}
       >
         <Button variant="secondary" isLoading={isRefreshing} onClick={refresh}>
           {isRefreshing ? null : <Icon of={RefreshCwIcon} size={15} />}
-          {say('screens.adminArea.indexerCatalogueDialog.bringUpToDate')}
+          {t('screens.adminArea.indexerCatalogueDialog.bringUpToDate')}
         </Button>
       </DialogFooter>
     </DialogCompanion>

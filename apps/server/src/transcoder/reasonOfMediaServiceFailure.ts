@@ -1,6 +1,6 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { codeOf } from '@ValenceServer/logging/codeOf';
 import { describeFailure } from '@ValenceServer/logging/describeFailure';
 import { failuresWithin } from '@ValenceServer/logging/failuresWithin';
@@ -23,12 +23,12 @@ const TOO_SLOW_CODES: readonly string[] = [
  * @param error - What the call to the media service threw.
  * @returns The reason, in plain words with the service's own where it gave any.
  */
-const reasonOfMediaServiceFailure = (error: Error): Said => {
+const reasonOfMediaServiceFailure = (error: Error): Message => {
   for (const held of failuresWithin(error)) {
     if (held instanceof TranscoderError) {
       return held.status === OUTSIDE_THE_ROOTS
-        ? saying('server.transcoder.reasonOfMediaServiceFailure.outsideTheMediaRoots')
-        : saying('server.transcoder.reasonOfMediaServiceFailure.failed', {
+        ? toMessage('server.transcoder.reasonOfMediaServiceFailure.outsideTheMediaRoots')
+        : toMessage('server.transcoder.reasonOfMediaServiceFailure.failed', {
             detail: held.answer ?? held.message,
           });
     }
@@ -36,15 +36,15 @@ const reasonOfMediaServiceFailure = (error: Error): Said => {
     const code = codeOf(held);
 
     if (held.name === 'TimeoutError' || (code !== null && TOO_SLOW_CODES.includes(code))) {
-      return saying('server.transcoder.reasonOfMediaServiceFailure.tookTooLong');
+      return toMessage('server.transcoder.reasonOfMediaServiceFailure.tookTooLong');
     }
 
     if (code !== null && UNREACHABLE_CODES.includes(code)) {
-      return saying('server.transcoder.reasonOfMediaServiceFailure.unreachable');
+      return toMessage('server.transcoder.reasonOfMediaServiceFailure.unreachable');
     }
   }
 
-  return sayVerbatim(describeFailure(error));
+  return verbatimMessage(describeFailure(error));
 };
 
 export { reasonOfMediaServiceFailure };

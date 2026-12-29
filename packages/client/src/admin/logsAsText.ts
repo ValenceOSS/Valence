@@ -1,11 +1,11 @@
 import { logLineAsText } from './logLineAsText';
 import type { LogRecord } from '@ValenceContracts/schemas/Log';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WARNING = [
-  say('client.admin.logsAsText.valenceLogExport'),
-  say('client.admin.logsAsText.theseLinesQuoteFilePathsWhich'),
-  say('client.admin.logsAsText.titlesOnTheDiskReadWhat'),
+  t('client.admin.logsAsText.valenceLogExport'),
+  t('client.admin.logsAsText.theseLinesQuoteFilePathsWhich'),
+  t('client.admin.logsAsText.titlesOnTheDiskReadWhat'),
   '',
 ].join('\n');
 

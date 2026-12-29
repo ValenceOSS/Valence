@@ -11,7 +11,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { GetStartedProps, GetStartedStep } from './GetStarted.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OPENS = { duration: 0.24, ease: [0.22, 1, 0.36, 1] } as const;
 
@@ -73,7 +73,7 @@ const GetStarted = ({
         <span className="font-sans text-base font-semibold">{title}</span>
         <span className="flex items-center gap-2 text-sm text-muted">
           {isCollapsed
-            ? say('screens.getStarted.finishedOfTotal', { finished, total: steps.length })
+            ? t('screens.getStarted.finishedOfTotal', { finished, total: steps.length })
             : null}
           <motion.span animate={{ rotate: isCollapsed ? 180 : 0 }} transition={transition}>
             <Icon of={ChevronDownIcon} size={16} />
@@ -224,7 +224,7 @@ const GetStarted = ({
                                               setOpenStep(null);
                                             }}
                                           >
-                                            {say('common.skip')}
+                                            {t('common.skip')}
                                           </Button>
                                         </div>
                                       </div>
@@ -245,10 +245,10 @@ const GetStarted = ({
             <div className="flex items-center justify-between border-t border-[var(--surface-line)] px-5 py-3 text-sm text-muted">
               <span>
                 <span className="text-text">{finished}</span>
-                {say('screens.getStarted.ofTotalCompleted', { total: steps.length })}
+                {t('screens.getStarted.ofTotalCompleted', { total: steps.length })}
               </span>
               <Button variant="ghost" size="xs" shape="pill" morph={false} onClick={onSkipAll}>
-                {say('screens.getStarted.skipAll')}
+                {t('screens.getStarted.skipAll')}
               </Button>
             </div>
           </motion.div>

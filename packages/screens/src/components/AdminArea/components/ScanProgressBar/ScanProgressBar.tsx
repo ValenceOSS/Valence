@@ -2,7 +2,7 @@ import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/Fo
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { ScanProgressBarProps } from './ScanProgressBar.types';
 import { describeScanPhase } from '@ValenceScreens/components/AdminArea/describeScanPhase';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How far through a scan something actually is: which stage it has reached, and how many files it has
@@ -44,7 +44,7 @@ const ScanProgressBar = ({
       className="flex shrink-0 items-center gap-2"
     >
       {isStopping ? (
-        <span className="shrink-0 text-xs text-warning">{say('common.stopping2')}</span>
+        <span className="shrink-0 text-xs text-warning">{t('common.stopping2')}</span>
       ) : phaseLabel === null ? null : (
         <span className="shrink-0 text-xs text-muted">{phaseLabel}</span>
       )}

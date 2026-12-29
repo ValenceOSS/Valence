@@ -15,7 +15,7 @@ import type {
   CreateCollection,
   UpdateCollection,
 } from '@ValenceContracts/schemas/Collection';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type CollectionListing = {
   containing?: CollectionSubject;
@@ -190,7 +190,7 @@ const saveCollectionArtwork = async (
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.thatPictureCouldNotBeSent');
+    return t('common.thatPictureCouldNotBeSent');
   }
 
   if (response.ok) {
@@ -199,7 +199,7 @@ const saveCollectionArtwork = async (
 
   const said = RefusalSchema.safeParse(await response.json().catch(() => null));
 
-  return said.success ? said.data.error : say('common.thatPictureCouldNotBeUsed');
+  return said.success ? said.data.error : t('common.thatPictureCouldNotBeUsed');
 };
 
 /**

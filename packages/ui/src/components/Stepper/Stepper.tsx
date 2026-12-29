@@ -11,7 +11,7 @@ import {
   staggerVariants,
 } from '@ValenceUI/animations/reveal';
 import type { StepperProps } from './Stepper.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Shows where somebody is in a flow of several steps, its steps arriving one after another when it
@@ -49,7 +49,7 @@ const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperPr
       >
         <div className="flex items-baseline justify-between gap-3">
           <span className="shrink-0 text-xs font-medium text-text-muted">
-            {say('common.stepNumberOfTotal', {
+            {t('common.stepNumberOfTotal', {
               number: (index + 1).toString(),
               total: steps.length.toString(),
             })}
@@ -146,7 +146,7 @@ const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperPr
                 <AnimatePresence mode="popLayout" initial={false}>
                   {isDone ? (
                     <motion.span key="done" className="flex" {...popArrival(0.05, isStill)}>
-                      <Icon of={CheckIcon} size={13} label={say('common.done')} />
+                      <Icon of={CheckIcon} size={13} label={t('common.done')} />
                     </motion.span>
                   ) : (
                     <motion.span

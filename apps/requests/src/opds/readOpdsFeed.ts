@@ -2,7 +2,7 @@ import { XMLParser } from 'fast-xml-parser';
 import { z } from 'zod';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
 import type { OpdsEntry, OpdsFeed, OpdsLink } from '@ValenceRequests/opds/OpdsEntry';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 const ACQUISITION = 'http://opds-spec.org/acquisition';
 
@@ -71,7 +71,7 @@ const readOpdsFeed = (xml: string, feedUrl: string): OpdsFeed => {
   const read = FeedSchema.safeParse(parser.parse(xml));
 
   if (!read.success) {
-    throw new IndexerFailure(saying('requests.opds.readOpdsFeed.theAddressIsNotAnOPDS'));
+    throw new IndexerFailure(toMessage('requests.opds.readOpdsFeed.theAddressIsNotAnOPDS'));
   }
 
   const whole = (href: string): string | null => URL.parse(href, feedUrl)?.toString() ?? null;

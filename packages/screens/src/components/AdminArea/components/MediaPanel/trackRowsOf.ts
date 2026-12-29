@@ -1,6 +1,6 @@
 import type { MusicAlbum, MusicTrack } from '@ValenceContracts/schemas/Music';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ShelfItem } from './ShelfItem.types';
 
 /**
@@ -24,7 +24,7 @@ const trackRowsOf = (album: MusicAlbum, tracks: readonly MusicTrack[] | null): S
   };
 
   if (tracks === null) {
-    return [{ ...blank, id: `${album.id}:reading`, name: say('common.loading'), detail: '' }];
+    return [{ ...blank, id: `${album.id}:reading`, name: t('common.loading'), detail: '' }];
   }
 
   const discs = new Set(tracks.map((track) => track.discNumber ?? 1));

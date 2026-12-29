@@ -11,7 +11,7 @@ import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { WatchingTogetherProps } from './WatchingTogether.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const styles = StyleSheet.create({
@@ -76,7 +76,7 @@ const WatchingTogether = ({
     return (
       <Screen centres onBack={stop}>
         <ASpinner colour={colours.textMuted} />
-        <Words tone="muted">{say('common.joiningTheWatchParty')}</Words>
+        <Words tone="muted">{t('common.joiningTheWatchParty')}</Words>
       </Screen>
     );
   }

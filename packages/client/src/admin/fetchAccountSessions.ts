@@ -4,7 +4,7 @@ import { readFromServer } from '@ValenceClient/query/readFromServer';
 import { readRefusal } from './readRefusal';
 import type { Refusal } from './readRefusal';
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const AccountSessionListSchema = z.object({ sessions: z.array(ReadDeviceSchema) });
 
@@ -37,7 +37,7 @@ const endAccountSession = async (userId: string, sessionId: string): Promise<Ref
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -55,7 +55,7 @@ const signOutSession = async (clientId: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -72,7 +72,7 @@ const endAccountSessions = async (userId: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 

@@ -20,8 +20,7 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import type { OrphanedEditsDialogProps } from './OrphanedEditsDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const SEARCH_SETTLES_MS = 250;
 
@@ -71,8 +70,9 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
     void attachOrphanedEdits({ libraryId, key, toId })
       .then((outcome) => {
         worked(
-          sayCount('screens.adminArea.orphanedEditsDialog.count.movedEditsToName', outcome.edits, {
+          t('screens.adminArea.orphanedEditsDialog.count.movedEditsToName', {
             name,
+            count: outcome.edits,
           }),
         );
         setAttaching(null);
@@ -93,7 +93,7 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
     void forgetOrphanedEdits({ libraryId, key })
       .then((outcome) => {
         worked(
-          sayCount('screens.adminArea.orphanedEditsDialog.count.threwAwayEdits', outcome.edits),
+          t('screens.adminArea.orphanedEditsDialog.count.threwAwayEdits', { count: outcome.edits }),
         );
         readAgain();
       })
@@ -104,7 +104,7 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
 
   return (
     <Dialog
-      label={say('screens.adminArea.orphanedEditsDialog.editsWithoutATitle')}
+      label={t('screens.adminArea.orphanedEditsDialog.editsWithoutATitle')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -113,20 +113,20 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
       }}
       size="stage"
     >
-      <DialogHeader close closeLabel={say('common.close')}>
-        <DialogTitle>{say('screens.adminArea.orphanedEditsDialog.editsWithoutATitle')}</DialogTitle>
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.orphanedEditsDialog.editsWithoutATitle')}</DialogTitle>
         <DialogSubtitle>
-          {say('screens.adminArea.orphanedEditsDialog.theseTitlesWereEditedButTheirFiles')}
+          {t('screens.adminArea.orphanedEditsDialog.theseTitlesWereEditedButTheirFiles')}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-3">
           {orphans.isPending ? (
-            <Spinner center="area" size="sm" label={say('common.loading')} />
+            <Spinner center="area" size="sm" label={t('common.loading')} />
           ) : (orphans.data?.orphans.length ?? 0) === 0 ? (
             <p className="text-[0.8125rem] text-muted">
-              {say('screens.adminArea.orphanedEditsDialog.everyEditHasATitle')}
+              {t('screens.adminArea.orphanedEditsDialog.everyEditHasATitle')}
             </p>
           ) : (
             <ul className="flex flex-col divide-y divide-line">
@@ -137,15 +137,14 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
                       <span className="flex items-center gap-2 text-sm font-medium text-text">
                         {orphan.name ?? orphan.key}
                         <Badge size="sm">
-                          {orphan.kind === 'show' ? say('common.show') : say('common.film')}
+                          {orphan.kind === 'show' ? t('common.show') : t('common.film')}
                         </Badge>
                       </span>
                       <span className="text-xs text-muted">
-                        {say('screens.adminArea.orphanedEditsDialog.fieldsEditedWhen', {
-                          fields: sayCount(
-                            'screens.adminArea.bulkEditDialog.count.fields',
-                            orphan.fields,
-                          ),
+                        {t('screens.adminArea.orphanedEditsDialog.fieldsEditedWhen', {
+                          fields: t('screens.adminArea.bulkEditDialog.count.fields', {
+                            count: orphan.fields,
+                          }),
                           when: describeSince(orphan.setAt, Date.now()),
                         })}
                       </span>
@@ -158,7 +157,7 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
                         setSearch(orphan.name ?? '');
                       }}
                     >
-                      {say('screens.adminArea.orphanedEditsDialog.attachToATitle')}
+                      {t('screens.adminArea.orphanedEditsDialog.attachToATitle')}
                     </Button>
                     <Button
                       variant="ghost"
@@ -167,17 +166,17 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
                         setForgetting(orphan.key);
                       }}
                     >
-                      {say('common.delete')}
+                      {t('common.delete')}
                     </Button>
                   </span>
 
                   {attaching === orphan.key ? (
                     <div className="flex flex-col gap-2 rounded-lg border border-line p-3">
-                      <Field label={say('common.findATitle')} hideLabel>
+                      <Field label={t('common.findATitle')} hideLabel>
                         <Input
                           type="search"
                           size="sm"
-                          placeholder={say('common.findATitle')}
+                          placeholder={t('common.findATitle')}
                           value={search}
                           onValueChange={setSearch}
                           autoFocus
@@ -208,14 +207,14 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
         </div>
       </DialogContent>
 
-      <DialogFooter dismiss={{ onChoose: onClose, label: say('common.done') }} />
+      <DialogFooter dismiss={{ onChoose: onClose, label: t('common.done') }} />
 
       <AlertDialog
         open={forgetting !== null}
         destructive
-        title={say('screens.adminArea.orphanedEditsDialog.throwTheseEditsAway')}
-        detail={say('screens.adminArea.orphanedEditsDialog.theyCannotBeGotBack')}
-        confirmLabel={say('common.delete')}
+        title={t('screens.adminArea.orphanedEditsDialog.throwTheseEditsAway')}
+        detail={t('screens.adminArea.orphanedEditsDialog.theyCannotBeGotBack')}
+        confirmLabel={t('common.delete')}
         onOpenChange={(open) => {
           if (!open) {
             setForgetting(null);

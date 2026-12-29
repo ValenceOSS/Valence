@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { aRelease as aSeededRelease } from '@ValenceRequests/testing/aRelease';
 import { rankReleases } from './rankReleases';
@@ -48,7 +48,7 @@ const judged = (releaseId: string, score: number, isRejected = false, quality = 
   },
   score,
   isRejected,
-  rejections: isRejected ? [sayVerbatim('No')] : [],
+  rejections: isRejected ? [verbatimMessage('No')] : [],
   reasons: [],
 });
 

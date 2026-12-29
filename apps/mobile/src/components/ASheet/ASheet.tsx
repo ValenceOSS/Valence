@@ -5,7 +5,7 @@ import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomShee
 import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ASheetProps } from './ASheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PULLED_TO_CLOSE = 70;
 
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
 const ASheet = ({
   isOpen,
   title,
-  closeLabel = say('common.done'),
+  closeLabel = t('common.done'),
   onClose,
   footer,
   tallest,

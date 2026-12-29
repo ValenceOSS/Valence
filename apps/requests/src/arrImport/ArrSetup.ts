@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { FulfillingArrAppKind } from '@ValenceContracts/schemas/ArrApp';
 import type { ArrImportSourceKind } from '@ValenceContracts/schemas/ArrImport';
 import type { ArrCustomFormat } from '@ValenceRequests/arrImport/schemas/ArrCustomFormatSchema';
@@ -20,7 +20,7 @@ type SourceRead = {
   name: string;
   version: string | null;
   foundThrough: string | null;
-  problem: Said | null;
+  problem: Message | null;
 };
 
 type ArrSetup = {

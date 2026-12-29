@@ -8,7 +8,7 @@ import { VIDEO_HOSTS } from '@ValenceDesktop/main/nameValenceToTheVideoHost';
 import type { ServerReach } from '@ValenceDesktop/main/theServerReach';
 import { CLIENT_KIND_HEADER } from '@ValenceContracts/constants/CLIENT_KIND_HEADER';
 import { DEVICE_HEADER } from '@ValenceContracts/constants/DEVICE_HEADER';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SCHEME = 'valence';
 
@@ -361,14 +361,14 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
       } catch {
         return said(
           502,
-          say('desktop.main.theApplication.hostCouldNotBeReached', { host: asked.host }),
+          t('desktop.main.theApplication.hostCouldNotBeReached', { host: asked.host }),
         );
       }
     }
 
     if (asked.pathname.startsWith('/api/')) {
       if (server === '') {
-        return said(503, say('common.noValenceHasBeenChosenYet'));
+        return said(503, t('common.noValenceHasBeenChosenYet'));
       }
 
       const onward = new URL(asked.pathname + asked.search, server);
@@ -419,12 +419,12 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
         clearTimeout(slow);
 
         if (upstream.signal.aborted) {
-          return said(499, say('desktop.main.theApplication.thePageStoppedWaiting'));
+          return said(499, t('desktop.main.theApplication.thePageStoppedWaiting'));
         }
 
         reach.noteMissed();
 
-        return said(503, say('desktop.main.theApplication.valenceCouldNotBeReachedAt', { server }));
+        return said(503, t('desktop.main.theApplication.valenceCouldNotBeReachedAt', { server }));
       }
     }
 
@@ -442,10 +442,7 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
           }),
         );
       } catch {
-        return said(
-          502,
-          say('desktop.main.theApplication.thisClientsOwnPagesCouldNot', { served }),
-        );
+        return said(502, t('desktop.main.theApplication.thisClientsOwnPagesCouldNot', { served }));
       }
     }
 

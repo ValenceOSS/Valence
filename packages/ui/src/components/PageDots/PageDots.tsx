@@ -3,7 +3,7 @@ import { Button } from '@ValenceUI/Button';
 import { Tooltip } from '@ValenceUI/Tooltip';
 import { cn } from '@ValenceUI/cn';
 import type { PageDotsProps } from './PageDots.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TONES = {
   page: {
@@ -66,8 +66,8 @@ const PageDots = ({
             size="none"
             aria-label={
               named === undefined
-                ? say('ui.pageDots.showPage', { page: (index + 1).toString() })
-                : say('ui.pageDots.showName', { name: named })
+                ? t('ui.pageDots.showPage', { page: (index + 1).toString() })
+                : t('ui.pageDots.showName', { name: named })
             }
             aria-current={selectedIndex === index ? 'true' : undefined}
             onClick={() => {

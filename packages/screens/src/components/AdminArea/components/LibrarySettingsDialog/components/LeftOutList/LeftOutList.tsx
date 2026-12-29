@@ -9,10 +9,9 @@ import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { LeftOut } from '@ValenceContracts/schemas/LeftOut';
 import type { LeftOutListProps } from './LeftOutList.types';
-import { say } from '@ValenceI18n/say';
 
 /**
  * The files and folders a library's scans pass over, as one row of its settings saying how many,
@@ -34,7 +33,7 @@ const LeftOutList = ({ libraryId, libraryPath }: LeftOutListProps) => {
     const shown = pathInLibrary(leftOut.path, libraryPath);
 
     setReturning(null);
-    tellOutcome(say('screens.adminArea.leftOutList.pathIsBack', { path: shown }), failure);
+    tellOutcome(t('screens.adminArea.leftOutList.pathIsBack', { path: shown }), failure);
 
     if (failure === null) {
       await cache.invalidateQueries({ queryKey: libraryQueries.leftOut(libraryId).queryKey });
@@ -44,27 +43,27 @@ const LeftOutList = ({ libraryId, libraryPath }: LeftOutListProps) => {
   return (
     <div className="flex flex-col">
       <ListRow
-        title={say('screens.adminArea.leftOutList.leftOutOfThisLibrary')}
+        title={t('screens.adminArea.leftOutList.leftOutOfThisLibrary')}
         {...(asked.data?.length === 0
-          ? { description: say('screens.adminArea.leftOutList.nothingIsLeftOut') }
+          ? { description: t('screens.adminArea.leftOutList.nothingIsLeftOut') }
           : {})}
         info={
           <SettingInfo
-            name={say('screens.adminArea.leftOutList.leftOutOfThisLibrary')}
-            detail={say('screens.adminArea.leftOutList.filesAndFoldersThisLibrarysScans')}
+            name={t('screens.adminArea.leftOutList.leftOutOfThisLibrary')}
+            detail={t('screens.adminArea.leftOutList.filesAndFoldersThisLibrarysScans')}
           />
         }
       >
         {asked.data === undefined || asked.data.length === 0 ? null : (
           <span className="text-sm tabular-nums text-muted">
-            {sayCount('common.count.items', asked.data.length)}
+            {t('common.count.items', { count: asked.data.length })}
           </span>
         )}
       </ListRow>
 
       {asked.isError ? (
         <p role="alert" className="py-3 text-sm text-error">
-          {say('screens.adminArea.leftOutList.whatIsLeftOutCouldNot')}
+          {t('screens.adminArea.leftOutList.whatIsLeftOutCouldNot')}
         </p>
       ) : asked.data === undefined || asked.data.length === 0 ? null : (
         <ul className="valence-well my-3 flex flex-col divide-y divide-line rounded-xl">
@@ -78,7 +77,7 @@ const LeftOutList = ({ libraryId, libraryPath }: LeftOutListProps) => {
                     <span className="truncate text-sm font-medium text-text">{shown}</span>
 
                     {leftOut.isFolder ? (
-                      <Badge size="sm">{say('screens.observabilityPage.jobHistory.folder')}</Badge>
+                      <Badge size="sm">{t('screens.observabilityPage.jobHistory.folder')}</Badge>
                     ) : null}
                   </span>
 
@@ -90,14 +89,14 @@ const LeftOutList = ({ libraryId, libraryPath }: LeftOutListProps) => {
                 <Button
                   variant="secondary"
                   size="xs"
-                  aria-label={say('screens.adminArea.leftOutList.bringPathBack', { path: shown })}
+                  aria-label={t('screens.adminArea.leftOutList.bringPathBack', { path: shown })}
                   tooltip={false}
                   loading={returning === leftOut.id}
                   onClick={() => {
                     void back(leftOut);
                   }}
                 >
-                  {say('common.bringBack')}
+                  {t('common.bringBack')}
                 </Button>
               </li>
             );

@@ -6,7 +6,7 @@ import { TITLE_STATUSES } from '@ValenceContracts/schemas/AdminCatalogue';
 import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
 import type { TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
 import type { CatalogueTilesProps } from './CatalogueTiles.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The Catalogue's statuses as a row of choices to filter by, each with its mark, its name and how
@@ -24,7 +24,7 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
     label: string;
     count: number;
   }[] = [
-    { id: 'all', label: say('common.everything'), count: total },
+    { id: 'all', label: t('common.everything'), count: total },
     ...TITLE_STATUSES.filter((status) => counts[status] > 0 || status === value).map((status) => ({
       id: status,
       label: TITLE_STATUS_NAMES[status],
@@ -35,7 +35,7 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
   return (
     <div className="valence-rail -mx-1 overflow-x-auto px-1 pb-1">
       <ToggleGroup
-        label={say('common.status')}
+        label={t('common.status')}
         size="sm"
         value={value}
         onValueChange={(next) => {

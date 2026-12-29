@@ -19,7 +19,7 @@ import { CastRow } from './components/CastRow/CastRow';
 import { castOfValue } from './castOfValue';
 import type { CastEntry, TitleEditRequest } from '@ValenceContracts/schemas/TitleEdit';
 import type { TitlePeopleProps } from './TitlePeople.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TYPING_SETTLES_MS = 400;
 
@@ -52,15 +52,15 @@ const TitlePeople = ({
   });
 
   if (metadata.isPending) {
-    return <Spinner center="area" size="sm" label={say('common.loading')} />;
+    return <Spinner center="area" size="sm" label={t('common.loading')} />;
   }
 
   if (metadata.isError) {
     return (
       <ErrorState
-        tryAgainLabel={say('common.tryAgain')}
+        tryAgainLabel={t('common.tryAgain')}
         size="compact"
-        title={say('screens.adminArea.titleDetails.theDetailsCouldNotBeRead')}
+        title={t('screens.adminArea.titleDetails.theDetailsCouldNotBeRead')}
         {...(metadata.error.message ? { detail: metadata.error.message } : {})}
         onTryAgain={() => {
           void metadata.refetch();
@@ -111,9 +111,9 @@ const TitlePeople = ({
 
   return (
     <div className="@container min-w-0">
-      <Card title={say('common.people')}>
+      <Card title={t('common.people')}>
         <SourcedField
-          label={field === 'cast' ? say('common.cast') : labelOfField(field, 'episode')}
+          label={field === 'cast' ? t('common.cast') : labelOfField(field, 'episode')}
           state={state}
           isBusy={isBusy}
           {...(onShowHistory === undefined ? {} : { onShowHistory })}
@@ -129,7 +129,7 @@ const TitlePeople = ({
         >
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <Field label={say('screens.adminArea.titlePeople.addAPerson')}>
+              <Field label={t('screens.adminArea.titlePeople.addAPerson')}>
                 <Input
                   value={typed}
                   onValueChange={setTyped}
@@ -146,13 +146,13 @@ const TitlePeople = ({
                     <li className="p-3">
                       <Spinner
                         size="sm"
-                        label={say('screens.adminArea.titlePeople.lookingInTheCatalogue')}
+                        label={t('screens.adminArea.titlePeople.lookingInTheCatalogue')}
                       />
                     </li>
                   ) : null}
                   {!found.isFetching && people.length === 0 ? (
                     <li className="p-3 font-body text-sm text-muted">
-                      {say('screens.adminArea.titlePeople.noOneInTheCatalogue')}
+                      {t('screens.adminArea.titlePeople.noOneInTheCatalogue')}
                     </li>
                   ) : null}
                   {people.map((person) => (
@@ -173,7 +173,7 @@ const TitlePeople = ({
                         <span className="truncate font-body text-sm text-text">{person.name}</span>
                         {person.knownFor === null ? null : (
                           <span className="truncate font-body text-xs text-muted">
-                            {say('screens.adminArea.titlePeople.knownForWorks', {
+                            {t('screens.adminArea.titlePeople.knownForWorks', {
                               works: person.knownFor,
                             })}
                           </span>
@@ -182,7 +182,7 @@ const TitlePeople = ({
                       <Button
                         variant="secondary"
                         size="sm"
-                        aria-label={say('screens.adminArea.titlePeople.addName', {
+                        aria-label={t('screens.adminArea.titlePeople.addName', {
                           name: person.name,
                         })}
                         onClick={() => {
@@ -194,7 +194,7 @@ const TitlePeople = ({
                           });
                         }}
                       >
-                        {say('common.add')}
+                        {t('common.add')}
                       </Button>
                     </li>
                   ))}
@@ -206,7 +206,7 @@ const TitlePeople = ({
                         add({ personId: null, name: looking, role: '', imageUrl: null });
                       }}
                     >
-                      {say('screens.adminArea.titlePeople.addNameByNameOnly', { name: looking })}
+                      {t('screens.adminArea.titlePeople.addNameByNameOnly', { name: looking })}
                     </Button>
                     <Button
                       variant="ghost"
@@ -215,7 +215,7 @@ const TitlePeople = ({
                         setTyped('');
                       }}
                     >
-                      {say('common.cancel')}
+                      {t('common.cancel')}
                     </Button>
                   </li>
                 </ul>
@@ -224,12 +224,12 @@ const TitlePeople = ({
 
             {cast.length === 0 ? (
               <p className="font-body text-sm text-muted">
-                {say('screens.adminArea.titlePeople.nobodyIsInTheCast')}
+                {t('screens.adminArea.titlePeople.nobodyIsInTheCast')}
               </p>
             ) : (
               <div className="flex flex-col gap-1">
                 <p className="font-body text-xs text-muted">
-                  {say('screens.adminArea.titlePeople.castOrderSaysWhoIsBilledFirst')}
+                  {t('screens.adminArea.titlePeople.castOrderSaysWhoIsBilledFirst')}
                 </p>
                 <ul className="flex flex-col divide-y divide-line">
                   {cast.map((member, at) => (

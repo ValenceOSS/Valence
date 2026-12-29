@@ -6,7 +6,7 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
 import { FolderBrowser } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser';
 import type { FolderFieldProps } from './FolderField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A folder on the server, typed or found: the path in a field with a way to browse the server's
@@ -59,7 +59,7 @@ const FolderField = ({
               }}
               icon={FolderIcon}
             >
-              {say('screens.adminArea.addLibraryDialog.browse')}
+              {t('screens.adminArea.addLibraryDialog.browse')}
             </Button>
           )}
         </InputGroup>
@@ -68,7 +68,7 @@ const FolderField = ({
       {isBrowsing ? (
         <FolderBrowser
           start={value}
-          chooseLabel={say('common.done')}
+          chooseLabel={t('common.done')}
           onBrowse={onValueChange}
           onChoose={(chosen) => {
             onValueChange(chosen);

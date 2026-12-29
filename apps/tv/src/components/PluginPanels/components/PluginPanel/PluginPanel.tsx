@@ -6,7 +6,7 @@ import { ScanToConnect } from '@ValenceTv/components/ScanToConnect/ScanToConnect
 import { useScanToOpen } from '@ValenceTv/plugins/useScanToOpen';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PluginPanelProps } from './PluginPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const styles = StyleSheet.create({
@@ -56,7 +56,7 @@ const PluginPanel = ({ pluginId, pluginName, panelId, title, on, subjectId }: Pl
   return (
     <View style={styles.panel}>
       <Text style={styles.title}>{title}</Text>
-      <Text style={styles.from}>{say('common.fromPluginName', { pluginName })}</Text>
+      <Text style={styles.from}>{t('common.fromPluginName', { pluginName })}</Text>
       {panel.problem === null ? null : <PluginNotice tone="danger" text={panel.problem} />}
       {scanning.address === null ? (
         <PluginSurface

@@ -1,5 +1,5 @@
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
 const A_MINUTE = 60_000;
 
@@ -10,7 +10,7 @@ const A_MINUTE = 60_000;
  * @param said - What happened.
  * @returns The failure.
  */
-const checkFailed = (said: Said): IndexerFailure =>
+const checkFailed = (said: Message): IndexerFailure =>
   new IndexerFailure(said, 'CloudflareCheckFailed', { ms: A_MINUTE, isExact: false });
 
 export { checkFailed };

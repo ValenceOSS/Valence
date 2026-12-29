@@ -17,7 +17,7 @@ import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import { WIDEST_BUTTON } from '@ValenceMobile/theme/WIDEST_BUTTON';
 import type { CatalogueBrowseKind } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { ADiscoverHeroProps } from './ADiscoverHero.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const GAP = 12;
 
@@ -150,7 +150,7 @@ const ADiscoverHero = ({ titles, onAsk }: ADiscoverHeroProps) => {
                   <Text style={styles.facts}>
                     {[
                       featured.year?.toString() ?? null,
-                      kind === 'film' ? say('common.film') : say('common.series'),
+                      kind === 'film' ? t('common.film') : t('common.series'),
                     ]
                       .filter((part) => part !== null)
                       .join(' · ')}
@@ -164,21 +164,19 @@ const ADiscoverHero = ({ titles, onAsk }: ADiscoverHeroProps) => {
 
                   {status === 'askable' ? null : (
                     <Text style={styles.badge}>
-                      {status === 'requested'
-                        ? say('common.requested')
-                        : say('common.inTheLibrary')}
+                      {status === 'requested' ? t('common.requested') : t('common.inTheLibrary')}
                     </Text>
                   )}
 
                   <View style={styles.button}>
                     <Button
                       tone="bright"
-                      label={status === 'askable' ? say('common.request') : say('common.moreInfo')}
+                      label={status === 'askable' ? t('common.request') : t('common.moreInfo')}
                       onPress={() => {
                         onAsk(kind, featured.id);
                       }}
                     >
-                      {status === 'askable' ? say('common.request') : say('common.moreInfo')}
+                      {status === 'askable' ? t('common.request') : t('common.moreInfo')}
                     </Button>
                   </View>
                 </View>

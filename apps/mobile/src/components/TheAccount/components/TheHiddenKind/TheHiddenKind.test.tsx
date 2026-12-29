@@ -2,7 +2,7 @@ import { act, render, userEvent } from '@testing-library/react-native';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { fetchLibraries } from '@ValenceClient/library/fetchLibrary';
 import { fetchHidden, setHidden } from '@ValenceClient/library/fetchHidden';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { TheHiddenKind } from './TheHiddenKind';
 
 jest.mock('@ValenceClient/library/fetchLibrary', () => ({
@@ -56,7 +56,7 @@ describe('TheHiddenKind', () => {
     jest.mocked(fetchHidden).mockResolvedValue([]);
     const drawn = await render(<TheHiddenKind kind="movies" />, { wrapper: CacheScope });
 
-    expect(await drawn.findByText(say('phone.theAccount.theHidden.nothingHidden'))).toBeTruthy();
+    expect(await drawn.findByText(t('phone.theAccount.theHidden.nothingHidden'))).toBeTruthy();
   });
 
   it('lists each title of that kind hidden, and brings one back once asked', async () => {
@@ -67,7 +67,7 @@ describe('TheHiddenKind', () => {
 
     await userEvent.press(
       drawn.getByRole('button', {
-        name: say('common.bringTitleBack', { title: 'A Quiet Film' }),
+        name: t('common.bringTitleBack', { title: 'A Quiet Film' }),
       }),
     );
     await act(() => Promise.resolve());
@@ -83,7 +83,7 @@ describe('TheHiddenKind', () => {
     jest.mocked(fetchHidden).mockResolvedValue([{ ...A_FILM, libraryKind: 'shows' }]);
     const drawn = await render(<TheHiddenKind kind="movies" />, { wrapper: CacheScope });
 
-    expect(await drawn.findByText(say('phone.theAccount.theHidden.nothingHidden'))).toBeTruthy();
+    expect(await drawn.findByText(t('phone.theAccount.theHidden.nothingHidden'))).toBeTruthy();
     expect(drawn.queryByText('A Quiet Film')).toBeNull();
   });
 });

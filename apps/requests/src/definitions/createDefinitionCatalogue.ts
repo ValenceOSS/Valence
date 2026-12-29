@@ -1,5 +1,5 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { z } from 'zod';
 import { readDefinition } from '@ValenceRequests/cardigann/readDefinition';
 import { describeDefinition } from '@ValenceRequests/definitions/describeDefinition';
@@ -140,10 +140,12 @@ const createDefinitionCatalogue = ({
 
       await store.writeState({
         updatedAt,
-        problem: saying('requests.definitions.couldNotBeFetched', {
+        problem: toMessage('requests.definitions.couldNotBeFetched', {
           source: label,
           reason:
-            error instanceof Error ? sayVerbatim(error.message) : saying('common.noReasonGiven'),
+            error instanceof Error
+              ? verbatimMessage(error.message)
+              : toMessage('common.noReasonGiven'),
         }),
       });
     }

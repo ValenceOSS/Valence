@@ -1,7 +1,7 @@
 import fresh from '@ValenceRatings/rotten-tomatoes-fresh.png';
 import rotten from '@ValenceRatings/rotten-tomatoes-rotten.png';
 import { isFreshTomato } from '@ValenceCore/functions/isFreshTomato';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The mark Rotten Tomatoes shows beside a critics' score, as the web shows it: the fresh tomato from
@@ -12,7 +12,7 @@ import { say } from '@ValenceI18n/say';
  */
 const tomatoMarkOf = (score: number): { picture: number; label: string } =>
   isFreshTomato(score)
-    ? { picture: fresh, label: say('ui.tomatoMark.freshOnRottenTomatoes') }
-    : { picture: rotten, label: say('ui.tomatoMark.rottenOnRottenTomatoes') };
+    ? { picture: fresh, label: t('ui.tomatoMark.freshOnRottenTomatoes') }
+    : { picture: rotten, label: t('ui.tomatoMark.rottenOnRottenTomatoes') };
 
 export { tomatoMarkOf };

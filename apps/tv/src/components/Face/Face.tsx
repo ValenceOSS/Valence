@@ -18,7 +18,7 @@ import { pictureSource } from '@ValenceTv/platform/pictureSource';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { FaceDrawing } from '@ValenceTv/components/Face/components/FaceDrawing/FaceDrawing';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { FaceProps } from './Face.types';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
@@ -157,10 +157,10 @@ const Face = ({ profile, size, isFocused = false, showsPin = false }: FaceProps)
       ? {
           of: LockOff,
           colour: tokens.colours.warning,
-          label: say('screens.profileFace.pinSetupRequired'),
+          label: t('screens.profileFace.pinSetupRequired'),
         }
       : profile.hasPin === true
-        ? { of: Lock, colour: tokens.colours.muted, label: say('screens.whoIsWatching.hasAPin') }
+        ? { of: Lock, colour: tokens.colours.muted, label: t('screens.whoIsWatching.hasAPin') }
         : null;
   const marks = [
     ...(profile.isKids === true
@@ -169,7 +169,7 @@ const Face = ({ profile, size, isFocused = false, showsPin = false }: FaceProps)
             corner: 'start' as const,
             of: Stroller,
             colour: tokens.colours.muted,
-            label: say('screens.profileFace.kidsProfile'),
+            label: t('screens.profileFace.kidsProfile'),
           },
         ]
       : []),

@@ -26,7 +26,7 @@ import type { JsonNode } from '@ValenceRequests/cardigann/JsonNode';
 import type { ReleaseDraft } from '@ValenceRequests/cardigann/ReleaseDraft';
 import type { SearchRequest } from '@ValenceRequests/cardigann/buildSearchRequests';
 import type { TemplateValue } from '@ValenceRequests/cardigann/TemplateVariables';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type ReadSearchResultsOptions = {
   definition: CardigannDefinition;
@@ -314,7 +314,7 @@ const readJson = (options: ReadSearchResultsOptions): ReleaseDraft[] => {
     root = JsonNodeSchema.parse(JSON.parse(options.body));
   } catch {
     throw new IndexerFailure(
-      saying('requests.cardigann.readSearchResults.theSiteAnsweredASearchWith'),
+      toMessage('requests.cardigann.readSearchResults.theSiteAnsweredASearchWith'),
     );
   }
 
@@ -344,7 +344,7 @@ const readJson = (options: ReadSearchResultsOptions): ReleaseDraft[] => {
     }
 
     throw new IndexerFailure(
-      saying('requests.cardigann.readSearchResults.theSiteAnsweredASearchWithout'),
+      toMessage('requests.cardigann.readSearchResults.theSiteAnsweredASearchWithout'),
     );
   }
 

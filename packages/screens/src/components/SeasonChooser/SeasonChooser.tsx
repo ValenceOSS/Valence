@@ -14,8 +14,7 @@ import { theSeasonsTicked } from '@ValenceClient/requests/theSeasonsTicked';
 import { tickASeason } from '@ValenceClient/requests/tickASeason';
 import { tickEverySeason } from '@ValenceClient/requests/tickEverySeason';
 import type { SeasonChooserProps } from './SeasonChooser.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const COVER =
   'flex aspect-[2/3] w-12 shrink-0 items-center justify-center overflow-hidden rounded-[calc(20px*var(--round))] bg-wash ring-1 ring-border';
@@ -90,11 +89,11 @@ const SeasonChooser = ({
   return (
     <div className="flex flex-col gap-3">
       <header className="flex items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold text-text">{say('screens.seasonChooser.seasons')}</h3>
+        <h3 className="text-lg font-semibold text-text">{t('screens.seasonChooser.seasons')}</h3>
 
         {rows.length === 0 ? null : (
           <Switch
-            label={say('common.everySeason')}
+            label={t('common.everySeason')}
             checked={isEveryOne}
             onCheckedChange={() => {
               choose(tickEverySeason(seasons, rows, !isEveryOne));
@@ -106,16 +105,16 @@ const SeasonChooser = ({
       {listed.data === undefined ? (
         <Spinner
           center="area"
-          label={say('screens.seasonChooser.askingTheCatalogueForItsSeasons')}
+          label={t('screens.seasonChooser.askingTheCatalogueForItsSeasons')}
           size="sm"
         />
       ) : rows.length === 0 ? (
         <p className="text-sm text-muted">
-          {say('screens.seasonChooser.theCatalogueListsNoSeasonsFor')}
+          {t('screens.seasonChooser.theCatalogueListsNoSeasonsFor')}
         </p>
       ) : (
         <>
-          <div role="group" aria-label={say('screens.seasonChooser.whichSeasons')}>
+          <div role="group" aria-label={t('screens.seasonChooser.whichSeasons')}>
             <List>
               {rows.map((row) => {
                 const name = row.name ?? nameSeason(row.season);
@@ -126,7 +125,7 @@ const SeasonChooser = ({
                     key={row.season}
                     title={name}
                     description={[
-                      sayCount('common.count.episodes', row.episodeCount),
+                      t('common.count.episodes', { count: row.episodeCount }),
                       row.firstAired?.slice(0, 4) ?? null,
                       SEASON_STANDING_NAMES[row.standing],
                     ]
@@ -163,8 +162,8 @@ const SeasonChooser = ({
               })}
 
               <ListRow
-                title={say('phone.theSeasons.newSeasons')}
-                description={say('phone.theSeasons.fetchedAsEachOneAirs')}
+                title={t('phone.theSeasons.newSeasons')}
+                description={t('phone.theSeasons.fetchedAsEachOneAirs')}
                 media={
                   <span className={COVER}>
                     <Icon of={PlusIcon} size={22} tone="muted" />
@@ -172,7 +171,7 @@ const SeasonChooser = ({
                 }
               >
                 <Switch
-                  label={say('common.getNewSeasonsAsTheyCome')}
+                  label={t('common.getNewSeasonsAsTheyCome')}
                   hideLabel
                   checked={isFollowing}
                   disabled={isFollowedAlready}
@@ -184,11 +183,12 @@ const SeasonChooser = ({
 
           <p className="text-xs text-muted">
             {isEveryOne
-              ? say('common.everySeason')
+              ? t('common.everySeason')
               : ticked.length === 0
-                ? say('screens.seasonChooser.noSeasonIsTakenYet')
-                : sayCount('screens.seasonChooser.chosenOfSeasons', open.length, {
+                ? t('screens.seasonChooser.noSeasonIsTakenYet')
+                : t('screens.seasonChooser.chosenOfSeasons', {
                     length: ticked.filter((season) => season > 0).length.toString(),
+                    count: open.length,
                   })}
           </p>
         </>

@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import webPush from 'web-push';
 import type { PushEndpoint } from './NotificationStore';
 
@@ -8,7 +8,7 @@ type PushPayload = {
   title: string;
   body: string;
   link: string | null;
-  said: { title: Said; body: Said };
+  said: { title: Message; body: Message };
 };
 
 type PushOutcome = 'delivered' | 'gone' | 'failed';

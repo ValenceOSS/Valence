@@ -7,7 +7,7 @@ import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoi
 import { AVATAR_STYLE_NAMES } from '@ValenceClient/profiles/AVATAR_STYLE_NAMES';
 import { AVATAR_STYLES } from '@ValenceContracts/schemas/ViewerProfile';
 import type { DrawnStudioProps } from './DrawnStudio.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SETTLES_AFTER = 250;
 
@@ -37,10 +37,10 @@ const DrawnStudio = ({
   const settledColour = useSettledValue(colour, SETTLES_AFTER);
 
   return step === 'picture' ? (
-    <Section title={say('screens.faceEditor.drawnStudio.style')}>
+    <Section title={t('screens.faceEditor.drawnStudio.style')}>
       <RadioGroup
         look="cards"
-        label={say('screens.faceEditor.drawnStudio.style')}
+        label={t('screens.faceEditor.drawnStudio.style')}
         hideLabel
         value={style}
         onValueChange={(next) => {
@@ -69,9 +69,9 @@ const DrawnStudio = ({
       </RadioGroup>
     </Section>
   ) : (
-    <Section title={say('common.background')}>
+    <Section title={t('common.background')}>
       <ColourChoice
-        label={say('common.colour')}
+        label={t('common.colour')}
         value={isOnColour ? colour : ''}
         onChange={onColour}
         clear={{ isChosen: !isOnColour, onChoose: onClear }}

@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
 import type { ProfileChange } from '@ValenceClient/profiles/ProfileChange';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A way to change a setting of the profile watching from a control, saying so where it was not kept.
@@ -19,7 +19,7 @@ const useProfileSetting = (onKept?: () => void) => {
         if (isKept) {
           onKept?.();
         } else {
-          failed(say('common.thoseChangesWereNotSaved'));
+          failed(t('common.thoseChangesWereNotSaved'));
         }
       });
     },

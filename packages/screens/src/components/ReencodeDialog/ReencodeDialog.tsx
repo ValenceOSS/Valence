@@ -1,4 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { useEffect, useMemo, useState } from 'react';
 import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
@@ -37,21 +38,19 @@ import type {
 } from '@ValenceContracts/schemas/Reencode';
 import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
 import type { ReencodeDialogProps } from './ReencodeDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const NOTHING_CHOSEN: readonly MediaSummary[] = [];
 
 const MODES: readonly { id: ReencodeMode; label: string }[] = [
-  { id: 'replace', label: say('common.replace') },
-  { id: 'keep', label: say('screens.reencodeDialog.keepAlongside') },
-  { id: 'audioOnly', label: say('common.audioOnly') },
+  { id: 'replace', label: t('common.replace') },
+  { id: 'keep', label: t('screens.reencodeDialog.keepAlongside') },
+  { id: 'audioOnly', label: t('common.audioOnly') },
 ];
 
 const MODE_MEANINGS: Record<ReencodeMode, string> = {
-  replace: say('screens.reencodeDialog.freesDiskTheOriginalIsKept'),
-  keep: say('screens.reencodeDialog.costsDiskAndBuysAHousehold'),
-  audioOnly: say('screens.reencodeDialog.thePictureIsCopiedUntouchedAnd'),
+  replace: t('screens.reencodeDialog.freesDiskTheOriginalIsKept'),
+  keep: t('screens.reencodeDialog.costsDiskAndBuysAHousehold'),
+  audioOnly: t('screens.reencodeDialog.thePictureIsCopiedUntouchedAnd'),
 };
 
 const SECTION = 'text-xs font-medium text-muted';
@@ -59,13 +58,13 @@ const SECTION = 'text-xs font-medium text-muted';
 const AS_IT_WAS = 'original';
 
 const CONTAINER_CHOICES = [
-  { id: AS_IT_WAS, label: say('screens.reencodeDialog.asTheOriginalIs') },
+  { id: AS_IT_WAS, label: t('screens.reencodeDialog.asTheOriginalIs') },
   ...REENCODE_CONTAINERS.map((container) => ({ id: container, label: container.toUpperCase() })),
 ];
 
 const PLACEMENT_CHOICES: readonly { id: ReencodePlacement; label: string }[] = [
-  { id: 'hidden', label: say('screens.reencodeDialog.inValencesOwnFolder') },
-  { id: 'beside', label: say('screens.reencodeDialog.besideTheOriginal') },
+  { id: 'hidden', label: t('screens.reencodeDialog.inValencesOwnFolder') },
+  { id: 'beside', label: t('screens.reencodeDialog.besideTheOriginal') },
 ];
 
 /**
@@ -222,7 +221,7 @@ const ReencodeDialog = ({
   const refusalFor = (mediaId: string): string | null => {
     const refusal = estimate?.candidates.find((one) => one.mediaId === mediaId)?.refusal;
 
-    return refusal === undefined || refusal === null ? null : sayAgain(refusal.detail);
+    return refusal === undefined || refusal === null ? null : translateMessage(refusal.detail);
   };
 
   const start = async () => {
@@ -240,7 +239,7 @@ const ReencodeDialog = ({
 
   return (
     <Dialog
-      label={say('common.reEncodeMedia')}
+      label={t('common.reEncodeMedia')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -248,21 +247,19 @@ const ReencodeDialog = ({
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
-        <DialogTitle>{say('common.reEncodeMedia')}</DialogTitle>
-        <DialogSubtitle>
-          {say('screens.reencodeDialog.nothingStartsUntilYouPressThe')}
-        </DialogSubtitle>
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{t('common.reEncodeMedia')}</DialogTitle>
+        <DialogSubtitle>{t('screens.reencodeDialog.nothingStartsUntilYouPressThe')}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-6">
           <fieldset className="flex flex-col gap-3">
-            <legend className={SECTION}>{say('screens.reencodeDialog.whatToWorkOn')}</legend>
+            <legend className={SECTION}>{t('screens.reencodeDialog.whatToWorkOn')}</legend>
 
             {libraries.length < 2 ? null : (
               <ToggleGroup
-                label={say('common.library')}
+                label={t('common.library')}
                 size="sm"
                 value={looking ?? ''}
                 onValueChange={(next) => {
@@ -280,22 +277,22 @@ const ReencodeDialog = ({
             )}
 
             <div className="flex flex-wrap items-end gap-3">
-              <Field label={say('common.findATitle')} className="min-w-0 flex-1">
+              <Field label={t('common.findATitle')} className="min-w-0 flex-1">
                 <Input
                   size="sm"
                   type="search"
-                  placeholder={say('screens.reencodeDialog.anyTitle')}
+                  placeholder={t('screens.reencodeDialog.anyTitle')}
                   value={search}
                   onValueChange={setSearch}
                 />
               </Field>
 
-              <Field label={say('screens.reencodeDialog.largerThanGB')} className="w-36">
+              <Field label={t('screens.reencodeDialog.largerThanGB')} className="w-36">
                 <Input
                   size="sm"
                   type="number"
                   min={0}
-                  placeholder={say('common.anySize')}
+                  placeholder={t('common.anySize')}
                   value={largerThan}
                   onValueChange={setLargerThan}
                 />
@@ -304,21 +301,18 @@ const ReencodeDialog = ({
 
             {media.length === 0 ? (
               <p className="text-sm text-muted">
-                {say('screens.reencodeDialog.nothingHasBeenScannedYet')}
+                {t('screens.reencodeDialog.nothingHasBeenScannedYet')}
               </p>
             ) : (
               <>
                 <Checkbox
                   label={
                     chosenElsewhere === 0
-                      ? sayCount('screens.reencodeDialog.everythingShown', shown.length)
-                      : sayCount(
-                          'screens.reencodeDialog.everythingShownChosenElsewhere',
-                          shown.length,
-                          {
-                            chosenElsewhere: chosenElsewhere.toString(),
-                          },
-                        )
+                      ? t('screens.reencodeDialog.everythingShown', { count: shown.length })
+                      : t('screens.reencodeDialog.everythingShownChosenElsewhere', {
+                          chosenElsewhere: chosenElsewhere.toString(),
+                          count: shown.length,
+                        })
                   }
                   checked={allShownChosen}
                   indeterminate={someShownChosen && !allShownChosen}
@@ -340,7 +334,7 @@ const ReencodeDialog = ({
 
                   {groups.length === 0 ? (
                     <li className="px-2 py-3 text-sm text-muted">
-                      {say('common.nothingMatchesThat')}
+                      {t('common.nothingMatchesThat')}
                     </li>
                   ) : null}
                 </ul>
@@ -349,10 +343,10 @@ const ReencodeDialog = ({
           </fieldset>
 
           <fieldset className="flex flex-col gap-3">
-            <legend className={SECTION}>{say('screens.reencodeDialog.whatToDoWithThem')}</legend>
+            <legend className={SECTION}>{t('screens.reencodeDialog.whatToDoWithThem')}</legend>
 
             <ToggleGroup
-              label={say('screens.reencodeDialog.whatToDoWithTheEncode')}
+              label={t('screens.reencodeDialog.whatToDoWithTheEncode')}
               size="sm"
               value={mode}
               onValueChange={(id) => {
@@ -375,7 +369,7 @@ const ReencodeDialog = ({
             {mode === 'audioOnly' ? null : (
               <div className="flex flex-col gap-2 rounded-lg border border-line bg-wash px-3 py-2">
                 <Choice
-                  label={say('common.quality')}
+                  label={t('common.quality')}
                   value={quality}
                   options={QUALITY_STEPS.map((step) => ({ id: step.id, label: step.label }))}
                   onSelect={(id) => {
@@ -384,7 +378,7 @@ const ReencodeDialog = ({
                 />
 
                 <Choice
-                  label={say('screens.reencodeDialog.codec')}
+                  label={t('screens.reencodeDialog.codec')}
                   value={videoCodec}
                   options={REENCODE_CODECS.map((codec) => ({
                     id: codec,
@@ -407,7 +401,7 @@ const ReencodeDialog = ({
             {mode === 'keep' ? (
               <div className="flex flex-col gap-2 rounded-lg border border-line bg-wash px-3 py-2">
                 <Choice
-                  label={say('screens.adminArea.preTranscodingCard.container')}
+                  label={t('screens.adminArea.preTranscodingCard.container')}
                   value={container ?? AS_IT_WAS}
                   options={CONTAINER_CHOICES}
                   onSelect={(id) => {
@@ -416,7 +410,7 @@ const ReencodeDialog = ({
                 />
 
                 <Choice
-                  label={say('screens.reencodeDialog.whereItIsKept')}
+                  label={t('screens.reencodeDialog.whereItIsKept')}
                   value={placement}
                   options={PLACEMENT_CHOICES}
                   onSelect={(id) => {
@@ -425,13 +419,13 @@ const ReencodeDialog = ({
                 />
 
                 <Field
-                  label={say('screens.adminArea.preTranscodingCard.bitrateCeiling')}
-                  description={say(
+                  label={t('screens.adminArea.preTranscodingCard.bitrateCeiling')}
+                  description={t(
                     'screens.adminArea.preTranscodingCard.inKilobitsASecondLeaveEmpty',
                   )}
                   error={
                     ceilingRead.kind === 'invalid'
-                      ? say('screens.adminArea.preTranscodingCard.aWholeNumberFrom100')
+                      ? t('screens.adminArea.preTranscodingCard.aWholeNumberFrom100')
                       : undefined
                   }
                 >
@@ -439,7 +433,7 @@ const ReencodeDialog = ({
                     size="sm"
                     type="number"
                     min={100}
-                    placeholder={say('common.noBitrateCeiling')}
+                    placeholder={t('common.noBitrateCeiling')}
                     value={ceiling}
                     onValueChange={setCeiling}
                   />
@@ -450,8 +444,8 @@ const ReencodeDialog = ({
             {mode === 'audioOnly' ? null : (
               <Switch
                 look="row"
-                label={say('screens.reencodeDialog.compressTheLosslessAudioToo')}
-                description={say('screens.reencodeDialog.aTrueHDOrDTSHDTrack')}
+                label={t('screens.reencodeDialog.compressTheLosslessAudioToo')}
+                description={t('screens.reencodeDialog.aTrueHDOrDTSHDTrack')}
                 checked={compressesAudio}
                 onCheckedChange={setCompressesAudio}
               />
@@ -460,7 +454,7 @@ const ReencodeDialog = ({
 
           {estimate === null || ids.length === 0 ? null : (
             <fieldset className="flex flex-col gap-3">
-              <legend className={SECTION}>{say('screens.reencodeDialog.whatThatCosts')}</legend>
+              <legend className={SECTION}>{t('screens.reencodeDialog.whatThatCosts')}</legend>
 
               <div className="flex flex-col gap-1 rounded-lg border border-line bg-wash p-3">
                 <span className="text-sm text-text">
@@ -476,15 +470,15 @@ const ReencodeDialog = ({
                 <span className="font-body text-xs text-muted">
                   {estimate.freeBytes === null
                     ? estimate.committedBytes === 0
-                      ? say('screens.reencodeDialog.freeSpaceCouldNotBeRead')
-                      : say('screens.reencodeDialog.freeSpaceCouldNotBeReadAndCommitted', {
+                      ? t('screens.reencodeDialog.freeSpaceCouldNotBeRead')
+                      : t('screens.reencodeDialog.freeSpaceCouldNotBeReadAndCommitted', {
                           committed: formatBytes(estimate.committedBytes),
                         })
                     : estimate.committedBytes === 0
-                      ? say('screens.reencodeDialog.freeBytesFree', {
+                      ? t('screens.reencodeDialog.freeBytesFree', {
                           free: formatBytes(estimate.freeBytes),
                         })
-                      : say('screens.reencodeDialog.freeBytesFreeAndCommitted', {
+                      : t('screens.reencodeDialog.freeBytesFreeAndCommitted', {
                           free: formatBytes(estimate.freeBytes),
                           committed: formatBytes(estimate.committedBytes),
                         })}
@@ -492,18 +486,18 @@ const ReencodeDialog = ({
               </div>
 
               {room === 'willNotFit' ? (
-                <Alert title={say('screens.reencodeDialog.thereIsNotEnoughRoom')} tone="error">
-                  {say('screens.reencodeDialog.fillingAMediaServerDiskTakes')}
+                <Alert title={t('screens.reencodeDialog.thereIsNotEnoughRoom')} tone="error">
+                  {t('screens.reencodeDialog.fillingAMediaServerDiskTakes')}
                 </Alert>
               ) : room === 'tight' ? (
-                <Alert title={say('screens.reencodeDialog.thisWouldUseMostOfWhat')} tone="warning">
-                  {say('screens.reencodeDialog.everyEncodeWaitingToBeJudged')}
+                <Alert title={t('screens.reencodeDialog.thisWouldUseMostOfWhat')} tone="warning">
+                  {t('screens.reencodeDialog.everyEncodeWaitingToBeJudged')}
                 </Alert>
               ) : null}
 
               {isFull ? (
-                <Alert title={say('screens.reencodeDialog.theQueueIsPaused')} tone="warning">
-                  {say('screens.reencodeDialog.awaitingReviewEncodesAreAlreadyWaitingTo', {
+                <Alert title={t('screens.reencodeDialog.theQueueIsPaused')} tone="warning">
+                  {t('screens.reencodeDialog.awaitingReviewEncodesAreAlreadyWaitingTo', {
                     awaitingReview: estimate.awaitingReview.toString(),
                   })}
                 </Alert>
@@ -511,11 +505,11 @@ const ReencodeDialog = ({
 
               {refusedCount === 0 ? null : (
                 <Alert
-                  title={say('screens.reencodeDialog.refusedCountOfTheseWillBeTurned', {
+                  title={t('screens.reencodeDialog.refusedCountOfTheseWillBeTurned', {
                     refusedCount: refusedCount.toString(),
                   })}
                 >
-                  {say('screens.reencodeDialog.theReasonIsWrittenUnderEach')}
+                  {t('screens.reencodeDialog.theReasonIsWrittenUnderEach')}
                 </Alert>
               )}
             </fieldset>
@@ -524,16 +518,16 @@ const ReencodeDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
           label:
             acceptedCount <= 0
-              ? say('screens.reencodeDialog.chooseSomethingFirst')
+              ? t('screens.reencodeDialog.chooseSomethingFirst')
               : mode === 'keep'
-                ? say('screens.reencodeDialog.keepAcceptedCountAlongside', {
+                ? t('screens.reencodeDialog.keepAcceptedCountAlongside', {
                     acceptedCount: acceptedCount.toString(),
                   })
-                : sayCount('screens.reencodeDialog.count.reEncode', acceptedCount),
+                : t('screens.reencodeDialog.count.reEncode', { count: acceptedCount }),
           loading: isWeighing || isStarting,
           disabled: acceptedCount <= 0 || room === 'willNotFit' || ceilingRead.kind === 'invalid',
           onChoose: () => {
@@ -557,10 +551,10 @@ const ReencodeDialog = ({
         }}
         destructive
         busy={isStarting}
-        dismissLabel={say('common.cancel')}
-        title={sayCount('screens.reencodeDialog.reEncodeCountFiles', acceptedCount)}
-        detail={say('screens.reencodeDialog.eachOriginalIsKeptUntilYou')}
-        confirmLabel={say('common.addToQueue')}
+        dismissLabel={t('common.cancel')}
+        title={t('screens.reencodeDialog.reEncodeCountFiles', { count: acceptedCount })}
+        detail={t('screens.reencodeDialog.eachOriginalIsKeptUntilYou')}
+        confirmLabel={t('common.addToQueue')}
         onConfirm={() => {
           void start();
         }}

@@ -11,7 +11,7 @@ import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
 import type { DownloadResumable } from 'expo-file-system/legacy';
 import type { ListeningFiles } from '@ValenceClient/platform/Platform.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FOLDER = `${documentDirectory ?? ''}listening/`;
 
@@ -112,7 +112,7 @@ const thePhonesListeningFiles = (): ListeningFiles => {
         return {
           bytes: 0,
           isComplete: false,
-          failure: say('phone.platform.thePhonesHeldFiles.theFileCouldNotBeFetched'),
+          failure: t('phone.platform.thePhonesHeldFiles.theFileCouldNotBeFetched'),
         };
       }
 
@@ -123,7 +123,7 @@ const thePhonesListeningFiles = (): ListeningFiles => {
         : {
             bytes: 0,
             isComplete: false,
-            failure: say('phone.platform.thePhonesHeldFiles.theFileArrivedIncomplete'),
+            failure: t('phone.platform.thePhonesHeldFiles.theFileArrivedIncomplete'),
           };
     },
 

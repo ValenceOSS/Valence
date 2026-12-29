@@ -2,7 +2,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { partsOfDownload } from '@ValenceTv/requests/partsOfDownload';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { DownloadPanelProps } from './DownloadPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const BAR_HEIGHT = 10;
@@ -21,9 +21,9 @@ const DownloadPanel = ({ label, progress }: DownloadPanelProps) => {
   const { percent, arrived, speed, left } = partsOfDownload(progress);
   const done = Math.min(Math.max(progress.progress, 0), 1);
   const facts = [
-    { name: say('common.downloaded'), value: arrived },
-    { name: say('common.speed'), value: speed },
-    { name: say('common.timeLeft'), value: left },
+    { name: t('common.downloaded'), value: arrived },
+    { name: t('common.speed'), value: speed },
+    { name: t('common.timeLeft'), value: left },
   ].filter((fact) => fact.value !== null);
 
   return (

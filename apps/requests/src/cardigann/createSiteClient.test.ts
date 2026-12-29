@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import iconv from 'iconv-lite';
 import { describe, expect, it, vi } from 'vitest';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
@@ -472,7 +472,7 @@ describe('createSiteClient', () => {
       await client.send(aGet('https://x.example/s'), { ...OPTIONS, session: aSession() });
 
       solver.fetch.mockRejectedValueOnce(
-        new IndexerFailure(sayVerbatim('The site’s browser check blocked the request')),
+        new IndexerFailure(verbatimMessage('The site’s browser check blocked the request')),
       );
 
       await expect(

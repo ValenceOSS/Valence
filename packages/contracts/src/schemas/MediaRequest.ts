@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import { ProblemCodeFieldSchema } from './ProblemCode';
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
@@ -15,7 +16,6 @@ import {
   CourOrderSchema,
 } from './Anime';
 import { PlaylistMissingSongSchema } from './Playlist';
-import { say } from '@ValenceI18n/say';
 
 const MEDIA_REQUEST_KINDS = [
   'film',
@@ -255,7 +255,7 @@ const needsItsId = (
       context.addIssue({
         code: 'custom',
         path: ['seriesAsin'],
-        message: say('contracts.schemas.mediaRequest.aBookSeriesIsAskedForBy'),
+        message: t('contracts.schemas.mediaRequest.aBookSeriesIsAskedForBy'),
       });
     }
 
@@ -275,10 +275,10 @@ const needsItsId = (
       code: 'custom',
       path: [isBook ? 'openLibraryId' : isMusic ? 'musicBrainzId' : 'tmdbId'],
       message: isBook
-        ? say('contracts.schemas.mediaRequest.aBookIsAskedForBy')
+        ? t('contracts.schemas.mediaRequest.aBookIsAskedForBy')
         : isMusic
-          ? say('contracts.schemas.mediaRequest.musicIsAskedForByIts')
-          : say('contracts.schemas.mediaRequest.aFilmOrSeriesIsAsked'),
+          ? t('contracts.schemas.mediaRequest.musicIsAskedForByIts')
+          : t('contracts.schemas.mediaRequest.aFilmOrSeriesIsAsked'),
     });
   }
 };
@@ -349,7 +349,7 @@ const RequestItemSchema = z.object({
   title: z.string(),
   airDate: CalendarDateSchema.nullable(),
   state: RequestItemStateSchema,
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   releaseTitle: z.string().nullable(),
   downloadId: z.string().uuid().nullable(),
@@ -389,10 +389,10 @@ const MediaRequestSchema = z.object({
   profileName: z.string().nullish(),
   isPickedByHand: z.boolean(),
   state: MediaRequestStateSchema,
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   approval: RequestApprovalSchema,
-  refusedBecause: SaidSchema.nullable(),
+  refusedBecause: MessageSchema.nullable(),
   requestedBy: RequesterSchema,
   alsoAskedBy: z.array(RequesterSchema).default([]),
   origin: RequestOriginSchema.default('asked'),
@@ -458,7 +458,7 @@ const MediaRequestDecisionSchema = z.object({
 
 const MediaRequestDecidedSchema = z.object({
   decided: z.array(MediaRequestSchema),
-  refused: z.array(z.object({ id: z.string().uuid(), problem: SaidSchema })),
+  refused: z.array(z.object({ id: z.string().uuid(), problem: MessageSchema })),
 });
 
 const BlockedReleaseSchema = z.object({
@@ -466,7 +466,7 @@ const BlockedReleaseSchema = z.object({
   requestId: z.string().uuid(),
   title: z.string(),
   indexerId: z.string().nullable(),
-  reason: SaidSchema,
+  reason: MessageSchema,
   at: z.string().datetime(),
 });
 
@@ -566,7 +566,7 @@ const MusicCatalogueHitSchema = z.object({
 const RequestLogEntrySchema = z.object({
   id: z.number().int().positive(),
   at: z.string().datetime(),
-  message: SaidSchema,
+  message: MessageSchema,
   problemCode: ProblemCodeFieldSchema,
 });
 

@@ -1,7 +1,7 @@
 import { Picker, Section, Text, Toggle } from '@expo/ui/swift-ui';
 import { pickerStyle, tag } from '@expo/ui/swift-ui/modifiers';
 import type { APageSettingsProps } from './APageSettings.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SURROUNDS = ['edge', 'black', 'grey', 'white'] as const;
 
@@ -37,8 +37,8 @@ const APageSettings = ({
   <>
     {onRightToLeft === undefined ? null : (
       <Section
-        title={say('common.readingDirection')}
-        footer={<Text>{say('phone.aReader.aReaderSheet.mangaIsUsuallyReadRightTo')}</Text>}
+        title={t('common.readingDirection')}
+        footer={<Text>{t('phone.aReader.aReaderSheet.mangaIsUsuallyReadRightTo')}</Text>}
       >
         <Picker
           selection={isRightToLeft ? 'rightToLeft' : 'leftToRight'}
@@ -47,19 +47,19 @@ const APageSettings = ({
           }}
           modifiers={[pickerStyle('segmented')]}
         >
-          <Text modifiers={[tag('leftToRight')]}>{say('common.leftToRight')}</Text>
-          <Text modifiers={[tag('rightToLeft')]}>{say('common.rightToLeft')}</Text>
+          <Text modifiers={[tag('leftToRight')]}>{t('common.leftToRight')}</Text>
+          <Text modifiers={[tag('rightToLeft')]}>{t('common.rightToLeft')}</Text>
         </Picker>
       </Section>
     )}
 
     <Section
-      title={say('phone.aReader.aReaderSheet.pagesAtOnce')}
+      title={t('phone.aReader.aReaderSheet.pagesAtOnce')}
       footer={
         <Text>
           {layout === null
-            ? say('phone.aReader.aReaderSheet.openThePhoneOutToRead')
-            : say('phone.aReader.aReaderSheet.twoPagesAtOnceTurnsThe')}
+            ? t('phone.aReader.aReaderSheet.openThePhoneOutToRead')
+            : t('phone.aReader.aReaderSheet.twoPagesAtOnceTurnsThe')}
         </Text>
       }
     >
@@ -71,16 +71,16 @@ const APageSettings = ({
           }}
           modifiers={[pickerStyle('segmented')]}
         >
-          <Text modifiers={[tag('one')]}>{say('phone.aReader.aReaderSheet.onePage')}</Text>
-          <Text modifiers={[tag('two')]}>{say('phone.aReader.aReaderSheet.twoPages')}</Text>
+          <Text modifiers={[tag('one')]}>{t('phone.aReader.aReaderSheet.onePage')}</Text>
+          <Text modifiers={[tag('two')]}>{t('phone.aReader.aReaderSheet.twoPages')}</Text>
         </Picker>
       )}
-      <Toggle label={say('common.coverOnItsOwn')} isOn={isCoverAlone} onIsOnChange={onCoverAlone} />
+      <Toggle label={t('common.coverOnItsOwn')} isOn={isCoverAlone} onIsOnChange={onCoverAlone} />
     </Section>
 
     <Section
-      title={say('phone.aReader.aReaderSheet.aroundThePage')}
-      footer={<Text>{say('phone.aReader.aReaderSheet.autoTakesTheColourOfEach')}</Text>}
+      title={t('phone.aReader.aReaderSheet.aroundThePage')}
+      footer={<Text>{t('phone.aReader.aReaderSheet.autoTakesTheColourOfEach')}</Text>}
     >
       <Picker
         selection={surround}
@@ -93,19 +93,19 @@ const APageSettings = ({
         }}
         modifiers={[pickerStyle('segmented')]}
       >
-        <Text modifiers={[tag('edge')]}>{say('common.auto')}</Text>
-        <Text modifiers={[tag('black')]}>{say('common.black')}</Text>
-        <Text modifiers={[tag('grey')]}>{say('common.grey')}</Text>
-        <Text modifiers={[tag('white')]}>{say('common.white')}</Text>
+        <Text modifiers={[tag('edge')]}>{t('common.auto')}</Text>
+        <Text modifiers={[tag('black')]}>{t('common.black')}</Text>
+        <Text modifiers={[tag('grey')]}>{t('common.grey')}</Text>
+        <Text modifiers={[tag('white')]}>{t('common.white')}</Text>
       </Picker>
     </Section>
 
     <Section
-      title={say('phone.aReader.aReaderSheet.turningPages')}
-      footer={<Text>{say('phone.aReader.aReaderSheet.aTapInTheMiddleAlways')}</Text>}
+      title={t('phone.aReader.aReaderSheet.turningPages')}
+      footer={<Text>{t('phone.aReader.aReaderSheet.aTapInTheMiddleAlways')}</Text>}
     >
       <Toggle
-        label={say('phone.aReader.aReaderSheet.tapTheSidesToTurn')}
+        label={t('phone.aReader.aReaderSheet.tapTheSidesToTurn')}
         isOn={isTapToTurn}
         onIsOnChange={onTapToTurn}
       />

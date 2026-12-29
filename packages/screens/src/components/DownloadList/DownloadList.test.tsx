@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor } from '@testing-library/react';
 import { z } from 'zod';
 import userEvent from '@testing-library/user-event';
@@ -40,7 +40,7 @@ const FAILED = {
   ...READY,
   id: '00000000-0000-4000-8000-000000000004',
   state: 'failed',
-  failure: sayVerbatim('Couldn’t connect to the media service.'),
+  failure: verbatimMessage('Couldn’t connect to the media service.'),
 };
 
 const RequestSchema = z.object({ method: z.string().optional() });

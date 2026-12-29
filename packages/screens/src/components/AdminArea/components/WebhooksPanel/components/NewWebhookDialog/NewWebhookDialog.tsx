@@ -16,7 +16,7 @@ import { DEFAULT_WEBHOOK_FILTERS, WEBHOOK_PRESETS } from '@ValenceContracts/sche
 import { WEBHOOK_SERVICE_NAMES } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/WEBHOOK_SERVICE_NAMES';
 import { webhookAddressProblem } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/webhookAddressProblem';
 import { webhookNameProblem } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/webhookNameProblem';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { WebhookPreset } from '@ValenceContracts/schemas/Webhook';
 import type { NewWebhookDialogProps } from './NewWebhookDialog.types';
 
@@ -49,15 +49,15 @@ const NewWebhookDialog = ({ isOpen, onClose, onCreate }: NewWebhookDialogProps) 
   };
 
   return (
-    <Dialog label={say('common.createWebhook')} isOpen={isOpen} onClose={close}>
-      <DialogTitle title={say('common.createWebhook')}>
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={close}>
+    <Dialog label={t('common.createWebhook')} isOpen={isOpen} onClose={close}>
+      <DialogTitle title={t('common.createWebhook')}>
+        <Button isIconOnly variant="ghost" label={t('common.close')} size="sm" onClick={close}>
           <Icon of={XIcon} size={16} />
         </Button>
       </DialogTitle>
 
       <Form
-        label={say('common.createWebhook')}
+        label={t('common.createWebhook')}
         isDialog
         onSubmit={(event) => {
           event.preventDefault();
@@ -92,7 +92,7 @@ const NewWebhookDialog = ({ isOpen, onClose, onCreate }: NewWebhookDialogProps) 
         <DialogContent>
           <div className="flex flex-col gap-4">
             <SelectField
-              label={say('screens.adminArea.bucketDialog.service')}
+              label={t('screens.adminArea.bucketDialog.service')}
               options={WEBHOOK_PRESETS.filter((one) => one !== 'custom').map((one) => ({
                 id: one,
                 label: WEBHOOK_SERVICE_NAMES[one],
@@ -107,26 +107,26 @@ const NewWebhookDialog = ({ isOpen, onClose, onCreate }: NewWebhookDialogProps) 
               }}
             />
             <TextField
-              label={say('common.address')}
+              label={t('common.address')}
               type="url"
               value={url}
               onValueChange={setUrl}
               {...(addressProblem === null ? {} : { error: addressProblem })}
             />
             <TextField
-              label={say('common.name')}
+              label={t('common.name')}
               value={name}
               onValueChange={setName}
-              description={say('screens.adminArea.newWebhookDialog.leftEmptyItsNamedAfterThe')}
+              description={t('screens.adminArea.newWebhookDialog.leftEmptyItsNamedAfterThe')}
               {...(nameProblem === null ? {} : { error: nameProblem })}
             />
             <SettingList>
               <SettingRow
-                title={say('screens.adminArea.webhooksPanel.localNetwork')}
-                description={say('screens.adminArea.webhooksPanel.localNetworkDescription')}
+                title={t('screens.adminArea.webhooksPanel.localNetwork')}
+                description={t('screens.adminArea.webhooksPanel.localNetworkDescription')}
               >
                 <Switch
-                  label={say('screens.adminArea.webhooksPanel.localNetwork')}
+                  label={t('screens.adminArea.webhooksPanel.localNetwork')}
                   isLabelHidden
                   isOn={reachesLocalNetwork}
                   onToggle={() => {
@@ -136,7 +136,7 @@ const NewWebhookDialog = ({ isOpen, onClose, onCreate }: NewWebhookDialogProps) 
               </SettingRow>
             </SettingList>
             <p className="text-xs text-text-muted">
-              {say('screens.adminArea.newWebhookDialog.itStartsBySendingFailedJobs')}
+              {t('screens.adminArea.newWebhookDialog.itStartsBySendingFailedJobs')}
             </p>
             {problem === null ? null : (
               <p role="alert" className="text-sm text-danger">
@@ -148,7 +148,7 @@ const NewWebhookDialog = ({ isOpen, onClose, onCreate }: NewWebhookDialogProps) 
 
         <DialogFooter
           dismiss={{ onChoose: close }}
-          confirm={{ label: say('common.create'), isSubmit: true, isLoading: isSaving }}
+          confirm={{ label: t('common.create'), isSubmit: true, isLoading: isSaving }}
         />
       </Form>
     </Dialog>

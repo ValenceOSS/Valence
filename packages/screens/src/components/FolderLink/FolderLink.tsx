@@ -1,7 +1,7 @@
 import { FolderOpen as FolderOpenIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import type { FolderLinkProps } from './FolderLink.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A path on the server's disk, written small beneath whatever it belongs to, that opens its folder
@@ -16,7 +16,7 @@ const FolderLink = ({ shown, folder, onOpen }: FolderLinkProps) => (
     variant="plain"
     morph={false}
     className="max-w-full min-w-0 justify-start gap-1 underline-offset-4 [--fs:12px] pointer-fine:hover:underline"
-    aria-label={say('screens.folderLink.openFolderInFiles', { folder })}
+    aria-label={t('screens.folderLink.openFolderInFiles', { folder })}
     onClick={() => {
       onOpen(folder);
     }}

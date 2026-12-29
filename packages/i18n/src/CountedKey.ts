@@ -1,5 +1,9 @@
-import type { COUNTED_KEYS } from './COUNTED_KEYS';
+import type { StringKey } from './StringKey';
 
-type CountedKey = (typeof COUNTED_KEYS)[number];
+type CountedKey = StringKey extends infer Key
+  ? Key extends `${infer Base}.other`
+    ? Base
+    : never
+  : never;
 
 export type { CountedKey };

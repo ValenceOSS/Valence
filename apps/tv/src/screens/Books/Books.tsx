@@ -15,7 +15,7 @@ import { useHandOff } from '@ValenceTv/navigation/useHandOff';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { BooksProps } from './Books.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -159,7 +159,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
   if (books.length === 0) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('tv.books.thereAreNoAudiobooksHereYet')}</Text>
+        <Text style={styles.empty}>{t('tv.books.thereAreNoAudiobooksHereYet')}</Text>
       </View>
     );
   }
@@ -168,7 +168,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
     <View style={styles.page} onLayout={room.onLayout}>
       <View style={styles.hero}>
         <Text numberOfLines={1} style={styles.name}>
-          {shown?.title ?? say('common.books')}
+          {shown?.title ?? t('common.books')}
         </Text>
         {shown === null ? null : (
           <Text numberOfLines={1} style={styles.detail}>
@@ -190,7 +190,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
         >
           {partway.length === 0 ? null : (
             <BookShelf
-              title={say('common.continueListening')}
+              title={t('common.continueListening')}
               books={partway}
               onOpen={onOpen}
               onFocus={restOnShelf}
@@ -199,7 +199,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
 
           {series.length === 0 ? null : (
             <BookShelf
-              title={say('common.bookSeries')}
+              title={t('common.bookSeries')}
               books={series}
               onOpen={onOpen}
               onOpenSeries={onOpenSeries}
@@ -208,7 +208,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
           )}
 
           <View style={styles.every}>
-            <Text style={styles.title}>{say('tv.books.everyAudiobook')}</Text>
+            <Text style={styles.title}>{t('tv.books.everyAudiobook')}</Text>
 
             <FocusGuide isRemembering={rowsRememberTheirPlace} style={styles.grid}>
               {books.slice(0, rowsDrawn * ACROSS).map((book, at) => (

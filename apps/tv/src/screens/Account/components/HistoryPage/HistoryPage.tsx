@@ -10,7 +10,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 import type { HistoryPageProps } from './HistoryPage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What the profile watching has watched lately, as a page of its account: a row of what it
@@ -29,19 +29,19 @@ const HistoryPage = ({ onOpen, onHistory, onTop, onBelow, isReady }: HistoryPage
 
   if (history.isSuccess && !hasHistory) {
     return (
-      <AccountPane title={say('common.history')}>
-        <Text style={styles.nothing}>{say('tv.watchHistory.whatYouWatchShowsUpHere')}</Text>
+      <AccountPane title={t('common.history')}>
+        <Text style={styles.nothing}>{t('tv.watchHistory.whatYouWatchShowsUpHere')}</Text>
       </AccountPane>
     );
   }
 
   return (
-    <AccountPane title={say('common.history')}>
+    <AccountPane title={t('common.history')}>
       <YourHistory onOpen={onOpen} onFocus={onTop} isReady={isReady} />
 
       <SettingGroup>
         <SettingRow
-          label={say('common.watchHistory')}
+          label={t('common.watchHistory')}
           icon={History}
           opensAList
           onFocus={hasHistory ? onBelow : onTop}

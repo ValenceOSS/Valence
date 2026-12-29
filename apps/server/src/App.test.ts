@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { createApp } from './App';
 import { createMemoryAuth } from './auth/createMemoryAuth';
@@ -192,7 +192,7 @@ describe('what the server says it is working on', () => {
         jobId: 'job-1',
         kind: 'library.scan',
         subject: 'library-1',
-        progress: { phase: sayVerbatim('probing'), processed: 3, total: 10, item: 'Arrival' },
+        progress: { phase: verbatimMessage('probing'), processed: 3, total: 10, item: 'Arrival' },
         isPaused: false,
       },
     ]);
@@ -546,7 +546,7 @@ describe('job history and load history endpoints', () => {
             id: 'issue-1',
             jobRunId,
             path: '/media/a.mkv',
-            reason: sayVerbatim('ffmpeg failed'),
+            reason: verbatimMessage('ffmpeg failed'),
             atMs: 1,
           },
         ]),

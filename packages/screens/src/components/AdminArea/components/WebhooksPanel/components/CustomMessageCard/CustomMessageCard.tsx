@@ -16,31 +16,30 @@ import { describeTemplateProblem } from './describeTemplateProblem';
 import { pathsOf } from './pathsOf';
 import type { WebhookEvent } from '@ValenceContracts/schemas/Webhook';
 import type { CustomMessageCardProps } from './CustomMessageCard.types';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const HIDDEN = '••••••••';
 
 const MESSAGE_VARIABLES = [
-  { path: 'title', about: say('screens.adminArea.customMessageCard.aHeadlineForTheEvent') },
-  { path: 'summary', about: say('screens.adminArea.customMessageCard.oneLineSayingWhatHappened') },
-  { path: 'body', about: say('screens.adminArea.customMessageCard.moreDetailWhereThereIsAny') },
-  { path: 'poster', about: say('screens.adminArea.customMessageCard.aPosterOrCoverAddress') },
-  { path: 'link', about: say('screens.adminArea.customMessageCard.whereToSeeItInValence') },
-  { path: 'urgent', about: say('screens.adminArea.customMessageCard.trueWhenItNeedsLookingAt') },
+  { path: 'title', about: t('screens.adminArea.customMessageCard.aHeadlineForTheEvent') },
+  { path: 'summary', about: t('screens.adminArea.customMessageCard.oneLineSayingWhatHappened') },
+  { path: 'body', about: t('screens.adminArea.customMessageCard.moreDetailWhereThereIsAny') },
+  { path: 'poster', about: t('screens.adminArea.customMessageCard.aPosterOrCoverAddress') },
+  { path: 'link', about: t('screens.adminArea.customMessageCard.whereToSeeItInValence') },
+  { path: 'urgent', about: t('screens.adminArea.customMessageCard.trueWhenItNeedsLookingAt') },
 ];
 
 const EVENT_VARIABLES = [
-  { path: 'event', about: say('screens.adminArea.customMessageCard.theEventsNameLikeJobFailed') },
-  { path: 'eventLabel', about: say('screens.adminArea.customMessageCard.itsNameInWords') },
+  { path: 'event', about: t('screens.adminArea.customMessageCard.theEventsNameLikeJobFailed') },
+  { path: 'eventLabel', about: t('screens.adminArea.customMessageCard.itsNameInWords') },
   {
     path: 'tone',
-    about: say('screens.adminArea.customMessageCard.failureAttentionArrivalViewingOrQuiet'),
+    about: t('screens.adminArea.customMessageCard.failureAttentionArrivalViewingOrQuiet'),
   },
-  { path: 'occurredAt', about: say('screens.adminArea.customMessageCard.whenAsAnISODate') },
-  { path: 'id', about: say('screens.adminArea.customMessageCard.aUniqueIdForTheDelivery') },
-  { path: 'server.name', about: say('screens.adminArea.customMessageCard.thisServersName') },
-  { path: 'server.url', about: say('screens.adminArea.customMessageCard.thisServersAddress') },
+  { path: 'occurredAt', about: t('screens.adminArea.customMessageCard.whenAsAnISODate') },
+  { path: 'id', about: t('screens.adminArea.customMessageCard.aUniqueIdForTheDelivery') },
+  { path: 'server.name', about: t('screens.adminArea.customMessageCard.thisServersName') },
+  { path: 'server.url', about: t('screens.adminArea.customMessageCard.thisServersAddress') },
 ];
 
 const SAMPLED: readonly WebhookEvent[] = WEBHOOK_EVENTS.filter(
@@ -107,7 +106,7 @@ const CustomMessageCard = ({ setup, subscribed, url, onSave }: CustomMessageCard
 
   return (
     <PanelCard
-      title={say('screens.adminArea.sessionCard.message')}
+      title={t('screens.adminArea.sessionCard.message')}
       isFlush
       actions={
         <span className="flex items-center gap-2">
@@ -119,7 +118,7 @@ const CustomMessageCard = ({ setup, subscribed, url, onSave }: CustomMessageCard
               setEdited(fallback);
             }}
           >
-            {say('screens.adminArea.customMessageCard.resetToDefault')}
+            {t('screens.adminArea.customMessageCard.resetToDefault')}
           </Button>
           {isChanged ? (
             <Button
@@ -140,7 +139,7 @@ const CustomMessageCard = ({ setup, subscribed, url, onSave }: CustomMessageCard
                   });
               }}
             >
-              {say('common.save')}
+              {t('common.save')}
             </Button>
           ) : null}
         </span>
@@ -164,15 +163,15 @@ const CustomMessageCard = ({ setup, subscribed, url, onSave }: CustomMessageCard
               </Button>
             ))}
             <ActionMenu
-              label={say('screens.adminArea.customMessageCard.morePlaceholders')}
+              label={t('screens.adminArea.customMessageCard.morePlaceholders')}
               look="labelled"
               size="sm"
               trigger={
-                <span className="text-xs">{say('screens.adminArea.customMessageCard.more')}</span>
+                <span className="text-xs">{t('screens.adminArea.customMessageCard.more')}</span>
               }
               groups={[
                 {
-                  name: say('screens.adminArea.customMessageCard.theEvent'),
+                  name: t('screens.adminArea.customMessageCard.theEvent'),
                   items: EVENT_VARIABLES.map((one) => ({
                     id: one.path,
                     label: one.path,
@@ -183,13 +182,13 @@ const CustomMessageCard = ({ setup, subscribed, url, onSave }: CustomMessageCard
                   })),
                 },
                 {
-                  name: say('screens.adminArea.customMessageCard.eventsData', {
+                  name: t('screens.adminArea.customMessageCard.eventsData', {
                     event: WEBHOOK_EVENT_LABELS[previewing],
                   }),
                   items: dataPaths.map((one) => ({
                     id: one.path,
                     label: one.path,
-                    detail: say('screens.adminArea.customMessageCard.forExample', {
+                    detail: t('screens.adminArea.customMessageCard.forExample', {
                       example: one.example,
                     }),
                     onChoose: () => {
@@ -202,7 +201,7 @@ const CustomMessageCard = ({ setup, subscribed, url, onSave }: CustomMessageCard
           </div>
 
           <TextField
-            label={say('screens.adminArea.customMessageCard.template')}
+            label={t('screens.adminArea.customMessageCard.template')}
             isLabelHidden
             rows={15}
             isCode
@@ -216,20 +215,20 @@ const CustomMessageCard = ({ setup, subscribed, url, onSave }: CustomMessageCard
 
           <p className="text-xs leading-relaxed text-text-muted">
             {setup.format === 'text'
-              ? say('screens.adminArea.customMessageCard.placeholdersAreSwappedInAsThey')
+              ? t('screens.adminArea.customMessageCard.placeholdersAreSwappedInAsThey')
               : setup.format === 'form'
-                ? say('screens.adminArea.customMessageCard.writeTheFieldsAsAJSON')
-                : say('screens.adminArea.customMessageCard.valuesAreEscapedSoTheyCant')}
+                ? t('screens.adminArea.customMessageCard.writeTheFieldsAsAJSON')
+                : t('screens.adminArea.customMessageCard.valuesAreEscapedSoTheyCant')}
           </p>
         </div>
 
         <div className="flex min-w-0 flex-col gap-3 border-t border-[var(--surface-line)] p-4 xl:border-t-0">
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-medium text-text-muted">
-              {say('screens.adminArea.mediaTitlePage.showInTheApp')}
+              {t('screens.adminArea.mediaTitlePage.showInTheApp')}
             </span>
             <SelectField
-              label={say('screens.adminArea.customMessageCard.eventToPreview')}
+              label={t('screens.adminArea.customMessageCard.eventToPreview')}
               isLabelHidden
               size="sm"
               className="w-56"
@@ -247,13 +246,10 @@ const CustomMessageCard = ({ setup, subscribed, url, onSave }: CustomMessageCard
 
           {rendered.unknown.length === 0 ? null : (
             <p className="text-xs text-warning">
-              {sayCount(
-                'screens.adminArea.customMessageCard.count.placeholdersLeftEmpty',
-                rendered.unknown.length,
-                {
-                  placeholders: rendered.unknown.map((path) => `{{${path}}}`).join(', '),
-                },
-              )}
+              {t('screens.adminArea.customMessageCard.count.placeholdersLeftEmpty', {
+                placeholders: rendered.unknown.map((path) => `{{${path}}}`).join(', '),
+                count: rendered.unknown.length,
+              })}
             </p>
           )}
 

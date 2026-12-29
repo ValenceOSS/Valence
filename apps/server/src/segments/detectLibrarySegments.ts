@@ -1,5 +1,5 @@
 import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { resolveSegments } from './SegmentProvider';
 import type { SegmentCandidate, SegmentProvider } from './SegmentProvider';
 import type { SegmentService } from './SegmentService';
@@ -32,7 +32,7 @@ type DetectLibrarySegmentsOptions = {
   markChaptersRead?: (mediaId: string) => Promise<void>;
   markComplete: (mediaId: string) => Promise<void>;
   markCreditsComplete?: (mediaId: string) => Promise<void>;
-  onProblem?: (provider: string, reason: Said) => void;
+  onProblem?: (provider: string, reason: Message) => void;
   onProgress?: (processed: number, total: number) => void;
   isCancelled?: () => boolean;
 };

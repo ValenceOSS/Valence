@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { createJobEventLog } from './createJobEventLog';
 import type { Logger } from './Logger';
@@ -85,7 +85,7 @@ describe('createJobEventLog', () => {
     for (const processed of [1, 5, 10, 11, 20, 22, 107]) {
       events.progress({
         jobId: 'j1',
-        phase: sayVerbatim('segments'),
+        phase: verbatimMessage('segments'),
         processed,
         total: 107,
         item: null,
@@ -107,14 +107,14 @@ describe('createJobEventLog', () => {
     said.length = 0;
     events.progress({
       jobId: 'j1',
-      phase: sayVerbatim('reading'),
+      phase: verbatimMessage('reading'),
       processed: 5,
       total: 10,
       item: null,
     });
     events.progress({
       jobId: 'j1',
-      phase: sayVerbatim('writing'),
+      phase: verbatimMessage('writing'),
       processed: 0,
       total: 10,
       item: null,
@@ -133,7 +133,7 @@ describe('createJobEventLog', () => {
     said.length = 0;
     events.progress({
       jobId: 'j1',
-      phase: sayVerbatim('previews'),
+      phase: verbatimMessage('previews'),
       processed: 1,
       total: 4,
       item: 'Dune (2021)',
@@ -148,7 +148,7 @@ describe('createJobEventLog', () => {
     events.started({ kind: KIND, jobId: 'j1', subject: null });
     events.progress({
       jobId: 'j1',
-      phase: sayVerbatim('segments'),
+      phase: verbatimMessage('segments'),
       processed: 1,
       total: 2,
       item: null,
@@ -190,7 +190,7 @@ describe('createJobEventLog', () => {
 
     events.started({ kind: KIND, jobId: 'j1', subject: null });
     later(2000);
-    events.finished({ kind: KIND, jobId: 'j1', reason: sayVerbatim('no such encoder') });
+    events.finished({ kind: KIND, jobId: 'j1', reason: verbatimMessage('no such encoder') });
 
     expect(said.at(-1)).toMatchObject({
       level: 'error',
@@ -211,7 +211,7 @@ describe('createJobEventLog', () => {
 
     events.progress({
       jobId: 'unseen',
-      phase: sayVerbatim('previews'),
+      phase: verbatimMessage('previews'),
       processed: 28,
       total: 107,
       item: null,
@@ -233,7 +233,13 @@ describe('createJobEventLog', () => {
     events.started({ kind: KIND, jobId: 'j1', subject: null });
     events.finished({ kind: KIND, jobId: 'j1', reason: null });
     said.length = 0;
-    events.progress({ jobId: 'j1', phase: sayVerbatim('x'), processed: 1, total: 2, item: null });
+    events.progress({
+      jobId: 'j1',
+      phase: verbatimMessage('x'),
+      processed: 1,
+      total: 2,
+      item: null,
+    });
 
     expect(said[0]?.message).toBe('A background job: x — 1 of 2');
   });
@@ -244,8 +250,20 @@ describe('createJobEventLog', () => {
     events.started({ kind: KIND, jobId: 'a', subject: null });
     events.started({ kind: 'library.scan', jobId: 'b', subject: null });
     said.length = 0;
-    events.progress({ jobId: 'a', phase: sayVerbatim('p'), processed: 5, total: 10, item: null });
-    events.progress({ jobId: 'b', phase: sayVerbatim('p'), processed: 1, total: 10, item: null });
+    events.progress({
+      jobId: 'a',
+      phase: verbatimMessage('p'),
+      processed: 5,
+      total: 10,
+      item: null,
+    });
+    events.progress({
+      jobId: 'b',
+      phase: verbatimMessage('p'),
+      processed: 1,
+      total: 10,
+      item: null,
+    });
 
     expect(said.map((line) => line.context?.jobId)).toStrictEqual(['a', 'b']);
   });
@@ -255,7 +273,13 @@ describe('createJobEventLog', () => {
 
     events.started({ kind: KIND, jobId: 'j1', subject: null });
     said.length = 0;
-    events.progress({ jobId: 'j1', phase: sayVerbatim('p'), processed: 0, total: 0, item: null });
+    events.progress({
+      jobId: 'j1',
+      phase: verbatimMessage('p'),
+      processed: 0,
+      total: 0,
+      item: null,
+    });
 
     expect(said).toHaveLength(1);
   });

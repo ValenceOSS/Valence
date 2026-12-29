@@ -8,7 +8,7 @@ import { EditorsArtwork } from '@ValenceScreens/components/EditorsArtwork/Editor
 import { CoverWaiting } from '@ValenceScreens/components/CoverWaiting/CoverWaiting';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { EditorsPlaylistViewProps } from './EditorsPlaylistView.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The page a playlist the catalogues' editors made opens on at once, its cover flown to the middle
@@ -63,7 +63,7 @@ const EditorsPlaylistView = ({ editorsId }: EditorsPlaylistViewProps) => {
   if (isLost) {
     return (
       <ErrorState
-        title={say('error.music.thatPlaylistCouldNotBeRead')}
+        title={t('error.music.thatPlaylistCouldNotBeRead')}
         tryingAgain={shelves.isFetching || opened.isFetching}
         onTryAgain={() => {
           void (playlist === null ? shelves.refetch() : opened.refetch());
@@ -79,7 +79,7 @@ const EditorsPlaylistView = ({ editorsId }: EditorsPlaylistViewProps) => {
           ? [`editors:${editorsId}`]
           : [`editors:${editorsId}`, `playlist:${playlistId}`]
       }
-      label={playlist?.title ?? say('common.loading')}
+      label={playlist?.title ?? t('common.loading')}
       cover={playlist === null ? undefined : <EditorsArtwork playlist={playlist} />}
     />
   );

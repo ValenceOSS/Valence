@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { createHmac } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { packPlugin } from '@ValenceSDK/package/packPlugin';
@@ -183,8 +183,8 @@ const build = (
 ) => {
   const catalogue: CatalogueClient = {
     read: () =>
-      Promise.resolve({ catalogue: null, problem: sayVerbatim('offline'), signedBy: null }),
-    fetchPackage: () => Promise.resolve({ problem: sayVerbatim('offline') }),
+      Promise.resolve({ catalogue: null, problem: verbatimMessage('offline'), signedBy: null }),
+    fetchPackage: () => Promise.resolve({ problem: verbatimMessage('offline') }),
   };
   const service = createPluginService({
     store: createMemoryPluginStore(),
@@ -965,8 +965,8 @@ describe('telling plugins what happened', () => {
       host: aPluginHostForTest(),
       catalogue: {
         read: () =>
-          Promise.resolve({ catalogue: null, problem: sayVerbatim('offline'), signedBy: null }),
-        fetchPackage: () => Promise.resolve({ problem: sayVerbatim('offline') }),
+          Promise.resolve({ catalogue: null, problem: verbatimMessage('offline'), signedBy: null }),
+        fetchPackage: () => Promise.resolve({ problem: verbatimMessage('offline') }),
       },
       keys: {},
       sealingKey: Buffer.alloc(32, 7),
@@ -1494,8 +1494,8 @@ describe('telling a plugin of its own changes', () => {
       host: aPluginHostForTest(),
       catalogue: {
         read: () =>
-          Promise.resolve({ catalogue: null, problem: sayVerbatim('offline'), signedBy: null }),
-        fetchPackage: () => Promise.resolve({ problem: sayVerbatim('offline') }),
+          Promise.resolve({ catalogue: null, problem: verbatimMessage('offline'), signedBy: null }),
+        fetchPackage: () => Promise.resolve({ problem: verbatimMessage('offline') }),
       },
       keys: {},
       sealingKey: Buffer.alloc(32, 7),
@@ -1572,8 +1572,8 @@ describe('rows on the home page', () => {
       host: aPluginHostForTest(),
       catalogue: {
         read: () =>
-          Promise.resolve({ catalogue: null, problem: sayVerbatim('offline'), signedBy: null }),
-        fetchPackage: () => Promise.resolve({ problem: sayVerbatim('offline') }),
+          Promise.resolve({ catalogue: null, problem: verbatimMessage('offline'), signedBy: null }),
+        fetchPackage: () => Promise.resolve({ problem: verbatimMessage('offline') }),
       },
       keys: {},
       sealingKey: Buffer.alloc(32, 7),
@@ -1691,8 +1691,8 @@ describe('queued jobs', () => {
       host: aPluginHostForTest(),
       catalogue: {
         read: () =>
-          Promise.resolve({ catalogue: null, problem: sayVerbatim('offline'), signedBy: null }),
-        fetchPackage: () => Promise.resolve({ problem: sayVerbatim('offline') }),
+          Promise.resolve({ catalogue: null, problem: verbatimMessage('offline'), signedBy: null }),
+        fetchPackage: () => Promise.resolve({ problem: verbatimMessage('offline') }),
       },
       keys: {},
       sealingKey: Buffer.alloc(32, 7),

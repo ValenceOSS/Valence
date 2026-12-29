@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LibraryReachSchema = z.object({
   id: z.string().uuid(),
@@ -53,10 +53,10 @@ type ExceptionHolder = z.infer<typeof ExceptionHolderSchema>;
  */
 const describeCeiling = (maximumAge: number | null): string =>
   maximumAge === null
-    ? say('common.noCeiling')
+    ? t('common.noCeiling')
     : maximumAge === 0
-      ? say('common.suitableForAll')
-      : say('contracts.schemas.libraryAccess.upToMaximumAge', { maximumAge: String(maximumAge) });
+      ? t('common.suitableForAll')
+      : t('contracts.schemas.libraryAccess.upToMaximumAge', { maximumAge: String(maximumAge) });
 
 /**
  * Whether an operator is about to take away the last library an account could reach.

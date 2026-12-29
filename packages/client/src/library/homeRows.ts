@@ -13,7 +13,7 @@ import { SEASON_ROW_TITLES } from '@ValenceClient/library/SEASON_ROW_TITLES';
 import type { Rail, RailOpens } from '@ValenceClient/library/groupIntoRails';
 import { railOpensOf } from '@ValenceClient/library/railOpensOf';
 import { RESUMING } from '@ValenceClient/library/groupIntoRails';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type HomeRowsInput = {
   resuming: MediaSummary[];
@@ -171,30 +171,30 @@ const homeRows = ({
   ]);
 
   return [
-    ...homeRow(RESUMING, say('common.continueWatching'), resuming, false, 1).map((rail) => ({
+    ...homeRow(RESUMING, t('common.continueWatching'), resuming, false, 1).map((rail) => ({
       ...rail,
       standsForShows: true,
     })),
-    ...homeRow('recent', say('common.recentlyAdded'), recent, true, 1),
+    ...homeRow('recent', t('common.recentlyAdded'), recent, true, 1),
     ...(seasonal === null
       ? []
       : leadingTo(
           homeRow(
             `seasonal:${seasonal.season}`,
-            say(SEASON_ROW_TITLES[seasonal.season]),
+            t(SEASON_ROW_TITLES[seasonal.season]),
             seasonal.items,
           ),
           { section: 'films', filters: `occasion:${seasonal.season}` },
         )),
-    ...homeRow('picked', say('client.library.homeRows.pickedForYou'), picked),
+    ...homeRow('picked', t('client.library.homeRows.pickedForYou'), picked),
     ...because.flatMap(({ watched, items }) =>
       homeRow(
         `because:${watched.seriesId ?? watched.mediaId}`,
-        say('client.library.homeRows.becauseYouWatchedTitle', { title: watched.title }),
+        t('client.library.homeRows.becauseYouWatchedTitle', { title: watched.title }),
         items,
       ),
     ),
-    ...homeRow('acclaimed', say('client.library.homeRows.criticallyAcclaimed'), acclaimed),
+    ...homeRow('acclaimed', t('client.library.homeRows.criticallyAcclaimed'), acclaimed),
     ...fromPlugins.flatMap(({ id, title, items }) => homeRow(id, title, items, true, 1)),
     ...categories,
     ...comeRoundAgain(categories, again),

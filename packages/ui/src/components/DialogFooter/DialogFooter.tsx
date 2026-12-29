@@ -1,7 +1,7 @@
 import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
 import type { DialogFooterProps } from './DialogFooter.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The foot of a dialog, holding the buttons that answer it. Pinned rather than scrolled, so the way
@@ -81,7 +81,7 @@ const DialogFooter = ({ children, lead, dismiss, confirm, note, className }: Dia
           isLoading={dismiss.isLoading ?? false}
           onClick={dismiss.onChoose}
         >
-          {dismiss.label ?? (confirm === undefined ? say('common.close') : say('common.cancel'))}
+          {dismiss.label ?? (confirm === undefined ? t('common.close') : t('common.cancel'))}
         </Button>
       )}
 

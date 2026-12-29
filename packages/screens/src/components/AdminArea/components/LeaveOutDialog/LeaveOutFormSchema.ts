@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { MOST_NOTE_CHARACTERS } from '@ValenceContracts/schemas/LeftOut';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LeaveOutFormSchema = z.object({
   note: z
     .string()
     .trim()
-    .max(MOST_NOTE_CHARACTERS, { error: say('screens.banDialog.keepItShorter') })
+    .max(MOST_NOTE_CHARACTERS, { error: t('screens.banDialog.keepItShorter') })
     .transform((note) => (note === '' ? null : note)),
 });
 

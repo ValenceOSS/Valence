@@ -7,7 +7,7 @@ import { RequestReleasesTab } from '@ValenceScreens/components/AdminArea/compone
 import { MagnetForm } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/MagnetForm/MagnetForm';
 import { nameSearchScope } from '@ValenceClient/requests/nameSearchScope';
 import type { InteractiveSearchDialogProps } from './InteractiveSearchDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Interactive search for a title: every release the indexers have for it, judged and best first,
@@ -27,18 +27,15 @@ const InteractiveSearchDialog = ({
 }: InteractiveSearchDialogProps) => {
   const title =
     request === null
-      ? say('screens.adminArea.titlePage.interactiveSearch')
+      ? t('screens.adminArea.titlePage.interactiveSearch')
       : scope === null
-        ? say('screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitle', {
+        ? t('screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitle', {
             title: request.title,
           })
-        : say(
-            'screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitleScope',
-            {
-              title: request.title,
-              scope: nameSearchScope(scope),
-            },
-          );
+        : t('screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitleScope', {
+            title: request.title,
+            scope: nameSearchScope(scope),
+          });
 
   return (
     <Dialog
@@ -51,12 +48,12 @@ const InteractiveSearchDialog = ({
       }}
       size="stage"
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
+      <DialogHeader compact close closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
           {scope !== null && scope.episode === null
-            ? say('screens.adminArea.titlePage.interactiveSearchDialog.onlyWholeSeasonReleases')
-            : say('screens.adminArea.titlePage.interactiveSearchDialog.pickingOneReplaces')}
+            ? t('screens.adminArea.titlePage.interactiveSearchDialog.onlyWholeSeasonReleases')
+            : t('screens.adminArea.titlePage.interactiveSearchDialog.pickingOneReplaces')}
         </DialogSubtitle>
       </DialogHeader>
 

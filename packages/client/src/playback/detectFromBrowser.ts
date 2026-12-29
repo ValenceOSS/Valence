@@ -1,5 +1,5 @@
 import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { BrowsersMedia } from '@ValenceClient/playback/BrowsersMedia';
 import type { CodecProbe } from '@ValenceClient/playback/CodecProbe';
 import { detectDeviceProfile } from '@ValenceClient/playback/detectDeviceProfile';
@@ -47,7 +47,7 @@ const channelsTheOutputAccepts = (page: BrowsersMedia): number => {
 const detectFromBrowser = (
   page: BrowsersMedia,
   video: { canPlayType: (mimeType: string) => string },
-  name = say('common.browser'),
+  name = t('common.browser'),
 ): DeviceProfile => {
   const source = page.MediaSource;
   const isTypeSupported: CodecProbe =

@@ -1,6 +1,6 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own query values and item kinds, which its server matches on and no person reads */
 import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { DeviceProfileSchema } from '@ValenceContracts/schemas/DeviceProfile';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import { isJellyfinVideoView } from '@ValenceClient/jellyfin/isJellyfinVideoView';
@@ -94,7 +94,7 @@ const answered = (value: object | null, status = 200): Response =>
  * @returns The refusal.
  */
 const refused = (status = 404): Response => {
-  const said = saying('client.jellyfin.aJellyfinServerDoesNotDoThat');
+  const said = toMessage('client.jellyfin.aJellyfinServerDoesNotDoThat');
 
   return answered({ error: said.message, code: said.code, values: {} }, status);
 };

@@ -6,7 +6,7 @@ import { openAudiobook } from './openAudiobook';
 import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import { BOOK_FILE_FORMATS } from '@ValenceContracts/constants/BOOK_FILE_FORMATS';
 import type { BookFormat } from '@ValenceContracts/schemas/Book';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { OpenedBook } from './BookFile';
 
 /**
@@ -41,7 +41,7 @@ const bookFormatOf = (path: string): BookFormat | null => {
 const openBookFile = async (
   path: string,
   addressFor: (href: string) => string | null = () => null,
-  onProblem?: (reason: Said) => void,
+  onProblem?: (reason: Message) => void,
 ): Promise<OpenedBook | null> => {
   const format = bookFormatOf(path);
 

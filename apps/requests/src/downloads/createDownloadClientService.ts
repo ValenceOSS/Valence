@@ -12,7 +12,7 @@ import type {
   DownloadClientRecord,
   DownloadClientStore,
 } from '@ValenceRequests/downloads/DownloadClientRecord';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type CreateDownloadClientServiceOptions = {
   store: DownloadClientStore;
@@ -20,7 +20,7 @@ type CreateDownloadClientServiceOptions = {
   now?: () => Date;
 };
 
-const UNASKABLE = saying('common.theClientCouldNotBeAsked');
+const UNASKABLE = toMessage('common.theClientCouldNotBeAsked');
 
 /**
  * A client as it may be shown: whether it has a password or key, and never what they are.
@@ -92,7 +92,7 @@ const createDownloadClientService = ({
     } catch (error) {
       return {
         isWorking: false,
-        problem: error instanceof DownloadClientFailure ? error.said : UNASKABLE,
+        problem: error instanceof DownloadClientFailure ? error.translatable : UNASKABLE,
         problemCode: error instanceof DownloadClientFailure ? error.problemCode : null,
         version: null,
       };

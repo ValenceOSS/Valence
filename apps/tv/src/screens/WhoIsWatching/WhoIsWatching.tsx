@@ -18,7 +18,7 @@ import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import { PhoneSignIn } from '@ValenceTv/components/PhoneSignIn/PhoneSignIn';
 import type { WhoIsWatchingProps } from './WhoIsWatching.types';
 import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { canChangeServer } from '@ValenceTv/platform/canChangeServer';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -70,7 +70,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
             <LayersMark width={MARK.width} height={MARK.height} />
           </View>
           <Text style={styles.title}>
-            {isHidden ? say('common.signInWithYourPhone') : say('common.whoIsWatching')}
+            {isHidden ? t('common.signInWithYourPhone') : t('common.whoIsWatching')}
           </Text>
           {message === null ? null : (
             <Text
@@ -79,7 +79,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
               {message.text}
             </Text>
           )}
-          {isDemoServer ? <Text style={styles.demo}>{say('common.demoMode')}</Text> : null}
+          {isDemoServer ? <Text style={styles.demo}>{t('common.demoMode')}</Text> : null}
         </View>
       </Rising>
 
@@ -88,7 +88,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
       ) : isHidden ? (
         <PhoneSignIn onSignedIn={onSignedIn} />
       ) : isAway ? (
-        <Text style={styles.problem}>{say('tv.whoIsWatching.thisValenceCouldNotBeReached')}</Text>
+        <Text style={styles.problem}>{t('tv.whoIsWatching.thisValenceCouldNotBeReached')}</Text>
       ) : (
         <FlatList
           horizontal
@@ -144,7 +144,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
           <FocusGuide isRemembering style={styles.actions}>
             {isAway ? (
               <Button
-                label={say('common.tryAgain')}
+                label={t('common.tryAgain')}
                 icon={RotateCcw}
                 isIconAfter
                 variant="secondary"
@@ -156,7 +156,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
             ) : null}
             {mayChangeServer ? (
               <Button
-                label={say('common.changeServerButton')}
+                label={t('common.changeServerButton')}
                 icon={Server}
                 isIconAfter
                 isPill
@@ -170,8 +170,8 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
 
       <Text style={styles.footer}>
         {origin === null
-          ? say('tv.whoIsWatching.copyrightThisValence')
-          : say('tv.whoIsWatching.copyrightAddress', {
+          ? t('tv.whoIsWatching.copyrightThisValence')
+          : t('tv.whoIsWatching.copyrightAddress', {
               address: origin.replace(/^https?:\/\//u, ''),
             })}
       </Text>

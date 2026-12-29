@@ -3,8 +3,7 @@ import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeadin
 import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import type { BookFactsProps } from './BookFacts.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a book or audiobook library knows of the book a file is, or is a part of: who wrote it and
@@ -28,35 +27,35 @@ const BookFacts = ({ bookId, fileName }: BookFactsProps) => {
   return (
     <section className="flex flex-col">
       <ListHeading>
-        {book.layout === 'audio' ? say('common.audiobook') : say('common.book')}
+        {book.layout === 'audio' ? t('common.audiobook') : t('common.book')}
       </ListHeading>
       {book.authors === null || book.authors.length === 0 ? null : (
-        <ListFact label={say('screens.bookLibrary.author')}>{book.authors.join(', ')}</ListFact>
+        <ListFact label={t('screens.bookLibrary.author')}>{book.authors.join(', ')}</ListFact>
       )}
       {narrators.length === 0 ? null : (
-        <ListFact label={say('screens.adminArea.fileStreams.narrator')}>
+        <ListFact label={t('screens.adminArea.fileStreams.narrator')}>
           {narrators.join(', ')}
         </ListFact>
       )}
       {book.series === null || book.series === undefined ? null : (
-        <ListFact label={say('common.series')}>
+        <ListFact label={t('common.series')}>
           {book.series.position === null
             ? book.series.name
-            : say('screens.adminArea.fileStreams.seriesAndPosition', {
+            : t('screens.adminArea.fileStreams.seriesAndPosition', {
                 series: book.series.name,
                 position: book.series.position.toString(),
               })}
         </ListFact>
       )}
       {book.year === null ? null : (
-        <ListFact label={say('common.year')}>{book.year.toString()}</ListFact>
+        <ListFact label={t('common.year')}>{book.year.toString()}</ListFact>
       )}
       {format === null ? null : (
-        <ListFact label={say('screens.adminArea.webhookFields.shape')}>{format}</ListFact>
+        <ListFact label={t('screens.adminArea.webhookFields.shape')}>{format}</ListFact>
       )}
       {book.chapterCount === 0 ? null : (
-        <ListFact label={say('common.chapters')}>
-          {sayCount('common.count.chapters', book.chapterCount)}
+        <ListFact label={t('common.chapters')}>
+          {t('common.count.chapters', { count: book.chapterCount })}
         </ListFact>
       )}
     </section>

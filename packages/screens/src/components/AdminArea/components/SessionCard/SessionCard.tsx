@@ -20,7 +20,7 @@ import { SessionStatsDialog } from '@ValenceScreens/components/AdminArea/compone
 import { SessionArtwork } from '@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionArtwork/SessionArtwork';
 import { SessionTime } from '@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionTime/SessionTime';
 import type { SessionCardProps } from './SessionCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ACTION = 'size-8 text-muted hover:text-text';
 
@@ -79,10 +79,10 @@ const SessionCard = ({
             <TruncatedText
               text={
                 session.remoteFor === null
-                  ? say('screens.adminArea.sessionCard.controlledFromLabel', {
+                  ? t('screens.adminArea.sessionCard.controlledFromLabel', {
                       label: session.controlledFrom?.label ?? '',
                     })
-                  : say('screens.videoRemote.remoteForLabel', { label: session.remoteFor.label })
+                  : t('screens.videoRemote.remoteForLabel', { label: session.remoteFor.label })
               }
             />
           </span>
@@ -95,7 +95,7 @@ const SessionCard = ({
         <div className="mt-auto flex items-center border-t border-line px-3 py-1.5">
           <span className="flex h-8 items-center">
             <Badge size="sm" tone="accent">
-              {say('common.thisDevice')}
+              {t('common.thisDevice')}
             </Badge>
           </span>
         </div>
@@ -107,8 +107,8 @@ const SessionCard = ({
               size="sm"
               label={
                 isActive
-                  ? say('common.pause')
-                  : say('screens.adminArea.sessionCard.nothingIsPlayingToPause')
+                  ? t('common.pause')
+                  : t('screens.adminArea.sessionCard.nothingIsPlayingToPause')
               }
               disabled={isBusy || !isActive}
               onClick={onPause}
@@ -119,7 +119,7 @@ const SessionCard = ({
             <Button
               variant="ghost"
               size="sm"
-              label={say('common.play')}
+              label={t('common.play')}
               disabled={isBusy}
               onClick={onResume}
               className={ACTION}
@@ -132,10 +132,10 @@ const SessionCard = ({
             size="sm"
             label={
               session.clientKind === 'tv'
-                ? say('screens.adminArea.sessionCard.theTvAppCannotShowMessages')
+                ? t('screens.adminArea.sessionCard.theTvAppCannotShowMessages')
                 : playback === null
-                  ? say('screens.adminArea.sessionCard.messagesShowOnlyWhileWatching')
-                  : say('screens.adminArea.sessionCard.message')
+                  ? t('screens.adminArea.sessionCard.messagesShowOnlyWhileWatching')
+                  : t('screens.adminArea.sessionCard.message')
             }
             disabled={isBusy || session.clientKind === 'tv' || playback === null}
             onClick={onMessage}
@@ -148,8 +148,8 @@ const SessionCard = ({
             size="sm"
             label={
               playback === null
-                ? say('screens.adminArea.sessionCard.streamStatsShowOnlyForVideos')
-                : say('common.streamStats')
+                ? t('screens.adminArea.sessionCard.streamStatsShowOnlyForVideos')
+                : t('common.streamStats')
             }
             disabled={playback === null}
             onClick={() => {
@@ -165,8 +165,8 @@ const SessionCard = ({
               size="sm"
               label={
                 isActive
-                  ? say('common.stop')
-                  : say('screens.adminArea.sessionCard.nothingIsPlayingToStop')
+                  ? t('common.stop')
+                  : t('screens.adminArea.sessionCard.nothingIsPlayingToStop')
               }
               disabled={isBusy || !isActive}
               onClick={onStop}
@@ -178,7 +178,7 @@ const SessionCard = ({
               <Button
                 variant="ghost"
                 size="sm"
-                label={say('common.signThisOut')}
+                label={t('common.signThisOut')}
                 disabled={isBusy}
                 onClick={onSignOut}
                 className={DANGER}

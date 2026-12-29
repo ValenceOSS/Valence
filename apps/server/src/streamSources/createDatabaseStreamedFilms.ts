@@ -3,7 +3,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 import { library, mediaItem, streamedChoice } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import { isUniqueViolation } from '@ValenceDatabase/isUniqueViolation';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { STREAMED_PREFIX } from './STREAMED_PREFIX';
 import { streamedPathOf } from './streamedPathOf';
 
@@ -54,7 +54,7 @@ const createDatabaseStreamedFilms = (db: AnyValenceDatabase): StreamedFilms => {
 
     await db.insert(library).values({
       id,
-      name: say('server.streamSources.createDatabaseStreamedFilms.filmsPlayedFromSources'),
+      name: t('server.streamSources.createDatabaseStreamedFilms.filmsPlayedFromSources'),
       kind: 'movies',
       path: STREAMED_PREFIX,
       takesRequests: false,

@@ -8,7 +8,7 @@ import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { DayPickerPanel } from '@ValenceScreens/components/DayPickerPanel/DayPickerPanel';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { DateFieldProps } from './DateField.types';
 
 /**
@@ -81,7 +81,7 @@ const DateField = ({
                   pick('');
                 }}
               >
-                {say('common.clear')}
+                {t('common.clear')}
               </Button>
               <Button
                 variant="secondary"
@@ -90,7 +90,7 @@ const DateField = ({
                   pick(today);
                 }}
               >
-                {say('common.today')}
+                {t('common.today')}
               </Button>
             </span>
           }

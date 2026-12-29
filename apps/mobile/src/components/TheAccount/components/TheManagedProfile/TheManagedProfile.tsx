@@ -20,7 +20,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheManagedProfileProps } from './TheManagedProfile.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
 
 const FACE = 120;
@@ -58,7 +58,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
   if (profile === null) {
     return list.isError ? (
-      <Words tone="danger">{say('screens.householdProfiles.theProfilesCouldNotBeRead')}</Words>
+      <Words tone="danger">{t('screens.householdProfiles.theProfilesCouldNotBeRead')}</Words>
     ) : (
       <ASpinner colour={colours.textMuted} />
     );
@@ -137,17 +137,17 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
   const unpin = () => {
     Alert.alert(
-      say('screens.householdProfiles.removeNamesPin', { name: profile.name }),
-      say(
+      t('screens.householdProfiles.removeNamesPin', { name: profile.name }),
+      t(
         profile.isOwner
           ? 'screens.householdProfiles.anybodyCanThenChooseTheOwner'
           : 'screens.householdProfiles.anybodyCanThenChooseName',
         { name: profile.name },
       ),
       [
-        { text: say('common.cancel'), style: 'cancel' },
+        { text: t('common.cancel'), style: 'cancel' },
         {
-          text: say('screens.householdProfiles.removeThePin'),
+          text: t('screens.householdProfiles.removeThePin'),
           style: 'destructive',
           onPress: () => {
             void act({ path: `/${profile.id}/pin`, method: 'PUT', body: { pin: null } });
@@ -159,17 +159,17 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
   const handOver = () => {
     Alert.alert(
-      say('screens.householdProfiles.makeNameTheOwner', { name: profile.name }),
-      say(
+      t('screens.householdProfiles.makeNameTheOwner', { name: profile.name }),
+      t(
         profile.hasPin
           ? 'screens.householdProfiles.theOwnerCanChangeTheAccount'
           : 'screens.householdProfiles.nameBecomesTheOwnerWithoutAPin',
         { name: profile.name },
       ),
       [
-        { text: say('common.cancel'), style: 'cancel' },
+        { text: t('common.cancel'), style: 'cancel' },
         {
-          text: say('screens.householdProfiles.makeOwner'),
+          text: t('screens.householdProfiles.makeOwner'),
           onPress: () => {
             void act({ path: `/${profile.id}/owner`, method: 'POST' });
           },
@@ -180,12 +180,12 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
   const remove = () => {
     Alert.alert(
-      say('common.removeName', { name: profile.name }),
-      say('screens.householdProfiles.everythingNameWatchedGoes', { name: profile.name }),
+      t('common.removeName', { name: profile.name }),
+      t('screens.householdProfiles.everythingNameWatchedGoes', { name: profile.name }),
       [
-        { text: say('common.cancel'), style: 'cancel' },
+        { text: t('common.cancel'), style: 'cancel' },
         {
-          text: say('common.forget'),
+          text: t('common.forget'),
           style: 'destructive',
           onPress: () => {
             void act({ path: `/${profile.id}`, method: 'DELETE' }).then((isGone) => {
@@ -204,7 +204,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
       <View style={styles.head}>
         <Button
           tone="bare"
-          label={say('common.changePicture')}
+          label={t('common.changePicture')}
           onPress={() => {
             setIsEditing(true);
           }}
@@ -218,7 +218,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
       <AGroup>
         <AnAccountRow
           icon={ImagePlus}
-          says={say('common.changePicture')}
+          says={t('common.changePicture')}
           isBusy={isSending}
           onPress={() => {
             setIsEditing(true);
@@ -226,15 +226,15 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
         />
       </AGroup>
 
-      <AGroup title={say('common.name')}>
+      <AGroup title={t('common.name')}>
         <View style={styles.row}>
           <TextField
-            label={say('common.name')}
+            label={t('common.name')}
             value={name ?? profile.name}
             onValueChange={setName}
             onSubmit={keepName}
             onLeave={keepName}
-            placeholder={say('common.name')}
+            placeholder={t('common.name')}
             isLabelHidden
           />
         </View>
@@ -256,11 +256,11 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
         />
       )}
 
-      <AGroup title={say('common.access')}>
+      <AGroup title={t('common.access')}>
         {profile.isOwner || !hasParentalControls ? null : (
           <AnAccountRow
             icon={ShieldCheck}
-            says={say('screens.householdProfiles.parentalControls')}
+            says={t('screens.householdProfiles.parentalControls')}
             onPress={() => {
               onOpen('controls');
             }}
@@ -270,8 +270,8 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
           icon={Lock}
           says={
             profile.hasPin
-              ? say('screens.householdProfiles.changeThePin')
-              : say('screens.householdProfiles.setAPin')
+              ? t('screens.householdProfiles.changeThePin')
+              : t('screens.householdProfiles.setAPin')
           }
           onPress={() => {
             setIsLocking(true);
@@ -280,7 +280,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
         {profile.hasPin ? (
           <AnAccountRow
             icon={Unlock}
-            says={say('screens.householdProfiles.removeThePin')}
+            says={t('screens.householdProfiles.removeThePin')}
             onPress={unpin}
           />
         ) : null}
@@ -291,13 +291,13 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
           {profile.isKids ? null : (
             <AnAccountRow
               icon={Crown}
-              says={say('screens.householdProfiles.makeOwner')}
+              says={t('screens.householdProfiles.makeOwner')}
               onPress={handOver}
             />
           )}
           <AnAccountRow
             icon={Bin}
-            says={say('common.forgetName', { name: profile.name })}
+            says={t('common.forgetName', { name: profile.name })}
             isDestructive
             onPress={remove}
           />
@@ -321,7 +321,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
       <APinSheet
         isOpen={isLocking}
-        title={say('screens.householdProfiles.pinForName', { name: profile.name })}
+        title={t('screens.householdProfiles.pinForName', { name: profile.name })}
         onClose={() => {
           setIsLocking(false);
         }}

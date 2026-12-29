@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Sums up testing several indexers at once: how many answered, and why each of the rest did not.
@@ -14,9 +14,9 @@ const describeTestRound = (
   const done =
     outcomes.length === 1
       ? outcomes[0] === undefined
-        ? say('common.itAnswered')
-        : say('common.nameAnswered', { name: outcomes[0].name })
-      : say('screens.indexersPanel.describeTestRound.allCountAnswered', { count });
+        ? t('common.itAnswered')
+        : t('common.nameAnswered', { name: outcomes[0].name })
+      : t('screens.indexersPanel.describeTestRound.allCountAnswered', { count });
 
   if (failed.length === 0) {
     return { done, failure: null };
@@ -26,7 +26,7 @@ const describeTestRound = (
     ? { done, failure: failed.join('') }
     : {
         done,
-        failure: say('screens.indexersPanel.describeTestRound.valueOfCountAnsweredValue2', {
+        failure: t('screens.indexersPanel.describeTestRound.valueOfCountAnsweredValue2', {
           value: (outcomes.length - failed.length).toString(),
           count,
           value2: failed.join('; '),

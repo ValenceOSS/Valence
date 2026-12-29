@@ -1,7 +1,7 @@
 import { LiveSourceSchema } from '@ValenceContracts/schemas/LiveTv';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import type { LiveSource } from '@ValenceContracts/schemas/LiveTv';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Gives a single stream or embedded page a picture to show as its channel's logo, or takes it away.
@@ -21,7 +21,7 @@ const changeLiveSourcePicture = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { source: null, refusal: say('common.thatPictureCouldNotBeSent') };
+    return { source: null, refusal: t('common.thatPictureCouldNotBeSent') };
   }
 
   const body = await response.json().catch(() => null);
@@ -31,14 +31,14 @@ const changeLiveSourcePicture = async (
 
     return read.success
       ? { source: read.data, refusal: null }
-      : { source: null, refusal: say('common.thatPictureCouldNotBeUsed') };
+      : { source: null, refusal: t('common.thatPictureCouldNotBeUsed') };
   }
 
   const said = RefusalSchema.safeParse(body);
 
   return {
     source: null,
-    refusal: said.success ? said.data.error : say('common.thatPictureCouldNotBeUsed'),
+    refusal: said.success ? said.data.error : t('common.thatPictureCouldNotBeUsed'),
   };
 };
 

@@ -6,7 +6,7 @@ import { IndexerReportList } from '@ValenceScreens/components/AdminArea/componen
 import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 import type { ReleasePickTableProps } from './ReleasePickTable.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The releases found for something asked for, judged and best first, with what each indexer said,
@@ -56,7 +56,7 @@ const ReleasePickTable = ({
                   onPick(row.original, true);
                 }}
               >
-                {say('screens.adminArea.releasePickTable.downloadBoth')}
+                {t('screens.adminArea.releasePickTable.downloadBoth')}
               </Button>
             ) : null}
             <Button
@@ -69,8 +69,8 @@ const ReleasePickTable = ({
               }}
             >
               {isHereAlready
-                ? say('screens.adminArea.releasePickTable.replaceIt')
-                : say('common.download')}
+                ? t('screens.adminArea.releasePickTable.replaceIt')
+                : t('common.download')}
             </Button>
           </span>
         ),
@@ -84,7 +84,7 @@ const ReleasePickTable = ({
       <IndexerReportList reports={found.indexers} />
 
       <DataTable
-        label={say('common.releasesFound')}
+        label={t('common.releasesFound')}
         columns={columns}
         rows={found.releases}
         height="fill"

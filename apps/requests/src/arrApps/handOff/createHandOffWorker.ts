@@ -2,8 +2,8 @@ import { releaseFromArr } from '@ValenceRequests/arrApps/releaseFromArr';
 import { ArrAcknowledgementSchema } from '@ValenceRequests/arrApps/schemas/ArrAcknowledgementSchema';
 import type { Release, ReleaseSearchOutcome } from '@ValenceContracts/schemas/Indexer';
 import { basename } from 'node:path';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { Fulfilment, HandedTo } from '@ValenceContracts/schemas/ArrApp';
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
 import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
@@ -44,7 +44,7 @@ type CreateHandOffWorkerOptions = {
 
 type HandedOff = { request: MediaRequestRecord; items: RequestItemRecord[] };
 
-type AppTrouble = { problem: Said; problemCode: ProblemCode | null };
+type AppTrouble = { problem: Message; problemCode: ProblemCode | null };
 
 const WATCH_EVERY_MS = 60_000;
 
@@ -119,14 +119,14 @@ const createHandOffWorker = ({
 
   const at = () => now().toISOString();
 
-  const note = async (request: MediaRequestRecord, message: Said, code: ProblemCode | null) => {
+  const note = async (request: MediaRequestRecord, message: Message, code: ProblemCode | null) => {
     await log.add(request.id, message, code);
     print(`${request.title}: ${message.message}`);
   };
 
   const trouble = async (
     request: MediaRequestRecord,
-    problem: Said,
+    problem: Message,
     problemCode: ProblemCode | null = null,
   ) => {
     if (request.problem?.message !== problem.message) {
@@ -149,7 +149,7 @@ const createHandOffWorker = ({
     const today = at().slice(0, 10);
     const filed: { item: RequestItemRecord; folder: string }[] = [];
     let isStarted = false;
-    let failure: Said | null = null;
+    let failure: Message | null = null;
 
     for (const sighting of sightings) {
       const item = mine.find((one) => one.id === sighting.itemId);
@@ -212,7 +212,7 @@ const createHandOffWorker = ({
       await events.add({ kind: 'started', title: request.title, clientName: app.name });
       await note(
         request,
-        saying('requests.arrApps.handOff.nameIsDownloadingTitle', {
+        toMessage('requests.arrApps.handOff.nameIsDownloadingTitle', {
           name: app.name,
           title: queued.record.title,
         }),
@@ -257,7 +257,7 @@ const createHandOffWorker = ({
     if (filed.length > 0) {
       await note(
         request,
-        saying('requests.arrApps.handOff.nameImportedItIntoFolder', {
+        toMessage('requests.arrApps.handOff.nameImportedItIntoFolder', {
           name: app.name,
           folder: filed[0]?.folder ?? '',
         }),
@@ -276,7 +276,7 @@ const createHandOffWorker = ({
     const app = await apps.find(handOff.appId);
 
     if (app === null) {
-      await trouble(request, saying('requests.arrApps.handOff.theAppItWasHandedToIsGone'));
+      await trouble(request, toMessage('requests.arrApps.handOff.theAppItWasHandedToIsGone'));
 
       return;
     }
@@ -287,7 +287,7 @@ const createHandOffWorker = ({
     if (handler === null) {
       await trouble(
         request,
-        saying('requests.arrApps.handOff.nameIsSwitchedOffOrCannotTakeRequests', {
+        toMessage('requests.arrApps.handOff.nameIsSwitchedOffOrCannotTakeRequests', {
           name: app.name,
         }),
       );
@@ -305,7 +305,7 @@ const createHandOffWorker = ({
         await requests.update(request.id, { handOffId, updatedAt: at() });
         await note(
           request,
-          saying('requests.arrApps.handOff.handedToName', { name: app.name }),
+          toMessage('requests.arrApps.handOff.handedToName', { name: app.name }),
           null,
         );
       }
@@ -335,9 +335,9 @@ const createHandOffWorker = ({
         await requests.update(request.id, { handOffId: null, updatedAt: at() });
       }
 
-      const problem = saying('requests.arrApps.handOff.nameSaidProblem', {
+      const problem = toMessage('requests.arrApps.handOff.nameSaidProblem', {
         name: app.name,
-        problem: error.said,
+        problem: error.translatable,
       });
 
       if (error.problemCode === 'ArrAppUnreachable') {
@@ -378,7 +378,7 @@ const createHandOffWorker = ({
         await handler.search(request, request.handOffId);
         await note(
           request,
-          saying('requests.arrApps.handOff.askedNameToSearchAgain', { name: app.name }),
+          toMessage('requests.arrApps.handOff.askedNameToSearchAgain', { name: app.name }),
           null,
         );
 
@@ -390,9 +390,9 @@ const createHandOffWorker = ({
 
         await trouble(
           request,
-          saying('requests.arrApps.handOff.nameSaidProblem', {
+          toMessage('requests.arrApps.handOff.nameSaidProblem', {
             name: app.name,
-            problem: error.said,
+            problem: error.translatable,
           }),
           error.problemCode,
         );
@@ -417,7 +417,7 @@ const createHandOffWorker = ({
         indexerName: app.name,
         found,
         tookMs: Math.max(0, now().getTime() - started),
-        problem: trouble?.said ?? null,
+        problem: trouble?.translatable ?? null,
         problemCode: trouble?.problemCode ?? null,
       });
 
@@ -452,7 +452,7 @@ const createHandOffWorker = ({
       }
     },
 
-    pick: async (id: string, release: Release): Promise<Said | null> => {
+    pick: async (id: string, release: Release): Promise<Message | null> => {
       const request = await requests.find(id);
       const handOff = request?.handOff ?? null;
       const app = handOff === null ? null : await apps.find(handOff.appId);
@@ -467,7 +467,7 @@ const createHandOffWorker = ({
         !Number.isInteger(indexerId) ||
         guid.length === 0
       ) {
-        return saying('requests.arrApps.handOff.thatIsNotOneOfItsReleases');
+        return toMessage('requests.arrApps.handOff.thatIsNotOneOfItsReleases');
       }
 
       try {
@@ -479,7 +479,7 @@ const createHandOffWorker = ({
         );
         await note(
           request,
-          saying('requests.arrApps.handOff.askedNameToFetchTitle', {
+          toMessage('requests.arrApps.handOff.askedNameToFetchTitle', {
             name: app.name,
             title: release.title,
           }),
@@ -492,9 +492,9 @@ const createHandOffWorker = ({
           throw error;
         }
 
-        return saying('requests.arrApps.handOff.nameSaidProblem', {
+        return toMessage('requests.arrApps.handOff.nameSaidProblem', {
           name: app.name,
-          problem: error.said,
+          problem: error.translatable,
         });
       }
     },

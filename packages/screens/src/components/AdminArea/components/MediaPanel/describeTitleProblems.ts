@@ -1,8 +1,7 @@
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { saying } from '@ValenceI18n/saying';
-import { sayingAll } from '@ValenceI18n/sayingAll';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
 import type { MediaTitle } from './MediaTitle.types';
 
 type TitleProblem = 'unmatched' | 'noPoster' | 'twice' | 'unreadable';
@@ -43,18 +42,18 @@ const nameAll = (files: readonly string[]): string => {
   }
 
   if (files.length <= NAMED) {
-    return sayAgain(sayingAll([first, ...others]));
+    return translateMessage(toListMessage([first, ...others]));
   }
 
   const shown = [first, ...others];
   const listed = shown
     .slice(0, -1)
     .reduceRight(
-      (rest, file) => sayAgain(saying('common.list.series', { first: file, rest })),
+      (rest, file) => translateMessage(toMessage('common.list.series', { first: file, rest })),
       shown.at(-1) ?? first,
     );
 
-  return sayCount('common.list.andMore', files.length - NAMED, { listed });
+  return t('common.list.andMore', { listed, count: files.length - NAMED });
 };
 
 /**
@@ -97,13 +96,13 @@ const describeTitleProblems = (
 
     if (group.startsWith('film:') || season === undefined || episode === undefined) {
       return isNamingOthers
-        ? say('screens.adminArea.mediaPanel.matchedToTheSameFilmAs', { files })
-        : say('screens.adminArea.mediaPanel.matchedToTheSameFilm', { files });
+        ? t('screens.adminArea.mediaPanel.matchedToTheSameFilmAs', { files })
+        : t('screens.adminArea.mediaPanel.matchedToTheSameFilm', { files });
     }
 
     return isNamingOthers
-      ? say('screens.adminArea.mediaPanel.alsoNumbered', { season, episode, files })
-      : say('screens.adminArea.mediaPanel.numberedMoreThanOnce', { season, episode, files });
+      ? t('screens.adminArea.mediaPanel.alsoNumbered', { season, episode, files })
+      : t('screens.adminArea.mediaPanel.numberedMoreThanOnce', { season, episode, files });
   });
 
   return {
@@ -113,7 +112,7 @@ const describeTitleProblems = (
       ...(unreadable.length === 0
         ? []
         : [
-            say('screens.adminArea.mediaPanel.couldNotReadFiles', {
+            t('screens.adminArea.mediaPanel.couldNotReadFiles', {
               files: nameAll(unreadable.map((item) => fileOf(item.path))),
             }),
           ]),

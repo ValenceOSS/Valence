@@ -2,7 +2,7 @@ import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { Alert } from 'react-native';
 import { addToPlaylist, createPlaylist } from '@ValenceClient/music/fetchPlaylists';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MOST_AT_ONCE = 500;
 
@@ -25,11 +25,11 @@ const askWhichPlaylist = (
 ): void => {
   showActionSheet(
     {
-      title: say('common.addToPlaylist'),
+      title: t('common.addToPlaylist'),
       options: [
-        say('common.newPlaylist'),
+        t('common.newPlaylist'),
         ...playlists.map((playlist) => playlist.name),
-        say('common.cancel'),
+        t('common.cancel'),
       ],
       cancelButtonIndex: playlists.length + 1,
     },
@@ -44,7 +44,7 @@ const askWhichPlaylist = (
         const ids = found.slice(0, MOST_AT_ONCE);
 
         if (ids.length === 0) {
-          Alert.alert(say('common.thereIsNothingInNameTo', { name }));
+          Alert.alert(t('common.thereIsNothingInNameTo', { name }));
 
           return;
         }
@@ -53,7 +53,7 @@ const askWhichPlaylist = (
           const made = await createPlaylist({ name, mediaItemIds: ids });
 
           if (made === null) {
-            Alert.alert(say('common.thatPlaylistCouldNotBeMade'));
+            Alert.alert(t('common.thatPlaylistCouldNotBeMade'));
 
             return;
           }
@@ -65,7 +65,7 @@ const askWhichPlaylist = (
         }
 
         if (!(await addToPlaylist(chosen.id, ids))) {
-          Alert.alert(say('common.thatCouldNotBeAddedTo', { name: chosen.name }));
+          Alert.alert(t('common.thatCouldNotBeAddedTo', { name: chosen.name }));
 
           return;
         }

@@ -1,5 +1,5 @@
 import type { StreamTitle } from '@ValenceSDK/sources/StreamTitleSchema';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { PluginSource } from '@ValenceServer/plugins/service/createContributionCalls';
 import type { RemoteFile } from '@ValenceServer/transcoder/TranscoderClient';
 import type { StreamedChoice } from './createDatabaseStreamedFilms';
@@ -69,7 +69,7 @@ const createStreamedLinks = ({
 
     if (choice === null || title === null || path === null) {
       throw new StreamRefusal(
-        saying('server.streamSources.createStreamedLinks.thisFilmHasNoSourceChosen'),
+        toMessage('server.streamSources.createStreamedLinks.thisFilmHasNoSourceChosen'),
         'sourceNoFile',
       );
     }
@@ -152,7 +152,7 @@ const createStreamedLinks = ({
         held.delete(mediaItemId);
 
         throw new StreamRefusal(
-          saying('server.streamSources.createStreamedLinks.thePluginThisFilmPlaysFrom'),
+          toMessage('server.streamSources.createStreamedLinks.thePluginThisFilmPlaysFrom'),
           'sourceNotSetUp',
         );
       }
@@ -165,7 +165,7 @@ const createStreamedLinks = ({
 
       if (resolved.kind === 'preparing') {
         throw new StreamRefusal(
-          saying('server.streamSources.createStreamedLinks.theSourceIsStillPreparingThis'),
+          toMessage('server.streamSources.createStreamedLinks.theSourceIsStillPreparingThis'),
           'sourceNotReady',
         );
       }

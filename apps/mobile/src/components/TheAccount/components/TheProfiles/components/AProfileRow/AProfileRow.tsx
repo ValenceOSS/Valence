@@ -8,7 +8,7 @@ import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AProfileRowProps } from './AProfileRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FACE = 52;
 
@@ -39,7 +39,7 @@ const AProfileRow = ({ profile, onPress }: AProfileRowProps) => {
   const colours = useTheColours();
   const marks = [
     ...marksOf(profile),
-    ...(profile.needsAPin === true ? [say('screens.profileFace.pinSetupRequired')] : []),
+    ...(profile.needsAPin === true ? [t('screens.profileFace.pinSetupRequired')] : []),
   ];
 
   return (

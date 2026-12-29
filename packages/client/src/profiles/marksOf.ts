@@ -1,5 +1,5 @@
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a profile is, in the words its row says under its name: a child or an adult, then the
@@ -9,10 +9,10 @@ import { say } from '@ValenceI18n/say';
  * @returns The words, in that order.
  */
 const marksOf = (profile: ViewerProfile): string[] => [
-  say(profile.isKids ? 'screens.householdProfiles.child' : 'screens.householdProfiles.adult'),
-  ...(profile.isOwner ? [say('screens.householdProfiles.owner')] : []),
-  ...(profile.hasPin ? [say('screens.whoIsWatching.pin')] : []),
-  ...(profile.isOwner || profile.mayRequest ? [] : [say('screens.householdProfiles.noRequests')]),
+  t(profile.isKids ? 'screens.householdProfiles.child' : 'screens.householdProfiles.adult'),
+  ...(profile.isOwner ? [t('screens.householdProfiles.owner')] : []),
+  ...(profile.hasPin ? [t('screens.whoIsWatching.pin')] : []),
+  ...(profile.isOwner || profile.mayRequest ? [] : [t('screens.householdProfiles.noRequests')]),
 ];
 
 export { marksOf };

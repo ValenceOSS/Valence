@@ -27,19 +27,18 @@ import { XtreamCategoriesDialog } from '@ValenceScreens/components/AdminArea/com
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { say } from '@ValenceI18n/say';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { LiveSource, LiveSourceKind } from '@ValenceContracts/schemas/LiveTv';
 
 const KIND_NAMES: Readonly<Record<LiveSourceKind, string>> = {
-  stream: say('screens.adminArea.liveTvPanel.oneStream'),
-  playlistUrl: say('screens.adminArea.liveTvPanel.playlistAddress'),
-  playlistFile: say('screens.adminArea.liveTvPanel.playlistFile'),
-  tuner: say('screens.adminArea.liveTvPanel.tuner'),
-  embed: say('screens.adminArea.liveTvPanel.embeddedPage'),
-  xtream: say('screens.adminArea.liveTvPanel.xtream'),
+  stream: t('screens.adminArea.liveTvPanel.oneStream'),
+  playlistUrl: t('screens.adminArea.liveTvPanel.playlistAddress'),
+  playlistFile: t('screens.adminArea.liveTvPanel.playlistFile'),
+  tuner: t('screens.adminArea.liveTvPanel.tuner'),
+  embed: t('screens.adminArea.liveTvPanel.embeddedPage'),
+  xtream: t('screens.adminArea.liveTvPanel.xtream'),
 };
 
 /**
@@ -65,7 +64,7 @@ const LiveTvPanel = () => {
     () => [
       {
         id: 'name',
-        header: say('common.name'),
+        header: t('common.name'),
         accessorFn: (source) => source.name,
         meta: { fills: true },
         cell: ({ row }) => (
@@ -79,24 +78,24 @@ const LiveTvPanel = () => {
             )}
             {row.original.kind === 'xtream' ? <XtreamAccountLine source={row.original} /> : null}
             {row.original.problem === null ? null : (
-              <span className="text-xs text-error">{sayAgain(row.original.problem)}</span>
+              <span className="text-xs text-error">{translateMessage(row.original.problem)}</span>
             )}
           </span>
         ),
       },
       {
         id: 'channels',
-        header: say('screens.adminArea.liveTvPanel.channels'),
+        header: t('screens.adminArea.liveTvPanel.channels'),
         accessorFn: (source) => source.channelCount,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
-            {sayCount('common.count.channels', row.original.channelCount)}
+            {t('common.count.channels', { count: row.original.channelCount })}
           </span>
         ),
       },
       {
         id: 'read',
-        header: say('screens.adminArea.librariesPanel.lastRead'),
+        header: t('screens.adminArea.librariesPanel.lastRead'),
         accessorFn: (source) => source.refreshedAt ?? '',
         cell: ({ row }) => (
           <span className="whitespace-nowrap text-xs text-muted">
@@ -111,7 +110,7 @@ const LiveTvPanel = () => {
             items: [
               {
                 id: 'read',
-                label: say('screens.adminArea.overviewPanel.diskUsageCard.rescan'),
+                label: t('screens.adminArea.overviewPanel.diskUsageCard.rescan'),
                 icon: RefreshCwFilledIcon,
                 isDisabled: reading !== null,
                 onChoose: () => {
@@ -119,7 +118,7 @@ const LiveTvPanel = () => {
                   void refreshLiveSource(item.id)
                     .then(async (sent) => {
                       tellOutcome(
-                        say('screens.adminArea.liveTvPanel.readNameCountChannels', {
+                        t('screens.adminArea.liveTvPanel.readNameCountChannels', {
                           name: item.name,
                           count: String(sent.value?.channelCount ?? 0),
                         }),
@@ -138,7 +137,7 @@ const LiveTvPanel = () => {
             items: [
               {
                 id: 'edit',
-                label: say('screens.adminArea.liveTvPanel.edit'),
+                label: t('screens.adminArea.liveTvPanel.edit'),
                 icon: PenFilledIcon,
                 onChoose: () => {
                   setEditing(item);
@@ -148,7 +147,7 @@ const LiveTvPanel = () => {
                 ? [
                     {
                       id: 'categories',
-                      label: say('screens.adminArea.liveTvPanel.categories'),
+                      label: t('screens.adminArea.liveTvPanel.categories'),
                       icon: ListCheckFilledIcon,
                       onChoose: () => {
                         setChoosing(item);
@@ -158,7 +157,7 @@ const LiveTvPanel = () => {
                 : []),
               {
                 id: 'guide',
-                label: say('screens.adminArea.liveTvPanel.tvGuide'),
+                label: t('screens.adminArea.liveTvPanel.tvGuide'),
                 icon: CalendarFilledIcon,
                 onChoose: () => {
                   setGuiding(item);
@@ -170,7 +169,7 @@ const LiveTvPanel = () => {
             items: [
               {
                 id: 'remove',
-                label: say('common.forget'),
+                label: t('common.forget'),
                 icon: BinFilledIcon,
                 isDestructive: true,
                 onChoose: () => {
@@ -187,7 +186,7 @@ const LiveTvPanel = () => {
 
   return (
     <Card
-      title={say('common.liveTv')}
+      title={t('common.liveTv')}
       padding="none"
       actions={
         <PanelCardAction
@@ -196,30 +195,30 @@ const LiveTvPanel = () => {
             setIsAdding(true);
           }}
         >
-          {say('screens.adminArea.liveTvPanel.addASource')}
+          {t('screens.adminArea.liveTvPanel.addASource')}
         </PanelCardAction>
       }
     >
       {sources.isError ? (
         <ErrorState
           size="compact"
-          title={say('common.thatCouldNotBeRead')}
-          tryAgainLabel={say('common.tryAgain')}
+          title={t('common.thatCouldNotBeRead')}
+          tryAgainLabel={t('common.tryAgain')}
           tryingAgain={sources.isFetching}
           onTryAgain={() => {
             void sources.refetch();
           }}
         />
       ) : sources.isPending ? (
-        <Spinner center="area" size="sm" label={say('common.reading')} />
+        <Spinner center="area" size="sm" label={t('common.reading')} />
       ) : (
         <DataTable
           height="fill"
-          label={say('common.liveTv')}
+          label={t('common.liveTv')}
           columns={columns}
           rows={sources.data}
           getRowId={(source) => source.id}
-          empty={say('screens.adminArea.liveTvPanel.noSourcesYet')}
+          empty={t('screens.adminArea.liveTvPanel.noSourcesYet')}
         />
       )}
 
@@ -266,11 +265,11 @@ const LiveTvPanel = () => {
       <AlertDialog
         title={
           removing === null
-            ? say('screens.adminArea.liveTvPanel.removeThisSource')
-            : say('common.removeName', { name: removing.name })
+            ? t('screens.adminArea.liveTvPanel.removeThisSource')
+            : t('common.removeName', { name: removing.name })
         }
-        detail={say('screens.adminArea.liveTvPanel.itsChannelsAndGuideGoWithIt')}
-        confirmLabel={say('common.forget')}
+        detail={t('screens.adminArea.liveTvPanel.itsChannelsAndGuideGoWithIt')}
+        confirmLabel={t('common.forget')}
         destructive
         open={removing !== null}
         onOpenChange={(open) => {
@@ -286,7 +285,7 @@ const LiveTvPanel = () => {
           if (gone !== null) {
             void removeLiveSource(gone.id).then(async (sent) => {
               tellOutcome(
-                say('common.removedName', { name: gone.name }),
+                t('common.removedName', { name: gone.name }),
                 failureOfRefusal(sent.refusal),
               );
               await reread();

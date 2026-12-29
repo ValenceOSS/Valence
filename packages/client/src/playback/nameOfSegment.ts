@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
 
 /**
@@ -9,18 +9,18 @@ import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
  */
 const nameOfSegment = (kind: SegmentKind): string => {
   if (kind === 'intro') {
-    return say('client.playback.nameOfSegment.intro');
+    return t('client.playback.nameOfSegment.intro');
   }
 
   if (kind === 'recap') {
-    return say('client.playback.nameOfSegment.recap');
+    return t('client.playback.nameOfSegment.recap');
   }
 
   if (kind === 'credits') {
-    return say('client.playback.nameOfSegment.credits');
+    return t('client.playback.nameOfSegment.credits');
   }
 
-  return say('client.playback.nameOfSegment.preview');
+  return t('client.playback.nameOfSegment.preview');
 };
 
 export { nameOfSegment };

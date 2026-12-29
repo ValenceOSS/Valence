@@ -66,7 +66,7 @@ import { UNDER_THE_BAR } from '@ValenceTv/theme/UNDER_THE_BAR';
 import { layOutFor } from '@ValenceNative/language/layOutFor';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 import type { AccountProps } from './Account.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FACE = 200;
 
@@ -311,7 +311,7 @@ const AccountPage = ({
                 <SettingGroup>
                   {mayRequest ? (
                     <SettingRow
-                      label={say('common.requests')}
+                      label={t('common.requests')}
                       icon={ClipboardList}
                       count={coming}
                       {...pageRow('requests')}
@@ -319,29 +319,25 @@ const AccountPage = ({
                   ) : null}
                   {mayRequest && !isKids ? (
                     <SettingRow
-                      label={say('common.calendar')}
+                      label={t('common.calendar')}
                       icon={CalendarDays}
                       {...pageRow('calendar')}
                     />
                   ) : null}
+                  <SettingRow label={t('common.history')} icon={History} {...pageRow('history')} />
                   <SettingRow
-                    label={say('common.history')}
-                    icon={History}
-                    {...pageRow('history')}
-                  />
-                  <SettingRow
-                    label={say('common.statistics')}
+                    label={t('common.statistics')}
                     icon={ChartBar}
                     {...pageRow('statistics')}
                   />
                   {canSwitch ? (
                     <SettingRow
-                      label={say('screens.appShell.switchProfile')}
+                      label={t('screens.appShell.switchProfile')}
                       icon={Users}
                       onFocus={() => {
                         leaveThePages({
                           icon: Users,
-                          label: say('screens.appShell.switchProfile'),
+                          label: t('screens.appShell.switchProfile'),
                         });
                       }}
                       onPress={() => {
@@ -352,20 +348,16 @@ const AccountPage = ({
                 </SettingGroup>
 
                 {mayChangeSettings ? (
-                  <SettingGroup title={say('common.preferences')}>
+                  <SettingGroup title={t('common.preferences')}>
                     <SettingRow
-                      label={say('common.appearance')}
+                      label={t('common.appearance')}
                       icon={Palette}
                       {...pageRow('appearance')}
                     />
-                    <SettingRow
-                      label={say('common.playback')}
-                      icon={Play}
-                      {...pageRow('playback')}
-                    />
+                    <SettingRow label={t('common.playback')} icon={Play} {...pageRow('playback')} />
                     {hasHomePage ? (
                       <SettingRow
-                        label={say('common.homePage')}
+                        label={t('common.homePage')}
                         icon={Home}
                         {...pageRow('homePage')}
                       />
@@ -373,46 +365,46 @@ const AccountPage = ({
                   </SettingGroup>
                 ) : null}
 
-                <SettingGroup title={say('common.server')}>
+                <SettingGroup title={t('common.server')}>
                   {canChangeServer() ? (
                     <SettingRow
-                      label={say('common.changeServerButton')}
+                      label={t('common.changeServerButton')}
                       icon={Server}
                       opensAList
                       onFocus={() => {
-                        leaveThePages({ icon: Server, label: say('common.changeServerButton') });
+                        leaveThePages({ icon: Server, label: t('common.changeServerButton') });
                       }}
                       onPress={onChangeServer}
                     />
                   ) : null}
                   {toDesktop === null ? null : (
                     <SettingRow
-                      label={say('tv.account.useTheDesktopLayout')}
+                      label={t('tv.account.useTheDesktopLayout')}
                       icon={Monitor}
                       onFocus={() => {
                         leaveThePages({
                           icon: Monitor,
-                          label: say('tv.account.useTheDesktopLayout'),
+                          label: t('tv.account.useTheDesktopLayout'),
                         });
                       }}
                       onPress={() => {
                         Alert.alert(
-                          say('tv.account.switchToTheDesktopLayout'),
-                          say('tv.account.madeForComputersSomeTvs'),
+                          t('tv.account.switchToTheDesktopLayout'),
+                          t('tv.account.madeForComputersSomeTvs'),
                           [
-                            { text: say('tv.account.stayOnTheTvLayout'), style: 'cancel' },
-                            { text: say('tv.account.useTheDesktopLayout'), onPress: toDesktop },
+                            { text: t('tv.account.stayOnTheTvLayout'), style: 'cancel' },
+                            { text: t('tv.account.useTheDesktopLayout'), onPress: toDesktop },
                           ],
                         );
                       }}
                     />
                   )}
                   <SettingRow
-                    label={say('common.signOut')}
+                    label={t('common.signOut')}
                     icon={LogOut}
                     isDanger
                     onFocus={() => {
-                      leaveThePages({ icon: LogOut, label: say('common.signOut'), isDanger: true });
+                      leaveThePages({ icon: LogOut, label: t('common.signOut'), isDanger: true });
                     }}
                     onPress={() => {
                       void signOutHere().finally(() => {
@@ -424,7 +416,7 @@ const AccountPage = ({
 
                 <View style={styles.about}>
                   {isDemo ? (
-                    <Text style={styles.build}>{say('common.thisIsASharedDemoAccount')}</Text>
+                    <Text style={styles.build}>{t('common.thisIsASharedDemoAccount')}</Text>
                   ) : null}
                   <Text style={styles.build}>{describeThisBuild(server.data ?? null)}</Text>
                 </View>

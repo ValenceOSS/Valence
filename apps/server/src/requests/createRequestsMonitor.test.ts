@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { NO_WORK, SOLVER_NOT_USED } from '@ValenceContracts/schemas/Requests';
 import type { RequestsStatus, RequestsVpn } from '@ValenceContracts/schemas/Requests';
@@ -16,7 +16,7 @@ const aVpn = (isUp: boolean | null): RequestsVpn => ({
   publicAddress: isUp === true ? '203.0.113.7' : null,
   country: isUp === true ? 'Netherlands' : null,
   checkedAt: isUp === null ? null : NOW.toISOString(),
-  problem: isUp === false ? sayVerbatim('The VPN tunnel is stopped') : null,
+  problem: isUp === false ? verbatimMessage('The VPN tunnel is stopped') : null,
   problemCode: isUp === false ? 'VpnDown' : null,
 });
 
@@ -36,7 +36,7 @@ const answered = (isUp: boolean | null): RequestsReading => ({
 
 const SILENT: RequestsReading = {
   kind: 'silent',
-  reason: sayVerbatim('http://requests:8421 didn’t respond'),
+  reason: verbatimMessage('http://requests:8421 didn’t respond'),
   problemCode: 'RequestsUnreachable',
 };
 
@@ -207,7 +207,7 @@ describe('createRequestsMonitor', () => {
     const JACKETT = {
       id: '0f8fad5b-d9cb-469f-a165-70867728950e',
       name: 'Jackett',
-      problem: sayVerbatim('Timed out'),
+      problem: verbatimMessage('Timed out'),
       problemCode: 'CloudflareCheckFailed' as const,
     };
 

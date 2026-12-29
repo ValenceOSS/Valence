@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { describeDownloadState } from './describeDownloadState';
 import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
@@ -69,7 +69,7 @@ describe('describeDownloadState', () => {
       describeDownloadState({
         ...A_DOWNLOAD,
         state: 'stalled',
-        problem: sayVerbatim('Tracker gone'),
+        problem: verbatimMessage('Tracker gone'),
         problemCode: null,
       }).detail,
     ).toBe('Tracker gone');
@@ -100,7 +100,7 @@ describe('describeDownloadState', () => {
       describeDownloadState({
         ...A_DOWNLOAD,
         state: 'failed',
-        problem: sayVerbatim('Out of retention'),
+        problem: verbatimMessage('Out of retention'),
         problemCode: null,
       }),
     ).toEqual({
@@ -128,7 +128,7 @@ describe('describeDownloadState', () => {
       describeDownloadState({
         ...A_DOWNLOAD,
         state: 'done',
-        filingProblem: sayVerbatim('qBittorrent hasn’t reported where it saved the download'),
+        filingProblem: verbatimMessage('qBittorrent hasn’t reported where it saved the download'),
         filingProblemCode: null,
         isForRequest: false,
         filing: null,
@@ -145,7 +145,7 @@ describe('describeDownloadState', () => {
       describeDownloadState({
         ...A_DOWNLOAD,
         state: 'done',
-        filingProblem: sayVerbatim('The requests service may not write to /media/Films.'),
+        filingProblem: verbatimMessage('The requests service may not write to /media/Films.'),
         filingProblemCode: 'MayNotWriteToLibrary',
       }).help,
     ).toBe('https://docs.getvalence.app/install/requesting#it-may-not-write-to-a-folder');
@@ -193,7 +193,7 @@ describe('describeDownloadState', () => {
         ...A_DOWNLOAD,
         state: 'done',
         filing: 'waiting',
-        filingProblem: sayVerbatim('The requests service may not write to /media/Films.'),
+        filingProblem: verbatimMessage('The requests service may not write to /media/Films.'),
         filingProblemCode: 'MayNotWriteToLibrary',
       }),
     ).toEqual({

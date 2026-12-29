@@ -14,7 +14,7 @@ import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
 import { tallyWork } from './tallyWork';
 import type { Job } from '@ValenceClient/admin/fetchAdmin';
 import type { RunningWorkDialogProps } from './RunningWorkDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const isActive = (task: Job): boolean => task.state === 'running' || task.state === 'queued';
 
@@ -55,18 +55,18 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
           <Button
             variant="ghost"
             size="xs"
-            aria-label={say('screens.adminArea.runningWorkDialog.runSubjectNow', {
+            aria-label={t('screens.adminArea.runningWorkDialog.runSubjectNow', {
               subject: task.subject,
             })}
             onClick={() => {
               void runQueuedJobNow(task.id);
             }}
           >
-            {say('screens.adminArea.runningWorkDialog.runNow')}
+            {t('screens.adminArea.runningWorkDialog.runNow')}
           </Button>
 
           <Badge size="sm" tone="quiet">
-            {say('common.waiting')}
+            {t('common.waiting')}
           </Badge>
         </>
       ) : (
@@ -81,7 +81,7 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
 
   return (
     <Dialog
-      label={say('screens.adminArea.runningWorkDialog.whatTitleIsDoing', { title })}
+      label={t('screens.adminArea.runningWorkDialog.whatTitleIsDoing', { title })}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -89,11 +89,11 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
+      <DialogHeader close closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
           {tasks.length === 0 ? (
-            say('screens.adminArea.runningWorkDialog.nothingInTheQueueIsTied')
+            t('screens.adminArea.runningWorkDialog.nothingInTheQueueIsTied')
           ) : (
             <>
               <FormattedNumber value={running} suffix=" running" /> ·{' '}
@@ -122,7 +122,7 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
 
               {entry.isStopping === true ? (
                 <p className="text-xs text-muted">
-                  {say('screens.adminArea.runningWorkDialog.finishingWhatItHasAlreadyStarted')}
+                  {t('screens.adminArea.runningWorkDialog.finishingWhatItHasAlreadyStarted')}
                 </p>
               ) : null}
             </div>
@@ -137,12 +137,12 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
                   <span className="min-w-0 flex-1 text-sm text-muted">
                     <FormattedNumber
                       value={notYetQueued}
-                      suffix={say('screens.adminArea.runningWorkDialog.moreNotStartedYet')}
+                      suffix={t('screens.adminArea.runningWorkDialog.moreNotStartedYet')}
                     />
                   </span>
 
                   <Badge size="sm" tone="quiet">
-                    {say('common.waiting')}
+                    {t('common.waiting')}
                   </Badge>
                 </li>
               )}

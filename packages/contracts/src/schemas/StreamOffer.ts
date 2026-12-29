@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import {
   AudioCodecSchema,
   HdrFormatSchema,
@@ -27,7 +27,7 @@ const StreamOfferSchema = z.object({
 
 const StreamOffersSchema = z.object({
   offers: z.array(StreamOfferSchema),
-  problems: z.array(SaidSchema),
+  problems: z.array(MessageSchema),
 });
 
 const StreamPlaySchema = z.object({ streamId: z.string().min(1).max(200) });

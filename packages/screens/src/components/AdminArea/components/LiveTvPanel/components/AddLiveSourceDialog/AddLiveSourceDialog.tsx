@@ -43,7 +43,7 @@ import { XtreamUserAgentField } from '@ValenceScreens/components/AdminArea/compo
 import { XtreamCategoryPicker } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
 import type { XtreamCategories } from '@ValenceContracts/schemas/LiveTv';
 import type { AddLiveSourceDialogProps } from './AddLiveSourceDialog.types';
@@ -53,38 +53,38 @@ type Way = 'stream' | 'embed' | 'playlistUrl' | 'playlistFile' | 'xtream' | 'tun
 const WAYS: readonly { id: Way; label: string; about: string; icon: typeof ListIcon }[] = [
   {
     id: 'xtream',
-    label: say('screens.adminArea.liveTvPanel.xtream'),
-    about: say('screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou'),
+    label: t('screens.adminArea.liveTvPanel.xtream'),
+    about: t('screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou'),
     icon: ServerIcon,
   },
   {
     id: 'playlistUrl',
-    label: say('screens.adminArea.liveTvPanel.m3uPlaylist'),
-    about: say('screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload'),
+    label: t('screens.adminArea.liveTvPanel.m3uPlaylist'),
+    about: t('screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload'),
     icon: ListIcon,
   },
   {
     id: 'iptvOrg',
-    label: say('screens.adminArea.liveTvPanel.iptvOrg'),
-    about: say('screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory'),
+    label: t('screens.adminArea.liveTvPanel.iptvOrg'),
+    about: t('screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory'),
     icon: EarthIcon,
   },
   {
     id: 'tuner',
-    label: say('screens.adminArea.liveTvPanel.tuner'),
-    about: say('screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne'),
+    label: t('screens.adminArea.liveTvPanel.tuner'),
+    about: t('screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne'),
     icon: SignalIcon,
   },
   {
     id: 'stream',
-    label: say('screens.adminArea.liveTvPanel.oneStream'),
-    about: say('screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress'),
+    label: t('screens.adminArea.liveTvPanel.oneStream'),
+    about: t('screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress'),
     icon: PlayIcon,
   },
   {
     id: 'embed',
-    label: say('screens.adminArea.liveTvPanel.embeddedPage'),
-    about: say('screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame'),
+    label: t('screens.adminArea.liveTvPanel.embeddedPage'),
+    about: t('screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame'),
     icon: AppWindowIcon,
   },
 ];
@@ -222,7 +222,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     });
 
     if (!login.success) {
-      setProblem(say('screens.adminArea.liveTvPanel.fillInTheServerAndAccount'));
+      setProblem(t('screens.adminArea.liveTvPanel.fillInTheServerAndAccount'));
 
       return;
     }
@@ -233,7 +233,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     void readXtreamCategories(login.data)
       .then((sent) => {
         if (sent.refusal !== null || sent.value === null) {
-          setProblem(failureOfRefusal(sent.refusal) ?? say('common.thatCouldNotBeRead'));
+          setProblem(failureOfRefusal(sent.refusal) ?? t('common.thatCouldNotBeRead'));
 
           return;
         }
@@ -286,7 +286,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
           kind: 'playlistUrl',
           name:
             named === ''
-              ? say('screens.adminArea.liveTvPanel.iptvOrgName', { name: picked?.label ?? '' })
+              ? t('screens.adminArea.liveTvPanel.iptvOrgName', { name: picked?.label ?? '' })
               : named,
           address: iptvPick,
           guideUrl: guide,
@@ -302,7 +302,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     }
 
     if (way === 'xtream' && xtream !== null && xtream.categories.length > 0 && chosen.size === 0) {
-      setProblem(say('screens.adminArea.liveTvPanel.chooseAtLeastOneCategory'));
+      setProblem(t('screens.adminArea.liveTvPanel.chooseAtLeastOneCategory'));
 
       return;
     }
@@ -312,8 +312,8 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     if (!parsed.success) {
       setProblem(
         way === 'xtream'
-          ? say('screens.adminArea.liveTvPanel.fillInTheServerAndAccount')
-          : say('screens.adminArea.liveTvPanel.fillInANameAndAnAddress'),
+          ? t('screens.adminArea.liveTvPanel.fillInTheServerAndAccount')
+          : t('screens.adminArea.liveTvPanel.fillInANameAndAnAddress'),
       );
 
       return;
@@ -334,7 +334,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
         }
 
         const isAdded = tellOutcome(
-          say('screens.adminArea.liveTvPanel.addedNameWithCountChannels', {
+          t('screens.adminArea.liveTvPanel.addedNameWithCountChannels', {
             name: sent.value?.name ?? parsed.data.name,
             count: String(sent.value?.channelCount ?? 0),
           }),
@@ -353,7 +353,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
 
   return (
     <Dialog
-      label={say('screens.adminArea.liveTvPanel.addALiveTvSource')}
+      label={t('screens.adminArea.liveTvPanel.addALiveTvSource')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -361,12 +361,12 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
-        <DialogTitle>{say('screens.adminArea.liveTvPanel.addALiveTvSource')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.liveTvPanel.addALiveTvSource')}</DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={say('screens.adminArea.liveTvPanel.addALiveTvSource')}
+        aria-label={t('screens.adminArea.liveTvPanel.addALiveTvSource')}
         onSubmit={(event) => {
           event.preventDefault();
 
@@ -391,7 +391,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                 {isChoosing ? (
                   <div
                     role="group"
-                    aria-label={say('screens.adminArea.liveTvPanel.whatToAdd')}
+                    aria-label={t('screens.adminArea.liveTvPanel.whatToAdd')}
                     className="flex flex-col gap-1"
                   >
                     {WAYS.map((one) => (
@@ -435,7 +435,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
 
                     {way === 'playlistUrl' || way === 'playlistFile' ? (
                       <ToggleGroup
-                        label={say('screens.adminArea.liveTvPanel.whereThePlaylistIs')}
+                        label={t('screens.adminArea.liveTvPanel.whereThePlaylistIs')}
                         size="sm"
                         className="self-start"
                         value={way}
@@ -447,20 +447,20 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                         }}
                       >
                         <Toggle value="playlistUrl">
-                          {say('screens.adminArea.liveTvPanel.fromALink')}
+                          {t('screens.adminArea.liveTvPanel.fromALink')}
                         </Toggle>
                         <Toggle value="playlistFile">
-                          {say('screens.adminArea.liveTvPanel.fromAFile')}
+                          {t('screens.adminArea.liveTvPanel.fromAFile')}
                         </Toggle>
                       </ToggleGroup>
                     ) : null}
 
                     {way === 'xtream' && xtream !== null ? null : (
                       <Field
-                        label={say('common.name')}
+                        label={t('common.name')}
                         description={
                           way === 'playlistFile' || way === 'iptvOrg' || way === 'xtream'
-                            ? say('screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou')
+                            ? t('screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou')
                             : undefined
                         }
                       >
@@ -471,17 +471,17 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                     {way === 'xtream' && xtream === null ? (
                       <>
                         <Field
-                          label={say('common.serverAddress')}
-                          description={say(
+                          label={t('common.serverAddress')}
+                          description={t(
                             'screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou',
                           )}
                         >
                           <Input value={address} onValueChange={setAddress} type="url" />
                         </Field>
-                        <Field label={say('common.username')}>
+                        <Field label={t('common.username')}>
                           <Input value={username} onValueChange={setUsername} autoComplete="off" />
                         </Field>
-                        <Field label={say('common.password')}>
+                        <Field label={t('common.password')}>
                           <Input
                             value={password}
                             onValueChange={setPassword}
@@ -497,7 +497,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                       <div className="flex flex-col gap-6">
                         <span className="flex min-w-0 flex-col gap-0.5">
                           <span className="truncate text-sm font-medium text-text">
-                            {say('screens.adminArea.liveTvPanel.signedInAsUsername', {
+                            {t('screens.adminArea.liveTvPanel.signedInAsUsername', {
                               username: username.trim(),
                             })}
                           </span>
@@ -524,21 +524,21 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                       <Field
                         label={
                           way === 'stream'
-                            ? say('screens.adminArea.liveTvPanel.streamAddress')
+                            ? t('screens.adminArea.liveTvPanel.streamAddress')
                             : way === 'embed'
-                              ? say('screens.adminArea.liveTvPanel.pageAddress')
+                              ? t('screens.adminArea.liveTvPanel.pageAddress')
                               : way === 'tuner'
-                                ? say('screens.adminArea.liveTvPanel.tunerAddress')
-                                : say('screens.adminArea.liveTvPanel.playlistAddress')
+                                ? t('screens.adminArea.liveTvPanel.tunerAddress')
+                                : t('screens.adminArea.liveTvPanel.playlistAddress')
                         }
                         description={
                           way === 'stream'
-                            ? say('screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream')
+                            ? t('screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream')
                             : way === 'embed'
-                              ? say('screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer')
+                              ? t('screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer')
                               : way === 'tuner'
-                                ? say('screens.adminArea.liveTvPanel.theHdHomeRunsAddress')
-                                : say('screens.adminArea.liveTvPanel.anM3uPlaylistEachStream')
+                                ? t('screens.adminArea.liveTvPanel.theHdHomeRunsAddress')
+                                : t('screens.adminArea.liveTvPanel.anM3uPlaylistEachStream')
                         }
                       >
                         <Input value={address} onValueChange={setAddress} type="url" />
@@ -546,7 +546,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                     ) : null}
 
                     {way === 'stream' || way === 'embed' ? (
-                      <Field label={say('screens.adminArea.liveTvPanel.logoAddressOptional')}>
+                      <Field label={t('screens.adminArea.liveTvPanel.logoAddressOptional')}>
                         <Input value={logoUrl} onValueChange={setLogoUrl} type="url" />
                       </Field>
                     ) : null}
@@ -554,7 +554,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                     {way === 'stream' || way === 'embed' ? (
                       <div className="flex items-center gap-3">
                         <FileInput
-                          aria-label={say('screens.adminArea.liveTvPanel.uploadAChannelPicture')}
+                          aria-label={t('screens.adminArea.liveTvPanel.uploadAChannelPicture')}
                           accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
                           variant="secondary"
                           size="sm"
@@ -565,8 +565,8 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                           }}
                         >
                           {picture === null
-                            ? say('screens.adminArea.liveTvPanel.uploadAChannelPicture')
-                            : say('common.chooseAnother')}
+                            ? t('screens.adminArea.liveTvPanel.uploadAChannelPicture')
+                            : t('common.chooseAnother')}
                         </FileInput>
                         <span className="truncate text-xs text-muted">{picture?.name ?? ''}</span>
                       </div>
@@ -575,7 +575,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                     {way === 'playlistFile' ? (
                       <div className="flex items-center gap-3">
                         <FileInput
-                          aria-label={say('screens.adminArea.liveTvPanel.chooseAPlaylist')}
+                          aria-label={t('screens.adminArea.liveTvPanel.chooseAPlaylist')}
                           accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"
                           variant="secondary"
                           size="sm"
@@ -591,7 +591,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                             }
                           }}
                         >
-                          {say('screens.adminArea.liveTvPanel.chooseAPlaylist')}
+                          {t('screens.adminArea.liveTvPanel.chooseAPlaylist')}
                         </FileInput>
                         <span className="truncate text-xs text-muted">{playlist?.name ?? ''}</span>
                       </div>
@@ -599,15 +599,15 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
 
                     {way === 'iptvOrg' ? (
                       catalogue.isPending ? (
-                        <Spinner size="sm" label={say('common.reading')} />
+                        <Spinner size="sm" label={t('common.reading')} />
                       ) : catalogue.isError ? (
                         <p className="text-sm text-error">
-                          {say('error.live.iptvOrgCouldNotBeReached')}
+                          {t('error.live.iptvOrgCouldNotBeReached')}
                         </p>
                       ) : (
                         <div className="flex flex-col gap-3">
                           <ToggleGroup
-                            label={say('screens.adminArea.liveTvPanel.pickBy')}
+                            label={t('screens.adminArea.liveTvPanel.pickBy')}
                             size="sm"
                             className="self-start"
                             value={iptvBy}
@@ -619,22 +619,22 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                             }}
                           >
                             <Toggle value="country">
-                              {say('screens.adminArea.liveTvPanel.byCountry')}
+                              {t('screens.adminArea.liveTvPanel.byCountry')}
                             </Toggle>
                             <Toggle value="category">
-                              {say('screens.adminArea.liveTvPanel.byCategory')}
+                              {t('screens.adminArea.liveTvPanel.byCategory')}
                             </Toggle>
                           </ToggleGroup>
                           <Field
                             label={
                               iptvBy === 'country'
-                                ? say('screens.adminArea.settingsPanel.country')
-                                : say('screens.adminArea.indexerCatalogueDialog.category')
+                                ? t('screens.adminArea.settingsPanel.country')
+                                : t('screens.adminArea.indexerCatalogueDialog.category')
                             }
                           >
                             <Select
                               value={iptvPick === '' ? null : iptvPick}
-                              placeholder={say('screens.adminArea.librarySettingsDialog.chooseOne')}
+                              placeholder={t('screens.adminArea.librarySettingsDialog.chooseOne')}
                               onValueChange={(next) => {
                                 setIptvPick(next ?? '');
                               }}
@@ -647,7 +647,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                             </Select>
                           </Field>
                           <p className="text-xs text-muted">
-                            {say('screens.adminArea.liveTvPanel.iptvOrgListsFreeChannels')}
+                            {t('screens.adminArea.liveTvPanel.iptvOrgListsFreeChannels')}
                           </p>
                         </div>
                       )
@@ -656,8 +656,8 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                     {way === 'xtream' ? null : (
                       <>
                         <Field
-                          label={say('screens.adminArea.liveTvPanel.guideAddressOptional')}
-                          description={say('screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn')}
+                          label={t('screens.adminArea.liveTvPanel.guideAddressOptional')}
+                          description={t('screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn')}
                         >
                           <Input value={guideUrl} onValueChange={setGuideUrl} />
                         </Field>
@@ -693,12 +693,12 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
               transition={revealTransition(prefersReducedMotion)}
             >
               <DialogFooter
-                dismiss={{ label: say('common.back'), onChoose: back }}
+                dismiss={{ label: t('common.back'), onChoose: back }}
                 confirm={{
                   label:
                     way === 'xtream' && xtream === null
-                      ? say('screens.adminArea.liveTvPanel.chooseCategories')
-                      : say('common.add'),
+                      ? t('screens.adminArea.liveTvPanel.chooseCategories')
+                      : t('common.add'),
                   submit: true,
                   loading: isSaving,
                 }}

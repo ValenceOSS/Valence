@@ -14,7 +14,7 @@ import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Picks an icon for a device by what it calls itself.
@@ -62,13 +62,13 @@ const DevicesPanel = () => {
       >
         <Icon of={iconFor(platformInUse().describeThisClient())} size={22} />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-sm font-semibold">{say('common.thisDevice')}</span>
+          <span className="truncate text-sm font-semibold">{t('common.thisDevice')}</span>
           <span className="truncate text-xs text-muted">
             {isHere
               ? shown === null
-                ? say('screens.musicPage.devicesPanel.readyToPlay')
-                : say('screens.musicPage.devicesPanel.playingHere')
-              : say('screens.musicPage.devicesPanel.controllingLabel', { label: remote.label })}
+                ? t('screens.musicPage.devicesPanel.readyToPlay')
+                : t('screens.musicPage.devicesPanel.playingHere')
+              : t('screens.musicPage.devicesPanel.controllingLabel', { label: remote.label })}
           </span>
         </span>
         {isHere ? null : (
@@ -79,18 +79,16 @@ const DevicesPanel = () => {
               player.playHere(shown?.positionSeconds ?? 0, shown?.isPlaying ?? true);
             }}
           >
-            {say('common.playHere')}
+            {t('common.playHere')}
           </Button>
         )}
       </div>
 
-      <section aria-label={say('common.yourOtherDevices')} className="flex flex-col gap-1">
-        <h3 className="px-3 text-xs font-semibold text-muted">{say('common.yourOtherDevices')}</h3>
+      <section aria-label={t('common.yourOtherDevices')} className="flex flex-col gap-1">
+        <h3 className="px-3 text-xs font-semibold text-muted">{t('common.yourOtherDevices')}</h3>
 
         {others.length === 0 ? (
-          <p className="px-3 text-sm text-muted">
-            {say('common.openValenceOnAnotherDeviceSigned')}
-          </p>
+          <p className="px-3 text-sm text-muted">{t('common.openValenceOnAnotherDeviceSigned')}</p>
         ) : (
           <ul className="flex flex-col">
             {others.map((device) => {
@@ -102,7 +100,7 @@ const DevicesPanel = () => {
                     variant="plain"
                     morph={false}
                     tooltip={false}
-                    aria-label={say('common.playOnLabel', { label: device.label })}
+                    aria-label={t('common.playOnLabel', { label: device.label })}
                     disabled={state.current === null && device.nowPlaying === null}
                     className={cn(
                       'flex h-auto w-full items-center justify-start gap-3 rounded-tile p-3 text-start whitespace-normal transition-colors duration-150 pointer-fine:hover:bg-wash [&>.v-btn-text]:contents',
@@ -119,8 +117,8 @@ const DevicesPanel = () => {
                       <span className="truncate text-sm font-semibold">{device.label}</span>
                       <span className="truncate text-xs text-muted">
                         {device.nowPlaying === null
-                          ? say('common.notPlaying')
-                          : `${device.nowPlaying.isPlaying ? say('common.playing') : say('common.pausedOn')} ${device.nowPlaying.title}`}
+                          ? t('common.notPlaying')
+                          : `${device.nowPlaying.isPlaying ? t('common.playing') : t('common.pausedOn')} ${device.nowPlaying.title}`}
                       </span>
                     </span>
                     <Icon of={ChevronRightIcon} size={16} />

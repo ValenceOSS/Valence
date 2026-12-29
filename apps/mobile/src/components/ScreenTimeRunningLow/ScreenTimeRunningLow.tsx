@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { TheNotice } from '@ValenceMobile/components/TheNotice/TheNotice';
 import type { ScreenTimeRunningLowProps } from './ScreenTimeRunningLow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LINGERS_MS = 10_000;
 
@@ -25,7 +25,7 @@ const ScreenTimeRunningLow = ({ onGone }: ScreenTimeRunningLowProps) => {
     if (!isSaid.current) {
       isSaid.current = true;
       AccessibilityInfo.announceForAccessibility(
-        say('screens.screenTime.fiveMinutesOfScreenTimeLeft'),
+        t('screens.screenTime.fiveMinutesOfScreenTimeLeft'),
       );
     }
 
@@ -39,7 +39,7 @@ const ScreenTimeRunningLow = ({ onGone }: ScreenTimeRunningLowProps) => {
   }, []);
 
   return (
-    <TheNotice says={say('screens.screenTime.fiveMinutesOfScreenTimeLeft')} onDismiss={onGone} />
+    <TheNotice says={t('screens.screenTime.fiveMinutesOfScreenTimeLeft')} onDismiss={onGone} />
   );
 };
 

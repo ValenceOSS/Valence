@@ -6,7 +6,7 @@ import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
 import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { ReaderContentsProps } from './ReaderContents.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const INDENT_REM = 0.875;
 
@@ -83,7 +83,7 @@ const ReaderContents = ({
                   variant="plain"
                   morph={false}
                   tooltip={false}
-                  aria-label={say('screens.readerContents.goToTitle', { title: entry.label })}
+                  aria-label={t('screens.readerContents.goToTitle', { title: entry.label })}
                   aria-current={isCurrent ? 'true' : undefined}
                   onClick={() => {
                     show(false);

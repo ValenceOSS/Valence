@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import {
   DEVICE_WORDS_LONGEST,
   DeviceIdentitySchema,
@@ -8,9 +8,9 @@ import {
 
 const SignedInDeviceSchema = z.object({
   id: z.string(),
-  name: SaidSchema,
-  device: SaidSchema.nullable().default(null),
-  client: SaidSchema.nullable().default(null),
+  name: MessageSchema,
+  device: MessageSchema.nullable().default(null),
+  client: MessageSchema.nullable().default(null),
   identity: DeviceIdentityWireSchema.nullable().default(null),
   renamed: z.string().nullable().default(null),
   userAgent: z.string().nullable().default(null),

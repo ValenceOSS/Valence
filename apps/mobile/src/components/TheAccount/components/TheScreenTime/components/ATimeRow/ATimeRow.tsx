@@ -6,7 +6,7 @@ import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { ATimeRowProps } from './ATimeRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STEP = 15;
 
@@ -71,7 +71,7 @@ const ATimeRow = ({ title, minute, problem, onChange }: ATimeRowProps) => (
         <Button
           tone="quiet"
           icon={Minus}
-          label={say('phone.theScreenTime.fieldEarlier', { field: title })}
+          label={t('phone.theScreenTime.fieldEarlier', { field: title })}
           onPress={() => {
             onChange((minute - STEP + DAY) % DAY);
           }}
@@ -80,7 +80,7 @@ const ATimeRow = ({ title, minute, problem, onChange }: ATimeRowProps) => (
         <Button
           tone="quiet"
           icon={Plus}
-          label={say('phone.theScreenTime.fieldLater', { field: title })}
+          label={t('phone.theScreenTime.fieldLater', { field: title })}
           onPress={() => {
             onChange((minute + STEP) % DAY);
           }}

@@ -4,8 +4,7 @@ import { formatBytes } from '@ValenceCore/functions/formatBytes';
 
 import { cacheRows } from './cacheRows';
 import type { CacheBreakdownProps } from './CacheBreakdown.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const COLOURS = [
   'var(--color-accent)',
@@ -50,10 +49,10 @@ const CacheBreakdown = ({
   return (
     <div className="flex h-full flex-col gap-5">
       <ShareBar
-        label={say('screens.adminArea.cacheBreakdown.howItSplits')}
+        label={t('screens.adminArea.cacheBreakdown.howItSplits')}
         headline={{
           value: formatBytes(keptBytes),
-          caption: say('screens.adminArea.cacheBreakdown.keptByValence'),
+          caption: t('screens.adminArea.cacheBreakdown.keptByValence'),
         }}
         format={(amount) => formatBytes(amount)}
         about={(share) => percent.format(share)}
@@ -72,7 +71,7 @@ const CacheBreakdown = ({
 
       {incoming === null || incoming.count === 0 ? null : (
         <Progress
-          label={say('screens.adminArea.cacheBreakdown.estimatedSizeOfDownloads')}
+          label={t('screens.adminArea.cacheBreakdown.estimatedSizeOfDownloads')}
           value={incoming.doneBytes}
           max={Math.max(incoming.totalBytes, 1)}
           showLabel
@@ -81,16 +80,16 @@ const CacheBreakdown = ({
           thin
           detail={[
             formatBytes(incoming.totalBytes),
-            sayCount('screens.adminArea.cacheBreakdown.stillToDownload', incoming.count, {
+            t('screens.adminArea.cacheBreakdown.stillToDownload', {
               left: formatBytes(incoming.totalBytes - incoming.doneBytes),
+              count: incoming.count,
             }),
             ...(incoming.unsizedCount === 0
               ? []
               : [
-                  sayCount(
-                    'screens.adminArea.cacheBreakdown.withoutASizeYet',
-                    incoming.unsizedCount,
-                  ),
+                  t('screens.adminArea.cacheBreakdown.withoutASizeYet', {
+                    count: incoming.unsizedCount,
+                  }),
                 ]),
           ].join(' · ')}
           className="border-t border-line pt-4"

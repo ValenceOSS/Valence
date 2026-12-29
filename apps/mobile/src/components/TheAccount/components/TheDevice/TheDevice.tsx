@@ -14,8 +14,8 @@ import { DEVICES } from '@ValenceMobile/components/TheAccount/DEVICES';
 import { TextField } from '@ValenceMobile/components/TextField/TextField';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import type { TheDeviceProps } from './TheDevice.types';
 
 const styles = StyleSheet.create({
@@ -48,7 +48,7 @@ const TheDevice = ({ deviceId, onGone }: TheDeviceProps) => {
           {devices.isPending ? (
             <ASpinner colour={colours.textMuted} />
           ) : (
-            <Words tone="danger">{say('common.thoseCouldNotBeRead')}</Words>
+            <Words tone="danger">{t('common.thoseCouldNotBeRead')}</Words>
           )}
         </View>
       </AGroup>
@@ -58,7 +58,7 @@ const TheDevice = ({ deviceId, onGone }: TheDeviceProps) => {
   const ownName =
     device.identity === null
       ? namesOfSignedInDevice(device).device
-      : sayAgain(nameTheDevice(device.identity));
+      : translateMessage(nameTheDevice(device.identity));
   const typed = name ?? device.renamed ?? '';
   const isChanged = typed.trim() !== (device.renamed ?? '');
   const lastActive = saidWhen(device.lastActiveAt ?? device.signedInAt);
@@ -78,7 +78,7 @@ const TheDevice = ({ deviceId, onGone }: TheDeviceProps) => {
       await cache.invalidateQueries({ queryKey: DEVICES });
       setName(null);
     } else {
-      setRefusal(say('screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed'));
+      setRefusal(t('screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed'));
     }
 
     setIsSaving(false);
@@ -86,12 +86,12 @@ const TheDevice = ({ deviceId, onGone }: TheDeviceProps) => {
 
   const end = () => {
     Alert.alert(
-      say('common.signThisDeviceOut'),
-      say('common.nameWillBeSignedOutAnd', { name: namesOfSignedInDevice(device).device }),
+      t('common.signThisDeviceOut'),
+      t('common.nameWillBeSignedOutAnd', { name: namesOfSignedInDevice(device).device }),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
+        { text: t('common.keepIt'), style: 'cancel' },
         {
-          text: say('common.signOut'),
+          text: t('common.signOut'),
           style: 'destructive',
           onPress: () => {
             setIsStillIn(false);
@@ -117,14 +117,14 @@ const TheDevice = ({ deviceId, onGone }: TheDeviceProps) => {
         <View style={styles.section}>
           <Words>
             {device.isActiveNow
-              ? say('screens.adminArea.overviewPanel.activeNow')
+              ? t('screens.adminArea.overviewPanel.activeNow')
               : lastActive === null
                 ? null
-                : say('common.lastActiveWhen', { lastActiveAt: lastActive })}
+                : t('common.lastActiveWhen', { lastActiveAt: lastActive })}
           </Words>
           {signedIn === null ? null : (
             <Words size="small" tone="muted">
-              {say('screens.accountArea.deviceList.signedInWhen', { when: signedIn })}
+              {t('screens.accountArea.deviceList.signedInWhen', { when: signedIn })}
             </Words>
           )}
           {device.address === null ? null : (
@@ -136,10 +136,10 @@ const TheDevice = ({ deviceId, onGone }: TheDeviceProps) => {
       </AGroup>
 
       {isDemo ? null : (
-        <AGroup title={say('screens.accountArea.deviceList.renameThisDevice')}>
+        <AGroup title={t('screens.accountArea.deviceList.renameThisDevice')}>
           <View style={styles.section}>
             <TextField
-              label={say('common.name')}
+              label={t('common.name')}
               value={typed}
               onValueChange={setName}
               placeholder={ownName}
@@ -148,13 +148,13 @@ const TheDevice = ({ deviceId, onGone }: TheDeviceProps) => {
               }}
             />
             <Words size="small" tone="muted">
-              {say('screens.accountArea.deviceList.leaveItEmptyToGoBack', { name: ownName })}
+              {t('screens.accountArea.deviceList.leaveItEmptyToGoBack', { name: ownName })}
             </Words>
             {refusal === null ? null : <Words tone="danger">{refusal}</Words>}
           </View>
           <AnAccountRow
             icon={Check}
-            says={say('common.save')}
+            says={t('common.save')}
             isBusy={isSaving}
             isDisabled={!isChanged}
             onPress={() => {
@@ -166,10 +166,10 @@ const TheDevice = ({ deviceId, onGone }: TheDeviceProps) => {
 
       {device.isCurrent || isDemo ? null : (
         <AGroup>
-          <AnAccountRow icon={LogOut} says={say('common.signItOut')} isDestructive onPress={end} />
+          <AnAccountRow icon={LogOut} says={t('common.signItOut')} isDestructive onPress={end} />
           {isStillIn ? (
             <View style={styles.section}>
-              <Words tone="danger">{say('error.common.thatCouldNotBeDone')}</Words>
+              <Words tone="danger">{t('error.common.thatCouldNotBeDone')}</Words>
             </View>
           ) : null}
         </AGroup>

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -32,7 +32,7 @@ vi.mock('@ValenceClient/admin/fetchAdmin', async (importOriginal) => ({
         startedAtMs: 1_700_000_000_000,
         finishedAtMs: 1_700_000_005_000,
         progress: null,
-        errorMessage: sayVerbatim('no such encoder'),
+        errorMessage: verbatimMessage('no such encoder'),
         createdAtMs: 1_700_000_000_000,
       },
     ],
@@ -63,8 +63,8 @@ vi.mock('@ValenceClient/admin/fetchJobRun', () => ({
 
 const definition: JobDefinition = {
   kind: 'library.scan',
-  label: sayVerbatim('Scan for changes'),
-  description: sayVerbatim('Looks for new and changed files.'),
+  label: verbatimMessage('Scan for changes'),
+  description: verbatimMessage('Looks for new and changed files.'),
   needsLibrary: true,
   destructive: false,
   takesParts: false,
@@ -349,7 +349,7 @@ describe('ObservabilityPage', () => {
       startedAtMs: 1_700_000_000_000,
       finishedAtMs: 1_700_000_005_000,
       progress: null,
-      errorMessage: sayVerbatim('no such encoder'),
+      errorMessage: verbatimMessage('no such encoder'),
       createdAtMs: 1_700_000_000_000,
     });
 

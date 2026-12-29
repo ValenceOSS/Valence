@@ -1,8 +1,8 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { sealSecret } from '@ValenceServer/plugins/sealSecret';
 import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
 import type { PluginSettingValues } from '@ValenceServer/plugins/store/PluginStore';
-import { saying } from '@ValenceI18n/saying';
 import { problemWith } from './problemWith';
 
 /**
@@ -22,7 +22,7 @@ const changeSettings = (
   kept: PluginSettingValues,
   changes: Record<string, string | boolean | number | null>,
   key: Buffer,
-): { settings: PluginSettingValues } | { problem: Said } => {
+): { settings: PluginSettingValues } | { problem: Message } => {
   const next: Record<string, string | boolean | number | null> = { ...kept };
 
   for (const [id, value] of Object.entries(changes)) {
@@ -30,7 +30,7 @@ const changeSettings = (
 
     if (setting === undefined) {
       return {
-        problem: saying('server.service.changeSettings.thisPluginHasNoSettingCalled', { id }),
+        problem: toMessage('server.service.changeSettings.thisPluginHasNoSettingCalled', { id }),
       };
     }
 

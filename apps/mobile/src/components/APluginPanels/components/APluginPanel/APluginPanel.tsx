@@ -7,7 +7,7 @@ import { PHONE_SURFACE_HOST } from '@ValenceMobile/plugins/PHONE_SURFACE_HOST';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { APluginPanelProps } from './APluginPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   panel: { borderRadius: 16, borderWidth: 1, gap: 12, padding: 16 },
@@ -51,7 +51,7 @@ const APluginPanel = ({
       <View style={styles.title}>
         <Words isStrong>{title}</Words>
         <Words size="small" tone="muted">
-          {say('common.fromPluginName', { pluginName })}
+          {t('common.fromPluginName', { pluginName })}
         </Words>
       </View>
 

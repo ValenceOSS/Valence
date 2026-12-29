@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { MediaDetailSchema } from '@ValenceContracts/schemas/Library';
 import { summariseStream } from '@ValenceTv/screens/Player/components/StreamStats/summariseStream';
 import type { StartedSession } from '@ValenceClient/playback/startPlaybackSession';
@@ -24,7 +24,7 @@ const DETAIL = MediaDetailSchema.parse({
   subtitleStreams: [],
 });
 
-const REASON = { code: 'ClientSupportsSource' as const, detail: sayVerbatim('fine') };
+const REASON = { code: 'ClientSupportsSource' as const, detail: verbatimMessage('fine') };
 
 const DIRECT: StartedSession = {
   sessionId: 'session-1',

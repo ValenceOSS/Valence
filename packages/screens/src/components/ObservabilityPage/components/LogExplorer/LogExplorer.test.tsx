@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -25,8 +25,8 @@ const askedFacets = vi.mocked(fetchLogFacets);
 const DEFINITIONS: JobDefinition[] = [
   {
     kind: 'library.scan',
-    label: sayVerbatim('Scan for changes'),
-    description: sayVerbatim('Looks for new files.'),
+    label: verbatimMessage('Scan for changes'),
+    description: verbatimMessage('Looks for new files.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,

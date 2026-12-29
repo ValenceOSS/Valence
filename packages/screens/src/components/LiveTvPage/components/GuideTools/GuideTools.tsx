@@ -12,7 +12,7 @@ import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioIte
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { GuideToolsProps } from './GuideTools.types';
 
 const { all: ALL, favourites: FAVOURITES, onAir: ON_AIR } = LIVE_SHOWING;
@@ -50,7 +50,7 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
         size="xs"
         shape="pill"
         icon={SearchIcon}
-        label={say('screens.liveTvPage.findAChannel')}
+        label={t('screens.liveTvPage.findAChannel')}
         pressed={search !== ''}
         onClick={() => {
           setIsSearching(true);
@@ -61,7 +61,7 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
         size="xs"
         shape="pill"
         icon={FilterIcon}
-        label={say('screens.liveTvPage.whichChannels')}
+        label={t('screens.liveTvPage.whichChannels')}
         pressed={showing !== ALL}
       >
         <ButtonMenu maxHeight={320}>
@@ -72,18 +72,18 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
             }}
           >
             <DropdownRadioItem value={ALL} closeOnClick>
-              {say('screens.liveTvPage.allChannels')}
+              {t('screens.liveTvPage.allChannels')}
             </DropdownRadioItem>
             <DropdownRadioItem value={ON_AIR} closeOnClick>
-              {say('screens.liveTvPage.onAirNow')}
+              {t('screens.liveTvPage.onAirNow')}
             </DropdownRadioItem>
             <DropdownRadioItem value={FAVOURITES} closeOnClick>
-              {say('common.favourites')}
+              {t('common.favourites')}
             </DropdownRadioItem>
             {groups.length === 0 ? null : (
               <>
                 <Separator inset="menu" />
-                <DropdownGroup label={say('screens.liveTvPage.groups')}>
+                <DropdownGroup label={t('screens.liveTvPage.groups')}>
                   {groups.map((group) => (
                     <DropdownRadioItem key={group} value={group} closeOnClick>
                       {group}
@@ -107,8 +107,8 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
           shape="pill"
           icon={SearchIcon}
           className="w-72 max-w-full flex-none"
-          aria-label={say('screens.liveTvPage.findAChannel')}
-          placeholder={say('screens.liveTvPage.findAChannel')}
+          aria-label={t('screens.liveTvPage.findAChannel')}
+          placeholder={t('screens.liveTvPage.findAChannel')}
           value={search}
           onValueChange={onSearch}
           onKeyDown={(event) => {
@@ -127,7 +127,7 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
               size="xs"
               shape="pill"
               icon={CloseIcon}
-              label={say('common.close')}
+              label={t('common.close')}
               onClick={close}
             />
           }

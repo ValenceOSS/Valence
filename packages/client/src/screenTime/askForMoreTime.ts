@@ -1,6 +1,6 @@
 import { readRefusal } from '@ValenceClient/admin/readRefusal';
 import type { MoreTime } from '@ValenceContracts/schemas/ScreenTime';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks for more screen time for the profile watching on this device, with the account owner's PIN
@@ -21,7 +21,7 @@ const askForMoreTime = async (
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.valenceCouldNotBeReached');
+    return t('common.valenceCouldNotBeReached');
   }
 
   return (await readRefusal(response))?.message ?? null;

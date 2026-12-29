@@ -1,6 +1,6 @@
 import { Lock, LockOff, Stroller } from '@keyline-icons/react-native/fill';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { AFaceMark } from './components/AFaceMark/AFaceMark';
 import type { AFaceMarksProps } from './AFaceMarks.types';
 
@@ -22,10 +22,10 @@ const AFaceMarks = ({ profile, side, showsPin = false }: AFaceMarksProps) => {
       ? {
           of: LockOff,
           colour: colours.highlight,
-          label: say('screens.profileFace.pinSetupRequired'),
+          label: t('screens.profileFace.pinSetupRequired'),
         }
       : profile.hasPin === true
-        ? { of: Lock, colour: colours.textMuted, label: say('screens.whoIsWatching.hasAPin') }
+        ? { of: Lock, colour: colours.textMuted, label: t('screens.whoIsWatching.hasAPin') }
         : null;
   const marks = [
     ...(profile.isKids === true
@@ -34,7 +34,7 @@ const AFaceMarks = ({ profile, side, showsPin = false }: AFaceMarksProps) => {
             corner: 'start' as const,
             of: Stroller,
             colour: colours.textMuted,
-            label: say('screens.profileFace.kidsProfile'),
+            label: t('screens.profileFace.kidsProfile'),
           },
         ]
       : []),

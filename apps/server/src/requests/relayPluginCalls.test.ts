@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { PluginCall, PluginCallAnswer } from '@ValenceContracts/schemas/PluginCall';
 import { relayPluginCalls } from './relayPluginCalls';
 
@@ -23,7 +23,7 @@ describe('relaying plugin calls from the requests service', () => {
         opened += 1;
         onCall(CALL);
 
-        return Promise.resolve(sayVerbatim(`closed ${opened.toString()}`));
+        return Promise.resolve(verbatimMessage(`closed ${opened.toString()}`));
       },
       answer: () => Promise.resolve({ ok: true, value: { version: '1.0' }, linkHosts: [] }),
       post: (id, answered) => {
@@ -58,9 +58,9 @@ describe('relaying plugin calls from the requests service', () => {
           opened += 1;
           onCall(CALL);
 
-          return Promise.resolve(sayVerbatim('closed'));
+          return Promise.resolve(verbatimMessage('closed'));
         },
-        answer: () => Promise.resolve({ ok: false, problem: sayVerbatim('Down.') }),
+        answer: () => Promise.resolve({ ok: false, problem: verbatimMessage('Down.') }),
         post: () => Promise.reject(new Error('gone')),
         onLost: () => undefined,
         wait: () => Promise.resolve(),

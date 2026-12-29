@@ -9,17 +9,17 @@ import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import type { LogLevel } from '@ValenceContracts/schemas/Log';
 import type { LogLevelBadgeProps } from './LogLevelBadge.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LOOKS: Record<LogLevel, { label: string; tone: BadgeTone; icon: Glyph }> = {
-  debug: { label: say('screens.admin.describeLogLevel.debug'), tone: 'quiet', icon: BugIcon },
-  info: { label: say('screens.admin.describeLogLevel.info'), tone: 'quiet', icon: InfoIcon },
+  debug: { label: t('screens.admin.describeLogLevel.debug'), tone: 'quiet', icon: BugIcon },
+  info: { label: t('screens.admin.describeLogLevel.info'), tone: 'quiet', icon: InfoIcon },
   warn: {
-    label: say('screens.adminArea.announcementCard.warning'),
+    label: t('screens.adminArea.announcementCard.warning'),
     tone: 'warning',
     icon: TriangleAlertIcon,
   },
-  error: { label: say('screens.logLevelBadge.error'), tone: 'error', icon: CircleXIcon },
+  error: { label: t('screens.logLevelBadge.error'), tone: 'error', icon: CircleXIcon },
 };
 
 /**

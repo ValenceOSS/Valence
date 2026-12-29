@@ -8,7 +8,7 @@ import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { ListeningPartyPanelProps } from './ListeningPartyPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Listening together: starting a party from whatever is playing, and — once in one — who is there,
@@ -56,8 +56,8 @@ const ListeningPartyPanel = ({ player: given }: ListeningPartyPanelProps) => {
     return (
       <EmptyState
         icon={UsersIcon}
-        title={say('common.listeningPartyPanel.youAreInAWatchParty')}
-        detail={say('common.listeningPartyPanel.leaveItBeforeStartingAParty')}
+        title={t('common.listeningPartyPanel.youAreInAWatchParty')}
+        detail={t('common.listeningPartyPanel.leaveItBeforeStartingAParty')}
       />
     );
   }
@@ -67,17 +67,17 @@ const ListeningPartyPanel = ({ player: given }: ListeningPartyPanelProps) => {
   return (
     <EmptyState
       icon={HeadphonesIcon}
-      title={say('common.listeningPartyPanel.listenTogether')}
+      title={t('common.listeningPartyPanel.listenTogether')}
       detail={
         song === null
-          ? say('common.listeningPartyPanel.playSomethingThenStartAParty')
-          : say('common.listeningPartyPanel.everybodyHearsWhatYouPlayWhere')
+          ? t('common.listeningPartyPanel.playSomethingThenStartAParty')
+          : t('common.listeningPartyPanel.everybodyHearsWhatYouPlayWhere')
       }
       {...(song === null
         ? {}
         : {
             action: {
-              label: say('common.listeningPartyPanel.startAListeningParty'),
+              label: t('common.listeningPartyPanel.startAListeningParty'),
               icon: UsersIcon,
               onPress: () => {
                 watchParty.open(song.id, 'listen');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { isNewlyAllHere } from './isNewlyAllHere';
 import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
 
@@ -19,7 +19,7 @@ const series = (...states: (RequestItem['state'] | 'left')[]) => ({
     title: '',
     airDate: null,
     state: state === 'left' ? ('failed' as const) : state,
-    problem: state === 'left' ? saying('common.noLongerInTheLibrary') : null,
+    problem: state === 'left' ? toMessage('common.noLongerInTheLibrary') : null,
     problemCode: null,
     releaseTitle: null,
     downloadId: null,

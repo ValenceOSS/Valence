@@ -1,5 +1,5 @@
 import type { BookSort } from '@ValenceScreens/books/BOOK_SORTS';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What an order of books is called.
@@ -9,11 +9,11 @@ import { say } from '@ValenceI18n/say';
  */
 const nameBookSort = (sort: BookSort): string =>
   sort === 'author'
-    ? say('screens.bookLibrary.author')
+    ? t('screens.bookLibrary.author')
     : sort === 'added'
-      ? say('common.recentlyAdded')
+      ? t('common.recentlyAdded')
       : sort === 'newest'
-        ? say('screens.bookLibrary.byNewest')
-        : say('common.title');
+        ? t('screens.bookLibrary.byNewest')
+        : t('common.title');
 
 export { nameBookSort };

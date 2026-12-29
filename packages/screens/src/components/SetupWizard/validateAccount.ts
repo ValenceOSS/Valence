@@ -1,6 +1,6 @@
 import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
 import { UsernameSchema } from '@ValenceContracts/schemas/SetupLink';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AccountDraft, AccountErrors } from './SetupWizard.types';
 import { EMAIL_PATTERN } from '@ValenceContracts/constants/EMAIL_PATTERN';
 
@@ -14,24 +14,24 @@ import { EMAIL_PATTERN } from '@ValenceContracts/constants/EMAIL_PATTERN';
  */
 const validateAccount = (draft: AccountDraft): AccountErrors => ({
   ...(draft.name.trim() === ''
-    ? { name: say('screens.setupWizard.validateSetupForm.enterANameForTheAdministrator') }
+    ? { name: t('screens.setupWizard.validateSetupForm.enterANameForTheAdministrator') }
     : {}),
   ...(UsernameSchema.safeParse(draft.username).success
     ? {}
-    : { username: say('error.setupLink.chooseAUsernameToSignInWith') }),
+    : { username: t('error.setupLink.chooseAUsernameToSignInWith') }),
   ...(draft.email.trim() === '' || EMAIL_PATTERN.test(draft.email.trim())
     ? {}
-    : { email: say('screens.setupWizard.validateSetupForm.enterAValidEmailAddress') }),
+    : { email: t('screens.setupWizard.validateSetupForm.enterAValidEmailAddress') }),
   ...(draft.password.length < MINIMUM_PASSWORD_LENGTH
     ? {
-        password: say('screens.setupWizard.validateSetupForm.useAtLeastMINIMUMPASSWORDLENGTH', {
+        password: t('screens.setupWizard.validateSetupForm.useAtLeastMINIMUMPASSWORDLENGTH', {
           MINIMUM_PASSWORD_LENGTH: MINIMUM_PASSWORD_LENGTH.toString(),
         }),
       }
     : {}),
   ...(draft.again === draft.password
     ? {}
-    : { again: say('screens.resetPasswordPage.theTwoPasswordsAreNotThe') }),
+    : { again: t('screens.resetPasswordPage.theTwoPasswordsAreNotThe') }),
 });
 
 export { validateAccount };

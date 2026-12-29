@@ -5,7 +5,7 @@ import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/
 import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { useShelvedBooks } from '@ValenceScreens/books/useShelvedBooks';
 import type { BookShelfProps } from './BookShelf.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Everything there is to read, a shelf at a time.
@@ -48,18 +48,18 @@ const BookShelf = ({
         icon={GalleryVerticalEndIcon}
         title={
           keeps === 'heard'
-            ? say('screens.bookShelf.noAudiobookLibrariesYet')
-            : say('screens.bookShelf.noBookLibrariesYet')
+            ? t('screens.bookShelf.noAudiobookLibrariesYet')
+            : t('screens.bookShelf.noBookLibrariesYet')
         }
         detail={
           onAddLibrary === undefined
-            ? say('common.askTheServerAdminToAdd')
-            : say('common.addOneToGetStarted')
+            ? t('common.askTheServerAdminToAdd')
+            : t('common.addOneToGetStarted')
         }
         {...(onAddLibrary === undefined
           ? {}
           : {
-              action: { label: say('common.addALibrary'), onPress: onAddLibrary },
+              action: { label: t('common.addALibrary'), onPress: onAddLibrary },
             })}
       />
     );
@@ -72,18 +72,18 @@ const BookShelf = ({
         icon={GalleryVerticalEndIcon}
         title={
           keeps === 'heard'
-            ? say('screens.bookShelf.nothingToHearYet')
-            : say('screens.bookShelf.nothingToReadYet')
+            ? t('screens.bookShelf.nothingToHearYet')
+            : t('screens.bookShelf.nothingToReadYet')
         }
         detail={
           onAddLibrary === undefined
-            ? say('common.askTheServerAdminToScan')
-            : say('common.scanItOrAddFilesTo')
+            ? t('common.askTheServerAdminToScan')
+            : t('common.scanItOrAddFilesTo')
         }
         {...(onAddLibrary === undefined
           ? {}
           : {
-              action: { label: say('common.scanIt'), onPress: onAddLibrary },
+              action: { label: t('common.scanIt'), onPress: onAddLibrary },
             })}
       />
     );

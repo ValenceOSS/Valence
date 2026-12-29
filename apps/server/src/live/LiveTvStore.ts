@@ -1,7 +1,7 @@
 import type { LiveHealth, LiveSourceKind } from '@ValenceContracts/schemas/LiveTv';
 import type { LiveGuideOffsetScope } from '@ValenceContracts/schemas/LiveGuideOffset';
 import type { LiveRoute } from './createLiveRoutes';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { ParsedChannel } from './ParsedChannel';
 import type { ParsedProgramme } from './ParsedProgramme';
 import type { XtreamSettings } from './XtreamSettings';
@@ -16,7 +16,7 @@ type StoredLiveSource = {
   playlist: string | null;
   channelCount: number;
   refreshedAt: Date | null;
-  problem: Said | null;
+  problem: Message | null;
   xtream: XtreamSettings | null;
   createdAt: Date;
 };
@@ -43,7 +43,7 @@ type LiveTvStore = {
     change: {
       channelCount?: number;
       refreshedAt?: Date;
-      problem?: Said | null;
+      problem?: Message | null;
       guideUrl?: string | null;
       logoUrl?: string | null;
       name?: string;

@@ -4,7 +4,7 @@ import {
   ArtworkKindSchema,
   ChooseArtworkSchema,
 } from '@ValenceContracts/schemas/ArtworkChoice';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { createRoute, z } from '@hono/zod-openapi';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import { HomeShelvesSchema } from '@ValenceContracts/schemas/HomeShelves';
@@ -283,7 +283,7 @@ const ScanState = z
   .object({
     jobId: z.string(),
     state: z.string(),
-    phase: SaidSchema.nullable(),
+    phase: MessageSchema.nullable(),
     processed: z.number().int().nonnegative().nullable(),
     total: z.number().int().nonnegative().nullable(),
     item: z.string().nullable().default(null),
@@ -676,7 +676,7 @@ const runningScansRoute = createRoute({
                   jobId: z.string(),
                   kind: z.string(),
                   libraryId: z.string().nullable(),
-                  phase: SaidSchema.nullable(),
+                  phase: MessageSchema.nullable(),
                   processed: z.number().nullable(),
                   total: z.number().nullable(),
                   item: z.string().nullable().default(null),

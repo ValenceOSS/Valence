@@ -19,8 +19,7 @@ import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
 import type { AMixProps } from './AMix.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 /**
@@ -60,7 +59,7 @@ const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMix
   if (mix === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <ANothingHere of={Sparkles} title={say('error.music.thereIsNoSuchMixToday')} />
+        <ANothingHere of={Sparkles} title={t('error.music.thereIsNoSuchMixToday')} />
       </Screen>
     );
   }
@@ -108,13 +107,13 @@ const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMix
           rows={rows}
         >
           <AMusicHead
-            kind={say('common.mixByValence')}
+            kind={t('common.mixByValence')}
             detail={[
               mix.detail,
-              sayCount('common.count.songs', tracks.length),
+              t('common.count.songs', { count: tracks.length }),
               ...(missing.length === 0
                 ? []
-                : [sayCount('common.count.songsNotInYourLibrary', missing.length)]),
+                : [t('common.count.songsNotInYourLibrary', { count: missing.length })]),
             ].join(' · ')}
             canPlay={tracks.length > 0}
             onPlay={() => {

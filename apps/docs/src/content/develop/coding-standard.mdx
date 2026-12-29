@@ -154,7 +154,7 @@ Every function and every component is tested, co-located: with Vitest, except in
 
 ## Strings
 
-Nothing a person reads in the product is written inline. Every such string is an entry in `packages/i18n/strings-en.json`, said by its handler, and `pnpm i18n:write` sorts the file, copies new entries into every other language and regenerates the types. Servers send `{ code, message, values }` and refuse with `{ error, code, values }`; logs and webhooks stay English. oxlint's `valence/no-hard-coded-strings` enforces it, and no two strings may say the same thing. See the `packages/i18n` README.
+Nothing a person reads in the product is written inline. Every such string is a key in `packages/i18n/src/locales/en.json`, with a note for translators in `notes.json`, translated with i18next's `t`. `pnpm i18n:write` sorts both files and copies new keys into every other language; the keys are typed from `en.json`. Servers send `{ code, message, values }` and refuse with `{ error, code, values }`; logs and webhooks stay English. oxlint's `valence/no-hard-coded-strings` enforces it, and no two strings may say the same thing. See the `packages/i18n` README.
 
 ## Server compatibility
 

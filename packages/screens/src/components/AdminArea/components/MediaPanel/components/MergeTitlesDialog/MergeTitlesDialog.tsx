@@ -10,8 +10,7 @@ import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { correctMatch } from '@ValenceClient/library/fetchLibrary';
 import type { MergeTitlesDialogProps } from './MergeTitlesDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Merges films chosen that are really one film, such as two cuts matched to different entries:
@@ -56,7 +55,7 @@ const MergeTitlesDialog = ({ films, onClose, onMerged }: MergeTitlesDialogProps)
     if (problems.length > 0) {
       failed(problems[0] ?? '');
     } else {
-      worked(say('screens.adminArea.mergeTitles.mergedIntoName', { name: target.name }));
+      worked(t('screens.adminArea.mergeTitles.mergedIntoName', { name: target.name }));
     }
 
     onMerged();
@@ -65,7 +64,7 @@ const MergeTitlesDialog = ({ films, onClose, onMerged }: MergeTitlesDialogProps)
 
   return (
     <Dialog
-      label={sayCount('screens.adminArea.mergeTitles.count.mergeFilms', list.length)}
+      label={t('screens.adminArea.mergeTitles.count.mergeFilms', { count: list.length })}
       open={films !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -73,15 +72,15 @@ const MergeTitlesDialog = ({ films, onClose, onMerged }: MergeTitlesDialogProps)
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
+      <DialogHeader compact close closeLabel={t('common.close')}>
         <DialogTitle>
-          {sayCount('screens.adminArea.mergeTitles.count.mergeFilms', list.length)}
+          {t('screens.adminArea.mergeTitles.count.mergeFilms', { count: list.length })}
         </DialogTitle>
       </DialogHeader>
       <DialogContent>
         <div className="flex flex-col gap-3">
           <p className="font-body text-sm text-muted">
-            {say('screens.adminArea.mergeTitles.keepWhichMatch')}
+            {t('screens.adminArea.mergeTitles.keepWhichMatch')}
           </p>
           <ul className="flex flex-col gap-1">
             {list.map((film) => {
@@ -103,12 +102,12 @@ const MergeTitlesDialog = ({ films, onClose, onMerged }: MergeTitlesDialogProps)
                   >
                     <span className="truncate text-sm">
                       {film.externalId === null
-                        ? say('screens.adminArea.mergeTitles.unmatchedFilm', { name: named })
+                        ? t('screens.adminArea.mergeTitles.unmatchedFilm', { name: named })
                         : named}
                     </span>
                     {film.externalId === null ? null : (
                       <Badge size="sm">
-                        {[say('screens.adminArea.sourcedField.tmdb'), film.externalId].join(' ')}
+                        {[t('screens.adminArea.sourcedField.tmdb'), film.externalId].join(' ')}
                       </Badge>
                     )}
                   </Button>
@@ -119,9 +118,9 @@ const MergeTitlesDialog = ({ films, onClose, onMerged }: MergeTitlesDialogProps)
         </div>
       </DialogContent>
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: sayCount('screens.adminArea.mergeTitles.count.mergeFilms', list.length),
+          label: t('screens.adminArea.mergeTitles.count.mergeFilms', { count: list.length }),
           disabled: target?.externalId === null || target === undefined,
           loading: isBusy,
           onChoose: () => {

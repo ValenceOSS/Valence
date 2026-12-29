@@ -18,8 +18,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { TheSeasonsProps } from './TheSeasons.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const styles = StyleSheet.create({
@@ -86,7 +85,7 @@ const TheSeasons = ({
   return (
     <View style={styles.whole}>
       <View style={styles.head}>
-        <Words size="heading">{say('screens.seasonChooser.seasons')}</Words>
+        <Words size="heading">{t('screens.seasonChooser.seasons')}</Words>
 
         <Button
           tone="ghost"
@@ -96,7 +95,7 @@ const TheSeasons = ({
             onChange(tickEverySeason(seasons, rows, !isEveryOne));
           }}
         >
-          {say('common.everySeason')}
+          {t('common.everySeason')}
         </Button>
       </View>
 
@@ -134,7 +133,7 @@ const TheSeasons = ({
                 <Words lines={1}>{name}</Words>
                 <Words size="small" tone="muted">
                   {[
-                    sayCount('common.count.episodes', row.episodeCount),
+                    t('common.count.episodes', { count: row.episodeCount }),
                     row.firstAired?.slice(0, 4) ?? null,
                     SEASON_STANDING_NAMES[row.standing],
                   ]
@@ -178,9 +177,9 @@ const TheSeasons = ({
           </View>
 
           <View style={styles.facts}>
-            <Words lines={1}>{say('phone.theSeasons.newSeasons')}</Words>
+            <Words lines={1}>{t('phone.theSeasons.newSeasons')}</Words>
             <Words size="small" tone="muted">
-              {say('phone.theSeasons.fetchedAsEachOneAirs')}
+              {t('phone.theSeasons.fetchedAsEachOneAirs')}
             </Words>
           </View>
 
@@ -188,7 +187,7 @@ const TheSeasons = ({
             parts={[
               {
                 icon: isFollowing ? CircleCheckFilled : CircleCheck,
-                label: say('common.getNewSeasonsAsTheyCome'),
+                label: t('common.getNewSeasonsAsTheyCome'),
                 isChosen: isFollowing,
                 isDisabled: isFollowedAlready,
                 onPress: () => {

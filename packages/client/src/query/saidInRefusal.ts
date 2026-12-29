@@ -1,5 +1,5 @@
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 
 /**
@@ -12,7 +12,7 @@ const saidInRefusal = (body: JsonValue | undefined): string | null => {
   const refused = RefusalSchema.safeParse(body);
 
   return refused.success
-    ? sayAgain({
+    ? translateMessage({
         code: refused.data.code,
         message: refused.data.error,
         values: refused.data.values,

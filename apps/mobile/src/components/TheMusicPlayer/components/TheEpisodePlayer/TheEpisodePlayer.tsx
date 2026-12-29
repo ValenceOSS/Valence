@@ -21,7 +21,7 @@ import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
 import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheEpisodePlayerProps } from './TheEpisodePlayer.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   controls: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-evenly' },
@@ -87,7 +87,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
       <View style={styles.foot}>
         {isLive ? (
           <Words size="small" tone="accent" isStrong isCentred>
-            {say('common.live')}
+            {t('common.live')}
           </Words>
         ) : (
           <ThePlaceInTheSong
@@ -102,7 +102,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
           {isLive ? null : (
             <Button
               tone="bare"
-              label={say('common.backBackSecondsSeconds', {
+              label={t('common.backBackSecondsSeconds', {
                 backSeconds: LISTENING_CHOICES.backSeconds.toString(),
               })}
               onPress={() => {
@@ -117,7 +117,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
 
           <Button
             tone="bare"
-            label={shown.isPlaying ? say('common.pause') : say('common.play')}
+            label={shown.isPlaying ? t('common.pause') : t('common.play')}
             onPress={() => {
               player.toggle();
             }}
@@ -134,7 +134,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
           {isLive ? null : (
             <Button
               tone="bare"
-              label={say('common.onForwardSecondsSeconds', {
+              label={t('common.onForwardSecondsSeconds', {
                 forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
               })}
               onPress={() => {

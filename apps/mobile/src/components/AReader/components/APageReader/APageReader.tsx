@@ -25,7 +25,7 @@ import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { ReaderPreferences, ReaderSurround } from '@ValenceClient/books/readerPreferences';
 import type { ARailTuning } from '@ValenceMobile/components/AReader/components/AReaderRail/ARailTuning';
 import type { APageReaderProps } from './APageReader.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PAPER = '#000000';
 
@@ -213,9 +213,9 @@ const APageReader = ({
   if (chapter === undefined || count === 0) {
     return (
       <View style={[styles.whole, styles.end, { backgroundColor: PAPER }]}>
-        <Words colour={INK}>{say('phone.aReader.aPageReader.thisChapterHasNoPagesTo')}</Words>
+        <Words colour={INK}>{t('phone.aReader.aPageReader.thisChapterHasNoPagesTo')}</Words>
         <Button tone="bright" onPress={onBack}>
-          {say('common.back')}
+          {t('common.back')}
         </Button>
       </View>
     );
@@ -282,7 +282,7 @@ const APageReader = ({
           }}
         />
       }
-      placesAre={say('common.chapters')}
+      placesAre={t('common.chapters')}
       places={ordered.map((one) => ({
         id: one.id,
         label: one.title,
@@ -459,14 +459,14 @@ const APageReader = ({
             />
           ) : null}
           <Words size="small" isCentred colour={withAlpha(INK, 0.8)}>
-            {say('phone.aReader.aPageReader.pageValueOfCount', {
+            {t('phone.aReader.aPageReader.pageValueOfCount', {
               value: (shownPage + 1).toString(),
               count: count.toString(),
             })}
           </Words>
           {isOnTheLast && next !== undefined ? (
             <Button tone="bright" onPress={readOn}>
-              {say('common.readOnTitle', { title: next.title })}
+              {t('common.readOnTitle', { title: next.title })}
             </Button>
           ) : null}
         </View>

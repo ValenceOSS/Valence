@@ -15,7 +15,7 @@ import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { AudioQuality } from '@ValenceContracts/schemas/Music';
 import type { DownloadToListenProps } from './DownloadToListen.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Downloads an album, a playlist, liked songs or an audiobook to this device to listen to offline,
@@ -47,17 +47,17 @@ const DownloadToListen = ({ kind, id, title, tracks, toKeep }: DownloadToListenP
         size="sm"
         shape="pill"
         icon={CircleArrowDownIcon}
-        label={say('common.downloadTitle', { title })}
+        label={t('common.downloadTitle', { title })}
       >
         <ButtonMenu align="end">
-          <DropdownGroup label={say('common.download')}>
+          <DropdownGroup label={t('common.download')}>
             {kind === 'audiobook' ? (
               <DropdownItem
                 onClick={() => {
                   keep('lossless');
                 }}
               >
-                {say('common.download')}
+                {t('common.download')}
               </DropdownItem>
             ) : (
               waysToKeepMusic(tracks).map((way) => (
@@ -103,8 +103,8 @@ const DownloadToListen = ({ kind, id, title, tracks, toKeep }: DownloadToListenP
               }}
             >
               {description.next === 'pause'
-                ? say('common.pauseTitle', { title })
-                : say('common.carryOnFetchingTitle', { title })}
+                ? t('common.pauseTitle', { title })
+                : t('common.carryOnFetchingTitle', { title })}
             </DropdownItem>
           )}
           <DropdownItem
@@ -112,7 +112,7 @@ const DownloadToListen = ({ kind, id, title, tracks, toKeep }: DownloadToListenP
               keep(kept.quality ?? 'lossless');
             }}
           >
-            {say('common.downloadItAgain')}
+            {t('common.downloadItAgain')}
           </DropdownItem>
           <DropdownItem
             tone="error"
@@ -120,7 +120,7 @@ const DownloadToListen = ({ kind, id, title, tracks, toKeep }: DownloadToListenP
               void theKeptListening().drop(kind, id);
             }}
           >
-            {say('common.removeTheDownload')}
+            {t('common.removeTheDownload')}
           </DropdownItem>
         </DropdownGroup>
       </ButtonMenu>

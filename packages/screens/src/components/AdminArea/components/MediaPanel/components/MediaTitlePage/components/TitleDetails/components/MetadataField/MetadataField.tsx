@@ -17,7 +17,7 @@ import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
 import type { MetadataFieldProps } from './MetadataField.types';
 import { regionName } from '@ValenceScreens/live/regionName';
 import { valueOfTyped } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/valueOfTyped';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LONG: readonly TitleField[] = ['overview', 'note'];
 
@@ -61,7 +61,7 @@ const MetadataField = ({
 }: MetadataFieldProps) => {
   const label =
     field === 'certifications'
-      ? say('screens.adminArea.titleDetails.contentRatingIn', { country: regionName(region) })
+      ? t('screens.adminArea.titleDetails.contentRatingIn', { country: regionName(region) })
       : labelOfField(field, kind);
   const [isBusy, setBusy] = useState(false);
   const isWords = WORD_FIELDS.includes(field);
@@ -150,7 +150,7 @@ const MetadataField = ({
             address === null ? undefined : (
               <OpenOnSite
                 href={address}
-                label={say('screens.adminArea.titleDetails.openOnSite', { site: label })}
+                label={t('screens.adminArea.titleDetails.openOnSite', { site: label })}
               />
             )
           }

@@ -1,12 +1,12 @@
 /* oxlint-disable valence/no-hard-coded-strings -- stands in for a stream in tests */
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
 
 type SessionPlayback = NonNullable<ActiveSession['playback']>;
 
 const reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 } as const;
 
 /**

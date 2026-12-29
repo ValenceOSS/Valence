@@ -21,7 +21,7 @@ import { ATitlePoster } from '@ValenceMobile/components/TheAccount/components/Th
 import { useOwnersPinFirst } from '@ValenceMobile/components/TheAccount/useOwnersPinFirst';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheProfileTitlesProps } from './TheProfileTitles.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SEARCH_SETTLES_MS = 250;
 
@@ -137,10 +137,10 @@ const TheProfileTitles = ({ profileId, effect }: TheProfileTitlesProps) => {
       <AGroup>
         <View style={styles.padded}>
           <TextField
-            label={say('common.findATitle')}
+            label={t('common.findATitle')}
             value={typed}
             onValueChange={setTyped}
-            placeholder={say('common.findATitle')}
+            placeholder={t('common.findATitle')}
             keyboard="search"
             isLabelHidden
           />
@@ -157,7 +157,7 @@ const TheProfileTitles = ({ profileId, effect }: TheProfileTitlesProps) => {
           </View>
         ) : offered.length === 0 ? (
           <View style={styles.padded}>
-            <Words tone="muted">{say('common.nothingMatchesThat')}</Words>
+            <Words tone="muted">{t('common.nothingMatchesThat')}</Words>
           </View>
         ) : (
           offered.map(({ subject, media }) => (
@@ -167,10 +167,10 @@ const TheProfileTitles = ({ profileId, effect }: TheProfileTitlesProps) => {
                 <Words lines={2}>{subject.title}</Words>
                 <Words size="small" tone="muted" lines={1}>
                   {[
-                    subject.kind === 'series' ? say('common.wholeSeries') : null,
+                    subject.kind === 'series' ? t('common.wholeSeries') : null,
                     (media.certification ?? '') === ''
-                      ? say('screens.adminArea.contentRatingField.noRating')
-                      : say('core.ageRating.rated', { rating: media.certification ?? '' }),
+                      ? t('screens.adminArea.contentRatingField.noRating')
+                      : t('core.ageRating.rated', { rating: media.certification ?? '' }),
                     media.year === null ? null : `${media.year}`,
                   ]
                     .filter((part) => part !== null)
@@ -182,8 +182,8 @@ const TheProfileTitles = ({ profileId, effect }: TheProfileTitlesProps) => {
                 icon={isBlocking ? Ban : CircleCheck}
                 label={
                   isBlocking
-                    ? say('screens.adminArea.linkedServersPanel.blockName', { name: subject.title })
-                    : say('screens.householdProfiles.allowTitle', { title: subject.title })
+                    ? t('screens.adminArea.linkedServersPanel.blockName', { name: subject.title })
+                    : t('screens.householdProfiles.allowTitle', { title: subject.title })
                 }
                 isBusy={changing === subject.subjectId}
                 isDisabled={changing !== null}
@@ -191,7 +191,7 @@ const TheProfileTitles = ({ profileId, effect }: TheProfileTitlesProps) => {
                   add(subject);
                 }}
               >
-                {isBlocking ? say('common.block') : say('screens.decideForSomebody.allow')}
+                {isBlocking ? t('common.block') : t('screens.decideForSomebody.allow')}
               </Button>
             </View>
           ))
@@ -202,7 +202,7 @@ const TheProfileTitles = ({ profileId, effect }: TheProfileTitlesProps) => {
         {held.isError ? (
           <View style={styles.padded}>
             <Words tone="danger">
-              {say('screens.householdProfiles.namesTitlesCouldNotBeRead', { name })}
+              {t('screens.householdProfiles.namesTitlesCouldNotBeRead', { name })}
             </Words>
           </View>
         ) : held.data === undefined ? (
@@ -212,7 +212,7 @@ const TheProfileTitles = ({ profileId, effect }: TheProfileTitlesProps) => {
         ) : these.length === 0 ? (
           <View style={styles.padded}>
             <Words size="small" tone="muted">
-              {say(
+              {t(
                 isBlocking
                   ? 'phone.theAccount.parentalControls.nothingIsBlockedForName'
                   : 'phone.theAccount.parentalControls.nothingIsAllowedForName',
@@ -224,7 +224,7 @@ const TheProfileTitles = ({ profileId, effect }: TheProfileTitlesProps) => {
           these.map((exception) => (
             <ASwipeToRemove
               key={exception.subjectId}
-              label={say('common.forgetName', { name: exception.title })}
+              label={t('common.forgetName', { name: exception.title })}
               onRemove={() => {
                 forget(exception);
               }}
@@ -238,7 +238,7 @@ const TheProfileTitles = ({ profileId, effect }: TheProfileTitlesProps) => {
                   <Words lines={2}>{exception.title}</Words>
                   {exception.kind === 'series' ? (
                     <Words size="small" tone="muted" lines={1}>
-                      {say('common.wholeSeries')}
+                      {t('common.wholeSeries')}
                     </Words>
                   ) : null}
                 </View>

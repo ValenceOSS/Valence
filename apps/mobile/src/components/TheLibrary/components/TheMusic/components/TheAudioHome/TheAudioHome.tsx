@@ -40,8 +40,7 @@ import type { DiscoveredAudiobook } from '@ValenceContracts/schemas/AudiobookDis
 import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import type { TheAudioHomeProps } from './TheAudioHome.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const RECENT = 18;
 
@@ -133,7 +132,7 @@ const TheAudioHome = ({
         title={playlist.name}
         detail={
           playlist.isMine || playlist.owner === null
-            ? sayCount('common.count.songs', playlist.entryCount)
+            ? t('common.count.songs', { count: playlist.entryCount })
             : playlist.owner.name
         }
         artwork={ownCover === null ? null : onThisServer(ownCover)}
@@ -184,7 +183,7 @@ const TheAudioHome = ({
   const quick = [
     <AQuickCard
       key="liked"
-      title={say('common.likedSongs')}
+      title={t('common.likedSongs')}
       artwork={null}
       albumIds={coverAlbumsOf(liked.data ?? [])}
       standIn={Heart}
@@ -251,13 +250,13 @@ const TheAudioHome = ({
       {!albums.isPending && recent.length === 0 && mine.length === 0 && shared.length === 0 ? (
         <ANothingHere
           of={MusicNote}
-          title={say('common.noMusicYet')}
-          detail={say('common.onceAMusicLibraryHasBeen3')}
+          title={t('common.noMusicYet')}
+          detail={t('common.onceAMusicLibraryHasBeen3')}
         />
       ) : null}
 
       {books.length === 0 && episodes.length === 0 ? null : (
-        <AShelf title={say('common.continueListening')}>
+        <AShelf title={t('common.continueListening')}>
           {books.map(({ book, detail }) => (
             <AMusicTile
               key={`book-${book.id}`}
@@ -287,23 +286,23 @@ const TheAudioHome = ({
       )}
 
       {shelved.madeFor.length === 0 ? null : (
-        <AShelf title={say('common.madeForYou')}>{shelved.madeFor.map(aMix)}</AShelf>
+        <AShelf title={t('common.madeForYou')}>{shelved.madeFor.map(aMix)}</AShelf>
       )}
 
       {shelfOf('nextInSeries').length === 0 ? null : (
-        <AShelf title={say('common.nextInYourSeries')}>
+        <AShelf title={t('common.nextInYourSeries')}>
           {shelfOf('nextInSeries').map(aDiscoveredBook)}
         </AShelf>
       )}
 
       {shelved.top.length === 0 ? null : (
-        <AShelf title={say('screens.musicPage.musicHome.yourTopMixes')}>
+        <AShelf title={t('screens.musicPage.musicHome.yourTopMixes')}>
           {shelved.top.map(aMix)}
         </AShelf>
       )}
 
       {recent.length === 0 ? null : (
-        <AShelf title={say('common.recentlyAdded')} onSeeAll={onAllAlbums}>
+        <AShelf title={t('common.recentlyAdded')} onSeeAll={onAllAlbums}>
           {recent.slice(0, RECENT).map((album) => (
             <AMusicTile
               key={album.id}
@@ -324,7 +323,7 @@ const TheAudioHome = ({
 
       {!hasCompilations || (compilations.data ?? []).length === 0 ? null : (
         <AShelf
-          title={say('client.requests.releaseTypeNames.compilations')}
+          title={t('client.requests.releaseTypeNames.compilations')}
           {...(onAllCompilations === undefined ? {} : { onSeeAll: onAllCompilations })}
         >
           {(compilations.data ?? []).slice(0, RECENT).map((album) => (
@@ -345,22 +344,22 @@ const TheAudioHome = ({
       )}
 
       {shelved.stations.length === 0 ? null : (
-        <AShelf title={say('screens.musicPage.musicHome.recommendedStations')}>
+        <AShelf title={t('screens.musicPage.musicHome.recommendedStations')}>
           {shelved.stations.map(aMix)}
         </AShelf>
       )}
 
-      <AShelf title={say('common.yourPlaylists')}>
+      <AShelf title={t('common.yourPlaylists')}>
         <AMusicTile
-          title={say('common.likedSongs')}
-          detail={sayCount('common.count.songs', (liked.data ?? []).length)}
+          title={t('common.likedSongs')}
+          detail={t('common.count.songs', { count: (liked.data ?? []).length })}
           artwork={null}
           albumIds={coverAlbumsOf(liked.data ?? [])}
           onPress={onLiked}
         />
         {mine.map(aPlaylist)}
         <AMusicTile
-          title={say('common.newPlaylist')}
+          title={t('common.newPlaylist')}
           artwork={null}
           standIn={Plus}
           onPress={onMakePlaylist}
@@ -368,7 +367,7 @@ const TheAudioHome = ({
       </AShelf>
 
       {newest.length === 0 ? null : (
-        <AShelf title={say('common.newEpisodes')}>
+        <AShelf title={t('common.newEpisodes')}>
           {newest.map((episode) => (
             <AMusicTile
               key={episode.key}
@@ -388,13 +387,13 @@ const TheAudioHome = ({
       )}
 
       {shelfOf('upcoming').length === 0 ? null : (
-        <AShelf title={say('server.catalogue.discoverShelves.comingSoon')}>
+        <AShelf title={t('server.catalogue.discoverShelves.comingSoon')}>
           {shelfOf('upcoming').map(aDiscoveredBook)}
         </AShelf>
       )}
 
       {(stations?.favourites ?? []).length === 0 ? null : (
-        <AShelf title={say('common.yourStations')}>
+        <AShelf title={t('common.yourStations')}>
           {(stations?.favourites ?? []).map((station) => (
             <AMusicTile
               key={station.key}
@@ -411,7 +410,7 @@ const TheAudioHome = ({
       )}
 
       {shared.length === 0 ? null : (
-        <AShelf title={say('common.sharedWithYou')}>{shared.map(aPlaylist)}</AShelf>
+        <AShelf title={t('common.sharedWithYou')}>{shared.map(aPlaylist)}</AShelf>
       )}
     </>
   );

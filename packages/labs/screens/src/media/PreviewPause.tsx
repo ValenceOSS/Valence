@@ -1,6 +1,6 @@
 import { Pause, Play } from '@keyline-icons/react/fill';
 import { useState } from 'react';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 
 const PreviewPause = () => {
@@ -10,7 +10,7 @@ const PreviewPause = () => {
       variant="glass"
       size="sm"
       icon={paused ? Play : Pause}
-      label={paused ? say('labsScreens.playPreview') : say('labsScreens.pausePreview')}
+      label={paused ? t('labsScreens.playPreview') : t('labsScreens.pausePreview')}
       tooltip={false}
       onClick={() => setPaused((was) => !was)}
     />

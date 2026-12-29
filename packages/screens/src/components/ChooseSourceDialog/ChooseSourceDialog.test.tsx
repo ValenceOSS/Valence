@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { aStreamOffer } from '@ValenceClient/testing/aStreamOffer';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { StreamOffers } from '@ValenceContracts/schemas/StreamOffer';
 import { ChooseSourceDialog } from './ChooseSourceDialog';
 import type { ChooseSourceDialogProps } from './ChooseSourceDialog.types';
@@ -14,7 +14,7 @@ const OFFERS: StreamOffers = {
     aStreamOffer({ id: 'later', sizeBytes: null, isReady: false }),
     aStreamOffer({ id: 'cam', source: 'cam', resolution: '720p', sizeBytes: null }),
   ],
-  problems: [sayVerbatim('Slow files didn’t respond in time.')],
+  problems: [verbatimMessage('Slow files didn’t respond in time.')],
 };
 
 const draw = (overrides: Partial<ChooseSourceDialogProps> = {}) => {

@@ -1,7 +1,7 @@
 import { Button } from '@ValenceUI/Button';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import type { RunProgressProps } from './RunProgress.types';
 
 /**
@@ -14,7 +14,7 @@ import type { RunProgressProps } from './RunProgress.types';
 const RunProgress = ({ run, onCancel }: RunProgressProps) => {
   const progress = run.progress;
   const phase =
-    progress === null ? say('screens.mediaDetailDialog.preparing') : sayAgain(progress.phase);
+    progress === null ? t('screens.mediaDetailDialog.preparing') : translateMessage(progress.phase);
   const fraction =
     progress === null || progress.total === 0
       ? null
@@ -29,7 +29,7 @@ const RunProgress = ({ run, onCancel }: RunProgressProps) => {
         readout={
           progress === null || progress.total === 0
             ? null
-            : say('screens.importWizard.runProgress.processedOfTotal', {
+            : t('screens.importWizard.runProgress.processedOfTotal', {
                 processed: progress.processed.toString(),
                 total: progress.total.toString(),
               })
@@ -38,7 +38,7 @@ const RunProgress = ({ run, onCancel }: RunProgressProps) => {
 
       <div>
         <Button variant="secondary" size="sm" onClick={onCancel}>
-          {say('common.stop')}
+          {t('common.stop')}
         </Button>
       </div>
     </div>

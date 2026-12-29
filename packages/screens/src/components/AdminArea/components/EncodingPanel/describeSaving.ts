@@ -1,6 +1,6 @@
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { ReencodeMode } from '@ValenceContracts/schemas/Reencode';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Saving = {
   mode: ReencodeMode;
@@ -23,14 +23,14 @@ const describeSaving = ({ mode, nowBytes, afterBytes }: Saving): string => {
   const difference = afterBytes - nowBytes;
 
   if (difference === 0) {
-    return say('screens.encodingPanel.describeSaving.usesTheSameDiskEitherWay');
+    return t('screens.encodingPanel.describeSaving.usesTheSameDiskEitherWay');
   }
 
   return difference < 0
-    ? say('screens.encodingPanel.describeSaving.freesAboutValue', {
+    ? t('screens.encodingPanel.describeSaving.freesAboutValue', {
         value: formatBytes(-difference),
       })
-    : say(
+    : t(
         mode === 'keep'
           ? 'screens.encodingPanel.describeSaving.costsAboutValueAndBuys'
           : 'screens.encodingPanel.describeSaving.costsAboutValue',

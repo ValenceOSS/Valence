@@ -1,15 +1,15 @@
 import type { ReencodeState } from '@ValenceContracts/schemas/Reencode';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WORDS = {
-  queued: say('common.queued'),
-  encoding: say('common.encoding'),
-  verifying: say('client.admin.describeReencodeState.checkingWhatCameOut'),
-  awaitingReview: say('common.waitingForYou'),
-  finished: say('common.done'),
-  rejected: say('client.admin.describeReencodeState.rejectedOriginalRestored'),
-  failed: say('common.failed'),
-  cancelled: say('common.stopped'),
+  queued: t('common.queued'),
+  encoding: t('common.encoding'),
+  verifying: t('client.admin.describeReencodeState.checkingWhatCameOut'),
+  awaitingReview: t('common.waitingForYou'),
+  finished: t('common.done'),
+  rejected: t('client.admin.describeReencodeState.rejectedOriginalRestored'),
+  failed: t('common.failed'),
+  cancelled: t('common.stopped'),
 } as const satisfies Record<ReencodeState, string>;
 
 /**

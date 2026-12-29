@@ -6,7 +6,7 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { useCopied } from '@ValenceLabs/core/functions/useCopied';
 import { copyFrom } from './copyFrom';
 import type { CopyableAddressProps } from './CopyableAddress.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * An address an administrator hands to an outside service, with what it is for and a way to copy
@@ -33,7 +33,7 @@ const CopyableAddress = ({ title, detail, address }: CopyableAddressProps) => {
             size="xs"
             shape="pill"
             icon={copied ? CircleCheckIcon : CopyIcon}
-            label={copied ? say('common.copied') : say('common.copy')}
+            label={copied ? t('common.copied') : t('common.copy')}
             onClick={() => {
               if (field.current !== null) {
                 void copyFrom(field.current).then((isCopied) => {

@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Listening = {
   port: number;
@@ -8,7 +8,7 @@ type Listening = {
 
 const LONG_ENOUGH_TO_SIGN_IN = 10 * 60 * 1000;
 
-const SIGNED_IN = say('desktop.main.listenForTheHandBack.doctypeHtmlHtmlLangEnMeta');
+const SIGNED_IN = t('desktop.main.listenForTheHandBack.doctypeHtmlHtmlLangEnMeta');
 
 let stopWaiting: (() => void) | null = null;
 
@@ -52,7 +52,7 @@ const listenForTheHandBack = async (waitFor = LONG_ENOUGH_TO_SIGN_IN): Promise<L
     if (code === null || code === '') {
       response
         .writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
-        .end(say('desktop.main.listenForTheHandBack.notHere'));
+        .end(t('desktop.main.listenForTheHandBack.notHere'));
 
       return;
     }

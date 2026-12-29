@@ -4,7 +4,7 @@ import { QrCode } from '@ValenceTv/components/QrCode/QrCode';
 import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ScanToConnectProps } from './ScanToConnect.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const styles = StyleSheet.create({
@@ -41,11 +41,11 @@ const styles = StyleSheet.create({
  */
 const ScanToConnect = ({ address, onDone }: ScanToConnectProps) => (
   <View style={styles.handoff}>
-    <QrCode value={address} size={280} label={say('common.aCodeToScanWithYour')} />
+    <QrCode value={address} size={280} label={t('common.aCodeToScanWithYour')} />
     <View style={styles.steps}>
-      <Text style={styles.title}>{say('tv.scanToConnect.connectOnYourPhone')}</Text>
-      <Text style={styles.step}>{say('tv.scanToConnect.scanTheCodeWithYourPhones')}</Text>
-      <Button label={say('common.done')} hasPreferredFocus onPress={onDone} />
+      <Text style={styles.title}>{t('tv.scanToConnect.connectOnYourPhone')}</Text>
+      <Text style={styles.step}>{t('tv.scanToConnect.scanTheCodeWithYourPhones')}</Text>
+      <Button label={t('common.done')} hasPreferredFocus onPress={onDone} />
     </View>
   </View>
 );

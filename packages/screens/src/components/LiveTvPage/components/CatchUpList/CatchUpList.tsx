@@ -6,7 +6,7 @@ import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CatchUpListProps } from './CatchUpList.types';
 
 /**
@@ -25,12 +25,12 @@ const CatchUpList = ({ channel, now, playing, onPlay, onBackToLive }: CatchUpLis
 
   return (
     <Section
-      title={say('screens.liveTvPage.catchUp')}
+      title={t('screens.liveTvPage.catchUp')}
       size="quiet"
       actions={
         playing === null ? null : (
           <Button variant="secondary" size="sm" shape="pill" onClick={onBackToLive}>
-            {say('screens.liveTvPage.backToLive')}
+            {t('screens.liveTvPage.backToLive')}
           </Button>
         )
       }
@@ -38,17 +38,17 @@ const CatchUpList = ({ channel, now, playing, onPlay, onBackToLive }: CatchUpLis
       {recordings.isError ? (
         <ErrorState
           size="compact"
-          title={say('common.thatCouldNotBeRead')}
+          title={t('common.thatCouldNotBeRead')}
           tryingAgain={recordings.isFetching}
           onTryAgain={() => {
             void recordings.refetch();
           }}
         />
       ) : recordings.isPending ? (
-        <Spinner size="sm" center="area" label={say('common.reading')} />
+        <Spinner size="sm" center="area" label={t('common.reading')} />
       ) : recordings.data.length === 0 ? (
         <p className="py-6 text-center text-sm text-muted">
-          {say('screens.liveTvPage.nothingToCatchUpOnYet')}
+          {t('screens.liveTvPage.nothingToCatchUpOnYet')}
         </p>
       ) : (
         <div className="flex max-h-80 flex-col gap-4 overflow-y-auto [scrollbar-width:thin]">

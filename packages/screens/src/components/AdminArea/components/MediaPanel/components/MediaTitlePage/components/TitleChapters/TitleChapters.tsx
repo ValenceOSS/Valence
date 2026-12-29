@@ -5,8 +5,7 @@ import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { playbackQueries } from '@ValenceClient/query/playbackQueries';
 import { ChapterTitlesDialog } from '@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterTitlesDialog';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { TitleChaptersProps } from './TitleChapters.types';
 
 /**
@@ -25,14 +24,14 @@ const TitleChapters = ({ mediaId, name }: TitleChaptersProps) => {
   }
 
   return (
-    <Card title={say('common.chapters')}>
+    <Card title={t('common.chapters')}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-body text-sm text-muted">
           {chapters.data === undefined
             ? null
             : chapters.data.length === 0
-              ? say('screens.adminArea.chapterTitles.noChapters')
-              : sayCount('common.count.chapters', chapters.data.length)}
+              ? t('screens.adminArea.chapterTitles.noChapters')
+              : t('common.count.chapters', { count: chapters.data.length })}
         </p>
         <Button
           variant="secondary"
@@ -41,7 +40,7 @@ const TitleChapters = ({ mediaId, name }: TitleChaptersProps) => {
             setIsEditing(true);
           }}
         >
-          {say('screens.adminArea.chapterTitles.editTitles')}
+          {t('screens.adminArea.chapterTitles.editTitles')}
         </Button>
       </div>
       <ChapterTitlesDialog

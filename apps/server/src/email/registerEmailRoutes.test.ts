@@ -10,7 +10,7 @@ import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRa
 import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
 import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
 import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { NO_EMAIL } from './NO_EMAIL';
 import type { EmailService } from './EmailService';
 
@@ -98,7 +98,7 @@ describe('the email endpoints', () => {
   });
 
   it('sends a test and says how it went', async () => {
-    const problem = saying('server.email.createEmailService.thereIsNoMailServer');
+    const problem = toMessage('server.email.createEmailService.thereIsNoMailServer');
     const sendTest = vi
       .fn<EmailService['sendTest']>()
       .mockResolvedValueOnce({ kind: 'sent' })

@@ -16,7 +16,7 @@ import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import { calendarTimelineRows } from '@ValenceScreens/calendar/calendarTimelineRows';
 import { calendarWindow } from '@ValenceScreens/calendar/calendarWindow';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CalendarChoice } from '@ValenceScreens/components/CalendarPage/components/CalendarFilters/CalendarFilters.types';
 import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
 
@@ -73,7 +73,7 @@ const CalendarPage = () => {
     return (
       <ErrorState
         size="page"
-        title={say('screens.calendarPage.theCalendarCouldNotBeRead')}
+        title={t('screens.calendarPage.theCalendarCouldNotBeRead')}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -83,14 +83,14 @@ const CalendarPage = () => {
   }
 
   if (asked.isPending) {
-    return <Spinner center="page" label={say('screens.calendarPage.readingTheCalendar')} />;
+    return <Spinner center="page" label={t('screens.calendarPage.readingTheCalendar')} />;
   }
 
   return (
     <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col">
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-raised">
         <ReleaseTimeline
-          label={say('common.calendar')}
+          label={t('common.calendar')}
           rows={timelineRows}
           from={from}
           until={until}
@@ -102,17 +102,17 @@ const CalendarPage = () => {
               open(chosen.opens);
             }
           }}
-          todayLabel={say('common.today')}
-          scaleLabel={say('screens.calendarPage.timescale')}
-          weeksLabel={say('screens.calendarPage.weeks')}
-          monthsLabel={say('screens.calendarPage.months')}
+          todayLabel={t('common.today')}
+          scaleLabel={t('screens.calendarPage.timescale')}
+          weeksLabel={t('screens.calendarPage.weeks')}
+          monthsLabel={t('screens.calendarPage.months')}
           focus={focus}
           onPick={(day) => {
             if (day < from || day > until) {
               setFocus(day);
             }
           }}
-          pickLabel={say('screens.calendarPage.goToADate')}
+          pickLabel={t('screens.calendarPage.goToADate')}
           corner={
             <>
               <CalendarFilters

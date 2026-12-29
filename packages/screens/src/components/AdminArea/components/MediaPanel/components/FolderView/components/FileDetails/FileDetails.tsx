@@ -16,8 +16,7 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { FolderMeasure } from '@ValenceContracts/schemas/LibraryFiles';
 import type { FileDetailsProps } from './FileDetails.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How much something takes on the disk, as far as it is known: a folder still being added up says
@@ -28,9 +27,9 @@ import { sayCount } from '@ValenceI18n/sayCount';
  */
 const sizeOf = (measure: FolderMeasure | undefined): string =>
   measure === undefined
-    ? say('screens.adminArea.fileDetails.addingUp')
+    ? t('screens.adminArea.fileDetails.addingUp')
     : measure.isPartial
-      ? say('screens.adminArea.fileDetails.atLeastSize', { size: formatBytes(measure.sizeBytes) })
+      ? t('screens.adminArea.fileDetails.atLeastSize', { size: formatBytes(measure.sizeBytes) })
       : formatBytes(measure.sizeBytes);
 
 /**
@@ -98,10 +97,10 @@ const FileDetails = ({
           <section className="flex flex-col">
             <ListHeading>
               {only.isFolder
-                ? say('screens.observabilityPage.jobHistory.folder')
-                : say('desktop.main.theApplicationMenu.file')}
+                ? t('screens.observabilityPage.jobHistory.folder')
+                : t('desktop.main.theApplicationMenu.file')}
             </ListHeading>
-            <ListFact label={say('common.size')}>
+            <ListFact label={t('common.size')}>
               {only.isFolder
                 ? sizeOf(measured.data)
                 : only.sizeBytes === null
@@ -109,12 +108,12 @@ const FileDetails = ({
                   : formatBytes(only.sizeBytes)}
             </ListFact>
             {only.isFolder && measured.data !== undefined ? (
-              <ListFact label={say('common.holds')}>
-                {sayCount('common.count.files', measured.data.files)} ·{' '}
-                {sayCount('screens.adminArea.fileDetails.count.folders', measured.data.folders)}
+              <ListFact label={t('common.holds')}>
+                {t('common.count.files', { count: measured.data.files })} ·{' '}
+                {t('screens.adminArea.fileDetails.count.folders', { count: measured.data.folders })}
               </ListFact>
             ) : null}
-            <ListFact label={say('screens.adminArea.filesPanel.changed')}>
+            <ListFact label={t('screens.adminArea.filesPanel.changed')}>
               {only.modifiedAt === null
                 ? '—'
                 : new Date(only.modifiedAt).toLocaleString(undefined, {
@@ -123,33 +122,33 @@ const FileDetails = ({
                   })}
             </ListFact>
             {only.status === null || only.status === undefined ? null : (
-              <ListFact label={say('common.status')}>
+              <ListFact label={t('common.status')}>
                 <Badge size="sm" tone={FILE_STATUS_LOOKS[only.status].tone}>
                   {FILE_STATUS_LOOKS[only.status].label}
                 </Badge>
               </ListFact>
             )}
             {only.origin === null || only.origin === undefined ? null : (
-              <ListFact label={say('screens.adminArea.folderView.from')}>
+              <ListFact label={t('screens.adminArea.folderView.from')}>
                 <OriginBadge origin={{ ...only.origin, link: null }} />
               </ListFact>
             )}
             {only.origin?.link === 'linked' ? (
-              <ListFact label={say('screens.adminArea.fileDetails.hardLink')}>
-                <Tooltip label={say('screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy')}>
+              <ListFact label={t('screens.adminArea.fileDetails.hardLink')}>
+                <Tooltip label={t('screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy')}>
                   <span
                     tabIndex={0}
                     className="inline-flex rounded-full outline-none focus-visible:focus-ring"
                   >
                     <Badge size="sm" tone="quiet" icon={LinkIcon}>
-                      {say('common.linkState.linked')}
+                      {t('common.linkState.linked')}
                     </Badge>
                   </span>
                 </Tooltip>
               </ListFact>
             ) : null}
             {only.title === null || only.title === undefined ? null : (
-              <ListFact label={say('common.title')}>
+              <ListFact label={t('common.title')}>
                 {only.titleId === null ||
                 only.titleId === undefined ||
                 onOpenTitle === undefined ? (
@@ -160,7 +159,7 @@ const FileDetails = ({
                   <Button
                     variant="link"
                     size="xs"
-                    aria-label={say('common.openTitle', { title: only.title })}
+                    aria-label={t('common.openTitle', { title: only.title })}
                     className="max-w-full min-w-0 justify-end"
                     onClick={() => {
                       if (only.titleId !== null && only.titleId !== undefined) {
@@ -174,7 +173,7 @@ const FileDetails = ({
               </ListFact>
             )}
             {only.belongsTo === null || only.belongsTo === undefined ? null : (
-              <ListFact label={say('screens.adminArea.folderView.belongsWith')}>
+              <ListFact label={t('screens.adminArea.folderView.belongsWith')}>
                 <span className="break-all">{only.belongsTo}</span>
               </ListFact>
             )}
@@ -192,7 +191,7 @@ const FileDetails = ({
           {reason === null ? null : (
             <ListNote>
               <span className="font-medium text-text">
-                {say('screens.adminArea.folderView.whyItIsNotInTheLibrary')}
+                {t('screens.adminArea.folderView.whyItIsNotInTheLibrary')}
               </span>{' '}
               {reason}
             </ListNote>
@@ -201,17 +200,17 @@ const FileDetails = ({
       ) : selected.length > 1 ? (
         <>
           <Button variant="link" size="xs" className="self-center text-xs" onClick={onClear}>
-            {say('screens.adminArea.downloadsPanel.untickThem')}
+            {t('screens.adminArea.downloadsPanel.untickThem')}
           </Button>
 
           <div className="flex flex-col">
-            <ListFact label={say('screens.adminArea.fileDetails.together')}>
+            <ListFact label={t('screens.adminArea.fileDetails.together')}>
               {sizeOf(together)}
             </ListFact>
             {together === undefined ? null : (
-              <ListFact label={say('common.holds')}>
-                {sayCount('common.count.files', together.files)} ·{' '}
-                {sayCount('screens.adminArea.fileDetails.count.folders', together.folders)}
+              <ListFact label={t('common.holds')}>
+                {t('common.count.files', { count: together.files })} ·{' '}
+                {t('screens.adminArea.fileDetails.count.folders', { count: together.folders })}
               </ListFact>
             )}
           </div>
@@ -219,23 +218,25 @@ const FileDetails = ({
       ) : where === null ? null : (
         <>
           <p className="-mt-1 text-center text-xs text-muted">
-            {sayCount('common.count.items', where.holds)}
+            {t('common.count.items', { count: where.holds })}
           </p>
 
           {where.path === null ? null : (
             <div className="flex flex-col">
-              <ListFact label={say('common.size')}>{sizeOf(measured.data)}</ListFact>
+              <ListFact label={t('common.size')}>{sizeOf(measured.data)}</ListFact>
               {measured.data === undefined ? null : (
-                <ListFact label={say('common.holds')}>
-                  {sayCount('common.count.files', measured.data.files)} ·{' '}
-                  {sayCount('screens.adminArea.fileDetails.count.folders', measured.data.folders)}
+                <ListFact label={t('common.holds')}>
+                  {t('common.count.files', { count: measured.data.files })} ·{' '}
+                  {t('screens.adminArea.fileDetails.count.folders', {
+                    count: measured.data.folders,
+                  })}
                 </ListFact>
               )}
             </div>
           )}
 
           <p className="text-xs text-muted">
-            {say('screens.adminArea.fileDetails.chooseSomethingToSeeIt')}
+            {t('screens.adminArea.fileDetails.chooseSomethingToSeeIt')}
           </p>
         </>
       )}

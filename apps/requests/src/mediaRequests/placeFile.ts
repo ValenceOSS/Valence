@@ -3,7 +3,7 @@ import { basename, dirname } from 'node:path';
 import { NotAllowedThere } from '@ValenceRequests/mediaRequests/NotAllowedThere';
 import { placing } from '@ValenceRequests/mediaRequests/placing';
 import type { FilingProgress } from '@ValenceContracts/schemas/DownloadQueue';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type FileSystem = {
   copyFile: typeof copyFile;
@@ -35,8 +35,8 @@ const isErrorOf = (error: Error, codes: readonly string[]): boolean =>
  */
 const runningAs = (): string =>
   process.getuid === undefined || process.getgid === undefined
-    ? say('requests.mediaRequests.placeFile.thisUser')
-    : say('requests.mediaRequests.placeFile.userAndGroup', {
+    ? t('requests.mediaRequests.placeFile.thisUser')
+    : t('requests.mediaRequests.placeFile.userAndGroup', {
         user: process.getuid().toString(),
         group: process.getgid().toString(),
       });

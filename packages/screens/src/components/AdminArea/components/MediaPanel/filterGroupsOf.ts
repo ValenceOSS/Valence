@@ -1,7 +1,7 @@
 import { describeRange } from '@ValenceClient/library/describeRange';
 import type { TitleChoices, TitleFilterKind } from '@ValenceContracts/schemas/TitleList';
 import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const DECADES = [2020, 2010, 2000, 1990, 1980, 1970, 1960, 1950, 1940, 1930];
 
@@ -25,50 +25,50 @@ const filterGroupsOf = (choices: TitleChoices | undefined, hasShows = true): Fil
 
   return [
     {
-      name: say('client.requests.titleStatusNames.missing'),
+      name: t('client.requests.titleStatusNames.missing'),
       options: [
-        { id: 'missing:overview', label: say('screens.adminArea.adminSections.overview') },
-        { id: 'missing:poster', label: say('screens.adminArea.artworkPicker.poster') },
-        { id: 'missing:backdrop', label: say('screens.adminArea.artworkPicker.backdrop') },
-        { id: 'missing:logo', label: say('screens.adminArea.artworkPicker.logo') },
-        ...(hasShows ? [{ id: 'missing:episodes', label: say('common.episodes') }] : []),
+        { id: 'missing:overview', label: t('screens.adminArea.adminSections.overview') },
+        { id: 'missing:poster', label: t('screens.adminArea.artworkPicker.poster') },
+        { id: 'missing:backdrop', label: t('screens.adminArea.artworkPicker.backdrop') },
+        { id: 'missing:logo', label: t('screens.adminArea.artworkPicker.logo') },
+        ...(hasShows ? [{ id: 'missing:episodes', label: t('common.episodes') }] : []),
       ],
     },
-    { name: say('common.resolution'), options: optionsOf('resolution') },
+    { name: t('common.resolution'), options: optionsOf('resolution') },
     {
-      name: say('screens.profileEditor.customFormats.hdr'),
+      name: t('screens.profileEditor.customFormats.hdr'),
       options: optionsOf('range', (value) => describeRange(value) ?? value),
     },
     {
-      name: say('screens.profileEditor.customFormats.videoCodec'),
+      name: t('screens.profileEditor.customFormats.videoCodec'),
       options: optionsOf('codec', (value) => value.toUpperCase()),
     },
-    { name: say('common.genres'), options: optionsOf('genre') },
-    { name: say('screens.adminArea.titleDetails.tags'), options: optionsOf('tag') },
+    { name: t('common.genres'), options: optionsOf('genre') },
+    { name: t('screens.adminArea.titleDetails.tags'), options: optionsOf('tag') },
     {
-      name: say('common.year'),
+      name: t('common.year'),
       options: DECADES.map((decade) => ({
         id: `year:${decade.toString()}-${(decade + 9).toString()}`,
-        label: say('client.library.buildFilterOptions.decadeS', { decade: decade.toString() }),
+        label: t('client.library.buildFilterOptions.decadeS', { decade: decade.toString() }),
       })),
     },
-    { name: say('screens.adminArea.titleDetails.contentRating'), options: optionsOf('rating') },
+    { name: t('screens.adminArea.titleDetails.contentRating'), options: optionsOf('rating') },
     {
-      name: say('common.added'),
+      name: t('common.added'),
       isSingle: true,
       options: [
-        { id: 'added:7', label: say('client.admin.logRanges.last7Days') },
-        { id: 'added:30', label: say('screens.adminArea.statisticsRangeChoice.last30Days') },
-        { id: 'added:90', label: say('screens.adminArea.statisticsRangeChoice.last90Days') },
-        { id: 'added:365', label: say('screens.adminArea.statisticsRangeChoice.lastYear') },
+        { id: 'added:7', label: t('client.admin.logRanges.last7Days') },
+        { id: 'added:30', label: t('screens.adminArea.statisticsRangeChoice.last30Days') },
+        { id: 'added:90', label: t('screens.adminArea.statisticsRangeChoice.last90Days') },
+        { id: 'added:365', label: t('screens.adminArea.statisticsRangeChoice.lastYear') },
       ],
     },
     {
-      name: say('common.subtitles'),
+      name: t('common.subtitles'),
       isSingle: true,
       options: [
-        { id: 'subtitles:yes', label: say('screens.adminArea.mediaPanel.hasSubtitles') },
-        { id: 'subtitles:no', label: say('screens.adminArea.mediaPanel.noSubtitles') },
+        { id: 'subtitles:yes', label: t('screens.adminArea.mediaPanel.hasSubtitles') },
+        { id: 'subtitles:no', label: t('screens.adminArea.mediaPanel.noSubtitles') },
       ],
     },
   ].filter((group) => group.options.length > 0);

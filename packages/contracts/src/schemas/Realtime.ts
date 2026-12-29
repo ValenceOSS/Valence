@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { DeviceHintsSchema } from './DeviceHints';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { ClientKindSchema } from './ClientKind';
 import { JsonValueSchema } from './JsonValue';
 import {
@@ -196,7 +196,7 @@ const ClockTellSchema = z.object({
   serverAtMs: z.number().int(),
 });
 
-const RefusedSchema = z.object({ kind: z.literal('refused'), why: SaidSchema });
+const RefusedSchema = z.object({ kind: z.literal('refused'), why: MessageSchema });
 
 const PartyNeedsPasswordSchema = z.object({
   kind: z.literal('partyNeedsPassword'),

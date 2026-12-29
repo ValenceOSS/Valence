@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import type { CatalogueBrowse, CatalogueFilters } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const DECADES = [2020, 2010, 2000, 1990, 1980, 1970, 1960, 1950] as const;
 
@@ -40,20 +40,20 @@ const useCatalogueFilters = (
 
   const groups: FilterGroup[] = [
     {
-      name: say('common.genre'),
+      name: t('common.genre'),
       isSingle: true,
       options: genres.map((entry) => ({ id: `genre:${entry.id}`, label: entry.name })),
     },
     {
-      name: say('common.decade'),
+      name: t('common.decade'),
       isSingle: true,
       options: DECADES.map((start) => ({
         id: `decade:${start.toString()}`,
-        label: say('screens.requests.useCatalogueFilters.startS', { start: start.toString() }),
+        label: t('screens.requests.useCatalogueFilters.startS', { start: start.toString() }),
       })),
     },
     {
-      name: say('common.rating'),
+      name: t('common.rating'),
       isSingle: true,
       options: RATING_FLOORS.map((floor) => ({
         id: `rating:${floor.toString()}`,

@@ -26,7 +26,7 @@ import { bookFormatsHeldBy } from '@ValenceContracts/functions/bookFormatsHeldBy
 import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
 import type { BookFormat, ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
 import type { ApproveRequestDialogProps } from './ApproveRequestDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const THE_LIBRARYS = 'library';
 
@@ -81,7 +81,7 @@ const ApproveRequestDialog = ({
   const isMusic = request !== null && isMusicRequest(request.kind);
 
   const qualities = [
-    { id: THE_LIBRARYS, label: say('common.theLibrarysOwnProfile') },
+    { id: THE_LIBRARYS, label: t('common.theLibrarysOwnProfile') },
     ...(profiles.data ?? [])
       .filter((profile) => profile.kind === (isMusic ? 'music' : 'video'))
       .map((profile) => ({ id: profile.id, label: profile.name })),
@@ -102,10 +102,10 @@ const ApproveRequestDialog = ({
 
   const title =
     request === null
-      ? say('screens.adminArea.approveRequestDialog.approveThisRequest')
+      ? t('screens.adminArea.approveRequestDialog.approveThisRequest')
       : isEditing
-        ? say('screens.adminArea.approveRequestDialog.editTitle', { title: request.title })
-        : say('screens.adminArea.approveRequestDialog.approveTitle', { title: request.title });
+        ? t('screens.adminArea.approveRequestDialog.editTitle', { title: request.title })
+        : t('screens.adminArea.approveRequestDialog.approveTitle', { title: request.title });
 
   const approve = () => {
     if (request === null) {
@@ -148,7 +148,7 @@ const ApproveRequestDialog = ({
       .then(({ value, refusal }) => {
         if (value === null) {
           setProblem(
-            refusal?.message ?? say('screens.adminArea.approveRequestDialog.itCouldNotBeApproved'),
+            refusal?.message ?? t('screens.adminArea.approveRequestDialog.itCouldNotBeApproved'),
           );
 
           return;
@@ -156,8 +156,8 @@ const ApproveRequestDialog = ({
 
         worked(
           isEditing
-            ? say('screens.adminArea.approveRequestDialog.savedTitle', { title: request.title })
-            : say('common.approvedTitle', { title: request.title }),
+            ? t('screens.adminArea.approveRequestDialog.savedTitle', { title: request.title })
+            : t('common.approvedTitle', { title: request.title }),
         );
         onApproved(value);
         onClose();
@@ -177,7 +177,7 @@ const ApproveRequestDialog = ({
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
+      <DialogHeader compact close closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
       </DialogHeader>
 
@@ -185,12 +185,12 @@ const ApproveRequestDialog = ({
         <div className="flex flex-col gap-4">
           {isMusic ? null : (
             <Field
-              label={say('common.quality')}
-              description={say('common.theProfileItsReleasesAreJudged')}
+              label={t('common.quality')}
+              description={t('common.theProfileItsReleasesAreJudged')}
             >
               <Select
                 value={profileId ?? THE_LIBRARYS}
-                placeholder={say('common.theLibrarysOwnProfile')}
+                placeholder={t('common.theLibrarysOwnProfile')}
                 onValueChange={(id) => {
                   if (id !== null) {
                     ((next) => {
@@ -210,12 +210,12 @@ const ApproveRequestDialog = ({
 
           {places.length < 2 ? null : (
             <Field
-              label={say('common.library')}
-              description={say('screens.adminArea.approveRequestDialog.whereItIsFiledOnceIt')}
+              label={t('common.library')}
+              description={t('screens.adminArea.approveRequestDialog.whereItIsFiledOnceIt')}
             >
               <Select
                 value={libraryId ?? ''}
-                placeholder={say('screens.adminArea.approveRequestDialog.chooseALibrary')}
+                placeholder={t('screens.adminArea.approveRequestDialog.chooseALibrary')}
                 onValueChange={(id) => {
                   if (id !== null) {
                     setLibraryId(id);
@@ -240,10 +240,8 @@ const ApproveRequestDialog = ({
 
           {!isMusic ? null : (
             <Checkbox
-              label={say('screens.adminArea.approveRequestDialog.upgradeLossyAlbumsToLossless')}
-              description={say(
-                'screens.adminArea.approveRequestDialog.albumsYouHaveAsMp3AreFetched',
-              )}
+              label={t('screens.adminArea.approveRequestDialog.upgradeLossyAlbumsToLossless')}
+              description={t('screens.adminArea.approveRequestDialog.albumsYouHaveAsMp3AreFetched')}
               checked={isLossless}
               onCheckedChange={setIsLossless}
             />
@@ -271,9 +269,9 @@ const ApproveRequestDialog = ({
 
       <DialogFooter
         note={problem ?? undefined}
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: isEditing ? say('common.save') : say('common.approve'),
+          label: isEditing ? t('common.save') : t('common.approve'),
           onChoose: approve,
           loading: isApproving,
         }}

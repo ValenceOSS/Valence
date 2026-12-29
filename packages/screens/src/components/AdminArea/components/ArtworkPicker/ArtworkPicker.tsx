@@ -6,7 +6,7 @@ import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/Dial
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { ArtworkChooser } from '@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser';
 import type { ArtworkPickerProps } from './ArtworkPicker.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Chooses the poster, backdrop and logo a film or programme is drawn with, in a dialog over the
@@ -21,7 +21,7 @@ import { say } from '@ValenceI18n/say';
  */
 const ArtworkPicker = ({ subject, onClose, onChanged }: ArtworkPickerProps) => (
   <Dialog
-    label={subject?.name ?? say('common.artwork')}
+    label={subject?.name ?? t('common.artwork')}
     open={subject !== null}
     onOpenChange={(open) => {
       if (!open) {
@@ -30,11 +30,11 @@ const ArtworkPicker = ({ subject, onClose, onChanged }: ArtworkPickerProps) => (
     }}
   >
     <DialogHeader compact>
-      <DialogTitle>{subject?.name ?? say('common.artwork')}</DialogTitle>
+      <DialogTitle>{subject?.name ?? t('common.artwork')}</DialogTitle>
       <DialogSubtitle>
         {subject?.isSeries === true
-          ? say('screens.adminArea.artworkPicker.reachesEveryEpisodeAndOutlivesEvery')
-          : say('screens.adminArea.artworkPicker.drawsThisFilmEverywhereAndEvery')}
+          ? t('screens.adminArea.artworkPicker.reachesEveryEpisodeAndOutlivesEvery')
+          : t('screens.adminArea.artworkPicker.drawsThisFilmEverywhereAndEvery')}
       </DialogSubtitle>
     </DialogHeader>
 
@@ -42,7 +42,7 @@ const ArtworkPicker = ({ subject, onClose, onChanged }: ArtworkPickerProps) => (
       {subject === null ? null : <ArtworkChooser subject={subject} onChanged={onChanged} />}
     </DialogContent>
 
-    <DialogFooter dismiss={{ label: say('common.close'), onChoose: onClose }} />
+    <DialogFooter dismiss={{ label: t('common.close'), onChoose: onClose }} />
   </Dialog>
 );
 

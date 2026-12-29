@@ -3,14 +3,14 @@ import { Platform } from 'react-native';
 import { chooseFromTheMenu } from '@ValenceMobile/testing/chooseFromTheMenu';
 import { theMenu } from '@ValenceMobile/testing/theMenu';
 import { theMenuChoices } from '@ValenceMobile/testing/theMenuChoices';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { AChoiceRow } from './AChoiceRow';
 
-const TITLE = say('screens.householdProfiles.whatCounts');
+const TITLE = t('screens.householdProfiles.whatCounts');
 
-const EVERYTHING = say('common.everything');
+const EVERYTHING = t('common.everything');
 
-const ONLY_VIDEO = say('screens.householdProfiles.onlyVideo');
+const ONLY_VIDEO = t('screens.householdProfiles.onlyVideo');
 
 const ITEMS = [
   { id: 'everything', label: EVERYTHING },

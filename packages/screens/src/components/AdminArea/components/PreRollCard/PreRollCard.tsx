@@ -13,16 +13,16 @@ import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
 import { FolderField } from '@ValenceScreens/components/FolderField/FolderField';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { PRE_ROLL_PLAYS_BEFORE } from '@ValenceContracts/schemas/PreRollSettings';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PreRollChange, PreRollSetup } from '@ValenceContracts/schemas/PreRoll';
 import type { PreRollPlaysBefore } from '@ValenceContracts/schemas/PreRollSettings';
 
 const TYPING_SETTLES_MS = 700;
 
 const PLAYS_BEFORE_LABELS: Record<PreRollPlaysBefore, string> = {
-  films: say('common.films'),
-  episodes: say('common.episodes'),
-  both: say('screens.adminArea.preRollCard.filmsAndEpisodes'),
+  films: t('common.films'),
+  episodes: t('common.episodes'),
+  both: t('screens.adminArea.preRollCard.filmsAndEpisodes'),
 };
 
 const PLAYS_BEFORE_CHOICES = PRE_ROLL_PLAYS_BEFORE.map((id) => ({
@@ -66,7 +66,7 @@ const saveSetup = (
 const PreRollCard = () => {
   const cache = useQueryClient();
   const asked = useQuery(adminQueries.preRollSetup());
-  const title = say('screens.adminArea.preRollCard.preRoll');
+  const title = t('screens.adminArea.preRollCard.preRoll');
   const setup = asked.data;
 
   const remember = (answer: PreRollSetup) => {
@@ -74,8 +74,8 @@ const PreRollCard = () => {
   };
 
   const words = {
-    done: say('screens.adminArea.preRollCard.savedThePreRollSettings'),
-    failed: say('screens.adminArea.preRollCard.thePreRollSettingsCouldNotBeSaved'),
+    done: t('screens.adminArea.preRollCard.savedThePreRollSettings'),
+    failed: t('screens.adminArea.preRollCard.thePreRollSettingsCouldNotBeSaved'),
   };
 
   const [choices, changeChoices] = useSavedSetting(
@@ -95,9 +95,9 @@ const PreRollCard = () => {
       <Card title={title}>
         <ErrorState
           size="compact"
-          title={say('screens.adminArea.preRollCard.thePreRollSettingsCouldNotBe')}
+          title={t('screens.adminArea.preRollCard.thePreRollSettingsCouldNotBe')}
           tryingAgain={asked.isFetching}
-          tryAgainLabel={say('common.tryAgain')}
+          tryAgainLabel={t('common.tryAgain')}
           onTryAgain={() => {
             void asked.refetch();
           }}
@@ -112,7 +112,7 @@ const PreRollCard = () => {
         <Spinner
           center="area"
           size="sm"
-          label={say('screens.adminArea.preRollCard.readingThePreRollSettings')}
+          label={t('screens.adminArea.preRollCard.readingThePreRollSettings')}
         />
       </Card>
     );
@@ -122,29 +122,29 @@ const PreRollCard = () => {
   const folderProblem = !isFolderSaved
     ? null
     : !setup.isFolderReadable
-      ? say('error.common.valenceIsNotAllowedToRead')
+      ? t('error.common.valenceIsNotAllowedToRead')
       : setup.clips.length === 0
-        ? say('screens.adminArea.preRollCard.noClipsInThatFolder')
+        ? t('screens.adminArea.preRollCard.noClipsInThatFolder')
         : null;
 
   return (
     <Card title={title} padding="none">
       <List inset>
         <ListRow
-          title={say('screens.adminArea.preRollCard.playAClipFirst')}
+          title={t('screens.adminArea.preRollCard.playAClipFirst')}
           info={
             <PanelCardInfo
-              label={say('screens.adminArea.statStrip.aboutLabel', {
-                label: say('screens.adminArea.preRollCard.playAClipFirst'),
+              label={t('screens.adminArea.statStrip.aboutLabel', {
+                label: t('screens.adminArea.preRollCard.playAClipFirst'),
               })}
-              detail={say('screens.adminArea.preRollCard.playAClipFirstAbout')}
+              detail={t('screens.adminArea.preRollCard.playAClipFirstAbout')}
               align="start"
             />
           }
-          description={say('screens.adminArea.preRollCard.playAClipFirstDetail')}
+          description={t('screens.adminArea.preRollCard.playAClipFirstDetail')}
         >
           <Switch
-            label={say('screens.adminArea.preRollCard.playAClipFirst')}
+            label={t('screens.adminArea.preRollCard.playAClipFirst')}
             hideLabel
             checked={choices.isOn}
             onCheckedChange={() => {
@@ -155,9 +155,9 @@ const PreRollCard = () => {
 
         {choices.isOn ? (
           <>
-            <ListRow title={say('screens.adminArea.preRollCard.playsBefore')}>
+            <ListRow title={t('screens.adminArea.preRollCard.playsBefore')}>
               <ToggleGroup
-                label={say('screens.adminArea.preRollCard.playsBefore')}
+                label={t('screens.adminArea.preRollCard.playsBefore')}
                 size="sm"
                 value={choices.playsBefore}
                 onValueChange={(id) => {
@@ -177,10 +177,10 @@ const PreRollCard = () => {
             </ListRow>
 
             <ListRow
-              title={say('screens.observabilityPage.jobHistory.folder')}
+              title={t('screens.observabilityPage.jobHistory.folder')}
               description={
                 folderProblem === null ? (
-                  say('screens.adminArea.preRollCard.folderDetail')
+                  t('screens.adminArea.preRollCard.folderDetail')
                 ) : (
                   <span className="text-error">{folderProblem}</span>
                 )
@@ -188,7 +188,7 @@ const PreRollCard = () => {
             >
               <div className="w-80 max-w-full">
                 <FolderField
-                  label={say('screens.observabilityPage.jobHistory.folder')}
+                  label={t('screens.observabilityPage.jobHistory.folder')}
                   isLabelHidden
                   value={folder}
                   onValueChange={changeFolder}

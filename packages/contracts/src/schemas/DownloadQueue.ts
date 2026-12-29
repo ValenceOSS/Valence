@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { ProblemCodeFieldSchema } from './ProblemCode';
 import { DownloadClientKindSchema } from './DownloadClient';
 import { ReleaseProtocolSchema } from './Indexer';
@@ -40,7 +40,7 @@ const QueuedDownloadSchema = z.object({
   sharerQueue: z.object({ place: z.number().int().positive().nullable() }).nullable().default(null),
   canPause: z.boolean().default(true),
   wasPaused: z.boolean().default(false),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   progress: z.number().min(0).max(1),
   sizeBytes: z.number().nonnegative().nullable(),
@@ -53,7 +53,7 @@ const QueuedDownloadSchema = z.object({
   sentAt: z.string().datetime(),
   finishedAt: z.string().datetime().nullable(),
   filedInto: z.string().nullable().default(null),
-  filingProblem: SaidSchema.nullable().default(null),
+  filingProblem: MessageSchema.nullable().default(null),
   filingProblemCode: ProblemCodeFieldSchema,
   isForRequest: z.boolean().default(false),
   filing: z.enum(['waiting', 'importing']).nullable().default(null),
@@ -66,7 +66,7 @@ const DownloadClientStateSchema = z.object({
   kind: DownloadClientKindSchema,
   isEnabled: z.boolean(),
   isReachable: z.boolean(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   downloadBytesPerSecond: z.number().nonnegative().nullable(),
   uploadBytesPerSecond: z.number().nonnegative().nullable(),
@@ -120,7 +120,7 @@ const ServiceEventSchema = z.discriminatedUnion('kind', [
   EventBaseSchema.extend({
     kind: z.literal('failed'),
     clientName: z.string(),
-    problem: SaidSchema,
+    problem: MessageSchema,
   }),
   RequestEventBaseSchema.extend({ kind: z.literal('chosen'), releaseTitle: z.string() }),
   RequestEventBaseSchema.extend({
@@ -131,7 +131,7 @@ const ServiceEventSchema = z.discriminatedUnion('kind', [
     libraryId: z.string(),
     folder: z.string(),
   }),
-  RequestEventBaseSchema.extend({ kind: z.literal('stuck'), problem: SaidSchema }),
+  RequestEventBaseSchema.extend({ kind: z.literal('stuck'), problem: MessageSchema }),
   EventBaseSchema.extend({ kind: z.literal('sweptUp'), clientName: z.string() }),
   EventBaseSchema.extend({
     kind: z.literal('imported'),

@@ -9,7 +9,7 @@ import { StreamTrend } from './components/StreamTrend/StreamTrend';
 import { columnsOf } from './columnsOf';
 import { summariseStream } from './summariseStream';
 import type { StreamStatsProps } from './StreamStats.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COLUMNS = 3;
@@ -24,7 +24,7 @@ const READINGS_CHARTED = 60;
  * @returns The megabits, written out.
  */
 const describeMbps = (kbps: number, places: number): string =>
-  say('client.playback.describeRungCost.valueMbps', { value: (kbps / 1000).toFixed(places) });
+  t('client.playback.describeRungCost.valueMbps', { value: (kbps / 1000).toFixed(places) });
 
 /**
  * Writes a number of seconds short.
@@ -34,7 +34,7 @@ const describeMbps = (kbps: number, places: number): string =>
  * @returns The seconds, written out.
  */
 const describeSeconds = (seconds: number, places: number): string =>
-  say('screens.videoPlayer.streamStats.valueSeconds', { value: seconds.toFixed(places) });
+  t('screens.videoPlayer.streamStats.valueSeconds', { value: seconds.toFixed(places) });
 
 /**
  * Everything Valence knows about what is on screen and how it got there, laid out as the web's stats
@@ -77,7 +77,7 @@ const StreamStats = ({
     <View style={styles.over} pointerEvents="none">
       <Glass cornerRadius={tokens.radii.xl} style={styles.panel}>
         <View style={styles.head}>
-          <Text style={styles.title}>{say('common.statsForNerds')}</Text>
+          <Text style={styles.title}>{t('common.statsForNerds')}</Text>
           <Text numberOfLines={1} style={styles.playing}>
             {title}
           </Text>
@@ -91,8 +91,8 @@ const StreamStats = ({
 
         <View style={styles.across}>
           <StreamTrend
-            title={say('common.bitrate')}
-            label={say('tv.player.streamStats.bitrateOverTime')}
+            title={t('common.bitrate')}
+            label={t('tv.player.streamStats.bitrateOverTime')}
             values={bitrates}
             ceiling={bitrateCeiling}
             scale={describeMbps(bitrateCeiling, 0)}
@@ -100,8 +100,8 @@ const StreamStats = ({
             slots={READINGS_CHARTED}
           />
           <StreamTrend
-            title={say('screens.videoPlayer.streamStats.buffer')}
-            label={say('screens.videoPlayer.streamStats.bufferOverTime')}
+            title={t('screens.videoPlayer.streamStats.buffer')}
+            label={t('screens.videoPlayer.streamStats.bufferOverTime')}
             values={buffered}
             ceiling={bufferCeiling}
             scale={describeSeconds(bufferCeiling, 0)}

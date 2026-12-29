@@ -11,7 +11,7 @@ import type { IconGlyph } from '@ValenceUI/Icon.types';
 import { Spinner } from '@ValenceUI/Spinner';
 import { tintOf } from './tintOf';
 import type { BadgeProps, BadgeSize, BadgeTone } from './Badge.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const BADGE_TINT = 0.18;
 
@@ -104,7 +104,7 @@ const Badge = ({
         <span className={words}>{children}</span>
       )}
       {colour === null && tone === 'busy' ? (
-        <Spinner size="xs" label={say('common.inProgress')} />
+        <Spinner size="xs" label={t('common.inProgress')} />
       ) : mark === undefined ? null : (
         <Icon of={mark} size={size === 'count' ? 11 : size === 'sm' ? 13 : 14} />
       )}

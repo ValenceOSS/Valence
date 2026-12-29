@@ -9,7 +9,7 @@ import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
 import { STILL_WATCHING_CHOICES } from '@ValenceClient/profiles/STILL_WATCHING_CHOICES';
 import { STILL_WATCHING_OFF } from '@ValenceContracts/schemas/StillWatching';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What happens while the profile watching watches, wherever it does: how patient Valence is about
@@ -25,14 +25,14 @@ const WhileWatchingRows = () => {
   return (
     <>
       <ListRow
-        title={say('common.askIfYouAreStillWatching')}
-        description={say('screens.accountArea.short.stillWatching')}
+        title={t('common.askIfYouAreStillWatching')}
+        description={t('screens.accountArea.short.stillWatching')}
       >
         <ToggleGroup
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={say('common.askIfYouAreStillWatching')}
+          label={t('common.askIfYouAreStillWatching')}
           value={
             profile === null || profile.askStillWatchingAfter === STILL_WATCHING_OFF
               ? 'off'
@@ -52,11 +52,11 @@ const WhileWatchingRows = () => {
 
       {hasLinkedServers ? (
         <ListRow
-          title={say('screens.accountArea.profileSettings.preferTheBestCopy')}
-          description={say('screens.accountArea.short.bestVersion')}
+          title={t('screens.accountArea.profileSettings.preferTheBestCopy')}
+          description={t('screens.accountArea.short.bestVersion')}
         >
           <Switch
-            label={say('screens.accountArea.profileSettings.preferTheBestCopy')}
+            label={t('screens.accountArea.profileSettings.preferTheBestCopy')}
             hideLabel
             checked={profile?.prefersBestCopy ?? false}
             disabled={profile === null}
@@ -69,11 +69,11 @@ const WhileWatchingRows = () => {
 
       {canSkipIntros ? (
         <ListRow
-          title={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
-          description={say('screens.accountArea.short.skipIntros')}
+          title={t('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+          description={t('screens.accountArea.short.skipIntros')}
         >
           <Switch
-            label={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+            label={t('screens.accountArea.profileSettings.skipIntrosAutomatically')}
             hideLabel
             checked={profile?.skipsIntros ?? false}
             disabled={profile === null}

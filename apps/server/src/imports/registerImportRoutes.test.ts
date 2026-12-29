@@ -11,7 +11,7 @@ import { aFakeSourceFetch } from './aFakeSourceFetch';
 import type { FakeAnswer, FakeAsked } from './aFakeSourceFetch';
 import { readFixture } from './readFixture';
 import { SourceFailure } from './SourceFailure';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { MediaImportLibrariesSchema } from '@ValenceContracts/schemas/MediaImport';
 import type { SourceReader } from './SourceReader';
 
@@ -125,7 +125,7 @@ const everyRoute = (sourceId: string): [string, string, object | undefined][] =>
 const aSourceThatFails = (): SourceReader => {
   const failing = () =>
     Promise.reject(
-      new SourceFailure(saying('server.imports.mediaBrowserReader.thereIsNobodyOnIt')),
+      new SourceFailure(toMessage('server.imports.mediaBrowserReader.thereIsNobodyOnIt')),
     );
 
   return aSourceToImport({ users: failing, libraries: failing });

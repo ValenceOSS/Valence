@@ -2,7 +2,7 @@ import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { nameOfAccel } from '@ValenceScreens/admin/nameOfAccel';
 import type { HardwareTestReport } from '@ValenceContracts/schemas/HardwareTestReport';
 import type { HardwareTestResultProps } from './HardwareTestResult.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says plainly what a test found: whether the hardware decoded and encoded, how fast, and why it
@@ -15,7 +15,7 @@ const Outcome = ({ report }: { report: HardwareTestReport }) => {
   const softwareSpeed =
     report.softwareSpeed === null ? null : (
       <p>
-        {say('screens.adminArea.hardwareTest.softwareSpeed', {
+        {t('screens.adminArea.hardwareTest.softwareSpeed', {
           speed: report.softwareSpeed.toString(),
         })}
       </p>
@@ -23,8 +23,8 @@ const Outcome = ({ report }: { report: HardwareTestReport }) => {
 
   if (report.accel === 'none') {
     return (
-      <Alert tone="warning" title={say('screens.adminArea.hardwareTest.inSoftware')}>
-        <p>{say('screens.adminArea.hardwareTest.noHardwareEncoder')}</p>
+      <Alert tone="warning" title={t('screens.adminArea.hardwareTest.inSoftware')}>
+        <p>{t('screens.adminArea.hardwareTest.noHardwareEncoder')}</p>
         {softwareSpeed}
       </Alert>
     );
@@ -34,7 +34,7 @@ const Outcome = ({ report }: { report: HardwareTestReport }) => {
     return (
       <Alert
         tone="error"
-        title={say('screens.adminArea.hardwareTest.fellBack', {
+        title={t('screens.adminArea.hardwareTest.fellBack', {
           backend: nameOfAccel(report.accel),
         })}
       >
@@ -47,23 +47,23 @@ const Outcome = ({ report }: { report: HardwareTestReport }) => {
   return (
     <Alert
       tone="quiet"
-      title={say('screens.adminArea.hardwareTest.isWorking', {
+      title={t('screens.adminArea.hardwareTest.isWorking', {
         backend: nameOfAccel(report.accel),
       })}
     >
       <ul className="flex flex-col gap-0.5">
         <li>
           {report.decodesOnDevice === true
-            ? say('screens.adminArea.hardwareTest.decodedOnDevice')
-            : say('screens.adminArea.hardwareTest.decodedInSoftware')}
+            ? t('screens.adminArea.hardwareTest.decodedOnDevice')
+            : t('screens.adminArea.hardwareTest.decodedInSoftware')}
         </li>
-        <li>{say('screens.adminArea.hardwareTest.encodedWith', { encoder: report.encoder })}</li>
+        <li>{t('screens.adminArea.hardwareTest.encodedWith', { encoder: report.encoder })}</li>
         {report.speed === null ? null : (
-          <li>{say('screens.adminArea.hardwareTest.speed', { speed: report.speed.toString() })}</li>
+          <li>{t('screens.adminArea.hardwareTest.speed', { speed: report.speed.toString() })}</li>
         )}
         {report.softwareSpeed === null ? null : (
           <li>
-            {say('screens.adminArea.hardwareTest.softwareSpeed', {
+            {t('screens.adminArea.hardwareTest.softwareSpeed', {
               speed: report.softwareSpeed.toString(),
             })}
           </li>
@@ -87,7 +87,7 @@ const HardwareTestResult = ({ report, hasFailed }: HardwareTestResultProps) =>
   report === null && !hasFailed ? null : (
     <div className="pb-4" aria-live="polite">
       {report === null ? (
-        <Alert tone="error" title={say('screens.adminArea.hardwareTest.couldNotTest')} />
+        <Alert tone="error" title={t('screens.adminArea.hardwareTest.couldNotTest')} />
       ) : (
         <Outcome report={report} />
       )}

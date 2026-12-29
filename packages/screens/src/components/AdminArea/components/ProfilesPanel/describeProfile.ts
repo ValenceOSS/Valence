@@ -1,7 +1,7 @@
 import { QUALITY_NAMES } from '@ValenceScreens/components/AdminArea/QUALITY_NAMES';
 import { nameVideoQuality } from '@ValenceScreens/components/AdminArea/nameVideoQuality';
 import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says in a line what a profile takes, best first, and how far it upgrades.
@@ -24,10 +24,10 @@ const describeProfile = (profile: QualityProfile): { takes: string; upgrades: st
       ? profile.qualities.map(nameVideoQuality).join(', ')
       : profile.musicQualities.map((quality) => QUALITY_NAMES[quality]).join(', '),
     upgrades: !profile.isUpgrading
-      ? say('screens.profilesPanel.describeProfile.no')
+      ? t('screens.profilesPanel.describeProfile.no')
       : until === ''
-        ? say('screens.profilesPanel.describeProfile.toTheBestThereIs')
-        : say('screens.profilesPanel.describeProfile.untilUntil', { until }),
+        ? t('screens.profilesPanel.describeProfile.toTheBestThereIs')
+        : t('screens.profilesPanel.describeProfile.untilUntil', { until }),
   };
 };
 

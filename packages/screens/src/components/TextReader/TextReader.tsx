@@ -37,7 +37,7 @@ import { useChromeThatHides } from '@ValenceScreens/reading/useChromeThatHides';
 import { useTurnKeys } from '@ValenceScreens/reading/useTurnKeys';
 import type { TextPreferences } from '@ValenceClient/books/textPreferences';
 import type { TextReaderProps } from './TextReader.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { TEXT_FLOW } from './TEXT_FLOW';
 import { ScrollingText } from './components/ScrollingText/ScrollingText';
 
@@ -76,15 +76,15 @@ const MARK_SLACK = 0.000_001;
 const FLOW = TEXT_FLOW;
 
 const NAMES: Record<string, string> = {
-  small: say('common.small'),
-  medium: say('common.medium'),
-  large: say('common.large'),
-  larger: say('common.larger'),
-  tight: say('common.tight'),
-  normal: say('common.normal'),
-  loose: say('common.loose'),
-  narrow: say('common.narrow'),
-  wide: say('common.wide'),
+  small: t('common.small'),
+  medium: t('common.medium'),
+  large: t('common.large'),
+  larger: t('common.larger'),
+  tight: t('common.tight'),
+  normal: t('common.normal'),
+  loose: t('common.loose'),
+  narrow: t('common.narrow'),
+  wide: t('common.wide'),
 };
 
 /**
@@ -484,7 +484,7 @@ const TextReader = ({
     return (
       <ErrorState
         size="page"
-        title={say('common.thatBookCouldNotBeRead')}
+        title={t('common.thatBookCouldNotBeRead')}
         tryingAgain={contents.isFetching || text.isFetching}
         onTryAgain={() => {
           void contents.refetch();
@@ -497,8 +497,8 @@ const TextReader = ({
   if (contents.data === null || text.data === null) {
     return (
       <div className="valence-below-the-bar z-50 flex flex-col items-center justify-center gap-2 bg-void text-center">
-        <p className="text-lg font-medium text-mist">{say('common.thatBookCouldNotBeRead')}</p>
-        <p className="text-sm text-mist/70">{say('screens.textReader.itsFileMayBeDamagedOr')}</p>
+        <p className="text-lg font-medium text-mist">{t('common.thatBookCouldNotBeRead')}</p>
+        <p className="text-sm text-mist/70">{t('screens.textReader.itsFileMayBeDamagedOr')}</p>
       </div>
     );
   }
@@ -527,7 +527,7 @@ const TextReader = ({
         actions={
           <>
             <ReaderContents
-              label={say('common.contents')}
+              label={t('common.contents')}
               entries={entries.map((entry, at) => ({
                 id: at.toString(),
                 label: entry.title,
@@ -566,9 +566,9 @@ const TextReader = ({
               }
             >
               <List inset>
-                <ListRow title={say('common.pages')}>
+                <ListRow title={t('common.pages')}>
                   <ToggleGroup
-                    label={say('common.pages')}
+                    label={t('common.pages')}
                     size="sm"
                     value={isScrolling ? 'scroll' : settings.isDouble ? 'double' : 'single'}
                     onValueChange={(id) => {
@@ -579,21 +579,21 @@ const TextReader = ({
                       );
                     }}
                   >
-                    <Toggle value="single">{say('screens.pageReader.onePage')}</Toggle>
-                    <Toggle value="double">{say('screens.pageReader.twoPages')}</Toggle>
-                    <Toggle value="scroll">{say('common.scroll')}</Toggle>
+                    <Toggle value="single">{t('screens.pageReader.onePage')}</Toggle>
+                    <Toggle value="double">{t('screens.pageReader.twoPages')}</Toggle>
+                    <Toggle value="scroll">{t('common.scroll')}</Toggle>
                   </ToggleGroup>
                 </ListRow>
 
                 {settings.isDouble && !isScrolling ? (
                   <ListRow
-                    title={say('screens.pageReader.gapBetweenPages')}
-                    description={say('screens.pageReader.gapPx', {
+                    title={t('screens.pageReader.gapBetweenPages')}
+                    description={t('screens.pageReader.gapPx', {
                       gap: settings.gap.toString(),
                     })}
                   >
                     <Slider
-                      aria-label={say('screens.pageReader.gapBetweenPages')}
+                      aria-label={t('screens.pageReader.gapBetweenPages')}
                       value={settings.gap}
                       max={MOST_GAP}
                       onValueChange={(next) => {
@@ -606,9 +606,9 @@ const TextReader = ({
                 ) : null}
 
                 {isScrolling ? null : (
-                  <ListRow inline title={say('screens.pageReader.animateTurningPages')}>
+                  <ListRow inline title={t('screens.pageReader.animateTurningPages')}>
                     <Switch
-                      label={say('screens.pageReader.animateTurningPages')}
+                      label={t('screens.pageReader.animateTurningPages')}
                       hideLabel
                       checked={settings.isAnimated}
                       onCheckedChange={() => {
@@ -618,9 +618,9 @@ const TextReader = ({
                   </ListRow>
                 )}
 
-                <ListRow title={say('screens.textReader.spacing')}>
+                <ListRow title={t('screens.textReader.spacing')}>
                   <ToggleGroup
-                    label={say('screens.textReader.spacing')}
+                    label={t('screens.textReader.spacing')}
                     size="sm"
                     value={settings.spacing}
                     onValueChange={(id) => {
@@ -639,9 +639,9 @@ const TextReader = ({
                   </ToggleGroup>
                 </ListRow>
 
-                <ListRow title={say('common.margins')}>
+                <ListRow title={t('common.margins')}>
                   <ToggleGroup
-                    label={say('common.margins')}
+                    label={t('common.margins')}
                     size="sm"
                     value={settings.margins}
                     onValueChange={(id) => {
@@ -666,7 +666,7 @@ const TextReader = ({
         footer={
           <>
             <Slider
-              aria-label={say('screens.bookDialog.howFarThrough')}
+              aria-label={t('screens.bookDialog.howFarThrough')}
               slim
               value={dragged ?? Math.round(fraction * SLIDER_STEPS)}
               max={SLIDER_STEPS}
@@ -718,7 +718,7 @@ const TextReader = ({
               onScroller={setScroller}
             />
           ) : text.data === undefined || part === null ? (
-            <Spinner center="area" label={say('common.openingTheBook')} />
+            <Spinner center="area" label={t('common.openingTheBook')} />
           ) : (
             <>
               <div

@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
 import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { BusyHoursGridProps } from './BusyHoursGrid.types';
 
 const A_MONDAY = Date.UTC(2024, 0, 1, 12);
@@ -49,7 +48,7 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
         aria-label={
           busiest.count === 0
             ? label
-            : say('screens.adminArea.busyHoursGrid.labelBusiest', {
+            : t('screens.adminArea.busyHoursGrid.labelBusiest', {
                 label,
                 day: dayName(busiest.day, 'long'),
                 hour: hourName(busiest.hour),
@@ -107,20 +106,20 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
                     detail={
                       <>
                         <ListHeading>
-                          {say('screens.adminArea.busyHoursGrid.dayAtHour', {
+                          {t('screens.adminArea.busyHoursGrid.dayAtHour', {
                             day: dayName(day, 'long'),
                             hour: hourName(hour),
                           })}
                         </ListHeading>
                         <span className="flex min-h-7 items-center justify-between gap-4 px-2.5">
                           <span className="text-muted">
-                            {say('screens.importWizard.importReportView.plays')}
+                            {t('screens.importWizard.importReportView.plays')}
                           </span>
                           <span className="tabular-nums">{count.toLocaleString()}</span>
                         </span>
                         {said === undefined || said.viewers.length === 0 ? null : (
                           <span className="flex flex-col gap-0.5 px-2.5 py-1">
-                            <span className="text-xs text-muted">{say('common.watching')}</span>
+                            <span className="text-xs text-muted">{t('common.watching')}</span>
                             <span className="[overflow-wrap:anywhere]">
                               {said.viewers.join(', ')}
                             </span>
@@ -129,7 +128,7 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
                         {said === undefined || said.titles.length === 0 ? null : (
                           <span className="flex flex-col gap-0.5 px-2.5 py-1">
                             <span className="text-xs text-muted">
-                              {say('screens.adminArea.busyHoursGrid.mostlyWatched')}
+                              {t('screens.adminArea.busyHoursGrid.mostlyWatched')}
                             </span>
                             {said.titles.map((title) => (
                               <span key={title} className="truncate">
@@ -166,11 +165,11 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
 
       <p aria-live="polite" className="min-h-4 text-xs text-muted tabular-nums">
         {shown === null
-          ? say('screens.adminArea.busyHoursGrid.nothingWasStarted')
-          : say('screens.adminArea.busyHoursGrid.dayAtHourStarted', {
+          ? t('screens.adminArea.busyHoursGrid.nothingWasStarted')
+          : t('screens.adminArea.busyHoursGrid.dayAtHourStarted', {
               day: dayName(shown.day, 'long'),
               hour: hourName(shown.hour),
-              started: sayCount('common.count.plays', shownCount),
+              started: t('common.count.plays', { count: shownCount }),
             })}
       </p>
     </div>

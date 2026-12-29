@@ -4,7 +4,7 @@ import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCar
 import { RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
 import type { ReleaseTypeChooserProps } from './ReleaseTypeChooser.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Which kinds of an artist's releases to fetch, now and as new ones come out — albums, EPs,
@@ -18,9 +18,9 @@ const ReleaseTypeChooser = ({ value, onChange }: ReleaseTypeChooserProps) => (
   <div className="flex items-center gap-1.5">
     <Select
       multiple
-      aria-label={say('common.releases')}
+      aria-label={t('common.releases')}
       size="sm"
-      placeholder={say('common.none')}
+      placeholder={t('common.none')}
       className="flex-1"
       value={[...value]}
       onValueChange={(next) => {
@@ -35,8 +35,8 @@ const ReleaseTypeChooser = ({ value, onChange }: ReleaseTypeChooserProps) => (
     </Select>
 
     <PanelCardInfo
-      label={say('screens.adminArea.statStrip.aboutLabel', { label: say('common.releases') })}
-      detail={say('screens.releaseTypeChooser.whichOfTheirReleasesAreFetched')}
+      label={t('screens.adminArea.statStrip.aboutLabel', { label: t('common.releases') })}
+      detail={t('screens.releaseTypeChooser.whichOfTheirReleasesAreFetched')}
     />
   </div>
 );

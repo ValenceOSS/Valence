@@ -31,7 +31,7 @@ import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/Dialog
 import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
 import type { PersonCredits } from '@ValenceContracts/schemas/Person';
 import type { PersonDialogProps } from './PersonDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { CreditRow } from './components/CreditRow/CreditRow';
 import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
 import { opensFromTheTimeline } from '@ValenceClient/people/opensFromTheTimeline';
@@ -121,15 +121,12 @@ const PersonDialog = ({
   const moreRows = [
     {
       kind: 'film' as const,
-      heading:
-        credits.films.length === 0 ? say('common.films') : say('screens.personDialog.moreFilms'),
+      heading: credits.films.length === 0 ? t('common.films') : t('screens.personDialog.moreFilms'),
     },
     {
       kind: 'series' as const,
       heading:
-        credits.shows.length === 0
-          ? say('common.programmes')
-          : say('screens.personDialog.moreShows'),
+        credits.shows.length === 0 ? t('common.programmes') : t('screens.personDialog.moreShows'),
     },
   ].filter((row) => kinds.has(row.kind));
   const timelineShown = isTimelineWhole ? timeline : timeline.slice(0, TIMELINE_AT_FIRST);
@@ -138,7 +135,7 @@ const PersonDialog = ({
 
   return (
     <Dialog
-      label={person?.name ?? say('screens.personDialog.somebodyInTheCast')}
+      label={person?.name ?? t('screens.personDialog.somebodyInTheCast')}
       open={personId !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -160,8 +157,8 @@ const PersonDialog = ({
               <ArtworkBackButton
                 label={
                   backLabel === undefined
-                    ? say('common.back')
-                    : say('common.backToName', { name: backLabel })
+                    ? t('common.back')
+                    : t('common.backToName', { name: backLabel })
                 }
                 onBack={onBack}
               />
@@ -198,12 +195,12 @@ const PersonDialog = ({
                   isTitle
                   className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1] tracking-[-0.03em] text-text"
                 >
-                  {person?.name ?? say('screens.personDialog.somebodyInTheCast')}
+                  {person?.name ?? t('screens.personDialog.somebodyInTheCast')}
                 </DialogHeadlinePart>
 
                 {role === null || role === undefined || role === '' ? null : (
                   <DialogHeadlinePart as="span" className="text-base text-muted">
-                    {say('screens.personDialog.asRole', { role })}
+                    {t('screens.personDialog.asRole', { role })}
                   </DialogHeadlinePart>
                 )}
               </span>
@@ -212,7 +209,7 @@ const PersonDialog = ({
               (person?.instagram === null || person?.instagram === undefined) ? null : (
                 <DialogHeadlinePart className="flex flex-col gap-4">
                   <h3 className="text-base font-semibold text-text">
-                    {say('screens.personDialog.personalInfo')}
+                    {t('screens.personDialog.personalInfo')}
                   </h3>
 
                   {person?.instagram === null || person?.instagram === undefined ? null : (
@@ -220,7 +217,7 @@ const PersonDialog = ({
                       href={`https://www.instagram.com/${person.instagram}`}
                       className="text-sm"
                     >
-                      {say('screens.personDialog.instagram')}
+                      {t('screens.personDialog.instagram')}
                     </Link>
                   )}
 
@@ -245,16 +242,16 @@ const PersonDialog = ({
 
               {isLoading || couldNotRead ? null : (
                 <div className="md:pe-14">
-                  <DialogSection heading={say('screens.personDialog.biography')}>
+                  <DialogSection heading={t('screens.personDialog.biography')}>
                     {person?.biography === null || person?.biography === undefined ? (
                       <p className="text-sm text-muted">
-                        {say('screens.personDialog.noBiographyProvided')}
+                        {t('screens.personDialog.noBiographyProvided')}
                       </p>
                     ) : (
                       <ReadMore
                         lines={6}
-                        moreLabel={say('common.readMore')}
-                        lessLabel={say('common.readLess')}
+                        moreLabel={t('common.readMore')}
+                        lessLabel={t('common.readLess')}
                       >
                         {person.biography}
                       </ReadMore>
@@ -265,7 +262,7 @@ const PersonDialog = ({
 
               {couldNotRead ? (
                 <ErrorState
-                  title={say('common.anythingAboutThemCouldNotBeRead')}
+                  title={t('common.anythingAboutThemCouldNotBeRead')}
                   size="compact"
                   tryingAgain={asked.isFetching || theirs.isFetching}
                   onTryAgain={() => {
@@ -277,13 +274,13 @@ const PersonDialog = ({
 
               {isEmpty ? (
                 <p className="text-sm text-muted">
-                  {say('screens.personDialog.nothingIsKnownAboutThemAnd')}
+                  {t('screens.personDialog.nothingIsKnownAboutThemAnd')}
                 </p>
               ) : null}
 
               {credits.films.length === 0 ? null : (
                 <DialogSection>
-                  <Rail title={say('common.films')} cards="poster" look="title">
+                  <Rail title={t('common.films')} cards="poster" look="title">
                     {credits.films.map((media) => (
                       <RailCard
                         key={media.id}
@@ -301,7 +298,7 @@ const PersonDialog = ({
 
               {credits.shows.length === 0 ? null : (
                 <DialogSection>
-                  <Rail title={say('common.programmes')} cards="poster" look="title">
+                  <Rail title={t('common.programmes')} cards="poster" look="title">
                     {credits.shows.map((media) => (
                       <RailCard
                         key={media.id}
@@ -321,7 +318,7 @@ const PersonDialog = ({
 
               {credits.episodes.length === 0 ? null : (
                 <DialogSection>
-                  <Rail title={say('common.episodes')} cards="wide" look="title">
+                  <Rail title={t('common.episodes')} cards="wide" look="title">
                     {credits.episodes.map((episode) => (
                       <SeasonMate
                         key={episode.id}
@@ -356,9 +353,9 @@ const PersonDialog = ({
               })}
 
               {timeline.length === 0 ? null : (
-                <DialogSection heading={say('common.timeline')}>
+                <DialogSection heading={t('common.timeline')}>
                   <SlidingList
-                    label={say('common.timeline')}
+                    label={t('common.timeline')}
                     items={timelineShown}
                     keyOf={(credit) => `${credit.kind}:${credit.id}`}
                     renderItem={(credit) => (
@@ -385,7 +382,7 @@ const PersonDialog = ({
                       }}
                       className="self-start"
                     >
-                      {say('common.showMore')}
+                      {t('common.showMore')}
                     </Button>
                   )}
                 </DialogSection>

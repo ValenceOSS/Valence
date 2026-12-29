@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import { DeviceProfileSchema } from '@ValenceContracts/schemas/DeviceProfile';
 import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { whatThisTvPlays } from '@ValenceTv/native/whatThisTvPlays';
 import { theKindOfTv } from '@ValenceTv/platform/theKindOfTv';
 import { whichTv } from '@ValenceTv/native/whichTv';
@@ -26,7 +26,7 @@ const AUDIO = ['aac', 'ac3', 'eac3', 'alac', 'mp3'];
 const anAppleTvsProfile = (): DeviceProfile =>
   DeviceProfileSchema.parse({
     schemaVersion: 1,
-    name: say('common.appleTV'),
+    name: t('common.appleTV'),
     maxWidth: 3840,
     maxHeight: 2160,
     maxAudioChannels: 8,

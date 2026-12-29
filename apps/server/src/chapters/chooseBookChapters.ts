@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { overlayMatchedChapters } from '@ValenceServer/books/matching/overlayMatchedChapters';
 import type { MatchedChapter } from '@ValenceServer/books/matching/MatchedChapter';
 import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
@@ -29,7 +29,7 @@ type BookChapterSources = {
  */
 const chapterNamed = (title: string | null, at: number): string =>
   title === null || title.trim() === ''
-    ? say('server.books.chapterNumbered', { number: (at + 1).toString() })
+    ? t('server.books.chapterNumbered', { number: (at + 1).toString() })
     : title;
 
 /**

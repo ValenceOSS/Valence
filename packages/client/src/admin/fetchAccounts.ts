@@ -8,7 +8,7 @@ import type { Avatar, PhotoFrame, ProfileColour } from '@ValenceContracts/schema
 import { IssuedSetupLinkSchema } from '@ValenceContracts/schemas/SetupLink';
 import type { SetupLinkLifetime } from '@ValenceContracts/schemas/SetupLink';
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const AddedAccountSchema = z.object({
   account: AccountSchema,
@@ -41,7 +41,7 @@ const banAccount = async (userId: string, reason: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -58,7 +58,7 @@ const unbanAccount = async (userId: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -76,7 +76,7 @@ const removeAccount = async (userId: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -102,7 +102,7 @@ const inviteAccount = async (request: {
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', refusal: { message: say('common.theServerCouldNotBeReached') } };
+    return { kind: 'refused', refusal: { message: t('common.theServerCouldNotBeReached') } };
   }
 
   if (!response.ok) {
@@ -115,7 +115,7 @@ const inviteAccount = async (request: {
     ? { kind: 'added', added: read.data }
     : {
         kind: 'refused',
-        refusal: { message: say('client.admin.readRefusal.thatCouldNotBeDoneTry') },
+        refusal: { message: t('client.admin.readRefusal.thatCouldNotBeDoneTry') },
       };
 };
 
@@ -139,7 +139,7 @@ const editAccount = async (
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -160,7 +160,7 @@ const resetAccountPassword = async (userId: string, password: string): Promise<R
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -185,7 +185,7 @@ const setAccountPhoto = async (
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -208,7 +208,7 @@ const setAccountAvatar = async (
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 

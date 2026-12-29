@@ -10,7 +10,7 @@ import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MusicDiscoverRow, MusicDiscoverRowsProps } from './MusicDiscoverRows.types';
 import { nameTheDay } from '@ValenceClient/calendar/nameTheDay';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ON_A_ROW = 20;
 
@@ -50,7 +50,7 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
     <Button
       variant="ghost"
       size="sm"
-      aria-label={say('screens.musicPage.musicHome.seeAllWhat', { what })}
+      aria-label={t('screens.musicPage.musicHome.seeAllWhat', { what })}
       tooltip={false}
       morph={false}
       className="text-muted"
@@ -58,7 +58,7 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
         open({ kind: 'chart', chart });
       }}
     >
-      {say('common.showAll')}
+      {t('common.showAll')}
     </Button>
   );
 
@@ -72,23 +72,23 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
     trendingArtists:
       (artists.data?.titles ?? []).length === 0 ? null : (
         <MusicShelf
-          heading={say('screens.musicPage.musicChartView.trendingArtists')}
-          action={showAll('artist', say('screens.musicPage.musicChartView.trendingArtists'))}
+          heading={t('screens.musicPage.musicChartView.trendingArtists')}
+          action={showAll('artist', t('screens.musicPage.musicChartView.trendingArtists'))}
           tiles={tilesOf(artists.data?.titles ?? [])}
         />
       ),
     popularAlbums:
       (albums.data?.titles ?? []).length === 0 ? null : (
         <MusicShelf
-          heading={say('server.catalogue.discoverShelves.popularAlbums')}
-          action={showAll('album', say('server.catalogue.discoverShelves.popularAlbums'))}
+          heading={t('server.catalogue.discoverShelves.popularAlbums')}
+          action={showAll('album', t('server.catalogue.discoverShelves.popularAlbums'))}
           tiles={tilesOf(albums.data?.titles ?? [])}
         />
       ),
     releases:
       comingOut.length === 0 ? null : (
         <MusicShelf
-          heading={say('screens.musicDiscover.recentAndUpcomingReleases')}
+          heading={t('screens.musicDiscover.recentAndUpcomingReleases')}
           tiles={comingOut.map((release) => ({
             key: release.title.id,
             tile: (
@@ -97,8 +97,8 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
                 onAsk={onAsk}
                 badge={
                   release.isOut
-                    ? say('screens.musicDiscover.outNow')
-                    : say('server.catalogue.discoverShelves.comingSoon')
+                    ? t('screens.musicDiscover.outNow')
+                    : t('server.catalogue.discoverShelves.comingSoon')
                 }
                 detail={[
                   release.title.subtitle,

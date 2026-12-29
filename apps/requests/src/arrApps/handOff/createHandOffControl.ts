@@ -1,8 +1,8 @@
 import type { HandOffDownload } from '@ValenceContracts/schemas/ArrApp';
 import type { BlockedRelease, DownloadStopNext } from '@ValenceContracts/schemas/MediaRequest';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
 import type { ArrAppRecord, ArrAppStore } from '@ValenceRequests/arrApps/ArrAppRecord';
 import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
@@ -36,7 +36,7 @@ type CreateHandOffControlOptions = {
 
 type HandOffOutcome<Value> =
   | { kind: 'notHandedOff' }
-  | { kind: 'failed'; problem: Said }
+  | { kind: 'failed'; problem: Message }
   | { kind: 'done'; value: Value };
 
 type Reached = {
@@ -109,9 +109,9 @@ const createHandOffControl = ({
 
       return {
         kind: 'failed',
-        problem: saying('requests.arrApps.handOff.nameSaidProblem', {
+        problem: toMessage('requests.arrApps.handOff.nameSaidProblem', {
           name: reached.app.name,
-          problem: error.said,
+          problem: error.translatable,
         }),
       };
     }
@@ -158,8 +158,8 @@ const createHandOffControl = ({
         indexerId: null,
         reason:
           block.message === null || block.message === undefined || block.message === ''
-            ? saying('requests.arrApps.handOff.blockedInName', { name: app.name })
-            : sayVerbatim(block.message),
+            ? toMessage('requests.arrApps.handOff.blockedInName', { name: app.name })
+            : verbatimMessage(block.message),
         at: new Date(block.date ?? 0).toISOString(),
       }));
 
@@ -171,8 +171,8 @@ const createHandOffControl = ({
     await log.add(
       request.id,
       isMonitored
-        ? saying('requests.arrApps.handOff.askedNameToMonitorIt', { name: app.name })
-        : saying('requests.arrApps.handOff.askedNameToStopMonitoringIt', { name: app.name }),
+        ? toMessage('requests.arrApps.handOff.askedNameToMonitorIt', { name: app.name })
+        : toMessage('requests.arrApps.handOff.askedNameToStopMonitoringIt', { name: app.name }),
       null,
     );
 
@@ -196,7 +196,7 @@ const createHandOffControl = ({
         if (download === undefined) {
           return {
             kind: 'failed',
-            problem: saying('requests.arrApps.handOff.thatIsNotOneOfItsDownloads'),
+            problem: toMessage('requests.arrApps.handOff.thatIsNotOneOfItsDownloads'),
           };
         }
 
@@ -207,7 +207,7 @@ const createHandOffControl = ({
         });
         await log.add(
           reached.request.id,
-          saying('requests.arrApps.handOff.askedNameToStopTitle', {
+          toMessage('requests.arrApps.handOff.askedNameToStopTitle', {
             name: reached.app.name,
             title: download.releaseTitle,
           }),
@@ -231,14 +231,14 @@ const createHandOffControl = ({
         if (block === undefined) {
           return {
             kind: 'failed',
-            problem: saying('requests.arrApps.handOff.thatIsNotOnItsBlocklist'),
+            problem: toMessage('requests.arrApps.handOff.thatIsNotOnItsBlocklist'),
           };
         }
 
         await reached.caller.remove(`/blocklist/${block.id}`);
         await log.add(
           reached.request.id,
-          saying('requests.arrApps.handOff.askedNameToTryTitleAgain', {
+          toMessage('requests.arrApps.handOff.askedNameToTryTitleAgain', {
             name: reached.app.name,
             title: block.title,
           }),

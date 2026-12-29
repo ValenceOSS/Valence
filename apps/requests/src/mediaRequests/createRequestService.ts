@@ -2,7 +2,7 @@ import { GONE_FROM_THE_LIBRARY } from '@ValenceContracts/constants/GONE_FROM_THE
 import { isSameAsker } from '@ValenceContracts/functions/isSameAsker';
 import { isIncompleteAlbum } from '@ValenceRequests/mediaRequests/isIncompleteAlbum';
 import type { z } from 'zod';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { randomUUID } from 'node:crypto';
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
@@ -742,7 +742,7 @@ const createRequestService = ({
     refuse: async (id: string, reason: string): Promise<MediaRequest | null> => {
       const refusal = {
         approval: 'refused' as const,
-        refusedBecause: reason.trim() === '' ? null : sayVerbatim(reason),
+        refusedBecause: reason.trim() === '' ? null : verbatimMessage(reason),
       };
 
       await alongItsBooks(id, refusal);

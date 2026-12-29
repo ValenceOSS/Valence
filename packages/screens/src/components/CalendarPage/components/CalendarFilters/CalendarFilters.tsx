@@ -5,7 +5,7 @@ import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/Dropdo
 import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
 import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CalendarFiltersProps } from './CalendarFilters.types';
 
 /**
@@ -23,11 +23,11 @@ const CalendarFilters = ({ choice, maySeeEveryone, onChoose }: CalendarFiltersPr
     size="xs"
     shape="pill"
     icon={FilterIcon}
-    label={say('screens.calendarPage.narrowTheCalendar')}
+    label={t('screens.calendarPage.narrowTheCalendar')}
     pressed={choice.kinds !== 'all' || choice.from !== 'all' || choice.who !== 'mine'}
   >
     <ButtonMenu maxHeight={420}>
-      <DropdownGroup label={say('common.kind')}>
+      <DropdownGroup label={t('common.kind')}>
         <DropdownRadioGroup
           value={choice.kinds}
           onValueChange={(next: string) => {
@@ -37,13 +37,13 @@ const CalendarFilters = ({ choice, maySeeEveryone, onChoose }: CalendarFiltersPr
             });
           }}
         >
-          <DropdownRadioItem value="all">{say('common.all')}</DropdownRadioItem>
-          <DropdownRadioItem value="films">{say('common.films')}</DropdownRadioItem>
-          <DropdownRadioItem value="shows">{say('common.shows')}</DropdownRadioItem>
+          <DropdownRadioItem value="all">{t('common.all')}</DropdownRadioItem>
+          <DropdownRadioItem value="films">{t('common.films')}</DropdownRadioItem>
+          <DropdownRadioItem value="shows">{t('common.shows')}</DropdownRadioItem>
         </DropdownRadioGroup>
       </DropdownGroup>
       <Separator inset="menu" />
-      <DropdownGroup label={say('screens.calendar.describeCalendarFilters.libraryOrRequests')}>
+      <DropdownGroup label={t('screens.calendar.describeCalendarFilters.libraryOrRequests')}>
         <DropdownRadioGroup
           value={choice.from}
           onValueChange={(next: string) => {
@@ -53,25 +53,23 @@ const CalendarFilters = ({ choice, maySeeEveryone, onChoose }: CalendarFiltersPr
             });
           }}
         >
-          <DropdownRadioItem value="all">{say('common.all')}</DropdownRadioItem>
-          <DropdownRadioItem value="library">{say('common.inTheLibrary')}</DropdownRadioItem>
-          <DropdownRadioItem value="requests">{say('common.requested')}</DropdownRadioItem>
+          <DropdownRadioItem value="all">{t('common.all')}</DropdownRadioItem>
+          <DropdownRadioItem value="library">{t('common.inTheLibrary')}</DropdownRadioItem>
+          <DropdownRadioItem value="requests">{t('common.requested')}</DropdownRadioItem>
         </DropdownRadioGroup>
       </DropdownGroup>
       {maySeeEveryone ? (
         <>
           <Separator inset="menu" />
-          <DropdownGroup label={say('screens.calendar.describeCalendarFilters.whoseRequests')}>
+          <DropdownGroup label={t('screens.calendar.describeCalendarFilters.whoseRequests')}>
             <DropdownRadioGroup
               value={choice.who}
               onValueChange={(next: string) => {
                 onChoose({ ...choice, who: next === 'everyone' ? 'everyone' : 'mine' });
               }}
             >
-              <DropdownRadioItem value="mine">
-                {say('screens.calendarPage.yours')}
-              </DropdownRadioItem>
-              <DropdownRadioItem value="everyone">{say('common.everyone')}</DropdownRadioItem>
+              <DropdownRadioItem value="mine">{t('screens.calendarPage.yours')}</DropdownRadioItem>
+              <DropdownRadioItem value="everyone">{t('common.everyone')}</DropdownRadioItem>
             </DropdownRadioGroup>
           </DropdownGroup>
         </>

@@ -8,7 +8,7 @@ import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheBellProps } from './TheBell.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ROUND = 40;
 
@@ -33,8 +33,8 @@ const TheBell = ({ onPress }: TheBellProps) => {
       tone="bare"
       label={
         unread === 0
-          ? say('common.notifications')
-          : say('phone.theBell.notificationsUnreadUnread', { unread: unread.toString() })
+          ? t('common.notifications')
+          : t('phone.theBell.notificationsUnreadUnread', { unread: unread.toString() })
       }
       onPress={onPress}
     >

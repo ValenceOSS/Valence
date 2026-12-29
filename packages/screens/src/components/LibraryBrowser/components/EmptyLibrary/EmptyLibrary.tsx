@@ -1,7 +1,7 @@
 import { FolderOpen as FolderOpenIcon, Search as SearchIcon } from '@keyline-icons/react';
 import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import type { EmptyLibraryProps } from './EmptyLibrary.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says why there is nothing on screen, which is three different situations and three different
@@ -25,8 +25,8 @@ const EmptyLibrary = ({
     return (
       <EmptyState
         icon={SearchIcon}
-        title={say('screens.libraryBrowser.emptyLibrary.nothingMatchesSearch', { search })}
-        detail={say('screens.libraryBrowser.emptyLibrary.tryFewerWordsOrADifferent')}
+        title={t('screens.libraryBrowser.emptyLibrary.nothingMatchesSearch', { search })}
+        detail={t('screens.libraryBrowser.emptyLibrary.tryFewerWordsOrADifferent')}
       />
     );
   }
@@ -36,16 +36,16 @@ const EmptyLibrary = ({
       icon={FolderOpenIcon}
       title={
         !hasContentElsewhere
-          ? say('screens.libraryBrowser.emptyLibrary.nothingHasBeenScannedYet')
+          ? t('screens.libraryBrowser.emptyLibrary.nothingHasBeenScannedYet')
           : libraryName === null
-            ? say('screens.libraryBrowser.emptyLibrary.nothingInThisLibraryYet')
-            : say('screens.libraryBrowser.emptyLibrary.nothingInNameYet', { name: libraryName })
+            ? t('screens.libraryBrowser.emptyLibrary.nothingInThisLibraryYet')
+            : t('screens.libraryBrowser.emptyLibrary.nothingInNameYet', { name: libraryName })
       }
-      detail={canManage ? say('common.scanItOrAddFilesTo') : say('common.askTheServerAdminToScan')}
+      detail={canManage ? t('common.scanItOrAddFilesTo') : t('common.askTheServerAdminToScan')}
       {...(onManage === undefined
         ? {}
         : {
-            action: { label: say('common.scanIt'), onPress: onManage },
+            action: { label: t('common.scanIt'), onPress: onManage },
           })}
     />
   );

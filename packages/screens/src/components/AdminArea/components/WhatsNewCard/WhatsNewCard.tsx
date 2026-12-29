@@ -13,7 +13,7 @@ import { DashboardRegion } from '@ValenceScreens/components/DashboardRegion/Dash
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import { useTicking } from '@ValenceScreens/clock/useTicking';
 import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { WhatsNewCardProps } from './WhatsNewCard.types';
 
 const SHOWN = 10;
@@ -70,7 +70,7 @@ const WhatsNewCard = ({
       .map((request) => ({
         id: request.id,
         title: request.title,
-        detail: say('screens.adminArea.whatsNewCard.askedForByName', {
+        detail: t('screens.adminArea.whatsNewCard.askedForByName', {
           name: nameOfAskerFor(request.requestedBy, null),
         }),
         atMs: Date.parse(request.updatedAt),
@@ -85,8 +85,8 @@ const WhatsNewCard = ({
 
   return (
     <DashboardRegion
-      title={say('screens.adminArea.updatesPanel.whatsNew')}
-      action={say('common.media')}
+      title={t('screens.adminArea.updatesPanel.whatsNew')}
+      action={t('common.media')}
       onAction={() => {
         onOpenPanel('media');
       }}
@@ -97,17 +97,17 @@ const WhatsNewCard = ({
       (watched.length > 0 && added.isPending) ||
       requesting.isPending ||
       (requesting.data?.isEnabled === true && requests.isPending) ? (
-        <Spinner center="area" size="sm" label={say('common.loading')} />
+        <Spinner center="area" size="sm" label={t('common.loading')} />
       ) : arrivals.length === 0 ? (
         <EmptyState
           size="compact"
           icon={FilmIcon}
-          title={say('screens.adminArea.whatsNewCard.nothingHasArrivedYet')}
+          title={t('screens.adminArea.whatsNewCard.nothingHasArrivedYet')}
         />
       ) : (
         <ScrollArea
           className="min-h-[12.5rem] flex-1 basis-0"
-          label={say('screens.adminArea.updatesPanel.whatsNew')}
+          label={t('screens.adminArea.updatesPanel.whatsNew')}
         >
           <List className="px-4">
             {arrivals.map((arrival) => (

@@ -9,7 +9,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { AddToCollectionDialog } from '@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog';
 import type { TitleCollectionsProps } from './TitleCollections.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The collections a film or programme is in, on its page: each named, with a way to take the title
@@ -47,19 +47,19 @@ const TitleCollections = ({ subject, name }: TitleCollectionsProps) => {
 
     if (isGone) {
       worked(
-        say('screens.adminArea.titleCollections.titleIsNoLongerInName', {
+        t('screens.adminArea.titleCollections.titleIsNoLongerInName', {
           title: name,
           name: collectionName,
         }),
       );
     } else {
-      failed(say('screens.adminArea.titleCollections.thatCouldNotBeTakenOut'));
+      failed(t('screens.adminArea.titleCollections.thatCouldNotBeTakenOut'));
     }
   };
 
   return (
     <Card
-      title={say('common.collections')}
+      title={t('common.collections')}
       actions={
         <Button
           variant="secondary"
@@ -69,13 +69,13 @@ const TitleCollections = ({ subject, name }: TitleCollectionsProps) => {
           }}
           icon={FolderPlusFilledIcon}
         >
-          {say('screens.adminArea.mediaPanel.addToACollection')}
+          {t('screens.adminArea.mediaPanel.addToACollection')}
         </Button>
       }
     >
       {collections.length === 0 ? (
         <p className="text-[0.8125rem] text-muted">
-          {say('screens.adminArea.titleCollections.inNoCollectionYet')}
+          {t('screens.adminArea.titleCollections.inNoCollectionYet')}
         </p>
       ) : (
         <ul className="flex flex-wrap gap-2">
@@ -88,7 +88,7 @@ const TitleCollections = ({ subject, name }: TitleCollectionsProps) => {
               <Button
                 variant="ghost"
                 size="xs"
-                label={say('screens.adminArea.titleCollections.takeItOutOfName', {
+                label={t('screens.adminArea.titleCollections.takeItOutOfName', {
                   name: collection.name,
                 })}
                 disabled={dropping === collection.id}

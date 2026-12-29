@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import { describe, expect, it } from 'vitest';
 import { aShownRequest } from '@ValenceServer/testing/aShownRequest';
@@ -247,7 +247,7 @@ describe('catalogueEntriesOf', () => {
   it('marks a title gone from the library, still failed for an app that knows no better', () => {
     const gone = aShownRequestItem({
       state: 'failed',
-      problem: saying('common.noLongerInTheLibrary'),
+      problem: toMessage('common.noLongerInTheLibrary'),
     });
     const entryFor = (items: MediaRequest['items']) =>
       catalogueEntriesOf([], [aShownRequest({ items })])[0];
@@ -268,9 +268,12 @@ describe('catalogueEntriesOf', () => {
       [
         aShownRequest({
           state: 'failed',
-          problem: sayVerbatim('It is not answering'),
+          problem: verbatimMessage('It is not answering'),
           items: [
-            aShownRequestItem({ state: 'failed', problem: saying('common.noLongerInTheLibrary') }),
+            aShownRequestItem({
+              state: 'failed',
+              problem: toMessage('common.noLongerInTheLibrary'),
+            }),
           ],
         }),
       ],
@@ -289,7 +292,7 @@ describe('catalogueEntriesOf', () => {
             aShownRequestItem({ state: 'available' }),
             aShownRequestItem({
               state: 'failed',
-              problem: saying('common.noLongerInTheLibrary'),
+              problem: toMessage('common.noLongerInTheLibrary'),
               versionProfileId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
             }),
           ],

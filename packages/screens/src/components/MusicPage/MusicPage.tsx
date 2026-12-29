@@ -53,7 +53,7 @@ import { QueuePanel } from './components/QueuePanel/QueuePanel';
 import { CoverFlight } from '@ValenceScreens/components/CoverFlight/CoverFlight';
 import { EditorsPlaylistView } from '@ValenceScreens/components/MusicPage/components/EditorsPlaylistView/EditorsPlaylistView';
 import type { MusicView } from '@ValenceClient/music/musicView';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ALL_THREE_FIT_FROM = '(min-width: 80rem)';
 
@@ -68,10 +68,10 @@ const HAS_A_HEAD: ReadonlySet<MusicView['kind']> = new Set([
 ]);
 
 const PANEL_TITLES = {
-  queue: say('common.queue'),
-  lyrics: say('common.lyrics'),
-  devices: say('common.playOnAnotherDevice'),
-  party: say('common.listeningParty'),
+  queue: t('common.queue'),
+  lyrics: t('common.lyrics'),
+  devices: t('common.playOnAnotherDevice'),
+  party: t('common.listeningParty'),
 } as const;
 
 /**
@@ -231,7 +231,7 @@ const MusicPage = () => {
 
   return (
     <main>
-      <h1 className="sr-only">{say('common.music')}</h1>
+      <h1 className="sr-only">{t('common.music')}</h1>
 
       <div className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance)-var(--music-bar-room,0px))] min-h-[28rem] flex-col transition-[height] duration-300 ease-out motion-reduce:transition-none lg:flex-row lg:px-2 lg:pb-2">
         {isWide ? (
@@ -254,13 +254,13 @@ const MusicPage = () => {
                 setIsLibraryOpen(true);
               }}
             >
-              {say('common.yourLibrary')}
+              {t('common.yourLibrary')}
             </Button>
           </div>
         )}
 
         <section
-          aria-label={say('common.music')}
+          aria-label={t('common.music')}
           className="relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size] [--music-lane:1rem] sm:[--music-lane:1.5rem] bg-panel lg:rounded-panel lg:border lg:border-line lg:shadow-[var(--shadow-raise)]"
         >
           <div
@@ -307,7 +307,7 @@ const MusicPage = () => {
           <CoverFlight />
           {isWide && panel === null ? (
             <MusicPanelEdge
-              label={say('screens.musicPage.openTheSidePanel')}
+              label={t('screens.musicPage.openTheSidePanel')}
               onOpen={() => {
                 setMusicPanel(lastPanel);
               }}
@@ -319,11 +319,11 @@ const MusicPage = () => {
       </div>
 
       <Dialog
-        label={say('common.yourLibrary')}
+        label={t('common.yourLibrary')}
         open={!isWide && isLibraryOpen}
         onOpenChange={setIsLibraryOpen}
         size="sheet"
-        closeLabel={say('common.close')}
+        closeLabel={t('common.close')}
       >
         <DialogContent>
           <MusicLibrary />
@@ -331,7 +331,7 @@ const MusicPage = () => {
       </Dialog>
 
       <Dialog
-        label={panel === null ? say('common.music') : PANEL_TITLES[panel]}
+        label={panel === null ? t('common.music') : PANEL_TITLES[panel]}
         open={!isWide && panel !== null}
         onOpenChange={(open) => {
           if (!open) {
@@ -342,7 +342,7 @@ const MusicPage = () => {
       >
         {panel === null ? null : (
           <>
-            <DialogHeader close closeLabel={say('common.close')}>
+            <DialogHeader close closeLabel={t('common.close')}>
               <DialogTitle>{PANEL_TITLES[panel]}</DialogTitle>
             </DialogHeader>
 

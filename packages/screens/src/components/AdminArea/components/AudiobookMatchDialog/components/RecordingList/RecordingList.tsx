@@ -11,7 +11,7 @@ import { whereFilesAre } from '@ValenceClient/books/whereFilesAre';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { AUDIOBOOK_SOURCE_NAMES } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AUDIOBOOK_SOURCE_NAMES';
 import type { RecordingListProps } from './RecordingList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CLOSE_LENGTH = 0.03;
 
@@ -43,7 +43,7 @@ const RecordingList = ({
   <div className="flex flex-col gap-1">
     {!saysFilesLength || filesSeconds === null || filesSeconds === 0 ? null : (
       <p className="px-3 text-xs text-muted">
-        {say('screens.adminArea.audiobookMatchDialog.yourFilesLast', {
+        {t('screens.adminArea.audiobookMatchDialog.yourFilesLast', {
           length: describeLength(filesSeconds),
         })}
       </p>
@@ -68,7 +68,7 @@ const RecordingList = ({
             match.authors.length === 0 ? null : match.authors.join(', '),
             match.narrators.length === 0
               ? null
-              : say('screens.adminArea.audiobookMatchDialog.readByNames', {
+              : t('screens.adminArea.audiobookMatchDialog.readByNames', {
                   names: match.narrators.join(', '),
                 }),
           ].filter((part) => part !== null);
@@ -118,7 +118,7 @@ const RecordingList = ({
                     </span>
                     {match.isAbridged ? (
                       <Badge size="sm" tone="warning">
-                        {say('screens.adminArea.audiobookMatchDialog.abridged')}
+                        {t('screens.adminArea.audiobookMatchDialog.abridged')}
                       </Badge>
                     ) : null}
                   </span>
@@ -140,11 +140,11 @@ const RecordingList = ({
                       filesSeconds <=
                     CLOSE_LENGTH ? (
                     <Badge size="sm" tone="success">
-                      {say('screens.adminArea.audiobookMatchDialog.aboutAsLongAsYours')}
+                      {t('screens.adminArea.audiobookMatchDialog.aboutAsLongAsYours')}
                     </Badge>
                   ) : (
                     <Badge size="sm" tone="warning">
-                      {say(
+                      {t(
                         difference > 0
                           ? 'screens.adminArea.audiobookMatchDialog.lengthLonger'
                           : 'screens.adminArea.audiobookMatchDialog.lengthShorter',

@@ -1,5 +1,5 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { join } from 'node:path';
 import { PAGE_WIDTHS } from '@ValenceServer/books/snapWidth';
 
@@ -22,7 +22,7 @@ type SweepBookPagesOptions = {
   listChapterIds: () => Promise<string[]>;
   nowMs: number;
   unreadForMs?: number;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (processed: number, total: number) => void;
 };
 
@@ -80,7 +80,7 @@ const sweepBookPages = async ({
           removed += 1;
         })
         .catch((error: Error) => {
-          onProblem?.(at, sayVerbatim(error.message));
+          onProblem?.(at, verbatimMessage(error.message));
         });
     } else {
       const stray = (await files.listPages(at)).filter((name) => !isKeptPage(name));
@@ -92,7 +92,7 @@ const sweepBookPages = async ({
             removed += 1;
           })
           .catch((error: Error) => {
-            onProblem?.(join(at, name), sayVerbatim(error.message));
+            onProblem?.(join(at, name), verbatimMessage(error.message));
           });
       }
 

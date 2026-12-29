@@ -1,6 +1,6 @@
 import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { NotificationPicture } from './NotificationPicture';
 
 describe('NotificationPicture', () => {
@@ -9,7 +9,7 @@ describe('NotificationPicture', () => {
       <NotificationPicture
         notification={{
           event: 'requests.available',
-          title: sayVerbatim('Supersonic is ready'),
+          title: verbatimMessage('Supersonic is ready'),
           link: '/audio?listen=album:a1',
           picture: null,
         }}
@@ -25,7 +25,7 @@ describe('NotificationPicture', () => {
       <NotificationPicture
         notification={{
           event: 'requests.available',
-          title: sayVerbatim('Supersonic is ready'),
+          title: verbatimMessage('Supersonic is ready'),
           link: '/audio?listen=album:a1',
           picture: null,
         }}
@@ -48,7 +48,7 @@ describe('NotificationPicture', () => {
       <NotificationPicture
         notification={{
           event: 'media.added',
-          title: sayVerbatim('New music'),
+          title: verbatimMessage('New music'),
           link: null,
           picture: null,
         }}

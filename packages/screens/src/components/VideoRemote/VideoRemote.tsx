@@ -16,7 +16,7 @@ import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/Dial
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
 import type { VideoRemoteProps } from './VideoRemote.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const A_STEP = 10;
 
@@ -41,8 +41,8 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
     <Dialog
       label={
         device === null
-          ? say('screens.videoRemote.remote')
-          : say('screens.videoRemote.remoteForLabel', { label: device.label })
+          ? t('screens.videoRemote.remote')
+          : t('screens.videoRemote.remoteForLabel', { label: device.label })
       }
       open={isOpen && device !== null}
       onOpenChange={(open) => {
@@ -51,13 +51,13 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
-        <DialogTitle>{watching?.title ?? say('common.starting')}</DialogTitle>
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{watching?.title ?? t('common.starting')}</DialogTitle>
         {device === null ? null : (
           <DialogSubtitle>
             {watching === null || watching.subtitle === null
-              ? say('screens.videoRemoteBar.onLabel', { label: device.label })
-              : say('screens.videoRemote.subtitleOnLabel', {
+              ? t('screens.videoRemoteBar.onLabel', { label: device.label })
+              : t('screens.videoRemote.subtitleOnLabel', {
                   subtitle: watching.subtitle,
                   label: device.label,
                 })}
@@ -77,7 +77,7 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
 
           <div className="flex flex-col gap-1">
             <Slider
-              aria-label={say('screens.videoRemote.whereTheFilmIsUpTo')}
+              aria-label={t('screens.videoRemote.whereTheFilmIsUpTo')}
               value={positionSeconds}
               max={Math.max(watching?.durationSeconds ?? 0, 1)}
               step={1}
@@ -100,7 +100,7 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
               variant="ghost"
               size="lg"
               icon={BackIcon}
-              label={say('screens.videoRemote.backBACKBYSeconds', { BACK_BY: A_STEP.toString() })}
+              label={t('screens.videoRemote.backBACKBYSeconds', { BACK_BY: A_STEP.toString() })}
               disabled={watching === null}
               onClick={() => {
                 send({ kind: 'skip', seconds: -A_STEP });
@@ -112,7 +112,7 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
               size="xl"
               shape="pill"
               icon={isPlaying ? PauseIcon : PlayIcon}
-              label={isPlaying ? say('common.pause') : say('common.play')}
+              label={isPlaying ? t('common.pause') : t('common.play')}
               disabled={watching === null}
               onClick={() => {
                 send({ kind: isPlaying ? 'pause' : 'resume' });
@@ -123,7 +123,7 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
               variant="ghost"
               size="lg"
               icon={ForwardIcon}
-              label={say('screens.videoRemote.onONBYSeconds', { ON_BY: A_STEP.toString() })}
+              label={t('screens.videoRemote.onONBYSeconds', { ON_BY: A_STEP.toString() })}
               disabled={watching === null}
               onClick={() => {
                 send({ kind: 'skip', seconds: A_STEP });
@@ -135,7 +135,7 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
                 variant="ghost"
                 size="lg"
                 icon={NextIcon}
-                label={say('common.nextEpisode')}
+                label={t('common.nextEpisode')}
                 onClick={() => {
                   send({ kind: 'next' });
                 }}
@@ -159,7 +159,7 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
                 onPlayHere(watching.mediaId, positionSeconds);
               }}
             >
-              {say('common.playHere')}
+              {t('common.playHere')}
             </Button>
 
             <Button
@@ -172,7 +172,7 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
                 onClose();
               }}
             >
-              {say('common.stop')}
+              {t('common.stop')}
             </Button>
           </div>
         </div>

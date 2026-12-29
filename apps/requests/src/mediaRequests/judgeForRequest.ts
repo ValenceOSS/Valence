@@ -1,6 +1,6 @@
 import { narrationOfRelease } from '@ValenceRequests/mediaRequests/narrationOfRelease';
 import { isIncompleteAlbum } from '@ValenceRequests/mediaRequests/isIncompleteAlbum';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
 import { readBookFormat } from '@ValenceCore/releases/readBookFormat';
 import { matchBook } from '@ValenceRequests/mediaRequests/matchBook';
@@ -278,7 +278,7 @@ const judgeForRequest = ({
           judgement: {
             ...asIs,
             rejections: [
-              saying('requests.mediaRequests.judgeForRequest.whichEpisodeIsThis'),
+              toMessage('requests.mediaRequests.judgeForRequest.whichEpisodeIsThis'),
               ...asIs.rejections,
             ],
             isRejected: true,
@@ -333,7 +333,7 @@ const judgeForRequest = ({
         isBookRequest(request.kind),
       );
       const rejections = [
-        saying('requests.mediaRequests.judgeForRequest.itsNameDoesNotSayItIs'),
+        toMessage('requests.mediaRequests.judgeForRequest.itsNameDoesNotSayItIs'),
         ...unnamed.rejections,
       ];
 
@@ -385,26 +385,26 @@ const judgeForRequest = ({
       ...judgement.rejections,
       ...(reason === undefined
         ? []
-        : [saying('requests.mediaRequests.judgeForRequest.itFailedBeforeReason', { reason })]),
+        : [toMessage('requests.mediaRequests.judgeForRequest.itFailedBeforeReason', { reason })]),
       ...(fetched.length > 0 || (wanted.length > 0 && reason !== undefined)
         ? []
         : wanted.length > 0
           ? [
-              saying(
+              toMessage(
                 request.kind === 'series'
                   ? 'requests.mediaRequests.itsFilesHoldNoEpisodeWanted'
                   : 'requests.mediaRequests.itsFilesHoldNothingWanted',
               ),
             ]
-          : [saying('requests.mediaRequests.judgeForRequest.everythingItHoldsIsHereOr')]),
+          : [toMessage('requests.mediaRequests.judgeForRequest.everythingItHoldsIsHereOr')]),
       ...(downloadingTitles.has(release.title.toLowerCase()) ||
       (hash !== null && downloadingHashes.has(hash))
-        ? [saying('requests.mediaRequests.judgeForRequest.itIsAlreadyDownloading')]
+        ? [toMessage('requests.mediaRequests.judgeForRequest.itIsAlreadyDownloading')]
         : []),
       ...(takes === undefined || takes.has(release.protocol)
         ? []
         : [
-            saying(
+            toMessage(
               release.protocol === 'torrent'
                 ? 'requests.downloads.noTorrentClient'
                 : 'requests.downloads.noUsenetClient',
@@ -413,18 +413,18 @@ const judgeForRequest = ({
       ...(isMostlyUnwanted
         ? [
             pack.unasked > 0
-              ? saying('requests.mediaRequests.judgeForRequest.onlySomeSeasonsWanted', {
+              ? toMessage('requests.mediaRequests.judgeForRequest.onlySomeSeasonsWanted', {
                   wanted: seasonsWanted.toString(),
                   held: pack.seasons.toString(),
                 })
-              : saying('requests.mediaRequests.judgeForRequest.onlySomeEpisodesWanted', {
+              : toMessage('requests.mediaRequests.judgeForRequest.onlySomeEpisodesWanted', {
                   wanted: fetched.length.toString(),
                   held: covered.length.toString(),
                 }),
           ]
         : []),
       ...(fetched.some((item) => isNoBetterThanFiled(judgement, item))
-        ? [saying('requests.mediaRequests.judgeForRequest.itIsNoBetterThanWhat')]
+        ? [toMessage('requests.mediaRequests.judgeForRequest.itIsNoBetterThanWhat')]
         : []),
     ];
 

@@ -12,7 +12,7 @@ import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { APersonTimelineProps } from './APersonTimeline.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SHOWN_AT_FIRST = 6;
 
@@ -76,7 +76,7 @@ const APersonTimeline = ({ credits, onAsk }: APersonTimelineProps) => {
   return (
     <View style={styles.whole}>
       <Words size="lead" isStrong>
-        {say('common.timeline')}
+        {t('common.timeline')}
       </Words>
       <View>
         {shown.map((credit, at) => {
@@ -145,7 +145,7 @@ const APersonTimeline = ({ credits, onAsk }: APersonTimelineProps) => {
         {isAll || credits.length <= SHOWN_AT_FIRST ? null : (
           <Button
             tone="bare"
-            label={say('common.showMore')}
+            label={t('common.showMore')}
             onPress={() => {
               setIsAll(true);
             }}
@@ -154,7 +154,7 @@ const APersonTimeline = ({ credits, onAsk }: APersonTimelineProps) => {
               <View style={styles.moreMark}>
                 <Icon of={ChevronDown} size={16} colour={colours.textMuted} />
               </View>
-              <Words tone="muted">{say('common.showMore')}</Words>
+              <Words tone="muted">{t('common.showMore')}</Words>
             </View>
           </Button>
         )}

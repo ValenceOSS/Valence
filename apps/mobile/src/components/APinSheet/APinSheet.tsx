@@ -5,7 +5,7 @@ import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomShee
 import { APinEntry } from '@ValenceMobile/components/APinEntry/APinEntry';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { APinSheetProps } from './APinSheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const KEPT_FOR = 420;
 
@@ -112,8 +112,8 @@ const APinSheet = ({ isOpen, title, why, onClose, onSet }: APinSheetProps) => {
         <APinEntry
           label={
             choosing.isAgain
-              ? say('screens.whoIsWatching.typeThePinAgain')
-              : say('screens.whoIsWatching.newPin')
+              ? t('screens.whoIsWatching.typeThePinAgain')
+              : t('screens.whoIsWatching.newPin')
           }
           value={choosing.typed}
           onValueChange={(typed) => {
@@ -123,7 +123,7 @@ const APinSheet = ({ isOpen, title, why, onClose, onSet }: APinSheetProps) => {
           onFull={set}
           error={
             problem ??
-            (choosing.isMismatched ? say('screens.whoIsWatching.thosePinsDoNotMatch') : null)
+            (choosing.isMismatched ? t('screens.whoIsWatching.thosePinsDoNotMatch') : null)
           }
           wrongs={refusals + choosing.misses}
           isAccepted={isKept}

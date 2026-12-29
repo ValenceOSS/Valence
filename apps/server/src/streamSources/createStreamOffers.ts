@@ -4,9 +4,9 @@ import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
 import { RESOLUTIONS } from '@ValenceContracts/schemas/ParsedRelease';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 import type { StreamOffer, StreamOffers } from '@ValenceContracts/schemas/StreamOffer';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import { MessageError } from '@ValenceI18n/MessageError';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { MOST_CANDIDATES } from '@ValenceSDK/sources/StreamsAskSchema';
 import type { StreamsAsk } from '@ValenceSDK/sources/StreamsAskSchema';
 import type { Stream } from '@ValenceSDK/sources/StreamSchema';
@@ -115,14 +115,14 @@ const createStreamOffers = ({
     source: OfferedSource,
     title: StreamTitle,
     candidates: StreamsAsk['candidates'],
-  ): Promise<{ streams: readonly Stream[]; problem: Said | null }> => {
+  ): Promise<{ streams: readonly Stream[]; problem: Message | null }> => {
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const late = new Promise<never>((_resolve, reject) => {
       timer = setTimeout(() => {
         reject(
-          new SaidError(
-            saying('server.streamSources.createStreamOffers.sourceDidNotAnswerInTime', {
+          new MessageError(
+            toMessage('server.streamSources.createStreamOffers.sourceDidNotAnswerInTime', {
               source: source.title,
             }),
           ),
@@ -141,9 +141,9 @@ const createStreamOffers = ({
       return {
         streams: [],
         problem:
-          error instanceof SaidError
-            ? error.said
-            : saying('server.streamSources.createStreamOffers.sourceDidNotAnswerInTime', {
+          error instanceof MessageError
+            ? error.translatable
+            : toMessage('server.streamSources.createStreamOffers.sourceDidNotAnswerInTime', {
                 source: source.title,
               }),
       };

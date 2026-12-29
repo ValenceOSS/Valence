@@ -7,7 +7,7 @@ import {
   AUDIO_QUALITY_LABELS,
 } from '@ValenceContracts/schemas/Music';
 import type { AudioQuality, MusicTrack } from '@ValenceContracts/schemas/Music';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type QualityChoice = {
   label: string;
@@ -24,7 +24,7 @@ type PlayingFile = Pick<MusicTrack, 'codec' | 'isLossless' | 'bitrateKbps'>;
  * @returns The line.
  */
 const withAnHourOf = (what: string, kbps: number): string =>
-  say('client.music.describeAudioQuality.whatAboutSizeAnHour', {
+  t('client.music.describeAudioQuality.whatAboutSizeAnHour', {
     what,
     size: formatBytes(bytesPerHour(kbps)),
   });
@@ -51,13 +51,13 @@ const describeAudioQuality = (quality: AudioQuality, file: PlayingFile | null): 
     const what =
       file.bitrateKbps === null
         ? file.codec.toUpperCase()
-        : say('client.music.describeAudioQuality.codecKbps', {
+        : t('client.music.describeAudioQuality.codecKbps', {
             codec: file.codec.toUpperCase(),
             kbps: file.bitrateKbps.toString(),
           });
 
     return {
-      label: file.isLossless ? AUDIO_QUALITY_LABELS.lossless : say('common.original'),
+      label: file.isLossless ? AUDIO_QUALITY_LABELS.lossless : t('common.original'),
       detail: file.bitrateKbps === null ? what : withAnHourOf(what, file.bitrateKbps),
     };
   }
@@ -67,7 +67,7 @@ const describeAudioQuality = (quality: AudioQuality, file: PlayingFile | null): 
   if (file !== null && isAlreadyAsSmall(file, kbps) && file.bitrateKbps !== null) {
     return {
       label: AUDIO_QUALITY_LABELS[quality],
-      detail: say('client.music.describeAudioQuality.playsTheOriginalAboutSizeAnHour', {
+      detail: t('client.music.describeAudioQuality.playsTheOriginalAboutSizeAnHour', {
         size: formatBytes(bytesPerHour(file.bitrateKbps)),
       }),
     };

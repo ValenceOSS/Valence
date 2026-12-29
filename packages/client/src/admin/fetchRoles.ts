@@ -8,7 +8,7 @@ import {
   PermissionsReadSchema,
 } from '@ValenceContracts/schemas/Permission';
 import type { Permission, PermissionGrant, Role } from '@ValenceContracts/schemas/Permission';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RoleSchema = z.object({
   id: z.string(),
@@ -79,7 +79,7 @@ const orderRoles = async (ids: readonly string[]): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -101,7 +101,7 @@ const createRole = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { role: null, refusal: { message: say('common.theServerCouldNotBeReached') } };
+    return { role: null, refusal: { message: t('common.theServerCouldNotBeReached') } };
   }
 
   if (!response.ok) {
@@ -112,7 +112,7 @@ const createRole = async (
 
   return made.success
     ? { role: made.data, refusal: null }
-    : { role: null, refusal: { message: say('client.admin.readRefusal.thatCouldNotBeDoneTry') } };
+    : { role: null, refusal: { message: t('client.admin.readRefusal.thatCouldNotBeDoneTry') } };
 };
 
 /**
@@ -132,7 +132,7 @@ const updateRole = async (id: string, changes: Partial<Omit<Role, 'id'>>): Promi
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -150,7 +150,7 @@ const deleteRole = async (id: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -180,7 +180,7 @@ const assignRole = async (userId: string, roleId: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -198,7 +198,7 @@ const removeRole = async (userId: string, roleId: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -220,7 +220,7 @@ const setOverride = async (userId: string, grant: PermissionGrant): Promise<Refu
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -238,7 +238,7 @@ const clearOverride = async (userId: string, permission: Permission): Promise<Re
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 

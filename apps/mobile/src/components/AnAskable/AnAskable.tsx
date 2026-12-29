@@ -52,7 +52,7 @@ import type { BookFormat, ReleaseType } from '@ValenceContracts/schemas/MediaReq
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import type { AnAskableProps } from './AnAskable.types';
 import { symbolOfQuality } from './symbolOfQuality';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
 import { ACardPart } from '@ValenceMobile/components/ACardPart/ACardPart';
@@ -85,17 +85,17 @@ const BOOK_FORMAT_CHOICES: readonly {
   label: () => string;
   symbol: ASymbol;
 }[] = [
-  { id: 'ebook', formats: ['ebook'], label: () => say('common.ebook'), symbol: 'book.closed' },
+  { id: 'ebook', formats: ['ebook'], label: () => t('common.ebook'), symbol: 'book.closed' },
   {
     id: 'audiobook',
     formats: ['audiobook'],
-    label: () => say('common.audiobook'),
+    label: () => t('common.audiobook'),
     symbol: 'headphones',
   },
   {
     id: 'both',
     formats: ['ebook', 'audiobook'],
-    label: () => say('screens.bookDialog.ebookAndAudiobook'),
+    label: () => t('screens.bookDialog.ebookAndAudiobook'),
     symbol: 'books.vertical',
   },
 ];
@@ -313,7 +313,7 @@ const AnAskable = ({
       setRefusal(sent.refusal?.message ?? null);
       await cache.invalidateQueries({ queryKey: requestsQueries.key });
     } catch {
-      setRefusal(say('common.thatCouldNotBeRequested'));
+      setRefusal(t('common.thatCouldNotBeRequested'));
     } finally {
       setIsSending(false);
     }
@@ -321,13 +321,13 @@ const AnAskable = ({
 
   const takeBack = (requestId: string) => {
     Alert.alert(
-      say('common.cancelThisRequest'),
+      t('common.cancelThisRequest'),
       (request === null ? null : describeOthersStillWanting(askersOf(request), me)) ??
-        say('phone.anAskable.anythingAlreadyDownloadedForItIs'),
+        t('phone.anAskable.anythingAlreadyDownloadedForItIs'),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
+        { text: t('common.keepIt'), style: 'cancel' },
         {
-          text: say('common.cancelRequest'),
+          text: t('common.cancelRequest'),
           style: 'destructive',
           onPress: () => {
             void removeMediaRequest(requestId, true).then(async (refused) => {
@@ -380,7 +380,7 @@ const AnAskable = ({
 
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('common.thatTitleCouldNotBeRead')}</Words>
+        <Words tone="danger">{t('common.thatTitleCouldNotBeRead')}</Words>
         {why === null ? null : <Words tone="muted">{why}</Words>}
         <Button
           tone="quiet"
@@ -389,7 +389,7 @@ const AnAskable = ({
             void asking.refetch();
           }}
         >
-          {say('common.tryAgain')}
+          {t('common.tryAgain')}
         </Button>
       </Screen>
     );
@@ -440,7 +440,7 @@ const AnAskable = ({
       : [];
   const hasFormats = formatChoices.length > 1;
   const requestSays =
-    title.standing.status === 'linked' ? say('common.requestHere') : say('common.request');
+    title.standing.status === 'linked' ? t('common.requestHere') : t('common.request');
   const sendIt = () => {
     void send(null);
   };
@@ -504,8 +504,8 @@ const AnAskable = ({
                   of={CircleSlash}
                   label={
                     finding === 'none'
-                      ? say('phone.aTitleHead.noTrailer')
-                      : say('phone.aTitleHead.findingTheTrailer')
+                      ? t('phone.aTitleHead.noTrailer')
+                      : t('phone.aTitleHead.findingTheTrailer')
                   }
                   isBusy={finding !== 'none'}
                 />
@@ -564,7 +564,7 @@ const AnAskable = ({
                   ? {
                       aside: {
                         icon: X,
-                        label: say('common.cancelRequest'),
+                        label: t('common.cancelRequest'),
                         onPress: () => {
                           takeBack(request.id);
                         },
@@ -577,13 +577,13 @@ const AnAskable = ({
             {isStreamable ? (
               <>
                 <APlayButton
-                  says={say('common.play')}
+                  says={t('common.play')}
                   isBusy={streaming.isFinding || streaming.isStarting}
                   onPress={streaming.start}
                 />
 
                 <Button tone="quiet" onPress={streaming.openPicker}>
-                  {say('common.sources')}
+                  {t('common.sources')}
                 </Button>
 
                 {streaming.problem === null ? null : (
@@ -599,14 +599,14 @@ const AnAskable = ({
                   onOpen(linkedCopy.kind, linkedCopy.mediaId);
                 }}
               >
-                {say('common.watchOnName', {
-                  name: title.standing.fromServer ?? say('common.linkedServers'),
+                {t('common.watchOnName', {
+                  name: title.standing.fromServer ?? t('common.linkedServers'),
                 })}
               </Button>
             ) : (
               <APlayButton
-                says={say('common.watchOnName', {
-                  name: title.standing.fromServer ?? say('common.linkedServers'),
+                says={t('common.watchOnName', {
+                  name: title.standing.fromServer ?? t('common.linkedServers'),
                 })}
                 onPress={() => {
                   onOpen(linkedCopy.kind, linkedCopy.mediaId);
@@ -617,7 +617,7 @@ const AnAskable = ({
             {isJoinable ? (
               <APlayButton
                 icon={Plus}
-                says={say('common.iWantThisToo')}
+                says={t('common.iWantThisToo')}
                 isBusy={isSending}
                 onPress={() => {
                   void join();
@@ -633,7 +633,7 @@ const AnAskable = ({
 
             {isUnrequestable && title.standing.status === 'askable' ? (
               <Words tone="muted" isCentred>
-                {say('common.noLibraryTakesRequestsForThis')}
+                {t('common.noLibraryTakesRequestsForThis')}
               </Words>
             ) : null}
 
@@ -649,7 +649,7 @@ const AnAskable = ({
                   />
                 ) : kind === 'artist' ? (
                   <AManyChoices
-                    label={say('screens.releaseTypeChooser.whichReleases')}
+                    label={t('screens.releaseTypeChooser.whichReleases')}
                     choices={RELEASE_TYPES.map((type) => ({
                       id: type,
                       label: RELEASE_TYPE_NAMES[type].label,
@@ -663,7 +663,7 @@ const AnAskable = ({
 
                 {kind === 'book' && title.series !== null && title.series !== undefined ? (
                   <ALabelledToggle
-                    label={say('screens.askableDialog.everyBookInSeries', {
+                    label={t('screens.askableDialog.everyBookInSeries', {
                       series: title.series.name,
                     })}
                     isOn={isWholeSeries}
@@ -674,7 +674,7 @@ const AnAskable = ({
                 {hasFormats && !isRequestDisabled && !isSending ? (
                   <AMenu
                     label={requestSays}
-                    title={say('screens.adminArea.profileEditor.formats')}
+                    title={t('screens.adminArea.profileEditor.formats')}
                     items={formatChoices.map((choice) => ({
                       id: choice.id,
                       label: choice.label(),
@@ -689,7 +689,7 @@ const AnAskable = ({
                 ) : hasQualities && !isRequestDisabled && !isSending ? (
                   <AMenu
                     label={requestSays}
-                    title={say('common.quality')}
+                    title={t('common.quality')}
                     items={choices.map((choice) => ({
                       id: choice.id,
                       label: choice.name,
@@ -733,7 +733,7 @@ const AnAskable = ({
                           });
                       }}
                     >
-                      {say('common.askName', { name: server.name })}
+                      {t('common.askName', { name: server.name })}
                     </Button>
                   ))}
               </>
@@ -753,7 +753,7 @@ const AnAskable = ({
 
                 <APlayButton
                   icon={Plus}
-                  says={say('common.addSeasons')}
+                  says={t('common.addSeasons')}
                   isBusy={isSending}
                   isDisabled={!hasMoreToAdd}
                   onPress={() => {

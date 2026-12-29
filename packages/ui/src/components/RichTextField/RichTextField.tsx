@@ -19,7 +19,7 @@ import { cn } from '@ValenceUI/cn';
 import { FIELD_SURFACE } from '@ValenceUI/tokens/FIELD_SURFACE';
 import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
 import type { IconGlyph } from '@ValenceUI/Icon.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { HeightGrip } from './components/HeightGrip/HeightGrip';
 import { LinkPanel } from './components/LinkPanel/LinkPanel';
 import { fromEditorDocument } from './fromEditorDocument';
@@ -60,49 +60,49 @@ const toggles = (name: string) => (editor: Editor) => {
 const TOOLS: readonly Tool[] = [
   {
     name: 'bold',
-    label: () => say('client.playback.nameCaptionWeight.bold'),
+    label: () => t('client.playback.nameCaptionWeight.bold'),
     icon: BoldIcon,
     group: 0,
     apply: toggles('bold'),
   },
   {
     name: 'italic',
-    label: () => say('screens.adminArea.announcementCard.italic'),
+    label: () => t('screens.adminArea.announcementCard.italic'),
     icon: ItalicIcon,
     group: 0,
     apply: toggles('italic'),
   },
   {
     name: 'underline',
-    label: () => say('screens.adminArea.announcementCard.underline'),
+    label: () => t('screens.adminArea.announcementCard.underline'),
     icon: UnderlineIcon,
     group: 0,
     apply: toggles('underline'),
   },
   {
     name: 'strike',
-    label: () => say('screens.adminArea.announcementCard.strikethrough'),
+    label: () => t('screens.adminArea.announcementCard.strikethrough'),
     icon: StrikethroughIcon,
     group: 0,
     apply: toggles('strike'),
   },
   {
     name: 'code',
-    label: () => say('screens.adminArea.announcementCard.code'),
+    label: () => t('screens.adminArea.announcementCard.code'),
     icon: CodeIcon,
     group: 1,
     apply: toggles('code'),
   },
   {
     name: 'spoiler',
-    label: () => say('screens.adminArea.announcementCard.spoiler'),
+    label: () => t('screens.adminArea.announcementCard.spoiler'),
     icon: EyeOffIcon,
     group: 1,
     apply: toggles('spoiler'),
   },
   {
     name: 'blockquote',
-    label: () => say('screens.adminArea.announcementCard.quote'),
+    label: () => t('screens.adminArea.announcementCard.quote'),
     icon: QuoteIcon,
     group: 2,
     apply: (editor) => {
@@ -111,7 +111,7 @@ const TOOLS: readonly Tool[] = [
   },
   {
     name: 'bulletList',
-    label: () => say('screens.adminArea.announcementCard.bulletedList'),
+    label: () => t('screens.adminArea.announcementCard.bulletedList'),
     icon: ListIcon,
     group: 2,
     apply: (editor) => {
@@ -228,7 +228,7 @@ const RichTextField = ({
       >
         <div
           role="toolbar"
-          aria-label={say('screens.adminArea.announcementCard.formatting')}
+          aria-label={t('screens.adminArea.announcementCard.formatting')}
           aria-controls={fieldId}
           className="flex shrink-0 flex-wrap items-center gap-0.5 border-b border-[var(--surface-line)] px-1.5 py-1"
         >
@@ -236,7 +236,7 @@ const RichTextField = ({
             variant="ghost"
             size="xs"
             isIconOnly
-            label={say('common.undo')}
+            label={t('common.undo')}
             disabled={disabled || !shown.canUndo}
             className="rounded-md"
             onClick={() => {
@@ -249,7 +249,7 @@ const RichTextField = ({
             variant="ghost"
             size="xs"
             isIconOnly
-            label={say('ui.richTextField.redo')}
+            label={t('ui.richTextField.redo')}
             disabled={disabled || !shown.canRedo}
             className="rounded-md"
             onClick={() => {
@@ -294,7 +294,7 @@ const RichTextField = ({
           ) : null}
         </div>
         <HeightGrip
-          label={say('screens.pageReader.height')}
+          label={t('screens.pageReader.height')}
           height={height}
           measure={() => frame.current?.getBoundingClientRect().height ?? MIN_HEIGHT}
           min={MIN_HEIGHT}
@@ -306,7 +306,7 @@ const RichTextField = ({
       <div className="flex items-start justify-between gap-3 text-xs text-text-muted">
         <span id={noteId}>{description}</span>
         <span className="shrink-0 tabular-nums">
-          {say('common.doneOfTotal', { done: value.length.toString(), total: limit.toString() })}
+          {t('common.doneOfTotal', { done: value.length.toString(), total: limit.toString() })}
         </span>
       </div>
     </div>

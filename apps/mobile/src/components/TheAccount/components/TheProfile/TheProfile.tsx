@@ -17,7 +17,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
 
 const FACE = 120;
@@ -50,7 +50,7 @@ const TheProfile = () => {
     return asked.isPending ? (
       <ASpinner colour={colours.textMuted} />
     ) : (
-      <Words tone="danger">{say('phone.theAccount.theProfile.thatProfileCouldNotBeRead')}</Words>
+      <Words tone="danger">{t('phone.theAccount.theProfile.thatProfileCouldNotBeRead')}</Words>
     );
   }
 
@@ -81,7 +81,7 @@ const TheProfile = () => {
       naming.current = null;
 
       if (!isKept) {
-        setRefusal(say('common.thoseChangesWereNotSaved'));
+        setRefusal(t('common.thoseChangesWereNotSaved'));
 
         return;
       }
@@ -119,7 +119,7 @@ const TheProfile = () => {
     setPicked(null);
 
     if (!isKept) {
-      setRefusal(say('common.thoseChangesWereNotSaved'));
+      setRefusal(t('common.thoseChangesWereNotSaved'));
     }
   };
 
@@ -128,7 +128,7 @@ const TheProfile = () => {
       <View style={styles.head}>
         <Button
           tone="bare"
-          label={say('common.changePicture')}
+          label={t('common.changePicture')}
           onPress={() => {
             setIsEditing(true);
           }}
@@ -142,7 +142,7 @@ const TheProfile = () => {
       <AGroup>
         <AnAccountRow
           icon={ImagePlus}
-          says={say('common.changePicture')}
+          says={t('common.changePicture')}
           isBusy={isSending}
           onPress={() => {
             setIsEditing(true);
@@ -150,15 +150,15 @@ const TheProfile = () => {
         />
       </AGroup>
 
-      <AGroup title={say('common.name')}>
+      <AGroup title={t('common.name')}>
         <View style={styles.row}>
           <TextField
-            label={say('common.name')}
+            label={t('common.name')}
             value={name ?? profile.name}
             onValueChange={setName}
             onSubmit={keepName}
             onLeave={keepName}
-            placeholder={say('common.yourName')}
+            placeholder={t('common.yourName')}
             isLabelHidden
           />
         </View>
@@ -171,7 +171,7 @@ const TheProfile = () => {
             setRefusal(null);
             void change({ colour }).then((isKept) => {
               if (!isKept) {
-                setRefusal(say('common.thoseChangesWereNotSaved'));
+                setRefusal(t('common.thoseChangesWereNotSaved'));
               }
             });
           }}

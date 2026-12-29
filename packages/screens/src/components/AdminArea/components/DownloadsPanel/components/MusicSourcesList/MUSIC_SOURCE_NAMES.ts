@@ -1,10 +1,10 @@
 import type { MusicSourceKind } from '@ValenceContracts/schemas/MusicSources';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MUSIC_SOURCE_NAMES: Record<MusicSourceKind, () => string> = {
-  soulseek: () => say('screens.adminArea.releaseColumns.soulseek'),
-  torrent: () => say('screens.adminArea.releaseColumns.torrent'),
-  usenet: () => say('screens.adminArea.releaseColumns.usenet'),
+  soulseek: () => t('screens.adminArea.releaseColumns.soulseek'),
+  torrent: () => t('screens.adminArea.releaseColumns.torrent'),
+  usenet: () => t('screens.adminArea.releaseColumns.usenet'),
 };
 
 export { MUSIC_SOURCE_NAMES };

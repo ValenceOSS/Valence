@@ -52,9 +52,8 @@ import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { CollectionOrderSchema } from '@ValenceContracts/schemas/Collection';
 import type { CollectionOrder } from '@ValenceContracts/schemas/Collection';
 import type { CollectionDialogProps } from './CollectionDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const PICTURES = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
 
@@ -127,7 +126,7 @@ const CollectionDialog = ({
     mayLookAfter ||
     (collection !== null && collection.owner !== null && collection.isShared && mayManage);
   const mayReorder = mayChangeEntries && arrangement === 'position' && collection.isOrdered;
-  const label = collection?.name ?? say('common.collection');
+  const label = collection?.name ?? t('common.collection');
 
   const move = (from: number, to: number) => {
     const entry = detail?.entries[from];
@@ -165,16 +164,16 @@ const CollectionDialog = ({
 
       <DialogContent>
         <div className="absolute end-4 top-4 z-10">
-          <Button variant="glass" icon={XIcon} label={say('common.close')} onClick={onClose} />
+          <Button variant="glass" icon={XIcon} label={t('common.close')} onClick={onClose} />
         </div>
 
         <div key={shown} className="relative flex flex-col gap-8 pb-6">
           {asked.isError ? (
             <ErrorState
               size="compact"
-              title={say('common.thisCollectionCouldNotBeRead')}
-              detail={say('ui.couldNotRead.theServerMayBeUnreachable')}
-              tryAgainLabel={say('common.tryAgain')}
+              title={t('common.thisCollectionCouldNotBeRead')}
+              detail={t('ui.couldNotRead.theServerMayBeUnreachable')}
+              tryAgainLabel={t('common.tryAgain')}
               tryingAgain={asked.isFetching}
               onTryAgain={() => {
                 void asked.refetch();
@@ -203,7 +202,7 @@ const CollectionDialog = ({
 
               <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <DialogHeadlinePart as="span" className="text-xs font-semibold text-muted">
-                  {collection.isSmart ? say('common.smartCollection') : say('common.collection')}
+                  {collection.isSmart ? t('common.smartCollection') : t('common.collection')}
                 </DialogHeadlinePart>
 
                 <DialogHeadlinePart
@@ -216,12 +215,12 @@ const CollectionDialog = ({
 
                 <DialogHeadlinePart as="span" className="text-sm text-muted">
                   {collection.isSmart
-                    ? `${sayCount('common.count.titles', collection.entryCount)} · ${say('common.fillsItselfFromItsRules')}`
+                    ? `${t('common.count.titles', { count: collection.entryCount })} · ${t('common.fillsItselfFromItsRules')}`
                     : collection.isOrdered
-                      ? say('common.countTitlesInOrder', {
-                          count: sayCount('common.count.titles', collection.entryCount),
+                      ? t('common.countTitlesInOrder', {
+                          count: t('common.count.titles', { count: collection.entryCount }),
                         })
-                      : sayCount('common.count.titles', collection.entryCount)}
+                      : t('common.count.titles', { count: collection.entryCount })}
                 </DialogHeadlinePart>
 
                 {collection.description === null ? null : (
@@ -231,8 +230,8 @@ const CollectionDialog = ({
                   >
                     <ReadMore
                       lines={3}
-                      moreLabel={say('common.readMore')}
-                      lessLabel={say('common.readLess')}
+                      moreLabel={t('common.readMore')}
+                      lessLabel={t('common.readLess')}
                     >
                       {collection.description}
                     </ReadMore>
@@ -248,13 +247,13 @@ const CollectionDialog = ({
                       size="sm"
                       icon={ImagePlusIcon}
                       loading={isSendingArtwork}
-                      uploadingText={say('common.working')}
+                      uploadingText={t('common.working')}
                       value={[]}
                       onFilesChange={(files) => {
                         setFraming(files[0] ?? null);
                       }}
                     >
-                      {say('screens.collectionDialog.chooseArtwork')}
+                      {t('screens.collectionDialog.chooseArtwork')}
                     </FileInput>
 
                     <FramePictureDialog
@@ -273,13 +272,13 @@ const CollectionDialog = ({
 
                           if (wrong === null) {
                             worked(
-                              say('screens.collectionDialog.nameHasNewArtwork', {
+                              t('screens.collectionDialog.nameHasNewArtwork', {
                                 name: collection.name,
                               }),
-                              { dismissLabel: say('common.dismiss') },
+                              { dismissLabel: t('common.dismiss') },
                             );
                           } else {
-                            failed(wrong, { dismissLabel: say('common.dismiss') });
+                            failed(wrong, { dismissLabel: t('common.dismiss') });
                           }
                         });
                       }}
@@ -289,7 +288,7 @@ const CollectionDialog = ({
                       variant="secondary"
                       size="sm"
                       icon={MoreHorizontalIcon}
-                      label={say('common.moreForName', { name: collection.name })}
+                      label={t('common.moreForName', { name: collection.name })}
                     >
                       <ButtonMenu>
                         <DropdownItem
@@ -299,8 +298,8 @@ const CollectionDialog = ({
                           }}
                         >
                           {collection.isSmart
-                            ? say('common.editSmartCollection')
-                            : say('common.editDetails')}
+                            ? t('common.editSmartCollection')
+                            : t('common.editDetails')}
                         </DropdownItem>
                         {collection.hasOwnArtwork ? (
                           <DropdownItem
@@ -309,7 +308,7 @@ const CollectionDialog = ({
                               void dropCollectionArtwork(collection.id).then(refresh);
                             }}
                           >
-                            {say('screens.collectionDialog.useThePostersInIt')}
+                            {t('screens.collectionDialog.useThePostersInIt')}
                           </DropdownItem>
                         ) : null}
                         <DropdownItem
@@ -319,7 +318,7 @@ const CollectionDialog = ({
                             setIsRemoving(true);
                           }}
                         >
-                          {say('screens.collectionDialog.deleteCollection')}
+                          {t('screens.collectionDialog.deleteCollection')}
                         </DropdownItem>
                       </ButtonMenu>
                     </Button>
@@ -330,7 +329,7 @@ const CollectionDialog = ({
                       variant="secondary"
                       size="sm"
                       icon={MoreHorizontalIcon}
-                      label={say('common.moreForName', { name: collection.name })}
+                      label={t('common.moreForName', { name: collection.name })}
                     >
                       <ButtonMenu>
                         <DropdownItem
@@ -340,7 +339,7 @@ const CollectionDialog = ({
                             setIsRemoving(true);
                           }}
                         >
-                          {say('screens.collectionDialog.deleteCollection')}
+                          {t('screens.collectionDialog.deleteCollection')}
                         </DropdownItem>
                       </ButtonMenu>
                     </Button>
@@ -353,10 +352,10 @@ const CollectionDialog = ({
           {detail === undefined || detail.entries.length === 0 ? null : (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
               <h3 className="text-sm font-medium text-text">
-                {sayCount('common.count.titles', detail.entries.length)}
+                {t('common.count.titles', { count: detail.entries.length })}
               </h3>
               <ToggleGroup
-                label={say('common.arrangeIt')}
+                label={t('common.arrangeIt')}
                 size="sm"
                 value={arrangement}
                 onValueChange={(id) => {
@@ -368,10 +367,10 @@ const CollectionDialog = ({
                 }}
               >
                 {collection?.isOrdered === true ? (
-                  <Toggle value="position">{say('common.itsOwnOrder')}</Toggle>
+                  <Toggle value="position">{t('common.itsOwnOrder')}</Toggle>
                 ) : null}
-                <Toggle value="year">{say('common.byYear')}</Toggle>
-                <Toggle value="title">{say('common.byName')}</Toggle>
+                <Toggle value="year">{t('common.byYear')}</Toggle>
+                <Toggle value="title">{t('common.byName')}</Toggle>
               </ToggleGroup>
             </div>
           )}
@@ -380,11 +379,11 @@ const CollectionDialog = ({
             <EmptyState
               icon={LayersIcon}
               size="section"
-              title={say('common.nothingInThisCollectionYet')}
+              title={t('common.nothingInThisCollectionYet')}
               {...(isSmart
-                ? { detail: say('common.noTitleKeepsItsRulesYet') }
+                ? { detail: t('common.noTitleKeepsItsRulesYet') }
                 : mayLookAfter
-                  ? { detail: say('screens.collectionDialog.addFilmsAndProgrammesFromTheir') }
+                  ? { detail: t('screens.collectionDialog.addFilmsAndProgrammesFromTheir') }
                   : {})}
             />
           ) : null}
@@ -422,7 +421,7 @@ const CollectionDialog = ({
                               move(at, at - 1);
                             }}
                           >
-                            {say('screens.collectionDialog.earlier')}
+                            {t('screens.collectionDialog.earlier')}
                           </PanelCardAction>
                         ) : null}
 
@@ -433,7 +432,7 @@ const CollectionDialog = ({
                               move(at, at + 1);
                             }}
                           >
-                            {say('screens.collectionDialog.later')}
+                            {t('screens.collectionDialog.later')}
                           </PanelCardAction>
                         ) : null}
 
@@ -443,7 +442,7 @@ const CollectionDialog = ({
                             void dropFromCollection(collection.id, entry.id).then(refresh);
                           }}
                         >
-                          {say('common.forget')}
+                          {t('common.forget')}
                         </PanelCardAction>
                       </span>
                     ) : null}
@@ -469,10 +468,10 @@ const CollectionDialog = ({
         <>
           <AlertDialog
             open={isRemoving}
-            title={say('common.deleteName', { name: collection.name })}
-            detail={say('screens.collectionDialog.theFilmsAndProgrammesInIt')}
-            confirmLabel={say('common.delete')}
-            dismissLabel={say('common.cancel')}
+            title={t('common.deleteName', { name: collection.name })}
+            detail={t('screens.collectionDialog.theFilmsAndProgrammesInIt')}
+            confirmLabel={t('common.delete')}
+            dismissLabel={t('common.cancel')}
             destructive
             onOpenChange={(open) => {
               if (!open) {
@@ -487,8 +486,8 @@ const CollectionDialog = ({
                 if (removed) {
                   onClose();
                 } else {
-                  failed(say('screens.collectionDialog.thatCollectionCouldNotBeDeleted'), {
-                    dismissLabel: say('common.dismiss'),
+                  failed(t('screens.collectionDialog.thatCollectionCouldNotBeDeleted'), {
+                    dismissLabel: t('common.dismiss'),
                   });
                 }
               });

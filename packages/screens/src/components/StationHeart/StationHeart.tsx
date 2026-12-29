@@ -5,7 +5,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { useFavouriteStation } from '@ValenceScreens/radio/useFavouriteStation';
 import type { StationHeartProps } from './StationHeart.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The heart beside a live radio station in the player, where a song would have its own: it keeps
@@ -28,7 +28,7 @@ const StationHeart = ({ station, className }: StationHeartProps) => {
       size="sm"
       shape="pill"
       icon={isFavourite ? HeartFilledIcon : HeartIcon}
-      label={isFavourite ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep')}
+      label={isFavourite ? t('screens.bookDialog.stopKeeping') : t('screens.bookDialog.keep')}
       className={className}
       onClick={() => {
         favourite(

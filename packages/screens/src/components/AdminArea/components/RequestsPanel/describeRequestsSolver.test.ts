@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { NO_WORK, SOLVER_NOT_USED } from '@ValenceContracts/schemas/Requests';
 import { describeRequestsSolver } from './describeRequestsSolver';
@@ -58,7 +58,7 @@ describe('describeRequestsSolver', () => {
   it('says why the browser will not start', () => {
     expect(
       describeRequestsSolver(
-        hearing({ ...SOLVER_NOT_USED, startProblem: sayVerbatim('No browser installed') }),
+        hearing({ ...SOLVER_NOT_USED, startProblem: verbatimMessage('No browser installed') }),
       ),
     ).toMatchObject({
       label: 'Can’t start',
@@ -76,7 +76,7 @@ describe('describeRequestsSolver', () => {
         lastPassedAt: '2026-09-28T11:00:00.000Z',
         lastFailedAt: '2026-09-28T11:30:00.000Z',
         lastFailedSite: 'site.example',
-        problem: sayVerbatim('Timed out'),
+        problem: verbatimMessage('Timed out'),
       }),
     );
 
@@ -94,7 +94,7 @@ describe('describeRequestsSolver', () => {
         lastPassedAt: '2026-09-28T11:40:00.000Z',
         lastFailedAt: '2026-09-28T11:30:00.000Z',
         lastFailedSite: 'site.example',
-        problem: sayVerbatim('Timed out'),
+        problem: verbatimMessage('Timed out'),
       }),
     );
 
@@ -113,7 +113,7 @@ describe('describeRequestsSolver', () => {
         lastPassedAt,
         lastFailedAt: '2026-09-28T11:30:00.000Z',
         lastFailedSite: 'site.example',
-        problem: sayVerbatim('Timed out'),
+        problem: verbatimMessage('Timed out'),
       }),
     );
 
@@ -130,7 +130,7 @@ describe('describeRequestsSolver', () => {
           ...older,
           failed: 1,
           lastFailedAt: '2026-09-28T11:30:00.000Z',
-          problem: sayVerbatim('Timed out'),
+          problem: verbatimMessage('Timed out'),
         }),
       ).detail,
     ).toMatch(/^Last failed .+: Timed out\.$/u);
@@ -147,7 +147,7 @@ describe('describeRequestsSolver', () => {
           failed: 1,
           lastFailedAt: '2026-09-28T08:00:00.000Z',
           lastPassedAt: '2026-09-28T11:30:00.000Z',
-          problem: sayVerbatim('Timed out'),
+          problem: verbatimMessage('Timed out'),
         }),
       ),
     ).toMatchObject({ label: 'Online', tone: 'success' });

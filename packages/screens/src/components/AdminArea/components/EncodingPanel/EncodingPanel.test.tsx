@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen } from '@testing-library/react';
 import { waitForArrivals } from '@ValenceScreens/testing/waitForArrivals';
 import userEvent from '@testing-library/user-event';
@@ -171,7 +171,7 @@ describe('EncodingPanel', () => {
     render(
       <EncodingPanel
         {...props}
-        reencodes={[at('a', 'failed', { failure: sayVerbatim('The file would not decode') })]}
+        reencodes={[at('a', 'failed', { failure: verbatimMessage('The file would not decode') })]}
       />,
     );
 

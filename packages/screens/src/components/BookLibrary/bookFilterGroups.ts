@@ -1,7 +1,7 @@
 import type { Book } from '@ValenceContracts/schemas/Book';
 import { formatOf } from '@ValenceScreens/components/BookLibrary/formatOf';
 import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The filters a library of books can be narrowed by, each offering only what its books have: their
@@ -30,42 +30,42 @@ const bookFilterGroups = (books: readonly Book[]): FilterGroup[] => {
   const formats = [...new Set(books.map(formatOf))];
   const series = new Set<string>(books.map((book) => (book.series ? 'series' : 'standalone')));
   const formatNames = {
-    ebook: say('common.ebook'),
-    audiobook: say('common.audiobook'),
-    comic: say('screens.bookLibrary.comic'),
+    ebook: t('common.ebook'),
+    audiobook: t('common.audiobook'),
+    comic: t('screens.bookLibrary.comic'),
   };
   const groups: FilterGroup[] = [
     {
-      name: say('common.genre'),
+      name: t('common.genre'),
       options: counted(books.flatMap((book) => book.genres ?? [])).map(([genre]) => ({
         id: `genre:${genre}`,
         label: genre,
       })),
     },
     {
-      name: say('screens.bookLibrary.author'),
+      name: t('screens.bookLibrary.author'),
       options: counted(books.flatMap((book) => book.authors ?? [])).map(([author]) => ({
         id: `author:${author}`,
         label: author,
       })),
     },
     {
-      name: say('common.decade'),
+      name: t('common.decade'),
       options: decades.map((decade) => ({
         id: `decade:${decade.toString()}`,
-        label: say('client.library.buildFilterOptions.decadeS', { decade: decade.toString() }),
+        label: t('client.library.buildFilterOptions.decadeS', { decade: decade.toString() }),
       })),
     },
     {
-      name: say('screens.adminArea.webhookFields.shape'),
+      name: t('screens.adminArea.webhookFields.shape'),
       options: formats.map((format) => ({ id: `format:${format}`, label: formatNames[format] })),
     },
     {
-      name: say('common.series'),
+      name: t('common.series'),
       isSingle: true,
       options: [
-        { id: 'series:series', label: say('screens.bookLibrary.inASeries') },
-        { id: 'series:standalone', label: say('screens.bookLibrary.standalone') },
+        { id: 'series:series', label: t('screens.bookLibrary.inASeries') },
+        { id: 'series:standalone', label: t('screens.bookLibrary.standalone') },
       ].filter((option) => series.has(option.id.slice('series:'.length))),
     },
   ];

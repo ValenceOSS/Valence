@@ -25,8 +25,7 @@ import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
 import { playlistGroupFor } from '@ValenceScreens/music/playlistGroupFor';
 import { DownloadToListen } from '@ValenceScreens/components/DownloadToListen/DownloadToListen';
 import type { AlbumViewProps } from './AlbumView.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * An album's page: its cover large, in front of its artist's banner or photograph where the library
@@ -53,7 +52,7 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
   if (asked.isError) {
     return (
       <ErrorState
-        title={say('screens.musicPage.albumView.thisAlbumCouldNotBeRead')}
+        title={t('screens.musicPage.albumView.thisAlbumCouldNotBeRead')}
         tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -66,7 +65,7 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
     return (
       <CoverWaiting
         names={[`album:${albumId}`]}
-        label={say('screens.musicPage.albumView.readingTheAlbum')}
+        label={t('screens.musicPage.albumView.readingTheAlbum')}
       />
     );
   }
@@ -77,7 +76,7 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
   return (
     <article className="flex flex-col">
       <MusicHeader
-        eyebrow={album.isCompilation ? say('common.compilation') : say('common.album')}
+        eyebrow={album.isCompilation ? t('common.compilation') : t('common.album')}
         title={album.title}
         backdrop={artistPicture ?? cover}
         backdropLook={artistPicture === null ? 'melted' : 'behind'}
@@ -104,7 +103,7 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
               {album.artist.name}
             </Button>
             {album.year === null ? null : <span>· {album.year.toString()}</span>}
-            <span>· {sayCount('common.count.songs', album.trackCount)}</span>
+            <span>· {t('common.count.songs', { count: album.trackCount })}</span>
             <span>
               · <SpacedTime time={formatDuration(album.durationSeconds)} />
             </span>
@@ -117,12 +116,12 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
             <PlayAndShuffle
               tracks={tracks}
               source={source}
-              playLabel={say('common.play')}
-              shuffleLabel={say('common.shuffle')}
+              playLabel={t('common.play')}
+              shuffleLabel={t('common.shuffle')}
             />
             {tracks.length === 0 ? null : (
               <GroupedMenu
-                label={say('common.addToPlaylist')}
+                label={t('common.addToPlaylist')}
                 icon={ListPlusIcon}
                 size="md"
                 groups={[
@@ -152,7 +151,7 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
         {tracks.length === 0 ? (
           <EmptyState
             icon={RecordIcon}
-            title={say('screens.musicPage.albumView.nothingOnThisAlbumYouCan')}
+            title={t('screens.musicPage.albumView.nothingOnThisAlbumYouCan')}
           />
         ) : (
           <TrackList

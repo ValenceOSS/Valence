@@ -11,7 +11,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheBookResultsProps } from './TheBookResults.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 /**
@@ -36,14 +36,14 @@ const TheBookResultsSection = ({ asked, isOnItsOwn, onBook }: TheBookResultsProp
     return isOnItsOwn ? (
       <ANothingHere
         of={SearchX}
-        title={say('common.nothingMatchesAsked', { asked })}
-        detail={say('common.tryFewerWords')}
+        title={t('common.nothingMatchesAsked', { asked })}
+        detail={t('common.tryFewerWords')}
       />
     ) : null;
   }
 
   return (
-    <AShelf title={say('common.books')}>
+    <AShelf title={t('common.books')}>
       {books.map((book) => (
         <Button
           key={book.id}

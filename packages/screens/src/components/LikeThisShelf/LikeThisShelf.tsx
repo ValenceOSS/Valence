@@ -6,7 +6,7 @@ import { useHeldBadges } from '@ValenceScreens/library/useHeldBadges';
 import { useLikeThis } from '@ValenceClient/library/useLikeThis';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
 import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useContext } from 'react';
 import { AreSectionsOpen } from '@ValenceScreens/components/DialogSections/AreSectionsOpen';
 import type { LikeThisShelfProps } from './LikeThisShelf.types';
@@ -55,7 +55,7 @@ const LikeThisShelf = ({
 
   return (
     <DialogSection>
-      <Rail title={say('common.moreLikeThis')} cards="poster" look={isOpen ? 'title' : 'section'}>
+      <Rail title={t('common.moreLikeThis')} cards="poster" look={isOpen ? 'title' : 'section'}>
         {alike.map((media) => (
           <RailCard
             key={media.id}

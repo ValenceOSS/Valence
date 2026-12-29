@@ -22,8 +22,7 @@ import { DownloadOptions } from '@ValenceScreens/components/DownloadDialog/compo
 import { readFreeSpace } from '@ValenceScreens/downloads/readFreeSpace';
 import type { DownloadQuality } from '@ValenceContracts/schemas/Download';
 import type { DownloadDialogProps } from './DownloadDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Chooses what to download, and says what each choice costs before anybody commits to it.
@@ -104,7 +103,7 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
 
   return (
     <Dialog
-      label={say('common.downloadTitle', { title: series?.title ?? media?.title ?? '' })}
+      label={t('common.downloadTitle', { title: series?.title ?? media?.title ?? '' })}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -112,26 +111,21 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
         }
       }}
     >
-      <DialogHeader closeLabel={say('common.close')}>
-        <DialogTitle>{say('common.download')}</DialogTitle>
+      <DialogHeader closeLabel={t('common.close')}>
+        <DialogTitle>{t('common.download')}</DialogTitle>
         <DialogSubtitle>
           {series === null
             ? (media?.title ?? '')
-            : sayCount('common.titleCountEpisodes', episodes, {
-                title: series.title,
-              })}
+            : t('common.titleCountEpisodes', { title: series.title, count: episodes })}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         {asked.isPending ? (
-          <Spinner
-            center="area"
-            label={say('screens.downloadDialog.workingOutWhatThisWouldCost')}
-          />
+          <Spinner center="area" label={t('screens.downloadDialog.workingOutWhatThisWouldCost')} />
         ) : options.length === 0 ? (
           <p className="py-8 text-sm text-muted">
-            {say('screens.downloadDialog.nothingCanBePreparedForThis')}
+            {t('screens.downloadDialog.nothingCanBePreparedForThis')}
           </p>
         ) : (
           <DownloadOptions
@@ -145,12 +139,12 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
           label:
             series === null
-              ? say('screens.downloadDialog.prepareIt')
-              : sayCount('screens.downloadDialog.queueCountEpisodes', episodes),
+              ? t('screens.downloadDialog.prepareIt')
+              : t('screens.downloadDialog.queueCountEpisodes', { count: episodes }),
           loading: isAsking,
           disabled: picked === null || verdict === 'willNotFit',
           onChoose: () => {
@@ -171,19 +165,19 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
             )
               .then(async (started) => {
                 if (!started) {
-                  failed(say('screens.downloadDialog.thatCouldNotBeStarted'));
+                  failed(t('screens.downloadDialog.thatCouldNotBeStarted'));
 
                   return;
                 }
 
                 await cache.invalidateQueries({ queryKey: downloadQueries.key });
-                worked(say('common.theServerIsPreparingIt'), {
-                  description: say('screens.downloadDialog.valenceCanBeClosedInThe'),
+                worked(t('common.theServerIsPreparingIt'), {
+                  description: t('screens.downloadDialog.valenceCanBeClosedInThe'),
                 });
                 onClose();
               })
               .catch(() => {
-                failed(say('screens.downloadDialog.thatCouldNotBeStarted'));
+                failed(t('screens.downloadDialog.thatCouldNotBeStarted'));
               })
               .finally(() => {
                 setIsAsking(false);

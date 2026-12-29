@@ -2,7 +2,8 @@ import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { WhatsNewInValence } from '@ValenceScreens/components/AdminArea/components/WhatsNewInValence/WhatsNewInValence';
 import { WorkUnderWay } from '@ValenceScreens/components/AdminArea/components/WorkUnderWay/WorkUnderWay';
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
@@ -180,8 +181,6 @@ import { DownloadsPanel } from '@ValenceScreens/components/AdminArea/components/
 import type { AdminAreaProps } from './AdminArea.types';
 import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
 import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const HISTORY_LENGTH = 60;
 
@@ -536,7 +535,7 @@ const AdminArea = ({
   };
 
   const nameOfLibrary = (libraryId: string): string =>
-    libraries.find((library) => library.id === libraryId)?.name ?? say('common.theLibrary');
+    libraries.find((library) => library.id === libraryId)?.name ?? t('common.theLibrary');
 
   const rescan = async (libraryId: string, force = false) => {
     const name = nameOfLibrary(libraryId);
@@ -544,9 +543,9 @@ const AdminArea = ({
 
     tellOutcome(
       force
-        ? say('screens.adminArea.readEveryFileOfNameAgain', { name })
-        : say('screens.adminArea.scannedName', { name }),
-      failureOfAnswer(taken, say('screens.adminArea.nameCouldNotBeScanned', { name })),
+        ? t('screens.adminArea.readEveryFileOfNameAgain', { name })
+        : t('screens.adminArea.scannedName', { name }),
+      failureOfAnswer(taken, t('screens.adminArea.nameCouldNotBeScanned', { name })),
     );
     await reloadLibraries();
   };
@@ -555,8 +554,8 @@ const AdminArea = ({
     const taken = await startScanAll(libraries);
 
     tellOutcome(
-      say('screens.adminArea.readEveryFileOfEveryLibrary'),
-      failureOfAnswer(taken, say('screens.adminArea.notEveryLibraryCouldBeRead')),
+      t('screens.adminArea.readEveryFileOfEveryLibrary'),
+      failureOfAnswer(taken, t('screens.adminArea.notEveryLibraryCouldBeRead')),
     );
     await reloadLibraries();
   };
@@ -565,8 +564,8 @@ const AdminArea = ({
     const taken = await startResetAll(libraries);
 
     tellOutcome(
-      say('screens.adminArea.rebuiltEveryLibrary'),
-      failureOfAnswer(taken, say('screens.adminArea.notEveryLibraryCouldBeRebuilt')),
+      t('screens.adminArea.rebuiltEveryLibrary'),
+      failureOfAnswer(taken, t('screens.adminArea.notEveryLibraryCouldBeRebuilt')),
     );
     await reloadLibraries();
   };
@@ -576,15 +575,15 @@ const AdminArea = ({
     const taken = await startRegeneratePreviews(libraryId);
 
     tellOutcome(
-      say('screens.adminArea.generatedTheMissingPreviewsOfName', { name }),
-      failureOfAnswer(taken, say('screens.adminArea.thePreviewsOfNameCouldNot', { name })),
+      t('screens.adminArea.generatedTheMissingPreviewsOfName', { name }),
+      failureOfAnswer(taken, t('screens.adminArea.thePreviewsOfNameCouldNot', { name })),
     );
   };
 
   const runJob = useCallback(
     async (kind: string, libraryIds?: string[], parts?: LibraryPart[]) => {
       const definition = jobDefinitions.find((candidate) => candidate.kind === kind);
-      const label = sayAgainIfAny(definition?.label) ?? kind;
+      const label = translateMessageIfAny(definition?.label) ?? kind;
       const chosen =
         libraryIds === undefined
           ? libraries
@@ -598,8 +597,8 @@ const AdminArea = ({
             : await runDefinedJob(kind);
 
       tellOutcome(
-        say('common.labelFinished', { label }),
-        failureOfAnswer(taken, say('screens.adminArea.labelCouldNotBeStarted', { label })),
+        t('common.labelFinished', { label }),
+        failureOfAnswer(taken, t('screens.adminArea.labelCouldNotBeStarted', { label })),
       );
       await reloadLibraries();
     },
@@ -613,8 +612,8 @@ const AdminArea = ({
     const added = await addJobTrigger(kind, trigger);
 
     const isAdded = tellOutcome(
-      say('screens.adminArea.scheduleAdded'),
-      failureOfMissing(added, say('screens.adminArea.thatScheduleCouldNotBeAdded')),
+      t('screens.adminArea.scheduleAdded'),
+      failureOfMissing(added, t('screens.adminArea.thatScheduleCouldNotBeAdded')),
     );
 
     if (added === null || !isAdded) {
@@ -655,8 +654,8 @@ const AdminArea = ({
 
     if (
       !tellOutcome(
-        say('screens.adminArea.scheduleRemoved'),
-        failureOfAnswer(removed, say('screens.adminArea.thatScheduleCouldNotBeRemoved')),
+        t('screens.adminArea.scheduleRemoved'),
+        failureOfAnswer(removed, t('screens.adminArea.thatScheduleCouldNotBeRemoved')),
       )
     ) {
       await reloadSchedules();
@@ -686,12 +685,13 @@ const AdminArea = ({
   const stopJob = useCallback(
     (kind: string) => {
       const label =
-        sayAgainIfAny(jobDefinitions.find((candidate) => candidate.kind === kind)?.label) ?? kind;
+        translateMessageIfAny(jobDefinitions.find((candidate) => candidate.kind === kind)?.label) ??
+        kind;
 
       void stopJobs(kind).then((stopped) => {
         tellOutcome(
-          say('screens.adminArea.askedLabelToStop', { label }),
-          failureOfAnswer(stopped, say('screens.adminArea.labelCouldNotBeStopped', { label })),
+          t('screens.adminArea.askedLabelToStop', { label }),
+          failureOfAnswer(stopped, t('screens.adminArea.labelCouldNotBeStopped', { label })),
         );
       });
     },
@@ -703,10 +703,10 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        say('screens.adminArea.stoppedThatStream'),
+        t('screens.adminArea.stoppedThatStream'),
         failureOfAnswer(
           await stopSession(clientId),
-          say('screens.adminArea.thatStreamCouldNotBeStopped'),
+          t('screens.adminArea.thatStreamCouldNotBeStopped'),
         ),
       );
       await reloadSessions();
@@ -720,10 +720,10 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        say('screens.adminArea.pausedThatStream'),
+        t('screens.adminArea.pausedThatStream'),
         failureOfAnswer(
           await pauseSession(clientId),
-          say('screens.adminArea.thatStreamCouldNotBePaused'),
+          t('screens.adminArea.thatStreamCouldNotBePaused'),
         ),
       );
       await reloadSessions();
@@ -737,10 +737,10 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        say('screens.adminArea.sentTheMessage'),
+        t('screens.adminArea.sentTheMessage'),
         failureOfAnswer(
           await messageSession(clientId, text),
-          say('screens.adminArea.theMessageCouldNotBeSent'),
+          t('screens.adminArea.theMessageCouldNotBeSent'),
         ),
       );
     } finally {
@@ -753,7 +753,7 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        say('screens.adminArea.signedThatDeviceOut'),
+        t('screens.adminArea.signedThatDeviceOut'),
         failureOfRefusal(await signOutSession(clientId)),
       );
       await reloadSessions();
@@ -767,10 +767,10 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        say('screens.adminArea.resumedThatStream'),
+        t('screens.adminArea.resumedThatStream'),
         failureOfAnswer(
           await resumeSession(clientId),
-          say('screens.adminArea.thatStreamCouldNotBeResumed'),
+          t('screens.adminArea.thatStreamCouldNotBeResumed'),
         ),
       );
       await reloadSessions();
@@ -880,23 +880,21 @@ const AdminArea = ({
   const graphicsInfo = (
     <>
       {cardName === null ? null : (
-        <ListFact label={say('screens.adminArea.hardware.card')}>{cardName}</ListFact>
+        <ListFact label={t('screens.adminArea.hardware.card')}>{cardName}</ListFact>
       )}
 
       {spreadDevices === null ? null : <DeviceLoadList devices={spreadDevices} />}
 
       {engineHistory.length === 0 ? null : <EngineGraphs history={engineHistory} />}
 
-      <ListFact label={say('screens.adminArea.hardwareEncoding')}>
+      <ListFact label={t('screens.adminArea.hardwareEncoding')}>
         {acceleration?.label ?? '—'}
       </ListFact>
-      <ListFact label={say('screens.adminArea.hardwareChains')}>{chains?.label ?? '—'}</ListFact>
-      <ListFact label={say('screens.adminArea.hDRConversion')}>
-        {toneMapping?.label ?? '—'}
-      </ListFact>
+      <ListFact label={t('screens.adminArea.hardwareChains')}>{chains?.label ?? '—'}</ListFact>
+      <ListFact label={t('screens.adminArea.hDRConversion')}>{toneMapping?.label ?? '—'}</ListFact>
 
       {ffmpegLine === null ? null : (
-        <ListFact label={say('screens.adminArea.transcoder')}>{ffmpegLine}</ListFact>
+        <ListFact label={t('screens.adminArea.transcoder')}>{ffmpegLine}</ListFact>
       )}
 
       {toneMapping?.detail === null || toneMapping?.detail === undefined ? null : (
@@ -905,7 +903,7 @@ const AdminArea = ({
 
       {(resources?.graphicsNotes ?? []).length === 0 ? null : (
         <ListNote>
-          <span className="block text-text">{say('screens.adminArea.whyThereIsNoFigure')}</span>
+          <span className="block text-text">{t('screens.adminArea.whyThereIsNoFigure')}</span>
           {(resources?.graphicsNotes ?? []).map((note) => (
             <span key={note} className="block">
               {note}
@@ -1040,7 +1038,7 @@ const AdminArea = ({
         <StatStrip
           stats={[
             {
-              label: say('screens.adminArea.processor'),
+              label: t('screens.adminArea.processor'),
               value: <FormattedNumber value={Math.round(resources?.systemCpuPercent ?? 0)} />,
               unit: '%',
               fraction: (resources?.systemCpuPercent ?? 0) / 100,
@@ -1062,12 +1060,12 @@ const AdminArea = ({
                   }),
             },
             {
-              label: say('screens.adminArea.memory'),
+              label: t('screens.adminArea.memory'),
               value: memory === null ? '—' : <FormattedBytes bytes={memory.usedBytes} />,
               ...(memory === null || memory.totalBytes <= 0
                 ? {}
                 : {
-                    unit: say('screens.adminArea.statStrip.ofTotal', {
+                    unit: t('screens.adminArea.statStrip.ofTotal', {
                       total: formatBytes(memory.totalBytes),
                     }),
                   }),
@@ -1083,7 +1081,7 @@ const AdminArea = ({
               ...(hardware === null ? {} : { info: <MemoryInfo hardware={hardware} /> }),
             },
             {
-              label: say('screens.adminArea.graphics'),
+              label: t('screens.adminArea.graphics'),
               value: graphicsFigure.value,
               ...(graphicsFigure.unit === undefined ? {} : { unit: graphicsFigure.unit }),
               ...(graphicsFigure.fraction === undefined
@@ -1101,7 +1099,7 @@ const AdminArea = ({
               info: graphicsInfo,
             },
             {
-              label: say('screens.adminArea.storage'),
+              label: t('screens.adminArea.storage'),
               ...(hardware === null || hardware.drives.length === 0
                 ? {}
                 : { info: <DriveList hardware={hardware} activity={resources?.drives ?? []} /> }),
@@ -1114,7 +1112,7 @@ const AdminArea = ({
               ...(mediaDisk === null || mediaDisk.totalBytes <= 0
                 ? {}
                 : {
-                    unit: say('screens.adminArea.statStrip.ofTotal', {
+                    unit: t('screens.adminArea.statStrip.ofTotal', {
                       total: formatBytes(mediaDisk.totalBytes),
                     }),
                   }),
@@ -1135,7 +1133,7 @@ const AdminArea = ({
                   }),
             },
             {
-              label: say('common.network'),
+              label: t('common.network'),
               ...(resources?.network === null || resources?.network === undefined
                 ? { value: '—' }
                 : rateFigure(
@@ -1171,7 +1169,7 @@ const AdminArea = ({
           className="flex flex-wrap items-center gap-3 rounded-xl border border-error/40 bg-error/10 px-5 py-4 font-body text-sm text-text"
         >
           <Icon of={TriangleAlertIcon} size={18} tone="danger" className="shrink-0" />
-          {say('screens.adminArea.someOfThisCouldNotBeRead')}
+          {t('screens.adminArea.someOfThisCouldNotBeRead')}
           <Button
             variant="ghost"
             size="sm"
@@ -1179,7 +1177,7 @@ const AdminArea = ({
               void loadAll();
             }}
           >
-            {say('common.tryAgain')}
+            {t('common.tryAgain')}
           </Button>
         </motion.p>
       )}
@@ -1336,10 +1334,10 @@ const AdminArea = ({
                   }
 
                   tellOutcome(
-                    sayCount('screens.adminArea.confirmedCountReEncodes', confirmed),
+                    t('screens.adminArea.confirmedCountReEncodes', { count: confirmed }),
                     failureOfAnswer(
                       confirmed === ids.length,
-                      say('screens.adminArea.someCouldNotBeConfirmed'),
+                      t('screens.adminArea.someCouldNotBeConfirmed'),
                     ),
                   );
 
@@ -1347,10 +1345,10 @@ const AdminArea = ({
                 }}
                 onStop={async (one) => {
                   const stopped = tellOutcome(
-                    say('screens.adminArea.stoppedTheReEncode'),
+                    t('screens.adminArea.stoppedTheReEncode'),
                     failureOfAnswer(
                       await cancelReencode(one.id),
-                      say('screens.adminArea.thatReEncodeCouldNotBe'),
+                      t('screens.adminArea.thatReEncodeCouldNotBe'),
                     ),
                   );
 
@@ -1506,9 +1504,7 @@ const AdminArea = ({
               onCreate={async (webhook) => {
                 const { created, refusal } = await createWebhook(webhook);
 
-                if (
-                  tellOutcome(say('screens.adminArea.webhookCreated'), failureOfRefusal(refusal))
-                ) {
+                if (tellOutcome(t('screens.adminArea.webhookCreated'), failureOfRefusal(refusal))) {
                   setCreatedWebhook(created);
                   await reloadWebhooks();
                 }
@@ -1518,7 +1514,7 @@ const AdminArea = ({
               onEdit={async (id, change) => {
                 const refusal = await changeWebhook(id, change);
 
-                if (tellOutcome(say('screens.adminArea.webhookSaved'), failureOfRefusal(refusal))) {
+                if (tellOutcome(t('screens.adminArea.webhookSaved'), failureOfRefusal(refusal))) {
                   await reloadWebhooks();
                 }
 
@@ -1531,8 +1527,8 @@ const AdminArea = ({
                 void setWebhookEnabled(id, enabled).then((refusal) => {
                   tellOutcome(
                     enabled
-                      ? say('screens.adminArea.webhookTurnedOn')
-                      : say('screens.adminArea.webhookTurnedOff'),
+                      ? t('screens.adminArea.webhookTurnedOn')
+                      : t('screens.adminArea.webhookTurnedOff'),
                     failureOfRefusal(refusal),
                   );
 
@@ -1541,17 +1537,14 @@ const AdminArea = ({
               }}
               onDelete={(id) => {
                 void deleteWebhook(id).then((refusal) => {
-                  tellOutcome(say('screens.adminArea.webhookDeleted'), failureOfRefusal(refusal));
+                  tellOutcome(t('screens.adminArea.webhookDeleted'), failureOfRefusal(refusal));
 
                   return reloadWebhooks();
                 });
               }}
               onTest={(id) => {
                 void testWebhook(id).then((refusal) => {
-                  tellOutcome(
-                    say('screens.adminArea.sentATestDelivery'),
-                    failureOfRefusal(refusal),
-                  );
+                  tellOutcome(t('screens.adminArea.sentATestDelivery'), failureOfRefusal(refusal));
                   window.setTimeout(() => {
                     void reloadDeliveries(id);
                     void reloadWebhooks();
@@ -1566,7 +1559,7 @@ const AdminArea = ({
               {...(onWebhook === undefined ? {} : { onOpenWebhook: onWebhook })}
               onRedeliver={(subscriptionId, deliveryId) => {
                 void redeliverWebhook(subscriptionId, deliveryId).then((refusal) => {
-                  tellOutcome(say('screens.adminArea.deliveredItAgain'), failureOfRefusal(refusal));
+                  tellOutcome(t('screens.adminArea.deliveredItAgain'), failureOfRefusal(refusal));
 
                   return reloadDeliveries(subscriptionId);
                 });
@@ -1631,8 +1624,8 @@ const AdminArea = ({
 
       <CorrectionPicker<MusicCatalogueHit>
         title={correctingAlbum?.title ?? null}
-        detail={say('screens.adminArea.choosingHereSaysWhichRecordThis')}
-        searchLabel={say('screens.adminArea.searchForARecord')}
+        detail={t('screens.adminArea.choosingHereSaysWhichRecordThis')}
+        searchLabel={t('screens.adminArea.searchForARecord')}
         startingQuery={
           correctingAlbum === null ? '' : `${correctingAlbum.artist.name} ${correctingAlbum.title}`
         }
@@ -1643,12 +1636,12 @@ const AdminArea = ({
         keyOf={(match) => match.musicBrainzId}
         choose={(match) =>
           correctingAlbum === null
-            ? Promise.resolve(say('screens.adminArea.noAlbumIsBeingCorrected'))
+            ? Promise.resolve(t('screens.adminArea.noAlbumIsBeingCorrected'))
             : correctAlbum(correctingAlbum.id, match)
         }
         forget={() =>
           correctingAlbum === null
-            ? Promise.resolve(say('screens.adminArea.noAlbumIsBeingCorrected'))
+            ? Promise.resolve(t('screens.adminArea.noAlbumIsBeingCorrected'))
             : forgetAlbumCorrection(correctingAlbum.id)
         }
         onChanged={() => {
@@ -1683,8 +1676,8 @@ const AdminArea = ({
         title={
           correctingBook === null || correctingBook.layout === 'audio' ? null : correctingBook.title
         }
-        detail={say('screens.adminArea.choosingHereTakesThisBooksTitle')}
-        searchLabel={say('common.searchForABook')}
+        detail={t('screens.adminArea.choosingHereTakesThisBooksTitle')}
+        searchLabel={t('common.searchForABook')}
         startingQuery={
           correctingBook === null
             ? ''
@@ -1697,7 +1690,7 @@ const AdminArea = ({
               id: match.openLibraryId.toString(),
               title: match.title,
               year: match.year,
-              detail: match.author ?? say('screens.adminArea.authorUnknown'),
+              detail: match.author ?? t('screens.adminArea.authorUnknown'),
               posterUrl: match.coverUrl,
             }))}
             busyId={busyId}
@@ -1713,12 +1706,12 @@ const AdminArea = ({
         keyOf={(match) => match.openLibraryId.toString()}
         choose={(match) =>
           correctingBook === null
-            ? Promise.resolve(say('screens.adminArea.noBookIsBeingCorrected'))
+            ? Promise.resolve(t('screens.adminArea.noBookIsBeingCorrected'))
             : correctBook(correctingBook.id, match.openLibraryId)
         }
         forget={() =>
           correctingBook === null
-            ? Promise.resolve(say('screens.adminArea.noBookIsBeingCorrected'))
+            ? Promise.resolve(t('screens.adminArea.noBookIsBeingCorrected'))
             : forgetBookCorrection(correctingBook.id)
         }
         onChanged={() => {
@@ -1768,8 +1761,8 @@ const AdminArea = ({
           const isStarted = started !== null && started.started.length > 0;
 
           tellOutcome(
-            say('screens.adminArea.startedReEncoding'),
-            failureOfAnswer(isStarted, say('screens.adminArea.nothingCouldBeReEncoded')),
+            t('screens.adminArea.startedReEncoding'),
+            failureOfAnswer(isStarted, t('screens.adminArea.nothingCouldBeReEncoded')),
           );
           await reloadReencodes();
 
@@ -1786,10 +1779,10 @@ const AdminArea = ({
         reencode={reviewing}
         onConfirm={async (id) => {
           const done = tellOutcome(
-            say('screens.adminArea.keptTheNewEncodeAndRemoved'),
+            t('screens.adminArea.keptTheNewEncodeAndRemoved'),
             failureOfAnswer(
               await confirmReencode(id),
-              say('screens.adminArea.thatCouldNotBeConfirmed'),
+              t('screens.adminArea.thatCouldNotBeConfirmed'),
             ),
           );
 
@@ -1799,8 +1792,8 @@ const AdminArea = ({
         }}
         onReject={async (id) => {
           const done = tellOutcome(
-            say('screens.adminArea.putTheOriginalBack'),
-            failureOfAnswer(await rejectReencode(id), say('common.thatCouldNotBePutBack')),
+            t('screens.adminArea.putTheOriginalBack'),
+            failureOfAnswer(await rejectReencode(id), t('common.thatCouldNotBePutBack')),
           );
 
           await Promise.all([reloadReencodes(), loadAll()]);

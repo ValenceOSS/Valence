@@ -14,8 +14,7 @@ import { say as toast } from '@ValenceLabs/core/components/Toast/say';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { addOwnStation, importStations } from '@ValenceClient/radio/fetchRadio';
 import type { AddStationDialogProps } from './AddStationDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const MOST_FILE_BYTES = 512 * 1024;
 
@@ -48,7 +47,7 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
 
   return (
     <Dialog
-      label={say('screens.radio.addAStation')}
+      label={t('screens.radio.addAStation')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -58,16 +57,16 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
       focusFirst
     >
       <DialogHeader>
-        <DialogTitle>{say('screens.radio.addAStation')}</DialogTitle>
-        <DialogSubtitle>{say('screens.radio.addAStationDetail')}</DialogSubtitle>
+        <DialogTitle>{t('screens.radio.addAStation')}</DialogTitle>
+        <DialogSubtitle>{t('screens.radio.addAStationDetail')}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-5">
-          <Field label={say('common.name')}>
+          <Field label={t('common.name')}>
             <Input value={name} onValueChange={setName} />
           </Field>
-          <Field label={say('screens.adminArea.liveTvPanel.streamAddress')}>
+          <Field label={t('screens.adminArea.liveTvPanel.streamAddress')}>
             <Input
               type="url"
               value={streamUrl}
@@ -75,13 +74,10 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               placeholder="https://"
             />
           </Field>
-          <Field label={say('screens.adminArea.liveTvPanel.logoAddressOptional')}>
+          <Field label={t('screens.adminArea.liveTvPanel.logoAddressOptional')}>
             <Input type="url" value={logoUrl} onValueChange={setLogoUrl} placeholder="https://" />
           </Field>
-          <Field
-            label={say('screens.radio.genres')}
-            description={say('screens.radio.genresDetail')}
-          >
+          <Field label={t('screens.radio.genres')} description={t('screens.radio.genresDetail')}>
             <Input value={tags} onValueChange={setTags} />
           </Field>
         </div>
@@ -103,7 +99,7 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               }
 
               if (file.size > MOST_FILE_BYTES) {
-                failed(say('screens.radio.thatFileIsTooBig'));
+                failed(t('screens.radio.thatFileIsTooBig'));
 
                 return;
               }
@@ -113,8 +109,8 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
 
                 toast(
                   added === null || added === 0
-                    ? say('screens.radio.noStationsWereFoundInIt')
-                    : sayCount('screens.radio.count.stationsAdded', added),
+                    ? t('screens.radio.noStationsWereFoundInIt')
+                    : t('screens.radio.count.stationsAdded', { count: added }),
                 );
 
                 if (added !== null && added > 0) {
@@ -123,12 +119,12 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               });
             }}
           >
-            {say('screens.radio.importAFile')}
+            {t('screens.radio.importAFile')}
           </FileInput>
         }
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: say('screens.radio.addStation'),
+          label: t('screens.radio.addStation'),
           disabled: !isReady,
           loading: isSaving,
           onChoose: () => {
@@ -145,7 +141,7 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               setIsSaving(false);
 
               if (added === null) {
-                failed(say('common.thatCouldNotBeSavedTryAgain'));
+                failed(t('common.thatCouldNotBeSavedTryAgain'));
 
                 return;
               }

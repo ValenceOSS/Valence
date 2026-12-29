@@ -15,7 +15,7 @@ import { EpisodeTable } from '@ValenceScreens/components/AdminArea/components/Ep
 import type { TitleEpisode, TitleSeason } from '@ValenceClient/requests/seasonsOfTitle';
 import type { TitlePart } from '@ValenceClient/requests/TitlePart.types';
 import type { SeasonListProps } from './SeasonList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const EPISODES_SPACED_OUT = 60;
 
@@ -93,18 +93,18 @@ const SeasonList = ({
     <Card
       title={
         isCoursed
-          ? say('screens.adminArea.titlePage.seasonList.cours')
-          : say('screens.seasonChooser.seasons')
+          ? t('screens.adminArea.titlePage.seasonList.cours')
+          : t('screens.seasonChooser.seasons')
       }
       padding="none"
       actions={
         followsNew === null ? null : (
           <span className="flex items-center gap-2.5">
             <span aria-hidden className="text-sm text-muted">
-              {say('common.getNewSeasonsAsTheyCome')}
+              {t('common.getNewSeasonsAsTheyCome')}
             </span>
             <Switch
-              label={say('common.getNewSeasonsAsTheyCome')}
+              label={t('common.getNewSeasonsAsTheyCome')}
               hideLabel
               checked={followsNew}
               disabled={isFollowing}
@@ -138,7 +138,7 @@ const SeasonList = ({
                   aria-expanded={isOpen}
                   tooltip={false}
                   morph={false}
-                  aria-label={say(
+                  aria-label={t(
                     isOpen
                       ? 'screens.adminArea.mediaPanel.hideTheEpisodesInName'
                       : 'screens.adminArea.mediaPanel.showTheEpisodesInName',
@@ -167,7 +167,7 @@ const SeasonList = ({
                     )}
                     {matchedTo === null ? null : (
                       <span className="text-xs text-warning">
-                        {say('screens.adminArea.titlePage.seasonList.filesAreFromName', {
+                        {t('screens.adminArea.titlePage.seasonList.filesAreFromName', {
                           name:
                             matchedTo.year === null
                               ? matchedTo.title
@@ -194,7 +194,7 @@ const SeasonList = ({
                 </span>
 
                 <span className="w-16 shrink-0 text-end text-sm tabular-nums text-muted">
-                  {say('screens.adminArea.titlePage.seasonList.heldOfTotal', {
+                  {t('screens.adminArea.titlePage.seasonList.heldOfTotal', {
                     held: held.toString(),
                     total: season.episodes.length.toString(),
                   })}
@@ -216,7 +216,7 @@ const SeasonList = ({
 
                 {onFollow === undefined ? null : (
                   <Switch
-                    label={say('screens.adminArea.titlePage.seasonList.followName', { name })}
+                    label={t('screens.adminArea.titlePage.seasonList.followName', { name })}
                     hideLabel
                     checked={season.isFollowed}
                     disabled={isFollowing}
@@ -228,7 +228,7 @@ const SeasonList = ({
 
                 {actions.length === 0 ? null : (
                   <GroupedMenu
-                    label={say('common.actionsForName', { name })}
+                    label={t('common.actionsForName', { name })}
                     groups={[{ items: actions }]}
                   />
                 )}

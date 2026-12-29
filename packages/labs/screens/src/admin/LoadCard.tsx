@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { Select } from '@ValenceLabs/core/components/Select/Select';
 import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
@@ -11,17 +11,17 @@ const LoadCard = ({ load }: Pick<AdminScreenProps, 'load'>) => {
   const [range, setRange] = useState<string | null>('week');
   return (
     <Card
-      title={say('screens.adminArea.overviewPanel.serverLoad')}
+      title={t('screens.adminArea.overviewPanel.serverLoad')}
       actions={
         <Select
           size="sm"
           value={range}
           onValueChange={setRange}
-          aria-label={say('tv.player.streamStats.range')}
+          aria-label={t('tv.player.streamStats.range')}
         >
-          <SelectItem value="hour">{say('client.admin.logRanges.lastHour')}</SelectItem>
-          <SelectItem value="day">{say('client.admin.logRanges.last24Hours')}</SelectItem>
-          <SelectItem value="week">{say('client.admin.logRanges.last7Days')}</SelectItem>
+          <SelectItem value="hour">{t('client.admin.logRanges.lastHour')}</SelectItem>
+          <SelectItem value="day">{t('client.admin.logRanges.last24Hours')}</SelectItem>
+          <SelectItem value="week">{t('client.admin.logRanges.last7Days')}</SelectItem>
         </Select>
       }
     >
@@ -29,23 +29,23 @@ const LoadCard = ({ load }: Pick<AdminScreenProps, 'load'>) => {
         <div className="ad-facts">
           <span>
             <b>{load.average}</b>
-            {say('screens.adminArea.overviewPanel.loadFigures.average')}
+            {t('screens.adminArea.overviewPanel.loadFigures.average')}
           </span>
           <span>
             <b>{load.peak}</b>
-            {say('labsScreens.admin.peakAt', { when: load.peakAt })}
+            {t('labsScreens.admin.peakAt', { when: load.peakAt })}
           </span>
           <span>
             <b>{load.streams}</b>
-            {say('labsScreens.admin.mostStreamsAtOnce')}
+            {t('labsScreens.admin.mostStreamsAtOnce')}
           </span>
           <span>
             <b>{load.watched}</b>
-            {say('common.watched')}
+            {t('common.watched')}
           </span>
         </div>
         <CardSparkline
-          label={say('labsScreens.admin.serverLoadOverTime')}
+          label={t('labsScreens.admin.serverLoadOverTime')}
           points={load.trend}
           size="lg"
           tone="accent"

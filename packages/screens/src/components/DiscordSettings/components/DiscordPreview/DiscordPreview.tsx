@@ -13,15 +13,15 @@ import { theCardOf } from './theCardOf';
 import type { PreviewState } from './theDiscordPreview';
 import type { DiscordPreviewProps } from './DiscordPreview.types';
 import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STATES = [
-  { id: 'film', label: say('common.film') },
-  { id: 'episode', label: say('common.episode') },
-  { id: 'music', label: say('common.music') },
-  { id: 'paused', label: say('common.paused') },
-  { id: 'party', label: say('common.partyMenu.watchParty') },
-  { id: 'browsing', label: say('screens.discordPreview.browsing') },
+  { id: 'film', label: t('common.film') },
+  { id: 'episode', label: t('common.episode') },
+  { id: 'music', label: t('common.music') },
+  { id: 'paused', label: t('common.paused') },
+  { id: 'party', label: t('common.partyMenu.watchParty') },
+  { id: 'browsing', label: t('screens.discordPreview.browsing') },
 ] as const satisfies readonly { id: PreviewState; label: string }[];
 
 /**
@@ -51,7 +51,7 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
 
   return (
     <Card
-      title={say('screens.adminArea.mediaTitlePage.showInTheApp')}
+      title={t('screens.adminArea.mediaTitlePage.showInTheApp')}
       actions={
         <PanelCardAction
           icon={ShuffleIcon}
@@ -60,14 +60,14 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
             samples.pickAgain();
           }}
         >
-          {say('screens.discordPreview.randomisePreviewMedia')}
+          {t('screens.discordPreview.randomisePreviewMedia')}
         </PanelCardAction>
       }
     >
       <div className="flex flex-col items-center gap-5 px-4 pb-5 pt-4">
         <ToggleGroup
           size="sm"
-          label={say('screens.adminArea.mediaTitlePage.showInTheApp')}
+          label={t('screens.adminArea.mediaTitlePage.showInTheApp')}
           value={state}
           onValueChange={(chosen) => {
             const from = STATES.findIndex((one) => one.id === state);
@@ -86,7 +86,7 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
 
         {activity === null ? (
           <p className="py-6 text-sm text-muted">
-            {say('screens.discordPreview.nothingShowsOnDiscord')}
+            {t('screens.discordPreview.nothingShowsOnDiscord')}
           </p>
         ) : (
           <DiscordStatusCard

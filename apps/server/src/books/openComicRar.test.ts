@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -21,7 +21,7 @@ describe('openComicRar', () => {
 
     await writeFile(path, 'this is not a RAR');
 
-    const reasons: Said[] = [];
+    const reasons: Message[] = [];
 
     expect(await openComicRar(path, (reason) => reasons.push(reason))).toBeNull();
     expect(reasons.map((reason) => [reason.code, reason.values])).toStrictEqual([

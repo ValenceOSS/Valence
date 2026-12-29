@@ -2,7 +2,7 @@ import { Alert } from 'react-native';
 import { findByName } from '@ValenceClient/music/findByName';
 import type { AskedByName } from '@ValenceClient/music/findByName';
 import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type WaysToOpen = {
   onArtist: (artistId: string) => void;
@@ -23,7 +23,7 @@ const openByName = async (asked: AskedByName, ways: WaysToOpen): Promise<void> =
   const found = await findByName(asked);
 
   if (found === null) {
-    Alert.alert(say('screens.openByName.couldNotFind', { name }));
+    Alert.alert(t('screens.openByName.couldNotFind', { name }));
 
     return;
   }
@@ -41,7 +41,7 @@ const openByName = async (asked: AskedByName, ways: WaysToOpen): Promise<void> =
   }
 
   if (found.isArtistInstead) {
-    Alert.alert(say('screens.openByName.artistInstead', { album: name, artist: asked.artist }));
+    Alert.alert(t('screens.openByName.artistInstead', { album: name, artist: asked.artist }));
   }
 };
 

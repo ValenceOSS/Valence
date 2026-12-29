@@ -17,7 +17,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import type { PlaybackProblemGroup } from '@ValenceContracts/schemas/PlaybackProblem';
 import type { ThePlaybackProblemProps } from './ThePlaybackProblem.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OVER_THE_PICTURE = '#ffffff';
 
@@ -120,13 +120,13 @@ const ThePlaybackProblem = ({
         <View style={styles.actions}>
           {problem.action === 'retry' && onRetry !== undefined ? (
             <Button tone="bright" onPress={onRetry}>
-              {say('common.tryAgain')}
+              {t('common.tryAgain')}
             </Button>
           ) : null}
 
           {problem.action === 'signIn' && onSignIn !== undefined ? (
             <Button tone="bright" onPress={onSignIn}>
-              {say('screens.profileGate.signIn')}
+              {t('screens.profileGate.signIn')}
             </Button>
           ) : null}
 
@@ -136,13 +136,13 @@ const ThePlaybackProblem = ({
               void Share.share({ message: details }).catch(() => undefined);
             }}
           >
-            {say('client.playback.playbackProblems.shareDetails')}
+            {t('client.playback.playbackProblems.shareDetails')}
           </Button>
         </View>
 
         <View style={styles.code}>
           <Words size="small" colour={OVER_THE_PICTURE} isStrong>
-            {say('client.playback.playbackProblems.errorCode', { code: problem.code.toString() })}
+            {t('client.playback.playbackProblems.errorCode', { code: problem.code.toString() })}
           </Words>
         </View>
       </Animated.View>
@@ -150,11 +150,7 @@ const ThePlaybackProblem = ({
       <View
         style={[styles.close, { top: Math.max(room.top, EDGE), right: Math.max(room.right, EDGE) }]}
       >
-        <Button
-          tone="bare"
-          label={say('phone.watching.theControls.stopWatching')}
-          onPress={onClose}
-        >
+        <Button tone="bare" label={t('phone.watching.theControls.stopWatching')} onPress={onClose}>
           <View style={styles.closeIcon}>
             <Icon of={X} size={24} colour={OVER_THE_PICTURE} />
           </View>

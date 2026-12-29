@@ -2,7 +2,7 @@ import { Bookmark as BookmarkIcon, X as XIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import type { ReaderBookmarksProps } from './ReaderBookmarks.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The places marked in a book, listed in a reader's side panel in the order they come in the book:
@@ -15,16 +15,16 @@ import { say } from '@ValenceI18n/say';
  * @param onRemove - Told to remove a bookmark.
  */
 const ReaderBookmarks = ({ bookmarks, onOpen, onRemove }: ReaderBookmarksProps) => (
-  <section aria-label={say('common.bookmarks')} className="flex flex-col gap-2">
-    <h3 className="text-xs text-muted">{say('common.bookmarks')}</h3>
+  <section aria-label={t('common.bookmarks')} className="flex flex-col gap-2">
+    <h3 className="text-xs text-muted">{t('common.bookmarks')}</h3>
 
     {bookmarks.length === 0 ? (
       <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-wash)]">
         <EmptyState
           size="compact"
           icon={BookmarkIcon}
-          title={say('common.noBookmarksYet')}
-          detail={say('common.pagesYouBookmarkAppearHere')}
+          title={t('common.noBookmarksYet')}
+          detail={t('common.pagesYouBookmarkAppearHere')}
         />
       </div>
     ) : (
@@ -68,7 +68,7 @@ const ReaderBookmarks = ({ bookmarks, onOpen, onRemove }: ReaderBookmarksProps) 
               size="xs"
               shape="pill"
               icon={XIcon}
-              label={say('common.removeBookmarkAt', { place: bookmark.place })}
+              label={t('common.removeBookmarkAt', { place: bookmark.place })}
               className="mt-2 shrink-0"
               onClick={() => {
                 onRemove(bookmark.id);

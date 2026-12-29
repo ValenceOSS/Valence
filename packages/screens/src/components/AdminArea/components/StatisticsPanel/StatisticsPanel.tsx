@@ -21,7 +21,7 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { freshnessOf } from '@ValenceClient/query/freshnessOf';
 import { useLookAgainWhenShown } from '@ValenceClient/query/useLookAgainWhenShown';
 import { AdminPageActions } from '@ValenceScreens/components/AdminPage/components/AdminPageActions/AdminPageActions';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import type { StatisticsPanelProps } from './StatisticsPanel.types';
 
@@ -51,13 +51,13 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
     () => [
       {
         id: 'client',
-        header: say('common.device'),
+        header: t('common.device'),
         accessorFn: (row) => row.client,
         cell: ({ row }) => (
           <TruncatedText
             text={
               row.original.client === ''
-                ? say('screens.adminArea.statisticsPanel.anUnknownDevice')
+                ? t('screens.adminArea.statisticsPanel.anUnknownDevice')
                 : row.original.client
             }
             className="block max-w-[min(22rem,50vw)] font-medium text-text"
@@ -66,14 +66,14 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
       },
       {
         id: 'plays',
-        header: say('screens.importWizard.importReportView.plays'),
+        header: t('screens.importWizard.importReportView.plays'),
         accessorFn: (row) => row.plays,
         cell: ({ row }) => <FormattedNumber value={row.original.plays} />,
       },
       {
         id: 'asItLies',
         meta: { hidesOnPhones: true },
-        header: say('screens.adminArea.statisticsPanel.playedAsIs'),
+        header: t('screens.adminArea.statisticsPanel.playedAsIs'),
         accessorFn: (row) => row.modes.DirectPlay + row.modes.Remux,
         cell: ({ row }) => (
           <FormattedNumber
@@ -85,7 +85,7 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
       {
         id: 'converted',
         meta: { hidesOnPhones: true },
-        header: say('screens.downloadDialog.converted'),
+        header: t('screens.downloadDialog.converted'),
         accessorFn: (row) => row.modes.DirectStream + row.modes.Transcode,
         cell: ({ row }) => (
           <FormattedNumber value={row.original.modes.DirectStream + row.original.modes.Transcode} />
@@ -104,7 +104,7 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
 
       {asked.isLoadingError ? (
         <ErrorState
-          title={say('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
+          title={t('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -114,26 +114,26 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
         <Spinner
           center="area"
           size="sm"
-          label={say('screens.adminArea.statisticsPanel.readingTheStatistics')}
+          label={t('screens.adminArea.statisticsPanel.readingTheStatistics')}
         />
       ) : (
         <>
           <StatStrip
             stats={[
               {
-                label: say('screens.importWizard.importReportView.plays'),
+                label: t('screens.importWizard.importReportView.plays'),
                 value: <FormattedNumber value={statistics.totals.plays} />,
               },
               {
-                label: say('common.timeWatched'),
+                label: t('common.timeWatched'),
                 value: hoursInWords(statistics.totals.hours),
               },
               {
-                label: say('screens.adminArea.statisticsPanel.peopleWatching'),
+                label: t('screens.adminArea.statisticsPanel.peopleWatching'),
                 value: <FormattedNumber value={statistics.totals.viewers} />,
               },
               {
-                label: say('screens.adminArea.statisticsPanel.titlesWatched'),
+                label: t('screens.adminArea.statisticsPanel.titlesWatched'),
                 value: <FormattedNumber value={statistics.totals.titles} />,
               },
             ]}
@@ -141,11 +141,11 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             <DashboardRegion
-              title={say('screens.adminArea.statisticsPanel.playsEachDay')}
+              title={t('screens.adminArea.statisticsPanel.playsEachDay')}
               className="md:col-span-2"
             >
               <BarChart
-                label={say('screens.adminArea.statisticsPanel.playsEachDay')}
+                label={t('screens.adminArea.statisticsPanel.playsEachDay')}
 
                 data={statistics.days.map((day) => ({
                   label: shortDay(atNoon(day.day)),
@@ -158,11 +158,11 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
             </DashboardRegion>
 
             <DashboardRegion
-              title={say('screens.adminArea.statisticsPanel.addedEachWeek')}
+              title={t('screens.adminArea.statisticsPanel.addedEachWeek')}
               className="md:col-span-2 lg:col-span-1"
             >
               <BarChart
-                label={say('screens.adminArea.statisticsPanel.addedEachWeek')}
+                label={t('screens.adminArea.statisticsPanel.addedEachWeek')}
 
                 data={statistics.added.map((week) => ({
                   label: shortDay(atNoon(week.week)),
@@ -175,26 +175,26 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
             </DashboardRegion>
 
             <DashboardRegion
-              title={say('screens.adminArea.statisticsPanel.busiestTimes')}
+              title={t('screens.adminArea.statisticsPanel.busiestTimes')}
               className="md:col-span-2"
             >
               <BusyHoursGrid
                 hours={statistics.busyHours}
                 detail={statistics.busyDetail}
-                label={say('screens.adminArea.statisticsPanel.busiestTimes')}
+                label={t('screens.adminArea.statisticsPanel.busiestTimes')}
               />
             </DashboardRegion>
 
             <DashboardRegion
-              title={say('screens.adminArea.mostWatchedList.mostWatched')}
+              title={t('screens.adminArea.mostWatchedList.mostWatched')}
               className="md:col-span-2 lg:col-span-1"
             >
               <MostWatchedList titles={statistics.topTitles} limit={5} />
             </DashboardRegion>
 
             <DashboardRegion
-              title={say('screens.adminArea.statisticsPanel.howThingsPlayed')}
-              action={say('common.sessions')}
+              title={t('screens.adminArea.statisticsPanel.howThingsPlayed')}
+              action={t('common.sessions')}
               onAction={() => {
                 onOpenPanel('activity');
               }}
@@ -202,26 +202,24 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
               <PlaybackModeShare modes={statistics.modes} />
             </DashboardRegion>
 
-            <DashboardRegion
-              title={say('screens.adminArea.playbackModeShare.whyPlaysWereConverted')}
-            >
+            <DashboardRegion title={t('screens.adminArea.playbackModeShare.whyPlaysWereConverted')}>
               <ConversionReasons reasons={statistics.reasons} />
             </DashboardRegion>
 
             <DashboardRegion
-              title={say('screens.adminArea.statisticsPanel.mostActive')}
+              title={t('screens.adminArea.statisticsPanel.mostActive')}
               className="md:col-span-2 lg:col-span-1"
             >
               <BarList
-                label={say('screens.adminArea.statisticsPanel.mostActive')}
-                heading={say('common.profile')}
-                valueHeading={say('screens.importWizard.importReportView.plays')}
-                emptyMessage={say('screens.adminArea.mostWatchedList.nothingWasWatched')}
+                label={t('screens.adminArea.statisticsPanel.mostActive')}
+                heading={t('common.profile')}
+                valueHeading={t('screens.importWizard.importReportView.plays')}
+                emptyMessage={t('screens.adminArea.mostWatchedList.nothingWasWatched')}
                 items={statistics.topViewers.slice(0, 5).map((viewer) => ({
                   id: viewer.profileId,
                   label:
                     viewer.name === ''
-                      ? say('screens.adminArea.statisticsPanel.aRemovedProfile')
+                      ? t('screens.adminArea.statisticsPanel.aRemovedProfile')
                       : viewer.name,
                   value: viewer.plays,
                   ...(viewer.hours > 0
@@ -234,16 +232,16 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
             </DashboardRegion>
 
             <DashboardRegion
-              title={say('screens.adminArea.statisticsPanel.byDevice')}
+              title={t('screens.adminArea.statisticsPanel.byDevice')}
               isFlush
               className="md:col-span-2 lg:col-span-3"
             >
               <DataTable
-                label={say('screens.adminArea.statisticsPanel.byDevice')}
+                label={t('screens.adminArea.statisticsPanel.byDevice')}
                 columns={clientColumns}
                 rows={[...statistics.clients]}
                 getRowId={(row) => row.client}
-                empty={say('screens.adminArea.playbackModeShare.nothingWasPlayedInThisRange')}
+                empty={t('screens.adminArea.playbackModeShare.nothingWasPlayedInThisRange')}
               />
             </DashboardRegion>
           </div>

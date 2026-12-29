@@ -17,7 +17,7 @@ import { fieldsToRefresh } from './fieldsToRefresh';
 import type { RefreshMode } from '@ValenceClient/admin/refreshTitle';
 import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
 import type { RefreshTitleDialogProps } from './RefreshTitleDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks the catalogue again about one title, in whichever of four ways is wanted: its details,
@@ -64,7 +64,7 @@ const RefreshTitleDialog = ({
       return;
     }
 
-    worked(say('screens.adminArea.refreshTitleDialog.askedTmdbAgain'));
+    worked(t('screens.adminArea.refreshTitleDialog.askedTmdbAgain'));
     void queries.invalidateQueries({
       queryKey: adminQueries.titleMetadata(mediaId, 'title').queryKey,
     });
@@ -77,7 +77,7 @@ const RefreshTitleDialog = ({
 
   return (
     <Dialog
-      label={say('screens.adminArea.refreshTitleDialog.refreshName', { name })}
+      label={t('screens.adminArea.refreshTitleDialog.refreshName', { name })}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -85,16 +85,14 @@ const RefreshTitleDialog = ({
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
-        <DialogTitle>
-          {say('screens.adminArea.refreshTitleDialog.refreshName', { name })}
-        </DialogTitle>
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.refreshTitleDialog.refreshName', { name })}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-5">
           <RadioGroup
-            label={say('screens.adminArea.refreshTitleDialog.whatToAskAgain')}
+            label={t('screens.adminArea.refreshTitleDialog.whatToAskAgain')}
             look="rows"
             value={mode}
             onValueChange={(id) => {
@@ -111,39 +109,39 @@ const RefreshTitleDialog = ({
           >
             <Radio
               value="details"
-              label={say('screens.adminArea.refreshTitleDialog.updateDetails')}
-              description={say('screens.adminArea.refreshTitleDialog.updateDetailsDetail')}
+              label={t('screens.adminArea.refreshTitleDialog.updateDetails')}
+              description={t('screens.adminArea.refreshTitleDialog.updateDetailsDetail')}
             />
             <Radio
               value="fields"
-              label={say('screens.adminArea.refreshTitleDialog.updateSomeFields')}
-              description={say('screens.adminArea.refreshTitleDialog.updateSomeFieldsDetail')}
+              label={t('screens.adminArea.refreshTitleDialog.updateSomeFields')}
+              description={t('screens.adminArea.refreshTitleDialog.updateSomeFieldsDetail')}
               disabled={!isMatched}
               {...(isMatched
                 ? {}
-                : { aside: say('screens.adminArea.refreshTitleDialog.onlyAMatchedTitle') })}
+                : { aside: t('screens.adminArea.refreshTitleDialog.onlyAMatchedTitle') })}
             />
             <Radio
               value="matchAgain"
-              label={say('screens.adminArea.refreshTitleDialog.matchAgain')}
-              description={say('screens.adminArea.refreshTitleDialog.matchAgainDetail')}
+              label={t('screens.adminArea.refreshTitleDialog.matchAgain')}
+              description={t('screens.adminArea.refreshTitleDialog.matchAgainDetail')}
             />
             <Radio
               value="files"
-              label={say('screens.adminArea.refreshTitleDialog.readTheFilesAgain')}
-              description={say('screens.adminArea.refreshTitleDialog.readTheFilesAgainDetail')}
+              label={t('screens.adminArea.refreshTitleDialog.readTheFilesAgain')}
+              description={t('screens.adminArea.refreshTitleDialog.readTheFilesAgainDetail')}
             />
             <Radio
               value="artwork"
-              label={say('screens.adminArea.refreshTitleDialog.fetchArtwork')}
-              description={say('screens.adminArea.refreshTitleDialog.fetchArtworkDetail')}
+              label={t('screens.adminArea.refreshTitleDialog.fetchArtwork')}
+              description={t('screens.adminArea.refreshTitleDialog.fetchArtworkDetail')}
             />
           </RadioGroup>
 
           {mode === 'fields' ? (
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-3 text-sm font-medium text-text">
-                {say('screens.adminArea.refreshTitleDialog.fieldsToUpdate')}
+                {t('screens.adminArea.refreshTitleDialog.fieldsToUpdate')}
               </legend>
               <div className="grid gap-3 sm:grid-cols-3">
                 {offered.map((field) => (
@@ -173,9 +171,9 @@ const RefreshTitleDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: say('screens.adminArea.refreshTitleDialog.refresh'),
+          label: t('screens.adminArea.refreshTitleDialog.refresh'),
           onChoose: () => {
             void refresh();
           },

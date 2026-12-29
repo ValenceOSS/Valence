@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { ArrApp } from '@ValenceContracts/schemas/ArrApp';
 import type { ArrAppService } from './createArrAppService';
 import { createArrAppRoutes } from './createArrAppRoutes';
@@ -24,7 +24,7 @@ const APP: ArrApp = {
 
 const TEST = { isWorking: true, problem: null, problemCode: null, version: '5.14' };
 
-const REFUSED = { refused: sayVerbatim('Nope') };
+const REFUSED = { refused: verbatimMessage('Nope') };
 
 /**
  * The routes over a service that knows one app, and refuses what the test says.

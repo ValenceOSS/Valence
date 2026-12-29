@@ -4,7 +4,7 @@ import { fetchAlbum } from '@ValenceClient/music/fetchMusic';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
 import { askWhichPlaylist } from '@ValenceMobile/music/askWhichPlaylist';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What an album held down offers, in the system's action sheet, as the web's album menu does: play
@@ -36,7 +36,7 @@ const useAskAboutAnAlbum = (
     };
     const choices = [
       {
-        label: say('common.play'),
+        label: t('common.play'),
         run: () => {
           withSongs((tracks) => {
             player.play(tracks, 0, { source });
@@ -44,7 +44,7 @@ const useAskAboutAnAlbum = (
         },
       },
       {
-        label: say('common.shuffle'),
+        label: t('common.shuffle'),
         run: () => {
           withSongs((tracks) => {
             player.play(tracks, Math.floor(Math.random() * tracks.length), {
@@ -55,7 +55,7 @@ const useAskAboutAnAlbum = (
         },
       },
       {
-        label: say('common.playNext'),
+        label: t('common.playNext'),
         run: () => {
           withSongs((tracks) => {
             player.playNext(tracks);
@@ -63,7 +63,7 @@ const useAskAboutAnAlbum = (
         },
       },
       {
-        label: say('common.addToQueue'),
+        label: t('common.addToQueue'),
         run: () => {
           withSongs((tracks) => {
             player.addToQueue(tracks);
@@ -71,7 +71,7 @@ const useAskAboutAnAlbum = (
         },
       },
       {
-        label: say('common.addToPlaylist2'),
+        label: t('common.addToPlaylist2'),
         run: () => {
           askWhichPlaylist(
             album.title,
@@ -87,7 +87,7 @@ const useAskAboutAnAlbum = (
     showActionSheet(
       {
         title: album.title,
-        options: [...choices.map((choice) => choice.label), say('common.cancel')],
+        options: [...choices.map((choice) => choice.label), t('common.cancel')],
         cancelButtonIndex: choices.length,
       },
       (picked) => {

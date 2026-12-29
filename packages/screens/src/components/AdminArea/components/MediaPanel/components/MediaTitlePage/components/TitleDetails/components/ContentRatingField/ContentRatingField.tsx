@@ -12,7 +12,7 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { regionName } from '@ValenceScreens/live/regionName';
 import { describeRatingAge } from './describeRatingAge';
 import type { ContentRatingFieldProps } from './ContentRatingField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const COUNTRY_CODE = /^[a-z]{2}$/iu;
 
@@ -100,7 +100,7 @@ const ContentRatingField = ({
               }}
             >
               {[
-                { id: '', label: say('screens.adminArea.contentRatingField.noRating') },
+                { id: '', label: t('screens.adminArea.contentRatingField.noRating') },
                 ...Object.keys(known).flatMap((rating) => {
                   const age = describeRatingAge(region, rating);
 
@@ -138,7 +138,7 @@ const ContentRatingField = ({
               isOpen ? 'rotate-90' : '',
             )}
           />
-          {say('screens.adminArea.contentRatingField.otherCountries')}
+          {t('screens.adminArea.contentRatingField.otherCountries')}
           <Badge size="sm">{others.length.toLocaleString()}</Badge>
         </Button>
       </div>
@@ -175,19 +175,19 @@ const ContentRatingField = ({
               }}
             >
               <Field
-                label={say('screens.adminArea.contentRatingField.countryCode')}
+                label={t('screens.adminArea.contentRatingField.countryCode')}
                 hideLabel
                 className="w-36"
               >
                 <Input
                   size="sm"
-                  placeholder={say('screens.adminArea.contentRatingField.countryCode')}
+                  placeholder={t('screens.adminArea.contentRatingField.countryCode')}
                   value={typed}
                   onValueChange={setTyped}
                 />
               </Field>
               <Button type="submit" variant="secondary" size="sm" disabled={!canAdd}>
-                {say('screens.adminArea.contentRatingField.addCountry')}
+                {t('screens.adminArea.contentRatingField.addCountry')}
               </Button>
             </form>
           )}

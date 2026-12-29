@@ -9,7 +9,7 @@ import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import type { NameEntryDialogProps } from './NameEntryDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks for one name — for something being renamed, or a folder being made — and keeps asking, with
@@ -45,7 +45,7 @@ const NameEntryDialog = ({
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
+      <DialogHeader close closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
       </DialogHeader>
 
@@ -56,13 +56,13 @@ const NameEntryDialog = ({
         className="flex min-h-0 max-w-none flex-1 flex-col"
       >
         <DialogContent>
-          <Field label={say('common.name')} error={form.problem ?? form.text('name').error}>
+          <Field label={t('common.name')} error={form.problem ?? form.text('name').error}>
             <Input {...form.text('name')} autoFocus />
           </Field>
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
             label: confirmLabel,
             submit: true,

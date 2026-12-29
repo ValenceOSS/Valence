@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { StationShelf } from '@ValenceScreens/components/StationShelf/StationShelf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A row of radio stations for a front page: the ones somebody favourited or played lately, or the
@@ -24,7 +24,7 @@ const RadioRow = () => {
   return (
     <StationShelf
       heading={
-        kept.length > 0 ? say('screens.radio.yourStations') : say('screens.radio.popularStations')
+        kept.length > 0 ? t('screens.radio.yourStations') : t('screens.radio.popularStations')
       }
       stations={kept.length > 0 ? kept : (popular.data ?? [])}
     />

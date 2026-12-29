@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import {
   JobEventSchema,
@@ -64,7 +64,7 @@ describe('a run that was stopped', () => {
       JobEventSchema.parse({
         event: 'stopped',
         kind: 'library.regeneratePreviews',
-        label: sayVerbatim('Generate missing previews'),
+        label: verbatimMessage('Generate missing previews'),
         jobId: 'job-1',
         subject: 'films',
         subjectName: 'Films',

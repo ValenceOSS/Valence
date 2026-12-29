@@ -9,7 +9,7 @@ import type { BookNode } from '@ValenceCore/books/readBookDocument.types';
 import type { ReactNode } from 'react';
 import type { TextStyle } from 'react-native';
 import type { TheBookTextProps } from './TheBookText.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const BLOCKS: ReadonlySet<string> = new Set([
   'p',
@@ -211,8 +211,8 @@ const TheBookTextDrawn = ({
           tone="bare"
           label={
             textOf(node) === ''
-              ? say('phone.aTextReader.theBookText.followTheLink')
-              : say('phone.aTextReader.theBookText.followTheLinkToValue', { value: textOf(node) })
+              ? t('phone.aTextReader.theBookText.followTheLink')
+              : t('phone.aTextReader.theBookText.followTheLinkToValue', { value: textOf(node) })
           }
           onPress={() => {
             onLink(href);

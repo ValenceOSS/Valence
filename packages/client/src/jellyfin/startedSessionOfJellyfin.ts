@@ -1,5 +1,5 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Valence's own plan reason codes and playback modes, which its apps match on and no person reads */
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { JellyfinContext } from '@ValenceClient/jellyfin/JellyfinContext';
 import type { JellyfinMediaSource } from '@ValenceClient/jellyfin/JellyfinSchemas';
 
@@ -29,7 +29,7 @@ const startedSessionOfJellyfin = (
     source.TranscodingUrl === undefined;
   const reason = {
     code: isDirect ? 'ClientSupportsSource' : 'ContainerNotSupported',
-    detail: saying(
+    detail: toMessage(
       isDirect
         ? 'client.jellyfin.jellyfinSendsTheFileAsItIs'
         : 'client.jellyfin.jellyfinConvertsTheFile',

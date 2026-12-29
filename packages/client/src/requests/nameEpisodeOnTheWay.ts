@@ -1,5 +1,5 @@
 import type { EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What to call how far an episode somebody asked for has got, in the same words as a request
@@ -10,9 +10,9 @@ import { say } from '@ValenceI18n/say';
  */
 const nameEpisodeOnTheWay = (state: EpisodeOnTheWay['state']): string =>
   state === 'awaitingApproval'
-    ? say('client.requests.nameTheStanding.waitingForApproval')
+    ? t('client.requests.nameTheStanding.waitingForApproval')
     : state === 'requested'
-      ? say('common.requested')
-      : say('common.downloading');
+      ? t('common.requested')
+      : t('common.downloading');
 
 export { nameEpisodeOnTheWay };

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   cancelReencode,
@@ -97,7 +97,7 @@ describe('startReencodes', () => {
           refused: [
             {
               mediaId: MEDIA_ID,
-              refusal: { code: 'BeingWatched', detail: sayVerbatim('Somebody is.') },
+              refusal: { code: 'BeingWatched', detail: verbatimMessage('Somebody is.') },
             },
           ],
         },

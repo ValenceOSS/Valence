@@ -14,7 +14,7 @@ import {
 import type { ApiKey } from '@ValenceContracts/schemas/ApiKey';
 import { ApiKeyList } from '@ValenceScreens/components/ApiKeyPanel/components/ApiKeyList/ApiKeyList';
 import type { ApiKeyPanelProps } from './ApiKeyPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NOT_ALLOWED = 403;
 /**
@@ -68,13 +68,13 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
   }, [made, showKeyForMilliseconds]);
 
   if (isReading) {
-    return <Spinner center="area" label={say('screens.apiKeyPanel.readingYourKeys')} size="sm" />;
+    return <Spinner center="area" label={t('screens.apiKeyPanel.readingYourKeys')} size="sm" />;
   }
 
   if (couldNotRead) {
     return (
       <ErrorState
-        title={say('screens.apiKeyPanel.yourKeysCouldNotBeRead')}
+        title={t('screens.apiKeyPanel.yourKeysCouldNotBeRead')}
         onTryAgain={() => {
           setIsReading(true);
           void read();
@@ -87,7 +87,7 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
     return (
       <EmptyState
         icon={KeyIcon}
-        title={say('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}
+        title={t('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}
         size="compact"
       />
     );
@@ -96,9 +96,9 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
   return (
     <>
       <AlertDialog
-        title={say('screens.apiKeyPanel.revokeNameQuestion', { name: revoking?.name ?? '' })}
-        detail={say('screens.apiKeyPanel.anythingUsingNameStops', { name: revoking?.name ?? '' })}
-        confirmLabel={say('screens.apiKeyPanel.revokeKey')}
+        title={t('screens.apiKeyPanel.revokeNameQuestion', { name: revoking?.name ?? '' })}
+        detail={t('screens.apiKeyPanel.anythingUsingNameStops', { name: revoking?.name ?? '' })}
+        confirmLabel={t('screens.apiKeyPanel.revokeKey')}
         destructive
         open={revoking !== null}
         onOpenChange={(open) => {

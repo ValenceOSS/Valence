@@ -8,8 +8,7 @@ import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { RailCardPress } from '@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { useState } from 'react';
 import type { RailCardRestProps } from './RailCardRest.types';
 
@@ -131,7 +130,7 @@ const RailCardRest = ({
 
         {marks.length === 0 ? null : (
           <span className="absolute bottom-3 start-3 flex">
-            <AvatarGroup label={say('screens.railCard.serversThatHaveIt')} size="xs">
+            <AvatarGroup label={t('screens.railCard.serversThatHaveIt')} size="xs">
               {drawn.map((mark) => (
                 <Avatar
                   key={mark.label}
@@ -145,7 +144,7 @@ const RailCardRest = ({
               {leftOut === 0 ? null : (
                 <AvatarCount
                   count={leftOut}
-                  label={sayCount('ui.mediaCard.countMoreServersHaveIt', leftOut)}
+                  label={t('ui.mediaCard.countMoreServersHaveIt', { count: leftOut })}
                   size="xs"
                 />
               )}
@@ -155,10 +154,10 @@ const RailCardRest = ({
 
         {watchedFraction === undefined || watchedFraction < 1 ? null : (
           <span className="absolute bottom-3 end-3">
-            <Tooltip label={say('common.watched')}>
+            <Tooltip label={t('common.watched')}>
               <span
                 role="img"
-                aria-label={say('common.watched')}
+                aria-label={t('common.watched')}
                 className="flex size-6 items-center justify-center rounded-full bg-success text-mist"
               >
                 <Icon of={CheckIcon} size={14} />
@@ -170,7 +169,7 @@ const RailCardRest = ({
 
       {watchedFraction === undefined || watchedFraction <= 0 || watchedFraction >= 1 ? null : (
         <Progress
-          label={say('common.watched')}
+          label={t('common.watched')}
           value={Math.round(watchedFraction * 100)}
           thin
           full

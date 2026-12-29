@@ -5,7 +5,7 @@ import { Link } from '@ValenceLabs/core/components/Link/Link';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { PluginLogo } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginLogo/PluginLogo';
 import type { CatalogueEntryRowProps } from './CatalogueEntryRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Shows one catalogue plugin, what it does and whether this server runs it, with a way to review it
@@ -29,13 +29,13 @@ const CatalogueEntryRow = ({ entry, isBusy, onInstall }: CatalogueEntryRowProps)
           <span className="line-clamp-2">{entry.description}</span>
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
             <span className="tabular-nums">{entry.version}</span>
-            <span>{say('common.byAuthor', { author: entry.author })}</span>
-            <Link href={entry.sourceUrl} look="muted" newTabText={say('common.opensInANewTab')}>
-              {say('common.source')}
+            <span>{t('common.byAuthor', { author: entry.author })}</span>
+            <Link href={entry.sourceUrl} look="muted" newTabText={t('common.opensInANewTab')}>
+              {t('common.source')}
             </Link>
             {entry.kinds.includes('theme') ? (
               <Badge size="xs" tone="quiet" soft icon={null}>
-                {say('common.theme')}
+                {t('common.theme')}
               </Badge>
             ) : null}
           </span>
@@ -44,17 +44,17 @@ const CatalogueEntryRow = ({ entry, isBusy, onInstall }: CatalogueEntryRowProps)
     >
       {!entry.isCompatible ? (
         <Badge size="sm" tone="warning" soft icon={null}>
-          {say('screens.pluginsPanel.catalogueEntryRow.needsANewerValence')}
+          {t('screens.pluginsPanel.catalogueEntryRow.needsANewerValence')}
         </Badge>
       ) : isCurrent ? (
         <Badge size="sm" tone="quiet" soft icon={null}>
-          {say('screens.pluginsPanel.catalogueEntryRow.installed')}
+          {t('screens.pluginsPanel.catalogueEntryRow.installed')}
         </Badge>
       ) : (
         <Button size="sm" variant="primary" shape="pill" loading={isBusy} onClick={onInstall}>
           {entry.installedVersion === null
-            ? say('common.install')
-            : say('common.updateToVersion', { version: entry.version })}
+            ? t('common.install')
+            : t('common.updateToVersion', { version: entry.version })}
         </Button>
       )}
     </ListRow>

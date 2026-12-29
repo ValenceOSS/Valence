@@ -3,7 +3,7 @@ import { List } from '@ValenceLabs/core/components/List/List';
 import { DesktopNoticesRow } from '@ValenceScreens/components/AccountArea/components/DesktopNoticesRow/DesktopNoticesRow';
 import { NotificationKinds } from '@ValenceScreens/components/AccountArea/components/NotificationKinds/NotificationKinds';
 import { useDeviceChoices } from '@ValenceScreens/profiles/useDeviceChoices';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The desktop app's notification settings as a page of the account: whether this computer shows
@@ -14,7 +14,7 @@ const DesktopNotificationsPanel = () => {
 
   return (
     <>
-      <Card title={say('common.onThisDevice')} padding="none">
+      <Card title={t('common.onThisDevice')} padding="none">
         <List inset>
           <DesktopNoticesRow
             isOn={choices.showsDesktopNotices}

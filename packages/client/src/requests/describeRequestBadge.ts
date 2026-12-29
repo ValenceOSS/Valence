@@ -1,7 +1,8 @@
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
 import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { describeCalendarDay } from '@ValenceClient/requests/describeCalendarDay';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
@@ -9,7 +10,6 @@ import type { StateBadge } from '@ValenceClient/status/StateBadge';
 import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
 import { REQUEST_STATE_NAMES } from '@ValenceContracts/constants/REQUEST_STATE_NAMES';
 import { isYetToComeOut } from '@ValenceClient/requests/isYetToComeOut';
-import { say } from '@ValenceI18n/say';
 
 /**
  * The day the next of a series' episodes airs, or an artist's albums comes out, where the
@@ -58,22 +58,22 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
       return {
         ...STATUS_LOOK.failed,
         label: REQUEST_STATE_NAMES.refused,
-        detail: request.refusedBecause === null ? null : sayAgain(request.refusedBecause),
+        detail: request.refusedBecause === null ? null : translateMessage(request.refusedBecause),
       };
     case 'waiting': {
       if (request.kind !== 'film' && request.items.length === 0) {
         return {
           ...STATUS_LOOK.working,
-          label: say('client.requests.describeRequestBadge.lookingItUp'),
-          detail: say('client.requests.describeRequestBadge.findingOutWhatThereIsTo'),
+          label: t('client.requests.describeRequestBadge.lookingItUp'),
+          detail: t('client.requests.describeRequestBadge.findingOutWhatThereIsTo'),
         };
       }
 
       if (!isYetToComeOut(request, today)) {
         return {
           ...STATUS_LOOK.queued,
-          label: say('common.queuedToSearch'),
-          detail: say('client.requests.describeRequestBadge.itIsOutAndWillBe'),
+          label: t('common.queuedToSearch'),
+          detail: t('client.requests.describeRequestBadge.itIsOutAndWillBe'),
         };
       }
 
@@ -81,11 +81,11 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
         return {
           ...STATUS_LOOK.queued,
           tone: 'quiet',
-          label: say('common.notOutYet'),
+          label: t('common.notOutYet'),
           detail:
             request.releaseDate === null
               ? null
-              : say('client.requests.describeRequestBadge.heldUntilReleaseDateWhenItsQuality', {
+              : t('client.requests.describeRequestBadge.heldUntilReleaseDateWhenItsQuality', {
                   releaseDate: describeCalendarDay(request.releaseDate),
                 }),
         };
@@ -98,11 +98,11 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
         return {
           ...STATUS_LOOK.queued,
           tone: 'quiet',
-          label: say('common.notOutYet'),
+          label: t('common.notOutYet'),
           detail:
             next === null
-              ? say('client.requests.describeRequestBadge.waitingForTheNextAlbumTo')
-              : say('client.requests.describeRequestBadge.outNext', {
+              ? t('client.requests.describeRequestBadge.waitingForTheNextAlbumTo')
+              : t('client.requests.describeRequestBadge.outNext', {
                   next: describeCalendarDay(next),
                 }),
         };
@@ -111,11 +111,11 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
       return {
         ...STATUS_LOOK.queued,
         tone: 'quiet',
-        label: say('common.notOutYet'),
+        label: t('common.notOutYet'),
         detail:
           next === null
-            ? say('client.requests.describeRequestBadge.waitingForTheNextEpisodeTo')
-            : say('client.requests.describeRequestBadge.theNextEpisodeAirsNext', {
+            ? t('client.requests.describeRequestBadge.waitingForTheNextEpisodeTo')
+            : t('client.requests.describeRequestBadge.theNextEpisodeAirsNext', {
                 next: describeCalendarDay(next),
               }),
       };
@@ -125,10 +125,10 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
         ...STATUS_LOOK.attention,
         label: REQUEST_STATE_NAMES.wanted,
         detail:
-          (request.problem === null ? null : sayAgain(request.problem)) ??
+          (request.problem === null ? null : translateMessage(request.problem)) ??
           (request.isPickedByHand
-            ? say('client.requests.describeRequestBadge.waitingForAReleaseToBe')
-            : say('client.requests.describeRequestBadge.searchedForAgainEveryFewHours')),
+            ? t('client.requests.describeRequestBadge.waitingForAReleaseToBe')
+            : t('client.requests.describeRequestBadge.searchedForAgainEveryFewHours')),
         help: docsFor(request.problemCode),
       };
     case 'searching':
@@ -145,14 +145,14 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
       return {
         ...STATUS_LOOK.working,
         label: REQUEST_STATE_NAMES.filing,
-        detail: request.problem === null ? null : sayAgain(request.problem),
+        detail: request.problem === null ? null : translateMessage(request.problem),
         help: docsFor(request.problemCode),
       };
     case 'filed':
       return {
         ...STATUS_LOOK.working,
         label: REQUEST_STATE_NAMES.filed,
-        detail: say('client.requests.describeRequestBadge.inItsLibraryWaitingForThe'),
+        detail: t('client.requests.describeRequestBadge.inItsLibraryWaitingForThe'),
       };
     case 'available':
       return { ...STATUS_LOOK.done, label: REQUEST_STATE_NAMES.available, detail: null };
@@ -161,7 +161,7 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
         return {
           ...STATUS_LOOK.stopped,
           label: TITLE_STATUS_NAMES.gone,
-          detail: say('common.noLongerInTheLibrary'),
+          detail: t('common.noLongerInTheLibrary'),
         };
       }
 
@@ -169,7 +169,8 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
         ...STATUS_LOOK.failed,
         label: REQUEST_STATE_NAMES.failed,
         detail:
-          (request.problem === null ? null : sayAgain(request.problem)) ?? say('common.itFailed'),
+          (request.problem === null ? null : translateMessage(request.problem)) ??
+          t('common.itFailed'),
         help: docsFor(request.problemCode),
       };
   }

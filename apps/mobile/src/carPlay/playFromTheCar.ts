@@ -6,7 +6,7 @@ import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
 import type { QueryClient } from '@tanstack/react-query';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
 import type { NativeCarPlay } from '@ValenceMobile/carPlay/NativeCarPlay.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Plays some tracks from the first, and shows the car's Now Playing screen over its lists.
@@ -57,7 +57,7 @@ const playFromTheCar = async (id: string, car: NativeCarPlay, cache: QueryClient
     const tracks = await cache.fetchQuery(musicQueries.liked());
 
     playInTheCar(car, tracks, 0, {
-      source: { kind: 'liked', id: null, name: say('common.likedSongs') },
+      source: { kind: 'liked', id: null, name: t('common.likedSongs') },
     });
     return;
   }

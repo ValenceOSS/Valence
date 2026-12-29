@@ -17,7 +17,7 @@ import { TitleDetails } from '@ValenceScreens/components/AdminArea/components/Me
 import { TitleHistory } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/TitleHistory';
 import type { TitleTab } from '@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types';
 import type { TitlePartPageProps } from './TitlePartPage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PART_TABS: readonly TitleTab[] = ['details', 'people', 'artwork', 'files', 'history'];
 
@@ -95,7 +95,7 @@ const TitlePartPage = ({
       >
         <div className="flex items-center justify-between gap-3">
           <Breadcrumbs
-            label={say('common.whereYouAre')}
+            label={t('common.whereYouAre')}
             crumbs={trail}
             onNavigate={onTrail}
             className="min-w-0"
@@ -106,7 +106,7 @@ const TitlePartPage = ({
               <Button
                 variant="secondary"
                 size="sm"
-                label={say('common.previous')}
+                label={t('common.previous')}
                 shortcut={['K']}
                 disabled={onPrevious === undefined}
                 {...(onPrevious === undefined ? {} : { onClick: onPrevious })}
@@ -115,7 +115,7 @@ const TitlePartPage = ({
               <Button
                 variant="secondary"
                 size="sm"
-                label={say('common.next')}
+                label={t('common.next')}
                 shortcut={['J']}
                 disabled={onNext === undefined}
                 {...(onNext === undefined ? {} : { onClick: onNext })}
@@ -135,15 +135,15 @@ const TitlePartPage = ({
           actions={actions}
           tabs={
             <TabList
-              label={say('screens.adminArea.mediaTitlePage.whatToShowOfTheTitle')}
+              label={t('screens.adminArea.mediaTitlePage.whatToShowOfTheTitle')}
               look="underline"
               size="sm"
             >
-              <Tab value="details">{say('common.details')}</Tab>
-              {scope === 'episode' ? <Tab value="people">{say('common.people')}</Tab> : null}
-              <Tab value="artwork">{say('common.artwork')}</Tab>
+              <Tab value="details">{t('common.details')}</Tab>
+              {scope === 'episode' ? <Tab value="people">{t('common.people')}</Tab> : null}
+              <Tab value="artwork">{t('common.artwork')}</Tab>
               <Tab value="files">{filesLabel}</Tab>
-              <Tab value="history">{say('common.history')}</Tab>
+              <Tab value="history">{t('common.history')}</Tab>
             </TabList>
           }
         >
@@ -174,7 +174,7 @@ const TitlePartPage = ({
 
           {artworkPart === undefined ? null : (
             <TabPanel value="artwork">
-              <Card title={say('screens.adminArea.artworkChooser.picturesOfTheTitle')}>
+              <Card title={t('screens.adminArea.artworkChooser.picturesOfTheTitle')}>
                 <ArtworkChooser
                   key={mediaId}
                   subject={{ mediaId, name, isSeries: true, mediaIds: [mediaId] }}

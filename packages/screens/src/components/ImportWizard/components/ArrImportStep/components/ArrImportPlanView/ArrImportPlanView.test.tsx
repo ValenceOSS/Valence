@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { ArrImportPlan } from '@ValenceContracts/schemas/ArrImport';
 import { ArrImportPlanView } from './ArrImportPlanView';
 
@@ -29,7 +29,7 @@ const PLAN: ArrImportPlan = {
       name: 'Lidarr',
       version: null,
       foundThrough: null,
-      problem: sayVerbatim('Couldn’t connect to Lidarr'),
+      problem: verbatimMessage('Couldn’t connect to Lidarr'),
     },
   ],
   clients: [
@@ -51,7 +51,7 @@ const PLAN: ArrImportPlan = {
       url: null,
       from: ['Radarr'],
       standing: 'unsupported',
-      notes: [sayVerbatim('Valence doesn’t support Deluge yet.')],
+      notes: [verbatimMessage('Valence doesn’t support Deluge yet.')],
     },
   ],
   indexers: [],
@@ -63,7 +63,7 @@ const PLAN: ArrImportPlan = {
       kind: 'video',
       from: 'Radarr',
       standing: 'new',
-      notes: [sayVerbatim('Valence has no equivalent for BR-DISK, so they weren’t imported.')],
+      notes: [verbatimMessage('Valence has no equivalent for BR-DISK, so they weren’t imported.')],
     },
   ],
   libraries: [

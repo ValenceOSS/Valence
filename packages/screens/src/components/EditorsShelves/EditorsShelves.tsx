@@ -6,7 +6,7 @@ import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin'
 import { takeOffCover } from '@ValenceScreens/music/coverFlight';
 import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The rows of playlists the catalogues' editors are showing — Apple Music's, the season's among
@@ -25,7 +25,7 @@ const EditorsShelves = () => {
       {(shelves.data ?? []).map((shelf, at) => (
         <MusicShelf
           key={`${shelf.title ?? ''}:${at.toString()}`}
-          heading={shelf.title ?? say('screens.editorsShelves.popularPlaylists')}
+          heading={shelf.title ?? t('screens.editorsShelves.popularPlaylists')}
           tiles={shelf.playlists.map((playlist) => ({
             key: playlist.id,
             tile: (
@@ -35,7 +35,7 @@ const EditorsShelves = () => {
                 detail={
                   playlist.chart === null
                     ? (playlist.leadArtist ?? playlist.curator ?? '')
-                    : say('common.valence')
+                    : t('common.valence')
                 }
                 artwork={
                   <CoverOrigin name={`editors:${playlist.id}`}>

@@ -8,7 +8,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import { ConcernMark } from '@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark';
 import type { ConcernListProps } from './ConcernList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What needs a person in the admin area, as a list. Each concern is pressable and opens
@@ -80,7 +80,7 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
               <Button
                 variant="ghost"
                 size="sm"
-                label={say('screens.adminArea.concernsBanner.dismissTitle', {
+                label={t('screens.adminArea.concernsBanner.dismissTitle', {
                   title: concern.title,
                 })}
                 onClick={() => {
@@ -118,7 +118,7 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
                         onOpenPanel(concern.panel, concern.search);
                       }}
                     >
-                      {say('screens.adminArea.concernsBanner.goToPanel', {
+                      {t('screens.adminArea.concernsBanner.goToPanel', {
                         panel: concern.panel,
                       })}
                     </Button>

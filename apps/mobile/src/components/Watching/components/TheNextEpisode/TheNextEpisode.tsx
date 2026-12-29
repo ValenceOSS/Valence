@@ -7,8 +7,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import { FONTS } from '@ValenceNative/theme/FONTS';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { TheNextEpisodeProps } from './TheNextEpisode.types';
 
 const OVER_THE_PICTURE = '#ffffff';
@@ -113,14 +112,14 @@ const TheNextEpisode = ({ offer, isCounting, onPlay, onWatchCredits }: TheNextEp
     >
       {isCounting && isStill ? (
         <Text style={styles.left}>
-          {sayCount('common.startsInCountSeconds', Math.ceil(offer.secondsLeft))}
+          {t('common.startsInCountSeconds', { count: Math.ceil(offer.secondsLeft) })}
         </Text>
       ) : null}
 
       <View style={styles.choices}>
         <Button tone="bare" onPress={onWatchCredits}>
           <View style={[styles.pill, styles.creditsPill]}>
-            <Text style={styles.said}>{say('common.watchCredits')}</Text>
+            <Text style={styles.said}>{t('common.watchCredits')}</Text>
           </View>
         </Button>
 
@@ -135,7 +134,7 @@ const TheNextEpisode = ({ offer, isCounting, onPlay, onWatchCredits }: TheNextEp
               />
             ) : null}
             <Icon of={PlayFilled} size={14} colour={ON_THE_PLAY_PILL} />
-            <Text style={[styles.said, styles.playSaid]}>{say('common.playNextEpisode')}</Text>
+            <Text style={[styles.said, styles.playSaid]}>{t('common.playNextEpisode')}</Text>
           </View>
         </Button>
       </View>

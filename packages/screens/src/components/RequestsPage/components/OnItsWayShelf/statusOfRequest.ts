@@ -3,7 +3,7 @@ import type { RequestProgress } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { MediaTileBadge } from '@ValenceLabs/core/components/MediaTile/MediaTile.types';
 import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Where one of the requests on its way stands, as the badge on its card: in the tone a request's
@@ -22,7 +22,7 @@ const statusOfRequest = (request: MediaRequest, going: RequestProgress | null): 
     label:
       going === null
         ? badge.label
-        : say('screens.requestsPage.onItsWayShelf.statusPercent', {
+        : t('screens.requestsPage.onItsWayShelf.statusPercent', {
             status: badge.label,
             percent: Math.round(going.progress * 100).toString(),
           }),

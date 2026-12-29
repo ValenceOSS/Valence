@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { FetchedSubtitleSchema } from '@ValenceContracts/schemas/SubtitleFinding';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { FetchedSubtitle, SubtitleChoice } from '@ValenceContracts/schemas/SubtitleFinding';
 
 const ProblemSchema = z.object({ error: z.string() });
@@ -25,7 +25,7 @@ const fetchFoundSubtitle = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = z
@@ -40,7 +40,7 @@ const fetchFoundSubtitle = async (
     problem:
       answer.success && 'error' in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
   };
 };
 

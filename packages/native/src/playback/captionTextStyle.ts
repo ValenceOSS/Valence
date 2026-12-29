@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import { withOpacity } from '@ValenceClient/playback/captionStyle';
 import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { CAPTION_WEIGHT_VALUES } from '@ValenceClient/playback/CAPTION_WEIGHT_VALUES';
 
 type CaptionTextStyle = {
@@ -39,19 +39,19 @@ const familyOf = (font: CaptionStyle['fontFamily']): string | undefined => {
     case 'sans':
       return undefined;
     case 'serif':
-      return isApple ? say('native.captionTextStyle.georgia') : 'serif';
+      return isApple ? t('native.captionTextStyle.georgia') : 'serif';
     case 'mono':
-      return isApple ? say('native.captionTextStyle.menlo') : 'monospace';
+      return isApple ? t('native.captionTextStyle.menlo') : 'monospace';
     case 'typewriter':
-      return isApple ? say('native.captionTextStyle.courierNew') : 'serif-monospace';
+      return isApple ? t('native.captionTextStyle.courierNew') : 'serif-monospace';
     case 'casual':
-      return isApple ? say('native.captionTextStyle.chalkboardSE') : 'casual';
+      return isApple ? t('native.captionTextStyle.chalkboardSE') : 'casual';
     case 'script':
-      return isApple ? say('native.captionTextStyle.snellRoundhand') : 'cursive';
+      return isApple ? t('native.captionTextStyle.snellRoundhand') : 'cursive';
     case 'smallCapitals':
       return undefined;
     case 'condensed':
-      return isApple ? say('native.captionTextStyle.avenirNextCondensed') : 'sans-serif-condensed';
+      return isApple ? t('native.captionTextStyle.avenirNextCondensed') : 'sans-serif-condensed';
   }
 };
 

@@ -12,7 +12,7 @@ import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialo
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { HouseholdFace } from '@ValenceScreens/components/HouseholdFace/HouseholdFace';
 import type { AccountAvatarPickerProps } from './AccountAvatarPicker.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
 const PHOTO_TYPES = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
@@ -41,13 +41,13 @@ const AccountAvatarPicker = ({
   return (
     <div className="flex flex-col gap-4">
       <FormField
-        label={say('common.picture')}
+        label={t('common.picture')}
         description={
           draft.photo === null
             ? isOwnAccount
-              ? say('screens.accountsPanel.accountAvatarPicker.aPhotoOrAnIllustratedAvatar')
-              : say('screens.accountsPanel.accountAvatarPicker.aPhotographOneOfTheDrawn')
-            : say('screens.accountsPanel.accountAvatarPicker.nameSavedWhenYouSaveThis', {
+              ? t('screens.accountsPanel.accountAvatarPicker.aPhotoOrAnIllustratedAvatar')
+              : t('screens.accountsPanel.accountAvatarPicker.aPhotographOneOfTheDrawn')
+            : t('screens.accountsPanel.accountAvatarPicker.nameSavedWhenYouSaveThis', {
                 name: draft.photo.name,
               })
         }
@@ -67,13 +67,13 @@ const AccountAvatarPicker = ({
           />
 
           <FilePicker
-            label={say('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
+            label={t('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
             accept={PHOTO_TYPES}
             size="sm"
             onPick={setFraming}
           >
             <Icon of={ImageIcon} size={15} />
-            {say('common.upload')}
+            {t('common.upload')}
           </FilePicker>
 
           <FramePictureDialog
@@ -96,8 +96,8 @@ const AccountAvatarPicker = ({
       </FormField>
 
       <FormField
-        label={say('screens.accountsPanel.accountAvatarPicker.drawnFace')}
-        description={say('screens.accountsPanel.accountAvatarPicker.whereAPhotographIsNotWanted')}
+        label={t('screens.accountsPanel.accountAvatarPicker.drawnFace')}
+        description={t('screens.accountsPanel.accountAvatarPicker.whereAPhotographIsNotWanted')}
       >
         <div className="flex flex-wrap items-center gap-2">
           {AVATAR_STYLES.map((style) => (
@@ -105,7 +105,7 @@ const AccountAvatarPicker = ({
               key={style}
               variant="bare"
               size="none"
-              label={say('common.useTheStyleFace', { style })}
+              label={t('common.useTheStyleFace', { style })}
               isActive={draft.avatar.kind === 'drawn' && draft.avatar.style === style}
               className={`size-8 overflow-hidden rounded-lg bg-subtle transition-transform ${
                 draft.avatar.kind === 'drawn' && draft.avatar.style === style
@@ -130,7 +130,7 @@ const AccountAvatarPicker = ({
               variant="ghost"
               size="sm"
               isIconOnly
-              label={say('screens.accountsPanel.accountAvatarPicker.useTheirInitialInstead')}
+              label={t('screens.accountsPanel.accountAvatarPicker.useTheirInitialInstead')}
               onClick={() => {
                 onDraft({
                   avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
@@ -145,11 +145,11 @@ const AccountAvatarPicker = ({
       </FormField>
 
       <FormField
-        label={say('common.colour')}
+        label={t('common.colour')}
         description={
           isOwnAccount
-            ? say('screens.accountsPanel.accountAvatarPicker.theBackgroundBehindTheAvatar')
-            : say('screens.accountsPanel.accountAvatarPicker.theBackgroundBehindTheirInitialAnd')
+            ? t('screens.accountsPanel.accountAvatarPicker.theBackgroundBehindTheAvatar')
+            : t('screens.accountsPanel.accountAvatarPicker.theBackgroundBehindTheirInitialAnd')
         }
       >
         <div className="flex flex-wrap items-center gap-2">

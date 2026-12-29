@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { AnimeAudioPolicy } from '@ValenceContracts/schemas/AnimeAudioPolicy';
 import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
 
@@ -26,7 +26,7 @@ const judgeAnime = (
   parsed: Pick<ParsedRelease, 'spokenAudio' | 'group'>,
   policy: AnimeAudioPolicy,
   preferredGroup: string | null,
-): { score: number; rejections: Said[]; reasons: Said[] } => {
+): { score: number; rejections: Message[]; reasons: Message[] } => {
   const spoken = parsed.spokenAudio ?? 'subbed';
   const isDubbed = spoken === 'dubbed' || spoken === 'dual';
   const isOurs =
@@ -35,13 +35,13 @@ const judgeAnime = (
     parsed.group.toLowerCase() === preferredGroup.toLowerCase();
   const rejections = [
     ...(policy === 'subbed' && spoken === 'dubbed'
-      ? [saying('requests.profiles.judgeAnime.itIsDubbedAndSubtitles')]
+      ? [toMessage('requests.profiles.judgeAnime.itIsDubbedAndSubtitles')]
       : []),
     ...(policy === 'dubbed' && !isDubbed
-      ? [saying('requests.profiles.judgeAnime.itIsNotDubbed')]
+      ? [toMessage('requests.profiles.judgeAnime.itIsNotDubbed')]
       : []),
     ...(policy === 'dual' && spoken !== 'dual'
-      ? [saying('requests.profiles.judgeAnime.itIsNotDualAudio')]
+      ? [toMessage('requests.profiles.judgeAnime.itIsNotDualAudio')]
       : []),
   ];
   const dubbed = policy === 'subbedUntilDubbed' && isDubbed;
@@ -50,10 +50,12 @@ const judgeAnime = (
     score: (dubbed ? DUB_POINTS : 0) + (isOurs ? GROUP_POINTS : 0),
     rejections,
     reasons: [
-      ...(dubbed ? [saying('requests.profiles.judgeAnime.itHasADub', { points: DUB_POINTS })] : []),
+      ...(dubbed
+        ? [toMessage('requests.profiles.judgeAnime.itHasADub', { points: DUB_POINTS })]
+        : []),
       ...(isOurs
         ? [
-            saying('requests.profiles.judgeAnime.fromTheShowsGroup', {
+            toMessage('requests.profiles.judgeAnime.fromTheShowsGroup', {
               group: preferredGroup,
               points: GROUP_POINTS,
             }),

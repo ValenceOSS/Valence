@@ -1,5 +1,5 @@
 import { seededShuffle } from '@ValenceServer/music/mixes/seededShuffle';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CatalogueSong } from '@ValenceServer/music/MusicService';
 import type { Mix } from '@ValenceServer/music/mixes/Mix';
 import type { PlayCount } from '@ValenceServer/music/mixes/MusicPlays';
@@ -74,8 +74,8 @@ const buildBlends = ({ songs, mine, others, seed }: BlendMaterial): Mix[] => {
       {
         id: `blend-${other.id}`,
         kind: 'blend' as const,
-        title: say('server.music.mixes.blend', { name: other.name }),
-        detail: say('server.music.mixes.blendDetail', { name: other.name }),
+        title: t('server.music.mixes.blend', { name: other.name }),
+        detail: t('server.music.mixes.blendDetail', { name: other.name }),
         trackIds: order.map((song) => song.id),
         coverAlbumIds: [...new Set(order.map((song) => song.albumId))].slice(0, MOST_COVERS),
         faces: [],

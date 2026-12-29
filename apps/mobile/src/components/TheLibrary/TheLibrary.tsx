@@ -71,7 +71,7 @@ import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import type { Library, MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { Arrangement } from '@ValenceClient/library/browseArrangementPreference';
 import type { TheLibraryProps } from './TheLibrary.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { AChoiceMenu } from '@ValenceMobile/components/AChoiceMenu/AChoiceMenu';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
@@ -398,19 +398,19 @@ const TheLibrary = ({
   );
   const isFiltered = filters.selected.size > 0;
   const parts = [
-    { id: 'home', label: say('common.home'), icon: HomeFilled },
+    { id: 'home', label: t('common.home'), icon: HomeFilled },
     ...(films.length > 0 && stock?.films !== false
-      ? [{ id: 'films', label: say('common.films'), icon: FilmFilled }]
+      ? [{ id: 'films', label: t('common.films'), icon: FilmFilled }]
       : []),
     ...(programmes.length > 0 && stock?.shows !== false
-      ? [{ id: 'shows', label: say('common.shows'), icon: TvFilled }]
+      ? [{ id: 'shows', label: t('common.shows'), icon: TvFilled }]
       : []),
-    ...(hasLiveTv ? [{ id: 'live', label: say('common.liveTv'), icon: BroadcastFilled }] : []),
+    ...(hasLiveTv ? [{ id: 'live', label: t('common.liveTv'), icon: BroadcastFilled }] : []),
     ...(hasMusic && stock?.music !== false
-      ? [{ id: 'music', label: say('common.audio'), icon: HeadphonesFilled }]
+      ? [{ id: 'music', label: t('common.audio'), icon: HeadphonesFilled }]
       : []),
     ...(bookLibraries.length > 0 && stock?.books !== false
-      ? [{ id: 'books', label: say('common.books'), icon: BookOpenFilled }]
+      ? [{ id: 'books', label: t('common.books'), icon: BookOpenFilled }]
       : []),
   ];
 
@@ -505,7 +505,7 @@ const TheLibrary = ({
         >
           <View style={styles.brand}>
             <ACarriedMark isWaiting={isMarkWaiting} high={LOCKUP.markHigh} />
-            <AWrittenName key={brand.name ?? ''} name={brand.name ?? say('common.valence')} />
+            <AWrittenName key={brand.name ?? ''} name={brand.name ?? t('common.valence')} />
           </View>
           {corner}
         </View>
@@ -531,7 +531,7 @@ const TheLibrary = ({
         >
           <View pointerEvents={isAside ? 'none' : 'auto'}>
             <SegmentedRow
-              label={say('common.whatToShow')}
+              label={t('common.whatToShow')}
               fills
               isShown={!isAside && !isBarAway}
               items={parts}
@@ -555,14 +555,14 @@ const TheLibrary = ({
           </View>
           <View pointerEvents={isSearching ? 'auto' : 'none'} style={styles.searchInstead}>
             <TheSearchBox
-              placeholder={say('common.filmsProgrammesPeople')}
+              placeholder={t('common.filmsProgrammesPeople')}
               onSettle={setSearchingFor}
               isCapsule
               isShown={isSearching}
             />
           </View>
           <View pointerEvents={side === 'calendar' ? 'auto' : 'none'} style={styles.searchInstead}>
-            {side === 'calendar' ? <Words size="title">{say('common.calendar')}</Words> : null}
+            {side === 'calendar' ? <Words size="title">{t('common.calendar')}</Words> : null}
           </View>
         </Animated.View>
       </View>
@@ -607,13 +607,13 @@ const TheLibrary = ({
         {!libraries.isError && !isWaiting && drawsItsOwn ? null : (
           <AnArrival style={styles.arriving}>
             {libraries.isError ? (
-              <Words tone="danger">{say('common.thoseCouldNotBeRead')}</Words>
+              <Words tone="danger">{t('common.thoseCouldNotBeRead')}</Words>
             ) : null}
 
             {ofThisKind.length > 1 ? (
               <AChoiceMenu
-                label={say('common.whichLibrary')}
-                items={libraryOptionsFor(ofThisKind, faces.data ?? [], EVERY, say('common.all'))}
+                label={t('common.whichLibrary')}
+                items={libraryOptionsFor(ofThisKind, faces.data ?? [], EVERY, t('common.all'))}
                 value={chosen}
                 onSelect={setChosen}
               />
@@ -640,18 +640,18 @@ const TheLibrary = ({
               hasAnything ? (
                 <ANothingHere
                   of={part === 'films' ? Film : Tv}
-                  title={say('common.youHaveWatchedEverythingHere')}
+                  title={t('common.youHaveWatchedEverythingHere')}
                 />
               ) : isFiltered ? (
                 <ANothingHere
                   of={SearchX}
-                  title={say('common.nothingMatchesThose')}
-                  detail={say('phone.theLibrary.tryFewerFiltersOrClearThem')}
+                  title={t('common.nothingMatchesThose')}
+                  detail={t('phone.theLibrary.tryFewerFiltersOrClearThem')}
                 />
               ) : (
                 <ANothingHere
                   of={part === 'films' ? Film : Tv}
-                  title={part === 'films' ? say('common.noFilmsYet') : say('common.noShowsYet')}
+                  title={part === 'films' ? t('common.noFilmsYet') : t('common.noShowsYet')}
                   detail={howToFillIt(
                     chosen === EVERY && ofThisKind.length > 1 ? 'everyLibrary' : 'oneLibrary',
                     false,

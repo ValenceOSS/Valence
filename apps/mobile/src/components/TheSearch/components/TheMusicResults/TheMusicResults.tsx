@@ -14,8 +14,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
 import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
 import type { TheMusicResultsProps } from './TheMusicResults.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const SONGS_BESIDE_FILMS = 5;
@@ -60,8 +59,8 @@ const TheMusicResultsSection = ({
     return isOnItsOwn ? (
       <ANothingHere
         of={SearchX}
-        title={say('common.nothingMatchesAsked', { asked })}
-        detail={say('common.tryFewerWords')}
+        title={t('common.nothingMatchesAsked', { asked })}
+        detail={t('common.tryFewerWords')}
       />
     ) : null;
   }
@@ -70,7 +69,7 @@ const TheMusicResultsSection = ({
     <View style={styles.whole}>
       {tracks.length === 0 ? null : (
         <View style={styles.songs}>
-          <Words size="heading">{say('common.songs2')}</Words>
+          <Words size="heading">{t('common.songs2')}</Words>
           <ATrackList
             tracks={isOnItsOwn ? tracks : tracks.slice(0, SONGS_BESIDE_FILMS)}
             source={{ kind: 'search', id: null, name: `“${asked}”` }}
@@ -82,7 +81,7 @@ const TheMusicResultsSection = ({
       )}
 
       {artists.length === 0 ? null : (
-        <AShelf title={say('common.artists')}>
+        <AShelf title={t('common.artists')}>
           {artists.map((artist) => (
             <AMusicTile
               key={artist.id}
@@ -98,7 +97,7 @@ const TheMusicResultsSection = ({
       )}
 
       {albums.length === 0 ? null : (
-        <AShelf title={say('common.albums')}>
+        <AShelf title={t('common.albums')}>
           {albums.map((album) => (
             <AMusicTile
               key={album.id}
@@ -117,7 +116,7 @@ const TheMusicResultsSection = ({
       )}
 
       {playlists.length === 0 ? null : (
-        <AShelf title={say('common.playlists')}>
+        <AShelf title={t('common.playlists')}>
           {playlists.map((playlist) => {
             const ownCover = playlistArtworkUrl(playlist);
 
@@ -125,7 +124,7 @@ const TheMusicResultsSection = ({
               <AMusicTile
                 key={playlist.id}
                 title={playlist.name}
-                detail={sayCount('common.count.songs', playlist.entryCount)}
+                detail={t('common.count.songs', { count: playlist.entryCount })}
                 artwork={ownCover === null ? null : onThisServer(ownCover)}
                 {...(ownCover === null ? { albumIds: playlist.artworkAlbumIds } : {})}
                 onPress={() => {

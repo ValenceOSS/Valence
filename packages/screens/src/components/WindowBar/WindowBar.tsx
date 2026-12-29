@@ -7,7 +7,7 @@ import { NotificationBell } from '@ValenceScreens/components/NotificationBell/No
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { WindowControls } from './components/WindowControls/WindowControls';
 import type { WindowBarProps } from './WindowBar.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The strip a frameless window draws along its own top, where the system would otherwise put one.
@@ -69,8 +69,8 @@ const WindowBar = ({
           canGoForward={ways.canGoForward}
           onBack={ways.back}
           onForward={ways.forward}
-          backLabel={say('common.goBack')}
-          forwardLabel={say('screens.windowBar.goForward')}
+          backLabel={t('common.goBack')}
+          forwardLabel={t('screens.windowBar.goForward')}
           {...(keys === undefined ? {} : { backKeys: keys.back, forwardKeys: keys.forward })}
           className="[-webkit-app-region:no-drag]"
         />
@@ -93,7 +93,7 @@ const WindowBar = ({
           variant="ghost"
           size="xs"
           icon={CircleQuestion}
-          label={say('common.help')}
+          label={t('common.help')}
           onClick={onHelp}
         />
       )}
@@ -101,11 +101,11 @@ const WindowBar = ({
       {update === undefined || update.kind === 'none' ? null : update.kind === 'downloading' ? (
         <div role="status" className="flex min-w-[5.75rem] flex-col gap-1 px-1">
           <span className="text-[0.6875rem] uppercase leading-none tracking-wide tabular-nums opacity-70">
-            {say('screens.windowBar.updatingPercent', { percent: update.percent.toString() })}
+            {t('screens.windowBar.updatingPercent', { percent: update.percent.toString() })}
           </span>
 
           <Progress
-            label={say('screens.windowBar.updatingPercent', { percent: update.percent.toString() })}
+            label={t('screens.windowBar.updatingPercent', { percent: update.percent.toString() })}
             value={update.percent}
             full
             thin
@@ -118,8 +118,8 @@ const WindowBar = ({
           icon={Download}
           label={
             update.kind === 'failed'
-              ? say('screens.windowBar.retryUpdate')
-              : say('common.updateToVersion', { version: update.version })
+              ? t('screens.windowBar.retryUpdate')
+              : t('common.updateToVersion', { version: update.version })
           }
           onClick={onUpdate}
           className={update.kind === 'failed' ? 'text-error' : 'text-success'}

@@ -14,7 +14,7 @@ import { draftOfSongRules } from '@ValenceClient/smart/draftOfSongRules';
 import { songRulesOf } from '@ValenceClient/smart/songRulesOf';
 import { SmartRulesEditor } from '@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor';
 import type { PlaylistDialogProps } from './PlaylistDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Makes a playlist, or changes one: its name, what it is for, and whether its order means something.
@@ -50,11 +50,11 @@ const PlaylistDialog = ({
   const hasRulesItReads = playlist === undefined || playlist.rules !== null;
   const title = isSmart
     ? isNew
-      ? say('common.newSmartPlaylist')
-      : say('common.editSmartPlaylist')
+      ? t('common.newSmartPlaylist')
+      : t('common.editSmartPlaylist')
     : isNew
-      ? say('common.newPlaylist')
-      : say('common.editPlaylist');
+      ? t('common.newPlaylist')
+      : t('common.editPlaylist');
 
   const [wasOpen, setWasOpen] = useState(isOpen);
 
@@ -75,7 +75,7 @@ const PlaylistDialog = ({
     const trimmed = name.trim();
 
     if (trimmed === '') {
-      setProblem(say('common.aPlaylistNeedsAName'));
+      setProblem(t('common.aPlaylistNeedsAName'));
 
       return;
     }
@@ -111,9 +111,7 @@ const PlaylistDialog = ({
     setIsSaving(false);
 
     if (saved === null) {
-      setProblem(
-        isNew ? say('common.thatPlaylistCouldNotBeMade') : say('common.thatCouldNotBeSaved'),
-      );
+      setProblem(isNew ? t('common.thatPlaylistCouldNotBeMade') : t('common.thatCouldNotBeSaved'));
 
       return;
     }
@@ -140,7 +138,7 @@ const PlaylistDialog = ({
 
       <DialogContent>
         <div className="flex flex-col gap-4">
-          <Field label={say('common.name')} {...(problem === null ? {} : { error: problem })}>
+          <Field label={t('common.name')} {...(problem === null ? {} : { error: problem })}>
             <Input
               value={name}
               autoFocus
@@ -151,24 +149,24 @@ const PlaylistDialog = ({
             />
           </Field>
 
-          <Field label={say('common.description')}>
+          <Field label={t('common.description')}>
             <Input
               value={description}
-              placeholder={say('common.description')}
+              placeholder={t('common.description')}
               onValueChange={setDescription}
             />
           </Field>
 
           {isSmart && !hasRulesItReads ? (
             <p className="text-[0.8125rem] text-muted">
-              {say('common.theseRulesComeFromANewerValence')}
+              {t('common.theseRulesComeFromANewerValence')}
             </p>
           ) : isSmart ? (
             <SmartRulesEditor of="songs" draft={rules} isChecked={isChecked} onChange={setRules} />
           ) : (
             <>
               <Switch
-                label={say('common.theOrderMatters')}
+                label={t('common.theOrderMatters')}
                 checked={isOrdered}
                 onCheckedChange={() => {
                   setIsOrdered((was) => !was);
@@ -176,7 +174,7 @@ const PlaylistDialog = ({
               />
 
               <p className="-mt-2 text-[0.8125rem] text-muted">
-                {say('common.forChaptersASeriesInRelease')}
+                {t('common.forChaptersASeriesInRelease')}
               </p>
             </>
           )}
@@ -184,9 +182,9 @@ const PlaylistDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: isNew ? say('common.create') : say('common.save'),
+          label: isNew ? t('common.create') : t('common.save'),
           onChoose: () => {
             void save();
           },

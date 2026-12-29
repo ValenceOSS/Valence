@@ -6,8 +6,8 @@ import { categoryKindOf } from '@ValenceContracts/functions/categoryKindOf';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { PluginCallMethod } from '@ValenceContracts/schemas/PluginCall';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { readMagnetHash } from '@ValenceCore/releases/readMagnetHash';
 import { AddAnswerSchema } from '@ValenceSDK/downloadClients/AddAnswerSchema';
 import type { DownloadStatus } from '@ValenceSDK/downloadClients/DownloadStatusSchema';
@@ -49,28 +49,30 @@ type CreatePluginAdapterOptions = {
  * @param client - The client's name.
  * @returns The words.
  */
-const saidOf = (refusal: RemoteRefusal, client: string): Said => {
+const saidOf = (refusal: RemoteRefusal, client: string): Message => {
   switch (refusal.reason) {
     case 'notReady':
-      return saying('requests.downloads.pluginAdapter.clientHasNotGotItReady', { client });
+      return toMessage('requests.downloads.pluginAdapter.clientHasNotGotItReady', { client });
     case 'limitReached':
-      return saying('requests.downloads.pluginAdapter.clientSaysTheAccountHasReached', { client });
+      return toMessage('requests.downloads.pluginAdapter.clientSaysTheAccountHasReached', {
+        client,
+      });
     case 'archive':
-      return saying('requests.downloads.pluginAdapter.clientOnlyHasItAsA', { client });
+      return toMessage('requests.downloads.pluginAdapter.clientOnlyHasItAsA', { client });
     case 'noVideoFile':
-      return saying('requests.downloads.pluginAdapter.clientFoundNoVideoInIt', { client });
+      return toMessage('requests.downloads.pluginAdapter.clientFoundNoVideoInIt', { client });
     case 'tooBig':
-      return saying('requests.downloads.pluginAdapter.itIsBiggerThanClientWill', { client });
+      return toMessage('requests.downloads.pluginAdapter.itIsBiggerThanClientWill', { client });
     case 'unavailable':
-      return saying('requests.downloads.pluginAdapter.clientCouldNotBeReachedOr', { client });
+      return toMessage('requests.downloads.pluginAdapter.clientCouldNotBeReachedOr', { client });
     case 'peerAway':
-      return saying('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
+      return toMessage('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
         client,
       });
     case 'notSetUp':
-      return saying('requests.downloads.pluginAdapter.clientIsNotSetUpCheck', { client });
+      return toMessage('requests.downloads.pluginAdapter.clientIsNotSetUpCheck', { client });
     case 'failed':
-      return saying('requests.downloads.pluginAdapter.clientSaysItFailed', { client });
+      return toMessage('requests.downloads.pluginAdapter.clientSaysItFailed', { client });
   }
 };
 
@@ -149,7 +151,7 @@ const createPluginAdapter = ({
   ): Promise<{ value: T; linkHosts: string[] }> => {
     if (client.plugin === null) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.pluginAdapter.clientNamesNoPlugin', { client: client.name }),
+        toMessage('requests.downloads.pluginAdapter.clientNamesNoPlugin', { client: client.name }),
       );
     }
 
@@ -158,7 +160,7 @@ const createPluginAdapter = ({
 
     if (!read.success) {
       throw new DownloadClientFailure(
-        saying('server.service.contributionCalls.nameAnsweredSomethingValenceCouldNot', {
+        toMessage('server.service.contributionCalls.nameAnsweredSomethingValenceCouldNot', {
           name: client.name,
         }),
       );
@@ -176,7 +178,7 @@ const createPluginAdapter = ({
 
     if ('folder' in value) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.pluginAdapter.clientHandedBackAFolderOnly', {
+        toMessage('requests.downloads.pluginAdapter.clientHandedBackAFolderOnly', {
           client: client.name,
         }),
       );
@@ -286,9 +288,12 @@ const createPluginAdapter = ({
             ...base,
             state: 'failed',
             phase: 'local',
-            problem: saying('requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside', {
-              client: client.name,
-            }),
+            problem: toMessage(
+              'requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside',
+              {
+                client: client.name,
+              },
+            ),
             progress: 0,
             doneBytes: null,
             downloadBytesPerSecond: null,
@@ -332,7 +337,7 @@ const createPluginAdapter = ({
         ...base,
         state: 'failed',
         phase: 'local',
-        problem: saying('requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside', {
+        problem: toMessage('requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside', {
           client: client.name,
         }),
         progress: 0,
@@ -372,7 +377,9 @@ const createPluginAdapter = ({
   const needsAFolder = (): void => {
     if (!isAbsolute(client.localPath)) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.pluginAdapter.clientHasNoFolderToSave', { client: client.name }),
+        toMessage('requests.downloads.pluginAdapter.clientHasNoFolderToSave', {
+          client: client.name,
+        }),
       );
     }
   };
@@ -395,7 +402,7 @@ const createPluginAdapter = ({
 
       if (file.kind === 'magnet' && !isSingleMagnetLink(file.url)) {
         throw new DownloadClientFailure(
-          saying('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
+          toMessage('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
         );
       }
 
@@ -403,7 +410,7 @@ const createPluginAdapter = ({
 
       if (release === null) {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoDirectDownloads', { name: client.name }),
+          toMessage('common.nameTakesNoDirectDownloads', { name: client.name }),
         );
       }
 
@@ -463,7 +470,7 @@ const createPluginAdapter = ({
     pause: () =>
       Promise.reject(
         new DownloadClientFailure(
-          saying('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
+          toMessage('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
             client: client.name,
           }),
         ),
@@ -472,7 +479,7 @@ const createPluginAdapter = ({
     resume: () =>
       Promise.reject(
         new DownloadClientFailure(
-          saying('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
+          toMessage('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
             client: client.name,
           }),
         ),

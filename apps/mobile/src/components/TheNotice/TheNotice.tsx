@@ -4,7 +4,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { MarkedWords } from '@ValenceMobile/components/MarkedWords/MarkedWords';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { TheNoticeProps } from './TheNotice.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OVER_THE_PICTURE = '#ffffff';
 
@@ -59,8 +59,8 @@ const TheNotice = ({ says, isFormatted = false, onDismiss, action }: TheNoticePr
             <Text style={styles.act}>{action.label}</Text>
           </Button>
         )}
-        <Button tone="bare" label={say('common.dismiss')} onPress={onDismiss}>
-          <Text style={styles.dismiss}>{say('common.dismiss')}</Text>
+        <Button tone="bare" label={t('common.dismiss')} onPress={onDismiss}>
+          <Text style={styles.dismiss}>{t('common.dismiss')}</Text>
         </Button>
       </View>
     </View>

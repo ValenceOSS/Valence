@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { aShownRequestItem } from '@ValenceServer/testing/aShownRequestItem';
 import { workOf } from './workOf';
@@ -39,7 +39,7 @@ const aClient = (
   name,
   isReachable,
   isEnabled,
-  problem: isReachable ? null : sayVerbatim('No answer'),
+  problem: isReachable ? null : verbatimMessage('No answer'),
 });
 
 describe('workOf', () => {
@@ -105,7 +105,7 @@ describe('workOf', () => {
   it('does not count what only left the library as having failed', () => {
     const left = aShownRequestItem({
       state: 'failed',
-      problem: saying('common.noLongerInTheLibrary'),
+      problem: toMessage('common.noLongerInTheLibrary'),
     });
     const gone = { ...aRequest('failed'), items: [left] };
     const both = { ...gone, items: [left, aShownRequestItem({ state: 'failed' })] };

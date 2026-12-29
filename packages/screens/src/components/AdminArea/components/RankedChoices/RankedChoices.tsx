@@ -10,7 +10,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { SettingRow } from '@ValenceUI/SettingRow';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import type { RankedChoicesProps } from './RankedChoices.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A setting that is a list somebody both picks from and puts in order, as one row of a settings
@@ -48,7 +48,7 @@ const RankedChoices = <Choice extends string>({
     <div className="flex flex-col">
       <SettingRow title={label} info={<SettingInfo name={label} detail={detail} />}>
         <ActionMenu
-          label={say('common.add')}
+          label={t('common.add')}
           look="labelled"
           size="sm"
           align="end"
@@ -56,7 +56,7 @@ const RankedChoices = <Choice extends string>({
           isDisabled={unchosen.length === 0}
           trigger={
             <span className="flex items-center gap-1.5">
-              {say('common.add')}
+              {t('common.add')}
               <Icon of={PlusIcon} size={14} />
             </span>
           }
@@ -93,7 +93,7 @@ const RankedChoices = <Choice extends string>({
                 variant="ghost"
                 size="xs"
                 isIconOnly
-                label={say('screens.adminArea.rankedChoices.moveIdUp', { id: labelOf(id) })}
+                label={t('screens.adminArea.rankedChoices.moveIdUp', { id: labelOf(id) })}
                 disabled={place === 0}
                 onClick={() => {
                   move(place, place - 1);
@@ -106,7 +106,7 @@ const RankedChoices = <Choice extends string>({
                 variant="ghost"
                 size="xs"
                 isIconOnly
-                label={say('screens.adminArea.rankedChoices.moveIdDown', { id: labelOf(id) })}
+                label={t('screens.adminArea.rankedChoices.moveIdDown', { id: labelOf(id) })}
                 disabled={place === chosen.length - 1}
                 onClick={() => {
                   move(place, place + 1);
@@ -119,7 +119,7 @@ const RankedChoices = <Choice extends string>({
                 variant="ghost"
                 size="xs"
                 isIconOnly
-                label={say('common.forgetName', { name: labelOf(id) })}
+                label={t('common.forgetName', { name: labelOf(id) })}
                 onClick={() => {
                   onChange(chosen.filter((one) => one !== id));
                 }}

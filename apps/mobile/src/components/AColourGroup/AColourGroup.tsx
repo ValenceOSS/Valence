@@ -5,7 +5,7 @@ import { AColourSwatches } from '@ValenceMobile/components/AColourSwatches/AColo
 import { ACustomSwatch } from '@ValenceMobile/components/AColourSwatches/components/ACustomSwatch/ACustomSwatch';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import type { AColourGroupProps } from './AColourGroup.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SETTLES_AFTER_MS = 400;
 
@@ -62,7 +62,7 @@ const AColourGroup = ({ value, onChoose }: AColourGroupProps) => {
   };
 
   return (
-    <AGroup title={say('common.colour')}>
+    <AGroup title={t('common.colour')}>
       <View style={styles.swatches}>
         <AColourSwatches
           value={held ?? value}
@@ -73,8 +73,8 @@ const AColourGroup = ({ value, onChoose }: AColourGroupProps) => {
         />
       </View>
       <ACustomSwatch
-        label={say('screens.colourChoice.customColour')}
-        says={say('screens.colourChoice.customColour')}
+        label={t('screens.colourChoice.customColour')}
+        says={t('screens.colourChoice.customColour')}
         value={isReady ? '' : (held ?? value)}
         onChoose={pick}
       />

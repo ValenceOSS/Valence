@@ -1,6 +1,6 @@
 import { X as XIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ArtworkCloseButtonProps } from './ArtworkCloseButton.types';
 
 /**
@@ -9,7 +9,7 @@ import type { ArtworkCloseButtonProps } from './ArtworkCloseButton.types';
  * @param onClose - Told the dialog was dismissed.
  */
 const ArtworkCloseButton = ({ onClose }: ArtworkCloseButtonProps) => (
-  <Button variant="glass" size="lg" icon={XIcon} label={say('common.close')} onClick={onClose} />
+  <Button variant="glass" size="lg" icon={XIcon} label={t('common.close')} onClick={onClose} />
 );
 
 ArtworkCloseButton.displayName = 'ArtworkCloseButton';

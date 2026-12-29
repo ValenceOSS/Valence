@@ -21,7 +21,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheWayInProps } from './TheWayIn.types';
 import { ABadge } from '@ValenceMobile/components/ABadge/ABadge';
 import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
 import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
@@ -135,11 +135,11 @@ const TheWayIn = ({
                   <View style={styles.centred}>
                     <Words size="title" isCentred>
                       {watched.address === null
-                        ? say('common.cantReachYourServer')
-                        : say('common.cantReachAddress', { address: watched.address })}
+                        ? t('common.cantReachYourServer')
+                        : t('common.cantReachAddress', { address: watched.address })}
                     </Words>
                     <Words tone="muted" isCentred>
-                      {say('phone.theWayIn.itMayBeRestartingValenceTries')}
+                      {t('phone.theWayIn.itMayBeRestartingValenceTries')}
                     </Words>
 
                     <Button
@@ -150,12 +150,12 @@ const TheWayIn = ({
                         void asking.refetch();
                       }}
                     >
-                      {say('common.tryAgain')}
+                      {t('common.tryAgain')}
                     </Button>
 
                     {!isAnythingKept ? null : (
                       <Button tone="ghost" icon={Download} onPress={onDownloads}>
-                        {say('phone.theWayIn.watchYourDownloads')}
+                        {t('phone.theWayIn.watchYourDownloads')}
                       </Button>
                     )}
                   </View>
@@ -163,7 +163,7 @@ const TheWayIn = ({
               ) : (
                 <>
                   <ARising turn={1}>
-                    <Words size="title">{say('common.whoIsWatching')}</Words>
+                    <Words size="title">{t('common.whoIsWatching')}</Words>
                   </ARising>
 
                   {message === null ? null : (
@@ -178,7 +178,7 @@ const TheWayIn = ({
                     </ARising>
                   )}
 
-                  {isDemoServer ? <ABadge>{say('common.demoMode')}</ABadge> : null}
+                  {isDemoServer ? <ABadge>{t('common.demoMode')}</ABadge> : null}
 
                   {asking.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
@@ -211,7 +211,7 @@ const TheWayIn = ({
                   </View>
 
                   {asking.isSuccess && profiles.length === 0 ? (
-                    <Words tone="muted">{say('common.nobodyHasAnAccountOnThis')}</Words>
+                    <Words tone="muted">{t('common.nobodyHasAnAccountOnThis')}</Words>
                   ) : null}
                 </>
               )}
@@ -223,10 +223,10 @@ const TheWayIn = ({
       <View style={[styles.foot, { paddingBottom: room.bottom + FOOT_ABOVE_THE_EDGE }]}>
         <ARising turn={ROWS_ONE_AFTER_ANOTHER + 3}>
           <View style={styles.centred}>
-            <UseAPasskey label={say('phone.theWayIn.signInWithAPasskey')} onIn={onIn} />
+            <UseAPasskey label={t('phone.theWayIn.signInWithAPasskey')} onIn={onIn} />
 
             <Button tone="ghost" icon={Server} onPress={onElsewhere}>
-              {say('common.changeServerButton')}
+              {t('common.changeServerButton')}
             </Button>
           </View>
         </ARising>

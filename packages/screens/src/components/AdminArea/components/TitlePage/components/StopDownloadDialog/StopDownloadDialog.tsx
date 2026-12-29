@@ -10,23 +10,23 @@ import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { DOWNLOAD_STOP_NEXT } from '@ValenceContracts/schemas/MediaRequest';
 import type { DownloadStopNext } from '@ValenceContracts/schemas/MediaRequest';
 import type { StopDownloadDialogProps } from './StopDownloadDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CHOICES: readonly { id: DownloadStopNext; title: string; detail: string }[] = [
   {
     id: 'another',
-    title: say('screens.adminArea.titlePage.stopDownloadDialog.findADifferentRelease'),
-    detail: say('screens.adminArea.titlePage.stopDownloadDialog.blocksThisReleaseAndSearchesAgain'),
+    title: t('screens.adminArea.titlePage.stopDownloadDialog.findADifferentRelease'),
+    detail: t('screens.adminArea.titlePage.stopDownloadDialog.blocksThisReleaseAndSearchesAgain'),
   },
   {
     id: 'byHand',
-    title: say('screens.adminArea.titlePage.stopDownloadDialog.pickOneMyself'),
-    detail: say('screens.adminArea.titlePage.stopDownloadDialog.blocksThisReleaseAndOpens'),
+    title: t('screens.adminArea.titlePage.stopDownloadDialog.pickOneMyself'),
+    detail: t('screens.adminArea.titlePage.stopDownloadDialog.blocksThisReleaseAndOpens'),
   },
   {
     id: 'nothing',
-    title: say('screens.adminArea.titlePage.stopDownloadDialog.stopGettingThis'),
-    detail: say('screens.adminArea.titlePage.stopDownloadDialog.stopsFollowingWhatItWasFor'),
+    title: t('screens.adminArea.titlePage.stopDownloadDialog.stopGettingThis'),
+    detail: t('screens.adminArea.titlePage.stopDownloadDialog.stopsFollowingWhatItWasFor'),
   },
 ];
 
@@ -61,8 +61,8 @@ const StopDownloadDialog = ({
 
   const title =
     download === null
-      ? say('screens.adminArea.titlePage.downloadRow.stopDownload')
-      : say('screens.adminArea.titlePage.stopDownloadDialog.stopTitle', {
+      ? t('screens.adminArea.titlePage.downloadRow.stopDownload')
+      : t('screens.adminArea.titlePage.stopDownloadDialog.stopTitle', {
           title: download.releaseTitle,
         });
 
@@ -77,14 +77,14 @@ const StopDownloadDialog = ({
       }}
       className="sm:w-[min(32rem,92vw)]"
     >
-      <DialogHeader close closeLabel={say('common.close')}>
+      <DialogHeader close closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-4">
           <RadioGroup
-            label={say('screens.adminArea.titlePage.stopDownloadDialog.thenWhat')}
+            label={t('screens.adminArea.titlePage.stopDownloadDialog.thenWhat')}
             look="rows"
             value={next}
             onValueChange={(chosen) => {
@@ -107,7 +107,7 @@ const StopDownloadDialog = ({
 
           {appName === null ? (
             <Checkbox
-              label={say(
+              label={t(
                 'screens.adminArea.titlePage.stopDownloadDialog.deleteWhatItDownloadedSoFar',
               )}
               checked={isDeleting}
@@ -115,7 +115,7 @@ const StopDownloadDialog = ({
             />
           ) : (
             <p className="text-sm text-muted">
-              {say('screens.adminArea.titlePage.stopDownloadDialog.nameDeletesWhatItDownloaded', {
+              {t('screens.adminArea.titlePage.stopDownloadDialog.nameDeletesWhatItDownloaded', {
                 name: appName,
               })}
             </p>
@@ -124,9 +124,9 @@ const StopDownloadDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: say('screens.adminArea.titlePage.stopDownloadDialog.stopIt'),
+          label: t('screens.adminArea.titlePage.stopDownloadDialog.stopIt'),
           destructive: true,
           loading: isStopping,
           onChoose: () => {

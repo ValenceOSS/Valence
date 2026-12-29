@@ -1,8 +1,8 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NAMED: Readonly<Record<string, string>> = {
-  asc: say('screens.definitionSettingsFields.describeOptionLabel.ascending'),
-  desc: say('screens.definitionSettingsFields.describeOptionLabel.descending'),
+  asc: t('screens.definitionSettingsFields.describeOptionLabel.ascending'),
+  desc: t('screens.definitionSettingsFields.describeOptionLabel.descending'),
 };
 
 /**

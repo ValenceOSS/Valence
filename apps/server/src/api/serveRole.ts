@@ -18,7 +18,7 @@ import type { Role } from '@ValenceContracts/schemas/Permission';
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Registers the role endpoints.
@@ -351,7 +351,7 @@ const serveRole = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.common.thatWouldLeaveNobodyAbleTo'), 400);
     }
 
-    await sayRoleChanged(userId, role?.name ?? say('server.role.aRole'), 'taken');
+    await sayRoleChanged(userId, role?.name ?? t('server.role.aRole'), 'taken');
     await recordAudit(context, 'account.rolesChanged', await nameOfAccount(userId), {
       taken: role?.name ?? roleId,
     });

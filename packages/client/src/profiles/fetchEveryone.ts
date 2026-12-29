@@ -3,7 +3,7 @@ import { readFromServer } from '@ValenceClient/query/readFromServer';
 import { z } from 'zod';
 import { WayInSchema } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { whySignInWasRefused } from '@ValenceClient/session/whySignInWasRefused';
 import { readJson } from '@ValenceCore/functions/readJson';
 
@@ -51,7 +51,7 @@ const signInAsProfile = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'refused', reason: t('common.valenceCouldNotBeReached') };
   }
 
   const body = await response.text().catch(() => '');
@@ -61,7 +61,7 @@ const signInAsProfile = async (
       kind: 'refused',
       reason: whySignInWasRefused(
         RefusalCodeSchema.safeParse(readJson(body)).data?.code,
-        say('client.profiles.fetchEveryone.thatPasswordDidNotWork'),
+        t('client.profiles.fetchEveryone.thatPasswordDidNotWork'),
       ),
     };
   }

@@ -17,14 +17,14 @@ import { TryItButton } from '@ValenceScreens/components/AdminArea/components/Try
 import type { BucketChange } from '@ValenceContracts/schemas/Bucket';
 import type { TryVerdict } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types';
 import type { BucketDialogProps } from './BucketDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PROVIDER_NAMES: Record<(typeof BUCKET_PROVIDERS)[number], string> = {
-  AWS: say('screens.adminArea.bucketDialog.amazonS3'),
-  Cloudflare: say('screens.adminArea.bucketDialog.cloudflareR2'),
-  Minio: say('screens.adminArea.bucketDialog.minio'),
-  Wasabi: say('screens.adminArea.bucketDialog.wasabi'),
-  Other: say('screens.adminArea.bucketDialog.anotherS3CompatibleService'),
+  AWS: t('screens.adminArea.bucketDialog.amazonS3'),
+  Cloudflare: t('screens.adminArea.bucketDialog.cloudflareR2'),
+  Minio: t('screens.adminArea.bucketDialog.minio'),
+  Wasabi: t('screens.adminArea.bucketDialog.wasabi'),
+  Other: t('screens.adminArea.bucketDialog.anotherS3CompatibleService'),
 };
 
 const PROVIDERS = BUCKET_PROVIDERS.map((id) => ({ id, label: PROVIDER_NAMES[id] }));
@@ -122,8 +122,8 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
 
   const title =
     bucket === null
-      ? say('screens.adminArea.bucketDialog.addABucket')
-      : say('common.changeName', { name: bucket.name });
+      ? t('screens.adminArea.bucketDialog.addABucket')
+      : t('common.changeName', { name: bucket.name });
 
   return (
     <Dialog
@@ -135,11 +135,9 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
+      <DialogHeader compact close closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
-        <DialogSubtitle>
-          {say('screens.adminArea.bucketDialog.itIsMountedAsAFolder')}
-        </DialogSubtitle>
+        <DialogSubtitle>{t('screens.adminArea.bucketDialog.itIsMountedAsAFolder')}</DialogSubtitle>
       </DialogHeader>
 
       <Form
@@ -154,18 +152,18 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
         <DialogContent>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4">
-              <Field label={say('common.name')}>
+              <Field label={t('common.name')}>
                 <Input
                   value={values.name}
                   onValueChange={(name) => {
                     change({ name });
                   }}
-                  placeholder={say('screens.adminArea.bucketDialog.filmsInTheCloud')}
+                  placeholder={t('screens.adminArea.bucketDialog.filmsInTheCloud')}
                   required
                 />
               </Field>
 
-              <Field label={say('screens.adminArea.bucketDialog.service')}>
+              <Field label={t('screens.adminArea.bucketDialog.service')}>
                 <Select
                   value={values.provider}
                   onValueChange={(id) => {
@@ -189,11 +187,11 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
               </Field>
             </div>
 
-            <Section title={say('common.connection')}>
+            <Section title={t('common.connection')}>
               <div className="flex flex-col gap-4">
                 <Field
-                  label={say('screens.adminArea.bucketDialog.endpoint')}
-                  description={say('screens.adminArea.bucketDialog.leaveEmptyForAmazonS3')}
+                  label={t('screens.adminArea.bucketDialog.endpoint')}
+                  description={t('screens.adminArea.bucketDialog.leaveEmptyForAmazonS3')}
                 >
                   <Input
                     type="url"
@@ -206,7 +204,7 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
                 </Field>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <Field label={say('screens.adminArea.bucketDialog.bucket')}>
+                  <Field label={t('screens.adminArea.bucketDialog.bucket')}>
                     <Input
                       value={values.bucket}
                       onValueChange={(name) => {
@@ -216,7 +214,7 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
                     />
                   </Field>
 
-                  <Field label={say('screens.adminArea.bucketDialog.region')}>
+                  <Field label={t('screens.adminArea.bucketDialog.region')}>
                     <Input
                       value={values.region}
                       onValueChange={(region) => {
@@ -228,20 +226,20 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
                 </div>
 
                 <Field
-                  label={say('screens.adminArea.bucketDialog.folderInTheBucket')}
-                  description={say('screens.adminArea.bucketDialog.leaveEmptyForTheWholeBucket')}
+                  label={t('screens.adminArea.bucketDialog.folderInTheBucket')}
+                  description={t('screens.adminArea.bucketDialog.leaveEmptyForTheWholeBucket')}
                 >
                   <Input
                     value={values.prefix}
                     onValueChange={(prefix) => {
                       change({ prefix });
                     }}
-                    placeholder={say('screens.adminArea.bucketDialog.media')}
+                    placeholder={t('screens.adminArea.bucketDialog.media')}
                   />
                 </Field>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <Field label={say('screens.adminArea.bucketDialog.accessKeyId')}>
+                  <Field label={t('screens.adminArea.bucketDialog.accessKeyId')}>
                     <Input
                       value={values.accessKeyId}
                       onValueChange={(accessKeyId) => {
@@ -253,10 +251,10 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
                   </Field>
 
                   <Field
-                    label={say('screens.adminArea.bucketDialog.secretAccessKey')}
+                    label={t('screens.adminArea.bucketDialog.secretAccessKey')}
                     {...(bucket === null
                       ? {}
-                      : { description: say('screens.adminArea.indexerDialog.aKeyIsKeptTypeA') })}
+                      : { description: t('screens.adminArea.indexerDialog.aKeyIsKeptTypeA') })}
                   >
                     <Input
                       type="password"
@@ -274,8 +272,8 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
             {folders === null ? null : (
               <p role="status" className="text-sm text-muted">
                 {folders.length === 0
-                  ? say('screens.adminArea.bucketDialog.reachedItIsEmpty')
-                  : say('screens.adminArea.bucketDialog.reachedItHoldsFolders', {
+                  ? t('screens.adminArea.bucketDialog.reachedItIsEmpty')
+                  : t('screens.adminArea.bucketDialog.reachedItHoldsFolders', {
                       folders: folders.join(', '),
                     })}
               </p>
@@ -285,9 +283,9 @@ const BucketDialog = ({ isOpen, bucket, onClose, onSaved }: BucketDialogProps) =
 
         <DialogFooter
           note={problem ?? undefined}
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
-            label: bucket === null ? say('common.add') : say('common.save'),
+            label: bucket === null ? t('common.add') : t('common.save'),
             submit: true,
             loading: isSaving,
             disabled: !isComplete || isTrying,

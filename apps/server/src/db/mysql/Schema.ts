@@ -25,7 +25,7 @@ import {
   varchar,
 } from 'drizzle-orm/mysql-core';
 import type { AnyMySqlColumn } from 'drizzle-orm/mysql-core';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
@@ -625,7 +625,7 @@ const preparedDownload = mysqlTable(
     bytesPerSecond: bigint('bytesPerSecond', { mode: 'number' }),
     secondsLeft: int('secondsLeft'),
     sizeBytes: bigint('sizeBytes', { mode: 'number' }),
-    failure: jsonColumn('failure').$type<Said>(),
+    failure: jsonColumn('failure').$type<Message>(),
     askedFromClientId: mediumtext('askedFromClientId'),
     askedAt: momentNow('askedAt').notNull(),
     readyAt: moment('readyAt'),
@@ -769,7 +769,7 @@ const jobRun = mysqlTable(
     startedAt: moment('startedAt'),
     finishedAt: moment('finishedAt'),
     progress: jsonColumn('progress'),
-    errorMessage: jsonColumn('errorMessage').$type<Said>(),
+    errorMessage: jsonColumn('errorMessage').$type<Message>(),
     createdAt: momentNow('createdAt').notNull(),
   },
   (table) => [
@@ -786,7 +786,7 @@ const jobRunIssue = mysqlTable(
       .notNull()
       .references(() => jobRun.id, { onDelete: 'cascade' }),
     path: mediumtext('path').notNull(),
-    reason: jsonColumn('reason').$type<Said>().notNull(),
+    reason: jsonColumn('reason').$type<Message>().notNull(),
     atMs: bigint('atMs', { mode: 'number' }).notNull(),
   },
   (table) => [index('job_run_issue_run_idx').on(table.jobRunId)],
@@ -1369,7 +1369,7 @@ const reencodeRequest = mysqlTable(
     producedBytes: bigint('producedBytes', { mode: 'number' }),
     progress: int('progress').notNull().default(0),
     bytesPerSecond: bigint('bytesPerSecond', { mode: 'number' }),
-    failure: jsonColumn('failure').$type<Said>(),
+    failure: jsonColumn('failure').$type<Message>(),
     askedBy: mediumtext('askedBy'),
     askedAt: momentNow('askedAt').notNull(),
     startedAt: moment('startedAt'),
@@ -1404,7 +1404,7 @@ const preTranscodeRefusal = mysqlTable(
       .references(() => mediaItem.id, { onDelete: 'cascade' }),
     target: varchar('target', { length: 191 }).notNull(),
     code: varchar('code', { length: 64 }).notNull(),
-    detail: jsonColumn('detail').$type<Said>().notNull(),
+    detail: jsonColumn('detail').$type<Message>().notNull(),
     refusedAt: momentNow('refusedAt').notNull(),
   },
   (table) => [primaryKey({ columns: [table.mediaItemId, table.target] })],
@@ -2175,8 +2175,8 @@ const notification = mysqlTable(
       .references(() => user.id, { onDelete: 'cascade' }),
     profileId: identifier('profileId').references(() => viewerProfile.id, { onDelete: 'cascade' }),
     event: mediumtext('event').notNull(),
-    title: jsonColumn('title').$type<Said>().notNull(),
-    body: jsonColumn('body').$type<Said>().notNull(),
+    title: jsonColumn('title').$type<Message>().notNull(),
+    body: jsonColumn('body').$type<Message>().notNull(),
     link: mediumtext('link'),
     picture: jsonColumn('picture').$type<NotificationPicture>(),
     createdAt: momentNow('createdAt').notNull(),
@@ -2327,7 +2327,7 @@ const pluginInstallation = mysqlTable('plugin_installation', {
   installedBy: identifier('installedBy').references(() => user.id, { onDelete: 'set null' }),
   installedAt: momentNow('installedAt').notNull(),
   updatedAt: momentNow('updatedAt').notNull(),
-  problem: jsonColumn('problem').$type<Said>(),
+  problem: jsonColumn('problem').$type<Message>(),
 });
 
 const pluginStorage = mysqlTable(
@@ -2553,7 +2553,7 @@ const emailSend = mysqlTable(
     recipient: mediumtext('recipient').notNull(),
     idempotencyKey: varchar('idempotencyKey', { length: 255 }).notNull().unique(),
     state: varchar('state', { length: 16 }).notNull(),
-    failure: jsonColumn('failure').$type<Said>(),
+    failure: jsonColumn('failure').$type<Message>(),
     createdAt: momentNow('createdAt').notNull(),
   },
   (table) => [
@@ -2597,7 +2597,7 @@ const importRun = mysqlTable(
       .$defaultFn(() => ({})),
     cursor: jsonColumn('cursor'),
     report: jsonColumn('report'),
-    failure: jsonColumn('failure').$type<Said>(),
+    failure: jsonColumn('failure').$type<Message>(),
     jobId: identifier('jobId'),
     createdAt: momentNow('createdAt').notNull(),
     startedAt: moment('startedAt'),
@@ -2657,7 +2657,7 @@ const liveSource = mysqlTable('live_source', {
   playlist: longtext('playlist'),
   channelCount: int('channelCount').notNull().default(0),
   refreshedAt: moment('refreshedAt'),
-  problem: jsonColumn('problem').$type<Said>(),
+  problem: jsonColumn('problem').$type<Message>(),
   xtream: jsonColumn('xtream').$type<XtreamSettings>(),
   createdAt: momentNow('createdAt').notNull(),
 });

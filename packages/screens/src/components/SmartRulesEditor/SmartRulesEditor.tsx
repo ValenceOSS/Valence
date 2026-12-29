@@ -23,7 +23,7 @@ import { SmartRuleRow } from './components/SmartRuleRow/SmartRuleRow';
 import type { SongOrder, TitleOrder } from '@ValenceContracts/schemas/SmartRules';
 import type { SmartRuleKind } from '@ValenceClient/smart/SmartDraft';
 import type { SmartRulesEditorProps } from './SmartRulesEditor.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SONG_RULE_KINDS = [
   'liked',
@@ -56,17 +56,17 @@ const TITLE_RULE_KINDS = [
 const nameSongOrder = (order: SongOrder): string => {
   switch (order) {
     case 'random':
-      return say('screens.smartRules.shuffledNewEachDay');
+      return t('screens.smartRules.shuffledNewEachDay');
     case 'mostPlayed':
-      return say('screens.smartRules.mostPlayedFirst');
+      return t('screens.smartRules.mostPlayedFirst');
     case 'lastPlayed':
-      return say('screens.smartRules.playedMostRecentlyFirst');
+      return t('screens.smartRules.playedMostRecentlyFirst');
     case 'added':
-      return say('screens.smartRules.addedMostRecentlyFirst');
+      return t('screens.smartRules.addedMostRecentlyFirst');
     case 'released':
-      return say('screens.smartRules.releasedMostRecentlyFirst');
+      return t('screens.smartRules.releasedMostRecentlyFirst');
     case 'title':
-      return say('screens.smartRules.byTitle');
+      return t('screens.smartRules.byTitle');
   }
 };
 
@@ -79,17 +79,17 @@ const nameSongOrder = (order: SongOrder): string => {
 const nameTitleOrder = (order: TitleOrder): string => {
   switch (order) {
     case 'random':
-      return say('screens.smartRules.shuffledNewEachDay');
+      return t('screens.smartRules.shuffledNewEachDay');
     case 'added':
-      return say('screens.smartRules.addedMostRecentlyFirst');
+      return t('screens.smartRules.addedMostRecentlyFirst');
     case 'released':
-      return say('screens.smartRules.releasedMostRecentlyFirst');
+      return t('screens.smartRules.releasedMostRecentlyFirst');
     case 'title':
-      return say('screens.smartRules.byTitle');
+      return t('screens.smartRules.byTitle');
     case 'rating':
-      return say('screens.smartRules.bestRatedFirst');
+      return t('screens.smartRules.bestRatedFirst');
     case 'yourStars':
-      return say('screens.smartRules.mostStarsFirst');
+      return t('screens.smartRules.mostStarsFirst');
   }
 };
 
@@ -148,9 +148,9 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
         <List>
           {children}
           {isSongs ? null : (
-            <ListRow title={say('common.holds')}>
+            <ListRow title={t('common.holds')}>
               <ToggleGroup
-                label={say('common.holds')}
+                label={t('common.holds')}
                 size="sm"
                 value={draft.holds}
                 onValueChange={(next) => {
@@ -159,8 +159,8 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
                   }
                 }}
               >
-                <Toggle value="films">{say('common.films')}</Toggle>
-                <Toggle value="series">{say('common.shows')}</Toggle>
+                <Toggle value="films">{t('common.films')}</Toggle>
+                <Toggle value="series">{t('common.shows')}</Toggle>
               </ToggleGroup>
             </ListRow>
           )}
@@ -169,17 +169,17 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
 
       <section className="flex flex-col gap-2.5">
         <h3 className="text-sm font-medium text-text" aria-hidden="true">
-          {say('screens.adminArea.downloadsPanel.rules')}
+          {t('screens.adminArea.downloadsPanel.rules')}
         </h3>
 
         <EditableList
-          label={say('screens.adminArea.downloadsPanel.rules')}
-          addLabel={say('screens.smartRules.addARule')}
+          label={t('screens.adminArea.downloadsPanel.rules')}
+          addLabel={t('screens.smartRules.addARule')}
           onAdd={add}
           empty={
             isSongs
-              ? say('screens.smartRules.withNoRulesSongs')
-              : say('screens.smartRules.withNoRulesTitles')
+              ? t('screens.smartRules.withNoRulesSongs')
+              : t('screens.smartRules.withNoRulesTitles')
           }
         >
           {draft.rules.map((rule) => {
@@ -194,10 +194,10 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
                 libraries={videoLibraries}
                 note={
                   !isSongs && rule.kind === 'runtime' && draft.holds === 'series'
-                    ? say('screens.smartRules.onlyFilmsHaveARuntime')
+                    ? t('screens.smartRules.onlyFilmsHaveARuntime')
                     : null
                 }
-                problem={isChecked && !isComplete ? say('screens.smartRules.finishThisRule') : null}
+                problem={isChecked && !isComplete ? t('screens.smartRules.finishThisRule') : null}
                 onChange={(next) => {
                   onChange({
                     ...draft,
@@ -217,10 +217,10 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
       </section>
 
       <List>
-        <ListRow title={say('common.order')}>
+        <ListRow title={t('common.order')}>
           <Select
             size="sm"
-            aria-label={say('common.order')}
+            aria-label={t('common.order')}
             value={draft.order}
             onValueChange={(next) => {
               if (next !== null) {
@@ -244,12 +244,12 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
         </ListRow>
 
         <ListRow
-          title={say('screens.smartRules.limit')}
+          title={t('screens.smartRules.limit')}
           {...(isLimitWrong
             ? {
                 description: (
                   <span role="alert" className="text-error">
-                    {say('screens.smartRules.aWholeNumberUpTo', {
+                    {t('screens.smartRules.aWholeNumberUpTo', {
                       most: MOST_SMART_ENTRIES.toLocaleString(),
                     })}
                   </span>
@@ -260,9 +260,9 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
           <Input
             size="sm"
             inputMode="numeric"
-            aria-label={say('screens.smartRules.limit')}
+            aria-label={t('screens.smartRules.limit')}
             aria-invalid={isLimitWrong}
-            placeholder={say('common.noLimit')}
+            placeholder={t('common.noLimit')}
             value={draft.limit}
             onValueChange={(next) => {
               onChange({ ...draft, limit: next });

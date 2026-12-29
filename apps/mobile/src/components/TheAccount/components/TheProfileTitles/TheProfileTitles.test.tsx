@@ -7,7 +7,7 @@ import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
 import { fetchItemsAcross, fetchLibraries } from '@ValenceClient/library/fetchLibrary';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { TheProfileTitles } from './TheProfileTitles';
 
 jest.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: jest.fn() }));
@@ -52,7 +52,7 @@ const EPISODE = aMediaSummary({
   seriesTitle: 'A crime drama',
 });
 
-const FIND = say('common.findATitle');
+const FIND = t('common.findATitle');
 
 beforeEach(() => {
   jest.mocked(changeProfiles).mockReset().mockResolvedValue(null);
@@ -106,7 +106,7 @@ describe('TheProfileTitles', () => {
     });
 
     expect(await drawn.findByText('A crime drama')).toBeTruthy();
-    expect(drawn.getByText(say('common.wholeSeries'))).toBeTruthy();
+    expect(drawn.getByText(t('common.wholeSeries'))).toBeTruthy();
     expect(drawn.queryByText('Arrival')).toBeNull();
   });
 
@@ -117,7 +117,7 @@ describe('TheProfileTitles', () => {
 
     expect(
       await drawn.findByText(
-        say('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Mia' }),
+        t('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Mia' }),
       ),
     ).toBeTruthy();
   });
@@ -129,7 +129,7 @@ describe('TheProfileTitles', () => {
 
     expect(
       await drawn.findByText(
-        say('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Mia' }),
+        t('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Mia' }),
       ),
     ).toBeTruthy();
   });
@@ -143,7 +143,7 @@ describe('TheProfileTitles', () => {
 
     expect(
       await drawn.findByText(
-        say('screens.householdProfiles.namesTitlesCouldNotBeRead', { name: 'Mia' }),
+        t('screens.householdProfiles.namesTitlesCouldNotBeRead', { name: 'Mia' }),
       ),
     ).toBeTruthy();
   });
@@ -164,7 +164,7 @@ describe('TheProfileTitles', () => {
     });
 
     await fireEvent(
-      await drawn.findByLabelText(say('common.forgetName', { name: 'A crime drama' })),
+      await drawn.findByLabelText(t('common.forgetName', { name: 'A crime drama' })),
       'accessibilityAction',
       { nativeEvent: { actionName: 'remove' } },
     );
@@ -186,21 +186,19 @@ describe('TheProfileTitles', () => {
 
     expect(
       await drawn.findByRole('button', {
-        name: say('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
+        name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
       }),
     ).toBeTruthy();
     expect(
       drawn.getByText(
-        [say('core.ageRating.rated', { rating: 'PG-13' }), `${FILM.year ?? ''}`].join(' · '),
+        [t('core.ageRating.rated', { rating: 'PG-13' }), `${FILM.year ?? ''}`].join(' · '),
       ),
     ).toBeTruthy();
     expect(
       drawn.getByText(
-        [
-          say('common.wholeSeries'),
-          say('screens.adminArea.contentRatingField.noRating'),
-          '2019',
-        ].join(' · '),
+        [t('common.wholeSeries'), t('screens.adminArea.contentRatingField.noRating'), '2019'].join(
+          ' · ',
+        ),
       ),
     ).toBeTruthy();
     expect(fetchItemsAcross).toHaveBeenCalledWith(
@@ -218,7 +216,7 @@ describe('TheProfileTitles', () => {
     await fireEvent.changeText(drawn.getByLabelText(FIND), 'ar');
     await userEvent.press(
       await drawn.findByRole('button', {
-        name: say('screens.adminArea.linkedServersPanel.blockName', { name: 'A crime drama' }),
+        name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'A crime drama' }),
       }),
     );
 
@@ -242,7 +240,7 @@ describe('TheProfileTitles', () => {
     await fireEvent.changeText(drawn.getByLabelText(FIND), 'ar');
     await userEvent.press(
       await drawn.findByRole('button', {
-        name: say('screens.householdProfiles.allowTitle', { title: 'Arrival' }),
+        name: t('screens.householdProfiles.allowTitle', { title: 'Arrival' }),
       }),
     );
 
@@ -274,12 +272,12 @@ describe('TheProfileTitles', () => {
 
     expect(
       await drawn.findByRole('button', {
-        name: say('screens.householdProfiles.allowTitle', { title: 'A crime drama' }),
+        name: t('screens.householdProfiles.allowTitle', { title: 'A crime drama' }),
       }),
     ).toBeTruthy();
     expect(
       drawn.queryByRole('button', {
-        name: say('screens.householdProfiles.allowTitle', { title: 'Arrival' }),
+        name: t('screens.householdProfiles.allowTitle', { title: 'Arrival' }),
       }),
     ).toBeNull();
   });
@@ -293,7 +291,7 @@ describe('TheProfileTitles', () => {
 
     await fireEvent.changeText(drawn.getByLabelText(FIND), 'zz');
 
-    expect(await drawn.findByText(say('common.nothingMatchesThat'))).toBeTruthy();
+    expect(await drawn.findByText(t('common.nothingMatchesThat'))).toBeTruthy();
   });
 
   it('says why a title was refused, and keeps the search', async () => {
@@ -306,7 +304,7 @@ describe('TheProfileTitles', () => {
     await fireEvent.changeText(drawn.getByLabelText(FIND), 'ar');
     await userEvent.press(
       await drawn.findByRole('button', {
-        name: say('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
+        name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
       }),
     );
 

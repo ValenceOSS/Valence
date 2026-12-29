@@ -4,7 +4,7 @@ import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import { AServerHeading } from '@ValenceMobile/components/AServerHeading/AServerHeading';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ALibrariesByServerProps } from './ALibrariesByServer.types';
 
 /**
@@ -37,7 +37,7 @@ const ALibrariesByServer = <
         <>
           <AServerHeading
             serverId={null}
-            name={say('common.thisServer')}
+            name={t('common.thisServer')}
             colour={here.data?.colour ?? colours.textMuted}
             pictureAt={here.data?.pictureAt ?? null}
           />
@@ -57,7 +57,7 @@ const ALibrariesByServer = <
               name={
                 face?.name ??
                 (first === undefined ? null : originOf(first.id)?.name) ??
-                say('screens.adminArea.linkedServersPanel.linkedServer')
+                t('screens.adminArea.linkedServersPanel.linkedServer')
               }
               colour={face?.colour ?? colours.textMuted}
               pictureAt={face?.pictureAt ?? null}

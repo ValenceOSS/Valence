@@ -2,8 +2,7 @@ import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
 import type { HistorySummary } from '@ValenceContracts/schemas/HistorySummary';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const SECONDS_IN_AN_HOUR = 3600;
 
@@ -62,11 +61,11 @@ const statisticsOf = (summary: HistorySummary, kinds: ReadonlySet<LibraryKind>):
       ? [
           {
             id: 'watching' as const,
-            title: say('common.filmsAndShows'),
+            title: t('common.filmsAndShows'),
             line: lineOf([
-              [watching.filmsFinished, (count) => sayCount('common.count.films', count)],
-              [watching.episodesFinished, (count) => sayCount('common.count.episodes', count)],
-              [watching.showsWatched, (count) => sayCount('common.count.shows', count)],
+              [watching.filmsFinished, (count) => t('common.count.films', { count })],
+              [watching.episodesFinished, (count) => t('common.count.episodes', { count })],
+              [watching.showsWatched, (count) => t('common.count.shows', { count })],
             ]),
             time: timeOf(watching.secondsWatched),
           },
@@ -76,8 +75,8 @@ const statisticsOf = (summary: HistorySummary, kinds: ReadonlySet<LibraryKind>):
       ? [
           {
             id: 'music' as const,
-            title: say('common.music'),
-            line: lineOf([[music.plays, (count) => sayCount('common.count.plays', count)]]),
+            title: t('common.music'),
+            line: lineOf([[music.plays, (count) => t('common.count.plays', { count })]]),
             time: timeOf(music.secondsListened),
           },
         ]
@@ -86,13 +85,13 @@ const statisticsOf = (summary: HistorySummary, kinds: ReadonlySet<LibraryKind>):
       ? [
           {
             id: 'books' as const,
-            title: say('common.books'),
+            title: t('common.books'),
             line: lineOf([
-              [booksRead, (count) => sayCount('screens.accountArea.count.booksRead', count)],
-              [booksOnTheGo, (count) => sayCount('screens.accountArea.count.booksOnTheGo', count)],
+              [booksRead, (count) => t('screens.accountArea.count.booksRead', { count })],
+              [booksOnTheGo, (count) => t('screens.accountArea.count.booksOnTheGo', { count })],
               [
                 audiobooksHeard,
-                (count) => sayCount('screens.accountArea.count.audiobooksHeard', count),
+                (count) => t('screens.accountArea.count.audiobooksHeard', { count }),
               ],
             ]),
             time: timeOf(secondsHeard),

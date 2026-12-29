@@ -4,12 +4,12 @@ import { fetchBookDetails } from '@ValenceClient/books/fetchBookDetails';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ABookAbout } from './ABookAbout';
 
 jest.mock('@ValenceClient/books/fetchBookDetails', () => ({ fetchBookDetails: jest.fn() }));
 
-const RATED = say('screens.bookDialog.ratingOutOfFive', { rating: '4.5' });
+const RATED = t('screens.bookDialog.ratingOutOfFive', { rating: '4.5' });
 
 beforeEach(() => {
   installPlatform(aFakePlatform());
@@ -40,7 +40,7 @@ describe('ABookAbout', () => {
     );
 
     expect(await drawn.findByText(RATED)).toBeTruthy();
-    expect(drawn.getByText(say('screens.bookDialog.fromAudible'))).toBeTruthy();
+    expect(drawn.getByText(t('screens.bookDialog.fromAudible'))).toBeTruthy();
   });
 
   it('draws somebody’s own stars beside what everybody else gave it', async () => {
@@ -73,7 +73,7 @@ describe('ABookAbout', () => {
     );
 
     expect(
-      await drawn.findByText(say('screens.bookDialog.nothingIsWrittenAboutThisBook')),
+      await drawn.findByText(t('screens.bookDialog.nothingIsWrittenAboutThisBook')),
     ).toBeTruthy();
     expect(drawn.queryByText(RATED)).toBeNull();
     expect(drawn.getByText('Own stars')).toBeTruthy();

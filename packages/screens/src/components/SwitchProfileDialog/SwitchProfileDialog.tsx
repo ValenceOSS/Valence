@@ -18,7 +18,7 @@ import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
 import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { SwitchProfileDialogProps } from './SwitchProfileDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Asking = { kind: 'pin' } | { kind: 'newPin' | 'password'; why: string | null };
 
@@ -72,16 +72,16 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
 
   const isNew = asking.kind !== 'pin';
   const asksThePassword = asking.kind === 'password' && !hasThePassword;
-  const title = say('screens.appShell.switchToName', { name: profile.name });
+  const title = t('screens.appShell.switchToName', { name: profile.name });
   const detail =
     asking.kind === 'pin' || (asking.kind === 'password' && hasThePassword)
       ? undefined
       : (asking.why ??
         (asking.kind === 'password'
-          ? say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })
+          ? t('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })
           : undefined));
   const shown =
-    problem ?? (choosing.isMismatched ? say('screens.whoIsWatching.thosePinsDoNotMatch') : null);
+    problem ?? (choosing.isMismatched ? t('screens.whoIsWatching.thosePinsDoNotMatch') : null);
 
   /**
    * Checks the PIN or password first, letting go of what the current profile was doing only once
@@ -133,7 +133,7 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
         }
         break;
       case 'needsPin':
-        setProblem(choice.reason ?? say('error.profiles.thatPinIsWrong'));
+        setProblem(choice.reason ?? t('error.profiles.thatPinIsWrong'));
         setWrongs((made) => made + 1);
         break;
       case 'waiting':
@@ -201,7 +201,7 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
           }}
         >
           <DialogContent>
-            <Field label={say('common.password')} {...(problem === null ? {} : { error: problem })}>
+            <Field label={t('common.password')} {...(problem === null ? {} : { error: problem })}>
               <Input
                 type="password"
                 value={password}
@@ -216,9 +216,9 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+            dismiss={{ label: t('common.cancel'), onChoose: onClose }}
             confirm={{
-              label: say('common.continue'),
+              label: t('common.continue'),
               submit: true,
               disabled: password === '',
               loading: isAsking,
@@ -231,10 +231,10 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
             <PinField
               label={
                 !isNew
-                  ? say('screens.whoIsWatching.pin')
+                  ? t('screens.whoIsWatching.pin')
                   : choosing.isAgain
-                    ? say('screens.whoIsWatching.typeThePinAgain')
-                    : say('screens.whoIsWatching.newPin')
+                    ? t('screens.whoIsWatching.typeThePinAgain')
+                    : t('screens.whoIsWatching.newPin')
               }
               length={PIN_DIGITS}
               choosing={isNew}
@@ -259,11 +259,11 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
               wrongs={wrongs + choosing.misses}
               disabled={isAsking}
               autoFocus
-              deleteLabel={say('common.delete')}
+              deleteLabel={t('common.delete')}
             />
           </DialogContent>
 
-          <DialogFooter dismiss={{ label: say('common.cancel'), onChoose: onClose }} />
+          <DialogFooter dismiss={{ label: t('common.cancel'), onChoose: onClose }} />
         </>
       )}
     </Dialog>

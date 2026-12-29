@@ -1,5 +1,5 @@
 import type { TitleField, TitleSubjectKind } from '@ValenceContracts/schemas/TitleEdit';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Names a field of a title's metadata the way the title page labels it, which for a date depends
@@ -12,65 +12,65 @@ import { say } from '@ValenceI18n/say';
 const labelOfField = (field: TitleField, kind: TitleSubjectKind): string => {
   switch (field) {
     case 'title':
-      return kind === 'season' ? say('common.name') : say('common.title');
+      return kind === 'season' ? t('common.name') : t('common.title');
     case 'sortTitle':
-      return say('screens.adminArea.titleDetails.sortTitle');
+      return t('screens.adminArea.titleDetails.sortTitle');
     case 'originalTitle':
-      return say('screens.adminArea.titleDetails.originalTitle');
+      return t('screens.adminArea.titleDetails.originalTitle');
     case 'tagline':
-      return say('screens.adminArea.titleDetails.tagline');
+      return t('screens.adminArea.titleDetails.tagline');
     case 'overview':
-      return say('screens.adminArea.adminSections.overview');
+      return t('screens.adminArea.adminSections.overview');
     case 'addedAt':
-      return say('screens.adminArea.titleDetails.dateAdded');
+      return t('screens.adminArea.titleDetails.dateAdded');
     case 'releaseDate':
       return kind === 'film'
-        ? say('common.releaseDate')
+        ? t('common.releaseDate')
         : kind === 'show'
-          ? say('screens.adminArea.titleDetails.firstAired')
-          : say('screens.adminArea.titleDetails.airDate');
+          ? t('screens.adminArea.titleDetails.firstAired')
+          : t('screens.adminArea.titleDetails.airDate');
     case 'status':
-      return say('common.status');
+      return t('common.status');
     case 'genres':
-      return say('common.genres');
+      return t('common.genres');
     case 'tags':
-      return say('screens.adminArea.titleDetails.tags');
+      return t('screens.adminArea.titleDetails.tags');
     case 'studios':
-      return say('screens.requestsPage.studiosRail.studios');
+      return t('screens.requestsPage.studiosRail.studios');
     case 'networks':
-      return say('screens.adminArea.titleDetails.networks');
+      return t('screens.adminArea.titleDetails.networks');
     case 'certifications':
-      return say('screens.adminArea.titleDetails.contentRating');
+      return t('screens.adminArea.titleDetails.contentRating');
     case 'rating':
-      return say('common.rating');
+      return t('common.rating');
     case 'rottenTomatoes':
-      return say('client.library.describeTitleDetails.rottenTomatoes');
+      return t('client.library.describeTitleDetails.rottenTomatoes');
     case 'imdbId':
-      return say('screens.adminArea.titleDetails.imdb');
+      return t('screens.adminArea.titleDetails.imdb');
     case 'anilistId':
-      return say('screens.adminArea.titleDetails.aniList');
+      return t('screens.adminArea.titleDetails.aniList');
     case 'malId':
-      return say('screens.adminArea.titleDetails.myAnimeList');
+      return t('screens.adminArea.titleDetails.myAnimeList');
     case 'tvdbId':
-      return say('screens.adminArea.titleDetails.tvdb');
+      return t('screens.adminArea.titleDetails.tvdb');
     case 'trailer':
-      return say('common.trailer');
+      return t('common.trailer');
     case 'cast':
-      return say('common.cast');
+      return t('common.cast');
     case 'guestStars':
-      return say('screens.adminArea.titleDetails.guestStars');
+      return t('screens.adminArea.titleDetails.guestStars');
     case 'originalLanguage':
-      return say('screens.adminArea.titleDetails.originalLanguage');
+      return t('screens.adminArea.titleDetails.originalLanguage');
     case 'countries':
-      return say('screens.adminArea.titleDetails.countries');
+      return t('screens.adminArea.titleDetails.countries');
     case 'creators':
-      return say('screens.adminArea.titleDetails.createdBy');
+      return t('screens.adminArea.titleDetails.createdBy');
     case 'directors':
-      return say('screens.adminArea.titleDetails.directedBy');
+      return t('screens.adminArea.titleDetails.directedBy');
     case 'writers':
-      return say('screens.adminArea.titleDetails.writtenBy');
+      return t('screens.adminArea.titleDetails.writtenBy');
     case 'note':
-      return say('screens.adminArea.titleDetails.note');
+      return t('screens.adminArea.titleDetails.note');
   }
 };
 

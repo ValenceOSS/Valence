@@ -17,21 +17,21 @@ import { TheSearchBox } from '@ValenceMobile/components/TheSearch/components/The
 import { TheBookResults } from '@ValenceMobile/components/TheSearch/components/TheBookResults/TheBookResults';
 import { TheMusicResults } from '@ValenceMobile/components/TheSearch/components/TheMusicResults/TheMusicResults';
 import type { TheSearchProps } from './TheSearch.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const KINDS = [
-  { id: 'everything', label: say('common.everything') },
-  { id: 'films', label: say('common.films') },
-  { id: 'shows', label: say('common.shows') },
+  { id: 'everything', label: t('common.everything') },
+  { id: 'films', label: t('common.films') },
+  { id: 'shows', label: t('common.shows') },
 ] as const;
 
-const MUSIC = { id: 'music', label: say('common.music') } as const;
+const MUSIC = { id: 'music', label: t('common.music') } as const;
 
-const BOOKS = { id: 'books', label: say('common.books') } as const;
+const BOOKS = { id: 'books', label: t('common.books') } as const;
 
 const SIDES = [
-  { id: 'discover', label: say('common.discover') },
-  { id: 'asked', label: say('common.requested') },
+  { id: 'discover', label: t('common.discover') },
+  { id: 'asked', label: t('common.requested') },
 ] as const;
 
 /**
@@ -111,11 +111,11 @@ const TheSearch = ({
 
       {isTypedAbove ? null : (
         <>
-          <Words size="title">{say('common.search')}</Words>
+          <Words size="title">{t('common.search')}</Words>
 
           <TheSearchBox
             placeholder={[
-              say('common.filmsProgrammesPeople'),
+              t('common.filmsProgrammesPeople'),
               ...(hasMusic ? ['music'] : []),
               ...(hasBooks ? ['books'] : []),
             ].join(', ')}
@@ -126,11 +126,11 @@ const TheSearch = ({
 
       {searchingFor === '' ? (
         onAsk === null ? (
-          <Words tone="muted">{say('phone.theSearch.everythingInEveryLibrary')}</Words>
+          <Words tone="muted">{t('phone.theSearch.everythingInEveryLibrary')}</Words>
         ) : (
           <>
             <SegmentedRow
-              label={say('common.whatToShow')}
+              label={t('common.whatToShow')}
               items={SIDES}
               value={side}
               onSelect={onSide}
@@ -155,7 +155,7 @@ const TheSearch = ({
       ) : (
         <>
           <SegmentedRow
-            label={say('common.whatToLookFor')}
+            label={t('common.whatToLookFor')}
             fills
             items={[...KINDS, ...(hasMusic ? [MUSIC] : []), ...(hasBooks ? [BOOKS] : [])]}
             value={kind}

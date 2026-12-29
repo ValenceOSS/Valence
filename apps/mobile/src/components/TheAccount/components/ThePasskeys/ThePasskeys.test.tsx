@@ -2,7 +2,7 @@ import { act, render, userEvent } from '@testing-library/react-native';
 import { Alert } from 'react-native';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { deletePasskey, listPasskeys, renamePasskey } from '@ValenceClient/session/auth';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ThePasskeys } from './ThePasskeys';
 
 jest.mock('@ValenceClient/session/auth', () => ({
@@ -30,7 +30,7 @@ describe('ThePasskeys', () => {
     const drawn = await render(<ThePasskeys />, { wrapper: CacheScope });
 
     expect(
-      await drawn.findByText(say('phone.theAccount.theSecurity.noPasskeysYetAddOneFrom')),
+      await drawn.findByText(t('phone.theAccount.theSecurity.noPasskeysYetAddOneFrom')),
     ).toBeTruthy();
   });
 
@@ -39,7 +39,7 @@ describe('ThePasskeys', () => {
     const drawn = await render(<ThePasskeys />, { wrapper: CacheScope });
 
     expect(await drawn.findByText('My phone')).toBeTruthy();
-    expect(drawn.getByText(say('phone.theAccount.theSecurity.aPasskey'))).toBeTruthy();
+    expect(drawn.getByText(t('phone.theAccount.theSecurity.aPasskey'))).toBeTruthy();
   });
 
   it('renames a passkey to what was typed', async () => {
@@ -47,7 +47,7 @@ describe('ThePasskeys', () => {
     const drawn = await render(<ThePasskeys />, { wrapper: CacheScope });
 
     await userEvent.press(
-      await drawn.findByRole('button', { name: say('common.renameName', { name: 'My phone' }) }),
+      await drawn.findByRole('button', { name: t('common.renameName', { name: 'My phone' }) }),
     );
     const told = asking.mock.calls.at(-1)?.[2];
 
@@ -65,7 +65,7 @@ describe('ThePasskeys', () => {
     const drawn = await render(<ThePasskeys />, { wrapper: CacheScope });
 
     await userEvent.press(
-      await drawn.findByRole('button', { name: say('common.renameName', { name: 'My phone' }) }),
+      await drawn.findByRole('button', { name: t('common.renameName', { name: 'My phone' }) }),
     );
     const told = asking.mock.calls.at(-1)?.[2];
 
@@ -83,7 +83,7 @@ describe('ThePasskeys', () => {
     const drawn = await render(<ThePasskeys />, { wrapper: CacheScope });
 
     await userEvent.press(
-      await drawn.findByRole('button', { name: say('common.forgetName', { name: 'My phone' }) }),
+      await drawn.findByRole('button', { name: t('common.forgetName', { name: 'My phone' }) }),
     );
 
     expect(deletePasskey).not.toHaveBeenCalled();

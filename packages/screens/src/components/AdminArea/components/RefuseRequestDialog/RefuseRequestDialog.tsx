@@ -13,8 +13,7 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { refuseMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
 import type { RefuseRequestDialogProps } from './RefuseRequestDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Refuses a request, with a reason for whoever asked where there is one worth giving. Several
@@ -36,10 +35,10 @@ const RefuseRequestDialog = ({
 }: RefuseRequestDialogProps) => {
   const isMany = howMany > 1 && onRefuseMany !== undefined;
   const title = isMany
-    ? sayCount('screens.adminArea.refuseRequestDialog.refuseCountRequests', howMany)
+    ? t('screens.adminArea.refuseRequestDialog.refuseCountRequests', { count: howMany })
     : request === null
-      ? say('screens.adminArea.refuseRequestDialog.refuseThisRequest')
-      : say('screens.adminArea.refuseRequestDialog.refuseTitle', { title: request.title });
+      ? t('screens.adminArea.refuseRequestDialog.refuseThisRequest')
+      : t('screens.adminArea.refuseRequestDialog.refuseTitle', { title: request.title });
 
   const form = useZodForm(RefuseFormSchema, { reason: '' }, async (answers, { reset }) => {
     if (request === null) {
@@ -56,10 +55,10 @@ const RefuseRequestDialog = ({
     const { value, refusal } = await refuseMediaRequest(request.id, answers.reason);
 
     if (value === null) {
-      return refusal?.message ?? say('screens.adminArea.refuseRequestDialog.itCouldNotBeRefused');
+      return refusal?.message ?? t('screens.adminArea.refuseRequestDialog.itCouldNotBeRefused');
     }
 
-    worked(say('screens.adminArea.refuseRequestDialog.refusedTitle', { title: request.title }));
+    worked(t('screens.adminArea.refuseRequestDialog.refusedTitle', { title: request.title }));
     reset({ reason: '' });
     onRefused(value);
     onClose();
@@ -77,10 +76,10 @@ const RefuseRequestDialog = ({
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
+      <DialogHeader compact close closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {say('screens.adminArea.refuseRequestDialog.nothingIsFetchedForItIt')}
+          {t('screens.adminArea.refuseRequestDialog.nothingIsFetchedForItIt')}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -92,13 +91,13 @@ const RefuseRequestDialog = ({
       >
         <DialogContent>
           <Field
-            label={say('common.why')}
+            label={t('common.why')}
             description={
               isMany
-                ? say('screens.adminArea.refuseRequestDialog.shownToEverybodyWhoRequestedOne')
+                ? t('screens.adminArea.refuseRequestDialog.shownToEverybodyWhoRequestedOne')
                 : request === null
-                  ? say('screens.adminArea.refuseRequestDialog.shownToWhoeverAsked')
-                  : say('screens.adminArea.refuseRequestDialog.shownToName', {
+                  ? t('screens.adminArea.refuseRequestDialog.shownToWhoeverAsked')
+                  : t('screens.adminArea.refuseRequestDialog.shownToName', {
                       name: nameOfAskerFor(request.requestedBy, null),
                     })
             }
@@ -106,16 +105,16 @@ const RefuseRequestDialog = ({
           >
             <Input
               {...form.text('reason')}
-              placeholder={say('screens.adminArea.refuseRequestDialog.optional')}
+              placeholder={t('screens.adminArea.refuseRequestDialog.optional')}
             />
           </Field>
         </DialogContent>
 
         <DialogFooter
           note={form.problem ?? undefined}
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
-            label: say('common.refuse'),
+            label: t('common.refuse'),
             submit: true,
             loading: form.isSubmitting,
             destructive: true,

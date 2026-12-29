@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 
 const LIVE_SOURCE_KINDS = [
   'stream',
@@ -108,7 +108,7 @@ const LiveSourceSchema = z.object({
   hasPicture: z.boolean().default(false),
   channelCount: z.number().int().nonnegative(),
   refreshedAt: z.string().datetime().nullable(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   username: z.string().nullable().default(null),
   categoryIds: z.array(z.string()).nullable().default(null),
   account: XtreamAccountSchema.nullable().default(null),

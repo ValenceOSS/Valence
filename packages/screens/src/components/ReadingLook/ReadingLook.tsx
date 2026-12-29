@@ -11,7 +11,7 @@ import { READING_THEMES } from '@ValenceCore/tokens/READING_THEMES';
 import { nameReadingTheme } from '@ValenceClient/books/nameReadingTheme';
 import { READER_SERIF } from '@ValenceScreens/reading/READER_SERIF';
 import type { ReadingLookProps } from './ReadingLook.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How a book looks while it is read, as the phone lays it out: the words smaller or larger as a
@@ -43,7 +43,7 @@ const ReadingLook = ({
   return (
     <Popover
       align="end"
-      label={say('screens.readingLook.textAndPage')}
+      label={t('screens.readingLook.textAndPage')}
       open={isOpen}
       onOpenChange={show}
       padding="none"
@@ -53,7 +53,7 @@ const ReadingLook = ({
           variant="ghost"
           shape="pill"
           icon={isOpen ? TypeFilledIcon : TypeIcon}
-          label={say('screens.readingLook.textAndPage')}
+          label={t('screens.readingLook.textAndPage')}
         />
       }
     >
@@ -64,7 +64,7 @@ const ReadingLook = ({
               variant="ghost"
               morph={false}
               tooltip={false}
-              aria-label={say('phone.aReader.aReadingLook.smallerText')}
+              aria-label={t('phone.aReader.aReadingLook.smallerText')}
               disabled={onSmaller === null}
               onClick={() => {
                 onSmaller?.();
@@ -72,7 +72,7 @@ const ReadingLook = ({
               className="h-full flex-1 rounded-none text-sm"
             >
               <span style={{ fontFamily: READER_SERIF }}>
-                {say('phone.aReader.aReadingLook.letter')}
+                {t('phone.aReader.aReadingLook.letter')}
               </span>
             </Button>
             <span aria-hidden className="my-2.5 w-px bg-line" />
@@ -80,7 +80,7 @@ const ReadingLook = ({
               variant="ghost"
               morph={false}
               tooltip={false}
-              aria-label={say('phone.aReader.aReadingLook.largerText')}
+              aria-label={t('phone.aReader.aReadingLook.largerText')}
               disabled={onLarger === null}
               onClick={() => {
                 onLarger?.();
@@ -88,14 +88,14 @@ const ReadingLook = ({
               className="h-full flex-1 rounded-none text-xl"
             >
               <span style={{ fontFamily: READER_SERIF }}>
-                {say('phone.aReader.aReadingLook.letter')}
+                {t('phone.aReader.aReadingLook.letter')}
               </span>
             </Button>
           </div>
 
           <div className="flex flex-col gap-2.5">
             <span className="text-xs font-medium text-muted">
-              {say('phone.aReader.aReadingLook.themes')}
+              {t('phone.aReader.aReadingLook.themes')}
             </span>
 
             <div className="grid grid-cols-3 gap-2.5">
@@ -109,7 +109,7 @@ const ReadingLook = ({
                     variant="plain"
                     morph={false}
                     tooltip={false}
-                    aria-label={say('phone.aReader.aReadingLook.useNameTheme', {
+                    aria-label={t('phone.aReader.aReadingLook.useNameTheme', {
                       name: nameReadingTheme(id),
                     })}
                     pressed={isChosen}
@@ -132,7 +132,7 @@ const ReadingLook = ({
                         className={cn('text-2xl', look.isBold ? 'font-bold' : 'font-normal')}
                         style={{ fontFamily: READER_SERIF }}
                       >
-                        {say('phone.aReader.aReadingLook.sample')}
+                        {t('phone.aReader.aReadingLook.sample')}
                       </span>
 
                       {isChosen ? (

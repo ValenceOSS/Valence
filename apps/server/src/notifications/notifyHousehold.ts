@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import { sendWebPush } from './sendWebPush';
 import type {
   NotificationEvent,
@@ -9,15 +10,14 @@ import type { NotificationRecipient, NotificationStore } from './NotificationSto
 import type { VapidKeys, WebPushSender } from './sendWebPush';
 import type { PushDeliveries } from './createPushDeliveries';
 import type { PushRelay } from './createPushRelay';
-import { say } from '@ValenceI18n/say';
 import { isPublicWebAddress } from '@ValenceServer/live/isPublicWebAddress';
 import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
 
 type NotifyHouseholdOptions = {
   store: NotificationStore;
   event: NotificationEvent;
-  title: Said;
-  body: Said;
+  title: Message;
+  body: Message;
   link: string | null;
   picture?: NotificationPicture | null;
   vapid: VapidKeys | null;
@@ -151,7 +151,7 @@ const notifyHousehold = async ({
     onProblem?.(
       error instanceof Error
         ? error.message
-        : say('server.notifications.notifyHousehold.theHouseholdCouldNotBeTold'),
+        : t('server.notifications.notifyHousehold.theHouseholdCouldNotBeTold'),
     );
   }
 };

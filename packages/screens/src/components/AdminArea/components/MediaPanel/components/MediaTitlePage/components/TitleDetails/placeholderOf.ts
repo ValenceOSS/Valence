@@ -1,5 +1,5 @@
 import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What an empty field of a title shows before anything is entered: what to write there, or the kind
@@ -11,51 +11,51 @@ import { say } from '@ValenceI18n/say';
 const placeholderOf = (field: TitleField): string | undefined => {
   switch (field) {
     case 'title':
-      return say('screens.adminArea.titleDetails.placeholder.theNameItsShownUnder');
+      return t('screens.adminArea.titleDetails.placeholder.theNameItsShownUnder');
     case 'originalTitle':
-      return say('screens.adminArea.titleDetails.placeholder.theNameInItsOwnLanguage');
+      return t('screens.adminArea.titleDetails.placeholder.theNameInItsOwnLanguage');
     case 'tagline':
-      return say('screens.adminArea.titleDetails.placeholder.aShortLineUnderTheName');
+      return t('screens.adminArea.titleDetails.placeholder.aShortLineUnderTheName');
     case 'overview':
-      return say('screens.adminArea.titleDetails.placeholder.whatItsAboutInAFewSentences');
+      return t('screens.adminArea.titleDetails.placeholder.whatItsAboutInAFewSentences');
     case 'releaseDate':
-      return say('screens.adminArea.titleDetails.placeholder.pickADate');
+      return t('screens.adminArea.titleDetails.placeholder.pickADate');
     case 'addedAt':
-      return say('screens.adminArea.titleDetails.placeholder.pickADate');
+      return t('screens.adminArea.titleDetails.placeholder.pickADate');
     case 'status':
-      return say('screens.adminArea.titleDetails.placeholder.itsStatus');
+      return t('screens.adminArea.titleDetails.placeholder.itsStatus');
     case 'genres':
-      return say('screens.adminArea.titleDetails.placeholder.addAGenre');
+      return t('screens.adminArea.titleDetails.placeholder.addAGenre');
     case 'tags':
-      return say('screens.adminArea.titleDetails.placeholder.addATag');
+      return t('screens.adminArea.titleDetails.placeholder.addATag');
     case 'studios':
-      return say('screens.adminArea.titleDetails.placeholder.addAStudio');
+      return t('screens.adminArea.titleDetails.placeholder.addAStudio');
     case 'networks':
-      return say('screens.adminArea.titleDetails.placeholder.addANetwork');
+      return t('screens.adminArea.titleDetails.placeholder.addANetwork');
     case 'originalLanguage':
-      return say('screens.adminArea.titleDetails.placeholder.aLanguageCode');
+      return t('screens.adminArea.titleDetails.placeholder.aLanguageCode');
     case 'countries':
-      return say('screens.adminArea.titleDetails.placeholder.aCountryCode');
+      return t('screens.adminArea.titleDetails.placeholder.aCountryCode');
     case 'creators':
-      return say('screens.adminArea.titleDetails.placeholder.addACreator');
+      return t('screens.adminArea.titleDetails.placeholder.addACreator');
     case 'directors':
-      return say('screens.adminArea.titleDetails.placeholder.addADirector');
+      return t('screens.adminArea.titleDetails.placeholder.addADirector');
     case 'writers':
-      return say('screens.adminArea.titleDetails.placeholder.addAWriter');
+      return t('screens.adminArea.titleDetails.placeholder.addAWriter');
     case 'rating':
-      return say('screens.adminArea.titleDetails.placeholder.fromNoughtToTen');
+      return t('screens.adminArea.titleDetails.placeholder.fromNoughtToTen');
     case 'rottenTomatoes':
-      return say('screens.adminArea.titleDetails.placeholder.fromNoughtToAHundred');
+      return t('screens.adminArea.titleDetails.placeholder.fromNoughtToAHundred');
     case 'imdbId':
-      return say('screens.adminArea.titleDetails.placeholder.anImdbId');
+      return t('screens.adminArea.titleDetails.placeholder.anImdbId');
     case 'tvdbId':
-      return say('screens.adminArea.titleDetails.placeholder.aTvdbId');
+      return t('screens.adminArea.titleDetails.placeholder.aTvdbId');
     case 'anilistId':
-      return say('screens.adminArea.titleDetails.placeholder.anAnilistId');
+      return t('screens.adminArea.titleDetails.placeholder.anAnilistId');
     case 'malId':
-      return say('screens.adminArea.titleDetails.placeholder.aMyAnimeListId');
+      return t('screens.adminArea.titleDetails.placeholder.aMyAnimeListId');
     case 'note':
-      return say('screens.adminArea.titleDetails.placeholder.aNoteForAdministrators');
+      return t('screens.adminArea.titleDetails.placeholder.aNoteForAdministrators');
     case 'sortTitle':
     case 'trailer':
     case 'certifications':

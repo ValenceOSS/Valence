@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 
 const NOTIFICATION_EVENTS = [
   'media.added',
@@ -27,8 +27,8 @@ type NotificationPicture = z.infer<typeof NotificationPictureSchema>;
 const NotificationSchema = z.object({
   id: z.string().uuid(),
   event: NotificationEventSchema,
-  title: SaidSchema,
-  body: SaidSchema,
+  title: MessageSchema,
+  body: MessageSchema,
   link: z.string().nullable(),
   picture: NotificationPictureSchema.nullable().default(null).catch(null),
   createdAt: z.string().datetime(),
@@ -61,8 +61,8 @@ type PhonePush = z.infer<typeof PhonePushSchema>;
 
 const PushDeliverySchema = z.object({
   event: NotificationEventSchema,
-  title: SaidSchema,
-  body: SaidSchema,
+  title: MessageSchema,
+  body: MessageSchema,
   link: z.string().nullable(),
 });
 

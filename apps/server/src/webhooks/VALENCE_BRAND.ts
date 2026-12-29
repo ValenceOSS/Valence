@@ -1,8 +1,8 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { WebhookBrand } from './WebhookBrand';
 
 const VALENCE_BRAND: WebhookBrand = {
-  name: say('common.valence'),
+  name: t('common.valence'),
   url: null,
   iconUrl: null,
   accent: null,

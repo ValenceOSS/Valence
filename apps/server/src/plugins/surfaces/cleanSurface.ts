@@ -1,5 +1,7 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { SurfaceSchema } from '@ValenceSDK/surface/SurfaceSchema';
 import { SURFACE_LIMITS } from '@ValenceSDK/surface/SURFACE_LIMITS';
 import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
@@ -7,12 +9,10 @@ import type { ImageRef } from '@ValenceSDK/surface/ImageRefSchema';
 import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
 import type { SurfaceBlock } from '@ValenceSDK/surface/SurfaceBlockSchema';
 import { serviceNotice } from './serviceNotice';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
 
 const NOT_SHOWN = serviceNotice(
-  say('server.surfaces.cleanSurface.thisCouldNotBeShown'),
-  say('server.surfaces.cleanSurface.thePluginSentSomethingValenceDoes'),
+  t('server.surfaces.cleanSurface.thisCouldNotBeShown'),
+  t('server.surfaces.cleanSurface.thePluginSentSomethingValenceDoes'),
 );
 
 /**
@@ -30,7 +30,7 @@ const cleanSurface = (
   text: string,
   manifest: PluginManifest,
   assets: ReadonlySet<string>,
-): { surface: Surface; problem: Said | null } => {
+): { surface: Surface; problem: Message | null } => {
   const hosts = new Set(
     manifest.permissions.flatMap((permission) =>
       permission.kind === 'network' ? permission.hosts : [],
@@ -79,7 +79,7 @@ const cleanSurface = (
   if (Buffer.byteLength(text) > SURFACE_LIMITS.bytes) {
     return {
       surface: NOT_SHOWN,
-      problem: saying('server.surfaces.cleanSurface.thePluginAnsweredWithMoreThan', {
+      problem: toMessage('server.surfaces.cleanSurface.thePluginAnsweredWithMoreThan', {
         bytes: SURFACE_LIMITS.bytes,
       }),
     };
@@ -92,14 +92,14 @@ const cleanSurface = (
   } catch {
     return {
       surface: NOT_SHOWN,
-      problem: saying('server.surfaces.cleanSurface.thePluginAnsweredWithSomethingThat'),
+      problem: toMessage('server.surfaces.cleanSurface.thePluginAnsweredWithSomethingThat'),
     };
   }
 
   if (!read.success) {
     return {
       surface: NOT_SHOWN,
-      problem: sayVerbatim(
+      problem: verbatimMessage(
         read.error.issues
           .slice(0, 3)
           .map((issue) => `${issue.path.join('.')}: ${issue.message}`)

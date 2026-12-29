@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -54,8 +54,8 @@ const OPERATOR = {
 const A_NOTICE = {
   id: '11111111-1111-4111-8111-111111111111',
   event: 'media.added',
-  title: sayVerbatim('Arrival'),
-  body: sayVerbatim('Added to Films'),
+  title: verbatimMessage('Arrival'),
+  body: verbatimMessage('Added to Films'),
   link: null,
   createdAt: '2026-08-10T00:00:00.000Z',
   readAt: null,

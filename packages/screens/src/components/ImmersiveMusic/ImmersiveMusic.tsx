@@ -16,7 +16,7 @@ import { setMusicImmersive, useMusicImmersive } from '@ValenceScreens/music/musi
 import { useSongLyrics } from '@ValenceScreens/music/useSongLyrics';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import type { ImmersiveMusicProps } from './ImmersiveMusic.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OPENING = { duration: 0.28, ease: [0.23, 1, 0.32, 1] } as const;
 
@@ -89,7 +89,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
       {!isOpen || shown === null ? null : (
         <motion.section
           key="immersive"
-          aria-label={say('screens.immersiveMusic.titleImmersive', { title: shown.title })}
+          aria-label={t('screens.immersiveMusic.titleImmersive', { title: shown.title })}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: CLOSING }}
@@ -123,7 +123,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
               variant="glass"
               shape="pill"
               icon={XIcon}
-              label={say('common.close')}
+              label={t('common.close')}
               onClick={() => {
                 setMusicImmersive(false);
               }}
@@ -169,7 +169,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
               <div className="flex items-center gap-3 text-on-scrim/60">
                 <Icon of={VolumeLowIcon} size={16} />
                 <Slider
-                  aria-label={say('common.volume')}
+                  aria-label={t('common.volume')}
                   tone="overlay"
                   value={Math.round((state.isMuted ? 0 : shown.volume) * 100)}
                   max={100}
@@ -203,7 +203,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
                       setShowing(tab);
                     }}
                   >
-                    {tab === 'lyrics' ? say('common.lyrics') : say('common.queue')}
+                    {tab === 'lyrics' ? t('common.lyrics') : t('common.queue')}
                   </Button>
                 ))}
               </div>
@@ -224,7 +224,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
                     >
                       {lyrics === null || lyrics.lines.length === 0 ? (
                         <p className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-on-scrim/60">
-                          {isReading ? '' : say('common.noLyricsFound')}
+                          {isReading ? '' : t('common.noLyricsFound')}
                         </p>
                       ) : (
                         <LyricLines

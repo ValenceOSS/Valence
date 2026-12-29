@@ -1,7 +1,7 @@
 import { Lock as LockIcon } from '@keyline-icons/react/fill';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ACTING } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/ACTING';
 import { ShowcaseFace } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseFace/ShowcaseFace';
 
@@ -20,7 +20,7 @@ const FACES = [
 const HouseholdPicture = () => (
   <div className="flex w-full flex-col items-center gap-8">
     <span className="text-center text-3xl font-semibold tracking-[-0.04em] text-text">
-      {say('common.nameSProfiles', { name: FACES[0].name })}
+      {t('common.nameSProfiles', { name: FACES[0].name })}
     </span>
 
     <span className="flex items-start justify-center gap-8">
@@ -38,7 +38,7 @@ const HouseholdPicture = () => (
 
             {face.hasPin ? (
               <span className="absolute -bottom-1 -right-1 flex size-7 items-center justify-center rounded-full bg-surface-raised text-text-muted shadow">
-                <Icon of={LockIcon} size={14} label={say('screens.whoIsWatching.hasAPin')} />
+                <Icon of={LockIcon} size={14} label={t('screens.whoIsWatching.hasAPin')} />
               </span>
             ) : null}
           </span>

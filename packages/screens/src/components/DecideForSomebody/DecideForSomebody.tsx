@@ -10,12 +10,12 @@ import { hidingSubjectOf } from '@ValenceClient/library/hidingSubjectOf';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { HouseholdFace } from '@ValenceScreens/components/HouseholdFace/HouseholdFace';
 import type { DecideForSomebodyProps } from './DecideForSomebody.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CHOICES = [
-  { id: 'allow', label: say('screens.decideForSomebody.allow') },
-  { id: 'none', label: say('screens.decideForSomebody.theirLimit') },
-  { id: 'deny', label: say('screens.decideForSomebody.deny') },
+  { id: 'allow', label: t('screens.decideForSomebody.allow') },
+  { id: 'none', label: t('screens.decideForSomebody.theirLimit') },
+  { id: 'deny', label: t('screens.decideForSomebody.deny') },
 ] as const;
 
 /**
@@ -67,20 +67,16 @@ const DecideForSomebody = ({ about, onClose }: DecideForSomebodyProps) => {
   };
 
   return (
-    <DialogCompanion
-      label={say('common.whoMayWatchThis')}
-      isOpen={about !== null}
-      onClose={onClose}
-    >
+    <DialogCompanion label={t('common.whoMayWatchThis')} isOpen={about !== null} onClose={onClose}>
       <DialogTitle
-        title={say('screens.decideForSomebody.whoMayWatchTitle', { title })}
-        detail={say('screens.decideForSomebody.whateverAgeLimitEachAccountHas')}
+        title={t('screens.decideForSomebody.whoMayWatchTitle', { title })}
+        detail={t('screens.decideForSomebody.whateverAgeLimitEachAccountHas')}
       />
 
       <DialogContent className="flex flex-col gap-1">
         {accounts.length === 0 ? (
           <p className="py-2 text-sm text-text-muted">
-            {say('screens.decideForSomebody.thereIsNobodyToDecideAbout')}
+            {t('screens.decideForSomebody.thereIsNobodyToDecideAbout')}
           </p>
         ) : (
           accounts.map((account) => (
@@ -106,7 +102,7 @@ const DecideForSomebody = ({ about, onClose }: DecideForSomebodyProps) => {
               </span>
 
               <SegmentedRow
-                label={say('screens.decideForSomebody.whoMayWatchTitleName', {
+                label={t('screens.decideForSomebody.whoMayWatchTitleName', {
                   title,
                   name: account.name,
                 })}

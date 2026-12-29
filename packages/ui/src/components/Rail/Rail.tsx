@@ -20,7 +20,7 @@ import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { Link } from '@ValenceUI/Link';
 import type { RailProps } from './Rail.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TOKENS = ['[--rail-gap:1rem] [--rail-peek:0rem]', RAIL.lane].join(' ');
 
@@ -236,7 +236,7 @@ const Rail = ({
                 size={arrowSize}
                 isIconOnly
                 joins="next"
-                label={say('ui.rail.backAPageOfTitle', { title })}
+                label={t('ui.rail.backAPageOfTitle', { title })}
                 hasTooltip={false}
                 disabled={isAtStart}
                 onClick={() => {
@@ -251,7 +251,7 @@ const Rail = ({
                 size={arrowSize}
                 isIconOnly
                 joins="previous"
-                label={say('ui.rail.forwardAPageOfTitle', { title })}
+                label={t('ui.rail.forwardAPageOfTitle', { title })}
                 hasTooltip={false}
                 disabled={isAtEnd}
                 onClick={() => {
@@ -293,7 +293,7 @@ const Rail = ({
               variant="bare"
               size="none"
               hasTooltip={false}
-              label={say('ui.rail.pageOfTitle', {
+              label={t('ui.rail.pageOfTitle', {
                 page: (page + 1).toString(),
                 title,
               })}

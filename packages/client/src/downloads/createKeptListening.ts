@@ -12,7 +12,7 @@ import {
   keptChapterPrefix,
   keptTrackPrefix,
 } from '@ValenceClient/downloads/filesOfKeptListening';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SHELF = 'valence.kept.listening';
 
@@ -131,7 +131,7 @@ const createKeptListening = (needs: KeptListeningNeeds): KeptListeningShelfKeepe
       .catch(() => ({
         bytes: 0,
         isComplete: false,
-        failure: say('common.downloadFailed'),
+        failure: t('common.downloadFailed'),
       }));
 
     fetching = null;

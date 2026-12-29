@@ -1,7 +1,7 @@
 import { ArrReleaseSchema } from '@ValenceRequests/arrApps/schemas/ArrReleaseSchema';
 import { dirname } from 'node:path';
 import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
 import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
 import type { HandOffHandler, ItemSighting } from '@ValenceRequests/arrApps/handOff/HandOffHandler';
@@ -24,7 +24,7 @@ const RadarrMoviesSchema = z.array(RadarrMovieSchema);
 const createRadarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffHandler => ({
   place: async (request, _items, handOff) => {
     if (request.tmdbId === null) {
-      throw new ArrAppFailure(saying('requests.arrApps.handOff.itHasNoTmdbIdToHandOver'));
+      throw new ArrAppFailure(toMessage('requests.arrApps.handOff.itHasNoTmdbIdToHandOver'));
     }
 
     const [kept] = await caller.read('/movie', RadarrMoviesSchema, {

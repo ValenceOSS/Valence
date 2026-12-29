@@ -4,8 +4,7 @@ import { Callout } from '@ValenceUI/Callout';
 import { Icon } from '@ValenceUI/Icon';
 import { revealItemVariants, staggerVariants } from '@ValenceUI/animations/reveal';
 import { cn } from '@ValenceUI/cn';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { WelcomeToValence } from '@ValenceScreens/components/WelcomeToValence/WelcomeToValence';
 import type { DoneStepProps } from './DoneStep.types';
 
@@ -41,7 +40,7 @@ const DoneStep = ({
           {
             id: 'account',
             isDone: true,
-            text: say('screens.setupWizard.doneStep.yourAccountUsername', { username }),
+            text: t('screens.setupWizard.doneStep.yourAccountUsername', { username }),
           },
         ]),
     ...(origins.length === 0
@@ -50,7 +49,9 @@ const DoneStep = ({
           {
             id: 'access',
             isDone: true,
-            text: sayCount('screens.setupWizard.doneStep.countTrustedAddresses', origins.length),
+            text: t('screens.setupWizard.doneStep.countTrustedAddresses', {
+              count: origins.length,
+            }),
           },
         ]),
     ...(hasCatalogueKey === null
@@ -60,8 +61,8 @@ const DoneStep = ({
             id: 'catalogue',
             isDone: hasCatalogueKey,
             text: hasCatalogueKey
-              ? say('screens.setupWizard.doneStep.aCatalogueKeyIsSet')
-              : say('screens.setupWizard.doneStep.noCatalogueKeyYet'),
+              ? t('screens.setupWizard.doneStep.aCatalogueKeyIsSet')
+              : t('screens.setupWizard.doneStep.noCatalogueKeyYet'),
           },
         ]),
     {
@@ -69,8 +70,8 @@ const DoneStep = ({
       isDone: libraryCount > 0,
       text:
         libraryCount > 0
-          ? sayCount('common.count.libraries', libraryCount)
-          : say('screens.setupWizard.doneStep.noLibrariesYet'),
+          ? t('common.count.libraries', { count: libraryCount })
+          : t('screens.setupWizard.doneStep.noLibrariesYet'),
     },
     ...(imported === null
       ? []
@@ -80,16 +81,16 @@ const DoneStep = ({
             isDone: true,
             text:
               imported === 'server'
-                ? say('screens.setupWizard.doneStep.importedFromYourOldServer')
+                ? t('screens.setupWizard.doneStep.importedFromYourOldServer')
                 : imported === 'requests'
-                  ? say('screens.setupWizard.doneStep.yourRequestingAppsAreConnected')
-                  : say('screens.setupWizard.doneStep.startedFresh'),
+                  ? t('screens.setupWizard.doneStep.yourRequestingAppsAreConnected')
+                  : t('screens.setupWizard.doneStep.startedFresh'),
           },
         ]),
   ];
 
   return (
-    <WelcomeToValence name={say('common.valence')} onFinished={onFinish}>
+    <WelcomeToValence name={t('common.valence')} onFinished={onFinish}>
       <div className="flex flex-col gap-5">
         <motion.ul
           variants={staggerVariants}
@@ -121,9 +122,9 @@ const DoneStep = ({
           <Callout
             tone="warning"
             icon={AlertIcon}
-            title={say('screens.setupWizard.doneStep.startValenceAgain')}
+            title={t('screens.setupWizard.doneStep.startValenceAgain')}
           >
-            {say('screens.setupWizard.doneStep.theHttpsChoiceHoldsOnceItStartsAgain')}
+            {t('screens.setupWizard.doneStep.theHttpsChoiceHoldsOnceItStartsAgain')}
           </Callout>
         ) : null}
       </div>

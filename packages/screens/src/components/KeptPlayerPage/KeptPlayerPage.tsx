@@ -3,7 +3,7 @@ import { CloudOff as CloudOffIcon } from '@keyline-icons/react';
 import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
 import { PlayingAKeptFile } from '@ValenceScreens/components/PlayingAKeptFile/PlayingAKeptFile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Plays a download from this device rather than from the server, in the same player as anything
@@ -25,8 +25,8 @@ const KeptPlayerPage = () => {
         <EmptyState
           size="page"
           icon={CloudOffIcon}
-          title={say('screens.keptPlayerPage.thatIsNotOnThisDevice')}
-          action={{ label: say('common.goBack'), onPress: leave }}
+          title={t('screens.keptPlayerPage.thatIsNotOnThisDevice')}
+          action={{ label: t('common.goBack'), onPress: leave }}
         />
       </main>
     );

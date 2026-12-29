@@ -12,7 +12,7 @@ import { saveGuideOffset } from '@ValenceClient/live/saveGuideOffset';
 import { LIVE_GUIDE_OFFSET_SCOPES } from '@ValenceContracts/schemas/LiveGuideOffset';
 import type { LiveGuideOffsetScope } from '@ValenceContracts/schemas/LiveGuideOffset';
 import type { GuideOffsetMenuProps } from './GuideOffsetMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STEPS = [-60, -30, 30, 60] as const;
 
@@ -28,10 +28,10 @@ const describeShift = (minutes: number): string => {
   const sign = minutes < 0 ? '−' : '+';
 
   return hours === 0
-    ? say('screens.liveTvPage.guideShiftMinutes', { sign, minutes: rest })
+    ? t('screens.liveTvPage.guideShiftMinutes', { sign, minutes: rest })
     : rest === 0
-      ? say('screens.liveTvPage.guideShiftHours', { sign, hours })
-      : say('screens.liveTvPage.guideShiftHoursMinutes', { sign, hours, minutes: rest });
+      ? t('screens.liveTvPage.guideShiftHours', { sign, hours })
+      : t('screens.liveTvPage.guideShiftHoursMinutes', { sign, hours, minutes: rest });
 };
 
 /**
@@ -47,9 +47,9 @@ const GuideOffsetMenu = ({ channel }: GuideOffsetMenuProps) => {
   const [scope, setScope] = useState<LiveGuideOffsetScope>('channel');
   const now = channel.guideOffsetMinutes ?? 0;
   const scopeNames: Record<LiveGuideOffsetScope, string> = {
-    channel: say('screens.liveTvPage.thisChannelOnly'),
-    source: say('screens.liveTvPage.everyChannelFromThisSource'),
-    guide: say('screens.liveTvPage.everyChannelOnThisGuide'),
+    channel: t('screens.liveTvPage.thisChannelOnly'),
+    source: t('screens.liveTvPage.everyChannelFromThisSource'),
+    guide: t('screens.liveTvPage.everyChannelOnThisGuide'),
   };
 
   const move = (minutes: number) => {
@@ -64,14 +64,14 @@ const GuideOffsetMenu = ({ channel }: GuideOffsetMenuProps) => {
       size="lg"
       shape="pill"
       icon={ClockIcon}
-      label={say('screens.liveTvPage.guideIsWrong')}
+      label={t('screens.liveTvPage.guideIsWrong')}
     >
       <ButtonMenu>
         <DropdownGroup
           label={
             now === 0
-              ? say('screens.liveTvPage.moveTheGuide')
-              : say('screens.liveTvPage.guideMovedBy', { shift: describeShift(now) })
+              ? t('screens.liveTvPage.moveTheGuide')
+              : t('screens.liveTvPage.guideMovedBy', { shift: describeShift(now) })
           }
         >
           {STEPS.map((step) => (
@@ -90,12 +90,12 @@ const GuideOffsetMenu = ({ channel }: GuideOffsetMenuProps) => {
                 move(0);
               }}
             >
-              {say('screens.jobRunner.describeJobGroup.reset')}
+              {t('screens.jobRunner.describeJobGroup.reset')}
             </DropdownItem>
           )}
         </DropdownGroup>
         <Separator inset="menu" />
-        <DropdownGroup label={say('screens.liveTvPage.correct')}>
+        <DropdownGroup label={t('screens.liveTvPage.correct')}>
           <DropdownRadioGroup
             value={scope}
             onValueChange={(next: string) => {

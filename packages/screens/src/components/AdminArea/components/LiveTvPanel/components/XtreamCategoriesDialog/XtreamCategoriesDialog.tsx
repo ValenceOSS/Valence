@@ -16,7 +16,7 @@ import { liveQueries } from '@ValenceClient/query/liveQueries';
 import { XtreamCategoryPicker } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { XtreamCategoriesDialogProps } from './XtreamCategoriesDialog.types';
 
 /**
@@ -39,7 +39,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
       const sent = await readXtreamSourceCategories(source?.id ?? '');
 
       if (sent.refusal !== null || sent.value === null) {
-        throw new Error(failureOfRefusal(sent.refusal) ?? say('common.thatCouldNotBeRead'));
+        throw new Error(failureOfRefusal(sent.refusal) ?? t('common.thatCouldNotBeRead'));
       }
 
       return sent.value;
@@ -67,7 +67,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
     }
 
     if (chosen.size === 0) {
-      setProblem(say('screens.adminArea.liveTvPanel.chooseAtLeastOneCategory'));
+      setProblem(t('screens.adminArea.liveTvPanel.chooseAtLeastOneCategory'));
 
       return;
     }
@@ -85,7 +85,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
 
         if (
           tellOutcome(
-            say('screens.adminArea.liveTvPanel.readNameCountChannels', {
+            t('screens.adminArea.liveTvPanel.readNameCountChannels', {
               name: sent.value?.name ?? source.name,
               count: String(sent.value?.channelCount ?? 0),
             }),
@@ -103,7 +103,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
 
   return (
     <Dialog
-      label={say('screens.adminArea.liveTvPanel.chooseCategories')}
+      label={t('screens.adminArea.liveTvPanel.chooseCategories')}
       open={source !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -111,12 +111,12 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
-        <DialogTitle>{say('screens.adminArea.liveTvPanel.chooseCategories')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.liveTvPanel.chooseCategories')}</DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={say('screens.adminArea.liveTvPanel.chooseCategories')}
+        aria-label={t('screens.adminArea.liveTvPanel.chooseCategories')}
         onSubmit={(event) => {
           event.preventDefault();
           save();
@@ -127,16 +127,16 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
           {read.isError ? (
             <ErrorState
               size="compact"
-              title={say('common.thatCouldNotBeRead')}
+              title={t('common.thatCouldNotBeRead')}
               detail={read.error.message}
-              tryAgainLabel={say('common.tryAgain')}
+              tryAgainLabel={t('common.tryAgain')}
               tryingAgain={read.isFetching}
               onTryAgain={() => {
                 void read.refetch();
               }}
             />
           ) : read.data === undefined ? (
-            <Spinner center="area" size="sm" label={say('common.reading')} />
+            <Spinner center="area" size="sm" label={t('common.reading')} />
           ) : (
             <div className="flex flex-col gap-4">
               <p className="text-xs text-muted">{describeXtreamAccount(read.data.account)}</p>
@@ -159,9 +159,9 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: say('common.cancel'), onChoose: close }}
+          dismiss={{ label: t('common.cancel'), onChoose: close }}
           confirm={{
-            label: say('common.save'),
+            label: t('common.save'),
             submit: true,
             loading: isSaving,
             disabled: read.data === undefined,

@@ -17,7 +17,7 @@ import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { MusicFeatured, MusicFeatureProps } from './MusicFeature.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STAYS_MS = 8000;
 
@@ -139,7 +139,7 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
   return (
     <section
       aria-label={slide.eyebrow}
-      aria-roledescription={say('screens.musicHome.musicFeature.carousel')}
+      aria-roledescription={t('screens.musicHome.musicFeature.carousel')}
       className="-mb-2"
       onFocus={(event) => {
         if (event.target.matches(':focus-visible')) {
@@ -171,7 +171,7 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
             <Button
               variant="plain"
               morph={false}
-              aria-label={say('common.openTitle', { title: lead.title })}
+              aria-label={t('common.openTitle', { title: lead.title })}
               tooltip={false}
               className="absolute h-auto p-0 [&>.v-btn-text]:contents end-[5cqi] top-1/2 hidden w-[min(30cqi,17rem)] -translate-y-1/2 rotate-[3deg] transition-transform duration-300 ease-out hover:rotate-0 sm:block"
               onClick={go}
@@ -211,7 +211,7 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
           <motion.div variants={rises} transition={moves} className="mt-3">
             {slide.kind === 'release' ? (
               <Button size="lg" icon={ArrowRightIcon} className="w-full sm:w-48" onClick={go}>
-                {say('screens.musicHome.musicFeature.takeALook')}
+                {t('screens.musicHome.musicFeature.takeALook')}
               </Button>
             ) : (
               <Button
@@ -228,7 +228,7 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
                   start();
                 }}
               >
-                {isPlaying ? say('common.pause') : say('common.play')}
+                {isPlaying ? t('common.pause') : t('common.play')}
               </Button>
             )}
           </motion.div>
@@ -249,7 +249,7 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
                   variant="plain"
                   morph={false}
                   shape="pill"
-                  aria-label={say('screens.musicHome.musicFeature.showTitle', {
+                  aria-label={t('screens.musicHome.musicFeature.showTitle', {
                     title: shown.title,
                   })}
                   aria-current={index === at % count}

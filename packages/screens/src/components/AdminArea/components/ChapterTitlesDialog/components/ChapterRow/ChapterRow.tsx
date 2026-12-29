@@ -3,7 +3,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
 import { secondsOfClock } from '@ValenceCore/functions/secondsOfClock';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ChapterRowProps } from './ChapterRow.types';
 
 /**
@@ -39,7 +39,7 @@ const ChapterRow = ({
     <li className="flex flex-col gap-1">
       <div className="flex items-center gap-2">
         <Input
-          aria-label={say('screens.adminArea.chapterTitles.startOfChapterNumber', named)}
+          aria-label={t('screens.adminArea.chapterTitles.startOfChapterNumber', named)}
           size="sm"
           className="w-24 shrink-0"
           placeholder="0:00"
@@ -51,11 +51,11 @@ const ChapterRow = ({
           }}
         />
         <Input
-          aria-label={say('screens.adminArea.chapterTitles.titleOfChapterNumber', named)}
+          aria-label={t('screens.adminArea.chapterTitles.titleOfChapterNumber', named)}
           size="sm"
           className="min-w-0 flex-1"
           disabled={isDisabled}
-          placeholder={say('server.books.chapterNumbered', named)}
+          placeholder={t('server.books.chapterNumbered', named)}
           value={chapter.title}
           onValueChange={(title) => {
             onChange({ title });
@@ -68,8 +68,8 @@ const ChapterRow = ({
             icon={isPlaying ? PauseFilledIcon : PlayFilledIcon}
             label={
               isPlaying
-                ? say('common.stop')
-                : say('screens.adminArea.chapterTitles.playChapterNumber', named)
+                ? t('common.stop')
+                : t('screens.adminArea.chapterTitles.playChapterNumber', named)
             }
             disabled={!isPlaying && isWrong}
             onClick={onPlay}
@@ -77,8 +77,8 @@ const ChapterRow = ({
         )}
         <GroupedMenu
           variant="ghost"
-          label={say('common.actionsForName', {
-            name: say('server.books.chapterNumbered', named),
+          label={t('common.actionsForName', {
+            name: t('server.books.chapterNumbered', named),
           })}
           size="sm"
           disabled={isDisabled}
@@ -87,7 +87,7 @@ const ChapterRow = ({
               items: [
                 {
                   id: 'add',
-                  label: say('screens.adminArea.chapterTitles.addAChapterAfter'),
+                  label: t('screens.adminArea.chapterTitles.addAChapterAfter'),
                   onChoose: onAddAfter,
                 },
                 ...(onRemove === null
@@ -95,7 +95,7 @@ const ChapterRow = ({
                   : [
                       {
                         id: 'remove',
-                        label: say('common.forget'),
+                        label: t('common.forget'),
                         isDestructive: true,
                         onChoose: onRemove,
                       },
@@ -107,7 +107,7 @@ const ChapterRow = ({
       </div>
       {isWrong ? (
         <p className="font-body text-xs text-error">
-          {say('screens.adminArea.chapterTitles.startsAfterTheOneBefore')}
+          {t('screens.adminArea.chapterTitles.startsAfterTheOneBefore')}
         </p>
       ) : null}
     </li>

@@ -27,7 +27,7 @@ import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
 import { HeroDots } from './components/HeroDots/HeroDots';
 import { useIsPageCovered } from '@ValenceScreens/visibility/useIsPageCovered';
 import type { HeroProps } from './Hero.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
 import { usePageScroll } from '@ValenceScreens/scrolling/usePageScroll';
 
@@ -221,7 +221,7 @@ const Hero = ({
     >
       <motion.section
         ref={cardRef}
-        aria-label={say('screens.hero.featured')}
+        aria-label={t('screens.hero.featured')}
         onFocusCapture={(event) => {
           setIsFocused(event.target.matches(':focus-visible'));
         }}
@@ -360,8 +360,8 @@ const Hero = ({
                   }}
                 >
                   {resume === null
-                    ? say('common.play')
-                    : say('common.resumeFromResume', { resume: formatDuration(resume) })}
+                    ? t('common.play')
+                    : t('common.resumeFromResume', { resume: formatDuration(resume) })}
                 </Button>
               </PlayWithRestart>
             </div>
@@ -376,7 +376,7 @@ const Hero = ({
                   onInspect(featured);
                 }}
               >
-                {say('common.moreInfo')}
+                {t('common.moreInfo')}
               </Button>
             )}
           </motion.div>
@@ -387,7 +387,7 @@ const Hero = ({
             count={items.length}
             page={index}
             names={items.map((item) => item.title)}
-            label={say('screens.hero.featuredItems')}
+            label={t('screens.hero.featuredItems')}
             onPageChange={show}
             {...(isRotating ? { turn } : {})}
           />

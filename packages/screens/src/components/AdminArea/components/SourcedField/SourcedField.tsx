@@ -8,7 +8,7 @@ import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { describeTitleValue } from './describeTitleValue';
 import type { SourcedFieldProps } from './SourcedField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One field of a title's metadata, with where its value came from: beside the label, a badge says
@@ -50,23 +50,18 @@ const SourcedField = ({
   const badge = (
     <>
       {source === 'catalogue' ? null : source === 'locked' ? (
-        <Icon
-          of={Lock}
-          size={14}
-          tone="muted"
-          label={say('screens.adminArea.sourcedField.locked')}
-        />
+        <Icon of={Lock} size={14} tone="muted" label={t('screens.adminArea.sourcedField.locked')} />
       ) : (
         <Badge size="sm" tone={isEdited ? 'accent' : 'quiet'}>
           {source === 'edited'
-            ? say('screens.adminArea.sourcedField.edited')
-            : say('screens.adminArea.titlePage.episodeTable.fileName')}
+            ? t('screens.adminArea.sourcedField.edited')
+            : t('screens.adminArea.titlePage.episodeTable.fileName')}
         </Badge>
       )}
 
       <span className="ms-auto opacity-0 transition-opacity duration-[var(--duration-fast)] group-focus-within/field:opacity-100 group-hover/field:opacity-100 has-[[data-state=open]]:opacity-100 coarse:opacity-100 motion-reduce:transition-none">
         <GroupedMenu
-          label={say('common.moreForName', { name: label })}
+          label={t('common.moreForName', { name: label })}
           size="sm"
           align="end"
           groups={[
@@ -78,8 +73,8 @@ const SourcedField = ({
                         id: 'reset',
                         label:
                           source === 'locked'
-                            ? say('screens.adminArea.sourcedField.unlockTheField')
-                            : say('screens.jobRunner.describeJobGroup.reset'),
+                            ? t('screens.adminArea.sourcedField.unlockTheField')
+                            : t('screens.jobRunner.describeJobGroup.reset'),
                         icon: source === 'locked' ? Unlock : RotateCcw,
                         isDisabled: isBusy,
                         onChoose: onReset,
@@ -88,7 +83,7 @@ const SourcedField = ({
                   : [
                       {
                         id: 'lock',
-                        label: say('screens.adminArea.libraryLockRow.lock'),
+                        label: t('screens.adminArea.libraryLockRow.lock'),
                         icon: Lock,
                         isDisabled: isBusy,
                         onChoose: onLock,
@@ -99,7 +94,7 @@ const SourcedField = ({
                   : [
                       {
                         id: 'history',
-                        label: say('common.history'),
+                        label: t('common.history'),
                         icon: History,
                         onChoose: onShowHistory,
                       },
@@ -116,10 +111,10 @@ const SourcedField = ({
       <>
         <span>
           {hasCatalogueMoved
-            ? say('screens.adminArea.sourcedField.tmdbChangedTo', {
+            ? t('screens.adminArea.sourcedField.tmdbChangedTo', {
                 value: describeTitleValue(state?.catalogue ?? null),
               })
-            : say('screens.adminArea.sourcedField.tmdbSays', {
+            : t('screens.adminArea.sourcedField.tmdbSays', {
                 value: describeTitleValue(state?.catalogue ?? null),
               })}
         </span>
@@ -131,8 +126,8 @@ const SourcedField = ({
           onClick={hasCatalogueMoved ? onUseCatalogue : onReset}
         >
           {hasCatalogueMoved
-            ? say('screens.adminArea.sourcedField.useThis')
-            : say('screens.jobRunner.describeJobGroup.reset')}
+            ? t('screens.adminArea.sourcedField.useThis')
+            : t('screens.jobRunner.describeJobGroup.reset')}
         </Button>
       </>
     );

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { codeOf } from '@ValenceServer/logging/codeOf';
 import { failuresWithin } from '@ValenceServer/logging/failuresWithin';
 
@@ -29,7 +29,7 @@ const describeFailure = (error: Error): string => {
   }
 
   return said.length === 0
-    ? say('server.logging.describeFailure.itFailedAndSaidNothingAbout')
+    ? t('server.logging.describeFailure.itFailedAndSaidNothingAbout')
     : said.join(': ');
 };
 

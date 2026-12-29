@@ -18,7 +18,7 @@ import { makeAppPassword } from '@ValenceClient/plugins/makeAppPassword';
 import { removeAppPassword } from '@ValenceClient/plugins/removeAppPassword';
 import { describeKeyLastUsed } from '@ValenceClient/account/describeKeyLastUsed';
 import type { MadeAppPassword } from '@ValenceContracts/schemas/Plugin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AnAppPasswordPluginProps } from './AnAppPasswordPlugin.types';
 
 const MOST_LABEL_CHARACTERS = 60;
@@ -88,9 +88,7 @@ const AnAppPasswordPlugin = ({ pluginId, pluginName }: AnAppPasswordPluginProps)
   if (read.isError) {
     return (
       <View style={styles.whole}>
-        <Words tone="danger">
-          {say('screens.appPasswordsPanel.yourAppPasswordsCouldNotBeRead')}
-        </Words>
+        <Words tone="danger">{t('screens.appPasswordsPanel.yourAppPasswordsCouldNotBeRead')}</Words>
       </View>
     );
   }
@@ -100,17 +98,17 @@ const AnAppPasswordPlugin = ({ pluginId, pluginName }: AnAppPasswordPluginProps)
       <AGroup>
         <View style={styles.whole}>
           <Words size="small" tone="muted">
-            {say('screens.appPasswordsPanel.appsSignInToPluginName', { pluginName })}
+            {t('screens.appPasswordsPanel.appsSignInToPluginName', { pluginName })}
           </Words>
 
           <View style={styles.block}>
-            <Words isStrong>{say('screens.appPasswordsPanel.address')}</Words>
+            <Words isStrong>{t('screens.appPasswordsPanel.address')}</Words>
             <Words size="small" tone="muted">
-              {say('screens.appPasswordsPanel.giveThisAddressToTheApp', {
+              {t('screens.appPasswordsPanel.giveThisAddressToTheApp', {
                 routes: read.data.routes.map((route) => route.title).join(', '),
               })}
             </Words>
-            <ACopyable value={read.data.address} name={say('screens.appPasswordsPanel.address')} />
+            <ACopyable value={read.data.address} name={t('screens.appPasswordsPanel.address')} />
           </View>
         </View>
       </AGroup>
@@ -118,10 +116,10 @@ const AnAppPasswordPlugin = ({ pluginId, pluginName }: AnAppPasswordPluginProps)
       {made === null ? null : (
         <AStepCard key="made" isArrived={false}>
           <ASecretToKeep
-            says={say('screens.appPasswordsPanel.copyThePasswordNow')}
+            says={t('screens.appPasswordsPanel.copyThePasswordNow')}
             secrets={[
-              { name: say('common.username'), value: made.password.login },
-              { name: say('common.password'), value: made.secret },
+              { name: t('common.username'), value: made.password.login },
+              { name: t('common.password'), value: made.secret },
             ]}
             onDone={() => {
               setMade(null);
@@ -135,8 +133,8 @@ const AnAppPasswordPlugin = ({ pluginId, pluginName }: AnAppPasswordPluginProps)
           <AGroup>
             <View style={styles.whole}>
               <TextField
-                label={say('screens.appPasswordsPanel.whatIsItFor')}
-                placeholder={say('screens.appPasswordsPanel.myPhone')}
+                label={t('screens.appPasswordsPanel.whatIsItFor')}
+                placeholder={t('screens.appPasswordsPanel.myPhone')}
                 value={label}
                 onValueChange={(value) => {
                   setLabel(value.slice(0, MOST_LABEL_CHARACTERS));
@@ -149,7 +147,7 @@ const AnAppPasswordPlugin = ({ pluginId, pluginName }: AnAppPasswordPluginProps)
 
             <AnAccountRow
               icon={Plus}
-              says={say('screens.appPasswordsPanel.makeAppPassword')}
+              says={t('screens.appPasswordsPanel.makeAppPassword')}
               isBusy={isMaking}
               isDisabled={label.trim() === ''}
               onPress={make}
@@ -163,7 +161,7 @@ const AnAppPasswordPlugin = ({ pluginId, pluginName }: AnAppPasswordPluginProps)
           <View style={styles.whole}>
             {read.data.passwords.length === 0 ? (
               <Words size="small" tone="muted">
-                {say('screens.appPasswordsPanel.noAppPasswordsYet')}
+                {t('screens.appPasswordsPanel.noAppPasswordsYet')}
               </Words>
             ) : (
               read.data.passwords.map((password) => (
@@ -177,18 +175,18 @@ const AnAppPasswordPlugin = ({ pluginId, pluginName }: AnAppPasswordPluginProps)
 
                   <Button
                     tone="bare"
-                    label={say('screens.appPasswordsPanel.removeLabel', { label: password.label })}
+                    label={t('screens.appPasswordsPanel.removeLabel', { label: password.label })}
                     onPress={() => {
                       Alert.alert(
-                        say('screens.appPasswordsPanel.removeThisAppPassword'),
-                        say('screens.appPasswordsPanel.labelStopsWorking', {
+                        t('screens.appPasswordsPanel.removeThisAppPassword'),
+                        t('screens.appPasswordsPanel.labelStopsWorking', {
                           label: password.label,
                           pluginName,
                         }),
                         [
-                          { text: say('common.cancel'), style: 'cancel' },
+                          { text: t('common.cancel'), style: 'cancel' },
                           {
-                            text: say('common.removeIt'),
+                            text: t('common.removeIt'),
                             style: 'destructive',
                             onPress: () => {
                               void removeAppPassword(pluginId, password.id)

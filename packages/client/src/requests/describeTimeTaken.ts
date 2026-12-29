@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says how long something took in the fewest characters that still read plainly, such as "12s",
@@ -15,19 +15,19 @@ const describeTimeTaken = (from: string, to: string): string => {
   const days = Math.floor(hours / 24);
 
   if (minutes === 0) {
-    return say('client.requests.describeTimeTaken.seconds', { seconds: seconds.toString() });
+    return t('client.requests.describeTimeTaken.seconds', { seconds: seconds.toString() });
   }
 
   if (hours === 0) {
-    return say('client.requests.describeTimeTaken.minutes', { minutes: minutes.toString() });
+    return t('client.requests.describeTimeTaken.minutes', { minutes: minutes.toString() });
   }
 
   return days === 0
-    ? say('common.hoursHMinutesM', {
+    ? t('common.hoursHMinutesM', {
         hours: hours.toString(),
         minutes: (minutes % 60).toString(),
       })
-    : say('client.requests.describeTimeTaken.daysHours', {
+    : t('client.requests.describeTimeTaken.daysHours', {
         days: days.toString(),
         hours: (hours % 24).toString(),
       });

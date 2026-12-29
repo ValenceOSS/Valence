@@ -1,10 +1,10 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const DOLBY: Readonly<Record<string, () => string>> = {
-  atmos: () => say('client.library.qualityBadges.dolbyAtmos'),
-  truehd: () => say('client.library.qualityBadges.dolbyTrueHD'),
-  eac3: () => say('client.library.qualityBadges.dolbyDigital2'),
-  ac3: () => say('client.library.qualityBadges.dolbyDigital'),
+  atmos: () => t('client.library.qualityBadges.dolbyAtmos'),
+  truehd: () => t('client.library.qualityBadges.dolbyTrueHD'),
+  eac3: () => t('client.library.qualityBadges.dolbyDigital2'),
+  ac3: () => t('client.library.qualityBadges.dolbyDigital'),
 };
 
 const FORMATS: Readonly<Record<string, string>> = {

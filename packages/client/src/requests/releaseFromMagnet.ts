@@ -1,5 +1,5 @@
 import type { Release } from '@ValenceContracts/schemas/Indexer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ADDED_BY_HAND = '00000000-0000-4000-8000-000000000000';
 
@@ -35,7 +35,7 @@ const releaseFromMagnet = (magnet: string, name: string): Release | null => {
     id: `magnet:${hash.toLowerCase()}`,
     title,
     indexerId: ADDED_BY_HAND,
-    indexerName: say('client.requests.releaseFromMagnet.addedByHand'),
+    indexerName: t('client.requests.releaseFromMagnet.addedByHand'),
     protocol: 'torrent',
     sizeBytes: null,
     seeders: null,

@@ -1,7 +1,7 @@
 import type { Me } from '@ValenceContracts/functions/isMyAsk';
 import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 
 /**
@@ -19,7 +19,7 @@ const namesOfAskers = (
     ...request.alsoAskedBy.map((asker) => nameOfAskerFor(asker, me)),
   ];
 
-  return sayAgain(sayingAll(names));
+  return translateMessage(toListMessage(names));
 };
 
 export { namesOfAskers };

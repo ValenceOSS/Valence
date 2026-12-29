@@ -2,7 +2,7 @@ import { ListGroup } from '@ValenceLabs/core/components/ListGroup/ListGroup';
 import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
 import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ColourRailProps } from './ColourRail.types';
 
 const OFFERED_COLOURS = [
@@ -25,11 +25,11 @@ const OFFERED_COLOURS = [
  * @param onChange - Told of each colour chosen.
  */
 const ColourRail = ({ value, onChange }: ColourRailProps) => (
-  <ListGroup title={say('common.colour')}>
+  <ListGroup title={t('common.colour')}>
     <ScrollArea direction="horizontal" fade={16}>
       <ColourChoice
         className="w-max flex-nowrap p-1"
-        label={say('common.colour')}
+        label={t('common.colour')}
         value={value}
         presets={OFFERED_COLOURS}
         onChange={onChange}

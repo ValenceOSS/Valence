@@ -13,15 +13,17 @@ import { buildRouter } from '@ValenceScreens/routes/buildRouter';
 import { CrashBoundary } from '@ValenceScreens/components/CrashBoundary/CrashBoundary';
 import { KeepTheLayout } from '@ValenceScreens/components/KeepTheLayout/KeepTheLayout';
 import { startSpeaking } from '@ValenceClient/language/startSpeaking';
+import { takeNewWords } from '@ValenceClient/language/takeNewWords';
 import { fetchLanguagesInUse } from '@ValenceClient/language/fetchLanguagesInUse';
 import { directionOf } from '@ValenceI18n/directionOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { answerOtherTabs } from '@ValenceClient/profiles/answerOtherTabs';
 import { settleThisLaunch } from '@ValenceClient/profiles/settleThisLaunch';
 import { loadWords } from 'virtual:valence-words';
 import './styles/main.css';
 
 installBrowserPlatform();
+import.meta.hot?.on('valence:words', takeNewWords);
 reloadWhenCodeIsGone(window);
 
 const LANGUAGE_WAIT_MS = 1500;
@@ -91,7 +93,7 @@ createRoot(container).render(
             <RouterProvider router={router} />
           </CrashBoundary>
           <Toaster />
-          <LabsToaster label={say('common.notifications')} />
+          <LabsToaster label={t('common.notifications')} />
           <KeepTheLayout />
         </TooltipScope>
       </DialogStackProvider>

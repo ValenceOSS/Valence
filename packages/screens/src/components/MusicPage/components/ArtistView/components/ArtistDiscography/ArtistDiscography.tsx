@@ -16,8 +16,7 @@ import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscography';
 import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
 import type { ArtistDiscographyProps } from './ArtistDiscography.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Whether a release passes the filters chosen: in the library or missing from it, and of the types
@@ -65,15 +64,15 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
   const shown = releases.filter((release) => isShown(release, chosen));
   const groups: FilterGroup[] = [
     {
-      name: say('common.inTheLibrary'),
+      name: t('common.inTheLibrary'),
       isSingle: true,
       options: [
-        { id: 'owned', label: say('common.inYourLibrary') },
-        { id: 'missing', label: say('client.requests.titleStatusNames.missing') },
+        { id: 'owned', label: t('common.inYourLibrary') },
+        { id: 'missing', label: t('client.requests.titleStatusNames.missing') },
       ],
     },
     {
-      name: say('common.kind'),
+      name: t('common.kind'),
       options: kinds.map((type) => ({ id: `type:${type}`, label: RELEASE_TYPE_NAMES[type].label })),
     },
   ];
@@ -134,16 +133,16 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
 
   return (
     <MusicShelf
-      heading={say('common.fullDiscography')}
+      heading={t('common.fullDiscography')}
       layout="grid"
       count={shown.length}
       action={
         <FilterMenu
-          label={say('screens.musicPage.artistDiscography.filterTheDiscography')}
+          label={t('screens.musicPage.artistDiscography.filterTheDiscography')}
           showsWords
-          filtersLabel={say('common.filters')}
-          clearLabel={say('ui.filterMenu.clearFilters')}
-          countLabel={(count) => sayCount('common.countFiltersOn', count)}
+          filtersLabel={t('common.filters')}
+          clearLabel={t('ui.filterMenu.clearFilters')}
+          countLabel={(count) => t('common.countFiltersOn', { count })}
           groups={groups}
           selected={chosen}
           onChange={setChosen}
@@ -177,7 +176,7 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
                   <CoverOrigin name={`album:${albumId}`}>{cover}</CoverOrigin>
                 )
               }
-              {...(albumId === null ? {} : { badge: say('common.inYourLibrary') })}
+              {...(albumId === null ? {} : { badge: t('common.inYourLibrary') })}
               {...(albumId === null
                 ? {
                     onPointingAt: () => {

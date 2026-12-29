@@ -23,8 +23,7 @@ import { describeStanding } from '@ValenceClient/requests/describeStanding';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { MissingSongList } from './components/MissingSongList/MissingSongList';
 import type { RequestAlbumsDialogProps } from './RequestAlbumsDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Requests a set of albums all at once: each with its cover, its artist and how many of the songs
@@ -102,11 +101,11 @@ const RequestAlbumsDialog = ({
       reread();
 
       if (asked > 0) {
-        worked(sayCount('common.count.albumsRequested', asked));
+        worked(t('common.count.albumsRequested', { count: asked }));
       }
 
       if (refused > 0) {
-        failed(sayCount('common.count.albumsCouldNotBeRequested', refused));
+        failed(t('common.count.albumsCouldNotBeRequested', { count: refused }));
       }
 
       if (asking === opening.current) {
@@ -128,11 +127,11 @@ const RequestAlbumsDialog = ({
       reread();
 
       if (outcome.asked > 0) {
-        worked(sayCount('common.count.songsRequested', outcome.asked));
+        worked(t('common.count.songsRequested', { count: outcome.asked }));
       }
 
       if (outcome.refused > 0) {
-        failed(sayCount('common.count.songsCouldNotBeRequested', outcome.refused));
+        failed(t('common.count.songsCouldNotBeRequested', { count: outcome.refused }));
       }
 
       if (asking !== opening.current) {
@@ -166,7 +165,7 @@ const RequestAlbumsDialog = ({
       <DialogHeader>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {isSongs ? say('common.requestsEachMissingSongOnItsOwn') : detail}
+          {isSongs ? t('common.requestsEachMissingSongOnItsOwn') : detail}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -174,7 +173,7 @@ const RequestAlbumsDialog = ({
         <div className="flex flex-col gap-4">
           {maySongs ? (
             <ToggleGroup
-              label={say('common.songsOrWholeAlbums')}
+              label={t('common.songsOrWholeAlbums')}
               size="sm"
               value={choice}
               disabled={isBusy}
@@ -182,13 +181,13 @@ const RequestAlbumsDialog = ({
                 setChoice(id === 'albums' ? 'albums' : 'songs');
               }}
             >
-              <Toggle value="songs">{say('common.songs2')}</Toggle>
-              <Toggle value="albums">{say('client.music.levellingChoices.wholeAlbums')}</Toggle>
+              <Toggle value="songs">{t('common.songs2')}</Toggle>
+              <Toggle value="albums">{t('client.music.levellingChoices.wholeAlbums')}</Toggle>
             </ToggleGroup>
           ) : null}
 
           {!isSongs && notAlone > 0 ? (
-            <Alert title={sayCount('common.count.songsNotFoundOnTheirOwn', notAlone)} />
+            <Alert title={t('common.count.songsNotFoundOnTheirOwn', { count: notAlone })} />
           ) : null}
 
           {isSongs ? (
@@ -209,7 +208,7 @@ const RequestAlbumsDialog = ({
           ) : albums === undefined ? (
             <Spinner
               size="sm"
-              label={say('screens.missingSongDialog.lookingForItsAlbum')}
+              label={t('screens.missingSongDialog.lookingForItsAlbum')}
               center="area"
             />
           ) : (
@@ -234,7 +233,7 @@ const RequestAlbumsDialog = ({
                       <span className="truncate text-[0.8125rem] text-muted">
                         {[
                           found?.subtitle ?? album.artist,
-                          sayCount('common.count.songs', album.songCount),
+                          t('common.count.songs', { count: album.songCount }),
                         ].join(' · ')}
                       </span>
                     </span>
@@ -242,17 +241,17 @@ const RequestAlbumsDialog = ({
                     {!album.isMatched ? (
                       <Spinner
                         size="sm"
-                        label={say('screens.missingSongDialog.lookingForItsAlbum')}
+                        label={t('screens.missingSongDialog.lookingForItsAlbum')}
                       />
                     ) : found === null ? (
                       <span className="shrink-0 text-[0.8125rem] text-muted">
-                        {say('common.notFound')}
+                        {t('common.notFound')}
                       </span>
                     ) : standing !== null ? (
                       <span className="shrink-0 text-[0.8125rem] text-muted">{standing.label}</span>
                     ) : (
                       <Switch
-                        label={say('common.requestTitle', { title: named })}
+                        label={t('common.requestTitle', { title: named })}
                         hideLabel
                         checked={isTicked(album.key)}
                         disabled={isBusy}
@@ -274,14 +273,14 @@ const RequestAlbumsDialog = ({
           note={
             songsDone === null
               ? undefined
-              : say('common.requestingSongCurrentOfTotal', {
+              : t('common.requestingSongCurrentOfTotal', {
                   current: Math.min(songsDone + 1, songsTicked.length),
                   total: songsTicked.length,
                 })
           }
-          dismiss={{ label: say('common.cancel'), onChoose: close }}
+          dismiss={{ label: t('common.cancel'), onChoose: close }}
           confirm={{
-            label: sayCount('common.count.requestSongs', songsTicked.length),
+            label: t('common.count.requestSongs', { count: songsTicked.length }),
             disabled: songsTicked.length === 0,
             loading: songsDone !== null,
             onChoose: sendSongs,
@@ -289,10 +288,12 @@ const RequestAlbumsDialog = ({
         />
       ) : (
         <DialogFooter
-          note={looking === 0 ? undefined : sayCount('common.count.stillLookingForAlbums', looking)}
-          dismiss={{ label: say('common.cancel'), onChoose: close }}
+          note={
+            looking === 0 ? undefined : t('common.count.stillLookingForAlbums', { count: looking })
+          }
+          dismiss={{ label: t('common.cancel'), onChoose: close }}
           confirm={{
-            label: sayCount('common.count.requestAlbums', ticked.length),
+            label: t('common.count.requestAlbums', { count: ticked.length }),
             disabled: isMatching || ticked.length === 0 || songsDone !== null,
             loading: isAsking,
             onChoose: send,

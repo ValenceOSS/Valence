@@ -20,7 +20,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import { useLogoGrows } from '@ValenceMobile/components/ATitleLogo/useLogoGrows';
 import type { AFeatureProps } from './AFeature.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TELL_FOR = 8000;
 
@@ -240,7 +240,7 @@ const AFeature = ({
     media.year === null ? null : media.year.toString(),
     media.seriesTitle === null || media.seriesTitle === undefined
       ? howLongItRuns(media.durationSeconds)
-      : say('common.series'),
+      : t('common.series'),
   ].filter((fact) => fact !== null);
   const genres = (media.genres ?? [])
     .slice(0, 2)
@@ -344,8 +344,8 @@ const AFeature = ({
                 isFromTheLeft
                 says={
                   resumeAt === null
-                    ? say('common.play')
-                    : say('phone.theFeatured.aFeature.resumeResumeAt', {
+                    ? t('common.play')
+                    : t('phone.theFeatured.aFeature.resumeResumeAt', {
                         resumeAt: howLongItRuns(resumeAt),
                       })
                 }
@@ -355,7 +355,7 @@ const AFeature = ({
                     ? null
                     : resumeAt / media.durationSeconds
                 }
-                aside={{ icon: Info, label: say('common.moreInfo'), onPress: onMoreInfo }}
+                aside={{ icon: Info, label: t('common.moreInfo'), onPress: onMoreInfo }}
               />
             </Animated.View>
           </Animated.View>

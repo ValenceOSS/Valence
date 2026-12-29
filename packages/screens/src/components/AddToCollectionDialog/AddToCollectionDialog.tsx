@@ -17,8 +17,7 @@ import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { CollectionEditDialog } from '@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog';
 import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
 import type { AddToCollectionDialogProps } from './AddToCollectionDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Puts a film or a programme into a collection: one already on the server, including those that
@@ -68,15 +67,15 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
     void cache.invalidateQueries({ queryKey: collectionQueries.key });
 
     if (!isAdded) {
-      failed(say('screens.addToCollectionDialog.thatCouldNotBeAdded'), {
-        dismissLabel: say('common.dismiss'),
+      failed(t('screens.addToCollectionDialog.thatCouldNotBeAdded'), {
+        dismissLabel: t('common.dismiss'),
       });
 
       return;
     }
 
-    worked(say('screens.addToCollectionDialog.titleIsNowInName', { title, name: into.name }), {
-      dismissLabel: say('common.dismiss'),
+    worked(t('screens.addToCollectionDialog.titleIsNowInName', { title, name: into.name }), {
+      dismissLabel: t('common.dismiss'),
     });
     onClose();
   };
@@ -84,7 +83,7 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
   return (
     <>
       <Dialog
-        label={say('screens.addToCollectionDialog.addTitleToACollection', { title })}
+        label={t('screens.addToCollectionDialog.addTitleToACollection', { title })}
         open={isOpen && !isMaking}
         onOpenChange={(open) => {
           if (!open) {
@@ -94,20 +93,20 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
       >
         <DialogHeader>
           <DialogTitle>
-            {say('screens.addToCollectionDialog.addTitleToACollection', { title })}
+            {t('screens.addToCollectionDialog.addTitleToACollection', { title })}
           </DialogTitle>
         </DialogHeader>
 
         <DialogContent>
           {every.isPending ? (
-            <Spinner size="sm" label={say('screens.addToCollectionDialog.readingTheCollections')} />
+            <Spinner size="sm" label={t('screens.addToCollectionDialog.readingTheCollections')} />
           ) : collections.length === 0 ? (
             <p className="text-sm text-text-muted">
-              {say('screens.addToCollectionDialog.thereAreNoCollectionsYet')}
+              {t('screens.addToCollectionDialog.thereAreNoCollectionsYet')}
             </p>
           ) : (
             <RadioGroup
-              label={say('common.collections')}
+              label={t('common.collections')}
               hideLabel
               look="rows"
               value={chosen}
@@ -118,9 +117,9 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
                   key={collection.id}
                   value={collection.id}
                   label={collection.name}
-                  description={sayCount('common.count.titles', collection.entryCount)}
+                  description={t('common.count.titles', { count: collection.entryCount })}
                   {...(already.has(collection.id)
-                    ? { disabled: true, aside: say('screens.addToCollectionDialog.alreadyInIt') }
+                    ? { disabled: true, aside: t('screens.addToCollectionDialog.alreadyInIt') }
                     : {})}
                 />
               ))}
@@ -138,12 +137,12 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
                 setIsMaking(true);
               }}
             >
-              {say('common.newCollection')}
+              {t('common.newCollection')}
             </Button>
           }
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
-            label: say('common.add'),
+            label: t('common.add'),
             onChoose: () => {
               void add();
             },
@@ -160,8 +159,8 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
           setIsMaking(false);
         }}
         onSaved={() => {
-          worked(say('screens.addToCollectionDialog.titleIsInANewCollection', { title }), {
-            dismissLabel: say('common.dismiss'),
+          worked(t('screens.addToCollectionDialog.titleIsInANewCollection', { title }), {
+            dismissLabel: t('common.dismiss'),
           });
           onClose();
         }}

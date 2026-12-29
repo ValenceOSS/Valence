@@ -4,7 +4,7 @@ import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
 import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PodcastEpisodeShelfProps } from './PodcastEpisodeShelf.types';
 
 /**
@@ -36,7 +36,7 @@ const PodcastEpisodeShelf = ({ heading, about, episodes }: PodcastEpisodeShelfPr
                 episode.durationSeconds !== null &&
                 episode.durationSeconds > 0 ? (
                   <Progress
-                    label={say('common.howFarThroughTitle', { title: episode.title })}
+                    label={t('common.howFarThroughTitle', { title: episode.title })}
                     value={Math.min(episode.positionSeconds / episode.durationSeconds, 1)}
                     max={1}
                     thin

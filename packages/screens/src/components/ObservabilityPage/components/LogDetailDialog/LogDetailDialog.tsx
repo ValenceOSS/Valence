@@ -6,8 +6,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { describeLogDay, describeLogTime } from '@ValenceClient/admin/describeLogTime';
 import type { ReactNode } from 'react';
 import type { LogDetailDialogProps } from './LogDetailDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 type RowProps = {
   name: string;
@@ -53,7 +52,7 @@ const LogDetailDialog = ({ record, isOpen, onClose, onOpenJob }: LogDetailDialog
 
   return (
     <Dialog
-      label={say('screens.observabilityPage.logDetailDialog.logRecord')}
+      label={t('screens.observabilityPage.logDetailDialog.logRecord')}
       open={isOpen && record !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -61,26 +60,26 @@ const LogDetailDialog = ({ record, isOpen, onClose, onOpenJob }: LogDetailDialog
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
-        <DialogTitle>{say('screens.observabilityPage.logDetailDialog.logRecord')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.observabilityPage.logDetailDialog.logRecord')}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         {record !== null && (
           <div className="flex flex-col gap-4">
             <dl className="flex flex-col divide-y divide-line">
-              <Row name={say('screens.observabilityPage.jobHistory.when')}>
-                {say('common.dayAtTime', {
+              <Row name={t('screens.observabilityPage.jobHistory.when')}>
+                {t('common.dayAtTime', {
                   day: describeLogDay(record.atMs),
                   time: describeLogTime(record.atMs),
                 })}
               </Row>
-              <Row name={say('screens.logDetailDialog.level')}>{record.level}</Row>
-              <Row name={say('common.source')}>{record.source}</Row>
+              <Row name={t('screens.logDetailDialog.level')}>{record.level}</Row>
+              <Row name={t('common.source')}>{record.source}</Row>
 
               {record.count > 1 && (
-                <Row name={say('screens.logDetailDialog.happened')}>
-                  {sayCount('common.count.times', record.count)}
+                <Row name={t('screens.logDetailDialog.happened')}>
+                  {t('common.count.times', { count: record.count })}
                 </Row>
               )}
 

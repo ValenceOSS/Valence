@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { DATABASE_ENV } from '@ValenceDatabase/DATABASE_ENV';
 import { defaultMediaJobs } from '@ValenceServer/env/defaultMediaJobs';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { TELEMETRY_ADDRESS } from '@ValenceServer/telemetry/TELEMETRY_ADDRESS';
 import { PUSH_RELAY_ADDRESS } from '@ValenceServer/notifications/PUSH_RELAY_ADDRESS';
 
@@ -146,7 +146,7 @@ const readEnv = (source: NodeJS.ProcessEnv): Env => {
     env.NODE_ENV === 'production' &&
     env.BETTER_AUTH_SECRET.toLowerCase().includes(PLACEHOLDER_MARK)
   ) {
-    throw new Error(say('server.env.aPlaceholderSecretInProduction'));
+    throw new Error(t('server.env.aPlaceholderSecretInProduction'));
   }
 
   return env;

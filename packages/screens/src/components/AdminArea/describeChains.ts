@@ -1,5 +1,5 @@
 import type { HardwareChain } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Refusal = {
   id: string;
@@ -32,7 +32,7 @@ const REFUSED = {
  */
 const describeChains = (chains: HardwareChain[]): Chains => {
   if (chains.length === 0) {
-    return { label: say('common.notChecked'), tone: 'quiet', refusals: [] };
+    return { label: t('common.notChecked'), tone: 'quiet', refusals: [] };
   }
 
   const proved = chains.filter((chain) => chain.works);
@@ -40,18 +40,18 @@ const describeChains = (chains: HardwareChain[]): Chains => {
     .filter((chain) => !chain.works)
     .map((chain) => ({
       id: `${chain.accel}-${chain.shape}-${chain.bitDepth}`,
-      what: say(REFUSED[chain.shape], {
+      what: t(REFUSED[chain.shape], {
         accel: chain.accel,
         bitDepth: chain.bitDepth,
       }),
       reason:
         chain.reason === null || chain.reason === ''
-          ? say('screens.adminArea.describeChains.itProducedNothingAndSaidNothing')
+          ? t('screens.adminArea.describeChains.itProducedNothingAndSaidNothing')
           : chain.reason,
     }));
 
   return {
-    label: say('screens.adminArea.describeChains.lengthOfLength2Proved', {
+    label: t('screens.adminArea.describeChains.lengthOfLength2Proved', {
       length: proved.length,
       length2: chains.length,
     }),

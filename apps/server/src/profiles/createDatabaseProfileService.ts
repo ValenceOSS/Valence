@@ -40,7 +40,7 @@ import {
   DiscordPresenceSchema,
 } from '@ValenceContracts/schemas/DiscordPresence';
 import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { MOST_PROFILES } from '@ValenceContracts/constants/MOST_PROFILES';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
@@ -319,7 +319,7 @@ const createDatabaseProfileService = (
         {
           id: randomUUID(),
           userId,
-          name: name.trim() === '' ? say('server.profiles.databaseProfileService.me') : name.trim(),
+          name: name.trim() === '' ? t('server.profiles.databaseProfileService.me') : name.trim(),
           colour: DEFAULT_COLOUR,
           isOwner: true,
         },

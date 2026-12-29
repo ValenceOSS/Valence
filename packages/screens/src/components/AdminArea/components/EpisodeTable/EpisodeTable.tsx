@@ -9,7 +9,7 @@ import { folderOf } from '@ValenceCore/functions/folderOf';
 import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { TitleEpisode } from '@ValenceClient/requests/seasonsOfTitle';
 import type { EpisodeTableProps } from './EpisodeTable.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A season's episodes on a title page, a row each: its number — for anime counted from the first,
@@ -48,7 +48,7 @@ const EpisodeTable = ({
               <span>{row.original.episode}</span>
               {aired === undefined ? null : (
                 <span className="text-xs">
-                  {say('common.searchWhatEpisode', {
+                  {t('common.searchWhatEpisode', {
                     season: aired.season.toString().padStart(2, '0'),
                     episode: aired.episode.toString().padStart(2, '0'),
                   })}
@@ -60,7 +60,7 @@ const EpisodeTable = ({
       },
       {
         id: 'title',
-        header: say('common.episode'),
+        header: t('common.episode'),
         accessorFn: (episode) => episode.title,
         cell: ({ row }) => (
           <span className="block max-w-64 truncate text-sm font-medium text-text">
@@ -70,7 +70,7 @@ const EpisodeTable = ({
       },
       {
         id: 'aired',
-        header: say('client.library.describeTitleDetails.aired'),
+        header: t('client.library.describeTitleDetails.aired'),
         accessorFn: (episode) => episode.airDate ?? '',
         cell: ({ row }) => (
           <span className="whitespace-nowrap text-sm text-muted">
@@ -84,7 +84,7 @@ const EpisodeTable = ({
       },
       {
         id: 'status',
-        header: say('common.status'),
+        header: t('common.status'),
         enableSorting: false,
         cell: ({ row }) => {
           const look = TITLE_PART_LOOKS[row.original.part];
@@ -105,7 +105,7 @@ const EpisodeTable = ({
       },
       {
         id: 'file',
-        header: say('screens.adminArea.titlePage.episodeTable.fileName'),
+        header: t('screens.adminArea.titlePage.episodeTable.fileName'),
         enableSorting: false,
         cell: ({ row }) => {
           const { path } = row.original;

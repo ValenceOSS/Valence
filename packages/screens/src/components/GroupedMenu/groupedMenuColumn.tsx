@@ -3,7 +3,7 @@ import { rowActionsColumn } from '@ValenceLabs/core/components/DataTable/rowActi
 import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import { GroupedMenuItems } from '@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems';
 import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A last table column holding each row's own menu of actions in their groups, named after the row.
@@ -23,7 +23,7 @@ const groupedMenuColumn = <Row extends RowData>(
 
       return groups === null ? null : <GroupedMenuItems groups={groups} />;
     },
-    (row) => say('common.actionsForName', { name: nameOf(row) }),
+    (row) => t('common.actionsForName', { name: nameOf(row) }),
   );
 
 export { groupedMenuColumn };

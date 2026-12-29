@@ -6,7 +6,7 @@ import { namesOfSignedInDevice } from '@ValenceClient/account/namesOfSignedInDev
 import { nameTheAddress } from '@ValenceClient/format/nameTheAddress';
 import { WORDMARKS, marksOfDevice } from '@ValenceScreens/devices/marksOfDevice';
 import type { DeviceIdentityProps } from './DeviceIdentity.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says which device a sign-in is: the mark of its system in a tile, its name, whether it is this
@@ -51,7 +51,7 @@ const DeviceIdentity = ({ device, size = 'sm', hasMark = true }: DeviceIdentityP
 
           {device.isCurrent && hasMark ? (
             <Badge size="sm" tone="accent">
-              {say('common.thisDevice')}
+              {t('common.thisDevice')}
             </Badge>
           ) : null}
         </span>

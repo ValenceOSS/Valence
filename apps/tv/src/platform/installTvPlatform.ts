@@ -13,7 +13,7 @@ import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
 import { theTvsMusicAudio } from '@ValenceTv/music/theTvsMusicAudio';
 import { theTvsPreviewAudio } from '@ValenceTv/music/theTvsPreviewAudio';
 import { theTvsListeningAudio } from '@ValenceTv/books/theTvsListeningAudio';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Tells the application it is running on a television, which is the first thing that has to happen.
@@ -47,7 +47,7 @@ const installTvPlatform = (): void => {
     listeningAudio: theTvsListeningAudio,
     passkeys: () => ({
       kind: 'none',
-      why: say('tv.platform.installTvPlatform.aTelevisionIsSignedInFrom'),
+      why: t('tv.platform.installTvPlatform.aTelevisionIsSignedInFrom'),
     }),
   });
 };

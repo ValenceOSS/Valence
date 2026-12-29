@@ -3,7 +3,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { QrCode } from '@ValenceLabs/core/components/QrCode/QrCode';
 import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
 import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SetupLinkHandoverProps } from './SetupLinkHandover.types';
 
 /**
@@ -23,14 +23,14 @@ const SetupLinkHandover = ({ link, name, onEmail, isEmailing = false }: SetupLin
     <div className="flex flex-col items-center gap-4">
       <QrCode
         value={link.url}
-        label={say('screens.setupLinkHandover.aCodeThatOpensNamesSetupLink', { name })}
+        label={t('screens.setupLinkHandover.aCodeThatOpensNamesSetupLink', { name })}
         size={168}
       />
 
       <div className="w-full">
         <CopyableAddress
-          title={say('screens.setupLinkHandover.setupLinkForName', { name })}
-          detail={say('screens.setupLinkHandover.worksOnceUntilValenceKeepsNoCopy', { until })}
+          title={t('screens.setupLinkHandover.setupLinkForName', { name })}
+          detail={t('screens.setupLinkHandover.worksOnceUntilValenceKeepsNoCopy', { until })}
           address={link.url}
         />
       </div>
@@ -44,7 +44,7 @@ const SetupLinkHandover = ({ link, name, onEmail, isEmailing = false }: SetupLin
           loading={isEmailing}
           onClick={onEmail}
         >
-          {say('screens.setupLinkHandover.sendByEmail')}
+          {t('screens.setupLinkHandover.sendByEmail')}
         </Button>
       )}
     </div>

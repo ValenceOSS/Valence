@@ -2,7 +2,7 @@ import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
 import { AccountStanding } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountStanding/AccountStanding';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AccountEditorHeadProps } from './AccountEditorHead.types';
 
 /**
@@ -43,7 +43,7 @@ const AccountEditorHead = ({
           size="none"
           isPill
           isIconOnly
-          label={say('common.changePicture')}
+          label={t('common.changePicture')}
           isLoading={isSendingFace}
           onClick={onChangeFace}
         >
@@ -59,7 +59,7 @@ const AccountEditorHead = ({
 
           {account.isAdministrator ? (
             <Badge size="sm" tone="solid">
-              {say('screens.accountDialog.admin')}
+              {t('screens.accountDialog.admin')}
             </Badge>
           ) : null}
         </span>
@@ -71,7 +71,7 @@ const AccountEditorHead = ({
         ) : null}
 
         <span className="truncate text-xs font-medium text-text/80">
-          {say('common.watchingSince', { when: since })}
+          {t('common.watchingSince', { when: since })}
         </span>
       </div>
     </div>

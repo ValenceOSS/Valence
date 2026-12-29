@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { act, fireEvent, render, userEvent, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fetchMediaDetail } from '@ValenceClient/library/fetchLibrary';
@@ -88,7 +88,7 @@ jest.mock('@ValenceClient/playback/watchProgress', () => ({
 
 const reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 } as const;
 
 const A_PLAN: PlaybackPlan = {

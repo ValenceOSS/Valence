@@ -1,7 +1,7 @@
 import { readFromServer } from '@ValenceClient/query/readFromServer';
 import type { Language } from '@ValenceI18n/LANGUAGES';
 import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ViewerProfileListSchema } from '@ValenceContracts/schemas/ViewerProfile';
 import type { Avatar, ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
@@ -105,7 +105,7 @@ const uploadProfilePhoto = async (
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.thatPictureCouldNotBeSent');
+    return t('common.thatPictureCouldNotBeSent');
   }
 
   return (await readRefusal(response))?.message ?? null;

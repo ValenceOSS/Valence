@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import {
   listDevicesRoute,
   endDeviceRoute,
@@ -90,7 +90,7 @@ const serveDevice = (app: OpenAPIHono, context: AppContext): void => {
       await deviceNotes.end(userId, sessionIds);
     }
 
-    await endWhatSignInsHeld({ sessionIds }, say('server.account.thisDeviceWasSignedOutElsewhere'));
+    await endWhatSignInsHeld({ sessionIds }, t('server.account.thisDeviceWasSignedOutElsewhere'));
   };
 
   app.openapi(listDevicesRoute, async (context) => {

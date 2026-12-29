@@ -4,7 +4,7 @@ import { Button } from '@ValenceTv/components/Button/Button';
 import { CatalogueShelf } from '@ValenceTv/components/CatalogueShelf/CatalogueShelf';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { DiscoverResultsProps } from './DiscoverResults.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
@@ -22,23 +22,23 @@ const DiscoverResults = ({ asked, films, shows, onAsk, onBack }: DiscoverResults
   <>
     <View style={styles.head}>
       <Button
-        label={say('common.backToLibraryResults')}
+        label={t('common.backToLibraryResults')}
         icon={ChevronLeft}
         variant="ghost"
         hasPreferredFocus
         onPress={onBack}
       />
       <Text style={styles.heading}>
-        {say('screens.requestsPage.resultsForQuery', { query: asked })}
+        {t('screens.requestsPage.resultsForQuery', { query: asked })}
       </Text>
     </View>
 
     {films.length === 0 ? null : (
-      <CatalogueShelf title={say('common.films')} titles={films} onOpen={onAsk} />
+      <CatalogueShelf title={t('common.films')} titles={films} onOpen={onAsk} />
     )}
 
     {shows.length === 0 ? null : (
-      <CatalogueShelf title={say('common.shows')} titles={shows} onOpen={onAsk} />
+      <CatalogueShelf title={t('common.shows')} titles={shows} onOpen={onAsk} />
     )}
   </>
 );

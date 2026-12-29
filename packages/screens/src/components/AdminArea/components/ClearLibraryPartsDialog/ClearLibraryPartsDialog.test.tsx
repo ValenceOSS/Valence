@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -8,8 +8,8 @@ import type { Library } from '@ValenceContracts/schemas/Library';
 
 const CLEAR: JobDefinition = {
   kind: 'library.clearParts',
-  label: sayVerbatim('Clear and refresh'),
-  description: sayVerbatim('Erases the chosen parts of a library.'),
+  label: verbatimMessage('Clear and refresh'),
+  description: verbatimMessage('Erases the chosen parts of a library.'),
   needsLibrary: true,
   destructive: true,
   takesParts: true,

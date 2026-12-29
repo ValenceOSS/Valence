@@ -1,5 +1,5 @@
 import { MoreHorizontal, RotateCcw } from '@keyline-icons/react';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import type { Film } from '@ValenceLabs/screens/media/Film.types';
@@ -22,9 +22,9 @@ const TitleDetails = ({ film }: { film: Film }) => (
     <div className="mx-preview-actions">
       <PlayButton film={film} />
       {film.position === undefined ? null : (
-        <Button size="lg" icon={RotateCcw} label={say('tv.filmPage.playFromTheBeginning')} />
+        <Button size="lg" icon={RotateCcw} label={t('tv.filmPage.playFromTheBeginning')} />
       )}
-      <Button size="lg" icon={MoreHorizontal} label={say('common.more')}>
+      <Button size="lg" icon={MoreHorizontal} label={t('common.more')}>
         <ButtonMenu>
           <TitleMenu />
         </ButtonMenu>

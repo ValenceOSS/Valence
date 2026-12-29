@@ -10,7 +10,7 @@ import type {
 import type { DeviceLink, DeviceOwner } from '@ValenceServer/devices/createDeviceRegistry';
 import type { PlayWatchers } from '@ValenceServer/devices/createPlayTracker';
 import type { PresenceService } from '@ValenceServer/presence/PresenceService';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Listener = DeviceOwner;
 
@@ -102,7 +102,7 @@ const createMusicDevices = ({ presence, onChanged, plays }: MusicDevicesOptions)
         kind: 'music',
         command,
         fromClientId: 'server',
-        fromLabel: say('server.music.musicDevices.anAdministrator'),
+        fromLabel: t('server.music.musicDevices.anAdministrator'),
       }),
 
     command: (listener, fromClientId, toClientId, command) =>

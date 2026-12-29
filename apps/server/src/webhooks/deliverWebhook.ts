@@ -12,7 +12,7 @@ import type {
   WebhookPayload,
   WebhookPreset,
 } from '@ValenceContracts/schemas/Webhook';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WEBHOOK_TIMEOUT_MILLISECONDS = 10_000;
 
@@ -65,7 +65,7 @@ const deliverWebhook = async (
   fetchPoster: (url: string | null) => Promise<PosterAttachment | null> = fetchPosterAttachment,
 ): Promise<WebhookAttempt> => {
   if (!isSafeWebhookUrl(target.url)) {
-    return { ok: false, status: null, error: say('error.common.valenceWillNotSendDeliveriesTo') };
+    return { ok: false, status: null, error: t('error.common.valenceWillNotSendDeliveriesTo') };
   }
 
   const call: WebhookFetcher = fetchImpl ?? createPinnedWebhookFetcher(target.reachesLocalNetwork);
@@ -111,7 +111,7 @@ const deliverWebhook = async (
       status: response.status,
       error: response.ok
         ? null
-        : say('server.webhooks.deliverWebhook.theReceiverAnsweredStatus', {
+        : t('server.webhooks.deliverWebhook.theReceiverAnsweredStatus', {
             status: response.status.toString(),
           }),
     };
@@ -122,7 +122,7 @@ const deliverWebhook = async (
       error:
         error instanceof Error
           ? error.message
-          : say('server.webhooks.deliverWebhook.theDeliveryCouldNotBeMade'),
+          : t('server.webhooks.deliverWebhook.theDeliveryCouldNotBeMade'),
     };
   }
 };

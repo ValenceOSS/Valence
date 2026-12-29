@@ -16,10 +16,9 @@ import { hasSomethingStillThere } from '@ValenceServer/visibility/hasSomethingSt
 import { isStillThere } from '@ValenceServer/visibility/isStillThere';
 import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import { describeFailure } from '@ValenceServer/logging/describeFailure';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { type Message, MessageSchema } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { readStoredCertifications } from '@ValenceServer/library/readStoredCertifications';
 import { askForLibraryWork } from '@ValenceServer/library/askForLibraryWork';
 import { artworkRevisionOf } from '@ValenceServer/library/artworkRevisionOf';
@@ -238,7 +237,7 @@ type CreateDatabaseLibraryServiceOptions = {
     artwork: MusicArtwork;
     files: Omit<MusicFileSystem, 'listFiles'>;
   };
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onArrived?: (libraryId: string, item: ScannedItem) => void;
   onDeparted?: (libraryId: string, items: ScannedItem[]) => void;
   onDeleted?: (libraryId: string, removed: number) => void;
@@ -1506,7 +1505,7 @@ const createDatabaseLibraryService = ({
             onProgress: (phase, processed, total, item) =>
               jobs.reportProgress(
                 jobId,
-                saying(`server.jobs.phase.${phase}`),
+                toMessage(`server.jobs.phase.${phase}`),
                 processed,
                 total,
                 item ?? null,
@@ -1572,7 +1571,7 @@ const createDatabaseLibraryService = ({
         ? {}
         : {
             onProgress: (processed, total) =>
-              jobs.reportProgress(jobId, saying('server.jobs.phase.probing'), processed, total),
+              jobs.reportProgress(jobId, toMessage('server.jobs.phase.probing'), processed, total),
             isCancelled: () => jobs.isCancelled(jobId),
           }),
     });
@@ -1580,7 +1579,7 @@ const createDatabaseLibraryService = ({
     void nameChapters?.(found.id).catch(() =>
       onProblem?.(
         found.path,
-        saying('server.library.databaseLibraryService.itsChapterNamesCouldNotBe'),
+        toMessage('server.library.databaseLibraryService.itsChapterNamesCouldNotBe'),
       ),
     );
 
@@ -1629,7 +1628,7 @@ const createDatabaseLibraryService = ({
         ? {}
         : {
             onProgress: (processed, total) =>
-              jobs.reportProgress(jobId, saying('server.jobs.phase.probing'), processed, total),
+              jobs.reportProgress(jobId, toMessage('server.jobs.phase.probing'), processed, total),
             isCancelled: () => jobs.isCancelled(jobId),
           }),
     });
@@ -1916,8 +1915,8 @@ const createDatabaseLibraryService = ({
         onProblem?.(
           provider.name,
           error instanceof Error
-            ? sayVerbatim(describeFailure(error))
-            : saying('server.library.metadataProvider.providerFailed'),
+            ? verbatimMessage(describeFailure(error))
+            : toMessage('server.library.metadataProvider.providerFailed'),
         );
       }
     }
@@ -3631,7 +3630,7 @@ const createDatabaseLibraryService = ({
         leftOut: leftOut.map((one) => ({ path: one.path, isFolder: one.isFolder })),
         issues: Object.fromEntries(
           issues.flatMap((one) => {
-            const said = SaidSchema.safeParse(one.reason);
+            const said = MessageSchema.safeParse(one.reason);
 
             return said.success ? [[one.path, said.data]] : [];
           }),
@@ -3727,7 +3726,7 @@ const createDatabaseLibraryService = ({
           ? {}
           : {
               onProgress: (done, total) =>
-                jobs.reportProgress(jobId, saying('server.jobs.phase.clearing'), done, total),
+                jobs.reportProgress(jobId, toMessage('server.jobs.phase.clearing'), done, total),
               isCancelled: () => jobs.isCancelled(jobId),
             }),
       });
@@ -3804,7 +3803,7 @@ const createDatabaseLibraryService = ({
         jobId === undefined
           ? undefined
           : (phase, processed, total) =>
-              jobs.reportProgress(jobId, saying(`server.jobs.phase.${phase}`), processed, total),
+              jobs.reportProgress(jobId, toMessage(`server.jobs.phase.${phase}`), processed, total),
         keepsMatches,
       );
 
@@ -3898,7 +3897,12 @@ const createDatabaseLibraryService = ({
           ? {}
           : {
               onProgress: (phase, processed, total) =>
-                jobs.reportProgress(jobId, saying(`server.jobs.phase.${phase}`), processed, total),
+                jobs.reportProgress(
+                  jobId,
+                  toMessage(`server.jobs.phase.${phase}`),
+                  processed,
+                  total,
+                ),
             }),
       });
     },
@@ -3984,7 +3988,12 @@ const createDatabaseLibraryService = ({
           ? {}
           : {
               onProgress: (processed, total) =>
-                jobs.reportProgress(jobId, saying('server.jobs.phase.previews'), processed, total),
+                jobs.reportProgress(
+                  jobId,
+                  toMessage('server.jobs.phase.previews'),
+                  processed,
+                  total,
+                ),
               isCancelled: () => jobs.isCancelled(jobId),
             }),
       });
@@ -4030,7 +4039,7 @@ const createDatabaseLibraryService = ({
           ? {}
           : {
               onProgress: (done, total) =>
-                jobs.reportProgress(jobId, saying('server.jobs.phase.logos'), done, total),
+                jobs.reportProgress(jobId, toMessage('server.jobs.phase.logos'), done, total),
               isCancelled: () => jobs.isCancelled(jobId),
             }),
       });
@@ -4062,7 +4071,12 @@ const createDatabaseLibraryService = ({
           ? {}
           : {
               onProgress: (processed, total) =>
-                jobs.reportProgress(jobId, saying('server.jobs.phase.trickplay'), processed, total),
+                jobs.reportProgress(
+                  jobId,
+                  toMessage('server.jobs.phase.trickplay'),
+                  processed,
+                  total,
+                ),
               isCancelled: () => jobs.isCancelled(jobId),
             }),
       });

@@ -25,7 +25,7 @@ import { refuse } from '@ValenceI18n/refuse';
 import { screenTimeRefusalFor } from '@ValenceServer/screenTime/screenTimeRefusalFor';
 import { narrowAsAsked } from '@ValenceServer/images/narrowAsAsked';
 import { coverTagOf } from '@ValenceServer/books/coverTagOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Registers the book endpoints.
@@ -187,7 +187,7 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
 
     return context.body(read.bytes.slice().buffer, 200, {
       'content-type': read.contentType,
-      'cache-control': say('server.book.privateMaxAge604800Immutable'),
+      'cache-control': t('server.book.privateMaxAge604800Immutable'),
     });
   });
 
@@ -299,7 +299,7 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
 
     return context.body(read.bytes.slice().buffer, 200, {
       'content-type': read.contentType,
-      'cache-control': say('server.book.privateMaxAge604800Immutable'),
+      'cache-control': t('server.book.privateMaxAge604800Immutable'),
     });
   });
 

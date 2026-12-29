@@ -77,7 +77,7 @@ import type {
 } from '@ValenceContracts/schemas/MediaRequest';
 import type { RequestSearching } from '@ValenceContracts/schemas/RequestNow';
 import type { SiteSession } from '@ValenceRequests/cardigann/SiteSession';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { ReleaseIdentity } from '@ValenceRequests/mediaRequests/ReleaseIdentity';
 import { EMPTY_TEXT } from '@ValenceDatabase/mysql/columns/EMPTY_TEXT';
 import { jsonColumn } from '@ValenceDatabase/mysql/columns/jsonColumn';
@@ -131,11 +131,11 @@ const indexer = requestsSchema(
     seedRatio: double('seed_ratio'),
     capabilities: jsonColumn('capabilities').$type<IndexerCapabilities>(),
     failures: int('failures').notNull().default(0),
-    lastProblem: jsonColumn('last_problem').$type<Said>(),
+    lastProblem: jsonColumn('last_problem').$type<Message>(),
     lastProblemCode: varchar('last_problem_code', { length: 64 }).$type<ProblemCode>(),
     lastFailedAt: moment('last_failed_at'),
     restsUntil: moment('rests_until'),
-    turnedOffBecause: jsonColumn('turned_off_because').$type<Said>(),
+    turnedOffBecause: jsonColumn('turned_off_because').$type<Message>(),
     sourceAppId: char('source_app_id', { length: 36 }),
     sourceIndexerId: int('source_indexer_id'),
     libraryIds: jsonColumn('library_ids').$type<string[]>().notNull().default(jsonDefault([])),
@@ -198,7 +198,7 @@ const arrApp = requestsSchema('arr_app', {
   isWorking: boolean('is_working'),
   version: mediumtext('version'),
   lastCheckedAt: moment('last_checked_at'),
-  lastProblem: jsonColumn('last_problem').$type<Said>(),
+  lastProblem: jsonColumn('last_problem').$type<Message>(),
   lastProblemCode: varchar('last_problem_code', { length: 64 }).$type<ProblemCode>(),
   createdAt: momentNow('created_at').notNull(),
   updatedAt: momentNow('updated_at').notNull(),
@@ -221,7 +221,7 @@ const sentDownload = requestsSchema(
     state: varchar('state', { length: 32, enum: QUEUED_DOWNLOAD_STATES })
       .notNull()
       .default('queued'),
-    problem: jsonColumn('problem').$type<Said>(),
+    problem: jsonColumn('problem').$type<Message>(),
     problemCode: varchar('problem_code', { length: 64 }).$type<ProblemCode>(),
     progress: double('progress').notNull().default(0),
     sizeBytes: double('size_bytes'),
@@ -232,7 +232,7 @@ const sentDownload = requestsSchema(
     libraryId: varchar('library_id', { length: 64 }),
     libraryPath: mediumtext('library_path'),
     filedInto: mediumtext('filed_into'),
-    filingProblem: jsonColumn('filing_problem').$type<Said>(),
+    filingProblem: jsonColumn('filing_problem').$type<Message>(),
     filingProblemCode: varchar('filing_problem_code', { length: 64 }).$type<ProblemCode>(),
     filingAttempts: int('filing_attempts').notNull().default(0),
     filesChecked: boolean('files_checked').notNull().default(false),
@@ -259,7 +259,7 @@ const serviceEvent = requestsSchema('download_event', {
   kind: varchar('kind', { length: 64 }).notNull(),
   title: mediumtext('title').notNull(),
   clientName: mediumtext('client_name'),
-  problem: jsonColumn('problem').$type<Said>(),
+  problem: jsonColumn('problem').$type<Message>(),
   details: jsonColumn('details')
     .$type<Record<string, JsonValue>>()
     .notNull()
@@ -345,7 +345,7 @@ const mediaRequest = requestsSchema(
     approval: varchar('approval', { length: 32, enum: REQUEST_APPROVALS })
       .notNull()
       .default('awaiting'),
-    refusedBecause: jsonColumn('refused_because').$type<Said>(),
+    refusedBecause: jsonColumn('refused_because').$type<Message>(),
     requestedById: varchar('requested_by_id', { length: 64 }).notNull(),
     requestedByName: mediumtext('requested_by_name').notNull(),
     requestedByProfile: jsonColumn('requested_by_profile').$type<AskingProfile>(),
@@ -388,7 +388,7 @@ const mediaRequest = requestsSchema(
     mediaId: varchar('media_id', { length: 64 }),
     handOff: jsonColumn('hand_off').$type<Fulfilment>(),
     handOffId: int('hand_off_id'),
-    problem: jsonColumn('problem').$type<Said>(),
+    problem: jsonColumn('problem').$type<Message>(),
     problemCode: varchar('problem_code', { length: 64 }).$type<ProblemCode>(),
     searching: jsonColumn('searching').$type<RequestSearching>(),
     catalogueCheckedAt: momentNow('catalogue_checked_at').notNull(),
@@ -417,7 +417,7 @@ const requestItem = requestsSchema(
     title: mediumtext('title').notNull(),
     airDate: varchar('air_date', { length: 32 }),
     state: varchar('state', { length: 32, enum: REQUEST_ITEM_STATES }).notNull().default('waiting'),
-    problem: jsonColumn('problem').$type<Said>(),
+    problem: jsonColumn('problem').$type<Message>(),
     problemCode: varchar('problem_code', { length: 64 }).$type<ProblemCode>(),
     releaseTitle: mediumtext('release_title'),
     indexerId: char('indexer_id', { length: 36 }),
@@ -470,7 +470,7 @@ const blocklistedRelease = requestsSchema(
     title: varchar('title', { length: 700 }).notNull(),
     infoHash: varchar('info_hash', { length: 64 }),
     indexerId: char('indexer_id', { length: 36 }),
-    reason: jsonColumn('reason').$type<Said>().notNull(),
+    reason: jsonColumn('reason').$type<Message>().notNull(),
     at: momentNow('at').notNull(),
   },
   (table) => [
@@ -488,7 +488,7 @@ const requestLog = requestsSchema(
   {
     id: int('id').primaryKey().autoincrement(),
     requestId: char('request_id', { length: 36 }).notNull(),
-    message: jsonColumn('message').$type<Said>().notNull(),
+    message: jsonColumn('message').$type<Message>().notNull(),
     problemCode: varchar('problem_code', { length: 64 }).$type<ProblemCode>(),
     at: momentNow('at').notNull(),
   },

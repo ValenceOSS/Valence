@@ -1,8 +1,8 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { t } from '@ValenceI18n/t';
 import { readFile } from 'node:fs/promises';
 import { ColorSpace, Document, Matrix } from 'mupdf';
-import { say } from '@ValenceI18n/say';
 import { pdfPartsOf } from './pdfPartsOf';
 import { readPdfPageText } from './readPdfPageText';
 import { reflowPdfText } from './reflowPdfText';
@@ -39,7 +39,7 @@ const FEWEST_LETTERS_A_PAGE = 300;
  */
 const openPortableDocument = async (
   path: string,
-  onProblem?: (reason: Said) => void,
+  onProblem?: (reason: Message) => void,
 ): Promise<FixedBook | ReflowBook | null> => {
   const data = await readFile(path).catch(() => null);
 
@@ -52,7 +52,7 @@ const openPortableDocument = async (
       return Document.openDocument(data, 'application/pdf');
     } catch (error) {
       onProblem?.(
-        saying('server.library.unreadable.damaged', {
+        toMessage('server.library.unreadable.damaged', {
           detail: error instanceof Error ? error.message : String(error),
         }),
       );
@@ -66,7 +66,7 @@ const openPortableDocument = async (
   }
 
   if (opened.needsPassword()) {
-    onProblem?.(saying('server.books.unreadable.pdfIsLocked'));
+    onProblem?.(toMessage('server.books.unreadable.pdfIsLocked'));
 
     return null;
   }
@@ -90,7 +90,7 @@ const openPortableDocument = async (
   };
 
   if (pageCount === 0) {
-    onProblem?.(saying('server.books.unreadable.pdfHasNoPages'));
+    onProblem?.(toMessage('server.books.unreadable.pdfHasNoPages'));
 
     return null;
   }
@@ -167,7 +167,7 @@ const openPortableDocument = async (
       pageCount,
       chapters.filter((one) => one.depth === 0),
       (from, to) =>
-        say('server.books.pagesFromTo', { from: (from + 1).toString(), to: to.toString() }),
+        t('server.books.pagesFromTo', { from: (from + 1).toString(), to: to.toString() }),
     );
     const partOf = (page: number) =>
       Math.max(

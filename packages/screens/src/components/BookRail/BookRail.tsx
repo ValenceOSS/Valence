@@ -8,7 +8,7 @@ import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
 import { SeriesDialog } from '@ValenceScreens/components/SeriesDialog/SeriesDialog';
 import type { BookSeries } from '@ValenceClient/books/gatherSeries';
 import type { BookRailProps } from './BookRail.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WAITING = 6;
 
@@ -30,7 +30,7 @@ const BookRail = ({ libraryId, title, onOpen }: BookRailProps) => {
       <Rail title={title} cards="poster">
         <ErrorState
           size="compact"
-          title={say('screens.bookRail.thatShelfCouldNotBeRead')}
+          title={t('screens.bookRail.thatShelfCouldNotBeRead')}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();

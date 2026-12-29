@@ -1,14 +1,14 @@
 import { saidBySandbox } from '@ValenceServer/plugins/sandbox/saidBySandbox';
 import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalError';
-import { saying } from '@ValenceI18n/saying';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { MessageError } from '@ValenceI18n/MessageError';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import { fork } from 'node:child_process';
 import type { ChildProcess } from 'node:child_process';
 import { FromSandboxSchema } from './SandboxProtocol';
 import { sandboxEntryPath } from './sandboxEntryPath';
 import type { FromSandbox, SandboxHandler, ToSandbox } from './SandboxProtocol';
-import { say } from '@ValenceI18n/say';
 
 type SandboxLimits = {
   memoryBytes: number;
@@ -22,7 +22,7 @@ type CreatePluginSandboxOptions<TScope> = {
   methods: readonly string[];
   onHostCall: (method: string, args: string, scope: TScope | null) => Promise<string>;
   onLog?: (level: 'info' | 'warn' | 'error', message: string) => void;
-  onStopped?: (reason: Said) => void;
+  onStopped?: (reason: Message) => void;
   limits?: Partial<SandboxLimits>;
   spawn?: () => ChildProcess;
 };
@@ -102,9 +102,9 @@ const createPluginSandbox = <TScope>(
     }
   };
 
-  const failEverything = (reason: Said): void => {
+  const failEverything = (reason: Message): void => {
     for (const [, pending] of waiting) {
-      pending.reject(new SaidError(reason));
+      pending.reject(new MessageError(reason));
     }
 
     waiting.clear();
@@ -157,7 +157,7 @@ const createPluginSandbox = <TScope>(
         if (isRunning) {
           isRunning = false;
           child.kill('SIGKILL');
-          failEverything(saying('server.sandbox.pluginSandbox.thePluginWasStopped'));
+          failEverything(toMessage('server.sandbox.pluginSandbox.thePluginWasStopped'));
         }
       },
       isRunning: () => isRunning,
@@ -174,7 +174,7 @@ const createPluginSandbox = <TScope>(
         case 'loadFailed':
           clearTimeout(loading);
           sandbox.stop();
-          reject(new SaidError(saidBySandbox(message.problem)));
+          reject(new MessageError(saidBySandbox(message.problem)));
 
           return;
         case 'answer': {
@@ -185,7 +185,7 @@ const createPluginSandbox = <TScope>(
           if (message.ok) {
             pending?.resolve(message.value ?? 'null');
           } else {
-            pending?.reject(new SaidError(saidBySandbox(message.error ?? { kind: 'failed' })));
+            pending?.reject(new MessageError(saidBySandbox(message.error ?? { kind: 'failed' })));
           }
 
           return;
@@ -214,7 +214,7 @@ const createPluginSandbox = <TScope>(
               error:
                 error instanceof PluginRefusalError
                   ? error.message
-                  : say('server.sandbox.pluginSandbox.valenceRefusedThat'),
+                  : t('server.sandbox.pluginSandbox.valenceRefusedThat'),
             });
           }
 
@@ -255,13 +255,13 @@ const createPluginSandbox = <TScope>(
 
       isRunning = false;
       clearTimeout(loading);
-      failEverything(saying('server.sandbox.pluginSandbox.thePluginStopped'));
+      failEverything(toMessage('server.sandbox.pluginSandbox.thePluginStopped'));
 
       if (!isLoaded) {
         reject(new Error(`The plugin's process ended before it loaded (${String(code)}).`));
       } else if (wasRunning) {
         options.onStopped?.(
-          saying('server.sandbox.pluginSandbox.thePluginsProcessEndedCode', {
+          toMessage('server.sandbox.pluginSandbox.thePluginsProcessEndedCode', {
             code: String(code),
           }),
         );

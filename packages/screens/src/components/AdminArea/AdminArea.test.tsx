@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import userEvent from '@testing-library/user-event';
@@ -260,7 +260,7 @@ type FakeSession = {
 
 const planReason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 const FAKE_PLAN: PlaybackPlan = {
@@ -274,8 +274,8 @@ const FAKE_PLAN: PlaybackPlan = {
 const JOB_DEFINITIONS = [
   {
     kind: 'library.scan',
-    label: sayVerbatim('Scan for changes'),
-    description: sayVerbatim('Finds new, changed and removed files.'),
+    label: verbatimMessage('Scan for changes'),
+    description: verbatimMessage('Finds new, changed and removed files.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -285,8 +285,10 @@ const JOB_DEFINITIONS = [
   },
   {
     kind: 'library.regeneratePreviews',
-    label: sayVerbatim('Regenerate previews'),
-    description: sayVerbatim("Rebuilds preview clips using the library's forced audio language."),
+    label: verbatimMessage('Regenerate previews'),
+    description: verbatimMessage(
+      "Rebuilds preview clips using the library's forced audio language.",
+    ),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -296,8 +298,8 @@ const JOB_DEFINITIONS = [
   },
   {
     kind: 'library.regenerateTrickplay',
-    label: sayVerbatim('Regenerate thumbnails'),
-    description: sayVerbatim('Rebuilds scrubbing thumbnail sheets for every item.'),
+    label: verbatimMessage('Regenerate thumbnails'),
+    description: verbatimMessage('Rebuilds scrubbing thumbnail sheets for every item.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -307,8 +309,8 @@ const JOB_DEFINITIONS = [
   },
   {
     kind: 'library.detectSegments',
-    label: sayVerbatim('Detect intros and outros'),
-    description: sayVerbatim('Finds skippable segments using chapters and audio fingerprints.'),
+    label: verbatimMessage('Detect intros and outros'),
+    description: verbatimMessage('Finds skippable segments using chapters and audio fingerprints.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -318,8 +320,8 @@ const JOB_DEFINITIONS = [
   },
   {
     kind: 'library.reset',
-    label: sayVerbatim('Reset and rebuild'),
-    description: sayVerbatim('Deletes everything in the library, then scans it from nothing.'),
+    label: verbatimMessage('Reset and rebuild'),
+    description: verbatimMessage('Deletes everything in the library, then scans it from nothing.'),
     needsLibrary: true,
     destructive: true,
     takesParts: false,
@@ -390,7 +392,7 @@ const respondWith =
           Promise.resolve({
             jobId: 'scan-job',
             state: 'completed',
-            phase: sayVerbatim('previews'),
+            phase: verbatimMessage('previews'),
             processed: 1,
             total: 1,
           }),
@@ -762,7 +764,7 @@ describe('AdminArea', () => {
           publicAddress: null,
           country: null,
           checkedAt: '2026-09-19T12:00:00.000Z',
-          problem: sayVerbatim('The VPN tunnel is stopped'),
+          problem: verbatimMessage('The VPN tunnel is stopped'),
         },
         indexers: { total: 0, enabled: 0, failing: [] },
       },
@@ -846,7 +848,7 @@ describe('AdminArea', () => {
                       {
                         id: '0f8fad5b-d9cb-469f-a165-70867728950e',
                         name: 'Jackett',
-                        problem: sayVerbatim('Timed out'),
+                        problem: verbatimMessage('Timed out'),
                         problemCode: null,
                       },
                     ],
@@ -910,7 +912,7 @@ describe('AdminArea', () => {
                     startedAtMs: 0,
                     finishedAtMs: 900,
                     progress: null,
-                    errorMessage: sayVerbatim('no such encoder'),
+                    errorMessage: verbatimMessage('no such encoder'),
                     createdAtMs: 0,
                   },
                 ],
@@ -947,7 +949,7 @@ describe('AdminArea', () => {
                     startedAtMs: 0,
                     finishedAtMs: 900,
                     progress: null,
-                    errorMessage: sayVerbatim('no such encoder'),
+                    errorMessage: verbatimMessage('no such encoder'),
                     createdAtMs: 0,
                   },
                 ],
@@ -1448,14 +1450,14 @@ describe('AdminArea', () => {
                 ? {
                     jobId: 'scan-job',
                     state: 'running',
-                    phase: sayVerbatim('probing'),
+                    phase: verbatimMessage('probing'),
                     processed: 3,
                     total: 10,
                   }
                 : {
                     jobId: 'scan-job',
                     state: 'completed',
-                    phase: sayVerbatim('previews'),
+                    phase: verbatimMessage('previews'),
                     processed: 10,
                     total: 10,
                   },
@@ -1505,7 +1507,7 @@ describe('AdminArea', () => {
             ? {
                 jobId: 'scan-job',
                 state: 'running',
-                phase: sayVerbatim('probing'),
+                phase: verbatimMessage('probing'),
                 processed: 1,
                 total: 1,
               }
@@ -1513,14 +1515,14 @@ describe('AdminArea', () => {
               ? {
                   jobId: 'scan-job',
                   state: 'running',
-                  phase: sayVerbatim('previews'),
+                  phase: verbatimMessage('previews'),
                   processed: 0,
                   total: 1,
                 }
               : {
                   jobId: 'scan-job',
                   state: 'completed',
-                  phase: sayVerbatim('previews'),
+                  phase: verbatimMessage('previews'),
                   processed: 1,
                   total: 1,
                 };

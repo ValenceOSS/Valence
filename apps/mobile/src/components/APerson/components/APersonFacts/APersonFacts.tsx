@@ -2,7 +2,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { APersonFactsProps } from './APersonFacts.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   fact: { gap: 2 },
@@ -22,18 +22,18 @@ const APersonFacts = ({ facts, instagram }: APersonFactsProps) =>
   facts.length === 0 && instagram === null ? null : (
     <View style={styles.whole}>
       <Words size="lead" isStrong>
-        {say('screens.personDialog.personalInfo')}
+        {t('screens.personDialog.personalInfo')}
       </Words>
       {instagram === null ? null : (
         <Button
           tone="bare"
-          label={say('screens.personDialog.instagram')}
+          label={t('screens.personDialog.instagram')}
           onPress={() => {
             void Linking.openURL(`https://www.instagram.com/${encodeURIComponent(instagram)}`);
           }}
         >
           <Words tone="accent" isStrong>
-            {say('screens.personDialog.instagram')}
+            {t('screens.personDialog.instagram')}
           </Words>
         </Button>
       )}

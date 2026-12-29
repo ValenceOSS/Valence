@@ -8,7 +8,7 @@ import { useFavouriteStation } from '@ValenceScreens/radio/useFavouriteStation';
 import { usePlayStation } from '@ValenceClient/radio/usePlayStation';
 import type { StationTileProps } from './StationTile.types';
 import { StationIconDialog } from './components/StationIconDialog/StationIconDialog';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TAGS_SHOWN = 2;
 
@@ -50,7 +50,7 @@ const StationTile = ({ station }: StationTileProps) => {
             )}
             {station.isFavourite ? (
               <span className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-full bg-panel/85 text-text shadow-[var(--shadow-raise)] backdrop-blur-sm">
-                <Icon of={HeartFilledIcon} size={14} label={say('screens.radio.aFavourite')} />
+                <Icon of={HeartFilledIcon} size={14} label={t('screens.radio.aFavourite')} />
               </span>
             ) : null}
           </span>
@@ -63,7 +63,7 @@ const StationTile = ({ station }: StationTileProps) => {
             items: [
               {
                 id: 'play',
-                label: say('common.play'),
+                label: t('common.play'),
                 icon: PlayFilledIcon,
                 onChoose: () => {
                   play(station);
@@ -72,8 +72,8 @@ const StationTile = ({ station }: StationTileProps) => {
               {
                 id: 'favourite',
                 label: station.isFavourite
-                  ? say('screens.bookDialog.stopKeeping')
-                  : say('screens.bookDialog.keep'),
+                  ? t('screens.bookDialog.stopKeeping')
+                  : t('screens.bookDialog.keep'),
                 icon: station.isFavourite ? HeartFilledIcon : HeartIcon,
                 onChoose: () => {
                   favourite(station, !station.isFavourite);
@@ -81,7 +81,7 @@ const StationTile = ({ station }: StationTileProps) => {
               },
               {
                 id: 'icon',
-                label: say('screens.radio.changeIcon'),
+                label: t('screens.radio.changeIcon'),
                 icon: ImagePlusIcon,
                 onChoose: () => {
                   setIsChangingIcon(true);

@@ -1,14 +1,14 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
 
 const TitleMenu = () => (
   <>
-    <DropdownItem>{say('common.markAsWatched')}</DropdownItem>
-    <DropdownItem>{say('common.addToPlaylist')}</DropdownItem>
-    <DropdownItem>{say('common.download')}</DropdownItem>
+    <DropdownItem>{t('common.markAsWatched')}</DropdownItem>
+    <DropdownItem>{t('common.addToPlaylist')}</DropdownItem>
+    <DropdownItem>{t('common.download')}</DropdownItem>
     <Separator inset="menu" />
-    <DropdownItem>{say('screens.adminArea.mediaTitlePage.fixMatch')}</DropdownItem>
+    <DropdownItem>{t('screens.adminArea.mediaTitlePage.fixMatch')}</DropdownItem>
   </>
 );
 TitleMenu.displayName = 'TitleMenu';

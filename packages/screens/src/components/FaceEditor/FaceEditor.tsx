@@ -49,7 +49,7 @@ import type { LetterFont } from '@ValenceContracts/schemas/LetterFont';
 import { LETTER_FONTS, PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 import type { DrawnStyle } from '@ValenceScreens/components/FaceEditor/components/DrawnStudio/DrawnStudio.types';
 import type { FaceEditorProps } from './FaceEditor.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type View = 'source' | 'gif' | 'photo' | 'drawn' | 'letter';
 
@@ -206,11 +206,11 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
   };
 
   const titles: Record<View, string> = {
-    source: say('screens.faceEditor.selectAnImage'),
-    gif: say('screens.faceEditor.chooseGif'),
-    photo: say('screens.faceEditor.editImage'),
-    drawn: say('screens.faceEditor.drawAnAvatar'),
-    letter: say('screens.faceEditor.useALetter'),
+    source: t('screens.faceEditor.selectAnImage'),
+    gif: t('screens.faceEditor.chooseGif'),
+    photo: t('screens.faceEditor.editImage'),
+    drawn: t('screens.faceEditor.drawAnAvatar'),
+    letter: t('screens.faceEditor.useALetter'),
   };
 
   const editing =
@@ -294,10 +294,10 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
         }
       }}
       label={titles[view]}
-      closeLabel={say('common.close')}
+      closeLabel={t('common.close')}
       {...(view === 'source' || view === 'gif' ? { className: 'w-[min(30rem,92vw)]' } : {})}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
+      <DialogHeader compact close closeLabel={t('common.close')}>
         <DialogTitle>{titles[view]}</DialogTitle>
       </DialogHeader>
 
@@ -307,7 +307,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
             <div className="grid grid-cols-2 gap-3">
               <FileInput
                 look="tile"
-                aria-label={say('screens.faceEditor.uploadImage')}
+                aria-label={t('screens.faceEditor.uploadImage')}
                 accept={PHOTO_TYPES}
                 icon={UploadIcon}
                 {...(gifs.data?.isOn === true ? {} : { className: 'col-span-2 aspect-[2/1]' })}
@@ -319,12 +319,12 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                   }
                 }}
               >
-                {say('screens.faceEditor.uploadImage')}
+                {t('screens.faceEditor.uploadImage')}
               </FileInput>
 
               {gifs.data?.isOn === true ? (
                 <ChoiceTile
-                  label={say('screens.faceEditor.chooseGif')}
+                  label={t('screens.faceEditor.chooseGif')}
                   showsLabel
                   icon={GifIcon}
                   onClick={() => {
@@ -346,7 +346,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                     setView('photo');
                   }}
                 >
-                  {say('screens.faceEditor.editCurrentPicture')}
+                  {t('screens.faceEditor.editCurrentPicture')}
                 </Button>
               ) : null}
 
@@ -358,7 +358,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                   setView('drawn');
                 }}
               >
-                {say('screens.faceEditor.drawAnAvatar')}
+                {t('screens.faceEditor.drawAnAvatar')}
               </Button>
 
               <Button
@@ -369,7 +369,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                   setView('letter');
                 }}
               >
-                {say('screens.faceEditor.useALetter')}
+                {t('screens.faceEditor.useALetter')}
               </Button>
             </div>
           </div>
@@ -381,7 +381,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
               void pictureOfGif(gif).then((file) => {
                 if (file === null) {
                   setIsFetching(false);
-                  failed(say('screens.faceEditor.gifs.couldNotGetIt'));
+                  failed(t('screens.faceEditor.gifs.couldNotGetIt'));
 
                   return;
                 }
@@ -393,7 +393,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
         ) : (
           <div className="grid gap-6 sm:grid-cols-[15rem_minmax(0,1fr)]">
             <aside
-              aria-label={say('screens.adminArea.mediaTitlePage.showInTheApp')}
+              aria-label={t('screens.adminArea.mediaTitlePage.showInTheApp')}
               className="flex flex-col gap-4 sm:sticky sm:top-0 sm:self-start"
             >
               <FaceStage
@@ -433,22 +433,22 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                   setView('source');
                 }}
               >
-                {say('common.back')}
+                {t('common.back')}
               </Button>
 
               {view === 'drawn' || view === 'letter' ? (
                 <Button variant="ghost" icon={SurpriseIcon} onClick={surprise}>
-                  {say('labsScreens.surpriseMe')}
+                  {t('labsScreens.surpriseMe')}
                 </Button>
               ) : null}
             </div>
           }
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           {...(view === 'gif'
             ? {}
             : {
                 confirm: {
-                  label: say('screens.faceEditor.useThisFace'),
+                  label: t('screens.faceEditor.useThisFace'),
                   loading: isFetching,
                   disabled: view === 'photo' && photo === null && !canReframe,
                   onChoose: () => {

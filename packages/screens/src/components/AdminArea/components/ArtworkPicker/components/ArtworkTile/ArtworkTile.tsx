@@ -3,7 +3,7 @@ import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { ArtworkTileProps } from './ArtworkTile.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SHAPES = {
   poster: 'aspect-[2/3]',
@@ -52,7 +52,7 @@ const ArtworkTile = ({
   >
     {previewUrl === null ? (
       <span className="flex h-full w-full items-center justify-center px-3 text-center text-sm font-medium text-text">
-        {say('screens.artworkPicker.artworkTile.theCataloguesPick')}
+        {t('screens.artworkPicker.artworkTile.theCataloguesPick')}
       </span>
     ) : (
       <img
@@ -69,13 +69,13 @@ const ArtworkTile = ({
 
     <span className="absolute bottom-2 start-2">
       <Badge tone="contrast" size="sm">
-        {isChosen ? say('screens.artworkPicker.artworkTile.chosen') : note}
+        {isChosen ? t('screens.artworkPicker.artworkTile.chosen') : note}
       </Badge>
     </span>
 
     {isBusy ? (
       <span className="absolute inset-0 flex items-center justify-center bg-scrim">
-        <Spinner size="md" label={say('screens.artworkPicker.artworkTile.choosingThisPicture')} />
+        <Spinner size="md" label={t('screens.artworkPicker.artworkTile.choosingThisPicture')} />
       </span>
     ) : null}
   </Button>

@@ -1,10 +1,10 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { saidWhen } from '@ValenceClient/format/saidWhen';
 import type { RequestsOverview } from '@ValenceContracts/schemas/Requests';
 import type { RequestsHealth } from './RequestsHealth.types';
-import { say } from '@ValenceI18n/say';
 
 const LATELY_MS = 60 * 60 * 1000;
 
@@ -25,7 +25,7 @@ const describeRequestsSolver = (overview: RequestsOverview): RequestsHealth => {
 
   if (solver === null) {
     return {
-      label: say('common.notChecked'),
+      label: t('common.notChecked'),
       tone: 'quiet',
       detail: '',
     };
@@ -33,10 +33,10 @@ const describeRequestsSolver = (overview: RequestsOverview): RequestsHealth => {
 
   if (solver.startProblem !== null) {
     return {
-      label: say('screens.requestsPanel.describeRequestsSolver.cantStart'),
+      label: t('screens.requestsPanel.describeRequestsSolver.cantStart'),
       tone: 'danger',
-      detail: say('screens.requestsPanel.describeRequestsSolver.itWouldNotStartStartProblem', {
-        startProblem: sayAgain(solver.startProblem),
+      detail: t('screens.requestsPanel.describeRequestsSolver.itWouldNotStartStartProblem', {
+        startProblem: translateMessage(solver.startProblem),
       }),
       help: docsFor('CloudflareCheckFailed'),
     };
@@ -47,25 +47,25 @@ const describeRequestsSolver = (overview: RequestsOverview): RequestsHealth => {
       solver.lastPassedAt !== null &&
       Date.parse(solver.lastFailedAt) - Date.parse(solver.lastPassedAt) <= LATELY_MS;
     const failedWhen = saidWhen(solver.lastFailedAt);
-    const problem = sayAgainIfAny(solver.problem) ?? say('common.noReasonGiven');
+    const problem = translateMessageIfAny(solver.problem) ?? t('common.noReasonGiven');
     const site = solver.lastFailedSite ?? null;
 
     return {
       ...(isAnyThrough
-        ? { label: say('common.online'), tone: 'success' }
+        ? { label: t('common.online'), tone: 'success' }
         : {
-            label: say('screens.requestsPanel.describeRequestsSolver.noSitesGettingThrough'),
+            label: t('screens.requestsPanel.describeRequestsSolver.noSitesGettingThrough'),
             tone: 'warning',
           }),
       detail:
         failedWhen === null
-          ? say('screens.requestsPanel.describeRequestsSolver.failedProblem', { problem })
+          ? t('screens.requestsPanel.describeRequestsSolver.failedProblem', { problem })
           : site === null
-            ? say('screens.requestsPanel.describeRequestsSolver.lastFailedWhenProblem', {
+            ? t('screens.requestsPanel.describeRequestsSolver.lastFailedWhenProblem', {
                 when: failedWhen,
                 problem,
               })
-            : say('screens.requestsPanel.describeRequestsSolver.siteLastFailedWhenProblem', {
+            : t('screens.requestsPanel.describeRequestsSolver.siteLastFailedWhenProblem', {
                 site,
                 when: failedWhen,
                 problem,
@@ -75,7 +75,7 @@ const describeRequestsSolver = (overview: RequestsOverview): RequestsHealth => {
   }
 
   return {
-    label: say('common.online'),
+    label: t('common.online'),
     tone: 'success',
     detail: '',
   };

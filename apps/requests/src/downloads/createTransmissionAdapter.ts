@@ -1,5 +1,6 @@
 import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { z } from 'zod';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import { createClientCaller } from '@ValenceRequests/downloads/createClientCaller';
@@ -13,7 +14,6 @@ import type {
 import type { TorrentLayout } from '@ValenceRequests/downloads/TorrentLayout';
 import type { QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { saying } from '@ValenceI18n/saying';
 
 const AnswerSchema = z.object({
   result: z.string(),
@@ -147,7 +147,9 @@ const readTorrent = (torrent: z.infer<typeof TorrentSchema>): ClientItem => {
     title: torrent.name,
     state,
     problem:
-      torrent.error === 0 || torrent.errorString === '' ? null : sayVerbatim(torrent.errorString),
+      torrent.error === 0 || torrent.errorString === ''
+        ? null
+        : verbatimMessage(torrent.errorString),
     progress: Math.min(Math.max(torrent.percentDone, 0), 1),
     sizeBytes: state === 'metadata' ? null : torrent.sizeWhenDone,
     doneBytes: torrent.sizeWhenDone - torrent.leftUntilDone,
@@ -207,14 +209,14 @@ const createTransmissionAdapter = (
 
     if (response.status === 401) {
       throw new DownloadClientFailure(
-        saying('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
+        toMessage('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
         'DownloadClientLoginRefused',
       );
     }
 
     if (!response.ok) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.clientAnsweredStatus', {
+        toMessage('requests.downloads.clientAnsweredStatus', {
           name: settings.name,
           status: response.status,
         }),
@@ -225,7 +227,7 @@ const createTransmissionAdapter = (
 
     if (answer.result !== 'success') {
       throw new DownloadClientFailure(
-        saying('requests.downloads.clientSaid', { name: settings.name, said: answer.result }),
+        toMessage('requests.downloads.clientSaid', { name: settings.name, said: answer.result }),
       );
     }
 
@@ -241,31 +243,31 @@ const createTransmissionAdapter = (
     add: async (file, _title, category) => {
       if (file.kind === 'link') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoDirectDownloads', { name: settings.name }),
+          toMessage('common.nameTakesNoDirectDownloads', { name: settings.name }),
         );
       }
 
       if (file.kind === 'torrent' && file.onlyFile !== undefined) {
         throw new DownloadClientFailure(
-          saying('common.nameCannotFetchOneFileOfATorrent', { name: settings.name }),
+          toMessage('common.nameCannotFetchOneFileOfATorrent', { name: settings.name }),
         );
       }
 
       if (file.kind === 'nzb') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesTorrentsNotNZBs', { name: settings.name }),
+          toMessage('common.nameTakesTorrentsNotNZBs', { name: settings.name }),
         );
       }
 
       if (file.kind === 'found') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoSoulseekReleases', { name: settings.name }),
+          toMessage('common.nameTakesNoSoulseekReleases', { name: settings.name }),
         );
       }
 
       if (file.kind === 'magnet' && !isSingleMagnetLink(file.url)) {
         throw new DownloadClientFailure(
-          saying('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
+          toMessage('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
         );
       }
 

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { say } from '@ValenceI18n/say';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
-import { SPOKEN } from '@ValenceI18n/SPOKEN';
+import { t } from '@ValenceI18n/t';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
+import { currentLanguage } from '@ValenceI18n/currentLanguage';
 import { aStillPlatform } from '@ValenceClient/platform/aStillPlatform';
 import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
 import { catchUpOnLanguage } from './catchUpOnLanguage';
@@ -12,7 +12,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  speakLanguage('en');
+  switchLanguage('en');
   forgetPlatform();
   vi.unstubAllGlobals();
 });
@@ -38,15 +38,15 @@ describe('catchUpOnLanguage', () => {
     vi.stubGlobal('fetch', aServer('de', { 'common.cancel': 'Abbrechen' }));
 
     expect(await catchUpOnLanguage()).toBe('de');
-    expect(say('common.cancel')).toBe('Abbrechen');
+    expect(t('common.cancel')).toBe('Abbrechen');
   });
 
   it('goes back to English where the server chose it', async () => {
-    speakLanguage('de', { 'common.cancel': 'Abbrechen' });
+    switchLanguage('de', { 'common.cancel': 'Abbrechen' });
     vi.stubGlobal('fetch', aServer('en', {}));
 
     expect(await catchUpOnLanguage()).toBe('en');
-    expect(SPOKEN.language).toBe('en');
-    expect(say('common.cancel')).toBe('Cancel');
+    expect(currentLanguage()).toBe('en');
+    expect(t('common.cancel')).toBe('Cancel');
   });
 });

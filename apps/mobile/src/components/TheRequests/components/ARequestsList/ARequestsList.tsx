@@ -8,7 +8,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { useAskedBy } from '@ValenceMobile/hooks/useAskedBy';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ARequestsListProps } from './ARequestsList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const A_PAGE = 30;
 
@@ -40,9 +40,9 @@ const ARequestsList = ({ onAsk }: ARequestsListProps) => {
       {asked.isPending ? (
         <ASpinner colour={colours.textMuted} />
       ) : asked.isError ? (
-        <Words tone="danger">{say('common.thoseCouldNotBeRead')}</Words>
+        <Words tone="danger">{t('common.thoseCouldNotBeRead')}</Words>
       ) : asked.mine.length === 0 ? (
-        <Words tone="muted">{say('phone.theSearch.asked.nothingAskedForYet')}</Words>
+        <Words tone="muted">{t('phone.theSearch.asked.nothingAskedForYet')}</Words>
       ) : (
         <View style={styles.list}>
           {shown.slice(0, howMany).map((request) => (
@@ -65,7 +65,7 @@ const ARequestsList = ({ onAsk }: ARequestsListProps) => {
             setHowMany((was) => was + A_PAGE);
           }}
         >
-          {say('common.showMore')}
+          {t('common.showMore')}
         </Button>
       ) : null}
     </>

@@ -29,7 +29,7 @@ import { ChosenChoice } from '@ValenceScreens/components/ChosenChoice/ChosenChoi
 import type { z } from 'zod';
 import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
 import type { AddLibraryDialogProps } from './AddLibraryDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const INITIAL: z.input<typeof AddLibraryFormSchema> = {
   name: '',
@@ -40,13 +40,13 @@ const INITIAL: z.input<typeof AddLibraryFormSchema> = {
 };
 
 const ABOUT: Readonly<Record<string, string>> = {
-  movies: say('screens.adminArea.addLibraryDialog.aboutMovies'),
-  shows: say('screens.adminArea.addLibraryDialog.aboutShows'),
-  anime: say('screens.adminArea.addLibraryDialog.aboutAnime'),
-  music: say('screens.adminArea.addLibraryDialog.aboutMusic'),
-  books: say('screens.adminArea.addLibraryDialog.aboutBooks'),
-  audiobooks: say('screens.adminArea.addLibraryDialog.aboutAudiobooks'),
-  manga: say('screens.adminArea.addLibraryDialog.aboutManga'),
+  movies: t('screens.adminArea.addLibraryDialog.aboutMovies'),
+  shows: t('screens.adminArea.addLibraryDialog.aboutShows'),
+  anime: t('screens.adminArea.addLibraryDialog.aboutAnime'),
+  music: t('screens.adminArea.addLibraryDialog.aboutMusic'),
+  books: t('screens.adminArea.addLibraryDialog.aboutBooks'),
+  audiobooks: t('screens.adminArea.addLibraryDialog.aboutAudiobooks'),
+  manga: t('screens.adminArea.addLibraryDialog.aboutManga'),
 };
 
 const TYPES: readonly {
@@ -65,8 +65,8 @@ const TYPES: readonly {
   })),
   {
     id: CUSTOM_PRESET,
-    label: say('screens.adminArea.addLibraryDialog.custom'),
-    about: say('screens.adminArea.addLibraryDialog.aboutCustom'),
+    label: t('screens.adminArea.addLibraryDialog.custom'),
+    about: t('screens.adminArea.addLibraryDialog.aboutCustom'),
     icon: ShapesIcon,
     colour: null,
   },
@@ -118,7 +118,7 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
       );
 
       onCreated(library);
-      tellOutcome(say('common.addedName', { name: library.name }), null);
+      tellOutcome(t('common.addedName', { name: library.name }), null);
       reset(INITIAL);
       setIsChoosing(true);
 
@@ -127,7 +127,7 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
       const said =
         error instanceof Error
           ? error.message
-          : say('screens.adminArea.addLibraryDialog.theLibraryCouldNotBeAdded');
+          : t('screens.adminArea.addLibraryDialog.theLibraryCouldNotBeAdded');
 
       tellOutcome('', said);
 
@@ -162,7 +162,7 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
 
   return (
     <Dialog
-      label={say('common.addALibrary')}
+      label={t('common.addALibrary')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -170,12 +170,12 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
-        <DialogTitle>{say('common.addALibrary')}</DialogTitle>
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{t('common.addALibrary')}</DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={say('common.addALibrary')}
+        aria-label={t('common.addALibrary')}
         onSubmit={(event) => {
           if (isChoosing) {
             event.preventDefault();
@@ -203,7 +203,7 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
                 {isChoosing ? (
                   <div
                     role="group"
-                    aria-label={say('screens.adminArea.addLibraryDialog.whatToAdd')}
+                    aria-label={t('screens.adminArea.addLibraryDialog.whatToAdd')}
                     className="flex flex-col gap-1"
                   >
                     {TYPES.map((one) => (
@@ -235,17 +235,17 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
                           : 'flex flex-col'
                       }
                     >
-                      <Field label={say('common.name')} error={form.text('name').error}>
+                      <Field label={t('common.name')} error={form.text('name').error}>
                         <Input {...form.text('name')} autoFocus />
                       </Field>
                       {form.values.preset === CUSTOM_PRESET ? (
                         <Field
-                          label={say('screens.adminArea.addLibraryDialog.typeName')}
+                          label={t('screens.adminArea.addLibraryDialog.typeName')}
                           error={form.text('flavour').error}
                         >
                           <Input
                             {...form.text('flavour')}
-                            placeholder={say('screens.adminArea.addLibraryDialog.documentaries')}
+                            placeholder={t('screens.adminArea.addLibraryDialog.documentaries')}
                           />
                         </Field>
                       ) : null}
@@ -254,13 +254,13 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
                     {form.values.preset === CUSTOM_PRESET ? (
                       <>
                         <Field
-                          label={say('screens.adminArea.addLibraryDialog.readsLike')}
-                          description={say(
+                          label={t('screens.adminArea.addLibraryDialog.readsLike')}
+                          description={t(
                             'screens.adminArea.addLibraryDialog.whichOfTheBuiltInKinds',
                           )}
                         >
                           <SettingChoice
-                            label={say('screens.adminArea.addLibraryDialog.readsLike')}
+                            label={t('screens.adminArea.addLibraryDialog.readsLike')}
                             options={BASED_ON}
                             selectedId={form.values.customKind}
                             onSelect={(kind) => {
@@ -276,10 +276,10 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
                     ) : null}
 
                     <FolderField
-                      label={say('screens.adminArea.addLibraryDialog.path')}
+                      label={t('screens.adminArea.addLibraryDialog.path')}
                       {...form.text('path')}
                       placeholder="/media/movies"
-                      description={say(
+                      description={t(
                         'screens.adminArea.addLibraryDialog.aFolderOnTheMachineRunning',
                       )}
                     />
@@ -303,12 +303,12 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
               <DialogFooter
                 note={form.problem ?? undefined}
                 dismiss={{
-                  label: say('common.back'),
+                  label: t('common.back'),
                   onChoose: back,
                   disabled: form.isSubmitting,
                 }}
                 confirm={{
-                  label: say('common.addLibrary'),
+                  label: t('common.addLibrary'),
                   submit: true,
                   loading: form.isSubmitting,
                   disabled: !form.isValid,

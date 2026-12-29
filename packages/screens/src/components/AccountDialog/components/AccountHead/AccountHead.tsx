@@ -9,7 +9,7 @@ import { FaceRing } from '@ValenceScreens/components/FaceRing/FaceRing';
 import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
 import { faceOfDraft } from '@ValenceScreens/components/ProfileStudio/faceOfDraft';
 import { LETTER_FONT_LOOKS } from '@ValenceScreens/library/LETTER_FONT_LOOKS';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ReactNode } from 'react';
 import type { AccountHeadProps } from './AccountHead.types';
 
@@ -70,8 +70,8 @@ const AccountHead = ({ marks, draft = null, onEdit }: AccountHeadProps) => {
           variant="plain"
           shape="pill"
           morph={false}
-          label={say('phone.theAccount.editProfile')}
-          aria-label={say('phone.theAccount.editProfile')}
+          label={t('phone.theAccount.editProfile')}
+          aria-label={t('phone.theAccount.editProfile')}
           tooltip
           onClick={onEdit}
         >
@@ -100,7 +100,7 @@ const AccountHead = ({ marks, draft = null, onEdit }: AccountHeadProps) => {
 
         {since === null ? null : (
           <span className="truncate text-xs font-medium text-text/80">
-            {say('common.watchingSince', { when: since })}
+            {t('common.watchingSince', { when: since })}
           </span>
         )}
       </div>

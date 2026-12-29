@@ -5,7 +5,7 @@ import { SplashProblem } from '@ValenceScreens/components/SplashProblem/SplashPr
 import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
 import { SetupWizard } from '@ValenceScreens/components/SetupWizard/SetupWizard';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The application itself, at every address: whether this server has been set up, and the page the
@@ -38,8 +38,8 @@ const App = () => {
     if (hasFailed) {
       return (
         <SplashProblem
-          title={say('common.valenceIsNotReachable')}
-          detail={say('common.theServerDidNotRespondCheck')}
+          title={t('common.valenceIsNotReachable')}
+          detail={t('common.theServerDidNotRespondCheck')}
           tryingAgain={server.isFetching}
           onTryAgain={() => {
             void server.refetch();

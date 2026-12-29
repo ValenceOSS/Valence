@@ -14,7 +14,7 @@ import { MusicCover } from '@ValenceTv/components/MusicCover/MusicCover';
 import { PlayingBars } from '@ValenceTv/components/PlayingBars/PlayingBars';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { NowPlayingChipProps } from './NowPlayingChip.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COVER = 56;
@@ -75,7 +75,7 @@ const NowPlayingChip = ({ onOpen, ref }: NowPlayingChipProps) => {
     <Glass cornerRadius={tokens.radii.round} style={styles.glass}>
       <Focusable
         ref={ref}
-        label={say('tv.nowPlayingChip.nowPlayingTitle', { title: shown.title })}
+        label={t('tv.nowPlayingChip.nowPlayingTitle', { title: shown.title })}
         scale={1.06}
         onPress={() => {
           onOpen(heard);

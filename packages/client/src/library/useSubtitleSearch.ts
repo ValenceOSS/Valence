@@ -5,7 +5,7 @@ import { readSubtitleFinding } from '@ValenceClient/library/readSubtitleFinding'
 import { keepFoundSubtitle } from '@ValenceClient/library/keepFoundSubtitle';
 import { languageName } from '@ValenceClient/playback/languageName';
 import { SUBTITLE_LANGUAGES } from '@ValenceContracts/constants/SUBTITLE_LANGUAGES';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { Kept } from '@ValenceClient/library/keepFoundSubtitle';
 import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
 import type { FoundSubtitle } from '@ValenceContracts/schemas/SubtitleFinding';
@@ -81,7 +81,7 @@ const useSubtitleSearch = (
 
       return kept;
     } catch {
-      setProblem(say('common.theServerCouldNotBeReached'));
+      setProblem(t('common.theServerCouldNotBeReached'));
 
       return null;
     } finally {

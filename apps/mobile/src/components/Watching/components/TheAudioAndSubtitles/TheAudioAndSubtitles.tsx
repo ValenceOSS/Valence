@@ -8,7 +8,7 @@ import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import { SUBTITLE_STEP_SECONDS } from '@ValenceClient/playback/SUBTITLE_STEP_SECONDS';
 import { describeSubtitleOffset } from '@ValenceClient/playback/describeSubtitleOffset';
 import type { TheAudioAndSubtitlesProps } from './TheAudioAndSubtitles.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FURTHEST = 1.5;
 
@@ -70,10 +70,10 @@ const TheAudioAndSubtitles = ({
 
   const finding =
     onFind === undefined ? null : (
-      <Button tone="bare" label={say('screens.findSubtitlesDialog.findSubtitles')} onPress={onFind}>
+      <Button tone="bare" label={t('screens.findSubtitlesDialog.findSubtitles')} onPress={onFind}>
         <View style={styles.extra}>
           <Text style={[PLAYER_LOOK.styles.label, styles.extraLabel]}>
-            {say('screens.findSubtitlesDialog.findSubtitles')}
+            {t('screens.findSubtitlesDialog.findSubtitles')}
           </Text>
           <Icon of={ChevronRight} size={20} colour={PLAYER_LOOK.colours.quiet} />
         </View>
@@ -81,13 +81,13 @@ const TheAudioAndSubtitles = ({
     );
 
   return (
-    <APlayerPanel label={say('phone.watching.closeAudioAndSubtitles')} onClose={onClose} isACard>
+    <APlayerPanel label={t('phone.watching.closeAudioAndSubtitles')} onClose={onClose} isACard>
       <View style={styles.columns}>
         {only === 'subtitles' ? null : audio === null ? (
           <View style={styles.only}>
-            <Text style={PLAYER_LOOK.styles.heading}>{say('common.audio')}</Text>
+            <Text style={PLAYER_LOOK.styles.heading}>{t('common.audio')}</Text>
             <Text style={[PLAYER_LOOK.styles.label, styles.nothing]}>
-              {say('phone.watching.theOneSoundtrack')}
+              {t('phone.watching.theOneSoundtrack')}
             </Text>
           </View>
         ) : (
@@ -96,9 +96,9 @@ const TheAudioAndSubtitles = ({
 
         {only === 'audio' ? null : subtitles === null ? (
           <View style={styles.only}>
-            <Text style={PLAYER_LOOK.styles.heading}>{say('common.subtitles')}</Text>
+            <Text style={PLAYER_LOOK.styles.heading}>{t('common.subtitles')}</Text>
             <Text style={[PLAYER_LOOK.styles.label, styles.nothing]}>
-              {say('phone.watching.noSubtitlesForThis')}
+              {t('phone.watching.noSubtitlesForThis')}
             </Text>
             {finding}
           </View>
@@ -111,12 +111,12 @@ const TheAudioAndSubtitles = ({
                   <View>
                     <View style={styles.extra}>
                       <Text style={[PLAYER_LOOK.styles.label, styles.extraLabel]}>
-                        {say('common.subtitleTiming')}
+                        {t('common.subtitleTiming')}
                       </Text>
 
                       <Button
                         tone="bare"
-                        label={say('phone.watching.subtitlesEarlier')}
+                        label={t('phone.watching.subtitlesEarlier')}
                         onPress={() => {
                           nudge(-SUBTITLE_STEP_SECONDS);
                         }}
@@ -132,7 +132,7 @@ const TheAudioAndSubtitles = ({
 
                       <Button
                         tone="bare"
-                        label={say('phone.watching.subtitlesLater')}
+                        label={t('phone.watching.subtitlesLater')}
                         onPress={() => {
                           nudge(SUBTITLE_STEP_SECONDS);
                         }}
@@ -144,10 +144,10 @@ const TheAudioAndSubtitles = ({
                     </View>
 
                     {onStyle === undefined ? null : (
-                      <Button tone="bare" label={say('common.captionSettings')} onPress={onStyle}>
+                      <Button tone="bare" label={t('common.captionSettings')} onPress={onStyle}>
                         <View style={styles.extra}>
                           <Text style={[PLAYER_LOOK.styles.label, styles.extraLabel]}>
-                            {say('common.captionSettings')}
+                            {t('common.captionSettings')}
                           </Text>
                           <Icon of={ChevronRight} size={20} colour={PLAYER_LOOK.colours.quiet} />
                         </View>

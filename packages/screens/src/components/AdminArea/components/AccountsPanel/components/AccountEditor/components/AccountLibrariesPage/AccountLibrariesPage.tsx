@@ -5,7 +5,7 @@ import { notify } from '@ValenceUI/notify';
 import { setCeiling, setLibraryAccess } from '@ValenceClient/admin/fetchLibraryAccess';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { LibraryReachList } from '@ValenceScreens/components/LibraryReachList/LibraryReachList';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
 import type { AccountLibrariesPageProps } from './AccountLibrariesPage.types';
 
@@ -83,13 +83,13 @@ const AccountLibrariesPage = ({ accountId, name, onChanged }: AccountLibrariesPa
 
       {shelves.length === 0 || shelves.some((shelf) => shelf.mayView) ? null : (
         <p className="px-1 text-xs text-text-muted">
-          {say('screens.adminArea.accountsPanel.theyCanReachNothingAtAll')}
+          {t('screens.adminArea.accountsPanel.theyCanReachNothingAtAll')}
         </p>
       )}
 
       {shelves.every((shelf) => shelf.maximumAge === null) ? null : (
         <p className="px-1 text-xs text-text-muted">
-          {say('screens.adminArea.accountsPanel.aLimitAppliesToThisAccount')}
+          {t('screens.adminArea.accountsPanel.aLimitAppliesToThisAccount')}
         </p>
       )}
     </div>

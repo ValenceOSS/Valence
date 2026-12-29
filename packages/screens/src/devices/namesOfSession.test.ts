@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { saying } from '@ValenceI18n/saying';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
 import { namesOfSession } from './namesOfSession';
 
@@ -33,8 +33,8 @@ describe('namesOfSession', () => {
     expect(
       namesOfSession({
         ...A_SESSION,
-        device: sayVerbatim('iPhone 17 Pro Max'),
-        client: saying('common.valenceForSystem', { system: 'iOS' }),
+        device: verbatimMessage('iPhone 17 Pro Max'),
+        client: toMessage('common.valenceForSystem', { system: 'iOS' }),
       }),
     ).toEqual({ device: 'iPhone 17 Pro Max', client: 'Valence for iOS' });
   });
@@ -44,7 +44,7 @@ describe('namesOfSession', () => {
   });
 
   it('names the device even where its client is not known', () => {
-    expect(namesOfSession({ ...A_SESSION, device: sayVerbatim('Living Room') })).toEqual({
+    expect(namesOfSession({ ...A_SESSION, device: verbatimMessage('Living Room') })).toEqual({
       device: 'Living Room',
       client: null,
     });

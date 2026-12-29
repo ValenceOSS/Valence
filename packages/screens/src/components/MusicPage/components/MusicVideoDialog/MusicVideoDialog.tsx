@@ -3,7 +3,7 @@ import { DialogContent } from '@ValenceLabs/core/components/DialogContent/Dialog
 import { EmbeddedVideo } from '@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo';
 import { catalogueTrailerUrl } from '@ValenceScreens/library/catalogueTrailerUrl';
 import { setMusicVideo, useMusicVideo } from '@ValenceScreens/music/musicVideo';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The music video a menu in the music section asked for, played the way a film's trailer is: in a
@@ -16,8 +16,8 @@ const MusicVideoDialog = () => {
     <Dialog
       label={
         video === null
-          ? say('screens.musicPage.musicVideoDialog.musicVideo')
-          : say('screens.musicPage.musicVideoDialog.titleTheVideo', { title: video.title })
+          ? t('screens.musicPage.musicVideoDialog.musicVideo')
+          : t('screens.musicPage.musicVideoDialog.titleTheVideo', { title: video.title })
       }
       open={video !== null}
       className="sm:w-[min(64rem,94vw)]"
@@ -30,7 +30,7 @@ const MusicVideoDialog = () => {
       <DialogContent>
         {video === null ? null : (
           <EmbeddedVideo
-            label={say('screens.musicPage.musicVideoDialog.titleTheVideo', { title: video.title })}
+            label={t('screens.musicPage.musicVideoDialog.titleTheVideo', { title: video.title })}
             src={catalogueTrailerUrl(video.videoKey)}
           />
         )}

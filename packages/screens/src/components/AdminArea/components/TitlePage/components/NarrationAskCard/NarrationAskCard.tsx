@@ -1,7 +1,7 @@
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { describeNarration } from '@ValenceClient/requests/describeNarration';
 import type { NarrationAskCardProps } from './NarrationAskCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Where a book's audiobook waits on the operator because it is out in more than one narration and
@@ -15,11 +15,11 @@ import { say } from '@ValenceI18n/say';
  */
 const NarrationAskCard = ({ title, narrations, isBusy, onDecide }: NarrationAskCardProps) => (
   <section
-    aria-label={say('screens.adminArea.titlePage.narrationAskCard.aNarrationToChoose')}
+    aria-label={t('screens.adminArea.titlePage.narrationAskCard.aNarrationToChoose')}
     className="flex flex-col gap-3 rounded-2xl border border-line bg-surface-raised p-5"
   >
     <p className="text-sm text-text">
-      {say('screens.adminArea.titlePage.narrationAskCard.whichNarrationOfTitle', { title })}
+      {t('screens.adminArea.titlePage.narrationAskCard.whichNarrationOfTitle', { title })}
     </p>
 
     <span className="flex flex-wrap gap-2">
@@ -44,7 +44,7 @@ const NarrationAskCard = ({ title, narrations, isBusy, onDecide }: NarrationAskC
           onDecide(narrations.map((narration) => narration.asin));
         }}
       >
-        {say('screens.adminArea.titlePage.narrationAskCard.everyNarration')}
+        {t('screens.adminArea.titlePage.narrationAskCard.everyNarration')}
       </Button>
     </span>
   </section>

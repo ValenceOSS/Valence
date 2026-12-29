@@ -11,7 +11,7 @@ import type { LinkPerson } from '@ValenceServer/linking/LinkPerson';
 import type { LinkedAsker } from '@ValenceServer/linking/content/createLinkedAsker';
 import type { LinkedTitle } from '@ValenceServer/linking/content/createLinkedPlayback';
 import type { PersonScope } from '@ValenceServer/linking/content/createPersonScope';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 const HEARS_FOR_SECONDS = 20;
 
@@ -264,7 +264,7 @@ const createPartyRelayClient = ({
       }
 
       if (message.kind === 'partyOpen' || message.kind === 'partyInvite') {
-        write({ kind: 'refused', why: saying('error.linking.askAlongFromTheServerHoldingIt') });
+        write({ kind: 'refused', why: toMessage('error.linking.askAlongFromTheServerHoldingIt') });
 
         return;
       }
@@ -272,7 +272,7 @@ const createPartyRelayClient = ({
       const said = await asSaidThere(message);
 
       if (said === null) {
-        write({ kind: 'refused', why: saying('common.thatPartyIsNotRunning') });
+        write({ kind: 'refused', why: toMessage('common.thatPartyIsNotRunning') });
 
         return;
       }
@@ -300,7 +300,7 @@ const createPartyRelayClient = ({
       );
 
       if (answered === null || !answered.ok) {
-        write({ kind: 'refused', why: saying('error.linking.thatServerCouldNotBeReached') });
+        write({ kind: 'refused', why: toMessage('error.linking.thatServerCouldNotBeReached') });
       }
     },
 

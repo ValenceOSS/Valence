@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const REFUSED_FOR_ITS_ADDRESS = new Set(['INVALID_ORIGIN', 'MISSING_OR_NULL_ORIGIN']);
 
@@ -13,7 +13,7 @@ const REFUSED_FOR_ITS_ADDRESS = new Set(['INVALID_ORIGIN', 'MISSING_OR_NULL_ORIG
  */
 const whySignInWasRefused = (code: string | null | undefined, otherwise: string): string =>
   typeof code === 'string' && REFUSED_FOR_ITS_ADDRESS.has(code)
-    ? say('client.session.whySignInWasRefused.thisAddressIsNotTrusted')
+    ? t('client.session.whySignInWasRefused.thisAddressIsNotTrusted')
     : otherwise;
 
 export { whySignInWasRefused };

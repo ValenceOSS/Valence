@@ -13,23 +13,23 @@ import { LOCKUP } from '@ValenceTv/theme/LOCKUP';
 import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import type { Tab } from '@ValenceTv/navigation/Tab';
 import type { TopBarProps } from './TopBar.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 type TopTab = { id: Tab; label: string; icon: typeof Home };
 
-const HOME: TopTab = { id: 'home', label: say('common.home'), icon: Home };
+const HOME: TopTab = { id: 'home', label: t('common.home'), icon: Home };
 
-const FILMS: TopTab = { id: 'films', label: say('common.films'), icon: Film };
+const FILMS: TopTab = { id: 'films', label: t('common.films'), icon: Film };
 
-const SHOWS: TopTab = { id: 'shows', label: say('common.shows'), icon: Tv };
+const SHOWS: TopTab = { id: 'shows', label: t('common.shows'), icon: Tv };
 
-const MUSIC: TopTab = { id: 'music', label: say('common.audio'), icon: Headphones };
+const MUSIC: TopTab = { id: 'music', label: t('common.audio'), icon: Headphones };
 
-const BOOKS: TopTab = { id: 'books', label: say('common.books'), icon: BookOpen };
+const BOOKS: TopTab = { id: 'books', label: t('common.books'), icon: BookOpen };
 
-const LIVE: TopTab = { id: 'live', label: say('common.liveTv'), icon: Broadcast };
+const LIVE: TopTab = { id: 'live', label: t('common.liveTv'), icon: Broadcast };
 
 const NAME_SIZE = tokens.type.heading;
 
@@ -131,7 +131,7 @@ const TopBar = ({
         >
           <LayersMark width={MARK.width} height={MARK.height} isAnimated />
         </View>
-        <Text style={styles.name}>{say('common.valence')}</Text>
+        <Text style={styles.name}>{t('common.valence')}</Text>
       </View>
 
       <Glass cornerRadius={tokens.radii.round} style={styles.glass}>
@@ -139,7 +139,7 @@ const TopBar = ({
           <Focusable
             ref={searchRef}
             {...down}
-            label={say('common.search')}
+            label={t('common.search')}
             scale={1.08}
             onFocus={() => {
               onChoose('search');
@@ -180,7 +180,7 @@ const TopBar = ({
               ref={faceRef}
               nextFocusRight={rightOfTheBar ?? face}
               {...down}
-              label={say('tv.topBar.nameSProfile', { name: profile.name })}
+              label={t('tv.topBar.nameSProfile', { name: profile.name })}
               scale={1.08}
               onFocus={() => {
                 onChoose('account');

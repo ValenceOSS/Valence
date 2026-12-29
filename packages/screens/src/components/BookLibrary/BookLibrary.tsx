@@ -20,7 +20,7 @@ import type { BookSort } from '@ValenceScreens/books/BOOK_SORTS';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { BookLibraryProps } from './BookLibrary.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WAITING = 6;
 
@@ -159,7 +159,7 @@ const BookLibrary = ({
       <Rail title={title} cards="poster">
         <ErrorState
           size="compact"
-          title={say('screens.bookRail.thatShelfCouldNotBeRead')}
+          title={t('screens.bookRail.thatShelfCouldNotBeRead')}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -202,11 +202,11 @@ const BookLibrary = ({
       />
 
       {shown.length === 0 ? (
-        <p className="text-sm text-muted">{say('screens.bookLibrary.nothingInThatGenre')}</p>
+        <p className="text-sm text-muted">{t('screens.bookLibrary.nothingInThatGenre')}</p>
       ) : (
         <BookGrid
           books={shown}
-          label={say('phone.theLibrary.theBooks.everyBook')}
+          label={t('phone.theLibrary.theBooks.everyBook')}
           onOpen={onOpen}
           size={size}
           isHeard={keeps === 'heard'}

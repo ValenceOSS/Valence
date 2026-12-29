@@ -10,8 +10,7 @@ import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { TagsField } from '@ValenceScreens/components/TagsField/TagsField';
 import type { AddTagsDialogProps } from './AddTagsDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Adds tags to every title chosen at once, keeping the tags each already has, offering the tags in
@@ -41,7 +40,7 @@ const AddTagsDialog = ({ targets, libraryId, onClose, onDone }: AddTagsDialogPro
 
   return (
     <Dialog
-      label={sayCount('screens.adminArea.addTagsDialog.count.addTagsToTitles', count)}
+      label={t('screens.adminArea.addTagsDialog.count.addTagsToTitles', { count })}
       open={targets !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -50,15 +49,15 @@ const AddTagsDialog = ({ targets, libraryId, onClose, onDone }: AddTagsDialogPro
       }}
       holdsOutsideClicks={tags.length > 0}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
+      <DialogHeader close closeLabel={t('common.close')}>
         <DialogTitle>
-          {sayCount('screens.adminArea.addTagsDialog.count.addTagsToTitles', count)}
+          {t('screens.adminArea.addTagsDialog.count.addTagsToTitles', { count })}
         </DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <TagsField
-          label={say('screens.adminArea.titleDetails.tags')}
+          label={t('screens.adminArea.titleDetails.tags')}
           values={tags}
           onValuesChange={setTags}
           {...(suggestions.data === undefined ? {} : { suggestions: suggestions.data.values })}
@@ -66,9 +65,9 @@ const AddTagsDialog = ({ targets, libraryId, onClose, onDone }: AddTagsDialogPro
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: close }}
+        dismiss={{ label: t('common.cancel'), onChoose: close }}
         confirm={{
-          label: say('common.add'),
+          label: t('common.add'),
           disabled: tags.length === 0,
           loading: isSaving,
           onChoose: () => {

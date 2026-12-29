@@ -10,8 +10,7 @@ import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PAS
 import { PasskeyOffer } from '@ValenceScreens/components/PasskeyOffer/PasskeyOffer';
 import { useSignInStanding } from '@ValenceScreens/passkeys/useSignInStanding';
 import type { PasskeyStepProps } from './PasskeyStep.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The last step of setting a household up. A passkey is offered as something to take or leave to an
@@ -49,7 +48,7 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
       return;
     }
 
-    toast(say('screens.firstPassword.passwordSet'));
+    toast(t('screens.firstPassword.passwordSet'));
     await readAgain();
   };
 
@@ -57,7 +56,7 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
     <div className="flex flex-col gap-5">
       {standing === 'hasPasskey' ? (
         <p className="text-base text-text">
-          {say('screens.householdOnboarding.thatIsSetYouCanSign')}
+          {t('screens.householdOnboarding.thatIsSetYouCanSign')}
         </p>
       ) : isChoosingAPassword && standing === 'needsAWayIn' ? (
         <form
@@ -69,8 +68,8 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
           }}
         >
           <Field
-            label={say('common.password')}
-            description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
+            label={t('common.password')}
+            description={t('common.atLeastCountCharacters', { count: MINIMUM_PASSWORD_LENGTH })}
             {...(problem === null ? {} : { error: problem })}
           >
             <Input
@@ -94,7 +93,7 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
             loading={isKeeping}
             disabled={password.length < MINIMUM_PASSWORD_LENGTH}
           >
-            {say('screens.adminArea.accountsPanel.setAPassword')}
+            {t('screens.adminArea.accountsPanel.setAPassword')}
           </Button>
         </form>
       ) : (
@@ -117,8 +116,8 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
           }}
         >
           {isChoosingAPassword
-            ? say('common.useAPasskeyInstead')
-            : say('screens.welcomePage.useAPasswordInstead')}
+            ? t('common.useAPasskeyInstead')
+            : t('screens.welcomePage.useAPasswordInstead')}
         </Button>
       )}
 
@@ -132,7 +131,7 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
         disabled={standing === 'needsAWayIn' || standing === 'reading'}
         onClick={onFinish}
       >
-        {say('screens.householdOnboarding.finish')}
+        {t('screens.householdOnboarding.finish')}
       </Button>
     </div>
   );

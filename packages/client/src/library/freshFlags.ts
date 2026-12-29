@@ -1,5 +1,5 @@
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FRESH_FOR_MS = 14 * 24 * 60 * 60 * 1000;
 
@@ -60,8 +60,8 @@ const freshFlags = (
       .map(([key]) => [
         key,
         now - (oldest.get(key) ?? 0) > FRESH_FOR_MS
-          ? say('client.library.freshFlags.newEpisode')
-          : say('screens.profileEditor.readProfileForm.new'),
+          ? t('client.library.freshFlags.newEpisode')
+          : t('screens.profileEditor.readProfileForm.new'),
       ]),
   );
 

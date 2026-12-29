@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { describeClientState } from './describeClientState';
 import type { DownloadClientState } from '@ValenceContracts/schemas/DownloadQueue';
@@ -38,7 +38,7 @@ describe('describeClientState', () => {
       describeClientState(true, {
         ...A_READING,
         isReachable: false,
-        problem: sayVerbatim('Couldn’t connect to qBittorrent'),
+        problem: verbatimMessage('Couldn’t connect to qBittorrent'),
         problemCode: 'DownloadClientUnreachable',
       }),
     ).toEqual({

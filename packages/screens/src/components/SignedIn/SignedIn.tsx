@@ -48,7 +48,7 @@ import { useListenAlong } from '@ValenceClient/party/useListenAlong';
 import { whereThePartyTakes } from '@ValenceClient/party/whereThePartyTakes';
 import { signedInOnThisPage } from '@ValenceScreens/phone/signedInOnThisPage';
 import type { SignedInProps } from './SignedIn.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { say as labsSay } from '@ValenceLabs/core/components/Toast/say';
 import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
@@ -157,7 +157,7 @@ const SignedIn = ({ title }: SignedInProps) => {
   });
 
   const warnTimeRunsLow = useCallback(() => {
-    labsSay(say('screens.screenTime.fiveMinutesOfScreenTimeLeft'));
+    labsSay(t('screens.screenTime.fiveMinutesOfScreenTimeLeft'));
   }, []);
 
   const screenTime = useScreenTime(
@@ -462,8 +462,8 @@ const SignedIn = ({ title }: SignedInProps) => {
   if (session.isError) {
     return (
       <main className="mx-auto flex max-w-lg flex-col gap-2 p-8">
-        <h1 className="text-2xl font-semibold text-text">{say('common.valenceIsNotReachable')}</h1>
-        <p className="text-text-muted">{say('common.theServerDidNotRespondCheck')}</p>
+        <h1 className="text-2xl font-semibold text-text">{t('common.valenceIsNotReachable')}</h1>
+        <p className="text-text-muted">{t('common.theServerDidNotRespondCheck')}</p>
       </main>
     );
   }

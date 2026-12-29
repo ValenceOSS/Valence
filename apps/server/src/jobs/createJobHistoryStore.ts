@@ -1,7 +1,6 @@
 import { z } from 'zod';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { MessageSchema, type Message } from '@ValenceI18n/MessageSchema';
 import { randomUUID } from 'node:crypto';
 import {
   and,
@@ -49,14 +48,14 @@ import type {
 type JobHistoryStore = {
   recordStarted: (entry: { id: string; kind: string; subject: string | null }) => Promise<void>;
   recordProgress: (entry: { id: string; progress: JobRunProgress }) => Promise<void>;
-  recordIssue: (entry: { jobRunId: string; path: string; reason: Said }) => Promise<void>;
+  recordIssue: (entry: { jobRunId: string; path: string; reason: Message }) => Promise<void>;
   recordFinished: (entry: {
     id: string;
     status: Extract<JobRunStatus, 'completed' | 'failed' | 'stopped'>;
-    errorMessage: Said | null;
+    errorMessage: Message | null;
   }) => Promise<void>;
   read: (query: JobRunQuery) => Promise<{ records: JobRunRecord[]; total: number }>;
-  interruptRunning: (reason: Said) => Promise<number>;
+  interruptRunning: (reason: Message) => Promise<number>;
   readOne: (jobRunId: string) => Promise<JobRunRecord | null>;
   readIssues: (jobRunId: string) => Promise<JobRunIssue[]>;
   readStats: (sinceMs: number) => Promise<JobKindStats[]>;
@@ -225,7 +224,7 @@ const asMilliseconds = (value: string | number | null): number | null => {
  * @param reason - Why the runs were stopped, kept with each.
  * @returns The update query, ready to be awaited.
  */
-const buildInterruptQuery = (db: AnyValenceDatabase, reason: Said) =>
+const buildInterruptQuery = (db: AnyValenceDatabase, reason: Message) =>
   db
     .update(jobRun)
     .set({ status: 'stopped', finishedAt: new Date(), errorMessage: reason })
@@ -419,5 +418,5 @@ export {
   asIssue,
 };
 const StoredProgressSchema = JobRunProgressSchema.extend({
-  phase: z.union([SaidSchema, z.string().transform(sayVerbatim)]),
+  phase: z.union([MessageSchema, z.string().transform(verbatimMessage)]),
 });

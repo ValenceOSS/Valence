@@ -5,7 +5,7 @@ import {
 } from '@ValenceContracts/schemas/MediaRequest';
 import { MediaKindSchema } from './MediaKind';
 import { PLAYBACK_MODES } from '@ValenceContracts/functions/describePlaybackMode';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WEBHOOK_EVENTS = [
   'webhook.test',
@@ -72,59 +72,59 @@ const isSubscribableEvent = (event: WebhookEvent): event is WebhookSubscribableE
   WebhookSubscribableEventSchema.safeParse(event).success;
 
 const WEBHOOK_EVENT_LABELS: Record<WebhookEvent, string> = {
-  'webhook.test': say('contracts.schemas.webhook.testDelivery'),
-  'job.completed': say('contracts.schemas.webhook.jobFinished'),
-  'job.failed': say('contracts.schemas.webhook.jobFailed'),
-  'job.stalled': say('contracts.schemas.webhook.jobFailingEveryTime'),
-  'job.working': say('contracts.schemas.webhook.jobWorkingAgain'),
-  'library.scanned': say('contracts.schemas.webhook.libraryScanned'),
-  'catalogue.unreachable': say('contracts.schemas.webhook.catalogueUnreachable'),
-  'catalogue.reachable': say('contracts.schemas.webhook.catalogueReachable'),
-  'transcoder.unreachable': say('contracts.schemas.webhook.transcoderUnreachable'),
-  'transcoder.reachable': say('contracts.schemas.webhook.transcoderAnswering'),
-  'disk.low': say('contracts.schemas.webhook.diskLowOnRoom'),
-  'disk.recovered': say('contracts.schemas.webhook.diskHasRoom'),
-  'requests.unreachable': say('contracts.schemas.webhook.requestsUnreachable'),
-  'requests.reachable': say('contracts.schemas.webhook.requestsAnswering'),
-  'requests.vpnDown': say('contracts.schemas.webhook.vPNDown'),
-  'requests.vpnUp': say('contracts.schemas.webhook.vPNUp'),
-  'requests.indexerFailing': say('contracts.schemas.webhook.indexerFailing'),
-  'requests.indexerWorking': say('contracts.schemas.webhook.indexerWorkingAgain'),
-  'requests.downloadStarted': say('contracts.schemas.webhook.downloadStarted'),
-  'requests.downloadFailed': say('common.downloadFailed'),
-  'requests.made': say('contracts.schemas.webhook.requestMade'),
-  'requests.approved': say('contracts.schemas.webhook.requestApproved'),
-  'requests.refused': say('contracts.schemas.webhook.requestRefused'),
-  'requests.chosen': say('common.releaseChosen'),
-  'requests.filed': say('contracts.schemas.webhook.requestFiled'),
-  'requests.available': say('contracts.schemas.webhook.requestReady'),
-  'auth.succeeded': say('common.signedIn'),
-  'auth.failed': say('contracts.schemas.webhook.signInRefused'),
-  'profile.chosen': say('contracts.schemas.webhook.profileChosen'),
-  'account.created': say('contracts.schemas.webhook.accountMade'),
-  'account.deleted': say('contracts.schemas.webhook.accountDeleted'),
-  'account.roleChanged': say('contracts.schemas.webhook.roleChanged'),
-  'session.started': say('contracts.schemas.webhook.openedValence'),
-  'session.ended': say('contracts.schemas.webhook.leftValence'),
-  'media.added': say('contracts.schemas.webhook.somethingArrived'),
-  'media.removed': say('contracts.schemas.webhook.somethingLeft'),
-  'audiobooks.seriesNews': say('contracts.schemas.webhook.audiobookSeriesNews'),
-  'playback.started': say('contracts.schemas.webhook.startedWatching'),
-  'playback.stopped': say('contracts.schemas.webhook.stoppedWatching'),
-  'plugin.event': say('contracts.schemas.webhook.pluginReported'),
+  'webhook.test': t('contracts.schemas.webhook.testDelivery'),
+  'job.completed': t('contracts.schemas.webhook.jobFinished'),
+  'job.failed': t('contracts.schemas.webhook.jobFailed'),
+  'job.stalled': t('contracts.schemas.webhook.jobFailingEveryTime'),
+  'job.working': t('contracts.schemas.webhook.jobWorkingAgain'),
+  'library.scanned': t('contracts.schemas.webhook.libraryScanned'),
+  'catalogue.unreachable': t('contracts.schemas.webhook.catalogueUnreachable'),
+  'catalogue.reachable': t('contracts.schemas.webhook.catalogueReachable'),
+  'transcoder.unreachable': t('contracts.schemas.webhook.transcoderUnreachable'),
+  'transcoder.reachable': t('contracts.schemas.webhook.transcoderAnswering'),
+  'disk.low': t('contracts.schemas.webhook.diskLowOnRoom'),
+  'disk.recovered': t('contracts.schemas.webhook.diskHasRoom'),
+  'requests.unreachable': t('contracts.schemas.webhook.requestsUnreachable'),
+  'requests.reachable': t('contracts.schemas.webhook.requestsAnswering'),
+  'requests.vpnDown': t('contracts.schemas.webhook.vPNDown'),
+  'requests.vpnUp': t('contracts.schemas.webhook.vPNUp'),
+  'requests.indexerFailing': t('contracts.schemas.webhook.indexerFailing'),
+  'requests.indexerWorking': t('contracts.schemas.webhook.indexerWorkingAgain'),
+  'requests.downloadStarted': t('contracts.schemas.webhook.downloadStarted'),
+  'requests.downloadFailed': t('common.downloadFailed'),
+  'requests.made': t('contracts.schemas.webhook.requestMade'),
+  'requests.approved': t('contracts.schemas.webhook.requestApproved'),
+  'requests.refused': t('contracts.schemas.webhook.requestRefused'),
+  'requests.chosen': t('common.releaseChosen'),
+  'requests.filed': t('contracts.schemas.webhook.requestFiled'),
+  'requests.available': t('contracts.schemas.webhook.requestReady'),
+  'auth.succeeded': t('common.signedIn'),
+  'auth.failed': t('contracts.schemas.webhook.signInRefused'),
+  'profile.chosen': t('contracts.schemas.webhook.profileChosen'),
+  'account.created': t('contracts.schemas.webhook.accountMade'),
+  'account.deleted': t('contracts.schemas.webhook.accountDeleted'),
+  'account.roleChanged': t('contracts.schemas.webhook.roleChanged'),
+  'session.started': t('contracts.schemas.webhook.openedValence'),
+  'session.ended': t('contracts.schemas.webhook.leftValence'),
+  'media.added': t('contracts.schemas.webhook.somethingArrived'),
+  'media.removed': t('contracts.schemas.webhook.somethingLeft'),
+  'audiobooks.seriesNews': t('contracts.schemas.webhook.audiobookSeriesNews'),
+  'playback.started': t('contracts.schemas.webhook.startedWatching'),
+  'playback.stopped': t('contracts.schemas.webhook.stoppedWatching'),
+  'plugin.event': t('contracts.schemas.webhook.pluginReported'),
 };
 
 const WEBHOOK_EVENT_NOTES: Partial<Record<WebhookEvent, string>> = {
-  'auth.failed': say('contracts.schemas.webhook.rateLimitedAttemptsAreRefusedBefore'),
-  'requests.indexerFailing': say('contracts.schemas.webhook.sentAfterThreeFailuresInA'),
-  'requests.downloadStarted': say('contracts.schemas.webhook.sentWhenAReleaseIsHanded'),
-  'requests.available': say('contracts.schemas.webhook.sentOnceTheLibraryHasFound'),
-  'profile.chosen': say('contracts.schemas.webhook.sentWhenSomebodyChoosesWhoIsWatching'),
-  'playback.started': say('contracts.schemas.webhook.namesThePersonAndWhatThey2'),
-  'playback.stopped': say('contracts.schemas.webhook.namesThePersonAndWhatThey'),
-  'session.started': say('contracts.schemas.webhook.sentWhenSomebodyOpensValenceNot'),
-  'session.ended': say('contracts.schemas.webhook.sentAMinuteAfterTheTab'),
-  'plugin.event': say('contracts.schemas.webhook.sentWhenAnInstalledPluginReports'),
+  'auth.failed': t('contracts.schemas.webhook.rateLimitedAttemptsAreRefusedBefore'),
+  'requests.indexerFailing': t('contracts.schemas.webhook.sentAfterThreeFailuresInA'),
+  'requests.downloadStarted': t('contracts.schemas.webhook.sentWhenAReleaseIsHanded'),
+  'requests.available': t('contracts.schemas.webhook.sentOnceTheLibraryHasFound'),
+  'profile.chosen': t('contracts.schemas.webhook.sentWhenSomebodyChoosesWhoIsWatching'),
+  'playback.started': t('contracts.schemas.webhook.namesThePersonAndWhatThey2'),
+  'playback.stopped': t('contracts.schemas.webhook.namesThePersonAndWhatThey'),
+  'session.started': t('contracts.schemas.webhook.sentWhenSomebodyOpensValenceNot'),
+  'session.ended': t('contracts.schemas.webhook.sentAMinuteAfterTheTab'),
+  'plugin.event': t('contracts.schemas.webhook.sentWhenAnInstalledPluginReports'),
 };
 
 type WebhookEventGroup = {
@@ -136,7 +136,7 @@ type WebhookEventGroup = {
 const WEBHOOK_EVENT_GROUPS: readonly WebhookEventGroup[] = [
   {
     id: 'server',
-    label: say('contracts.schemas.webhook.theServer'),
+    label: t('contracts.schemas.webhook.theServer'),
     events: [
       'job.completed',
       'job.failed',
@@ -153,7 +153,7 @@ const WEBHOOK_EVENT_GROUPS: readonly WebhookEventGroup[] = [
   },
   {
     id: 'requests',
-    label: say('common.requests'),
+    label: t('common.requests'),
     events: [
       'requests.unreachable',
       'requests.reachable',
@@ -173,7 +173,7 @@ const WEBHOOK_EVENT_GROUPS: readonly WebhookEventGroup[] = [
   },
   {
     id: 'people',
-    label: say('common.people'),
+    label: t('common.people'),
     events: [
       'auth.succeeded',
       'auth.failed',
@@ -187,17 +187,17 @@ const WEBHOOK_EVENT_GROUPS: readonly WebhookEventGroup[] = [
   },
   {
     id: 'library',
-    label: say('common.theLibrary'),
+    label: t('common.theLibrary'),
     events: ['media.added', 'media.removed', 'audiobooks.seriesNews'],
   },
   {
     id: 'watching',
-    label: say('common.watching'),
+    label: t('common.watching'),
     events: ['playback.started', 'playback.stopped'],
   },
   {
     id: 'plugins',
-    label: say('common.plugins'),
+    label: t('common.plugins'),
     events: ['plugin.event'],
   },
 ];

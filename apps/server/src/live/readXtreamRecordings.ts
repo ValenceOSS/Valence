@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { readXtreamJson } from './readXtreamJson';
 import { xtreamApiAddressOf } from './xtreamApiAddressOf';
 import { XtreamNumberSchema } from './XtreamNumberSchema';
 import type { LiveRecording, XtreamLogin } from '@ValenceContracts/schemas/LiveTv';
-import type { Said } from '@ValenceI18n/SaidSchema';
 
 const MOST_BYTES = 20 * 1024 * 1024;
 
@@ -65,7 +65,7 @@ const readXtreamRecordings = async (
   archiveDays: number,
   now: Date,
   fetcher: typeof fetch,
-): Promise<LiveRecording[] | Said> => {
+): Promise<LiveRecording[] | Message> => {
   const table = await readXtreamJson(
     xtreamApiAddressOf(login, 'player_api.php', {
       action: 'get_simple_data_table',
@@ -77,7 +77,7 @@ const readXtreamRecordings = async (
   );
 
   if (table === null) {
-    return saying('server.live.theProvidersRecordingsCouldNotBeRead');
+    return toMessage('server.live.theProvidersRecordingsCouldNotBeRead');
   }
 
   const earliest = now.getTime() - archiveDays * DAY_MS;

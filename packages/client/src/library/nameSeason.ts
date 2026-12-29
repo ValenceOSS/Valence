@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Names a season the way somebody would say it, giving specials their own name rather than calling
@@ -12,12 +12,12 @@ import { say } from '@ValenceI18n/say';
  */
 const nameSeason = (seasonNumber: number | null): string => {
   if (seasonNumber === null) {
-    return say('common.otherChoice');
+    return t('common.otherChoice');
   }
 
   return seasonNumber === 0
-    ? say('common.specials')
-    : say('common.seasonSeasonNumber', { seasonNumber: seasonNumber.toString() });
+    ? t('common.specials')
+    : t('common.seasonSeasonNumber', { seasonNumber: seasonNumber.toString() });
 };
 
 export { nameSeason };

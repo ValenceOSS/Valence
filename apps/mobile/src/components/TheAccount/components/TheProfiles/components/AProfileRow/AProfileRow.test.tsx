@@ -1,5 +1,5 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { AProfileRow } from './AProfileRow';
 
@@ -25,7 +25,7 @@ describe('AProfileRow', () => {
 
     expect(
       screen.getByText(
-        `${say('screens.householdProfiles.adult')} · ${say('screens.householdProfiles.owner')}`,
+        `${t('screens.householdProfiles.adult')} · ${t('screens.householdProfiles.owner')}`,
       ),
     ).toBeTruthy();
   });
@@ -41,14 +41,14 @@ describe('AProfileRow', () => {
     expect(
       screen.getByText(
         [
-          say('screens.householdProfiles.child'),
-          say('screens.whoIsWatching.pin'),
-          say('screens.householdProfiles.noRequests'),
+          t('screens.householdProfiles.child'),
+          t('screens.whoIsWatching.pin'),
+          t('screens.householdProfiles.noRequests'),
         ].join(' · '),
       ),
     ).toBeTruthy();
-    expect(screen.getByLabelText(say('screens.profileFace.kidsProfile'))).toBeTruthy();
-    expect(screen.getByLabelText(say('screens.whoIsWatching.hasAPin'))).toBeTruthy();
+    expect(screen.getByLabelText(t('screens.profileFace.kidsProfile'))).toBeTruthy();
+    expect(screen.getByLabelText(t('screens.whoIsWatching.hasAPin'))).toBeTruthy();
   });
 
   it('says a profile needs a PIN before it can be chosen', async () => {
@@ -58,10 +58,10 @@ describe('AProfileRow', () => {
 
     expect(
       screen.getByText(
-        `${say('screens.householdProfiles.child')} · ${say('screens.profileFace.pinSetupRequired')}`,
+        `${t('screens.householdProfiles.child')} · ${t('screens.profileFace.pinSetupRequired')}`,
       ),
     ).toBeTruthy();
-    expect(screen.getByLabelText(say('screens.profileFace.pinSetupRequired'))).toBeTruthy();
+    expect(screen.getByLabelText(t('screens.profileFace.pinSetupRequired'))).toBeTruthy();
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -20,7 +20,7 @@ import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWN
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
 import type { DownloadClientsTableProps } from './DownloadClientsTable.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Every download client, in the order releases are offered to them, set out the way the libraries
@@ -52,7 +52,7 @@ const DownloadClientsTable = ({
     () => [
       {
         id: 'name',
-        header: say('common.client'),
+        header: t('common.client'),
         accessorFn: (client) => client.name,
         cell: ({ row }) => {
           const look = DOWNLOAD_CLIENT_LOOKS[row.original.kind];
@@ -78,7 +78,7 @@ const DownloadClientsTable = ({
       {
         id: 'priority',
         meta: { hidesOnPhones: true },
-        header: say('common.priority'),
+        header: t('common.priority'),
         accessorFn: (client) => client.priority,
         cell: ({ row }) => (
           <span className="tabular-nums text-text-muted">{row.original.priority}</span>
@@ -86,13 +86,13 @@ const DownloadClientsTable = ({
       },
       {
         id: 'state',
-        header: say('common.status'),
+        header: t('common.status'),
         accessorFn: (client) => describeClientState(client.isEnabled, byId.get(client.id)).label,
         cell: ({ row }) => {
           const state = describeClientState(row.original.isEnabled, byId.get(row.original.id));
 
           return testingId === row.original.id ? (
-            <Spinner size="sm" label={say('common.testingName', { name: row.original.name })} />
+            <Spinner size="sm" label={t('common.testingName', { name: row.original.name })} />
           ) : (
             <StateWithReason state={state} />
           );
@@ -101,7 +101,7 @@ const DownloadClientsTable = ({
       {
         id: 'speed',
         meta: { hidesOnPhones: true },
-        header: say('common.speed'),
+        header: t('common.speed'),
         accessorFn: (client) => byId.get(client.id)?.downloadBytesPerSecond ?? -1,
         cell: ({ row }) => {
           const reading = byId.get(row.original.id);
@@ -126,7 +126,7 @@ const DownloadClientsTable = ({
           <Button
             variant="ghost"
             size="sm"
-            label={say('screens.downloadsPanel.downloadClientsTable.testName', {
+            label={t('screens.downloadsPanel.downloadClientsTable.testName', {
               name: row.original.name,
             })}
             disabled={testingId !== null}
@@ -134,7 +134,7 @@ const DownloadClientsTable = ({
               onTest(row.original);
             }}
           >
-            {say('common.test')}
+            {t('common.test')}
             <Icon of={PlugFilledIcon} size={14} />
           </Button>
         ),
@@ -146,7 +146,7 @@ const DownloadClientsTable = ({
             items: [
               {
                 id: 'change',
-                label: say('common.change'),
+                label: t('common.change'),
                 icon: <Icon of={PenFilledIcon} size={15} />,
                 onChoose: () => {
                   onChange(item);
@@ -154,10 +154,8 @@ const DownloadClientsTable = ({
               },
               {
                 id: 'test',
-                label: say('common.test'),
-                detail: say(
-                  'screens.downloadsPanel.downloadClientsTable.logsInAndAsksWhichVersion',
-                ),
+                label: t('common.test'),
+                detail: t('screens.downloadsPanel.downloadClientsTable.logsInAndAsksWhichVersion'),
                 icon: <Icon of={PlugFilledIcon} size={15} />,
                 isDisabled: testingId !== null,
                 onChoose: () => {
@@ -166,7 +164,7 @@ const DownloadClientsTable = ({
               },
               {
                 id: 'switch',
-                label: item.isEnabled ? say('common.switchOff') : say('common.switchOn'),
+                label: item.isEnabled ? t('common.switchOff') : t('common.switchOn'),
                 icon: <Icon of={item.isEnabled ? ToggleOffIcon : ToggleOnIcon} size={15} />,
                 onChoose: () => {
                   onSwitch(item);
@@ -178,7 +176,7 @@ const DownloadClientsTable = ({
             items: [
               {
                 id: 'remove',
-                label: say('common.forget'),
+                label: t('common.forget'),
                 icon: <Icon of={BinFilledIcon} size={15} />,
                 isDestructive: true,
                 onChoose: () => {
@@ -196,11 +194,11 @@ const DownloadClientsTable = ({
   return (
     <DataTable
       height="fills"
-      label={say('screens.downloadsPanel.downloadClientsTable.downloadClients')}
+      label={t('screens.downloadsPanel.downloadClientsTable.downloadClients')}
       columns={columns}
       rows={[...clients]}
       getRowId={(client) => client.id}
-      emptyMessage={say(
+      emptyMessage={t(
         'screens.downloadsPanel.downloadClientsTable.noDownloadClientsYetAddQBittorrent',
       )}
     />

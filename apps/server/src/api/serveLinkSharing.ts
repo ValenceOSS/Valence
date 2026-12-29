@@ -45,8 +45,8 @@ import type { Admission } from '@ValenceServer/linking/LinkSharingService';
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
-import { saying } from '@ValenceI18n/saying';
-import { say } from '@ValenceI18n/say';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { t } from '@ValenceI18n/t';
 import { PlaybackHealthSchema } from '@ValenceServer/presence/PlaybackHealthSchema';
 import { quietLinkedViewers } from '@ValenceServer/linking/quietLinkedViewers';
 
@@ -297,7 +297,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     ) {
       linkParties.hub.write(member, {
         kind: 'refused',
-        why: saying('error.linking.thatIsNotSharedWithYourServer'),
+        why: toMessage('error.linking.thatIsNotSharedWithYourServer'),
       });
 
       return context.body(null, 204);
@@ -309,7 +309,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
         connectionId: member,
         accountId: `${PEER_ACCOUNT}${who.serverId}`,
         profileId: null,
-        name: who.personName ?? say('common.someoneFromName', { name: who.serverName }),
+        name: who.personName ?? t('common.someoneFromName', { name: who.serverName }),
       },
       (answer) => {
         linkParties.hub.write(member, answer);
@@ -471,8 +471,8 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
             id: `${PEER_ACCOUNT}${who.serverId}:${who.personId ?? 'server'}`,
             name:
               who.personName === null
-                ? say('common.someoneFromName', { name: who.serverName })
-                : say('common.nameFromServer', { name: who.personName, server: who.serverName }),
+                ? t('common.someoneFromName', { name: who.serverName })
+                : t('common.nameFromServer', { name: who.personName, server: who.serverName }),
           }),
         holds: () => Promise.resolve(false),
       },
@@ -542,7 +542,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
                   : [
                       {
                         id: `${PEER_MEMBER}${server.id}~${person.id}`,
-                        name: say('common.nameFromServer', {
+                        name: t('common.nameFromServer', {
                           name: person.name,
                           server: server.name,
                         }),

@@ -9,7 +9,7 @@ import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { readFromServer } from '@ValenceClient/query/readFromServer';
 import type {
   MyRadio,
@@ -203,7 +203,7 @@ const uploadStationIcon = async (
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.thatPictureCouldNotBeSent');
+    return t('common.thatPictureCouldNotBeSent');
   }
 
   if (response.ok) {
@@ -212,7 +212,7 @@ const uploadStationIcon = async (
 
   const said = RefusalSchema.safeParse(await response.json().catch(() => null));
 
-  return said.success ? said.data.error : say('common.thatPictureCouldNotBeUsed');
+  return said.success ? said.data.error : t('common.thatPictureCouldNotBeUsed');
 };
 
 /**

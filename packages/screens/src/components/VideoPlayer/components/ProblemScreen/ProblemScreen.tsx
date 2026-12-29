@@ -11,7 +11,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { PlaybackProblemGroup } from '@ValenceContracts/schemas/PlaybackProblem';
 import type { ProblemScreenProps } from './ProblemScreen.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ICONS: Readonly<Record<PlaybackProblemGroup, typeof FileAlertIcon>> = {
   file: FileAlertIcon,
@@ -74,13 +74,13 @@ const ProblemScreen = ({ problem, details, onRetry, onSignIn }: ProblemScreenPro
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               {problem.action === 'retry' && onRetry !== undefined ? (
                 <Button variant="primary" size="lg" shape="pill" onClick={onRetry}>
-                  {say('common.tryAgain')}
+                  {t('common.tryAgain')}
                 </Button>
               ) : null}
 
               {problem.action === 'signIn' && onSignIn !== undefined ? (
                 <Button variant="primary" size="lg" shape="pill" onClick={onSignIn}>
-                  {say('screens.profileGate.signIn')}
+                  {t('screens.profileGate.signIn')}
                 </Button>
               ) : null}
 
@@ -99,14 +99,12 @@ const ProblemScreen = ({ problem, details, onRetry, onSignIn }: ProblemScreenPro
                   );
                 }}
               >
-                {isCopied
-                  ? say('common.copied')
-                  : say('client.playback.playbackProblems.copyDetails')}
+                {isCopied ? t('common.copied') : t('client.playback.playbackProblems.copyDetails')}
               </Button>
             </div>
 
             <p className="mt-5 text-xs font-semibold tracking-wide text-(--player-ink-soft)">
-              {say('client.playback.playbackProblems.errorCode', { code: problem.code.toString() })}
+              {t('client.playback.playbackProblems.errorCode', { code: problem.code.toString() })}
             </p>
           </motion.div>
         </motion.div>

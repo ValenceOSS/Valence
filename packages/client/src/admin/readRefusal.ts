@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { isUnknownToServer } from '@ValenceClient/query/isUnknownToServer';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 
@@ -24,7 +24,7 @@ const readRefusal = async (response: Response): Promise<Refusal> => {
     .catch(() => undefined);
 
   if (isUnknownToServer(response.status, body)) {
-    return { message: say('client.query.thisAppIsNewerThanTheServer') };
+    return { message: t('client.query.thisAppIsNewerThanTheServer') };
   }
 
   const refused = z
@@ -32,7 +32,7 @@ const readRefusal = async (response: Response): Promise<Refusal> => {
     .safeParse(body);
 
   if (!refused.success) {
-    return { message: say('client.admin.readRefusal.thatCouldNotBeDoneTry') };
+    return { message: t('client.admin.readRefusal.thatCouldNotBeDoneTry') };
   }
 
   const { error, code } = refused.data;

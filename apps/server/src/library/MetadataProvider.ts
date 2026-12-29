@@ -5,7 +5,7 @@ import type {
   ArtworkKind,
 } from '@ValenceContracts/schemas/ArtworkChoice';
 import type { ContentAdvice } from '@ValenceContracts/schemas/Advisory';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
 import type { ExternalIds } from '@ValenceServer/library/naming/ExternalIds.types';
 import type { NextEpisode } from '@ValenceServer/library/nextEpisodeOf';
@@ -245,7 +245,7 @@ type MetadataProvider = {
 const resolveNextEpisode = (
   providers: MetadataProvider[],
   externalId: string,
-  onProblem?: (provider: string, reason: Said) => void,
+  onProblem?: (provider: string, reason: Message) => void,
 ): Promise<NextEpisode | null> =>
   firstAnswerOf(providers, (provider) => provider.describeNextEpisode?.(externalId), onProblem);
 
@@ -261,7 +261,7 @@ const resolveNextEpisode = (
 const resolveAiringSeason = (
   providers: MetadataProvider[],
   externalId: string,
-  onProblem?: (provider: string, reason: Said) => void,
+  onProblem?: (provider: string, reason: Message) => void,
 ): Promise<AiringSeason | null> =>
   firstAnswerOf(providers, (provider) => provider.describeAiringSeason?.(externalId), onProblem);
 
@@ -281,7 +281,7 @@ const resolveAiringSeason = (
 const resolveSeriesShape = (
   providers: MetadataProvider[],
   externalId: string,
-  onProblem?: (provider: string, reason: Said) => void,
+  onProblem?: (provider: string, reason: Message) => void,
   order?: string,
   borrowed: readonly BorrowedSeason[] = [],
 ): Promise<SeriesShape | null> =>
@@ -305,7 +305,7 @@ const resolveSeriesShape = (
 const resolveMetadata = (
   providers: MetadataProvider[],
   facts: MediaFacts,
-  onProblem?: (provider: string, reason: Said) => void,
+  onProblem?: (provider: string, reason: Message) => void,
 ): Promise<Metadata | null> =>
   firstAnswerOf(providers, (provider) => provider.describe(facts), onProblem);
 

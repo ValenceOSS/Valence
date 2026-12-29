@@ -180,8 +180,7 @@ import { isStreamedNatively } from '@ValenceClient/playback/isStreamedNatively';
 import { naturalAudioStreamIndex } from '@ValenceCore/functions/naturalAudioStreamIndex';
 import type { EngineStats } from '@ValenceScreens/playback/engine/EngineStats';
 import type { EngineFault } from '@ValenceContracts/schemas/EngineFault';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 type FullscreenTarget = {
   requestFullscreen?: () => Promise<void>;
@@ -270,12 +269,12 @@ const MOST_FRAME_SKEW_SECONDS = 30;
  */
 const waitingWord = (names: readonly string[]): string => {
   if (names.length === 0) {
-    return say('screens.videoPlayer.gettingTheRoomInStep');
+    return t('screens.videoPlayer.gettingTheRoomInStep');
   }
 
   return names.length === 1
-    ? say('screens.videoPlayer.waitingForName', { name: names[0] ?? '' })
-    : sayCount('screens.videoPlayer.waitingForPeople', names.length);
+    ? t('screens.videoPlayer.waitingForName', { name: names[0] ?? '' })
+    : t('screens.videoPlayer.waitingForPeople', { count: names.length });
 };
 
 const WAITING_FOR_MORE = {
@@ -540,16 +539,16 @@ const VideoPlayer = ({
       where: PLAYER_TOASTS,
       compact: true,
       id: PARTY_NOTICE,
-      dismissLabel: say('common.dismiss'),
+      dismissLabel: t('common.dismiss'),
     });
   }, []);
 
   const sayItWillNotStart = useCallback(() => {
-    toast(say('screens.videoPlayer.yourBrowserWillNotStartThis'), {
+    toast(t('screens.videoPlayer.yourBrowserWillNotStartThis'), {
       where: PLAYER_TOASTS,
       compact: true,
       id: PARTY_NOTICE,
-      dismissLabel: say('common.dismiss'),
+      dismissLabel: t('common.dismiss'),
     });
   }, []);
 
@@ -634,7 +633,7 @@ const VideoPlayer = ({
       toast(partyNotice, {
         where: PLAYER_TOASTS,
         compact: true,
-        dismissLabel: say('common.dismiss'),
+        dismissLabel: t('common.dismiss'),
       });
     }
   }, [partyNotice]);
@@ -840,7 +839,7 @@ const VideoPlayer = ({
         startSeconds: placeRef.current?.read() ?? element.currentTime,
       }).then((accepted) => {
         if (!accepted) {
-          failed(say('screens.videoPlayer.thatDeviceWouldNotTakeThis'), {
+          failed(t('screens.videoPlayer.thatDeviceWouldNotTakeThis'), {
             where: PLAYER_TOASTS,
             compact: true,
           });
@@ -1352,7 +1351,7 @@ const VideoPlayer = ({
             (found === null ? null : originOfRef.current(found.libraryId)?.name) ??
             new URL(directOrigin).host;
 
-          toast(say('screens.videoPlayer.couldNotReachNameDirectly', { name: server }), {
+          toast(t('screens.videoPlayer.couldNotReachNameDirectly', { name: server }), {
             where: PLAYER_TOASTS,
             compact: true,
           });
@@ -1828,7 +1827,7 @@ const VideoPlayer = ({
             if (!convertInstead(null, element.currentTime)) {
               stopAt(
                 'damaged',
-                say('client.playback.playbackProblems.thePictureStoppedWhileTheSound'),
+                t('client.playback.playbackProblems.thePictureStoppedWhileTheSound'),
               );
             }
           }, PICTURE_WATCH_MS);
@@ -2595,11 +2594,11 @@ const VideoPlayer = ({
       return;
     }
 
-    toast(say('common.introSkipped'), {
+    toast(t('common.introSkipped'), {
       where: PLAYER_TOASTS,
       compact: true,
       id: INTRO_NOTICE,
-      action: { label: say('common.watchTheIntro'), onPress: watchTheIntro },
+      action: { label: t('common.watchTheIntro'), onPress: watchTheIntro },
     });
   }, [skippedIntro, watchTheIntro]);
 
@@ -3305,7 +3304,7 @@ const VideoPlayer = ({
     <MediaPlayerHeading
       label={describePlaying(media)}
       onClose={onClose}
-      closeLabel={say('common.close')}
+      closeLabel={t('common.close')}
       actions={<ScreenTimeLeft className="shrink-0 pt-2 text-(--player-ink-soft)" />}
       className={
         isImmersive
@@ -3399,7 +3398,7 @@ const VideoPlayer = ({
               role="status"
               className="rounded-full bg-void/60 px-4 py-2 text-sm font-medium text-(--player-ink) backdrop-blur-md"
             >
-              {say('client.playback.playbackProblems.reconnecting')}
+              {t('client.playback.playbackProblems.reconnecting')}
             </span>
           </div>
         ) : null}
@@ -3466,11 +3465,11 @@ const VideoPlayer = ({
             <Icon of={PictureInPictureIcon} size={32} className="text-(--player-ink-soft)" />
 
             <p className="text-sm text-(--player-ink-soft)">
-              {say('screens.videoPlayer.playingInAFloatingWindow')}
+              {t('screens.videoPlayer.playingInAFloatingWindow')}
             </p>
 
             <Button variant="glass" size="sm" shape="pill" onClick={popOut}>
-              {say('screens.videoPlayer.bringItBack')}
+              {t('screens.videoPlayer.bringItBack')}
             </Button>
           </div>
         )}
@@ -3481,19 +3480,17 @@ const VideoPlayer = ({
           where={PLAYER_TOASTS}
           position="top-center"
           contained
-          label={say('common.notifications')}
+          label={t('common.notifications')}
         />
 
         {castState !== 'connected' ? null : (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-void text-center">
             <Icon of={CastIcon} size={32} className="text-(--player-ink-soft)" />
 
-            <p className="text-sm text-(--player-ink-soft)">
-              {say('common.playingOnAnotherDevice')}
-            </p>
+            <p className="text-sm text-(--player-ink-soft)">{t('common.playingOnAnotherDevice')}</p>
 
             <p className="max-w-xs text-xs text-(--player-ink-soft)">
-              {say('screens.videoPlayer.theControlsBelowStillWorkStopping')}
+              {t('screens.videoPlayer.theControlsBelowStillWorkStopping')}
             </p>
           </div>
         )}
@@ -3518,7 +3515,7 @@ const VideoPlayer = ({
               label={
                 party?.isHeld === true
                   ? waitingWord(party.waitingFor)
-                  : say(WAITING_FOR_MORE[whatIsPlaying(media)])
+                  : t(WAITING_FOR_MORE[whatIsPlaying(media)])
               }
               size="lg"
             />
@@ -3526,7 +3523,7 @@ const VideoPlayer = ({
             <p className="rounded-full bg-void/60 px-4 py-1.5 text-sm font-medium text-(--player-ink) backdrop-blur-md">
               {party?.isHeld === true
                 ? waitingWord(party.waitingFor)
-                : say(WAITING_FOR_MORE[whatIsPlaying(media)])}
+                : t(WAITING_FOR_MORE[whatIsPlaying(media)])}
             </p>
           </div>
         )}
@@ -3542,10 +3539,10 @@ const VideoPlayer = ({
             <Spinner
               label={
                 heldFrame === null
-                  ? say('screens.videoPlayer.preparingPlayback')
+                  ? t('screens.videoPlayer.preparingPlayback')
                   : heldFrame.isItemChange
-                    ? say('screens.videoPlayer.loadingTheNextEpisode')
-                    : say('screens.videoPlayer.changingTheStream')
+                    ? t('screens.videoPlayer.loadingTheNextEpisode')
+                    : t('screens.videoPlayer.changingTheStream')
               }
               size={heldFrame === null ? 'lg' : 'sm'}
             />
@@ -3697,7 +3694,7 @@ const VideoPlayer = ({
             selectedAudioIndex={selectedAudioIndex}
             availableQualitySteps={availableQualitySteps}
             qualityLimit={qualityLimit}
-            originalLabel={detail === null ? say('common.original') : originalLabel(detail)}
+            originalLabel={detail === null ? t('common.original') : originalLabel(detail)}
             originalStep={detail === null ? null : (sharpestStepOf(detail)?.id ?? null)}
             qualityStepsSavingNothing={qualityStepsSavingNothing}
             qualityStepCosts={qualityStepCosts}
@@ -3763,7 +3760,7 @@ const VideoPlayer = ({
               }
 
               if (!isReachableOrigin(window.location.origin)) {
-                failed(say('screens.videoPlayer.openValenceAtItsAddressOn'), {
+                failed(t('screens.videoPlayer.openValenceAtItsAddressOn'), {
                   where: PLAYER_TOASTS,
                   compact: true,
                   id: CAST_NOTICE,
@@ -3789,8 +3786,8 @@ const VideoPlayer = ({
 
                 failed(
                   window.location.protocol === 'https:'
-                    ? say('screens.videoPlayer.thisBrowserOfferedNoDeviceSafari')
-                    : say('screens.videoPlayer.thisBrowserOnlyCastsOverA'),
+                    ? t('screens.videoPlayer.thisBrowserOfferedNoDeviceSafari')
+                    : t('screens.videoPlayer.thisBrowserOnlyCastsOverA'),
                   { where: PLAYER_TOASTS, compact: true, id: CAST_NOTICE },
                 );
               });

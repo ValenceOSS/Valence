@@ -3,7 +3,7 @@ import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceUI/Button';
 import { ChoiceList } from '@ValenceUI/ChoiceList';
 import { Icon } from '@ValenceUI/Icon';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ImportWizard } from '@ValenceScreens/components/ImportWizard/ImportWizard';
 import { ArrImportStep } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep';
 import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
@@ -28,10 +28,10 @@ const ImportFromStep = ({ onBack, onDone }: ImportFromStepProps) => {
     return (
       <SetupStepFrame
         isWide
-        title={say('screens.setupWizard.importStep.fromJellyfinEmbyOrPlex')}
+        title={t('screens.setupWizard.importStep.fromJellyfinEmbyOrPlex')}
         lead={
           <span className="flex flex-col items-start gap-3">
-            {say('screens.setupWizard.importStep.nothingOnTheOldServerChanges')}
+            {t('screens.setupWizard.importStep.nothingOnTheOldServerChanges')}
             <span className="-ms-2.5 flex flex-wrap gap-1">
               <Button
                 variant="subtle"
@@ -40,7 +40,7 @@ const ImportFromStep = ({ onBack, onDone }: ImportFromStepProps) => {
                   setStage('choosing');
                 }}
               >
-                {say('screens.setupWizard.importStep.chooseAgain')}
+                {t('screens.setupWizard.importStep.chooseAgain')}
               </Button>
               <Button
                 variant="subtle"
@@ -49,7 +49,7 @@ const ImportFromStep = ({ onBack, onDone }: ImportFromStepProps) => {
                   onDone('fresh');
                 }}
               >
-                {say('screens.setupWizard.importStep.finishWithoutImporting')}
+                {t('screens.setupWizard.importStep.finishWithoutImporting')}
               </Button>
             </span>
           </span>
@@ -68,8 +68,8 @@ const ImportFromStep = ({ onBack, onDone }: ImportFromStepProps) => {
     return (
       <SetupStepFrame
         isWide
-        title={say('screens.setupWizard.importStep.yourRequestingApps')}
-        lead={say('screens.setupWizard.importStep.radarrSonarrLidarrProwlarrAndSeerr')}
+        title={t('screens.setupWizard.importStep.yourRequestingApps')}
+        lead={t('screens.setupWizard.importStep.radarrSonarrLidarrProwlarrAndSeerr')}
       >
         <ArrImportStep
           onDone={() => {
@@ -85,11 +85,11 @@ const ImportFromStep = ({ onBack, onDone }: ImportFromStepProps) => {
 
   return (
     <SetupStepFrame
-      title={say('screens.setupWizard.steps.importFromAnotherServer')}
-      lead={say('screens.setupWizard.importStep.comingFromAnotherServer')}
+      title={t('screens.setupWizard.steps.importFromAnotherServer')}
+      lead={t('screens.setupWizard.importStep.comingFromAnotherServer')}
       back={
         <Button variant="ghost" onClick={onBack}>
-          {say('common.back')}
+          {t('common.back')}
         </Button>
       }
       actions={
@@ -107,15 +107,15 @@ const ImportFromStep = ({ onBack, onDone }: ImportFromStepProps) => {
           }}
         >
           {chosen === 'fresh'
-            ? say('screens.setupWizard.importStep.startFresh')
-            : say('common.continue')}
+            ? t('screens.setupWizard.importStep.startFresh')
+            : t('common.continue')}
           <Icon of={ArrowRightIcon} size={16} />
         </Button>
       }
     >
       <ChoiceList
         look="tiles"
-        label={say('screens.setupWizard.steps.importFromAnotherServer')}
+        label={t('screens.setupWizard.steps.importFromAnotherServer')}
         value={chosen}
         onChoose={(id) => {
           setChosen(id === 'server' || id === 'requests' ? id : 'fresh');
@@ -123,18 +123,18 @@ const ImportFromStep = ({ onBack, onDone }: ImportFromStepProps) => {
         choices={[
           {
             id: 'fresh',
-            title: say('screens.setupWizard.importStep.startFresh'),
-            detail: say('screens.setupWizard.importStep.nothingToImport'),
+            title: t('screens.setupWizard.importStep.startFresh'),
+            detail: t('screens.setupWizard.importStep.nothingToImport'),
           },
           {
             id: 'server',
-            title: say('screens.setupWizard.importStep.fromJellyfinEmbyOrPlex'),
-            detail: say('screens.setupWizard.importStep.peopleWatchingAndLibraries'),
+            title: t('screens.setupWizard.importStep.fromJellyfinEmbyOrPlex'),
+            detail: t('screens.setupWizard.importStep.peopleWatchingAndLibraries'),
           },
           {
             id: 'requests',
-            title: say('screens.setupWizard.importStep.onlyMyRequestingApps'),
-            detail: say('screens.setupWizard.importStep.radarrSonarrLidarrProwlarrAndSeerr'),
+            title: t('screens.setupWizard.importStep.onlyMyRequestingApps'),
+            detail: t('screens.setupWizard.importStep.radarrSonarrLidarrProwlarrAndSeerr'),
           },
         ]}
       />

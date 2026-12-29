@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { toneOfRequestLog } from './toneOfRequestLog';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { RequestLogEntry } from '@ValenceContracts/schemas/MediaRequest';
 
 /**
  * A said line of the code given, holding the parts given.
  */
-const said = (code: string, values: Said['values'] = {}): Said => ({
+const said = (code: string, values: Message['values'] = {}): Message => ({
   code,
   message: code,
   values,
@@ -16,7 +16,7 @@ const said = (code: string, values: Said['values'] = {}): Said => ({
  * A line of a request's activity saying what is given.
  */
 const aLine = (
-  message: Said,
+  message: Message,
   problemCode: RequestLogEntry['problemCode'] = null,
 ): RequestLogEntry => ({
   id: 1,

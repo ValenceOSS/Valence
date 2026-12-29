@@ -2,7 +2,7 @@ import { Check as CheckIcon, X as XIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { TryItButtonProps } from './TryItButton.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Tries something before it is kept, and says how it went on the button itself: a spinner while it
@@ -22,7 +22,7 @@ const TryItButton = ({ isTrying, verdict, isDisabled = false, onTry }: TryItButt
         className={verdict === 'working' ? 'text-success' : 'text-error'}
       />
     )}
-    {say('common.test')}
+    {t('common.test')}
   </Button>
 );
 

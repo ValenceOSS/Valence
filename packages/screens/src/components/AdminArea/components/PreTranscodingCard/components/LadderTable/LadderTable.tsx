@@ -11,7 +11,7 @@ import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
 import { PRE_TRANSCODE_QUALITIES } from '@ValenceContracts/schemas/PreTranscoding';
 import { REENCODE_CODECS, REENCODE_CONTAINERS } from '@ValenceContracts/schemas/Reencode';
 import { readBitrate } from '@ValenceScreens/admin/readBitrate';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { DraftRung, LadderTableProps } from './LadderTable.types';
 
@@ -50,7 +50,7 @@ const LIMITS_KBPS = [
  * @returns The bitrate in words, like "4.5 Mb/s".
  */
 const mbps = (kbps: number): string =>
-  say('screens.adminArea.ladderTable.megabitsASecond', {
+  t('screens.adminArea.ladderTable.megabitsASecond', {
     megabits: (kbps / 1000).toLocaleString(undefined, { maximumFractionDigits: 2 }),
   });
 
@@ -91,8 +91,8 @@ const limitChoices = (current: string, quality: string) => {
     {
       id: 'auto',
       label: Number.isFinite(automatic)
-        ? say('screens.adminArea.ladderTable.automaticAt', { bitrate: mbps(automatic) })
-        : say('common.automatic'),
+        ? t('screens.adminArea.ladderTable.automaticAt', { bitrate: mbps(automatic) })
+        : t('common.automatic'),
     },
     ...[...extra, ...presets].sort((a, b) => Number(b.id) - Number(a.id)),
   ];
@@ -129,11 +129,11 @@ const LadderTable = ({
     () => [
       {
         id: 'quality',
-        header: say('common.quality'),
+        header: t('common.quality'),
         enableSorting: false,
         cell: ({ row }) => (
           <Select
-            aria-label={say('common.quality')}
+            aria-label={t('common.quality')}
             size="sm"
             value={row.original.target.quality}
             onValueChange={(next) => {
@@ -157,11 +157,11 @@ const LadderTable = ({
       {
         id: 'codec',
         meta: { lineBefore: true },
-        header: say('screens.reencodeDialog.codec'),
+        header: t('screens.reencodeDialog.codec'),
         enableSorting: false,
         cell: ({ row }) => (
           <Select
-            aria-label={say('screens.reencodeDialog.codec')}
+            aria-label={t('screens.reencodeDialog.codec')}
             size="sm"
             value={row.original.target.videoCodec}
             onValueChange={(next) => {
@@ -185,11 +185,11 @@ const LadderTable = ({
       {
         id: 'container',
         meta: { lineBefore: true },
-        header: say('screens.adminArea.preTranscodingCard.container'),
+        header: t('screens.adminArea.preTranscodingCard.container'),
         enableSorting: false,
         cell: ({ row }) => (
           <Select
-            aria-label={say('screens.adminArea.preTranscodingCard.container')}
+            aria-label={t('screens.adminArea.preTranscodingCard.container')}
             size="sm"
             value={row.original.target.container}
             onValueChange={(next) => {
@@ -213,11 +213,11 @@ const LadderTable = ({
       {
         id: 'ceiling',
         meta: { lineBefore: true },
-        header: say('screens.adminArea.preTranscodingCard.bitrateCeiling'),
+        header: t('screens.adminArea.preTranscodingCard.bitrateCeiling'),
         enableSorting: false,
         cell: ({ row }) => (
           <Select
-            aria-label={say('screens.adminArea.preTranscodingCard.bitrateCeiling')}
+            aria-label={t('screens.adminArea.preTranscodingCard.bitrateCeiling')}
             size="sm"
             value={chosenLimitOf(row.original.bitrate)}
             onValueChange={(next) => {
@@ -238,7 +238,7 @@ const LadderTable = ({
       },
       {
         id: 'progress',
-        header: say('screens.adminArea.preTranscodingCard.copiesMade'),
+        header: t('screens.adminArea.preTranscodingCard.copiesMade'),
         enableSorting: false,
         cell: ({ row }) => {
           const { progress, replacesOriginal } = row.original;
@@ -246,7 +246,7 @@ const LadderTable = ({
           return progress === null ? (
             replacesOriginal ? (
               <Badge size="sm" tone="warning">
-                {say('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
+                {t('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
               </Badge>
             ) : (
               <span className="text-muted">—</span>
@@ -255,11 +255,11 @@ const LadderTable = ({
             <span className="flex flex-col items-start gap-1 whitespace-nowrap tabular-nums">
               {replacesOriginal ? (
                 <Badge size="sm" tone="warning">
-                  {say('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
+                  {t('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
                 </Badge>
               ) : null}
               <span className="text-text">
-                {say('screens.adminArea.preTranscodingCard.madeOfAll', {
+                {t('screens.adminArea.preTranscodingCard.madeOfAll', {
                   made: progress.copiesMade.toString(),
                   all: (progress.copiesMade + progress.stillNeeded).toString(),
                 })}
@@ -281,7 +281,7 @@ const LadderTable = ({
             variant="ghost"
             size="sm"
             icon={BinIcon}
-            label={say('screens.adminArea.preTranscodingCard.removeTheQualityRung', {
+            label={t('screens.adminArea.preTranscodingCard.removeTheQualityRung', {
               quality: qualityNameOf(row.original),
             })}
             disabled={rungs.length <= 1}
@@ -297,7 +297,7 @@ const LadderTable = ({
 
   return (
     <DataTable
-      label={say('screens.adminArea.preTranscodingCard.theLadder')}
+      label={t('screens.adminArea.preTranscodingCard.theLadder')}
       height="compact"
       columns={columns}
       rows={[...rungs]}

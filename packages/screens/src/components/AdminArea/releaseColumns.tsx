@@ -1,4 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { describeAge } from '@ValenceCore/functions/describeAge';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
@@ -10,8 +11,6 @@ import { describeNarration } from '@ValenceClient/requests/describeNarration';
 import { describeEpisodeRun } from '@ValenceClient/requests/describeEpisodeRun';
 import type { Narration } from '@ValenceContracts/schemas/MediaRequest';
 import type { ReleaseKind } from '@ValenceClient/requests/qualityOfReleaseTitle';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 type ReleaseColumnsOptions = {
   judged: ReadonlyMap<string, Judgement>;
@@ -47,7 +46,7 @@ const releaseColumns = ({
 }: ReleaseColumnsOptions): DataTableColumn<Release>[] => [
   {
     id: 'title',
-    header: say('common.release'),
+    header: t('common.release'),
     accessorFn: (release) => release.title,
     cell: ({ row }) => (
       <span className="flex min-w-0 flex-col gap-0.5">
@@ -57,12 +56,12 @@ const releaseColumns = ({
           {row.original.indexerName}
           <Badge size="sm">
             {row.original.protocol === 'torrent'
-              ? say('screens.adminArea.releaseColumns.torrent')
+              ? t('screens.adminArea.releaseColumns.torrent')
               : row.original.protocol === 'usenet'
-                ? say('screens.adminArea.releaseColumns.usenet')
+                ? t('screens.adminArea.releaseColumns.usenet')
                 : row.original.protocol === 'soulseek'
-                  ? say('screens.adminArea.releaseColumns.soulseek')
-                  : say('common.direct')}
+                  ? t('screens.adminArea.releaseColumns.soulseek')
+                  : t('common.direct')}
           </Badge>
         </span>
       </span>
@@ -74,7 +73,7 @@ const releaseColumns = ({
         {
           id: 'quality',
           header:
-            kind === 'video' ? say('common.quality') : say('screens.adminArea.webhookFields.shape'),
+            kind === 'video' ? t('common.quality') : t('screens.adminArea.webhookFields.shape'),
           accessorFn: (release: Release) => qualityOfReleaseTitle(release.title, kind) ?? '',
           cell: ({ row }: { row: { original: Release } }) => (
             <span className="whitespace-nowrap text-sm text-text">
@@ -88,7 +87,7 @@ const releaseColumns = ({
         {
           id: 'narration',
           meta: { hidesOnPhones: true },
-          header: say('screens.adminArea.releaseColumns.narration'),
+          header: t('screens.adminArea.releaseColumns.narration'),
           accessorFn: (release: Release) => judged.get(release.id)?.narration ?? '',
           cell: ({ row }: { row: { original: Release } }) => {
             const narration = narrations.find(
@@ -109,7 +108,7 @@ const releaseColumns = ({
         {
           id: 'holds',
           meta: { hidesOnPhones: true },
-          header: say('common.episodes'),
+          header: t('common.episodes'),
           accessorFn: (release: Release) => describeEpisodeRun(judged.get(release.id)?.holds ?? []),
           cell: ({ row }: { row: { original: Release } }) => (
             <span className="whitespace-nowrap text-sm tabular-nums text-text">
@@ -124,7 +123,7 @@ const releaseColumns = ({
     : [
         {
           id: 'verdict',
-          header: say('screens.adminArea.releaseColumns.verdict'),
+          header: t('screens.adminArea.releaseColumns.verdict'),
           accessorFn: (release: Release) => {
             const judgement = judged.get(release.id);
 
@@ -152,19 +151,19 @@ const releaseColumns = ({
                   tone={isPicked ? 'success' : judgement.isRejected ? 'error' : 'quiet'}
                 >
                   {isPicked
-                    ? say('screens.adminArea.releaseColumns.pickedScore', {
+                    ? t('screens.adminArea.releaseColumns.pickedScore', {
                         score: judgement.score.toString(),
                       })
                     : judgement.isRejected
-                      ? say('common.refused')
-                      : say('screens.adminArea.releaseColumns.scoresScore', {
+                      ? t('common.refused')
+                      : t('screens.adminArea.releaseColumns.scoresScore', {
                           score: judgement.score.toString(),
                         })}
                 </Badge>
 
                 <span className="text-xs text-muted">
                   {(judgement.isRejected ? judgement.rejections : judgement.reasons)
-                    .map(sayAgain)
+                    .map(translateMessage)
                     .join('. ')}
                 </span>
               </span>
@@ -174,7 +173,7 @@ const releaseColumns = ({
       ]),
   {
     id: 'size',
-    header: say('common.size'),
+    header: t('common.size'),
     accessorFn: (release) => release.sizeBytes ?? -1,
     cell: ({ row }) => (
       <span className="whitespace-nowrap text-sm text-text">
@@ -185,7 +184,7 @@ const releaseColumns = ({
   {
     id: 'peers',
     meta: { hidesOnPhones: true },
-    header: say('common.peers'),
+    header: t('common.peers'),
     accessorFn: (release) => release.seeders ?? release.grabs ?? -1,
     cell: ({ row }) => (
       <span className="whitespace-nowrap text-sm text-text">
@@ -196,7 +195,7 @@ const releaseColumns = ({
             : row.original.protocol === 'usenet'
               ? row.original.grabs === null
                 ? '—'
-                : sayCount('common.count.grabs', row.original.grabs)
+                : t('common.count.grabs', { count: row.original.grabs })
               : `${row.original.seeders?.toString() ?? '?'} / ${row.original.leechers?.toString() ?? '?'}`}
       </span>
     ),
@@ -204,7 +203,7 @@ const releaseColumns = ({
   {
     id: 'age',
     meta: { hidesOnPhones: true },
-    header: say('screens.adminArea.releaseColumns.age'),
+    header: t('screens.adminArea.releaseColumns.age'),
     accessorFn: (release) => (release.publishedAt === null ? 0 : Date.parse(release.publishedAt)),
     cell: ({ row }) => (
       <span className="whitespace-nowrap text-sm text-muted">

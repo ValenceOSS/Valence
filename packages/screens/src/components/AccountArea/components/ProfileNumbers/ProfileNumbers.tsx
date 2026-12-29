@@ -20,7 +20,7 @@ import type { HistorySummaryRange } from '@ValenceContracts/schemas/HistorySumma
 import { PanelCardChoice } from '@ValenceScreens/components/PanelCardChoice/PanelCardChoice';
 import { historyRangeName } from '@ValenceClient/history/historyRangeName';
 import { statisticsOf } from '@ValenceClient/history/statisticsOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ICONS = { watching: FilmIcon, music: MusicNoteIcon, books: BookOpenIcon } as const;
 
@@ -56,11 +56,11 @@ const ProfileNumbers = () => {
 
   return (
     <Card
-      title={say('common.statistics')}
+      title={t('common.statistics')}
       padding="none"
       actions={
         <PanelCardChoice
-          label={say('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
+          label={t('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
           options={RANGES}
           value={range}
           onSelect={(id) => {
@@ -76,7 +76,7 @@ const ProfileNumbers = () => {
       {rows.length === 0 ? (
         <EmptyState
           icon={ChartIcon}
-          title={say('screens.accountArea.nothingInThisTime')}
+          title={t('screens.accountArea.nothingInThisTime')}
           size="compact"
         />
       ) : (

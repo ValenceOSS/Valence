@@ -10,7 +10,7 @@ import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
 import { bitrateOf } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/bitrateOf';
 import type { FileStreamsProps } from './FileStreams.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What is inside a file the library has read: its picture, each sound track laid out as fully as
@@ -42,34 +42,34 @@ const FileStreams = ({ mediaId }: FileStreamsProps) => {
   return (
     <>
       <section className="flex flex-col">
-        <ListHeading>{say('common.video')}</ListHeading>
-        <ListFact label={say('common.quality')}>{sharpestStepOf(file)?.label ?? '—'}</ListFact>
-        <ListFact label={say('screens.profileEditor.customFormats.hdr')}>
+        <ListHeading>{t('common.video')}</ListHeading>
+        <ListFact label={t('common.quality')}>{sharpestStepOf(file)?.label ?? '—'}</ListFact>
+        <ListFact label={t('screens.profileEditor.customFormats.hdr')}>
           {range === null
-            ? say('common.none')
+            ? t('common.none')
             : base === null
               ? range
-              : say('screens.adminArea.fileStreams.rangeWithFallback', { range, base })}
+              : t('screens.adminArea.fileStreams.rangeWithFallback', { range, base })}
         </ListFact>
-        <ListFact label={say('screens.reencodeDialog.codec')}>
-          {say('screens.adminArea.fileStreams.codecAtBits', {
+        <ListFact label={t('screens.reencodeDialog.codec')}>
+          {t('screens.adminArea.fileStreams.codecAtBits', {
             codec: file.videoCodec.toUpperCase(),
             bits: file.videoBitDepth.toString(),
           })}
         </ListFact>
-        <ListFact label={say('common.resolution')}>
-          {say('screens.adminArea.fileStreams.widthByHeight', {
+        <ListFact label={t('common.resolution')}>
+          {t('screens.adminArea.fileStreams.widthByHeight', {
             width: file.width.toString(),
             height: file.height.toString(),
           })}
         </ListFact>
         {frameRate === null ? null : (
-          <ListFact label={say('tv.player.streamStats.frameRate')}>
-            {say('screens.adminArea.fileStreams.framesASecond', { rate: frameRate })}
+          <ListFact label={t('tv.player.streamStats.frameRate')}>
+            {t('screens.adminArea.fileStreams.framesASecond', { rate: frameRate })}
           </ListFact>
         )}
-        <ListFact label={say('common.bitrate')}>{bitrateOf(file.bitrateKbps)}</ListFact>
-        <ListFact label={say('screens.adminArea.titlePage.trackTable.length')}>
+        <ListFact label={t('common.bitrate')}>{bitrateOf(file.bitrateKbps)}</ListFact>
+        <ListFact label={t('screens.adminArea.titlePage.trackTable.length')}>
           {formatDuration(file.durationSeconds)}
         </ListFact>
       </section>
@@ -79,17 +79,17 @@ const FileStreams = ({ mediaId }: FileStreamsProps) => {
           <ListHeading>
             <span className="flex items-center justify-between gap-2">
               {file.audioStreams.length === 1
-                ? say('common.audio')
-                : say('screens.adminArea.fileStreams.audioNumbered', { number: position + 1 })}
+                ? t('common.audio')
+                : t('screens.adminArea.fileStreams.audioNumbered', { number: position + 1 })}
               {track.isDefault && file.audioStreams.length > 1 ? (
-                <Badge size="sm">{say('common.default')}</Badge>
+                <Badge size="sm">{t('common.default')}</Badge>
               ) : null}
             </span>
           </ListHeading>
-          <ListFact label={say('common.language')}>
+          <ListFact label={t('common.language')}>
             {describeLanguage(track.language) ?? '—'}
           </ListFact>
-          <ListFact label={say('screens.reencodeDialog.codec')}>
+          <ListFact label={t('screens.reencodeDialog.codec')}>
             {[
               describeAudioCodec(track.codec.toLowerCase()),
               track.isAtmos ? describeAudioCodec('atmos') : null,
@@ -97,15 +97,15 @@ const FileStreams = ({ mediaId }: FileStreamsProps) => {
               .filter((part) => part !== null)
               .join(' · ')}
           </ListFact>
-          <ListFact label={say('client.library.useLibraryFilters.channelLayout')}>
+          <ListFact label={t('client.library.useLibraryFilters.channelLayout')}>
             {describeChannels(track.channels)}
           </ListFact>
           {track.bitrateKbps === null || track.bitrateKbps === undefined ? null : (
-            <ListFact label={say('common.bitrate')}>{bitrateOf(track.bitrateKbps)}</ListFact>
+            <ListFact label={t('common.bitrate')}>{bitrateOf(track.bitrateKbps)}</ListFact>
           )}
           {track.sampleRate === null || track.sampleRate === undefined ? null : (
-            <ListFact label={say('screens.adminArea.fileStreams.sampleRate')}>
-              {say('screens.adminArea.fileStreams.kilohertz', {
+            <ListFact label={t('screens.adminArea.fileStreams.sampleRate')}>
+              {t('screens.adminArea.fileStreams.kilohertz', {
                 rate: Number((track.sampleRate / 1000).toFixed(1)).toString(),
               })}
             </ListFact>
@@ -115,7 +115,7 @@ const FileStreams = ({ mediaId }: FileStreamsProps) => {
 
       {file.subtitleStreams.length === 0 ? null : (
         <section className="flex flex-col">
-          <ListHeading>{say('common.subtitles')}</ListHeading>
+          <ListHeading>{t('common.subtitles')}</ListHeading>
           <ul className="flex flex-col">
             {file.subtitleStreams.map((track, position) => (
               <li
@@ -125,14 +125,14 @@ const FileStreams = ({ mediaId }: FileStreamsProps) => {
                 <span className="min-w-0">
                   {[
                     describeLanguage(track.language) ??
-                      say('common.numbered', { number: position + 1 }),
+                      t('common.numbered', { number: position + 1 }),
                     track.format === 'unknown' ? null : track.format.toUpperCase(),
                   ]
                     .filter((part) => part !== null)
                     .join(' · ')}
                 </span>
                 {track.isForced ? (
-                  <Badge size="sm">{say('screens.adminArea.fileStreams.forced')}</Badge>
+                  <Badge size="sm">{t('screens.adminArea.fileStreams.forced')}</Badge>
                 ) : null}
               </li>
             ))}

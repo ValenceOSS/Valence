@@ -8,7 +8,7 @@ import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRo
 import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { TheFiltersProps } from './TheFilters.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { AChoiceMenu } from '@ValenceMobile/components/AChoiceMenu/AChoiceMenu';
 
 const styles = StyleSheet.create({
@@ -64,15 +64,15 @@ const TheFilters = ({
             }}
           >
             {selected.size === 0
-              ? say('common.filters')
-              : say('phone.theLibrary.theFilters.filtersSize', { size: selected.size.toString() })}
+              ? t('common.filters')
+              : t('phone.theLibrary.theFilters.filtersSize', { size: selected.size.toString() })}
           </Button>
 
           <Button
             tone="quiet"
             icon={ArrowDownWideNarrow}
             isChosen={open === 'order'}
-            label={[say('common.order'), nameBrowseOrder(arrangement.order)].join(', ')}
+            label={[t('common.order'), nameBrowseOrder(arrangement.order)].join(', ')}
             onPress={() => {
               toggle('order');
             }}
@@ -83,7 +83,7 @@ const TheFilters = ({
 
         {selected.size === 0 ? null : (
           <Button tone="quiet" onPress={onClear}>
-            {say('common.clear')}
+            {t('common.clear')}
           </Button>
         )}
       </View>
@@ -91,7 +91,7 @@ const TheFilters = ({
       {open === 'order' ? (
         <>
           <AChoiceMenu
-            label={say('common.order')}
+            label={t('common.order')}
             items={BrowseOrderSchema.options.map((order) => ({
               id: order,
               label: nameBrowseOrder(order),
@@ -107,10 +107,10 @@ const TheFilters = ({
           />
 
           <View style={styles.switchRow}>
-            <Words>{say('common.onlyWhatYouHaveNotWatched')}</Words>
+            <Words>{t('common.onlyWhatYouHaveNotWatched')}</Words>
 
             <Toggle
-              label={say('common.onlyWhatYouHaveNotWatched')}
+              label={t('common.onlyWhatYouHaveNotWatched')}
               isOn={arrangement.isHidingWatched}
               onToggle={(isHidingWatched) => {
                 onArrange({ ...arrangement, isHidingWatched });

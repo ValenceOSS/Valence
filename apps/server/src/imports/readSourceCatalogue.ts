@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { PathMapping } from '@ValenceContracts/schemas/MediaImport';
 import { matchSourceItem } from './matchSourceItem';
 import type { ItemMatch } from './matchSourceItem';
@@ -10,7 +10,7 @@ type SourceCatalogue = {
   items: SourceItem[];
   byId: Map<string, SourceItem>;
   matches: Map<string, ItemMatch>;
-  unmatched: { item: SourceItem; reason: Said }[];
+  unmatched: { item: SourceItem; reason: Message }[];
 };
 
 type CatalogueReading = {

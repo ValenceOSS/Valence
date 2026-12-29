@@ -11,7 +11,7 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import type { RenameDeviceDialogProps } from './RenameDeviceDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RenameSchema = z.object({ name: z.string().trim().max(DEVICE_WORDS_LONGEST) });
 
@@ -53,7 +53,7 @@ const RenameDeviceDialog = ({
 
   return (
     <Dialog
-      label={say('screens.accountArea.deviceList.renameThisDevice')}
+      label={t('screens.accountArea.deviceList.renameThisDevice')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -61,20 +61,20 @@ const RenameDeviceDialog = ({
         }
       }}
     >
-      <DialogHeader closeLabel={say('common.close')}>
-        <DialogTitle>{say('screens.accountArea.deviceList.renameThisDevice')}</DialogTitle>
+      <DialogHeader closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.accountArea.deviceList.renameThisDevice')}</DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={say('screens.accountArea.deviceList.renameThisDevice')}
+        aria-label={t('screens.accountArea.deviceList.renameThisDevice')}
         noValidate
         className="contents"
         onSubmit={form.submit}
       >
         <DialogContent>
           <Field
-            label={say('common.name')}
-            description={say('screens.accountArea.deviceList.leaveItEmptyToGoBack', {
+            label={t('common.name')}
+            description={t('screens.accountArea.deviceList.leaveItEmptyToGoBack', {
               name: ownName,
             })}
             {...(error === undefined ? {} : { error })}
@@ -84,8 +84,8 @@ const RenameDeviceDialog = ({
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
-          confirm={{ label: say('common.save'), submit: true, loading: form.isSubmitting }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+          confirm={{ label: t('common.save'), submit: true, loading: form.isSubmitting }}
         />
       </Form>
     </Dialog>

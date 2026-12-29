@@ -1,11 +1,11 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { sha256Of } from '@ValenceSDK/package/sha256Of';
 import { PACKAGE_LIMITS } from '@ValenceSDK/package/PACKAGE_LIMITS';
 import type { Catalogue, CatalogueEntry } from '@ValenceSDK/package/CatalogueSchema';
 import { isSignedBy } from '@ValenceSDK/package/isSignedBy';
 import { readSignedCatalogue } from '@ValenceSDK/package/readSignedCatalogue';
 import { catalogueSignedBy } from '@ValenceSDK/package/catalogueSignedBy';
-import { saying } from '@ValenceI18n/saying';
 
 type Download = (url: string, mostBytes: number) => Promise<Uint8Array | null>;
 
@@ -23,7 +23,7 @@ type SignedBy = 'official' | 'trusted';
 
 type CatalogueRead = {
   catalogue: Catalogue | null;
-  problem: Said | null;
+  problem: Message | null;
   signedBy: SignedBy | null;
 };
 
@@ -77,7 +77,7 @@ const createCatalogueClient = ({
     if (bytes === null || signatureBytes === null) {
       return {
         catalogue: null,
-        problem: saying('common.thePluginCatalogueCouldNotBe'),
+        problem: toMessage('common.thePluginCatalogueCouldNotBe'),
         signedBy: null,
       };
     }
@@ -92,8 +92,8 @@ const createCatalogueClient = ({
         signedBy: null,
         problem:
           'problem' in opened && opened.problem === 'unreadable'
-            ? saying('server.catalogue.catalogueClient.thePluginCatalogueCouldNotBe')
-            : saying('server.catalogue.catalogueClient.thePluginCatalogueIsNotSigned'),
+            ? toMessage('server.catalogue.catalogueClient.thePluginCatalogueCouldNotBe')
+            : toMessage('server.catalogue.catalogueClient.thePluginCatalogueIsNotSigned'),
       };
     }
 
@@ -106,12 +106,12 @@ const createCatalogueClient = ({
 
   const fetchPackage = async (
     entry: CatalogueEntry,
-  ): Promise<{ bytes: Uint8Array; signedBy: SignedBy } | { problem: Said }> => {
+  ): Promise<{ bytes: Uint8Array; signedBy: SignedBy } | { problem: Message }> => {
     const bytes = await download(entry.packageUrl, PACKAGE_LIMITS.packageBytes);
 
     if (bytes === null) {
       return {
-        problem: saying('server.catalogue.catalogueClient.nameCouldNotBeDownloaded', {
+        problem: toMessage('server.catalogue.catalogueClient.nameCouldNotBeDownloaded', {
           name: entry.name,
         }),
       };
@@ -119,7 +119,7 @@ const createCatalogueClient = ({
 
     if (sha256Of(bytes) !== entry.sha256) {
       return {
-        problem: saying('server.catalogue.catalogueClient.nameIsNotThePackageThe', {
+        problem: toMessage('server.catalogue.catalogueClient.nameIsNotThePackageThe', {
           name: entry.name,
         }),
       };
@@ -133,7 +133,7 @@ const createCatalogueClient = ({
 
     if (signer === null) {
       return {
-        problem: saying('server.catalogue.catalogueClient.nameIsNotSignedByThe', {
+        problem: toMessage('server.catalogue.catalogueClient.nameIsNotSignedByThe', {
           name: entry.name,
         }),
       };

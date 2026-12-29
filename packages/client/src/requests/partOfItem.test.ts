@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { describe, expect, it } from 'vitest';
 import { partOfItem } from './partOfItem';
 
@@ -58,7 +58,7 @@ describe('partOfItem', () => {
       partOfItem(
         {
           state: 'failed',
-          problem: saying('common.noLongerInTheLibrary'),
+          problem: toMessage('common.noLongerInTheLibrary'),
           isFollowed: true,
           lastSearchedAt: null,
         },

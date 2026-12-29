@@ -20,7 +20,7 @@ import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { KeptListening } from '@ValenceContracts/schemas/KeptListening';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The albums, playlists, liked songs and audiobooks this device keeps, each with how far it has
@@ -46,7 +46,7 @@ const KeptListeningList = () => {
   };
 
   return (
-    <Card title={say('common.musicAndAudiobooks')} padding="sm">
+    <Card title={t('common.musicAndAudiobooks')} padding="sm">
       <List inset>
         {shelf.here.map((kept) => {
           const standing = standingOfKeptListening(
@@ -74,7 +74,7 @@ const KeptListeningList = () => {
                   thin
                   value={standing.filesInAll === 0 ? 0 : standing.filesHere / standing.filesInAll}
                   max={1}
-                  label={say('common.howFarTitleHasDownloaded', { title: kept.title })}
+                  label={t('common.howFarTitleHasDownloaded', { title: kept.title })}
                   className="w-28"
                 />
               )}
@@ -83,7 +83,7 @@ const KeptListeningList = () => {
                 {standing.filesHere === 0 ? null : (
                   <Button
                     size="sm"
-                    label={say('common.playTitle', { title: kept.title })}
+                    label={t('common.playTitle', { title: kept.title })}
                     onClick={() => {
                       play(kept);
                     }}
@@ -96,8 +96,8 @@ const KeptListeningList = () => {
                     size="sm"
                     label={
                       description.next === 'pause'
-                        ? say('common.pauseTitle', { title: kept.title })
-                        : say('common.carryOnFetchingTitle', { title: kept.title })
+                        ? t('common.pauseTitle', { title: kept.title })
+                        : t('common.carryOnFetchingTitle', { title: kept.title })
                     }
                     onClick={() => {
                       void theKeptListening().pause(
@@ -113,7 +113,7 @@ const KeptListeningList = () => {
                 <Button
                   variant="error"
                   size="sm"
-                  label={say('common.removeTitleFromThisDevice', { title: kept.title })}
+                  label={t('common.removeTitleFromThisDevice', { title: kept.title })}
                   onClick={() => {
                     void theKeptListening().drop(kept.kind, kept.id);
                   }}

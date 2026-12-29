@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ResultsSectionProps } from './ResultsSection.types';
 
 /**
@@ -22,7 +22,7 @@ const ResultsSection = ({ title, onSeeAll, children }: ResultsSectionProps) => {
 
         {onSeeAll === undefined ? null : (
           <Button variant="link" size="sm" tooltip={false} onClick={onSeeAll}>
-            {say('common.seeAll')}
+            {t('common.seeAll')}
           </Button>
         )}
       </header>

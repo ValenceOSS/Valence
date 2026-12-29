@@ -1,8 +1,8 @@
 import type { TitleValue } from '@ValenceContracts/schemas/TitleEdit';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import { sayingCount } from '@ValenceI18n/sayingCount';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 const NAMED_AT_MOST = 6;
 
@@ -14,7 +14,7 @@ const NAMED_AT_MOST = 6;
  */
 const describeTitleValue = (value: TitleValue): string => {
   if (value === null || value === '' || (Array.isArray(value) && value.length === 0)) {
-    return say('screens.adminArea.sourcedField.nothing');
+    return t('screens.adminArea.sourcedField.nothing');
   }
 
   if (typeof value === 'string') {
@@ -30,11 +30,11 @@ const describeTitleValue = (value: TitleValue): string => {
     const [first = '', ...rest] = names.slice(0, NAMED_AT_MOST);
 
     return names.length > NAMED_AT_MOST
-      ? sayAgain(
-          sayingAll([
+      ? translateMessage(
+          toListMessage([
             first,
             ...rest,
-            sayingCount('common.count.others', names.length - NAMED_AT_MOST),
+            toMessage('common.count.others', { count: names.length - NAMED_AT_MOST }),
           ]),
         )
       : names.join(', ');

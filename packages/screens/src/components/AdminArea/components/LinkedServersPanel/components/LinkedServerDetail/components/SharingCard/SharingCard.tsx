@@ -18,7 +18,7 @@ import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import type { LinkSharing, LinkSharingChange } from '@ValenceContracts/schemas/LinkSharing';
 import { QUALITY_STEPS, QualityStepIdSchema } from '@ValenceContracts/schemas/QualityStep';
 import type { SharingCardProps } from './SharingCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NO_LIMIT = 'none';
 
@@ -39,7 +39,7 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
   const asked = useQuery(adminQueries.linkSharing(server.id));
   const libraries = useQuery(libraryQueries.all());
   const [isSaving, setIsSaving] = useState(false);
-  const title = say('screens.adminArea.linkedServersPanel.whatNameCanSee', { name: server.name });
+  const title = t('screens.adminArea.linkedServersPanel.whatNameCanSee', { name: server.name });
 
   const change = (next: LinkSharingChange) => {
     setIsSaving(true);
@@ -47,7 +47,7 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
     void changeLinkSharing(server.id, next)
       .then(async (sent) => {
         const isSaved = tellOutcome(
-          say('screens.adminArea.linkedServersPanel.savedWhatNameCanSee', { name: server.name }),
+          t('screens.adminArea.linkedServersPanel.savedWhatNameCanSee', { name: server.name }),
           failureOfRefusal(sent.refusal),
         );
 
@@ -64,7 +64,7 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
     return (
       <PanelCard title={title}>
         <CouldNotRead
-          said={say('common.thatCouldNotBeRead')}
+          said={t('common.thatCouldNotBeRead')}
           isTryingAgain={asked.isFetching || libraries.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -78,7 +78,7 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
   if (asked.isPending || libraries.isPending) {
     return (
       <PanelCard title={title}>
-        <Spinner isCentered size="sm" label={say('common.reading')} />
+        <Spinner isCentered size="sm" label={t('common.reading')} />
       </PanelCard>
     );
   }
@@ -113,7 +113,7 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
         : {
             info: (
               <PanelCardInfo
-                label={say('common.aboutName', { name: titleText })}
+                label={t('common.aboutName', { name: titleText })}
                 detail={detail}
                 align="start"
               />
@@ -130,16 +130,16 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
       isFlush
       actions={
         <PanelCardInfo
-          label={say('screens.adminArea.statStrip.aboutLabel', { label: title })}
-          detail={say('screens.adminArea.linkedServersPanel.nothingIsSharedUntilYouChoose')}
+          label={t('screens.adminArea.statStrip.aboutLabel', { label: title })}
+          detail={t('screens.adminArea.linkedServersPanel.nothingIsSharedUntilYouChoose')}
         />
       }
     >
-      {head(say('common.libraries'), true)}
+      {head(t('common.libraries'), true)}
       <div className="px-5 pt-3 pb-1">
         {own.length === 0 ? (
           <p className="text-[0.8125rem] text-text-muted">
-            {say('screens.adminArea.linkedServersPanel.noLibrariesToShareYet')}
+            {t('screens.adminArea.linkedServersPanel.noLibrariesToShareYet')}
           </p>
         ) : (
           <LibraryPicker
@@ -153,11 +153,11 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
       </div>
       <SettingList isInset>
         <SettingRow
-          title={say('screens.adminArea.linkedServersPanel.ageLimit')}
-          description={say('screens.adminArea.linkedServersPanel.titlesRatedAboveThisStayHidden')}
+          title={t('screens.adminArea.linkedServersPanel.ageLimit')}
+          description={t('screens.adminArea.linkedServersPanel.titlesRatedAboveThisStayHidden')}
         >
           <SelectField
-            label={say('screens.adminArea.linkedServersPanel.ageLimitForName', {
+            label={t('screens.adminArea.linkedServersPanel.ageLimitForName', {
               name: server.name,
             })}
             isLabelHidden
@@ -173,8 +173,8 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
         {sharing.maximumAge === null
           ? null
           : toggleRow(
-              say('common.allowUnrated'),
-              say('screens.adminArea.linkedServersPanel.letsThroughTitlesWithNoAgeRating'),
+              t('common.allowUnrated'),
+              t('screens.adminArea.linkedServersPanel.letsThroughTitlesWithNoAgeRating'),
               sharing.allowsUnrated,
               () => {
                 change({ allowsUnrated: !sharing.allowsUnrated });
@@ -182,21 +182,21 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
             )}
       </SettingList>
 
-      {head(say('screens.adminArea.linkedServersPanel.howTheyWatch'))}
+      {head(t('screens.adminArea.linkedServersPanel.howTheyWatch'))}
       <SettingList isInset>
         <SettingRow
-          title={say('screens.adminArea.linkedServersPanel.streamsAtOnce')}
-          description={say('screens.adminArea.linkedServersPanel.howManyOfTheirPeopleCanWatch')}
+          title={t('screens.adminArea.linkedServersPanel.streamsAtOnce')}
+          description={t('screens.adminArea.linkedServersPanel.howManyOfTheirPeopleCanWatch')}
         >
           <SelectField
-            label={say('screens.adminArea.linkedServersPanel.streamsAtOnceForName', {
+            label={t('screens.adminArea.linkedServersPanel.streamsAtOnceForName', {
               name: server.name,
             })}
             isLabelHidden
             size="sm"
             className="w-56 max-w-full"
             options={[
-              { id: NO_LIMIT, label: say('common.noLimit') },
+              { id: NO_LIMIT, label: t('common.noLimit') },
               ...STREAM_CHOICES.map((count) => ({ id: String(count), label: String(count) })),
             ]}
             value={sharing.mostStreams === null ? NO_LIMIT : String(sharing.mostStreams)}
@@ -206,18 +206,18 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
           />
         </SettingRow>
         <SettingRow
-          title={say('screens.adminArea.linkedServersPanel.highestQuality')}
-          description={say('screens.adminArea.linkedServersPanel.theBestQualityTheyreSent')}
+          title={t('screens.adminArea.linkedServersPanel.highestQuality')}
+          description={t('screens.adminArea.linkedServersPanel.theBestQualityTheyreSent')}
         >
           <SelectField
-            label={say('screens.adminArea.linkedServersPanel.highestQualityForName', {
+            label={t('screens.adminArea.linkedServersPanel.highestQualityForName', {
               name: server.name,
             })}
             isLabelHidden
             size="sm"
             className="w-56 max-w-full"
             options={[
-              { id: NO_LIMIT, label: say('common.noLimit') },
+              { id: NO_LIMIT, label: t('common.noLimit') },
               ...QUALITY_STEPS.map((step) => ({ id: step.id, label: step.label })),
             ]}
             value={sharing.qualityCeiling ?? NO_LIMIT}
@@ -227,19 +227,19 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
           />
         </SettingRow>
         {toggleRow(
-          say('screens.adminArea.linkedServersPanel.playStraightFromThem'),
-          say('screens.adminArea.linkedServersPanel.theirPlayersFetchTitlesFromThem'),
+          t('screens.adminArea.linkedServersPanel.playStraightFromThem'),
+          t('screens.adminArea.linkedServersPanel.theirPlayersFetchTitlesFromThem'),
           sharing.playsDirect,
           () => {
             change({ playsDirect: !sharing.playsDirect });
           },
-          say('screens.adminArea.linkedServersPanel.playersFetchFromNameDirectly', {
+          t('screens.adminArea.linkedServersPanel.playersFetchFromNameDirectly', {
             name: server.name,
           }),
         )}
         {toggleRow(
-          say('screens.adminArea.linkedServersPanel.letThemKeepTitlesOffline'),
-          say('screens.adminArea.linkedServersPanel.namesPeopleMayDownloadWhatIs', {
+          t('screens.adminArea.linkedServersPanel.letThemKeepTitlesOffline'),
+          t('screens.adminArea.linkedServersPanel.namesPeopleMayDownloadWhatIs', {
             name: server.name,
           }),
           sharing.allowsDownloads,
@@ -248,58 +248,58 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
           },
         )}
         {toggleRow(
-          say('screens.adminArea.linkedServersPanel.allowSubtitleSearch'),
-          say('screens.adminArea.linkedServersPanel.namesPeopleMayFindSubtitles', {
+          t('screens.adminArea.linkedServersPanel.allowSubtitleSearch'),
+          t('screens.adminArea.linkedServersPanel.namesPeopleMayFindSubtitles', {
             name: server.name,
           }),
           sharing.findsTheirSubtitles,
           () => {
             change({ findsTheirSubtitles: !sharing.findsTheirSubtitles });
           },
-          say('screens.adminArea.linkedServersPanel.searchesUseYourSubtitleSites'),
+          t('screens.adminArea.linkedServersPanel.searchesUseYourSubtitleSites'),
         )}
       </SettingList>
 
-      {head(say('screens.adminArea.linkedServersPanel.betweenTheServers'))}
+      {head(t('screens.adminArea.linkedServersPanel.betweenTheServers'))}
       <SettingList isInset>
         {toggleRow(
-          say('screens.adminArea.linkedServersPanel.takeTheirRequests'),
-          say('screens.adminArea.linkedServersPanel.theirRequestsJoinYourQueue'),
+          t('screens.adminArea.linkedServersPanel.takeTheirRequests'),
+          t('screens.adminArea.linkedServersPanel.theirRequestsJoinYourQueue'),
           sharing.takesTheirRequests,
           () => {
             change({ takesTheirRequests: !sharing.takesTheirRequests });
           },
-          say('screens.adminArea.linkedServersPanel.namesPeopleMayAskThisServer', {
+          t('screens.adminArea.linkedServersPanel.namesPeopleMayAskThisServer', {
             name: server.name,
           }),
         )}
         {toggleRow(
-          say('screens.adminArea.linkedServersPanel.letTheirAdminPauseAndMessage'),
-          say('screens.adminArea.linkedServersPanel.theirAdminCanPauseOrMessage'),
+          t('screens.adminArea.linkedServersPanel.letTheirAdminPauseAndMessage'),
+          t('screens.adminArea.linkedServersPanel.theirAdminCanPauseOrMessage'),
           sharing.takesTheirControls,
           () => {
             change({ takesTheirControls: !sharing.takesTheirControls });
           },
-          say('screens.adminArea.linkedServersPanel.namesAdminCanPauseSomebodyHere', {
+          t('screens.adminArea.linkedServersPanel.namesAdminCanPauseSomebodyHere', {
             name: server.name,
           }),
         )}
         {toggleRow(
-          say('screens.adminArea.linkedServersPanel.inviteTheirPeopleToParties'),
-          say('screens.adminArea.linkedServersPanel.yourPeopleCanInviteNamesPeople', {
+          t('screens.adminArea.linkedServersPanel.inviteTheirPeopleToParties'),
+          t('screens.adminArea.linkedServersPanel.yourPeopleCanInviteNamesPeople', {
             name: server.name,
           }),
           sharing.invitesTheirPeople,
           () => {
             change({ invitesTheirPeople: !sharing.invitesTheirPeople });
           },
-          say('screens.adminArea.linkedServersPanel.turnedOffNamesPeopleAreLeftOut', {
+          t('screens.adminArea.linkedServersPanel.turnedOffNamesPeopleAreLeftOut', {
             name: server.name,
           }),
         )}
         {toggleRow(
-          say('screens.adminArea.linkedServersPanel.sendYourPeoplesNames'),
-          say('screens.adminArea.linkedServersPanel.nameSeesWhoIsWatchingByName', {
+          t('screens.adminArea.linkedServersPanel.sendYourPeoplesNames'),
+          t('screens.adminArea.linkedServersPanel.nameSeesWhoIsWatchingByName', {
             name: server.name,
             server: thisServer,
           }),
@@ -309,8 +309,8 @@ const SharingCard = ({ server, thisServer }: SharingCardProps) => {
           },
         )}
         {toggleRow(
-          say('screens.adminArea.linkedServersPanel.showThemTheirRecord'),
-          say('screens.adminArea.linkedServersPanel.letsNamesAdminReadWhatTheir', {
+          t('screens.adminArea.linkedServersPanel.showThemTheirRecord'),
+          t('screens.adminArea.linkedServersPanel.letsNamesAdminReadWhatTheir', {
             name: server.name,
           }),
           sharing.showsActivity,

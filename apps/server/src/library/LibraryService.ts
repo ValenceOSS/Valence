@@ -16,7 +16,7 @@ import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import type { CatalogueArtwork } from '@ValenceServer/calendar/CatalogueArtwork';
 import type { CatalogueTitleRef } from '@ValenceServer/calendar/CatalogueTitleRef';
 import type { ArtworkChoices, ArtworkKind } from '@ValenceContracts/schemas/ArtworkChoice';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { LeftOut } from '@ValenceContracts/schemas/LeftOut';
 import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 import type {
@@ -251,7 +251,7 @@ type LibraryService = ShowService & {
   ) => Promise<{ jobId: string; state: string } | null>;
   readScanState: (jobId: string) => Promise<{
     state: string;
-    phase: Said | null;
+    phase: Message | null;
     processed: number | null;
     total: number | null;
     item: string | null;

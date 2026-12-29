@@ -8,15 +8,15 @@ import { describeLogTime } from '@ValenceClient/admin/describeLogTime';
 import { logFilterId } from '@ValenceClient/admin/logViewSelection';
 import { describeLogLevel } from '@ValenceScreens/admin/describeLogLevel';
 import type { LogLineProps } from './LogLine.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CONTEXT_FIELDS = [
-  ['jobId', 'job', say('common.job')],
-  ['jobKind', 'kind', say('screens.logExplorer.logLine.kindOfJob')],
-  ['libraryId', 'library', say('common.library')],
-  ['mediaId', 'media', say('common.media')],
-  ['sessionId', 'session', say('common.session')],
-  ['requestId', 'request', say('common.request')],
+  ['jobId', 'job', t('common.job')],
+  ['jobKind', 'kind', t('screens.logExplorer.logLine.kindOfJob')],
+  ['libraryId', 'library', t('common.library')],
+  ['mediaId', 'media', t('common.media')],
+  ['sessionId', 'session', t('common.session')],
+  ['requestId', 'request', t('common.request')],
 ] as const;
 
 const SHORT = 8;
@@ -115,7 +115,7 @@ const LogLine = ({
         </Button>
 
         <GroupedMenu
-          label={say('screens.logExplorer.logLine.actionsForThisLine')}
+          label={t('screens.logExplorer.logLine.actionsForThisLine')}
           size="sm"
           align="end"
           icon={MoreVerticalIcon}
@@ -124,29 +124,29 @@ const LogLine = ({
               items: [
                 {
                   id: 'open',
-                  label: say('screens.logExplorer.logLine.showLogDetails'),
+                  label: t('screens.logExplorer.logLine.showLogDetails'),
                   onChoose: onOpen,
                 },
                 {
                   id: 'copy',
-                  label: say('screens.logExplorer.logLine.copyLogLine'),
+                  label: t('screens.logExplorer.logLine.copyLogLine'),
                   onChoose: onCopy,
                 },
               ],
             },
             {
-              name: say('screens.logExplorer.logLine.narrowTheLogTo'),
+              name: t('screens.logExplorer.logLine.narrowTheLogTo'),
               items: [
                 {
                   id: 'level',
-                  label: say('screens.logExplorer.logLine.onlyLevelLines', { level: record.level }),
+                  label: t('screens.logExplorer.logLine.onlyLevelLines', { level: record.level }),
                   onChoose: () => {
                     onFilter(logFilterId('level', record.level));
                   },
                 },
                 {
                   id: 'source',
-                  label: say('screens.logExplorer.logLine.onlySource', { source: record.source }),
+                  label: t('screens.logExplorer.logLine.onlySource', { source: record.source }),
                   onChoose: () => {
                     onFilter(logFilterId('source', record.source));
                   },
@@ -167,7 +167,7 @@ const LogLine = ({
                     items: [
                       {
                         id: 'trace',
-                        label: say('screens.logExplorer.logLine.traceThisJob'),
+                        label: t('screens.logExplorer.logLine.traceThisJob'),
                         onChoose: () => {
                           onTrace(jobId);
                         },
@@ -188,13 +188,13 @@ const LogLine = ({
           )}
 
           {context.length === 0 ? null : (
-            <ul aria-label={say('common.source')} className="flex flex-wrap gap-1.5">
+            <ul aria-label={t('common.source')} className="flex flex-wrap gap-1.5">
               {context.map(({ key, name, value }) => (
                 <li key={key}>
                   <Button
                     variant="secondary"
                     size="xs"
-                    aria-label={say('screens.logExplorer.logLine.narrowTheLogToNameValue', {
+                    aria-label={t('screens.logExplorer.logLine.narrowTheLogToNameValue', {
                       name,
                       value,
                     })}

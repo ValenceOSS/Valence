@@ -1,6 +1,6 @@
 import { CAPTION_COLOURS } from '@ValenceCore/tokens/CAPTION_COLOURS';
 import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { CAPTION_FONTS } from '@ValenceClient/playback/CAPTION_FONTS';
 import { CAPTION_WEIGHTS } from '@ValenceClient/playback/CAPTION_WEIGHTS';
 import { nameCaptionFont } from '@ValenceClient/playback/nameCaptionFont';
@@ -21,10 +21,10 @@ const SEE_THROUGH = [0, 0.25, 0.5, 0.75, 1] as const;
 const EDGES = ['none', 'outline', 'shadow', 'raised'] as const;
 
 const EDGE_NAMES = {
-  none: () => say('common.none'),
-  outline: () => say('common.outline'),
-  shadow: () => say('common.shadow'),
-  raised: () => say('common.raised'),
+  none: () => t('common.none'),
+  outline: () => t('common.outline'),
+  shadow: () => t('common.shadow'),
+  raised: () => t('common.raised'),
 } as const;
 
 /**
@@ -32,7 +32,7 @@ const EDGE_NAMES = {
  *
  * @param value - The percentage, as a whole number.
  */
-const percent = (value: number): string => say('common.percent', { value: value.toString() });
+const percent = (value: number): string => t('common.percent', { value: value.toString() });
 
 /**
  * How captions can be made to look on a client that offers a set of answers rather than sliders and
@@ -46,7 +46,7 @@ const percent = (value: number): string => say('common.percent', { value: value.
 const captionChoices = (style: CaptionStyle): CaptionChoiceSet[] => [
   {
     id: 'size',
-    heading: say('common.size'),
+    heading: t('common.size'),
     chosen: style.fontScale.toString(),
     choices: [...new Set([...SIZES, style.fontScale])]
       .sort((one, other) => one - other)
@@ -55,7 +55,7 @@ const captionChoices = (style: CaptionStyle): CaptionChoiceSet[] => [
   },
   {
     id: 'font',
-    heading: say('common.font'),
+    heading: t('common.font'),
     chosen: style.fontFamily,
     choices: CAPTION_FONTS.map((font) => ({ id: font, label: nameCaptionFont(font) })),
     choose: (id) => ({
@@ -65,7 +65,7 @@ const captionChoices = (style: CaptionStyle): CaptionChoiceSet[] => [
   },
   {
     id: 'weight',
-    heading: say('common.weight'),
+    heading: t('common.weight'),
     chosen: style.fontWeight,
     choices: CAPTION_WEIGHTS.map((weight) => ({ id: weight, label: nameCaptionWeight(weight) })),
     choose: (id) => ({
@@ -75,21 +75,21 @@ const captionChoices = (style: CaptionStyle): CaptionChoiceSet[] => [
   },
   {
     id: 'colour',
-    heading: say('common.textColour'),
+    heading: t('common.textColour'),
     chosen: style.color,
     choices: CAPTION_COLOURS.map((colour) => ({ id: colour.id, label: colour.label })),
     choose: (id) => ({ ...style, color: id }),
   },
   {
     id: 'background',
-    heading: say('common.background'),
+    heading: t('common.background'),
     chosen: style.backgroundColor,
     choices: CAPTION_COLOURS.map((colour) => ({ id: colour.id, label: colour.label })),
     choose: (id) => ({ ...style, backgroundColor: id }),
   },
   {
     id: 'backgroundOpacity',
-    heading: say('common.backgroundOpacity'),
+    heading: t('common.backgroundOpacity'),
     chosen: style.backgroundOpacity.toString(),
     choices: SEE_THROUGH.map((opacity) => ({
       id: opacity.toString(),
@@ -99,7 +99,7 @@ const captionChoices = (style: CaptionStyle): CaptionChoiceSet[] => [
   },
   {
     id: 'edge',
-    heading: say('common.edge'),
+    heading: t('common.edge'),
     chosen: style.edgeStyle,
     choices: EDGES.map((edge) => ({ id: edge, label: EDGE_NAMES[edge]() })),
     choose: (id) => ({

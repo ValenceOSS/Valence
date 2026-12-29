@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a chapter mark is called: its own title, unless it has none or only numbers it, as a ripped
@@ -12,7 +12,7 @@ const chapterTitleOf = (title: string | null | undefined, at: number): string =>
   const said = (title ?? '').trim();
 
   return said === '' || /^\d+$/.test(said)
-    ? say('server.books.chapterNumbered', { number: (at + 1).toString() })
+    ? t('server.books.chapterNumbered', { number: (at + 1).toString() })
     : said;
 };
 

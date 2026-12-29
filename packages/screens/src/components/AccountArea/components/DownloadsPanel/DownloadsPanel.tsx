@@ -7,7 +7,7 @@ import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
 import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
 import { DownloadList } from '@ValenceScreens/components/DownloadList/DownloadList';
 import { KeptListeningList } from '@ValenceScreens/components/KeptListeningList/KeptListeningList';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Everything somebody has asked the server to prepare, as a page of their account: the switch for
@@ -30,12 +30,12 @@ const DownloadsPanel = () => {
           <List inset>
             <ListRow
               inline
-              title={say('screens.downloadsDialog.goOffline')}
-              description={say('screens.downloadsDialog.showOnlyWhatIsOnThis')}
+              title={t('screens.downloadsDialog.goOffline')}
+              description={t('screens.downloadsDialog.showOnlyWhatIsOnThis')}
             >
               <Switch
                 checked={isByChoice}
-                label={say('screens.downloadsDialog.goOffline')}
+                label={t('screens.downloadsDialog.goOffline')}
                 hideLabel
                 onCheckedChange={(isOn) => {
                   goOffline(isOn);

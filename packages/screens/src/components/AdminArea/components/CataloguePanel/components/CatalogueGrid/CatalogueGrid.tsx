@@ -8,7 +8,7 @@ import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES'
 import { meterOf } from './meterOf';
 import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 import type { CatalogueGridProps } from './CatalogueGrid.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CARD_WIDTHS: Readonly<Record<MediaGridSize, number>> = {
   small: 130,
@@ -58,7 +58,7 @@ const CatalogueGrid = ({
   return (
     <VirtualGrid
       count={entries.length}
-      label={say('screens.adminArea.cataloguePanel.titles')}
+      label={t('screens.adminArea.cataloguePanel.titles')}
       leastCardWidth={least}
       rowHeight={least * (isSquare ? 1 : POSTER_TO_WIDTH) + UNDER_A_CARD}
     >
@@ -88,7 +88,7 @@ const CatalogueGrid = ({
                     icon={TITLE_STATUS_TONES[entry.status].icon ?? null}
                   >
                     {entry.status === 'library' && entry.held < entry.total
-                      ? say('screens.adminArea.titlePage.seasonList.heldOfTotal', {
+                      ? t('screens.adminArea.titlePage.seasonList.heldOfTotal', {
                           held: entry.held.toString(),
                           total: entry.total.toString(),
                         })
@@ -111,7 +111,7 @@ const CatalogueGrid = ({
             {isChoosable ? (
               <span className="absolute start-2 top-2 rounded-md z-20 bg-raised p-1 shadow-raise">
                 <Checkbox
-                  label={say('common.selectTitle', { title: entry.title })}
+                  label={t('common.selectTitle', { title: entry.title })}
                   hideLabel
                   checked={chosen.has(entry.key)}
                   onCheckedChange={(isChosen) => {

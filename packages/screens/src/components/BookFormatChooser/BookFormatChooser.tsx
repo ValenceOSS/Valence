@@ -2,11 +2,11 @@ import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
 import { CheckboxGroup } from '@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup';
 import { BOOK_FORMATS } from '@ValenceContracts/schemas/MediaRequest';
 import type { BookFormatChooserProps } from './BookFormatChooser.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NAMES = {
-  ebook: say('common.ebook'),
-  audiobook: say('common.audiobook'),
+  ebook: t('common.ebook'),
+  audiobook: t('common.audiobook'),
 };
 
 /**
@@ -20,8 +20,8 @@ const NAMES = {
  */
 const BookFormatChooser = ({ value, onChange, offered = BOOK_FORMATS }: BookFormatChooserProps) => (
   <CheckboxGroup
-    label={say('screens.adminArea.profileEditor.formats')}
-    description={say('screens.bookFormatChooser.eachIsSearchedForOnItsOwn')}
+    label={t('screens.adminArea.profileEditor.formats')}
+    description={t('screens.bookFormatChooser.eachIsSearchedForOnItsOwn')}
     value={[...value]}
     onValueChange={(next) => {
       onChange(BOOK_FORMATS.filter((format) => next.includes(format)));

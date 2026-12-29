@@ -8,7 +8,7 @@ import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGrou
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { CoverCarouselProps } from './CoverCarousel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RING_ROOM = 4;
 
@@ -75,13 +75,13 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
         <span className="text-sm font-medium text-text">{label}</span>
         <span className="ms-auto flex items-center">
           <ButtonGroup
-            label={say('screens.adminArea.coverCarousel.browseName', { name: label })}
+            label={t('screens.adminArea.coverCarousel.browseName', { name: label })}
             variant="glass"
           >
             <Button
               variant="glass"
               size="sm"
-              label={say('common.previous')}
+              label={t('common.previous')}
               tooltip={false}
               disabled={at === 0}
               onClick={() => {
@@ -92,7 +92,7 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
             <Button
               variant="glass"
               size="sm"
-              label={say('common.next')}
+              label={t('common.next')}
               tooltip={false}
               disabled={at === choices.length - 1}
               onClick={() => {

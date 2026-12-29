@@ -22,7 +22,7 @@ import { episodeOfSession } from '@ValenceScreens/admin/episodeOfSession';
 import { artworkColourOf } from '@ValenceScreens/library/artworkColourOf';
 import { SessionPill } from '@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionPill/SessionPill';
 import type { SessionArtworkProps } from './SessionArtwork.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The top of a session card: what is playing, drawn from its own artwork — a film's backdrop and
@@ -57,12 +57,12 @@ const SessionArtwork = ({ session }: SessionArtworkProps) => {
   const state =
     playback !== null || heard !== null
       ? {
-          word: isPlaying ? say('common.playing') : say('common.paused'),
+          word: isPlaying ? t('common.playing') : t('common.paused'),
           glyph: isPlaying ? PlayFilledIcon : PauseFilledIcon,
         }
       : reading !== null
-        ? { word: say('common.reading'), glyph: BookOpenIcon }
-        : { word: say('screens.adminArea.sessionCard.nothingPlaying'), glyph: MoonIcon };
+        ? { word: t('common.reading'), glyph: BookOpenIcon }
+        : { word: t('screens.adminArea.sessionCard.nothingPlaying'), glyph: MoonIcon };
   const delivery =
     playback !== null
       ? describeSessionDelivery(playback).label

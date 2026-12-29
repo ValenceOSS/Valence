@@ -1,5 +1,6 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
@@ -37,7 +38,6 @@ import type {
   ObservabilityView,
 } from '@ValenceClient/admin/ObservabilitySearchSchema';
 import type { ObservabilityPageProps } from './ObservabilityPage.types';
-import { say } from '@ValenceI18n/say';
 
 /**
  * Whether a string the tab row handed back actually names one of this page's views.
@@ -144,7 +144,7 @@ const ObservabilityPage = ({
   return (
     <div className="flex flex-col gap-4">
       <Dialog
-        label={sayAgainIfAny(viewing?.label) ?? say('screens.observabilityPage.schedule')}
+        label={translateMessageIfAny(viewing?.label) ?? t('screens.observabilityPage.schedule')}
         open={viewing !== null}
         onOpenChange={(open) => {
           if (!open) {
@@ -154,9 +154,9 @@ const ObservabilityPage = ({
       >
         {viewing === null ? null : (
           <>
-            <DialogHeader close closeLabel={say('common.close')}>
-              <DialogTitle>{sayAgain(viewing.label)}</DialogTitle>
-              <DialogSubtitle>{sayAgain(viewing.description)}</DialogSubtitle>
+            <DialogHeader close closeLabel={t('common.close')}>
+              <DialogTitle>{translateMessage(viewing.label)}</DialogTitle>
+              <DialogSubtitle>{translateMessage(viewing.description)}</DialogSubtitle>
             </DialogHeader>
 
             <DialogContent>
@@ -172,7 +172,7 @@ const ObservabilityPage = ({
               />
             </DialogContent>
 
-            <DialogFooter dismiss={{ label: say('common.cancel'), onChoose: onCloseSchedule }} />
+            <DialogFooter dismiss={{ label: t('common.cancel'), onChoose: onCloseSchedule }} />
           </>
         )}
       </Dialog>
@@ -195,7 +195,7 @@ const ObservabilityPage = ({
         }}
       >
         <Card
-          title={say('common.jobsLogs')}
+          title={t('common.jobsLogs')}
           actions={
             <>
               <span className="text-xs text-muted">
@@ -212,7 +212,7 @@ const ObservabilityPage = ({
                         <Button
                           variant="link"
                           size="xs"
-                          aria-label={say('screens.observabilityPage.showTheJobsThatFailedIn')}
+                          aria-label={t('screens.observabilityPage.showTheJobsThatFailedIn')}
                           onClick={() => {
                             update({
                               view: 'jobs',
@@ -238,7 +238,7 @@ const ObservabilityPage = ({
                 <>
                   {monitor.queue.paused ? (
                     <Badge size="sm" tone="warning">
-                      {say('common.paused')}
+                      {t('common.paused')}
                     </Badge>
                   ) : null}
 
@@ -251,12 +251,12 @@ const ObservabilityPage = ({
                     }}
                   >
                     <ButtonContainer>
-                      {monitor.queue.paused ? say('common.resume') : say('common.pause')}
+                      {monitor.queue.paused ? t('common.resume') : t('common.pause')}
                       <span className="text-muted">
-                        {`· ${monitor.queue.concurrency.toString()}${say('screens.observabilityPage.queueConcurrency.atATime')}`}
+                        {`· ${monitor.queue.concurrency.toString()}${t('screens.observabilityPage.queueConcurrency.atATime')}`}
                       </span>
                       <ButtonSplit
-                        label={say('screens.observabilityPage.queueConcurrency.jobsAtOnce')}
+                        label={t('screens.observabilityPage.queueConcurrency.jobsAtOnce')}
                       >
                         <DropdownRadioGroup
                           value={monitor.queue.concurrency.toString()}
@@ -271,7 +271,7 @@ const ObservabilityPage = ({
                           ))}
                         </DropdownRadioGroup>
                         <p className="max-w-56 px-2.5 py-1.5 text-xs leading-relaxed text-muted">
-                          {say(
+                          {t(
                             'screens.observabilityPage.queueConcurrency.moreJobsAtOnceFinishesBackground',
                           )}
                         </p>
@@ -283,11 +283,11 @@ const ObservabilityPage = ({
             </>
           }
           tabs={
-            <TabList label={say('common.sections')} look="underline" size="sm">
-              <Tab value="jobs">{say('common.jobs')}</Tab>
-              <Tab value="logs">{say('screens.observabilityPage.logs')}</Tab>
-              <Tab value="health">{say('screens.observabilityPage.health')}</Tab>
-              <Tab value="run">{say('screens.observabilityPage.runSchedule')}</Tab>
+            <TabList label={t('common.sections')} look="underline" size="sm">
+              <Tab value="jobs">{t('common.jobs')}</Tab>
+              <Tab value="logs">{t('screens.observabilityPage.logs')}</Tab>
+              <Tab value="health">{t('screens.observabilityPage.health')}</Tab>
+              <Tab value="run">{t('screens.observabilityPage.runSchedule')}</Tab>
             </TabList>
           }
         >

@@ -1,6 +1,6 @@
 import type { Language } from '@ValenceI18n/LANGUAGES';
-import { SPOKEN } from '@ValenceI18n/SPOKEN';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
+import { currentLanguage } from '@ValenceI18n/currentLanguage';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
 import { fetchLanguagesInUse } from './fetchLanguagesInUse';
 import { fetchTheWords } from './fetchTheWords';
 import { languageToSpeak } from './languageToSpeak';
@@ -21,8 +21,8 @@ const catchUpOnLanguage = async (): Promise<Language> => {
   const language = languageToSpeak(thisDevicesLanguages());
   const kept = readKeptWords();
 
-  if (language !== SPOKEN.language && (language === 'en' || kept?.language === language)) {
-    speakLanguage(language, kept?.language === language ? kept.words : {});
+  if (language !== currentLanguage() && (language === 'en' || kept?.language === language)) {
+    switchLanguage(language, kept?.language === language ? kept.words : {});
     tellOfNewWords();
   }
 
