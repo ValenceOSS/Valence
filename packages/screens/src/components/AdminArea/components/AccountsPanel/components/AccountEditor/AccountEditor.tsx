@@ -40,7 +40,7 @@ const isPage = (page: string): page is AccountEditorPage =>
  * whose it is and every page of it down the left, lit in the account's colour, and the page chosen
  * beside them. Every change is kept the moment it is made, so there is no button to save and nothing
  * outstanding when it is shut. Banning, or letting a banned account back in, sits at the foot of the
- * list where somebody's own account offers to sign out.
+ * list where somebody's own account offers to sign out, unless the account is out of reach.
  *
  * @param account - The account, or nothing while none is open.
  * @param page - Which page is showing.
@@ -50,6 +50,7 @@ const isPage = (page: string): page is AccountEditorPage =>
  * @param held - The setup link made for it on this page, the only time it can be shown.
  * @param onHeld - Told of a setup link made or stopped.
  * @param canEmailSetupLinks - Whether the server sends setup links by email.
+ * @param isOutOfReach - Whether the server would refuse to ban it, as it does somebody's own account.
  * @param roles - Every role on the server.
  * @param onChanged - Told once something changed, so the account is read again.
  * @param onBan - Told to ask about banning it.
@@ -64,6 +65,7 @@ const AccountEditor = ({
   held,
   onHeld,
   canEmailSetupLinks,
+  isOutOfReach,
   roles,
   onChanged,
   onBan,
@@ -113,7 +115,7 @@ const AccountEditor = ({
         }
         groups={groups}
         actions={
-          account === null || !mayManageAccounts
+          account === null || !mayManageAccounts || isOutOfReach
             ? []
             : [
                 account.isBanned

@@ -13,10 +13,16 @@ afterEach(() => {
 });
 
 describe('fetchAccountList', () => {
-  it('reads the accounts and whether their links can be emailed', async () => {
-    fetchMock.mockResolvedValue(Response.json({ accounts: [], canEmailSetupLinks: true }));
+  it('reads the accounts, whether their links can be emailed and which are out of reach', async () => {
+    fetchMock.mockResolvedValue(
+      Response.json({ accounts: [], canEmailSetupLinks: true, outOfReach: ['usr_1'] }),
+    );
 
-    await expect(fetchAccountList()).resolves.toEqual({ accounts: [], canEmailSetupLinks: true });
+    await expect(fetchAccountList()).resolves.toEqual({
+      accounts: [],
+      canEmailSetupLinks: true,
+      outOfReach: ['usr_1'],
+    });
     expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/admin/accounts');
   });
 });

@@ -24,7 +24,11 @@ const listAccountsRoute = createRoute({
       description: 'Every account, with what it holds',
       content: {
         'application/json': {
-          schema: z.object({ accounts: z.array(Account), canEmailSetupLinks: z.boolean() }),
+          schema: z.object({
+            accounts: z.array(Account),
+            canEmailSetupLinks: z.boolean(),
+            outOfReach: z.array(z.string()),
+          }),
         },
       },
     },
