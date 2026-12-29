@@ -9,7 +9,7 @@ import { ASheetChoice } from '@ValenceMobile/components/ASheetChoice/ASheetChoic
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
 import type { AQualitySheetProps } from './AQualitySheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   file: { paddingHorizontal: 4, paddingTop: 12 },
@@ -34,8 +34,8 @@ const AQualitySheet = ({ isOpen, onClose }: AQualitySheetProps) => {
   return (
     <ABottomSheet
       isOpen={isOpen}
-      label={say('common.quality')}
-      title={say('common.quality')}
+      label={t('common.quality')}
+      title={t('common.quality')}
       onClose={onClose}
       isTall
     >
@@ -65,7 +65,7 @@ const AQualitySheet = ({ isOpen, onClose }: AQualitySheetProps) => {
         )}
 
         <View style={styles.heading}>
-          <Words size="heading">{say('client.music.levellingChoices.volumeLevelling')}</Words>
+          <Words size="heading">{t('client.music.levellingChoices.volumeLevelling')}</Words>
         </View>
         {levellingChoices().map((choice) => (
           <ASheetChoice
@@ -80,7 +80,7 @@ const AQualitySheet = ({ isOpen, onClose }: AQualitySheetProps) => {
         ))}
 
         <View style={styles.heading}>
-          <Words size="heading">{say('client.music.crossfadeChoices.crossfade')}</Words>
+          <Words size="heading">{t('client.music.crossfadeChoices.crossfade')}</Words>
         </View>
         {crossfadeChoices().map((choice) => (
           <ASheetChoice

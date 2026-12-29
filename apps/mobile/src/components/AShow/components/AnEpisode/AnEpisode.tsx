@@ -15,7 +15,7 @@ import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AnEpisodeProps } from './AnEpisode.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
 
 const styles = StyleSheet.create({
@@ -74,8 +74,8 @@ const OneEpisode = ({
           tone="bare"
           label={
             resumeSeconds === null
-              ? say('common.playTitle', { title: episode.title })
-              : say('common.resumeTitleFromResumeSeconds', {
+              ? t('common.playTitle', { title: episode.title })
+              : t('common.resumeTitleFromResumeSeconds', {
                   title: episode.title,
                   resumeSeconds: formatDuration(resumeSeconds),
                 })
@@ -106,7 +106,7 @@ const OneEpisode = ({
                   style={[styles.seen, { backgroundColor: withAlpha('#000000', 0.6) }]}
                   accessible
                   accessibilityRole="image"
-                  accessibilityLabel={say('common.watched')}
+                  accessibilityLabel={t('common.watched')}
                 >
                   <Icon of={Check} size={12} colour="#ffffff" />
                 </View>
@@ -116,7 +116,7 @@ const OneEpisode = ({
                 <View style={styles.howFar}>
                   <HowFar
                     fraction={watched}
-                    label={say('common.howFarThroughTitle', { title: episode.title })}
+                    label={t('common.howFarThroughTitle', { title: episode.title })}
                   />
                 </View>
               ) : null}
@@ -136,7 +136,7 @@ const OneEpisode = ({
                   airs === '' ? null : airs,
                   resumeSeconds === null
                     ? null
-                    : say('common.durationIn', { duration: formatDuration(resumeSeconds) }),
+                    : t('common.durationIn', { duration: formatDuration(resumeSeconds) }),
                 ]
                   .filter((part) => part !== null)
                   .join(' · ')}
@@ -154,8 +154,8 @@ const OneEpisode = ({
                 {
                   icon: isThrough ? CircleCheckFilled : CircleCheck,
                   label: isThrough
-                    ? say('common.markTitleAsUnwatched', { title: episode.title })
-                    : say('common.markTitleAsWatched', { title: episode.title }),
+                    ? t('common.markTitleAsUnwatched', { title: episode.title })
+                    : t('common.markTitleAsWatched', { title: episode.title }),
                   isChosen: isThrough,
                   onPress: () => {
                     onMarkWatched(episode, !isThrough);
@@ -164,7 +164,7 @@ const OneEpisode = ({
               ]),
           {
             icon: Info,
-            label: say('common.aboutTitle', { title: episode.title }),
+            label: t('common.aboutTitle', { title: episode.title }),
             onPress: () => {
               onLookAt(episode.id);
             },

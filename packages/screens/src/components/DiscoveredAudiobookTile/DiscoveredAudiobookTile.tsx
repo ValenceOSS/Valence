@@ -13,7 +13,7 @@ import { audibleBookIdOf } from '@ValenceContracts/functions/audibleBookIdOf';
 import { useAudiobookWishes } from '@ValenceScreens/books/useAudiobookWishes';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { DiscoveredAudiobookTileProps } from './DiscoveredAudiobookTile.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One audiobook found for somebody to listen to next, as a square cover with who wrote it and its
@@ -33,14 +33,14 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
   const place =
     book.series?.position === null || book.series === null
       ? null
-      : say('screens.bookRow.bookPosition', { position: book.series.position });
+      : t('screens.bookRow.bookPosition', { position: book.series.position });
   const narrator = book.narrators[0] ?? null;
   const genre = book.genres[0] ?? null;
 
   const { series, author } = book;
   const outOn =
     isComing && book.releaseDate !== null
-      ? say('common.outOn', {
+      ? t('common.outOn', {
           date: new Date(book.releaseDate).toLocaleDateString(undefined, {
             day: 'numeric',
             month: 'short',
@@ -59,7 +59,7 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
           fitsWhole
           {...(book.coverUrl === null ? {} : { imageUrl: book.coverUrl })}
           {...(book.bookId !== null
-            ? { badges: [{ label: say('common.inYourLibrary'), tone: 'success' as const }] }
+            ? { badges: [{ label: t('common.inYourLibrary'), tone: 'success' as const }] }
             : outOn === null
               ? {}
               : { badges: [{ label: outOn, tone: 'quiet' as const }] })}
@@ -87,8 +87,8 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
             }}
           >
             {isFollowing('series', series.key)
-              ? say('screens.audiobookDiscover.stopFollowingName', { name: series.name })
-              : say('screens.adminArea.titlePage.seasonList.followName', { name: series.name })}
+              ? t('screens.audiobookDiscover.stopFollowingName', { name: series.name })
+              : t('screens.adminArea.titlePage.seasonList.followName', { name: series.name })}
           </DropdownItem>
         )}
         {author === null ? null : (
@@ -99,8 +99,8 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
             }}
           >
             {isFollowing('author', author)
-              ? say('screens.audiobookDiscover.stopFollowingName', { name: author })
-              : say('screens.adminArea.titlePage.seasonList.followName', { name: author })}
+              ? t('screens.audiobookDiscover.stopFollowingName', { name: author })
+              : t('screens.adminArea.titlePage.seasonList.followName', { name: author })}
           </DropdownItem>
         )}
         {series === null && author === null ? null : <Separator inset="menu" />}
@@ -110,7 +110,7 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
             hide({ kind: 'book', key: book.key, name: book.title }, true);
           }}
         >
-          {say('screens.audiobookDiscover.notInterested')}
+          {t('screens.audiobookDiscover.notInterested')}
         </DropdownItem>
         {author === null ? null : (
           <DropdownItem
@@ -119,7 +119,7 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
               hide({ kind: 'author', key: author, name: author }, true);
             }}
           >
-            {say('screens.audiobookDiscover.dontSuggestBooksByName', { name: author })}
+            {t('screens.audiobookDiscover.dontSuggestBooksByName', { name: author })}
           </DropdownItem>
         )}
         {narrator === null ? null : (
@@ -129,7 +129,7 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
               hide({ kind: 'narrator', key: narrator, name: narrator }, true);
             }}
           >
-            {say('screens.audiobookDiscover.dontSuggestBooksReadByName', { name: narrator })}
+            {t('screens.audiobookDiscover.dontSuggestBooksReadByName', { name: narrator })}
           </DropdownItem>
         )}
         {genre === null ? null : (
@@ -139,7 +139,7 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
               hide({ kind: 'genre', key: genre, name: genre }, true);
             }}
           >
-            {say('screens.audiobookDiscover.dontSuggestGenre', { genre })}
+            {t('screens.audiobookDiscover.dontSuggestGenre', { genre })}
           </DropdownItem>
         )}
       </DropdownPopup>

@@ -3,7 +3,7 @@ import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialo
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { describeHiding } from '@ValenceClient/library/describeHiding';
 import type { ConfirmHidingProps } from './ConfirmHiding.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks before taking something out of somebody's own browsing, and says what will actually go.
@@ -34,12 +34,12 @@ const ConfirmHiding = ({ hiding, onHidden }: ConfirmHidingProps) => {
     <AlertDialog
       title={
         hiding.asking === null
-          ? say('screens.confirmHiding.hideThis')
+          ? t('screens.confirmHiding.hideThis')
           : describeHiding(hiding.asking, shared).title
       }
       detail={hiding.asking === null ? '' : describeHiding(hiding.asking, shared).detail}
-      confirmLabel={say('common.hideIt')}
-      dismissLabel={say('common.cancel')}
+      confirmLabel={t('common.hideIt')}
+      dismissLabel={t('common.cancel')}
       open={hiding.asking !== null}
       onOpenChange={(open: boolean) => {
         if (!open) hiding.dismiss();

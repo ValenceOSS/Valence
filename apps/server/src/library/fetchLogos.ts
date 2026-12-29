@@ -1,6 +1,6 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { describeFailure } from '@ValenceServer/logging/describeFailure';
 
 type LogolessItem = {
@@ -16,7 +16,7 @@ type FetchLogosOptions = {
     save: (mediaItemIds: string[], logoUrl: string) => Promise<void>;
   };
   readLogoUrl?: (options: { externalId: string; isSeries: boolean }) => Promise<string | null>;
-  onProblem?: (mediaItemId: string, reason: Said) => void;
+  onProblem?: (mediaItemId: string, reason: Message) => void;
   onProgress?: (done: number, total: number) => void;
   isCancelled?: () => Promise<boolean> | boolean;
 };
@@ -121,8 +121,8 @@ const fetchLogos = async ({
       onProblem?.(
         title.firstId,
         cause instanceof Error
-          ? sayVerbatim(describeFailure(cause))
-          : saying('server.library.fetchLogos.theCatalogueDidNotAnswer'),
+          ? verbatimMessage(describeFailure(cause))
+          : toMessage('server.library.fetchLogos.theCatalogueDidNotAnswer'),
       );
     }
 

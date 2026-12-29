@@ -49,7 +49,7 @@ import { readingOf } from '@ValenceScreens/components/AdminArea/readingOf';
 import { workOf } from '@ValenceScreens/components/AdminArea/workOf';
 import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
 
 /**
@@ -130,7 +130,7 @@ const LibrariesPanel = ({
     () => [
       {
         id: 'name',
-        header: say('common.library'),
+        header: t('common.library'),
         accessorFn: (library) => library.name,
         cell: ({ row }) => {
           const look = libraryLookOf(row.original.kind, row.original.flavour);
@@ -157,7 +157,7 @@ const LibrariesPanel = ({
       },
       {
         id: 'items',
-        header: say('common.items'),
+        header: t('common.items'),
         accessorFn: (library) => library.itemCount,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-text-muted">
@@ -167,7 +167,7 @@ const LibrariesPanel = ({
       },
       {
         id: 'size',
-        header: say('common.size'),
+        header: t('common.size'),
         meta: { hidesOnPhones: true },
         accessorFn: (library) => library.sizeBytes ?? -1,
         cell: ({ row }) => (
@@ -178,7 +178,7 @@ const LibrariesPanel = ({
       },
       {
         id: 'scanned',
-        header: say('screens.adminArea.librariesPanel.lastRead'),
+        header: t('screens.adminArea.librariesPanel.lastRead'),
         accessorFn: (library) => library.lastScannedAt ?? '',
         cell: ({ row }) => (
           <div className="flex flex-col gap-0.5">
@@ -201,7 +201,7 @@ const LibrariesPanel = ({
       },
       {
         id: 'state',
-        header: say('common.status'),
+        header: t('common.status'),
         enableSorting: false,
         cell: ({ row }) => {
           const busy = workOf(progress, row.original.id);
@@ -209,7 +209,7 @@ const LibrariesPanel = ({
           if (busy.length === 0) {
             return (
               <Badge size="sm" tone="success">
-                {say('common.upToDate')}
+                {t('common.upToDate')}
               </Badge>
             );
           }
@@ -219,14 +219,14 @@ const LibrariesPanel = ({
               <Badge size="sm" tone={STATUS_LOOK.working.tone}>
                 {readingOf(progress, row.original.id) === undefined
                   ? STATUS_LOOK.working.label
-                  : say('common.reading')}
+                  : t('common.reading')}
               </Badge>
 
               <Button
                 variant="subtle"
                 size="none"
                 isIconOnly
-                label={say('screens.adminArea.librariesPanel.whatNameIsDoing', {
+                label={t('screens.adminArea.librariesPanel.whatNameIsDoing', {
                   name: row.original.name,
                 })}
                 onClick={() => {
@@ -248,13 +248,13 @@ const LibrariesPanel = ({
           <Button
             variant="ghost"
             size="sm"
-            label={say('common.scanForChanges')}
+            label={t('common.scanForChanges')}
             disabled={readingOf(progress, row.original.id) !== undefined}
             onClick={() => {
               onScan(row.original.id);
             }}
           >
-            {say('screens.adminArea.liveTvPanel.scanNow')}
+            {t('screens.adminArea.liveTvPanel.scanNow')}
             <Icon of={RefreshCwFilledIcon} size={14} />
           </Button>
         ),
@@ -266,7 +266,7 @@ const LibrariesPanel = ({
             items: [
               {
                 id: 'scan',
-                label: say('common.scanForChanges'),
+                label: t('common.scanForChanges'),
                 icon: <Icon of={RefreshCwFilledIcon} size={15} />,
                 isDisabled: readingOf(progress, item.id) !== undefined,
                 onChoose: () => {
@@ -275,7 +275,7 @@ const LibrariesPanel = ({
               },
               {
                 id: 'upload',
-                label: say('common.uploadMedia'),
+                label: t('common.uploadMedia'),
                 icon: <Icon of={FileArrowUpFilledIcon} size={15} />,
                 onChoose: () => {
                   setUploadingTo(item);
@@ -283,7 +283,7 @@ const LibrariesPanel = ({
               },
               {
                 id: 'reread',
-                label: say('screens.adminArea.librariesPanel.readEveryFileAgain'),
+                label: t('screens.adminArea.librariesPanel.readEveryFileAgain'),
                 icon: <Icon of={RotateCwFilledIcon} size={15} />,
                 isDisabled: readingOf(progress, item.id) !== undefined,
                 onChoose: () => {
@@ -294,7 +294,7 @@ const LibrariesPanel = ({
                 ? [
                     {
                       id: 'previews',
-                      label: say('common.generateMissingPreviews'),
+                      label: t('common.generateMissingPreviews'),
                       icon: <Icon of={ImagesFilledIcon} size={15} />,
                       isDisabled: readingOf(progress, item.id) !== undefined,
                       onChoose: () => {
@@ -309,7 +309,7 @@ const LibrariesPanel = ({
             items: [
               {
                 id: 'settings',
-                label: say('screens.adminArea.librariesPanel.librarySettings'),
+                label: t('screens.adminArea.librariesPanel.librarySettings'),
                 icon: <Icon of={SettingsFilledIcon} size={15} />,
                 onChoose: () => {
                   setSettingsLibraryId(item.id);
@@ -321,7 +321,7 @@ const LibrariesPanel = ({
             items: [
               {
                 id: 'delete',
-                label: say('screens.adminArea.librariesPanel.deleteLibrary'),
+                label: t('screens.adminArea.librariesPanel.deleteLibrary'),
                 icon: <Icon of={BinFilledIcon} size={15} />,
                 isDestructive: true,
                 onChoose: () => {
@@ -342,7 +342,7 @@ const LibrariesPanel = ({
   const linkedColumns: DataTableColumn<Library>[] = [
     {
       id: 'name',
-      header: say('common.library'),
+      header: t('common.library'),
       accessorFn: (library) => library.name,
       cell: ({ row }) => (
         <span className="flex min-w-0 flex-col gap-0.5">
@@ -354,7 +354,7 @@ const LibrariesPanel = ({
           </span>
 
           <span className="truncate text-xs text-text-muted">
-            {say('common.fromName', { name: serverNameOf(row.original) })}
+            {t('common.fromName', { name: serverNameOf(row.original) })}
           </span>
         </span>
       ),
@@ -370,13 +370,13 @@ const LibrariesPanel = ({
         return (
           <span className="flex justify-end">
             <ActionMenu
-              label={say('common.actionsForName', { name: row.original.name })}
+              label={t('common.actionsForName', { name: row.original.name })}
               groups={[
                 {
                   items: [
                     {
                       id: 'sync',
-                      label: say('screens.adminArea.linkedServersPanel.readAgainNow'),
+                      label: t('screens.adminArea.linkedServersPanel.readAgainNow'),
                       icon: <Icon of={RefreshCwFilledIcon} size={15} />,
                       isDisabled: syncing !== null,
                       onChoose: () => {
@@ -395,7 +395,7 @@ const LibrariesPanel = ({
 
   return (
     <PanelCard
-      title={say('common.libraries')}
+      title={t('common.libraries')}
       isFlush
       actions={
         <>
@@ -405,18 +405,18 @@ const LibrariesPanel = ({
               setIsAdding(true);
             }}
           >
-            {say('common.addLibrary')}
+            {t('common.addLibrary')}
           </PanelCardAction>
           <PanelCardMenu
-            label={say('screens.adminArea.librariesPanel.libraryActions')}
+            label={t('screens.adminArea.librariesPanel.libraryActions')}
             groups={[
               {
                 items: [
                   {
                     id: 'scanAll',
                     label: isScanningAll
-                      ? say('screens.adminArea.librariesPanel.scanningAllLibraries')
-                      : say('screens.adminArea.adminSetupGuide.scanAll'),
+                      ? t('screens.adminArea.librariesPanel.scanningAllLibraries')
+                      : t('screens.adminArea.adminSetupGuide.scanAll'),
                     icon: RotateCwFilledIcon,
                     isDisabled: isBusy || isScanningAll,
                     onChoose: onScanAll,
@@ -424,8 +424,8 @@ const LibrariesPanel = ({
                   {
                     id: 'resetAll',
                     label: isResettingAll
-                      ? say('screens.adminArea.librariesPanel.resettingAndRebuilding')
-                      : say('common.resetAndRebuild'),
+                      ? t('screens.adminArea.librariesPanel.resettingAndRebuilding')
+                      : t('common.resetAndRebuild'),
                     icon: BinFilledIcon,
                     isDestructive: true,
                     isDisabled: isBusy || isResettingAll,
@@ -442,10 +442,10 @@ const LibrariesPanel = ({
     >
       {isUnreachable ? (
         <p className="p-6 text-sm text-text-muted">
-          {say('screens.adminArea.librariesPanel.theLibrariesCouldNotBeRead')}
+          {t('screens.adminArea.librariesPanel.theLibrariesCouldNotBeRead')}
         </p>
       ) : isReading ? (
-        <Spinner isCentered size="sm" label={say('common.readingTheLibraries')} />
+        <Spinner isCentered size="sm" label={t('common.readingTheLibraries')} />
       ) : (
         <>
           {isSetupHidden || onOpenSettings === undefined || onHideSetup === undefined ? null : (
@@ -467,32 +467,32 @@ const LibrariesPanel = ({
 
           {libraries.length === 0 ? (
             <p className="p-6 text-sm text-text-muted">
-              {say('screens.adminArea.librariesPanel.noLibrariesYetAddOnePointing')}
+              {t('screens.adminArea.librariesPanel.noLibrariesYetAddOnePointing')}
             </p>
           ) : linked.length === 0 ? (
             <DataTable
               height="fills"
-              label={say('screens.adminArea.librariesPanel.libraryRoots')}
+              label={t('screens.adminArea.librariesPanel.libraryRoots')}
               columns={columns}
               rows={own}
             />
           ) : (
             <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pb-2">
               {own.length === 0 ? null : (
-                <TableSection title={say('common.thisServer')}>
+                <TableSection title={t('common.thisServer')}>
                   <DataTable
                     height="compact"
-                    label={say('common.thisServer')}
+                    label={t('common.thisServer')}
                     columns={columns}
                     rows={own}
                   />
                 </TableSection>
               )}
 
-              <TableSection title={say('common.linkedServers')}>
+              <TableSection title={t('common.linkedServers')}>
                 <DataTable
                   height="compact"
-                  label={say('common.linkedServers')}
+                  label={t('common.linkedServers')}
                   columns={linkedColumns}
                   rows={linked}
                 />
@@ -526,11 +526,11 @@ const LibrariesPanel = ({
       <ConfirmDialog
         title={
           deleting === null
-            ? say('screens.adminArea.librariesPanel.deleteThisLibrary')
-            : say('common.deleteName', { name: deleting.name })
+            ? t('screens.adminArea.librariesPanel.deleteThisLibrary')
+            : t('common.deleteName', { name: deleting.name })
         }
-        detail={say('screens.adminArea.librariesPanel.valenceForgetsThisLibraryAndEverything')}
-        confirmLabel={say('screens.adminArea.librariesPanel.deleteLibrary')}
+        detail={t('screens.adminArea.librariesPanel.valenceForgetsThisLibraryAndEverything')}
+        confirmLabel={t('screens.adminArea.librariesPanel.deleteLibrary')}
         isDestructive
         isBusy={isDeleting}
         isOpen={deleting !== null}
@@ -548,11 +548,11 @@ const LibrariesPanel = ({
 
           void deleteLibrary(doomed.id)
             .then(() => {
-              tellOutcome(say('common.deletedName', { name: doomed.name }), null);
+              tellOutcome(t('common.deletedName', { name: doomed.name }), null);
               onLibraryDeleted(doomed.id);
             })
             .catch(() => {
-              notify.failed(say('common.nameCouldNotBeDeleted', { name: doomed.name }));
+              notify.failed(t('common.nameCouldNotBeDeleted', { name: doomed.name }));
             })
             .finally(() => {
               setIsDeleting(false);
@@ -564,13 +564,13 @@ const LibrariesPanel = ({
       <ConfirmDialog
         title={
           rereading === null
-            ? say('screens.adminArea.librariesPanel.readEveryFileAgain2')
-            : say('screens.adminArea.librariesPanel.readEveryFileInNameAgain', {
+            ? t('screens.adminArea.librariesPanel.readEveryFileAgain2')
+            : t('screens.adminArea.librariesPanel.readEveryFileInNameAgain', {
                 name: rereading.name,
               })
         }
-        detail={say('screens.adminArea.librariesPanel.everyFileIsProbedAgainRather')}
-        confirmLabel={say('screens.adminArea.librariesPanel.readEveryFileAgain')}
+        detail={t('screens.adminArea.librariesPanel.everyFileIsProbedAgainRather')}
+        confirmLabel={t('screens.adminArea.librariesPanel.readEveryFileAgain')}
         isOpen={rereading !== null}
         onClose={() => {
           setRereading(null);
@@ -597,9 +597,9 @@ const LibrariesPanel = ({
       />
 
       <ConfirmDialog
-        title={say('screens.adminArea.librariesPanel.resetAndRebuildEveryLibrary')}
-        detail={say('screens.adminArea.librariesPanel.everyItemInEveryLibraryWill')}
-        confirmLabel={say('common.resetAndRebuild')}
+        title={t('screens.adminArea.librariesPanel.resetAndRebuildEveryLibrary')}
+        detail={t('screens.adminArea.librariesPanel.everyItemInEveryLibraryWill')}
+        confirmLabel={t('common.resetAndRebuild')}
         isDestructive
         isBusy={isResettingAll}
         isOpen={isConfirmingReset}

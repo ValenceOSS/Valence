@@ -1,7 +1,7 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const IN_LIBRARY_BADGE = {
-  label: say('screens.askableDialog.describeCatalogueCard.inLibrary'),
+  label: t('screens.askableDialog.describeCatalogueCard.inLibrary'),
   tone: 'success',
 } as const;
 

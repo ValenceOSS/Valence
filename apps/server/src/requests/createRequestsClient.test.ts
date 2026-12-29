@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
 import { describe, expect, it, vi } from 'vitest';
 import { createRequestsClient } from './createRequestsClient';
@@ -1093,7 +1093,7 @@ describe('createRequestsClient with requests for films and series', () => {
   it('reads what a request has done', async () => {
     expect(
       await aClient(200, [
-        { id: 1, at: '2026-09-19T00:00:00.000Z', message: sayVerbatim('Searched for it.') },
+        { id: 1, at: '2026-09-19T00:00:00.000Z', message: verbatimMessage('Searched for it.') },
       ]).client.requestLog(REQUEST.id),
     ).toMatchObject({ kind: 'answered', value: [{ message: 'Searched for it.' }] });
   });
@@ -1236,7 +1236,7 @@ describe('createRequestsClient with requests for films and series', () => {
         requestId: REQUEST.id,
         title: 'Dune.2021.720p',
         indexerId: null,
-        reason: sayVerbatim('Download failed'),
+        reason: verbatimMessage('Download failed'),
         at: '2026-10-01T10:00:00.000Z',
       },
     ]);

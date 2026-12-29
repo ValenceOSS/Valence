@@ -14,7 +14,7 @@ import {
 } from '@ValenceDesktop/main/listeningChannels';
 import { theListeningKept } from '@ValenceDesktop/main/theHeldFolder';
 import type { Telling } from '@ValenceDesktop/main/answerAboutHeldFiles';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NameSchema = KeptListeningFileSchema.shape.name;
 
@@ -46,7 +46,7 @@ const answerAboutListeningFiles = (needs: WhatListeningNeeds): void => {
       return {
         bytes: 0,
         isComplete: false,
-        failure: say('common.noValenceHasBeenChosenYet'),
+        failure: t('common.noValenceHasBeenChosenYet'),
       } satisfies Outcome;
     }
 

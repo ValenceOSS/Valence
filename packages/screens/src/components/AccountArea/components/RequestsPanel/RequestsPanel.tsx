@@ -21,7 +21,7 @@ import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import { placeOfArrival } from '@ValenceScreens/requests/placeOfArrival';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What the profile looking has requested, as a page of their account, and nobody else's: what is
@@ -71,7 +71,7 @@ const RequestsPanel = () => {
   if (requests.isError) {
     return (
       <ErrorState
-        title={say('common.theRequestsCouldNotBeRead')}
+        title={t('common.theRequestsCouldNotBeRead')}
         tryingAgain={requests.isFetching}
         onTryAgain={() => {
           void requests.refetch();
@@ -81,7 +81,7 @@ const RequestsPanel = () => {
   }
 
   if (requests.data === undefined || me === null) {
-    return <Spinner center="area" label={say('common.readingTheRequests')} size="sm" />;
+    return <Spinner center="area" label={t('common.readingTheRequests')} size="sm" />;
   }
 
   return (
@@ -92,11 +92,11 @@ const RequestsPanel = () => {
         </p>
       )}
 
-      <Card title={say('common.inProgress')} padding="none">
+      <Card title={t('common.inProgress')} padding="none">
         {coming.length === 0 ? (
           <EmptyState
             icon={InboxIcon}
-            title={say('phone.theSearch.asked.nothingAskedForYet')}
+            title={t('phone.theSearch.asked.nothingAskedForYet')}
             size="compact"
           />
         ) : (
@@ -105,7 +105,7 @@ const RequestsPanel = () => {
       </Card>
 
       {here.length === 0 ? null : (
-        <Card title={say('common.inYourLibrary')} padding="none">
+        <Card title={t('common.inYourLibrary')} padding="none">
           {rows(here, false)}
         </Card>
       )}
@@ -113,14 +113,14 @@ const RequestsPanel = () => {
       <AlertDialog
         title={
           cancelling === null
-            ? say('common.cancelThisRequest')
-            : say('common.cancelTitle', { title: cancelling.title })
+            ? t('common.cancelThisRequest')
+            : t('common.cancelTitle', { title: cancelling.title })
         }
         detail={
           (cancelling === null ? null : describeOthersStillWanting(askersOf(cancelling), me)) ??
-          say('common.itWillNotBeFetchedAnd')
+          t('common.itWillNotBeFetchedAnd')
         }
-        confirmLabel={say('common.cancelRequest')}
+        confirmLabel={t('common.cancelRequest')}
         destructive
         open={cancelling !== null}
         onOpenChange={(open) => {

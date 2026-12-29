@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { followRunningJobs } from './followRunningJobs';
 import type { JobEvent } from '@ValenceContracts/schemas/JobRun';
@@ -54,7 +54,7 @@ describe('followRunningJobs', () => {
     onEvent({
       event: 'progress',
       jobId: 'job-1',
-      phase: sayVerbatim('previews'),
+      phase: verbatimMessage('previews'),
       processed: 1,
       total: 4,
       item: null,
@@ -62,7 +62,7 @@ describe('followRunningJobs', () => {
     onEvent({
       event: 'completed',
       kind: 'library.regeneratePreviews',
-      label: sayVerbatim('Generate missing previews'),
+      label: verbatimMessage('Generate missing previews'),
       jobId: 'job-1',
       subject: 'library-1',
       subjectName: 'Movies',

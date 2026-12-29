@@ -1,7 +1,7 @@
 import { NOTHING_JUDGED } from '@ValenceRequests/downloads/NOTHING_JUDGED';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -68,7 +68,7 @@ type HarnessOptions = {
   blocked?: BlockedReleaseRecord[];
   found?: (search: ReleaseSearch) => Release[];
   profiles?: QualityProfile[];
-  refuseSend?: Said;
+  refuseSend?: Message;
   refuseSendCode?: ProblemCode;
   refuseSendIsTheRelease?: boolean;
   refusesOnly?: (release: ReleaseSend) => boolean;
@@ -1059,7 +1059,9 @@ describe('createRequestWorker', () => {
     });
 
     it('keeps a film wanted, saying why, when the client will not take it', async () => {
-      const { worker, items } = aWorker({ refuseSend: sayVerbatim('No torrent client is set up') });
+      const { worker, items } = aWorker({
+        refuseSend: verbatimMessage('No torrent client is set up'),
+      });
 
       await worker.tick();
 
@@ -1072,7 +1074,7 @@ describe('createRequestWorker', () => {
 
     it('keeps the kind of problem it was when the client will not take it', async () => {
       const { worker, items } = aWorker({
-        refuseSend: sayVerbatim('Couldn’t connect to qBittorrent'),
+        refuseSend: verbatimMessage('Couldn’t connect to qBittorrent'),
         refuseSendCode: 'DownloadClientUnreachable',
       });
 
@@ -1097,7 +1099,7 @@ describe('createRequestWorker', () => {
             indexerName: 'Prowlarr',
           }),
         ],
-        refuseSend: sayVerbatim('Couldn’t connect to the indexer'),
+        refuseSend: verbatimMessage('Couldn’t connect to the indexer'),
         refuseSendIsTheRelease: true,
         refusesOnly: (release) => release.indexerId === failing,
       });
@@ -1121,7 +1123,7 @@ describe('createRequestWorker', () => {
           aRelease('Dune.2021.1080p.WEB-DL.x264-GONE', { seeders: 40 }),
           aRelease('Dune.2021.1080p.WEB-DL.x264-HERE', { seeders: 30 }),
         ],
-        refuseSend: saying('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
+        refuseSend: toMessage('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
           client: 'Soulseek',
         }),
         refuseSendIsTheRelease: true,
@@ -1164,7 +1166,7 @@ describe('createRequestWorker', () => {
               ? [aRelease('Daft Punk - Homework (1997) [FLAC]', { seeders: 20 })]
               : []
             : [aRelease('Daft Punk - Revolution 909 (1997) [FLAC]', { seeders: 30 })],
-        refuseSend: sayVerbatim('The client says it failed.'),
+        refuseSend: verbatimMessage('The client says it failed.'),
         refuseSendIsTheRelease: true,
         refusesOnly: (release) => release.title.includes('Revolution'),
       });
@@ -1184,7 +1186,7 @@ describe('createRequestWorker', () => {
     it('keeps why a send failed when nothing else is found for it', async () => {
       const { worker, items } = aWorker({
         found: () => [aRelease('Dune.2021.1080p.WEB-DL.x264-GONE', { seeders: 50 })],
-        refuseSend: sayVerbatim('The client is not set up.'),
+        refuseSend: verbatimMessage('The client is not set up.'),
       });
 
       await worker.tick();
@@ -1201,7 +1203,7 @@ describe('createRequestWorker', () => {
           ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((group, place) =>
             aRelease(`Dune.2021.1080p.WEB-DL.x264-${group}`, { seeders: 70 - place }),
           ),
-        refuseSend: saying('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
+        refuseSend: toMessage('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
           client: 'Soulseek',
         }),
         refuseSendIsTheRelease: true,
@@ -1222,7 +1224,7 @@ describe('createRequestWorker', () => {
             indexerId: '9b2f1a3e-5c6d-4e7f-8a9b-0c1d2e3f4a5b',
           }),
         ],
-        refuseSend: sayVerbatim('Couldn’t connect to qBittorrent'),
+        refuseSend: verbatimMessage('Couldn’t connect to qBittorrent'),
         refuseSendCode: 'DownloadClientUnreachable',
       });
 
@@ -1323,7 +1325,7 @@ describe('createRequestWorker', () => {
           aSentDownload({
             title: BLURAY,
             state: 'failed',
-            problem: sayVerbatim('The tracker is gone'),
+            problem: verbatimMessage('The tracker is gone'),
             problemCode: null,
           }),
         ],
@@ -1539,8 +1541,8 @@ describe('createRequestWorker', () => {
           aSentDownload({
             state: 'done',
             contentPath: 'C:\\Users\\sean\\Downloads\\valence-films\\Dune',
-            filingProblem: saying('requests.mediaRequests.couldNotBeFiled', {
-              reason: sayVerbatim('ENOENT'),
+            filingProblem: toMessage('requests.mediaRequests.couldNotBeFiled', {
+              reason: verbatimMessage('ENOENT'),
             }),
             filingProblemCode: 'CannotSeeDownload',
           }),
@@ -1634,7 +1636,7 @@ describe('createRequestWorker', () => {
           aSentDownload({
             state: 'done',
             requestId: aMediaRequest().id,
-            filingProblem: sayVerbatim('Valence can’t access the download'),
+            filingProblem: verbatimMessage('Valence can’t access the download'),
             filingProblemCode: 'CannotSeeDownload',
           }),
         ],
@@ -1820,7 +1822,7 @@ describe('createRequestWorker', () => {
       aSentDownload({ state: 'done', contentPath: '/downloads/valence-films/Dune' });
 
     it('blocklists a film that turned out not to be what was asked for, and looks for the next best', async () => {
-      const why = sayVerbatim('It’s 1080p, which this profile doesn’t allow');
+      const why = verbatimMessage('It’s 1080p, which this profile doesn’t allow');
       const filed = vi.fn<typeof fileDownload>(() =>
         Promise.resolve({
           filed: new Map(),
@@ -2242,7 +2244,7 @@ describe('createRequestWorker', () => {
               title: PACK,
               infoHash: null,
               indexerId: null,
-              reason: sayVerbatim('Its files don’t contain any episode still wanted'),
+              reason: verbatimMessage('Its files don’t contain any episode still wanted'),
               at: AT.toISOString(),
             },
           ],
@@ -2536,7 +2538,9 @@ describe('createRequestWorker', () => {
             score: 2200,
           },
         ],
-        sent: [aSentDownload({ state: 'failed', problem: sayVerbatim('Gone'), problemCode: null })],
+        sent: [
+          aSentDownload({ state: 'failed', problem: verbatimMessage('Gone'), problemCode: null }),
+        ],
         profiles: [UPGRADING],
       });
 
@@ -3298,7 +3302,7 @@ describe('createRequestWorker', () => {
             indexerName: 'Slow Tracker',
             found: 0,
             tookMs: 30_000,
-            problem: sayVerbatim('Timed out waiting to pass the site’s browser check'),
+            problem: verbatimMessage('Timed out waiting to pass the site’s browser check'),
             problemCode: 'CloudflareCheckFailed',
           },
         ],
@@ -3339,7 +3343,9 @@ describe('createRequestWorker', () => {
     it('says what became of a download, and why one could not be filed, once', async () => {
       const failing = aWorker({
         items: [aRequestItem({ state: 'downloading', downloadId: aSentDownload().id })],
-        sent: [aSentDownload({ state: 'failed', problem: sayVerbatim('Gone'), problemCode: null })],
+        sent: [
+          aSentDownload({ state: 'failed', problem: verbatimMessage('Gone'), problemCode: null }),
+        ],
         found: () => [],
       });
 
@@ -3405,7 +3411,9 @@ describe('createRequestWorker', () => {
     });
 
     it('says when it chose a release it could not send', async () => {
-      const { worker, said } = aWorker({ refuseSend: sayVerbatim('No torrent client is set up') });
+      const { worker, said } = aWorker({
+        refuseSend: verbatimMessage('No torrent client is set up'),
+      });
 
       await worker.tick();
 
@@ -3524,7 +3532,7 @@ describe('createRequestWorker', () => {
     });
 
     it('keeps what an indexer said wrong beside the kind of problem it was, across searches', async () => {
-      const jackett = (problem: Said | null, problemCode: ProblemCode | null) => [
+      const jackett = (problem: Message | null, problemCode: ProblemCode | null) => [
         {
           indexerId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
           indexerName: 'Jackett',
@@ -3539,12 +3547,12 @@ describe('createRequestWorker', () => {
         items: [aRequestItem({ requestId: SEVERANCE.id, season: 1, episode: 1 })],
         reportsInTurn: [
           jackett(
-            sayVerbatim('Timed out waiting to pass the site’s browser check'),
+            verbatimMessage('Timed out waiting to pass the site’s browser check'),
             'CloudflareCheckFailed',
           ),
           jackett(null, null),
           jackett(
-            sayVerbatim('The site’s Cloudflare refuses this address outright'),
+            verbatimMessage('The site’s Cloudflare refuses this address outright'),
             'CloudflareRefusesAddress',
           ),
         ],
@@ -3691,7 +3699,7 @@ describe('createRequestWorker', () => {
         refused: 'The film is already downloading',
       });
 
-      const refused = aWorker({ refuseSend: sayVerbatim('No torrent client is set up') });
+      const refused = aWorker({ refuseSend: verbatimMessage('No torrent client is set up') });
 
       expect(await refused.worker.pick(aMediaRequest().id, aRelease(WEB))).toEqual({
         refused: 'No torrent client is set up',

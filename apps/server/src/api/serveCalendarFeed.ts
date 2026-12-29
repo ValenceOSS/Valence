@@ -12,7 +12,7 @@ import {
   stopCalendarFeedRoute,
 } from '@ValenceServer/routes/CalendarFeedRoute';
 import { refuse } from '@ValenceI18n/refuse';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { CalendarFeedOwner } from '@ValenceServer/calendarFeed/CalendarFeedOwner';
 import type { OpenAPIHono } from '@hono/zod-openapi';
@@ -154,7 +154,7 @@ const serveCalendarFeed = (app: OpenAPIHono, context: AppContext): void => {
       writeICalendar(
         calendarEvents(entries, askedOriginOf(context.req.url, context.req.raw.headers)),
         {
-          name: say('server.api.serveCalendarFeed.valenceCalendar'),
+          name: t('server.api.serveCalendarFeed.valenceCalendar'),
           stamp: new Date(),
         },
       ),

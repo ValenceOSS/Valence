@@ -17,8 +17,7 @@ import { useHereMark } from '@ValenceScreens/linking/useHereMark';
 import { useIsHere } from '@ValenceScreens/linking/useIsHere';
 import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
 import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { memo } from 'react';
 import type { RailCardExtra } from './components/RailCardDetails/RailCardDetails.types';
 import type { RailCardProps } from './RailCard.types';
@@ -133,7 +132,7 @@ const RailCardFace = ({
       : [
           {
             id: 'keep',
-            label: isKept ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep'),
+            label: isKept ? t('screens.bookDialog.stopKeeping') : t('screens.bookDialog.keep'),
             icon: isKept ? HeartFilledIcon : HeartIcon,
             closes: false,
             onChoose: () => {
@@ -146,7 +145,7 @@ const RailCardFace = ({
       : [
           {
             id: 'dismiss',
-            label: say('screens.railCard.removeFromContinueWatching'),
+            label: t('screens.railCard.removeFromContinueWatching'),
             icon: XIcon,
             closes: true,
             onChoose: () => {
@@ -159,7 +158,7 @@ const RailCardFace = ({
       : [
           {
             id: 'hide',
-            label: say('common.hide'),
+            label: t('common.hide'),
             icon: EyeOffIcon,
             closes: true,
             onChoose: () => {
@@ -175,7 +174,7 @@ const RailCardFace = ({
       grows={growsOnHover}
       className="w-full"
       onPress={inspect}
-      pressLabel={say('screens.railCard.moreAboutValue', {
+      pressLabel={t('screens.railCard.moreAboutValue', {
         value: media.seriesTitle ?? media.title,
       })}
       preview={
@@ -242,7 +241,7 @@ const RailCardFace = ({
               ? {}
               : {
                   count: unwatchedCount,
-                  countLabel: sayCount('common.countEpisodesLeft', unwatchedCount),
+                  countLabel: t('common.countEpisodesLeft', { count: unwatchedCount }),
                 })}
             watchedFraction={shownFraction}
             href={href}

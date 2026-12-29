@@ -14,7 +14,7 @@ import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGrou
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import type { EpisodeRowProps } from './EpisodeRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
 
 /**
@@ -49,8 +49,8 @@ const EpisodeRow = ({
         tooltip={false}
         aria-label={
           resumeSeconds === undefined
-            ? say('common.playTitle', { title: episode.title })
-            : say('common.resumeTitleFromResumeSeconds', {
+            ? t('common.playTitle', { title: episode.title })
+            : t('common.resumeTitleFromResumeSeconds', {
                 title: episode.title,
                 resumeSeconds: formatDuration(resumeSeconds),
               })
@@ -79,7 +79,7 @@ const EpisodeRow = ({
           {watchedFraction === undefined || watchedFraction < 1 ? null : (
             <span
               role="img"
-              aria-label={say('common.watched')}
+              aria-label={t('common.watched')}
               className="absolute bottom-1.5 end-1.5 flex size-5 items-center justify-center rounded-full bg-success text-surface"
             >
               <Icon of={CheckIcon} size={12} />
@@ -93,7 +93,7 @@ const EpisodeRow = ({
             full
             value={watchedFraction}
             max={1}
-            label={say('ui.watchedBar.valueWatched', {
+            label={t('ui.watchedBar.valueWatched', {
               value: Math.round(watchedFraction * 100).toString(),
             })}
           />
@@ -109,22 +109,22 @@ const EpisodeRow = ({
           {airs === undefined || airs === '' ? '' : ` · ${airs}`}
           {resumeSeconds === undefined
             ? ''
-            : ` · ${say('common.durationIn', { duration: formatDuration(resumeSeconds) })}`}
+            : ` · ${t('common.durationIn', { duration: formatDuration(resumeSeconds) })}`}
         </span>
       </span>
     </div>
 
     {onMarkWatched === undefined && onInspect === undefined ? null : (
       <span className="relative ms-auto flex shrink-0 items-center">
-        <ButtonGroup label={say('common.aboutTitle', { title: episode.title })}>
+        <ButtonGroup label={t('common.aboutTitle', { title: episode.title })}>
           {onMarkWatched === undefined ? null : (
             <Button
               variant={(watchedFraction ?? 0) >= 1 ? 'secondary' : 'primary'}
               icon={(watchedFraction ?? 0) >= 1 ? CircleCheckFilledIcon : CircleCheckIcon}
               label={
                 (watchedFraction ?? 0) >= 1
-                  ? say('common.markTitleAsUnwatched', { title: episode.title })
-                  : say('common.markTitleAsWatched', { title: episode.title })
+                  ? t('common.markTitleAsUnwatched', { title: episode.title })
+                  : t('common.markTitleAsWatched', { title: episode.title })
               }
               pressed={(watchedFraction ?? 0) >= 1}
               onClick={() => {
@@ -137,7 +137,7 @@ const EpisodeRow = ({
             <Button
               variant="secondary"
               icon={InfoIcon}
-              label={say('common.aboutTitle', { title: episode.title })}
+              label={t('common.aboutTitle', { title: episode.title })}
               onClick={() => {
                 onInspect(episode);
               }}

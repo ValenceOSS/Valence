@@ -5,7 +5,7 @@ import { isUsernameAvailable } from '@ValenceClient/admin/isUsernameAvailable';
 import { UsernameSchema } from '@ValenceContracts/schemas/SetupLink';
 import { MAXIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH';
 import { MINIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { UsernameFieldProps } from './UsernameField.types';
 
 type Checked = { username: string; isAvailable: boolean | null };
@@ -70,7 +70,7 @@ const UsernameField = ({
     };
   }, [checksAvailability, wanted, userId, isUnchanged, isWellFormed]);
 
-  const rule = say('screens.usernameField.lettersDigitsDotsAndUnderscores', {
+  const rule = t('screens.usernameField.lettersDigitsDotsAndUnderscores', {
     least: MINIMUM_USERNAME_LENGTH,
     most: MAXIMUM_USERNAME_LENGTH,
   });
@@ -83,16 +83,16 @@ const UsernameField = ({
         : !isWellFormed
           ? rule
           : answer === false
-            ? say('error.account.thatUsernameIsAlreadyInUse')
+            ? t('error.account.thatUsernameIsAlreadyInUse')
             : undefined;
   const description =
     wanted !== '' && !isUnchanged && isWellFormed && answer === true
-      ? say('screens.usernameField.thatUsernameIsFree')
+      ? t('screens.usernameField.thatUsernameIsFree')
       : undefined;
 
   return (
     <Field
-      label={isOptional ? say('screens.usernameField.usernameOptional') : say('common.username')}
+      label={isOptional ? t('screens.usernameField.usernameOptional') : t('common.username')}
       hideLabel={isLabelHidden}
       {...(error !== undefined ? { error } : description === undefined ? {} : { description })}
       {...(className === undefined ? {} : { className })}

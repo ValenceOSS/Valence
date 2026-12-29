@@ -34,8 +34,7 @@ import { TitlesRow } from './components/TitlesRow/TitlesRow';
 import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import type { ProfileControlsDialogProps } from './ProfileControlsDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Everything an owner decides for one profile in one place: whether it is a kids' one, and what
@@ -177,15 +176,15 @@ const ProfileControlsDialog = ({
     letGoOf(key);
 
     if (key === 'isKids' && isOn) {
-      worked(say('screens.householdProfiles.nameIsNowAKidsProfile', { name: profile.name }));
+      worked(t('screens.householdProfiles.nameIsNowAKidsProfile', { name: profile.name }));
     }
   };
 
   const name = profile?.name ?? '';
-  const title = say('screens.householdProfiles.parentalControls');
+  const title = t('screens.householdProfiles.parentalControls');
 
   const allowanceOf = (minutes: number | null) =>
-    minutes === null ? say('common.noLimit') : hoursInWords(minutes / 60);
+    minutes === null ? t('common.noLimit') : hoursInWords(minutes / 60);
 
   const toggle = (
     key: keyof ProfileControls,
@@ -223,7 +222,7 @@ const ProfileControlsDialog = ({
       <DialogHeader compact>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {say('screens.householdProfiles.whatNameMayWatchAndDo', { name })}
+          {t('screens.householdProfiles.whatNameMayWatchAndDo', { name })}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -234,31 +233,31 @@ const ProfileControlsDialog = ({
               <List inset>
                 {toggle(
                   'isKids',
-                  say('screens.profileFace.kidsProfile'),
-                  say(
+                  t('screens.profileFace.kidsProfile'),
+                  t(
                     profile.isKids
                       ? 'screens.householdProfiles.turningItOffLiftsEveryLimit'
                       : 'screens.householdProfiles.aSimplerHomeForChildren',
                   ),
-                  say('screens.householdProfiles.makeNameAKidsProfile', { name }),
+                  t('screens.householdProfiles.makeNameAKidsProfile', { name }),
                 )}
               </List>
             </Card>
 
             <Card
-              title={say('screens.householdProfiles.whatNameCanWatch', { name })}
+              title={t('screens.householdProfiles.whatNameCanWatch', { name })}
               actions={
                 <PanelCardInfo
-                  label={say('common.aboutName', {
-                    name: say('screens.householdProfiles.whatNameCanWatch', { name }),
+                  label={t('common.aboutName', {
+                    name: t('screens.householdProfiles.whatNameCanWatch', { name }),
                   })}
-                  detail={say('screens.householdProfiles.theAccountsOwnLimitsStillApply')}
+                  detail={t('screens.householdProfiles.theAccountsOwnLimitsStillApply')}
                 />
               }
             >
               {shelves.data === undefined ? (
                 <div className="flex justify-center p-4">
-                  <Spinner size="sm" label={say('common.loading')} />
+                  <Spinner size="sm" label={t('common.loading')} />
                 </div>
               ) : (
                 <LibraryReachList
@@ -303,7 +302,7 @@ const ProfileControlsDialog = ({
                   agesFor={(shelf) => agesFor(shelf, profile.isKids)}
                   describe={(shelf) =>
                     isNamedTwice(shelf) && shelf.itemCount !== undefined
-                      ? sayCount('common.count.items', shelf.itemCount)
+                      ? t('common.count.items', { count: shelf.itemCount })
                       : null
                   }
                   changing={new Set(isChanging === null ? [] : [isChanging])}
@@ -316,38 +315,38 @@ const ProfileControlsDialog = ({
               )}
             </Card>
 
-            <Card title={say('common.music')} padding="none">
+            <Card title={t('common.music')} padding="none">
               <List inset>
                 {toggle(
                   'hidesExplicitMusic',
-                  say('screens.householdProfiles.hideExplicitSongs'),
-                  say('screens.householdProfiles.songsMarkedExplicitStayHidden'),
-                  say('screens.householdProfiles.hideExplicitSongsFromName', { name }),
+                  t('screens.householdProfiles.hideExplicitSongs'),
+                  t('screens.householdProfiles.songsMarkedExplicitStayHidden'),
+                  t('screens.householdProfiles.hideExplicitSongsFromName', { name }),
                 )}
               </List>
             </Card>
 
             <Card
-              title={say('screens.householdProfiles.singleTitles')}
+              title={t('screens.householdProfiles.singleTitles')}
               actions={
                 <PanelCardInfo
-                  label={say('common.aboutName', {
-                    name: say('screens.householdProfiles.singleTitles'),
+                  label={t('common.aboutName', {
+                    name: t('screens.householdProfiles.singleTitles'),
                   })}
-                  detail={say('screens.householdProfiles.blockOrAllowOneTitle', { name })}
+                  detail={t('screens.householdProfiles.blockOrAllowOneTitle', { name })}
                 />
               }
             >
               <div className="flex flex-col divide-y divide-border">
                 <TitlesRow
-                  title={say('phone.theAccount.parentalControls.blockedTitles')}
+                  title={t('phone.theAccount.parentalControls.blockedTitles')}
                   count={countOf('deny')}
                   onOpen={() => {
                     onTitles(profile, 'deny');
                   }}
                 />
                 <TitlesRow
-                  title={say('phone.theAccount.parentalControls.allowedTitles')}
+                  title={t('phone.theAccount.parentalControls.allowedTitles')}
                   count={countOf('allow')}
                   onOpen={() => {
                     onTitles(profile, 'allow');
@@ -356,27 +355,27 @@ const ProfileControlsDialog = ({
               </div>
             </Card>
 
-            <Card title={say('screens.householdProfiles.whatNameCanDo', { name })} padding="none">
+            <Card title={t('screens.householdProfiles.whatNameCanDo', { name })} padding="none">
               <List inset>
                 {toggle(
                   'mayRequest',
-                  say('common.requests'),
-                  say('screens.householdProfiles.askForThingsToBeAdded'),
-                  say('screens.householdProfiles.letNameAskForThings', { name }),
+                  t('common.requests'),
+                  t('screens.householdProfiles.askForThingsToBeAdded'),
+                  t('screens.householdProfiles.letNameAskForThings', { name }),
                 )}
 
                 {toggle(
                   'mayJoinParties',
-                  say('screens.householdProfiles.watchParties'),
-                  say('screens.householdProfiles.joinAWatchParty'),
-                  say('screens.householdProfiles.letNameJoinWatchParties', { name }),
+                  t('screens.householdProfiles.watchParties'),
+                  t('screens.householdProfiles.joinAWatchParty'),
+                  t('screens.householdProfiles.letNameJoinWatchParties', { name }),
                 )}
 
                 {toggle(
                   'mayChangeSettings',
-                  say('common.settings'),
-                  say('screens.householdProfiles.changeTheirOwnSettings'),
-                  say('screens.householdProfiles.letNameChangeTheirOwnSettings', { name }),
+                  t('common.settings'),
+                  t('screens.householdProfiles.changeTheirOwnSettings'),
+                  t('screens.householdProfiles.letNameChangeTheirOwnSettings', { name }),
                 )}
               </List>
             </Card>
@@ -386,7 +385,7 @@ const ProfileControlsDialog = ({
             ) : null}
 
             <Card
-              title={say('screens.householdProfiles.screenTime')}
+              title={t('screens.householdProfiles.screenTime')}
               {...(timed.data === undefined
                 ? {}
                 : {
@@ -400,34 +399,34 @@ const ProfileControlsDialog = ({
                           onScreenTime(profile);
                         }}
                       >
-                        {say(timed.data.rules === null ? 'common.setUp' : 'common.change')}
+                        {t(timed.data.rules === null ? 'common.setUp' : 'common.change')}
                       </Button>
                     ),
                   })}
             >
               {timed.data === undefined ? null : timed.data.rules === null ? (
                 <p className="text-sm text-muted">
-                  {say('screens.householdProfiles.noDailyLimitOrBedtime')}
+                  {t('screens.householdProfiles.noDailyLimitOrBedtime')}
                 </p>
               ) : (
                 <List>
-                  <ListRow title={say('screens.householdProfiles.weekdays')}>
+                  <ListRow title={t('screens.householdProfiles.weekdays')}>
                     <span className="text-sm text-muted">
                       {allowanceOf(timed.data.rules.weekdayMinutes)}
                     </span>
                   </ListRow>
 
-                  <ListRow title={say('screens.householdProfiles.weekends')}>
+                  <ListRow title={t('screens.householdProfiles.weekends')}>
                     <span className="text-sm text-muted">
                       {allowanceOf(timed.data.rules.weekendMinutes)}
                     </span>
                   </ListRow>
 
-                  <ListRow title={say('screens.householdProfiles.bedtime')}>
+                  <ListRow title={t('screens.householdProfiles.bedtime')}>
                     <span className="text-sm text-muted">
                       {timed.data.rules.bedtime === null
-                        ? say('common.none')
-                        : say('screens.householdProfiles.bedtimeFromUntil', {
+                        ? t('common.none')
+                        : t('screens.householdProfiles.bedtimeFromUntil', {
                             from: clockTimeOf(timed.data.rules.bedtime.from),
                             until: clockTimeOf(timed.data.rules.bedtime.until),
                           })}
@@ -440,7 +439,7 @@ const ProfileControlsDialog = ({
         </DialogContent>
       )}
 
-      <DialogFooter dismiss={{ label: say('common.done'), onChoose: onClose }} />
+      <DialogFooter dismiss={{ label: t('common.done'), onChoose: onClose }} />
     </Dialog>
   );
 };

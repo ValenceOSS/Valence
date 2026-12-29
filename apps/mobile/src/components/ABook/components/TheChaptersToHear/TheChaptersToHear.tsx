@@ -3,7 +3,7 @@ import { startAtChapter } from '@ValenceClient/books/startAtChapter';
 import { AChapterLine } from '@ValenceMobile/components/AChapterLine/AChapterLine';
 import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
 import { useTheBook } from '@ValenceMobile/hooks/useTheBook';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { TheChaptersToHearProps } from './TheChaptersToHear.types';
 
 /**
@@ -44,7 +44,7 @@ const TheChaptersToHear = ({ book, tracks, saved, onListen }: TheChaptersToHearP
       key={`${at.toString()}:${chapter.title}`}
       number={at + 1}
       title={chapter.title}
-      label={say('phone.aBook.aChapterToHear.listenFromTitle', { title: chapter.title })}
+      label={t('phone.aBook.aChapterToHear.listenFromTitle', { title: chapter.title })}
       lasts={chapter.bookEndSeconds - chapter.bookStartSeconds}
       heard={place === null ? 0 : place - chapter.bookStartSeconds}
       isCurrent={at === current}

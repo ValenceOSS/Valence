@@ -9,8 +9,8 @@ import {
 } from '@keyline-icons/react';
 import { Heart as HeartFill } from '@keyline-icons/react/fill';
 import { useState } from 'react';
-import { say } from '@ValenceI18n/say';
-import { sayList } from '@ValenceI18n/sayList';
+import { t } from '@ValenceI18n/t';
+import { formatList } from '@ValenceI18n/formatList';
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
@@ -65,7 +65,7 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                 variant="glass"
                 size="lg"
                 icon={X}
-                label={say('common.close')}
+                label={t('common.close')}
                 onClick={onClose}
               />
             </div>
@@ -78,20 +78,20 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                     variant="glass"
                     size="lg"
                     icon={RotateCcw}
-                    label={say('tv.filmPage.playFromTheBeginning')}
+                    label={t('tv.filmPage.playFromTheBeginning')}
                   />
                 )}
                 <div
                   className="mx-art-round"
                   role="toolbar"
-                  aria-label={say('screens.askableDialog.moreToDoWithThis')}
+                  aria-label={t('screens.askableDialog.moreToDoWithThis')}
                 >
                   <Button
                     variant="glass"
                     size="lg"
                     icon={loved ? HeartFill : Heart}
                     label={
-                      loved ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep')
+                      loved ? t('screens.bookDialog.stopKeeping') : t('screens.bookDialog.keep')
                     }
                     pressed={loved}
                     onClick={() => setLoved((was) => !was)}
@@ -100,23 +100,18 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                     variant="glass"
                     size="lg"
                     icon={CircleCheck}
-                    label={seen ? say('common.markAsUnwatched') : say('common.markAsWatched')}
+                    label={seen ? t('common.markAsUnwatched') : t('common.markAsWatched')}
                     pressed={seen}
                     onClick={() => setSeen((was) => !was)}
                   />
-                  <Button variant="glass" size="lg" icon={Share} label={say('common.share')} />
+                  <Button variant="glass" size="lg" icon={Share} label={t('common.share')} />
                   <Button
                     variant="glass"
                     size="lg"
                     icon={SquarePlay}
-                    label={say('common.watchTheTrailer')}
+                    label={t('common.watchTheTrailer')}
                   />
-                  <Button
-                    variant="glass"
-                    size="lg"
-                    icon={MoreHorizontal}
-                    label={say('common.more')}
-                  >
+                  <Button variant="glass" size="lg" icon={MoreHorizontal} label={t('common.more')}>
                     <ButtonMenu>
                       <TitleMenu />
                     </ButtonMenu>
@@ -136,7 +131,7 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
             </div>
             <div className="mx-detail-side">
               <p>
-                <span>{say('screens.adminArea.titleDetails.directedBy')}</span>
+                <span>{t('screens.adminArea.titleDetails.directedBy')}</span>
                 <PreviewCard
                   side="top"
                   align="start"
@@ -153,26 +148,26 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                 </PreviewCard>
               </p>
               <p>
-                <span data-label="">{say('common.cast')}</span>
-                <span>{sayList(cast.slice(0, 4).map((c) => c.name))}</span>
+                <span data-label="">{t('common.cast')}</span>
+                <span>{formatList(cast.slice(0, 4).map((c) => c.name))}</span>
               </p>
               <p>
-                <span data-label="">{say('common.genres')}</span>
-                <span>{sayList(film.genres)}</span>
+                <span data-label="">{t('common.genres')}</span>
+                <span>{formatList(film.genres)}</span>
               </p>
             </div>
           </div>
           <div className="mx-detail-shelves">
             <Section
               size="shelf"
-              title={say('common.cast')}
+              title={t('common.cast')}
               actions={
                 <Link href={film.href} look="muted">
-                  {say('labsScreens.castAndCrew')}
+                  {t('labsScreens.castAndCrew')}
                 </Link>
               }
             >
-              <ScrollArea direction="horizontal" label={say('common.cast')} fade={32}>
+              <ScrollArea direction="horizontal" label={t('common.cast')} fade={32}>
                 <ul className="mx-rail mx-cast" data-kind="person">
                   {cast.map((c) => (
                     <li key={c.name}>
@@ -186,8 +181,8 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                 </ul>
               </ScrollArea>
             </Section>
-            <Section size="shelf" title={say('common.moreLikeThis')}>
-              <ScrollArea direction="horizontal" label={say('common.moreLikeThis')} fade={32}>
+            <Section size="shelf" title={t('common.moreLikeThis')}>
+              <ScrollArea direction="horizontal" label={t('common.moreLikeThis')} fade={32}>
                 <div className="mx-rail" data-kind="poster">
                   {like.map((f) => (
                     <PreviewCard

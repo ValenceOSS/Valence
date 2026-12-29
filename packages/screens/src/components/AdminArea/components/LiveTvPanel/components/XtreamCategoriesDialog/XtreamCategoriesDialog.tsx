@@ -17,7 +17,7 @@ import { liveQueries } from '@ValenceClient/query/liveQueries';
 import { XtreamCategoryPicker } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { XtreamCategoriesDialogProps } from './XtreamCategoriesDialog.types';
 
 /**
@@ -40,7 +40,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
       const sent = await readXtreamSourceCategories(source?.id ?? '');
 
       if (sent.refusal !== null || sent.value === null) {
-        throw new Error(failureOfRefusal(sent.refusal) ?? say('common.thatCouldNotBeRead'));
+        throw new Error(failureOfRefusal(sent.refusal) ?? t('common.thatCouldNotBeRead'));
       }
 
       return sent.value;
@@ -68,7 +68,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
     }
 
     if (chosen.size === 0) {
-      setProblem(say('screens.adminArea.liveTvPanel.chooseAtLeastOneCategory'));
+      setProblem(t('screens.adminArea.liveTvPanel.chooseAtLeastOneCategory'));
 
       return;
     }
@@ -86,7 +86,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
 
         if (
           tellOutcome(
-            say('screens.adminArea.liveTvPanel.readNameCountChannels', {
+            t('screens.adminArea.liveTvPanel.readNameCountChannels', {
               name: sent.value?.name ?? source.name,
               count: String(sent.value?.channelCount ?? 0),
             }),
@@ -104,18 +104,18 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
 
   return (
     <Dialog
-      label={say('screens.adminArea.liveTvPanel.chooseCategories')}
+      label={t('screens.adminArea.liveTvPanel.chooseCategories')}
       isOpen={source !== null}
       onClose={close}
     >
-      <DialogTitle title={say('screens.adminArea.liveTvPanel.chooseCategories')}>
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={close}>
+      <DialogTitle title={t('screens.adminArea.liveTvPanel.chooseCategories')}>
+        <Button isIconOnly variant="ghost" label={t('common.close')} size="sm" onClick={close}>
           <Icon of={XIcon} size={16} />
         </Button>
       </DialogTitle>
 
       <Form
-        label={say('screens.adminArea.liveTvPanel.chooseCategories')}
+        label={t('screens.adminArea.liveTvPanel.chooseCategories')}
         onSubmit={(event) => {
           event.preventDefault();
           save();
@@ -125,7 +125,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
         <DialogContent>
           {read.isError ? (
             <CouldNotRead
-              said={say('common.thatCouldNotBeRead')}
+              said={t('common.thatCouldNotBeRead')}
               why={read.error.message}
               isTryingAgain={read.isFetching}
               onTryAgain={() => {
@@ -133,7 +133,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
               }}
             />
           ) : read.data === undefined ? (
-            <Spinner isCentered size="sm" label={say('common.reading')} />
+            <Spinner isCentered size="sm" label={t('common.reading')} />
           ) : (
             <div className="flex flex-col gap-4">
               <p className="text-xs text-text-muted">{describeXtreamAccount(read.data.account)}</p>
@@ -158,7 +158,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
         <DialogFooter
           dismiss={{ onChoose: close }}
           confirm={{
-            label: say('common.save'),
+            label: t('common.save'),
             isSubmit: true,
             isLoading: isSaving,
             isDisabled: read.data === undefined,

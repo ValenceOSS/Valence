@@ -17,7 +17,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AReaderSideProps } from './AReaderSide.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TITLE_THICK = 20;
 
@@ -28,9 +28,9 @@ const COVER_TALL = 1.42;
 const FIT_GLYPHS = { both: Scan, height: ChevronsUpDown, width: ChevronsLeftRight } as const;
 
 const FIT_SAYS = {
-  both: say('phone.aReader.aReaderSide.showingWholePagesFillTheWidth'),
-  height: say('phone.aReader.aReaderSide.fillingTheHeightShowWholePages'),
-  width: say('phone.aReader.aReaderSide.fillingTheWidthFillTheHeight'),
+  both: t('phone.aReader.aReaderSide.showingWholePagesFillTheWidth'),
+  height: t('phone.aReader.aReaderSide.fillingTheHeightShowWholePages'),
+  width: t('phone.aReader.aReaderSide.fillingTheWidthFillTheHeight'),
 } as const;
 
 const styles = StyleSheet.create({
@@ -109,13 +109,13 @@ const AReaderSide = ({
       <View style={styles.buttons}>
         <AGlassCircle
           of={isRightToLeft ? ArrowLeft : ArrowRight}
-          label={say('common.nextPage')}
+          label={t('common.nextPage')}
           onPress={onForward}
           ink={ink}
         />
         <AGlassCircle
           of={isMarked ? BookmarkFilled : Bookmark}
-          label={isMarked ? say('common.removeBookmark') : say('common.bookmarkThisPage')}
+          label={isMarked ? t('common.removeBookmark') : t('common.bookmarkThisPage')}
           onPress={onMark}
           ink={ink}
         />
@@ -123,8 +123,8 @@ const AReaderSide = ({
           of={isLocked ? Lock : Unlock}
           label={
             isLocked
-              ? say('phone.aReader.aReaderSide.letThePagesTurn')
-              : say('phone.aReader.aReaderSide.holdThePagesStill')
+              ? t('phone.aReader.aReaderSide.letThePagesTurn')
+              : t('phone.aReader.aReaderSide.holdThePagesStill')
           }
           onPress={onLock}
           ink={ink}
@@ -185,7 +185,7 @@ const AReaderSide = ({
         ) : (
           <Button
             tone="bare"
-            label={say('common.readOnTitle', { title: next.title })}
+            label={t('common.readOnTitle', { title: next.title })}
             onPress={onReadOn}
           >
             <View style={styles.foot}>
@@ -193,7 +193,7 @@ const AReaderSide = ({
                 <ARemotePicture uri={next.cover} style={{ height: '100%', width: '100%' }} />
               </View>
               <Words size="small" isCentred colour={ink}>
-                {say('phone.aReader.aReaderSide.readOn')}
+                {t('phone.aReader.aReaderSide.readOn')}
               </Words>
             </View>
           </Button>

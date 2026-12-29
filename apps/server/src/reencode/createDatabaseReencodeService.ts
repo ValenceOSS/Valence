@@ -1,6 +1,7 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { t } from '@ValenceI18n/t';
 import { randomUUID } from 'node:crypto';
 import { rm, stat } from 'node:fs/promises';
 import { basename, dirname } from 'node:path';
@@ -42,7 +43,6 @@ import type {
   Transcoder,
   TranscoderCapabilities,
 } from '@ValenceServer/transcoder/TranscoderClient';
-import { say } from '@ValenceI18n/say';
 import { describeFailure } from '@ValenceServer/logging/describeFailure';
 
 const SAMPLE_SECONDS = 60;
@@ -74,7 +74,7 @@ type CreateDatabaseReencodeServiceOptions = {
   isBeingWatched: (mediaId: string) => boolean;
   awaitingReviewCap: () => Promise<number>;
   afterChange: (mediaItemId: string) => Promise<void>;
-  onProblem?: (what: string, reason: Said) => void;
+  onProblem?: (what: string, reason: Message) => void;
   wait?: (milliseconds: number) => Promise<void>;
 };
 
@@ -361,7 +361,7 @@ const createDatabaseReencodeService = ({
     const found = await media.findForReencode(row.mediaItemId);
 
     return {
-      title: found?.title ?? say('server.reencode.databaseReencodeService.aFileThatIsNoLonger'),
+      title: found?.title ?? t('server.reencode.databaseReencodeService.aFileThatIsNoLonger'),
       seriesTitle: found?.seriesTitle ?? null,
       durationSeconds: found?.item.durationSeconds ?? 1,
     };
@@ -448,7 +448,7 @@ const createDatabaseReencodeService = ({
       .where(eq(reencodeRequest.id, id));
   };
 
-  const failWith = async (id: string, reason: Said): Promise<void> => {
+  const failWith = async (id: string, reason: Message): Promise<void> => {
     onProblem?.('reencode', reason);
 
     await db
@@ -566,7 +566,7 @@ const createDatabaseReencodeService = ({
     for (const row of stranded) {
       onProblem?.(
         'reencode',
-        saying('server.reencode.databaseReencodeService.tookOriginalPathBackUpSinceThis', {
+        toMessage('server.reencode.databaseReencodeService.tookOriginalPathBackUpSinceThis', {
           originalPath: row.originalPath,
         }),
       );
@@ -604,14 +604,17 @@ const createDatabaseReencodeService = ({
     if (found === null) {
       await failWith(
         row.id,
-        saying('server.reencode.databaseReencodeService.thatFileIsNoLongerIn'),
+        toMessage('server.reencode.databaseReencodeService.thatFileIsNoLongerIn'),
       );
 
       return 'done';
     }
 
     if (row.mode !== 'keep' && found.isSplit === true) {
-      await failWith(row.id, saying('server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral'));
+      await failWith(
+        row.id,
+        toMessage('server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral'),
+      );
 
       return 'done';
     }
@@ -623,7 +626,7 @@ const createDatabaseReencodeService = ({
     if (!(await canWriteInto(directory))) {
       await failWith(
         row.id,
-        saying('server.reencode.databaseReencodeService.valenceCannotWriteToTheFolder'),
+        toMessage('server.reencode.databaseReencodeService.valenceCannotWriteToTheFolder'),
       );
 
       return 'done';
@@ -641,7 +644,7 @@ const createDatabaseReencodeService = ({
 
       await failWith(
         row.id,
-        saying('server.reencode.databaseReencodeService.somebodyStartedWatchingItSoIt'),
+        toMessage('server.reencode.databaseReencodeService.somebodyStartedWatchingItSoIt'),
       );
 
       return 'done';
@@ -702,8 +705,8 @@ const createDatabaseReencodeService = ({
       await failWith(
         row.id,
         answer.failure === null || answer.failure === undefined
-          ? saying('server.reencode.databaseReencodeService.theEncodeFailed')
-          : sayVerbatim(answer.failure),
+          ? toMessage('server.reencode.databaseReencodeService.theEncodeFailed')
+          : verbatimMessage(answer.failure),
       );
 
       return 'done';
@@ -796,7 +799,10 @@ const createDatabaseReencodeService = ({
 
     if ((await media.findForReencode(row.mediaItemId))?.isSplit === true) {
       await transcoder.forgetRendition(output).catch(() => false);
-      await failWith(row.id, saying('server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral'));
+      await failWith(
+        row.id,
+        toMessage('server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral'),
+      );
 
       return 'done';
     }
@@ -875,7 +881,7 @@ const createDatabaseReencodeService = ({
             mediaId: candidate.mediaId,
             refusal: {
               code: 'NotFound',
-              detail: saying('server.reencode.databaseReencodeService.thatFileCouldNotBeRead'),
+              detail: toMessage('server.reencode.databaseReencodeService.thatFileCouldNotBeRead'),
             },
           });
 
@@ -1137,7 +1143,7 @@ const createDatabaseReencodeService = ({
         onProgress(done, done + 1 + (waiting[0]?.counted ?? 0));
 
         const outcome = await encode(row, isCancelled).catch(async (error: Error) => {
-          await failWith(row.id, sayVerbatim(describeFailure(error)));
+          await failWith(row.id, verbatimMessage(describeFailure(error)));
 
           return 'done' as const;
         });

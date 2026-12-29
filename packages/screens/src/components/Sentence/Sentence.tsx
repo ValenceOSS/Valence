@@ -1,6 +1,5 @@
 import { Fragment } from 'react';
-import { sayCountParts } from '@ValenceI18n/sayCountParts';
-import { sayParts } from '@ValenceI18n/sayParts';
+import { tParts } from '@ValenceI18n/tParts';
 import type { SentenceProps } from './Sentence.types';
 
 /**
@@ -13,8 +12,8 @@ import type { SentenceProps } from './Sentence.types';
 const Sentence = (props: SentenceProps) => (
   <>
     {('counted' in props
-      ? sayCountParts(props.counted, props.count, props.fillings)
-      : sayParts(props.words, props.fillings)
+      ? tParts(props.counted, props.fillings, props.count)
+      : tParts(props.words, props.fillings)
     ).map((part, at) => (
       <Fragment key={at.toString()}>{part}</Fragment>
     ))}

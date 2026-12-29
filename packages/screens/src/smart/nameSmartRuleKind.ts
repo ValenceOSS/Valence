@@ -1,5 +1,5 @@
 import type { SmartRuleKind } from '@ValenceClient/smart/SmartDraft';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a kind of smart rule is called in the rule editor.
@@ -10,31 +10,31 @@ import { say } from '@ValenceI18n/say';
 const nameSmartRuleKind = (kind: SmartRuleKind): string => {
   switch (kind) {
     case 'liked':
-      return say('screens.smartRules.liked');
+      return t('screens.smartRules.liked');
     case 'followedArtist':
-      return say('screens.smartRules.byAnArtistYouFollow');
+      return t('screens.smartRules.byAnArtistYouFollow');
     case 'genre':
-      return say('common.genre');
+      return t('common.genre');
     case 'released':
-      return say('common.released');
+      return t('common.released');
     case 'plays':
-      return say('screens.smartRules.timesPlayed');
+      return t('screens.smartRules.timesPlayed');
     case 'lastPlayed':
-      return say('screens.smartRules.lastPlayed');
+      return t('screens.smartRules.lastPlayed');
     case 'added':
-      return say('common.added');
+      return t('common.added');
     case 'runtime':
-      return say('server.webhooks.discordEmbedFor.runtime');
+      return t('server.webhooks.discordEmbedFor.runtime');
     case 'watched':
-      return say('common.watched');
+      return t('common.watched');
     case 'rating':
-      return say('common.rating');
+      return t('common.rating');
     case 'yourStars':
-      return say('screens.smartRules.yourStars');
+      return t('screens.smartRules.yourStars');
     case 'library':
-      return say('common.library');
+      return t('common.library');
     case 'ageRating':
-      return say('screens.smartRules.ageRating');
+      return t('screens.smartRules.ageRating');
   }
 };
 

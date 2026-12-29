@@ -1,10 +1,11 @@
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { MINUTE_MS } from '@ValenceCore/tokens/MINUTE_MS';
 import { isAskingNarration } from '@ValenceContracts/functions/isAskingNarration';
-import { sayingList } from '@ValenceI18n/sayingList';
-import { sayingCount } from '@ValenceI18n/sayingCount';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toReasonsMessage } from '@ValenceI18n/toReasonsMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import { basename, dirname, extname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { askWhichEpisode } from '@ValenceRequests/mediaRequests/askWhichEpisode';
@@ -124,8 +125,6 @@ import type { ProfileService } from '@ValenceRequests/profiles/createProfileServ
 import type { RequestLogStore } from '@ValenceRequests/mediaRequests/RequestLogStore';
 import type { RequestSearching } from '@ValenceContracts/schemas/RequestNow';
 import type { Schedule } from '@ValenceRequests/timing/Schedule';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
 
 type CreateRequestWorkerOptions = {
   requests: MediaRequestStore;
@@ -160,7 +159,7 @@ type CreateRequestWorkerOptions = {
 
 type Found = { request: MediaRequestRecord; items: RequestItemRecord[] };
 
-const NOTHING_REFUSED: ReadonlyMap<string, Said> = new Map();
+const NOTHING_REFUSED: ReadonlyMap<string, Message> = new Map();
 
 const NO_TRACKS: ReadonlyMap<string, number> = new Map();
 
@@ -172,10 +171,10 @@ const UNABRIDGED_SHARE = 0.8;
  * @param minutes - The minutes.
  * @returns The words.
  */
-const listeningTime = (minutes: number): Said => {
+const listeningTime = (minutes: number): Message => {
   const rounded = Math.round(minutes);
 
-  return saying('screens.requests.describeDownloadCost.hoursHMinutesMin', {
+  return toMessage('screens.requests.describeDownloadCost.hoursHMinutesMin', {
     hours: Math.floor(rounded / 60).toString(),
     minutes: (rounded % 60).toString(),
   });
@@ -252,22 +251,22 @@ const MOST_SEARCHED_BY_HAND = 12;
 
 const BATCH_SHARE = 2 / 3;
 
-const NOTHING_FOUND = saying(
+const NOTHING_FOUND = toMessage(
   'requests.mediaRequests.requestWorker.nothingAcceptableHasBeenFoundYet',
 );
 
-const SEARCH_STOPPED = saying('requests.mediaRequests.requestWorker.theSearchWasStopped');
+const SEARCH_STOPPED = toMessage('requests.mediaRequests.requestWorker.theSearchWasStopped');
 
 const DEFAULT_PROFILES: Record<QualityProfile['kind'], QualityProfile> = {
   video: {
-    ...QualityProfileDraftSchema.parse({ name: say('common.default'), kind: 'video' }),
+    ...QualityProfileDraftSchema.parse({ name: t('common.default'), kind: 'video' }),
     id: '00000000-0000-4000-8000-000000000000',
     position: 0,
     createdAt: '1970-01-01T00:00:00.000Z',
     updatedAt: '1970-01-01T00:00:00.000Z',
   },
   music: {
-    ...QualityProfileDraftSchema.parse({ name: say('common.default'), kind: 'music' }),
+    ...QualityProfileDraftSchema.parse({ name: t('common.default'), kind: 'music' }),
     id: '00000000-0000-4000-8000-000000000001',
     position: 0,
     createdAt: '1970-01-01T00:00:00.000Z',
@@ -276,7 +275,7 @@ const DEFAULT_PROFILES: Record<QualityProfile['kind'], QualityProfile> = {
 };
 
 const BOOK_PROFILE: QualityProfile = {
-  ...QualityProfileDraftSchema.parse({ name: say('common.books'), kind: 'video', sizes: [] }),
+  ...QualityProfileDraftSchema.parse({ name: t('common.books'), kind: 'video', sizes: [] }),
   id: '00000000-0000-4000-8000-000000000002',
   position: 0,
   createdAt: '1970-01-01T00:00:00.000Z',
@@ -298,14 +297,14 @@ const whyNotFiled = (
   error: Error | null,
   path: string,
   clientName: string,
-): { problem: Said; problemCode: ProblemCode | null; isATry: boolean } => {
+): { problem: Message; problemCode: ProblemCode | null; isATry: boolean } => {
   if (error instanceof NotAllowedThere) {
-    return { problem: error.said, problemCode: 'MayNotWriteToLibrary', isATry: false };
+    return { problem: error.translatable, problemCode: 'MayNotWriteToLibrary', isATry: false };
   }
 
   if (error !== null && 'code' in error && error.code === 'EACCES') {
     return {
-      problem: saying('requests.mediaRequests.requestWorker.theRequestsServiceMayNotWrite', {
+      problem: toMessage('requests.mediaRequests.requestWorker.theRequestsServiceMayNotWrite', {
         message: error.message,
       }),
       problemCode: 'MayNotWriteToLibrary',
@@ -315,7 +314,7 @@ const whyNotFiled = (
 
   return error !== null && 'code' in error && error.code === 'ENOENT'
     ? {
-        problem: saying(
+        problem: toMessage(
           'requests.mediaRequests.requestWorker.valenceCannotSeePathWhereClientName',
           {
             path,
@@ -326,8 +325,9 @@ const whyNotFiled = (
         isATry: false,
       }
     : {
-        problem: saying('requests.mediaRequests.couldNotBeFiled', {
-          reason: error === null ? saying('common.noReasonGiven') : sayVerbatim(error.message),
+        problem: toMessage('requests.mediaRequests.couldNotBeFiled', {
+          reason:
+            error === null ? toMessage('common.noReasonGiven') : verbatimMessage(error.message),
         }),
         problemCode: null,
         isATry: true,
@@ -527,7 +527,7 @@ const createRequestWorker = ({
 
   const note = async (
     request: MediaRequestRecord,
-    message: Said,
+    message: Message,
     problemCode: ProblemCode | null = null,
   ) => {
     await log.add(request.id, message, problemCode);
@@ -570,7 +570,7 @@ const createRequestWorker = ({
     requestId: string,
     title: string | null,
     indexerId: string | null,
-    reason: Said,
+    reason: Message,
     infoHash: string | null = null,
   ) => {
     if (title !== null) {
@@ -639,12 +639,12 @@ const createRequestWorker = ({
     holding: readonly RequestItemRecord[],
     score: number,
     isPickedByHand = false,
-  ): Promise<{ refused: Said; isTheRelease: boolean; isPassing: boolean } | null> => {
+  ): Promise<{ refused: Message; isTheRelease: boolean; isPassing: boolean } | null> => {
     const url = release.magnetUrl ?? release.downloadUrl;
 
     if (url === null) {
       return {
-        refused: saying('requests.mediaRequests.requestWorker.theReleaseHasNoLinkTo'),
+        refused: toMessage('requests.mediaRequests.requestWorker.theReleaseHasNoLinkTo'),
         isTheRelease: true,
         isPassing: false,
       };
@@ -758,10 +758,9 @@ const createRequestWorker = ({
     await requests.update(request.id, { animeQuestions: asked, updatedAt: at() });
     await note(
       request,
-      sayingCount(
-        'requests.mediaRequests.requestWorker.heldUntilSomebodySaysWhich',
-        releases.length,
-      ),
+      toMessage('requests.mediaRequests.requestWorker.heldUntilSomebodySaysWhich', {
+        count: releases.length,
+      }),
     );
   };
 
@@ -770,7 +769,7 @@ const createRequestWorker = ({
     releases: readonly Release[],
     isFetching: (item: RequestItemRecord) => boolean,
     fewestHeld = 0,
-  ): Promise<{ isSent: boolean; said: Said }> => {
+  ): Promise<{ isSent: boolean; said: Message }> => {
     const versions = [...new Set(found.items.map((item) => item.versionProfileId ?? null))].filter(
       (version) =>
         found.items.some((item) => (item.versionProfileId ?? null) === version && isFetching(item)),
@@ -790,7 +789,7 @@ const createRequestWorker = ({
 
     return {
       isSent: firstOutcome.isSent || others.some((outcome) => outcome.isSent),
-      said: sayingList([firstOutcome.said, ...others.map((outcome) => outcome.said)]),
+      said: toReasonsMessage([firstOutcome.said, ...others.map((outcome) => outcome.said)]),
     };
   };
 
@@ -800,7 +799,7 @@ const createRequestWorker = ({
     isFetching: (item: RequestItemRecord) => boolean,
     version: string | null,
     fewestHeld = 0,
-  ): Promise<{ isSent: boolean; said: Said }> => {
+  ): Promise<{ isSent: boolean; said: Message }> => {
     const all = every.filter((item) => (item.versionProfileId ?? null) === version);
     const judged = judgeForRequest({
       request,
@@ -846,11 +845,11 @@ const createRequestWorker = ({
         isSent: false,
         said:
           best === undefined || firstWhy === undefined
-            ? sayingCount('requests.mediaRequests.noneFoundForIt', releases.length)
-            : saying('requests.mediaRequests.requestWorker.forItOfThemForItAnd', {
+            ? toMessage('requests.mediaRequests.noneFoundForIt', { count: releases.length })
+            : toMessage('requests.mediaRequests.requestWorker.forItOfThemForItAnd', {
                 forIt,
                 title: best.title,
-                why: sayingList([firstWhy, ...restWhy]),
+                why: toReasonsMessage([firstWhy, ...restWhy]),
               }),
       };
     }
@@ -907,34 +906,34 @@ const createRequestWorker = ({
     return first === null || sentTitle !== null
       ? {
           isSent: true,
-          said: saying('requests.mediaRequests.requestWorker.choseTitleTheBestOfForIt', {
+          said: toMessage('requests.mediaRequests.requestWorker.choseTitleTheBestOfForIt', {
             title: sentTitle ?? picked.title,
             forIt,
           }),
         }
       : {
           isSent: false,
-          said: saying('requests.mediaRequests.choseButCouldNotSend', {
+          said: toMessage('requests.mediaRequests.choseButCouldNotSend', {
             title: picked.title,
             problem: first.refused,
           }),
         };
   };
 
-  const describeSearch = (search: ReleaseSearch): Said => {
+  const describeSearch = (search: ReleaseSearch): Message => {
     if (search.track !== undefined) {
-      return saying('requests.mediaRequests.searchWhat.song', { song: search.track });
+      return toMessage('requests.mediaRequests.searchWhat.song', { song: search.track });
     }
 
     if (search.album !== undefined) {
-      return saying('requests.mediaRequests.searchWhat.album', { album: search.album });
+      return toMessage('requests.mediaRequests.searchWhat.album', { album: search.album });
     }
 
     return search.season === undefined
-      ? saying('requests.mediaRequests.searchWhat.it')
+      ? toMessage('requests.mediaRequests.searchWhat.it')
       : search.episode === undefined
-        ? saying('requests.mediaRequests.searchWhat.season', { season: search.season })
-        : saying('common.searchWhatEpisode', {
+        ? toMessage('requests.mediaRequests.searchWhat.season', { season: search.season })
+        : toMessage('common.searchWhatEpisode', {
             season: search.season.toString().padStart(2, '0'),
             episode: search.episode.toString().padStart(2, '0'),
           });
@@ -1045,24 +1044,25 @@ const createRequestWorker = ({
           const what = describeSearch(search);
           const searched =
             outcome.indexers.length === 0
-              ? saying('requests.mediaRequests.noIndexerOn')
-              : sayingCount('requests.mediaRequests.foundByIndexers', outcome.indexers.length, {
+              ? toMessage('requests.mediaRequests.noIndexerOn')
+              : toMessage('requests.mediaRequests.foundByIndexers', {
                   found: outcome.releases.length,
                   fetched: fetched.said,
+                  count: outcome.indexers.length,
                 });
 
           await note(
             current.request,
             query === search.query || query === queries[0]
-              ? saying('requests.mediaRequests.searched', { what, outcome: searched })
-              : saying('requests.mediaRequests.searchedAs', { what, query, outcome: searched }),
+              ? toMessage('requests.mediaRequests.searched', { what, outcome: searched })
+              : toMessage('requests.mediaRequests.searchedAs', { what, query, outcome: searched }),
           );
 
           for (const report of outcome.indexers) {
             if (report.problem !== null) {
               await note(
                 current.request,
-                saying('requests.mediaRequests.indexerCouldNotAnswer', {
+                toMessage('requests.mediaRequests.indexerCouldNotAnswer', {
                   indexer: report.indexerName,
                   problem: report.problem,
                 }),
@@ -1148,7 +1148,7 @@ const createRequestWorker = ({
       if (wasStopped) {
         await note(
           found.request,
-          saying('requests.mediaRequests.requestWorker.stoppedSearchingAsAsked'),
+          toMessage('requests.mediaRequests.requestWorker.stoppedSearchingAsAsked'),
         );
       }
     });
@@ -1178,12 +1178,12 @@ const createRequestWorker = ({
           request.kind === 'album' ||
           request.kind === 'song' ||
           request.kind === 'book'
-          ? saying('requests.mediaRequests.requestWorker.itIsOutAndWanted')
-          : sayingCount(
+          ? toMessage('requests.mediaRequests.requestWorker.itIsOutAndWanted')
+          : toMessage(
               request.kind === 'artist'
                 ? 'requests.mediaRequests.albumsOut'
                 : 'requests.mediaRequests.episodesOut',
-              out.length,
+              { count: out.length },
             ),
       );
     }
@@ -1192,7 +1192,7 @@ const createRequestWorker = ({
   const giveUp = async (
     request: MediaRequestRecord,
     item: RequestItemRecord,
-    problem: Said,
+    problem: Message,
     problemCode: ProblemCode | null = null,
   ) => {
     await update(item, { state: 'failed', problem, problemCode });
@@ -1205,7 +1205,10 @@ const createRequestWorker = ({
     });
   };
 
-  const letGo = (item: RequestItemRecord, problem: Said): Partial<Omit<RequestItemRecord, 'id'>> =>
+  const letGo = (
+    item: RequestItemRecord,
+    problem: Message,
+  ): Partial<Omit<RequestItemRecord, 'id'>> =>
     item.filePath === null
       ? {
           state: item.airDate !== null && item.airDate > today() ? 'waiting' : 'wanted',
@@ -1242,14 +1245,14 @@ const createRequestWorker = ({
             item,
             letGo(
               item,
-              saying('requests.mediaRequests.requestWorker.theDownloadWasTakenOutBefore2'),
+              toMessage('requests.mediaRequests.requestWorker.theDownloadWasTakenOutBefore2'),
             ),
           );
         }
 
         await note(
           request,
-          saying('requests.mediaRequests.requestWorker.itsDownloadWasTakenOutBefore'),
+          toMessage('requests.mediaRequests.requestWorker.itsDownloadWasTakenOutBefore'),
         );
         continue;
       }
@@ -1274,7 +1277,7 @@ const createRequestWorker = ({
         continue;
       }
 
-      const reason = judged.reason ?? saying('common.theDownloadFailed');
+      const reason = judged.reason ?? toMessage('common.theDownloadFailed');
 
       await block(
         request.id,
@@ -1290,7 +1293,7 @@ const createRequestWorker = ({
           item,
           letGo(
             item,
-            saying('requests.mediaRequests.requestWorker.reasonTryingTheNextBestRelease', {
+            toMessage('requests.mediaRequests.requestWorker.reasonTryingTheNextBestRelease', {
               reason,
             }),
           ),
@@ -1299,7 +1302,7 @@ const createRequestWorker = ({
 
       await note(
         request,
-        saying('requests.mediaRequests.requestWorker.titleFailedReasonItIsBlocklisted', {
+        toMessage('requests.mediaRequests.requestWorker.titleFailedReasonItIsBlocklisted', {
           title: download.title,
           reason,
         }),
@@ -1366,7 +1369,7 @@ const createRequestWorker = ({
       if (waiting.length > 0) {
         await note(
           other,
-          saying('requests.mediaRequests.requestWorker.filedFromThePack', { title }),
+          toMessage('requests.mediaRequests.requestWorker.filedFromThePack', { title }),
         );
       }
     }
@@ -1393,7 +1396,7 @@ const createRequestWorker = ({
             item,
             letGo(
               item,
-              saying('requests.mediaRequests.requestWorker.theDownloadWasTakenOutBefore'),
+              toMessage('requests.mediaRequests.requestWorker.theDownloadWasTakenOutBefore'),
             ),
           );
         }
@@ -1414,14 +1417,14 @@ const createRequestWorker = ({
       const attempts = (filing[0]?.attempts ?? 0) + 1;
 
       const retryOrFail = async (
-        problem: Said,
+        problem: Message,
         isATry = true,
         problemCode: ProblemCode | null = null,
       ) => {
         if (filing[0]?.problem?.message !== problem.message) {
           await note(
             request,
-            saying('requests.mediaRequests.notFiled', { title: download.title, problem }),
+            toMessage('requests.mediaRequests.notFiled', { title: download.title, problem }),
             problemCode,
           );
         }
@@ -1448,7 +1451,7 @@ const createRequestWorker = ({
 
       if (download.contentPath === null) {
         await retryOrFail(
-          saying('requests.mediaRequests.requestWorker.nameHasNotSaidWhereIt', {
+          toMessage('requests.mediaRequests.requestWorker.nameHasNotSaidWhereIt', {
             name: client.name,
           }),
         );
@@ -1465,14 +1468,17 @@ const createRequestWorker = ({
           : null;
 
       if (stretch !== null) {
-        const problem = saying('requests.mediaRequests.requestWorker.partOfNameWasNeverWritten', {
-          name: basename(stretch.path),
-          clientName: client.name,
-        });
+        const problem = toMessage(
+          'requests.mediaRequests.requestWorker.partOfNameWasNeverWritten',
+          {
+            name: basename(stretch.path),
+            clientName: client.name,
+          },
+        );
         if (await queue.recheck(download.id)) {
           await note(
             request,
-            saying('requests.mediaRequests.requestWorker.titleIsCheckedAgainBeforeFiling', {
+            toMessage('requests.mediaRequests.requestWorker.titleIsCheckedAgainBeforeFiling', {
               title: download.title,
               clientName: client.name,
             }),
@@ -1499,7 +1505,7 @@ const createRequestWorker = ({
       const have = want === null ? null : await measure(path);
 
       if (only !== undefined && want !== null && have !== null && have < want * UNABRIDGED_SHARE) {
-        const why = saying('requests.mediaRequests.requestWorker.itIsAbridgedHaveAgainstWant', {
+        const why = toMessage('requests.mediaRequests.requestWorker.itIsAbridgedHaveAgainstWant', {
           have: listeningTime(have),
           want: listeningTime(want),
         });
@@ -1508,7 +1514,7 @@ const createRequestWorker = ({
         await update(only, letGo(only, why));
         await note(
           request,
-          saying('requests.mediaRequests.requestWorker.titleWasNotFiledFirstRefusalIt', {
+          toMessage('requests.mediaRequests.requestWorker.titleWasNotFiledFirstRefusalIt', {
             title: download.title,
             firstRefusal: why,
           }),
@@ -1522,17 +1528,16 @@ const createRequestWorker = ({
           : null;
 
       if (only !== undefined && parts !== null && parts.missing.length > 0) {
-        const why = sayingCount(
-          'requests.mediaRequests.requestWorker.itIsMissingParts',
-          parts.missing.length,
-          { parts: parts.missing.join(', ') },
-        );
+        const why = toMessage('requests.mediaRequests.requestWorker.itIsMissingParts', {
+          parts: parts.missing.join(', '),
+          count: parts.missing.length,
+        });
 
         await block(request.id, download.title, only.indexerId, why, hashOfDownload(download));
         await update(only, letGo(only, why));
         await note(
           request,
-          saying('requests.mediaRequests.requestWorker.titleWasNotFiledFirstRefusalIt', {
+          toMessage('requests.mediaRequests.requestWorker.titleWasNotFiledFirstRefusalIt', {
             title: download.title,
             firstRefusal: why,
           }),
@@ -1593,7 +1598,7 @@ const createRequestWorker = ({
             await update(item, {
               ...letGo(
                 item,
-                why ?? saying('requests.mediaRequests.requestWorker.itWasNotInWhatWas'),
+                why ?? toMessage('requests.mediaRequests.requestWorker.itWasNotInWhatWas'),
               ),
               ...(why === undefined
                 ? {
@@ -1623,7 +1628,7 @@ const createRequestWorker = ({
           await update(item, {
             state: 'filed',
             problem: isShort
-              ? saying('requests.mediaRequests.requestWorker.filedOfTotalTracks', {
+              ? toMessage('requests.mediaRequests.requestWorker.filedOfTotalTracks', {
                   filed: (filedTrackCount ?? 0).toString(),
                   total: (item.trackCount ?? 0).toString(),
                 })
@@ -1649,7 +1654,7 @@ const createRequestWorker = ({
             request.id,
             download.title,
             filing[0]?.indexerId ?? null,
-            saying('requests.mediaRequests.requestWorker.itWasMissingTracks'),
+            toMessage('requests.mediaRequests.requestWorker.itWasMissingTracks'),
             hashOfDownload(download),
           );
         }
@@ -1675,7 +1680,7 @@ const createRequestWorker = ({
           );
           await note(
             request,
-            saying('requests.mediaRequests.requestWorker.titleWasNotFiledFirstRefusalIt', {
+            toMessage('requests.mediaRequests.requestWorker.titleWasNotFiledFirstRefusalIt', {
               title: download.title,
               firstRefusal,
             }),
@@ -1687,7 +1692,7 @@ const createRequestWorker = ({
             request.id,
             download.title,
             filing[0]?.indexerId ?? null,
-            saying('requests.mediaRequests.requestWorker.itHeldNothingAskedFor'),
+            toMessage('requests.mediaRequests.requestWorker.itHeldNothingAskedFor'),
             hashOfDownload(download),
           );
         }
@@ -1728,7 +1733,7 @@ const createRequestWorker = ({
           });
           await note(
             request,
-            saying('requests.mediaRequests.requestWorker.filedSizeFromTitleIntoFolder', {
+            toMessage('requests.mediaRequests.requestWorker.filedSizeFromTitleIntoFolder', {
               size: filed.size.toString(),
               title: download.title,
               folder,
@@ -1842,7 +1847,7 @@ const createRequestWorker = ({
 
       await downloads.update(download.id, {
         filingProblem:
-          block?.reason ?? saying('requests.mediaRequests.requestWorker.noRequestWaitsForIt'),
+          block?.reason ?? toMessage('requests.mediaRequests.requestWorker.noRequestWaitsForIt'),
         filingProblemCode: null,
         isUnneeded: true,
         updatedAt: at(),
@@ -1867,7 +1872,7 @@ const createRequestWorker = ({
       };
 
       const couldNot = async (
-        problem: Said,
+        problem: Message,
         isATry = true,
         problemCode: ProblemCode | null = null,
       ) => {
@@ -1882,8 +1887,8 @@ const createRequestWorker = ({
       if (client === undefined || download.contentPath === null) {
         await couldNot(
           client === undefined
-            ? saying('requests.mediaRequests.itsClientHasNotSaidWhere')
-            : saying('requests.mediaRequests.requestWorker.nameHasNotSaidWhereIt', {
+            ? toMessage('requests.mediaRequests.itsClientHasNotSaidWhere')
+            : toMessage('requests.mediaRequests.requestWorker.nameHasNotSaidWhereIt', {
                 name: client.name,
               }),
         );
@@ -1891,7 +1896,7 @@ const createRequestWorker = ({
       }
 
       if (parsed.title === '') {
-        await couldNot(saying('requests.mediaRequests.requestWorker.itsNameDoesNotSayWhat'));
+        await couldNot(toMessage('requests.mediaRequests.requestWorker.itsNameDoesNotSayWhat'));
         continue;
       }
 
@@ -1930,10 +1935,10 @@ const createRequestWorker = ({
         if (folder === null) {
           await couldNot(
             download.libraryKind === 'music'
-              ? saying('requests.mediaRequests.requestWorker.noTrackInItCouldBe')
+              ? toMessage('requests.mediaRequests.requestWorker.noTrackInItCouldBe')
               : isBookKind(download.libraryKind)
-                ? saying('requests.mediaRequests.requestWorker.noBookInItCouldBe')
-                : saying('requests.mediaRequests.requestWorker.noVideoInItCouldBe'),
+                ? toMessage('requests.mediaRequests.requestWorker.noBookInItCouldBe')
+                : toMessage('requests.mediaRequests.requestWorker.noVideoInItCouldBe'),
           );
           continue;
         }
@@ -2196,7 +2201,7 @@ const createRequestWorker = ({
           if (fetched.isSent) {
             await note(
               found.request,
-              saying('requests.mediaRequests.requestWorker.amongTheNewestReleasesSaid', {
+              toMessage('requests.mediaRequests.requestWorker.amongTheNewestReleasesSaid', {
                 said: fetched.said,
               }),
             );
@@ -2511,7 +2516,7 @@ const createRequestWorker = ({
   const refusalsFor = async (
     request: MediaRequestRecord,
     filing: readonly RequestItemRecord[],
-  ): Promise<(found: Partial<ParsedRelease>) => Said | null> => {
+  ): Promise<(found: Partial<ParsedRelease>) => Message | null> => {
     if (request.isPickedByHand || filing.some((item) => item.isPickedByHand)) {
       return () => null;
     }
@@ -2523,7 +2528,7 @@ const createRequestWorker = ({
 
       return refused === null
         ? null
-        : saying('requests.mediaRequests.requestWorker.notTakenByProfile', {
+        : toMessage('requests.mediaRequests.requestWorker.notTakenByProfile', {
             quality: QUALITY_LABELS[refused],
           });
     };
@@ -2601,14 +2606,14 @@ const createRequestWorker = ({
       }
 
       return {
-        refusal: saying('requests.mediaRequests.itsFilesHoldNoEpisodeWanted'),
+        refusal: toMessage('requests.mediaRequests.itsFilesHoldNoEpisodeWanted'),
         skipping: [],
       };
     }
 
     for (const item of missing) {
       await update(item, {
-        ...letGo(item, saying('requests.mediaRequests.requestWorker.itIsNotInTheReleasesFiles')),
+        ...letGo(item, toMessage('requests.mediaRequests.requestWorker.itIsNotInTheReleasesFiles')),
         missingFrom: missingFromToo(item, release),
       });
     }
@@ -2630,8 +2635,9 @@ const createRequestWorker = ({
     if (taking.length > 0) {
       await note(
         request,
-        sayingCount('requests.mediaRequests.requestWorker.itsFilesHoldMoreWanted', taking.length, {
+        toMessage('requests.mediaRequests.requestWorker.itsFilesHoldMoreWanted', {
           title: download.title,
+          count: taking.length,
         }),
       );
     }
@@ -2639,8 +2645,9 @@ const createRequestWorker = ({
     if (missing.length > 0) {
       await note(
         request,
-        sayingCount('requests.mediaRequests.requestWorker.itsFilesLackSomeChosen', missing.length, {
+        toMessage('requests.mediaRequests.requestWorker.itsFilesLackSomeChosen', {
           title: download.title,
+          count: missing.length,
         }),
       );
     }
@@ -2758,7 +2765,10 @@ const createRequestWorker = ({
    * @param picked - The release picked.
    * @returns The request with the version added last, or why it could not be kept.
    */
-  const alongside = async (found: Found, picked: Release): Promise<Found | { refused: Said }> => {
+  const alongside = async (
+    found: Found,
+    picked: Release,
+  ): Promise<Found | { refused: Message }> => {
     const { request } = found;
     const current = await profileFor(request);
     const parsed = parseReleaseName(picked.title);
@@ -2774,7 +2784,7 @@ const createRequestWorker = ({
 
     if (request.kind !== 'film' || taking === undefined) {
       return {
-        refused: saying('requests.mediaRequests.requestWorker.noOtherProfileTakesIt'),
+        refused: toMessage('requests.mediaRequests.requestWorker.noOtherProfileTakesIt'),
       };
     }
 
@@ -2804,7 +2814,7 @@ const createRequestWorker = ({
     const after = await find(request.id);
 
     return after === null
-      ? { refused: saying('requests.mediaRequests.requestWorker.noOtherProfileTakesIt') }
+      ? { refused: toMessage('requests.mediaRequests.requestWorker.noOtherProfileTakesIt') }
       : {
           request: after.request,
           items: [...after.items.filter((item) => item.id !== version.id), version],
@@ -2834,7 +2844,7 @@ const createRequestWorker = ({
         ),
       ),
     ];
-    const reason = saying('requests.mediaRequests.requestWorker.replacedByTitlePickedByHand', {
+    const reason = toMessage('requests.mediaRequests.requestWorker.replacedByTitlePickedByHand', {
       title: picked.title,
     });
 
@@ -2860,7 +2870,7 @@ const createRequestWorker = ({
 
       await note(
         found.request,
-        saying('requests.mediaRequests.requestWorker.stoppedTitleForAReleasePicked', {
+        toMessage('requests.mediaRequests.requestWorker.stoppedTitleForAReleasePicked', {
           title: download?.title ?? picked.title,
         }),
       );
@@ -2921,7 +2931,7 @@ const createRequestWorker = ({
         }
 
         const download = await downloads.find(downloadId);
-        const reason = saying('requests.mediaRequests.requestWorker.stoppedByAnAdmin');
+        const reason = toMessage('requests.mediaRequests.requestWorker.stoppedByAnAdmin');
 
         if (download !== null && stopping.next !== 'nothing') {
           await block(
@@ -2945,7 +2955,7 @@ const createRequestWorker = ({
 
         await note(
           found.request,
-          saying(
+          toMessage(
             stopping.next === 'another'
               ? 'requests.mediaRequests.requestWorker.stoppedTitleAndLookingForAnother'
               : stopping.next === 'byHand'
@@ -2972,7 +2982,7 @@ const createRequestWorker = ({
             held.find((item) => item.requestId === requestId)?.releaseTitle ??
             null,
           held.find((item) => item.requestId === requestId)?.indexerId ?? null,
-          saying('requests.mediaRequests.requestWorker.removedFromTheDownloads'),
+          toMessage('requests.mediaRequests.requestWorker.removedFromTheDownloads'),
           download === null ? null : hashOfDownload(download),
         );
       }
@@ -3096,7 +3106,7 @@ const createRequestWorker = ({
       picked: Release,
       keepsBoth = false,
       numbering: AnimeNumbering | null = null,
-    ): Promise<MediaRequest | { refused: Said } | null> =>
+    ): Promise<MediaRequest | { refused: Message } | null> =>
       holding(id, async () => {
         const kept = await find(id);
 
@@ -3106,7 +3116,7 @@ const createRequestWorker = ({
 
         if (kept.request.handOff !== null) {
           return {
-            refused: saying('requests.mediaRequests.requestWorker.itIsHandedToAConnectedApp'),
+            refused: toMessage('requests.mediaRequests.requestWorker.itIsHandedToAConnectedApp'),
           };
         }
 
@@ -3139,7 +3149,7 @@ const createRequestWorker = ({
           await keepQuestions(found.request, [picked], judged.unsettled);
 
           return {
-            refused: saying('requests.mediaRequests.judgeForRequest.whichEpisodeIsThis'),
+            refused: toMessage('requests.mediaRequests.judgeForRequest.whichEpisodeIsThis'),
           };
         }
 
@@ -3161,8 +3171,8 @@ const createRequestWorker = ({
           return {
             refused:
               found.request.kind === 'film'
-                ? saying('requests.mediaRequests.requestWorker.theFilmIsOnItsWay')
-                : saying(
+                ? toMessage('requests.mediaRequests.requestWorker.theFilmIsOnItsWay')
+                : toMessage(
                     isMusicRequest(found.request.kind)
                       ? 'requests.mediaRequests.releaseHoldsNoAlbumWaited'
                       : 'requests.mediaRequests.releaseHoldsNoEpisodeWaited',
@@ -3184,7 +3194,7 @@ const createRequestWorker = ({
 
         await note(
           found.request,
-          saying('requests.mediaRequests.requestWorker.titleWasPickedByHand', {
+          toMessage('requests.mediaRequests.requestWorker.titleWasPickedByHand', {
             title: picked.title,
           }),
         );
@@ -3198,7 +3208,7 @@ const createRequestWorker = ({
       id: string,
       questionId: string,
       answered: AnimeAnswer,
-    ): Promise<MediaRequest | { refused: Said } | null> => {
+    ): Promise<MediaRequest | { refused: Message } | null> => {
       const { numbering, isRemembered } = AnimeAnswerSchema.parse(answered);
       const question = await holding(id, async () => {
         const kept = await requests.find(id);
@@ -3219,7 +3229,7 @@ const createRequestWorker = ({
         if (isRemembered && asked.group !== null) {
           await note(
             kept,
-            saying('requests.mediaRequests.requestWorker.groupNumbersItsReleases', {
+            toMessage('requests.mediaRequests.requestWorker.groupNumbersItsReleases', {
               group: asked.group,
             }),
           );

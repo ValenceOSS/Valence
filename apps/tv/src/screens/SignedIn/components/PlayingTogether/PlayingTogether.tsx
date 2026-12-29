@@ -8,7 +8,7 @@ import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
 import { Player } from '@ValenceTv/screens/Player/Player';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PlayingTogetherProps } from './PlayingTogether.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
@@ -83,7 +83,7 @@ const PlayingTogether = ({
     return (
       <View style={styles.waiting}>
         <ActivityIndicator size="large" color={tokens.colours.text} />
-        <Text style={styles.words}>{say('common.joiningTheWatchParty')}</Text>
+        <Text style={styles.words}>{t('common.joiningTheWatchParty')}</Text>
       </View>
     );
   }

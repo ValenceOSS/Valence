@@ -14,7 +14,7 @@ import { SourceFailure } from './SourceFailure';
 const codeOf = async (resolving: Promise<string>) =>
   resolving.then(
     () => 'resolved',
-    (error) => (error instanceof SourceFailure ? error.said.code : 'other'),
+    (error) => (error instanceof SourceFailure ? error.translatable.code : 'other'),
   );
 
 describe('resolvePlexHomeToken', () => {

@@ -10,7 +10,7 @@ import { cn } from '@ValenceUI/cn';
 import { sameWord } from './sameWord';
 import type { KeyboardEvent } from 'react';
 import type { TagFieldProps } from './TagField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MOST_SUGGESTED = 8;
 
@@ -192,7 +192,7 @@ const TagField = ({
             <Button
               variant="glossy"
               size="xs"
-              label={say('ui.appliedFilters.removeSaid', { said: value })}
+              label={t('ui.appliedFilters.removeSaid', { said: value })}
               hasTooltip={false}
               disabled={disabled}
               onClick={() => {
@@ -242,7 +242,7 @@ const TagField = ({
         <div
           id={listId}
           role="listbox"
-          aria-label={say('ui.tagField.suggestions', { label })}
+          aria-label={t('ui.tagField.suggestions', { label })}
           className={cn(MENU.content, 'absolute inset-x-0 top-full mt-1')}
         >
           {offered.map((one, index) => (

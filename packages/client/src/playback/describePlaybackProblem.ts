@@ -3,7 +3,7 @@ import type {
   PlaybackProblem,
   PlaybackProblemGroup,
 } from '@ValenceContracts/schemas/PlaybackProblem';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type DescribedProblem = {
   code: number;
@@ -15,88 +15,88 @@ type DescribedProblem = {
 
 const WORDS: Readonly<Record<PlaybackProblem, () => { heading: string; line: string }>> = {
   damaged: () => ({
-    heading: say('client.playback.playbackProblems.damagedHeading'),
-    line: say('client.playback.playbackProblems.damagedLine'),
+    heading: t('client.playback.playbackProblems.damagedHeading'),
+    line: t('client.playback.playbackProblems.damagedLine'),
   }),
   missing: () => ({
-    heading: say('client.playback.playbackProblems.missingHeading'),
-    line: say('client.playback.playbackProblems.missingLine'),
+    heading: t('client.playback.playbackProblems.missingHeading'),
+    line: t('client.playback.playbackProblems.missingLine'),
   }),
   unreadable: () => ({
-    heading: say('client.playback.playbackProblems.unreadableHeading'),
-    line: say('client.playback.playbackProblems.unreadableLine'),
+    heading: t('client.playback.playbackProblems.unreadableHeading'),
+    line: t('client.playback.playbackProblems.unreadableLine'),
   }),
   unsupported: () => ({
-    heading: say('client.playback.playbackProblems.unsupportedHeading'),
-    line: say('client.playback.playbackProblems.unsupportedLine'),
+    heading: t('client.playback.playbackProblems.unsupportedHeading'),
+    line: t('client.playback.playbackProblems.unsupportedLine'),
   }),
   unconvertible: () => ({
-    heading: say('client.playback.playbackProblems.unconvertibleHeading'),
-    line: say('client.playback.playbackProblems.unconvertibleLine'),
+    heading: t('client.playback.playbackProblems.unconvertibleHeading'),
+    line: t('client.playback.playbackProblems.unconvertibleLine'),
   }),
   unreachable: () => ({
-    heading: say('client.playback.playbackProblems.unreachableHeading'),
-    line: say('client.playback.playbackProblems.unreachableLine'),
+    heading: t('client.playback.playbackProblems.unreachableHeading'),
+    line: t('client.playback.playbackProblems.unreachableLine'),
   }),
   stopped: () => ({
-    heading: say('client.playback.playbackProblems.stoppedHeading'),
-    line: say('client.playback.playbackProblems.stoppedLine'),
+    heading: t('client.playback.playbackProblems.stoppedHeading'),
+    line: t('client.playback.playbackProblems.stoppedLine'),
   }),
   converterDown: () => ({
-    heading: say('client.playback.playbackProblems.converterDownHeading'),
-    line: say('client.playback.playbackProblems.tellYourAdmin'),
+    heading: t('client.playback.playbackProblems.converterDownHeading'),
+    line: t('client.playback.playbackProblems.tellYourAdmin'),
   }),
   streamLost: () => ({
-    heading: say('client.playback.playbackProblems.streamLostHeading'),
-    line: say('client.playback.playbackProblems.streamLostLine'),
+    heading: t('client.playback.playbackProblems.streamLostHeading'),
+    line: t('client.playback.playbackProblems.streamLostLine'),
   }),
   tooManyStreams: () => ({
-    heading: say('client.playback.playbackProblems.tooManyStreamsHeading'),
-    line: say('client.playback.playbackProblems.tooManyStreamsLine'),
+    heading: t('client.playback.playbackProblems.tooManyStreamsHeading'),
+    line: t('client.playback.playbackProblems.tooManyStreamsLine'),
   }),
   signedOut: () => ({
-    heading: say('client.playback.playbackProblems.signedOutHeading'),
-    line: say('client.playback.playbackProblems.signedOutLine'),
+    heading: t('client.playback.playbackProblems.signedOutHeading'),
+    line: t('client.playback.playbackProblems.signedOutLine'),
   }),
   playerBroke: () => ({
-    heading: say('client.playback.playbackProblems.playerBrokeHeading'),
-    line: say('client.playback.playbackProblems.playerBrokeLine'),
+    heading: t('client.playback.playbackProblems.playerBrokeHeading'),
+    line: t('client.playback.playbackProblems.playerBrokeLine'),
   }),
   unknown: () => ({
-    heading: say('client.playback.playbackProblems.unknownHeading'),
-    line: say('client.playback.playbackProblems.tellYourAdmin'),
+    heading: t('client.playback.playbackProblems.unknownHeading'),
+    line: t('client.playback.playbackProblems.tellYourAdmin'),
   }),
   downloadMissing: () => ({
-    heading: say('client.playback.playbackProblems.downloadMissingHeading'),
-    line: say('client.playback.playbackProblems.downloadMissingLine'),
+    heading: t('client.playback.playbackProblems.downloadMissingHeading'),
+    line: t('client.playback.playbackProblems.downloadMissingLine'),
   }),
   sourceNotReady: () => ({
-    heading: say('client.playback.playbackProblems.sourceNotReadyHeading'),
-    line: say('client.playback.playbackProblems.sourceNotReadyLine'),
+    heading: t('client.playback.playbackProblems.sourceNotReadyHeading'),
+    line: t('client.playback.playbackProblems.sourceNotReadyLine'),
   }),
   sourceLimit: () => ({
-    heading: say('client.playback.playbackProblems.sourceLimitHeading'),
-    line: say('client.playback.playbackProblems.sourceLimitLine'),
+    heading: t('client.playback.playbackProblems.sourceLimitHeading'),
+    line: t('client.playback.playbackProblems.sourceLimitLine'),
   }),
   sourceArchive: () => ({
-    heading: say('client.playback.playbackProblems.sourceArchiveHeading'),
-    line: say('client.playback.playbackProblems.sourceArchiveLine'),
+    heading: t('client.playback.playbackProblems.sourceArchiveHeading'),
+    line: t('client.playback.playbackProblems.sourceArchiveLine'),
   }),
   sourceNoFile: () => ({
-    heading: say('client.playback.playbackProblems.sourceNoFileHeading'),
-    line: say('client.playback.playbackProblems.sourceNoFileLine'),
+    heading: t('client.playback.playbackProblems.sourceNoFileHeading'),
+    line: t('client.playback.playbackProblems.sourceNoFileLine'),
   }),
   sourceTooBig: () => ({
-    heading: say('client.playback.playbackProblems.sourceTooBigHeading'),
-    line: say('client.playback.playbackProblems.sourceTooBigLine'),
+    heading: t('client.playback.playbackProblems.sourceTooBigHeading'),
+    line: t('client.playback.playbackProblems.sourceTooBigLine'),
   }),
   sourceUnreachable: () => ({
-    heading: say('client.playback.playbackProblems.sourceUnreachableHeading'),
-    line: say('client.playback.playbackProblems.sourceUnreachableLine'),
+    heading: t('client.playback.playbackProblems.sourceUnreachableHeading'),
+    line: t('client.playback.playbackProblems.sourceUnreachableLine'),
   }),
   sourceNotSetUp: () => ({
-    heading: say('client.playback.playbackProblems.sourceNotSetUpHeading'),
-    line: say('client.playback.playbackProblems.sourceNotSetUpLine'),
+    heading: t('client.playback.playbackProblems.sourceNotSetUpHeading'),
+    line: t('client.playback.playbackProblems.sourceNotSetUpLine'),
   }),
 };
 

@@ -13,7 +13,7 @@ import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/Pane
 import { isBadHeader } from './isBadHeader';
 import type { CustomWebhookHeader } from '@ValenceContracts/schemas/Webhook';
 import type { CustomHeadersCardProps } from './CustomHeadersCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SETTLES_MS = 700;
 
@@ -58,7 +58,7 @@ const CustomHeadersCard = ({ saved, onSave }: CustomHeadersCardProps) => {
 
   return (
     <PanelCard
-      title={say('screens.adminArea.customHeadersCard.headers')}
+      title={t('screens.adminArea.customHeadersCard.headers')}
       isFlush
       actions={
         <PanelCardAction
@@ -67,13 +67,13 @@ const CustomHeadersCard = ({ saved, onSave }: CustomHeadersCardProps) => {
             setEdited([...shown, { name: '', value: '', isSecret: false }]);
           }}
         >
-          {say('screens.adminArea.customHeadersCard.addHeader')}
+          {t('screens.adminArea.customHeadersCard.addHeader')}
         </PanelCardAction>
       }
     >
       {shown.length === 0 ? (
         <p className="px-5 py-4 text-[0.8125rem] text-text-muted">
-          {say('screens.adminArea.customHeadersCard.noneYetAddOneForA')}
+          {t('screens.adminArea.customHeadersCard.noneYetAddOneForA')}
         </p>
       ) : (
         <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
@@ -81,10 +81,10 @@ const CustomHeadersCard = ({ saved, onSave }: CustomHeadersCardProps) => {
             <li key={index} className="flex flex-col gap-1.5 px-5 py-3">
               <div className="flex items-center gap-2">
                 <TextField
-                  label={say('common.name')}
+                  label={t('common.name')}
                   isLabelHidden
                   size="sm"
-                  placeholder={say('common.name')}
+                  placeholder={t('common.name')}
                   value={header.name}
                   onValueChange={(name) => {
                     changeOne(index, { name });
@@ -92,12 +92,12 @@ const CustomHeadersCard = ({ saved, onSave }: CustomHeadersCardProps) => {
                   className="w-56 shrink-0"
                 />
                 <TextField
-                  label={say('screens.profileEditor.customFormats.value')}
+                  label={t('screens.profileEditor.customFormats.value')}
                   isLabelHidden
                   size="sm"
                   type={header.isSecret ? 'password' : 'text'}
                   placeholder={
-                    header.isSecret ? HIDDEN : say('screens.profileEditor.customFormats.value')
+                    header.isSecret ? HIDDEN : t('screens.profileEditor.customFormats.value')
                   }
                   value={header.value}
                   onValueChange={(value) => {
@@ -111,8 +111,8 @@ const CustomHeadersCard = ({ saved, onSave }: CustomHeadersCardProps) => {
                   size="sm"
                   label={
                     header.isSecret
-                      ? say('screens.adminArea.customHeadersCard.showThisValue')
-                      : say('screens.adminArea.customHeadersCard.hideThisValueOnceSaved')
+                      ? t('screens.adminArea.customHeadersCard.showThisValue')
+                      : t('screens.adminArea.customHeadersCard.hideThisValueOnceSaved')
                   }
                   onClick={() => {
                     changeOne(index, { isSecret: !header.isSecret });
@@ -124,7 +124,7 @@ const CustomHeadersCard = ({ saved, onSave }: CustomHeadersCardProps) => {
                   isIconOnly
                   variant="ghost"
                   size="sm"
-                  label={say('screens.adminArea.customHeadersCard.removeThisHeader')}
+                  label={t('screens.adminArea.customHeadersCard.removeThisHeader')}
                   onClick={() => {
                     change(shown.filter((_one, other) => other !== index));
                   }}
@@ -134,7 +134,7 @@ const CustomHeadersCard = ({ saved, onSave }: CustomHeadersCardProps) => {
               </div>
               {isBadHeader(header) ? (
                 <span className="text-xs text-danger">
-                  {say('screens.adminArea.customHeadersCard.aNameIsLettersNumbersAndDashes')}
+                  {t('screens.adminArea.customHeadersCard.aNameIsLettersNumbersAndDashes')}
                 </span>
               ) : null}
             </li>

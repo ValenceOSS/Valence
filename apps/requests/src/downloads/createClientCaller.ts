@@ -1,6 +1,6 @@
 import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
 import type { ClientFetch } from '@ValenceRequests/downloads/DownloadClientAdapter';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
 
 type ClientCall = {
@@ -37,11 +37,11 @@ const createClientCaller =
     } catch (error) {
       throw new DownloadClientFailure(
         error instanceof Error && error.name === 'TimeoutError'
-          ? saying('requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds', {
+          ? toMessage('requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds', {
               name,
               waitSeconds: waitSeconds.toString(),
             })
-          : saying('requests.downloads.clientCaller.nameCouldNotBeReachedBecause', {
+          : toMessage('requests.downloads.clientCaller.nameCouldNotBeReachedBecause', {
               name,
               detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
             }),

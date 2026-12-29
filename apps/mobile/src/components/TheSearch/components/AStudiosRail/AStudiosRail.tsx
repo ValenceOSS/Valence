@@ -5,7 +5,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import type { AStudiosRailProps } from './AStudiosRail.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   logo: { height: 46, width: 110 },
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
  * @param onOpen - Told which studio to open.
  */
 const AStudiosRail = ({ studios, onOpen }: AStudiosRailProps) => (
-  <AShelf title={say('screens.requestsPage.studiosRail.studios')}>
+  <AShelf title={t('screens.requestsPage.studiosRail.studios')}>
     {studios.map((studio) => (
       <Button
         key={studio.id}

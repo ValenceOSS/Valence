@@ -11,7 +11,7 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { SESSION_MESSAGE_MAX_LENGTH } from '@ValenceContracts/schemas/SessionMessage';
 import type { SessionMessageDialogProps } from './SessionMessageDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Where an operator types the line a viewer will read.
@@ -48,7 +48,7 @@ const SessionMessageDialog = ({ watcher, isOpen, onSend, onClose }: SessionMessa
 
   return (
     <Dialog
-      label={say('screens.adminArea.sessionMessageDialog.sendAMessage')}
+      label={t('screens.adminArea.sessionMessageDialog.sendAMessage')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -56,22 +56,22 @@ const SessionMessageDialog = ({ watcher, isOpen, onSend, onClose }: SessionMessa
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
+      <DialogHeader close closeLabel={t('common.close')}>
         <DialogTitle>
-          {say('screens.adminArea.sessionMessageDialog.messageWatcher', { watcher })}
+          {t('screens.adminArea.sessionMessageDialog.messageWatcher', { watcher })}
         </DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={say('screens.adminArea.sessionMessageDialog.sendAMessage')}
+        aria-label={t('screens.adminArea.sessionMessageDialog.sendAMessage')}
         noValidate
         className="contents"
         onSubmit={form.submit}
       >
         <DialogContent>
           <Field
-            label={say('screens.adminArea.sessionCard.message')}
-            description={say(
+            label={t('screens.adminArea.sessionCard.message')}
+            description={t(
               'screens.adminArea.sessionMessageDialog.lengthOfSESSIONMESSAGEMAXLENGTH',
               {
                 length: trimmed.length.toString(),
@@ -82,16 +82,16 @@ const SessionMessageDialog = ({ watcher, isOpen, onSend, onClose }: SessionMessa
           >
             <Input
               {...text}
-              placeholder={say('screens.adminArea.sessionMessageDialog.restartingInFiveMinutes')}
+              placeholder={t('screens.adminArea.sessionMessageDialog.restartingInFiveMinutes')}
               autoFocus
             />
           </Field>
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
-            label: say('screens.adminArea.sessionMessageDialog.send'),
+            label: t('screens.adminArea.sessionMessageDialog.send'),
             submit: true,
             loading: form.isSubmitting,
           }}

@@ -1,5 +1,6 @@
 import { Search as SearchIcon } from '@keyline-icons/react/fill';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { useMemo, useState } from 'react';
 import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
@@ -22,7 +23,6 @@ import { successRate, toneOfSuccessRate } from '@ValenceScreens/admin/successRat
 import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { JobKindStats } from '@ValenceContracts/schemas/JobRun';
 import type { JobHealthProps } from './JobHealth.types';
-import { say } from '@ValenceI18n/say';
 
 const DAY_MS = 86_400_000;
 
@@ -41,11 +41,11 @@ const showRate = (rate: number | null) =>
 
 const FILTERS: FilterGroup[] = [
   {
-    name: say('common.status'),
+    name: t('common.status'),
     isSingle: true,
     options: [
-      { id: 'state:failed', label: say('screens.observabilityPage.jobHealth.hasFailed') },
-      { id: 'state:clean', label: say('screens.observabilityPage.jobHealth.neverFailed') },
+      { id: 'state:failed', label: t('screens.observabilityPage.jobHealth.hasFailed') },
+      { id: 'state:clean', label: t('screens.observabilityPage.jobHealth.neverFailed') },
     ],
   },
 ];
@@ -74,7 +74,10 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
   const [typed, setTyped] = useState('');
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const labels = useMemo(
-    () => new Map(definitions.map((definition) => [definition.kind, sayAgain(definition.label)])),
+    () =>
+      new Map(
+        definitions.map((definition) => [definition.kind, translateMessage(definition.label)]),
+      ),
     [definitions],
   );
 
@@ -103,7 +106,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
     () => [
       {
         id: 'kind',
-        header: say('common.job'),
+        header: t('common.job'),
         accessorFn: (kind) => describeJobKind(kind.kind, labels),
         cell: ({ row }) => (
           <span className="text-text" title={row.original.kind}>
@@ -113,7 +116,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
       },
       {
         id: 'rate',
-        header: say('screens.observabilityPage.jobHealth.finishedWell'),
+        header: t('screens.observabilityPage.jobHealth.finishedWell'),
         accessorFn: (kind) => successRate(kind.completed, kind.failed) ?? -1,
         cell: ({ row }) => {
           const rate = successRate(row.original.completed, row.original.failed);
@@ -128,7 +131,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
       {
         id: 'runs',
         meta: { hidesOnPhones: true },
-        header: say('screens.observabilityPage.jobHealth.runs'),
+        header: t('screens.observabilityPage.jobHealth.runs'),
         accessorFn: (kind) => kind.runs,
         cell: ({ row }) => (
           <span className="tabular-nums text-muted">
@@ -145,7 +148,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
       },
       {
         id: 'failed',
-        header: say('common.failed'),
+        header: t('common.failed'),
         accessorFn: (kind) => kind.failed,
         cell: ({ row }) => (
           <span
@@ -160,7 +163,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
       {
         id: 'median',
         meta: { hidesOnPhones: true },
-        header: say('screens.observabilityPage.jobHealth.typicalRun'),
+        header: t('screens.observabilityPage.jobHealth.typicalRun'),
         accessorFn: (kind) => kind.medianMs ?? -1,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
@@ -171,7 +174,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
       {
         id: 'slowest',
         meta: { hidesOnPhones: true },
-        header: say('screens.observabilityPage.jobHealth.slowestRun'),
+        header: t('screens.observabilityPage.jobHealth.slowestRun'),
         accessorFn: (kind) => kind.slowestMs ?? -1,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
@@ -181,7 +184,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
       },
       {
         id: 'last',
-        header: say('screens.observabilityPage.jobHealth.lastRun'),
+        header: t('screens.observabilityPage.jobHealth.lastRun'),
         accessorFn: (kind) => kind.lastAtMs ?? 0,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
@@ -203,8 +206,8 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
             size="sm"
             icon={SearchIcon}
             type="search"
-            aria-label={say('screens.observabilityPage.jobHealth.findAKindOfJob')}
-            placeholder={say('screens.observabilityPage.jobHealth.searchByJob')}
+            aria-label={t('screens.observabilityPage.jobHealth.findAKindOfJob')}
+            placeholder={t('screens.observabilityPage.jobHealth.searchByJob')}
             value={typed}
             onValueChange={setTyped}
           />
@@ -213,7 +216,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
         <FilterSplit
           size="sm"
           scope={timeRangeChoice(search, onSearchChange)}
-          label={say('screens.observabilityPage.jobHealth.filterTheKinds')}
+          label={t('screens.observabilityPage.jobHealth.filterTheKinds')}
           groups={FILTERS}
           selected={chosen}
           onChange={setChosen}
@@ -226,7 +229,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
           failed={totals.failed}
           stopped={Math.max(0, totals.runs - totals.completed - totals.failed)}
           extra={{
-            label: say('screens.observabilityPage.jobHealth.slowestRun'),
+            label: t('screens.observabilityPage.jobHealth.slowestRun'),
             value: totals.slowest === 0 ? '—' : <ElapsedTime ms={totals.slowest} />,
           }}
         />
@@ -234,7 +237,7 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
 
       <DataTable
         className="m-0 in-[.valence-card-face]:-mx-4 in-[.valence-card-face]:-mb-4"
-        label={say('screens.observabilityPage.jobHealth.howEachKindOfJobHas')}
+        label={t('screens.observabilityPage.jobHealth.howEachKindOfJobHas')}
         columns={columns}
         rows={shown}
         getRowId={(kind) => kind.kind}
@@ -246,8 +249,8 @@ const JobHealth = ({ definitions, search, onSearchChange }: JobHealthProps) => {
         pageSize={12}
         empty={
           asked.isPending
-            ? say('screens.observabilityPage.jobHealth.readingHowTheJobsHaveGone')
-            : say('screens.observabilityPage.jobHealth.noJobHasRunInThis')
+            ? t('screens.observabilityPage.jobHealth.readingHowTheJobsHaveGone')
+            : t('screens.observabilityPage.jobHealth.noJobHasRunInThis')
         }
       />
     </div>

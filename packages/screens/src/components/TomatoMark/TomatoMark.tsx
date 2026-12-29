@@ -3,7 +3,7 @@ import fresh from '@ValenceRatings/rotten-tomatoes-fresh.png';
 import rotten from '@ValenceRatings/rotten-tomatoes-rotten.png';
 import { isFreshTomato } from '@ValenceCore/functions/isFreshTomato';
 import type { TomatoMarkProps } from './TomatoMark.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The mark Rotten Tomatoes shows beside a critics' score: a tomato where the critics were mostly
@@ -20,8 +20,8 @@ const TomatoMark = ({ score, className }: TomatoMarkProps) => {
       src={isFresh ? fresh : rotten}
       alt={
         isFresh
-          ? say('ui.tomatoMark.freshOnRottenTomatoes')
-          : say('ui.tomatoMark.rottenOnRottenTomatoes')
+          ? t('ui.tomatoMark.freshOnRottenTomatoes')
+          : t('ui.tomatoMark.rottenOnRottenTomatoes')
       }
       draggable={false}
       className={cn('size-4 shrink-0 select-none object-contain', className)}

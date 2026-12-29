@@ -1,4 +1,5 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { notify } from '@ValenceUI/notify';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
@@ -39,19 +40,18 @@ import type { IndexerCategory, IndexerTest } from '@ValenceContracts/schemas/Ind
 import type { IndexerForm } from './readIndexerForm';
 import type { IndexerDialogProps } from './IndexerDialog.types';
 import type { TryVerdict } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types';
-import { say } from '@ValenceI18n/say';
 
 const KEEPING: readonly { id: IndexerForm['removesWhenDone']; label: string }[] = [
-  { id: 'tracker', label: say('screens.adminArea.indexerDialog.followTheTracker') },
-  { id: 'always', label: say('screens.adminArea.indexerDialog.alwaysDelete') },
-  { id: 'never', label: say('screens.adminArea.indexerDialog.neverDelete') },
+  { id: 'tracker', label: t('screens.adminArea.indexerDialog.followTheTracker') },
+  { id: 'always', label: t('screens.adminArea.indexerDialog.alwaysDelete') },
+  { id: 'never', label: t('screens.adminArea.indexerDialog.neverDelete') },
 ];
 
 const KINDS = [
-  { id: 'torznab', label: say('common.torznab') },
-  { id: 'newznab', label: say('common.newznab') },
-  { id: 'opds', label: say('screens.adminArea.indexerDialog.oPDS') },
-  { id: 'annas', label: say('screens.adminArea.indexerDialog.annasArchive') },
+  { id: 'torznab', label: t('common.torznab') },
+  { id: 'newznab', label: t('common.newznab') },
+  { id: 'opds', label: t('screens.adminArea.indexerDialog.oPDS') },
+  { id: 'annas', label: t('screens.adminArea.indexerDialog.annasArchive') },
 ] as const;
 
 const TABS = ['site', 'searching', 'downloads'] as const;
@@ -140,13 +140,13 @@ const IndexerDialog = ({
       : changeIndexer(indexer.id, apiKey === '' ? rest : draft));
 
     if (value === null) {
-      return refusal?.message ?? say('common.thatCouldNotBeSaved');
+      return refusal?.message ?? t('common.thatCouldNotBeSaved');
     }
 
     notify.worked(
       indexer === null
-        ? say('common.addedName', { name: value.name })
-        : say('common.savedName', { name: value.name }),
+        ? t('common.addedName', { name: value.name })
+        : t('common.savedName', { name: value.name }),
     );
     onSaved(value);
     onClose();
@@ -236,7 +236,7 @@ const IndexerDialog = ({
 
         if (value === null) {
           setVerdict('failing');
-          setProblem(refusal?.message ?? say('common.itCouldNotBeTried'));
+          setProblem(refusal?.message ?? t('common.itCouldNotBeTried'));
 
           return;
         }
@@ -249,7 +249,9 @@ const IndexerDialog = ({
 
         setVerdict(value.isWorking ? 'working' : 'failing');
         setProblem(
-          value.isWorking ? null : (sayAgainIfAny(value.problem) ?? say('common.itDidNotAnswer')),
+          value.isWorking
+            ? null
+            : (translateMessageIfAny(value.problem) ?? t('common.itDidNotAnswer')),
         );
         form.update('settings', (settings) => ({ ...settings, CAPTCHA: '' }));
       })
@@ -262,17 +264,17 @@ const IndexerDialog = ({
 
   const title =
     indexer !== null
-      ? say('common.editName', { name: indexer.name })
+      ? t('common.editName', { name: indexer.name })
       : start?.kind === 'cardigann'
-        ? say('screens.adminArea.indexerDialog.addName', { name: start.name })
-        : say('common.addAnIndexer');
+        ? t('screens.adminArea.indexerDialog.addName', { name: start.name })
+        : t('common.addAnIndexer');
 
   const isChanged = JSON.stringify(values) !== JSON.stringify(formFor(indexer, start));
 
   const enabledRow = (
-    <SettingRow title={say('common.enabled')}>
+    <SettingRow title={t('common.enabled')}>
       <Switch
-        label={say('common.enabled')}
+        label={t('common.enabled')}
         isLabelHidden
         isOn={values.isEnabled}
         onToggle={() => {
@@ -283,14 +285,14 @@ const IndexerDialog = ({
   );
 
   const nameRow = (
-    <SettingRow title={say('common.name')}>
+    <SettingRow title={t('common.name')}>
       <TextField
-        label={say('common.name')}
+        label={t('common.name')}
         isLabelHidden
         size="sm"
         className="w-56"
         {...field('name')}
-        placeholder={say('screens.adminArea.indexerDialog.myIndexer')}
+        placeholder={t('screens.adminArea.indexerDialog.myIndexer')}
         required
       />
     </SettingRow>
@@ -314,26 +316,26 @@ const IndexerDialog = ({
           detail={
             isSite
               ? (definition?.description ??
-                say('screens.adminArea.indexerDialog.readingWhatThisSiteNeeds2'))
-              : say('screens.adminArea.indexerDialog.anyTorznabOrNewznabIndexerA')
+                t('screens.adminArea.indexerDialog.readingWhatThisSiteNeeds2'))
+              : t('screens.adminArea.indexerDialog.anyTorznabOrNewznabIndexerA')
           }
           icon={<IconTile of={isSite ? GlobeIcon : PlugIcon} colour={null} />}
           below={
             <TabRow
               tone="underlined"
               size="sm"
-              label={say('common.whatToChange')}
+              label={t('common.whatToChange')}
               groups={[
                 {
                   items: [
                     {
                       id: 'site',
-                      label: isSite ? say('common.site') : say('common.connection'),
+                      label: isSite ? t('common.site') : t('common.connection'),
                     },
-                    { id: 'searching', label: say('common.searching') },
+                    { id: 'searching', label: t('common.searching') },
                     {
                       id: 'downloads',
-                      label: say('screens.adminArea.indexerDialog.afterDownloading'),
+                      label: t('screens.adminArea.indexerDialog.afterDownloading'),
                     },
                   ],
                 },
@@ -343,13 +345,7 @@ const IndexerDialog = ({
             />
           }
         >
-          <Button
-            isIconOnly
-            variant="ghost"
-            size="sm"
-            label={say('common.close')}
-            onClick={onClose}
-          >
+          <Button isIconOnly variant="ghost" size="sm" label={t('common.close')} onClick={onClose}>
             <Icon of={XIcon} size={16} />
           </Button>
         </DialogTitle>
@@ -378,7 +374,7 @@ const IndexerDialog = ({
                           </SettingList>
                           <Spinner
                             isCentered
-                            label={say('screens.adminArea.indexerDialog.readingWhatThisSiteNeeds')}
+                            label={t('screens.adminArea.indexerDialog.readingWhatThisSiteNeeds')}
                             size="sm"
                           />
                         </>
@@ -389,7 +385,7 @@ const IndexerDialog = ({
                             {nameRow}
                           </SettingList>
                           <p role="alert" className="text-sm text-danger">
-                            {say('screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger')}
+                            {t('screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger')}
                           </p>
                         </>
                       ) : (
@@ -402,18 +398,18 @@ const IndexerDialog = ({
                           {enabledRow}
                           {nameRow}
                           <SettingRow
-                            title={say('common.address')}
+                            title={t('common.address')}
                             info={
                               <SettingInfo
-                                name={say('common.address')}
-                                detail={say(
+                                name={t('common.address')}
+                                detail={t(
                                   'screens.adminArea.indexerDialog.whichOfTheSitesAddressesTo',
                                 )}
                               />
                             }
                           >
                             <SettingChoice
-                              label={say('common.address')}
+                              label={t('common.address')}
                               options={links.map((link) => ({ id: link, label: link }))}
                               selectedId={url}
                               onSelect={(next) => {
@@ -429,18 +425,18 @@ const IndexerDialog = ({
                           {enabledRow}
                           {nameRow}
                           <SettingRow
-                            title={say('common.kind')}
+                            title={t('common.kind')}
                             info={
                               <SettingInfo
-                                name={say('common.kind')}
-                                detail={say(
+                                name={t('common.kind')}
+                                detail={t(
                                   'screens.adminArea.indexerDialog.torznabForTorrentsNewznabForUsenet',
                                 )}
                               />
                             }
                           >
                             <SettingChoice
-                              label={say('common.kind')}
+                              label={t('common.kind')}
                               options={KINDS}
                               selectedId={values.kind}
                               onSelect={(next) => {
@@ -455,7 +451,7 @@ const IndexerDialog = ({
                         </SettingList>
 
                         <TextField
-                          label={say('common.address')}
+                          label={t('common.address')}
                           type="url"
                           value={values.url}
                           onValueChange={(next) => {
@@ -470,10 +466,10 @@ const IndexerDialog = ({
                           }
                           description={
                             values.kind === 'opds'
-                              ? say('screens.adminArea.indexerDialog.theCataloguesOPDSFeed')
+                              ? t('screens.adminArea.indexerDialog.theCataloguesOPDSFeed')
                               : values.kind === 'annas'
-                                ? say('screens.adminArea.indexerDialog.theAddressOfAnAnnasArchive')
-                                : say('screens.adminArea.indexerDialog.theIndexersSiteOrTheTorznab')
+                                ? t('screens.adminArea.indexerDialog.theAddressOfAnAnnasArchive')
+                                : t('screens.adminArea.indexerDialog.theIndexersSiteOrTheTorznab')
                           }
                           required
                         />
@@ -482,19 +478,17 @@ const IndexerDialog = ({
                           <TextField
                             label={
                               values.kind === 'annas'
-                                ? say('screens.adminArea.indexerDialog.accountKey')
-                                : say('common.aPIKey')
+                                ? t('screens.adminArea.indexerDialog.accountKey')
+                                : t('common.aPIKey')
                             }
                             type="password"
                             {...field('apiKey')}
                             description={
                               indexer?.hasApiKey === true
-                                ? say('screens.adminArea.indexerDialog.aKeyIsKeptTypeA')
+                                ? t('screens.adminArea.indexerDialog.aKeyIsKeptTypeA')
                                 : values.kind === 'annas'
-                                  ? say('screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas')
-                                  : say(
-                                      'screens.adminArea.indexerDialog.leaveThisEmptyForAnIndexer',
-                                    )
+                                  ? t('screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas')
+                                  : t('screens.adminArea.indexerDialog.leaveThisEmptyForAnIndexer')
                             }
                             autoComplete="off"
                           />
@@ -505,19 +499,19 @@ const IndexerDialog = ({
 
                   {tab === 'site' && tried?.captcha !== null && tried?.captcha !== undefined ? (
                     <FormField
-                      label={say('screens.adminArea.indexerDialog.captcha')}
-                      description={say(
+                      label={t('screens.adminArea.indexerDialog.captcha')}
+                      description={t(
                         'screens.adminArea.indexerDialog.typeTheCharactersInThePicture',
                       )}
                     >
                       <div className="flex flex-col items-start gap-2">
                         <img
                           src={tried.captcha.image}
-                          alt={say('screens.adminArea.indexerDialog.theCharactersToType')}
+                          alt={t('screens.adminArea.indexerDialog.theCharactersToType')}
                           className="rounded border border-[var(--surface-line)]"
                         />
                         <TextField
-                          label={say('screens.adminArea.indexerDialog.charactersInThePicture')}
+                          label={t('screens.adminArea.indexerDialog.charactersInThePicture')}
                           isLabelHidden
                           value={
                             typeof values.settings['CAPTCHA'] === 'string'
@@ -537,16 +531,16 @@ const IndexerDialog = ({
                     <>
                       <SettingList>
                         <SettingRow
-                          title={say('common.priority')}
+                          title={t('common.priority')}
                           info={
                             <SettingInfo
-                              name={say('common.priority')}
-                              detail={say('screens.adminArea.indexerDialog.n1IsSearchedFirst')}
+                              name={t('common.priority')}
+                              detail={t('screens.adminArea.indexerDialog.n1IsSearchedFirst')}
                             />
                           }
                         >
                           <TextField
-                            label={say('common.priority')}
+                            label={t('common.priority')}
                             isLabelHidden
                             size="sm"
                             className="w-28"
@@ -557,16 +551,16 @@ const IndexerDialog = ({
                           />
                         </SettingRow>
                         <SettingRow
-                          title={say('screens.adminArea.indexerDialog.searchesPerMinute')}
+                          title={t('screens.adminArea.indexerDialog.searchesPerMinute')}
                           info={
                             <SettingInfo
-                              name={say('screens.adminArea.indexerDialog.searchesPerMinute')}
-                              detail={say('screens.adminArea.indexerDialog.leaveEmptyForNoLimit')}
+                              name={t('screens.adminArea.indexerDialog.searchesPerMinute')}
+                              detail={t('screens.adminArea.indexerDialog.leaveEmptyForNoLimit')}
                             />
                           }
                         >
                           <TextField
-                            label={say('screens.adminArea.indexerDialog.searchesPerMinute')}
+                            label={t('screens.adminArea.indexerDialog.searchesPerMinute')}
                             isLabelHidden
                             size="sm"
                             className="w-28"
@@ -574,20 +568,20 @@ const IndexerDialog = ({
                             min={1}
                             max={600}
                             {...field('requestsPerMinute')}
-                            placeholder={say('common.noLimit')}
+                            placeholder={t('common.noLimit')}
                           />
                         </SettingRow>
                         <SettingRow
-                          title={say('screens.adminArea.indexerDialog.timeoutSeconds')}
+                          title={t('screens.adminArea.indexerDialog.timeoutSeconds')}
                           info={
                             <SettingInfo
-                              name={say('screens.adminArea.indexerDialog.timeoutSeconds')}
-                              detail={say('screens.adminArea.indexerDialog.howLongToWaitForAn')}
+                              name={t('screens.adminArea.indexerDialog.timeoutSeconds')}
+                              detail={t('screens.adminArea.indexerDialog.howLongToWaitForAn')}
                             />
                           }
                         >
                           <TextField
-                            label={say('screens.adminArea.indexerDialog.timeoutSeconds')}
+                            label={t('screens.adminArea.indexerDialog.timeoutSeconds')}
                             isLabelHidden
                             size="sm"
                             className="w-28"
@@ -611,11 +605,11 @@ const IndexerDialog = ({
                         {asking.length === 0 ? null : (
                           <div className="flex flex-col">
                             <SettingRow
-                              title={say('common.usedFor')}
+                              title={t('common.usedFor')}
                               info={
                                 <SettingInfo
-                                  name={say('common.usedFor')}
-                                  detail={say(
+                                  name={t('common.usedFor')}
+                                  detail={t(
                                     'screens.adminArea.indexerDialog.searchItOnlyForWhatIsAsked',
                                   )}
                                 />
@@ -623,8 +617,8 @@ const IndexerDialog = ({
                             >
                               <span className="text-sm text-text-muted tabular-nums">
                                 {values.libraryIds.length === 0
-                                  ? say('common.everyLibrary2')
-                                  : say('common.doneOfTotal', {
+                                  ? t('common.everyLibrary2')
+                                  : t('common.doneOfTotal', {
                                       done: values.libraryIds.length.toString(),
                                       total: asking.length.toString(),
                                     })}
@@ -647,18 +641,18 @@ const IndexerDialog = ({
                   {tab === 'downloads' ? (
                     <SettingList>
                       <SettingRow
-                        title={say('screens.adminArea.indexerDialog.whenADownloadIsDone')}
+                        title={t('screens.adminArea.indexerDialog.whenADownloadIsDone')}
                         info={
                           <SettingInfo
-                            name={say('screens.adminArea.indexerDialog.whenADownloadIsDone')}
-                            detail={say(
+                            name={t('screens.adminArea.indexerDialog.whenADownloadIsDone')}
+                            detail={t(
                               'screens.adminArea.indexerDialog.publicTrackersDefaultToDeletingThe',
                             )}
                           />
                         }
                       >
                         <SettingChoice
-                          label={say('screens.adminArea.indexerDialog.whenADownloadIsDone')}
+                          label={t('screens.adminArea.indexerDialog.whenADownloadIsDone')}
                           options={KEEPING}
                           selectedId={values.removesWhenDone}
                           onSelect={(next) => {
@@ -674,51 +668,47 @@ const IndexerDialog = ({
                       {values.removesWhenDone === 'never' ? null : (
                         <>
                           <SettingRow
-                            title={say('screens.adminArea.indexerDialog.seedTimeSeconds')}
+                            title={t('screens.adminArea.indexerDialog.seedTimeSeconds')}
                             info={
                               <SettingInfo
-                                name={say('screens.adminArea.indexerDialog.seedTimeSeconds')}
-                                detail={say(
+                                name={t('screens.adminArea.indexerDialog.seedTimeSeconds')}
+                                detail={t(
                                   'screens.adminArea.indexerDialog.keepsSeedingUntilThisOrThe',
                                 )}
                               />
                             }
                           >
                             <TextField
-                              label={say('screens.adminArea.indexerDialog.seedTimeSeconds')}
+                              label={t('screens.adminArea.indexerDialog.seedTimeSeconds')}
                               isLabelHidden
                               size="sm"
                               className="w-56"
                               type="number"
                               min={0}
                               {...field('seedSeconds')}
-                              placeholder={say(
-                                'screens.adminArea.indexerDialog.whatTheTrackerAsks',
-                              )}
+                              placeholder={t('screens.adminArea.indexerDialog.whatTheTrackerAsks')}
                             />
                           </SettingRow>
                           <SettingRow
-                            title={say('screens.adminArea.indexerDialog.seedRatio')}
+                            title={t('screens.adminArea.indexerDialog.seedRatio')}
                             info={
                               <SettingInfo
-                                name={say('screens.adminArea.indexerDialog.seedRatio')}
-                                detail={say(
+                                name={t('screens.adminArea.indexerDialog.seedRatio')}
+                                detail={t(
                                   'screens.adminArea.indexerDialog.keepsSeedingUntilThisOrThe',
                                 )}
                               />
                             }
                           >
                             <TextField
-                              label={say('screens.adminArea.indexerDialog.seedRatio')}
+                              label={t('screens.adminArea.indexerDialog.seedRatio')}
                               isLabelHidden
                               size="sm"
                               className="w-56"
                               type="number"
                               min={0}
                               {...field('seedRatio')}
-                              placeholder={say(
-                                'screens.adminArea.indexerDialog.whatTheTrackerAsks',
-                              )}
+                              placeholder={t('screens.adminArea.indexerDialog.whatTheTrackerAsks')}
                             />
                           </SettingRow>
                         </>
@@ -732,8 +722,8 @@ const IndexerDialog = ({
             <p role="status" className="sr-only">
               {verdict === 'working' && tried !== null
                 ? (tried.capabilities?.modes ?? []).length === 0
-                  ? say('screens.adminArea.indexerDialog.itAnsweredAndCanSearchByWords')
-                  : say('screens.adminArea.indexerDialog.itAnsweredAndCanSearchValue', {
+                  ? t('screens.adminArea.indexerDialog.itAnsweredAndCanSearchByWords')
+                  : t('screens.adminArea.indexerDialog.itAnsweredAndCanSearchValue', {
                       value: (tried.capabilities?.modes ?? []).map((one) => one.mode).join(', '),
                     })
                 : ''}
@@ -744,12 +734,12 @@ const IndexerDialog = ({
             note={problem ?? form.problem}
             {...(onBack === undefined
               ? {}
-              : { dismiss: { label: say('common.back'), onChoose: onBack } })}
+              : { dismiss: { label: t('common.back'), onChoose: onBack } })}
             confirm={{
               label:
                 indexer === null
-                  ? say('screens.adminArea.indexerDialog.addIndexer')
-                  : say('common.save'),
+                  ? t('screens.adminArea.indexerDialog.addIndexer')
+                  : t('common.save'),
               isSubmit: true,
               isLoading: form.isSubmitting,
               isDisabled:

@@ -12,7 +12,7 @@ import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useMayRequest } from '@ValenceClient/requests/useMayRequest';
 import type { NotificationEvent } from '@ValenceContracts/schemas/Notification';
 import type { NotificationKindsProps } from './NotificationKinds.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const KINDS: readonly {
   event: NotificationEvent;
@@ -23,45 +23,45 @@ const KINDS: readonly {
 }[] = [
   {
     event: 'media.added',
-    title: say('screens.accountArea.notificationKinds.newInTheLibrary'),
-    detail: say('screens.accountArea.notificationKinds.newInTheLibraryDetail'),
+    title: t('screens.accountArea.notificationKinds.newInTheLibrary'),
+    detail: t('screens.accountArea.notificationKinds.newInTheLibraryDetail'),
   },
   {
     event: 'requests.available',
-    title: say('screens.accountArea.notificationKinds.requestsReady'),
-    detail: say('screens.accountArea.notificationKinds.requestsReadyDetail'),
+    title: t('screens.accountArea.notificationKinds.requestsReady'),
+    detail: t('screens.accountArea.notificationKinds.requestsReadyDetail'),
     isForAsking: true,
   },
   {
     event: 'requests.albumsFound',
-    title: say('screens.accountArea.notificationKinds.albumsFound'),
-    detail: say('screens.accountArea.notificationKinds.albumsFoundDetail'),
+    title: t('screens.accountArea.notificationKinds.albumsFound'),
+    detail: t('screens.accountArea.notificationKinds.albumsFoundDetail'),
     isForAsking: true,
   },
   {
     event: 'downloads.ready',
-    title: say('screens.accountArea.notificationKinds.downloadsReady'),
-    detail: say('screens.accountArea.notificationKinds.downloadsReadyDetail'),
+    title: t('screens.accountArea.notificationKinds.downloadsReady'),
+    detail: t('screens.accountArea.notificationKinds.downloadsReadyDetail'),
   },
   {
     event: 'party.invited',
-    title: say('screens.accountArea.notificationKinds.watchPartyInvites'),
-    detail: say('screens.accountArea.notificationKinds.watchPartyInvitesDetail'),
+    title: t('screens.accountArea.notificationKinds.watchPartyInvites'),
+    detail: t('screens.accountArea.notificationKinds.watchPartyInvitesDetail'),
   },
   {
     event: 'sharing.withdrawn',
-    title: say('screens.accountArea.notificationKinds.shareLinksRevoked'),
-    detail: say('screens.accountArea.notificationKinds.shareLinksRevokedDetail'),
+    title: t('screens.accountArea.notificationKinds.shareLinksRevoked'),
+    detail: t('screens.accountArea.notificationKinds.shareLinksRevokedDetail'),
   },
   {
     event: 'plugins.message',
-    title: say('screens.accountArea.notificationKinds.fromPlugins'),
-    detail: say('screens.accountArea.notificationKinds.fromPluginsDetail'),
+    title: t('screens.accountArea.notificationKinds.fromPlugins'),
+    detail: t('screens.accountArea.notificationKinds.fromPluginsDetail'),
   },
   {
     event: 'profiles.pinLocked',
-    title: say('screens.accountArea.notificationKinds.wrongPins'),
-    detail: say('screens.accountArea.notificationKinds.wrongPinsDetail'),
+    title: t('screens.accountArea.notificationKinds.wrongPins'),
+    detail: t('screens.accountArea.notificationKinds.wrongPinsDetail'),
     isForTheOwner: true,
   },
 ];
@@ -116,15 +116,15 @@ const NotificationKinds = ({ isDimmed = false }: NotificationKindsProps) => {
         });
       }
 
-      failed(say('screens.accountArea.notificationKinds.couldNotSave'));
+      failed(t('screens.accountArea.notificationKinds.couldNotSave'));
     });
   };
 
   return (
-    <Card title={say('screens.accountArea.notificationKinds.whatYouAreToldAbout')}>
+    <Card title={t('screens.accountArea.notificationKinds.whatYouAreToldAbout')}>
       {settings.isError ? (
         <ErrorState
-          title={say('common.thatCouldNotBeRead')}
+          title={t('common.thatCouldNotBeRead')}
           onTryAgain={() => {
             void settings.refetch();
           }}
@@ -132,7 +132,7 @@ const NotificationKinds = ({ isDimmed = false }: NotificationKindsProps) => {
       ) : settings.data === undefined ? (
         <Spinner
           center="area"
-          label={say('screens.accountArea.notificationKinds.whatYouAreToldAbout')}
+          label={t('screens.accountArea.notificationKinds.whatYouAreToldAbout')}
           size="sm"
         />
       ) : (

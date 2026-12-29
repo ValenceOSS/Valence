@@ -1,7 +1,7 @@
 import { RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
 import type { CatalogueAlbum, ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type ReleaseGroup<Album extends CatalogueAlbum = CatalogueAlbum> = {
   id: string;
@@ -37,7 +37,7 @@ const groupReleases = <Album extends CatalogueAlbum>(
       title: RELEASE_TYPE_NAMES[type].label,
       of: type,
     })),
-    { id: OTHER, title: say('screens.requests.groupReleases.otherReleases'), of: null },
+    { id: OTHER, title: t('screens.requests.groupReleases.otherReleases'), of: null },
   ];
 
   return named

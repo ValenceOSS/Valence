@@ -7,7 +7,8 @@ import { stopPlayingOn } from '@ValenceServer/presence/stopPlayingOn';
 import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
 import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
 import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { t } from '@ValenceI18n/t';
 import { readLinkedAddress } from '@ValenceServer/linking/catalogue/readLinkedAddress';
 import { findSayingWhy } from '@ValenceServer/sources/findSayingWhy';
 import { registerSubtitleFindingRoutes } from '@ValenceServer/subtitles/finding/registerSubtitleFindingRoutes';
@@ -68,7 +69,6 @@ import { refuse } from '@ValenceI18n/refuse';
 import { readOrigin } from '@ValenceCore/network/readOrigin';
 import { LogQuerySchema } from '@ValenceContracts/schemas/Log';
 import { PLAYBACK_STOPPED_IN_THE_LOG } from '@ValenceContracts/constants/PLAYBACK_STOPPED_IN_THE_LOG';
-import { say } from '@ValenceI18n/say';
 import { orderDevices } from '@ValenceContracts/functions/orderDevices';
 
 const DAY_MS = 86_400_000;
@@ -650,7 +650,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           deviceLabel: entry.deviceLabel,
           device:
             entry.identity === null
-              ? sayVerbatim(entry.deviceLabel)
+              ? verbatimMessage(entry.deviceLabel)
               : nameTheDevice(entry.identity, entry.renamed),
           client: entry.identity === null ? null : nameTheClient(entry.identity),
           identity: entry.identity,
@@ -726,7 +726,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       return context.body(null, 204);
     }
 
-    if (!presence.stop(clientId, say('server.admin.thisStreamWasStoppedByAn'))) {
+    if (!presence.stop(clientId, t('server.admin.thisStreamWasStoppedByAn'))) {
       return context.json(refuse('error.admin.thatTabIsNotOpen'), 404);
     }
 
@@ -748,7 +748,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (
-      !presence.pause(clientId, say('server.admin.thisStreamWasPausedByAn')) &&
+      !presence.pause(clientId, t('server.admin.thisStreamWasPausedByAn')) &&
       music?.devices.order(clientId, { kind: 'pause' }) !== true &&
       bookDevices?.order(clientId, 'pause') !== true
     ) {

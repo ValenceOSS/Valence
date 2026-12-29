@@ -1,6 +1,6 @@
 import { Alert } from 'react-native';
 import { askOnScreen } from '@ValenceTv/navigation/prompts';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { answerAlertsOnScreen as onTheTelevision } from '@ValenceTv/platform/answerAlertsOnScreen';
 
 /**
@@ -18,9 +18,9 @@ const answerAlertsOnScreen: typeof onTheTelevision = () => {
       ...(message === undefined ? {} : { message }),
       buttons:
         buttons === undefined || buttons.length === 0
-          ? [{ text: say('tv.prompt.ok'), style: 'cancel' }]
+          ? [{ text: t('tv.prompt.ok'), style: 'cancel' }]
           : buttons.map((button) => ({
-              text: button.text ?? say('tv.prompt.ok'),
+              text: button.text ?? t('tv.prompt.ok'),
               ...(button.style === undefined ? {} : { style: button.style }),
               ...(button.onPress === undefined
                 ? {}

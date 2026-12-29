@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { say } from '@ValenceI18n/say';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
+import { t } from '@ValenceI18n/t';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
 import { aStillPlatform } from '@ValenceClient/platform/aStillPlatform';
 import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
 import { fetchTheWords } from './fetchTheWords';
@@ -13,7 +13,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  speakLanguage('en');
+  switchLanguage('en');
   forgetPlatform();
   vi.unstubAllGlobals();
 });
@@ -32,7 +32,7 @@ describe('fetchTheWords', () => {
     vi.stubGlobal('fetch', aServerWith({ 'common.cancel': 'Abbrechen' }));
 
     expect(await fetchTheWords('de', 1000)).toBe(true);
-    expect(say('common.cancel')).toBe('Abbrechen');
+    expect(t('common.cancel')).toBe('Abbrechen');
     expect(readKeptWords()?.language).toBe('de');
   });
 
@@ -56,6 +56,6 @@ describe('fetchTheWords', () => {
     expect(await fetchTheWords('en')).toBe(false);
     expect(server).not.toHaveBeenCalled();
     expect(await fetchTheWords('de')).toBe(false);
-    expect(say('common.cancel')).toBe('Cancel');
+    expect(t('common.cancel')).toBe('Cancel');
   });
 });

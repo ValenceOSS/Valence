@@ -15,10 +15,10 @@ import { askersOf } from '@ValenceContracts/functions/askersOf';
 import { OnItsWayCard } from './components/OnItsWayCard/OnItsWayCard';
 import { SeeAllButton } from '@ValenceScreens/components/RequestsPage/components/SeeAllButton/SeeAllButton';
 import type { OnItsWayShelfProps } from './OnItsWayShelf.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import { sayingCount } from '@ValenceI18n/sayingCount';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 const ARRIVED = new Set(['filed', 'available', 'refused']);
 
@@ -73,12 +73,12 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
           })}
         </AvatarGroup>
         <span className="truncate">
-          {say('common.askedByName', {
-            name: sayAgain(
-              sayingAll(
+          {t('common.askedByName', {
+            name: translateMessage(
+              toListMessage(
                 rest.length === 0
                   ? [first ?? '']
-                  : [first ?? '', sayingCount('common.count.others', rest.length)],
+                  : [first ?? '', toMessage('common.count.others', { count: rest.length })],
               ),
             ),
           })}
@@ -92,7 +92,7 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
   }
 
   return (
-    <Rail title={say('common.requested')} cards="wide" action={<SeeAllButton onOpen={onOpenAll} />}>
+    <Rail title={t('common.requested')} cards="wide" action={<SeeAllButton onOpen={onOpenAll} />}>
       {coming.map((request) => (
         <OnItsWayCard
           key={request.id}

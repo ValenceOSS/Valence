@@ -10,7 +10,7 @@ import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
 import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { MoreTimeProps } from './MoreTime.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const MOST_HOURS = 12;
@@ -33,7 +33,7 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
 
   return (
     <View style={styles.form}>
-      <Text style={styles.note}>{say('screens.screenTime.theOwnerCanGiveMoreTime')}</Text>
+      <Text style={styles.note}>{t('screens.screenTime.theOwnerCanGiveMoreTime')}</Text>
 
       <View style={styles.choices}>
         {giving.choices.map((each) => (
@@ -51,7 +51,7 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
         ))}
         <View style={styles.choice}>
           <Button
-            label={say('screens.adminArea.addLibraryDialog.custom')}
+            label={t('screens.adminArea.addLibraryDialog.custom')}
             variant={isCustom ? 'primary' : 'soft'}
             isWide
             onPress={() => {
@@ -65,7 +65,7 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
         <View style={styles.stepper}>
           <View style={styles.step}>
             <Button
-              label={say('phone.theScreenTime.fiveMinutesLess')}
+              label={t('phone.theScreenTime.fiveMinutesLess')}
               icon={Minus}
               isIconOnly
               variant="soft"
@@ -77,7 +77,7 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
           <Text style={styles.length}>{hoursInWords(giving.minutes / 60)}</Text>
           <View style={styles.step}>
             <Button
-              label={say('phone.theScreenTime.fiveMinutesMore')}
+              label={t('phone.theScreenTime.fiveMinutesMore')}
               icon={Plus}
               isIconOnly
               variant="soft"
@@ -89,7 +89,7 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
         </View>
       ) : null}
 
-      <Text style={styles.note}>{say('screens.screenTime.ownersPin')}</Text>
+      <Text style={styles.note}>{t('screens.screenTime.ownersPin')}</Text>
 
       <PinPad
         value={giving.pin}
@@ -106,7 +106,7 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
       {giving.problem === null ? null : <Text style={styles.problem}>{giving.problem}</Text>}
 
       <View style={styles.ways}>
-        <Button label={say('common.cancel')} variant="soft" isWide onPress={onCancel} />
+        <Button label={t('common.cancel')} variant="soft" isWide onPress={onCancel} />
       </View>
     </View>
   );

@@ -8,7 +8,7 @@ import {
   preTranscodeRefusal,
   reencodeRequest,
 } from '#dialect/Schema';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import {
   DEFAULT_PRE_TRANSCODE_TARGET,
   PRE_TRANSCODING_DEFAULTS,
@@ -338,7 +338,7 @@ describe('createPreTranscodingService', { timeout: STARTING_POSTGRES_MS }, () =>
       mediaItemId: 'b-refused',
       target: '1080p/h264/mp4/any/keep',
       code: 'FolderIsReadOnly',
-      detail: saying('server.reencode.refuseReencode.valenceCannotWriteToTheFolder'),
+      detail: toMessage('server.reencode.refuseReencode.valenceCannotWriteToTheFolder'),
     });
 
     await expect(service.tick()).resolves.toEqual({ kind: 'queued', mediaId: 'd-next' });
@@ -355,11 +355,11 @@ describe('createPreTranscodingService', { timeout: STARTING_POSTGRES_MS }, () =>
         refuses: {
           'a-readonly': {
             code: 'FolderIsReadOnly',
-            detail: saying('server.reencode.refuseReencode.valenceCannotWriteToTheFolder'),
+            detail: toMessage('server.reencode.refuseReencode.valenceCannotWriteToTheFolder'),
           },
           'b-watched': {
             code: 'BeingWatched',
-            detail: saying('server.reencode.refuseReencode.somebodyIsWatchingThisNowReplacing'),
+            detail: toMessage('server.reencode.refuseReencode.somebodyIsWatchingThisNowReplacing'),
           },
         },
       },
@@ -477,7 +477,7 @@ describe('createPreTranscodingService', { timeout: STARTING_POSTGRES_MS }, () =>
       mediaItemId: 'a',
       target: '1080p/h264/mp4/any/keep',
       code: 'FolderIsReadOnly',
-      detail: saying('server.reencode.refuseReencode.valenceCannotWriteToTheFolder'),
+      detail: toMessage('server.reencode.refuseReencode.valenceCannotWriteToTheFolder'),
     });
 
     const saved = await service.save({ ...ON, isPaused: true });

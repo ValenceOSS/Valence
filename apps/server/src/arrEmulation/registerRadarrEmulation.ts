@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { SEERR_RADARR_PATH } from '@ValenceContracts/schemas/SeerrLink';
 import { arrIdOf } from '@ValenceServer/arrEmulation/arrIdOf';
 import { isOnDisk } from '@ValenceServer/arrEmulation/isOnDisk';
@@ -97,7 +97,7 @@ const registerRadarrEmulation = (app: OpenAPIHono, emulation: ArrEmulation): voi
     const read = await readArrBody(context.req.raw, RadarrMovieBodySchema);
 
     if (read === null) {
-      return context.json({ message: say('server.arrEmulation.thatIsNotWhatWasExpected') }, 400);
+      return context.json({ message: t('server.arrEmulation.thatIsNotWhatWasExpected') }, 400);
     }
 
     const [profiles, libraries] = await Promise.all([
@@ -174,7 +174,7 @@ const registerRadarrEmulation = (app: OpenAPIHono, emulation: ArrEmulation): voi
     const movie = id.success ? await describeOne(id.data) : null;
 
     return movie?.id === undefined
-      ? context.json({ message: say('server.arrEmulation.valenceHasNothingByThatId') }, 404)
+      ? context.json({ message: t('server.arrEmulation.valenceHasNothingByThatId') }, 404)
       : context.json(movie, 200);
   });
 
@@ -189,7 +189,7 @@ const registerRadarrEmulation = (app: OpenAPIHono, emulation: ArrEmulation): voi
     const request = id.success ? (await films()).find((one) => one.tmdbId === id.data) : undefined;
 
     if (request === undefined) {
-      return context.json({ message: say('server.arrEmulation.valenceHasNothingByThatId') }, 404);
+      return context.json({ message: t('server.arrEmulation.valenceHasNothingByThatId') }, 404);
     }
 
     if (!isOnDisk(request)) {

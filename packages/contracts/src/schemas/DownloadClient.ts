@@ -1,11 +1,11 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import { ProblemCodeFieldSchema } from './ProblemCode';
 import { ReleaseProtocolSchema } from './Indexer';
 import { ClientGiveUpRulesDraftSchema, ClientGiveUpRulesSchema } from './GiveUpRules';
 import type { ReleaseProtocol } from './Indexer';
 import type { LibraryKind } from './Library';
-import { say } from '@ValenceI18n/say';
 
 const BUILT_IN_CLIENT_KINDS = [
   'qbittorrent',
@@ -36,10 +36,10 @@ const CategorySchema = z
   .trim()
   .min(1)
   .max(60)
-  .regex(/^[\w .-]+$/, say('contracts.schemas.downloadClient.lettersNumbersSpacesDotsDashesAnd'))
+  .regex(/^[\w .-]+$/, t('contracts.schemas.downloadClient.lettersNumbersSpacesDotsDashesAnd'))
   .refine(
     (category) => !/^\.+$/.test(category),
-    say('contracts.schemas.downloadClient.aCategoryCannotBeOnlyDots'),
+    t('contracts.schemas.downloadClient.aCategoryCannotBeOnlyDots'),
   );
 
 const PathSchema = z
@@ -75,7 +75,7 @@ const DownloadCategoriesSchema = z
     (categories) =>
       new Set(Object.values(categories).map((category) => category.toLowerCase())).size ===
       Object.keys(categories).length,
-    say('contracts.schemas.downloadClient.eachKindNeedsACategoryOf'),
+    t('contracts.schemas.downloadClient.eachKindNeedsACategoryOf'),
   );
 
 const DownloadClientPluginSchema = z.object({
@@ -131,7 +131,7 @@ const DownloadClientDraftSchema = z
       context.addIssue({
         code: 'custom',
         path: ['plugin'],
-        message: say('contracts.schemas.downloadClient.chooseWhichPluginSendsTheDownloads'),
+        message: t('contracts.schemas.downloadClient.chooseWhichPluginSendsTheDownloads'),
       });
     }
 
@@ -139,7 +139,7 @@ const DownloadClientDraftSchema = z
       context.addIssue({
         code: 'custom',
         path: ['localPath'],
-        message: say('contracts.schemas.downloadClient.enterTheFolderThisClientSaves'),
+        message: t('contracts.schemas.downloadClient.enterTheFolderThisClientSaves'),
       });
     }
 
@@ -147,7 +147,7 @@ const DownloadClientDraftSchema = z
       context.addIssue({
         code: 'custom',
         path: ['url'],
-        message: say('contracts.schemas.downloadClient.giveTheAddressTheClientIs'),
+        message: t('contracts.schemas.downloadClient.giveTheAddressTheClientIs'),
       });
     }
   });
@@ -170,7 +170,7 @@ const DownloadClientChangeSchema = z.object({
 
 const DownloadClientTestSchema = z.object({
   isWorking: z.boolean(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   version: z.string().nullable(),
 });

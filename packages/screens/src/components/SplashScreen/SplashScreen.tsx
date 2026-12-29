@@ -18,7 +18,7 @@ import { openSpring } from '@ValenceScreens/motion/openSpring';
 import { splashHandover } from './splashHandover';
 import { splashIntro } from './splashIntro';
 import type { SplashScreenProps } from './SplashScreen.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OURS = 'valence';
 
@@ -146,8 +146,8 @@ const countSplash = (kind: 'failing' | 'waiting', change: 1 | -1) => {
  * @param onLeft - Told once it has finished leaving, so it can be taken away.
  */
 const SplashScreen = ({
-  name = say('common.valence'),
-  label = say('common.loading'),
+  name = t('common.valence'),
+  label = t('common.loading'),
   mark,
   isReady = false,
   failure = null,
@@ -480,7 +480,7 @@ const SplashScreen = ({
                     onClick={onTryAgain}
                     className="mt-2"
                   >
-                    {say('common.tryAgain')}
+                    {t('common.tryAgain')}
                   </Button>
                 )}
               </motion.span>

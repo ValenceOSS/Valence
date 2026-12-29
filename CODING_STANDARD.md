@@ -136,7 +136,7 @@ The boundary is kept as narrow as the other two:
   plus `Args:` and `Returns:` where the names and annotations don't already
   say it. Lint directives carry a reason.
 - No hard-coded words. Everything a person reads is an entry in
-  `packages/i18n/strings-en.json`, said through the add-on's `say`: an existing
+  `packages/i18n/src/locales/en.json`, looked up through the add-on's `say`: an existing
   entry where Valence already says it, or a new `kodi.*` one. Kodi looks strings
   up by number, so the build numbers every entry the add-on names and writes
   Kodi's `strings.po` for every language Valence has, the map from handler to
@@ -829,11 +829,12 @@ that, pointed the other way.
 
 ## 15. Strings
 
-**No words a person reads are written in the code.** Each one is an entry in
-`packages/i18n/strings-en.json`, with a handler, the English and a context for the
-translator, and the code refers to it by its handler. `pnpm i18n:write` sorts the
-file, updates every other language's file to match, and regenerates the type that
-makes a mistyped handler a compile error. `packages/i18n/README.md` describes the
+**No words a person reads are written in the code.** Each one is a key in
+`packages/i18n/src/locales/en.json` with its English, and a note for the translator
+under the same key in `notes.json`. The code translates it by its key with
+i18next's `t`, and the keys are typed from `en.json`, so a mistyped key is a compile
+error. `pnpm i18n:write` sorts both files and updates every other language's file
+to match. `packages/i18n/README.md` describes the
 format and the helpers.
 
 Labs components (`packages/labs/core`, `packages/labs/graphs`) take every word from
@@ -841,25 +842,25 @@ their caller and are not checked; the words are checked where they are written, 
 `packages/labs/screens`. The Valence Labs site, like the landing page and the docs,
 is outside the rule.
 
-- **One entry per string.** No two entries share a handler or a text. Words needed
-  in two places use one entry, the same way rule 2 treats code.
-- **Whole sentences, not fragments.** A sentence is one entry with `{gaps}`.
+- **One key per string.** No two keys share a text. Words needed
+  in two places use one key, the same way rule 2 treats code.
+- **Whole sentences, not fragments.** A sentence is one key with `{gaps}`.
   Translators need to reorder a sentence, so it is never assembled from pieces in
-  code. A count takes a `.one` and an `.other` entry and is said with `sayCount` or
-  `sayingCount`, never with a ternary on the number.
+  code. A count takes a `.one` and an `.other` key and is translated with
+  `t(key, { count })` or `toMessage(key, { count })`, never with a ternary on the number.
 - **A server sends the code and the English.** Anything a server stores or sends for
-  a person to read is a `Said`, `{ code, message, values }`, built with `saying`. An
+  a person to read is a `Message`, `{ code, message, values }`, built with `toMessage`. An
   error response is `{ error, code, values }`, built with `refuse`. A client shows
-  either one with `sayAgain`, and falls back to the English when it doesn't know
+  either one with `translateMessage`, and falls back to the English when it doesn't know
   the code.
 - **Logs and webhooks stay English.** They are read by an administrator or by another
-  program, not shown in the app, so they use `say` or `.message`.
+  program, not shown in the app, so they use `t` or `.message`.
 - **Text from elsewhere is passed on as it came.** A download client's error or a
-  plugin's message goes through `sayVerbatim`, with a `null` code.
+  plugin's message goes through `verbatimMessage`, with a `null` code.
 
 - **Elements inside a sentence go in its gaps.** A link, a bold name or a number fills
-  a gap of one entry: in `packages/screens` through `Sentence`, elsewhere
-  through `sayParts` or `sayCountParts`. Never split a sentence around an element.
+  a gap of one key: in `packages/screens` through `Sentence`, elsewhere
+  through `tParts`. Never split a sentence around an element.
 
 oxlint's `valence/no-hard-coded-strings` reports string literals that read like
 words for a person, templates with words around their values, and choices made on

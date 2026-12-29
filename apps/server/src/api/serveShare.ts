@@ -15,7 +15,7 @@ import { randomUUID } from 'node:crypto';
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { createShareCreatorCheck } from '@ValenceServer/sharing/createShareCreatorCheck';
 
 /**
@@ -229,7 +229,7 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
     if (!isShareLive(standing, new Date())) {
       return context.json(
         {
-          error: whyShareEnded(standing, new Date()) ?? say('common.thisLinkNoLongerWorks'),
+          error: whyShareEnded(standing, new Date()) ?? t('common.thisLinkNoLongerWorks'),
           ended: howShareEnded(standing, new Date()) ?? 'withdrawn',
         },
         410,
@@ -238,7 +238,7 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
 
     if (!(await creator.stillShares(found.createdBy))) {
       return context.json(
-        { error: say('common.thisLinkNoLongerWorks'), ended: 'withdrawn' as const },
+        { error: t('common.thisLinkNoLongerWorks'), ended: 'withdrawn' as const },
         410,
       );
     }
@@ -250,7 +250,7 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
             whyShareEnded(
               { ...standing, views: found.viewCap ?? found.views, isReturning: false },
               new Date(),
-            ) ?? say('common.thisLinkNoLongerWorks'),
+            ) ?? t('common.thisLinkNoLongerWorks'),
           ended: 'spent' as const,
         },
         410,

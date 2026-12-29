@@ -7,7 +7,7 @@ import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PreviewRowProps } from './PreviewRow.types';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A song in a list that the library does not have, drawn muted among the ones it does. Where Deezer
@@ -38,7 +38,7 @@ const PreviewRow = ({ title, artist, seconds, previewUrl }: PreviewRowProps) => 
             {title}
           </Text>
           <Text numberOfLines={1} style={[styles.detail, { color: ink }]}>
-            {say('common.artistNotInYourLibrary', { artist })}
+            {t('common.artistNotInYourLibrary', { artist })}
           </Text>
         </View>
 
@@ -51,7 +51,7 @@ const PreviewRow = ({ title, artist, seconds, previewUrl }: PreviewRowProps) => 
               </View>
             ) : null}
             <Text style={[styles.mark, { color: ink }]}>
-              {say('screens.adminArea.mediaTitlePage.showInTheApp')}
+              {t('screens.adminArea.mediaTitlePage.showInTheApp')}
             </Text>
           </View>
         ) : null}
@@ -71,8 +71,8 @@ const PreviewRow = ({ title, artist, seconds, previewUrl }: PreviewRowProps) => 
     <Focusable
       label={
         preview.isPlaying
-          ? say('screens.previewButton.stopThePreviewOf', { title })
-          : say('screens.previewButton.playAPreviewOf', { title })
+          ? t('screens.previewButton.stopThePreviewOf', { title })
+          : t('screens.previewButton.playAPreviewOf', { title })
       }
       scale={1}
       onPress={preview.toggle}

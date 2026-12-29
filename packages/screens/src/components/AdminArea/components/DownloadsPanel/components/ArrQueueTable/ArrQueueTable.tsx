@@ -1,6 +1,7 @@
 import { DownloadProgress } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadProgress/DownloadProgress';
 import { useMemo } from 'react';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { Badge } from '@ValenceUI/Badge';
 import { DataTable } from '@ValenceUI/DataTable';
 import { docsFor } from '@ValenceCore/functions/docsFor';
@@ -11,7 +12,6 @@ import { describeTimeLeft } from '@ValenceScreens/components/AdminArea/component
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { ArrQueueItem } from '@ValenceContracts/schemas/ArrApp';
 import type { ArrQueueTableProps } from './ArrQueueTable.types';
-import { say } from '@ValenceI18n/say';
 
 /**
  * What each connected Radarr, Sonarr and Lidarr has downloading, read-only beside Valence's own
@@ -29,7 +29,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
     () => [
       {
         id: 'title',
-        header: say('common.title'),
+        header: t('common.title'),
         accessorFn: (item) => item.title,
         cell: ({ row }) => {
           const app = apps.get(row.original.appId);
@@ -51,7 +51,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
       },
       {
         id: 'progress',
-        header: say('common.progress'),
+        header: t('common.progress'),
         meta: { width: 'w-px' },
         accessorFn: (item) => item.progress,
         cell: ({ row }) => {
@@ -77,7 +77,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
       {
         id: 'left',
         meta: { hidesOnPhones: true },
-        header: say('common.timeLeft'),
+        header: t('common.timeLeft'),
         accessorFn: (item) => item.secondsLeft ?? Number.MAX_SAFE_INTEGER,
         cell: ({ row }) => (
           <span className="text-xs tabular-nums text-text-muted">
@@ -87,7 +87,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
       },
       {
         id: 'status',
-        header: say('common.state'),
+        header: t('common.state'),
         accessorFn: (item) => item.status,
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col items-start gap-1">
@@ -96,7 +96,9 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
             </Badge>
 
             {row.original.problem === null ? null : (
-              <span className="text-xs text-text-muted">{sayAgain(row.original.problem)}</span>
+              <span className="text-xs text-text-muted">
+                {translateMessage(row.original.problem)}
+              </span>
             )}
           </span>
         ),
@@ -113,9 +115,9 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
           role="alert"
           className="flex items-center gap-2 px-4 pt-3 text-sm text-danger"
         >
-          {say('screens.adminArea.downloadsPanel.nameProblem', {
+          {t('screens.adminArea.downloadsPanel.nameProblem', {
             name: app.name,
-            problem: app.problem === null ? '' : sayAgain(app.problem),
+            problem: app.problem === null ? '' : translateMessage(app.problem),
           })}
 
           <HowToFix href={docsFor(app.problemCode)} />
@@ -124,14 +126,14 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
 
       <DataTable
         height="fills"
-        label={say('screens.downloadsPanel.arrQueueTable.whatTheConnectedAppsAreDownloading')}
+        label={t('screens.downloadsPanel.arrQueueTable.whatTheConnectedAppsAreDownloading')}
         columns={columns}
         rows={[...queue.items]}
         getRowId={(item) => `${item.appId}:${item.id.toString()}`}
         emptyMessage={
           queue.apps.length === 0
-            ? say('screens.downloadsPanel.arrQueueTable.noRadarrSonarrOrLidarrIs')
-            : say('screens.downloadsPanel.arrQueueTable.nothingIsDownloadingInTheConnected')
+            ? t('screens.downloadsPanel.arrQueueTable.noRadarrSonarrOrLidarrIs')
+            : t('screens.downloadsPanel.arrQueueTable.nothingIsDownloadingInTheConnected')
         }
       />
     </div>

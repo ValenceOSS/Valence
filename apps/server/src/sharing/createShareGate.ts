@@ -6,7 +6,7 @@ import { covers, reachOf } from './shareReach';
 import type { ShareService } from './ShareService';
 import type { ShareSessions } from './createShareSessions';
 import { refuse } from '@ValenceI18n/refuse';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { rememberGuestFor } from './rememberGuestFor';
 
 const SHARE_COOKIE = 'valence_share';
@@ -92,7 +92,7 @@ const createShareGate = ({
     if (!isShareLive(standing, new Date())) {
       return context.json(
         {
-          error: whyShareEnded(standing, new Date()) ?? say('common.thisLinkNoLongerWorks'),
+          error: whyShareEnded(standing, new Date()) ?? t('common.thisLinkNoLongerWorks'),
           ended: howShareEnded(standing, new Date()) ?? 'withdrawn',
         },
         410,
@@ -101,7 +101,7 @@ const createShareGate = ({
 
     if (creator !== undefined && !(await creator.stillShares(found.createdBy))) {
       return context.json(
-        { error: say('common.thisLinkNoLongerWorks'), ended: 'withdrawn' as const },
+        { error: t('common.thisLinkNoLongerWorks'), ended: 'withdrawn' as const },
         410,
       );
     }
@@ -114,7 +114,7 @@ const createShareGate = ({
 
         return context.json(
           {
-            error: whyShareEnded(spent, new Date()) ?? say('common.thisLinkNoLongerWorks'),
+            error: whyShareEnded(spent, new Date()) ?? t('common.thisLinkNoLongerWorks'),
             ended: howShareEnded(spent, new Date()) ?? 'withdrawn',
           },
           410,

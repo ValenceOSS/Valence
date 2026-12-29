@@ -5,7 +5,7 @@ import { AccountWindow } from '@ValenceScreens/components/AccountWindow/AccountW
 import { HouseholdProfiles } from '@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles';
 import { DeviceList } from '@ValenceScreens/components/DeviceList/DeviceList';
 import { AccountStreamLimits } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { accountEditorGroups } from './accountEditorGroups';
 import { accountEditorPageDetail } from './accountEditorPageDetail';
 import { AccountEditorHead } from './components/AccountEditorHead/AccountEditorHead';
@@ -96,7 +96,7 @@ const AccountEditor = ({
     <>
       <AccountWindow
         label={
-          account === null ? say('common.account') : say('common.editName', { name: account.name })
+          account === null ? t('common.account') : t('common.editName', { name: account.name })
         }
         isOpen={account !== null}
         onClose={onClose}
@@ -119,7 +119,7 @@ const AccountEditor = ({
                 account.isBanned
                   ? {
                       id: 'letBackIn',
-                      label: say('common.letBackIn'),
+                      label: t('common.letBackIn'),
                       icon: UserCheckIcon,
                       onChoose: () => {
                         onLetBackIn(account);
@@ -127,7 +127,7 @@ const AccountEditor = ({
                     }
                   : {
                       id: 'ban',
-                      label: say('screens.adminArea.accountsPanel.ban'),
+                      label: t('screens.adminArea.accountsPanel.ban'),
                       icon: BanIcon,
                       isDestructive: true,
                       onChoose: () => {
@@ -143,7 +143,7 @@ const AccountEditor = ({
             onPage(next);
           }
         }}
-        title={chosen?.label ?? say('common.profile')}
+        title={chosen?.label ?? t('common.profile')}
         fills={showing === 'devices'}
         detail={accountEditorPageDetail(showing)}
       >

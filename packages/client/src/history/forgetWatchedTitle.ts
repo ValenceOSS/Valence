@@ -1,6 +1,6 @@
 import { changeOnServer } from '@ValenceClient/query/changeOnServer';
 import { ForgottenSchema } from '@ValenceContracts/schemas/Viewing';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Forgets everything this profile watched of one film, or of every episode of one programme, on a
@@ -14,7 +14,7 @@ const forgetWatchedTitle = async (mediaId: string): Promise<number> =>
     await changeOnServer(
       `/api/history/titles/${encodeURIComponent(mediaId)}`,
       { method: 'DELETE' },
-      say('client.history.fetchHistory.yourHistoryCouldNotBeCleared'),
+      t('client.history.fetchHistory.yourHistoryCouldNotBeCleared'),
     ),
   ).forgotten;
 

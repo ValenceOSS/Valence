@@ -7,7 +7,7 @@ import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { Job } from '@ValenceClient/admin/fetchAdmin';
 import type { BackgroundJobsProps } from './BackgroundJobs.types';
 import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Sums up what the queue is doing in one line, so the heading says whether anything is happening
@@ -62,7 +62,7 @@ const BackgroundJobsTable = ({
     () => [
       {
         id: 'state',
-        header: say('common.state'),
+        header: t('common.state'),
         accessorFn: (job) => job.state,
         cell: ({ row }) => (
           <Badge size="sm" tone={describeJobStatus(row.original.state).tone}>
@@ -72,7 +72,7 @@ const BackgroundJobsTable = ({
       },
       {
         id: 'kind',
-        header: say('common.job'),
+        header: t('common.job'),
         accessorFn: (job) => describeQueueKind(job.kind),
         cell: ({ row }) => (
           <span
@@ -85,7 +85,7 @@ const BackgroundJobsTable = ({
       },
       {
         id: 'subject',
-        header: say('common.subject'),
+        header: t('common.subject'),
         accessorFn: (job) => job.subject,
         cell: ({ row }) => (
           <span className="flex max-w-[16rem] min-w-0 flex-col">
@@ -112,7 +112,7 @@ const BackgroundJobsTable = ({
       },
       {
         id: 'finished',
-        header: say('common.finished'),
+        header: t('common.finished'),
         accessorFn: (job) => job.finishedAtMs ?? 0,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-text-muted">
@@ -126,7 +126,7 @@ const BackgroundJobsTable = ({
       },
       {
         id: 'took',
-        header: say('common.took'),
+        header: t('common.took'),
         accessorFn: (job) => (job.finishedAtMs ?? Date.now()) - (job.startedAtMs ?? Date.now()),
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-text-muted">
@@ -141,20 +141,20 @@ const BackgroundJobsTable = ({
   if (isUnreachable) {
     return (
       <p className="p-6 text-sm text-text-muted">
-        {say('screens.adminArea.backgroundJobs.theQueueCouldNotBeRead')}
+        {t('screens.adminArea.backgroundJobs.theQueueCouldNotBeRead')}
       </p>
     );
   }
 
   return (
     <DataTable
-      label={say('screens.adminArea.backgroundJobs.backgroundJobs')}
+      label={t('screens.adminArea.backgroundJobs.backgroundJobs')}
       columns={columns}
       rows={rows}
       emptyMessage={
         hasRead
-          ? say('screens.adminArea.backgroundJobs.nothingQueued')
-          : say('screens.adminArea.backgroundJobs.readingTheQueue')
+          ? t('screens.adminArea.backgroundJobs.nothingQueued')
+          : t('screens.adminArea.backgroundJobs.readingTheQueue')
       }
       growsOnScroll={growsOnScroll}
       {...(pageSize === undefined ? {} : { pageSize })}

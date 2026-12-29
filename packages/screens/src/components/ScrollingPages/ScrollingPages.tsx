@@ -5,7 +5,7 @@ import { cn } from '@ValenceLabs/core/functions/cn';
 import { VirtualStrip } from '@ValenceScreens/components/ScrollingPages/components/VirtualStrip/VirtualStrip';
 import { usePageWarming } from '@ValenceScreens/reading/usePageWarming';
 import type { ScrollingPagesProps } from './ScrollingPages.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ACROSS = 1200;
 
@@ -48,7 +48,7 @@ const ScrollingPages = ({
 
   return (
     <VirtualStrip
-      label={say('common.pages')}
+      label={t('common.pages')}
       count={pageCount}
       estimateSize={A_PAGE}
       startAtIndex={startAtPage}
@@ -61,10 +61,10 @@ const ScrollingPages = ({
         <div className="mx-auto flex min-h-40 max-w-3xl items-center justify-center p-8">
           {hasNextChapter ? (
             <Button variant="primary" size="lg" shape="pill" onClick={onNextChapter}>
-              {say('common.nextChapter')}
+              {t('common.nextChapter')}
             </Button>
           ) : (
-            <span className="text-sm text-mist/70">{say('screens.scrollingPages.theEnd')}</span>
+            <span className="text-sm text-mist/70">{t('screens.scrollingPages.theEnd')}</span>
           )}
         </div>
       }
@@ -73,7 +73,7 @@ const ScrollingPages = ({
         <img
           key={page}
           src={bookPageUrl(bookId, chapterId, page, ACROSS)}
-          alt={say('common.pageValue', { value: (page + 1).toString() })}
+          alt={t('common.pageValue', { value: (page + 1).toString() })}
           onLoad={() => {
             setLoaded((was) => new Set([...was, page]));
           }}

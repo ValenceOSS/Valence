@@ -19,7 +19,7 @@ import { scrollKeysByVisit } from '@ValenceScreens/routes/scrollKeysByVisit';
 import { restoresScrollBetweenPages } from '@ValenceScreens/routes/restoresScrollBetweenPages';
 import { PageProblem } from '@ValenceScreens/components/PageProblem/PageProblem';
 import { PageNotFound } from '@ValenceScreens/components/PageNotFound/PageNotFound';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SharePage = lazyRouteComponent(
   async () => import('@ValenceScreens/components/SharePage/SharePage'),
@@ -150,7 +150,7 @@ const phoneSearch = z.object({
  * @param title - What this instance is called.
  * @returns The router, ready to hand to a provider.
  */
-const buildRouter = (title = say('common.valence')) => {
+const buildRouter = (title = t('common.valence')) => {
   const root = createRootRoute({ component: () => <ValenceRoot initialTitle={title} /> });
 
   const carries = { validateSearch: readSearch };

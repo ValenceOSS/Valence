@@ -4,8 +4,8 @@ import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { ArrImportSourceKind } from '@ValenceContracts/schemas/ArrImport';
 import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
 import type { ArrAppRecord } from '@ValenceRequests/arrApps/ArrAppRecord';
-import { saying } from '@ValenceI18n/saying';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
 
 type ArrFetch = (
@@ -105,11 +105,11 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
     } catch (error) {
       throw new ArrAppFailure(
         error instanceof Error && error.name === 'TimeoutError'
-          ? saying('requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds', {
+          ? toMessage('requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds', {
               name,
               waitSeconds: waitSeconds.toString(),
             })
-          : saying('requests.downloads.clientCaller.nameCouldNotBeReachedBecause', {
+          : toMessage('requests.downloads.clientCaller.nameCouldNotBeReachedBecause', {
               name,
               detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
             }),
@@ -119,7 +119,7 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
 
     if (response.status === 401 || response.status === 403) {
       throw new ArrAppFailure(
-        saying('requests.arrApps.arrCaller.nameRefusedItsApiKey', { name }),
+        toMessage('requests.arrApps.arrCaller.nameRefusedItsApiKey', { name }),
         'ArrAppKeyRefused',
       );
     }
@@ -138,14 +138,14 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
 
       throw new ArrAppFailure(
         complaint === null
-          ? saying('requests.arrApps.arrCaller.nameAnsweredStatus', {
+          ? toMessage('requests.arrApps.arrCaller.nameAnsweredStatus', {
               name,
               status: response.status.toString(),
             })
-          : saying('requests.arrApps.arrCaller.nameAnsweredStatusComplaint', {
+          : toMessage('requests.arrApps.arrCaller.nameAnsweredStatusComplaint', {
               name,
               status: response.status.toString(),
-              complaint: sayVerbatim(complaint),
+              complaint: verbatimMessage(complaint),
             }),
         null,
         response.status,
@@ -156,7 +156,7 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
 
     if (!parsed.success) {
       throw new ArrAppFailure(
-        saying('requests.arrApps.arrCaller.nameAnsweredInAShapeValenceCannotRead', { name }),
+        toMessage('requests.arrApps.arrCaller.nameAnsweredInAShapeValenceCannotRead', { name }),
       );
     }
 

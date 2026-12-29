@@ -34,7 +34,7 @@ import { APlayerCircle } from '@ValenceMobile/components/Watching/components/APl
 import { APlayerCapsule } from '@ValenceMobile/components/Watching/components/APlayerCapsule/APlayerCapsule';
 import { TheBadges } from '@ValenceMobile/components/TheBadges/TheBadges';
 import type { TheControlsProps } from './TheControls.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const A_STEP = 10;
 
@@ -248,7 +248,7 @@ const TheControls = ({
 
           {castingTo === null ? null : (
             <Text style={styles.year} numberOfLines={1}>
-              {say('common.playingOnLabel', { label: castingTo })}
+              {t('common.playingOnLabel', { label: castingTo })}
             </Text>
           )}
 
@@ -262,7 +262,7 @@ const TheControls = ({
         <View style={styles.headEnd} pointerEvents="box-none">
           <APlayerCapsule>
             {onParty === undefined ? null : (
-              <Button tone="bare" label={say('common.partyMenu.watchParty')} onPress={onParty}>
+              <Button tone="bare" label={t('common.partyMenu.watchParty')} onPress={onParty}>
                 <View style={styles.icon}>
                   <Icon of={Users} size={ICON} colour={colours.text} />
                 </View>
@@ -274,7 +274,7 @@ const TheControls = ({
             </View>
 
             {onCast === undefined ? null : (
-              <Button tone="bare" label={say('common.cast')} onPress={onCast}>
+              <Button tone="bare" label={t('common.cast')} onPress={onCast}>
                 <View style={styles.icon}>
                   <Icon
                     of={Cast}
@@ -287,7 +287,7 @@ const TheControls = ({
 
             <Button
               tone="bare"
-              label={say('screens.videoPlayer.playerControls.popOut')}
+              label={t('screens.videoPlayer.playerControls.popOut')}
               onPress={onPictureInPicture}
             >
               <View style={styles.icon}>
@@ -295,19 +295,19 @@ const TheControls = ({
               </View>
             </Button>
 
-            <Button tone="bare" label={say('phone.watching.lockTheControls')} onPress={onLock}>
+            <Button tone="bare" label={t('phone.watching.lockTheControls')} onPress={onLock}>
               <View style={styles.icon}>
                 <Icon of={Lock} size={ICON} colour={colours.text} />
               </View>
             </Button>
 
-            <Button tone="bare" label={say('common.statsForNerds')} onPress={onStats}>
+            <Button tone="bare" label={t('common.statsForNerds')} onPress={onStats}>
               <View style={styles.icon}>
                 <Icon of={Info} size={ICON} colour={colours.text} />
               </View>
             </Button>
 
-            <Button tone="bare" label={say('common.settings')} onPress={onSettings}>
+            <Button tone="bare" label={t('common.settings')} onPress={onSettings}>
               <View style={styles.icon}>
                 <Icon of={Settings} size={ICON} colour={colours.text} />
               </View>
@@ -316,7 +316,7 @@ const TheControls = ({
 
           <Button
             tone="bare"
-            label={say('phone.watching.theControls.stopWatching')}
+            label={t('phone.watching.theControls.stopWatching')}
             onPress={onClose}
           >
             <APlayerCircle>
@@ -332,7 +332,7 @@ const TheControls = ({
 
           <Button
             tone="bare"
-            label={isPlaying ? say('common.pause') : say('common.play')}
+            label={isPlaying ? t('common.pause') : t('common.play')}
             onPress={onPlayPause}
           >
             <APlayerCircle size="big">
@@ -412,7 +412,7 @@ const TheControls = ({
 
           <View style={styles.slider}>
             <Slider
-              label={say('common.moveThroughTitle', { title })}
+              label={t('common.moveThroughTitle', { title })}
               value={at}
               furthest={runsFor}
               buffered={buffered}
@@ -439,20 +439,20 @@ const TheControls = ({
 
         <View style={styles.actions} pointerEvents="box-none">
           {onEpisodes === undefined ? null : (
-            <APlayerAction icon={ListVideo} label={say('common.episodes')} onPress={onEpisodes} />
+            <APlayerAction icon={ListVideo} label={t('common.episodes')} onPress={onEpisodes} />
           )}
 
           {shuffle === undefined ? null : (
             <APlayerAction
               icon={Shuffle}
-              label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
+              label={shuffle.isOn ? t('common.stopShuffling') : t('common.shuffleEpisodes')}
               isChosen={shuffle.isOn}
               onPress={shuffle.onToggle}
             />
           )}
 
           {onNext === undefined ? null : (
-            <APlayerAction icon={SkipForward} label={say('common.nextEpisode')} onPress={onNext} />
+            <APlayerAction icon={SkipForward} label={t('common.nextEpisode')} onPress={onNext} />
           )}
         </View>
       </View>

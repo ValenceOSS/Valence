@@ -57,7 +57,7 @@ import {
   Webhook as WebhookFilledIcon,
 } from '@keyline-icons/react/fill';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ADMIN_SECTIONS = [
   {
@@ -67,7 +67,7 @@ const ADMIN_SECTIONS = [
     items: [
       {
         id: 'overview',
-        label: say('screens.adminArea.adminSections.overview'),
+        label: t('screens.adminArea.adminSections.overview'),
         icon: LayoutDashboardIcon,
         activeIcon: LayoutDashboardFilledIcon,
       },
@@ -76,30 +76,30 @@ const ADMIN_SECTIONS = [
   {
     id: 'activity',
     isFoldedAtFirst: false,
-    label: say('screens.adminArea.adminSections.activity'),
+    label: t('screens.adminArea.adminSections.activity'),
     items: [
       {
         id: 'activity',
-        label: say('common.sessions'),
+        label: t('common.sessions'),
         icon: ActivityIcon,
         activeIcon: ActivityFilledIcon,
       },
-      { id: 'shares', label: say('common.links'), icon: LinkIcon, activeIcon: LinkFilledIcon },
+      { id: 'shares', label: t('common.links'), icon: LinkIcon, activeIcon: LinkFilledIcon },
       {
         id: 'statistics',
-        label: say('common.statistics'),
+        label: t('common.statistics'),
         icon: ChartColumnIcon,
         activeIcon: ChartColumnFilledIcon,
       },
       {
         id: 'jobs',
-        label: say('common.jobsLogs'),
+        label: t('common.jobsLogs'),
         icon: TerminalIcon,
         activeIcon: TerminalFilledIcon,
       },
       {
         id: 'audit',
-        label: say('screens.adminArea.adminSections.auditLog'),
+        label: t('screens.adminArea.adminSections.auditLog'),
         icon: HistoryIcon,
         activeIcon: HistoryFilledIcon,
       },
@@ -108,19 +108,19 @@ const ADMIN_SECTIONS = [
   {
     id: 'content',
     isFoldedAtFirst: false,
-    label: say('screens.adminArea.adminSections.content'),
+    label: t('screens.adminArea.adminSections.content'),
     items: [
       {
         id: 'libraries',
-        label: say('common.libraries'),
+        label: t('common.libraries'),
         icon: FoldersIcon,
         activeIcon: FoldersFilledIcon,
       },
-      { id: 'media', label: say('common.media'), icon: VideoIcon, activeIcon: VideoFilledIcon },
-      { id: 'encoding', label: say('common.encoding'), icon: TapeIcon, activeIcon: TapeFilledIcon },
+      { id: 'media', label: t('common.media'), icon: VideoIcon, activeIcon: VideoFilledIcon },
+      { id: 'encoding', label: t('common.encoding'), icon: TapeIcon, activeIcon: TapeFilledIcon },
       {
         id: 'liveTv',
-        label: say('common.liveTv'),
+        label: t('common.liveTv'),
         icon: BroadcastIcon,
         activeIcon: BroadcastFilledIcon,
       },
@@ -129,17 +129,17 @@ const ADMIN_SECTIONS = [
   {
     id: 'people',
     isFoldedAtFirst: false,
-    label: say('common.people'),
+    label: t('common.people'),
     items: [
       {
         id: 'accounts',
-        label: say('common.accounts'),
+        label: t('common.accounts'),
         icon: UsersIcon,
         activeIcon: UsersFilledIcon,
       },
       {
         id: 'roles',
-        label: say('common.roles'),
+        label: t('common.roles'),
         icon: ShieldUserIcon,
         activeIcon: ShieldUserFilledIcon,
       },
@@ -148,35 +148,35 @@ const ADMIN_SECTIONS = [
   {
     id: 'requests',
     isFoldedAtFirst: false,
-    label: say('common.requests'),
+    label: t('common.requests'),
     items: [
       {
         id: 'requests',
-        label: say('screens.adminArea.adminSections.overview'),
+        label: t('screens.adminArea.adminSections.overview'),
         icon: LayoutDashboardIcon,
         activeIcon: LayoutDashboardFilledIcon,
       },
       {
         id: 'catalogue',
-        label: say('common.catalogue'),
+        label: t('common.catalogue'),
         icon: ClipboardListIcon,
         activeIcon: ClipboardListFilledIcon,
       },
       {
         id: 'indexers',
-        label: say('common.indexers'),
+        label: t('common.indexers'),
         icon: GlobeSearchIcon,
         activeIcon: GlobeSearchFilledIcon,
       },
       {
         id: 'profiles',
-        label: say('screens.importWizard.arrImportStep.qualityProfiles'),
+        label: t('screens.importWizard.arrImportStep.qualityProfiles'),
         icon: PodiumIcon,
         activeIcon: PodiumFilledIcon,
       },
       {
         id: 'downloads',
-        label: say('common.downloads'),
+        label: t('common.downloads'),
         icon: DownloadIcon,
         activeIcon: DownloadFilledIcon,
       },
@@ -185,66 +185,66 @@ const ADMIN_SECTIONS = [
   {
     id: 'system',
     isFoldedAtFirst: true,
-    label: say('common.system'),
+    label: t('common.system'),
     items: [
       {
         id: 'settings',
-        label: say('common.settings'),
+        label: t('common.settings'),
         icon: SettingsIcon,
         activeIcon: SettingsFilledIcon,
       },
       {
         id: 'alerts',
-        label: say('screens.adminArea.adminSections.alerts'),
+        label: t('screens.adminArea.adminSections.alerts'),
         icon: BellIcon,
         activeIcon: BellFilledIcon,
       },
-      { id: 'email', label: say('common.email'), icon: MailIcon, activeIcon: MailFilledIcon },
+      { id: 'email', label: t('common.email'), icon: MailIcon, activeIcon: MailFilledIcon },
       {
         id: 'backups',
-        label: say('screens.adminArea.adminSections.backups'),
+        label: t('screens.adminArea.adminSections.backups'),
         icon: ArchiveIcon,
         activeIcon: ArchiveFilledIcon,
       },
       {
         id: 'updates',
-        label: say('screens.adminArea.adminSections.updates'),
+        label: t('screens.adminArea.adminSections.updates'),
         icon: CircleArrowDownIcon,
         activeIcon: CircleArrowDownFilledIcon,
       },
       {
         id: 'storage',
-        label: say('screens.adminArea.storage'),
+        label: t('screens.adminArea.storage'),
         icon: CloudIcon,
         activeIcon: CloudFilledIcon,
       },
       {
         id: 'subtitles',
-        label: say('common.subtitles'),
+        label: t('common.subtitles'),
         icon: SubtitlesIcon,
         activeIcon: SubtitlesFilledIcon,
       },
       {
         id: 'webhooks',
-        label: say('common.webhooks'),
+        label: t('common.webhooks'),
         icon: WebhookIcon,
         activeIcon: WebhookFilledIcon,
       },
       {
         id: 'linking',
-        label: say('common.linkedServers'),
+        label: t('common.linkedServers'),
         icon: GlobeIcon,
         activeIcon: GlobeFilledIcon,
       },
       {
         id: 'plugins',
-        label: say('common.plugins'),
+        label: t('common.plugins'),
         icon: PuzzleIcon,
         activeIcon: PuzzleFilledIcon,
       },
       {
         id: 'imports',
-        label: say('screens.adminArea.adminSections.import'),
+        label: t('screens.adminArea.adminSections.import'),
         icon: TruckIcon,
         activeIcon: TruckFilledIcon,
       },

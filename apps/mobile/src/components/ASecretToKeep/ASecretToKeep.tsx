@@ -7,7 +7,7 @@ import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRo
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { MONOSPACE } from '@ValenceMobile/theme/MONOSPACE';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ASecretToKeepProps } from './ASecretToKeep.types';
 
 const styles = StyleSheet.create({
@@ -55,8 +55,8 @@ const ASecretToKeep = ({ says, secrets, onDone }: ASecretToKeepProps) => {
         <AnAccountRow
           key={secret.name}
           icon={Copy}
-          says={isOne ? say('common.copyToClipboard') : secret.name}
-          value={copied === secret.name ? say('common.copied') : say('common.copy')}
+          says={isOne ? t('common.copyToClipboard') : secret.name}
+          value={copied === secret.name ? t('common.copied') : t('common.copy')}
           onPress={() => {
             void setStringAsync(secret.value).then(() => {
               setCopied(secret.name);
@@ -64,7 +64,7 @@ const ASecretToKeep = ({ says, secrets, onDone }: ASecretToKeepProps) => {
           }}
         />
       ))}
-      <AnAccountRow icon={Check} says={say('common.done')} onPress={onDone} />
+      <AnAccountRow icon={Check} says={t('common.done')} onPress={onDone} />
     </AGroup>
   );
 };

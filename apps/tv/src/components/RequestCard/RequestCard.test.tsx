@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { render, userEvent } from '@testing-library/react-native';
 import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
 import { RequestCard } from '@ValenceTv/components/RequestCard/RequestCard';
@@ -61,7 +61,7 @@ describe('RequestCard', () => {
       <RequestCard
         request={aMediaRequest({
           state: 'failed',
-          problem: saying('common.noLongerInTheLibrary'),
+          problem: toMessage('common.noLongerInTheLibrary'),
         })}
         going={null}
         onPress={jest.fn()}

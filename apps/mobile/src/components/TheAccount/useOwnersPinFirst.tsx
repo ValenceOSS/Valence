@@ -6,7 +6,7 @@ import { useManageProfiles } from '@ValenceClient/profiles/useManageProfiles';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { APinSheet } from '@ValenceMobile/components/APinSheet/APinSheet';
 import { whenNoSheetIsLeaving } from '@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type AChange = {
   make: () => Promise<void>;
@@ -39,7 +39,7 @@ const useOwnersPinFirst = () => {
   };
 
   const refuse = () => {
-    Alert.alert(say('screens.householdProfiles.theProfilesCouldNotBeRead'));
+    Alert.alert(t('screens.householdProfiles.theProfilesCouldNotBeRead'));
     void list.refetch();
   };
 
@@ -78,8 +78,8 @@ const useOwnersPinFirst = () => {
   const sheet = (
     <APinSheet
       isOpen={waiting !== null}
-      title={say('screens.householdProfiles.pinForName', { name: owner?.name ?? '' })}
-      why={say('screens.householdProfiles.chooseYourPinFirst')}
+      title={t('screens.householdProfiles.pinForName', { name: owner?.name ?? '' })}
+      why={t('screens.householdProfiles.chooseYourPinFirst')}
       onClose={() => {
         setWaiting(null);
       }}

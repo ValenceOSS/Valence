@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
 import { describeRequestBadge } from '@ValenceClient/requests/describeRequestBadge';
@@ -113,7 +113,7 @@ describe('describeRequestBadge', () => {
   it('says what went wrong, or what is on its way', () => {
     expect(
       describeRequestBadge(
-        aMediaRequest({ state: 'refused', refusedBecause: sayVerbatim('No room') }),
+        aMediaRequest({ state: 'refused', refusedBecause: verbatimMessage('No room') }),
       ),
     ).toEqual({ label: 'Declined', tone: 'danger', detail: 'No room' });
     expect(describeRequestBadge(aMediaRequest()).detail).toBe(
@@ -124,7 +124,7 @@ describe('describeRequestBadge', () => {
     );
     expect(
       describeRequestBadge(
-        aMediaRequest({ problem: sayVerbatim('Nothing yet'), problemCode: null }),
+        aMediaRequest({ problem: verbatimMessage('Nothing yet'), problemCode: null }),
       ).detail,
     ).toBe('Nothing yet');
     expect(
@@ -144,7 +144,7 @@ describe('describeRequestBadge', () => {
       describeRequestBadge(
         aMediaRequest({
           state: 'filing',
-          problem: sayVerbatim('The requests service may not write to /media/Films.'),
+          problem: verbatimMessage('The requests service may not write to /media/Films.'),
           problemCode: 'MayNotWriteToLibrary',
         }),
       ),
@@ -156,7 +156,7 @@ describe('describeRequestBadge', () => {
       describeRequestBadge(
         aMediaRequest({
           state: 'failed',
-          problem: sayVerbatim('Refused'),
+          problem: verbatimMessage('Refused'),
           problemCode: 'CloudflareRefusesAddress',
         }),
       ).help,
@@ -177,7 +177,7 @@ describe('describeRequestBadge', () => {
   it('says a title’s files are missing, rather than that it failed, once it left the library', () => {
     expect(
       describeRequestBadge(
-        aMediaRequest({ state: 'failed', problem: saying('common.noLongerInTheLibrary') }),
+        aMediaRequest({ state: 'failed', problem: toMessage('common.noLongerInTheLibrary') }),
       ),
     ).toEqual({ label: 'Files missing', tone: 'ended', detail: 'No longer in the library' });
   });

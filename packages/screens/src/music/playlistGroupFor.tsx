@@ -8,7 +8,7 @@ import { addToPlaylist, createPlaylist } from '@ValenceClient/music/fetchPlaylis
 import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import type { MyPlaylists } from '@ValenceClient/music/useMyPlaylists.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MOST_AT_ONCE = 500;
 
@@ -31,7 +31,7 @@ const playlistGroupFor = (
   const withSongs = (then: (ids: string[]) => void) => {
     void songIds().then((ids) => {
       if (ids.length === 0) {
-        failed(say('common.thereIsNothingInNameTo', { name }));
+        failed(t('common.thereIsNothingInNameTo', { name }));
 
         return;
       }
@@ -41,11 +41,11 @@ const playlistGroupFor = (
   };
 
   return {
-    name: say('common.addToPlaylist'),
+    name: t('common.addToPlaylist'),
     items: [
       {
         id: 'new',
-        label: say('common.newPlaylist'),
+        label: t('common.newPlaylist'),
         icon: PlusFilledIcon,
         onChoose: () => {
           withSongs((mediaItemIds) => {
@@ -53,7 +53,7 @@ const playlistGroupFor = (
               playlists.changed();
 
               if (made === null) {
-                failed(say('common.thatPlaylistCouldNotBeMade'));
+                failed(t('common.thatPlaylistCouldNotBeMade'));
 
                 return;
               }
@@ -73,9 +73,9 @@ const playlistGroupFor = (
               playlists.changed();
 
               if (isAdded) {
-                worked(say('screens.music.playlistGroupFor.addedToName', { name: playlist.name }));
+                worked(t('screens.music.playlistGroupFor.addedToName', { name: playlist.name }));
               } else {
-                failed(say('common.thatCouldNotBeAddedTo', { name: playlist.name }));
+                failed(t('common.thatCouldNotBeAddedTo', { name: playlist.name }));
               }
             });
           });

@@ -1,7 +1,7 @@
 import { useLikeThis } from '@ValenceClient/library/useLikeThis';
 import { ACard } from '@ValenceMobile/components/ACard/ACard';
 import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ALikeThisShelfProps } from './ALikeThisShelf.types';
 
 /**
@@ -16,7 +16,7 @@ const ALikeThisShelf = ({ mediaId, onLookAt, onLookAtShow }: ALikeThisShelfProps
   const alike = useLikeThis(mediaId);
 
   return alike.length === 0 ? null : (
-    <AShelf title={say('common.moreLikeThis')}>
+    <AShelf title={t('common.moreLikeThis')}>
       {alike.map((media) => (
         <ACard
           key={media.id}

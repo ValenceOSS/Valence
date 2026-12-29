@@ -1,6 +1,6 @@
 import { extname } from 'node:path';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { imageTypeFor } from './imageTypeFor';
 import { COMIC_INFO, readComicInfo } from './readComicInfo';
 import { inPageOrder } from './inPageOrder';
@@ -26,13 +26,13 @@ import type { FixedBook } from './BookFile';
  */
 const openComicZip = async (
   path: string,
-  onProblem?: (reason: Said) => void,
+  onProblem?: (reason: Message) => void,
 ): Promise<FixedBook | null> => {
   const entries = await readZipDirectory(path);
 
   if (entries === null) {
     onProblem?.(
-      saying('server.books.unreadable.notAnArchive', {
+      toMessage('server.books.unreadable.notAnArchive', {
         archive: 'ZIP',
         extension: extname(path).slice(1).toLowerCase(),
       }),
@@ -58,7 +58,7 @@ const openComicZip = async (
   const ordered = inPageOrder([...pages.keys()]);
 
   if (ordered.length === 0) {
-    onProblem?.(saying('server.books.unreadable.comicHasNoPictures'));
+    onProblem?.(toMessage('server.books.unreadable.comicHasNoPictures'));
 
     return null;
   }

@@ -8,7 +8,7 @@ import type { SiteRequest } from '@ValenceRequests/cardigann/SiteRequest';
 import type { SiteSession } from '@ValenceRequests/cardigann/SiteSession';
 import type { GuardFor } from '@ValenceRequests/network/GuardFor';
 import type { Solver } from '@ValenceRequests/solver/createSolver';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type SiteFetch = (
   url: string,
@@ -136,7 +136,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
   ): Promise<SiteResponse> => {
     if (solver === null) {
       throw new IndexerFailure(
-        saying('requests.cardigann.siteClient.theSiteIsBehindCloudflaresBrowser'),
+        toMessage('requests.cardigann.siteClient.theSiteIsBehindCloudflaresBrowser'),
         'CloudflareCheckFailed',
       );
     }
@@ -157,7 +157,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       throw error instanceof IndexerFailure
         ? error
         : new IndexerFailure(
-            saying('requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares'),
+            toMessage('requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares'),
             'CloudflareCheckFailed',
           );
     }
@@ -219,10 +219,10 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       } catch (error) {
         throw new IndexerFailure(
           error instanceof Error && error.name === 'TimeoutError'
-            ? saying('requests.cardigann.siteClient.theSiteDidNotAnswerWithin', {
+            ? toMessage('requests.cardigann.siteClient.theSiteDidNotAnswerWithin', {
                 timeoutSeconds: options.timeoutSeconds.toString(),
               })
-            : saying('requests.cardigann.siteClient.theSiteCouldNotBeReached'),
+            : toMessage('requests.cardigann.siteClient.theSiteCouldNotBeReached'),
         );
       }
 
@@ -281,7 +281,9 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       };
     }
 
-    throw new IndexerFailure(saying('requests.cardigann.siteClient.theSiteRedirectedTooManyTimes'));
+    throw new IndexerFailure(
+      toMessage('requests.cardigann.siteClient.theSiteRedirectedTooManyTimes'),
+    );
   };
 
   return { send };

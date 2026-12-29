@@ -1,6 +1,6 @@
 import { createElement as mockCreateElement } from 'react';
 import { BackHandler, Text as mockText } from 'react-native';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { act, render, userEvent, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Image } from 'expo-image';
@@ -741,20 +741,20 @@ describe('SignedIn', () => {
             mediaId: THREE[0]!.id,
             container: {
               kind: 'passthrough',
-              reason: { code: 'ClientSupportsSource', detail: sayVerbatim('') },
+              reason: { code: 'ClientSupportsSource', detail: verbatimMessage('') },
             },
             video: {
               kind: 'passthrough',
-              reason: { code: 'ClientSupportsSource', detail: sayVerbatim('') },
+              reason: { code: 'ClientSupportsSource', detail: verbatimMessage('') },
             },
             audio: {
               kind: 'passthrough',
               streamIndex: 1,
-              reason: { code: 'ClientSupportsSource', detail: sayVerbatim('') },
+              reason: { code: 'ClientSupportsSource', detail: verbatimMessage('') },
             },
             subtitles: {
               kind: 'none',
-              reason: { code: 'ClientSupportsSource', detail: sayVerbatim('') },
+              reason: { code: 'ClientSupportsSource', detail: verbatimMessage('') },
             },
           },
           warnings: [],

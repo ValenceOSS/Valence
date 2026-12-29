@@ -8,7 +8,7 @@ import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
 import { Icon } from '@ValenceUI/Icon';
 import type { CoverCarouselProps } from './CoverCarousel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RING_ROOM = 4;
 
@@ -79,7 +79,7 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
             size="sm"
             isIconOnly
             joins="next"
-            label={say('common.previous')}
+            label={t('common.previous')}
             hasTooltip={false}
             disabled={at === 0}
             onClick={() => {
@@ -93,7 +93,7 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
             size="sm"
             isIconOnly
             joins="previous"
-            label={say('common.next')}
+            label={t('common.next')}
             hasTooltip={false}
             disabled={at === choices.length - 1}
             onClick={() => {

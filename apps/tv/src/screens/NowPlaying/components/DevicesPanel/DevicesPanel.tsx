@@ -12,30 +12,30 @@ import { whichTv } from '@ValenceTv/native/whichTv';
 import type { TvKind } from '@ValenceTv/platform/TvKind';
 import type { KeylineIcon } from '@ValenceTv/components/Icon/Icon.types';
 import type { DevicesPanelProps } from './DevicesPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 820;
 
 const THIS_TV: Record<TvKind, () => string> = {
-  appleTv: () => say('tv.nowPlaying.devicesPanel.thisAppleTV'),
-  androidTv: () => say('tv.nowPlaying.devicesPanel.thisAndroidTV'),
-  fireTv: () => say('tv.nowPlaying.devicesPanel.thisFireTV'),
-  lgTv: () => say('tv.nowPlaying.devicesPanel.thisTV'),
-  samsungTv: () => say('tv.nowPlaying.devicesPanel.thisTV'),
-  xbox: () => say('tv.nowPlaying.devicesPanel.thisXbox'),
-  smartTv: () => say('tv.nowPlaying.devicesPanel.thisTV'),
+  appleTv: () => t('tv.nowPlaying.devicesPanel.thisAppleTV'),
+  androidTv: () => t('tv.nowPlaying.devicesPanel.thisAndroidTV'),
+  fireTv: () => t('tv.nowPlaying.devicesPanel.thisFireTV'),
+  lgTv: () => t('tv.nowPlaying.devicesPanel.thisTV'),
+  samsungTv: () => t('tv.nowPlaying.devicesPanel.thisTV'),
+  xbox: () => t('tv.nowPlaying.devicesPanel.thisXbox'),
+  smartTv: () => t('tv.nowPlaying.devicesPanel.thisTV'),
 };
 
 const THIS_TV_PLAYING_HERE: Record<TvKind, () => string> = {
-  appleTv: () => say('tv.nowPlaying.devicesPanel.thisAppleTVPlayingHere'),
-  androidTv: () => say('tv.nowPlaying.devicesPanel.thisAndroidTVPlayingHere'),
-  fireTv: () => say('tv.nowPlaying.devicesPanel.thisFireTVPlayingHere'),
-  lgTv: () => say('tv.nowPlaying.devicesPanel.thisTVPlayingHere'),
-  samsungTv: () => say('tv.nowPlaying.devicesPanel.thisTVPlayingHere'),
-  xbox: () => say('tv.nowPlaying.devicesPanel.thisXboxPlayingHere'),
-  smartTv: () => say('tv.nowPlaying.devicesPanel.thisTVPlayingHere'),
+  appleTv: () => t('tv.nowPlaying.devicesPanel.thisAppleTVPlayingHere'),
+  androidTv: () => t('tv.nowPlaying.devicesPanel.thisAndroidTVPlayingHere'),
+  fireTv: () => t('tv.nowPlaying.devicesPanel.thisFireTVPlayingHere'),
+  lgTv: () => t('tv.nowPlaying.devicesPanel.thisTVPlayingHere'),
+  samsungTv: () => t('tv.nowPlaying.devicesPanel.thisTVPlayingHere'),
+  xbox: () => t('tv.nowPlaying.devicesPanel.thisXboxPlayingHere'),
+  smartTv: () => t('tv.nowPlaying.devicesPanel.thisTVPlayingHere'),
 };
 
 /**
@@ -96,7 +96,7 @@ const DevicesPanel = ({ shown, onChosen }: DevicesPanelProps) => {
   return (
     <FocusGuide style={styles.panel} trapsLeft trapsRight trapsUp trapsDown>
       <FadeIn>
-        <Text style={styles.title}>{say('common.playOn')}</Text>
+        <Text style={styles.title}>{t('common.playOn')}</Text>
 
         <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
           <ActionRow
@@ -112,20 +112,20 @@ const DevicesPanel = ({ shown, onChosen }: DevicesPanelProps) => {
             }}
           />
 
-          <Text style={styles.heading}>{say('common.yourOtherDevices')}</Text>
+          <Text style={styles.heading}>{t('common.yourOtherDevices')}</Text>
 
           {others.length === 0 ? (
             <View style={styles.none}>
-              <Text style={styles.empty}>{say('common.openValenceOnAnotherDeviceSigned')}</Text>
+              <Text style={styles.empty}>{t('common.openValenceOnAnotherDeviceSigned')}</Text>
             </View>
           ) : (
             others.map((device) => {
               const isChosen = remote?.clientId === device.clientId;
               const label = isChosen
-                ? say('tv.nowPlaying.devicesPanel.deviceControlling', { device: device.label })
+                ? t('tv.nowPlaying.devicesPanel.deviceControlling', { device: device.label })
                 : device.nowPlaying === null
-                  ? say('tv.nowPlaying.devicesPanel.deviceNotPlaying', { device: device.label })
-                  : say(
+                  ? t('tv.nowPlaying.devicesPanel.deviceNotPlaying', { device: device.label })
+                  : t(
                       device.nowPlaying.isPlaying
                         ? 'tv.nowPlaying.devicesPanel.devicePlayingTitle'
                         : 'tv.nowPlaying.devicesPanel.devicePausedOnTitle',

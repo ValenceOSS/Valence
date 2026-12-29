@@ -1,7 +1,7 @@
 import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
 import { CatchUpPanel } from '@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel';
 import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { GuideCatchUpProps } from './GuideCatchUp.types';
 
 /**
@@ -23,7 +23,7 @@ const GuideCatchUp = ({ channel, now, onPlay, onClose }: GuideCatchUpProps) => {
       now={now}
       playing={null}
       isOverAPage
-      title={say('screens.liveTvPage.nameCatchUp', { name: channelTagsOf(channel.name).name })}
+      title={t('screens.liveTvPage.nameCatchUp', { name: channelTagsOf(channel.name).name })}
       onPlay={onPlay}
       onBackToLive={onClose}
     />

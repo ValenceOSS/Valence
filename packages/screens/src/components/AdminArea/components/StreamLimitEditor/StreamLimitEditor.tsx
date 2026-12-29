@@ -6,7 +6,7 @@ import { typedStreamLimitOf } from '@ValenceScreens/admin/typedStreamLimitOf';
 import type { TypedStreamLimit } from '@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard.types';
 import type { StreamLimitEditorProps } from './StreamLimitEditor.types';
 import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How much something may stream — its highest quality, bitrate and streams at once. Each change is kept the
@@ -45,7 +45,7 @@ const StreamLimitEditor = ({ own, onSave }: StreamLimitEditorProps) => {
       waiting.current = null;
 
       if (!(await onSave(sending))) {
-        notify.failed(say('screens.adminArea.accountStreamLimits.couldNotSave'));
+        notify.failed(t('screens.adminArea.accountStreamLimits.couldNotSave'));
       }
     }
 

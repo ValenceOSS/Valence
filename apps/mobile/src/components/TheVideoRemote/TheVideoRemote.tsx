@@ -49,7 +49,7 @@ import type { ASetOfChoices } from '@ValenceMobile/components/Watching/component
 import type { VideoSetting } from '@ValenceContracts/schemas/VideoRemote';
 import type { VideoRemote } from '@ValenceClient/video/useVideoRemote';
 import type { TheVideoRemoteProps } from './TheVideoRemote.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const A_STEP = 10;
 
@@ -304,7 +304,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
   const isPlaying = watching?.isPlaying ?? false;
   const volume = hasRemoteVolume ? (watching?.volume ?? null) : null;
   const duration = watching?.durationSeconds ?? 0;
-  const title = watching?.title ?? say('common.starting');
+  const title = watching?.title ?? t('common.starting');
   const film = detail.data ?? null;
   const skip = watching?.skip ?? null;
   const facts =
@@ -348,20 +348,20 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
         };
   };
 
-  const audio = setOf('audio', say('common.audio'));
-  const subtitles = setOf('subtitles', say('common.subtitles'));
-  const quality = setOf('quality', say('common.quality'));
-  const speed = setOf('speed', say('common.speed'));
+  const audio = setOf('audio', t('common.audio'));
+  const subtitles = setOf('subtitles', t('common.subtitles'));
+  const quality = setOf('quality', t('common.quality'));
+  const speed = setOf('speed', t('common.speed'));
   const canStepOn = watching !== null && (watching.canStepOn || watching.hasNext);
   const canStepBack = watching !== null && (watching.stepsBy === null || watching.canStepBack);
   const stepBackSaid =
     watching?.stepsBy === 'episode'
-      ? say('common.previousEpisode')
+      ? t('common.previousEpisode')
       : watching?.stepsBy === 'chapter'
-        ? say('common.chapterBefore')
-        : say('common.startOver');
+        ? t('common.chapterBefore')
+        : t('common.startOver');
   const stepOnSaid =
-    watching?.stepsBy === 'chapter' ? say('common.nextChapter') : say('common.nextEpisode');
+    watching?.stepsBy === 'chapter' ? t('common.nextChapter') : t('common.nextEpisode');
   const qualityOffered = watching?.settings.find((one) => one.setting === 'quality');
   const qualityChosen = qualityOffered?.choices.find(
     (choice) => choice.id === qualityOffered.chosen,
@@ -383,7 +383,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               corner: (
                 <AGlassCircle
                   of={StopFilled}
-                  label={say('common.stop')}
+                  label={t('common.stop')}
                   onPress={() => {
                     send({ kind: 'stop' });
                     leave();
@@ -478,7 +478,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
           <View>
             <View>
               <Slider
-                label={say('common.moveThroughTitle', { title })}
+                label={t('common.moveThroughTitle', { title })}
                 value={positionSeconds}
                 furthest={Math.max(duration, 1)}
                 colour={colours.text}
@@ -536,7 +536,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
             />
             <Button
               tone="bare"
-              label={isPlaying ? say('common.pause') : say('common.play')}
+              label={isPlaying ? t('common.pause') : t('common.play')}
               isDisabled={watching === null}
               onPress={() => {
                 send({ kind: isPlaying ? 'pause' : 'resume' });
@@ -585,7 +585,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               <View style={styles.action}>
                 <ARemoteChoice
                   icon={Gauge}
-                  label={say('common.speed')}
+                  label={t('common.speed')}
                   value={describePlaybackRate(Number(speed.chosen))}
                   onPress={() => {
                     setPanel('speed');
@@ -597,7 +597,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               <View style={styles.action}>
                 <ARemoteChoice
                   icon={MessageSquareLines}
-                  label={subtitles === null ? say('common.audio') : say('common.subtitles')}
+                  label={subtitles === null ? t('common.audio') : t('common.subtitles')}
                   value={
                     (subtitles ?? audio)?.choices.find(
                       (choice) => choice.id === (subtitles ?? audio)?.chosen,
@@ -613,7 +613,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               <View style={styles.action}>
                 <ARemoteChoice
                   icon={Layers}
-                  label={say('common.quality')}
+                  label={t('common.quality')}
                   value={qualityNow}
                   onPress={() => {
                     setPanel('quality');
@@ -625,7 +625,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               <View style={styles.action}>
                 <ARemoteChoice
                   icon={Smartphone}
-                  label={say('common.playHere')}
+                  label={t('common.playHere')}
                   onPress={() => {
                     send({ kind: 'stop' });
                     release();
@@ -652,10 +652,10 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
       <TheTelevisionsChoices
         title={
           shownPanel === 'audioAndSubtitles'
-            ? say('phone.watching.audioAndSubtitles')
+            ? t('phone.watching.audioAndSubtitles')
             : shownPanel === 'quality'
-              ? say('common.quality')
-              : say('common.speed')
+              ? t('common.quality')
+              : t('common.speed')
         }
         sets={(shownPanel === 'audioAndSubtitles'
           ? [audio, subtitles]

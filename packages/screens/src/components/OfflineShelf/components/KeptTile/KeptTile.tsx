@@ -11,7 +11,7 @@ import { describeKeeping, keptFraction } from '@ValenceCore/functions/describeKe
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { posterForAFile } from '@ValenceClient/downloads/keepingFiles';
 import type { KeptTileProps } from './KeptTile.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const POSTER_ASPECT = 2 / 3;
 
@@ -67,7 +67,7 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
               thin
               value={watchedFraction}
               max={1}
-              label={say('screens.offlineShelf.howMuchOfTitleIsWatched', { title: file.title })}
+              label={t('screens.offlineShelf.howMuchOfTitleIsWatched', { title: file.title })}
               full
               className="absolute inset-x-2 bottom-2"
             />
@@ -80,7 +80,7 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
           </span>
           <span className="truncate text-[0.8125rem] text-muted">
             {file.state === 'here'
-              ? `${file.quality === 'original' ? say('common.original') : file.quality} · ${formatBytes(file.bytes)}`
+              ? `${file.quality === 'original' ? t('common.original') : file.quality} · ${formatBytes(file.bytes)}`
               : describeKeeping(file)}
           </span>
         </span>
@@ -91,7 +91,7 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
           thin
           value={keptFraction(file) ?? 0}
           max={1}
-          label={say('screens.offlineShelf.fetchingTitle', { title: file.title })}
+          label={t('screens.offlineShelf.fetchingTitle', { title: file.title })}
           full
           className="mt-2"
         />
@@ -102,7 +102,7 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
         size="xs"
         shape="pill"
         icon={EllipsisIcon}
-        label={say('common.moreForTitle', { title: file.title })}
+        label={t('common.moreForTitle', { title: file.title })}
         className="absolute end-2 top-2 opacity-0 transition-opacity group-focus-within/tile:opacity-100 hover-hover:group-hover/tile:opacity-100 data-popup-open:opacity-100"
       >
         <ButtonMenu align="end">
@@ -115,14 +115,14 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
                 }}
               >
                 {file.state === 'paused'
-                  ? say('screens.offlineShelf.carryOnFetching')
-                  : say('screens.offlineShelf.stopFetchingForNow')}
+                  ? t('screens.offlineShelf.carryOnFetching')
+                  : t('screens.offlineShelf.stopFetchingForNow')}
               </DropdownItem>
               <Separator inset="menu" />
             </>
           ) : null}
           <DropdownItem icon={BinIcon} tone="error" onClick={onDelete}>
-            {say('screens.offlineShelf.deleteFromThisDevice')}
+            {t('screens.offlineShelf.deleteFromThisDevice')}
           </DropdownItem>
         </ButtonMenu>
       </Button>

@@ -11,7 +11,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { addToCollection, createCollection } from '@ValenceClient/collections/fetchCollections';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import type { AnAddToCollectionSheetProps } from './AnAddToCollectionSheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const styles = StyleSheet.create({
@@ -61,10 +61,10 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
       .then((isAdded) => {
         if (isAdded) {
           done(
-            say('screens.addToCollectionDialog.titleIsNowInName', { title, name: collectionName }),
+            t('screens.addToCollectionDialog.titleIsNowInName', { title, name: collectionName }),
           );
         } else {
-          Alert.alert(say('screens.addToCollectionDialog.thatCouldNotBeAdded'));
+          Alert.alert(t('screens.addToCollectionDialog.thatCouldNotBeAdded'));
         }
       })
       .finally(() => {
@@ -81,9 +81,9 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
     void createCollection({ name: name.trim(), entries: [subject] })
       .then((made) => {
         if (made === null) {
-          Alert.alert(say('screens.addToCollectionDialog.thatCouldNotBeAdded'));
+          Alert.alert(t('screens.addToCollectionDialog.thatCouldNotBeAdded'));
         } else {
-          done(say('screens.addToCollectionDialog.titleIsInANewCollection', { title }));
+          done(t('screens.addToCollectionDialog.titleIsInANewCollection', { title }));
         }
       })
       .finally(() => {
@@ -94,16 +94,14 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
   return (
     <ASheet
       isOpen={isOpen}
-      title={say('screens.addToCollectionDialog.addTitleToACollection', { title })}
+      title={t('screens.addToCollectionDialog.addTitleToACollection', { title })}
       onClose={onClose}
     >
       <View style={styles.whole}>
         {every.isPending ? (
           <ASpinner colour={colours.textMuted} />
         ) : addable.length === 0 ? (
-          <Words tone="muted">
-            {say('screens.addToCollectionDialog.thereAreNoCollectionsYet')}
-          </Words>
+          <Words tone="muted">{t('screens.addToCollectionDialog.thereAreNoCollectionsYet')}</Words>
         ) : (
           addable.map((collection) => {
             const isIn = already.has(collection.id);
@@ -123,7 +121,7 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
                     <Words isStrong>{collection.name}</Words>
                     {isIn ? (
                       <Words size="small" tone="muted">
-                        {say('screens.addToCollectionDialog.alreadyInIt')}
+                        {t('screens.addToCollectionDialog.alreadyInIt')}
                       </Words>
                     ) : null}
                   </View>
@@ -136,14 +134,14 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
 
         <View style={styles.make}>
           <TextField
-            label={say('common.newCollection')}
-            placeholder={say('common.newCollection')}
+            label={t('common.newCollection')}
+            placeholder={t('common.newCollection')}
             value={name}
             onValueChange={setName}
             onSubmit={makeAndAdd}
           />
           <Button isBusy={isBusy} isDisabled={name.trim() === ''} onPress={makeAndAdd}>
-            {say('common.newCollection')}
+            {t('common.newCollection')}
           </Button>
         </View>
       </View>

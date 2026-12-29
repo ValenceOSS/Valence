@@ -14,7 +14,7 @@ import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { useFullscreen } from '@ValenceScreens/reading/useFullscreen';
 import type { ReaderChromeProps } from './ReaderChrome.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const BAR_MOTION =
   'transition-[translate,opacity] duration-200 ease-[var(--ease-out)] motion-reduce:transition-opacity';
@@ -93,7 +93,7 @@ const ReaderChrome = ({
             shape="pill"
             icon={ChevronLeftIcon}
             onClick={onClose}
-            label={say('screens.readerChrome.closeTheReader')}
+            label={t('screens.readerChrome.closeTheReader')}
           />
         </div>
 
@@ -113,7 +113,7 @@ const ReaderChrome = ({
               shape="pill"
               {...(mark.isMarked ? { pressed: true } : {})}
               icon={mark.isMarked ? BookmarkFilledIcon : BookmarkPlusIcon}
-              label={mark.isMarked ? say('common.removeBookmark') : say('common.bookmarkThisPage')}
+              label={mark.isMarked ? t('common.removeBookmark') : t('common.bookmarkThisPage')}
               onClick={mark.onMark}
             />
           )}
@@ -121,7 +121,7 @@ const ReaderChrome = ({
           {bookmarks === undefined ? null : (
             <Popover
               align="end"
-              label={say('common.bookmarks')}
+              label={t('common.bookmarks')}
               open={isListOpen}
               onOpenChange={setIsListOpen}
               padding="none"
@@ -131,7 +131,7 @@ const ReaderChrome = ({
                   variant="ghost"
                   shape="pill"
                   icon={isListOpen ? BookmarkFilledIcon : BookmarkIcon}
-                  label={say('common.bookmarks')}
+                  label={t('common.bookmarks')}
                 />
               }
             >
@@ -146,8 +146,8 @@ const ReaderChrome = ({
               icon={isFullscreen ? MinimizeIcon : MaximizeIcon}
               label={
                 isFullscreen
-                  ? say('screens.readerChrome.leaveFullScreen')
-                  : say('screens.readerChrome.fillTheScreen')
+                  ? t('screens.readerChrome.leaveFullScreen')
+                  : t('screens.readerChrome.fillTheScreen')
               }
               onClick={toggle}
             />
@@ -176,7 +176,7 @@ const ReaderChrome = ({
                 variant="plain"
                 morph={false}
                 tooltip={false}
-                aria-label={isRightToLeft ? say('common.nextPage') : say('common.previousPage')}
+                aria-label={isRightToLeft ? t('common.nextPage') : t('common.previousPage')}
                 className="h-full w-full items-center justify-start px-4"
                 onClick={isRightToLeft ? onForward : onBack}
               >
@@ -196,7 +196,7 @@ const ReaderChrome = ({
                 variant="plain"
                 morph={false}
                 tooltip={false}
-                aria-label={isRightToLeft ? say('common.previousPage') : say('common.nextPage')}
+                aria-label={isRightToLeft ? t('common.previousPage') : t('common.nextPage')}
                 className="h-full w-full items-center justify-end px-4"
                 onClick={isRightToLeft ? onBack : onForward}
               >

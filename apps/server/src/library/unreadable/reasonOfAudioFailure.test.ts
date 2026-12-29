@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { SoundlessFileError } from './SoundlessFileError';
 import { reasonOfAudioFailure } from './reasonOfAudioFailure';
 
@@ -14,7 +14,7 @@ const named = (name: string, message: string): Error => Object.assign(new Error(
 
 describe('reasonOfAudioFailure', () => {
   it('passes on why a file holds nothing to listen to', () => {
-    const reason = saying('server.library.unreadable.noLength');
+    const reason = toMessage('server.library.unreadable.noLength');
 
     expect(reasonOfAudioFailure('/books/a.m4b', new SoundlessFileError(reason))).toBe(reason);
   });

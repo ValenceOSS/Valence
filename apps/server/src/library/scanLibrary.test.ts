@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { describe, expect, it, vi } from 'vitest';
 import { scanLibrary, selectChanged } from './scanLibrary';
 import type { MediaRow, ScanPhase, ScannedFile, ScannedItem, StoredItem } from './scanLibrary';
@@ -100,7 +100,7 @@ const harness = (options: {
   readProbe?: (path: string) => Promise<{ probe: MediaProbe; probeVersion: number | null } | null>;
   isPartial?: boolean;
   isCancelled?: () => boolean;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (phase: ScanPhase, processed: number, total: number) => void;
   trickplay?: { intervalSeconds: number; tileWidth: number; columns: number; rows: number };
   overrides?: { path: string; externalId: string; externalKind: 'tv' | 'movie' | 'none' }[];

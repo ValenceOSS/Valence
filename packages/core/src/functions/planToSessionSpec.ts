@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
 import type { ToneMapping } from '@ValenceContracts/schemas/ToneMapping';
 import { selectEncoder } from '@ValenceCore/functions/selectEncoder';
@@ -72,10 +72,10 @@ type SpecOutcome =
   | {
       kind: 'ok';
       spec: SessionSpec;
-      warnings: Said[];
+      warnings: Message[];
       deliveredRange: string;
     }
-  | { kind: 'unsupported'; reason: Said };
+  | { kind: 'unsupported'; reason: Message };
 
 const HDR_RANGES = new Set(['HDR10', 'HDR10Plus', 'HLG', 'DolbyVision']);
 
@@ -93,7 +93,7 @@ const planToneMapping = (
   sourceRange: string,
   targetRange: string,
   capability: ToneMapping,
-): { toneMap?: ToneMapping; warnings: Said[]; deliveredRange: string } => {
+): { toneMap?: ToneMapping; warnings: Message[]; deliveredRange: string } => {
   const converting = HDR_RANGES.has(sourceRange) && !HDR_RANGES.has(targetRange);
 
   if (!converting) {
@@ -104,7 +104,7 @@ const planToneMapping = (
     return {
       deliveredRange: sourceRange,
       warnings: [
-        saying('core.planToSessionSpec.thisServerCannotToneMapSourceRange', { sourceRange }),
+        toMessage('core.planToSessionSpec.thisServerCannotToneMapSourceRange', { sourceRange }),
       ],
     };
   }
@@ -155,7 +155,7 @@ const planToSessionSpec = ({
   const subtitleWarnings =
     burnsIn !== null && !canBurn
       ? [
-          saying(
+          toMessage(
             isImageBased
               ? 'core.planToSessionSpec.cannotBurnImageSubtitles'
               : 'core.planToSessionSpec.cannotBurnTextSubtitles',
@@ -215,7 +215,7 @@ const planToSessionSpec = ({
   if (chosen === null) {
     return {
       kind: 'unsupported',
-      reason: saying('core.planToSessionSpec.thisServerHasNoWorkingEncoder', { targetCodec }),
+      reason: toMessage('core.planToSessionSpec.thisServerHasNoWorkingEncoder', { targetCodec }),
     };
   }
 

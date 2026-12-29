@@ -8,7 +8,7 @@ import { joinFacts } from '@ValenceTv/library/joinFacts';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { EpisodeCardProps } from './EpisodeCard.types';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 420;
@@ -72,7 +72,7 @@ const EpisodeCard = ({
         <Text style={styles.facts}>
           {joinFacts([
             formatDuration(episode.durationSeconds),
-            isWatched ? say('common.watched') : null,
+            isWatched ? t('common.watched') : null,
           ])}
         </Text>
 

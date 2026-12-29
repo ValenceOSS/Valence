@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { colourName } from '@ValenceClient/profiles/colourName';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { theDrawnRoot } from '@ValenceMobile/testing/theDrawnRoot';
 import { AColourGroup } from './AColourGroup';
 
@@ -25,7 +25,7 @@ describe('AColourGroup', () => {
   it('is headed by what it chooses', async () => {
     await render(<AColourGroup value="#e8503a" onChoose={jest.fn()} />);
 
-    expect(screen.getByText(say('common.colour'))).toBeTruthy();
+    expect(screen.getByText(t('common.colour'))).toBeTruthy();
   });
 
   it('marks the ready colour chosen, and not the picker', async () => {
@@ -34,7 +34,7 @@ describe('AColourGroup', () => {
 
     expect(screen.getByRole('button', { name: colourName('#e8503a') })).toBeSelected();
     expect(
-      screen.getByRole('button', { name: say('screens.colourChoice.customColour') }),
+      screen.getByRole('button', { name: t('screens.colourChoice.customColour') }),
     ).not.toBeSelected();
   });
 
@@ -52,7 +52,7 @@ describe('AColourGroup', () => {
     await render(<AColourGroup value="#123456" onChoose={jest.fn()} />);
 
     expect(
-      screen.getByRole('button', { name: say('screens.colourChoice.customColour') }),
+      screen.getByRole('button', { name: t('screens.colourChoice.customColour') }),
     ).toBeSelected();
   });
 
@@ -61,7 +61,7 @@ describe('AColourGroup', () => {
 
     await render(<AColourGroup value="#123456" onChoose={onChoose} />);
     await fireEvent.press(
-      screen.getByRole('button', { name: say('screens.colourChoice.customColour') }),
+      screen.getByRole('button', { name: t('screens.colourChoice.customColour') }),
     );
     await fireEvent.changeText(screen.getByDisplayValue('#123456'), '#223344');
     await fireEvent.changeText(screen.getByDisplayValue('#223344'), '#334455');

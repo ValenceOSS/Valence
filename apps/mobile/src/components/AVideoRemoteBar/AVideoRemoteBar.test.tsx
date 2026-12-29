@@ -1,6 +1,6 @@
 import { fireEvent, render, userEvent } from '@testing-library/react-native';
 import { dismissDevice } from '@ValenceClient/video/controlledDevice';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { AVideoRemoteBar } from './AVideoRemoteBar';
 import type { VideoRemote } from '@ValenceClient/video/useVideoRemote';
 import type { VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
@@ -125,7 +125,7 @@ describe('AVideoRemoteBar', () => {
 
     expect(drawn.getByText('Arrival')).toBeTruthy();
     expect(drawn.getByText('Living room')).toBeTruthy();
-    expect(drawn.getByLabelText(say('common.pause'))).toBeTruthy();
+    expect(drawn.getByLabelText(t('common.pause'))).toBeTruthy();
   });
 
   it('stays the whole bar beside the tabs while the phone reads a book aloud', async () => {
@@ -133,7 +133,7 @@ describe('AVideoRemoteBar', () => {
     mockHeard.current = 'book';
     const drawn = await render(<AVideoRemoteBar onOpen={jest.fn()} isBeside />);
 
-    await userEvent.press(drawn.getByLabelText(say('common.pause')));
+    await userEvent.press(drawn.getByLabelText(t('common.pause')));
 
     expect(drawn.getByText('Arrival')).toBeTruthy();
     expect(mockSend).toHaveBeenCalledWith({ kind: 'pause' });

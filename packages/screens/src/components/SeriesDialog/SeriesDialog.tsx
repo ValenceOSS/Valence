@@ -6,8 +6,7 @@ import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/Dial
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
 import type { SeriesDialogProps } from './SeriesDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A series of books opened from its card on the shelf: every book in it, in the order they are
@@ -31,7 +30,7 @@ const SeriesDialog = ({
 
   return (
     <Dialog
-      label={series?.name ?? say('common.aSeries2')}
+      label={series?.name ?? t('common.aSeries2')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -39,17 +38,17 @@ const SeriesDialog = ({
         }
       }}
     >
-      <DialogHeader compact close closeLabel={say('common.close')}>
+      <DialogHeader compact close closeLabel={t('common.close')}>
         <DialogTitle>{series?.name ?? ''}</DialogTitle>
         <DialogSubtitle>
-          {[sayCount('common.count.books', series?.books.length ?? 0), ...authors].join(' · ')}
+          {[t('common.count.books', { count: series?.books.length ?? 0 }), ...authors].join(' · ')}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         {series === null ? null : (
           <BookRow
-            title={say('screens.seriesDialog.inOrder')}
+            title={t('screens.seriesDialog.inOrder')}
             books={series.books}
             isHeard={isHeard}
             onOpen={onOpen}

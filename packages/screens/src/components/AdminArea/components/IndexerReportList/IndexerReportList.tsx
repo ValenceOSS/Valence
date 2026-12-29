@@ -1,9 +1,9 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import { Badge } from '@ValenceUI/Badge';
 import type { IndexerReportListProps } from './IndexerReportList.types';
-import { say } from '@ValenceI18n/say';
 
 /**
  * What each indexer said to a search: how many it found and how long it took, or why it could not
@@ -13,7 +13,7 @@ import { say } from '@ValenceI18n/say';
  */
 const IndexerReportList = ({ reports }: IndexerReportListProps) => (
   <ul
-    aria-label={say('screens.adminArea.indexerReportList.whatEachIndexerSaid')}
+    aria-label={t('screens.adminArea.indexerReportList.whatEachIndexerSaid')}
     className="flex flex-wrap gap-2 px-4"
   >
     {reports.map((report) => (
@@ -21,7 +21,7 @@ const IndexerReportList = ({ reports }: IndexerReportListProps) => (
         <Badge size="sm" tone={report.problem === null ? 'quiet' : 'danger'}>
           {report.problem === null
             ? `${report.indexerName}: ${report.found.toString()} in ${(report.tookMs / 1000).toFixed(1)}s`
-            : `${report.indexerName}: ${sayAgain(report.problem)}`}
+            : `${report.indexerName}: ${translateMessage(report.problem)}`}
         </Badge>
 
         <HowToFix href={docsFor(report.problemCode)} />

@@ -1,8 +1,7 @@
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
 import { CheckboxGroup } from '@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { LibraryPickerProps } from './LibraryPicker.types';
 
 /**
@@ -21,7 +20,7 @@ const LibraryPicker = ({ libraries, chosen, onChange }: LibraryPickerProps) => {
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-medium text-muted">
-          {say('screens.adminArea.libraryPicker.chosenOfCount', {
+          {t('screens.adminArea.libraryPicker.chosenOfCount', {
             chosen: count.toString(),
             count: libraries.length.toString(),
           })}
@@ -34,7 +33,7 @@ const LibraryPicker = ({ libraries, chosen, onChange }: LibraryPickerProps) => {
             onChange(new Set(isEvery ? [] : libraries.map((library) => library.id)));
           }}
         >
-          {isEvery ? say('common.clear') : say('screens.adminArea.libraryPicker.selectAll')}
+          {isEvery ? t('common.clear') : t('screens.adminArea.libraryPicker.selectAll')}
         </Button>
       </div>
 
@@ -54,8 +53,8 @@ const LibraryPicker = ({ libraries, chosen, onChange }: LibraryPickerProps) => {
             label={library.name}
             description={
               library.itemCount === 1
-                ? say('common.n1Item')
-                : sayCount('common.count.items', library.itemCount)
+                ? t('common.n1Item')
+                : t('common.count.items', { count: library.itemCount })
             }
           />
         ))}

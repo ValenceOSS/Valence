@@ -7,7 +7,7 @@ import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
 import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AirPlayButtonProps, NativeAirPlayProps } from './AirPlayButton.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ThePicker = requireNativeView<NativeAirPlayProps>('ValenceAirPlay');
 
@@ -56,7 +56,7 @@ const AirPlayButton = ({ isOverPicture = false, isBare = false, fills }: AirPlay
         colour={colours.text}
         activeColour={colours.accentContrast}
         style={fills}
-        accessibilityLabel={say('common.playOnAnotherDevice')}
+        accessibilityLabel={t('common.playOnAnotherDevice')}
       />
     );
   }
@@ -71,7 +71,7 @@ const AirPlayButton = ({ isOverPicture = false, isBare = false, fills }: AirPlay
         colour={UNSEEN}
         activeColour={UNSEEN}
         style={{ height: ROUND, width: ROUND }}
-        accessibilityLabel={say('common.playOnAnotherDevice')}
+        accessibilityLabel={t('common.playOnAnotherDevice')}
       />
     </View>
   );

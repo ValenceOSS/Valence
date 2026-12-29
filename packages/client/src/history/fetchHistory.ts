@@ -1,6 +1,6 @@
 import { readFromServer } from '@ValenceClient/query/readFromServer';
 import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ViewingListSchema, ForgottenSchema } from '@ValenceContracts/schemas/Viewing';
 import type { Viewing } from '@ValenceContracts/schemas/Viewing';
 import { HistorySummarySchema } from '@ValenceContracts/schemas/HistorySummary';
@@ -53,7 +53,7 @@ const forgetHistory = async (): Promise<number> => {
   const answer = await changeOnServer(
     '/api/history',
     { method: 'DELETE' },
-    say('client.history.fetchHistory.yourHistoryCouldNotBeCleared'),
+    t('client.history.fetchHistory.yourHistoryCouldNotBeCleared'),
   );
 
   return ForgottenSchema.parse(answer).forgotten;

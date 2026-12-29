@@ -5,7 +5,7 @@ import { useHomePreferences } from '@ValenceClient/home/useHomePreferences';
 import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { leavingOff } from '@ValenceClient/home/leavingOff';
 import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Offers to keep the genre a home row is drawn from off the home page when its name is held down,
@@ -24,7 +24,7 @@ const useHoldAGenre = (): ((genre: string) => void) | null => {
       showActionSheet(
         {
           title: genre,
-          options: [say('common.hideGenreFromHome', { genre }), say('common.cancel')],
+          options: [t('common.hideGenreFromHome', { genre }), t('common.cancel')],
           cancelButtonIndex: 1,
         },
         (picked) => {
@@ -34,7 +34,7 @@ const useHoldAGenre = (): ((genre: string) => void) | null => {
 
           void change(leavingOff('genre', genre, true)).then((isKept) => {
             if (!isKept) {
-              Alert.alert(say('common.couldNotHideGenreFromHome', { genre }));
+              Alert.alert(t('common.couldNotHideGenreFromHome', { genre }));
             }
           });
         },

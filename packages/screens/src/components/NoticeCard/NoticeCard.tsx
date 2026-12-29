@@ -5,8 +5,7 @@ import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { NoticeCardProps, NoticeTone } from './NoticeCard.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const SECOND_MS = 1000;
 
@@ -21,11 +20,11 @@ const SECOND_MS = 1000;
 const markOf = (tone: NoticeTone) => {
   switch (tone) {
     case 'worked':
-      return <Spinner status="done" label={say('common.done')} />;
+      return <Spinner status="done" label={t('common.done')} />;
     case 'working':
-      return <Spinner status="running" label={say('common.running')} />;
+      return <Spinner status="running" label={t('common.running')} />;
     case 'failed':
-      return <Spinner status="failed" label={say('common.failed')} />;
+      return <Spinner status="failed" label={t('common.failed')} />;
     case 'warning':
       return <Icon of={WarningIcon} size={18} className="text-highlight" />;
     case 'info':
@@ -152,7 +151,7 @@ const NoticeCard = ({
         <Button
           variant="subtle"
           size="xs"
-          label={say('common.dismiss')}
+          label={t('common.dismiss')}
           onClick={onDismiss}
           className="shrink-0"
           icon={XIcon}
@@ -198,7 +197,7 @@ const NoticeCard = ({
           <Button
             variant="subtle"
             size="xs"
-            label={say('common.dismiss')}
+            label={t('common.dismiss')}
             onClick={onDismiss}
             className="-mt-0.5 shrink-0"
             icon={XIcon}
@@ -214,9 +213,9 @@ const NoticeCard = ({
             <span />
           ) : (
             <p className="text-muted">
-              {countdown.lead ?? say('ui.noticeCard.thisWillCloseIn')}{' '}
+              {countdown.lead ?? t('ui.noticeCard.thisWillCloseIn')}{' '}
               <span className={cn('tabular-nums', isDanger ? 'text-error' : 'text-text')}>
-                {sayCount('common.count.seconds', left)}
+                {t('common.count.seconds', { count: left })}
               </span>
             </p>
           )}

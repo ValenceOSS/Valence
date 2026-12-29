@@ -5,7 +5,7 @@ import {
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { cn } from '@ValenceLabs/core/functions/cn';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { AccelerationNote } from '@ValenceScreens/components/AdminPage/components/AccelerationNote/AccelerationNote';
 import type { AdminStatusFooterProps } from './AdminStatusFooter.types';
 
@@ -55,7 +55,7 @@ const AdminStatusFooter = ({
       {isPillOnly ? null : (
         <span className={cn('flex min-w-0 flex-col', isInHeader ? 'items-end text-end' : 'flex-1')}>
           <span className="truncate text-[0.8125rem] font-medium text-text">
-            {say('common.valence')}
+            {t('common.valence')}
           </span>
 
           {acceleration === null ? null : (
@@ -79,17 +79,17 @@ const AdminStatusFooter = ({
           tooltip={false}
           label={
             latest === null
-              ? say('screens.adminPage.valenceVersion', { version })
+              ? t('screens.adminPage.valenceVersion', { version })
               : isLatestADevBuild
-                ? say('common.updateToDevBuild', { commit: latest })
-                : say('common.updateToVersion', { version: latest })
+                ? t('common.updateToDevBuild', { commit: latest })
+                : t('common.updateToVersion', { version: latest })
           }
           aria-label={
             latest === null
-              ? say('screens.adminPage.valenceVersion', { version })
+              ? t('screens.adminPage.valenceVersion', { version })
               : isLatestADevBuild
-                ? say('common.updateToDevBuild', { commit: latest })
-                : say('common.updateToVersion', { version: latest })
+                ? t('common.updateToDevBuild', { commit: latest })
+                : t('common.updateToVersion', { version: latest })
           }
           onClick={onOpenUpdates}
           className={cn(

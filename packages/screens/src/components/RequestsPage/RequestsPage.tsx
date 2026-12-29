@@ -28,7 +28,7 @@ import { viewOfDiscoverFound } from '@ValenceScreens/requests/viewOfDiscoverFoun
 import { describeCatalogueSearch } from '@ValenceClient/requests/describeCatalogueSearch';
 import { CatalogueGrid } from './components/CatalogueGrid/CatalogueGrid';
 import { viewOfDiscoverSearch } from '@ValenceScreens/requests/viewOfDiscoverSearch';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The Requests page: somewhere to find things that are not in the library yet and ask for them, in
@@ -72,11 +72,11 @@ const RequestsPage = () => {
           quiet
           size="page"
           icon={InboxIcon}
-          title={say('screens.requestsPage.requestingIsOff')}
+          title={t('screens.requestsPage.requestingIsOff')}
           detail={
             watcher?.mayRequest === false
-              ? say('screens.requestsPage.theOwnerCanAllowIt')
-              : say('screens.requestsPage.anAdministratorCanAllowIt')
+              ? t('screens.requestsPage.theOwnerCanAllowIt')
+              : t('screens.requestsPage.anAdministratorCanAllowIt')
           }
         />
       </main>
@@ -88,7 +88,7 @@ const RequestsPage = () => {
       ref={page}
       className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance)-var(--music-bar-room,0px))] min-h-[28rem] flex-col"
     >
-      <PageTitle className="sr-only">{say('common.explore')}</PageTitle>
+      <PageTitle className="sr-only">{t('common.explore')}</PageTitle>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-raised [--rail-lane:1rem] sm:[--rail-lane:1.5rem]">
         <motion.div
           key={place.requestsView ?? 'discover'}
@@ -115,7 +115,7 @@ const RequestsPage = () => {
                     go({ requestsView: viewOfDiscoverSearch(found.query) });
                   }}
                 >
-                  {say('screens.requestsPage.backToResults')}
+                  {t('screens.requestsPage.backToResults')}
                 </Button>
               </span>
 
@@ -125,7 +125,7 @@ const RequestsPage = () => {
             <>
               <span className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-2xl font-semibold tracking-tight text-text">
-                  {say('screens.requestsPage.resultsForQuery', { query: finding })}
+                  {t('screens.requestsPage.resultsForQuery', { query: finding })}
                 </h2>
 
                 <Button
@@ -135,7 +135,7 @@ const RequestsPage = () => {
                     go({ requestsView: null });
                   }}
                 >
-                  {say('screens.requestsPage.backToExplore')}
+                  {t('screens.requestsPage.backToExplore')}
                 </Button>
               </span>
 

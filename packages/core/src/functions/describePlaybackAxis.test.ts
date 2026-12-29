@@ -1,11 +1,11 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { describeAxis, describeVideoAxis, describeAudioAxis } from './describePlaybackAxis';
 import type { AudioDecision, Reason, VideoDecision } from '@ValenceContracts/schemas/PlaybackPlan';
 
 const reason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 describe('describeAxis', () => {
@@ -33,7 +33,7 @@ describe('describeVideoAxis', () => {
       maxHeight: 1080,
       reason: {
         code: 'VideoCodecNotSupported',
-        detail: sayVerbatim('Client does not support hevc'),
+        detail: verbatimMessage('Client does not support hevc'),
       },
     };
 
@@ -59,7 +59,7 @@ describe('describeAudioAxis', () => {
       maxBitrateKbps: 192,
       reason: {
         code: 'AudioCodecNotSupported',
-        detail: sayVerbatim('Client does not support truehd'),
+        detail: verbatimMessage('Client does not support truehd'),
       },
     };
 

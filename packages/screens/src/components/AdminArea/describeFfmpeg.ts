@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OUR_BUILDS = ['-Valence', '-Flux'];
 
@@ -24,8 +24,8 @@ const describeFfmpeg = (banner: string | null): string | null => {
   }
 
   return OUR_BUILDS.some((name) => banner.includes(name))
-    ? say('screens.adminArea.describeFfmpeg.fFmpegVersionTheBuildValenceShips', { version })
-    : say('screens.adminArea.describeFfmpeg.fFmpegVersionNotTheBuildValence', { version });
+    ? t('screens.adminArea.describeFfmpeg.fFmpegVersionTheBuildValenceShips', { version })
+    : t('screens.adminArea.describeFfmpeg.fFmpegVersionNotTheBuildValence', { version });
 };
 
 export { describeFfmpeg };

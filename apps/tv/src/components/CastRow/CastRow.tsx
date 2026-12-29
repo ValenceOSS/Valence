@@ -4,7 +4,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { CastPortrait } from '@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { CastRowProps } from './CastRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -37,7 +37,7 @@ const CastRow = ({ cast, onOpen }: CastRowProps) => {
 
   return (
     <View style={styles.section}>
-      <Text style={styles.heading}>{say('common.cast')}</Text>
+      <Text style={styles.heading}>{t('common.cast')}</Text>
 
       <FocusGuide isRemembering={rowsRememberTheirPlace}>
         <FlatList

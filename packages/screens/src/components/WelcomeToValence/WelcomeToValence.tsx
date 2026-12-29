@@ -6,7 +6,7 @@ import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
 import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import { easeOut } from '@ValenceLabs/core/animations/easeOut';
 import type { WelcomeToValenceProps } from './WelcomeToValence.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MARKS_PLACE = 'valence-mark';
 
@@ -73,11 +73,11 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
 
       <motion.div {...rises(0.35)} className="flex max-w-3xl flex-col items-start gap-4">
         <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
-          {say('common.welcomeToName', { name })}
+          {t('common.welcomeToName', { name })}
         </h1>
 
         <p className="max-w-md text-base text-muted">
-          {say('screens.welcomeToValence.youAreAllSetYouCanChange')}
+          {t('screens.welcomeToValence.youAreAllSetYouCanChange')}
         </p>
       </motion.div>
 
@@ -103,7 +103,7 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
             );
           }}
         >
-          {say('screens.welcomeToValence.startWatching')}
+          {t('screens.welcomeToValence.startWatching')}
         </Button>
       </motion.div>
     </div>

@@ -1,6 +1,6 @@
 import { episodeDateOf } from '@ValenceClient/podcasts/episodeDateOf';
 import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MINUTE = 60;
 
@@ -16,12 +16,12 @@ const describeEpisode = (episode: PodcastEpisode, namesShow: boolean): string =>
   const total = episode.durationSeconds;
   const left = total === null ? null : Math.max(total - episode.positionSeconds, 0);
   const length = episode.isFinished
-    ? say('screens.podcasts.played')
+    ? t('screens.podcasts.played')
     : left === null
       ? null
       : episode.positionSeconds > 0
-        ? say('screens.podcasts.minutesLeft', { minutes: Math.max(Math.round(left / MINUTE), 1) })
-        : say('screens.adminArea.titlePage.minutesLong', {
+        ? t('screens.podcasts.minutesLeft', { minutes: Math.max(Math.round(left / MINUTE), 1) })
+        : t('screens.adminArea.titlePage.minutesLong', {
             minutes: Math.max(Math.round(left / MINUTE), 1),
           });
   const date = episodeDateOf(episode);

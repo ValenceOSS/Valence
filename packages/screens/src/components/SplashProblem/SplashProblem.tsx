@@ -1,6 +1,6 @@
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SplashProblemProps } from './SplashProblem.types';
 
 /**
@@ -25,7 +25,7 @@ const SplashProblem = ({
   action,
   onTryAgain,
   tryingAgain = false,
-  tryAgainLabel = say('common.tryAgain'),
+  tryAgainLabel = t('common.tryAgain'),
   tryAgainIcon,
 }: SplashProblemProps) => (
   <SplashScreenWithBrand

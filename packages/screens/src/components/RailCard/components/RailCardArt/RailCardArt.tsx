@@ -1,6 +1,6 @@
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { RailCardPress } from '@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useState } from 'react';
 import type { RailCardArtProps } from './RailCardArt.types';
 
@@ -82,7 +82,7 @@ const RailCardArt = ({
 
       {watchedFraction === undefined || watchedFraction <= 0 ? null : (
         <Progress
-          label={say('common.watched')}
+          label={t('common.watched')}
           value={Math.round(Math.min(watchedFraction, 1) * 100)}
           thin
           full

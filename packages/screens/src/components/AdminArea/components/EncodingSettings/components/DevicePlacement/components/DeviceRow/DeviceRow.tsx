@@ -7,8 +7,7 @@ import { Switch } from '@ValenceUI/Switch';
 import { TextField } from '@ValenceUI/TextField';
 import { MOST_STREAMS_PER_DEVICE } from '@ValenceContracts/schemas/DevicePlacement';
 import { nameOfAccel } from '@ValenceScreens/admin/nameOfAccel';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { readMostStreams } from './readMostStreams';
 import type { DeviceRowProps } from './DeviceRow.types';
 
@@ -42,8 +41,8 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
   );
 
   const encoders = device.probed
-    ? sayCount('screens.adminArea.devicePlacement.encodersChecked', device.encoders.length)
-    : say('screens.adminArea.devicePlacement.encodersNotChecked');
+    ? t('screens.adminArea.devicePlacement.encodersChecked', { count: device.encoders.length })
+    : t('screens.adminArea.devicePlacement.encodersNotChecked');
 
   return (
     <SettingRow
@@ -51,18 +50,18 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
       description={
         device.accels.length === 0
           ? encoders
-          : say('screens.adminArea.devicePlacement.deviceSummary', {
+          : t('screens.adminArea.devicePlacement.deviceSummary', {
               accels: device.accels.map((accel) => nameOfAccel(accel)).join(', '),
               encoders,
             })
       }
     >
       <span className="text-xs text-text-muted">
-        {say('screens.adminArea.devicePlacement.mostStreams')}
+        {t('screens.adminArea.devicePlacement.mostStreams')}
       </span>
 
       <TextField
-        label={say('screens.adminArea.devicePlacement.mostStreamsOn', { device: device.name })}
+        label={t('screens.adminArea.devicePlacement.mostStreamsOn', { device: device.name })}
         isLabelHidden
         type="number"
         inputMode="numeric"
@@ -71,7 +70,7 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
         size="sm"
         className="w-20"
         value={mostStreams}
-        placeholder={device.capacity > 0 ? device.capacity.toString() : say('common.noLimit')}
+        placeholder={device.capacity > 0 ? device.capacity.toString() : t('common.noLimit')}
         onValueChange={(typed) => {
           setMostStreams(typed);
 
@@ -96,7 +95,7 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
         variant="subtle"
         size="sm"
         isIconOnly
-        label={say('screens.adminArea.devicePlacement.moveDeviceUp', { device: device.name })}
+        label={t('screens.adminArea.devicePlacement.moveDeviceUp', { device: device.name })}
         disabled={isFirst}
         onClick={() => {
           onMove(-1);
@@ -109,7 +108,7 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
         variant="subtle"
         size="sm"
         isIconOnly
-        label={say('screens.adminArea.devicePlacement.moveDeviceDown', { device: device.name })}
+        label={t('screens.adminArea.devicePlacement.moveDeviceDown', { device: device.name })}
         disabled={isLast}
         onClick={() => {
           onMove(1);
@@ -119,7 +118,7 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
       </Button>
 
       <Switch
-        label={say('screens.adminArea.devicePlacement.useDevice', { device: device.name })}
+        label={t('screens.adminArea.devicePlacement.useDevice', { device: device.name })}
         isLabelHidden
         isOn={device.isOn}
         onToggle={() => {

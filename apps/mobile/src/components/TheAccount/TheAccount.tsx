@@ -72,7 +72,7 @@ import { useAccountPanelHead } from '@ValenceMobile/components/TheAccount/useAcc
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
 import type { TheAccountProps } from './TheAccount.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
@@ -328,7 +328,7 @@ const TheAccount = ({
             {mayChangeSettings ? (
               <AnAccountRow
                 icon={UserPen}
-                says={say('phone.theAccount.editProfile')}
+                says={t('phone.theAccount.editProfile')}
                 onPress={() => {
                   onOpen('profile');
                 }}
@@ -346,7 +346,7 @@ const TheAccount = ({
             {canSwitch ? (
               <AnAccountRow
                 icon={Users}
-                says={say('screens.appShell.switchProfile')}
+                says={t('screens.appShell.switchProfile')}
                 onPress={() => {
                   void switchProfile(cache);
                 }}
@@ -357,17 +357,17 @@ const TheAccount = ({
 
         {mayChangeSettings ? (
           <ARising isArrived={isArrived} turn={2}>
-            <AGroup title={say('common.preferences')} isSeeThrough lineFrom={LINES_FROM}>
+            <AGroup title={t('common.preferences')} isSeeThrough lineFrom={LINES_FROM}>
               <AnAccountRow
                 icon={Palette}
-                says={say('common.appearance')}
+                says={t('common.appearance')}
                 onPress={() => {
                   onOpen('appearance');
                 }}
               />
               <AnAccountRow
                 icon={PlayIcon}
-                says={say('common.playback')}
+                says={t('common.playback')}
                 onPress={() => {
                   onOpen('playback');
                 }}
@@ -375,7 +375,7 @@ const TheAccount = ({
               {hasHomeChoices ? (
                 <AnAccountRow
                   icon={Home}
-                  says={say('common.homePage')}
+                  says={t('common.homePage')}
                   onPress={() => {
                     onOpen('home');
                   }}
@@ -387,24 +387,24 @@ const TheAccount = ({
 
         {isDemo || profile?.isOwner === false ? null : (
           <ARising isArrived={isArrived} turn={3}>
-            <AGroup title={say('common.signInAndDevices')} isSeeThrough lineFrom={LINES_FROM}>
+            <AGroup title={t('common.signInAndDevices')} isSeeThrough lineFrom={LINES_FROM}>
               <AnAccountRow
                 icon={Users}
-                says={say('common.profiles')}
+                says={t('common.profiles')}
                 onPress={() => {
                   onOpen('profiles');
                 }}
               />
               <AnAccountRow
                 icon={ShieldCheck}
-                says={say('common.security')}
+                says={t('common.security')}
                 onPress={() => {
                   onOpen('security');
                 }}
               />
               <AnAccountRow
                 icon={LaptopSmartphone}
-                says={say('common.devices')}
+                says={t('common.devices')}
                 onPress={() => {
                   onOpen('devices');
                 }}
@@ -414,10 +414,10 @@ const TheAccount = ({
         )}
 
         <ARising isArrived={isArrived} turn={4}>
-          <AGroup title={say('common.watchingAndSharing')} isSeeThrough lineFrom={LINES_FROM}>
+          <AGroup title={t('common.watchingAndSharing')} isSeeThrough lineFrom={LINES_FROM}>
             <AnAccountRow
               icon={History}
-              says={say('common.history')}
+              says={t('common.history')}
               onPress={() => {
                 onOpen('history');
               }}
@@ -425,7 +425,7 @@ const TheAccount = ({
             {mayChangeSettings ? (
               <AnAccountRow
                 icon={EyeOff}
-                says={say('common.hidden')}
+                says={t('common.hidden')}
                 onPress={() => {
                   onOpen('hidden');
                 }}
@@ -434,7 +434,7 @@ const TheAccount = ({
             {isKids ? null : (
               <AnAccountRow
                 icon={Link}
-                says={say('common.sharedLinks')}
+                says={t('common.sharedLinks')}
                 onPress={() => {
                   onOpen('shares');
                 }}
@@ -445,7 +445,7 @@ const TheAccount = ({
 
         {pluginPanels.length === 0 || !mayChangeSettings ? null : (
           <ARising isArrived={isArrived} turn={5}>
-            <AGroup title={say('common.plugins')} isSeeThrough lineFrom={LINES_FROM}>
+            <AGroup title={t('common.plugins')} isSeeThrough lineFrom={LINES_FROM}>
               {pluginPanels.map((panel) => (
                 <AnAccountRow
                   key={panel.id}
@@ -461,26 +461,21 @@ const TheAccount = ({
         )}
 
         <ARising isArrived={isArrived} turn={6}>
-          <AGroup title={say('common.server')} isSeeThrough lineFrom={LINES_FROM}>
+          <AGroup title={t('common.server')} isSeeThrough lineFrom={LINES_FROM}>
             <AnAccountRow
               icon={Server}
-              says={say('common.changeServerButton')}
+              says={t('common.changeServerButton')}
               {...(address === null ? {} : { value: address })}
               onPress={onElsewhere}
             />
-            <AnAccountRow
-              icon={LogOut}
-              says={say('common.signOut')}
-              isDestructive
-              onPress={onOut}
-            />
+            <AnAccountRow icon={LogOut} says={t('common.signOut')} isDestructive onPress={onOut} />
           </AGroup>
         </ARising>
 
         <View style={styles.about}>
           {isDemo ? (
             <Words size="small" tone="muted" isCentred>
-              {say('common.thisIsASharedDemoAccount')}
+              {t('common.thisIsASharedDemoAccount')}
             </Words>
           ) : null}
 
@@ -498,7 +493,7 @@ const TheAccount = ({
 
           {reportsFeatures === false ? (
             <Words size="small" tone="muted" isCentred>
-              {say('client.about.someFeaturesNeedANewerServer')}
+              {t('client.about.someFeaturesNeedANewerServer')}
             </Words>
           ) : null}
         </View>
@@ -533,7 +528,7 @@ const TheAccount = ({
       : [
           {
             icon: Download,
-            says: say('common.downloads'),
+            says: t('common.downloads'),
             figure: held.length,
             onPress: () => {
               onOpen('downloads');
@@ -545,7 +540,7 @@ const TheAccount = ({
       : [
           {
             icon: MessageSquarePlus,
-            says: say('common.requests'),
+            says: t('common.requests'),
             figure: requests.isPending ? null : asked,
             onPress: () => {
               onOpen('requests');
@@ -554,7 +549,7 @@ const TheAccount = ({
         ]),
     {
       icon: unread > 0 ? InboxDot : Inbox,
-      says: say('common.notifications'),
+      says: t('common.notifications'),
       figure: inbox.isPending ? null : unread,
       onPress: () => {
         onOpen('inbox');
@@ -588,13 +583,13 @@ const TheAccount = ({
                 }}
               >
                 {profile === null ? (
-                  <Words size="title">{say('common.account')}</Words>
+                  <Words size="title">{t('common.account')}</Words>
                 ) : (
                   <ACardHead
                     title={profile.name}
                     {...(since === null
                       ? {}
-                      : { detail: say('common.watchingSince', { when: since }) })}
+                      : { detail: t('common.watchingSince', { when: since }) })}
                     inRing={
                       <View style={isFaceAway ? styles.away : null}>
                         <AFace profile={profile} side={face} isUnmarked isBare />
@@ -613,7 +608,7 @@ const TheAccount = ({
                           onRing: panel === null ? choose : goBack,
                         })}
                     ringLabel={
-                      panel === null ? say('phone.faceChooser.pickYourFace') : say('common.back')
+                      panel === null ? t('phone.faceChooser.pickYourFace') : t('common.back')
                     }
                     lit={lit}
                     hasGlow={false}

@@ -1,7 +1,7 @@
 import { XMLParser } from 'fast-xml-parser';
 import { z } from 'zod';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 const LISTED = new Set(['category', 'subcat', 'item', 'attr']);
 
@@ -34,7 +34,7 @@ const readIndexerXml = (xml: string): object => {
 
   if (!trimmed.startsWith('<')) {
     throw new IndexerFailure(
-      saying('requests.indexers.readIndexerXml.theIndexerAnsweredSomethingThatWas'),
+      toMessage('requests.indexers.readIndexerXml.theIndexerAnsweredSomethingThatWas'),
     );
   }
 
@@ -46,12 +46,12 @@ const readIndexerXml = (xml: string): object => {
 
     throw new IndexerFailure(
       code === '100' || code === '101' || code === '102'
-        ? saying('common.theIndexerRefusedTheAPIKey')
+        ? toMessage('common.theIndexerRefusedTheAPIKey')
         : description !== undefined
-          ? saying('requests.indexers.indexerSaid', { said: description })
+          ? toMessage('requests.indexers.indexerSaid', { said: description })
           : code !== undefined
-            ? saying('requests.indexers.indexerAnsweredError', { code })
-            : saying('requests.indexers.indexerAnsweredAnError'),
+            ? toMessage('requests.indexers.indexerAnsweredError', { code })
+            : toMessage('requests.indexers.indexerAnsweredAnError'),
     );
   }
 

@@ -7,7 +7,7 @@ import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { ThePlaceInTheSongProps } from './ThePlaceInTheSong.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   lasts: { alignItems: 'flex-end' },
@@ -37,7 +37,7 @@ const ThePlaceInTheSong = ({
   return (
     <View>
       <Slider
-        label={say('common.moveThroughTitle', { title })}
+        label={t('common.moveThroughTitle', { title })}
         value={position}
         furthest={state.durationSeconds}
         colour={colours.text}

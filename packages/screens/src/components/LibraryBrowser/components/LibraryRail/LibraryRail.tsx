@@ -4,7 +4,7 @@ import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { DrawnWhenNear } from '@ValenceLabs/core/components/DrawnWhenNear/DrawnWhenNear';
 import { RoundArtCard } from '@ValenceLabs/core/components/RoundArtCard/RoundArtCard';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
@@ -83,7 +83,7 @@ const LibraryRailFace = ({
         variant="ghost"
         size="xs"
         icon={MoreHorizontalIcon}
-        label={say('screens.libraryBrowser.libraryRail.titleRowOptions', { title: rail.title })}
+        label={t('screens.libraryBrowser.libraryRail.titleRowOptions', { title: rail.title })}
       >
         <ButtonMenu align="end">
           <DropdownItem
@@ -91,7 +91,7 @@ const LibraryRailFace = ({
               onKeepGenreOffHome(genre);
             }}
           >
-            {say('common.hideGenreFromHome', { genre })}
+            {t('common.hideGenreFromHome', { genre })}
           </DropdownItem>
         </ButtonMenu>
       </Button>

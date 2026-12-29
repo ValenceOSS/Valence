@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { fetchPushDelivery } from '@ValenceClient/notifications/fetchPushDelivery';
 
 afterEach(() => {
@@ -10,8 +10,8 @@ describe('fetchPushDelivery', () => {
   it('reads what a push woke the phone to say', async () => {
     const delivery = {
       event: 'requests.available',
-      title: sayVerbatim('Ready to watch'),
-      body: sayVerbatim('A Minecraft Movie'),
+      title: verbatimMessage('Ready to watch'),
+      body: verbatimMessage('A Minecraft Movie'),
       link: null,
     };
 

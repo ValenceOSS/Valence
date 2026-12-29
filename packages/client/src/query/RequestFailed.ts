@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 class RequestFailed extends Error {
   constructor(
@@ -9,7 +9,7 @@ class RequestFailed extends Error {
   ) {
     super(
       isUnknownToServer
-        ? say('client.query.thisAppIsNewerThanTheServer')
+        ? t('client.query.thisAppIsNewerThanTheServer')
         : `${path} answered ${status.toString()}`,
     );
     this.name = 'RequestFailed';

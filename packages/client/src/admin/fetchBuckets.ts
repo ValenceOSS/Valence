@@ -4,7 +4,7 @@ import { BucketListSchema, BucketTestSchema } from '@ValenceContracts/schemas/Bu
 import type { BucketChange, BucketTest } from '@ValenceContracts/schemas/Bucket';
 import type { Refusal } from '@ValenceClient/admin/readRefusal';
 import type { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type BucketList = z.infer<typeof BucketListSchema>;
 
@@ -37,7 +37,7 @@ const sendToBuckets = async (
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -89,7 +89,7 @@ const testBucket = async (change: BucketChange, id: string | null): Promise<Buck
   ).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: say('common.theServerCouldNotBeReached') };
+    return { kind: 'refused', reason: t('common.theServerCouldNotBeReached') };
   }
 
   const refused = await readRefusal(response.clone());

@@ -22,7 +22,7 @@ import { taggedCopyArguments } from './taggedCopyArguments';
 import { tagsFromPath } from './tagsFromPath';
 import type { PathTags } from './tagsFromPath';
 
-const say = (line: string): void => {
+const print = (line: string): void => {
   process.stdout.write(`${line}\n`);
 };
 
@@ -236,16 +236,16 @@ try {
 
     if (existsSync(file)) {
       kept += 1;
-      say(`kept   ${shown}, which is already there`);
+      print(`kept   ${shown}, which is already there`);
     } else {
       mkdirSync(dirname(file), { recursive: true });
       make(file);
       made += 1;
-      say(`made   ${shown}`);
+      print(`made   ${shown}`);
     }
   }
 
-  say(
+  print(
     `${made.toString()} made and ${kept.toString()} kept in ${fill.root}. Scan the library to see them.`,
   );
 } catch (error) {

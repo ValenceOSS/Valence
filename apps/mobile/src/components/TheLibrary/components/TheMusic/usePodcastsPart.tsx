@@ -12,7 +12,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { PodcastShow } from '@ValenceContracts/schemas/Podcast';
 import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NEWEST = 8;
 
@@ -59,7 +59,7 @@ const usePodcastsPart = (onPodcast: (showKey: string) => void, isWanted: boolean
 
         {(mine.data?.shows ?? []).length === 0 ? null : (
           <AShelf
-            title={say('common.yourShows')}
+            title={t('common.yourShows')}
             items={mine.data?.shows ?? []}
             keyOf={(show) => show.key}
             drawn={(show) => aShow(show)}
@@ -68,7 +68,7 @@ const usePodcastsPart = (onPodcast: (showKey: string) => void, isWanted: boolean
 
         {(mine.data?.continuing ?? []).length === 0 ? null : (
           <View style={styles.part}>
-            <Words size="heading">{say('common.continueListening')}</Words>
+            <Words size="heading">{t('common.continueListening')}</Words>
             {(mine.data?.continuing ?? []).map((episode) => (
               <AEpisodeRow key={episode.key} episode={episode} namesShow onPlay={playEpisode} />
             ))}
@@ -77,17 +77,17 @@ const usePodcastsPart = (onPodcast: (showKey: string) => void, isWanted: boolean
 
         {(mine.data?.newest ?? []).length === 0 ? null : (
           <View style={styles.part}>
-            <Words size="heading">{say('common.newEpisodes')}</Words>
+            <Words size="heading">{t('common.newEpisodes')}</Words>
             {(mine.data?.newest ?? []).slice(0, NEWEST).map((episode) => (
               <AEpisodeRow key={episode.key} episode={episode} namesShow onPlay={playEpisode} />
             ))}
           </View>
         )}
 
-        <Words size="heading">{say('common.topPodcasts')}</Words>
+        <Words size="heading">{t('common.topPodcasts')}</Words>
         {hasFailed ? (
           <>
-            <Words tone="muted">{say('common.theTopPodcastsCouldNotBeRead')}</Words>
+            <Words tone="muted">{t('common.theTopPodcastsCouldNotBeRead')}</Words>
             <Button
               tone="quiet"
               isBusy={top.isFetching}
@@ -95,7 +95,7 @@ const usePodcastsPart = (onPodcast: (showKey: string) => void, isWanted: boolean
                 void top.refetch();
               }}
             >
-              {say('common.tryAgain')}
+              {t('common.tryAgain')}
             </Button>
           </>
         ) : null}
@@ -112,7 +112,7 @@ const usePodcastsPart = (onPodcast: (showKey: string) => void, isWanted: boolean
           void top.fetchNextPage();
         }}
       >
-        {say('common.showMore')}
+        {t('common.showMore')}
       </Button>
     ) : null,
   };

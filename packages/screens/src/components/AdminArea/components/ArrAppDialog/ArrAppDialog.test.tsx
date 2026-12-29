@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -190,7 +190,7 @@ describe('ArrAppDialog', () => {
     tryArrApp.mockResolvedValue({
       value: {
         isWorking: false,
-        problem: sayVerbatim('Films rejected its API key'),
+        problem: verbatimMessage('Films rejected its API key'),
         problemCode: 'ArrAppKeyRefused',
         version: null,
       },

@@ -5,7 +5,7 @@ import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { PluginSurfaceView } from '@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView';
 import type { PluginPageDialogProps } from './PluginPageDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A page a plugin adds for administrators, raised over the plugins list.
@@ -15,7 +15,7 @@ import { say } from '@ValenceI18n/say';
  */
 const PluginPageDialog = ({ page, onClose }: PluginPageDialogProps) => (
   <Dialog
-    label={page?.title ?? say('screens.pluginsPanel.pluginPageDialog.pluginPage')}
+    label={page?.title ?? t('screens.pluginsPanel.pluginPageDialog.pluginPage')}
     open={page !== null}
     onOpenChange={(open) => {
       if (!open) {
@@ -25,7 +25,7 @@ const PluginPageDialog = ({ page, onClose }: PluginPageDialogProps) => (
   >
     {page === null ? null : (
       <>
-        <DialogHeader closeLabel={say('common.close')}>
+        <DialogHeader closeLabel={t('common.close')}>
           <DialogTitle>{page.title}</DialogTitle>
         </DialogHeader>
 
@@ -35,7 +35,7 @@ const PluginPageDialog = ({ page, onClose }: PluginPageDialogProps) => (
           />
         </DialogContent>
 
-        <DialogFooter confirm={{ label: say('common.done'), onChoose: onClose }} />
+        <DialogFooter confirm={{ label: t('common.done'), onChoose: onClose }} />
       </>
     )}
   </Dialog>

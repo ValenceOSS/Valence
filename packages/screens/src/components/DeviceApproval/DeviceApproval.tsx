@@ -10,10 +10,10 @@ import { answerDeviceRequest, readDeviceRequest } from '@ValenceClient/session/a
 import type { DeviceRequest } from '@ValenceClient/session/auth';
 import { isKodiAsking } from '@ValenceClient/session/isKodiAsking';
 import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
 import type { DeviceApprovalProps } from './DeviceApproval.types';
-import { say } from '@ValenceI18n/say';
 
 type Standing = 'asking' | 'reading' | 'unknown' | 'allowed' | 'refused' | 'wrong';
 
@@ -79,46 +79,44 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
         <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
-          {isKodi ? say('common.signInToKodi') : say('common.signInATelevision')}
+          {isKodi ? t('common.signInToKodi') : t('common.signInATelevision')}
         </h1>
 
         <p className="text-base text-muted">
-          {say('screens.deviceApproval.aTelevisionShowedYouACode', { name })}
+          {t('screens.deviceApproval.aTelevisionShowedYouACode', { name })}
         </p>
 
         {standing === 'allowed' ? (
           <p role="status" className="text-base text-text">
             {isKodi
-              ? say('screens.deviceApproval.doneKodiWillBeSignedIn')
-              : say('screens.deviceApproval.doneTheTelevisionShouldBeWatching')}
+              ? t('screens.deviceApproval.doneKodiWillBeSignedIn')
+              : t('screens.deviceApproval.doneTheTelevisionShouldBeWatching')}
           </p>
         ) : standing === 'refused' ? (
           <p role="status" className="text-base text-text">
             {isKodi
-              ? say('screens.deviceApproval.deniedKodiWasNotSignedIn')
-              : say('screens.deviceApproval.turnedDownNothingWasSignedIn')}
+              ? t('screens.deviceApproval.deniedKodiWasNotSignedIn')
+              : t('screens.deviceApproval.turnedDownNothingWasSignedIn')}
           </p>
         ) : standing === 'reading' ? (
-          <Spinner label={say('screens.deviceApproval.checkingThatCode')} />
+          <Spinner label={t('screens.deviceApproval.checkingThatCode')} />
         ) : standing === 'unknown' ? (
           <div className="flex flex-col items-start gap-5">
             <p className="text-lg font-medium text-text">
-              {isKodi
-                ? say('common.kodiIsAskingToSignIn')
-                : say('common.aTelevisionIsAskingToSign')}
+              {isKodi ? t('common.kodiIsAskingToSignIn') : t('common.aTelevisionIsAskingToSign')}
             </p>
 
             {asking === null ? null : (
               <span className="flex flex-col gap-1 text-sm">
                 <DeviceLabel
-                  device={sayAgain(asking.device)}
-                  client={sayAgain(asking.client)}
+                  device={translateMessage(asking.device)}
+                  client={translateMessage(asking.client)}
                   identity={asking.identity}
                   clientKind="tv"
                 />
                 {asking.address === null ? null : (
                   <span className="text-xs text-muted">
-                    {say('common.askedFromAddress', { address: asking.address })}
+                    {t('common.askedFromAddress', { address: asking.address })}
                   </span>
                 )}
               </span>
@@ -135,7 +133,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
                   void answer(true);
                 }}
               >
-                {say('common.yesThatIsMine')}
+                {t('common.yesThatIsMine')}
               </Button>
 
               <Button
@@ -148,7 +146,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
                   void answer(false);
                 }}
               >
-                {say('common.noIDidNotAskFor')}
+                {t('common.noIDidNotAskFor')}
               </Button>
             </div>
           </div>
@@ -161,8 +159,8 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
             }}
           >
             <Field
-              label={say('common.theCodeOnTheTelevision')}
-              {...(standing === 'wrong' ? { error: say('common.thatCodeHasRunOutOr') } : {})}
+              label={t('common.theCodeOnTheTelevision')}
+              {...(standing === 'wrong' ? { error: t('common.thatCodeHasRunOutOr') } : {})}
             >
               <Input
                 size="lg"
@@ -180,7 +178,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
                     variant="primary"
                     shape="pill"
                     icon={ArrowRightIcon}
-                    label={say('common.continue')}
+                    label={t('common.continue')}
                     tooltip={false}
                     morph={false}
                     disabled={tidyTheCode(typed) === ''}

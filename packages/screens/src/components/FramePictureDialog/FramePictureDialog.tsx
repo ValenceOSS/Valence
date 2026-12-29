@@ -17,7 +17,7 @@ import { isUnframed } from '@ValenceCore/pictures/isUnframed';
 import { readPickedPicture } from '@ValenceScreens/pictures/readPickedPicture';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
 import type { FramePictureDialogProps } from './FramePictureDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const UNFRAMED: PhotoFrame = { zoom: 1, x: 0, y: 0 };
 
@@ -66,7 +66,7 @@ const FramePictureDialog = ({
       }
 
       if ('refusal' in checked) {
-        failed(checked.refusal, { dismissLabel: say('common.dismiss') });
+        failed(checked.refusal, { dismissLabel: t('common.dismiss') });
         latest.current.onClose();
 
         return;
@@ -82,7 +82,7 @@ const FramePictureDialog = ({
 
   return (
     <Dialog
-      label={say('common.framePicture')}
+      label={t('common.framePicture')}
       open={read !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -90,9 +90,9 @@ const FramePictureDialog = ({
         }
       }}
     >
-      <DialogHeader compact closeLabel={say('common.close')}>
-        <DialogTitle>{say('common.framePicture')}</DialogTitle>
-        <DialogSubtitle>{say('common.chooseWhatShows')}</DialogSubtitle>
+      <DialogHeader compact closeLabel={t('common.close')}>
+        <DialogTitle>{t('common.framePicture')}</DialogTitle>
+        <DialogSubtitle>{t('common.chooseWhatShows')}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
@@ -103,7 +103,7 @@ const FramePictureDialog = ({
               frame={frame}
               aspect={aspect}
               mostZoom={MOST_FRAME_ZOOM}
-              label={say('common.wherePictureSits')}
+              label={t('common.wherePictureSits')}
               shape={shape}
               onFrame={setFrame}
               className="h-60 w-full"
@@ -114,7 +114,7 @@ const FramePictureDialog = ({
             <Icon of={ImageIcon} size={13} tone="muted" />
             <div className="min-w-0 flex-1">
               <Slider
-                aria-label={say('common.zoom')}
+                aria-label={t('common.zoom')}
                 value={Math.round((frame.zoom - 1) * 100)}
                 max={(MOST_FRAME_ZOOM - 1) * 100}
                 valueLabel={(at) => `${(1 + at / 100).toFixed(2)}×`}
@@ -127,7 +127,7 @@ const FramePictureDialog = ({
           </div>
 
           <div className="flex items-center justify-between gap-3">
-            <p className="text-xs text-muted">{say('common.dragToMovePinchToZoom')}</p>
+            <p className="text-xs text-muted">{t('common.dragToMovePinchToZoom')}</p>
             <Button
               variant="ghost"
               size="sm"
@@ -137,16 +137,16 @@ const FramePictureDialog = ({
                 setFrame(UNFRAMED);
               }}
             >
-              {say('common.resetPosition')}
+              {t('common.resetPosition')}
             </Button>
           </div>
         </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: say('screens.faceEditor.useThisFace'),
+          label: t('screens.faceEditor.useThisFace'),
           disabled: read === null,
           onChoose: () => {
             if (read !== null) {

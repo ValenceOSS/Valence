@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { ReactElement, ReactNode } from 'react';
 import { render, userEvent } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -107,7 +107,7 @@ describe('ARequest', () => {
       <ARequest
         request={aMediaRequest({
           state: 'filing',
-          problem: sayVerbatim('May not write to /media/Films'),
+          problem: verbatimMessage('May not write to /media/Films'),
           problemCode: 'MayNotWriteToLibrary',
         })}
         progress={[]}

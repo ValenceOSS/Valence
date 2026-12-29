@@ -21,7 +21,7 @@ import { AudiobookBar } from '@ValenceScreens/components/AudiobookBar/AudiobookB
 import { KeptListeningList } from '@ValenceScreens/components/KeptListeningList/KeptListeningList';
 import { OfflineMusicBar } from './components/OfflineMusicBar/OfflineMusicBar';
 import type { OfflineAppProps } from './OfflineApp.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Valence with no server: what is on this machine, and something to play it with.
@@ -80,7 +80,7 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
         trailing={
           <>
             <Badge size="sm" tone="quiet" soft icon={CloudOffIcon}>
-              {say('common.offline')}
+              {t('common.offline')}
             </Badge>
 
             {!isTheDesktopClient() ? null : (
@@ -93,7 +93,7 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
                   void askForADifferentServer();
                 }}
               >
-                {say('common.changeServerButton')}
+                {t('common.changeServerButton')}
               </Button>
             )}
 
@@ -108,8 +108,8 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
                 }}
               >
                 {isByChoice
-                  ? say('screens.offlineApp.goBackOnline')
-                  : say('screens.offlineApp.reconnect')}
+                  ? t('screens.offlineApp.goBackOnline')
+                  : t('screens.offlineApp.reconnect')}
               </Button>
             )}
           </>
@@ -119,13 +119,13 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
       <main className="flex min-h-screen flex-col gap-10 px-4 pb-16 pt-28 sm:px-6">
         <header className="flex flex-col gap-1.5">
           <h1 className="font-sans text-3xl font-semibold tracking-tight text-text">
-            {say('common.onThisDevice')}
+            {t('common.onThisDevice')}
           </h1>
 
           <p className="text-sm text-muted">
             {isReachable
-              ? say('screens.offlineApp.youAreOfflineBecauseYouAsked')
-              : say('screens.offlineApp.valenceCannotBeReachedSoOnly')}
+              ? t('screens.offlineApp.youAreOfflineBecauseYouAsked')
+              : t('screens.offlineApp.valenceCannotBeReachedSoOnly')}
           </p>
         </header>
 

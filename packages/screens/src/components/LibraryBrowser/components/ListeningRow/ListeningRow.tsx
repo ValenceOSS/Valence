@@ -9,7 +9,7 @@ import { ContinueListening } from '@ValenceScreens/components/ContinueListening/
 import { MixShelf } from '@ValenceScreens/components/MixShelf/MixShelf';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { ListeningRowProps } from './ListeningRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ROW_LENGTH = 18;
 
@@ -53,8 +53,8 @@ const ListeningRow = ({ row }: ListeningRowProps) => {
         <MixShelf
           heading={
             watching.data === undefined || watching.data === null
-              ? say('common.madeForYou')
-              : say('screens.musicPage.musicHome.madeForName', { name: watching.data.name })
+              ? t('common.madeForYou')
+              : t('screens.musicPage.musicHome.madeForName', { name: watching.data.name })
           }
           mixes={(mixes.data ?? []).filter((mix) => MADE_FOR_THEM.has(mix.kind))}
         />
@@ -62,14 +62,14 @@ const ListeningRow = ({ row }: ListeningRowProps) => {
     case 'played':
       return (
         <RecentlyPlayedShelf
-          heading={say('screens.musicPage.musicHome.recentlyPlayed')}
+          heading={t('screens.musicPage.musicHome.recentlyPlayed')}
           items={(played.data ?? []).slice(0, ROW_LENGTH)}
         />
       );
     case 'newMusic':
       return (
         <AlbumShelf
-          heading={say('server.notifications.summariseNewMedia.somethingNewToListenTo')}
+          heading={t('server.notifications.summariseNewMedia.somethingNewToListenTo')}
           albums={(recent.data ?? []).slice(0, ROW_LENGTH)}
         />
       );

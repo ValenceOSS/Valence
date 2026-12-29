@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { PermissionSchema as PluginPermissionSchema } from '@ValenceSDK/manifest/PermissionSchema';
 import { PluginNodeSchema } from './Permission';
 import { ReleaseProtocolSchema } from './Indexer';
@@ -59,7 +59,7 @@ const PluginSummarySchema = z.object({
 const InstalledPluginSchema = PluginSummarySchema.extend({
   isEnabled: z.boolean(),
   state: z.enum(['running', 'stopped', 'failed', 'idle', 'upgrading']),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   settings: z.array(PluginSettingSchema),
   installedAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
@@ -76,7 +76,7 @@ const InstalledPluginsSchema = z.object({
 
 const CatalogueListingSchema = z.object({
   isReachable: z.boolean(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   signedBy: z.enum(['official', 'trusted']).nullable().default(null),
   plugins: z.array(
     z.object({

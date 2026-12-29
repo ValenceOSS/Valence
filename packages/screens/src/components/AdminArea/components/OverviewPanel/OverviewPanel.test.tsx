@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -47,7 +47,7 @@ const renderPanel = (element: ReactElement) =>
 
 const reason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 const PLAN: PlaybackPlan = {

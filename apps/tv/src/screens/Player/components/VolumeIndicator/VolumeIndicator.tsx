@@ -6,7 +6,7 @@ import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
 import { BANNER_CARD } from '@ValenceTv/theme/BANNER_CARD';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { VolumeIndicatorProps } from './VolumeIndicator.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FADES_MS = 250;
 
@@ -70,7 +70,7 @@ const VolumeIndicator = ({ level, isShown }: VolumeIndicatorProps) => {
       <Animated.View
         style={[styles.card, { opacity: shown }]}
         accessible
-        accessibilityLabel={say('common.volume')}
+        accessibilityLabel={t('common.volume')}
         accessibilityValue={{ min: 0, max: 100, now: percent }}
         accessibilityLiveRegion="polite"
       >

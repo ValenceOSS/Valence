@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type {
   AccountWithoutPasswordOutcome,
@@ -48,7 +48,7 @@ type ImportServices = {
     | ((source: StoredImportSource, regions: readonly string[]) => SourceReader)
     | undefined;
   jobs: Pick<JobQueue, 'enqueue' | 'reportProgress' | 'readProgress' | 'isCancelled' | 'cancel'>;
-  recordIssue: (jobId: string, what: string, reason: Said) => void;
+  recordIssue: (jobId: string, what: string, reason: Message) => void;
   requestsReach: () => RequestsReach;
   log: (message: string) => void;
 };

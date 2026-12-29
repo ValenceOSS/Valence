@@ -8,7 +8,7 @@ import { DropdownPopup } from '@ValenceLabs/core/components/DropdownPopup/Dropdo
 import { GroupedMenuItems } from '@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { MusicTileProps } from './MusicTile.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LIFTS = [
   'transition-[translate,scale] duration-150 ease-(--ease-out)',
@@ -127,7 +127,7 @@ const MusicTile = ({
             shape="pill"
             size="lg"
             icon={PlusIcon}
-            label={say('common.requestTitle', { title })}
+            label={t('common.requestTitle', { title })}
             tooltip={false}
             className={PLAY}
             onClick={onRequest}
@@ -141,9 +141,7 @@ const MusicTile = ({
             shape="pill"
             size="lg"
             icon={isPlaying ? PauseFilledIcon : PlayFilledIcon}
-            label={
-              isPlaying ? say('common.pauseTitle', { title }) : say('common.playTitle', { title })
-            }
+            label={isPlaying ? t('common.pauseTitle', { title }) : t('common.playTitle', { title })}
             tooltip={false}
             className={cn(PLAY, isPlaying ? 'translate-y-0 opacity-100' : '')}
             onClick={onPlay}

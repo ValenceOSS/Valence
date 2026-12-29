@@ -8,7 +8,7 @@ import { IS_A_CARD } from '@ValenceMobile/components/APageStack/IS_A_CARD';
 import { CLOCK_LINE } from '@ValenceMobile/platform/CLOCK_LINE';
 import { CLOCK_ROW_HIGH } from '@ValenceMobile/platform/CLOCK_ROW_HIGH';
 import type { BackArrowProps } from './BackArrow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ON_A_CARD = 14;
 
@@ -48,7 +48,7 @@ const BackArrow = ({ onBack, pointsDown = false, isBesideTheClock = false }: Bac
     >
       <AGlassCircle
         of={closes ? X : pointsDown ? ChevronDown : ChevronLeft}
-        label={closes || pointsDown ? say('common.close') : say('common.back')}
+        label={closes || pointsDown ? t('common.close') : t('common.back')}
         onPress={onBack}
       />
     </View>

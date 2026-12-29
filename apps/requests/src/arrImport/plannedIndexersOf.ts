@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { ArrImportIndexer, ArrImportSecret } from '@ValenceContracts/schemas/ArrImport';
 import type { Indexer, IndexerDraft } from '@ValenceContracts/schemas/Indexer';
 import type { ArrSetup } from '@ValenceRequests/arrImport/ArrSetup';
@@ -110,7 +110,7 @@ const plannedIndexersOf = (
           from,
           standing: 'unsupported',
           notes: [
-            saying('requests.arrImport.valenceCannotUseIndexerYet', { indexer: implementation }),
+            toMessage('requests.arrImport.valenceCannotUseIndexerYet', { indexer: implementation }),
           ],
         },
         draft: null,

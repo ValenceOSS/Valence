@@ -44,9 +44,8 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { ShowDetail } from '@ValenceContracts/schemas/Show';
 import type { ShowPageProps } from './ShowPage.types';
 import { placeOfEpisode } from '@ValenceTv/library/placeOfEpisode';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { LikeThisShelf } from '@ValenceTv/components/LikeThisShelf/LikeThisShelf';
-import { sayCount } from '@ValenceI18n/sayCount';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const STARRING = 4;
@@ -137,7 +136,7 @@ const ShowPage = ({
         {asked.isPending ? (
           <ActivityIndicator size="large" color={tokens.colours.text} />
         ) : (
-          <Text style={styles.problem}>{say('tv.showPage.thisProgrammeCouldNotBeFound')}</Text>
+          <Text style={styles.problem}>{t('tv.showPage.thisProgrammeCouldNotBeFound')}</Text>
         )}
       </View>
     );
@@ -182,7 +181,7 @@ const ShowPage = ({
       facts={joinFacts([
         whereFrom(originOf(libraryId)),
         show.year?.toString(),
-        sayCount('common.count.seasons', show.seasonCount),
+        t('common.count.seasons', { count: show.seasonCount }),
         typeof show.rating === 'number' ? `★ ${show.rating.toFixed(1)}` : null,
       ])}
       badges={cover.data === undefined || cover.data === null ? [] : qualityBadges(cover.data)}
@@ -199,7 +198,7 @@ const ShowPage = ({
         show.overview ?? (carryingOn === null ? null : overviewOf(show, carryingOn.episode))
       }
       credits={
-        starring.length === 0 ? [] : [say('common.starringValue', { value: starring.join(', ') })]
+        starring.length === 0 ? [] : [t('common.starringValue', { value: starring.join(', ') })]
       }
       below={
         <View style={styles.below}>
@@ -208,7 +207,7 @@ const ShowPage = ({
               <TabBar tabs={seasons} current={current} onChoose={setChosen} />
             </View>
           ) : (
-            <Text style={styles.heading}>{say('common.episodes')}</Text>
+            <Text style={styles.heading}>{t('common.episodes')}</Text>
           )}
 
           <FlatList
@@ -257,11 +256,11 @@ const ShowPage = ({
         <ActionRow
           label={
             carryingOn.isResuming
-              ? say('tv.showPage.resumeEpisodeFromStartSeconds', {
+              ? t('tv.showPage.resumeEpisodeFromStartSeconds', {
                   episode: placeOfEpisode(carryingOn.episode),
                   startSeconds: formatDuration(carryingOn.startSeconds),
                 })
-              : say('tv.showPage.playEpisode', { episode: placeOfEpisode(carryingOn.episode) })
+              : t('tv.showPage.playEpisode', { episode: placeOfEpisode(carryingOn.episode) })
           }
           icon={Play}
           hasPreferredFocus
@@ -276,7 +275,7 @@ const ShowPage = ({
 
       {first === null || carryingOn === null || carryingOn.episode.id === first.id ? null : (
         <ActionRow
-          label={say('tv.showPage.playFromTheFirstEpisode')}
+          label={t('tv.showPage.playFromTheFirstEpisode')}
           icon={RotateCcw}
           onPress={() => {
             onPlay(first, 0);
@@ -286,7 +285,7 @@ const ShowPage = ({
 
       {onShuffle === undefined || !canShuffle(everyEpisode) ? null : (
         <ActionRow
-          label={say('common.shuffleEpisodes')}
+          label={t('common.shuffleEpisodes')}
           icon={Shuffle}
           onPress={() => {
             const picked = randomEpisode(everyEpisode, new Set());
@@ -303,11 +302,11 @@ const ShowPage = ({
           label={
             isSeasonWatched
               ? seasons.length > 1
-                ? say('tv.showPage.markThisSeasonUnwatched')
-                : say('tv.showPage.markEveryEpisodeUnwatched')
+                ? t('tv.showPage.markThisSeasonUnwatched')
+                : t('tv.showPage.markEveryEpisodeUnwatched')
               : seasons.length > 1
-                ? say('tv.showPage.markThisSeasonWatched')
-                : say('tv.showPage.markEveryEpisodeWatched')
+                ? t('tv.showPage.markThisSeasonWatched')
+                : t('tv.showPage.markEveryEpisodeWatched')
           }
           icon={CircleCheck}
           onPress={() => {
@@ -318,8 +317,8 @@ const ShowPage = ({
 
       {isKids || seriesId === null ? null : (
         <ActionRow
-          label={stars === null ? say('tv.rating.rateIt') : say('common.yourRating')}
-          {...(stars === null ? {} : { detail: sayCount('common.count.stars', stars) })}
+          label={stars === null ? t('tv.rating.rateIt') : t('common.yourRating')}
+          {...(stars === null ? {} : { detail: t('common.count.stars', { count: stars }) })}
           icon={Star}
           onPress={() => {
             setIsRating(true);
@@ -333,7 +332,7 @@ const ShowPage = ({
       show.tmdbId === undefined ||
       !isShowMissingEpisodes(show, new Date().toISOString().slice(0, 10)) ? null : (
         <ActionRow
-          label={say('common.requestMore')}
+          label={t('common.requestMore')}
           icon={Plus}
           onPress={() => {
             if (show.tmdbId !== null && show.tmdbId !== undefined) {
@@ -345,7 +344,7 @@ const ShowPage = ({
 
       {seriesId === null || !mayChangeSettings ? null : (
         <ActionRow
-          label={say('common.hide')}
+          label={t('common.hide')}
           icon={EyeOff}
           onPress={() => {
             hiding.ask({

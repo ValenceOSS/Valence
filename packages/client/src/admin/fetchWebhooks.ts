@@ -14,7 +14,7 @@ import type {
   WebhookSubscribableEvent,
   WebhookSubscription,
 } from '@ValenceContracts/schemas/Webhook';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CreatedWebhookSchema = WebhookSubscriptionSchema.extend({ secret: z.string() });
 
@@ -72,7 +72,7 @@ const createWebhook = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { created: null, refusal: { message: say('common.theServerCouldNotBeReached') } };
+    return { created: null, refusal: { message: t('common.theServerCouldNotBeReached') } };
   }
 
   const refusal = await readRefusal(response);
@@ -110,7 +110,7 @@ const changeWebhook = async (id: string, change: WebhookChange): Promise<Refusal
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -128,7 +128,7 @@ const deleteWebhook = async (id: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -145,7 +145,7 @@ const testWebhook = async (id: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 
@@ -178,7 +178,7 @@ const redeliverWebhook = async (id: string, deliveryId: string): Promise<Refusal
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 

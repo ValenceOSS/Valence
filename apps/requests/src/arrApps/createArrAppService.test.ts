@@ -3,7 +3,7 @@ import { createArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
 import { anArrApp } from '@ValenceRequests/arrApps/testing/anArrApp';
 import { aFakeArr } from '@ValenceRequests/arrApps/testing/aFakeArr';
 import { createMemoryRecordStore } from '@ValenceRequests/stores/createMemoryRecordStore';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { ArrAppFailure } from './ArrAppFailure';
 import type { ArrAppRecord } from './ArrAppRecord';
 import { createArrAppService } from './createArrAppService';
@@ -203,7 +203,7 @@ describe('createArrAppService', () => {
       {
         sync: (app) =>
           app.name === 'Second'
-            ? Promise.reject(new ArrAppFailure(sayVerbatim('Couldn’t connect to Second')))
+            ? Promise.reject(new ArrAppFailure(verbatimMessage('Couldn’t connect to Second')))
             : Promise.resolve({ added: 0, updated: 0, removed: 0, unchanged: 3 }),
       },
     );

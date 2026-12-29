@@ -32,7 +32,7 @@ import { useKeepLiveChannel } from '@ValenceClient/live/useKeepLiveChannel';
 import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
 import type { TheLiveTvProps } from './TheLiveTv.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
@@ -92,7 +92,7 @@ const keyOfChannel = (channel: LiveChannel) => channel.id;
  * Says a channel could not be kept as a favourite.
  */
 const failedToKeep = () => {
-  Alert.alert(say('screens.liveTvPage.thatCouldNotBeKept'));
+  Alert.alert(t('screens.liveTvPage.thatCouldNotBeKept'));
 };
 
 /**
@@ -209,9 +209,9 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
   );
 
   const chips = [
-    { id: LIVE_SHOWING.all, label: say('screens.liveTvPage.allChannels') },
-    { id: LIVE_SHOWING.onAir, label: say('screens.liveTvPage.onAirNow') },
-    { id: LIVE_SHOWING.favourites, label: say('common.favourites') },
+    { id: LIVE_SHOWING.all, label: t('screens.liveTvPage.allChannels') },
+    { id: LIVE_SHOWING.onAir, label: t('screens.liveTvPage.onAirNow') },
+    { id: LIVE_SHOWING.favourites, label: t('common.favourites') },
     ...groups.map((group) => ({ id: group, label: group })),
   ];
 
@@ -220,14 +220,14 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
       {header}
 
       <TheSearchBox
-        placeholder={say('screens.liveTvPage.findAChannel')}
+        placeholder={t('screens.liveTvPage.findAChannel')}
         onSettle={setSearch}
         isCapsule
       />
 
       <View style={styles.bleed}>
         <AFilterChips
-          label={say('screens.liveTvPage.whichChannels')}
+          label={t('screens.liveTvPage.whichChannels')}
           chips={chips}
           value={showing}
           onSelect={setShowing}
@@ -243,14 +243,14 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
   ) : channels.length === 0 ? (
     <ANothingHere
       of={Broadcast}
-      title={say('screens.liveTvPage.noLiveChannelsYet')}
-      detail={say('screens.liveTvPage.noChannelsAndHowToAddThem')}
+      title={t('screens.liveTvPage.noLiveChannelsYet')}
+      detail={t('screens.liveTvPage.noChannelsAndHowToAddThem')}
     />
   ) : showing === LIVE_SHOWING.favourites ? (
     <ANothingHere
       of={Broadcast}
-      title={say('common.favourites')}
-      detail={say('screens.liveTvPage.noFavouritesYet')}
+      title={t('common.favourites')}
+      detail={t('screens.liveTvPage.noFavouritesYet')}
     />
   ) : null;
 

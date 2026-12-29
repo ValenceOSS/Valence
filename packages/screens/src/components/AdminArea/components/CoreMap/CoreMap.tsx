@@ -3,7 +3,7 @@ import { LiquidFill } from '@ValenceScreens/components/LiquidFill/LiquidFill';
 import type { LiquidTone } from '@ValenceScreens/components/LiquidFill/LiquidFill.types';
 import { threadsOnEachCore } from './threadsOnEachCore';
 import type { CoreMapProps } from './CoreMap.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const BUSY_FROM = 50;
 
@@ -42,15 +42,15 @@ const CoreMap = ({ cores, threads, groups, percents }: CoreMapProps) => {
           label:
             group.name ??
             (group.kind === 'performance'
-              ? say('screens.adminArea.coreMap.performance')
+              ? t('screens.adminArea.coreMap.performance')
               : group.kind === 'efficiency'
-                ? say('screens.adminArea.coreMap.efficiency')
-                : say('screens.adminArea.hardware.cores')),
+                ? t('screens.adminArea.coreMap.efficiency')
+                : t('screens.adminArea.hardware.cores')),
           cores: group.cores,
         }))
       : [
           {
-            label: say('screens.adminArea.hardware.cores'),
+            label: t('screens.adminArea.hardware.cores'),
             cores: sequential.map((count, core) => {
               const first = sequential.slice(0, core).reduce((sum, n) => sum + n, 0);
 
@@ -62,7 +62,7 @@ const CoreMap = ({ cores, threads, groups, percents }: CoreMapProps) => {
   return (
     <span
       role="img"
-      aria-label={say('screens.adminArea.coreMap.label', {
+      aria-label={t('screens.adminArea.coreMap.label', {
         cores: (cores ?? threads).toLocaleString(),
         threads: threads.toLocaleString(),
       })}

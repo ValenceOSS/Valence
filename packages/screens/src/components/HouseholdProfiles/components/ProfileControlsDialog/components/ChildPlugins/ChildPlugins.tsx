@@ -10,7 +10,7 @@ import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import type { ChildPluginsProps } from './ChildPlugins.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The plugins that say they are suitable for children, each with a switch that turns it off for one
@@ -56,11 +56,11 @@ const ChildPlugins = ({ profile, accountId, onChanging }: ChildPluginsProps) => 
 
   return plugins.data === undefined || plugins.data.length === 0 ? null : (
     <Card
-      title={say('common.plugins')}
+      title={t('common.plugins')}
       actions={
         <PanelCardInfo
-          label={say('common.aboutName', { name: say('common.plugins') })}
-          detail={say('screens.householdProfiles.theseSayTheySuitChildren', { name })}
+          label={t('common.aboutName', { name: t('common.plugins') })}
+          detail={t('screens.householdProfiles.theseSayTheySuitChildren', { name })}
         />
       }
       padding="none"
@@ -72,7 +72,7 @@ const ChildPlugins = ({ profile, accountId, onChanging }: ChildPluginsProps) => 
           return (
             <ListRow key={plugin.id} title={plugin.name} description={plugin.description}>
               <Switch
-                label={say('screens.householdProfiles.letNameUsePlugin', {
+                label={t('screens.householdProfiles.letNameUsePlugin', {
                   name,
                   plugin: plugin.name,
                 })}

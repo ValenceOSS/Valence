@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { ProblemCodeFieldSchema } from './ProblemCode';
 
 const ARR_APP_KINDS = ['radarr', 'sonarr', 'lidarr', 'prowlarr'] as const;
@@ -28,7 +28,7 @@ const ArrAppSchema = z.object({
   isWorking: z.boolean().nullable(),
   version: z.string().nullable(),
   lastCheckedAt: z.string().datetime().nullable(),
-  lastProblem: SaidSchema.nullable(),
+  lastProblem: MessageSchema.nullable(),
   lastProblemCode: ProblemCodeFieldSchema,
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
@@ -55,7 +55,7 @@ const ArrAppChangeSchema = z.object({
 
 const ArrAppTestSchema = z.object({
   isWorking: z.boolean(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   version: z.string().nullable(),
 });
@@ -94,14 +94,14 @@ const ArrQueueItemSchema = z.object({
   leftBytes: z.number().nonnegative().nullable(),
   downloadClient: z.string().nullable(),
   secondsLeft: z.number().int().nonnegative().nullable(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
 });
 
 const ArrQueueAppSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
   kind: FulfillingArrAppKindSchema,
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
 });
 
@@ -138,7 +138,7 @@ const HandOffDownloadSchema = z.object({
   progress: z.number().min(0).max(1),
   sizeBytes: z.number().nonnegative().nullable(),
   secondsLeft: z.number().int().nonnegative().nullable(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
 });
 
 type ArrAppOption = z.infer<typeof ArrAppOptionSchema>;

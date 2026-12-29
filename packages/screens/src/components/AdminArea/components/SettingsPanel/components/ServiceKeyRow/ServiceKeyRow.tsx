@@ -5,7 +5,7 @@ import { SettingRow } from '@ValenceUI/SettingRow';
 import { TextField } from '@ValenceUI/TextField';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ServiceKeyRowProps } from './ServiceKeyRow.types';
 
 /**
@@ -43,7 +43,7 @@ const ServiceKeyRow = ({
       title={title}
       info={
         <PanelCardInfo
-          label={say('screens.adminArea.statStrip.aboutLabel', { label: title })}
+          label={t('screens.adminArea.statStrip.aboutLabel', { label: title })}
           detail={about}
           align="start"
         />
@@ -60,18 +60,18 @@ const ServiceKeyRow = ({
                 window.open(freeKeyAt, '_blank', 'noopener,noreferrer');
               }}
             >
-              {say('common.getAFreeKey')}
+              {t('common.getAFreeKey')}
             </Button>
           )}
           <TextField
-            label={say('screens.adminArea.serviceKeyRow.titleKey', { title })}
+            label={t('screens.adminArea.serviceKeyRow.titleKey', { title })}
             isLabelHidden
             type="password"
             size="sm"
             autoComplete="off"
             value={key}
             onValueChange={setKey}
-            placeholder={say('screens.adminArea.settingsPanel.pasteAKey')}
+            placeholder={t('screens.adminArea.settingsPanel.pasteAKey')}
             className="w-56 max-w-full"
           />
           <Button
@@ -82,7 +82,7 @@ const ServiceKeyRow = ({
               setKey('');
             }}
           >
-            {say('common.cancel')}
+            {t('common.cancel')}
           </Button>
           <Button
             variant="confirm"
@@ -103,15 +103,15 @@ const ServiceKeyRow = ({
               });
             }}
           >
-            {say('common.save')}
+            {t('common.save')}
           </Button>
         </>
       ) : (
         <>
           {isSet ? (
-            <Badge tone="success">{say('screens.adminArea.serviceKeyRow.keySet')}</Badge>
+            <Badge tone="success">{t('screens.adminArea.serviceKeyRow.keySet')}</Badge>
           ) : (
-            <Badge tone="quiet">{say('screens.adminArea.serviceKeyRow.noKey')}</Badge>
+            <Badge tone="quiet">{t('screens.adminArea.serviceKeyRow.noKey')}</Badge>
           )}
           <Button
             variant="secondary"
@@ -122,8 +122,8 @@ const ServiceKeyRow = ({
             }}
           >
             {isSet
-              ? say('screens.adminArea.serviceKeyRow.changeKey')
-              : say('screens.adminArea.serviceKeyRow.addKey')}
+              ? t('screens.adminArea.serviceKeyRow.changeKey')
+              : t('screens.adminArea.serviceKeyRow.addKey')}
           </Button>
         </>
       )}

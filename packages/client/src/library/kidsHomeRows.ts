@@ -6,7 +6,7 @@ import { RESUMING } from '@ValenceClient/library/groupIntoRails';
 import { HOME_ROW_SIZE } from '@ValenceContracts/constants/HOME_ROW_SIZE';
 import type { Rail } from '@ValenceClient/library/groupIntoRails';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const YOUR_SHOWS = 'your-shows';
 
@@ -65,8 +65,8 @@ const kidsHomeRows = ({
   fromPlugins = [],
 }: KidsHomeRowsInput): Rail[] => {
   const kinds = [
-    ...homeRow(THEIR_SHOWS, say('common.shows'), collapseToShows(eachOnce(shows))),
-    ...homeRow(THEIR_FILMS, say('common.films'), eachOnce(films)),
+    ...homeRow(THEIR_SHOWS, t('common.shows'), collapseToShows(eachOnce(shows))),
+    ...homeRow(THEIR_FILMS, t('common.films'), eachOnce(films)),
   ];
 
   return [
@@ -75,13 +75,13 @@ const kidsHomeRows = ({
       : [
           {
             id: YOUR_SHOWS,
-            title: say('common.yourShows'),
+            title: t('common.yourShows'),
             items: yourShows,
             standsForShows: true,
             isRound: true,
           },
         ]),
-    ...homeRow(RESUMING, say('common.continueWatching'), resuming, false, 1).map((rail) => ({
+    ...homeRow(RESUMING, t('common.continueWatching'), resuming, false, 1).map((rail) => ({
       ...rail,
       standsForShows: true,
     })),

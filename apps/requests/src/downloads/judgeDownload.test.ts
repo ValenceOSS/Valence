@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { judgeDownload } from '@ValenceRequests/downloads/judgeDownload';
 import type { DownloadRules } from '@ValenceRequests/downloads/judgeDownload';
@@ -58,7 +58,7 @@ describe('judgeDownload', () => {
   it('gives up on one the client says has failed, saying why', () => {
     expect(
       judgeDownload(
-        aDownload({ state: 'failed', problem: sayVerbatim('The tracker is gone') }),
+        aDownload({ state: 'failed', problem: verbatimMessage('The tracker is gone') }),
         at(MINUTE),
         RULES,
       ),

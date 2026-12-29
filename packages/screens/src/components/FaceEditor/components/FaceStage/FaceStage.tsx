@@ -3,7 +3,7 @@ import { PictureFramer } from '@ValenceLabs/core/components/PictureFramer/Pictur
 import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import type { FaceStageProps } from './FaceStage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STAGE = 'aspect-square w-full';
 
@@ -42,12 +42,12 @@ const FaceStage = ({ name, colour, avatar, source, pending, framing }: FaceStage
         aspect={PICTURE_ASPECTS.face}
         tone={framing.tone}
         mostZoom={MOST_FRAME_ZOOM}
-        label={say('common.wherePictureSits')}
+        label={t('common.wherePictureSits')}
         shape="circle"
         onFrame={framing.onFrame}
         className={STAGE}
       />
-      <p className="text-center text-xs text-muted">{say('common.dragToMovePinchToZoom')}</p>
+      <p className="text-center text-xs text-muted">{t('common.dragToMovePinchToZoom')}</p>
     </div>
   );
 

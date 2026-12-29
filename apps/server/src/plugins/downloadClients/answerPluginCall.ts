@@ -1,5 +1,5 @@
-import { SaidError } from '@ValenceI18n/SaidError';
-import { saying } from '@ValenceI18n/saying';
+import { MessageError } from '@ValenceI18n/MessageError';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { PluginCall, PluginCallAnswer } from '@ValenceContracts/schemas/PluginCall';
 import { DownloadAskSchema } from '@ValenceSDK/downloadClients/DownloadAskSchema';
@@ -50,7 +50,8 @@ const answerPluginCall = async (
   } catch (error) {
     return {
       ok: false,
-      problem: error instanceof SaidError ? error.said : saying('common.theClientCouldNotBeAsked'),
+      problem:
+        error instanceof MessageError ? error.translatable : toMessage('common.theClientCouldNotBeAsked'),
     };
   }
 };

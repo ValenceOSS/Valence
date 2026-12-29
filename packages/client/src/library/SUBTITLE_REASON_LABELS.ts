@@ -1,18 +1,18 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SubtitleReason } from '@ValenceContracts/schemas/SubtitleFinding';
 
 const SUBTITLE_REASON_LABELS = {
-  madeForThisFile: say('screens.findSubtitlesDialog.madeForThisFile'),
-  sameRelease: say('screens.findSubtitlesDialog.sameRelease'),
-  sameGroup: say('screens.findSubtitlesDialog.sameGroup'),
-  sameSource: say('screens.findSubtitlesDialog.sameSource'),
-  sameResolution: say('screens.findSubtitlesDialog.sameResolution'),
-  sameVideoCodec: say('screens.findSubtitlesDialog.sameVideoCodec'),
-  sameAudioCodec: say('screens.findSubtitlesDialog.sameAudioCodec'),
-  sameService: say('screens.findSubtitlesDialog.sameService'),
-  sameEdition: say('screens.findSubtitlesDialog.sameEdition'),
-  sameFrameRate: say('screens.findSubtitlesDialog.sameFrameRate'),
-  differentFrameRate: say('screens.findSubtitlesDialog.differentFrameRateWillDrift'),
+  madeForThisFile: t('screens.findSubtitlesDialog.madeForThisFile'),
+  sameRelease: t('screens.findSubtitlesDialog.sameRelease'),
+  sameGroup: t('screens.findSubtitlesDialog.sameGroup'),
+  sameSource: t('screens.findSubtitlesDialog.sameSource'),
+  sameResolution: t('screens.findSubtitlesDialog.sameResolution'),
+  sameVideoCodec: t('screens.findSubtitlesDialog.sameVideoCodec'),
+  sameAudioCodec: t('screens.findSubtitlesDialog.sameAudioCodec'),
+  sameService: t('screens.findSubtitlesDialog.sameService'),
+  sameEdition: t('screens.findSubtitlesDialog.sameEdition'),
+  sameFrameRate: t('screens.findSubtitlesDialog.sameFrameRate'),
+  differentFrameRate: t('screens.findSubtitlesDialog.differentFrameRateWillDrift'),
 } as const satisfies Record<SubtitleReason, string>;
 
 export { SUBTITLE_REASON_LABELS };

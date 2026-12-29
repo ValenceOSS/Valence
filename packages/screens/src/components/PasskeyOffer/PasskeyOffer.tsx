@@ -3,7 +3,7 @@ import { Key as KeyIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { registerPasskey } from '@ValenceClient/session/auth';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { describePasskeyUnavailability } from '@ValenceScreens/passkeys/isPasskeySupported';
 import type { PasskeyOfferProps } from './PasskeyOffer.types';
 
@@ -24,7 +24,7 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
   const make = async (): Promise<void> => {
     setIsMaking(true);
 
-    const outcome = await registerPasskey(say('common.thisDevice'));
+    const outcome = await registerPasskey(t('common.thisDevice'));
 
     setIsMaking(false);
 
@@ -40,7 +40,7 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
       outcome.kind === 'cancelled'
         ? null
         : outcome.kind === 'unconfirmed'
-          ? say('screens.householdOnboarding.youSignedInAWhileAgo')
+          ? t('screens.householdOnboarding.youSignedInAWhileAgo')
           : outcome.reason,
     );
   };
@@ -52,7 +52,7 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
   if (hasPasskey) {
     return (
       <p className={cn('text-sm text-text', className)}>
-        {say('screens.householdOnboarding.thatIsSetYouCanSign')}
+        {t('screens.householdOnboarding.thatIsSetYouCanSign')}
       </p>
     );
   }
@@ -70,7 +70,7 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
           void make();
         }}
       >
-        {say('common.addAPasskey')}
+        {t('common.addAPasskey')}
       </Button>
 
       {wrong === null ? null : (

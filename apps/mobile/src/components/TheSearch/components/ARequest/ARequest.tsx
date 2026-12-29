@@ -24,7 +24,7 @@ import { whatAPhoneAsksFor } from '@ValenceMobile/components/TheSearch/whatAPhon
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
 import type { ARequestProps } from './ARequest.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const POSTER_WIDE = 88;
 
@@ -146,7 +146,7 @@ const ARequest = ({ request, progress, me, faces, onAsk }: ARequestProps) => {
           {going === null ? null : (
             <HowFar
               fraction={going.progress}
-              label={say('common.howFarTitleHasDownloaded', { title: request.title })}
+              label={t('common.howFarTitleHasDownloaded', { title: request.title })}
             />
           )}
 
@@ -172,13 +172,13 @@ const ARequest = ({ request, progress, me, faces, onAsk }: ARequestProps) => {
           <View style={styles.fix}>
             <Button
               tone="bare"
-              label={say('common.howToFixThis')}
+              label={t('common.howToFixThis')}
               onPress={() => {
                 void Linking.openURL(help);
               }}
             >
               <Words size="small" tone="accent">
-                {say('common.howToFixThis')}
+                {t('common.howToFixThis')}
               </Words>
             </Button>
           </View>

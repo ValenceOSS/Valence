@@ -3,7 +3,7 @@ import { seededShuffle } from './seededShuffle';
 import type { CatalogueSong } from '@ValenceServer/music/MusicService';
 import type { Mix, MixFace } from './Mix';
 import type { PlayCount } from './MusicPlays';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const DAY_MS = 86_400_000;
 
@@ -211,7 +211,7 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
         mixes.push({
           id: `daily-${(mixes.filter((mix) => mix.kind === 'daily').length + 1).toString()}`,
           kind: 'daily',
-          title: say('server.music.mixes.dailyMix', {
+          title: t('server.music.mixes.dailyMix', {
             number: (mixes.filter((mix) => mix.kind === 'daily').length + 1).toString(),
           }),
           detail: names.join(', '),
@@ -224,8 +224,8 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
     mixes.push({
       id: 'on-repeat',
       kind: 'onRepeat',
-      title: say('server.music.mixes.onRepeat'),
-      detail: say('server.music.mixes.onRepeatDetail'),
+      title: t('server.music.mixes.onRepeat'),
+      detail: t('server.music.mixes.onRepeatDetail'),
       trackIds: onRepeat,
     });
   }
@@ -246,8 +246,8 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
     mixes.push({
       id: 'rediscover',
       kind: 'rediscover',
-      title: say('server.music.mixes.rediscover'),
-      detail: say('server.music.mixes.rediscoverDetail'),
+      title: t('server.music.mixes.rediscover'),
+      detail: t('server.music.mixes.rediscoverDetail'),
       trackIds: rediscover,
     });
   }
@@ -337,8 +337,8 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
         mixes.push({
           id: `best-of-${artistId}`,
           kind: 'bestOf',
-          title: say('server.music.mixes.bestOf', { artist: name }),
-          detail: say('server.music.mixes.bestOfDetail'),
+          title: t('server.music.mixes.bestOf', { artist: name }),
+          detail: t('server.music.mixes.bestOfDetail'),
           leadArtistId: artistId,
           trackIds: best,
         });
@@ -368,8 +368,8 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
       mixes.push({
         id: `genre-${slugOf(genre)}`,
         kind: 'genre',
-        title: say('server.music.mixes.genreMix', { genre }),
-        detail: say('server.music.mixes.genreMixDetail', { genre }),
+        title: t('server.music.mixes.genreMix', { genre }),
+        detail: t('server.music.mixes.genreMixDetail', { genre }),
         trackIds: seededShuffle(inIt, `${seed}:genre:${genre}`)
           .slice(0, MIX_LENGTH)
           .map((song) => song.id),
@@ -393,8 +393,8 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
       mixes.push({
         id: `decade-${decade.toString()}`,
         kind: 'decade',
-        title: say('server.music.mixes.decadeMix', { decade: decade.toString() }),
-        detail: say('server.music.mixes.decadeMixDetail', { decade: decade.toString() }),
+        title: t('server.music.mixes.decadeMix', { decade: decade.toString() }),
+        detail: t('server.music.mixes.decadeMixDetail', { decade: decade.toString() }),
         trackIds: seededShuffle(inIt, `${seed}:decade:${decade.toString()}`)
           .slice(0, MIX_LENGTH)
           .map((song) => song.id),
@@ -410,8 +410,8 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
     mixes.push({
       id: 'unplayed',
       kind: 'unplayed',
-      title: say('server.music.mixes.unplayed'),
-      detail: say('server.music.mixes.unplayedDetail'),
+      title: t('server.music.mixes.unplayed'),
+      detail: t('server.music.mixes.unplayedDetail'),
       trackIds: unplayed.map((song) => song.id),
     });
   }
@@ -443,7 +443,7 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
         mix.kind !== 'rediscover' &&
         mix.kind !== 'bestOf' &&
         named.length > 0
-          ? say('server.music.mixes.withNames', {
+          ? t('server.music.mixes.withNames', {
               names: named.map((face) => face.name).join(', '),
             })
           : mix.detail,

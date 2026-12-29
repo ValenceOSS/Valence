@@ -1,4 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { tParts } from '@ValenceI18n/tParts';
 import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
@@ -10,7 +11,6 @@ import { BANNER_CARD } from '@ValenceTv/theme/BANNER_CARD';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { HWEvent } from 'react-native';
 import type { ArrivalBannerProps } from './ArrivalBanner.types';
-import { sayParts } from '@ValenceI18n/sayParts';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const STAYS_MS = 10_000;
@@ -101,17 +101,17 @@ const ArrivalBanner = ({
 
       <View style={styles.words}>
         <Text numberOfLines={2} style={styles.title}>
-          {sayAgain(arrival.title)}
+          {translateMessage(arrival.title)}
         </Text>
 
         {isAnInvitation ? (
           <Text numberOfLines={1} style={styles.press}>
-            {sayAgain(arrival.body)}
+            {translateMessage(arrival.body)}
           </Text>
         ) : null}
 
         <View style={styles.hint}>
-          {sayParts(
+          {tParts(
             isAnInvitation
               ? 'tv.arrivalBanner.pressPlayToJoin'
               : 'tv.arrivalBanner.pressPlayToWatch',

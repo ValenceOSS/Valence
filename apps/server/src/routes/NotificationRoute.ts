@@ -1,4 +1,4 @@
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { createRoute, z } from '@hono/zod-openapi';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import {
@@ -15,8 +15,8 @@ const Notification = z
   .object({
     id: z.string().uuid(),
     event: NotificationEvent,
-    title: SaidSchema,
-    body: SaidSchema,
+    title: MessageSchema,
+    body: MessageSchema,
     link: z.string().nullable(),
     createdAt: z.string().datetime(),
     readAt: z.string().datetime().nullable(),

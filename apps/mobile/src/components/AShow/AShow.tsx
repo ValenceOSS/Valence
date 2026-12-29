@@ -73,12 +73,11 @@ import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHer
 import type { ShareSubject } from '@ValenceClient/sharing/newShareFor.types';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { AShowProps } from './AShow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ALikeThisShelf } from '@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { sayCount } from '@ValenceI18n/sayCount';
 import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
 import { TheBadges } from '@ValenceMobile/components/TheBadges/TheBadges';
 import { AnOpenedHeadline } from '@ValenceMobile/components/AnOpenedHeadline/AnOpenedHeadline';
@@ -222,7 +221,7 @@ const AShow = ({
   if (show === undefined || show === null) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('phone.aShow.thatProgrammeCouldNotBeRead')}</Words>
+        <Words tone="danger">{t('phone.aShow.thatProgrammeCouldNotBeRead')}</Words>
       </Screen>
     );
   }
@@ -307,7 +306,7 @@ const AShow = ({
   const tmdbId = show.tmdbId ?? null;
   const facts = [
     show.year === null || show.year === undefined ? null : show.year.toString(),
-    sayCount('common.count.seasons', show.seasonCount),
+    t('common.count.seasons', { count: show.seasonCount }),
     show.rating === null || show.rating === undefined || show.rating <= 0
       ? null
       : `★ ${show.rating.toFixed(1)}`,
@@ -343,7 +342,7 @@ const AShow = ({
       : [
           {
             id: 'trailer',
-            label: say('common.trailer'),
+            label: t('common.trailer'),
             symbol: 'play.rectangle' as const,
             onChoose: () => {
               if (trailer !== null) {
@@ -366,7 +365,7 @@ const AShow = ({
       : [
           {
             id: 'request',
-            label: say('common.requestMore'),
+            label: t('common.requestMore'),
             symbol: 'plus.circle' as const,
             onChoose: () => {
               onRequestMore(tmdbId);
@@ -377,7 +376,7 @@ const AShow = ({
       ? [
           {
             id: 'hide',
-            label: say('common.hide'),
+            label: t('common.hide'),
             symbol: 'eye.slash' as const,
             startsAGroup: true,
             onChoose: () => {
@@ -429,7 +428,7 @@ const AShow = ({
                     : [
                         {
                           ...badges[0],
-                          label: say('phone.aShow.statusNextEpisode', {
+                          label: t('phone.aShow.statusNextEpisode', {
                             status: status.label,
                             seasonNumber: next.seasonNumber.toString(),
                             episodeNumber: next.episodeNumber.toString(),
@@ -448,7 +447,7 @@ const AShow = ({
 
             {next === null || (isOpenedOut && status !== null) ? null : (
               <Words tone="muted" isCentred>
-                {say('common.nextSSeasonNumberEEpisodeNumberAirDate', {
+                {t('common.nextSSeasonNumberEEpisodeNumberAirDate', {
                   seasonNumber: next.seasonNumber.toString(),
                   episodeNumber: next.episodeNumber.toString(),
                   airDate: describeAirDate(next.airDate, today),
@@ -462,7 +461,7 @@ const AShow = ({
           <ARising turn={1}>
             <View style={styles.playing}>
               <APlayButton
-                says={say(
+                says={t(
                   pickingUp.isResuming
                     ? 'phone.aShow.carryOnSeasonEpisode'
                     : 'phone.aShow.playSeasonEpisode',
@@ -511,7 +510,7 @@ const AShow = ({
             {held.length === 0 ? null : (
               <ARoundAction
                 icon={isSeenThrough ? CircleCheckFilled : CircleCheck}
-                says={say('common.watched')}
+                says={t('common.watched')}
                 isChosen={isSeenThrough}
                 onPress={() => {
                   mark(held, !isSeenThrough);
@@ -522,7 +521,7 @@ const AShow = ({
             {seriesId === null || held.length === 0 || !mayDownload ? null : (
               <ARoundAction
                 icon={Download}
-                says={say('common.download')}
+                says={t('common.download')}
                 onPress={() => {
                   void download();
                 }}
@@ -532,7 +531,7 @@ const AShow = ({
             {seriesId === null || !mayShare ? null : (
               <ARoundAction
                 icon={Share}
-                says={say('common.share')}
+                says={t('common.share')}
                 onPress={() => {
                   setSharing({ kind: 'series', seriesId, title: show.title });
                 }}
@@ -540,8 +539,8 @@ const AShow = ({
             )}
 
             {more.length === 0 ? null : (
-              <AMenu label={say('common.more')} title={show.title} items={more}>
-                <ARoundAction icon={MoreHorizontal} says={say('common.more')} />
+              <AMenu label={t('common.more')} title={show.title} items={more}>
+                <ARoundAction icon={MoreHorizontal} says={t('common.more')} />
               </AMenu>
             )}
           </View>
@@ -574,12 +573,12 @@ const AShow = ({
         <ACardPart>
           <View style={styles.episodes}>
             <View style={styles.episodesHead}>
-              <Words size="heading">{say('common.episodes')}</Words>
+              <Words size="heading">{t('common.episodes')}</Words>
 
               {laid.choices.length > 1 ? (
                 <View style={styles.seasons}>
                   <AChoiceMenu
-                    label={say('common.season')}
+                    label={t('common.season')}
                     items={laid.choices.map((choice) => ({
                       id: choice.seasonNumber === null ? OTHER : choice.seasonNumber.toString(),
                       label: nameSeason(choice.seasonNumber),
@@ -604,13 +603,13 @@ const AShow = ({
                 icon={Plus}
                 says={
                   isWholeSeasonToAskFor(laid.rows, onTheWay, laid.showing)
-                    ? say('screens.missingEpisodeDialog.requestSeason')
-                    : say('screens.showDialog.requestTheRest')
+                    ? t('screens.missingEpisodeDialog.requestSeason')
+                    : t('screens.showDialog.requestTheRest')
                 }
                 label={
                   isWholeSeasonToAskFor(laid.rows, onTheWay, laid.showing)
-                    ? say('screens.missingEpisodeDialog.requestSeason')
-                    : say('screens.showDialog.requestTheRest')
+                    ? t('screens.missingEpisodeDialog.requestSeason')
+                    : t('screens.showDialog.requestTheRest')
                 }
                 onPress={() => {
                   onRequestMore(tmdbId, laid.showing ?? undefined);
@@ -624,8 +623,8 @@ const AShow = ({
             !mayJoinTheRequest(requestStanding, me) ? null : (
               <AWideButton
                 icon={UserPlus}
-                says={say('common.iWantThisToo')}
-                label={say('common.iWantThisToo')}
+                says={t('common.iWantThisToo')}
+                label={t('common.iWantThisToo')}
                 onPress={() => {
                   const { requestId } = requestStanding;
 
@@ -646,14 +645,10 @@ const AShow = ({
               <AWideButton
                 icon={CircleCheckFilled}
                 says={
-                  isSeasonWatched
-                    ? say('common.markSeasonUnwatched')
-                    : say('common.markSeasonWatched')
+                  isSeasonWatched ? t('common.markSeasonUnwatched') : t('common.markSeasonWatched')
                 }
                 label={
-                  isSeasonWatched
-                    ? say('common.markSeasonUnwatched')
-                    : say('common.markSeasonWatched')
+                  isSeasonWatched ? t('common.markSeasonUnwatched') : t('common.markSeasonWatched')
                 }
                 onPress={() => {
                   mark(shown, !isSeasonWatched);
@@ -664,8 +659,8 @@ const AShow = ({
             {laid.rows.length === 0 ? (
               <ANothingHere
                 of={ListVideo}
-                title={say('phone.aShow.noEpisodesYet')}
-                detail={say('phone.aShow.episodesAppearAsTheyAreScanned')}
+                title={t('phone.aShow.noEpisodesYet')}
+                detail={t('phone.aShow.episodesAppearAsTheyAreScanned')}
               />
             ) : (
               <AnEpisodeList

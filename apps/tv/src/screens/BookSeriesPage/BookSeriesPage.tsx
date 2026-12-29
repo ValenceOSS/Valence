@@ -12,8 +12,7 @@ import { joinFacts } from '@ValenceTv/library/joinFacts';
 import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { BookSeriesPageProps } from './BookSeriesPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const ACROSS = 6;
@@ -46,7 +45,7 @@ const BookSeriesPage = ({ libraryIds, name, onOpen }: BookSeriesPageProps) => {
         {isPending ? (
           <ActivityIndicator size="large" color={tokens.colours.text} />
         ) : (
-          <Text style={styles.problem}>{say('tv.bookSeriesPage.thisSeriesCouldNotBeFound')}</Text>
+          <Text style={styles.problem}>{t('tv.bookSeriesPage.thisSeriesCouldNotBeFound')}</Text>
         )}
       </View>
     );
@@ -68,7 +67,7 @@ const BookSeriesPage = ({ libraryIds, name, onOpen }: BookSeriesPageProps) => {
               <Text numberOfLines={1} style={styles.detail}>
                 {joinFacts([
                   seriesAuthors(series).join(', '),
-                  sayCount('common.count.books', series.books.length),
+                  t('common.count.books', { count: series.books.length }),
                 ])}
               </Text>
             </View>

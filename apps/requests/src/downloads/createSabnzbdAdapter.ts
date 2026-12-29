@@ -1,4 +1,5 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { z } from 'zod';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import { createClientCaller } from '@ValenceRequests/downloads/createClientCaller';
@@ -12,7 +13,6 @@ import type {
 } from '@ValenceRequests/downloads/DownloadClientAdapter';
 import type { QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { saying } from '@ValenceI18n/saying';
 
 const MEBIBYTE = 1024 * 1024;
 
@@ -104,7 +104,7 @@ const createSabnzbdAdapter = (
   const read = async (response: Response) => {
     if (response.status === 401 || response.status === 403) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey', {
+        toMessage('requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey', {
           name: settings.name,
         }),
         'DownloadClientLoginRefused',
@@ -113,7 +113,7 @@ const createSabnzbdAdapter = (
 
     if (!response.ok) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.clientAnsweredStatus', {
+        toMessage('requests.downloads.clientAnsweredStatus', {
           name: settings.name,
           status: response.status,
         }),
@@ -132,13 +132,13 @@ const createSabnzbdAdapter = (
     if (body === null || typeof body !== 'object') {
       throw /api key/i.test(said)
         ? new DownloadClientFailure(
-            saying('requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey', {
+            toMessage('requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey', {
               name: settings.name,
             }),
             'DownloadClientLoginRefused',
           )
         : new DownloadClientFailure(
-            saying('requests.downloads.sabnzbdAdapter.nameAnsweredButNotAsSABnzbd', {
+            toMessage('requests.downloads.sabnzbdAdapter.nameAnsweredButNotAsSABnzbd', {
               name: settings.name,
             }),
           );
@@ -149,13 +149,13 @@ const createSabnzbdAdapter = (
     if (refusal.success) {
       throw /api key/i.test(refusal.data.error)
         ? new DownloadClientFailure(
-            saying('requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey', {
+            toMessage('requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey', {
               name: settings.name,
             }),
             'DownloadClientLoginRefused',
           )
         : new DownloadClientFailure(
-            saying('requests.downloads.clientSaid', {
+            toMessage('requests.downloads.clientSaid', {
               name: settings.name,
               said: refusal.data.error,
             }),
@@ -187,13 +187,13 @@ const createSabnzbdAdapter = (
     add: async (file, title, category) => {
       if (file.kind === 'link') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoDirectDownloads', { name: settings.name }),
+          toMessage('common.nameTakesNoDirectDownloads', { name: settings.name }),
         );
       }
 
       if (file.kind !== 'nzb') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNZBsNotTorrents', { name: settings.name }),
+          toMessage('common.nameTakesNZBsNotTorrents', { name: settings.name }),
         );
       }
 
@@ -222,7 +222,7 @@ const createSabnzbdAdapter = (
 
       if (!added.success) {
         throw new DownloadClientFailure(
-          saying('common.nameWouldNotTakeTheNZB', { name: settings.name }),
+          toMessage('common.nameWouldNotTakeTheNZB', { name: settings.name }),
         );
       }
 
@@ -276,8 +276,8 @@ const createSabnzbdAdapter = (
             problem:
               state === 'failed'
                 ? slot.fail_message === ''
-                  ? saying('requests.downloads.sabnzbdAdapter.sABnzbdCouldNotFinishIt')
-                  : sayVerbatim(slot.fail_message)
+                  ? toMessage('requests.downloads.sabnzbdAdapter.sABnzbdCouldNotFinishIt')
+                  : verbatimMessage(slot.fail_message)
                 : null,
             progress: state === 'failed' ? 0 : 1,
             sizeBytes: slot.bytes,

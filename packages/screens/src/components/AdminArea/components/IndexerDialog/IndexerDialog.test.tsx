@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -269,7 +269,7 @@ describe('IndexerDialog', () => {
     tryIndexer.mockResolvedValue({
       value: {
         isWorking: false,
-        problem: sayVerbatim('The indexer rejected the API key'),
+        problem: verbatimMessage('The indexer rejected the API key'),
         problemCode: null,
         capabilities: null,
         captcha: null,
@@ -640,7 +640,7 @@ describe('IndexerDialog', () => {
       tryIndexer.mockResolvedValueOnce({
         value: {
           isWorking: false,
-          problem: sayVerbatim('Enter the characters in the image to log in'),
+          problem: verbatimMessage('Enter the characters in the image to log in'),
           problemCode: null,
           capabilities: null,
           captcha: { image: 'data:image/png;base64,AQID' },

@@ -9,7 +9,7 @@ import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import type { BrandMarkProps } from './BrandMark.types';
 import { useQuery } from '@tanstack/react-query';
 import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LOOKS = {
   md: {
@@ -58,7 +58,7 @@ const BrandMark = ({ hasMark, marksPlace, size = 'md' }: BrandMarkProps) => {
   const [isHandedOver] = useState(!hasMark);
   const isFlyingRef = useRef(false);
   const brand = useQuery(appearanceQueries.appearance()).data?.brand;
-  const word = brand?.name ?? say('common.valence');
+  const word = brand?.name ?? t('common.valence');
   const mark =
     (brand?.logo ?? null) === null ? (
       <StackingMark isStacked={isHandedOver} className={look.cap} />

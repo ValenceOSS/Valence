@@ -1,6 +1,6 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
-const MEANINGS: Readonly<Record<string, Readonly<Record<string, Parameters<typeof say>[0]>>>> = {
+const MEANINGS: Readonly<Record<string, Readonly<Record<string, Parameters<typeof t>[0]>>>> = {
   GB: {
     U: 'client.library.sayRatingMeans.allAges',
     PG: 'client.library.sayRatingMeans.parentalGuidance',
@@ -39,7 +39,7 @@ const sayRatingMeans = (region: string | null, certification: string | null): st
       ? undefined
       : MEANINGS[region.trim().toUpperCase()]?.[certification.trim().toUpperCase()];
 
-  return handler === undefined ? null : say(handler);
+  return handler === undefined ? null : t(handler);
 };
 
 export { sayRatingMeans };

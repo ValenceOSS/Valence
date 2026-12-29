@@ -6,7 +6,7 @@ import { Select } from '@ValenceLabs/core/components/Select/Select';
 import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import type { AllowanceChoiceProps } from './AllowanceChoice.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const USUAL: readonly number[] = [30, 60, 90, 120, 180, 240];
 
@@ -122,24 +122,24 @@ const AllowanceChoice = ({ label, value, onChange }: AllowanceChoiceProps) => {
           }}
           className="w-full"
         >
-          <SelectItem value={NO_LIMIT}>{say('common.noLimit')}</SelectItem>
+          <SelectItem value={NO_LIMIT}>{t('common.noLimit')}</SelectItem>
           {USUAL.map((each) => (
             <SelectItem key={each} value={String(each)}>
               {hoursInWords(each / 60)}
             </SelectItem>
           ))}
-          <SelectItem value={CUSTOM}>{say('screens.adminArea.addLibraryDialog.custom')}</SelectItem>
+          <SelectItem value={CUSTOM}>{t('screens.adminArea.addLibraryDialog.custom')}</SelectItem>
         </Select>
       </Field>
 
       {isCustom ? (
         <div className="grid grid-cols-2 gap-2">
           <Input
-            aria-label={say('common.fieldHours', { field: label })}
+            aria-label={t('common.fieldHours', { field: label })}
             aria-invalid={isWrong || undefined}
             inputMode="numeric"
             allow={/^\d*$/u}
-            unit={say('core.partsOfTimeLeft.hours')}
+            unit={t('core.partsOfTimeLeft.hours')}
             autoFocus={isTyping}
             value={hours}
             onValueChange={(next) => {
@@ -150,11 +150,11 @@ const AllowanceChoice = ({ label, value, onChange }: AllowanceChoiceProps) => {
             onKeyDown={keepOnEnter}
           />
           <Input
-            aria-label={say('common.fieldMinutes', { field: label })}
+            aria-label={t('common.fieldMinutes', { field: label })}
             aria-invalid={isWrong || undefined}
             inputMode="numeric"
             allow={/^\d*$/u}
-            unit={say('core.partsOfTimeLeft.minutes')}
+            unit={t('core.partsOfTimeLeft.minutes')}
             value={minutes}
             onValueChange={(next) => {
               setIsEdited(true);
@@ -168,7 +168,7 @@ const AllowanceChoice = ({ label, value, onChange }: AllowanceChoiceProps) => {
 
       {isWrong ? (
         <p role="alert" className="text-[0.8125rem] font-medium text-error">
-          {say('screens.householdProfiles.anAllowanceFrom5MinTo24H')}
+          {t('screens.householdProfiles.anAllowanceFrom5MinTo24H')}
         </p>
       ) : null}
     </div>

@@ -1,4 +1,5 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { notify } from '@ValenceUI/notify';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
@@ -62,24 +63,23 @@ import type { TryVerdict } from '@ValenceScreens/components/AdminArea/components
 import type { DownloadClientForm, OfferedClient } from './readDownloadClientForm';
 import type { DownloadClientTab } from './DOWNLOAD_CLIENT_TABS';
 import type { DownloadClientDialogProps } from './DownloadClientDialog.types';
-import { say } from '@ValenceI18n/say';
 
 const WAIT_RULES = {
   metadataMinutes: {
-    title: say('screens.downloadsPanel.giveUpRulesList.missingMetadata'),
-    description: say('screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat'),
+    title: t('screens.downloadsPanel.giveUpRulesList.missingMetadata'),
+    description: t('screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat'),
     choices: metadataWaitChoices,
     most: GIVE_UP_MOST.metadataMinutes,
   },
   stalledMinutes: {
-    title: say('common.stalled'),
-    description: say('screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending'),
+    title: t('common.stalled'),
+    description: t('screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending'),
     choices: stalledWaitChoices,
     most: GIVE_UP_MOST.stalledMinutes,
   },
   slowMinutes: {
-    title: say('screens.downloadsPanel.giveUpRulesList.tooSlow'),
-    description: say('screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged'),
+    title: t('screens.downloadsPanel.giveUpRulesList.tooSlow'),
+    description: t('screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged'),
     choices: slowWaitChoices,
     most: GIVE_UP_MOST.slowMinutes,
   },
@@ -130,7 +130,7 @@ const choicesOf = (offered: readonly OfferedClient[]): ClientChoice[] => [
     return {
       key,
       label: one.title,
-      about: say('screens.adminArea.downloadClientDialog.aboutPluginClient', {
+      about: t('screens.adminArea.downloadClientDialog.aboutPluginClient', {
         plugin: one.pluginName,
       }),
       icon: DOWNLOAD_CLIENT_LOOKS.plugin.icon,
@@ -196,13 +196,13 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
       : changeDownloadClient(client.id, draft));
 
     if (value === null) {
-      return refusal?.message ?? say('common.thatCouldNotBeSaved');
+      return refusal?.message ?? t('common.thatCouldNotBeSaved');
     }
 
     notify.worked(
       client === null
-        ? say('common.addedName', { name: value.name })
-        : say('common.savedName', { name: value.name }),
+        ? t('common.addedName', { name: value.name })
+        : t('common.savedName', { name: value.name }),
     );
     onSaved(value);
     onClose();
@@ -323,10 +323,10 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
         setVersion(value?.version ?? null);
         setProblem(
           value === null
-            ? (refusal?.message ?? say('common.itCouldNotBeTried'))
+            ? (refusal?.message ?? t('common.itCouldNotBeTried'))
             : value.isWorking
               ? null
-              : (sayAgainIfAny(value.problem) ?? say('common.itDidNotAnswer')),
+              : (translateMessageIfAny(value.problem) ?? t('common.itDidNotAnswer')),
         );
       })
       .finally(() => {
@@ -339,27 +339,27 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
   const isWorking = isTrying || form.isSubmitting;
 
   const title = isChoosing
-    ? say('common.addADownloadClient')
+    ? t('common.addADownloadClient')
     : client === null
-      ? say('screens.adminArea.indexerDialog.addName', {
-          name: chosen?.label ?? say('common.client'),
+      ? t('screens.adminArea.indexerDialog.addName', {
+          name: chosen?.label ?? t('common.client'),
         })
-      : say('common.editName', { name: client.name });
+      : t('common.editName', { name: client.name });
   const secretDetail = (isKept: boolean, what: string) =>
     isKept
-      ? say('screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA', { what })
-      : say('screens.adminArea.downloadClientDialog.leaveThisEmptyForAClient', { what });
+      ? t('screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA', { what })
+      : t('screens.adminArea.downloadClientDialog.leaveThisEmptyForAClient', { what });
 
   const tabLabels: Readonly<Record<DownloadClientTab, string>> = {
-    connection: keepsFilesHere ? say('common.client') : say('common.connection'),
+    connection: keepsFilesHere ? t('common.client') : t('common.connection'),
     categories:
       values.kind === 'transmission'
-        ? say('screens.adminArea.downloadClientDialog.labels')
+        ? t('screens.adminArea.downloadClientDialog.labels')
         : keepsFilesHere
-          ? say('screens.adminArea.folderBrowser.folders')
-          : say('common.categories'),
-    downloads: say('common.downloads'),
-    rules: say('screens.adminArea.downloadsPanel.rules'),
+          ? t('screens.adminArea.folderBrowser.folders')
+          : t('common.categories'),
+    downloads: t('common.downloads'),
+    rules: t('screens.adminArea.downloadsPanel.rules'),
   };
 
   const applying = giveUpRulesOf(values.kind, values.plugin);
@@ -379,8 +379,8 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
             id: FOLLOWS_THE_DEFAULT,
             label:
               defaults === null
-                ? say('common.default')
-                : say('screens.adminArea.downloadClientDialog.defaultValue', {
+                ? t('common.default')
+                : t('screens.adminArea.downloadClientDialog.defaultValue', {
                     value: nameOfWait(defaults[rule], shown.choices),
                   }),
           }}
@@ -393,23 +393,23 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
   };
 
   const keepingName = (refuses: boolean) =>
-    refuses ? say('common.removeIt') : say('screens.adminArea.downloadClientDialog.letItDownload');
+    refuses ? t('common.removeIt') : t('screens.adminArea.downloadClientDialog.letItDownload');
 
   const filesRow = (
     <SettingRow
       key="refusesUnknownFiles"
-      title={say('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
-      description={say('screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport')}
+      title={t('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
+      description={t('screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport')}
     >
       <SettingChoice
-        label={say('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
+        label={t('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
         options={[
           {
             id: FOLLOWS_THE_DEFAULT,
             label:
               defaults === null
-                ? say('common.default')
-                : say('screens.adminArea.downloadClientDialog.defaultValue', {
+                ? t('common.default')
+                : t('screens.adminArea.downloadClientDialog.defaultValue', {
                     value: keepingName(defaults.refusesUnknownFiles),
                   }),
           },
@@ -472,11 +472,11 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
 
   const folderRow = textRow(
     'localPath',
-    say('screens.adminArea.downloadClientDialog.whereItSavesDownloads'),
+    t('screens.adminArea.downloadClientDialog.whereItSavesDownloads'),
     {
       detail: isPlugin
-        ? say('screens.adminArea.downloadClientDialog.whereAPluginsDownloadsAreCopied')
-        : say('screens.adminArea.downloadClientDialog.whereTheRequestsServiceSavesWhat'),
+        ? t('screens.adminArea.downloadClientDialog.whereAPluginsDownloadsAreCopied')
+        : t('screens.adminArea.downloadClientDialog.whereTheRequestsServiceSavesWhat'),
       placeholder: '/downloads',
       isRequired: true,
     },
@@ -498,7 +498,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
           title={title}
           detail={
             isChoosing || chosen === null
-              ? say('screens.adminArea.downloadClientDialog.valenceHandsTorrentsToQBittorrentOr')
+              ? t('screens.adminArea.downloadClientDialog.valenceHandsTorrentsToQBittorrentOr')
               : chosen.about
           }
           {...(isChoosing || chosen === null
@@ -511,7 +511,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                   <TabRow
                     tone="underlined"
                     size="sm"
-                    label={say('common.whatToChange')}
+                    label={t('common.whatToChange')}
                     value={tab}
                     groups={[
                       { items: DOWNLOAD_CLIENT_TABS.map((id) => ({ id, label: tabLabels[id] })) },
@@ -521,13 +521,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                 ),
               })}
         >
-          <Button
-            isIconOnly
-            variant="ghost"
-            size="sm"
-            label={say('common.close')}
-            onClick={onClose}
-          >
+          <Button isIconOnly variant="ghost" size="sm" label={t('common.close')} onClick={onClose}>
             <Icon of={XIcon} size={16} />
           </Button>
         </DialogTitle>
@@ -549,7 +543,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                   {isChoosing ? (
                     <div
                       role="group"
-                      aria-label={say('screens.adminArea.downloadClientDialog.whatToAdd')}
+                      aria-label={t('screens.adminArea.downloadClientDialog.whatToAdd')}
                       className="flex flex-col gap-1"
                     >
                       {choices.map((one) => (
@@ -569,9 +563,9 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                   {!isChoosing && tab === 'connection' ? (
                     <>
                       <SettingList>
-                        <SettingRow title={say('common.enabled')}>
+                        <SettingRow title={t('common.enabled')}>
                           <Switch
-                            label={say('common.enabled')}
+                            label={t('common.enabled')}
                             isLabelHidden
                             isOn={values.isEnabled}
                             onToggle={() => {
@@ -580,13 +574,13 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                           />
                         </SettingRow>
 
-                        {textRow('name', say('common.name'), {
+                        {textRow('name', t('common.name'), {
                           placeholder: chosen?.label ?? '',
                           isRequired: true,
                         })}
 
                         {isPlugin ? (
-                          <SettingRow title={say('common.plugin')}>
+                          <SettingRow title={t('common.plugin')}>
                             <span className="text-sm text-text-muted">
                               {offeredNow?.pluginName ?? pluginChosen?.id ?? ''}
                             </span>
@@ -595,8 +589,8 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
 
                         {keepsFilesHere
                           ? folderRow
-                          : textRow('url', say('common.address'), {
-                              detail: say(
+                          : textRow('url', t('common.address'), {
+                              detail: t(
                                 'screens.adminArea.downloadClientDialog.whereTheRequestsServiceReachesIt',
                               ),
                               type: 'url',
@@ -607,8 +601,8 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                             })}
 
                         {keepsFilesHere ? null : isSabnzbd ? (
-                          textRow('apiKey', say('common.aPIKey'), {
-                            description: say(
+                          textRow('apiKey', t('common.aPIKey'), {
+                            description: t(
                               'screens.adminArea.downloadClientDialog.valueItIsUnderConfigGeneral',
                               { value: secretDetail(client?.hasApiKey === true, 'key') },
                             ),
@@ -617,8 +611,8 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                           })
                         ) : (
                           <>
-                            {textRow('username', say('common.username'), { autoComplete: 'off' })}
-                            {textRow('password', say('common.password'), {
+                            {textRow('username', t('common.username'), { autoComplete: 'off' })}
+                            {textRow('password', t('common.password'), {
                               description: secretDetail(client?.hasPassword === true, 'password'),
                               type: 'password',
                               autoComplete: 'new-password',
@@ -629,7 +623,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
 
                       {isOffMeanwhile ? (
                         <p role="alert" className="text-sm text-danger">
-                          {say('screens.adminArea.downloadClientDialog.noPluginThatIsOnOffers')}
+                          {t('screens.adminArea.downloadClientDialog.noPluginThatIsOnOffers')}
                         </p>
                       ) : null}
                     </>
@@ -639,12 +633,12 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                     <>
                       <p className="text-sm text-text-muted">
                         {values.kind === 'transmission'
-                          ? say('screens.adminArea.downloadClientDialog.theLabelValencePutsOnWhat')
+                          ? t('screens.adminArea.downloadClientDialog.theLabelValencePutsOnWhat')
                           : keepsFilesHere
-                            ? say(
+                            ? t(
                                 'screens.adminArea.downloadClientDialog.theFolderEachLibraryTypeGoesInto',
                               )
-                            : say(
+                            : t(
                                 'screens.adminArea.downloadClientDialog.whereValenceFilesWhatItSends',
                               )}
                       </p>
@@ -681,9 +675,9 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                         <>
                           {textRow(
                             'remotePath',
-                            say('screens.adminArea.downloadClientDialog.asTheClientSeesIt'),
+                            t('screens.adminArea.downloadClientDialog.asTheClientSeesIt'),
                             {
-                              detail: say(
+                              detail: t(
                                 'screens.adminArea.downloadClientDialog.onlyWhereTheClientAndValence',
                               ),
                               placeholder: '/downloads',
@@ -691,25 +685,25 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                           )}
                           {textRow(
                             'localPath',
-                            say('screens.adminArea.downloadClientDialog.asValenceSeesIt'),
+                            t('screens.adminArea.downloadClientDialog.asValenceSeesIt'),
                             { placeholder: '/downloads' },
                           )}
                         </>
                       )}
 
                       <SettingRow
-                        title={say('common.priority')}
+                        title={t('common.priority')}
                         info={
                           <SettingInfo
-                            name={say('common.priority')}
-                            detail={say(
+                            name={t('common.priority')}
+                            detail={t(
                               'screens.adminArea.downloadClientDialog.theLowestIsSentReleasesFirst',
                             )}
                           />
                         }
                       >
                         <TextField
-                          label={say('common.priority')}
+                          label={t('common.priority')}
                           isLabelHidden
                           size="sm"
                           className="w-28"
@@ -725,10 +719,10 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                   {!isChoosing && tab === 'rules' ? (
                     <>
                       <p className="text-sm text-text-muted">
-                        {say('screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage')}
+                        {t('screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage')}
                         {applying.includes('stalledMinutes')
                           ? ''
-                          : ` ${say('screens.adminArea.downloadClientDialog.onlyATorrentCanStall')}`}
+                          : ` ${t('screens.adminArea.downloadClientDialog.onlyATorrentCanStall')}`}
                       </p>
 
                       <SettingList>
@@ -746,8 +740,8 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
               {verdict !== 'working'
                 ? ''
                 : version === null
-                  ? say('screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking')
-                  : say('screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion', {
+                  ? t('screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking')
+                  : t('screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion', {
                       version,
                     })}
             </p>
@@ -768,7 +762,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                   {...(client === null
                     ? {
                         dismiss: {
-                          label: say('common.back'),
+                          label: t('common.back'),
                           onChoose: back,
                           isDisabled: isWorking,
                         },
@@ -777,8 +771,8 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                   confirm={{
                     label:
                       client === null
-                        ? say('screens.adminArea.downloadClientDialog.addClient')
-                        : say('common.save'),
+                        ? t('screens.adminArea.downloadClientDialog.addClient')
+                        : t('common.save'),
                     isSubmit: true,
                     isLoading: form.isSubmitting,
                     isDisabled:

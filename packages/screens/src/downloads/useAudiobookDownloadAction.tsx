@@ -9,7 +9,7 @@ import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundActions.types';
 import type { BookDetail } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The action that downloads an audiobook to this device to listen to offline, and once begun says
@@ -34,7 +34,7 @@ const useAudiobookDownloadAction = (detail: BookDetail | null): RoundAction | nu
   if (kept === undefined) {
     return {
       id: 'download',
-      label: say('common.download'),
+      label: t('common.download'),
       icon: CircleArrowDownIcon,
       onChoose: keep,
     };
@@ -57,17 +57,17 @@ const useAudiobookDownloadAction = (detail: BookDetail | null): RoundAction | nu
               id: 'pause',
               label:
                 description.next === 'pause'
-                  ? say('common.pauseTitle', { title: book.title })
-                  : say('common.carryOnFetchingTitle', { title: book.title }),
+                  ? t('common.pauseTitle', { title: book.title })
+                  : t('common.carryOnFetchingTitle', { title: book.title }),
               onChoose: () => {
                 void theKeptListening().pause('audiobook', book.id, description.next === 'pause');
               },
             },
           ]),
-      { id: 'again', label: say('common.downloadItAgain'), onChoose: keep },
+      { id: 'again', label: t('common.downloadItAgain'), onChoose: keep },
       {
         id: 'remove',
-        label: say('common.removeTheDownload'),
+        label: t('common.removeTheDownload'),
         onChoose: () => {
           void theKeptListening().drop('audiobook', book.id);
         },

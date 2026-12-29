@@ -2,7 +2,7 @@ import { List } from '@ValenceLabs/core/components/List/List';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Section } from '@ValenceLabs/core/components/Section/Section';
 import { describePermission } from '@ValenceClient/plugins/describePermission';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PluginPermissionListProps } from './PluginPermissionList.types';
 
 /**
@@ -11,10 +11,10 @@ import type { PluginPermissionListProps } from './PluginPermissionList.types';
  * @param permissions - What the plugin asks for.
  */
 const PluginPermissionList = ({ permissions }: PluginPermissionListProps) => (
-  <Section title={say('screens.pluginsPanel.installReviewDialog.itWillBeAllowedTo')} size="quiet">
+  <Section title={t('screens.pluginsPanel.installReviewDialog.itWillBeAllowedTo')} size="quiet">
     {permissions.length === 0 ? (
       <p className="text-sm text-muted">
-        {say('screens.pluginsPanel.installReviewDialog.nothingBeyondDrawingItsOwnPages')}
+        {t('screens.pluginsPanel.installReviewDialog.nothingBeyondDrawingItsOwnPages')}
       </p>
     ) : (
       <List>

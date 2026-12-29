@@ -1,7 +1,7 @@
 import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
 import type { Stat } from '@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Decides what the graphics tile says, and is careful about what it refuses to say. Cards report
@@ -23,8 +23,8 @@ const describeGraphics = (
       value: '—',
       detail:
         notes.length === 0
-          ? say('screens.adminArea.describeGraphics.noCardValenceCanRead')
-          : say('screens.adminArea.describeGraphics.noReadingHoverForWhy'),
+          ? t('screens.adminArea.describeGraphics.noCardValenceCanRead')
+          : t('screens.adminArea.describeGraphics.noReadingHoverForWhy'),
     };
   }
 
@@ -34,8 +34,8 @@ const describeGraphics = (
       fraction: graphics.encoderPercent / 100,
       detail:
         graphics.measured === 'valenceOnly'
-          ? say('screens.adminArea.describeGraphics.videoEngineOursOnly')
-          : say('screens.adminArea.describeGraphics.encoderNotWholeCard'),
+          ? t('screens.adminArea.describeGraphics.videoEngineOursOnly')
+          : t('screens.adminArea.describeGraphics.encoderNotWholeCard'),
     };
   }
 
@@ -43,7 +43,7 @@ const describeGraphics = (
     return {
       value: <FormattedNumber value={Math.round(graphics.devicePercent)} suffix="%" />,
       fraction: graphics.devicePercent / 100,
-      detail: say('screens.adminArea.describeGraphics.wholeCardNotEncoder'),
+      detail: t('screens.adminArea.describeGraphics.wholeCardNotEncoder'),
     };
   }
 
@@ -51,8 +51,8 @@ const describeGraphics = (
     value: '—',
     detail:
       notes.length === 0
-        ? say('screens.adminArea.describeGraphics.nothingReadable')
-        : say('screens.adminArea.describeGraphics.noReadingHoverForWhy'),
+        ? t('screens.adminArea.describeGraphics.nothingReadable')
+        : t('screens.adminArea.describeGraphics.noReadingHoverForWhy'),
   };
 };
 

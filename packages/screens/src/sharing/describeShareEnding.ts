@@ -6,7 +6,7 @@ import {
 import { SHARE_ENDING_SAID } from '@ValenceContracts/schemas/Share';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import type { ShareEnding } from '@ValenceContracts/schemas/Share';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type EndingTold = {
   said: string;
@@ -16,15 +16,15 @@ type EndingTold = {
 
 const TOLD: Record<ShareEnding, { detail: string; icon: Glyph }> = {
   withdrawn: {
-    detail: say('screens.sharing.describeShareEnding.somebodyStoppedItWorkingWhoeverSent'),
+    detail: t('screens.sharing.describeShareEnding.somebodyStoppedItWorkingWhoeverSent'),
     icon: UnlinkIcon,
   },
   expired: {
-    detail: say('screens.sharing.describeShareEnding.itWasMadeToLastA'),
+    detail: t('screens.sharing.describeShareEnding.itWasMadeToLastA'),
     icon: ClockIcon,
   },
   spent: {
-    detail: say('screens.sharing.describeShareEnding.itWasMadeToBeOpened'),
+    detail: t('screens.sharing.describeShareEnding.itWasMadeToBeOpened'),
     icon: EyeOffIcon,
   },
 };

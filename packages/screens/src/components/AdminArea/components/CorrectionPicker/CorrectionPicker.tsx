@@ -17,7 +17,7 @@ import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import type { CorrectionPickerProps } from './CorrectionPicker.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Tells an album, an artist or a book what it really is: searches a catalogue under its name as it
@@ -49,7 +49,7 @@ const CorrectionPicker = <Match,>({
   keyOf,
   choose,
   forget,
-  forgetLabel = say('screens.adminArea.correctionPicker.useWhatTheFilesSay'),
+  forgetLabel = t('screens.adminArea.correctionPicker.useWhatTheFilesSay'),
   onChanged,
   onClose,
 }: CorrectionPickerProps<Match>) => {
@@ -106,7 +106,7 @@ const CorrectionPicker = <Match,>({
       return;
     }
 
-    worked(say('common.correctedTheMatch'));
+    worked(t('common.correctedTheMatch'));
     onChanged();
     onClose();
   };
@@ -124,14 +124,14 @@ const CorrectionPicker = <Match,>({
       return;
     }
 
-    worked(say('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
+    worked(t('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
     onChanged();
     onClose();
   };
 
   return (
     <Dialog
-      label={title ?? say('common.thisItem')}
+      label={title ?? t('common.thisItem')}
       open={title !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -140,7 +140,7 @@ const CorrectionPicker = <Match,>({
       }}
     >
       <DialogHeader compact>
-        <DialogTitle>{title ?? say('common.thisItem')}</DialogTitle>
+        <DialogTitle>{title ?? t('common.thisItem')}</DialogTitle>
         <DialogSubtitle>{detail}</DialogSubtitle>
       </DialogHeader>
 
@@ -167,11 +167,11 @@ const CorrectionPicker = <Match,>({
               disabled={query.trim() === ''}
               loading={isSearching}
             >
-              {say('common.search')}
+              {t('common.search')}
             </Button>
           </form>
 
-          {isSearching ? <Spinner label={say('common.askingTheCatalogue')} size="sm" /> : null}
+          {isSearching ? <Spinner label={t('common.askingTheCatalogue')} size="sm" /> : null}
 
           {matches === null || isSearching ? null : 'problem' in matches ? (
             <p role="alert" className="font-body text-sm text-muted">
@@ -179,7 +179,7 @@ const CorrectionPicker = <Match,>({
             </p>
           ) : matches.length === 0 ? (
             <p className="font-body text-sm text-muted">
-              {say('common.nothingCameBackUnderThatName')}
+              {t('common.nothingCameBackUnderThatName')}
             </p>
           ) : (
             drawMatches(matches, saving, (match) => {
@@ -190,7 +190,7 @@ const CorrectionPicker = <Match,>({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         lead={
           <Button
             variant="secondary"

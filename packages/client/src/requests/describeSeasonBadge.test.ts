@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { describe, expect, it } from 'vitest';
 import { describeSeasonBadge } from './describeSeasonBadge';
 import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
@@ -63,7 +63,7 @@ describe('describeSeasonBadge', () => {
   });
 
   it('says a season’s files are missing where nothing else is to be found', () => {
-    const gone = { ...episode('failed'), problem: saying('common.noLongerInTheLibrary') };
+    const gone = { ...episode('failed'), problem: toMessage('common.noLongerInTheLibrary') };
 
     expect(describeSeasonBadge([gone, gone], TODAY)).toMatchObject({
       label: 'Files missing',

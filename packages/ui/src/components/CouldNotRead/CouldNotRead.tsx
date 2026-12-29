@@ -6,7 +6,7 @@ import {
   TriangleAlert as TriangleAlertIcon,
 } from '@keyline-icons/react';
 import type { CouldNotReadProps } from './CouldNotRead.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says that something could not be read, and offers to try again.
@@ -64,7 +64,7 @@ const CouldNotRead = ({
       </h2>
 
       <p className="text-text-muted in-[.valence-card-face]:text-[0.8125rem]">
-        {why ?? say('ui.couldNotRead.theServerMayBeUnreachable')}
+        {why ?? t('ui.couldNotRead.theServerMayBeUnreachable')}
       </p>
     </div>
 
@@ -75,7 +75,7 @@ const CouldNotRead = ({
       className="mt-1 in-[.valence-card-face]:mt-0"
     >
       <Icon of={RefreshCwIcon} size={16} />
-      {say('common.tryAgain')}
+      {t('common.tryAgain')}
     </Button>
   </div>
 );

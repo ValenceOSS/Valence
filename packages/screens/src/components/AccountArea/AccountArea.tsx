@@ -32,7 +32,7 @@ import { SharePanel } from '@ValenceScreens/components/AccountArea/components/Sh
 import { PluginSurfaceView } from '@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView';
 import type { AccountAreaProps, PluginAccountPage } from './AccountArea.types';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 
 const NO_PAGES: readonly PluginAccountPage[] = [];
@@ -85,11 +85,11 @@ const AccountArea = ({
 
         {isTheOwner ? (
           <Card
-            title={say('common.signingIn')}
+            title={t('common.signingIn')}
             actions={
               <PanelCardInfo
-                label={say('common.aboutName', { name: say('common.signingIn') })}
-                detail={say('screens.accountArea.onlyAnAdministratorCanChangeYourUsername')}
+                label={t('common.aboutName', { name: t('common.signingIn') })}
+                detail={t('screens.accountArea.onlyAnAdministratorCanChangeYourUsername')}
               />
             }
             padding="none"
@@ -103,7 +103,7 @@ const AccountArea = ({
             <List inset>
               <ListRow
                 title={
-                  watching.isKids ? say('screens.accountArea.parentAccount') : say('common.account')
+                  watching.isKids ? t('screens.accountArea.parentAccount') : t('common.account')
                 }
               >
                 <span className="truncate text-sm text-muted">{user.name}</span>
@@ -114,13 +114,13 @@ const AccountArea = ({
       </>
     ) : panel === 'appearance' ? (
       <>
-        <Card title={say('screens.accountArea.forThisProfile')} padding="none">
+        <Card title={t('screens.accountArea.forThisProfile')} padding="none">
           <List inset>
             <LanguageRow onKept={onChanged} />
           </List>
         </Card>
 
-        <Card title={say('common.onThisDevice')} padding="none">
+        <Card title={t('common.onThisDevice')} padding="none">
           <List inset>
             <DeviceLookRows />
           </List>
@@ -128,13 +128,13 @@ const AccountArea = ({
       </>
     ) : panel === 'watching' ? (
       <>
-        <Card title={say('screens.accountArea.forThisProfile')} padding="none">
+        <Card title={t('screens.accountArea.forThisProfile')} padding="none">
           <List inset>
             <WhileWatchingRows />
           </List>
         </Card>
 
-        <Card title={say('common.onThisDevice')} padding="none">
+        <Card title={t('common.onThisDevice')} padding="none">
           <List inset>
             <DevicePlaybackRows />
           </List>
@@ -167,7 +167,7 @@ const AccountArea = ({
     ) : panel === 'security' ? (
       <>
         {isDemo ? null : (
-          <Card title={say('common.signingIn')}>
+          <Card title={t('common.signingIn')}>
             <List>
               <FirstPassword onChanged={onChanged} />
 
@@ -178,12 +178,12 @@ const AccountArea = ({
           </Card>
         )}
 
-        <Card title={say('screens.accountArea.aPIKeys')}>
+        <Card title={t('screens.accountArea.aPIKeys')}>
           <ApiKeyPanel />
         </Card>
 
         {appPlugins.length === 0 ? null : (
-          <Card title={say('screens.appPasswordsPanel.appPasswords')}>
+          <Card title={t('screens.appPasswordsPanel.appPasswords')}>
             <AppPasswordsPanel plugins={appPlugins} />
           </Card>
         )}

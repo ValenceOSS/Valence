@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { HomeShelf } from '@ValenceContracts/schemas/HomeShelves';
 
 /**
@@ -16,22 +16,22 @@ const shelfTitle = ({
   page,
 }: Pick<HomeShelf, 'genre' | 'order' | 'decade' | 'page'>): string => {
   if (genre === null) {
-    return say('client.library.homeRows.fromTheDecadeS', { decade: (decade ?? 0).toString() });
+    return t('client.library.homeRows.fromTheDecadeS', { decade: (decade ?? 0).toString() });
   }
 
   if (page > 0) {
-    return say('client.library.useHomeRows.moreGenre', { genre });
+    return t('client.library.useHomeRows.moreGenre', { genre });
   }
 
   if (decade !== null) {
-    return say('client.library.useHomeRows.genreFromTheDecadeS', {
+    return t('client.library.useHomeRows.genreFromTheDecadeS', {
       genre,
       decade: decade.toString(),
     });
   }
 
   if (order === 'newest') {
-    return say('client.library.useHomeRows.newInGenre', { genre });
+    return t('client.library.useHomeRows.newInGenre', { genre });
   }
 
   return order === 'title' ? `${genre} A–Z` : genre;

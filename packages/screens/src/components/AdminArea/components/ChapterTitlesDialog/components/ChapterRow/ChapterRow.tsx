@@ -4,7 +4,7 @@ import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { TextField } from '@ValenceUI/TextField';
 import { secondsOfClock } from '@ValenceCore/functions/secondsOfClock';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ChapterRowProps } from './ChapterRow.types';
 
 /**
@@ -40,7 +40,7 @@ const ChapterRow = ({
     <li className="flex flex-col gap-1">
       <div className="flex items-center gap-2">
         <TextField
-          label={say('screens.adminArea.chapterTitles.startOfChapterNumber', named)}
+          label={t('screens.adminArea.chapterTitles.startOfChapterNumber', named)}
           isLabelHidden
           size="sm"
           className="w-24 shrink-0"
@@ -53,12 +53,12 @@ const ChapterRow = ({
           }}
         />
         <TextField
-          label={say('screens.adminArea.chapterTitles.titleOfChapterNumber', named)}
+          label={t('screens.adminArea.chapterTitles.titleOfChapterNumber', named)}
           isLabelHidden
           size="sm"
           className="min-w-0 flex-1"
           disabled={isDisabled}
-          placeholder={say('server.books.chapterNumbered', named)}
+          placeholder={t('server.books.chapterNumbered', named)}
           value={chapter.title}
           onValueChange={(title) => {
             onChange({ title });
@@ -71,8 +71,8 @@ const ChapterRow = ({
             size="sm"
             label={
               isPlaying
-                ? say('common.stop')
-                : say('screens.adminArea.chapterTitles.playChapterNumber', named)
+                ? t('common.stop')
+                : t('screens.adminArea.chapterTitles.playChapterNumber', named)
             }
             disabled={!isPlaying && isWrong}
             onClick={onPlay}
@@ -81,8 +81,8 @@ const ChapterRow = ({
           </Button>
         )}
         <ActionMenu
-          label={say('common.actionsForName', {
-            name: say('server.books.chapterNumbered', named),
+          label={t('common.actionsForName', {
+            name: t('server.books.chapterNumbered', named),
           })}
           size="sm"
           isDisabled={isDisabled}
@@ -91,7 +91,7 @@ const ChapterRow = ({
               items: [
                 {
                   id: 'add',
-                  label: say('screens.adminArea.chapterTitles.addAChapterAfter'),
+                  label: t('screens.adminArea.chapterTitles.addAChapterAfter'),
                   onChoose: onAddAfter,
                 },
                 ...(onRemove === null
@@ -99,7 +99,7 @@ const ChapterRow = ({
                   : [
                       {
                         id: 'remove',
-                        label: say('common.forget'),
+                        label: t('common.forget'),
                         isDestructive: true,
                         onChoose: onRemove,
                       },
@@ -111,7 +111,7 @@ const ChapterRow = ({
       </div>
       {isWrong ? (
         <p className="font-body text-xs text-danger">
-          {say('screens.adminArea.chapterTitles.startsAfterTheOneBefore')}
+          {t('screens.adminArea.chapterTitles.startsAfterTheOneBefore')}
         </p>
       ) : null}
     </li>

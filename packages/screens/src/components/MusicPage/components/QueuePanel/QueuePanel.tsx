@@ -13,7 +13,7 @@ import { upcomingIn } from '@ValenceClient/music/playQueue';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LONG_QUEUE = 150;
 const ONE_ACROSS = 100_000;
@@ -54,7 +54,7 @@ const QueuedSong = ({
         {isPick ? (
           <span className="flex shrink-0 items-center gap-0.5 text-accent">
             <Icon of={SparkleFilledIcon} size={10} />
-            {say('screens.musicPage.queuePanel.smartShuffle')}
+            {t('screens.musicPage.queuePanel.smartShuffle')}
           </span>
         ) : null}
         <span className="truncate">{track.artists.map((artist) => artist.name).join(', ')}</span>
@@ -90,8 +90,8 @@ const QueuePanel = () => {
     return (
       <EmptyState
         icon={QueueIcon}
-        title={say('screens.musicPage.queuePanel.nothingQueued')}
-        detail={say('screens.musicPage.queuePanel.playSomethingAndWhatComesNext')}
+        title={t('screens.musicPage.queuePanel.nothingQueued')}
+        detail={t('screens.musicPage.queuePanel.playSomethingAndWhatComesNext')}
       />
     );
   }
@@ -101,7 +101,7 @@ const QueuePanel = () => {
       <Button
         variant="plain"
         morph={false}
-        aria-label={say('common.playTitleNow', { title: track.title })}
+        aria-label={t('common.playTitleNow', { title: track.title })}
         tooltip={false}
         className="h-auto min-w-0 flex-1 justify-start p-0 text-start [&>.v-btn-text]:contents"
         onClick={() => {
@@ -113,7 +113,7 @@ const QueuePanel = () => {
       <Button
         variant="ghost"
         size="xs"
-        label={say('screens.musicPage.queuePanel.takeTitleOutOfTheQueue', {
+        label={t('screens.musicPage.queuePanel.takeTitleOutOfTheQueue', {
           title: track.title,
         })}
         className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
@@ -127,25 +127,25 @@ const QueuePanel = () => {
 
   return (
     <div className="flex flex-col gap-5">
-      <section aria-label={say('common.nowPlaying')} className="flex flex-col gap-2">
-        <h3 className="px-2 text-xs font-semibold text-muted">{say('common.nowPlaying')}</h3>
+      <section aria-label={t('common.nowPlaying')} className="flex flex-col gap-2">
+        <h3 className="px-2 text-xs font-semibold text-muted">{t('common.nowPlaying')}</h3>
         <div className="rounded-tile bg-wash p-2">
           <QueuedSong track={current} isCurrent isPick={queue.picks.includes(current.id)} />
         </div>
       </section>
 
-      <section aria-label={say('common.nextUp')} className="flex flex-col gap-2">
+      <section aria-label={t('common.nextUp')} className="flex flex-col gap-2">
         <h3 className="px-2 text-xs font-semibold text-muted">
           {queue.source === null
-            ? say('common.nextUp')
-            : say('common.nextFromName', { name: queue.source.name })}
+            ? t('common.nextUp')
+            : t('common.nextFromName', { name: queue.source.name })}
         </h3>
 
         {upcoming.length === 0 ? (
           <p className="px-2 text-sm text-muted">
             {queue.repeat === 'all'
-              ? say('common.theQueueStartsAgainAfterThis')
-              : say('common.nothingAfterThis')}
+              ? t('common.theQueueStartsAgainAfterThis')
+              : t('common.nothingAfterThis')}
           </p>
         ) : (
           <div
@@ -158,7 +158,7 @@ const QueuePanel = () => {
 
             {isLong ? (
               <VirtualGrid
-                label={say('common.nextUp')}
+                label={t('common.nextUp')}
                 count={upcoming.length}
                 leastCardWidth={ONE_ACROSS}
                 rowHeight={ROW_HEIGHT}

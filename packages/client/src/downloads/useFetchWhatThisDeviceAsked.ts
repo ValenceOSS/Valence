@@ -9,7 +9,7 @@ import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
 import { noticeOnThisDevice } from '@ValenceClient/notifications/noticeOnThisDevice';
 import { downloadQueries } from '@ValenceClient/query/downloadQueries';
 import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STARTED_HERE = 'valence.downloads.startedHere';
 
@@ -119,10 +119,10 @@ const useFetchWhatThisDeviceAsked = (): void => {
 
       if (before !== undefined && file.state === 'here') {
         noticeOnThisDevice({
-          title: say('client.downloads.useFetchWhatThisDeviceAsked.titleIsOnThisDevice', {
+          title: t('client.downloads.useFetchWhatThisDeviceAsked.titleIsOnThisDevice', {
             title: file.title,
           }),
-          body: say('client.downloads.useFetchWhatThisDeviceAsked.itIsReadyToWatchOffline'),
+          body: t('client.downloads.useFetchWhatThisDeviceAsked.itIsReadyToWatchOffline'),
         });
       }
     }

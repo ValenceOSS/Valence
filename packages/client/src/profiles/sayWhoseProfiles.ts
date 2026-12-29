@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 
 /**
@@ -12,8 +12,8 @@ const sayWhoseProfiles = (profiles: readonly Pick<ViewerProfile, 'name' | 'isOwn
   const owner = profiles.find((profile) => profile.isOwner);
 
   return owner === undefined
-    ? say('common.whoIsWatching')
-    : say('common.nameSProfiles', { name: owner.name });
+    ? t('common.whoIsWatching')
+    : t('common.nameSProfiles', { name: owner.name });
 };
 
 export { sayWhoseProfiles };

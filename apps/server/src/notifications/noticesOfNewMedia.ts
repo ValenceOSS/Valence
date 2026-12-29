@@ -1,8 +1,7 @@
 import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { saying } from '@ValenceI18n/saying';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import { sayingCount } from '@ValenceI18n/sayingCount';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { summariseNewMedia } from '@ValenceServer/notifications/summariseNewMedia';
 import type { AddedItem, NewMediaSummary } from '@ValenceServer/notifications/summariseNewMedia';
 
@@ -34,7 +33,7 @@ const isFresh = (item: AddedItem, now: Date): boolean => {
  * @returns What to say.
  */
 const newEpisode = (item: AddedItem): NewMediaSummary => ({
-  title: saying('server.notifications.noticesOfNewMedia.newEpisodeOfShow', {
+  title: toMessage('server.notifications.noticesOfNewMedia.newEpisodeOfShow', {
     show: item.seriesTitle ?? item.title,
   }),
   body:
@@ -42,8 +41,10 @@ const newEpisode = (item: AddedItem): NewMediaSummary => ({
     item.seasonNumber === undefined ||
     item.episodeNumber === null ||
     item.episodeNumber === undefined
-      ? saying('server.notifications.noticesOfNewMedia.titleIsInYourLibrary', { title: item.title })
-      : saying('server.notifications.noticesOfNewMedia.seasonEpisodeTitled', {
+      ? toMessage('server.notifications.noticesOfNewMedia.titleIsInYourLibrary', {
+          title: item.title,
+        })
+      : toMessage('server.notifications.noticesOfNewMedia.seasonEpisodeTitled', {
           season: item.seasonNumber.toString(),
           episode: item.episodeNumber.toString(),
           title: item.title,
@@ -58,7 +59,7 @@ const newEpisode = (item: AddedItem): NewMediaSummary => ({
  * @param episodes - The episodes.
  * @returns The seasons in words, or that they are new to the library where none is known.
  */
-const fromSeasons = (episodes: readonly AddedItem[]): Said => {
+const fromSeasons = (episodes: readonly AddedItem[]): Message => {
   const seasons = [
     ...new Set(
       episodes.flatMap((episode) =>
@@ -71,11 +72,11 @@ const fromSeasons = (episodes: readonly AddedItem[]): Said => {
   const [only, ...others] = seasons;
 
   return only === undefined
-    ? saying('common.somethingNewToWatch')
+    ? toMessage('common.somethingNewToWatch')
     : others.length === 0
-      ? saying('server.notifications.noticesOfNewMedia.fromSeason', { season: only.toString() })
-      : saying('server.notifications.noticesOfNewMedia.fromSeasons', {
-          seasons: sayingAll([only.toString(), ...others.map((season) => season.toString())]),
+      ? toMessage('server.notifications.noticesOfNewMedia.fromSeason', { season: only.toString() })
+      : toMessage('server.notifications.noticesOfNewMedia.fromSeasons', {
+          seasons: toListMessage([only.toString(), ...others.map((season) => season.toString())]),
         });
 };
 
@@ -110,11 +111,10 @@ const noticesOfNewMedia = (items: readonly AddedItem[], now: Date): NewMediaSumm
           ? []
           : [
               {
-                title: sayingCount(
-                  'server.notifications.noticesOfNewMedia.episodesOfShowAdded',
-                  episodes.length,
-                  { show: first.seriesTitle ?? first.title },
-                ),
+                title: toMessage('server.notifications.noticesOfNewMedia.episodesOfShowAdded', {
+                  show: first.seriesTitle ?? first.title,
+                  count: episodes.length,
+                }),
                 body: fromSeasons(episodes),
                 link: `/?show=${seriesId}`,
                 picture: { kind: 'title', mediaId: first.id },

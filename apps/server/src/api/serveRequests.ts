@@ -6,8 +6,8 @@ import { refuseForTrouble } from '@ValenceServer/sources/refuseForTrouble';
 import { heldMusicOf } from '@ValenceServer/requests/arrivals/heldMusicOf';
 import { filedInto } from '@ValenceServer/requests/filedInto';
 import { withAskerProfiles } from '@ValenceServer/requests/withAskerProfiles';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saidFrom } from '@ValenceI18n/saidFrom';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { messageFrom } from '@ValenceI18n/messageFrom';
 import { refuseWith } from '@ValenceI18n/refuseWith';
 import { bodyOf } from '@ValenceI18n/bodyOf';
 import { asTheServer } from '@ValenceServer/visibility/asTheServer';
@@ -414,7 +414,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     if (picked.kind !== 'answered') {
       return context.json(
         refuse('error.requests.askedButNotFetched', {
-          problem: picked.kind === 'silent' ? picked.reason : saidFrom(picked.refusal),
+          problem: picked.kind === 'silent' ? picked.reason : messageFrom(picked.refusal),
         }),
         400,
       );
@@ -1759,7 +1759,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
     const { ids, decision, reason } = context.req.valid('json');
     const decided: MediaRequest[] = [];
-    const refused: { id: string; problem: Said }[] = [];
+    const refused: { id: string; problem: Message }[] = [];
 
     for (const id of ids) {
       const answer = await throughRequests(
@@ -1778,7 +1778,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
           decision === 'approve' || reason === '' ? null : { reason },
         );
       } else {
-        refused.push({ id, problem: saidFrom(answer) });
+        refused.push({ id, problem: messageFrom(answer) });
       }
     }
 

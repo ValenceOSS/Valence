@@ -1,6 +1,6 @@
 import { once } from 'node:events';
 import { createWriteStream } from 'node:fs';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const EVERY = 500;
 
@@ -99,7 +99,7 @@ const keepADownload = (asked: WhatToFetch): Fetching => {
       return {
         bytes,
         isComplete: false,
-        failure: say('common.theServerAnsweredStatus', { status: answer.status }),
+        failure: t('common.theServerAnsweredStatus', { status: answer.status }),
       };
     }
 
@@ -107,7 +107,7 @@ const keepADownload = (asked: WhatToFetch): Fetching => {
       return {
         bytes,
         isComplete: false,
-        failure: say('desktop.main.keepADownload.theServerSentNoFile'),
+        failure: t('desktop.main.keepADownload.theServerSentNoFile'),
       };
     }
 
@@ -172,7 +172,7 @@ const keepADownload = (asked: WhatToFetch): Fetching => {
         return {
           bytes,
           isComplete: false,
-          failure: say('desktop.main.keepADownload.theServerSentBytesOfThe', { bytes, whole }),
+          failure: t('desktop.main.keepADownload.theServerSentBytesOfThe', { bytes, whole }),
         };
       }
 

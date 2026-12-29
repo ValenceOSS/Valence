@@ -18,7 +18,7 @@ import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
 import { NotInYourLibrary } from './components/NotInYourLibrary/NotInYourLibrary';
 import type { MusicSearchViewProps } from './MusicSearchView.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SETTLE_MS = 250;
 
@@ -65,13 +65,13 @@ const MusicSearchView = ({ query }: MusicSearchViewProps) => {
   return (
     <div className="flex flex-col gap-12 pt-2 pb-12">
       <div className={MUSIC_LANES.page}>
-        <Field label={say('common.searchMusic')} hideLabel className="max-w-2xl">
+        <Field label={t('common.searchMusic')} hideLabel className="max-w-2xl">
           <Input
             type="search"
             size="lg"
             icon={SearchIcon}
             autoFocus
-            placeholder={say('screens.musicPage.musicSearchView.whatDoYouWantToListen')}
+            placeholder={t('screens.musicPage.musicSearchView.whatDoYouWantToListen')}
             value={typed}
             onValueChange={setTyped}
           />
@@ -82,32 +82,32 @@ const MusicSearchView = ({ query }: MusicSearchViewProps) => {
         everything.isPending ? (
           <div className={MUSIC_LANES.page}>
             <Skeleton
-              label={say('screens.musicPage.musicSearchView.readingEveryAlbum')}
+              label={t('screens.musicPage.musicSearchView.readingEveryAlbum')}
               className="h-48 w-full"
             />
           </div>
         ) : (
           <AlbumShelf
-            heading={say('screens.musicPage.musicSearchView.everyAlbum')}
+            heading={t('screens.musicPage.musicSearchView.everyAlbum')}
             layout="grid"
             albums={everything.data ?? []}
           />
         )
       ) : asked.isPending ? (
         <div className={MUSIC_LANES.page}>
-          <Skeleton label={say('common.searching')} className="h-48 w-full" />
+          <Skeleton label={t('common.searching')} className="h-48 w-full" />
         </div>
       ) : isEmpty ? (
         <>
           <EmptyState
             icon={SearchIcon}
-            title={say('screens.musicPage.musicSearchView.nothingInYourLibraryMatchesQuery', {
+            title={t('screens.musicPage.musicSearchView.nothingInYourLibraryMatchesQuery', {
               query,
             })}
             detail={
               mayAskForMusic
-                ? say('screens.musicPage.musicSearchView.hereIsWhatThereIsToAskFor')
-                : say('common.tryFewerWords')
+                ? t('screens.musicPage.musicSearchView.hereIsWhatThereIsToAskFor')
+                : t('common.tryFewerWords')
             }
           />
 
@@ -117,14 +117,14 @@ const MusicSearchView = ({ query }: MusicSearchViewProps) => {
         <>
           {(found?.tracks ?? []).length === 0 ? null : (
             <section
-              aria-label={say('common.songs2')}
+              aria-label={t('common.songs2')}
               className={`flex flex-col gap-3 ${MUSIC_LANES.tracks}`}
             >
               <h2 className="px-3 text-lg font-semibold tracking-tight text-text">
-                {say('common.songs2')}
+                {t('common.songs2')}
               </h2>
               <TrackList
-                label={say('screens.musicPage.musicSearchView.songsMatchingQuery', { query })}
+                label={t('screens.musicPage.musicSearchView.songsMatchingQuery', { query })}
                 tracks={found?.tracks ?? []}
                 showsArtwork
                 onPlay={(index) => {
@@ -135,9 +135,9 @@ const MusicSearchView = ({ query }: MusicSearchViewProps) => {
               />
             </section>
           )}
-          <ArtistShelf heading={say('common.artists')} artists={found?.artists ?? []} />
-          <AlbumShelf heading={say('common.albums')} albums={found?.albums ?? []} />
-          <PlaylistShelf heading={say('common.playlists')} playlists={found?.playlists ?? []} />
+          <ArtistShelf heading={t('common.artists')} artists={found?.artists ?? []} />
+          <AlbumShelf heading={t('common.albums')} albums={found?.albums ?? []} />
+          <PlaylistShelf heading={t('common.playlists')} playlists={found?.playlists ?? []} />
 
           <NotInYourLibrary query={query} />
         </>

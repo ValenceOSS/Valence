@@ -7,7 +7,7 @@ import { secondsOfClock } from '@ValenceCore/functions/secondsOfClock';
 import { nameOfChapter } from '@ValenceClient/playback/nameOfChapter';
 import { clockToTheTenth } from '@ValenceScreens/admin/clockToTheTenth';
 import type { SkipMarkerEditorProps } from './SkipMarkerEditor.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Changes one skip marker by hand: its start and end typed to the tenth of a second or filled from
@@ -41,7 +41,7 @@ const SkipMarkerEditor = ({
   const isReadable = startSeconds !== null && endSeconds !== null && endSeconds > startSeconds;
   const options = chapters.map((chapter, at) => ({
     id: at.toString(),
-    label: say('screens.adminArea.skipMarkers.chapterRunsFromTo', {
+    label: t('screens.adminArea.skipMarkers.chapterRunsFromTo', {
       name: nameOfChapter(chapter, at + 1),
       start: clockToTheTenth(chapter.startSeconds),
       end: clockToTheTenth(chapter.endSeconds),
@@ -52,7 +52,7 @@ const SkipMarkerEditor = ({
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-end gap-2">
         <TextField
-          label={say('screens.adminArea.skipMarkers.startsAt')}
+          label={t('screens.adminArea.skipMarkers.startsAt')}
           size="sm"
           placeholder="0:00"
           value={start}
@@ -60,7 +60,7 @@ const SkipMarkerEditor = ({
           className="w-32"
         />
         <TextField
-          label={say('screens.adminArea.skipMarkers.endsAt')}
+          label={t('screens.adminArea.skipMarkers.endsAt')}
           size="sm"
           placeholder="0:00"
           value={end}
@@ -69,11 +69,11 @@ const SkipMarkerEditor = ({
         />
         {options.length === 0 ? null : (
           <SelectField
-            label={say('screens.adminArea.skipMarkers.fillFromAChapter')}
+            label={t('screens.adminArea.skipMarkers.fillFromAChapter')}
             size="sm"
             options={options}
             value=""
-            placeholder={say('screens.adminArea.skipMarkers.fillFromAChapter')}
+            placeholder={t('screens.adminArea.skipMarkers.fillFromAChapter')}
             onSelect={(id) => {
               const chapter = chapters[Number(id)];
 
@@ -88,13 +88,13 @@ const SkipMarkerEditor = ({
       </div>
       {isReadable || (start === '' && end === '') ? null : (
         <p className="font-body text-xs text-danger">
-          {say('screens.adminArea.skipMarkers.writeAsAClock')}
+          {t('screens.adminArea.skipMarkers.writeAsAClock')}
         </p>
       )}
       {isEpisode ? (
         <Checkbox
-          label={say('screens.adminArea.skipMarkers.everyEpisodeOfThisSeason')}
-          description={say('screens.adminArea.skipMarkers.forASeasonWhoseIntrosLineUp')}
+          label={t('screens.adminArea.skipMarkers.everyEpisodeOfThisSeason')}
+          description={t('screens.adminArea.skipMarkers.forASeasonWhoseIntrosLineUp')}
           checked={isWholeSeason}
           onCheckedChange={setIsWholeSeason}
         />
@@ -111,7 +111,7 @@ const SkipMarkerEditor = ({
             }
           }}
         >
-          {say('common.save')}
+          {t('common.save')}
         </Button>
         <Button
           variant="secondary"
@@ -121,7 +121,7 @@ const SkipMarkerEditor = ({
             onSave(null, isWholeSeason);
           }}
         >
-          {say('common.turnOff')}
+          {t('common.turnOff')}
         </Button>
         {hasOverride ? (
           <Button
@@ -132,11 +132,11 @@ const SkipMarkerEditor = ({
               onClear(isWholeSeason);
             }}
           >
-            {say('screens.adminArea.skipMarkers.goBackToDetection')}
+            {t('screens.adminArea.skipMarkers.goBackToDetection')}
           </Button>
         ) : null}
         <Button variant="ghost" size="sm" disabled={isBusy} onClick={onCancel}>
-          {say('common.cancel')}
+          {t('common.cancel')}
         </Button>
       </div>
     </div>

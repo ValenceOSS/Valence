@@ -2,7 +2,7 @@ import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
 import { RoleTile } from '@ValenceScreens/components/RoleTile/RoleTile';
 import type { RoleFaceProps } from './RoleFace.types';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The face of one role in the list: its colour, its name and how many hold it, chosen by pressing it.
@@ -47,7 +47,7 @@ const RoleFace = ({
         <span className="truncate text-sm font-medium text-text">{name}</span>
         {memberCount === null ? null : (
           <span className="truncate text-xs text-text-muted">
-            {sayCount('screens.adminArea.rolesPanel.memberCount', memberCount)}
+            {t('screens.adminArea.rolesPanel.memberCount', { count: memberCount })}
           </span>
         )}
       </span>

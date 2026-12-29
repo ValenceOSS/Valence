@@ -45,12 +45,10 @@ const QUIET_CALLS = new Set([
   'test',
   'log',
   'print',
-  'say',
-  'saying',
-  'sayCount',
-  'sayingCount',
-  'sayParts',
-  'sayVerbatim',
+  't',
+  'tParts',
+  'toMessage',
+  'verbatimMessage',
   'refuse',
 ]);
 
@@ -415,9 +413,9 @@ const noHardCodedStrings = defineRule({
     },
     messages: {
       words:
-        'Words a person reads come from the strings file: say("{{ hint }}…") from @ValenceI18n/say, with the words added to packages/i18n/strings-en.json along with where they are used, then pnpm i18n:write.',
+        'Words a person reads come from the strings file: t("{{ hint }}…") from @ValenceI18n/t, with the words added to packages/i18n/src/locales/en.json and a note on where they are used in notes.json, then pnpm i18n:write.',
       counted:
-        'Words that change with a number come from the strings file as a counted pair: sayCount("handler", count) from @ValenceI18n/sayCount, with handler.one and handler.other in packages/i18n/strings-en.json, then pnpm i18n:write.',
+        'Words that change with a number come from the strings file as a counted pair: t("key", { count }) from @ValenceI18n/t, with key.one and key.other in packages/i18n/src/locales/en.json, then pnpm i18n:write.',
     },
     schema: [],
   },

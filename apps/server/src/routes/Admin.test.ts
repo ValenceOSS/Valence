@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { z } from 'zod';
 import { createApp } from '@ValenceServer/App';
@@ -1570,7 +1570,7 @@ describe('an admin page while the media service is not answering', () => {
 
 const REASON: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 describe('watching and steering what is being watched', () => {

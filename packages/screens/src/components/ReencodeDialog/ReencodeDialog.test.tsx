@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -495,7 +495,7 @@ describe('ReencodeDialog', () => {
               estimatedBytes: null,
               refusal: {
                 code: 'BeingWatched',
-                detail: sayVerbatim('Somebody is watching it now.'),
+                detail: verbatimMessage('Somebody is watching it now.'),
               },
             }),
           ],

@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { soundOf } from '@ValenceServer/library/unreadable/soundOf';
 import { SoundlessFileError } from '@ValenceServer/library/unreadable/SoundlessFileError';
 import { parseAudioFile } from '@ValenceServer/music/parseAudioFile';
@@ -21,7 +21,7 @@ const openAudiobook = async (path: string): Promise<ListenBook> => {
   const book = audiobookFromMetadata(meta);
 
   if (book === null) {
-    throw new SoundlessFileError(saying('server.library.unreadable.noSound'));
+    throw new SoundlessFileError(toMessage('server.library.unreadable.noSound'));
   }
 
   return book;

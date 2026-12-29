@@ -14,7 +14,7 @@ import { posterOfShare } from '@ValenceClient/sharing/posterOfShare';
 import { saidOpened } from '@ValenceClient/sharing/saidOpened';
 import { shareStanding } from '@ValenceClient/sharing/shareStanding';
 import { untilWhen } from '@ValenceClient/sharing/untilWhen';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AShareRowProps } from './AShareRow.types';
 
 const POSTER_WIDE = 48;
@@ -51,11 +51,11 @@ const AShareRow = ({ share, now, onWithdraw }: AShareRowProps) => {
   const made = saidWhen(share.createdAt);
   const opened =
     share.views === 0
-      ? say('screens.accountArea.sharePanel.notOpenedYet')
-      : say('screens.accountArea.sharePanel.openedTimes', { times: saidOpened(share) });
+      ? t('screens.accountArea.sharePanel.notOpenedYet')
+      : t('screens.accountArea.sharePanel.openedTimes', { times: saidOpened(share) });
   const episode =
     share.kind === 'series'
-      ? say('common.wholeSeries')
+      ? t('common.wholeSeries')
       : share.episode === null
         ? null
         : nameTheNextEpisode({
@@ -95,7 +95,7 @@ const AShareRow = ({ share, now, onWithdraw }: AShareRowProps) => {
           </Words>
         )}
         <Words size="small" tone="muted">
-          {[made === null ? null : say('common.madeCreatedAt', { createdAt: made }), opened]
+          {[made === null ? null : t('common.madeCreatedAt', { createdAt: made }), opened]
             .filter((part) => part !== null)
             .join(' · ')}
         </Words>
@@ -116,12 +116,12 @@ const AShareRow = ({ share, now, onWithdraw }: AShareRowProps) => {
       {standing.canWithdraw ? (
         <Button
           tone="quiet"
-          label={say('common.withdrawTheLinkToTitle', { title: share.title })}
+          label={t('common.withdrawTheLinkToTitle', { title: share.title })}
           onPress={() => {
             onWithdraw(share);
           }}
         >
-          {say('common.withdraw')}
+          {t('common.withdraw')}
         </Button>
       ) : null}
     </View>

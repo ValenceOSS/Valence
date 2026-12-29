@@ -4,7 +4,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { linkIntoTheApp } from '@ValenceCore/functions/linkIntoTheApp';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PUT_AWAY = 'valence.openInTheApp.putAway';
 
@@ -85,13 +85,13 @@ const OpenInTheApp = () => {
 
   return (
     <aside
-      aria-label={say('screens.openInTheApp.openInTheValenceApp')}
+      aria-label={t('screens.openInTheApp.openInTheValenceApp')}
       className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-50"
     >
       <Card look="raised" padding="sm">
         <div className="flex items-center gap-3 ps-1">
           <p className="min-w-0 flex-1 text-sm text-text">
-            {say('screens.openInTheApp.haveTheValenceApp')}
+            {t('screens.openInTheApp.haveTheValenceApp')}
           </p>
 
           <Button
@@ -109,14 +109,14 @@ const OpenInTheApp = () => {
               );
             }}
           >
-            {say('screens.openInTheApp.openInTheApp')}
+            {t('screens.openInTheApp.openInTheApp')}
           </Button>
 
           <Button
             variant="ghost"
             size="sm"
             icon={X}
-            label={say('common.notNow')}
+            label={t('common.notNow')}
             onClick={() => {
               rememberPutAway();
               setIsPutAway(true);

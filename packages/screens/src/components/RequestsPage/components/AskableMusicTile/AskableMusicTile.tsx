@@ -3,7 +3,7 @@ import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwo
 import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import type { AskableMusicTileProps } from './AskableMusicTile.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One album or artist that can be asked for, drawn as a tile: who it is by, where it stands with
@@ -28,7 +28,7 @@ const AskableMusicTile = ({ title, onAsk, badge, detail }: AskableMusicTileProps
     artwork={
       <MusicArtwork
         src={title.posterUrl}
-        label={say('common.theCoverOfTitle', { title: title.title })}
+        label={t('common.theCoverOfTitle', { title: title.title })}
         shape={title.kind === 'artist' ? 'round' : 'square'}
         className="w-full"
       />

@@ -89,9 +89,9 @@ import { usePreferredCopy } from '@ValenceClient/linking/usePreferredCopy';
 import { whichCopyToPlay } from '@ValenceClient/linking/whichCopyToPlay';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { MediaDetailDialogProps } from './MediaDetailDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
 import { LikeThisShelf } from '@ValenceScreens/components/LikeThisShelf/LikeThisShelf';
 
 const CAST_PLACEHOLDERS = 5;
@@ -224,7 +224,7 @@ const MediaDetailDialog = ({
   const filmCopies = useFilmCopies(media === null ? null : shown);
   const cardOrigin = useCardOrigin();
   const [firstServer = '', ...otherServers] = filmCopies.map(
-    (copy) => copy.server ?? say('common.thisServer'),
+    (copy) => copy.server ?? t('common.thisServer'),
   );
   const preferred = usePreferredCopy(shown, versions);
 
@@ -250,7 +250,7 @@ const MediaDetailDialog = ({
     ...editionOptionsOf(shown, detail?.versionLabel ?? null, versions),
     ...otherCopies.map((copy) => ({
       id: copy.media.id,
-      label: copy.server ?? say('common.thisServer'),
+      label: copy.server ?? t('common.thisServer'),
       detail: [describePicture(copy.media), formatDuration(copy.media.durationSeconds)]
         .filter((part) => part !== null)
         .join(' · '),
@@ -287,25 +287,27 @@ const MediaDetailDialog = ({
 
   const fromSays =
     filmCopies.length > 1
-      ? say('common.fromName', { name: sayAgain(sayingAll([firstServer, ...otherServers])) })
+      ? t('common.fromName', {
+          name: translateMessage(toListMessage([firstServer, ...otherServers])),
+        })
       : origin === null
-        ? say('common.alsoOnNames', { names: alsoOn.join(', ') })
-        : say('common.fromName', { name: origin.name });
+        ? t('common.alsoOnNames', { names: alsoOn.join(', ') })
+        : t('common.fromName', { name: origin.name });
   const resumes =
     chosenCopy === null && (chosenVersion === null || isTheSameTitle) ? shownResume : undefined;
   const startsFrom = resumes ?? 0;
   const playSays =
     resumes !== undefined
-      ? say('screens.mediaDetailDialog.resumeFromShownResume', {
+      ? t('screens.mediaDetailDialog.resumeFromShownResume', {
           shownResume: formatDuration(resumes),
         })
       : chosenCopy !== null && chosenCopy.server !== null
-        ? say('common.playName', { name: chosenCopy.server })
+        ? t('common.playName', { name: chosenCopy.server })
         : chosenVersion === null
-          ? say('common.play')
+          ? t('common.play')
           : chosenVersion.versionLabel === null || chosenVersion.versionLabel === undefined
-            ? say('screens.mediaDetailDialog.playThisEdition')
-            : say('common.playName', { name: chosenVersion.versionLabel });
+            ? t('screens.mediaDetailDialog.playThisEdition')
+            : t('common.playName', { name: chosenVersion.versionLabel });
 
   const watchedShare =
     resumes === undefined || shown.durationSeconds <= 0 ? null : resumes / shown.durationSeconds;
@@ -336,8 +338,8 @@ const MediaDetailDialog = ({
             <ButtonSplit
               label={
                 otherCopies.length > 0
-                  ? say('common.playFrom')
-                  : say('screens.mediaDetailDialog.whichEditionToPlay')
+                  ? t('common.playFrom')
+                  : t('screens.mediaDetailDialog.whichEditionToPlay')
               }
             >
               <DropdownRadioGroup
@@ -378,7 +380,7 @@ const MediaDetailDialog = ({
       : [
           {
             id: 'favourite',
-            label: isKept ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep'),
+            label: isKept ? t('screens.bookDialog.stopKeeping') : t('screens.bookDialog.keep'),
             isChosen: isKept,
             icon: isKept ? HeartFilledIcon : HeartIcon,
             onChoose: () => {
@@ -391,7 +393,7 @@ const MediaDetailDialog = ({
       : [
           {
             id: 'watched',
-            label: isWatched ? say('common.markAsUnwatched') : say('common.markAsWatched'),
+            label: isWatched ? t('common.markAsUnwatched') : t('common.markAsWatched'),
             isChosen: isWatched,
             icon: isWatched ? CircleCheckFilledIcon : CircleCheckIcon,
             onChoose: () => {
@@ -405,8 +407,8 @@ const MediaDetailDialog = ({
             id: 'download',
             label:
               preparing === undefined
-                ? say('common.download')
-                : say('screens.mediaDetailDialog.preparingPercent', { percent }),
+                ? t('common.download')
+                : t('screens.mediaDetailDialog.preparingPercent', { percent }),
             icon: DownloadIcon,
             isBusy: preparing !== undefined,
             onChoose: () => {
@@ -420,7 +422,7 @@ const MediaDetailDialog = ({
       : [
           {
             id: 'share',
-            label: say('common.share'),
+            label: t('common.share'),
             icon: ShareIcon,
             onChoose: () => {
               onShare(shown);
@@ -432,7 +434,7 @@ const MediaDetailDialog = ({
       : [
           {
             id: 'play-on',
-            label: say('common.playOnTV'),
+            label: t('common.playOnTV'),
             icon: TvIcon,
             onChoose: () => {
               onPlayOn(chosen, startsFrom);
@@ -444,7 +446,7 @@ const MediaDetailDialog = ({
       : [
           {
             id: 'trailer',
-            label: say('common.watchTheTrailer'),
+            label: t('common.watchTheTrailer'),
             icon: SquarePlayIcon,
             onChoose: () => {
               if (trailer === null) {
@@ -462,7 +464,7 @@ const MediaDetailDialog = ({
       : [
           {
             id: 'party',
-            label: say('screens.mediaDetailDialog.watchTogether'),
+            label: t('screens.mediaDetailDialog.watchTogether'),
             icon: UsersIcon,
             onChoose: () => {
               onStartParty(shown);
@@ -473,7 +475,7 @@ const MediaDetailDialog = ({
       ? [
           {
             id: 'collection',
-            label: say('common.addToACollection'),
+            label: t('common.addToACollection'),
             icon: LayersIcon,
             onChoose: () => {
               setIsCollecting(true);
@@ -486,7 +488,7 @@ const MediaDetailDialog = ({
       : [
           {
             id: 'decide',
-            label: say('common.whoMayWatchThis'),
+            label: t('common.whoMayWatchThis'),
             icon: UserCheckIcon,
             onChoose: () => {
               onDecideForSomebody(shown);
@@ -498,7 +500,7 @@ const MediaDetailDialog = ({
       : [
           {
             id: 'hide',
-            label: say('screens.mediaDetailDialog.hideThis'),
+            label: t('screens.mediaDetailDialog.hideThis'),
             icon: EyeOffIcon,
             onChoose: () => {
               onHide(shown);
@@ -537,7 +539,7 @@ const MediaDetailDialog = ({
             variant="primary"
             size="sm"
             icon={XIcon}
-            label={say('common.close')}
+            label={t('common.close')}
             onClick={onClose}
           />
         </ScrolledTitle>
@@ -560,8 +562,8 @@ const MediaDetailDialog = ({
                       <ArtworkBackButton
                         label={
                           backLabel === undefined
-                            ? say('common.back')
-                            : say('common.backToName', { name: backLabel })
+                            ? t('common.back')
+                            : t('common.backToName', { name: backLabel })
                         }
                         onBack={onBack}
                       />
@@ -601,7 +603,7 @@ const MediaDetailDialog = ({
                   <div className="w-full md:w-[24rem]">{play}</div>
 
                   <RoundActions
-                    label={say('screens.mediaDetailDialog.moreToDoWithThis')}
+                    label={t('screens.mediaDetailDialog.moreToDoWithThis')}
                     actions={actions}
                     className="md:ms-auto"
                   />
@@ -665,7 +667,7 @@ const MediaDetailDialog = ({
                   ) : overview === null ? (
                     <p className="flex items-center gap-2 text-sm text-text-muted">
                       <Icon of={InfoIcon} size={16} />
-                      {say('screens.mediaDetailDialog.noSynopsisYetConfigureAMetadata')}
+                      {t('screens.mediaDetailDialog.noSynopsisYetConfigureAMetadata')}
                     </p>
                   ) : (
                     <p className="max-w-[65ch] text-base leading-relaxed text-text">{overview}</p>
@@ -676,7 +678,7 @@ const MediaDetailDialog = ({
               <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
                 {cast.length === 0 ? null : (
                   <p>
-                    <span className="text-text-muted">{say('common.cast')}: </span>
+                    <span className="text-text-muted">{t('common.cast')}: </span>
                     <span className="text-text">
                       {cast
                         .slice(0, 3)
@@ -688,7 +690,7 @@ const MediaDetailDialog = ({
 
                 {genres.length === 0 ? null : (
                   <p>
-                    <span className="text-text-muted">{say('common.genres')}: </span>
+                    <span className="text-text-muted">{t('common.genres')}: </span>
                     <span className="text-text">{genres.join(', ')}</span>
                   </p>
                 )}
@@ -730,13 +732,13 @@ const MediaDetailDialog = ({
               {origin === null || origin.isReachable ? null : (
                 <Alert
                   tone="warning"
-                  title={say('common.nameCannotBeReachedRightNow', { name: origin.name })}
+                  title={t('common.nameCannotBeReachedRightNow', { name: origin.name })}
                 />
               )}
 
               {media !== null && asked.isError ? (
                 <ErrorState
-                  title={say('screens.mediaDetailDialog.theRestOfThisCouldNotBeRead')}
+                  title={t('screens.mediaDetailDialog.theRestOfThisCouldNotBeRead')}
                   size="compact"
                   tryingAgain={asked.isFetching}
                   onTryAgain={() => {
@@ -762,7 +764,7 @@ const MediaDetailDialog = ({
 
               {isKids ? null : (
                 <DialogSection
-                  {...(isLoading || cast.length === 0 ? { heading: say('common.cast') } : {})}
+                  {...(isLoading || cast.length === 0 ? { heading: t('common.cast') } : {})}
                 >
                   {isLoading ? (
                     <>
@@ -778,7 +780,7 @@ const MediaDetailDialog = ({
                     <>
                       <p className="flex items-center gap-2 text-sm text-text-muted">
                         <Icon of={InfoIcon} size={16} />
-                        {say('screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata')}
+                        {t('screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata')}
                       </p>
                     </>
                   ) : (
@@ -791,7 +793,7 @@ const MediaDetailDialog = ({
               )}
 
               {extras.length === 0 ? null : (
-                <Rail title={say('common.extras')} cards="wide">
+                <Rail title={t('common.extras')} cards="wide">
                   {extras.map((extra) => (
                     <MediaTile
                       key={extra.id}
@@ -822,8 +824,8 @@ const MediaDetailDialog = ({
                   <Rail
                     title={
                       season === null
-                        ? say('screens.mediaDetailDialog.moreFromThisSeries')
-                        : say('screens.mediaDetailDialog.moreFromSeasonSeason', {
+                        ? t('screens.mediaDetailDialog.moreFromThisSeries')
+                        : t('screens.mediaDetailDialog.moreFromSeasonSeason', {
                             season: season.toString(),
                           })
                     }
@@ -870,7 +872,7 @@ const MediaDetailDialog = ({
       />
 
       <Dialog
-        label={say('common.titleTheTrailer', { title: shown.title })}
+        label={t('common.titleTheTrailer', { title: shown.title })}
         open={isWatchingTrailer && trailerKey !== null}
         className="sm:w-[min(64rem,94vw)]"
         onOpenChange={(open) => {
@@ -882,7 +884,7 @@ const MediaDetailDialog = ({
         <DialogContent>
           {trailerKey === null ? null : (
             <EmbeddedVideo
-              label={say('common.titleTheTrailer', { title: shown.title })}
+              label={t('common.titleTheTrailer', { title: shown.title })}
               src={catalogueTrailerUrl(trailerKey)}
             />
           )}

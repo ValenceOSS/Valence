@@ -15,7 +15,7 @@ import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePref
 import { MUSIC_CHART_GENRES } from '@ValenceScreens/music/MUSIC_CHART_GENRES';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { MusicChartViewProps } from './MusicChartView.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The whole of one chart of what people are listening to, albums or artists, as a grid to scroll
@@ -37,13 +37,13 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
   const asked = useQuery(requestsQueries.musicChart(chart, genre, country));
   const heading =
     chart === 'album'
-      ? say('server.catalogue.discoverShelves.popularAlbums')
-      : say('screens.musicPage.musicChartView.trendingArtists');
+      ? t('server.catalogue.discoverShelves.popularAlbums')
+      : t('screens.musicPage.musicChartView.trendingArtists');
 
   const tools = (
     <div className="flex items-center gap-3">
       <Select
-        aria-label={say('common.chooseAGenre')}
+        aria-label={t('common.chooseAGenre')}
         icon={GenreIcon}
         value={genre.toString()}
         onValueChange={(id) => {
@@ -59,7 +59,7 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
 
       {countries.length === 0 ? null : (
         <Select
-          aria-label={say('screens.radio.chooseACountry')}
+          aria-label={t('screens.radio.chooseACountry')}
           icon={CountryIcon}
           value={country ?? ''}
           onValueChange={setPicked}
@@ -87,7 +87,7 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
     return (
       <div className="pt-6 pb-12">
         <ErrorState
-          title={say('screens.musicPage.musicChartView.thatChartCouldNotBeRead')}
+          title={t('screens.musicPage.musicChartView.thatChartCouldNotBeRead')}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -98,9 +98,7 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
   }
 
   if (asked.data === undefined) {
-    return (
-      <Spinner center="page" label={say('screens.musicPage.musicChartView.readingTheChart')} />
-    );
+    return <Spinner center="page" label={t('screens.musicPage.musicChartView.readingTheChart')} />;
   }
 
   return (

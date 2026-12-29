@@ -6,7 +6,7 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { readChangelogSeen, saveChangelogSeen } from '@ValenceScreens/admin/changelogSeen';
 import { readReleaseNotes } from '@ValenceScreens/admin/readReleaseNotes';
 import type { WhatsNewInValenceProps } from './WhatsNewInValence.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RELEASED = /^v?\d+\.\d+\.\d+$/u;
 
@@ -62,11 +62,11 @@ const WhatsNewInValence = ({ onOpenUpdates }: WhatsNewInValenceProps) => {
         >
           <NoticeCard
             tone="info"
-            title={say('screens.adminArea.whatsNewInValence.title', {
+            title={t('screens.adminArea.whatsNewInValence.title', {
               version: bare(current) ?? '',
             })}
             action={{
-              label: say('screens.adminArea.whatsNewInValence.seeEverythingNew'),
+              label: t('screens.adminArea.whatsNewInValence.seeEverythingNew'),
               onPress: () => {
                 close();
                 onOpenUpdates();

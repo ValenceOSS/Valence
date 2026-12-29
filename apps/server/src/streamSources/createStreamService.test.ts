@@ -204,7 +204,7 @@ describe('playing a film straight from a source', () => {
     await expect(
       build({ outOfReach: true }).service.play('offer-1', asTheServer),
     ).rejects.toMatchObject({
-      said: { code: 'server.streamSources.createStreamService.thisFilmIsNotAvailableTo' },
+      translatable: { code: 'server.streamSources.createStreamService.thisFilmIsNotAvailableTo' },
     });
     expect(await build().service.play('gone', asTheServer)).toBeNull();
   });
@@ -224,7 +224,7 @@ describe('playing a film straight from a source', () => {
     const { service, rows, choose, remember, resolve } = build({ mayWatchUpTo: 12 });
 
     await expect(service.play('offer-1', asTheServer)).rejects.toMatchObject({
-      said: { code: 'server.streamSources.createStreamService.thisFilmIsAboveTheAge' },
+      translatable: { code: 'server.streamSources.createStreamService.thisFilmIsAboveTheAge' },
     });
     expect(resolve).not.toHaveBeenCalled();
     expect(rows).toEqual([]);
@@ -236,7 +236,7 @@ describe('playing a film straight from a source', () => {
     const { service, resolve } = build({ mayWatchUpTo: -1 });
 
     await expect(service.play('offer-1', asTheServer)).rejects.toMatchObject({
-      said: { code: 'server.streamSources.createStreamService.thisFilmIsNotAvailableTo' },
+      translatable: { code: 'server.streamSources.createStreamService.thisFilmIsNotAvailableTo' },
     });
     expect(resolve).not.toHaveBeenCalled();
   });
@@ -249,7 +249,7 @@ describe('playing a film straight from a source', () => {
     });
 
     await expect(service.play('offer-1', asTheServer)).rejects.toMatchObject({
-      said: { code: 'server.streamSources.createStreamService.thisFilmIsNotAvailableTo' },
+      translatable: { code: 'server.streamSources.createStreamService.thisFilmIsNotAvailableTo' },
     });
     expect(resolve).not.toHaveBeenCalled();
     expect(choose).not.toHaveBeenCalled();

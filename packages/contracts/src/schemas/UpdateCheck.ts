@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { PublishedReleaseSchema } from './PublishedRelease';
 import { DevBuildCheckSchema } from './DevBuildCheck';
 
@@ -13,7 +13,7 @@ const UpdateCheckSchema = z.object({
   history: z.array(PublishedReleaseSchema).default([]),
   checkedAt: z.string().datetime().nullable(),
   isEnabled: z.boolean(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   dev: DevBuildCheckSchema.nullable().default(null),
 });
 

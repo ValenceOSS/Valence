@@ -9,7 +9,7 @@ import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { MusicBackdrop } from '@ValenceScreens/components/MusicBackdrop/MusicBackdrop';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import type { QuickPick, QuickPicksProps } from './QuickPicks.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What kind of thing a quick pick is, said above its name.
@@ -20,10 +20,10 @@ import { say } from '@ValenceI18n/say';
 const kindOf = (pick: QuickPick): string =>
   pick.kind ??
   (pick.isLiked === true
-    ? say('common.likedSongs2')
+    ? t('common.likedSongs2')
     : pick.to.kind === 'playlist'
-      ? say('common.playlist')
-      : say('common.album'));
+      ? t('common.playlist')
+      : t('common.album'));
 
 const PER_COLUMN = 3;
 
@@ -52,7 +52,7 @@ const QuickPicks = ({ picks }: QuickPicksProps) => {
 
   return picks.length === 0 ? null : (
     <Rail
-      title={say('screens.musicHome.section.quickPicks')}
+      title={t('screens.musicHome.section.quickPicks')}
       titleHidden
       turns="dots"
       cards="banner"

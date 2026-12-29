@@ -8,7 +8,7 @@ import { CatalogueMatchList } from '@ValenceScreens/components/AdminArea/compone
 import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
 import type { QuickMatchTitle } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/QuickMatchDialog.types';
 import type { MatchReviewProps } from './MatchReview.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Found = { kind: 'found'; matches: CatalogueMatch[] } | { kind: 'failed'; problem: string };
 
@@ -128,22 +128,22 @@ const MatchReview = ({ titles, onMatched, onDone }: MatchReviewProps) => {
           {namedWithYear(title.name, title.year)}
         </span>
         <span className="font-body text-xs tabular-nums text-text-muted">
-          {say('screens.adminArea.quickMatch.atOfCount', {
+          {t('screens.adminArea.quickMatch.atOfCount', {
             at: (at + 1).toLocaleString(),
             count: titles.length.toLocaleString(),
           })}
         </span>
       </div>
       <p className="font-body text-sm text-text-muted">
-        {say('screens.adminArea.quickMatch.chooseWhatItIs')}
+        {t('screens.adminArea.quickMatch.chooseWhatItIs')}
       </p>
       {here === undefined ? (
-        <Spinner size="sm" label={say('screens.adminArea.quickMatch.lookingNow')} />
+        <Spinner size="sm" label={t('screens.adminArea.quickMatch.lookingNow')} />
       ) : here.kind === 'failed' ? (
         <p className="font-body text-sm text-danger">{here.problem}</p>
       ) : here.matches.length === 0 ? (
         <p className="font-body text-sm text-text-muted">
-          {say('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', { query: title.name })}
+          {t('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', { query: title.name })}
         </p>
       ) : (
         <CatalogueMatchList
@@ -171,14 +171,14 @@ const MatchReview = ({ titles, onMatched, onDone }: MatchReviewProps) => {
             setAt(at - 1);
           }}
         >
-          {say('common.previous')}
+          {t('common.previous')}
         </Button>
         <Button variant="secondary" size="sm" disabled={isAcceptingRest} onClick={next}>
-          {say('common.skip')}
+          {t('common.skip')}
         </Button>
         <span className="flex-1" />
         <Button variant="ghost" size="sm" disabled={isAcceptingRest} onClick={onDone}>
-          {say('screens.adminArea.quickMatch.skipTheRest')}
+          {t('screens.adminArea.quickMatch.skipTheRest')}
         </Button>
         <Button
           variant="secondary"
@@ -188,7 +188,7 @@ const MatchReview = ({ titles, onMatched, onDone }: MatchReviewProps) => {
             void acceptRest();
           }}
         >
-          {say('screens.adminArea.quickMatch.acceptTheBestFitForTheRest')}
+          {t('screens.adminArea.quickMatch.acceptTheBestFitForTheRest')}
         </Button>
       </div>
     </div>

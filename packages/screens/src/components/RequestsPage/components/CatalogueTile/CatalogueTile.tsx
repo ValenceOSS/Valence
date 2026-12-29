@@ -8,7 +8,7 @@ import { useIsTitleWatched } from '@ValenceScreens/requests/useIsTitleWatched';
 import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
 import { useStandingOrigin } from '@ValenceScreens/linking/useStandingOrigin';
 import { IN_LIBRARY_BADGE } from '@ValenceScreens/library/IN_LIBRARY_BADGE';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CatalogueTileProps } from './CatalogueTile.types';
 
 /**
@@ -41,7 +41,7 @@ const CatalogueTile = ({ title, subtitle, onAsk }: CatalogueTileProps) => {
       badges={badges}
       corner={
         isInLibrary && isWatched(title) ? (
-          <Badge size="xs" tone="success" icon={CheckIcon} label={say('common.watched')} />
+          <Badge size="xs" tone="success" icon={CheckIcon} label={t('common.watched')} />
         ) : undefined
       }
       foot={

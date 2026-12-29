@@ -3,7 +3,7 @@ import { isAgeRated } from '@ValenceClient/profiles/isAgeRated';
 import { AGE_RATED_LIBRARY_KINDS } from '@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS';
 import { KIDS_HIGHEST_AGE } from '@ValenceContracts/constants/KIDS_HIGHEST_AGE';
 import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The ages a profile may be held to in a library: only those at or below the account's own, since a
@@ -20,8 +20,8 @@ const agesFor = (shelf: ProfileLibrary, isKids: boolean) => {
     return [
       {
         id: 'none',
-        label: say('common.allowed'),
-        detail: say('screens.adminArea.ageChoices.anythingInThisLibrary'),
+        label: t('common.allowed'),
+        detail: t('screens.adminArea.ageChoices.anythingInThisLibrary'),
       },
     ];
   }

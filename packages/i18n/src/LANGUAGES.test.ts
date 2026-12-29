@@ -1,20 +1,23 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LANGUAGES } from './LANGUAGES';
+import { LOCALES } from './LOCALES';
 import { problemsWithTranslation } from './problemsWithTranslation';
-import { StringsFileSchema } from './StringsFileSchema';
+import { readWords } from './readWords';
 
-const stringsOf = (language: string) =>
-  StringsFileSchema.parse(
-    JSON.parse(readFileSync(join(import.meta.dirname, '..', `strings-${language}.json`), 'utf8')),
-  );
+/**
+ * Reads one language's words.
+ *
+ * @param language - The language.
+ * @returns Its words by key.
+ */
+const wordsOf = (language: string) => readWords(join(LOCALES, `${language}.json`));
 
 describe('LANGUAGES', () => {
   it.each(LANGUAGES.filter((language) => language !== 'en'))(
     'has a %s strings file in step with the English',
     (language) => {
-      expect(problemsWithTranslation(stringsOf('en'), stringsOf(language))).toEqual([]);
+      expect(problemsWithTranslation(wordsOf('en'), wordsOf(language))).toEqual([]);
     },
   );
 });

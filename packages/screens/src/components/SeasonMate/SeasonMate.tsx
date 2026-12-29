@@ -3,7 +3,7 @@ import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
 import type { SeasonMateProps } from './SeasonMate.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Another episode of the season being looked at, as a wide tile: its picture, how far into it somebody
@@ -33,14 +33,14 @@ const SeasonMate = ({ episode, watched, namesItsShow = false, onSelect }: Season
       title={number === null ? episode.title : `${number}. ${episode.title}`}
       subtitle={[
         show,
-        watched !== undefined && watched >= 1 ? `${runs} · ${say('common.watched')}` : runs,
+        watched !== undefined && watched >= 1 ? `${runs} · ${t('common.watched')}` : runs,
       ]
         .filter((part) => part !== null)
         .join(' · ')}
       label={
         number === null
           ? episode.title
-          : say('screens.mediaDetailDialog.seasonMate.episodeNumberTitle', {
+          : t('screens.mediaDetailDialog.seasonMate.episodeNumberTitle', {
               number,
               title: episode.title,
             })
@@ -50,7 +50,7 @@ const SeasonMate = ({ episode, watched, namesItsShow = false, onSelect }: Season
         ? {
             meter: {
               value: watched,
-              label: say('ui.watchedBar.valueWatched', {
+              label: t('ui.watchedBar.valueWatched', {
                 value: Math.round(watched * 100).toString(),
               }),
             },

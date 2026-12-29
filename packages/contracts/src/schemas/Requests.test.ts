@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import {
   NO_WORK,
@@ -26,7 +26,7 @@ const A_STATUS = {
       {
         id: '0f8fad5b-d9cb-469f-a165-70867728950e',
         name: 'Jackett',
-        problem: sayVerbatim('The site’s Cloudflare refuses this address outright'),
+        problem: verbatimMessage('The site’s Cloudflare refuses this address outright'),
         problemCode: 'CloudflareRefusesAddress',
       },
     ],
@@ -39,7 +39,7 @@ const A_STATUS = {
     failed: 1,
     lastPassedAt: '2026-09-19T00:05:00.000Z',
     lastFailedAt: '2026-09-19T00:01:00.000Z',
-    problem: sayVerbatim('Timed out after 60 seconds getting past the site’s browser check'),
+    problem: verbatimMessage('Timed out after 60 seconds getting past the site’s browser check'),
     startProblem: null,
   },
   fetchesSongs: true,
@@ -125,13 +125,13 @@ describe('Requests', () => {
       RequestsOverviewSchema.parse({
         address: 'http://requests:8421',
         isReachable: false,
-        problem: sayVerbatim('http://requests:8421 refused the secret'),
+        problem: verbatimMessage('http://requests:8421 refused the secret'),
         problemCode: 'RequestsSecretRefused',
         checkedAt: null,
         status: null,
       }),
     ).toMatchObject({
-      problem: sayVerbatim('http://requests:8421 refused the secret'),
+      problem: verbatimMessage('http://requests:8421 refused the secret'),
       problemCode: 'RequestsSecretRefused',
     });
   });
@@ -147,7 +147,7 @@ describe('Requests', () => {
       clients: {
         total: 2,
         reachable: 1,
-        failing: [{ name: 'qBittorrent', problem: sayVerbatim('No answer') }],
+        failing: [{ name: 'qBittorrent', problem: verbatimMessage('No answer') }],
       },
     };
 

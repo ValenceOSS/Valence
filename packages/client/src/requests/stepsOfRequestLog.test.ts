@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stepsOfRequestLog } from './stepsOfRequestLog';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { RequestLogEntry } from '@ValenceContracts/schemas/MediaRequest';
 import type { RequestNow } from '@ValenceContracts/schemas/RequestNow';
 
@@ -13,7 +13,7 @@ const HAND_OFF = 'requests.arrApps.handOff';
 /**
  * A said line of the code given, holding the parts given.
  */
-const said = (code: string | null, values: Said['values'] = {}): Said => ({
+const said = (code: string | null, values: Message['values'] = {}): Message => ({
   code,
   message: code ?? 'Note',
   values,
@@ -27,7 +27,7 @@ const minute = (at: number): string => new Date(Date.UTC(2026, 9, 9, 17, at)).to
 /**
  * A request's activity, given oldest first, as it is read: newest first, each line a minute apart.
  */
-const logOf = (...messages: Said[]): RequestLogEntry[] =>
+const logOf = (...messages: Message[]): RequestLogEntry[] =>
   messages
     .map((message, at): RequestLogEntry => ({
       id: at + 1,

@@ -9,7 +9,7 @@ import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import type { TheSearchBoxProps } from './TheSearchBox.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const HOLD_STILL_FOR = 250;
 
@@ -67,7 +67,7 @@ const TheSearchBox = ({
 
   const field = (
     <TextField
-      label={say('common.search')}
+      label={t('common.search')}
       value={typed}
       onValueChange={setTyped}
       placeholder={placeholder}

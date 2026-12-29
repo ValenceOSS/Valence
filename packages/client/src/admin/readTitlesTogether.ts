@@ -5,7 +5,7 @@ import type {
   BulkTitleFields,
   BulkTitleReadRequest,
 } from '@ValenceContracts/schemas/BulkTitleEdit';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Reads how the fields of many titles stand together, each field's shared value or that they
@@ -20,7 +20,7 @@ const readTitlesTogether = async (request: BulkTitleReadRequest): Promise<BulkTi
     await changeOnServer(
       '/api/admin/titles/bulk/read',
       { method: 'POST', json: JsonValueSchema.parse(request) },
-      say('client.admin.readTitlesTogether.theTitlesCouldNotBeRead'),
+      t('client.admin.readTitlesTogether.theTitlesCouldNotBeRead'),
     ),
   );
 

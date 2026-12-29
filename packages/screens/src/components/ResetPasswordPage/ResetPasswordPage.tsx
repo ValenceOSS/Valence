@@ -10,8 +10,7 @@ import { resetPassword } from '@ValenceClient/session/resetPassword';
 import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
 import { ForgotPassword } from '@ValenceScreens/components/ForgotPassword/ForgotPassword';
 import type { ResetPasswordPageProps } from './ResetPasswordPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Where a password reset link lands: takes a new password, twice, and sets it with the link's token.
@@ -56,7 +55,7 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
   };
 
   const mismatch =
-    again !== '' && !isMatched ? say('screens.resetPasswordPage.theTwoPasswordsAreNotThe') : null;
+    again !== '' && !isMatched ? t('screens.resetPasswordPage.theTwoPasswordsAreNotThe') : null;
 
   return (
     <main className="relative isolate flex min-h-svh flex-col px-[clamp(1.5rem,6vw,6rem)] pt-6 pb-[clamp(2.5rem,10vh,6rem)]">
@@ -68,21 +67,21 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
         <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
-          {say('screens.forgotPassword.resetYourPassword')}
+          {t('screens.forgotPassword.resetYourPassword')}
         </h1>
 
         {isChanged ? (
           <>
             <p role="status" className="text-base text-muted">
-              {say('screens.resetPasswordPage.yourPasswordIsChanged')}
+              {t('screens.resetPasswordPage.yourPasswordIsChanged')}
             </p>
 
-            <Link href="/">{say('screens.profileGate.signIn')}</Link>
+            <Link href="/">{t('screens.profileGate.signIn')}</Link>
           </>
         ) : token === null ? (
           <>
             <p role="alert" className="text-base text-muted">
-              {say('client.session.resetPassword.thatLinkHasExpired')}
+              {t('client.session.resetPassword.thatLinkHasExpired')}
             </p>
 
             <ForgotPassword />
@@ -97,8 +96,8 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
             }}
           >
             <Field
-              label={say('screens.adminArea.accountsPanel.newPassword')}
-              description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
+              label={t('screens.adminArea.accountsPanel.newPassword')}
+              description={t('common.atLeastCountCharacters', { count: MINIMUM_PASSWORD_LENGTH })}
               className="w-full"
             >
               <Input
@@ -113,7 +112,7 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
             </Field>
 
             <Field
-              label={say('screens.resetPasswordPage.typeItAgain')}
+              label={t('screens.resetPasswordPage.typeItAgain')}
               className="w-full"
               {...(mismatch === null
                 ? problem === null
@@ -140,7 +139,7 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
               loading={isSaving}
               disabled={!isLongEnough || !isMatched}
             >
-              {say('screens.resetPasswordPage.setThePassword')}
+              {t('screens.resetPasswordPage.setThePassword')}
             </Button>
 
             {problem === null ? null : <ForgotPassword />}

@@ -5,7 +5,7 @@ import { DialogContent } from '@ValenceUI/DialogContent';
 import { DialogFooter } from '@ValenceUI/DialogFooter';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
 import type { RemoveTitleDialogProps } from './RemoveTitleDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks before a title's request is removed, which stops whatever it is downloading, and whether
@@ -28,8 +28,8 @@ const RemoveTitleDialog = ({ title, isRemoving, onClose, onRemove }: RemoveTitle
 
   const heading =
     title === null
-      ? say('screens.adminArea.titlePage.removeTitleDialog.removeThisRequest')
-      : say('common.removeName', { name: title });
+      ? t('screens.adminArea.titlePage.removeTitleDialog.removeThisRequest')
+      : t('common.removeName', { name: title });
 
   return (
     <Dialog
@@ -42,14 +42,12 @@ const RemoveTitleDialog = ({ title, isRemoving, onClose, onRemove }: RemoveTitle
 
       <DialogContent className="flex flex-col gap-3">
         <p className="font-body text-sm text-text-muted">
-          {say('screens.adminArea.titlePage.removeTitleDialog.itStopsDownloadingAndNothing')}
+          {t('screens.adminArea.titlePage.removeTitleDialog.itStopsDownloadingAndNothing')}
         </p>
 
         <Checkbox
-          label={say('screens.adminArea.titlePage.removeTitleDialog.deleteTheFilesItAdded')}
-          description={say(
-            'screens.adminArea.titlePage.removeTitleDialog.onlyFilesValenceFiledFor',
-          )}
+          label={t('screens.adminArea.titlePage.removeTitleDialog.deleteTheFilesItAdded')}
+          description={t('screens.adminArea.titlePage.removeTitleDialog.onlyFilesValenceFiledFor')}
           checked={isDeletingFiles}
           onCheckedChange={setIsDeletingFiles}
         />
@@ -58,7 +56,7 @@ const RemoveTitleDialog = ({ title, isRemoving, onClose, onRemove }: RemoveTitle
       <DialogFooter
         dismiss={{ onChoose: onClose }}
         confirm={{
-          label: say('common.forget'),
+          label: t('common.forget'),
           isDestructive: true,
           isLoading: isRemoving,
           onChoose: () => {

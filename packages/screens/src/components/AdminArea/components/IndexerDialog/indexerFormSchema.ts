@@ -3,7 +3,7 @@ import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
 import { readWholeNumber } from '@ValenceCore/functions/readWholeNumber';
 import { IndexerKindSchema, IndexerSettingsSchema } from '@ValenceContracts/schemas/Indexer';
 import type { IndexerDraft, IndexerSettings } from '@ValenceContracts/schemas/Indexer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What an indexer to add or try must be, and the words to say where it is not, with the site's own
@@ -21,24 +21,24 @@ const indexerFormSchema = (fallbackUrl: string, settingDefaults: IndexerSettings
       name: z
         .string()
         .trim()
-        .min(1, { error: say('screens.indexerDialog.readIndexerForm.giveTheIndexerAName') }),
+        .min(1, { error: t('screens.indexerDialog.readIndexerForm.giveTheIndexerAName') }),
       url: z
         .string()
         .trim()
         .transform((url) => (url === '' ? fallbackUrl : url))
-        .refine(isWebAddress, { error: say('common.theAddressNeedsToBeA') }),
+        .refine(isWebAddress, { error: t('common.theAddressNeedsToBeA') }),
       apiKey: z.string().trim(),
       priority: z.string().refine((priority) => readWholeNumber(priority, 1, 50) !== null, {
-        error: say('common.priorityIsAWholeNumberFrom'),
+        error: t('common.priorityIsAWholeNumberFrom'),
       }),
       requestsPerMinute: z
         .string()
         .trim()
         .refine((limit) => limit === '' || readWholeNumber(limit, 1, 600) !== null, {
-          error: say('screens.indexerDialog.readIndexerForm.theLimitIsAWholeNumber'),
+          error: t('screens.indexerDialog.readIndexerForm.theLimitIsAWholeNumber'),
         }),
       timeoutSeconds: z.string().refine((wait) => readWholeNumber(wait, 5, 120) !== null, {
-        error: say('screens.indexerDialog.readIndexerForm.waitBetween5And120Seconds'),
+        error: t('screens.indexerDialog.readIndexerForm.waitBetween5And120Seconds'),
       }),
       isEnabled: z.boolean(),
       categories: z.array(z.number()),
@@ -49,7 +49,7 @@ const indexerFormSchema = (fallbackUrl: string, settingDefaults: IndexerSettings
         .string()
         .trim()
         .refine((seed) => seed === '' || readWholeNumber(seed, 0, 31_536_000) !== null, {
-          error: say('screens.indexerDialog.readIndexerForm.seedTimeIsAWholeNumber'),
+          error: t('screens.indexerDialog.readIndexerForm.seedTimeIsAWholeNumber'),
         }),
       seedRatio: z
         .string()
@@ -58,7 +58,7 @@ const indexerFormSchema = (fallbackUrl: string, settingDefaults: IndexerSettings
           (ratio) =>
             ratio === '' ||
             (Number.isFinite(Number(ratio)) && Number(ratio) >= 0 && Number(ratio) <= 1000),
-          { error: say('screens.indexerDialog.readIndexerForm.aRatioIsANumberFrom') },
+          { error: t('screens.indexerDialog.readIndexerForm.aRatioIsANumberFrom') },
         ),
       libraryIds: z.array(z.string()),
     })

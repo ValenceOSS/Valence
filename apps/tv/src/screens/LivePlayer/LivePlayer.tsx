@@ -24,7 +24,7 @@ import { NowAndNext } from '@ValenceTv/screens/LivePlayer/components/NowAndNext/
 import { CatchUpPanel } from '@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel';
 import type { HWEvent } from 'react-native';
 import type { LivePlayerProps } from './LivePlayer.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 import { recoverTheLiveStream } from '@ValenceClient/live/recoverTheLiveStream';
 import { LIVE_STALLS_AFTER_MS } from '@ValenceClient/live/LIVE_STALLS_AFTER_MS';
@@ -211,7 +211,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
           channelId: lost,
           tuning: {
             kind: 'problem',
-            message: say('screens.liveTvPage.thatChannelCouldNotBePlayed'),
+            message: t('screens.liveTvPage.thatChannelCouldNotBePlayed'),
           },
         });
       },
@@ -270,13 +270,13 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
         const stream = sent.value;
 
         if (stream === null) {
-          giveUp(sent.refusal?.message ?? say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+          giveUp(sent.refusal?.message ?? t('screens.liveTvPage.thatChannelCouldNotBePlayed'));
 
           return;
         }
 
         if ('embedUrl' in stream) {
-          giveUp(say('tv.livePlayer.playsOnAComputerOrPhone'));
+          giveUp(t('tv.livePlayer.playsOnAComputerOrPhone'));
 
           return;
         }
@@ -306,13 +306,13 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
           })
           .catch(() => {
             if (!isGone) {
-              giveUp(say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+              giveUp(t('screens.liveTvPage.thatChannelCouldNotBePlayed'));
             }
           });
       })
       .catch(() => {
         if (!isGone) {
-          giveUp(say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+          giveUp(t('screens.liveTvPage.thatChannelCouldNotBePlayed'));
         }
       });
 
@@ -322,7 +322,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
           was.channelId === tuned && was.tuning.kind === 'starting'
             ? {
                 channelId: tuned,
-                tuning: { kind: 'problem', message: say('screens.liveTvPage.itSentNoPictures') },
+                tuning: { kind: 'problem', message: t('screens.liveTvPage.itSentNoPictures') },
               }
             : was,
         );
@@ -511,7 +511,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
       />
 
       <Focusable
-        label={channel === null ? say('common.liveTv') : channelTagsOf(channel.name).name}
+        label={channel === null ? t('common.liveTv') : channelTagsOf(channel.name).name}
         hasPreferredFocus
         scale={1}
         onPress={touch}
@@ -525,7 +525,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
           <ActivityIndicator size="large" color={tokens.colours.text} />
           {channel === null ? null : (
             <Text style={styles.tuningIn}>
-              {say('screens.liveTvPage.tuningInName', { name: channelTagsOf(channel.name).name })}
+              {t('screens.liveTvPage.tuningInName', { name: channelTagsOf(channel.name).name })}
             </Text>
           )}
         </View>

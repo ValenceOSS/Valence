@@ -1,7 +1,7 @@
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import type { DiscordActivity } from '@ValenceClient/discord/aDiscordActivity';
 import type { DiscordStatusCardProps } from '@ValenceScreens/components/DiscordSettings/components/DiscordStatusCard/DiscordStatusCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LISTENING = 2;
 
@@ -37,11 +37,11 @@ const theCardOf = (activity: DiscordActivity, now: number): DiscordStatusCardPro
   return {
     heading:
       activity.type === LISTENING
-        ? say('screens.discordPreview.listeningToWhat', {
-            what: activity.name ?? say('common.valence'),
+        ? t('screens.discordPreview.listeningToWhat', {
+            what: activity.name ?? t('common.valence'),
           })
-        : say('screens.discordPreview.watchingWhat', {
-            what: activity.name ?? say('common.valence'),
+        : t('screens.discordPreview.watchingWhat', {
+            what: activity.name ?? t('common.valence'),
           }),
     details: activity.details,
     ...(activity.state === undefined ? {} : { state: activity.state }),
@@ -56,7 +56,7 @@ const theCardOf = (activity: DiscordActivity, now: number): DiscordStatusCardPro
             total === null
               ? {
                   kind: 'elapsed' as const,
-                  elapsed: say('screens.discordPreview.timeElapsed', {
+                  elapsed: t('screens.discordPreview.timeElapsed', {
                     time: aDiscordClock(elapsed),
                   }),
                 }

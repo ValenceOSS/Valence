@@ -5,15 +5,15 @@ import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { TextField } from '@ValenceUI/TextField';
 import { menuGroupsOf } from '@ValenceUI/menuGroupsOf';
 import type { SizeFieldProps } from './SizeField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Unit = 'gb' | 'mb';
 
 const PER: Readonly<Record<Unit, number>> = { gb: 1024, mb: 1 };
 
 const UNITS = [
-  { id: 'gb', label: say('screens.profileEditor.qualitySizes.gigabytesAnHour') },
-  { id: 'mb', label: say('screens.profileEditor.qualitySizes.megabytesAnHour') },
+  { id: 'gb', label: t('screens.profileEditor.qualitySizes.gigabytesAnHour') },
+  { id: 'mb', label: t('screens.profileEditor.qualitySizes.megabytesAnHour') },
 ];
 
 /**
@@ -79,19 +79,19 @@ const SizeField = ({ label, megabytes, onChange }: SizeFieldProps) => {
         type="number"
         min={0}
         value={text}
-        placeholder={say('common.noLimit')}
+        placeholder={t('common.noLimit')}
         onValueChange={setText}
         onBlur={take}
         joins="next"
         className="min-w-0 flex-1"
       />
       <OptionMenu
-        label={say('screens.profileEditor.qualitySizes.unitForLabel', { label })}
+        label={t('screens.profileEditor.qualitySizes.unitForLabel', { label })}
         triggerShape="fieldJoined"
         size="sm"
         align="end"
         groups={menuGroupsOf(
-          say('screens.profileEditor.qualitySizes.unitForLabel', { label }),
+          t('screens.profileEditor.qualitySizes.unitForLabel', { label }),
           UNITS,
           unit,
           (next) => {

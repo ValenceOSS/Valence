@@ -1,5 +1,5 @@
 import type { NotificationStore } from './NotificationStore';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
 import { phonePush, pushSubscription, user, viewerProfile } from '#dialect/Schema';
@@ -9,8 +9,8 @@ const STARTING_POSTGRES_MS = 60_000;
 
 const A_NOTE = {
   event: 'media.added',
-  title: sayVerbatim('New'),
-  body: sayVerbatim('Media added'),
+  title: verbatimMessage('New'),
+  body: verbatimMessage('Media added'),
   link: null,
 } satisfies Parameters<NotificationStore['notify']>[1];
 

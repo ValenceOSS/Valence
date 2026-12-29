@@ -6,7 +6,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { SelectField } from '@ValenceUI/SelectField';
 import { TextField } from '@ValenceUI/TextField';
 import { popArrival } from '@ValenceUI/animations/reveal';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { languageChoices } from '@ValenceClient/language/languageChoices';
 import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
 import { DOCKER_COMMANDS } from '@ValenceScreens/admin/DOCKER_COMMANDS';
@@ -42,12 +42,12 @@ const WelcomeStep = ({
 
   return (
     <SetupStepFrame
-      title={say('screens.setupWizard.setUpValence')}
-      lead={say('screens.setupWizard.welcomeStep.nobodyHasAnAccountHereYet')}
+      title={t('screens.setupWizard.setUpValence')}
+      lead={t('screens.setupWizard.welcomeStep.nobodyHasAnAccountHereYet')}
       actions={
         <motion.span className="flex" {...popArrival(BUTTON_LEAD, prefersReducedMotion === true)}>
           <Button type="submit" form={formId} variant="confirm" size="lg" disabled={!hasCode}>
-            {say('screens.setupWizard.welcomeStep.makeYourAccount')}
+            {t('screens.setupWizard.welcomeStep.makeYourAccount')}
             <Icon of={ArrowRightIcon} size={16} />
           </Button>
         </motion.span>
@@ -67,27 +67,27 @@ const WelcomeStep = ({
         }}
       >
         <SelectField
-          label={say('common.language')}
-          options={languageChoices(say('screens.adminArea.serverCard.eachDevicesOwn'))}
+          label={t('common.language')}
+          options={languageChoices(t('screens.adminArea.serverCard.eachDevicesOwn'))}
           value={language}
           onSelect={onLanguageChange}
-          description={say('screens.setupWizard.welcomeStep.languageDetail')}
+          description={t('screens.setupWizard.welcomeStep.languageDetail')}
         />
 
         <TextField
-          label={say('screens.setupWizard.welcomeStep.setupCode')}
+          label={t('screens.setupWizard.welcomeStep.setupCode')}
           value={setupCode}
           onValueChange={onSetupCodeChange}
           autoComplete="off"
           hasFocusOnMount
-          description={say('screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks')}
+          description={t('screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks')}
           descriptionPlacement="below"
           {...(problem === null ? {} : { error: problem })}
         />
 
         <CopyableAddress
-          title={say('screens.setupWizard.welcomeStep.showTheSetupCode')}
-          detail={say('screens.adminArea.restoreBackupDialog.runThisBesideYourComposeFile')}
+          title={t('screens.setupWizard.welcomeStep.showTheSetupCode')}
+          detail={t('screens.adminArea.restoreBackupDialog.runThisBesideYourComposeFile')}
           address={DOCKER_COMMANDS.setupCode}
         />
       </form>

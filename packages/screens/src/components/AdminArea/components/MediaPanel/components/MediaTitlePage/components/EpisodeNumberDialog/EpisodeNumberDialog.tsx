@@ -9,7 +9,7 @@ import { notify } from '@ValenceUI/notify';
 import { pinEpisode } from '@ValenceClient/admin/pinEpisode';
 import type { EpisodePinRequest } from '@ValenceContracts/schemas/EpisodeOrder';
 import type { EpisodeNumberDialogProps } from './EpisodeNumberDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says which episode a file is, whatever its name says: the fix for an episode matched wrong, and
@@ -58,35 +58,35 @@ const EpisodeNumberDialog = ({
       return;
     }
 
-    notify.worked(say('screens.adminArea.episodeNumberDialog.readingItAgain'));
+    notify.worked(t('screens.adminArea.episodeNumberDialog.readingItAgain'));
     onChanged(answer.jobId);
     onClose();
   };
 
   return (
     <Dialog
-      label={say('screens.adminArea.episodeNumberDialog.whichEpisodeIsThisFile')}
+      label={t('screens.adminArea.episodeNumberDialog.whichEpisodeIsThisFile')}
       isOpen={isOpen}
       onClose={onClose}
     >
       <DialogTitle
         size="compact"
-        title={say('screens.adminArea.episodeNumberDialog.whichEpisodeIsThisFile')}
+        title={t('screens.adminArea.episodeNumberDialog.whichEpisodeIsThisFile')}
       />
       <DialogContent className="flex flex-col gap-4">
         <p className="font-body text-sm text-text-muted">
-          {say('screens.adminArea.episodeNumberDialog.itsNameSaysOtherwise')}
+          {t('screens.adminArea.episodeNumberDialog.itsNameSaysOtherwise')}
         </p>
         <div className="grid grid-cols-2 gap-3">
           <TextField
-            label={say('common.season')}
+            label={t('common.season')}
             type="number"
             min={0}
             value={seasonTyped}
             onValueChange={setSeasonTyped}
           />
           <TextField
-            label={say('common.episode')}
+            label={t('common.episode')}
             type="number"
             min={1}
             value={episodeTyped}
@@ -94,7 +94,7 @@ const EpisodeNumberDialog = ({
           />
         </div>
         <TextField
-          label={say('screens.adminArea.episodeNumberDialog.lastEpisode')}
+          label={t('screens.adminArea.episodeNumberDialog.lastEpisode')}
           type="number"
           min={1}
           value={endTyped}
@@ -109,14 +109,14 @@ const EpisodeNumberDialog = ({
               void send(null);
             }}
           >
-            {say('screens.adminArea.episodeNumberDialog.useTheFileName')}
+            {t('screens.adminArea.episodeNumberDialog.useTheFileName')}
           </Button>
         </div>
       </DialogContent>
       <DialogFooter
         dismiss={{ onChoose: onClose }}
         confirm={{
-          label: say('screens.adminArea.fixMatchDialog.apply'),
+          label: t('screens.adminArea.fixMatchDialog.apply'),
           isDisabled: !isReadable,
           isLoading: isBusy,
           onChoose: () => {

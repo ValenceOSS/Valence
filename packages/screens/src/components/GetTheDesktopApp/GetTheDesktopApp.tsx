@@ -9,7 +9,7 @@ import { revealTransition } from '@ValenceLabs/core/animations/revealTransition'
 import { DESKTOP_APP_ADDRESS } from '@ValenceScreens/desktop/DESKTOP_APP_ADDRESS';
 import { desktopAppOffer } from '@ValenceScreens/desktop/desktopAppOffer';
 import type { GetTheDesktopAppProps } from './GetTheDesktopApp.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PUT_AWAY = 'valence.getTheDesktopApp.putAway';
 
@@ -78,7 +78,7 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
       {isShown ? (
         <motion.aside
           key="get-the-desktop-app"
-          aria-label={say('common.valenceForSystem', { system })}
+          aria-label={t('common.valenceForSystem', { system })}
           variants={prefersReducedMotion === true ? fadeVariants : ARRIVING}
           initial="hidden"
           animate="shown"
@@ -94,10 +94,10 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
 
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <p className="text-sm font-semibold text-text">
-                  {say('common.valenceForSystem', { system })}
+                  {t('common.valenceForSystem', { system })}
                 </p>
                 <p className="text-xs text-muted">
-                  {say('screens.getTheDesktopApp.itsOwnWindowDownloadsToWatch')}
+                  {t('screens.getTheDesktopApp.itsOwnWindowDownloadsToWatch')}
                 </p>
               </div>
 
@@ -109,14 +109,14 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
                   window.open(DESKTOP_APP_ADDRESS, '_blank', 'noopener,noreferrer');
                 }}
               >
-                {say('screens.getTheDesktopApp.getIt')}
+                {t('screens.getTheDesktopApp.getIt')}
               </Button>
 
               <Button
                 variant="ghost"
                 size="sm"
                 icon={X}
-                label={say('common.notNow')}
+                label={t('common.notNow')}
                 onClick={() => {
                   rememberPutAway();
                   setIsPutAway(true);

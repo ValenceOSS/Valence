@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { createApp } from '@ValenceServer/App';
@@ -30,8 +30,8 @@ const PreferencesSchema = z.object({
 
 const someNews = {
   event: 'media.added' as const,
-  title: sayVerbatim('Something new to watch'),
-  body: sayVerbatim('12 episodes — The Office'),
+  title: verbatimMessage('Something new to watch'),
+  body: verbatimMessage('12 episodes — The Office'),
   link: '/?show=s1',
 };
 

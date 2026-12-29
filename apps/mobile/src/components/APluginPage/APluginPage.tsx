@@ -7,7 +7,7 @@ import { usePluginSurface } from '@ValenceClient/plugins/usePluginSurface';
 import { PHONE_SURFACE_HOST } from '@ValenceMobile/plugins/PHONE_SURFACE_HOST';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { APluginPageProps } from './APluginPage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const styles = StyleSheet.create({
@@ -34,14 +34,14 @@ const APluginPage = ({ pluginId, pageId, onLookAt }: APluginPageProps) => {
         {page.isError ? (
           <>
             <Words tone="muted" isCentred>
-              {say('phone.aPluginPage.thisPageCouldNotBeRead')}
+              {t('phone.aPluginPage.thisPageCouldNotBeRead')}
             </Words>
             <Button tone="ghost" onPress={page.retry}>
-              {say('common.tryAgain')}
+              {t('common.tryAgain')}
             </Button>
           </>
         ) : (
-          <ASpinner colour={colours.textMuted} label={say('phone.aPluginPage.readingThePage')} />
+          <ASpinner colour={colours.textMuted} label={t('phone.aPluginPage.readingThePage')} />
         )}
       </View>
     );

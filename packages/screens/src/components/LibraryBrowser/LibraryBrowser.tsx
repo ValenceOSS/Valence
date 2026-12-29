@@ -49,7 +49,7 @@ import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { LibraryBrowserProps } from './LibraryBrowser.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useKeepGenreOffHome } from '@ValenceScreens/home/useKeepGenreOffHome';
 import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
 
@@ -478,7 +478,7 @@ const LibraryBrowser = ({
   if (askedFor.isError || page.isError) {
     return (
       <ErrorState
-        title={say('common.yourLibraryCouldNotBeRead')}
+        title={t('common.yourLibraryCouldNotBeRead')}
         size="page"
         tryingAgain={askedFor.isFetching || page.isFetching}
         onTryAgain={() => {
@@ -492,7 +492,7 @@ const LibraryBrowser = ({
   if (isStillToDraw) {
     return onReading !== undefined ? null : (
       <SplashScreenWithBrand
-        label={say('screens.libraryBrowser.readingYourLibrary')}
+        label={t('screens.libraryBrowser.readingYourLibrary')}
         hasMark={true}
         marksPlace="valence-mark"
       />
@@ -503,16 +503,16 @@ const LibraryBrowser = ({
     return (
       <EmptyState
         icon={FolderOpenIcon}
-        title={say('common.noLibrariesYet')}
+        title={t('common.noLibrariesYet')}
         detail={
           onAddLibrary === undefined
-            ? say('common.askTheServerAdminToAdd')
-            : say('common.addOneToGetStarted')
+            ? t('common.askTheServerAdminToAdd')
+            : t('common.addOneToGetStarted')
         }
         size="page"
         {...(onAddLibrary === undefined
           ? {}
-          : { action: { label: say('common.addALibrary'), onPress: onAddLibrary } })}
+          : { action: { label: t('common.addALibrary'), onPress: onAddLibrary } })}
       />
     );
   }
@@ -523,13 +523,13 @@ const LibraryBrowser = ({
     return (
       <EmptyState
         icon={FolderOpenIcon}
-        title={say('common.nothingToWatchYet')}
-        detail={say('screens.libraryBrowser.thisServerHasNoFilmsOr')}
+        title={t('common.nothingToWatchYet')}
+        detail={t('screens.libraryBrowser.thisServerHasNoFilmsOr')}
         size="page"
         {...(hasMusic
           ? {
               action: {
-                label: say('screens.libraryBrowser.goToMusic'),
+                label: t('screens.libraryBrowser.goToMusic'),
                 onPress: () => {
                   go({ section: 'music' });
                 },
@@ -648,10 +648,7 @@ const LibraryBrowser = ({
                   {isHome && hasMore ? (
                     <div ref={setEnd} className="flex h-16 items-center justify-center">
                       {isReadingMore && isAtEnd ? (
-                        <Spinner
-                          size="sm"
-                          label={say('screens.libraryBrowser.findingMoreToWatch')}
-                        />
+                        <Spinner size="sm" label={t('screens.libraryBrowser.findingMoreToWatch')} />
                       ) : null}
                     </div>
                   ) : null}

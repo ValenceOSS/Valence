@@ -8,7 +8,7 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import type { NameDialogProps } from './NameDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks what something should be called — a profile being renamed, a playlist folder being made or
@@ -43,7 +43,7 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
         }
       }}
     >
-      <DialogHeader compact closeLabel={say('common.close')}>
+      <DialogHeader compact closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
       </DialogHeader>
 
@@ -69,7 +69,7 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
         }}
       >
         <DialogContent>
-          <Field label={say('common.name')}>
+          <Field label={t('common.name')}>
             <Input
               value={name}
               onValueChange={(next) => {
@@ -82,9 +82,9 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
-            label: say('common.save'),
+            label: t('common.save'),
             submit: true,
             loading: isSaving,
             disabled: wanted === '' || wanted.length > longest,

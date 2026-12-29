@@ -1,7 +1,7 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STILL_WATCHING_CHOICES = [
-  { id: 'off', label: say('common.never') },
+  { id: 'off', label: t('common.never') },
   { id: '2', label: '2' },
   { id: '3', label: '3' },
   { id: '4', label: '4' },

@@ -1,7 +1,6 @@
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { shortDeviceName } from '@ValenceScreens/admin/shortDeviceName';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { loadOfDevice } from './loadOfDevice';
 import type { DeviceLoadListProps } from './DeviceLoadList.types';
 
@@ -14,7 +13,7 @@ import type { DeviceLoadListProps } from './DeviceLoadList.types';
 const DeviceLoadList = ({ devices }: DeviceLoadListProps) => (
   <>
     <span className="block px-2.5 pt-1 pb-0.5 text-[13px] font-medium text-muted">
-      {say('screens.adminArea.graphicsDevices')}
+      {t('screens.adminArea.graphicsDevices')}
     </span>
 
     <ul className="flex flex-col">
@@ -25,10 +24,11 @@ const DeviceLoadList = ({ devices }: DeviceLoadListProps) => (
 
             <span className="shrink-0 text-xs tabular-nums text-muted">
               {device.capacity > 0
-                ? sayCount('screens.adminArea.deviceLoadList.streamsOfCapacity', device.capacity, {
+                ? t('screens.adminArea.deviceLoadList.streamsOfCapacity', {
                     streams: device.streams.toString(),
+                    count: device.capacity,
                   })
-                : sayCount('screens.adminArea.deviceLoadList.streams', device.streams)}
+                : t('screens.adminArea.deviceLoadList.streams', { count: device.streams })}
             </span>
           </span>
 

@@ -5,7 +5,7 @@ import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { installPlugin } from '@ValenceClient/plugins/installPlugin';
 import { InstallReview } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview';
 import type { InstallReviewDialogProps } from './InstallReviewDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Shows the last look before a plugin is installed, who made it, who vouches for it and what it may
@@ -27,7 +27,7 @@ const InstallReviewDialog = ({ preview, onClose, onInstalled }: InstallReviewDia
 
   return (
     <Dialog
-      label={say('screens.pluginsPanel.installReviewDialog.installAPlugin')}
+      label={t('screens.pluginsPanel.installReviewDialog.installAPlugin')}
       open={preview !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -52,7 +52,7 @@ const InstallReviewDialog = ({ preview, onClose, onInstalled }: InstallReviewDia
             })
               .then(() => {
                 worked(
-                  say('screens.pluginsPanel.installReviewDialog.installedName', {
+                  t('screens.pluginsPanel.installReviewDialog.installedName', {
                     name: preview.plugin.name,
                   }),
                 );

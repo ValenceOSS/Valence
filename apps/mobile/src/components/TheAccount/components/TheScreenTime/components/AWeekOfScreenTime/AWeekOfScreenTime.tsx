@@ -5,7 +5,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AWeekOfScreenTimeProps } from './AWeekOfScreenTime.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TALL = 96;
 
@@ -61,17 +61,17 @@ const AWeekOfScreenTime = ({ days }: AWeekOfScreenTimeProps) => {
   const used = KINDS.filter((kind) => days.some((day) => secondsOf(day, kind) > 0));
   const todayIs = days.at(-1)?.day;
   const names = {
-    video: say('common.video'),
-    music: say('common.music'),
-    books: say('common.books'),
-    reading: say('common.reading'),
+    video: t('common.video'),
+    music: t('common.music'),
+    books: t('common.books'),
+    reading: t('common.reading'),
   };
 
   return (
     <View style={styles.whole}>
       <View style={styles.average}>
         <Words size="small" tone="muted">
-          {say('phone.theScreenTime.dailyAverage')}
+          {t('phone.theScreenTime.dailyAverage')}
         </Words>
         <Words size="heading">{hoursInWords(average / 3600)}</Words>
       </View>
@@ -80,7 +80,7 @@ const AWeekOfScreenTime = ({ days }: AWeekOfScreenTimeProps) => {
         style={styles.bars}
         accessible
         accessibilityLabel={[
-          say('screens.householdProfiles.screenTimeEachDay'),
+          t('screens.householdProfiles.screenTimeEachDay'),
           ...days.map((day) => `${shortDay(day.day)} ${hoursInWords(totalOf(day) / 3600)}`),
         ].join(', ')}
       >

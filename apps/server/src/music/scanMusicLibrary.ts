@@ -7,8 +7,8 @@ import { underAnyOf } from '@ValenceServer/library/underAnyOf';
 import { partsOfCollaboration } from '@ValenceCore/functions/partsOfCollaboration';
 import { partsOfCredit } from '@ValenceCore/functions/partsOfCredit';
 import type { TrackLoudness } from '@ValenceContracts/schemas/Music';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { basename, dirname } from 'node:path';
 import { isAudioFile } from './isAudioFile';
 import { hasRealWords } from './hasRealWords';
@@ -124,7 +124,7 @@ type ScanMusicLibraryOptions = {
   force?: boolean;
   isPartial?: boolean;
   splitsArtistsOn?: ArtistSeparators;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (processed: number, total: number) => void;
   isCancelled?: () => boolean;
 };
@@ -298,7 +298,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
         file.path,
         (await files.accessProblemOf?.(file.path)) ??
           (read.error === null
-            ? saying('server.music.couldNotReadTrack')
+            ? toMessage('server.music.couldNotReadTrack')
             : reasonOfAudioFailure(file.path, read.error)),
       );
 
@@ -433,7 +433,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
       failed += 1;
       onProblem?.(
         file.path,
-        saying('server.music.couldNotKeepTrack', {
+        toMessage('server.music.couldNotKeepTrack', {
           reason: error instanceof Error ? error.message : String(error),
         }),
       );
@@ -449,7 +449,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
   const hasVanished = found.length === 0 && gone.length > 0;
 
   if (hasVanished) {
-    onProblem?.(root, saying('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
+    onProblem?.(root, toMessage('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
   }
 
   const now = new Date();

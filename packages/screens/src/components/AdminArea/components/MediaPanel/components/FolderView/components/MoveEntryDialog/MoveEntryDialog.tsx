@@ -3,7 +3,7 @@ import { DialogContent } from '@ValenceUI/DialogContent';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { FolderBrowser } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser';
 import type { MoveEntryDialogProps } from './MoveEntryDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Chooses the folder to move a file or folder, or several, into, with the same folder browser a library's folder
@@ -16,15 +16,15 @@ import { say } from '@ValenceI18n/say';
  * @param onMove - Told the folder chosen.
  */
 const MoveEntryDialog = ({ name, start, onClose, onMove }: MoveEntryDialogProps) => (
-  <DialogCompanion label={say('common.move')} isOpen={name !== null} onClose={onClose}>
+  <DialogCompanion label={t('common.move')} isOpen={name !== null} onClose={onClose}>
     <DialogTitle
       size="compact"
       title={
         name === null
-          ? say('screens.filesPanel.moveEntryDialog.moveThis')
-          : say('screens.filesPanel.moveEntryDialog.moveName', { name })
+          ? t('screens.filesPanel.moveEntryDialog.moveThis')
+          : t('screens.filesPanel.moveEntryDialog.moveName', { name })
       }
-      detail={say('screens.filesPanel.moveEntryDialog.chooseTheFolderToPutIt')}
+      detail={t('screens.filesPanel.moveEntryDialog.chooseTheFolderToPutIt')}
     />
 
     <DialogContent>

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { planToSessionSpec, selectEncoder } from './planToSessionSpec';
 import type { Capabilities } from './planToSessionSpec';
@@ -6,7 +6,7 @@ import type { PlaybackPlan, Reason } from '@ValenceContracts/schemas/PlaybackPla
 
 const reason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 const directPlay: PlaybackPlan = {

@@ -9,8 +9,7 @@ import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
 import { notify } from '@ValenceUI/notify';
 import { assignRole, removeRole } from '@ValenceClient/admin/fetchRoles';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { AccountRolesPageProps } from './AccountRolesPage.types';
 
 /**
@@ -51,7 +50,7 @@ const AccountRolesPage = ({ accountId, name, roles, onChanged }: AccountRolesPag
   if (roles.length === 0) {
     return (
       <p className="text-sm text-text-muted">
-        {say('screens.adminArea.accountsPanel.thereAreNoRolesYet')}
+        {t('screens.adminArea.accountsPanel.thereAreNoRolesYet')}
       </p>
     );
   }
@@ -65,8 +64,8 @@ const AccountRolesPage = ({ accountId, name, roles, onChanged }: AccountRolesPag
             title={role.name}
             description={
               role.permissions.includes(ADMINISTRATOR)
-                ? say('common.everything')
-                : sayCount('common.count.permissions', role.permissions.length)
+                ? t('common.everything')
+                : t('common.count.permissions', { count: role.permissions.length })
             }
             icon={
               <RoleTile
@@ -76,7 +75,7 @@ const AccountRolesPage = ({ accountId, name, roles, onChanged }: AccountRolesPag
             }
           >
             <Switch
-              label={say('screens.adminArea.accountsPanel.whetherNameHoldsName2', {
+              label={t('screens.adminArea.accountsPanel.whetherNameHoldsName2', {
                 name,
                 name2: role.name,
               })}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { fadeVariants, stillTransition } from '@ValenceUI/animations/reveal';
 import { Spinner } from '@ValenceUI/Spinner';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { FreshnessNoteProps } from './FreshnessNote.types';
 
 const UP_TO_DATE_FOR_MS = 3000;
@@ -39,11 +39,11 @@ const FreshnessNote = ({ isChecking, couldNotCheck }: FreshnessNoteProps) => {
   }, [isChecking, couldNotCheck]);
 
   const said = isChecking
-    ? say('ui.freshnessNote.checkingForChanges')
+    ? t('ui.freshnessNote.checkingForChanges')
     : couldNotCheck
-      ? say('ui.freshnessNote.couldNotCheckForChanges')
+      ? t('ui.freshnessNote.couldNotCheckForChanges')
       : hasJustChecked
-        ? say('common.upToDate')
+        ? t('common.upToDate')
         : null;
 
   return (

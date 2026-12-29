@@ -31,7 +31,7 @@ import { keepBarRoom } from '@ValenceScreens/music/keepBarRoom';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { Variants } from 'motion/react';
 import type { AudiobookBarProps } from './AudiobookBar.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ARRIVING: Variants = {
   hidden: { opacity: 0, y: '120%' },
@@ -116,14 +116,14 @@ const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
         transition={arriving}
         className="fixed inset-x-0 bottom-0 z-40 bg-raised pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <section aria-label={say('screens.audiobookBar.listeningTo')} className="text-text">
+        <section aria-label={t('screens.audiobookBar.listeningTo')} className="text-text">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 sm:px-4 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,1.6fr)_minmax(0,1fr)]">
             <div className="flex min-w-0 items-center gap-3">
               <Button
                 variant="plain"
                 morph={false}
                 tooltip={false}
-                aria-label={say('common.openTitle', { title: book.title })}
+                aria-label={t('common.openTitle', { title: book.title })}
                 className="h-auto shrink-0 p-0"
                 onClick={() => {
                   go({ book: book.id });
@@ -150,7 +150,7 @@ const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
 
             <div className="flex items-center justify-end gap-1 lg:hidden">
               <Popover
-                label={say('screens.audiobookBar.moreListeningControls')}
+                label={t('screens.audiobookBar.moreListeningControls')}
                 title={book.title}
                 side="top"
                 align="end"
@@ -160,7 +160,7 @@ const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
                     size="sm"
                     shape="pill"
                     icon={MoreHorizontalIcon}
-                    label={say('screens.audiobookBar.moreListeningControls')}
+                    label={t('screens.audiobookBar.moreListeningControls')}
                   />
                 }
               >
@@ -168,7 +168,7 @@ const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
               </Popover>
 
               <BarButton
-                label={say('screens.audiobookBar.stopListening')}
+                label={t('screens.audiobookBar.stopListening')}
                 glyph={XIcon}
                 onClick={() => {
                   player.close();
@@ -182,8 +182,8 @@ const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
               <AudiobookSleepMenu state={state} player={player} />
 
               <Popover
-                label={say('common.chapters')}
-                title={say('common.chapters')}
+                label={t('common.chapters')}
+                title={t('common.chapters')}
                 side="top"
                 align="end"
                 trigger={
@@ -192,7 +192,7 @@ const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
                     size="sm"
                     shape="pill"
                     icon={ChaptersIcon}
-                    label={say('common.chapters')}
+                    label={t('common.chapters')}
                   />
                 }
               >
@@ -200,7 +200,7 @@ const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
               </Popover>
 
               <BarButton
-                label={state.isMuted ? say('common.unmute') : say('common.mute')}
+                label={state.isMuted ? t('common.unmute') : t('common.mute')}
                 glyph={volume === 0 ? VolumeXIcon : volume < 0.5 ? VolumeLowIcon : VolumeIcon}
                 onClick={() => {
                   player.toggleMute();
@@ -208,7 +208,7 @@ const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
               />
 
               <Slider
-                aria-label={say('common.volume')}
+                aria-label={t('common.volume')}
                 slim
                 value={Math.round(volume * 100)}
                 max={100}
@@ -221,7 +221,7 @@ const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
               />
 
               <BarButton
-                label={say('screens.audiobookBar.stopListening')}
+                label={t('screens.audiobookBar.stopListening')}
                 glyph={XIcon}
                 onClick={() => {
                   player.close();

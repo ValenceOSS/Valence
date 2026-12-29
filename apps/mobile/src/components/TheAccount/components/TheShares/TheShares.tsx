@@ -9,7 +9,7 @@ import { AShareRow } from '@ValenceMobile/components/TheAccount/components/TheSh
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { Share } from '@ValenceContracts/schemas/Share';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const styles = StyleSheet.create({
@@ -39,17 +39,17 @@ const TheShares = () => {
    */
   const withdraw = (share: Share) => {
     Alert.alert(
-      say('phone.theAccount.theShares.withdrawTheLinkToTitle', { title: share.title }),
-      say('phone.theAccount.theShares.anybodyWhoHasItWillNo'),
+      t('phone.theAccount.theShares.withdrawTheLinkToTitle', { title: share.title }),
+      t('phone.theAccount.theShares.anybodyWhoHasItWillNo'),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
+        { text: t('common.keepIt'), style: 'cancel' },
         {
-          text: say('common.withdraw'),
+          text: t('common.withdraw'),
           style: 'destructive',
           onPress: () => {
             void revokeShare(share.id).then(async (isWithdrawn) => {
               if (!isWithdrawn) {
-                Alert.alert(say('common.thatLinkCouldNotBeWithdrawn'));
+                Alert.alert(t('common.thatLinkCouldNotBeWithdrawn'));
 
                 return;
               }
@@ -64,20 +64,20 @@ const TheShares = () => {
 
   return (
     <>
-      <Words tone="muted">{say('phone.theAccount.theShares.linksYouHaveHandedOutShare')}</Words>
+      <Words tone="muted">{t('phone.theAccount.theShares.linksYouHaveHandedOutShare')}</Words>
 
       {read.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
-      {read.isError ? <Words tone="danger">{say('common.yourLinksCouldNotBeRead')}</Words> : null}
+      {read.isError ? <Words tone="danger">{t('common.yourLinksCouldNotBeRead')}</Words> : null}
 
       {read.isSuccess ? (
-        <AGroup title={say('common.live')}>
+        <AGroup title={t('common.live')}>
           {live.length === 0 ? (
             <View style={styles.none}>
               <Words tone="muted">
                 {shares.length === 0
-                  ? say('phone.theAccount.theShares.youHaveNotSharedAnythingYet')
-                  : say('screens.accountArea.sharePanel.noneLive')}
+                  ? t('phone.theAccount.theShares.youHaveNotSharedAnythingYet')
+                  : t('screens.accountArea.sharePanel.noneLive')}
               </Words>
             </View>
           ) : (
@@ -89,7 +89,7 @@ const TheShares = () => {
       ) : null}
 
       {ended.length === 0 ? null : (
-        <AGroup title={say('common.ended')}>
+        <AGroup title={t('common.ended')}>
           {ended.map((share) => (
             <AShareRow key={share.id} share={share} now={now} onWithdraw={withdraw} />
           ))}

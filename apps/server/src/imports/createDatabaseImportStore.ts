@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { and, desc, eq, inArray } from 'drizzle-orm';
 import { upsert } from '@ValenceDatabase/upsert';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import {
   MEDIA_IMPORT_KINDS,
   MediaImportKindSchema,
@@ -65,7 +65,7 @@ const runOf = (row: RunRow): StoredImportRun => ({
   options: ImportRunOptionsSchema.catch(ImportRunOptionsSchema.parse({})).parse(row.options),
   cursor: ImportCursorSchema.nullable().catch(null).parse(row.cursor),
   report: MediaImportReportSchema.nullable().catch(null).parse(row.report),
-  failure: SaidSchema.nullable().catch(null).parse(row.failure),
+  failure: MessageSchema.nullable().catch(null).parse(row.failure),
   jobId: row.jobId,
   createdAt: row.createdAt,
   startedAt: row.startedAt,

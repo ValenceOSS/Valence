@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { readXtreamJson } from './readXtreamJson';
 import { xtreamApiAddressOf } from './xtreamApiAddressOf';
 import { XtreamNumberSchema } from './XtreamNumberSchema';
 import type { XtreamAccount, XtreamLogin } from '@ValenceContracts/schemas/LiveTv';
-import type { Said } from '@ValenceI18n/SaidSchema';
 
 const MOST_BYTES = 1024 * 1024;
 
@@ -78,18 +78,18 @@ const readXtreamAccount = async (
   login: XtreamLogin,
   now: Date,
   fetcher: typeof fetch,
-): Promise<{ account: XtreamAccount; timezone: string | null } | Said> => {
+): Promise<{ account: XtreamAccount; timezone: string | null } | Message> => {
   const address = xtreamApiAddressOf(login, 'player_api.php');
   const read = await readXtreamJson(address, MOST_BYTES, AccountSchema, fetcher);
 
   if (read === null) {
     return (await isRefusedAt(address, fetcher))
-      ? saying('server.live.theProviderRefusedTheLogin')
-      : saying('server.live.theProviderCouldNotBeReached');
+      ? toMessage('server.live.theProviderRefusedTheLogin')
+      : toMessage('server.live.theProviderCouldNotBeReached');
   }
 
   if (read.user_info.auth !== 1) {
-    return saying('server.live.theProviderRefusedTheLogin');
+    return toMessage('server.live.theProviderRefusedTheLogin');
   }
 
   const info = read.user_info;

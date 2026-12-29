@@ -4,7 +4,7 @@ import { DialogContent } from '@ValenceUI/DialogContent';
 import { DialogFooter } from '@ValenceUI/DialogFooter';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
 import type { ChooseQualityDialogProps } from './ChooseQualityDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks which quality to look for, once somebody has said they want something.
@@ -36,13 +36,13 @@ const ChooseQualityDialog = ({
   onClose,
 }: ChooseQualityDialogProps) => (
   <Dialog
-    label={say('screens.askableDialog.chooseQualityDialog.whichQualityForTitle', { title })}
+    label={t('screens.askableDialog.chooseQualityDialog.whichQualityForTitle', { title })}
     isOpen={isOpen}
     onClose={onClose}
   >
     <DialogTitle
-      title={say('common.requestTitle', { title })}
-      detail={say('screens.askableDialog.chooseQualityDialog.wellFetchTheBestReleaseThat')}
+      title={t('common.requestTitle', { title })}
+      detail={t('screens.askableDialog.chooseQualityDialog.wellFetchTheBestReleaseThat')}
     />
 
     <DialogContent>

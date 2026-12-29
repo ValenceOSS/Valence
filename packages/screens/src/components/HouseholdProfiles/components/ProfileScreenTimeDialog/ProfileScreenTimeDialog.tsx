@@ -34,7 +34,7 @@ import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import { AllowanceChoice } from './components/AllowanceChoice/AllowanceChoice';
 import { ClockTimeChoice } from './components/ClockTimeChoice/ClockTimeChoice';
 import type { ProfileScreenTimeDialogProps } from './ProfileScreenTimeDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
 
 const MORE: readonly MoreTime['minutes'][] = [15, 30, 60];
@@ -139,7 +139,7 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
     }
 
     worked(
-      say('screens.householdProfiles.gaveNameLengthMore', {
+      t('screens.householdProfiles.gaveNameLengthMore', {
         name: profile.name,
         length: spoken(minutes * 60),
       }),
@@ -153,7 +153,7 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
   };
 
   const name = profile?.name ?? '';
-  const label = say('screens.householdProfiles.screenTimeForName', { name });
+  const label = t('screens.householdProfiles.screenTimeForName', { name });
   const standing = held.data;
   const rules = standing?.rules ?? null;
   const bedtime = rules?.bedtime ?? null;
@@ -203,9 +203,9 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
       }}
     >
       <DialogHeader compact>
-        <DialogTitle>{say('screens.householdProfiles.screenTime')}</DialogTitle>
+        <DialogTitle>{t('screens.householdProfiles.screenTime')}</DialogTitle>
         <DialogSubtitle>
-          {say('screens.householdProfiles.dailyLimitsAndBedtimeForName', { name })}
+          {t('screens.householdProfiles.dailyLimitsAndBedtimeForName', { name })}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -214,21 +214,21 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
           {held.isError ? (
             <ErrorState
               size="compact"
-              title={say('screens.householdProfiles.namesScreenTimeCouldNotBeRead', { name })}
+              title={t('screens.householdProfiles.namesScreenTimeCouldNotBeRead', { name })}
               tryingAgain={held.isFetching}
               onTryAgain={() => {
                 void held.refetch();
               }}
             />
           ) : standing === undefined ? (
-            <Spinner size="sm" label={say('common.loading')} />
+            <Spinner size="sm" label={t('common.loading')} />
           ) : (
             <>
               {standing.ownerHasPin ? null : (
                 <Alert
                   tone="warning"
                   icon={LockFilledIcon}
-                  title={say('error.profiles.theOwnerNeedsAPinForScreenTime')}
+                  title={t('error.profiles.theOwnerNeedsAPinForScreenTime')}
                 />
               )}
 
@@ -237,8 +237,8 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                   <Card padding="none">
                     <List inset>
                       <ListRow
-                        title={say('screens.householdProfiles.screenTime')}
-                        description={say(
+                        title={t('screens.householdProfiles.screenTime')}
+                        description={t(
                           'screens.householdProfiles.aDailyAllowanceAndBedtimeForName',
                           {
                             name,
@@ -246,7 +246,7 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                         )}
                       >
                         <Switch
-                          label={say('screens.householdProfiles.limitNamesScreenTime', { name })}
+                          label={t('screens.householdProfiles.limitNamesScreenTime', { name })}
                           hideLabel
                           checked={rules !== null}
                           onCheckedChange={() => {
@@ -260,15 +260,15 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
 
                   {rules === null ? null : (
                     <>
-                      <Card title={say('screens.householdProfiles.dailyAllowance')}>
+                      <Card title={t('screens.householdProfiles.dailyAllowance')}>
                         <div className="flex flex-col gap-4">
                           <div className="grid grid-cols-2 gap-3">
-                            {daily('weekdayMinutes', say('screens.householdProfiles.weekdays'))}
-                            {daily('weekendMinutes', say('screens.householdProfiles.weekends'))}
+                            {daily('weekdayMinutes', t('screens.householdProfiles.weekdays'))}
+                            {daily('weekendMinutes', t('screens.householdProfiles.weekends'))}
                           </div>
 
                           <ToggleGroup
-                            label={say('screens.householdProfiles.whatCounts')}
+                            label={t('screens.householdProfiles.whatCounts')}
                             tone="card"
                             fill
                             value={rules.counts}
@@ -279,13 +279,13 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                               });
                             }}
                           >
-                            <Toggle value="everything">{say('common.everything')}</Toggle>
+                            <Toggle value="everything">{t('common.everything')}</Toggle>
                             <Toggle value="video">
-                              {say('screens.householdProfiles.onlyVideo')}
+                              {t('screens.householdProfiles.onlyVideo')}
                             </Toggle>
                           </ToggleGroup>
 
-                          <Field label={say('screens.householdProfiles.whenTimeIsUp')}>
+                          <Field label={t('screens.householdProfiles.whenTimeIsUp')}>
                             <Select
                               value={rules.whenTimeIsUp}
                               onValueChange={(id) => {
@@ -300,13 +300,13 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                               className="w-full"
                             >
                               <SelectItem value="stop">
-                                {say('screens.householdProfiles.stopStraightAway')}
+                                {t('screens.householdProfiles.stopStraightAway')}
                               </SelectItem>
                               <SelectItem value="finish">
-                                {say('screens.householdProfiles.finishWhatIsPlaying')}
+                                {t('screens.householdProfiles.finishWhatIsPlaying')}
                               </SelectItem>
                               <SelectItem value="oneMore">
-                                {say(
+                                {t(
                                   rules.counts === 'video'
                                     ? 'screens.householdProfiles.oneMoreEpisode'
                                     : 'screens.householdProfiles.oneMoreEpisodeOrSong',
@@ -318,10 +318,10 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                       </Card>
 
                       <Card
-                        title={say('screens.householdProfiles.bedtime')}
+                        title={t('screens.householdProfiles.bedtime')}
                         actions={
                           <Switch
-                            label={say('screens.householdProfiles.setABedtimeForName', { name })}
+                            label={t('screens.householdProfiles.setABedtimeForName', { name })}
                             hideLabel
                             checked={bedtime !== null}
                             onCheckedChange={() => {
@@ -336,17 +336,17 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                       >
                         <div className="flex flex-col gap-4">
                           <p className="text-[0.8125rem] leading-snug text-muted">
-                            {say('screens.householdProfiles.nothingPlaysAtBedtime')}
+                            {t('screens.householdProfiles.nothingPlaysAtBedtime')}
                           </p>
 
                           {bedtime === null ? null : (
                             <div className="grid grid-cols-2 gap-3">
                               <ClockTimeChoice
-                                label={say('screens.householdProfiles.bedtimeStarts')}
+                                label={t('screens.householdProfiles.bedtimeStarts')}
                                 value={bedtime.from}
                                 {...(clashing === 'from'
                                   ? {
-                                      error: say(
+                                      error: t(
                                         'screens.householdProfiles.bedtimeCannotStartAndEndTogether',
                                       ),
                                     }
@@ -356,11 +356,11 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                                 }}
                               />
                               <ClockTimeChoice
-                                label={say('screens.householdProfiles.bedtimeEnds')}
+                                label={t('screens.householdProfiles.bedtimeEnds')}
                                 value={bedtime.until}
                                 {...(clashing === 'until'
                                   ? {
-                                      error: say(
+                                      error: t(
                                         'screens.householdProfiles.bedtimeCannotStartAndEndTogether',
                                       ),
                                     }
@@ -374,20 +374,20 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                         </div>
                       </Card>
 
-                      <Card title={say('common.today')} padding="none">
+                      <Card title={t('common.today')} padding="none">
                         <List inset>
                           <ListRow
                             title={
                               standing.today.state === 'bedtime' && standing.today.bedtime !== null
-                                ? say('screens.householdProfiles.usedAndBedtimeUntil', {
+                                ? t('screens.householdProfiles.usedAndBedtimeUntil', {
                                     used: spoken(standing.today.usedSeconds),
                                     until: clockTimeOf(standing.today.bedtime.until),
                                   })
                                 : standing.today.leftSeconds === null
-                                  ? say('screens.householdProfiles.usedWithNoLimitToday', {
+                                  ? t('screens.householdProfiles.usedWithNoLimitToday', {
                                       used: spoken(standing.today.usedSeconds),
                                     })
-                                  : say('screens.householdProfiles.usedAndLeft', {
+                                  : t('screens.householdProfiles.usedAndLeft', {
                                       used: spoken(standing.today.usedSeconds),
                                       left: spoken(standing.today.leftSeconds),
                                     })
@@ -400,7 +400,7 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
                                 size="sm"
                                 shape="pill"
                                 icon={ClockPlusFilledIcon}
-                                aria-label={say('screens.screenTime.giveLengthMore', {
+                                aria-label={t('screens.screenTime.giveLengthMore', {
                                   length: spoken(minutes * 60),
                                 })}
                                 loading={giving === minutes}
@@ -421,9 +421,9 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
               ) : null}
 
               {rules === null ? null : (
-                <Card title={say('client.admin.logRanges.last7Days')}>
+                <Card title={t('client.admin.logRanges.last7Days')}>
                   <BarChart
-                    label={say('screens.householdProfiles.screenTimeEachDay')}
+                    label={t('screens.householdProfiles.screenTimeEachDay')}
                     data={standing.days.map((day) => ({
                       label: shortDay(atNoon(day.day)),
                       value: Math.round(
@@ -445,7 +445,7 @@ const ProfileScreenTimeDialog = ({ profile, accountId, onClose }: ProfileScreenT
         </div>
       </DialogContent>
 
-      <DialogFooter dismiss={{ label: say('common.done'), onChoose: close }} />
+      <DialogFooter dismiss={{ label: t('common.done'), onChoose: close }} />
     </Dialog>
   );
 };

@@ -8,7 +8,7 @@ import type { GuardFor } from '@ValenceRequests/network/GuardFor';
 import type { LinkFetch } from '@ValenceRequests/opds/measureLink';
 import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
 import type { IndexerCapabilities, Release } from '@ValenceContracts/schemas/Indexer';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type Catalogue = {
   id: string;
@@ -56,17 +56,17 @@ const createOpdsCatalogue = (
       });
     } catch {
       throw new IndexerFailure(
-        saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+        toMessage('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
       );
     }
 
     if (response.status === 401 || response.status === 403) {
-      throw new IndexerFailure(saying('requests.opds.opdsCatalogue.theCatalogueWantsASignIn'));
+      throw new IndexerFailure(toMessage('requests.opds.opdsCatalogue.theCatalogueWantsASignIn'));
     }
 
     if (!response.ok) {
       throw new IndexerFailure(
-        saying('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+        toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
           status: response.status.toString(),
         }),
       );
@@ -95,7 +95,7 @@ const createOpdsCatalogue = (
             : null;
 
     if (template === null) {
-      throw new IndexerFailure(saying('requests.opds.opdsCatalogue.theCatalogueOffersNoSearch'));
+      throw new IndexerFailure(toMessage('requests.opds.opdsCatalogue.theCatalogueOffersNoSearch'));
     }
 
     templates.set(key, template);

@@ -16,8 +16,7 @@ import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader'
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { PodcastEpisodeRow } from './components/PodcastEpisodeRow/PodcastEpisodeRow';
 import type { PodcastViewProps } from './PodcastView.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A podcast, laid out as an album is: a banner melted from its artwork with its name and who makes
@@ -35,13 +34,13 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
   const { state, player } = useMusicPlayer();
 
   if (asked.isPending) {
-    return <Spinner center="page" label={say('screens.podcasts.readingThePodcast')} />;
+    return <Spinner center="page" label={t('screens.podcasts.readingThePodcast')} />;
   }
 
   if (asked.isError) {
     return (
       <ErrorState
-        title={say('error.podcasts.thatShowCouldNotBeRead')}
+        title={t('error.podcasts.thatShowCouldNotBeRead')}
         tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -63,7 +62,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
   return (
     <article className="flex flex-col">
       <MusicHeader
-        eyebrow={say('common.podcast')}
+        eyebrow={t('common.podcast')}
         title={show.title}
         backdrop={show.artworkUrl}
         artwork={<MusicArtwork src={show.artworkUrl} label={show.title} className="w-full" />}
@@ -74,7 +73,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
             )}
             <span>
               {show.author === null ? '' : '· '}
-              {sayCount('common.count.episodes', episodes.length)}
+              {t('common.count.episodes', { count: episodes.length })}
             </span>
           </>
         }
@@ -100,23 +99,23 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
             >
               {isThisShowPlaying
                 ? state.isPlaying
-                  ? say('common.pause')
-                  : say('common.resume')
+                  ? t('common.pause')
+                  : t('common.resume')
                 : next !== undefined && next.positionSeconds > 0 && !next.isFinished
-                  ? say('common.resume')
-                  : say('common.play')}
+                  ? t('common.resume')
+                  : t('common.play')}
             </Button>
 
             <Button
               variant="ghost"
               size="lg"
               icon={show.isFollowed ? CheckIcon : PlusIcon}
-              label={show.isFollowed ? say('common.following') : say('common.follow')}
+              label={show.isFollowed ? t('common.following') : t('common.follow')}
               pressed={show.isFollowed}
               onClick={() => {
                 void followPodcast(show.key, !show.isFollowed).then((isSaved) => {
                   if (!isSaved) {
-                    failed(say('common.thatCouldNotBeSavedTryAgain'));
+                    failed(t('common.thatCouldNotBeSavedTryAgain'));
 
                     return;
                   }
@@ -131,7 +130,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
 
       {about === null ? null : (
         <section
-          aria-label={say('common.about')}
+          aria-label={t('common.about')}
           className={cn('flex max-w-3xl flex-col items-start gap-1 pt-2 pb-6', MUSIC_LANES.page)}
         >
           <ReadMore lines={3} className="text-sm leading-relaxed text-muted">
@@ -140,9 +139,9 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
         </section>
       )}
 
-      <section aria-label={say('common.episodes')} className="flex flex-col gap-2 pb-12">
+      <section aria-label={t('common.episodes')} className="flex flex-col gap-2 pb-12">
         <h2 className={cn('text-lg font-semibold tracking-tight text-text', MUSIC_LANES.page)}>
-          {say('common.episodes')}
+          {t('common.episodes')}
         </h2>
 
         <ul className={cn('flex flex-col', MUSIC_LANES.tracks)}>

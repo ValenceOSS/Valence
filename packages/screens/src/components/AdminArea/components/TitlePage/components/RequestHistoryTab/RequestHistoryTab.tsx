@@ -1,4 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -25,8 +26,6 @@ import type { RequestStep, RequestStepOutcome } from '@ValenceClient/requests/Re
 import type { RequestNow } from '@ValenceContracts/schemas/RequestNow';
 import { useTakingTurns } from '@ValenceScreens/requests/useTakingTurns';
 import type { RequestHistoryTabProps } from './RequestHistoryTab.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const WHEN = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -56,15 +55,15 @@ const MARKS: Readonly<Record<RequestStepOutcome, StepTrailMarkKind>> = {
 const nameOf = (stage: RequestStage): string => {
   switch (stage) {
     case 'approval':
-      return say('screens.requestDetailDialog.requestHistoryTab.approveTheRequest');
+      return t('screens.requestDetailDialog.requestHistoryTab.approveTheRequest');
     case 'release':
-      return say('common.released');
+      return t('common.released');
     case 'search':
-      return say('screens.requestDetailDialog.requestHistoryTab.findARelease');
+      return t('screens.requestDetailDialog.requestHistoryTab.findARelease');
     case 'download':
-      return say('common.downloadIt');
+      return t('common.downloadIt');
     case 'import':
-      return say('screens.requestDetailDialog.requestHistoryTab.importIt');
+      return t('screens.requestDetailDialog.requestHistoryTab.importIt');
   }
 };
 
@@ -77,15 +76,15 @@ const nameOf = (stage: RequestStage): string => {
 const doingOf = (stage: RequestStage): string => {
   switch (stage) {
     case 'approval':
-      return say('client.requests.nameTheStanding.waitingForApproval');
+      return t('client.requests.nameTheStanding.waitingForApproval');
     case 'release':
-      return say('common.waiting');
+      return t('common.waiting');
     case 'search':
-      return say('common.searching');
+      return t('common.searching');
     case 'download':
-      return say('common.downloading');
+      return t('common.downloading');
     case 'import':
-      return say('common.filing');
+      return t('common.filing');
   }
 };
 
@@ -109,15 +108,15 @@ const liveNameOf = (now: RequestNow, turn: number): string | null => {
       const shown = asking[turn % Math.max(asking.length, 1)];
 
       return shown === undefined
-        ? say('screens.requestDetailDialog.requestHistoryTab.choosingARelease')
-        : say('screens.requestDetailDialog.requestHistoryTab.searchingName', { name: shown.name });
+        ? t('screens.requestDetailDialog.requestHistoryTab.choosingARelease')
+        : t('screens.requestDetailDialog.requestHistoryTab.searchingName', { name: shown.name });
     }
     case 'download':
-      return say('screens.requestDetailDialog.requestHistoryTab.downloadingPercent', {
+      return t('screens.requestDetailDialog.requestHistoryTab.downloadingPercent', {
         percent: Math.floor(now.progress * 100).toString(),
       });
     case 'import':
-      return say('common.filing');
+      return t('common.filing');
   }
 };
 
@@ -130,7 +129,7 @@ const liveNameOf = (now: RequestNow, turn: number): string | null => {
  */
 const liveAsideOf = (now: RequestNow): string | null => {
   if (now?.stage === 'search') {
-    return say('screens.requestDetailDialog.requestHistoryTab.answeredOfTotal', {
+    return t('screens.requestDetailDialog.requestHistoryTab.answeredOfTotal', {
       answered: now.indexers.filter((indexer) => indexer.state !== 'asking').length.toString(),
       total: now.indexers.length.toString(),
     });
@@ -161,22 +160,19 @@ const liveLinesOf = (now: RequestNow): StepTrailLine[] => {
         content:
           indexer.state === 'asking' ? (
             <span className="valence-shimmer-text">
-              {say('screens.requestDetailDialog.requestHistoryTab.searchingName', {
+              {t('screens.requestDetailDialog.requestHistoryTab.searchingName', {
                 name: indexer.name,
               })}
             </span>
           ) : indexer.state === 'failed' ? (
-            say('screens.requestDetailDialog.requestHistoryTab.nameDidNotAnswer', {
+            t('screens.requestDetailDialog.requestHistoryTab.nameDidNotAnswer', {
               name: indexer.name,
             })
           ) : (
-            sayCount(
-              'screens.requestDetailDialog.requestHistoryTab.nameFoundCount',
-              indexer.found,
-              {
-                name: indexer.name,
-              },
-            )
+            t('screens.requestDetailDialog.requestHistoryTab.nameFoundCount', {
+              name: indexer.name,
+              count: indexer.found,
+            })
           ),
       }));
     case 'download':
@@ -187,7 +183,7 @@ const liveLinesOf = (now: RequestNow): StepTrailLine[] => {
           content: (
             <ProgressBar
               isThin
-              label={say('screens.requestDetailDialog.requestHistoryTab.nameIsDownloading', {
+              label={t('screens.requestDetailDialog.requestHistoryTab.nameIsDownloading', {
                 name: now.clientName,
               })}
               value={now.progress}
@@ -204,7 +200,7 @@ const liveLinesOf = (now: RequestNow): StepTrailLine[] => {
           mark: 'current',
           content: (
             <span className="valence-shimmer-text">
-              {say('screens.requestDetailDialog.requestHistoryTab.importingTitle', {
+              {t('screens.requestDetailDialog.requestHistoryTab.importingTitle', {
                 title: now.title,
               })}
             </span>
@@ -244,17 +240,17 @@ const asideOf = (step: RequestStep): StepTrailAside | undefined => {
     case 'stuck':
       return {
         kind: 'state',
-        text: say('screens.requestDetailDialog.requestHistoryTab.nothingToTakeYet'),
+        text: t('screens.requestDetailDialog.requestHistoryTab.nothingToTakeYet'),
         tone: 'warning',
       };
     case 'failed':
-      return { kind: 'state', text: say('common.failed'), tone: 'danger' };
+      return { kind: 'state', text: t('common.failed'), tone: 'danger' };
     case 'refused':
-      return { kind: 'state', text: say('common.refused'), tone: 'danger' };
+      return { kind: 'state', text: t('common.refused'), tone: 'danger' };
     case 'asks':
       return {
         kind: 'badge',
-        text: say('screens.requestDetailDialog.requestHistoryTab.needsApproval'),
+        text: t('screens.requestDetailDialog.requestHistoryTab.needsApproval'),
         tone: 'accent',
       };
     case 'later':
@@ -291,7 +287,7 @@ const trailStepOf = (
     content: (
       <span className="flex items-baseline justify-between gap-4">
         <span className="flex min-w-0 flex-col items-start gap-0.5">
-          <span className="break-words">{sayAgain(line.message)}</span>
+          <span className="break-words">{translateMessage(line.message)}</span>
           <HowToFix href={docsFor(line.problemCode)} />
         </span>
         <time dateTime={line.at} className="shrink-0 text-xs tabular-nums text-text-muted/70">
@@ -347,7 +343,7 @@ const RequestHistoryTab = ({ request }: RequestHistoryTabProps) => {
   if (said.isError) {
     return (
       <CouldNotRead
-        said={say('common.whatItHasDoneCouldNotBeRead')}
+        said={t('common.whatItHasDoneCouldNotBeRead')}
         isTryingAgain={said.isFetching}
         onTryAgain={() => {
           void said.refetch();
@@ -360,7 +356,7 @@ const RequestHistoryTab = ({ request }: RequestHistoryTabProps) => {
     return (
       <Spinner
         isCentered
-        label={say('screens.requestDetailDialog.requestHistoryTab.readingWhatItHasDone')}
+        label={t('screens.requestDetailDialog.requestHistoryTab.readingWhatItHasDone')}
         size="sm"
       />
     );
@@ -381,13 +377,13 @@ const RequestHistoryTab = ({ request }: RequestHistoryTabProps) => {
               stopping.mutate();
             }}
           >
-            {say('screens.requestDetailDialog.requestHistoryTab.stopSearching')}
+            {t('screens.requestDetailDialog.requestHistoryTab.stopSearching')}
           </Button>
         </div>
       ) : null}
 
       <StepTrail
-        label={say('common.history')}
+        label={t('common.history')}
         steps={steps.map((step, at) => trailStepOf(step, at, at === newest, turn))}
       />
     </div>

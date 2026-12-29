@@ -1,15 +1,15 @@
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import type { SpinnerStatus } from '@ValenceLabs/core/components/Spinner/Spinner.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { StepTrailMarkKind } from '@ValenceScreens/components/StepTrail/StepTrail.types';
 import type { StepTrailMarkProps } from './StepTrailMark.types';
 
 const WORDS: Readonly<Record<StepTrailMarkKind, string>> = {
-  done: say('common.done'),
-  current: say('common.running'),
-  failed: say('common.failed'),
-  waiting: say('common.waiting'),
-  locked: say('common.waiting'),
+  done: t('common.done'),
+  current: t('common.running'),
+  failed: t('common.failed'),
+  waiting: t('common.waiting'),
+  locked: t('common.waiting'),
 };
 
 const STATUSES: Readonly<Record<StepTrailMarkKind, SpinnerStatus>> = {

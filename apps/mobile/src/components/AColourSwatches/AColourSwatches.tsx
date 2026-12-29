@@ -10,7 +10,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { paintStyleOf } from '@ValenceNative/pictures/paintStyleOf';
 import type { AColourSwatchesProps } from './AColourSwatches.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CHECKS = 4;
 
@@ -68,7 +68,7 @@ const AColourSwatches = ({
       {clear === undefined ? null : (
         <Button
           tone="bare"
-          label={say('common.transparent')}
+          label={t('common.transparent')}
           isChosen={clear.isChosen}
           onPress={clear.onChoose}
         >
@@ -109,7 +109,7 @@ const AColourSwatches = ({
       ))}
       {hasCustom ? (
         <ACustomSwatch
-          label={say('screens.colourChoice.customColour')}
+          label={t('screens.colourChoice.customColour')}
           value={chosen !== '' && gradient === null && !isReady(chosen) ? value : ''}
           onChoose={onChoose}
         />
@@ -124,7 +124,7 @@ const AColourSwatches = ({
               <Button
                 key={`${one.from}${one.to}`}
                 tone="bare"
-                label={say(one.name)}
+                label={t(one.name)}
                 isChosen={isChosen}
                 onPress={() => {
                   gradients.onChoose(one.from, one.to);
@@ -137,7 +137,7 @@ const AColourSwatches = ({
             );
           })}
           <ACustomSwatch
-            label={say('screens.faceEditor.letterStudio.whereTheGradientEnds')}
+            label={t('screens.faceEditor.letterStudio.whereTheGradientEnds')}
             value={gradient !== null && !isReadyGradient ? gradient.to : ''}
             onChoose={(to) => {
               gradients.onChoose(gradient?.from ?? value, to);

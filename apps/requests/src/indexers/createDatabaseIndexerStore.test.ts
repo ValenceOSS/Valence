@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { aScratchDatabase } from '#dialect/aScratchDatabase';
 import { createDatabaseIndexerStore } from './createDatabaseIndexerStore';
@@ -60,7 +60,7 @@ describe('createDatabaseIndexerStore', () => {
 
     const failed = await store.update(AN_INDEXER.id, {
       failures: 1,
-      lastProblem: sayVerbatim('Timed out'),
+      lastProblem: verbatimMessage('Timed out'),
       lastProblemCode: null,
       lastFailedAt: '2026-09-19T01:00:00.000Z',
       updatedAt: '2026-09-19T01:00:00.000Z',

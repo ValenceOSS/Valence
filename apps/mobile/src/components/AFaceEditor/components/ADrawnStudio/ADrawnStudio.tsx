@@ -14,7 +14,7 @@ import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import type { ADrawnStudioProps } from './ADrawnStudio.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SPIN_MS = 500;
 
@@ -84,8 +84,8 @@ const ADrawnStudio = ({
         contentContainerStyle={styles.row}
       >
         <AFaceChoice
-          label={say('screens.faceEditor.drawnStudio.randomise')}
-          name={say('screens.faceEditor.drawnStudio.randomise')}
+          label={t('screens.faceEditor.drawnStudio.randomise')}
+          name={t('screens.faceEditor.drawnStudio.randomise')}
           isChosen={false}
           onChoose={randomise}
         >
@@ -108,7 +108,7 @@ const ADrawnStudio = ({
         {AVATAR_STYLES.map((one) => (
           <AFaceChoice
             key={one}
-            label={say('screens.faceEditor.drawnStudio.drawItInTheSTYLENAMES', {
+            label={t('screens.faceEditor.drawnStudio.drawItInTheSTYLENAMES', {
               STYLE_NAMES: AVATAR_STYLE_NAMES[one],
             })}
             name={AVATAR_STYLE_NAMES[one]}

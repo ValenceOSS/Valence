@@ -10,8 +10,7 @@ import { fetchTitleCandidates } from '@ValenceClient/admin/fetchTitleCandidates'
 import { correctMatch } from '@ValenceClient/library/fetchLibrary';
 import { MatchReview } from './components/MatchReview/MatchReview';
 import type { QuickMatchDialogProps, QuickMatchTitle } from './QuickMatchDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 type Outcome = { kind: 'looking' } | { kind: 'matched'; to: string } | { kind: 'left' };
 
@@ -93,7 +92,7 @@ const QuickMatchDialog = ({ titles, onClose, onFixMatch, onMatched }: QuickMatch
 
   return (
     <Dialog
-      label={sayCount('screens.adminArea.quickMatch.count.matchTitles', list.length)}
+      label={t('screens.adminArea.quickMatch.count.matchTitles', { count: list.length })}
       isOpen={titles !== null}
       onClose={close}
       holdsOutsideClicks={isRunning || reviewing !== null}
@@ -101,7 +100,7 @@ const QuickMatchDialog = ({ titles, onClose, onFixMatch, onMatched }: QuickMatch
     >
       <DialogTitle
         size="compact"
-        title={sayCount('screens.adminArea.quickMatch.count.matchTitles', list.length)}
+        title={t('screens.adminArea.quickMatch.count.matchTitles', { count: list.length })}
       />
       <DialogContent className="flex flex-col gap-3">
         {reviewing !== null ? (
@@ -116,7 +115,7 @@ const QuickMatchDialog = ({ titles, onClose, onFixMatch, onMatched }: QuickMatch
         ) : (
           <>
             <p className="font-body text-sm text-text-muted">
-              {say('screens.adminArea.quickMatch.howItDecides')}
+              {t('screens.adminArea.quickMatch.howItDecides')}
             </p>
             <ul className="flex flex-col divide-y divide-line">
               {list.map((title) => {
@@ -130,31 +129,31 @@ const QuickMatchDialog = ({ titles, onClose, onFixMatch, onMatched }: QuickMatch
                         : `${title.name} (${title.year.toString()})`}
                     </span>
                     {outcome === undefined ? (
-                      <Badge size="sm">{say('common.waiting')}</Badge>
+                      <Badge size="sm">{t('common.waiting')}</Badge>
                     ) : outcome.kind === 'looking' ? (
                       <Badge size="sm" tone="busy">
-                        {say('screens.adminArea.quickMatch.lookingNow')}
+                        {t('screens.adminArea.quickMatch.lookingNow')}
                       </Badge>
                     ) : outcome.kind === 'matched' ? (
                       <Badge size="sm" tone="success">
-                        {say('screens.adminArea.quickMatch.matchedToName', { name: outcome.to })}
+                        {t('screens.adminArea.quickMatch.matchedToName', { name: outcome.to })}
                       </Badge>
                     ) : (
                       <span className="flex items-center gap-2">
                         <Badge size="sm" tone="warning">
-                          {say('screens.adminArea.quickMatch.needsALook')}
+                          {t('screens.adminArea.quickMatch.needsALook')}
                         </Badge>
                         <Button
                           variant="secondary"
                           size="sm"
-                          label={say('screens.adminArea.quickMatch.fixMatchFor', {
+                          label={t('screens.adminArea.quickMatch.fixMatchFor', {
                             name: title.name,
                           })}
                           onClick={() => {
                             onFixMatch(title.mediaId);
                           }}
                         >
-                          {say('screens.adminArea.mediaTitlePage.fixMatch')}
+                          {t('screens.adminArea.mediaTitlePage.fixMatch')}
                         </Button>
                       </span>
                     )}
@@ -169,7 +168,7 @@ const QuickMatchDialog = ({ titles, onClose, onFixMatch, onMatched }: QuickMatch
         lead={
           isDone ? (
             <span className="text-sm text-text-muted">
-              {say('screens.adminArea.quickMatch.matchedCountOfTotal', {
+              {t('screens.adminArea.quickMatch.matchedCountOfTotal', {
                 matched: matched.toLocaleString(),
                 total: list.length.toLocaleString(),
               })}
@@ -184,7 +183,7 @@ const QuickMatchDialog = ({ titles, onClose, onFixMatch, onMatched }: QuickMatch
               ? {}
               : {
                   confirm: {
-                    label: say('screens.adminArea.quickMatch.reviewTheRestOneByOne'),
+                    label: t('screens.adminArea.quickMatch.reviewTheRestOneByOne'),
                     onChoose: () => {
                       setReviewing(left);
                     },
@@ -192,7 +191,9 @@ const QuickMatchDialog = ({ titles, onClose, onFixMatch, onMatched }: QuickMatch
                 }
             : {
                 confirm: {
-                  label: sayCount('screens.adminArea.quickMatch.count.matchTitles', list.length),
+                  label: t('screens.adminArea.quickMatch.count.matchTitles', {
+                    count: list.length,
+                  }),
                   onChoose: () => {
                     void run();
                   },

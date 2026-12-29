@@ -14,8 +14,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 type PlaylistsPartOptions = {
   onPlaylist: (playlistId: string) => void;
@@ -63,7 +62,7 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
             setOpenId(opened.folder.parentId);
           }}
         >
-          {parent === null ? say('common.playlists') : parent.folder.name}
+          {parent === null ? t('common.playlists') : parent.folder.name}
         </Button>
         <Words size="title">{opened.folder.name}</Words>
       </View>
@@ -76,8 +75,8 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
               draw: (side: number) => (
                 <AMusicTile
                   side={side}
-                  title={say('common.likedSongs')}
-                  detail={sayCount('common.count.songs', (liked.data ?? []).length)}
+                  title={t('common.likedSongs')}
+                  detail={t('common.count.songs', { count: (liked.data ?? []).length })}
                   artwork={null}
                   albumIds={coverAlbumsOf(liked.data ?? [])}
                   onPress={onLiked}
@@ -92,7 +91,7 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
           <AMusicTile
             side={side}
             title={one.folder.name}
-            detail={sayCount('common.count.playlists', one.count)}
+            detail={t('common.count.playlists', { count: one.count })}
             artwork={null}
             standIn={Folder}
             onPress={() => {
@@ -112,7 +111,7 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
               title={playlist.name}
               detail={
                 playlist.isMine || playlist.owner === null
-                  ? sayCount('common.count.songs', playlist.entryCount)
+                  ? t('common.count.songs', { count: playlist.entryCount })
                   : playlist.owner.name
               }
               artwork={ownCover === null ? null : onThisServer(ownCover)}
@@ -132,7 +131,7 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
               draw: (side: number) => (
                 <AMusicTile
                   side={side}
-                  title={say('common.newPlaylist')}
+                  title={t('common.newPlaylist')}
                   artwork={null}
                   standIn={Plus}
                   onPress={onNew}

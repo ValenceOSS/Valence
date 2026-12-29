@@ -1,10 +1,10 @@
 import { createServer } from 'node:http';
 import { describe, expect, it } from 'vitest';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { createPinnedWebhookFetcher } from './createPinnedWebhookFetcher';
 
-const LOCAL_NETWORK = say('error.webhook.valenceWillNotSendToTheLocalNetwork');
-const NEVER = say('error.common.valenceWillNotSendDeliveriesTo');
+const LOCAL_NETWORK = t('error.webhook.valenceWillNotSendToTheLocalNetwork');
+const NEVER = t('error.common.valenceWillNotSendDeliveriesTo');
 
 const initFor = () => ({
   method: 'POST',

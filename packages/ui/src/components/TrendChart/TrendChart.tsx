@@ -2,7 +2,7 @@ import { useId, useMemo } from 'react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
 import { cn } from '@ValenceUI/cn';
 import type { TrendChartProps, TrendLine } from './TrendChart.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MORPH_MS = 450;
 
@@ -72,9 +72,7 @@ const TrendChart = ({
   if (values.length === 0) {
     return (
       <div className={cn('flex h-20 items-center', className)}>
-        <p className="font-body text-xs text-text-muted">
-          {say('ui.trendChart.nothingMeasuredYet')}
-        </p>
+        <p className="font-body text-xs text-text-muted">{t('ui.trendChart.nothingMeasuredYet')}</p>
       </div>
     );
   }

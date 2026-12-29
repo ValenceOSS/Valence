@@ -4,7 +4,8 @@ import { join, relative } from 'node:path';
 import { zipSync } from 'fflate';
 import { z } from 'zod';
 import { LANGUAGES } from '@ValenceI18n/LANGUAGES';
-import { StringsFileSchema } from '@ValenceI18n/StringsFileSchema';
+import { LOCALES } from '@ValenceI18n/LOCALES';
+import { readWords } from '@ValenceI18n/readWords';
 import { addOnIndexOf } from '@ValenceKodi/addOnIndexOf';
 import { fillTemplate } from '@ValenceKodi/fillTemplate';
 import { handlersNamedIn } from '@ValenceKodi/handlersNamedIn';
@@ -16,7 +17,6 @@ import { poFileOf } from '@ValenceKodi/poFileOf';
 const APP = join(import.meta.dirname, '..');
 const ROOT = join(APP, '..', '..');
 const DIST = join(APP, 'dist');
-const STRINGS = join(ROOT, 'packages', 'i18n');
 const PLUGIN = join(APP, 'plugin.video.valence');
 const RELEASES = 'https://github.com/ValenceOSS/Valence/releases/latest/download/';
 const LEFT_OUT =
@@ -41,11 +41,7 @@ const ADD_ONS = [
 const ManifestSchema = z.object({ '.': z.string().min(1) });
 
 const readStrings = (language: string): Map<string, string> =>
-  new Map(
-    StringsFileSchema.parse(
-      JSON.parse(readFileSync(join(STRINGS, `strings-${language}.json`), 'utf8')),
-    ).map((entry) => [entry.handler, entry.text]),
-  );
+  new Map(Object.entries(readWords(join(LOCALES, `${language}.json`))));
 
 const everyFileIn = (folder: string): string[] =>
   readdirSync(folder).flatMap((name) => {

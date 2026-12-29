@@ -7,8 +7,7 @@ import { ADMIN_NOTICES } from '@ValenceScreens/components/AdminPage/ADMIN_NOTICE
 import { useBarSlot } from '@ValenceScreens/components/AdminPage/useBarSlot';
 import { ConcernList } from '@ValenceScreens/components/AdminArea/components/ConcernList/ConcernList';
 import type { ConcernsBellProps } from './ConcernsBell.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const COUNTED_UP_TO = 9;
 
@@ -31,8 +30,8 @@ const ConcernsBell = ({ concerns, onOpenPanel, onDismiss }: ConcernsBellProps) =
 
   return createPortal(
     <Popover
-      label={say('common.needsAttention')}
-      title={say('common.needsAttention')}
+      label={t('common.needsAttention')}
+      title={t('common.needsAttention')}
       side="bottom"
       align="end"
       open={isOpen}
@@ -43,19 +42,18 @@ const ConcernsBell = ({ concerns, onOpenPanel, onDismiss }: ConcernsBellProps) =
           variant="ghost"
           size="sm"
           icon={BellIcon}
-          label={say('common.needsAttention')}
+          label={t('common.needsAttention')}
           count={concerns.length}
           countMax={COUNTED_UP_TO}
-          countLabel={sayCount(
-            'screens.adminArea.concernsBell.countNeedAttention',
-            concerns.length,
-          )}
+          countLabel={t('screens.adminArea.concernsBell.countNeedAttention', {
+            count: concerns.length,
+          })}
         />
       }
     >
       {concerns.length === 0 ? (
         <p className="px-1 pb-1 text-sm text-muted">
-          {say('screens.adminArea.concernsBell.allClear')}
+          {t('screens.adminArea.concernsBell.allClear')}
         </p>
       ) : (
         <ConcernList

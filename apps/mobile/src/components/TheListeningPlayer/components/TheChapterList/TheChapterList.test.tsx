@@ -2,8 +2,7 @@ import { render, userEvent } from '@testing-library/react-native';
 import { tracksOf } from '@ValenceClient/books/tracksOf';
 import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
 import { aFakeAudiobookPlayer } from '@ValenceMobile/testing/aFakeAudiobookPlayer';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { TheChapterList } from './TheChapterList';
 
 let mockFake = aFakeAudiobookPlayer();
@@ -28,13 +27,13 @@ describe('TheChapterList', () => {
 
     const drawn = await render(<TheChapterList />);
 
-    expect(drawn.getByText(say('common.chapters'))).toBeTruthy();
+    expect(drawn.getByText(t('common.chapters'))).toBeTruthy();
     expect(
       drawn.getByText(
         [
-          sayCount('common.count.chapters', 3),
-          sayCount('common.count.minutesShort', 20),
-          say('common.durationLeft', { timeLeft: sayCount('common.count.minutesShort', 5) }),
+          t('common.count.chapters', { count: 3 }),
+          t('common.count.minutesShort', { count: 20 }),
+          t('common.durationLeft', { timeLeft: t('common.count.minutesShort', { count: 5 }) }),
         ].join(' · '),
       ),
     ).toBeTruthy();

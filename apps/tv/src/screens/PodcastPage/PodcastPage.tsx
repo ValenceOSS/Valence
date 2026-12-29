@@ -15,8 +15,7 @@ import { NumberedRow } from '@ValenceTv/components/NumberedRow/NumberedRow';
 import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PodcastPageProps } from './PodcastPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COVER = 360;
@@ -54,7 +53,7 @@ const PodcastPage = ({ showKey, onPlayed, onLight }: PodcastPageProps) => {
   if (read.data === undefined) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.facts}>{say('common.thatPodcastCouldNotBeRead')}</Text>
+        <Text style={styles.facts}>{t('common.thatPodcastCouldNotBeRead')}</Text>
       </View>
     );
   }
@@ -68,7 +67,7 @@ const PodcastPage = ({ showKey, onPlayed, onLight }: PodcastPageProps) => {
       <MusicCover kind="podcast" art={show.artworkUrl} size={COVER} isUrgent />
 
       <View style={styles.about}>
-        <Text style={styles.kind}>{say('common.podcast')}</Text>
+        <Text style={styles.kind}>{t('common.podcast')}</Text>
         <Text numberOfLines={2} style={styles.title}>
           {show.title}
         </Text>
@@ -77,11 +76,11 @@ const PodcastPage = ({ showKey, onPlayed, onLight }: PodcastPageProps) => {
             {show.author}
           </Text>
         )}
-        <Text style={styles.facts}>{sayCount('common.count.episodes', episodes.length)}</Text>
+        <Text style={styles.facts}>{t('common.count.episodes', { count: episodes.length })}</Text>
 
         <View style={styles.actions}>
           <Button
-            label={say('common.play')}
+            label={t('common.play')}
             icon={Play}
             variant="primary"
             hasPreferredFocus
@@ -94,7 +93,7 @@ const PodcastPage = ({ showKey, onPlayed, onLight }: PodcastPageProps) => {
             }}
           />
           <Button
-            label={isFollowed ? say('common.following') : say('common.follow')}
+            label={isFollowed ? t('common.following') : t('common.follow')}
             icon={isFollowed ? Check : Plus}
             variant="secondary"
             onPress={() => {

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How fast something plays, as a player's settings name it.
@@ -7,6 +7,6 @@ import { say } from '@ValenceI18n/say';
  * @returns "Normal", or the rate with an x after it.
  */
 const describePlaybackRate = (rate: number): string =>
-  rate === 1 ? say('common.normal') : `${rate.toString()}x`;
+  rate === 1 ? t('common.normal') : `${rate.toString()}x`;
 
 export { describePlaybackRate };

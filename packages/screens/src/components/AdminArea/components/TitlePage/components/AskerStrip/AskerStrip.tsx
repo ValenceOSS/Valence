@@ -6,11 +6,10 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import { AskerFace } from './components/AskerFace/AskerFace';
 import type { AskerStripProps } from './AskerStrip.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import { sayingCount } from '@ValenceI18n/sayingCount';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 const NAMED = 3;
 
@@ -36,7 +35,7 @@ const AskerStrip = ({ request }: AskerStripProps) => {
       <AskerFace asker={first} accounts={accounts} size="md" />
 
       <span className="min-w-0 truncate text-sm text-text-muted">
-        {say('screens.adminArea.titlePage.titleHero.askedForByNameWhen', {
+        {t('screens.adminArea.titlePage.titleHero.askedForByNameWhen', {
           name: nameOfAskerFor(first, null),
           when: describeSince(request.createdAt, Date.now()),
         })}
@@ -47,11 +46,10 @@ const AskerStrip = ({ request }: AskerStripProps) => {
           <span aria-hidden className="h-4 w-px shrink-0 bg-[var(--surface-line)]" />
 
           <PopoverPanel
-            label={say('screens.adminArea.titlePage.askerStrip.everybodyWhoWantsIt')}
-            heading={sayCount(
-              'screens.adminArea.titlePage.askerStrip.countPeopleWantThis',
-              others.length + 1,
-            )}
+            label={t('screens.adminArea.titlePage.askerStrip.everybodyWhoWantsIt')}
+            heading={t('screens.adminArea.titlePage.askerStrip.countPeopleWantThis', {
+              count: others.length + 1,
+            })}
             triggerLook="inline"
             align="start"
             className="w-72"
@@ -69,25 +67,25 @@ const AskerStrip = ({ request }: AskerStripProps) => {
                   {leftOut === 0 ? null : (
                     <CountMark
                       count={leftOut}
-                      label={sayCount(
-                        'screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt',
-                        leftOut,
-                      )}
+                      label={t('screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt', {
+                        count: leftOut,
+                      })}
                       className="shadow-none ring-2 ring-[var(--card-face)]"
                     />
                   )}
                 </span>
                 <span className="truncate text-sm text-text-muted underline decoration-[var(--surface-line)] underline-offset-4">
-                  {sayCount('common.namesWantItToo', others.length, {
-                    names: sayAgain(
+                  {t('common.namesWantItToo', {
+                    names: translateMessage(
                       others.length > NAMED
-                        ? sayingAll([
+                        ? toListMessage([
                             one,
                             ...rest,
-                            sayingCount('common.count.others', others.length - NAMED),
+                            toMessage('common.count.others', { count: others.length - NAMED }),
                           ])
-                        : sayingAll([one, ...rest]),
+                        : toListMessage([one, ...rest]),
                     ),
+                    count: others.length,
                   })}
                 </span>
               </span>
@@ -106,7 +104,7 @@ const AskerStrip = ({ request }: AskerStripProps) => {
                     </span>
                     {at === 0 ? (
                       <span className="text-xs text-text-muted">
-                        {say('screens.adminArea.titlePage.askerStrip.askedFirst')}
+                        {t('screens.adminArea.titlePage.askerStrip.askedFirst')}
                       </span>
                     ) : null}
                   </span>

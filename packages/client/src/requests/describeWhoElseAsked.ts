@@ -1,7 +1,6 @@
 import { isMyAsk } from '@ValenceContracts/functions/isMyAsk';
 import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { othersAskingOf } from '@ValenceClient/requests/othersAskingOf';
 import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
 
@@ -22,8 +21,8 @@ const describeWhoElseAsked = (askers: readonly Requester[], me: Me | null): stri
   }
 
   return askers.some((asker) => isMyAsk(asker, me))
-    ? sayCount('common.namesWantItToo', others.count, { names: others.names })
-    : say('common.askedByName', { name: others.names });
+    ? t('common.namesWantItToo', { names: others.names, count: others.count })
+    : t('common.askedByName', { name: others.names });
 };
 
 export { describeWhoElseAsked };

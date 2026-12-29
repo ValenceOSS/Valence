@@ -16,7 +16,7 @@ import { rateOf } from './rateOf';
 import { bucketReadings } from './bucketReadings';
 import { LOAD_COLOURS } from './LOAD_COLOURS';
 import type { LoadChartProps } from './LoadChart.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const GRID_LINES = [0, 25, 50, 75, 100] as const;
 
@@ -148,8 +148,8 @@ const LoadChart = ({ readings, range }: LoadChartProps) => {
         <LoadFigure
           label={
             range === 'minute'
-              ? say('screens.adminArea.overviewPanel.loadFigures.now')
-              : say('screens.adminArea.overviewPanel.loadFigures.latest')
+              ? t('screens.adminArea.overviewPanel.loadFigures.now')
+              : t('screens.adminArea.overviewPanel.loadFigures.latest')
           }
         >
           {latest === null ? (
@@ -159,16 +159,16 @@ const LoadChart = ({ readings, range }: LoadChartProps) => {
           )}
         </LoadFigure>
 
-        <LoadFigure label={say('screens.adminArea.overviewPanel.loadFigures.average')}>
+        <LoadFigure label={t('screens.adminArea.overviewPanel.loadFigures.average')}>
           {latest === null ? '—' : <FormattedNumber value={Math.round(average)} suffix="%" />}
         </LoadFigure>
 
-        <LoadFigure label={say('common.peak')} align="center">
+        <LoadFigure label={t('common.peak')} align="center">
           {latest === null ? '—' : <FormattedNumber value={Math.round(peak)} suffix="%" />}
         </LoadFigure>
 
         <LoadFigure
-          label={say('screens.adminArea.overviewPanel.loadFigures.loadAverage')}
+          label={t('screens.adminArea.overviewPanel.loadFigures.loadAverage')}
           align="end"
         >
           {latest === null ? (
@@ -181,7 +181,7 @@ const LoadChart = ({ readings, range }: LoadChartProps) => {
           )}
         </LoadFigure>
 
-        <LoadFigure label={say('screens.adminArea.memory')} align="end">
+        <LoadFigure label={t('screens.adminArea.memory')} align="end">
           {latest === null ? '—' : formatBytes(latest.systemMemoryUsedBytes)}
         </LoadFigure>
       </dl>
@@ -196,8 +196,8 @@ const LoadChart = ({ readings, range }: LoadChartProps) => {
           tickOf={(value) => `${value.toString()}%`}
           label={
             range === 'minute'
-              ? say('screens.adminArea.overviewPanel.processorUseOverTheLastMinute')
-              : say('screens.adminArea.overviewPanel.processorUseOverTheLastLoadRange', {
+              ? t('screens.adminArea.overviewPanel.processorUseOverTheLastMinute')
+              : t('screens.adminArea.overviewPanel.processorUseOverTheLastLoadRange', {
                   loadRange: range,
                 })
           }
@@ -209,47 +209,47 @@ const LoadChart = ({ readings, range }: LoadChartProps) => {
                 <ListHeading>
                   {describeReadingTime(reading.atMs, isLive ? 'minute' : '7d')}
                 </ListHeading>
-                <ListFact label={say('screens.adminArea.processor')} swatch="var(--color-accent)">
+                <ListFact label={t('screens.adminArea.processor')} swatch="var(--color-accent)">
                   {`${Math.round(reading.systemCpuPercent).toString()}%`}
                 </ListFact>
                 <ListFact
-                  label={say('screens.adminArea.overviewPanel.loadFigures.loadAverage')}
+                  label={t('screens.adminArea.overviewPanel.loadFigures.loadAverage')}
                   swatch="var(--color-highlight)"
                 >
-                  {say('screens.adminArea.overviewPanel.loadOfTheCores', {
+                  {t('screens.adminArea.overviewPanel.loadOfTheCores', {
                     load: reading.loadAverage.toFixed(2),
                     share: `${Math.round(reading.cpuCount === 0 ? 0 : Math.min(100, (reading.loadAverage / reading.cpuCount) * 100)).toString()}%`,
                   })}
                 </ListFact>
-                <ListFact label={say('screens.adminArea.memory')} swatch="var(--color-success)">
-                  {say('screens.adminArea.overviewPanel.memoryUsedOfTotal', {
+                <ListFact label={t('screens.adminArea.memory')} swatch="var(--color-success)">
+                  {t('screens.adminArea.overviewPanel.memoryUsedOfTotal', {
                     used: formatBytes(reading.systemMemoryUsedBytes),
                     total: formatBytes(reading.systemMemoryTotalBytes),
                   })}
                 </ListFact>
                 {reading.gpuPercent === undefined || reading.gpuPercent === null ? null : (
-                  <ListFact label={say('screens.adminArea.graphics')} swatch="var(--color-busy)">
+                  <ListFact label={t('screens.adminArea.graphics')} swatch="var(--color-busy)">
                     {`${Math.round(reading.gpuPercent).toString()}%`}
                   </ListFact>
                 )}
                 <ListFact
-                  label={say('screens.adminArea.overviewPanel.networkIn')}
+                  label={t('screens.adminArea.overviewPanel.networkIn')}
                   swatch="var(--color-inbound)"
                 >
                   {rateOf(reading.networkReceivedBytesPerSecond)}
                 </ListFact>
                 <ListFact
-                  label={say('screens.adminArea.overviewPanel.networkOut')}
+                  label={t('screens.adminArea.overviewPanel.networkOut')}
                   swatch="var(--color-outbound)"
                 >
                   {rateOf(reading.networkSentBytesPerSecond)}
                 </ListFact>
-                <ListFact label={say('screens.adminArea.networkFigure.streamingToViewers')}>
+                <ListFact label={t('screens.adminArea.networkFigure.streamingToViewers')}>
                   {rateOf(reading.streamedBytesPerSecond)}
                 </ListFact>
                 {networkPeak === 0 ? null : (
                   <ListNote>
-                    {say('screens.adminArea.overviewPanel.networkDrawnAgainstItsPeak', {
+                    {t('screens.adminArea.overviewPanel.networkDrawnAgainstItsPeak', {
                       peak: rateOf(networkPeak),
                     })}
                   </ListNote>
@@ -262,12 +262,12 @@ const LoadChart = ({ readings, range }: LoadChartProps) => {
 
       <ul className="sr-only">
         {[
-          say('screens.adminArea.processor'),
-          say('screens.adminArea.overviewPanel.loadFigures.loadAverage'),
-          say('screens.adminArea.memory'),
-          say('screens.adminArea.graphics'),
-          say('screens.adminArea.overviewPanel.networkIn'),
-          say('screens.adminArea.overviewPanel.networkOut'),
+          t('screens.adminArea.processor'),
+          t('screens.adminArea.overviewPanel.loadFigures.loadAverage'),
+          t('screens.adminArea.memory'),
+          t('screens.adminArea.graphics'),
+          t('screens.adminArea.overviewPanel.networkIn'),
+          t('screens.adminArea.overviewPanel.networkOut'),
         ].map((line) => (
           <li key={line}>{line}</li>
         ))}
@@ -281,7 +281,7 @@ const LoadChart = ({ readings, range }: LoadChartProps) => {
           onSpanChange={(next) => {
             setMoved(next);
           }}
-          label={say('screens.adminArea.overviewPanel.whichPartOfTheWeekIsShown')}
+          label={t('screens.adminArea.overviewPanel.whichPartOfTheWeekIsShown')}
           tickOf={(index) => {
             const reading = drawn[index];
 

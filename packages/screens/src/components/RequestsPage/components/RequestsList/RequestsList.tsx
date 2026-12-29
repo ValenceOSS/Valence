@@ -1,5 +1,6 @@
 import { useMe } from '@ValenceClient/requests/useMe';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { isAskedFor } from '@ValenceContracts/functions/isAskedFor';
 import { useMemo, useState } from 'react';
 import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
@@ -16,7 +17,6 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { sayCount } from '@ValenceI18n/sayCount';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
@@ -38,7 +38,6 @@ import { costOfRequest } from '@ValenceScreens/requests/costOfRequest';
 import { describeDownloadCost } from '@ValenceScreens/requests/describeDownloadCost';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { RequestsListProps } from './RequestsList.types';
-import { say } from '@ValenceI18n/say';
 import { catalogueTitleOfRequest } from '@ValenceClient/requests/catalogueTitleOfRequest';
 
 const ONE_ACROSS = 100_000;
@@ -89,7 +88,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
     return (
       <ErrorState
         size="section"
-        title={say('common.theRequestsCouldNotBeRead')}
+        title={t('common.theRequestsCouldNotBeRead')}
         tryingAgain={requests.isFetching}
         onTryAgain={() => {
           void requests.refetch();
@@ -99,7 +98,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
   }
 
   if (requests.data === undefined || me.data === undefined) {
-    return <Spinner center="page" label={say('common.readingTheRequests')} />;
+    return <Spinner center="page" label={t('common.readingTheRequests')} />;
   }
 
   if (everything.length === 0) {
@@ -108,8 +107,8 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
         quiet
         size="section"
         icon={CompassIcon}
-        title={say('screens.requestsPage.requestsList.nothingHasBeenRequestedYet')}
-        detail={say('screens.requestsPage.requestsList.findSomethingOnExploreOrSearch')}
+        title={t('screens.requestsPage.requestsList.nothingHasBeenRequestedYet')}
+        detail={t('screens.requestsPage.requestsList.findSomethingOnExploreOrSearch')}
       />
     );
   }
@@ -118,20 +117,20 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
     <>
       <div className="flex flex-wrap items-center gap-2">
         <FilterMenu
-          label={say('common.filterTheRequests')}
-          clearLabel={say('ui.filterMenu.clearFilters')}
-          countLabel={(count) => sayCount('common.countFiltersOn', count)}
+          label={t('common.filterTheRequests')}
+          clearLabel={t('ui.filterMenu.clearFilters')}
+          countLabel={(count) => t('common.countFiltersOn', { count })}
           groups={groups}
           selected={filters}
           onChange={setFilters}
         />
 
         <Input
-          aria-label={say('common.searchTheRequests')}
+          aria-label={t('common.searchTheRequests')}
           size="sm"
           icon={SearchIcon}
           type="search"
-          placeholder={say('common.aTitleOrWhoAsked')}
+          placeholder={t('common.aTitleOrWhoAsked')}
           value={search}
           onValueChange={setSearch}
           className="w-56 max-w-full"
@@ -149,13 +148,13 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
           quiet
           size="section"
           icon={CompassIcon}
-          title={say('screens.requestsPage.requestsList.nothingMatchesThat')}
-          detail={say('screens.requestsPage.requestsList.clearAFilterOrSearchFor')}
+          title={t('screens.requestsPage.requestsList.nothingMatchesThat')}
+          detail={t('screens.requestsPage.requestsList.clearAFilterOrSearchFor')}
         />
       ) : null}
 
       <VirtualGrid
-        label={say('common.requests')}
+        label={t('common.requests')}
         count={shown.length}
         leastCardWidth={ONE_ACROSS}
         rowHeight={ROW_HEIGHT}
@@ -195,7 +194,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                         setCancelling(request);
                       }}
                     >
-                      {say('common.cancel')}
+                      {t('common.cancel')}
                     </Button>
                   ) : null}
                   <Button
@@ -212,8 +211,8 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                     }}
                   >
                     {request.state === 'available' && request.mediaId !== null
-                      ? say('common.open')
-                      : say('common.details')}
+                      ? t('common.open')
+                      : t('common.details')}
                   </Button>
                 </>
               }
@@ -222,7 +221,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                 {isMusicRequest(request.kind) ? (
                   <MusicArtwork
                     src={request.posterUrl}
-                    label={say('common.theCoverOfTitle', { title: request.title })}
+                    label={t('common.theCoverOfTitle', { title: request.title })}
                     shape={request.kind === 'artist' ? 'round' : 'square'}
                     className="w-16"
                   />
@@ -267,8 +266,8 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                   {said === null ? null : <span className="text-xs text-muted">{said}</span>}
                   {request.refusedBecause === null ? null : (
                     <span className="break-words text-xs text-muted">
-                      {say('screens.requestsPage.requestsList.refusedRefusedBecause', {
-                        refusedBecause: sayAgain(request.refusedBecause),
+                      {t('screens.requestsPage.requestsList.refusedRefusedBecause', {
+                        refusedBecause: translateMessage(request.refusedBecause),
                       })}
                     </span>
                   )}
@@ -282,7 +281,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
 
                   {going === null ? null : (
                     <Progress
-                      label={say('common.howFarTitleHasDownloaded', { title: request.title })}
+                      label={t('common.howFarTitleHasDownloaded', { title: request.title })}
                       value={Math.round(going.progress * 1000) / 10}
                       showValue
                       detail={<DownloadProgressReadout progress={going} className="text-muted" />}
@@ -298,15 +297,15 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
       <AlertDialog
         title={
           cancelling === null
-            ? say('common.cancelThisRequest')
-            : say('common.cancelTitle', { title: cancelling.title })
+            ? t('common.cancelThisRequest')
+            : t('common.cancelTitle', { title: cancelling.title })
         }
         detail={
           (cancelling === null ? null : describeOthersStillWanting(askersOf(cancelling), asMe)) ??
-          say('common.itWillNotBeFetchedAnd')
+          t('common.itWillNotBeFetchedAnd')
         }
-        confirmLabel={say('common.cancelRequest')}
-        dismissLabel={say('common.keepIt')}
+        confirmLabel={t('common.cancelRequest')}
+        dismissLabel={t('common.keepIt')}
         destructive
         open={cancelling !== null}
         onOpenChange={(isOpen) => {

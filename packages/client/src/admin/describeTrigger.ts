@@ -1,14 +1,14 @@
 import type { ScheduleTrigger } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const DAY_NAMES = [
-  say('client.admin.describeTrigger.sunday'),
-  say('client.admin.describeTrigger.monday'),
-  say('client.admin.describeTrigger.tuesday'),
-  say('client.admin.describeTrigger.wednesday'),
-  say('client.admin.describeTrigger.thursday'),
-  say('client.admin.describeTrigger.friday'),
-  say('client.admin.describeTrigger.saturday'),
+  t('client.admin.describeTrigger.sunday'),
+  t('client.admin.describeTrigger.monday'),
+  t('client.admin.describeTrigger.tuesday'),
+  t('client.admin.describeTrigger.wednesday'),
+  t('client.admin.describeTrigger.thursday'),
+  t('client.admin.describeTrigger.friday'),
+  t('client.admin.describeTrigger.saturday'),
 ] as const;
 
 /**
@@ -31,24 +31,24 @@ const toClock = (hour: number, minute: number): string =>
 const describeTrigger = (trigger: ScheduleTrigger): string => {
   switch (trigger.kind) {
     case 'startup':
-      return say('common.onApplicationStartup');
+      return t('common.onApplicationStartup');
     case 'everyMinutes':
       return trigger.minutes === 1
-        ? say('client.admin.describeTrigger.everyMinute')
-        : say('client.admin.describeTrigger.everyMinutesMinutes', {
+        ? t('client.admin.describeTrigger.everyMinute')
+        : t('client.admin.describeTrigger.everyMinutesMinutes', {
             minutes: trigger.minutes.toString(),
           });
     case 'everyHours':
       return trigger.hours === 1
-        ? say('client.admin.describeTrigger.everyHour')
-        : say('client.admin.describeTrigger.everyHoursHours', { hours: trigger.hours.toString() });
+        ? t('client.admin.describeTrigger.everyHour')
+        : t('client.admin.describeTrigger.everyHoursHours', { hours: trigger.hours.toString() });
     case 'daily':
-      return say('client.admin.describeTrigger.dailyAtHour', {
+      return t('client.admin.describeTrigger.dailyAtHour', {
         hour: toClock(trigger.hour, trigger.minute),
       });
     case 'weekly':
-      return say('common.dayAtTime', {
-        day: DAY_NAMES[trigger.dayOfWeek] ?? say('common.weekly'),
+      return t('common.dayAtTime', {
+        day: DAY_NAMES[trigger.dayOfWeek] ?? t('common.weekly'),
         time: toClock(trigger.hour, trigger.minute),
       });
   }

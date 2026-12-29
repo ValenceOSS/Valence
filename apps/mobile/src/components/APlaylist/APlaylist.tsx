@@ -45,8 +45,7 @@ import { ARequestMissingSongs } from '@ValenceMobile/components/ARequestMissingS
 import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
 import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
 import type { APlaylistProps } from './APlaylist.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 /**
@@ -103,7 +102,7 @@ const APlaylist = ({
   if (read.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('phone.aPlaylist.thatPlaylistCouldNotBeRead')}</Words>
+        <Words tone="danger">{t('phone.aPlaylist.thatPlaylistCouldNotBeRead')}</Words>
       </Screen>
     );
   }
@@ -182,7 +181,7 @@ const APlaylist = ({
     {
       id: 'share',
       symbol: playlist.isShared ? ('person.2.slash' as const) : ('person.2' as const),
-      label: playlist.isShared ? say('common.stopSharing') : say('common.shareWithTheHousehold'),
+      label: playlist.isShared ? t('common.stopSharing') : t('common.shareWithTheHousehold'),
       onChoose: () => {
         void updatePlaylist(playlist.id, { isShared: !playlist.isShared }).then(refresh);
       },
@@ -190,7 +189,7 @@ const APlaylist = ({
     {
       id: 'edit',
       symbol: 'pencil' as const,
-      label: say('common.editDetails'),
+      label: t('common.editDetails'),
       onChoose: () => {
         setIsEditing(true);
       },
@@ -198,7 +197,7 @@ const APlaylist = ({
     {
       id: 'cover',
       symbol: 'photo' as const,
-      label: say('common.chooseACover'),
+      label: t('common.chooseACover'),
       onChoose: () => {
         void chooseACover();
       },
@@ -208,7 +207,7 @@ const APlaylist = ({
           {
             id: 'covers',
             symbol: 'square.grid.2x2' as const,
-            label: say('common.useTheSongsCovers'),
+            label: t('common.useTheSongsCovers'),
             onChoose: () => {
               void dropPlaylistArtwork(playlist.id).then(refresh);
             },
@@ -220,15 +219,15 @@ const APlaylist = ({
       symbol: 'trash' as const,
       isDestructive: true,
       startsAGroup: true,
-      label: say('common.deletePlaylist'),
+      label: t('common.deletePlaylist'),
       onChoose: () => {
         Alert.alert(
-          say('common.deleteName', { name: playlist.name }),
-          say('common.theSongsStayInTheLibrary'),
+          t('common.deleteName', { name: playlist.name }),
+          t('common.theSongsStayInTheLibrary'),
           [
-            { text: say('common.cancel'), style: 'cancel' },
+            { text: t('common.cancel'), style: 'cancel' },
             {
-              text: say('common.delete'),
+              text: t('common.delete'),
               style: 'destructive',
               onPress: () => {
                 void removePlaylist(playlist.id).then(async (isGone) => {
@@ -247,10 +246,12 @@ const APlaylist = ({
   const source = { kind: 'playlist' as const, id: playlist.id, name: playlist.name };
   const detail = [
     playlist.isMine || playlist.owner === null ? null : playlist.owner.name,
-    sayCount('common.count.songs', tracks.length),
-    missing.length === 0 ? null : sayCount('common.count.songsNotInYourLibrary', missing.length),
+    t('common.count.songs', { count: tracks.length }),
+    missing.length === 0
+      ? null
+      : t('common.count.songsNotInYourLibrary', { count: missing.length }),
     howLongItRuns(playlist.durationSeconds),
-    playlist.isSmart ? say('common.fillsItselfFromItsRules') : null,
+    playlist.isSmart ? t('common.fillsItselfFromItsRules') : null,
   ].filter((part) => part !== null);
   const mayChangeEntries = playlist.isMine && !playlist.isSmart;
 
@@ -346,7 +347,7 @@ const APlaylist = ({
           afterRows={afterTheSongs}
         >
           <AMusicHead
-            kind={playlist.isSmart ? say('common.smartPlaylist') : say('common.playlist')}
+            kind={playlist.isSmart ? t('common.smartPlaylist') : t('common.playlist')}
             detail={detail.join(' · ')}
             about={playlist.description}
             canPlay={tracks.length > 0}
@@ -362,18 +363,18 @@ const APlaylist = ({
           >
             {playlist.isMine ? (
               <AMenu
-                label={say('common.moreForName', { name: playlist.name })}
+                label={t('common.moreForName', { name: playlist.name })}
                 title={playlist.name}
                 items={whatToDo}
               >
-                <ARoundAction icon={MoreHorizontal} says={say('common.more')} />
+                <ARoundAction icon={MoreHorizontal} says={t('common.more')} />
               </AMenu>
             ) : null}
 
             {mayRequestMusic && missing.length > 0 ? (
               <ARoundAction
                 icon={Plus}
-                says={say('common.requestMissingSongs')}
+                says={t('common.requestMissingSongs')}
                 onPress={() => {
                   setIsAskingForMissing(true);
                 }}
@@ -395,11 +396,11 @@ const APlaylist = ({
           {tracks.length === 0 && missing.length === 0 ? (
             <ANothingHere
               of={ListMusic}
-              title={say('common.nothingInThisPlaylistYet')}
+              title={t('common.nothingInThisPlaylistYet')}
               detail={
                 playlist.isSmart
-                  ? say('common.noSongKeepsItsRulesYet')
-                  : say('common.addSongsToItFromThe')
+                  ? t('common.noSongKeepsItsRulesYet')
+                  : t('common.addSongsToItFromThe')
               }
             />
           ) : null}

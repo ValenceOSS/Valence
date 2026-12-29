@@ -22,7 +22,7 @@ import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
 import type { BookReading } from '@ValenceContracts/schemas/Book';
 import type { Viewing } from '@ValenceContracts/schemas/Viewing';
 import type { HistoryPanelProps } from './HistoryPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { useNavigate } from '@tanstack/react-router';
 import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
@@ -42,7 +42,7 @@ const ROW_HEIGHT = 108;
  * @param viewing - The viewing as recorded.
  * @returns What to call it.
  */
-const nameOf = (viewing: Viewing): string => viewing.title ?? say('common.noLongerInTheLibrary');
+const nameOf = (viewing: Viewing): string => viewing.title ?? t('common.noLongerInTheLibrary');
 
 /**
  * What this profile has watched and read, most recent first, drawn as the phone draws it: each with
@@ -93,7 +93,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
       .sort((one, other) => one.number - other.number)[0];
 
     if (first === undefined) {
-      failed(say('common.thatBookCouldNotBeRead'));
+      failed(t('common.thatBookCouldNotBeRead'));
 
       return;
     }
@@ -117,7 +117,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
     const [watched, read] = await Promise.allSettled([forgetHistory(), forgetReading()]);
 
     if (watched.status === 'rejected' || read.status === 'rejected' || !read.value) {
-      failed(say('client.history.fetchHistory.yourHistoryCouldNotBeCleared'));
+      failed(t('client.history.fetchHistory.yourHistoryCouldNotBeCleared'));
     }
 
     await cache.invalidateQueries({ queryKey: viewingQueries.history().queryKey });
@@ -126,14 +126,14 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
   };
 
   if (isReading) {
-    return <Spinner center="area" label={say('screens.historyPanel.readingYourHistory')} />;
+    return <Spinner center="area" label={t('screens.historyPanel.readingYourHistory')} />;
   }
 
   if (entries.length === 0) {
     return (
       <EmptyState
         icon={HistoryIcon}
-        title={say('screens.historyPanel.nothingYetWhatYouWatchAnd')}
+        title={t('screens.historyPanel.nothingYetWhatYouWatchAnd')}
         size="compact"
       />
     );
@@ -142,7 +142,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
   return (
     <div className="flex flex-col">
       <VirtualGrid
-        label={say('common.watchHistory')}
+        label={t('common.watchHistory')}
         count={entries.length}
         leastCardWidth={ONE_ACROSS}
         rowHeight={ROW_HEIGHT}
@@ -175,9 +175,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
                 isFinished={entry.reading.isFinished}
                 artwork={book.hasCover ? bookCoverUrl(book.id) : null}
                 carryOn={{
-                  label: entry.reading.isFinished
-                    ? say('common.read')
-                    : say('common.continueReading'),
+                  label: entry.reading.isFinished ? t('common.read') : t('common.continueReading'),
                   fraction: entry.reading.isFinished ? null : readingFractionOf(entry.reading),
                   onPlay: () => {
                     if (entry.reading.isFinished) {
@@ -223,7 +221,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
                 when,
                 viewing.secondsWatched < 1
                   ? null
-                  : say('common.durationWatched', {
+                  : t('common.durationWatched', {
                       duration: formatDuration(viewing.secondsWatched),
                     }),
               ]
@@ -241,8 +239,8 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
               carryOn={{
                 label:
                   resumeAt === null
-                    ? say('common.play')
-                    : say('common.resumeFromResume', { resume: formatDuration(resumeAt) }),
+                    ? t('common.play')
+                    : t('common.resumeFromResume', { resume: formatDuration(resumeAt) }),
                 fraction:
                   resumeAt === null || kept === undefined
                     ? null
@@ -284,11 +282,11 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
               void readMore();
             }}
           >
-            {say('common.showMore')}
+            {t('common.showMore')}
           </Button>
         ) : (
           <p className="text-xs text-muted">
-            {say('screens.historyPanel.viewingsAreForgottenAutomaticallyAfterA')}
+            {t('screens.historyPanel.viewingsAreForgottenAutomaticallyAfterA')}
           </p>
         )}
 
@@ -301,7 +299,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
             void forgetTheLot();
           }}
         >
-          {say('common.forgetEverything')}
+          {t('common.forgetEverything')}
           <Icon of={BinIcon} size={16} />
         </Button>
       </div>

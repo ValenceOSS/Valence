@@ -1,7 +1,7 @@
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { partsOfTimeLeft } from '@ValenceCore/functions/partsOfTimeLeft';
 import type { RequestProgress } from '@ValenceContracts/schemas/CatalogueTitle';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How a download is going, as the separate things worth saying about it: how far through it is,
@@ -23,7 +23,7 @@ const partsOfDownload = (
         ? null
         : progress.doneBytes === null
           ? formatBytes(progress.sizeBytes)
-          : say('common.doneOfTotal', {
+          : t('common.doneOfTotal', {
               done: formatBytes(progress.doneBytes),
               total: formatBytes(progress.sizeBytes),
             }),
@@ -35,7 +35,7 @@ const partsOfDownload = (
       progress.secondsLeft === null
         ? null
         : timeLeft === null
-          ? say('common.underAMinute')
+          ? t('common.underAMinute')
           : timeLeft.map((part) => `${part.value.toString()} ${part.unit}`).join(' '),
   };
 };

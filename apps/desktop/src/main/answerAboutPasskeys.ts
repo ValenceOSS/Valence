@@ -13,22 +13,22 @@ import {
 import { PasskeyCreationOptionsSchema } from '@ValenceContracts/schemas/PasskeyCreationOptions';
 import { PasskeyRequestOptionsSchema } from '@ValenceContracts/schemas/PasskeyRequestOptions';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ChallengeSchema = z.string().regex(/^[0-9a-f]{64}$/u);
 
 const ProfileSchema = z.string().min(1).nullable().catch(null);
 
-const NO_SERVER = { kind: 'failed', reason: say('common.noValenceHasBeenChosenYet') } as const;
+const NO_SERVER = { kind: 'failed', reason: t('common.noValenceHasBeenChosenYet') } as const;
 
 const NO_WINDOW = {
   kind: 'failed',
-  reason: say('desktop.main.answerAboutPasskeys.theWindowAskingHasGone'),
+  reason: t('desktop.main.answerAboutPasskeys.theWindowAskingHasGone'),
 } as const;
 
 const NOT_UNDERSTOOD = {
   kind: 'failed',
-  reason: say('desktop.main.answerAboutPasskeys.valenceAskedForAPasskeyIn'),
+  reason: t('desktop.main.answerAboutPasskeys.valenceAskedForAPasskeyIn'),
 } as const;
 
 /**

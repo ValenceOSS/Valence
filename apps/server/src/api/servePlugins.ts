@@ -1,6 +1,7 @@
 import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
 import { bodyLimit } from 'hono/body-limit';
-import { saidFrom } from '@ValenceI18n/saidFrom';
+import { messageFrom } from '@ValenceI18n/messageFrom';
+import { t } from '@ValenceI18n/t';
 import { refuseWith } from '@ValenceI18n/refuseWith';
 import { PACKAGE_LIMITS } from '@ValenceSDK/package/PACKAGE_LIMITS';
 import { readSessionOnce } from '@ValenceServer/auth/readSessionOnce';
@@ -41,7 +42,6 @@ import type { PluginViewer } from '@ValenceServer/plugins/service/PluginViewer';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
-import { say } from '@ValenceI18n/say';
 import { ROUTE_LIMITS } from '@ValenceSDK/routes/ROUTE_LIMITS';
 import { renditionFor } from '@ValenceServer/music/renditionFor';
 import type { Context } from 'hono';
@@ -200,7 +200,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     return context.json(
       plugins === undefined
-        ? { isReachable: false, problem: saidFrom(NOT_SET_UP), signedBy: null, plugins: [] }
+        ? { isReachable: false, problem: messageFrom(NOT_SET_UP), signedBy: null, plugins: [] }
         : await plugins.readCatalogue(),
       200,
     );
@@ -616,7 +616,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer?.isChild === true) {
       return context.html(
-        connectionPage(say('server.plugins.thatAccountWasNotConnected'), NO_SUCH.error),
+        connectionPage(t('server.plugins.thatAccountWasNotConnected'), NO_SUCH.error),
         422,
         PAGE_HEADERS,
       );
@@ -631,7 +631,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     if (started === undefined || 'problem' in started) {
       return context.html(
         connectionPage(
-          say('server.plugins.thatAccountWasNotConnected'),
+          t('server.plugins.thatAccountWasNotConnected'),
           started?.problem.message ?? NOT_SET_UP.error,
         ),
         422,
@@ -659,10 +659,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     if (plugins === undefined || state === undefined || code === undefined) {
       return context.html(
         connectionPage(
-          say('server.plugins.thatAccountWasNotConnected'),
+          t('server.plugins.thatAccountWasNotConnected'),
           error === undefined
-            ? say('server.plugins.theConnectionDidNotFinishGo')
-            : say('server.plugins.theConnectionWasTurnedDownGo'),
+            ? t('server.plugins.theConnectionDidNotFinishGo')
+            : t('server.plugins.theConnectionWasTurnedDownGo'),
         ),
         422,
         PAGE_HEADERS,
@@ -673,7 +673,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (!finished.ok) {
       return context.html(
-        connectionPage(say('server.plugins.thatAccountWasNotConnected'), finished.problem.message),
+        connectionPage(t('server.plugins.thatAccountWasNotConnected'), finished.problem.message),
         422,
         PAGE_HEADERS,
       );
@@ -684,10 +684,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     return context.html(
-      connectionPage(
-        say('server.plugins.connected'),
-        say('server.plugins.youCanCloseThisAndReturn'),
-      ),
+      connectionPage(t('server.plugins.connected'), t('server.plugins.youCanCloseThisAndReturn')),
       200,
       PAGE_HEADERS,
     );

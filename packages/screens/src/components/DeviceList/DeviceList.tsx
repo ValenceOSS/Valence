@@ -1,6 +1,7 @@
 import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { MonitorSmartphone as DevicesIcon } from '@keyline-icons/react';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { List } from '@ValenceLabs/core/components/List/List';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
@@ -29,9 +30,7 @@ import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { namesOfSignedInDevice } from '@ValenceClient/account/namesOfSignedInDevice';
 import { RenameDeviceDialog } from './components/RenameDeviceDialog/RenameDeviceDialog';
 import type { Device } from '@ValenceClient/account/fetchDevices';
-import { say } from '@ValenceI18n/say';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 type DeviceSource = {
   read: () => Promise<Device[]>;
@@ -42,9 +41,8 @@ type DeviceSource = {
 const OWN: DeviceSource = {
   read: fetchDevices,
   end: async (deviceId) =>
-    (await endDevice(deviceId)) ? null : say('error.common.thatCouldNotBeDone'),
-  endTheRest: async () =>
-    (await endOtherDevices()) ? null : say('error.common.thatCouldNotBeDone'),
+    (await endDevice(deviceId)) ? null : t('error.common.thatCouldNotBeDone'),
+  endTheRest: async () => ((await endOtherDevices()) ? null : t('error.common.thatCouldNotBeDone')),
 };
 
 /**
@@ -108,12 +106,12 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
   const ownNameOf = (device: Device): string =>
     device.identity === null
       ? namesOfSignedInDevice(device).device
-      : sayAgain(nameTheDevice(device.identity));
+      : translateMessage(nameTheDevice(device.identity));
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       {here.length === 0 ? null : (
-        <Card title={say('common.thisDevice')} padding="none">
+        <Card title={t('common.thisDevice')} padding="none">
           <List inset>
             {here.map((device) => (
               <DeviceRow
@@ -130,9 +128,7 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
       <Card
         className="min-h-0 flex-1"
         padding="none"
-        title={
-          isAnother ? say('common.signedIn') : say('screens.accountArea.deviceList.otherDevices')
-        }
+        title={isAnother ? t('common.signedIn') : t('screens.accountArea.deviceList.otherDevices')}
         actions={
           elsewhere.length === 0 || isDemo ? undefined : (
             <PanelCardAction
@@ -142,22 +138,22 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
               }}
             >
               {isAnother
-                ? say('screens.adminArea.accountsPanel.signOutEverywhere')
-                : say('common.signOutEverywhereElse')}
+                ? t('screens.adminArea.accountsPanel.signOutEverywhere')
+                : t('common.signOutEverywhereElse')}
             </PanelCardAction>
           )
         }
       >
         <AlertDialog
-          title={say('common.signThisDeviceOut')}
+          title={t('common.signThisDeviceOut')}
           detail={
             ending === null
               ? ''
-              : say('common.nameWillBeSignedOutAnd', {
+              : t('common.nameWillBeSignedOutAnd', {
                   name: namesOfSignedInDevice(ending).device,
                 })
           }
-          confirmLabel={say('common.signItOut')}
+          confirmLabel={t('common.signItOut')}
           destructive
           open={ending !== null}
           onOpenChange={(open) => {
@@ -180,7 +176,7 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
 
                 if (why === null) {
                   worked(
-                    say('screens.accountsPanel.accountDevices.nameIsSignedOut', {
+                    t('screens.accountsPanel.accountDevices.nameIsSignedOut', {
                       name: namesOfSignedInDevice(device).device,
                     }),
                   );
@@ -207,7 +203,7 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
             }
 
             if (!(await renameDevice(renaming.id, name))) {
-              failed(say('screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed'));
+              failed(t('screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed'));
             }
 
             read();
@@ -217,18 +213,17 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
         <AlertDialog
           title={
             isAnother
-              ? say('screens.adminArea.accountsPanel.signThisAccountOutEverywhere')
-              : say('common.signOutEverywhereElse2')
+              ? t('screens.adminArea.accountsPanel.signThisAccountOutEverywhere')
+              : t('common.signOutEverywhereElse2')
           }
           detail={
             isAnother
-              ? say('screens.adminArea.accountsPanel.everySessionItHoldsWillBe')
-              : sayCount(
-                  'screens.accountArea.deviceList.countOtherDevicesWillBeSigned',
-                  elsewhere.length,
-                )
+              ? t('screens.adminArea.accountsPanel.everySessionItHoldsWillBe')
+              : t('screens.accountArea.deviceList.countOtherDevicesWillBeSigned', {
+                  count: elsewhere.length,
+                })
           }
-          confirmLabel={say('common.signThemOut')}
+          confirmLabel={t('common.signThemOut')}
           destructive
           busy={isWorking}
           open={isEndingRest}
@@ -246,7 +241,7 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
 
               if (isAnother) {
                 if (why === null) {
-                  worked(say('screens.adminArea.accountsPanel.signedThemOutEverywhere'));
+                  worked(t('screens.adminArea.accountsPanel.signedThemOutEverywhere'));
                 } else {
                   failed(why);
                 }
@@ -261,10 +256,8 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
           <ErrorState
             title={
               isAnother
-                ? say(
-                    'screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead',
-                  )
-                : say('screens.accountArea.deviceList.yourDevicesCouldNotBeRead')
+                ? t('screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead')
+                : t('screens.accountArea.deviceList.yourDevicesCouldNotBeRead')
             }
             tryingAgain={isReading}
             onTryAgain={read}
@@ -274,8 +267,8 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
             center="area"
             label={
               isAnother
-                ? say('screens.accountsPanel.accountDevices.readingThisAccountsDevices')
-                : say('screens.accountArea.deviceList.readingYourDevices')
+                ? t('screens.accountsPanel.accountDevices.readingThisAccountsDevices')
+                : t('screens.accountArea.deviceList.readingYourDevices')
             }
             size="sm"
           />
@@ -284,10 +277,10 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
             icon={DevicesIcon}
             title={
               isAnother
-                ? say('screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn')
+                ? t('screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn')
                 : devices.length === 0
-                  ? say('screens.accountArea.deviceList.nothingIsSignedInWhichCannot')
-                  : say('screens.accountArea.deviceList.signedInNowhereElse')
+                  ? t('screens.accountArea.deviceList.nothingIsSignedInWhichCannot')
+                  : t('screens.accountArea.deviceList.signedInNowhereElse')
             }
             size="compact"
           />

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { say } from '@ValenceI18n/say';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
+import { t } from '@ValenceI18n/t';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
 import { aStillPlatform } from '@ValenceClient/platform/aStillPlatform';
 import {
   forgetPlatform,
@@ -19,18 +19,18 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  speakLanguage('en');
+  switchLanguage('en');
   forgetPlatform();
 });
 
 describe('speakTheKeptWords', () => {
   it('speaks the kept words at once where they are the language the device wants', () => {
     expect(speakTheKeptWords(['de-DE'])).toBe('de');
-    expect(say('common.cancel')).toBe('Abbrechen');
+    expect(t('common.cancel')).toBe('Abbrechen');
   });
 
   it('speaks English until the words of another language arrive', () => {
     expect(speakTheKeptWords(['fr-FR'])).toBe('fr');
-    expect(say('common.cancel')).toBe('Cancel');
+    expect(t('common.cancel')).toBe('Cancel');
   });
 });

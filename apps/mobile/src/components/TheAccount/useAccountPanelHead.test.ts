@@ -6,7 +6,7 @@ import { fetchPluginContributions } from '@ValenceClient/plugins/fetchPluginCont
 import { somePluginContributions } from '@ValenceClient/testing/somePluginContributions';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import type { StringKey } from '@ValenceI18n/StringKey';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { useAccountPanelHead } from './useAccountPanelHead';
 
@@ -96,7 +96,7 @@ describe('useAccountPanelHead', () => {
         wrapper: CacheScope,
       });
 
-      expect(result.current.title).toBe(say(title));
+      expect(result.current.title).toBe(t(title));
     },
   );
 
@@ -105,7 +105,7 @@ describe('useAccountPanelHead', () => {
       wrapper: CacheScope,
     });
 
-    expect(result.current).toEqual({ title: say('common.account'), detail: null });
+    expect(result.current).toEqual({ title: t('common.account'), detail: null });
   });
 
   it('names one of the account’s profiles by its name', async () => {
@@ -128,7 +128,7 @@ describe('useAccountPanelHead', () => {
     await waitFor(() => {
       expect(fetchProfileList).toHaveBeenCalled();
     });
-    expect(result.current.title).toBe(say('common.profile'));
+    expect(result.current.title).toBe(t('common.profile'));
   });
 
   it.each([
@@ -160,7 +160,7 @@ describe('useAccountPanelHead', () => {
       });
 
       await waitFor(() => {
-        expect(result.current).toEqual({ title: say(title), detail: say(detail, { name: 'Sam' }) });
+        expect(result.current).toEqual({ title: t(title), detail: t(detail, { name: 'Sam' }) });
       });
     },
   );

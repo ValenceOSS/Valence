@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 const LANGUAGE_CODES: Record<string, string> = {
   english: 'en',
   eng: 'en',
@@ -134,10 +134,10 @@ const LANGUAGE_NAMES: Record<string, string> = {
 const UNKNOWN_LANGUAGES = new Set(['', 'und', 'unknown', 'zxx', 'mul', 'mis']);
 
 const CHANNEL_NAMES: Record<number, string> = {
-  1: say('common.mono'),
-  2: say('core.track.stereo'),
+  1: t('common.mono'),
+  2: t('core.track.stereo'),
   3: '2.1',
-  4: say('core.track.quad'),
+  4: t('core.track.quad'),
   6: '5.1',
   7: '6.1',
   8: '7.1',
@@ -256,7 +256,7 @@ const describeAudioTrack = (track: AudioTrackFacts, position: number): string =>
 
   const named =
     title === ''
-      ? (language ?? say('common.numbered', { number: position }))
+      ? (language ?? t('common.numbered', { number: position }))
       : language === null || saysLanguage
         ? title
         : `${language} · ${title}`;

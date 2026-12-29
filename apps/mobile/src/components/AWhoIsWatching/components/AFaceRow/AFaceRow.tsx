@@ -13,7 +13,7 @@ import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
 import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { ARowSlot } from '@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/components/ARowSlot/ARowSlot';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AFaceRowProps } from './AFaceRow.types';
 import { useNarrowSide } from '@ValenceMobile/components/Screen/useNarrowSide';
 import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
@@ -137,7 +137,7 @@ const AFaceRow = ({ profiles, startAt, drawFace, onCentred }: AFaceRowProps) => 
             importantForAccessibility={showing.needsAPin === true ? 'auto' : 'no-hide-descendants'}
           >
             <Words size="small" tone="muted" isCentred>
-              {say('screens.profileFace.pinSetupRequired')}
+              {t('screens.profileFace.pinSetupRequired')}
             </Words>
           </View>
         </View>

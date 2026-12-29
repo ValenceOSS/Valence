@@ -5,7 +5,7 @@ import { pluginQueries } from '@ValenceClient/query/pluginQueries';
 import type { PluginPlace } from '@ValenceClient/plugins/PluginPlace';
 import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
 import type { SurfaceAction } from '@ValenceSDK/surface/SurfaceActionSchema';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type PluginSurfaceHost = {
   askToConfirm: (question: string) => Promise<boolean>;
@@ -92,7 +92,7 @@ const usePluginSurface = (place: PluginPlace, host: PluginSurfaceHost): PluginSu
       setProblem(
         failure instanceof Error && failure.message !== ''
           ? failure.message
-          : say('client.plugins.usePluginSurface.thatDidNotWorkTryAgain'),
+          : t('client.plugins.usePluginSurface.thatDidNotWorkTryAgain'),
       );
 
       return false;

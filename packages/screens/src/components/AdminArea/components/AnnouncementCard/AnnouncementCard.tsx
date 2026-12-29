@@ -15,7 +15,7 @@ import { postAnnouncement } from '@ValenceClient/announcements/postAnnouncement'
 import { trimMessage } from '@ValenceCore/functions/trimMessage';
 import { ANNOUNCEMENT_LIMIT } from '@ValenceContracts/schemas/Announcement';
 import type { AnnouncementSeverity } from '@ValenceContracts/schemas/Announcement';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const HOUR_MS = 3_600_000;
 
@@ -71,9 +71,9 @@ const AnnouncementCard = () => {
       if (
         tellOutcome(
           draft === null
-            ? say('screens.adminArea.announcementCard.announcementTakenDown')
-            : say('screens.adminArea.announcementCard.announcementPosted'),
-          done ? null : say('screens.adminArea.announcementCard.announcementCouldNotBeChanged'),
+            ? t('screens.adminArea.announcementCard.announcementTakenDown')
+            : t('screens.adminArea.announcementCard.announcementPosted'),
+          done ? null : t('screens.adminArea.announcementCard.announcementCouldNotBeChanged'),
         )
       ) {
         setText('');
@@ -84,13 +84,13 @@ const AnnouncementCard = () => {
 
   return (
     <Card
-      title={say('screens.announcementBanner.announcement')}
+      title={t('screens.announcementBanner.announcement')}
       actions={
         <PanelCardInfo
-          label={say('screens.adminArea.statStrip.aboutLabel', {
-            label: say('screens.announcementBanner.announcement'),
+          label={t('screens.adminArea.statStrip.aboutLabel', {
+            label: t('screens.announcementBanner.announcement'),
           })}
-          detail={say('screens.adminArea.announcementCard.shownOverEveryPage')}
+          detail={t('screens.adminArea.announcementCard.shownOverEveryPage')}
         />
       }
       padding="none"
@@ -98,12 +98,12 @@ const AnnouncementCard = () => {
       <div className="flex flex-col">
         {up === null ? null : (
           <section
-            aria-label={say('screens.adminArea.announcementCard.upNow')}
+            aria-label={t('screens.adminArea.announcementCard.upNow')}
             className="flex flex-col gap-2 border-b border-line p-4 sm:p-5"
           >
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-medium text-muted">
-                {say('screens.adminArea.announcementCard.upNow')}
+                {t('screens.adminArea.announcementCard.upNow')}
               </span>
               <Button
                 variant="secondary"
@@ -113,7 +113,7 @@ const AnnouncementCard = () => {
                   send(null);
                 }}
               >
-                {say('screens.adminArea.announcementCard.takeItDown')}
+                {t('screens.adminArea.announcementCard.takeItDown')}
               </Button>
             </div>
             <AnnouncementNotice severity={up.severity} text={up.text} />
@@ -122,29 +122,29 @@ const AnnouncementCard = () => {
 
         <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
           <Field
-            label={say('screens.adminArea.sessionCard.message')}
-            description={say('screens.adminArea.announcementCard.messageDetail')}
+            label={t('screens.adminArea.sessionCard.message')}
+            description={t('screens.adminArea.announcementCard.messageDetail')}
           >
             <RichTextInput
-              aria-label={say('screens.adminArea.sessionCard.message')}
+              aria-label={t('screens.adminArea.sessionCard.message')}
               value={text}
               onValueChange={setText}
               limit={ANNOUNCEMENT_LIMIT}
-              placeholder={say('screens.adminArea.announcementCard.serverRestarting')}
+              placeholder={t('screens.adminArea.announcementCard.serverRestarting')}
               disabled={isPosting}
             />
           </Field>
 
           <section
-            aria-label={say('screens.adminArea.mediaTitlePage.showInTheApp')}
+            aria-label={t('screens.adminArea.mediaTitlePage.showInTheApp')}
             className="flex flex-col gap-2"
           >
             <span className="text-xs font-medium text-muted">
-              {say('screens.adminArea.mediaTitlePage.showInTheApp')}
+              {t('screens.adminArea.mediaTitlePage.showInTheApp')}
             </span>
             <AnnouncementNotice
               severity={severity}
-              text={text === '' ? say('screens.adminArea.announcementCard.serverRestarting') : text}
+              text={text === '' ? t('screens.adminArea.announcementCard.serverRestarting') : text}
               isPlaceholder={text === ''}
             />
           </section>
@@ -154,7 +154,7 @@ const AnnouncementCard = () => {
           <div className="w-36 shrink-0">
             <Select
               size="sm"
-              aria-label={say('screens.adminArea.addLibraryDialog.type')}
+              aria-label={t('screens.adminArea.addLibraryDialog.type')}
               value={severity}
               onValueChange={(picked) => {
                 if (picked !== null && isASeverity(picked)) {
@@ -163,13 +163,13 @@ const AnnouncementCard = () => {
               }}
             >
               <SelectItem value="info" icon={InfoIcon}>
-                {say('screens.adminArea.announcementCard.news')}
+                {t('screens.adminArea.announcementCard.news')}
               </SelectItem>
               <SelectItem value="warning" icon={TriangleAlertIcon}>
-                {say('screens.adminArea.announcementCard.warning')}
+                {t('screens.adminArea.announcementCard.warning')}
               </SelectItem>
               <SelectItem value="critical" icon={TriangleAlertIcon}>
-                {say('screens.adminArea.announcementCard.urgent')}
+                {t('screens.adminArea.announcementCard.urgent')}
               </SelectItem>
             </Select>
           </div>
@@ -177,7 +177,7 @@ const AnnouncementCard = () => {
           <div className="w-48 shrink-0">
             <Select
               size="sm"
-              aria-label={say('screens.adminArea.announcementCard.showsFor')}
+              aria-label={t('screens.adminArea.announcementCard.showsFor')}
               value={lasts}
               onValueChange={(picked) => {
                 if (picked !== null && isALength(picked)) {
@@ -186,16 +186,14 @@ const AnnouncementCard = () => {
               }}
             >
               <SelectItem value="forever">
-                {say('screens.adminArea.announcementCard.untilTakenDown')}
+                {t('screens.adminArea.announcementCard.untilTakenDown')}
               </SelectItem>
               <SelectItem value="hour">
-                {say('screens.adminArea.announcementCard.forAnHour')}
+                {t('screens.adminArea.announcementCard.forAnHour')}
               </SelectItem>
-              <SelectItem value="day">
-                {say('screens.adminArea.announcementCard.forADay')}
-              </SelectItem>
+              <SelectItem value="day">{t('screens.adminArea.announcementCard.forADay')}</SelectItem>
               <SelectItem value="week">
-                {say('screens.adminArea.announcementCard.forAWeek')}
+                {t('screens.adminArea.announcementCard.forAWeek')}
               </SelectItem>
             </Select>
           </div>
@@ -203,7 +201,7 @@ const AnnouncementCard = () => {
           <div className="ms-auto flex items-center gap-3">
             {up === null ? null : (
               <span className="text-xs text-muted">
-                {say('screens.adminArea.announcementCard.replacesAnyUpNow')}
+                {t('screens.adminArea.announcementCard.replacesAnyUpNow')}
               </span>
             )}
             <Button
@@ -221,7 +219,7 @@ const AnnouncementCard = () => {
                 });
               }}
             >
-              {say('screens.adminArea.announcementCard.post')}
+              {t('screens.adminArea.announcementCard.post')}
             </Button>
           </div>
         </div>

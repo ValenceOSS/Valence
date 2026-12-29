@@ -3,7 +3,7 @@ import { buttonStyles } from './buttonStyles';
 import { Spinner } from '@ValenceUI/Spinner';
 import { Tooltip } from '@ValenceUI/Tooltip';
 import type { ButtonProps } from './Button.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The one place a `<button>` is written. Everything pressable in Valence is this or composes it, which
@@ -84,10 +84,7 @@ const Button = ({
       {...rest}
     >
       {isLoading ? (
-        <Spinner
-          size={size === 'lg' || size === 'xl' ? 'md' : 'sm'}
-          label={say('common.working')}
-        />
+        <Spinner size={size === 'lg' || size === 'xl' ? 'md' : 'sm'} label={t('common.working')} />
       ) : null}
       {children}
     </button>

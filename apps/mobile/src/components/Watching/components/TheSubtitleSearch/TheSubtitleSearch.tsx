@@ -12,7 +12,7 @@ import { describeFoundSubtitle } from '@ValenceClient/library/describeFoundSubti
 import { useSubtitleSearch } from '@ValenceClient/library/useSubtitleSearch';
 import { languageName } from '@ValenceClient/playback/languageName';
 import type { TheSubtitleSearchProps } from './TheSubtitleSearch.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   language: {
@@ -63,11 +63,11 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
   });
 
   return (
-    <APlayerPanel label={say('phone.watching.closeAudioAndSubtitles')} onClose={onClose} isACard>
+    <APlayerPanel label={t('phone.watching.closeAudioAndSubtitles')} onClose={onClose} isACard>
       {isChoosingLanguage ? (
         <APlayerList
           set={{
-            heading: say('common.language'),
+            heading: t('common.language'),
             chosen: search.language,
             choices: search.languages.map((one) => ({ id: one.code, label: one.label })),
             onChoose: (code) => {
@@ -79,19 +79,19 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
       ) : (
         <View style={styles.whole}>
           <Text style={PLAYER_LOOK.styles.heading}>
-            {say('screens.findSubtitlesDialog.findSubtitles')}
+            {t('screens.findSubtitlesDialog.findSubtitles')}
           </Text>
 
           <Button
             tone="bare"
-            label={say('common.language')}
+            label={t('common.language')}
             onPress={() => {
               setIsChoosingLanguage(true);
             }}
           >
             <View style={styles.language}>
               <Text style={[PLAYER_LOOK.styles.label, styles.languageLabel]}>
-                {say('common.language')}
+                {t('common.language')}
               </Text>
               <Text style={PLAYER_LOOK.styles.labelChosen}>{languageName(search.language)}</Text>
               <Icon of={ChevronRight} size={20} colour={PLAYER_LOOK.colours.quiet} />
@@ -101,17 +101,17 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
           {found.isError ? (
             <View>
               <Text style={[PLAYER_LOOK.styles.label, styles.note]}>
-                {say('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
+                {t('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
               </Text>
               <Button
                 tone="bare"
-                label={say('common.tryAgain')}
+                label={t('common.tryAgain')}
                 onPress={() => {
                   void found.refetch();
                 }}
               >
                 <Text style={[PLAYER_LOOK.styles.action, PLAYER_LOOK.styles.label, styles.note]}>
-                  {say('common.tryAgain')}
+                  {t('common.tryAgain')}
                 </Text>
               </Button>
             </View>
@@ -119,16 +119,16 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
             <View style={styles.waiting}>
               <ASpinner colour={PLAYER_LOOK.colours.quiet} />
               <Text style={PLAYER_LOOK.styles.label}>
-                {say('screens.findSubtitlesDialog.looking')}
+                {t('screens.findSubtitlesDialog.looking')}
               </Text>
             </View>
           ) : !found.data.isSetUp ? (
             <Text style={[PLAYER_LOOK.styles.label, styles.note]}>
-              {say('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}
+              {t('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}
             </Text>
           ) : found.data.subtitles.length === 0 ? (
             <Text style={[PLAYER_LOOK.styles.label, styles.note]}>
-              {say('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
+              {t('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
             </Text>
           ) : (
             <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
@@ -163,7 +163,7 @@ const TheSubtitleSearch = ({ mediaId, tracks, onFound, onClose }: TheSubtitleSea
                       {search.taking === key ? (
                         <ASpinner
                           colour={PLAYER_LOOK.colours.text}
-                          label={say('common.inProgress')}
+                          label={t('common.inProgress')}
                         />
                       ) : null}
                     </View>

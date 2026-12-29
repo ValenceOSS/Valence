@@ -9,7 +9,7 @@ import { whatAPhoneAsksFor } from '@ValenceMobile/components/TheSearch/whatAPhon
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { ACatalogueListProps } from './ACatalogueList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 /**
@@ -60,7 +60,7 @@ const ACatalogueList = ({ browsing, title, onAsk, onBack }: ACatalogueListProps)
         <>
           <Words size="title">{title}</Words>
           {pages.isPending ? <ASpinner colour={colours.textMuted} /> : null}
-          {pages.isError ? <Words tone="danger">{say('common.thatCouldNotBeRead')}</Words> : null}
+          {pages.isError ? <Words tone="danger">{t('common.thatCouldNotBeRead')}</Words> : null}
         </>
       }
       items={titles}

@@ -1,59 +1,46 @@
 import { gapsIn } from './gapsIn';
 import { PLURAL_FORM } from './PLURAL_FORM';
-import type { StringEntry } from './StringsFileSchema';
+import type { Words } from './Words';
 
 /**
- * Everything a translation does differently from the English it translates: a handler it lacks or
- * adds, context that has drifted, or a gap it drops or invents.
+ * Finds where a translation is out of step with the English: a key missing or not in the English,
+ * and words that fill different gaps from the English they translate.
  *
- * A counted string may carry the extra plural forms its language uses, such as `.few`, where the
- * English has only `.one` and `.other`, and any of its forms may leave the number out.
- *
- * @param english - The English strings file.
- * @param translation - One language's strings file.
- * @returns One line per problem, empty when there are none.
+ * @param english - The English words.
+ * @param translation - The language's words.
+ * @returns Each problem, said plainly; none where the two are in step.
  */
-const problemsWithTranslation = (
-  english: readonly StringEntry[],
-  translation: readonly StringEntry[],
-): string[] => {
-  const englishBy = new Map(english.map((entry) => [entry.handler, entry]));
-  const translatedBy = new Map(translation.map((entry) => [entry.handler, entry]));
+const problemsWithTranslation = (english: Words, translation: Words): string[] => {
   const problems: string[] = [];
 
-  english.forEach((entry) => {
-    if (!translatedBy.has(entry.handler)) {
-      problems.push(`${entry.handler} is missing`);
-    }
-  });
+  Object.keys(english)
+    .filter((key) => !(key in translation))
+    .forEach((key) => {
+      problems.push(`${key} is missing`);
+    });
 
-  translation.forEach((entry) => {
-    const plural = PLURAL_FORM.exec(entry.handler);
-    const source =
-      englishBy.get(entry.handler) ??
-      (plural === null ? undefined : englishBy.get(`${plural[1] ?? ''}.other`));
+  Object.entries(translation).forEach(([key, text]) => {
+    const plural = PLURAL_FORM.exec(key);
+    const other = plural === null ? undefined : `${plural[1] ?? ''}.other`;
+    const source = english[key] ?? (other === undefined ? undefined : english[other]);
 
     if (source === undefined) {
-      problems.push(`${entry.handler} is not in the English`);
+      problems.push(`${key} is not in the English`);
 
       return;
     }
 
-    if (entry.context !== source.context) {
-      problems.push(`${entry.handler} has different context from the English`);
-    }
-
-    const isCounted = plural !== null && englishBy.has(`${plural[1] ?? ''}.other`);
-    const gaps = gapsIn(entry.text)
+    const isCounted = other !== undefined && other in english;
+    const gaps = gapsIn(text)
       .filter((gap) => !isCounted || gap !== 'count')
       .sort();
-    const englishGaps = gapsIn(source.text)
+    const englishGaps = gapsIn(source)
       .filter((gap) => !isCounted || gap !== 'count')
       .sort();
 
     if (gaps.join() !== englishGaps.join()) {
       problems.push(
-        `${entry.handler} fills {${gaps.join('}, {')}} where the English fills {${englishGaps.join('}, {')}}`,
+        `${key} fills {${gaps.join('}, {')}} where the English fills {${englishGaps.join('}, {')}}`,
       );
     }
   });

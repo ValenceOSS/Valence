@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
 import { askUntilReady } from './askUntilReady';
 import { previewRequestFor } from './previewRequestFor';
@@ -30,7 +30,7 @@ type RegeneratePreviewsOptions = {
   quality: PreviewQuality;
   hardwareAccel?: string;
   atOnce?: number;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (processed: number, total: number) => void;
   isCancelled?: () => boolean;
 };

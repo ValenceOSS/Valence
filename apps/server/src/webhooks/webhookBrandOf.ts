@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { WebhookBrand } from './WebhookBrand';
 
 /**
@@ -23,7 +23,7 @@ const webhookBrandOf = (
   const parsed = URL.parse(address);
 
   return {
-    name: brand.name ?? say('common.valence'),
+    name: brand.name ?? t('common.valence'),
     url:
       parsed === null || (parsed.protocol !== 'https:' && parsed.protocol !== 'http:')
         ? null

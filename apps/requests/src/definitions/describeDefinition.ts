@@ -8,15 +8,15 @@ import type {
   IndexerDefinitionDetail,
   IndexerDefinitionSetting,
 } from '@ValenceContracts/schemas/IndexerDefinition';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const GUIDANCE: Readonly<Record<string, string>> = {
-  info_cookie: say('requests.definitions.describeDefinition.signInToTheSiteIn'),
-  info_flaresolverr: say(
+  info_cookie: t('requests.definitions.describeDefinition.signInToTheSiteIn'),
+  info_flaresolverr: t(
     'requests.definitions.describeDefinition.thisSiteSitsBehindCloudflaresBrowser',
   ),
-  info_useragent: say('requests.definitions.describeDefinition.someSitesTieACookieTo'),
-  info_category_8000: say('requests.definitions.describeDefinition.someOfThisSitesResultsHave'),
+  info_useragent: t('requests.definitions.describeDefinition.someSitesTieACookieTo'),
+  info_category_8000: t('requests.definitions.describeDefinition.someOfThisSitesResultsHave'),
 };
 
 /**

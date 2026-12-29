@@ -3,7 +3,7 @@ import { ChartTipRow } from '@ValenceLabs/graphs/components/ChartTipRow/ChartTip
 import { TrendChart } from '@ValenceLabs/graphs/components/TrendChart/TrendChart';
 import { roundUpToNice } from '@ValenceCore/functions/roundUpToNice';
 import type { StreamTrendsProps } from './StreamTrends.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const BITRATE_COLOUR = 'var(--color-highlight)';
 
@@ -16,7 +16,7 @@ const BITRATE_COLOUR = 'var(--color-highlight)';
 const describeMbps = (kbps: number | null): string | null =>
   kbps === null
     ? null
-    : say('client.playback.describeRungCost.valueMbps', { value: (kbps / 1000).toFixed(1) });
+    : t('client.playback.describeRungCost.valueMbps', { value: (kbps / 1000).toFixed(1) });
 
 /**
  * The last minute of the stream drawn over time: how fast the connection is set against what the
@@ -38,7 +38,7 @@ const StreamTrends = ({ history, fileBitrateKbps = null }: StreamTrendsProps) =>
 
   return (
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      <Card look="raised" title={say('common.network')} compact>
+      <Card look="raised" title={t('common.network')} compact>
         <TrendChart
           height={96}
           values={connection}
@@ -46,16 +46,16 @@ const StreamTrends = ({ history, fileBitrateKbps = null }: StreamTrendsProps) =>
           ceiling={networkCeiling}
           gridLines={[0, networkCeiling / 2, networkCeiling]}
           tickOf={(value) => (value / 1000).toFixed(0)}
-          label={say('screens.videoPlayer.streamStats.networkOverTime')}
+          label={t('screens.videoPlayer.streamStats.networkOverTime')}
           tipOf={(index) => {
             const reading = history[index];
 
             return reading === undefined ? null : (
               <>
-                <ChartTipRow label={say('common.connection')} colour="var(--color-accent)">
+                <ChartTipRow label={t('common.connection')} colour="var(--color-accent)">
                   {describeMbps(reading.connectionKbps)}
                 </ChartTipRow>
-                <ChartTipRow label={say('common.bitrate')} colour={BITRATE_COLOUR}>
+                <ChartTipRow label={t('common.bitrate')} colour={BITRATE_COLOUR}>
                   {describeMbps(reading.bitrateKbps ?? fileBitrateKbps)}
                 </ChartTipRow>
               </>
@@ -64,25 +64,25 @@ const StreamTrends = ({ history, fileBitrateKbps = null }: StreamTrendsProps) =>
         />
       </Card>
 
-      <Card look="raised" title={say('screens.videoPlayer.streamStats.buffer')} compact>
+      <Card look="raised" title={t('screens.videoPlayer.streamStats.buffer')} compact>
         <TrendChart
           height={96}
           values={buffered}
           ceiling={bufferCeiling}
           gridLines={[0, bufferCeiling / 2, bufferCeiling]}
           tickOf={(value) =>
-            say('screens.videoPlayer.streamStats.valueSeconds', { value: value.toFixed(0) })
+            t('screens.videoPlayer.streamStats.valueSeconds', { value: value.toFixed(0) })
           }
-          label={say('screens.videoPlayer.streamStats.bufferOverTime')}
+          label={t('screens.videoPlayer.streamStats.bufferOverTime')}
           tipOf={(index) => {
             const seconds = buffered[index];
 
             return seconds === undefined ? null : (
               <ChartTipRow
-                label={say('screens.videoPlayer.streamStats.buffer')}
+                label={t('screens.videoPlayer.streamStats.buffer')}
                 colour="var(--color-accent)"
               >
-                {say('screens.videoPlayer.streamStats.valueSeconds', {
+                {t('screens.videoPlayer.streamStats.valueSeconds', {
                   value: seconds.toFixed(1),
                 })}
               </ChartTipRow>

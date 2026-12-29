@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryRecordStore } from '@ValenceRequests/stores/createMemoryRecordStore';
 import { aProfile } from '@ValenceRequests/testing/aProfile';
@@ -849,7 +849,7 @@ describe('createRequestService', () => {
 
     await items.update(item?.id ?? '', {
       state: 'failed',
-      problem: sayVerbatim('It went wrong'),
+      problem: verbatimMessage('It went wrong'),
       attempts: 3,
     });
 

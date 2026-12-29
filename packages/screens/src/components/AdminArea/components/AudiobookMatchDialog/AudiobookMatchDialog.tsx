@@ -40,7 +40,7 @@ import type {
   AudiobookSource,
 } from '@ValenceContracts/schemas/AudiobookMatch';
 import type { AudiobookMatchDialogProps } from './AudiobookMatchDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Where = AudiobookSource | 'all';
 
@@ -52,20 +52,20 @@ const PLACES: readonly {
 }[] = [
   {
     id: 'all',
-    label: () => say('screens.adminArea.audiobookMatchDialog.allSources'),
-    about: () => say('screens.adminArea.audiobookMatchDialog.allSourcesAbout'),
+    label: () => t('screens.adminArea.audiobookMatchDialog.allSources'),
+    about: () => t('screens.adminArea.audiobookMatchDialog.allSourcesAbout'),
     icon: LayersIcon,
   },
   {
     id: 'audible',
-    label: () => say('screens.adminArea.audiobookMatchDialog.audible'),
-    about: () => say('screens.adminArea.audiobookMatchDialog.audibleAbout'),
+    label: () => t('screens.adminArea.audiobookMatchDialog.audible'),
+    about: () => t('screens.adminArea.audiobookMatchDialog.audibleAbout'),
     icon: HeadphonesIcon,
   },
   {
     id: 'hardcover',
-    label: () => say('screens.adminArea.onlineServicesCard.hardcover'),
-    about: () => say('screens.adminArea.audiobookMatchDialog.hardcoverAbout'),
+    label: () => t('screens.adminArea.onlineServicesCard.hardcover'),
+    about: () => t('screens.adminArea.audiobookMatchDialog.hardcoverAbout'),
     icon: BookOpenIcon,
   },
 ];
@@ -154,7 +154,7 @@ const AudiobookMatchDialog = ({
         setFound(answer.value);
       } else {
         setFound(null);
-        setProblem(answer.refusal?.message ?? say('common.thatCouldNotBeSaved'));
+        setProblem(answer.refusal?.message ?? t('common.thatCouldNotBeSaved'));
       }
     });
   };
@@ -188,7 +188,7 @@ const AudiobookMatchDialog = ({
     setProblem(null);
     void previewAudiobookMatch(book.id, match.source, match.id).then((answer) => {
       if (answer.kind === 'refused') {
-        setProblem(answer.refusal?.message ?? say('common.thatCouldNotBeSaved'));
+        setProblem(answer.refusal?.message ?? t('common.thatCouldNotBeSaved'));
 
         return;
       }
@@ -285,14 +285,14 @@ const AudiobookMatchDialog = ({
         detail={
           step === 'search' && place !== undefined
             ? place.id === 'all'
-              ? say('screens.adminArea.audiobookMatchDialog.searchingEverySource')
-              : say('screens.requestDetailDialog.requestHistoryTab.searchingName', {
+              ? t('screens.adminArea.audiobookMatchDialog.searchingEverySource')
+              : t('screens.requestDetailDialog.requestHistoryTab.searchingName', {
                   name: place.label(),
                 })
-            : say('screens.adminArea.audiobookMatchDialog.chooseTheRecording')
+            : t('screens.adminArea.audiobookMatchDialog.chooseTheRecording')
         }
       >
-        <Button isIconOnly variant="ghost" size="sm" label={say('common.close')} onClick={close}>
+        <Button isIconOnly variant="ghost" size="sm" label={t('common.close')} onClick={close}>
           <Icon of={XIcon} size={16} />
         </Button>
       </DialogTitle>
@@ -326,7 +326,7 @@ const AudiobookMatchDialog = ({
                 {step === 'where' ? (
                   <div
                     role="group"
-                    aria-label={say('screens.adminArea.audiobookMatchDialog.whereToLook')}
+                    aria-label={t('screens.adminArea.audiobookMatchDialog.whereToLook')}
                     className="flex flex-col gap-1"
                   >
                     {PLACES.map((one) => (
@@ -335,7 +335,7 @@ const AudiobookMatchDialog = ({
                         label={one.label()}
                         about={
                           one.id === 'hardcover' && !hasHardcover
-                            ? say('screens.adminArea.audiobookMatchDialog.hardcoverNeedsAKey')
+                            ? t('screens.adminArea.audiobookMatchDialog.hardcoverNeedsAKey')
                             : one.about()
                         }
                         lead={<IconTile of={one.icon} colour={null} />}
@@ -350,22 +350,22 @@ const AudiobookMatchDialog = ({
                   <>
                     <div className="flex items-center gap-2">
                       <TextField
-                        label={say('common.search')}
+                        label={t('common.search')}
                         isLabelHidden
                         type="search"
-                        placeholder={say('screens.adminArea.audiobookMatchDialog.searchWords')}
+                        placeholder={t('screens.adminArea.audiobookMatchDialog.searchWords')}
                         icon={<Icon of={SearchIcon} size={15} tone="muted" />}
                         value={words}
                         onValueChange={setWords}
                         className="min-w-0 flex-1"
                       />
                       <Button type="submit" variant="secondary" isLoading={isSearching}>
-                        {say('common.search')}
+                        {t('common.search')}
                       </Button>
                     </div>
 
                     {isSearching && found === null ? (
-                      <Spinner isCentered size="sm" label={say('common.search')} />
+                      <Spinner isCentered size="sm" label={t('common.search')} />
                     ) : found !== null && found.matches.length === 0 ? (
                       <div className="flex flex-col gap-2">
                         <RecordingList
@@ -375,7 +375,7 @@ const AudiobookMatchDialog = ({
                           onChoose={choose}
                         />
                         <p className="text-sm text-text-muted">
-                          {say('screens.adminArea.audiobookMatchDialog.noRecordings')}
+                          {t('screens.adminArea.audiobookMatchDialog.noRecordings')}
                         </p>
                       </div>
                     ) : found === null ? null : (
@@ -421,18 +421,18 @@ const AudiobookMatchDialog = ({
             ? isMatched
               ? {
                   dismiss: {
-                    label: say('screens.adminArea.correctionPicker.useWhatTheFilesSay'),
+                    label: t('screens.adminArea.correctionPicker.useWhatTheFilesSay'),
                     onChoose: unmatch,
                     isDisabled: isSaving,
                   },
                 }
               : {}
             : step === 'search'
-              ? { dismiss: { label: say('common.back'), onChoose: back } }
+              ? { dismiss: { label: t('common.back'), onChoose: back } }
               : {
-                  dismiss: { label: say('common.back'), onChoose: back, isDisabled: isSaving },
+                  dismiss: { label: t('common.back'), onChoose: back, isDisabled: isSaving },
                   confirm: {
-                    label: say('screens.adminArea.fixMatchDialog.apply'),
+                    label: t('screens.adminArea.fixMatchDialog.apply'),
                     isSubmit: true,
                     isLoading: isSaving,
                     isDisabled: taken.size === 0,

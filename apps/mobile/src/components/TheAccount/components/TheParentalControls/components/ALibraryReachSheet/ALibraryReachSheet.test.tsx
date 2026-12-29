@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ALibraryReachSheet } from './ALibraryReachSheet';
 
 const aShelf = (overrides: Partial<ProfileLibrary> = {}): ProfileLibrary => ({
@@ -14,17 +14,17 @@ const aShelf = (overrides: Partial<ProfileLibrary> = {}): ProfileLibrary => ({
   ...overrides,
 });
 
-const NO_ACCESS = say('screens.libraryReachList.noAccess');
+const NO_ACCESS = t('screens.libraryReachList.noAccess');
 
-const NO_CEILING = say('common.noCeiling');
+const NO_CEILING = t('common.noCeiling');
 
-const UP_TO_12 = say('screens.adminArea.ageChoices.upTo12');
+const UP_TO_12 = t('screens.adminArea.ageChoices.upTo12');
 
-const UP_TO_15 = say('screens.adminArea.ageChoices.upTo15');
+const UP_TO_15 = t('screens.adminArea.ageChoices.upTo15');
 
-const UP_TO_18 = say('screens.adminArea.ageChoices.upTo18');
+const UP_TO_18 = t('screens.adminArea.ageChoices.upTo18');
 
-const ALLOW_UNRATED = say('common.allowUnrated');
+const ALLOW_UNRATED = t('common.allowUnrated');
 
 describe('ALibraryReachSheet', () => {
   it('draws nothing while there is no library to choose for', async () => {
@@ -54,7 +54,7 @@ describe('ALibraryReachSheet', () => {
 
     expect(
       screen.getByLabelText(
-        say('screens.libraryReachList.whatNameCanWatchInLibrary', {
+        t('screens.libraryReachList.whatNameCanWatchInLibrary', {
           name: 'Sam',
           library: 'Films',
         }),
@@ -207,7 +207,7 @@ describe('ALibraryReachSheet', () => {
 
     expect(screen.queryByRole('button', { name: UP_TO_12 })).toBeNull();
 
-    await userEvent.press(screen.getByRole('button', { name: say('common.allowed') }));
+    await userEvent.press(screen.getByRole('button', { name: t('common.allowed') }));
 
     expect(onChange).toHaveBeenCalledWith(shelf, { mayView: true, maximumAge: null });
   });
@@ -282,7 +282,7 @@ describe('ALibraryReachSheet', () => {
         onClose={onClose}
       />,
     );
-    const [close] = screen.getAllByRole('button', { name: say('common.close') });
+    const [close] = screen.getAllByRole('button', { name: t('common.close') });
 
     if (close === undefined) {
       throw new Error('The sheet offers no way to close it.');

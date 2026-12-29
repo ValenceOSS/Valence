@@ -1,4 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { useState } from 'react';
 import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
 import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
@@ -13,20 +14,18 @@ import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/L
 import { describeLibraryPart } from '@ValenceScreens/components/AdminArea/describeLibraryPart';
 import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
 import type { ClearLibraryPartsDialogProps } from './ClearLibraryPartsDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const GROUPS: { name: string; parts: LibraryPart[] }[] = [
   {
-    name: say('screens.adminArea.clearLibraryPartsDialog.aboutEachTitle'),
+    name: t('screens.adminArea.clearLibraryPartsDialog.aboutEachTitle'),
     parts: ['descriptions', 'cast', 'ageRatings', 'trailers'],
   },
-  { name: say('screens.adminArea.clearLibraryPartsDialog.pictures'), parts: ['artwork', 'logos'] },
+  { name: t('screens.adminArea.clearLibraryPartsDialog.pictures'), parts: ['artwork', 'logos'] },
   {
-    name: say('screens.adminArea.clearLibraryPartsDialog.madeByValence'),
+    name: t('screens.adminArea.clearLibraryPartsDialog.madeByValence'),
     parts: ['previews', 'scrubPreviews', 'intros'],
   },
-  { name: say('common.music'), parts: ['albumCovers', 'artistPictures', 'lyrics', 'musicVideos'] },
+  { name: t('common.music'), parts: ['albumCovers', 'artistPictures', 'lyrics', 'musicVideos'] },
 ];
 
 /**
@@ -70,7 +69,9 @@ const ClearLibraryPartsDialog = ({
 
   return (
     <Dialog
-      label={definition === null ? say('common.clearAndFetchAgain') : sayAgain(definition.label)}
+      label={
+        definition === null ? t('common.clearAndFetchAgain') : translateMessage(definition.label)
+      }
       open={definition !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -80,11 +81,11 @@ const ClearLibraryPartsDialog = ({
     >
       {definition === null ? null : (
         <>
-          <DialogHeader close closeLabel={say('common.close')}>
-            <DialogTitle>{`${sayAgain(definition.label)}?`}</DialogTitle>
+          <DialogHeader close closeLabel={t('common.close')}>
+            <DialogTitle>{`${translateMessage(definition.label)}?`}</DialogTitle>
             <DialogSubtitle>
-              {say('common.descriptionThisCannotBeUndone', {
-                description: sayAgain(definition.description),
+              {t('common.descriptionThisCannotBeUndone', {
+                description: translateMessage(definition.description),
               })}
             </DialogSubtitle>
           </DialogHeader>
@@ -95,14 +96,14 @@ const ClearLibraryPartsDialog = ({
 
               <fieldset className="flex flex-col gap-5">
                 <legend className="mb-3 text-xs font-medium text-muted">
-                  {say('screens.adminArea.clearLibraryPartsDialog.whatToClear')}
+                  {t('screens.adminArea.clearLibraryPartsDialog.whatToClear')}
                 </legend>
 
                 {offered.size === 0 ? (
                   <p className="text-sm text-muted">
                     {picked.length === 0
-                      ? say('screens.adminArea.clearLibraryPartsDialog.chooseALibraryToSeeWhat')
-                      : say(
+                      ? t('screens.adminArea.clearLibraryPartsDialog.chooseALibraryToSeeWhat')
+                      : t(
                           'screens.adminArea.clearLibraryPartsDialog.nothingInTheseLibrariesIsFetched',
                         )}
                   </p>
@@ -140,21 +141,21 @@ const ClearLibraryPartsDialog = ({
 
               {readsAgainAfterClearing(parts) ? (
                 <p role="note" className="text-sm text-muted">
-                  {say(
-                    'screens.adminArea.clearLibraryPartsDialog.gettingTheseBackMeansReadingEvery',
-                  )}
+                  {t('screens.adminArea.clearLibraryPartsDialog.gettingTheseBackMeansReadingEvery')}
                 </p>
               ) : null}
             </div>
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+            dismiss={{ label: t('common.cancel'), onChoose: onClose }}
             confirm={{
               label:
                 parts.length === 1
-                  ? say('screens.adminArea.clearLibraryPartsDialog.clear1Part')
-                  : sayCount('screens.adminArea.clearLibraryPartsDialog.clearParts', parts.length),
+                  ? t('screens.adminArea.clearLibraryPartsDialog.clear1Part')
+                  : t('screens.adminArea.clearLibraryPartsDialog.clearParts', {
+                      count: parts.length,
+                    }),
               onChoose: () => {
                 onClear(
                   definition.kind,

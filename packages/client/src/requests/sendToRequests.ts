@@ -1,10 +1,10 @@
 import { readRefusal } from '@ValenceClient/admin/readRefusal';
 import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Sent<Value> = { value: Value | null; refusal: Refusal };
 
-const UNREACHABLE: Refusal = { message: say('common.theServerCouldNotBeReached') };
+const UNREACHABLE: Refusal = { message: t('common.theServerCouldNotBeReached') };
 
 /**
  * Sends something to the requesting routes, and reads the answer or why it was refused.

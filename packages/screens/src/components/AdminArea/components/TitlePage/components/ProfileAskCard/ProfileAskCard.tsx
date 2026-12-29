@@ -1,7 +1,7 @@
 import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
 import { Button } from '@ValenceUI/Button';
 import type { ProfileAskCardProps } from './ProfileAskCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Where a title waits on the operator because somebody asked for it at a higher quality profile
@@ -21,16 +21,16 @@ const ProfileAskCard = ({
   canKeepBoth,
   onDecide,
 }: ProfileAskCardProps) => {
-  const asked = ask.profileName ?? say('common.aHigherProfile');
-  const current = currentName ?? say('common.itsLibrarysProfile');
+  const asked = ask.profileName ?? t('common.aHigherProfile');
+  const current = currentName ?? t('common.itsLibrarysProfile');
 
   return (
     <section
-      aria-label={say('screens.adminArea.titlePage.profileAskCard.aHigherQualityAsk')}
+      aria-label={t('screens.adminArea.titlePage.profileAskCard.aHigherQualityAsk')}
       className="flex flex-col gap-3 rounded-2xl border border-[var(--surface-line)] bg-surface-raised p-5 sm:flex-row sm:items-center"
     >
       <p className="flex-1 text-sm text-text">
-        {say('screens.adminArea.titlePage.profileAskCard.nameAskedForProfile', {
+        {t('screens.adminArea.titlePage.profileAskCard.nameAskedForProfile', {
           name: nameOfAskerFor(ask.asker, null),
           asked,
           current,
@@ -47,7 +47,7 @@ const ProfileAskCard = ({
               onDecide('both');
             }}
           >
-            {say('screens.adminArea.titlePage.profileAskCard.getBoth')}
+            {t('screens.adminArea.titlePage.profileAskCard.getBoth')}
           </Button>
         ) : null}
         <Button
@@ -58,7 +58,7 @@ const ProfileAskCard = ({
             onDecide('switch');
           }}
         >
-          {say('screens.adminArea.titlePage.profileAskCard.switchToProfile', { profile: asked })}
+          {t('screens.adminArea.titlePage.profileAskCard.switchToProfile', { profile: asked })}
         </Button>
         <Button
           variant="secondary"
@@ -68,7 +68,7 @@ const ProfileAskCard = ({
             onDecide('keep');
           }}
         >
-          {say('screens.adminArea.titlePage.profileAskCard.keepProfile', { profile: current })}
+          {t('screens.adminArea.titlePage.profileAskCard.keepProfile', { profile: current })}
         </Button>
       </span>
     </section>

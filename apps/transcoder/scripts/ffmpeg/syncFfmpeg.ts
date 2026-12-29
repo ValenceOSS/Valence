@@ -11,7 +11,7 @@ const INSTALL_DIR = join(ROOT, '.ffmpeg');
 
 const PAYLOAD = 'data.tar.xz';
 
-const say = (line: string): void => {
+const print = (line: string): void => {
   process.stdout.write(`${line}\n`);
 };
 
@@ -85,14 +85,14 @@ if (plan.kind === 'unsupported') {
   process.exit(1);
 }
 
-say(`valence-ffmpeg ${version} for ${process.platform} ${process.arch}`);
+print(`valence-ffmpeg ${version} for ${process.platform} ${process.arch}`);
 
 rmSync(INSTALL_DIR, { recursive: true, force: true });
 mkdirSync(INSTALL_DIR, { recursive: true });
 
 const archive = join(INSTALL_DIR, plan.fileName);
 
-say(`fetching ${plan.url}`);
+print(`fetching ${plan.url}`);
 
 const response = await fetch(plan.url);
 
@@ -144,14 +144,14 @@ if (existsSync(envPath)) {
   });
 
   if (updated === undefined) {
-    say('.env already sets VALENCE_FFMPEG or VALENCE_FFPROBE, so it was left alone.');
-    say(`Point them at ${prefix} if that was not deliberate.`);
+    print('.env already sets VALENCE_FFMPEG or VALENCE_FFPROBE, so it was left alone.');
+    print(`Point them at ${prefix} if that was not deliberate.`);
   } else {
     writeFileSync(envPath, updated);
-    say('.env now points at this build.');
+    print('.env now points at this build.');
   }
 } else {
-  say('There is no .env yet. Copy .env.example to .env, then add:');
-  say(`  VALENCE_FFMPEG=${ffmpeg}`);
-  say(`  VALENCE_FFPROBE=${ffprobe}`);
+  print('There is no .env yet. Copy .env.example to .env, then add:');
+  print(`  VALENCE_FFMPEG=${ffmpeg}`);
+  print(`  VALENCE_FFPROBE=${ffprobe}`);
 }

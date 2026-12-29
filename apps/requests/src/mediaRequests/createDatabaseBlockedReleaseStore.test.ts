@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { createDatabaseBlockedReleaseStore } from './createDatabaseBlockedReleaseStore';
 import { createDatabaseMediaRequestStore } from './createDatabaseMediaRequestStore';
@@ -11,7 +11,7 @@ const BLOCKED = {
   title: 'Dune.2021.1080p.BluRay.x264-GRP',
   infoHash: 'c12fe1c06bba254a9dc9f519b335aa7c1367a88a',
   indexerId: null,
-  reason: sayVerbatim('The tracker is gone'),
+  reason: verbatimMessage('The tracker is gone'),
   at: '2026-09-19T00:00:00.000Z',
 };
 
@@ -32,16 +32,16 @@ describe('createDatabaseBlockedReleaseStore', () => {
     expect(await store.find(BLOCKED.id)).toEqual(BLOCKED);
     expect(
       await store.update(BLOCKED.id, {
-        reason: sayVerbatim('Stalled'),
+        reason: verbatimMessage('Stalled'),
         at: '2026-09-20T00:00:00.000Z',
       }),
     ).toMatchObject({ reason: 'Stalled', at: '2026-09-20T00:00:00.000Z' });
-    expect(await store.update(BLOCKED.id, { reason: sayVerbatim('Gone') })).toMatchObject({
+    expect(await store.update(BLOCKED.id, { reason: verbatimMessage('Gone') })).toMatchObject({
       reason: 'Gone',
     });
     expect(await store.remove(BLOCKED.id)).toBe(true);
     expect(await store.remove(BLOCKED.id)).toBe(false);
     expect(await store.find(BLOCKED.id)).toBeNull();
-    expect(await store.update(BLOCKED.id, { reason: sayVerbatim('x') })).toBeNull();
+    expect(await store.update(BLOCKED.id, { reason: verbatimMessage('x') })).toBeNull();
   });
 });

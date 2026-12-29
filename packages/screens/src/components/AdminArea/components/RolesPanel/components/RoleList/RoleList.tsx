@@ -15,7 +15,7 @@ import type { Role } from '@ValenceContracts/schemas/Permission';
 import { RoleFace } from './components/RoleFace/RoleFace';
 import { MovableRole } from './components/MovableRole/MovableRole';
 import type { RoleListProps } from './RoleList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Every role, highest first, as the order that decides who may manage whom: a role is dragged to
@@ -77,13 +77,13 @@ const RoleList = ({
       )}
     >
       <ActionMenu
-        label={say('common.actionsForName', { name: role.name })}
+        label={t('common.actionsForName', { name: role.name })}
         groups={[
           {
             items: [
               {
                 id: 'up',
-                label: say('common.moveUp'),
+                label: t('common.moveUp'),
                 icon: <Icon of={ArrowUpFilledIcon} size={15} />,
                 isDisabled: at === 0,
                 onChoose: () => {
@@ -92,7 +92,7 @@ const RoleList = ({
               },
               {
                 id: 'down',
-                label: say('common.moveDown'),
+                label: t('common.moveDown'),
                 icon: <Icon of={ArrowDownFilledIcon} size={15} />,
                 isDisabled: at === order.length - 1,
                 onChoose: () => {
@@ -105,13 +105,13 @@ const RoleList = ({
             items: [
               {
                 id: 'delete',
-                label: say('screens.adminArea.rolesPanel.deleteRole'),
+                label: t('screens.adminArea.rolesPanel.deleteRole'),
                 icon: <Icon of={BinFilledIcon} size={15} />,
                 isDestructive: true,
                 isDisabled: role.permissions.includes(ADMINISTRATOR),
                 ...(role.permissions.includes(ADMINISTRATOR)
                   ? {
-                      detail: say(
+                      detail: t(
                         'screens.adminArea.rolesPanel.rolesWithEveryPermissionCannotBeDeleted',
                       ),
                     }
@@ -130,7 +130,7 @@ const RoleList = ({
   return (
     <div className="flex flex-col p-2">
       {fixed.length === 0 ? null : (
-        <ol aria-label={say('screens.adminArea.rolesPanel.rolesAboveYours')}>
+        <ol aria-label={t('screens.adminArea.rolesPanel.rolesAboveYours')}>
           {fixed.map((role) => (
             <li key={role.id}>
               <RoleFace
@@ -144,7 +144,7 @@ const RoleList = ({
                     of={LockFilledIcon}
                     size={12}
                     tone="faint"
-                    label={say('screens.adminArea.rolesPanel.aboveYourRole')}
+                    label={t('screens.adminArea.rolesPanel.aboveYourRole')}
                   />
                 }
                 menu={null}
@@ -164,7 +164,7 @@ const RoleList = ({
         onReorder={(ids: string[]) => {
           setDragOrder({ from: given, ids });
         }}
-        aria-label={say('screens.adminArea.rolesPanel.rolesHighestFirst')}
+        aria-label={t('screens.adminArea.rolesPanel.rolesHighestFirst')}
         className="relative flex flex-col"
       >
         {order.map((id, at) => {

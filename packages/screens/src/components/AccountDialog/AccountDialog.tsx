@@ -34,7 +34,7 @@ import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { requestsOfMine } from '@ValenceClient/requests/requestsOfMine';
 import { useMe } from '@ValenceClient/requests/useMe';
 import type { AccountDialogProps } from './AccountDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
 import { chooseTheLayout } from '@ValenceClient/platform/chooseTheLayout';
 
@@ -108,7 +108,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
   const showingPlugin = pluginPages.find((page) => page.id === panel) ?? null;
   usePluginWithdrawn(showingPlugin?.pluginId ?? null, (change) => {
     onPanel(ACCOUNT_OPENS_ON);
-    toast(saidWhenWithdrawn(showingPlugin?.pluginName ?? say('common.thatPlugin'), change.change));
+    toast(saidWhenWithdrawn(showingPlugin?.pluginName ?? t('common.thatPlugin'), change.change));
   });
 
   const readAgain = () => {
@@ -144,19 +144,19 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
     setIsSaving(false);
 
     if (!isKept) {
-      failed(refused ?? say('common.thoseChangesWereNotSaved'));
+      failed(refused ?? t('common.thoseChangesWereNotSaved'));
 
       return;
     }
 
-    toast(say('screens.profileStudio.saved'));
+    toast(t('screens.profileStudio.saved'));
     setDraft({ look: draft.look, face: null });
     readAgain();
   };
 
   return (
     <AccountWindow
-      label={say('screens.accountDialog.yourAccount')}
+      label={t('screens.accountDialog.yourAccount')}
       isOpen={isOpen}
       onClose={onClose}
       colour={profile?.colour ?? null}
@@ -189,12 +189,12 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
             <>
               {mayAdminister ? (
                 <Badge size="sm" tone="contrast">
-                  {say('screens.accountDialog.admin')}
+                  {t('screens.accountDialog.admin')}
                 </Badge>
               ) : null}
               {isDemo ? (
                 <Badge size="sm" tone="contrast">
-                  {say('common.sharedDemo')}
+                  {t('common.sharedDemo')}
                 </Badge>
               ) : null}
             </>
@@ -205,7 +205,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
       actions={[
         {
           id: SIGN_OUT,
-          label: say('common.signOut'),
+          label: t('common.signOut'),
           icon: LogOutIcon,
           isDestructive: true,
           onChoose: () => {
@@ -225,7 +225,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
                 chooseTheLayout('tv', document);
               }}
             >
-              {say('screens.accountDialog.useTheTvLayout')}
+              {t('screens.accountDialog.useTheTvLayout')}
             </Button>
           )}
 
@@ -234,16 +234,16 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
           </div>
         </>
       }
-      title={chosen?.label ?? say('common.profile')}
+      title={chosen?.label ?? t('common.profile')}
       fills={showing === 'devices'}
       detail={
         showingPlugin === null
           ? accountPageDetail(showing)
-          : say('common.fromPluginName', { pluginName: showingPlugin.pluginName })
+          : t('common.fromPluginName', { pluginName: showingPlugin.pluginName })
       }
     >
       {isDemo ? (
-        <p className="mb-4 text-sm text-muted">{say('common.thisIsASharedDemoAccount')}</p>
+        <p className="mb-4 text-sm text-muted">{t('common.thisIsASharedDemoAccount')}</p>
       ) : null}
 
       {isWaitingForTheOwner ? null : (

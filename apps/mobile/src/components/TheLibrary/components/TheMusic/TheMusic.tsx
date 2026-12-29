@@ -24,7 +24,7 @@ import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
 import type { TheMusicProps } from './TheMusic.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 
 const SECTIONS = [
@@ -103,14 +103,14 @@ const TheMusic = ({
   const radio = useRadioPart(section === 'radio');
   const audiobooks = useAudiobooksPart(onBook, onAsk, section === 'audiobooks');
   const names: Record<Section, string> = {
-    home: say('common.home'),
-    songs: say('common.songs2'),
-    albums: say('common.albums'),
-    artists: say('common.artists'),
-    playlists: say('common.playlists'),
-    podcasts: say('common.podcasts'),
-    radio: say('screens.mixArtwork.station'),
-    audiobooks: say('screens.adminArea.cataloguePanel.audiobooks'),
+    home: t('common.home'),
+    songs: t('common.songs2'),
+    albums: t('common.albums'),
+    artists: t('common.artists'),
+    playlists: t('common.playlists'),
+    podcasts: t('common.podcasts'),
+    radio: t('screens.mixArtwork.station'),
+    audiobooks: t('screens.adminArea.cataloguePanel.audiobooks'),
   };
   const makePlaylist = () => {
     setIsMaking(true);
@@ -127,7 +127,7 @@ const TheMusic = ({
       {header}
       <View style={styles.chips}>
         <AFilterChips
-          label={say('phone.audio.partsOfTheAudioTab')}
+          label={t('phone.audio.partsOfTheAudioTab')}
           chips={sections.map((one) => ({ id: one, label: names[one] }))}
           value={section}
           onSelect={(chosen) => {

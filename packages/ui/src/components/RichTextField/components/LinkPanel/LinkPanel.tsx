@@ -5,7 +5,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { PopoverPanel } from '@ValenceUI/PopoverPanel';
 import { TextField } from '@ValenceUI/TextField';
 import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { LinkPanelProps } from './LinkPanel.types';
 
 const SCHEME = /^[a-z][a-z\d+.-]*:/iu;
@@ -57,7 +57,7 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
 
   return (
     <PopoverPanel
-      label={say('screens.adminArea.announcementCard.addALink')}
+      label={t('screens.adminArea.announcementCard.addALink')}
       trigger={<Icon of={LinkIcon} size={15} />}
       triggerLook="smallIcon"
       align="end"
@@ -73,16 +73,16 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
     >
       <div className="flex w-72 flex-col gap-3 p-3">
         <TextField
-          label={say('ui.richTextField.linkAddress')}
+          label={t('ui.richTextField.linkAddress')}
           type="url"
           value={address}
           onValueChange={setAddress}
-          placeholder={say('ui.richTextField.linkAddressExample')}
+          placeholder={t('ui.richTextField.linkAddressExample')}
           hasFocusOnMount
           descriptionPlacement="below"
           {...(typed === '' || isAddress
             ? {}
-            : { error: say('screens.adminArea.webhooksPanel.thatIsntAWebAddressIt') })}
+            : { error: t('screens.adminArea.webhooksPanel.thatIsntAWebAddressIt') })}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
               event.preventDefault();
@@ -100,11 +100,11 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
                 setIsOpen(false);
               }}
             >
-              {say('ui.richTextField.removeLink')}
+              {t('ui.richTextField.removeLink')}
             </Button>
           )}
           <Button variant="confirm" size="sm" disabled={!isAddress} onClick={add}>
-            {href === null ? say('ui.richTextField.addLink') : say('ui.richTextField.saveLink')}
+            {href === null ? t('ui.richTextField.addLink') : t('ui.richTextField.saveLink')}
           </Button>
         </div>
       </div>

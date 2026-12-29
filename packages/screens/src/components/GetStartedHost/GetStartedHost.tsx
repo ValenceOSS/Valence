@@ -21,7 +21,7 @@ import type {
   GetStartedStepStatus,
 } from '@ValenceScreens/components/GetStarted/GetStarted.types';
 import type { GetStartedHostProps } from './GetStartedHost.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Where a step stands: done where they have done it or the app can tell it is done, skipped where
@@ -89,13 +89,13 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
   const sections: GetStartedSection[] = [
     {
       id: 'yours',
-      title: say('screens.getStarted.makeItYours'),
+      title: t('screens.getStarted.makeItYours'),
       steps: [
         {
           id: 'picture',
-          title: say('screens.getStarted.addAProfilePicture'),
-          description: say('screens.getStarted.soEveryoneSeesWhoIsWatching'),
-          actionLabel: say('common.chooseAPicture'),
+          title: t('screens.getStarted.addAProfilePicture'),
+          description: t('screens.getStarted.soEveryoneSeesWhoIsWatching'),
+          actionLabel: t('common.chooseAPicture'),
           status: statusOf(progress, 'picture', (watcher?.avatar.kind ?? 'initial') !== 'initial'),
           onAction: () => {
             go({ section: 'account', account: 'profile' });
@@ -105,9 +105,9 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
           ? [
               {
                 id: 'people',
-                title: say('screens.getStarted.addWhoWatchesWithYou'),
-                description: say('screens.getStarted.everybodyGetsTheirOwnProfile'),
-                actionLabel: say('screens.getStarted.addProfiles'),
+                title: t('screens.getStarted.addWhoWatchesWithYou'),
+                description: t('screens.getStarted.everybodyGetsTheirOwnProfile'),
+                actionLabel: t('screens.getStarted.addProfiles'),
                 status: statusOf(progress, 'people', (household.data?.profiles.length ?? 0) > 1),
                 onAction: () => {
                   did('people');
@@ -116,9 +116,9 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
               },
               {
                 id: 'passkey',
-                title: say('phone.theWayIn.signInWithAPasskey'),
-                description: say('screens.getStarted.yourFaceOrFingerprint'),
-                actionLabel: say('common.addAPasskey'),
+                title: t('phone.theWayIn.signInWithAPasskey'),
+                description: t('screens.getStarted.yourFaceOrFingerprint'),
+                actionLabel: t('common.addAPasskey'),
                 status: statusOf(progress, 'passkey', standing === 'hasPasskey'),
                 onAction: () => {
                   did('passkey');
@@ -129,9 +129,9 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
           : []),
         {
           id: 'favourite',
-          title: say('screens.getStarted.keepAFavourite'),
-          description: say('screens.getStarted.favouritesHaveARow'),
-          actionLabel: say('screens.getStarted.browseFilms'),
+          title: t('screens.getStarted.keepAFavourite'),
+          description: t('screens.getStarted.favouritesHaveARow'),
+          actionLabel: t('screens.getStarted.browseFilms'),
           status: statusOf(progress, 'favourite', (kept.data?.length ?? 0) > 0),
           onAction: () => {
             go({ section: 'films' });
@@ -141,13 +141,13 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
     },
     {
       id: 'more',
-      title: say('screens.getStarted.discoverMore'),
+      title: t('screens.getStarted.discoverMore'),
       steps: [
         {
           id: 'phone',
-          title: say('screens.getStarted.getThePhoneApp'),
-          description: say('screens.getStarted.watchAndDownloadOnYourPhone'),
-          actionLabel: say('screens.getStarted.getTheApp'),
+          title: t('screens.getStarted.getThePhoneApp'),
+          description: t('screens.getStarted.watchAndDownloadOnYourPhone'),
+          actionLabel: t('screens.getStarted.getTheApp'),
           status: statusOf(progress, 'phone'),
           onAction: () => {
             did('phone');
@@ -158,9 +158,9 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
           ? [
               {
                 id: 'television',
-                title: say('screens.getStarted.watchOnYourTelevision'),
-                description: say('screens.getStarted.signTheTelevisionInWithACode'),
-                actionLabel: say('screens.getStarted.signInATelevision'),
+                title: t('screens.getStarted.watchOnYourTelevision'),
+                description: t('screens.getStarted.signTheTelevisionInWithACode'),
+                actionLabel: t('screens.getStarted.signInATelevision'),
                 status: statusOf(progress, 'television'),
                 onAction: () => {
                   did('television');
@@ -171,9 +171,9 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
           : []),
         {
           id: 'together',
-          title: say('screens.mediaDetailDialog.watchTogether'),
-          description: say('screens.getStarted.startAWatchPartyFromAnyFilm'),
-          actionLabel: say('screens.getStarted.findSomethingToWatch'),
+          title: t('screens.mediaDetailDialog.watchTogether'),
+          description: t('screens.getStarted.startAWatchPartyFromAnyFilm'),
+          actionLabel: t('screens.getStarted.findSomethingToWatch'),
           status: statusOf(progress, 'together'),
           onAction: () => {
             did('together');
@@ -184,9 +184,9 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
           ? [
               {
                 id: 'notifications',
-                title: say('screens.getStarted.turnOnNotifications'),
-                description: say('screens.getStarted.hearWhenSomethingArrives'),
-                actionLabel: say('screens.getStarted.turnOn'),
+                title: t('screens.getStarted.turnOnNotifications'),
+                description: t('screens.getStarted.hearWhenSomethingArrives'),
+                actionLabel: t('screens.getStarted.turnOn'),
                 status: statusOf(progress, 'notifications', isPushOn),
                 onAction: () => {
                   void subscribeToPush(pushKey).then((isOn) => {
@@ -212,7 +212,7 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
 
   return (
     <GetStarted
-      title={say('screens.getStarted.getStartedWithName', { name })}
+      title={t('screens.getStarted.getStartedWithName', { name })}
       sections={sections}
       isCollapsed={progress.isCollapsed}
       onCollapsedChange={(isCollapsed) => {

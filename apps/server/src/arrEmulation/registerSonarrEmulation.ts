@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { SEERR_SONARR_PATH } from '@ValenceContracts/schemas/SeerrLink';
 import { arrIdOf } from '@ValenceServer/arrEmulation/arrIdOf';
 import { episodeIdOf } from '@ValenceServer/arrEmulation/episodeIdOf';
@@ -115,14 +115,14 @@ const registerSonarrEmulation = (app: OpenAPIHono, emulation: ArrEmulation): voi
     const read = await readArrBody(context.req.raw, SonarrSeriesBodySchema);
 
     if (read === null) {
-      return context.json({ message: say('server.arrEmulation.thatIsNotWhatWasExpected') }, 400);
+      return context.json({ message: t('server.arrEmulation.thatIsNotWhatWasExpected') }, 400);
     }
 
     const tmdbId = read.tmdbId ?? (await emulation.seriesOfTvdbId(read.tvdbId));
 
     if (tmdbId === null) {
       return context.json(
-        { message: say('server.arrEmulation.theCatalogueKnowsNoSeriesByThat') },
+        { message: t('server.arrEmulation.theCatalogueKnowsNoSeriesByThat') },
         400,
       );
     }
@@ -149,7 +149,7 @@ const registerSonarrEmulation = (app: OpenAPIHono, emulation: ArrEmulation): voi
     const series = await seriesOf(tmdbId, asked.request, libraries, read.tvdbId);
 
     return series === null
-      ? context.json({ message: say('server.arrEmulation.theCatalogueKnowsNoSeriesByThat') }, 400)
+      ? context.json({ message: t('server.arrEmulation.theCatalogueKnowsNoSeriesByThat') }, 400)
       : context.json(series, status);
   };
 
@@ -205,7 +205,7 @@ const registerSonarrEmulation = (app: OpenAPIHono, emulation: ArrEmulation): voi
     const id = IdSchema.safeParse(context.req.param('id'));
 
     if (!id.success) {
-      return context.json({ message: say('server.arrEmulation.valenceHasNothingByThatId') }, 404);
+      return context.json({ message: t('server.arrEmulation.valenceHasNothingByThatId') }, 404);
     }
 
     const [requested, libraries, holding] = await Promise.all([
@@ -220,7 +220,7 @@ const registerSonarrEmulation = (app: OpenAPIHono, emulation: ArrEmulation): voi
         : await seriesOf(id.data, request, libraries);
 
     return series === null
-      ? context.json({ message: say('server.arrEmulation.valenceHasNothingByThatId') }, 404)
+      ? context.json({ message: t('server.arrEmulation.valenceHasNothingByThatId') }, 404)
       : context.json(series, 200);
   });
 
@@ -237,7 +237,7 @@ const registerSonarrEmulation = (app: OpenAPIHono, emulation: ArrEmulation): voi
       : undefined;
 
     if (request === undefined) {
-      return context.json({ message: say('server.arrEmulation.valenceHasNothingByThatId') }, 404);
+      return context.json({ message: t('server.arrEmulation.valenceHasNothingByThatId') }, 404);
     }
 
     if (!isOnDisk(request)) {
@@ -282,12 +282,12 @@ const registerSonarrEmulation = (app: OpenAPIHono, emulation: ArrEmulation): voi
     const read = await readArrBody(context.req.raw, MonitorSchema);
 
     return read === null
-      ? context.json({ message: say('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
+      ? context.json({ message: t('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
       : context.json([], 202);
   });
 
   app.get(`${api}/languageprofile`, (context) =>
-    context.json([{ id: 1, name: say('server.arrEmulation.english') }], 200),
+    context.json([{ id: 1, name: t('server.arrEmulation.english') }], 200),
   );
 };
 

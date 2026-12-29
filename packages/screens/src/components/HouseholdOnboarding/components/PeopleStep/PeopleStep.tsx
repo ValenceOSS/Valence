@@ -7,7 +7,7 @@ import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileR
 import { ForgetProfileButton } from '@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton';
 import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
 import type { PeopleStepProps } from './PeopleStep.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks who else watches on this account while it is being set up, so each of them gets a profile
@@ -66,7 +66,7 @@ const PeopleStep = ({ onDone }: PeopleStepProps) => {
         disabled={!list.isSuccess}
         onClick={onDone}
       >
-        {profiles.length > 1 ? say('common.continue') : say('common.notNow')}
+        {profiles.length > 1 ? t('common.continue') : t('common.notNow')}
       </Button>
     </div>
   );

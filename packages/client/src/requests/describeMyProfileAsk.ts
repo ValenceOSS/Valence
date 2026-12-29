@@ -1,6 +1,6 @@
 import { isMyAsk } from '@ValenceContracts/functions/isMyAsk';
 import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 
 /**
@@ -34,10 +34,10 @@ const describeMyProfileAsk = (
   }
 
   return request.profileAsk !== null && isMyAsk(request.profileAsk.asker, me)
-    ? say('common.youAskedForProfileWaiting', { asked })
-    : say('common.youAskedForProfileKept', {
+    ? t('common.youAskedForProfileWaiting', { asked })
+    : t('common.youAskedForProfileKept', {
         asked,
-        current: request.profileName ?? say('common.itsLibrarysProfile'),
+        current: request.profileName ?? t('common.itsLibrarysProfile'),
       });
 };
 

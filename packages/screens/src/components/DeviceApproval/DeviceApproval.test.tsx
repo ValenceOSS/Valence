@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { DeviceApproval } from './DeviceApproval';
 
 const readDeviceRequest = vi.hoisted(() => vi.fn());
@@ -77,8 +77,8 @@ describe('saying yes to a television from a phone', () => {
       userCode: 'ABCD1234',
       status: 'pending',
       asking: {
-        device: sayVerbatim('Living Room'),
-        client: sayVerbatim('Valence for Android TV'),
+        device: verbatimMessage('Living Room'),
+        client: verbatimMessage('Valence for Android TV'),
         address: '192.168.1.30',
         identity: null,
       },
@@ -98,8 +98,8 @@ describe('saying yes to a television from a phone', () => {
       userCode: 'ABCD1234',
       status: 'pending',
       asking: {
-        device: sayVerbatim('Kodi (living-room)'),
-        client: sayVerbatim('Kodi on Linux'),
+        device: verbatimMessage('Kodi (living-room)'),
+        client: verbatimMessage('Kodi on Linux'),
         address: null,
         identity: {
           app: 'kodi',

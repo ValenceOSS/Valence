@@ -8,7 +8,7 @@ import type { RealtimeRegistry } from './createRealtimeRegistry';
 import type { PartyBinding } from '@ValenceServer/parties/handlePartyMessage';
 import type { PresenceControlEvent } from '@ValenceServer/presence/PresenceService';
 import type { LinkPerson } from '@ValenceServer/linking/LinkPerson';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { DeviceIdentity } from '@ValenceContracts/schemas/DeviceIdentity';
 import { identifyDevice } from '@ValenceCore/functions/identifyDevice';
 import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
@@ -115,7 +115,7 @@ const asPayload = (event: PresenceControl): JsonValue => {
   return { kind: event.kind, reason: event.reason };
 };
 
-const UNNAMED = say('common.somebody');
+const UNNAMED = t('common.somebody');
 
 const readMessage = (raw: string) => {
   try {

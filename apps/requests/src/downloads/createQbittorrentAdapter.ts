@@ -1,5 +1,6 @@
 import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { z } from 'zod';
 import { createClientCaller } from '@ValenceRequests/downloads/createClientCaller';
 import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
@@ -15,7 +16,6 @@ import type {
 import type { TorrentLayout } from '@ValenceRequests/downloads/TorrentLayout';
 import type { OneFileOf } from '@ValenceRequests/indexers/ReleaseFile';
 import type { QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
-import { saying } from '@ValenceI18n/saying';
 
 const TorrentSchema = z.object({
   hash: z.string(),
@@ -80,9 +80,9 @@ const STATES: Readonly<Record<string, QueuedDownloadState>> = {
   moving: 'processing',
 };
 
-const PROBLEMS: Readonly<Record<string, Said>> = {
-  error: saying('requests.downloads.qbittorrentAdapter.qBittorrentReportsAnErrorWithThis'),
-  missingFiles: saying('requests.downloads.qbittorrentAdapter.qBittorrentCannotFindItsFiles'),
+const PROBLEMS: Readonly<Record<string, Message>> = {
+  error: toMessage('requests.downloads.qbittorrentAdapter.qBittorrentReportsAnErrorWithThis'),
+  missingFiles: toMessage('requests.downloads.qbittorrentAdapter.qBittorrentCannotFindItsFiles'),
 };
 
 /**
@@ -192,7 +192,7 @@ const createQbittorrentAdapter = (
 
     if (response.status === 403) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.qbittorrentAdapter.nameHasBannedThisAddressAfter', {
+        toMessage('requests.downloads.qbittorrentAdapter.nameHasBannedThisAddressAfter', {
           name: settings.name,
         }),
         'DownloadClientLoginRefused',
@@ -203,7 +203,7 @@ const createQbittorrentAdapter = (
 
     if (!response.ok || said.trim() === 'Fails.') {
       throw new DownloadClientFailure(
-        saying('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
+        toMessage('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
         'DownloadClientLoginRefused',
       );
     }
@@ -240,7 +240,7 @@ const createQbittorrentAdapter = (
 
     if (response.status === 403) {
       throw new DownloadClientFailure(
-        saying('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
+        toMessage('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
         'DownloadClientLoginRefused',
       );
     }
@@ -253,7 +253,7 @@ const createQbittorrentAdapter = (
 
     if (!response.ok) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.clientAnsweredStatus', {
+        toMessage('requests.downloads.clientAnsweredStatus', {
           name: settings.name,
           status: response.status,
         }),
@@ -274,7 +274,7 @@ const createQbittorrentAdapter = (
 
     if (!response.ok) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.clientAnsweredStatus', {
+        toMessage('requests.downloads.clientAnsweredStatus', {
           name: settings.name,
           status: response.status,
         }),
@@ -302,7 +302,7 @@ const createQbittorrentAdapter = (
       if (response.status !== 404) {
         if (!response.ok) {
           throw new DownloadClientFailure(
-            saying('requests.downloads.clientAnsweredStatus', {
+            toMessage('requests.downloads.clientAnsweredStatus', {
               name: settings.name,
               status: response.status,
             }),
@@ -330,7 +330,7 @@ const createQbittorrentAdapter = (
 
     if (wanted === undefined) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.qbittorrentAdapter.theTorrentDoesNotHoldTheFile'),
+        toMessage('requests.downloads.qbittorrentAdapter.theTorrentDoesNotHoldTheFile'),
       );
     }
 
@@ -377,19 +377,19 @@ const createQbittorrentAdapter = (
     add: async (file, _title, category) => {
       if (file.kind === 'found') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoSoulseekReleases', { name: settings.name }),
+          toMessage('common.nameTakesNoSoulseekReleases', { name: settings.name }),
         );
       }
 
       if (file.kind === 'link') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoDirectDownloads', { name: settings.name }),
+          toMessage('common.nameTakesNoDirectDownloads', { name: settings.name }),
         );
       }
 
       if (file.kind === 'nzb') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesTorrentsNotNZBs', { name: settings.name }),
+          toMessage('common.nameTakesTorrentsNotNZBs', { name: settings.name }),
         );
       }
 
@@ -397,7 +397,7 @@ const createQbittorrentAdapter = (
 
       if (hash === null || (file.kind === 'magnet' && !isSingleMagnetLink(file.url))) {
         throw new DownloadClientFailure(
-          saying('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
+          toMessage('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
         );
       }
 
@@ -408,7 +408,7 @@ const createQbittorrentAdapter = (
 
       if (!made.ok && made.status !== 409) {
         throw new DownloadClientFailure(
-          saying('requests.downloads.qbittorrentAdapter.nameWouldNotMakeTheCategory', {
+          toMessage('requests.downloads.qbittorrentAdapter.nameWouldNotMakeTheCategory', {
             name: settings.name,
             category,
           }),
@@ -453,7 +453,7 @@ const createQbittorrentAdapter = (
 
       if (!response.ok || (await response.text()).trim() === 'Fails.') {
         throw new DownloadClientFailure(
-          saying('requests.downloads.qbittorrentAdapter.nameWouldNotTakeTheTorrent', {
+          toMessage('requests.downloads.qbittorrentAdapter.nameWouldNotTakeTheTorrent', {
             name: settings.name,
           }),
         );

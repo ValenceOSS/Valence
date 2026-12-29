@@ -2,7 +2,7 @@ import { changeOnServer } from '@ValenceClient/query/changeOnServer';
 import { SegmentMarkerListSchema } from '@ValenceContracts/schemas/SegmentMarker';
 import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
 import type { SegmentMarkerList } from '@ValenceContracts/schemas/SegmentMarker';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Forgets what was set by hand for a kind of stretch of a file, or of every episode of its season,
@@ -23,7 +23,7 @@ const clearSegmentMarker = async (
     await changeOnServer(
       `/api/media/${mediaId}/segments/markers/${kind}?wholeSeason=${isWholeSeason.toString()}`,
       { method: 'DELETE' },
-      say('client.admin.markSegment.theMarkerCouldNotBeSaved'),
+      t('client.admin.markSegment.theMarkerCouldNotBeSaved'),
     ),
   );
 

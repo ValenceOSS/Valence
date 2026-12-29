@@ -32,7 +32,7 @@ import type {
 } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
 import type { DataTableColumn, DataTableProps } from './DataTable.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Whether a column draws something with a function of its own, rather than handing over something
@@ -162,7 +162,7 @@ const DataTable = <Row extends RowData>({
   rows,
   totalRows,
   hasMoreRows = false,
-  emptyMessage = say('ui.dataTable.nothingHereYet'),
+  emptyMessage = t('ui.dataTable.nothingHereYet'),
   onChooseRow,
   expandsOnChoose = false,
   getRowId,
@@ -212,7 +212,7 @@ const DataTable = <Row extends RowData>({
     next.splice(to, 0, id);
     setDragged({ from: givenOrder, ids: next });
     setMoved(
-      say('ui.dataTable.movedToAtOfCount', {
+      t('ui.dataTable.movedToAtOfCount', {
         at: (to + 1).toLocaleString(),
         count: ids.length.toLocaleString(),
       }),
@@ -231,8 +231,8 @@ const DataTable = <Row extends RowData>({
       <ReorderGrip
         label={
           getRowName === undefined
-            ? say('common.move')
-            : say('screens.filesPanel.moveEntryDialog.moveName', { name: getRowName(row.original) })
+            ? t('common.move')
+            : t('screens.filesPanel.moveEntryDialog.moveName', { name: getRowName(row.original) })
         }
         onMove={(by) => move(row.id, by)}
       />
@@ -555,7 +555,7 @@ const DataTable = <Row extends RowData>({
                           <OptionMenu
                             label={
                               header.column.columnDef.meta?.filterLabel ??
-                              say('ui.dataTable.filterById', { id: header.column.id })
+                              t('ui.dataTable.filterById', { id: header.column.id })
                             }
                             align="start"
                             trigger={
@@ -567,11 +567,8 @@ const DataTable = <Row extends RowData>({
                             }
                             groups={[
                               {
-                                name: say('ui.dataTable.filter'),
-                                options: [
-                                  { id: 'all', label: say('common.all') },
-                                  ...filterOptions,
-                                ],
+                                name: t('ui.dataTable.filter'),
+                                options: [{ id: 'all', label: t('common.all') }, ...filterOptions],
                                 selectedId: typeof filterValue === 'string' ? filterValue : 'all',
                                 onSelect: (id) => {
                                   header.column.setFilterValue(id === 'all' ? undefined : id);
@@ -760,7 +757,7 @@ const DataTable = <Row extends RowData>({
               BAND,
             )}
           >
-            {say('ui.dataTable.showingHoldingOfLengthScrollFor', {
+            {t('ui.dataTable.showingHoldingOfLengthScrollFor', {
               holding: rows.length.toLocaleString(),
               length: totalRows.toLocaleString(),
             })}
@@ -774,7 +771,7 @@ const DataTable = <Row extends RowData>({
               BAND,
             )}
           >
-            {say('ui.dataTable.showingHoldingOfLengthScrollFor', {
+            {t('ui.dataTable.showingHoldingOfLengthScrollFor', {
               holding: holding.toString(),
               length: rows.length.toString(),
             })}
@@ -789,11 +786,11 @@ const DataTable = <Row extends RowData>({
         >
           <p className="font-body text-xs text-text-muted">
             {hasMoreRows
-              ? say('ui.dataTable.rowsFromTo', {
+              ? t('ui.dataTable.rowsFromTo', {
                   from: (page * pageSize + 1).toLocaleString(),
                   to: Math.min((page + 1) * pageSize, everyRow).toLocaleString(),
                 })
-              : say('ui.dataTable.rowsFromToOfCount', {
+              : t('ui.dataTable.rowsFromToOfCount', {
                   from: (page * pageSize + 1).toLocaleString(),
                   to: Math.min((page + 1) * pageSize, everyRow).toLocaleString(),
                   count: everyRow.toLocaleString(),
@@ -805,7 +802,7 @@ const DataTable = <Row extends RowData>({
               variant="secondary"
               size="sm"
               isIconOnly
-              label={say('common.previousPage')}
+              label={t('common.previousPage')}
               disabled={page === 0}
               onClick={() => {
                 setPage(Math.max(0, page - 1));
@@ -818,7 +815,7 @@ const DataTable = <Row extends RowData>({
               variant="secondary"
               size="sm"
               isIconOnly
-              label={say('common.nextPage')}
+              label={t('common.nextPage')}
               disabled={page >= pageCount - 1}
               onClick={() => {
                 setPage(Math.min(pageCount - 1, page + 1));

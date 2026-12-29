@@ -11,18 +11,18 @@ import { saveDevicePlacement } from '@ValenceClient/admin/saveDevicePlacement';
 import type { DevicePlacementChange } from '@ValenceClient/admin/saveDevicePlacement';
 import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { DeviceRow } from './components/DeviceRow/DeviceRow';
 import type { DevicePlacementProps } from './DevicePlacement.types';
 
 const WHEN_FULL_CHOICES = [
   {
     id: 'software',
-    label: say('screens.adminArea.devicePlacement.encodeInSoftware'),
+    label: t('screens.adminArea.devicePlacement.encodeInSoftware'),
   },
   {
     id: 'preferred',
-    label: say('screens.adminArea.devicePlacement.putItOnTheFirstDevice'),
+    label: t('screens.adminArea.devicePlacement.putItOnTheFirstDevice'),
   },
 ];
 
@@ -48,8 +48,8 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
   if (devices.length === 1) {
     return (
       <SettingRow
-        title={say('screens.adminArea.graphicsDevices')}
-        description={say('screens.adminArea.devicePlacement.onlyOneFound')}
+        title={t('screens.adminArea.graphicsDevices')}
+        description={t('screens.adminArea.devicePlacement.onlyOneFound')}
       />
     );
   }
@@ -60,8 +60,8 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
   const save = (change: DevicePlacementChange, undo: () => void) => {
     void saveDevicePlacement(change).then((saved) => {
       tellOutcome(
-        say('screens.adminArea.devicePlacement.saved'),
-        failureOfAnswer(saved, say('screens.adminArea.devicePlacement.couldNotBeSaved')),
+        t('screens.adminArea.devicePlacement.saved'),
+        failureOfAnswer(saved, t('screens.adminArea.devicePlacement.couldNotBeSaved')),
       );
 
       if (saved) {
@@ -86,11 +86,11 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
   return (
     <>
       <SettingRow
-        title={say('screens.adminArea.devicePlacement.useMoreThanOne')}
-        description={say('screens.adminArea.devicePlacement.useMoreThanOneDetail')}
+        title={t('screens.adminArea.devicePlacement.useMoreThanOne')}
+        description={t('screens.adminArea.devicePlacement.useMoreThanOneDetail')}
       >
         <Switch
-          label={say('screens.adminArea.devicePlacement.useMoreThanOne')}
+          label={t('screens.adminArea.devicePlacement.useMoreThanOne')}
           isLabelHidden
           isOn={isSpread}
           onToggle={() => {
@@ -132,14 +132,14 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
           ))}
 
           <SettingRow
-            title={say('screens.adminArea.devicePlacement.whenEveryDeviceIsFull')}
-            description={say('screens.adminArea.devicePlacement.whenEveryDeviceIsFullDetail')}
+            title={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull')}
+            description={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFullDetail')}
           >
             <OptionMenu
-              label={say('screens.adminArea.devicePlacement.whenEveryDeviceIsFull')}
+              label={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull')}
               groups={[
                 {
-                  name: say('screens.adminArea.devicePlacement.whenEveryDeviceIsFull'),
+                  name: t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull'),
                   selectedId: whenFull,
                   onSelect: (id) => {
                     const picked = WhenDevicesFullSchema.safeParse(id);

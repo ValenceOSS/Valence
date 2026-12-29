@@ -15,7 +15,7 @@ import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
 import { liveChannelLogoUrl } from '@ValenceClient/live/liveChannelLogoUrl';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import type { AChannelRowProps } from './AChannelRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LOGO = 56;
 
@@ -91,7 +91,7 @@ const OneChannel = ({
   const askWhatToDo = () => {
     const choices = [
       {
-        label: say('screens.liveTvPage.watchName', { name }),
+        label: t('screens.liveTvPage.watchName', { name }),
         run: () => {
           onWatch(channel.id);
         },
@@ -99,7 +99,7 @@ const OneChannel = ({
       ...(canCatchUp
         ? [
             {
-              label: say('screens.liveTvPage.catchUp'),
+              label: t('screens.liveTvPage.catchUp'),
               run: () => {
                 onCatchUp(channel.id);
               },
@@ -108,8 +108,8 @@ const OneChannel = ({
         : []),
       {
         label: channel.isFavourite
-          ? say('screens.liveTvPage.stopKeepingName', { name })
-          : say('screens.liveTvPage.keepName', { name }),
+          ? t('screens.liveTvPage.stopKeepingName', { name })
+          : t('screens.liveTvPage.keepName', { name }),
         run: () => {
           onToggleFavourite(channel);
         },
@@ -119,7 +119,7 @@ const OneChannel = ({
     showActionSheet(
       {
         title: name,
-        options: [...choices.map((choice) => choice.label), say('common.cancel')],
+        options: [...choices.map((choice) => choice.label), t('common.cancel')],
         cancelButtonIndex: choices.length,
       },
       (picked) => {
@@ -145,7 +145,7 @@ const OneChannel = ({
         <Button
           tone="bare"
           isWide
-          label={say('screens.liveTvPage.watchName', { name })}
+          label={t('screens.liveTvPage.watchName', { name })}
           onPress={() => {
             onWatch(channel.id);
           }}
@@ -185,7 +185,7 @@ const OneChannel = ({
 
               <Text style={[styles.onNow, { color: colours.text }]} numberOfLines={1}>
                 {onNow === null
-                  ? say('screens.liveTvPage.liveNowNoGuide')
+                  ? t('screens.liveTvPage.liveNowNoGuide')
                   : `${onNow.title} · ${liveClockTime(onNow.startsAt)} – ${liveClockTime(onNow.endsAt)}`}
               </Text>
 
@@ -202,7 +202,7 @@ const OneChannel = ({
 
               {upNext === null ? null : (
                 <Text style={[styles.next, { color: colours.textMuted }]} numberOfLines={1}>
-                  {say('screens.liveTvPage.nextTimeTitle', {
+                  {t('screens.liveTvPage.nextTimeTitle', {
                     time: liveClockTime(upNext.startsAt),
                     title: upNext.title,
                   })}
@@ -218,8 +218,8 @@ const OneChannel = ({
         isChosen={channel.isFavourite}
         label={
           channel.isFavourite
-            ? say('screens.liveTvPage.stopKeepingName', { name })
-            : say('screens.liveTvPage.keepName', { name })
+            ? t('screens.liveTvPage.stopKeepingName', { name })
+            : t('screens.liveTvPage.keepName', { name })
         }
         onPress={() => {
           onToggleFavourite(channel);

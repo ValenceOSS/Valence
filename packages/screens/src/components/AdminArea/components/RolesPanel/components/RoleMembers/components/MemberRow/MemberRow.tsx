@@ -2,7 +2,7 @@ import { accountHandleOf } from '@ValenceClient/accounts/accountHandleOf';
 import { Switch } from '@ValenceUI/Switch';
 import { HouseholdFace } from '@ValenceScreens/components/HouseholdFace/HouseholdFace';
 import type { MemberRowProps } from './MemberRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One account in a role's members: its face, name and handle, every role it holds, and a switch giving or taking the role, shut where the account is at or above the
@@ -33,9 +33,9 @@ const MemberRow = ({ account, isHeld, heldRoles, isLocked, onToggle }: MemberRow
         <span className="truncate text-sm font-medium text-text">{account.name}</span>
         <span className="truncate text-xs text-text-muted">
           {isLocked
-            ? say('common.handleAndNote', {
+            ? t('common.handleAndNote', {
                 handle: accountHandleOf(account),
-                note: say('screens.adminArea.rolesPanel.aboveYourRole'),
+                note: t('screens.adminArea.rolesPanel.aboveYourRole'),
               })
             : accountHandleOf(account)}
         </span>
@@ -60,7 +60,7 @@ const MemberRow = ({ account, isHeld, heldRoles, isLocked, onToggle }: MemberRow
       </span>
 
       <Switch
-        label={say('screens.rolesPanel.roleMembers.whetherNameHoldsThisRole', {
+        label={t('screens.rolesPanel.roleMembers.whetherNameHoldsThisRole', {
           name: account.name,
         })}
         isLabelHidden

@@ -1,6 +1,6 @@
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import type { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks the server to change something and reads what it answers, or why it refused.
@@ -26,7 +26,7 @@ const sendSayingWhy = async <Answer>(
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = await response.json().catch(() => null);
@@ -41,7 +41,7 @@ const sendSayingWhy = async <Answer>(
   return {
     problem: refused.success
       ? refused.data.error
-      : say('client.admin.fetchCorrections.thatCouldNotBeChanged'),
+      : t('client.admin.fetchCorrections.thatCouldNotBeChanged'),
   };
 };
 

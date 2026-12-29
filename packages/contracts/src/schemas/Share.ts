@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SHARE_KINDS = ['item', 'series', 'book'] as const;
 
@@ -55,7 +55,7 @@ const NewShareSchema = z
         : asked.kind === 'series'
           ? asked.seriesId !== undefined
           : asked.bookId !== undefined,
-    { message: say('contracts.schemas.share.aShareNamesAnItemA') },
+    { message: t('contracts.schemas.share.aShareNamesAnItemA') },
   );
 
 const CreatedShareSchema = ShareSchema.extend({ token: z.string().min(1) });
@@ -140,9 +140,9 @@ const howShareEnded = (standing: ShareStanding, now: Date): ShareEnding | null =
 };
 
 const SHARE_ENDING_SAID: Record<ShareEnding, string> = {
-  withdrawn: say('contracts.schemas.share.thisLinkWasWithdrawn'),
-  expired: say('contracts.schemas.share.thisLinkHasExpired'),
-  spent: say('contracts.schemas.share.thisLinkHasBeenUsedUp'),
+  withdrawn: t('contracts.schemas.share.thisLinkWasWithdrawn'),
+  expired: t('contracts.schemas.share.thisLinkHasExpired'),
+  spent: t('contracts.schemas.share.thisLinkHasBeenUsedUp'),
 };
 
 /**

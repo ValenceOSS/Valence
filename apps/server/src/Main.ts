@@ -138,11 +138,11 @@ import { PRE_ROLL_DEFAULTS } from '@ValenceContracts/schemas/PreRollSettings';
 import { databaseConnectionOf } from '@ValenceDatabase/databaseConnectionOf';
 import { checkDialect } from '@ValenceDatabase/checkDialect';
 import { followUpReading } from '@ValenceServer/library/followUpReading';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { sayingCount } from '@ValenceI18n/sayingCount';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
-import { SaidError } from '@ValenceI18n/SaidError';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { MessageError } from '@ValenceI18n/MessageError';
+import { t } from '@ValenceI18n/t';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
@@ -747,7 +747,6 @@ import { PRE_TRANSCODING_DEFAULTS } from '@ValenceContracts/schemas/PreTranscodi
 import { keepingProfile } from '@ValenceServer/downloads/keepingProfile';
 import { watchADownload } from '@ValenceServer/downloads/watchADownload';
 import { readCertificatesAgain } from '@ValenceServer/library/readCertificatesAgain';
-import { say } from '@ValenceI18n/say';
 import { stopPlayingOn } from '@ValenceServer/presence/stopPlayingOn';
 import { localTime } from '@ValenceServer/statistics/localTime';
 import { createDatabaseScreenTimeStore } from '@ValenceServer/screenTime/createDatabaseScreenTimeStore';
@@ -1032,7 +1031,7 @@ const auth = createAuth({
 
     void events.publish({
       event: 'account.created',
-      data: { accountId: userId, name: made?.name ?? say('common.somebody') },
+      data: { accountId: userId, name: made?.name ?? t('common.somebody') },
     });
   },
   onUserChanged: () => {
@@ -1364,7 +1363,7 @@ const describeViewing = async (viewing: PresenceViewing): Promise<ViewingData | 
       year: item.year ?? null,
       posterUrl: await libraryService.readArtworkUrl(viewing.mediaId, 'poster'),
       libraryId: item.libraryId,
-      libraryName: shelf?.name ?? say('common.aLibrary'),
+      libraryName: shelf?.name ?? t('common.aLibrary'),
       overview: item.metadata.overview ?? null,
       durationSeconds: item.durationSeconds,
       genres: item.metadata.genres ?? [],
@@ -1416,7 +1415,7 @@ const describeListening = async ({
       year: null,
       posterUrl: null,
       libraryId: track.libraryId,
-      libraryName: shelf?.name ?? say('common.aLibrary'),
+      libraryName: shelf?.name ?? t('common.aLibrary'),
       overview: null,
       durationSeconds: track.durationSeconds,
       genres: [],
@@ -1822,7 +1821,7 @@ const streamedFilms = createDatabaseStreamedFilms(db);
  */
 const startedPlugins = (): PluginService => {
   if (running.plugins === null) {
-    throw new SaidError(saying('server.main.pluginsHaveNotStartedYet'));
+    throw new MessageError(toMessage('server.main.pluginsHaveNotStartedYet'));
   }
 
   return running.plugins;
@@ -2044,7 +2043,7 @@ const lookUpMusic = async (libraryId: string, jobId: string, isAgain: boolean): 
     onProgress: (done, total) => {
       jobs.reportProgress(
         jobId,
-        saying('server.main.doneOfTotalLookedUp', {
+        toMessage('server.main.doneOfTotalLookedUp', {
           done: done.toString(),
           total: total.toString(),
         }),
@@ -2097,7 +2096,7 @@ const describeBookListening = async ({
       year: heard.year,
       posterUrl: heard.posterUrl ?? null,
       libraryId: heard.libraryId,
-      libraryName: shelf?.name ?? say('common.aLibrary'),
+      libraryName: shelf?.name ?? t('common.aLibrary'),
       overview: heard.overview,
       durationSeconds: report.durationSeconds,
       genres: heard.genres ?? [],
@@ -2762,7 +2761,7 @@ const runDetectSegments = async (
       log.warn('scanner', `segments: ${provider}: ${reason.message}`);
     },
     onProgress: (processed, total) => {
-      jobs.reportProgress(jobId, saying('server.jobs.phase.segments'), processed, total);
+      jobs.reportProgress(jobId, toMessage('server.jobs.phase.segments'), processed, total);
     },
     isCancelled: () => jobs.isCancelled(jobId),
   });
@@ -2815,7 +2814,7 @@ const linkService = createLinkService({
   store: linkStore,
   settings: linkSettingsOf(settings),
   address: env.BETTER_AUTH_URL,
-  defaultName: say('common.valence'),
+  defaultName: t('common.valence'),
   peers: linkPeers,
 });
 
@@ -3263,7 +3262,7 @@ const transcoderWatch = createReachabilityWatch({
     void events.publish({
       event: 'transcoder.unreachable',
       data: {
-        reason: say('server.main.transcoderDidNotAnswer', {
+        reason: t('server.main.transcoderDidNotAnswer', {
           address: env.TRANSCODER_URL,
         }),
       },
@@ -3584,7 +3583,7 @@ const announceFinishedJob = (finished: FinishedJob): void => {
 };
 
 const interrupted = await jobHistory.interruptRunning(
-  saying('server.main.theServerRestartedWhileThisWas'),
+  toMessage('server.main.theServerRestartedWhileThisWas'),
 );
 
 if (interrupted > 0) {
@@ -3680,7 +3679,7 @@ const jobs = createJobQueue({
             onScanned: async (result) => {
               jobs.reportProgress(
                 jobId,
-                saying('server.main.addedAddedUpdatedUpdatedRemovedRemoved', {
+                toMessage('server.main.addedAddedUpdatedUpdatedRemovedRemoved', {
                   added: result.added.toString(),
                   updated: result.updated.toString(),
                   removed: result.removed.toString(),
@@ -3689,7 +3688,7 @@ const jobs = createJobQueue({
                 1,
               );
 
-              const libraryName = scanned?.name ?? say('common.aLibrary');
+              const libraryName = scanned?.name ?? t('common.aLibrary');
               const arrived = await sayWhatAScanChanged(
                 libraryId,
                 { name: libraryName, kind: scanned?.kind ?? 'movies' },
@@ -3748,7 +3747,12 @@ const jobs = createJobQueue({
           const { request } = filed;
 
           if (request === null) {
-            jobs.reportProgress(jobId, sayingCount('server.jobs.phase.added', result.added), 1, 1);
+            jobs.reportProgress(
+              jobId,
+              toMessage('server.jobs.phase.added', { count: result.added }),
+              1,
+              1,
+            );
             await matchArrivedRequests();
 
             return;
@@ -3779,7 +3783,9 @@ const jobs = createJobQueue({
 
           jobs.reportProgress(
             jobId,
-            mediaId === null ? saying('server.main.notFound') : saying('server.jobs.phase.found'),
+            mediaId === null
+              ? toMessage('server.main.notFound')
+              : toMessage('server.jobs.phase.found'),
             1,
             1,
           );
@@ -3807,12 +3813,12 @@ const jobs = createJobQueue({
       },
       [CHECK_EDITED_METADATA_JOB]: async (jobId) => {
         const asked = await titleMetadataService.noteCatalogueChanges((done, total) => {
-          jobs.reportProgress(jobId, saying('server.main.askingTheCatalogue'), done, total);
+          jobs.reportProgress(jobId, toMessage('server.main.askingTheCatalogue'), done, total);
         });
 
         jobs.reportProgress(
           jobId,
-          sayingCount('server.main.editedTitlesChecked', asked),
+          toMessage('server.main.editedTitlesChecked', { count: asked }),
           asked,
           asked,
         );
@@ -3828,7 +3834,7 @@ const jobs = createJobQueue({
         for (const one of waiting) {
           jobs.reportProgress(
             jobId,
-            saying('server.main.askingTheCatalogue'),
+            toMessage('server.main.askingTheCatalogue'),
             done,
             waiting.length,
           );
@@ -3852,7 +3858,12 @@ const jobs = createJobQueue({
           done += 1;
         }
 
-        jobs.reportProgress(jobId, sayingCount('server.main.animeLookedUp', lookedUp), done, done);
+        jobs.reportProgress(
+          jobId,
+          toMessage('server.main.animeLookedUp', { count: lookedUp }),
+          done,
+          done,
+        );
       },
       [READ_LIKENESS_JOB]: async (jobId) => {
         let read = 0;
@@ -3866,7 +3877,7 @@ const jobs = createJobQueue({
                   (await catalogueProvider.readLikeness?.(title.catalogueId, title.kind)) ?? null,
               ),
             onProgress: (done, total) => {
-              jobs.reportProgress(jobId, saying('server.main.askingTheCatalogue'), done, total);
+              jobs.reportProgress(jobId, toMessage('server.main.askingTheCatalogue'), done, total);
             },
             isCancelled: () => jobs.isCancelled(jobId),
             now: () => new Date(),
@@ -3881,7 +3892,12 @@ const jobs = createJobQueue({
             );
           }
 
-          jobs.reportProgress(jobId, sayingCount('server.main.titlesRead', read), read, read);
+          jobs.reportProgress(
+            jobId,
+            toMessage('server.main.titlesRead', { count: read }),
+            read,
+            read,
+          );
         } finally {
           likenessService.forget();
         }
@@ -3939,7 +3955,7 @@ const jobs = createJobQueue({
             log.warn('scanner', `keyframes ahead: passed over ${path}: ${failure.message}`);
           },
           onProgress: (done, total) => {
-            jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), done, total);
+            jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), done, total);
           },
           isCancelled: () => jobs.isCancelled(jobId),
         });
@@ -3962,7 +3978,7 @@ const jobs = createJobQueue({
           onProgress: (done, total) => {
             jobs.reportProgress(
               jobId,
-              saying('server.main.doneOfTotalSongsMeasured', {
+              toMessage('server.main.doneOfTotalSongsMeasured', {
                 done: done.toString(),
                 total: total.toString(),
               }),
@@ -4003,7 +4019,7 @@ const jobs = createJobQueue({
         for (const request of followed.value) {
           jobs.reportProgress(
             jobId,
-            saying('server.main.askingTheCatalogue'),
+            toMessage('server.main.askingTheCatalogue'),
             done,
             followed.value.length,
           );
@@ -4041,7 +4057,7 @@ const jobs = createJobQueue({
 
         jobs.reportProgress(
           jobId,
-          saying('server.main.doneBroughtUpToDate', { done: done.toString() }),
+          toMessage('server.main.doneBroughtUpToDate', { done: done.toString() }),
           done,
           done,
         );
@@ -4160,12 +4176,12 @@ const jobs = createJobQueue({
               .recordIssue({
                 jobRunId: jobId,
                 path: url,
-                reason: saying('error.image.thatArtworkCouldNotBeRead'),
+                reason: toMessage('error.image.thatArtworkCouldNotBeRead'),
               })
               .catch(() => {});
           },
           onProgress: (processed, total) => {
-            jobs.reportProgress(jobId, saying('server.jobs.phase.artwork'), processed, total);
+            jobs.reportProgress(jobId, toMessage('server.jobs.phase.artwork'), processed, total);
           },
         });
 
@@ -4178,7 +4194,7 @@ const jobs = createJobQueue({
         const read = await musicServices.editors?.renew({
           isCancelled: () => jobs.isCancelled(jobId),
           onProgress: (done, total) => {
-            jobs.reportProgress(jobId, saying('server.jobs.phase.playlists'), done, total);
+            jobs.reportProgress(jobId, toMessage('server.jobs.phase.playlists'), done, total);
           },
         });
 
@@ -4216,7 +4232,7 @@ const jobs = createJobQueue({
         const read = await musicServices.editors?.renew({
           isCancelled: () => jobs.isCancelled(jobId),
           onProgress: (done, total) => {
-            jobs.reportProgress(jobId, saying('server.jobs.phase.covers'), done, total);
+            jobs.reportProgress(jobId, toMessage('server.jobs.phase.covers'), done, total);
           },
         });
 
@@ -4294,7 +4310,7 @@ const jobs = createJobQueue({
             void jobHistory.recordIssue({ jobRunId: jobId, path, reason }).catch(() => {});
           },
           onProgress: (phase, processed, total) => {
-            jobs.reportProgress(jobId, saying(`server.jobs.phase.${phase}`), processed, total);
+            jobs.reportProgress(jobId, toMessage(`server.jobs.phase.${phase}`), processed, total);
           },
         });
 
@@ -4328,7 +4344,7 @@ const jobs = createJobQueue({
             void jobHistory.recordIssue({ jobRunId: jobId, path, reason }).catch(() => {});
           },
           onProgress: (processed, total) => {
-            jobs.reportProgress(jobId, saying('server.jobs.phase.books'), processed, total);
+            jobs.reportProgress(jobId, toMessage('server.jobs.phase.books'), processed, total);
           },
         });
 
@@ -4341,7 +4357,7 @@ const jobs = createJobQueue({
       [REENCODE_JOB]: async (jobId) => {
         const finished = await reencodeService.work(
           (processed, total) => {
-            jobs.reportProgress(jobId, saying('server.jobs.phase.encoding'), processed, total);
+            jobs.reportProgress(jobId, toMessage('server.jobs.phase.encoding'), processed, total);
           },
           () => jobs.isCancelled(jobId),
         );
@@ -4352,24 +4368,34 @@ const jobs = createJobQueue({
       },
       [FETCH_SUBTITLES_JOB]: async (jobId) => {
         const fetched = await subtitleSweep.run((done, total) => {
-          jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', done), done, total);
+          jobs.reportProgress(
+            jobId,
+            toMessage('server.jobs.phase.checked', { count: done }),
+            done,
+            total,
+          );
         });
 
         jobs.reportProgress(
           jobId,
-          sayingCount('server.jobs.phase.subtitlesFetched', fetched),
+          toMessage('server.jobs.phase.subtitlesFetched', { count: fetched }),
           1,
           1,
         );
       },
       [WRITE_SUBTITLES_JOB]: async (jobId) => {
         const started = await subtitleWritingSweep.run((done, total) => {
-          jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', done), done, total);
+          jobs.reportProgress(
+            jobId,
+            toMessage('server.jobs.phase.checked', { count: done }),
+            done,
+            total,
+          );
         });
 
         jobs.reportProgress(
           jobId,
-          sayingCount('server.jobs.phase.subtitlesBeingWritten', started),
+          toMessage('server.jobs.phase.subtitlesBeingWritten', { count: started }),
           1,
           1,
         );
@@ -4379,7 +4405,12 @@ const jobs = createJobQueue({
           isCancelled: () => jobs.isCancelled(jobId),
           untilResumed: () => jobs.untilResumed(jobId),
           onProgress: (done, total) => {
-            jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', done), done, total);
+            jobs.reportProgress(
+              jobId,
+              toMessage('server.jobs.phase.checked', { count: done }),
+              done,
+              total,
+            );
           },
         });
 
@@ -4391,7 +4422,7 @@ const jobs = createJobQueue({
       [PRE_TRANSCODE_JOB]: async (jobId) => {
         const ticked = await preTranscodingService.tick();
 
-        jobs.reportProgress(jobId, saying(PRE_TRANSCODE_PHASES[ticked.kind]), 1, 1);
+        jobs.reportProgress(jobId, toMessage(PRE_TRANSCODE_PHASES[ticked.kind]), 1, 1);
       },
       [CLEANUP_ARTEFACT_CACHE_JOB]: async () => {
         const swept = await sweepArtefactCache({
@@ -4508,7 +4539,13 @@ const jobs = createJobQueue({
         await watchADownload({
           find: () => downloadService.find(parsed.data.downloadId),
           report: (percent, item) => {
-            jobs.reportProgress(jobId, saying('server.jobs.phase.preparing'), percent, 100, item);
+            jobs.reportProgress(
+              jobId,
+              toMessage('server.jobs.phase.preparing'),
+              percent,
+              100,
+              item,
+            );
           },
           isCancelled: () => jobs.isCancelled(jobId),
         });
@@ -4537,14 +4574,14 @@ const jobs = createJobQueue({
             );
           },
           onProgress: (phase, processed, total) => {
-            jobs.reportProgress(jobId, saying(`server.jobs.phase.${phase}`), processed, total);
+            jobs.reportProgress(jobId, toMessage(`server.jobs.phase.${phase}`), processed, total);
           },
         });
 
         log.info('server', `session cleanup: removed ${removed.toString()} row(s)`);
       },
       [CHECK_CATALOGUE_CONNECTIVITY_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
 
         const reachable = await checkCatalogueConnectivity({
           readApiKey: async () => (await settings.read()).catalogueApiKey,
@@ -4553,8 +4590,8 @@ const jobs = createJobQueue({
         jobs.reportProgress(
           jobId,
           reachable
-            ? saying('server.jobs.phase.reachable')
-            : saying('server.jobs.phase.unreachable'),
+            ? toMessage('server.jobs.phase.reachable')
+            : toMessage('server.jobs.phase.unreachable'),
           1,
           1,
         );
@@ -4563,47 +4600,47 @@ const jobs = createJobQueue({
         catalogueWatch.record(reachable);
       },
       [SYNC_LINKED_CATALOGUES_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
 
         const outcomes = await catalogueSync.syncAll();
 
         await tellOfLinkedArrivals();
 
-        jobs.reportProgress(jobId, saying('server.jobs.phase.checking'), 1, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 1, 1);
         log.info(
           'jobs',
           `linking: read ${outcomes.reduce((sum, one) => sum + one.kept, 0).toString()} shared titles from ${outcomes.length.toString()} linked servers`,
         );
       },
       [REFRESH_LIVE_TV_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
 
         const read = await liveTvService.refreshAll();
 
-        jobs.reportProgress(jobId, saying('server.jobs.phase.checking'), 1, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 1, 1);
         log.info('jobs', `live tv: read ${read.toString()} sources again`);
       },
       [CHECK_LIVE_CHANNELS_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
 
         const counts = await liveTvService.checkAll();
 
-        jobs.reportProgress(jobId, saying('server.jobs.phase.checking'), 1, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 1, 1);
         log.info(
           'jobs',
           `live tv: ${counts.onAir.toString()} channels on air, ${counts.offAir.toString()} off air, ${counts.refused.toString()} refused, ${(counts.gone + counts.unreachable + counts.notAStream).toString()} not working`,
         );
       },
       [CHECK_TRANSCODER_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
 
         const reachable = await transcoder.isReachable();
 
         jobs.reportProgress(
           jobId,
           reachable
-            ? saying('server.jobs.phase.reachable')
-            : saying('server.jobs.phase.unreachable'),
+            ? toMessage('server.jobs.phase.reachable')
+            : toMessage('server.jobs.phase.unreachable'),
           1,
           1,
         );
@@ -4615,21 +4652,21 @@ const jobs = createJobQueue({
           return;
         }
 
-        jobs.reportProgress(jobId, saying('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
 
         const reachable = await requests.check();
 
         jobs.reportProgress(
           jobId,
           reachable
-            ? saying('server.jobs.phase.reachable')
-            : saying('server.jobs.phase.unreachable'),
+            ? toMessage('server.jobs.phase.reachable')
+            : toMessage('server.jobs.phase.unreachable'),
           1,
           1,
         );
       },
       [TAKE_BACKUP_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
 
         const taken = await backupService.take('onSchedule');
 
@@ -4640,17 +4677,17 @@ const jobs = createJobQueue({
         }
 
         log.info('server', `backups: took ${taken.name}`);
-        jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 1, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 1, 1);
       },
       [SEND_TELEMETRY_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
 
         await telemetry.send();
 
-        jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 1, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 1, 1);
       },
       [CHECK_DISK_SPACE_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
 
         const reading = MonitorDisksSchema.safeParse(await transcoder.readMonitor());
 
@@ -4666,10 +4703,15 @@ const jobs = createJobQueue({
 
         diskWatch.record(mounts, findDisksUnderPressure(paths, disks));
 
-        jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', mounts.length), 1, 1);
+        jobs.reportProgress(
+          jobId,
+          toMessage('server.jobs.phase.checked', { count: mounts.length }),
+          1,
+          1,
+        );
       },
       [CHECK_FOLLOWED_SERIES_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
 
         const told = await checkFollowedSeries({
           store: audiobookPreferences,
@@ -4678,14 +4720,14 @@ const jobs = createJobQueue({
             await events.publish({ event: 'audiobooks.seriesNews', data: news });
           },
           onEach: (done, of) => {
-            jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), done, of);
+            jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), done, of);
           },
         });
 
-        jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', told), 1, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checked', { count: told }), 1, 1);
       },
       [SEND_MEDIA_DIGEST_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
 
         const now = new Date();
         const { since, announce } = readDigestWindow(
@@ -4727,7 +4769,12 @@ const jobs = createJobQueue({
             ),
           );
 
-        jobs.reportProgress(jobId, sayingCount('server.jobs.phase.arrived', arrived.length), 1, 1);
+        jobs.reportProgress(
+          jobId,
+          toMessage('server.jobs.phase.arrived', { count: arrived.length }),
+          1,
+          1,
+        );
 
         if (arrived.length === 0) {
           return;
@@ -5019,7 +5066,7 @@ const remember = (held: Map<string, ScannedItem[]>, libraryId: string, items: Sc
 
 const SCAN_GIVES_UP_AFTER_MILLISECONDS = 600_000;
 
-const LONE_SCAN = say('server.main.aScanOnItsOwn');
+const LONE_SCAN = t('server.main.aScanOnItsOwn');
 
 const scanRuns = collectScanRuns({
   givesUpAfterMilliseconds: SCAN_GIVES_UP_AFTER_MILLISECONDS,
@@ -5258,7 +5305,7 @@ const settleDeletion = async (libraryId: string, removed: number): Promise<void>
 
   await sayWhatAScanChanged(
     libraryId,
-    { name: scanned?.name ?? say('common.aLibrary'), kind: scanned?.kind ?? 'movies' },
+    { name: scanned?.name ?? t('common.aLibrary'), kind: scanned?.kind ?? 'movies' },
     { added: 0, updated: 0, removed, failed: 0 },
   );
   await matchDepartedRequests();
@@ -6376,15 +6423,18 @@ const tellOfLinkedArrivals = async (): Promise<void> => {
     if (told === undefined && dropsRequestsElsewhere) {
       await requestsClient.refuseRequest(
         request.id,
-        say('server.main.nameHasItAlready', { name: found.fromServer }),
+        t('server.main.nameHasItAlready', { name: found.fromServer }),
       );
     }
 
     await notifyHousehold({
       store: notifications,
       event: 'requests.available',
-      title: saying('server.main.titleIsOnName', { title: request.title, name: found.fromServer }),
-      body: saying('server.main.youAskedForTitleNameHasIt', {
+      title: toMessage('server.main.titleIsOnName', {
+        title: request.title,
+        name: found.fromServer,
+      }),
+      body: toMessage('server.main.youAskedForTitleNameHasIt', {
         title: request.title,
         name: found.fromServer,
       }),
@@ -6461,11 +6511,11 @@ const tellOfArrival = async (
   const told = new Set(keptBelow.map((asker) => asker.id));
   const vapid = await readPushKeys();
   const picture = await pictureOfArrival(filed.kind, mediaId);
-  const tell = (only: string[], body: Said, askers: readonly Requester[]) =>
+  const tell = (only: string[], body: Message, askers: readonly Requester[]) =>
     notifyHousehold({
       store: notifications,
       event: 'requests.available',
-      title: saying('server.main.titleIsReady', { title: filed.title }),
+      title: toMessage('server.main.titleIsReady', { title: filed.title }),
       body,
       link: LINKS_TO_ARRIVALS[filed.kind](mediaId),
       picture,
@@ -6489,14 +6539,14 @@ const tellOfArrival = async (
     askersOf(filed)
       .map((asker) => asker.id)
       .filter((id) => !told.has(id)),
-    saying('server.main.titleWhichYouAskedForIs', { title: filed.title }),
+    toMessage('server.main.titleWhichYouAskedForIs', { title: filed.title }),
     askersOf(filed),
   );
 
   for (const asker of keptBelow) {
     await tell(
       [asker.id],
-      saying('server.main.titleIsReadyInProfile', {
+      toMessage('server.main.titleIsReadyInProfile', {
         title: filed.title,
         current: filed.profileName ?? '',
         asked: asker.profileName ?? '',
@@ -6529,8 +6579,8 @@ const tellOfVersion = async (
   await notifyHousehold({
     store: notifications,
     event: 'requests.available',
-    title: saying('server.main.titleIsReady', { title: filed.title }),
-    body: saying('server.main.titleIsNowAlsoInProfile', { title: filed.title, profile }),
+    title: toMessage('server.main.titleIsReady', { title: filed.title }),
+    body: toMessage('server.main.titleIsNowAlsoInProfile', { title: filed.title, profile }),
     link: LINKS_TO_ARRIVALS[filed.kind](mediaId),
     vapid: await readPushKeys(),
     phones,
@@ -6575,7 +6625,7 @@ const findMediaPath = async (mediaId: string): Promise<string | null> => {
  * @param path - The file the problem was in.
  * @param reason - What went wrong.
  */
-const reportSubtitleProblem = (path: string, reason: Said): void => {
+const reportSubtitleProblem = (path: string, reason: Message): void => {
   log.warn('scanner', `subtitles: ${path}: ${reason.message}`);
 };
 
@@ -6984,8 +7034,8 @@ followTheDownloads({
       await notifyHousehold({
         store: notifications,
         event: 'downloads.ready',
-        title: saying('server.main.titleIsReadyToKeep', { title: download.title }),
-        body: saying('server.main.titleHasBeenPreparedAndThe', { title: download.title }),
+        title: toMessage('server.main.titleIsReadyToKeep', { title: download.title }),
+        body: toMessage('server.main.titleHasBeenPreparedAndThe', { title: download.title }),
         link: null,
         vapid: await readPushKeys(),
         phones,
@@ -7148,7 +7198,7 @@ const startPlugins = (
   };
   const tellFromPlugins = async (
     to: { accountId: string; profileId: string },
-    note: { title: Said; body: Said; link: string | null },
+    note: { title: Message; body: Message; link: string | null },
   ) => {
     await notifyHousehold({
       store: notifications,
@@ -7204,8 +7254,8 @@ const startPlugins = (
       playlists: musicServices.playlists,
       notify: (to, note) =>
         tellFromPlugins(to, {
-          title: sayVerbatim(note.title),
-          body: sayVerbatim(note.body),
+          title: verbatimMessage(note.title),
+          body: verbatimMessage(note.body),
           link: null,
         }),
       requests,
@@ -7220,7 +7270,7 @@ const startPlugins = (
             key === null ? undefined : `${job.pluginId}:${key}`,
           ),
         progress: (jobId, pluginName, processed, total) => {
-          jobs.reportProgress(jobId, sayVerbatim(pluginName), processed, total);
+          jobs.reportProgress(jobId, verbatimMessage(pluginName), processed, total);
         },
       },
     }),
@@ -7245,8 +7295,8 @@ const startPlugins = (
         await tellFromPlugins(
           { accountId: profile.accountId, profileId: profile.id },
           {
-            title: saying('server.main.nameIsNoLongerConnected', { name: lapse.provider }),
-            body: saying('server.main.pluginCanNoLongerUseYourNameConnection', {
+            title: toMessage('server.main.nameIsNoLongerConnected', { name: lapse.provider }),
+            body: toMessage('server.main.pluginCanNoLongerUseYourNameConnection', {
               name: lapse.provider,
               plugin: lapse.plugin,
             }),
@@ -7435,7 +7485,7 @@ const streamService = createStreamService({
   },
   probeRemote: (key) =>
     mediaService.probeRemote === undefined
-      ? Promise.reject(new SaidError(saying('server.main.thisMediaServiceCannotPlayRemote')))
+      ? Promise.reject(new MessageError(toMessage('server.main.thisMediaServiceCannotPlayRemote')))
       : mediaService.probeRemote(key),
   probeVersion: async () => (await mediaService.capabilities()).probeVersion,
   describeFilm: (title) =>
@@ -7570,7 +7620,7 @@ const screenTimeClock = createScreenTimeClock({
     if (!isOwnPlayer && activity.kind === 'video') {
       presence.stop(
         activity.clientId,
-        say(
+        t(
           why === 'bedtime'
             ? 'error.playback.itIsBedtime'
             : 'error.playback.screenTimeIsUpForToday',
@@ -7635,7 +7685,7 @@ const countScreenTime = (): void => {
 countScreenTime();
 
 const app = createApp({
-  stringsFolder: fileURLToPath(new URL('../../../packages/i18n', import.meta.url)),
+  stringsFolder: fileURLToPath(new URL('../../../packages/i18n/src/locales', import.meta.url)),
   serverFolders,
   callerOf,
   imports: importService,
@@ -7810,8 +7860,8 @@ const app = createApp({
       store: notifications,
       event: 'sharing.withdrawn',
       ...(profileId === null ? {} : { profilesOf: new Map([[accountId, [profileId]]]) }),
-      title: saying('server.main.aLinkYouHandedOutWas'),
-      body: saying('server.main.byNameWithdrewYourLinkToTitle', { byName, title }),
+      title: toMessage('server.main.aLinkYouHandedOutWas'),
+      body: toMessage('server.main.byNameWithdrewYourLinkToTitle', { byName, title }),
       link: null,
       vapid: await readPushKeys(),
       phones,
@@ -8266,9 +8316,10 @@ const app = createApp({
         await notifyHousehold({
           store: notifications,
           event: 'requests.albumsFound',
-          title: saying('server.main.albumsForNameAreReadyToRequest', { name: playlist.name }),
-          body: sayingCount('server.main.count.foundAlbumsOfAll', tally.albums, {
+          title: toMessage('server.main.albumsForNameAreReadyToRequest', { name: playlist.name }),
+          body: toMessage('server.main.count.foundAlbumsOfAll', {
             found: tally.found,
+            count: tally.albums,
           }),
           link: `/audio?listen=playlist:${playlist.id}:request`,
           vapid: await readPushKeys(),
@@ -8502,16 +8553,16 @@ const tellOfBeingAskedAlong = async (serverId: string, ask: AskedAlong): Promise
       .from(mediaItem)
       .where(eq(mediaItem.id, mediaId))
       .limit(1);
-    const byName = say('common.nameFromServer', { name: ask.byName, server: server.name });
+    const byName = t('common.nameFromServer', { name: ask.byName, server: server.name });
 
     await notifyHousehold({
       store: notifications,
       event: 'party.invited',
-      title: saying('server.parties.invite.watchTitle', { name: byName }),
+      title: toMessage('server.parties.invite.watchTitle', { name: byName }),
       body:
         found === undefined
-          ? saying('server.parties.invite.watching')
-          : saying('server.parties.invite.watchingTitle', { title: found.title }),
+          ? toMessage('server.parties.invite.watching')
+          : toMessage('server.parties.invite.watchingTitle', { title: found.title }),
       link: `/watch/${mediaId}?party=${encodeURIComponent(`${LINKED_PARTY}${serverId}~${ask.partyId}`)}`,
       vapid: await readPushKeys(),
       phones,
@@ -8605,14 +8656,16 @@ const askSomebodyToTheParty = async (
   await notifyHousehold({
     store: notifications,
     event: 'party.invited',
-    title: saying(
+    title: toMessage(
       isListening ? 'server.parties.invite.listenTitle' : 'server.parties.invite.watchTitle',
       { name: byName },
     ),
     body:
       found === undefined
-        ? saying(isListening ? 'server.parties.invite.listening' : 'server.parties.invite.watching')
-        : saying(
+        ? toMessage(
+            isListening ? 'server.parties.invite.listening' : 'server.parties.invite.watching',
+          )
+        : toMessage(
             isListening
               ? 'server.parties.invite.listeningTo'
               : 'server.parties.invite.watchingTitle',
@@ -8867,7 +8920,7 @@ if (requestsClient !== null) {
       running.plugins === null
         ? Promise.resolve({
             ok: false,
-            problem: saying('server.service.contributionCalls.namePluginIsOffOrGone', {
+            problem: toMessage('server.service.contributionCalls.namePluginIsOffOrGone', {
               name: call.pluginId,
             }),
           })

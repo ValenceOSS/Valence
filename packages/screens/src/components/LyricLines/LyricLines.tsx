@@ -7,15 +7,15 @@ import { lyricStanding } from '@ValenceClient/music/lyricStanding';
 import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
 import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import type { LyricLinesProps } from './LyricLines.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SCROLLING_KEYS: ReadonlySet<string> = new Set([
   'ArrowUp',
   'ArrowDown',
   'PageUp',
   'PageDown',
-  say('common.home'),
-  say('screens.lyricLines.end'),
+  t('common.home'),
+  t('screens.lyricLines.end'),
   ' ',
 ]);
 
@@ -201,7 +201,7 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
               setIsDetached(false);
             }}
           >
-            {say('screens.lyricLines.sync')}
+            {t('screens.lyricLines.sync')}
           </Button>
         </div>
       ) : null}

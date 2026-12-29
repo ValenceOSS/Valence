@@ -8,7 +8,7 @@ import { PartsField } from '@ValenceUI/PartsField';
 import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
 import { PARTS_FIELD_END } from '@ValenceUI/tokens/PARTS_FIELD_END';
 import type { TimeFieldProps } from './TimeField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WHOLE = /^\d{1,2}$/u;
 
@@ -136,7 +136,7 @@ const TimeField = ({
         label={label}
         parts={[
           {
-            label: say('common.fieldHours', { field: label }),
+            label: t('common.fieldHours', { field: label }),
             value: typed.hours,
             onValueChange: (hours) => {
               setTyped({ ...typed, hours });
@@ -145,7 +145,7 @@ const TimeField = ({
             after: ':',
           },
           {
-            label: say('common.fieldMinutes', { field: label }),
+            label: t('common.fieldMinutes', { field: label }),
             value: typed.minutes,
             onValueChange: (minutes) => {
               setTyped({ ...typed, minutes });
@@ -163,7 +163,7 @@ const TimeField = ({
                 <Button
                   variant="ghost"
                   size="xs"
-                  label={say('common.fieldHalfOfDay', { field: label })}
+                  label={t('common.fieldHalfOfDay', { field: label })}
                   hasTooltip={false}
                   disabled={!isTime}
                   className="text-[0.8125rem] text-text"
@@ -202,7 +202,7 @@ const TimeField = ({
 
       {hasMissed ? (
         <span role="alert" className={FIELD_TEXT.error}>
-          {say('common.thatIsNotATime')}
+          {t('common.thatIsNotATime')}
         </span>
       ) : null}
 

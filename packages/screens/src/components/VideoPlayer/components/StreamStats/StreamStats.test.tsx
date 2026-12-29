@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -22,7 +22,7 @@ vi.mock('@ValenceScreens/playback/readEngineSupport', () => ({
 
 const reason: Reason = {
   code: 'VideoCodecNotSupported',
-  detail: sayVerbatim('Client does not support hevc'),
+  detail: verbatimMessage('Client does not support hevc'),
 };
 
 const plan: PlaybackPlan = {
@@ -393,7 +393,7 @@ describe('StreamStats', () => {
         delivery: { kind: 'direct', url: '/api/playback/media-1/file' },
         mode: 'DirectPlay',
         plan,
-        warnings: [sayVerbatim('This server cannot tone map HDR to SDR.')],
+        warnings: [verbatimMessage('This server cannot tone map HDR to SDR.')],
         reuse: null,
         keptCopies: [],
       },

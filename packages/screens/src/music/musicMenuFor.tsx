@@ -16,7 +16,7 @@ import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import { playlistGroupFor } from './playlistGroupFor';
 import type { MyPlaylists } from '@ValenceClient/music/useMyPlaylists.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What can be done to an album, an artist, a playlist or somebody's liked songs from wherever it is
@@ -53,7 +53,7 @@ const musicMenuFor = (
       items: [
         {
           id: 'play',
-          label: say('common.play'),
+          label: t('common.play'),
           icon: PlayFilledIcon,
           onChoose: () => {
             withSongs(({ tracks, source, isOrdered }) => {
@@ -63,7 +63,7 @@ const musicMenuFor = (
         },
         {
           id: 'shuffle',
-          label: say('common.shuffle'),
+          label: t('common.shuffle'),
           icon: ShuffleIcon,
           onChoose: () => {
             withSongs(({ tracks, source }) => {
@@ -76,7 +76,7 @@ const musicMenuFor = (
         },
         {
           id: 'radio',
-          label: say('screens.musicMenuFor.goToRadio'),
+          label: t('screens.musicMenuFor.goToRadio'),
           icon: RadioIcon,
           onChoose: () => {
             withSongs(({ tracks }) => {
@@ -86,7 +86,7 @@ const musicMenuFor = (
         },
         {
           id: 'next',
-          label: say('common.playNext'),
+          label: t('common.playNext'),
           icon: SkipForwardFilledIcon,
           onChoose: () => {
             withSongs(({ tracks }) => {
@@ -96,7 +96,7 @@ const musicMenuFor = (
         },
         {
           id: 'queue',
-          label: say('common.addToQueue'),
+          label: t('common.addToQueue'),
           icon: ListPlusIcon,
           onChoose: () => {
             withSongs(({ tracks }) => {
@@ -120,7 +120,7 @@ const musicMenuFor = (
       items: [
         {
           id: 'open',
-          label: say('common.openName', { name }),
+          label: t('common.openName', { name }),
           icon: EyeIcon,
           onChoose: () => {
             open(view);

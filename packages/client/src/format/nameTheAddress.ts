@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LOOPBACK = /^(?:::1|(?:::ffff:)?127(?:\.\d{1,3}){3})$/i;
 
@@ -10,6 +10,6 @@ const LOOPBACK = /^(?:::1|(?:::ffff:)?127(?:\.\d{1,3}){3})$/i;
  * @returns What to show.
  */
 const nameTheAddress = (address: string): string =>
-  LOOPBACK.test(address) ? say('common.localhost') : address;
+  LOOPBACK.test(address) ? t('common.localhost') : address;
 
 export { nameTheAddress };

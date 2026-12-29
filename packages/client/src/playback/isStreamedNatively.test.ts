@@ -1,11 +1,11 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { isStreamedNatively } from '@ValenceClient/playback/isStreamedNatively';
 import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
 import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
 import type { PlaybackPlan, Reason } from '@ValenceContracts/schemas/PlaybackPlan';
 
-const reason: Reason = { code: 'ClientSupportsSource', detail: sayVerbatim('Supported') };
+const reason: Reason = { code: 'ClientSupportsSource', detail: verbatimMessage('Supported') };
 
 const FILM: Pick<MediaItem, 'id' | 'videoCodec' | 'audioStreams'> = {
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',

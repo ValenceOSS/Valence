@@ -4,7 +4,7 @@ import type {
   PresenceEntry,
   PresenceService,
 } from '@ValenceServer/presence/PresenceService';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type DeviceOwner = {
   accountId: string;
@@ -171,7 +171,7 @@ const createDeviceRegistry = <Report>({
         toClientId,
         event(
           from === undefined
-            ? say('server.devices.deviceRegistry.anotherDevice')
+            ? t('server.devices.deviceRegistry.anotherDevice')
             : pickerLabelOf(from),
         ),
       );

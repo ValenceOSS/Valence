@@ -5,7 +5,7 @@ import { AShelfRow } from '@ValenceMobile/components/AShelf/components/AShelfRow
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import type { AShelfProps } from './AShelf.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The key a card on a shelf is drawn under: the one it was given, or its place where it has none.
@@ -67,10 +67,10 @@ const AShelf = <Item,>(props: AShelfProps<Item>) => (
       {props.onSeeAll === undefined ? null : (
         <Button
           tone="quiet"
-          label={say('phone.aShelf.seeAllTitle', { title: props.title.toLowerCase() })}
+          label={t('phone.aShelf.seeAllTitle', { title: props.title.toLowerCase() })}
           onPress={props.onSeeAll}
         >
-          {say('common.seeAll')}
+          {t('common.seeAll')}
         </Button>
       )}
     </View>

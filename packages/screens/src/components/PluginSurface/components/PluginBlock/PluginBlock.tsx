@@ -18,7 +18,7 @@ import { PluginMedia } from '@ValenceScreens/components/PluginSurface/components
 import { PluginBlockList } from '@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList';
 import { PluginRow } from '@ValenceScreens/components/PluginSurface/components/PluginRow/PluginRow';
 import type { PluginBlockProps } from './PluginBlock.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TEXT_TONES = {
   default: 'text-text',
@@ -164,7 +164,7 @@ const PluginBlock = ({
     case 'progress':
       return (
         <Progress
-          label={block.label ?? say('common.progress')}
+          label={block.label ?? t('common.progress')}
           showLabel={block.label !== undefined}
           showValue
           value={Math.round(block.value * 100)}
@@ -184,7 +184,7 @@ const PluginBlock = ({
       return (
         <Link
           href={block.url}
-          newTabText={say('common.opensInANewTab')}
+          newTabText={t('common.opensInANewTab')}
           className="self-start text-sm"
         >
           {block.label}

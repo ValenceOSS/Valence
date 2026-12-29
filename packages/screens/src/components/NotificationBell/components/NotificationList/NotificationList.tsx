@@ -11,7 +11,8 @@ import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
 import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
 import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
 import { cn } from '@ValenceLabs/core/functions/cn';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { groupByDay } from '@ValenceScreens/components/NotificationBell/groupByDay';
 import type { NotificationDay } from '@ValenceScreens/components/NotificationBell/groupByDay';
@@ -20,12 +21,11 @@ import { describeSince } from '@ValenceScreens/components/AdminArea/describeSinc
 import { useTicking } from '@ValenceScreens/clock/useTicking';
 import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
 import type { NotificationListProps } from './NotificationList.types';
-import { say } from '@ValenceI18n/say';
 
 const DAY_NAMES: Record<NotificationDay, string> = {
-  today: say('common.today'),
-  yesterday: say('client.history.describeWhen.yesterday'),
-  earlier: say('screens.collectionDialog.earlier'),
+  today: t('common.today'),
+  yesterday: t('client.history.describeWhen.yesterday'),
+  earlier: t('screens.collectionDialog.earlier'),
 };
 
 /**
@@ -61,13 +61,13 @@ const NotificationList = ({
   return (
     <Tabs value={showing} onValueChange={setShowing}>
       <Card
-        {...(isPage ? {} : { title: say('common.notifications') })}
+        {...(isPage ? {} : { title: t('common.notifications') })}
         padding="none"
         {...(isPage ? {} : { look: 'plain' as const })}
         tabs={
-          <TabList label={say('common.notifications')} look="underline" size="sm">
-            <Tab value="all">{say('common.all')}</Tab>
-            <Tab value="unread">{say('screens.notificationBell.unread')}</Tab>
+          <TabList label={t('common.notifications')} look="underline" size="sm">
+            <Tab value="all">{t('common.all')}</Tab>
+            <Tab value="unread">{t('screens.notificationBell.unread')}</Tab>
           </TabList>
         }
         {...(unread === 0 && notifications.length === 0
@@ -77,13 +77,13 @@ const NotificationList = ({
                 <>
                   {unread === 0 ? null : (
                     <PanelCardAction icon={CircleCheck} onClick={onReadAll}>
-                      {say('common.markAllRead')}
+                      {t('common.markAllRead')}
                     </PanelCardAction>
                   )}
 
                   {notifications.length === 0 ? null : (
                     <PanelCardAction icon={Bin} onClick={onClearAll}>
-                      {say('common.clearAll')}
+                      {t('common.clearAll')}
                     </PanelCardAction>
                   )}
                 </>
@@ -95,8 +95,8 @@ const NotificationList = ({
             icon={BellIcon}
             title={
               showing === 'unread'
-                ? say('screens.notificationBell.everythingHasBeenRead')
-                : say('screens.notificationBell.nothingYetNewFilmsAndEpisodes')
+                ? t('screens.notificationBell.everythingHasBeenRead')
+                : t('screens.notificationBell.nothingYetNewFilmsAndEpisodes')
             }
             size="compact"
           />
@@ -110,8 +110,8 @@ const NotificationList = ({
                   {group.notifications.map((notification) => (
                     <li key={notification.id}>
                       <FeedRow
-                        title={sayAgain(notification.title)}
-                        detail={sayAgain(notification.body)}
+                        title={translateMessage(notification.title)}
+                        detail={translateMessage(notification.body)}
                         when={describeSince(notification.createdAt, now)}
                         media={
                           <NotificationPicture
@@ -120,7 +120,7 @@ const NotificationList = ({
                           />
                         }
                         unread={notification.readAt === null}
-                        unreadLabel={say('screens.profileEditor.readProfileForm.new')}
+                        unreadLabel={t('screens.profileEditor.readProfileForm.new')}
                         onPress={() => {
                           onRead(notification.id);
 
@@ -139,9 +139,9 @@ const NotificationList = ({
 
         {push === undefined ? null : (
           <List inset>
-            <ListRow title={say('screens.notificationBell.alsoSendTheseToThisDevice')}>
+            <ListRow title={t('screens.notificationBell.alsoSendTheseToThisDevice')}>
               <Switch
-                label={say('screens.notificationBell.alsoSendTheseToThisDevice')}
+                label={t('screens.notificationBell.alsoSendTheseToThisDevice')}
                 hideLabel
                 checked={push.isOn}
                 onCheckedChange={push.onToggle}

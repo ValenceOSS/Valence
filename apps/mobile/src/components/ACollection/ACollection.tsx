@@ -19,8 +19,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { CollectionOrderSchema } from '@ValenceContracts/schemas/Collection';
 import type { CollectionOrder } from '@ValenceContracts/schemas/Collection';
 import type { ACollectionProps } from './ACollection.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 
@@ -72,7 +71,7 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
   if (asked.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <ANothingHere of={Layers} title={say('common.thisCollectionCouldNotBeRead')} />
+        <ANothingHere of={Layers} title={t('common.thisCollectionCouldNotBeRead')} />
       </Screen>
     );
   }
@@ -81,7 +80,7 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
   const arrangement = order ?? (collection.isOrdered ? 'position' : 'year');
   const cover = collectionCoverPath(collection);
   const wide = howWideACell(width - SCREEN_EDGE_DRAWN * 2, ACROSS, GAP * DRAWN_LARGER);
-  const count = sayCount('common.count.titles', collection.entryCount);
+  const count = t('common.count.titles', { count: collection.entryCount });
 
   return (
     <Screen scrolls onBack={onBack}>
@@ -98,9 +97,9 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
 
         <Words tone="muted">
           {collection.isSmart
-            ? `${count} · ${say('common.fillsItselfFromItsRules')}`
+            ? `${count} · ${t('common.fillsItselfFromItsRules')}`
             : collection.isOrdered
-              ? say('common.countTitlesInOrder', { count })
+              ? t('common.countTitlesInOrder', { count })
               : count}
         </Words>
       </View>
@@ -118,7 +117,7 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
                 setIsAllOfIt(true);
               }}
             >
-              {say('common.more')}
+              {t('common.more')}
             </Button>
           )}
         </>
@@ -127,20 +126,18 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
       {entries.length === 0 ? (
         <ANothingHere
           of={Layers}
-          title={say('common.nothingInThisCollectionYet')}
-          {...(collection.isSmart ? { detail: say('common.noTitleKeepsItsRulesYet') } : {})}
+          title={t('common.nothingInThisCollectionYet')}
+          {...(collection.isSmart ? { detail: t('common.noTitleKeepsItsRulesYet') } : {})}
         />
       ) : (
         <>
           <SegmentedRow
-            label={say('common.arrangeIt')}
+            label={t('common.arrangeIt')}
             value={arrangement}
             items={[
-              ...(collection.isOrdered
-                ? [{ id: 'position', label: say('common.itsOwnOrder') }]
-                : []),
-              { id: 'year', label: say('common.byYear') },
-              { id: 'title', label: say('common.byName') },
+              ...(collection.isOrdered ? [{ id: 'position', label: t('common.itsOwnOrder') }] : []),
+              { id: 'year', label: t('common.byYear') },
+              { id: 'title', label: t('common.byName') },
             ]}
             onSelect={(id) => {
               const chosen = CollectionOrderSchema.safeParse(id);

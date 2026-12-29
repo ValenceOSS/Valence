@@ -1,7 +1,7 @@
 import { RotateCcw as RotateCcwIcon, Shuffle as ShuffleIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { cn } from '@ValenceLabs/core/functions/cn';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { glassOnArtwork } from './glassOnArtwork';
 import type { PlayWithRestartProps } from './PlayWithRestart.types';
 
@@ -47,7 +47,7 @@ const PlayWithRestart = ({
             size="lg"
             morph={false}
             icon={RotateCcwIcon}
-            label={say('common.startAgain')}
+            label={t('common.startAgain')}
             onClick={onStartAgain}
           />
         )}
@@ -58,7 +58,7 @@ const PlayWithRestart = ({
             size="lg"
             morph={false}
             icon={ShuffleIcon}
-            label={say('common.shuffleEpisodes')}
+            label={t('common.shuffleEpisodes')}
             onClick={onShuffle}
           />
         )}
@@ -91,7 +91,7 @@ const PlayWithRestart = ({
           variant="plain"
           morph={false}
           icon={RotateCcwIcon}
-          label={say('common.startAgain')}
+          label={t('common.startAgain')}
           className={cn(
             square,
             onShuffle === undefined && more === undefined ? end : 'rounded-e-[4px]',
@@ -105,7 +105,7 @@ const PlayWithRestart = ({
           variant="plain"
           morph={false}
           icon={ShuffleIcon}
-          label={say('common.shuffleEpisodes')}
+          label={t('common.shuffleEpisodes')}
           className={cn(square, more === undefined ? end : 'rounded-e-[4px]')}
           onClick={onShuffle}
         />

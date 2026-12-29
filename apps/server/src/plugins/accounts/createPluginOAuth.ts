@@ -1,10 +1,10 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { createHash, randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import type { AccountProvider } from '@ValenceSDK/manifest/AccountProviderSchema';
 import type { AccountTokens } from '@ValenceServer/plugins/broker/createPluginBroker';
 import type { ConnectionRecord, PluginStore } from '@ValenceServer/plugins/store/PluginStore';
-import { saying } from '@ValenceI18n/saying';
 
 type Exchange = (
   pluginId: string,
@@ -40,7 +40,7 @@ type Pending = {
 
 type Finished =
   | { ok: true; pluginId: string; profileId: string; provider: string; returnTo: string | null }
-  | { ok: false; problem: Said; returnTo: string | null };
+  | { ok: false; problem: Message; returnTo: string | null };
 
 const TokenAnswerSchema = z.object({
   access_token: z.string().min(1).max(8000),
@@ -245,7 +245,7 @@ const createPluginOAuth = ({
       if (started === undefined) {
         return {
           ok: false,
-          problem: saying('server.accounts.pluginOAuth.thatConnectionHadExpiredTryAgain'),
+          problem: toMessage('server.accounts.pluginOAuth.thatConnectionHadExpiredTryAgain'),
           returnTo: null,
         };
       }
@@ -255,7 +255,7 @@ const createPluginOAuth = ({
       if (started.browser !== answer.browser) {
         return {
           ok: false,
-          problem: saying('server.accounts.pluginOAuth.thatConnectionWasStartedSomewhereElse'),
+          problem: toMessage('server.accounts.pluginOAuth.thatConnectionWasStartedSomewhereElse'),
           returnTo: started.returnTo,
         };
       }
@@ -270,7 +270,7 @@ const createPluginOAuth = ({
       if (tokens.kind !== 'tokens') {
         return {
           ok: false,
-          problem: saying('server.accounts.pluginOAuth.nameDidNotAcceptTheConnection', {
+          problem: toMessage('server.accounts.pluginOAuth.nameDidNotAcceptTheConnection', {
             name: started.provider.name,
           }),
           returnTo: started.returnTo,

@@ -6,7 +6,7 @@ import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { PHOTO_FILTERS } from '@ValenceContracts/schemas/ViewerProfile';
 import { PHOTO_FILTER_NAMES } from '@ValenceClient/profiles/PHOTO_FILTER_NAMES';
 import type { PhotoFiltersProps } from './PhotoFilters.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Every filter a photo can be drawn in, each shown on the photo itself as a card, the chosen one ringed.
@@ -19,7 +19,7 @@ import { say } from '@ValenceI18n/say';
 const PhotoFilters = ({ picture, frame, chosen, onChoose }: PhotoFiltersProps) => (
   <RadioGroup
     look="cards"
-    label={say('ui.dataTable.filter')}
+    label={t('ui.dataTable.filter')}
     hideLabel
     value={chosen}
     disabled={picture === null}
@@ -35,7 +35,7 @@ const PhotoFilters = ({ picture, frame, chosen, onChoose }: PhotoFiltersProps) =
       <Radio
         key={filter}
         value={filter}
-        label={say(PHOTO_FILTER_NAMES[filter])}
+        label={t(PHOTO_FILTER_NAMES[filter])}
         {...(picture === null
           ? {}
           : {

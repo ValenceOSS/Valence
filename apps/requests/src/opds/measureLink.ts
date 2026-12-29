@@ -2,7 +2,7 @@ import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
 import { BOOK_FILE_TYPES } from '@ValenceRequests/opds/BOOK_FILE_TYPES';
 import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
 import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type LinkFetch = (
   url: string,
@@ -55,7 +55,9 @@ const measureLink = async (
       signal: AbortSignal.timeout(timeoutSeconds * 1000),
     });
   } catch {
-    throw new IndexerFailure(saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked'));
+    throw new IndexerFailure(
+      toMessage('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+    );
   }
 
   await response.body?.cancel().catch(() => undefined);
@@ -67,7 +69,7 @@ const measureLink = async (
 
   if (!response.ok || !Number.isInteger(total) || total <= 0) {
     throw new IndexerFailure(
-      saying('requests.opds.opdsCatalogue.theBookCouldNotBeSized', {
+      toMessage('requests.opds.opdsCatalogue.theBookCouldNotBeSized', {
         status: response.status.toString(),
       }),
     );

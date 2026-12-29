@@ -20,7 +20,7 @@ import type {
   WallTitle,
 } from '@ValenceScreens/components/PosterWall/PosterWall.types';
 import type { WallFieldProps } from './WallField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SETTLE = { type: 'spring', bounce: 0, duration: 0.5 } as const;
 
@@ -387,7 +387,7 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
       <div
         ref={fieldRef}
         tabIndex={-1}
-        aria-label={say('screens.posterWall.label')}
+        aria-label={t('screens.posterWall.label')}
         className="absolute inset-0 touch-none outline-none select-none"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -424,7 +424,7 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
               <Button
                 variant="plain"
                 tooltip={false}
-                label={say('common.openTitle', { title: title.title })}
+                label={t('common.openTitle', { title: title.title })}
                 tabIndex={isFocused ? 0 : -1}
                 className="block size-full rounded-xl"
                 onClick={() => {
@@ -470,7 +470,7 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
 
       {titles.length === 0 ? (
         <div className="absolute inset-0 flex items-center justify-center text-muted">
-          {isReading ? <Spinner label={say('common.loading')} /> : say('screens.posterWall.empty')}
+          {isReading ? <Spinner label={t('common.loading')} /> : t('screens.posterWall.empty')}
         </div>
       ) : null}
     </div>

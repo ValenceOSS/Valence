@@ -1,7 +1,7 @@
 import { act, render, waitFor } from '@testing-library/react-native';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { thePhonesDiskSpace } from '@ValenceMobile/platform/thePhonesDiskSpace';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { AStorageSummary } from './AStorageSummary';
 
 jest.mock('@ValenceMobile/platform/thePhonesDiskSpace', () => ({ thePhonesDiskSpace: jest.fn() }));
@@ -23,7 +23,7 @@ describe('AStorageSummary', () => {
     const drawn = await render(<AStorageSummary kept={[...KEPT]} />);
 
     expect(drawn.getByText(formatBytes(2_500_000_000))).toBeTruthy();
-    expect(drawn.getByText(say('phone.theDownloads.usedByValence'))).toBeTruthy();
+    expect(drawn.getByText(t('phone.theDownloads.usedByValence'))).toBeTruthy();
   });
 
   it('says what the rest of the phone takes, and how much is free, once the phone has said', async () => {
@@ -31,7 +31,7 @@ describe('AStorageSummary', () => {
 
     expect(
       await drawn.findByText(
-        say('phone.theDownloads.restOfThePhone', {
+        t('phone.theDownloads.restOfThePhone', {
           others: formatBytes(85_500_000_000),
           free: formatBytes(40_000_000_000),
           total: formatBytes(128_000_000_000),

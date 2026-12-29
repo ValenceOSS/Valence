@@ -1,6 +1,7 @@
 import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
 import { keptCopiesFor } from '@ValenceCore/functions/keptCopiesFor';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { isDirectPlay } from '@ValenceCore/functions/isDirectPlay';
 import { chooseSource } from '@ValenceCore/functions/chooseSource';
 import type { ChosenSource } from '@ValenceCore/functions/chooseSource';
@@ -34,7 +35,6 @@ import type {
   TranscoderCapabilities,
   TranscoderStreamedFile,
 } from '@ValenceServer/transcoder/TranscoderClient';
-import { saying } from '@ValenceI18n/saying';
 import { problemOfStartFailure } from '@ValenceServer/playback/problemOfStartFailure';
 import { isTrickplayAddress } from '@ValenceServer/playback/isTrickplayAddress';
 import { readStreamedPath } from '@ValenceServer/streamSources/readStreamedPath';
@@ -103,8 +103,8 @@ const asDelivered = (
       reason: {
         code: 'VideoNotSegmentable',
         detail: started.encodedForKeyframes
-          ? saying('server.playback.playbackService.thisBrowserStartsOnlyOnIdr')
-          : saying('server.playback.playbackService.theSourceCannotBeCutInto'),
+          ? toMessage('server.playback.playbackService.thisBrowserStartsOnlyOnIdr')
+          : toMessage('server.playback.playbackService.theSourceCannotBeCutInto'),
       },
     },
   };
@@ -477,8 +477,8 @@ const createPlaybackService = ({
           kind: 'failed',
           reason:
             error instanceof Error
-              ? sayVerbatim(describeFailure(error))
-              : saying('server.playback.playbackService.theMediaServiceFailed'),
+              ? verbatimMessage(describeFailure(error))
+              : toMessage('server.playback.playbackService.theMediaServiceFailed'),
           problem: error instanceof Error ? problemOfStartFailure(error) : 'unknown',
         };
       }

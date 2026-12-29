@@ -5,7 +5,7 @@ import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
 import { ARising } from '@ValenceMobile/components/ARising/ARising';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { AMusicHeadProps } from './AMusicHead.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   actions: { flexDirection: 'row', justifyContent: 'space-evenly' },
@@ -53,9 +53,9 @@ const AMusicHead = ({
     {canPlay ? (
       <ARising turn={1}>
         <APlayButton
-          says={say('common.play')}
+          says={t('common.play')}
           onPress={onPlay}
-          aside={{ icon: Shuffle, label: say('common.shuffle'), onPress: onShuffle }}
+          aside={{ icon: Shuffle, label: t('common.shuffle'), onPress: onShuffle }}
         />
       </ARising>
     ) : null}

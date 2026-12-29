@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { escapeHtml } from '@ValenceServer/text/escapeHtml';
 import type { EmailContent, RenderedEmail } from './EmailContent';
 
@@ -34,9 +34,9 @@ const renderEmail = (
   const { subject, heading, paragraphs, action, afterAction } = content;
   const signed =
     brand.name === null
-      ? say('server.email.renderEmail.sentByValenceAt', { server })
-      : say('server.email.renderEmail.sentByNameAt', { name: brand.name, server });
-  const fallback = say('server.email.renderEmail.ifTheButtonDoesNotWork');
+      ? t('server.email.renderEmail.sentByValenceAt', { server })
+      : t('server.email.renderEmail.sentByNameAt', { name: brand.name, server });
+  const fallback = t('server.email.renderEmail.ifTheButtonDoesNotWork');
 
   const text = [
     heading,

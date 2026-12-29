@@ -1,5 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { z } from 'zod';
 import { LibraryPartSchema } from '@ValenceContracts/schemas/LibraryPart';
 import type { JobGroup } from '@ValenceContracts/schemas/JobGroup';
@@ -57,9 +57,9 @@ const RESET_LIBRARY_JOB = 'library.reset';
 
 type JobDefinition = {
   kind: string;
-  label: Said;
+  label: Message;
   group: JobGroup;
-  description: Said;
+  description: Message;
   needsLibrary: boolean;
   destructive: boolean;
   takesParts: boolean;
@@ -71,9 +71,9 @@ type JobDefinition = {
 const JOB_DEFINITIONS: JobDefinition[] = [
   {
     kind: SCAN_LIBRARY_JOB,
-    label: saying('common.scanForChanges'),
+    label: toMessage('common.scanForChanges'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.findsNewChangedAndRemovedFiles'),
+    description: toMessage('server.jobs.jobDefinitions.findsNewChangedAndRemovedFiles'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -83,9 +83,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: REGENERATE_PREVIEWS_JOB,
-    label: saying('common.generateMissingPreviews'),
+    label: toMessage('common.generateMissingPreviews'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.rendersPreviewClipsForItemsWithout'),
+    description: toMessage('server.jobs.jobDefinitions.rendersPreviewClipsForItemsWithout'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -95,9 +95,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: REGENERATE_TRICKPLAY_JOB,
-    label: saying('server.jobs.jobDefinitions.generateMissingScrubPreviews'),
+    label: toMessage('server.jobs.jobDefinitions.generateMissingScrubPreviews'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.rendersSeekBarThumbnailsForItems'),
+    description: toMessage('server.jobs.jobDefinitions.rendersSeekBarThumbnailsForItems'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -107,9 +107,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: FETCH_LOGOS_JOB,
-    label: saying('server.jobs.jobDefinitions.fetchMissingLogos'),
+    label: toMessage('server.jobs.jobDefinitions.fetchMissingLogos'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.fetchesTitleLogosFromTMDB'),
+    description: toMessage('server.jobs.jobDefinitions.fetchesTitleLogosFromTMDB'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -119,9 +119,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: DETECT_SEGMENTS_JOB,
-    label: saying('server.jobs.jobDefinitions.detectIntrosAndCredits'),
+    label: toMessage('server.jobs.jobDefinitions.detectIntrosAndCredits'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.findsIntrosRecapsAndEndCredits'),
+    description: toMessage('server.jobs.jobDefinitions.findsIntrosRecapsAndEndCredits'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -131,9 +131,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: RESET_LIBRARY_JOB,
-    label: saying('common.resetAndRebuild'),
+    label: toMessage('common.resetAndRebuild'),
     group: 'reset',
-    description: saying('server.jobs.jobDefinitions.deletesEveryLibraryItemAndRebuilds'),
+    description: toMessage('server.jobs.jobDefinitions.deletesEveryLibraryItemAndRebuilds'),
     needsLibrary: true,
     destructive: true,
     takesParts: false,
@@ -143,9 +143,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CLEAR_LIBRARY_PARTS_JOB,
-    label: saying('common.clearAndFetchAgain'),
+    label: toMessage('common.clearAndFetchAgain'),
     group: 'reset',
-    description: saying('server.jobs.jobDefinitions.erasesChosenPartsOfALibrary'),
+    description: toMessage('server.jobs.jobDefinitions.erasesChosenPartsOfALibrary'),
     needsLibrary: true,
     destructive: true,
     takesParts: true,
@@ -155,9 +155,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: REFRESH_CATALOGUE_PLAYLISTS_JOB,
-    label: saying('server.jobs.jobDefinitions.refreshCataloguePlaylists'),
+    label: toMessage('server.jobs.jobDefinitions.refreshCataloguePlaylists'),
     group: 'music',
-    description: saying('server.jobs.jobDefinitions.readsTheCataloguesPlaylistsAgain'),
+    description: toMessage('server.jobs.jobDefinitions.readsTheCataloguesPlaylistsAgain'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -167,9 +167,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: REDRAW_CHART_COVERS_JOB,
-    label: saying('server.jobs.jobDefinitions.redrawChartCovers'),
+    label: toMessage('server.jobs.jobDefinitions.redrawChartCovers'),
     group: 'music',
-    description: saying('server.jobs.jobDefinitions.throwsAwayAndRedrawsChartCovers'),
+    description: toMessage('server.jobs.jobDefinitions.throwsAwayAndRedrawsChartCovers'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -179,9 +179,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: REBUILD_MIXES_JOB,
-    label: saying('server.jobs.jobDefinitions.rebuildMixes'),
+    label: toMessage('server.jobs.jobDefinitions.rebuildMixes'),
     group: 'music',
-    description: saying('server.jobs.jobDefinitions.makesEveryonesMixesAgain'),
+    description: toMessage('server.jobs.jobDefinitions.makesEveryonesMixesAgain'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -191,9 +191,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: FETCH_MUSIC_ARTWORK_JOB,
-    label: saying('server.jobs.jobDefinitions.fetchMusicArtworkAgain'),
+    label: toMessage('server.jobs.jobDefinitions.fetchMusicArtworkAgain'),
     group: 'music',
-    description: saying('server.jobs.jobDefinitions.looksAgainForAlbumCoversAndArtistPhotos'),
+    description: toMessage('server.jobs.jobDefinitions.looksAgainForAlbumCoversAndArtistPhotos'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -203,9 +203,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CLEANUP_IMAGE_CACHE_JOB,
-    label: saying('server.jobs.jobDefinitions.cleanUpCachedImages'),
+    label: toMessage('server.jobs.jobDefinitions.cleanUpCachedImages'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.deletesCachedArtworkAndBookPages'),
+    description: toMessage('server.jobs.jobDefinitions.deletesCachedArtworkAndBookPages'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -215,9 +215,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: NARROW_ARTWORK_JOB,
-    label: saying('server.jobs.jobDefinitions.makeArtworkAhead'),
+    label: toMessage('server.jobs.jobDefinitions.makeArtworkAhead'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.makesEveryCardPictureAhead'),
+    description: toMessage('server.jobs.jobDefinitions.makesEveryCardPictureAhead'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -227,9 +227,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CLEANUP_ARTEFACT_CACHE_JOB,
-    label: saying('server.jobs.jobDefinitions.cleanUpCachedPreviews'),
+    label: toMessage('server.jobs.jobDefinitions.cleanUpCachedPreviews'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.deletesPreviewClipsAndThumbnailsNothing'),
+    description: toMessage('server.jobs.jobDefinitions.deletesPreviewClipsAndThumbnailsNothing'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -239,9 +239,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: PRUNE_HISTORY_JOB,
-    label: saying('server.jobs.jobDefinitions.pruneOldViewingHistory'),
+    label: toMessage('server.jobs.jobDefinitions.pruneOldViewingHistory'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.forgetsViewingsOlderThanAYear'),
+    description: toMessage('server.jobs.jobDefinitions.forgetsViewingsOlderThanAYear'),
     needsLibrary: false,
     destructive: true,
     takesParts: false,
@@ -251,9 +251,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CLEANUP_SESSIONS_JOB,
-    label: saying('server.jobs.jobDefinitions.cleanUpSessions'),
+    label: toMessage('server.jobs.jobDefinitions.cleanUpSessions'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.clearsExpiredSignIns'),
+    description: toMessage('server.jobs.jobDefinitions.clearsExpiredSignIns'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -263,9 +263,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CLEAR_OLD_DOWNLOADS_JOB,
-    label: saying('server.jobs.jobDefinitions.clearOutOldDownloads'),
+    label: toMessage('server.jobs.jobDefinitions.clearOutOldDownloads'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.deletesOfflineDownloadsNobodyHasFetched'),
+    description: toMessage('server.jobs.jobDefinitions.deletesOfflineDownloadsNobodyHasFetched'),
     needsLibrary: false,
     destructive: true,
     takesParts: false,
@@ -275,9 +275,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CHECK_CATALOGUE_CONNECTIVITY_JOB,
-    label: saying('server.jobs.jobDefinitions.checkCatalogueConnectivity'),
+    label: toMessage('server.jobs.jobDefinitions.checkCatalogueConnectivity'),
     group: 'health',
-    description: saying('server.jobs.jobDefinitions.checksTheTMDBKeyStillWorks'),
+    description: toMessage('server.jobs.jobDefinitions.checksTheTMDBKeyStillWorks'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -287,9 +287,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CHECK_TRANSCODER_JOB,
-    label: saying('server.jobs.jobDefinitions.checkTheTranscoder'),
+    label: toMessage('server.jobs.jobDefinitions.checkTheTranscoder'),
     group: 'health',
-    description: saying('server.jobs.jobDefinitions.checksTheTranscoderIsStillAnswering'),
+    description: toMessage('server.jobs.jobDefinitions.checksTheTranscoderIsStillAnswering'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -299,9 +299,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: SYNC_LINKED_CATALOGUES_JOB,
-    label: saying('server.jobs.jobDefinitions.readWhatLinkedServersShare'),
+    label: toMessage('server.jobs.jobDefinitions.readWhatLinkedServersShare'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.keepsTheTitlesOtherValenceServers'),
+    description: toMessage('server.jobs.jobDefinitions.keepsTheTitlesOtherValenceServers'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -311,9 +311,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CHECK_LIVE_CHANNELS_JOB,
-    label: saying('server.jobs.jobDefinitions.checkWhichLiveChannelsPlay'),
+    label: toMessage('server.jobs.jobDefinitions.checkWhichLiveChannelsPlay'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.asksEveryLiveChannelWhetherItIs'),
+    description: toMessage('server.jobs.jobDefinitions.asksEveryLiveChannelWhetherItIs'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -323,9 +323,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: REFRESH_LIVE_TV_JOB,
-    label: saying('server.jobs.jobDefinitions.readTheLiveTvSources'),
+    label: toMessage('server.jobs.jobDefinitions.readTheLiveTvSources'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.keepsTheChannelsAndGuideOfEach'),
+    description: toMessage('server.jobs.jobDefinitions.keepsTheChannelsAndGuideOfEach'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -335,9 +335,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CHECK_DISK_SPACE_JOB,
-    label: saying('server.jobs.jobDefinitions.checkDiskSpace'),
+    label: toMessage('server.jobs.jobDefinitions.checkDiskSpace'),
     group: 'health',
-    description: saying('server.jobs.jobDefinitions.warnsBeforeADiskFillsUp'),
+    description: toMessage('server.jobs.jobDefinitions.warnsBeforeADiskFillsUp'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -347,9 +347,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: SEND_TELEMETRY_JOB,
-    label: saying('server.jobs.jobDefinitions.sendAnonymousUsageStatistics'),
+    label: toMessage('server.jobs.jobDefinitions.sendAnonymousUsageStatistics'),
     group: 'health',
-    description: saying('server.jobs.jobDefinitions.sendsOneAnonymousReportAboutThisServer'),
+    description: toMessage('server.jobs.jobDefinitions.sendsOneAnonymousReportAboutThisServer'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -359,9 +359,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: TAKE_BACKUP_JOB,
-    label: saying('server.jobs.jobDefinitions.backUpTheDatabase'),
+    label: toMessage('server.jobs.jobDefinitions.backUpTheDatabase'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.copiesTheWholeDatabaseIntoTheBackupFolder'),
+    description: toMessage('server.jobs.jobDefinitions.copiesTheWholeDatabaseIntoTheBackupFolder'),
     needsLibrary: false,
     destructive: true,
     takesParts: false,
@@ -371,9 +371,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CHECK_REQUESTS_JOB,
-    label: saying('server.jobs.jobDefinitions.checkTheRequestsService'),
+    label: toMessage('server.jobs.jobDefinitions.checkTheRequestsService'),
     group: 'health',
-    description: saying('server.jobs.jobDefinitions.checksTheRequestsServiceAndIts'),
+    description: toMessage('server.jobs.jobDefinitions.checksTheRequestsServiceAndIts'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -383,9 +383,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: REFRESH_REQUESTS_JOB,
-    label: saying('server.jobs.jobDefinitions.bringRequestsUpToDateWith'),
+    label: toMessage('server.jobs.jobDefinitions.bringRequestsUpToDateWith'),
     group: 'requests',
-    description: saying('server.jobs.jobDefinitions.checksTMDBForNewEpisodesAnd'),
+    description: toMessage('server.jobs.jobDefinitions.checksTMDBForNewEpisodesAnd'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -395,9 +395,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CHECK_EDITED_METADATA_JOB,
-    label: saying('server.jobs.jobDefinitions.checkEditedTitlesWithTheCatalogue'),
+    label: toMessage('server.jobs.jobDefinitions.checkEditedTitlesWithTheCatalogue'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.asksTheCatalogueAboutEveryEditedTitle'),
+    description: toMessage('server.jobs.jobDefinitions.asksTheCatalogueAboutEveryEditedTitle'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -407,9 +407,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: READ_ANIME_IDS_JOB,
-    label: saying('server.jobs.jobDefinitions.findAnimeOnAniList'),
+    label: toMessage('server.jobs.jobDefinitions.findAnimeOnAniList'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.findsEachAnimeShowsAniListAnd'),
+    description: toMessage('server.jobs.jobDefinitions.findsEachAnimeShowsAniListAnd'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -419,9 +419,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: READ_LIKENESS_JOB,
-    label: saying('server.jobs.jobDefinitions.findSimilarTitles'),
+    label: toMessage('server.jobs.jobDefinitions.findSimilarTitles'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.readsEachFilmAndShowsGenres'),
+    description: toMessage('server.jobs.jobDefinitions.readsEachFilmAndShowsGenres'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -431,9 +431,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: READ_KEYFRAMES_AHEAD_JOB,
-    label: saying('server.jobs.jobDefinitions.readKeyframesAhead'),
+    label: toMessage('server.jobs.jobDefinitions.readKeyframesAhead'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.readsWhereEachFilmCanBeCut'),
+    description: toMessage('server.jobs.jobDefinitions.readsWhereEachFilmCanBeCut'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -443,9 +443,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: MEASURE_LOUDNESS_JOB,
-    label: saying('server.jobs.jobDefinitions.measureHowLoudSongsAre'),
+    label: toMessage('server.jobs.jobDefinitions.measureHowLoudSongsAre'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.measuresEachSongWithoutLoudnessTags'),
+    description: toMessage('server.jobs.jobDefinitions.measuresEachSongWithoutLoudnessTags'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -455,9 +455,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: CHECK_FOLLOWED_SERIES_JOB,
-    label: saying('server.jobs.jobDefinitions.checkFollowedAudiobookSeries'),
+    label: toMessage('server.jobs.jobDefinitions.checkFollowedAudiobookSeries'),
     group: 'notifications',
-    description: saying('server.jobs.jobDefinitions.tellsOfNewBooksAndReleaseDates'),
+    description: toMessage('server.jobs.jobDefinitions.tellsOfNewBooksAndReleaseDates'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -467,9 +467,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: SEND_MEDIA_DIGEST_JOB,
-    label: saying('server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia'),
+    label: toMessage('server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia'),
     group: 'notifications',
-    description: saying('server.jobs.jobDefinitions.sendsOneNotificationForEverythingNewly'),
+    description: toMessage('server.jobs.jobDefinitions.sendsOneNotificationForEverythingNewly'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -479,9 +479,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: PRUNE_LOGS_JOB,
-    label: saying('server.jobs.jobDefinitions.pruneOldLogRecords'),
+    label: toMessage('server.jobs.jobDefinitions.pruneOldLogRecords'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.deletesLogRecordsPastTheirRetention'),
+    description: toMessage('server.jobs.jobDefinitions.deletesLogRecordsPastTheirRetention'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -491,9 +491,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: PRUNE_WEBHOOK_DELIVERIES_JOB,
-    label: saying('server.jobs.jobDefinitions.pruneOldWebhookDeliveries'),
+    label: toMessage('server.jobs.jobDefinitions.pruneOldWebhookDeliveries'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.forgetsWebhookDeliveriesOlderThanA'),
+    description: toMessage('server.jobs.jobDefinitions.forgetsWebhookDeliveriesOlderThanA'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -503,9 +503,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: PRUNE_AUDIT_JOB,
-    label: saying('server.jobs.jobDefinitions.pruneOldAuditEntries'),
+    label: toMessage('server.jobs.jobDefinitions.pruneOldAuditEntries'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.deletesSignInsOlderThan90Days'),
+    description: toMessage('server.jobs.jobDefinitions.deletesSignInsOlderThan90Days'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -515,9 +515,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: PRUNE_JOB_HISTORY_JOB,
-    label: saying('server.jobs.jobDefinitions.pruneOldJobHistory'),
+    label: toMessage('server.jobs.jobDefinitions.pruneOldJobHistory'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.forgetsJobRunsOlderThan30'),
+    description: toMessage('server.jobs.jobDefinitions.forgetsJobRunsOlderThan30'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -527,9 +527,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: REENCODE_JOB,
-    label: saying('server.jobs.jobDefinitions.workThroughTheReEncodingQueue'),
+    label: toMessage('server.jobs.jobDefinitions.workThroughTheReEncodingQueue'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.makesTheReEncodesAnAdministrator'),
+    description: toMessage('server.jobs.jobDefinitions.makesTheReEncodesAnAdministrator'),
     needsLibrary: false,
     destructive: true,
     takesParts: false,
@@ -539,9 +539,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: FETCH_SUBTITLES_JOB,
-    label: saying('server.jobs.jobDefinitions.fetchSubtitles'),
+    label: toMessage('server.jobs.jobDefinitions.fetchSubtitles'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.findsSubtitlesInTheHouseholdsLanguages'),
+    description: toMessage('server.jobs.jobDefinitions.findsSubtitlesInTheHouseholdsLanguages'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -551,9 +551,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: WRITE_SUBTITLES_JOB,
-    label: saying('server.jobs.jobDefinitions.writeMissingSubtitles'),
+    label: toMessage('server.jobs.jobDefinitions.writeMissingSubtitles'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.hasWhisperWriteSubtitlesForTitles'),
+    description: toMessage('server.jobs.jobDefinitions.hasWhisperWriteSubtitlesForTitles'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -563,9 +563,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: FIND_CHAPTERS_JOB,
-    label: saying('server.jobs.jobDefinitions.findChapterTitles'),
+    label: toMessage('server.jobs.jobDefinitions.findChapterTitles'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.findsTitlesForAudiobookChapters'),
+    description: toMessage('server.jobs.jobDefinitions.findsTitlesForAudiobookChapters'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -576,9 +576,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
 
   {
     kind: PRE_TRANSCODE_JOB,
-    label: saying('server.jobs.jobDefinitions.preTranscodeTheLibraries'),
+    label: toMessage('server.jobs.jobDefinitions.preTranscodeTheLibraries'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.keepsACopyBesideEachFilm'),
+    description: toMessage('server.jobs.jobDefinitions.keepsACopyBesideEachFilm'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -588,9 +588,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: PRUNE_RESOURCE_HISTORY_JOB,
-    label: saying('server.jobs.jobDefinitions.pruneOldServerLoadHistory'),
+    label: toMessage('server.jobs.jobDefinitions.pruneOldServerLoadHistory'),
     group: 'housekeeping',
-    description: saying('server.jobs.jobDefinitions.forgetsServerLoadSamplesOlderThan'),
+    description: toMessage('server.jobs.jobDefinitions.forgetsServerLoadSamplesOlderThan'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -600,9 +600,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: IMPORT_PLAN_JOB,
-    label: saying('server.jobs.jobDefinitions.planAnImport'),
+    label: toMessage('server.jobs.jobDefinitions.planAnImport'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.readsJellyfinEmbyOrPlexWithoutWriting'),
+    description: toMessage('server.jobs.jobDefinitions.readsJellyfinEmbyOrPlexWithoutWriting'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,
@@ -612,9 +612,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: IMPORT_RUN_JOB,
-    label: saying('server.jobs.jobDefinitions.bringEverythingAcross'),
+    label: toMessage('server.jobs.jobDefinitions.bringEverythingAcross'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.bringsPeopleWatchingAndLibrariesAcross'),
+    description: toMessage('server.jobs.jobDefinitions.bringsPeopleWatchingAndLibrariesAcross'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,

@@ -4,7 +4,7 @@ import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSe
 import { describeCatalogueCard } from '@ValenceScreens/components/AskableDialog/describeCatalogueCard';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import type { CatalogueBookRowProps } from './CatalogueBookRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A row of books from a catalogue in a book's dialog, each saying whether it is in the library,
@@ -45,7 +45,7 @@ const CatalogueBookRow = ({
               .join(' · ')}
             badges={
               title.standing.status === 'askable'
-                ? [say('common.request')]
+                ? [t('common.request')]
                 : describeCatalogueCard(title).badges
             }
             {...(title.posterUrl === null ? {} : { imageUrl: title.posterUrl })}

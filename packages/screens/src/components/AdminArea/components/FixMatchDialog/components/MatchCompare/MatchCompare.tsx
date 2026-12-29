@@ -13,7 +13,7 @@ import { isSameTitleValue } from '@ValenceCore/functions/isSameTitleValue';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { MatchPreview } from '@ValenceContracts/schemas/TitleEdit';
 import type { MatchCompareProps } from './MatchCompare.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Row = MatchPreview['rows'][number];
 
@@ -44,7 +44,7 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
 
           return (
             <Checkbox
-              label={say('screens.adminArea.fixMatchDialog.takeTheNewField', { field: label })}
+              label={t('screens.adminArea.fixMatchDialog.takeTheNewField', { field: label })}
               isLabelHidden
               checked={taken.has(row.original.field)}
               disabled={isSameTitleValue(row.original.current.value, row.original.next)}
@@ -57,18 +57,18 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
       },
       {
         id: 'field',
-        header: say('screens.adminArea.fixMatchDialog.field'),
+        header: t('screens.adminArea.fixMatchDialog.field'),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="flex items-center gap-2 whitespace-nowrap text-sm text-text">
             {labelOfField(row.original.field, preview.kind)}
             {row.original.current.source === 'edited' ? (
               <Badge size="sm" tone="accent">
-                {say('screens.adminArea.sourcedField.edited')}
+                {t('screens.adminArea.sourcedField.edited')}
               </Badge>
             ) : row.original.current.source === 'locked' ? (
               <Badge size="sm" tone="accent">
-                {say('screens.adminArea.sourcedField.locked')}
+                {t('screens.adminArea.sourcedField.locked')}
               </Badge>
             ) : null}
           </span>
@@ -76,7 +76,7 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
       },
       {
         id: 'current',
-        header: say('screens.adminArea.fixMatchDialog.current'),
+        header: t('screens.adminArea.fixMatchDialog.current'),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="line-clamp-2 max-w-72 text-sm text-text-muted">
@@ -86,7 +86,7 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
       },
       {
         id: 'next',
-        header: say('screens.profileEditor.readProfileForm.new'),
+        header: t('screens.profileEditor.readProfileForm.new'),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="line-clamp-2 max-w-72 text-sm text-text">
@@ -107,10 +107,10 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
 
         <span className="ms-auto flex items-center gap-2.5">
           <span aria-hidden className="text-sm text-text-muted">
-            {say('screens.adminArea.fixMatchDialog.showUnchanged')}
+            {t('screens.adminArea.fixMatchDialog.showUnchanged')}
           </span>
           <Switch
-            label={say('screens.adminArea.fixMatchDialog.showUnchanged')}
+            label={t('screens.adminArea.fixMatchDialog.showUnchanged')}
             isLabelHidden
             isOn={showsUnchanged}
             onToggle={() => {
@@ -122,11 +122,11 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
 
       {shown.length === 0 ? (
         <p className="font-body text-sm text-text-muted">
-          {say('screens.adminArea.fixMatchDialog.nothingWouldChange')}
+          {t('screens.adminArea.fixMatchDialog.nothingWouldChange')}
         </p>
       ) : (
         <DataTable
-          label={say('screens.adminArea.fixMatchDialog.stepCompare')}
+          label={t('screens.adminArea.fixMatchDialog.stepCompare')}
           columns={columns}
           rows={shown}
           getRowId={(row) => row.field}

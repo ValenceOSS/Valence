@@ -23,7 +23,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MusicItem } from '@ValenceTv/music/MusicItem';
 import type { SearchProps } from './Search.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SETTLES_AFTER_MS = 300;
@@ -131,9 +131,9 @@ const Search = ({
   const musicShelves = useMemo(
     () =>
       [
-        { title: say('common.artists'), items: (music.data?.artists ?? []).map(artistItem) },
-        { title: say('common.albums'), items: (music.data?.albums ?? []).map(albumItem) },
-        { title: say('common.playlists'), items: (music.data?.playlists ?? []).map(playlistItem) },
+        { title: t('common.artists'), items: (music.data?.artists ?? []).map(artistItem) },
+        { title: t('common.albums'), items: (music.data?.albums ?? []).map(albumItem) },
+        { title: t('common.playlists'), items: (music.data?.playlists ?? []).map(playlistItem) },
       ].filter((shelf) => shelf.items.length > 0),
     [music.data],
   );
@@ -198,7 +198,7 @@ const Search = ({
 
   return (
     <SystemSearch
-      placeholder={hasMusic ? say('tv.search.filmsShowsAndMusic') : say('common.filmsAndShows')}
+      placeholder={hasMusic ? t('tv.search.filmsShowsAndMusic') : t('common.filmsAndShows')}
       onChangeText={setTyped}
       onResultsLayout={setRoom}
       upTo={upTo}
@@ -213,7 +213,7 @@ const Search = ({
             <View style={styles.middle}>
               <Text style={styles.nothing}>
                 {failed === undefined
-                  ? say('tv.search.nothingCalledAskedHere', { asked })
+                  ? t('tv.search.nothingCalledAskedHere', { asked })
                   : whySearchFailed(failed.error)}
               </Text>
             </View>
@@ -266,7 +266,7 @@ const Search = ({
               )}
 
               {asked === '' || isDiscovering || songItems.length === 0 ? null : (
-                <MusicShelf title={say('common.songs2')} items={songItems} onOpen={playSong} />
+                <MusicShelf title={t('common.songs2')} items={songItems} onOpen={playSong} />
               )}
 
               {asked === '' || isDiscovering

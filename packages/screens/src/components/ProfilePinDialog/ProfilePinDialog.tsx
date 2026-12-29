@@ -9,7 +9,7 @@ import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/Dial
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { PinField } from '@ValenceLabs/core/components/PinField/PinField';
 import type { ProfilePinDialogProps } from './ProfilePinDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks for a new PIN for a profile, twice, so a slip of the finger does not lock somebody out, and
@@ -32,7 +32,7 @@ const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDial
     onClose();
   };
 
-  const title = say('screens.householdProfiles.pinForName', { name });
+  const title = t('screens.householdProfiles.pinForName', { name });
 
   return (
     <Dialog
@@ -53,8 +53,8 @@ const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDial
         <PinField
           label={
             choosing.isAgain
-              ? say('screens.whoIsWatching.typeThePinAgain')
-              : say('screens.whoIsWatching.newPin')
+              ? t('screens.whoIsWatching.typeThePinAgain')
+              : t('screens.whoIsWatching.newPin')
           }
           length={PIN_DIGITS}
           choosing
@@ -82,16 +82,16 @@ const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDial
             });
           }}
           {...(choosing.isMismatched
-            ? { error: say('screens.whoIsWatching.thosePinsDoNotMatch') }
+            ? { error: t('screens.whoIsWatching.thosePinsDoNotMatch') }
             : {})}
           wrongs={refusals + choosing.misses}
           disabled={isSaving}
           autoFocus
-          deleteLabel={say('common.delete')}
+          deleteLabel={t('common.delete')}
         />
       </DialogContent>
 
-      <DialogFooter dismiss={{ label: say('common.cancel'), onChoose: close }} />
+      <DialogFooter dismiss={{ label: t('common.cancel'), onChoose: close }} />
     </Dialog>
   );
 };

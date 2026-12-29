@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { isNewCodeProblem } from './isNewCodeProblem';
 
 type ProblemWords = { headline: string; reason: string };
@@ -11,9 +11,9 @@ type ProblemWords = { headline: string; reason: string };
  * @returns A headline, and the likely reason and what to do about it.
  */
 const describeProblem = (message: string | null): ProblemWords => {
-  if (message === say('client.query.thisAppIsNewerThanTheServer')) {
+  if (message === t('client.query.thisAppIsNewerThanTheServer')) {
     return {
-      headline: say('screens.pageProblem.describeProblem.yourServerIsOlderThanThisApp'),
+      headline: t('screens.pageProblem.describeProblem.yourServerIsOlderThanThisApp'),
       reason: message,
     };
   }
@@ -22,8 +22,8 @@ const describeProblem = (message: string | null): ProblemWords => {
 
   if (isNewCodeProblem(message)) {
     return {
-      headline: say('screens.pageProblem.describeProblem.valenceHasBeenUpdated'),
-      reason: say('screens.pageProblem.describeProblem.thisPageBelongsToAnOlder'),
+      headline: t('screens.pageProblem.describeProblem.valenceHasBeenUpdated'),
+      reason: t('screens.pageProblem.describeProblem.thisPageBelongsToAnOlder'),
     };
   }
 
@@ -33,28 +33,28 @@ const describeProblem = (message: string | null): ProblemWords => {
     said.includes('load failed')
   ) {
     return {
-      headline: say('screens.pageProblem.describeProblem.valenceCouldNotBeReached'),
-      reason: say('screens.pageProblem.describeProblem.theServerMayBeRestartingOr'),
+      headline: t('screens.pageProblem.describeProblem.valenceCouldNotBeReached'),
+      reason: t('screens.pageProblem.describeProblem.theServerMayBeRestartingOr'),
     };
   }
 
   if (said.includes('401') || said.includes('403') || said.includes('not allowed')) {
     return {
-      headline: say('screens.pageProblem.describeProblem.youAreNotAllowedToSee'),
-      reason: say('screens.pageProblem.describeProblem.askWhoeverRunsThisValenceTo'),
+      headline: t('screens.pageProblem.describeProblem.youAreNotAllowedToSee'),
+      reason: t('screens.pageProblem.describeProblem.askWhoeverRunsThisValenceTo'),
     };
   }
 
   if (said.includes('404') || said.includes('not found')) {
     return {
-      headline: say('screens.pageProblem.describeProblem.thisPageCouldNotBeFound'),
-      reason: say('screens.pageProblem.describeProblem.itMayHaveBeenMovedOr'),
+      headline: t('screens.pageProblem.describeProblem.thisPageCouldNotBeFound'),
+      reason: t('screens.pageProblem.describeProblem.itMayHaveBeenMovedOr'),
     };
   }
 
   return {
-    headline: say('screens.pageProblem.describeProblem.thisPageStoppedWorking'),
-    reason: say('screens.pageProblem.describeProblem.somethingOnThisPageWentWrong'),
+    headline: t('screens.pageProblem.describeProblem.thisPageStoppedWorking'),
+    reason: t('screens.pageProblem.describeProblem.somethingOnThisPageWentWrong'),
   };
 };
 

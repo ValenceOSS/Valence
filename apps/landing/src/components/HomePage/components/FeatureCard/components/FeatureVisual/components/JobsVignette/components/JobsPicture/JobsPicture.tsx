@@ -4,8 +4,8 @@ import { JobRunnerRow } from '@ValenceScreens/components/AdminArea/components/Jo
 import type { JobDefinition, JobTrigger } from '@ValenceClient/admin/fetchAdmin';
 import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
 import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
+import { t } from '@ValenceI18n/t';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { JobsPictureProps } from './JobsPicture.types';
 
 const MINUTE = 60_000;
@@ -48,8 +48,8 @@ const JOBS: ShowcaseJob[] = [
   {
     definition: aJob(
       'library.scan',
-      saying('common.scanForChanges'),
-      saying('server.jobs.jobDefinitions.findsNewChangedAndRemovedFiles'),
+      toMessage('common.scanForChanges'),
+      toMessage('server.jobs.jobDefinitions.findsNewChangedAndRemovedFiles'),
     ),
     triggers: [{ id: 'nightly-scan', trigger: { kind: 'daily', hour: 3, minute: 0 } }],
     nextRunIn: 4 * HOUR + 59 * MINUTE,
@@ -57,8 +57,8 @@ const JOBS: ShowcaseJob[] = [
   {
     definition: aJob(
       'library.regenerateTrickplay',
-      saying('server.jobs.jobDefinitions.generateMissingScrubPreviews'),
-      saying('server.jobs.jobDefinitions.rendersSeekBarThumbnailsForItems'),
+      toMessage('server.jobs.jobDefinitions.generateMissingScrubPreviews'),
+      toMessage('server.jobs.jobDefinitions.rendersSeekBarThumbnailsForItems'),
     ),
     triggers: [{ id: 'nightly-thumbnails', trigger: { kind: 'daily', hour: 4, minute: 0 } }],
     nextRunIn: 5 * HOUR + 59 * MINUTE,
@@ -67,8 +67,8 @@ const JOBS: ShowcaseJob[] = [
     definition: {
       ...aJob(
         'maintenance.sweepArtefactCache',
-        saying('server.jobs.jobDefinitions.cleanUpCachedPreviews'),
-        saying('server.jobs.jobDefinitions.deletesPreviewClipsAndThumbnailsNothing'),
+        toMessage('server.jobs.jobDefinitions.cleanUpCachedPreviews'),
+        toMessage('server.jobs.jobDefinitions.deletesPreviewClipsAndThumbnailsNothing'),
       ),
       group: 'housekeeping',
       needsLibrary: false,
@@ -89,7 +89,7 @@ const JOBS: ShowcaseJob[] = [
  */
 const JobsPicture = ({ scan = null, now = SHOWN_AT }: JobsPictureProps) => (
   <ShowcaseScope>
-    <PanelCard title={say('common.jobs')} hasFace={false} className="w-full text-left">
+    <PanelCard title={t('common.jobs')} hasFace={false} className="w-full text-left">
       <Well isFlush>
         <ul className="flex flex-col">
           {JOBS.map((job, index) => (

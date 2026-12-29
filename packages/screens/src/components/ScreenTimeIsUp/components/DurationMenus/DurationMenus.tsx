@@ -2,8 +2,7 @@ import { Select } from '@ValenceLabs/core/components/Select/Select';
 import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { durationWheels } from '@ValenceClient/screenTime/durationWheels';
 import type { DurationMenusProps } from './DurationMenus.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A length of time chosen on two menus side by side, hours and minutes in fives, as the phone
@@ -45,17 +44,17 @@ const DurationMenus = ({ minutes, mostHours, onChange }: DurationMenusProps) => 
   return (
     <div className="flex gap-3">
       {menu(
-        say('screens.adminArea.addTriggerDialog.hours'),
+        t('screens.adminArea.addTriggerDialog.hours'),
         hours,
         hourChoices,
-        (each) => sayCount('common.count.hoursShort', each),
+        (each) => t('common.count.hoursShort', { count: each }),
         (each) => each * 60 + over,
       )}
       {menu(
-        say('screens.adminArea.addTriggerDialog.minutes'),
+        t('screens.adminArea.addTriggerDialog.minutes'),
         over,
         minuteChoices,
-        (each) => sayCount('common.count.minutesShort', each),
+        (each) => t('common.count.minutesShort', { count: each }),
         (each) => hours * 60 + each,
       )}
     </div>

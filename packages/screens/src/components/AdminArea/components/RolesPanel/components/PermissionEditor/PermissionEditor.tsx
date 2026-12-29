@@ -17,7 +17,7 @@ import { cn } from '@ValenceUI/cn';
 import { ShieldUser as ShieldUserFilledIcon } from '@keyline-icons/react/fill';
 import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
 import type { PermissionEditorProps } from './PermissionEditor.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NO_NODES: PluginContributions['nodes'] = [];
 
@@ -62,18 +62,18 @@ const PermissionEditor = ({
     }
 
     if (permission === 'requests.askMusic' && !kinds.has('artist') && !kinds.has('album')) {
-      return say('screens.rolesPanel.permissionEditor.noMusicLibraryTakesRequests');
+      return t('screens.rolesPanel.permissionEditor.noMusicLibraryTakesRequests');
     }
 
     if (permission === 'sources.play' && !hasEverything && !selected.includes('requests.ask')) {
-      return say('screens.rolesPanel.permissionEditor.needsRequestFilmsAndSeriesToo');
+      return t('screens.rolesPanel.permissionEditor.needsRequestFilmsAndSeriesToo');
     }
 
     return permission === 'requests.ask' &&
       !kinds.has('film') &&
       !kinds.has('series') &&
       !kinds.has('book')
-      ? say('screens.rolesPanel.permissionEditor.noLibraryTakesRequests')
+      ? t('screens.rolesPanel.permissionEditor.noLibraryTakesRequests')
       : null;
   };
 
@@ -125,7 +125,7 @@ const PermissionEditor = ({
       detail={[
         describePermissionDetail(permission),
         isOutOfMyGift(permission)
-          ? say('screens.rolesPanel.permissionEditor.youDoNotHaveThisSoYou')
+          ? t('screens.rolesPanel.permissionEditor.youDoNotHaveThisSoYou')
           : noteOf(permission),
       ]
         .filter((part) => part !== null)
@@ -163,7 +163,7 @@ const PermissionEditor = ({
     ...pluginGroups.map((group) => (
       <PermissionGroup
         key={group.pluginId}
-        heading={say('common.fromPluginName', { pluginName: group.pluginName })}
+        heading={t('common.fromPluginName', { pluginName: group.pluginName })}
         heldCount={
           hasEverything
             ? group.nodes.length
@@ -177,11 +177,11 @@ const PermissionEditor = ({
             label={node.title}
             detail={[
               node.description ??
-                say('screens.rolesPanel.permissionEditor.letsSomebodyUseThisPartOf', {
+                t('screens.rolesPanel.permissionEditor.letsSomebodyUseThisPartOf', {
                   pluginName: group.pluginName,
                 }),
               isOutOfMyGift(node.node)
-                ? say('screens.rolesPanel.permissionEditor.youDoNotHaveThisSoYou')
+                ? t('screens.rolesPanel.permissionEditor.youDoNotHaveThisSoYou')
                 : null,
             ]
               .filter((part) => part !== null)
@@ -201,18 +201,18 @@ const PermissionEditor = ({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 px-5 pt-4 pb-4">
         <TextField
-          label={say('screens.rolesPanel.permissionEditor.searchPermissions')}
+          label={t('screens.rolesPanel.permissionEditor.searchPermissions')}
           isLabelHidden
           type="search"
           value={search}
           onValueChange={setSearch}
-          placeholder={say('screens.rolesPanel.permissionEditor.searchPermissions')}
+          placeholder={t('screens.rolesPanel.permissionEditor.searchPermissions')}
         />
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">
         {groups.length === 0 && pluginGroups.length === 0 ? (
-          <p className="text-sm text-text-muted">{say('common.nothingHereMatchesThat')}</p>
+          <p className="text-sm text-text-muted">{t('common.nothingHereMatchesThat')}</p>
         ) : null}
 
         {everything === undefined ? null : (
@@ -242,7 +242,7 @@ const PermissionEditor = ({
 
         {hasEverything && rest.length > 0 ? (
           <p className="mb-4 px-1 text-sm text-text-muted">
-            {say('screens.rolesPanel.permissionEditor.everythingIsOnSoEveryPermission')}
+            {t('screens.rolesPanel.permissionEditor.everythingIsOnSoEveryPermission')}
           </p>
         ) : null}
 
@@ -256,7 +256,7 @@ const PermissionEditor = ({
 
           {adminGroups.length === 0 ? null : (
             <h3 className="mt-3 px-1 text-base font-semibold text-text">
-              {say('screens.rolesPanel.permissionEditor.adminPermissions')}
+              {t('screens.rolesPanel.permissionEditor.adminPermissions')}
             </h3>
           )}
 

@@ -1,5 +1,5 @@
 import { saveProfile, uploadProfilePhoto } from '@ValenceClient/profiles/fetchProfiles';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { chooseLanguageHere } from '@ValenceClient/language/chooseLanguageHere';
 import { keepDeviceChoices } from './keepDeviceChoices';
@@ -40,7 +40,7 @@ const saveProfileDraft = async (
   );
 
   if (!saved) {
-    return say('common.thoseChangesWereNotSaved');
+    return t('common.thoseChangesWereNotSaved');
   }
 
   if (draft.language !== profile.language) {

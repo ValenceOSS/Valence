@@ -33,8 +33,8 @@ import type {
   ReleaseSearch,
 } from '@ValenceContracts/schemas/Indexer';
 import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
+import { t } from '@ValenceI18n/t';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
 
 type IndexerConnection = {
@@ -122,7 +122,7 @@ const createIndexerClient = ({
 
     if (definition === null || site === undefined) {
       throw new IndexerFailure(
-        saying('requests.indexers.indexerClient.theDefinitionForThisIndexerIs'),
+        toMessage('requests.indexers.indexerClient.theDefinitionForThisIndexerIs'),
       );
     }
 
@@ -179,22 +179,22 @@ const createIndexerClient = ({
     } catch (error) {
       throw new IndexerFailure(
         error instanceof Error && error.name === 'TimeoutError'
-          ? saying('requests.indexers.indexerClient.theIndexerDidNotAnswerWithin', {
+          ? toMessage('requests.indexers.indexerClient.theIndexerDidNotAnswerWithin', {
               timeoutSeconds: indexer.timeoutSeconds.toString(),
             })
-          : saying('requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause', {
+          : toMessage('requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause', {
               detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
             }),
       );
     }
 
     if (response.status === 401 || response.status === 403) {
-      throw new IndexerFailure(saying('common.theIndexerRefusedTheAPIKey'));
+      throw new IndexerFailure(toMessage('common.theIndexerRefusedTheAPIKey'));
     }
 
     if (response.status === 429) {
       throw new IndexerFailure(
-        saying('requests.indexers.indexerClient.theIndexerSaysItHasBeen'),
+        toMessage('requests.indexers.indexerClient.theIndexerSaysItHasBeen'),
         null,
         pauseAskedFor(response.headers.get('retry-after'), Date.now()),
       );
@@ -202,7 +202,7 @@ const createIndexerClient = ({
 
     if (!response.ok) {
       throw new IndexerFailure(
-        saying('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+        toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
           status: response.status.toString(),
         }),
       );
@@ -330,16 +330,16 @@ const createIndexerClient = ({
         const to = redirect.to;
 
         throw new IndexerFailure(
-          saying('requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched', {
+          toMessage('requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched', {
             detail:
               to === null
                 ? said
                 : to.host === ''
-                  ? say('requests.indexers.indexerClient.afterARedirectToALink', {
+                  ? t('requests.indexers.indexerClient.afterARedirectToALink', {
                       detail: said,
                       scheme: to.protocol,
                     })
-                  : say('requests.indexers.indexerClient.afterARedirectTo', {
+                  : t('requests.indexers.indexerClient.afterARedirectTo', {
                       detail: said,
                       address: `${to.protocol}//${to.host}`,
                     }),
@@ -361,7 +361,7 @@ const createIndexerClient = ({
 
       if (!response.ok || bytes.length === 0) {
         throw new IndexerFailure(
-          saying('requests.indexers.indexerClient.theIndexerAnsweredTheDownloadWith', {
+          toMessage('requests.indexers.indexerClient.theIndexerAnsweredTheDownloadWith', {
             status: response.status.toString(),
           }),
         );

@@ -19,8 +19,7 @@ import {
   Users as UsersFill,
 } from '@keyline-icons/react/fill';
 import { useState } from 'react';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { Kbd } from '@ValenceLabs/core/components/Kbd/Kbd';
@@ -55,41 +54,41 @@ const AdminScreen = ({
     </Badge>
   );
   const requestPages = [
-    { value: 'requests', label: say('common.requests'), href, icon: Grid2x2 },
+    { value: 'requests', label: t('common.requests'), href, icon: Grid2x2 },
     {
       value: 'catalogue',
-      label: say('common.catalogue'),
+      label: t('common.catalogue'),
       href,
       icon: ClipboardList,
       badge: waiting,
     },
-    { value: 'indexers', label: say('common.indexers'), href, icon: GlobeSearch },
+    { value: 'indexers', label: t('common.indexers'), href, icon: GlobeSearch },
     {
       value: 'quality',
-      label: say('screens.importWizard.arrImportStep.qualityProfiles'),
+      label: t('screens.importWizard.arrImportStep.qualityProfiles'),
       href,
       icon: SlidersHorizontal,
     },
-    { value: 'downloads', label: say('common.downloads'), href, icon: Download },
+    { value: 'downloads', label: t('common.downloads'), href, icon: Download },
   ];
   const places = [
     {
       value: 'overview',
-      label: say('screens.adminArea.adminSections.overview'),
+      label: t('screens.adminArea.adminSections.overview'),
       href,
       icon: Grid2x2,
       activeIcon: Grid2x2Fill,
     },
     {
       value: 'activity',
-      label: say('screens.adminArea.adminSections.activity'),
+      label: t('screens.adminArea.adminSections.activity'),
       href,
       icon: Activity,
       activeIcon: ActivityFill,
     },
     {
       value: 'content',
-      label: say('screens.adminArea.adminSections.content'),
+      label: t('screens.adminArea.adminSections.content'),
       href,
       icon: Folders,
       activeIcon: FoldersFill,
@@ -101,20 +100,20 @@ const AdminScreen = ({
     },
     {
       value: 'people',
-      label: say('common.people'),
+      label: t('common.people'),
       href,
       icon: Users,
       activeIcon: UsersFill,
     },
     {
       value: 'requests',
-      label: say('common.requests'),
+      label: t('common.requests'),
       href,
       icon: Grid2x2,
       activeIcon: Grid2x2Fill,
       badge: waiting,
       menu: {
-        label: say('common.requests'),
+        label: t('common.requests'),
         items: requestPages,
         value: requestPage,
         onValueChange: setRequestPage,
@@ -122,7 +121,7 @@ const AdminScreen = ({
     },
     {
       value: 'system',
-      label: say('common.system'),
+      label: t('common.system'),
       href,
       icon: Cog,
       activeIcon: CogFill,
@@ -140,27 +139,27 @@ const AdminScreen = ({
             size="sm"
             shape="pill"
             icon={Search}
-            placeholder={say('labsScreens.admin.searchPeopleTitlesAndSettings')}
-            aria-label={say('screens.adminPage.adminSearch.searchTheAdminArea')}
+            placeholder={t('labsScreens.admin.searchPeopleTitlesAndSettings')}
+            aria-label={t('screens.adminPage.adminSearch.searchTheAdminArea')}
             end={<Kbd keys={['mod', 'K']} size="sm" />}
           />
         </div>
         <div className="sa-pills">
           <Badge tone="success" soft size="md">
-            {sayCount('labsScreens.admin.count.streaming', streaming)}
+            {t('labsScreens.admin.count.streaming', { count: streaming })}
           </Badge>
           <Badge tone="working" shine soft size="md">
-            {say('screens.importWizard.scanFollower.scanningName', { name: scanning })}
+            {t('screens.importWizard.scanFollower.scanningName', { name: scanning })}
           </Badge>
           <Badge tone="outline" size="md" icon={null}>
-            {say('screens.adminPage.valenceVersion', { version })}
+            {t('screens.adminPage.valenceVersion', { version })}
           </Badge>
         </div>
       </header>
       <div className="sa-tabs">
         <TabNav
           look="bar"
-          label={say('screens.accountDialog.admin')}
+          label={t('screens.accountDialog.admin')}
           items={places}
           value={section}
           onNavigate={setSection}

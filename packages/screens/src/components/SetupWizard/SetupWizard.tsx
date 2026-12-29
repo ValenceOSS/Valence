@@ -17,7 +17,7 @@ import { finishOnboarding } from '@ValenceClient/household/fetchHousehold';
 import { householdQueries } from '@ValenceClient/query/householdQueries';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import type { Library } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { isLanguage } from '@ValenceI18n/isLanguage';
 import { chooseLanguageHere } from '@ValenceClient/language/chooseLanguageHere';
 import { chosenLanguageHere } from '@ValenceClient/language/chosenLanguageHere';
@@ -58,48 +58,48 @@ const ORDER: readonly SetupStepId[] = [
 const STEPS = [
   {
     id: 'welcome',
-    label: say('screens.setupWizard.steps.welcome'),
-    detail: say('screens.setupWizard.steps.whatSetupDoes'),
+    label: t('screens.setupWizard.steps.welcome'),
+    detail: t('screens.setupWizard.steps.whatSetupDoes'),
   },
   {
     id: 'account',
-    label: say('screens.accountDialog.yourAccount'),
-    detail: say('screens.setupWizard.steps.theAdministrator'),
+    label: t('screens.accountDialog.yourAccount'),
+    detail: t('screens.setupWizard.steps.theAdministrator'),
   },
   {
     id: 'access',
-    label: say('common.access'),
-    detail: say('screens.setupWizard.steps.addressesAndHttps'),
+    label: t('common.access'),
+    detail: t('screens.setupWizard.steps.addressesAndHttps'),
   },
   {
     id: 'profile',
-    label: say('screens.setupWizard.profileStep.yourProfile'),
-    detail: say('screens.setupWizard.steps.howYouAppear'),
+    label: t('screens.setupWizard.profileStep.yourProfile'),
+    detail: t('screens.setupWizard.steps.howYouAppear'),
   },
   {
     id: 'household',
-    label: say('screens.setupWizard.steps.yourHousehold'),
-    detail: say('screens.setupWizard.steps.whoWatchesHere'),
+    label: t('screens.setupWizard.steps.yourHousehold'),
+    detail: t('screens.setupWizard.steps.whoWatchesHere'),
   },
   {
     id: 'libraries',
-    label: say('common.libraries'),
-    detail: say('screens.setupWizard.steps.whereYourMediaIs'),
+    label: t('common.libraries'),
+    detail: t('screens.setupWizard.steps.whereYourMediaIs'),
   },
   {
     id: 'catalogue',
-    label: say('screens.setupWizard.catalogueStep.titlesAndArtwork'),
-    detail: say('screens.setupWizard.steps.aFreeCatalogueKey'),
+    label: t('screens.setupWizard.catalogueStep.titlesAndArtwork'),
+    detail: t('screens.setupWizard.steps.aFreeCatalogueKey'),
   },
   {
     id: 'import',
-    label: say('screens.setupWizard.steps.importFromAnotherServer'),
-    detail: say('screens.setupWizard.steps.ifYouAreMovingIn'),
+    label: t('screens.setupWizard.steps.importFromAnotherServer'),
+    detail: t('screens.setupWizard.steps.ifYouAreMovingIn'),
   },
   {
     id: 'done',
-    label: say('common.done'),
-    detail: say('screens.setupWizard.steps.intoValence'),
+    label: t('common.done'),
+    detail: t('screens.setupWizard.steps.intoValence'),
   },
 ] as const;
 
@@ -175,7 +175,7 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
         go('welcome');
       }
 
-      setProblem(made.refusal?.message ?? say('screens.setupWizard.setupCouldNotBeCompletedCheck'));
+      setProblem(made.refusal?.message ?? t('screens.setupWizard.setupCouldNotBeCompletedCheck'));
 
       return;
     }
@@ -362,12 +362,12 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
           transition={revealTransition(prefersReducedMotion)}
           className="flex items-center justify-between gap-4"
         >
-          <Logo size={30} isSolid label={say('common.valence')} />
+          <Logo size={30} isSolid label={t('common.valence')} />
 
           <SegmentedRow
             size="sm"
             tone="accent"
-            label={say('common.theme')}
+            label={t('common.theme')}
             value={theme}
             items={THEME_CHOICES}
             onSelect={(picked) => {
@@ -379,7 +379,7 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
         <div className="mt-8 grid flex-1 items-start gap-10 lg:mt-20 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20">
           <aside className="lg:sticky lg:top-20">
             <Stepper
-              label={say('screens.setupWizard.setUpValence')}
+              label={t('screens.setupWizard.setUpValence')}
               steps={shownSteps}
               current={step}
             />

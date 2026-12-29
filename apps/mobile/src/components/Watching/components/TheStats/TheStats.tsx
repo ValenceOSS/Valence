@@ -3,7 +3,7 @@ import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APla
 import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { TheStatsProps } from './TheStats.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   card: {
@@ -50,8 +50,8 @@ const styles = StyleSheet.create({
  * @param onClose - Told to close it.
  */
 const TheStats = ({ groups, onClose }: TheStatsProps) => (
-  <APlayerPanel label={say('phone.watching.closeTheStats')} onClose={onClose}>
-    <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{say('common.statsForNerds')}</Text>
+  <APlayerPanel label={t('phone.watching.closeTheStats')} onClose={onClose}>
+    <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{t('common.statsForNerds')}</Text>
 
     <ScrollView contentContainerStyle={styles.cards} showsVerticalScrollIndicator={false}>
       {groups.map((group) => (

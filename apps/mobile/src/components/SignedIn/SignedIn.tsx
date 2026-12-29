@@ -109,7 +109,7 @@ import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
 import type { APage, SignedInProps } from './SignedIn.types';
 import type { AStackedPage } from '@ValenceMobile/components/APageStack/APageStack.types';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
 import { switchProfile } from '@ValenceClient/profiles/switchProfile';
 import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
@@ -395,7 +395,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
 
   useEffect(() => {
     if (partyNotice !== null && !isPlayerUp.current) {
-      Alert.alert(say('common.partyMenu.watchParty'), partyNotice);
+      Alert.alert(t('common.partyMenu.watchParty'), partyNotice);
     }
   }, [partyNotice]);
 
@@ -435,14 +435,14 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   }, [isKids, part]);
   const mayJoinParties = watcher.data?.mayJoinParties !== false;
   const tabs = [
-    { id: 'home', label: say('common.home'), icon: Home, symbol: 'house' },
-    { id: 'search', label: say('common.search'), icon: Search, symbol: 'magnifyingglass' },
+    { id: 'home', label: t('common.home'), icon: Home, symbol: 'house' },
+    { id: 'search', label: t('common.search'), icon: Search, symbol: 'magnifyingglass' },
     ...(isKids
       ? []
-      : [{ id: 'calendar', label: say('common.calendar'), icon: Calendar, symbol: 'calendar' }]),
+      : [{ id: 'calendar', label: t('common.calendar'), icon: Calendar, symbol: 'calendar' }]),
     {
       id: 'account',
-      label: say('common.account'),
+      label: t('common.account'),
       icon: CircleUser,
       symbol: 'person.crop.circle',
       ...(watcher.data === null || watcher.data === undefined
@@ -979,14 +979,14 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
                   <View style={styles.aside}>
                     <AGlassCircle
                       of={ScanQrCode}
-                      label={say('common.signInATelevision')}
+                      label={t('common.signInATelevision')}
                       onPress={() => {
                         void scanATelevision();
                       }}
                     />
                     <AGlassCircle
                       of={(inbox.data?.unread ?? 0) > 0 ? InboxDot : Inbox}
-                      label={say('common.notifications')}
+                      label={t('common.notifications')}
                       onPress={() => {
                         open({ kind: 'inbox' });
                       }}

@@ -4,7 +4,7 @@ import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomShee
 import { ALabelledToggle } from '@ValenceMobile/components/ALabelledToggle/ALabelledToggle';
 import { ASheetChoice } from '@ValenceMobile/components/ASheetChoice/ASheetChoice';
 import type { ALibraryReachSheetProps } from './ALibraryReachSheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NO_ACCESS = 'noAccess';
 
@@ -47,7 +47,7 @@ const ALibraryReachSheet = ({
       label={
         shelf === null
           ? ''
-          : say('screens.libraryReachList.whatNameCanWatchInLibrary', {
+          : t('screens.libraryReachList.whatNameCanWatchInLibrary', {
               name: whose,
               library: shelf.name,
             })
@@ -58,8 +58,8 @@ const ALibraryReachSheet = ({
       {shelf === null ? null : (
         <ScrollView style={styles.fits} contentContainerStyle={styles.whole}>
           <ASheetChoice
-            label={say('screens.libraryReachList.noAccess')}
-            detail={say('screens.libraryReachList.nothingInThisLibrary')}
+            label={t('screens.libraryReachList.noAccess')}
+            detail={t('screens.libraryReachList.nothingInThisLibrary')}
             isChosen={chosen === NO_ACCESS}
             onPress={() => {
               onChange(shelf, { mayView: false });
@@ -82,7 +82,7 @@ const ALibraryReachSheet = ({
           {!shelf.mayView || shelf.maximumAge === null ? null : (
             <View style={styles.unrated}>
               <ALabelledToggle
-                label={say('common.allowUnrated')}
+                label={t('common.allowUnrated')}
                 isOn={shelf.allowsUnrated}
                 onToggle={(isOn) => {
                   onChange(shelf, { allowsUnrated: isOn, maximumAge: shelf.maximumAge ?? 0 });

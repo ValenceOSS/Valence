@@ -1,5 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { PathMapping } from '@ValenceContracts/schemas/MediaImport';
 import { mapSourcePath } from './mapSourcePath';
 import { titleKey } from './titleKey';
@@ -9,7 +9,7 @@ import type { ValenceIndex } from './readValenceIndex';
 type ItemMatch =
   | { kind: 'item'; mediaItemId: string; by: 'id' | 'path' | 'title' }
   | { kind: 'series'; seriesId: string; by: 'id' | 'title' }
-  | { kind: 'unmatched'; reason: Said };
+  | { kind: 'unmatched'; reason: Message };
 
 type MatchContext = {
   index: ValenceIndex;
@@ -45,7 +45,7 @@ const filmByTitle = (item: SourceItem, index: ValenceIndex): ItemMatch => {
     if (found !== undefined && found.length > 1) {
       return {
         kind: 'unmatched',
-        reason: saying('server.imports.matchSourceItem.moreThanOneMatches'),
+        reason: toMessage('server.imports.matchSourceItem.moreThanOneMatches'),
       };
     }
 
@@ -56,7 +56,7 @@ const filmByTitle = (item: SourceItem, index: ValenceIndex): ItemMatch => {
     }
   }
 
-  return { kind: 'unmatched', reason: saying('server.imports.matchSourceItem.nothingMatches') };
+  return { kind: 'unmatched', reason: toMessage('server.imports.matchSourceItem.nothingMatches') };
 };
 
 const KIND_IN_VALENCE: Readonly<Partial<Record<SourceItem['kind'], string>>> = {
@@ -126,8 +126,8 @@ const matchSourceItem = (item: SourceItem, context: MatchContext): ItemMatch => 
       kind: 'unmatched',
       reason:
         found !== undefined && found.length > 1
-          ? saying('server.imports.matchSourceItem.moreThanOneMatches')
-          : saying('server.imports.matchSourceItem.nothingMatches'),
+          ? toMessage('server.imports.matchSourceItem.moreThanOneMatches')
+          : toMessage('server.imports.matchSourceItem.nothingMatches'),
     };
   }
 
@@ -161,7 +161,7 @@ const matchSourceItem = (item: SourceItem, context: MatchContext): ItemMatch => 
         : onlyOne(index.episodesByTitle.get(`${titleKey(show.title)}|${position}`));
 
     return byTitle === null
-      ? { kind: 'unmatched', reason: saying('server.imports.matchSourceItem.nothingMatches') }
+      ? { kind: 'unmatched', reason: toMessage('server.imports.matchSourceItem.nothingMatches') }
       : { kind: 'item', mediaItemId: byTitle, by: 'title' };
   }
 
@@ -198,13 +198,13 @@ const matchSourceItem = (item: SourceItem, context: MatchContext): ItemMatch => 
         : onlyOne(index.tracksByAlbumTitle.get(`${titleKey(album.title)}|${position}`));
 
     return byTitle === null
-      ? { kind: 'unmatched', reason: saying('server.imports.matchSourceItem.nothingMatches') }
+      ? { kind: 'unmatched', reason: toMessage('server.imports.matchSourceItem.nothingMatches') }
       : { kind: 'item', mediaItemId: byTitle, by: 'title' };
   }
 
   return {
     kind: 'unmatched',
-    reason: saying('server.imports.matchSourceItem.valenceKeepsNothingLikeIt'),
+    reason: toMessage('server.imports.matchSourceItem.valenceKeepsNothingLikeIt'),
   };
 };
 

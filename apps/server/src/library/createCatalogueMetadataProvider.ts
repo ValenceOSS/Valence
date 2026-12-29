@@ -31,7 +31,7 @@ import { releaseFactsOf } from '@ValenceServer/library/releaseFactsOf';
 import { discoverParameters } from '@ValenceServer/library/discoverParameters';
 import { readCertifications } from '@ValenceServer/library/readCertifications';
 import { readRequestCatalogue } from '@ValenceServer/library/readRequestCatalogue';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { likenessIn } from '@ValenceServer/likeness/likenessIn';
 
 const DEFAULT_BASE_URL = 'https://api.themoviedb.org/3';
@@ -826,7 +826,7 @@ const createCatalogueMetadataProvider = ({
 
       if (!isWorthRetrying(response.status) || attempt === RETRIES) {
         onProblem?.(
-          say('server.library.catalogueMetadataProvider.theCatalogueAnsweredStatusForPath', {
+          t('server.library.catalogueMetadataProvider.theCatalogueAnsweredStatusForPath', {
             status: response.status.toString(),
             path,
           }),
@@ -2067,7 +2067,7 @@ const createCatalogueMetadataProvider = ({
             episodeNumber: next.episode_number,
             title:
               next.name === undefined || next.name === ''
-                ? say('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
+                ? t('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
                     episode_number: next.episode_number.toString(),
                   })
                 : next.name,
@@ -2107,7 +2107,7 @@ const createCatalogueMetadataProvider = ({
                       episodeNumber: episode.episode_number,
                       title:
                         episode.name === undefined || episode.name === ''
-                          ? say('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
+                          ? t('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
                               episode_number: episode.episode_number.toString(),
                             })
                           : episode.name,
@@ -2131,7 +2131,7 @@ const createCatalogueMetadataProvider = ({
           episodeNumber: episode.episode_number,
           title:
             episode.name === undefined || episode.name === ''
-              ? say('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
+              ? t('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
                   episode_number: episode.episode_number.toString(),
                 })
               : episode.name,
@@ -2179,7 +2179,7 @@ const createCatalogueMetadataProvider = ({
                     episodeNumber: at + 1,
                     title:
                       episode.name === undefined || episode.name === ''
-                        ? say('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
+                        ? t('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
                             episode_number: (at + 1).toString(),
                           })
                         : episode.name,

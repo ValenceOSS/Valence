@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { SaidError } from '@ValenceI18n/SaidError';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { MessageError } from '@ValenceI18n/MessageError';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { PluginManifestSchema } from '@ValenceSDK/manifest/PluginManifestSchema';
 import { EXAMPLE_FILES_MANIFEST } from '@ValenceSDK/testing/EXAMPLE_FILES_MANIFEST';
 import type { InstalledRecord } from '@ValenceServer/plugins/store/PluginStore';
@@ -50,7 +50,7 @@ const problemOf = async (promise: Promise<object | void>): Promise<string> => {
 
     return 'none';
   } catch (error) {
-    return error instanceof SaidError ? (error.said.code ?? error.said.message) : 'other';
+    return error instanceof MessageError ? (error.translatable.code ?? error.translatable.message) : 'other';
   }
 };
 
@@ -95,7 +95,9 @@ describe('asking a plugin’s download client or source', () => {
   });
 
   it('passes on what the plugin said when it threw, and calls a silent failure not answering', async () => {
-    const said = build(() => Promise.reject(new SaidError(sayVerbatim('The service is down.'))));
+    const said = build(() =>
+      Promise.reject(new MessageError(verbatimMessage('The service is down.'))),
+    );
     const silent = build(() => Promise.reject(new Error('The plugin took too long to answer.')));
 
     expect(await problemOf(said.calls.downloadClient('example-files', 'files').test())).toBe(

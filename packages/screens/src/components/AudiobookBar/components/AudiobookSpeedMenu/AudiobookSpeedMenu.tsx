@@ -5,7 +5,7 @@ import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGr
 import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
 import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
 import type { AudiobookSpeedMenuProps } from './AudiobookSpeedMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says a speed the way the menu lists it.
@@ -27,12 +27,12 @@ const AudiobookSpeedMenu = ({ state, player }: AudiobookSpeedMenuProps) => (
     size="sm"
     morph={false}
     tooltip={false}
-    aria-label={say('common.speed')}
+    aria-label={t('common.speed')}
     className="shrink-0 px-2 text-xs font-semibold tabular-nums"
   >
     {speedLabel(state.speed)}
     <ButtonMenu align="end">
-      <DropdownGroup label={say('common.speed')}>
+      <DropdownGroup label={t('common.speed')}>
         <DropdownRadioGroup
           value={state.speed.toString()}
           onValueChange={(id: string) => {

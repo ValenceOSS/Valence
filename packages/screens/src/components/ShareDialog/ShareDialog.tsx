@@ -22,7 +22,7 @@ import { newShareFor } from '@ValenceClient/sharing/newShareFor';
 import { createShare, shareAddress } from '@ValenceClient/sharing/fetchShares';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import type { ShareDialogProps } from './ShareDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One setting of the share, chosen from a short list.
@@ -149,7 +149,7 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
     setIsWorking(false);
 
     if (made === null) {
-      setRefusal(say('common.thatCouldNotBeSharedYou'));
+      setRefusal(t('common.thatCouldNotBeSharedYou'));
 
       return;
     }
@@ -159,7 +159,7 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
 
   return (
     <Dialog
-      label={say('common.share')}
+      label={t('common.share')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -181,12 +181,12 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
         ) : null}
       </DialogCover>
 
-      <DialogHeader close closeLabel={say('common.close')}>
+      <DialogHeader close closeLabel={t('common.close')}>
         <DialogTitle>{named}</DialogTitle>
         <DialogSubtitle>
           {subject?.kind === 'book'
-            ? say('screens.shareDialog.onlyThisBookAndYouCan')
-            : say('screens.shareDialog.onlyWhatYouShareAndYou')}
+            ? t('screens.shareDialog.onlyThisBookAndYouCan')
+            : t('screens.shareDialog.onlyWhatYouShareAndYou')}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -195,22 +195,22 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
           <div className="flex flex-col gap-3 text-start">
             <List>
               {subject?.kind === 'series' || subject?.kind === 'book' ? (
-                <ListRow title={say('common.whatToShare')}>
+                <ListRow title={t('common.whatToShare')}>
                   <span className="text-sm font-medium text-text">
                     {subject.kind === 'book'
-                      ? say('screens.shareDialog.theWholeBook')
-                      : say('common.theWholeProgramme')}
+                      ? t('screens.shareDialog.theWholeBook')
+                      : t('common.theWholeProgramme')}
                   </span>
                 </ListRow>
               ) : null}
 
               {isEpisode ? (
                 <ShareChoice
-                  label={say('common.whatToShare')}
+                  label={t('common.whatToShare')}
                   value={kind}
                   options={[
-                    { id: 'item', label: say('common.justThisEpisode') },
-                    { id: 'series', label: say('common.theWholeProgramme') },
+                    { id: 'item', label: t('common.justThisEpisode') },
+                    { id: 'series', label: t('common.theWholeProgramme') },
                   ]}
                   onSelect={(chosen) => {
                     setKind(chosen === 'series' ? 'series' : 'item');
@@ -219,7 +219,7 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
               ) : null}
 
               <ShareChoice
-                label={say('common.lasts')}
+                label={t('common.lasts')}
                 value={lasts}
                 options={SHARE_LASTS}
                 onSelect={setLasts}
@@ -228,8 +228,8 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
               <ShareChoice
                 label={
                   subject?.kind === 'book'
-                    ? say('screens.shareDialog.whoCanRead')
-                    : say('screens.shareDialog.whoCanWatch')
+                    ? t('screens.shareDialog.whoCanRead')
+                    : t('screens.shareDialog.whoCanWatch')
                 }
                 value={cap}
                 options={SHARE_CAPS}
@@ -254,9 +254,9 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
 
       {link === null ? (
         <DialogFooter
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
-            label: say('common.makeALink'),
+            label: t('common.makeALink'),
             onChoose: () => {
               void hand();
             },

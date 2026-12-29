@@ -3,7 +3,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { usePreview } from '@ValenceClient/music/usePreview';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CSSProperties } from 'react';
 import type { PreviewButtonProps } from './PreviewButton.types';
 
@@ -63,8 +63,8 @@ const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
       shape={over === 'number' ? 'pill' : undefined}
       aria-label={
         preview.isPlaying
-          ? say('screens.previewButton.stopThePreviewOf', { title })
-          : say('screens.previewButton.playAPreviewOf', { title })
+          ? t('screens.previewButton.stopThePreviewOf', { title })
+          : t('screens.previewButton.playAPreviewOf', { title })
       }
       className={cn(
         'group/preview h-auto min-h-0 p-0 transition-opacity duration-200 ease-[ease]',

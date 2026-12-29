@@ -1,7 +1,7 @@
 import { stat } from 'node:fs/promises';
 import { desc, inArray, like, or } from 'drizzle-orm';
 import { likeLiterally } from '@ValenceDatabase/likeLiterally';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
 import { isMediaFile } from '@ValenceServer/library/isMediaFile';
 import { isAudioFile } from '@ValenceServer/music/isAudioFile';
@@ -120,7 +120,7 @@ const readUnreadableFiles = async (
     const home = libraries
       .filter((one) => issue.path.startsWith(`${trimmed(one.path)}/`))
       .toSorted((a, b) => b.path.length - a.path.length)[0];
-    const reason = SaidSchema.safeParse(issue.reason);
+    const reason = MessageSchema.safeParse(issue.reason);
     const what = found[index];
     const isWanted =
       what !== null &&

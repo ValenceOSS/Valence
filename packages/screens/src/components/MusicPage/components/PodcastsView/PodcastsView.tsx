@@ -14,7 +14,7 @@ import { PODCAST_GENRES } from '@ValenceScreens/podcasts/PODCAST_GENRES';
 import { useLoadsMoreNearTheEnd } from '@ValenceScreens/scrolling/useLoadsMoreNearTheEnd';
 import { SeeAllButton } from '@ValenceScreens/components/SeeAllButton/SeeAllButton';
 import { PodcastGenreShelf } from './components/PodcastGenreShelf/PodcastGenreShelf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
 import { MusicMenuButton } from '@ValenceScreens/components/MusicMenuButton/MusicMenuButton';
 import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
@@ -71,7 +71,7 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
     <div className="flex flex-col gap-8 pb-12">
       <MusicTopBar>
         <Field
-          label={say('screens.podcasts.searchPodcasts')}
+          label={t('screens.podcasts.searchPodcasts')}
           hideLabel
           className="w-full sm:w-64 sm:flex-none"
         >
@@ -79,25 +79,25 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
             type="search"
             size="sm"
             icon={SearchIcon}
-            placeholder={say('screens.podcasts.searchPodcasts')}
+            placeholder={t('screens.podcasts.searchPodcasts')}
             value={query}
             onValueChange={setQuery}
           />
         </Field>
 
-        <ButtonGroup label={say('screens.podcasts.chooseACategory')} variant="secondary">
+        <ButtonGroup label={t('screens.podcasts.chooseACategory')} variant="secondary">
           <MusicMenuButton
-            label={say('screens.podcasts.chooseACategory')}
+            label={t('screens.podcasts.chooseACategory')}
             icon={TagIcon}
             shows={
-              genres.find((one) => one.id === genre)?.label ?? say('screens.podcasts.everyCategory')
+              genres.find((one) => one.id === genre)?.label ?? t('screens.podcasts.everyCategory')
             }
             choices={[
               {
-                label: say('screens.adminArea.indexerCatalogueDialog.category'),
+                label: t('screens.adminArea.indexerCatalogueDialog.category'),
                 value: genre ?? EVERY,
                 options: [
-                  { id: EVERY, label: say('screens.podcasts.everyCategory') },
+                  { id: EVERY, label: t('screens.podcasts.everyCategory') },
                   ...genres.map((one) => ({ id: one.id, label: one.label })),
                 ],
                 onChange: (id) => {
@@ -118,54 +118,54 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
 
       {isSearching ? (
         found.data === undefined && found.isFetching ? (
-          <Spinner center="page" label={say('screens.podcasts.searchingPodcasts')} />
+          <Spinner center="page" label={t('screens.podcasts.searchingPodcasts')} />
         ) : (
           <PodcastShowShelf
-            heading={say('screens.podcasts.showsFound')}
+            heading={t('screens.podcasts.showsFound')}
             layout="grid"
             shows={found.data ?? []}
           />
         )
       ) : top.isPending && (!isRows || mine.isPending) ? (
-        <Spinner center="page" label={say('screens.podcasts.readingThePodcasts')} />
+        <Spinner center="page" label={t('screens.podcasts.readingThePodcasts')} />
       ) : (
         <>
           {isRows ? (
             <>
               <PodcastEpisodeShelf
-                heading={say('common.continueListening')}
+                heading={t('common.continueListening')}
                 episodes={mine.data?.continuing ?? []}
               />
               <PodcastEpisodeShelf
-                heading={say('common.newEpisodes')}
+                heading={t('common.newEpisodes')}
                 episodes={mine.data?.newest ?? []}
               />
               <PodcastShowShelf
-                heading={say('screens.podcasts.yourShows')}
+                heading={t('screens.podcasts.yourShows')}
                 shows={mine.data?.shows ?? []}
               />
             </>
           ) : null}
           {top.isError || (top.data !== undefined && topShows.length === 0) ? (
             <ErrorState
-              title={say('common.theTopPodcastsCouldNotBeRead')}
+              title={t('common.theTopPodcastsCouldNotBeRead')}
               tryingAgain={top.isFetching}
               onTryAgain={() => {
                 void top.refetch();
               }}
             />
           ) : top.isPending ? (
-            <Spinner center="page" label={say('screens.podcasts.readingThePodcasts')} />
+            <Spinner center="page" label={t('screens.podcasts.readingThePodcasts')} />
           ) : (
             <PodcastShowShelf
-              heading={chosen?.label ?? say('common.topPodcasts')}
+              heading={chosen?.label ?? t('common.topPodcasts')}
               layout={isRows ? 'rail' : 'grid'}
               shows={topShows}
               {...(isRows
                 ? {
                     action: (
                       <SeeAllButton
-                        what={say('common.topPodcasts')}
+                        what={t('common.topPodcasts')}
                         view={{ kind: 'podcasts', chart: 'top' }}
                       />
                     ),
@@ -182,7 +182,7 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
             </>
           ) : top.isFetchNextPageError ? (
             <ErrorState
-              title={say('common.theTopPodcastsCouldNotBeRead')}
+              title={t('common.theTopPodcastsCouldNotBeRead')}
               tryingAgain={top.isFetchingNextPage}
               onTryAgain={() => {
                 void top.fetchNextPage();
@@ -190,7 +190,7 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
             />
           ) : top.hasNextPage ? (
             <div ref={endOfTop} className="flex justify-center">
-              <Spinner label={say('screens.podcasts.loadingMorePodcasts')} />
+              <Spinner label={t('screens.podcasts.loadingMorePodcasts')} />
             </div>
           ) : null}
         </>

@@ -4,7 +4,7 @@ import { requireNativeView } from 'expo';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import type { AMenuProps, NativeMenuProps } from './AMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TheMenu = requireNativeView<NativeMenuProps>('ValenceMenu');
 
@@ -37,7 +37,7 @@ const AMenu = ({ label, title, items, children }: AMenuProps) => {
         tone="bare"
         label={label}
         onPress={() => {
-          const options = [...items.map((item) => item.label), say('common.cancel')];
+          const options = [...items.map((item) => item.label), t('common.cancel')];
           const destructive = items.findIndex((item) => item.isDestructive === true);
 
           showActionSheet(

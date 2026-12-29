@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { ReadDeviceSchema } from '@ValenceContracts/schemas/SignedInDevice';
 import { act, render, userEvent } from '@testing-library/react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
@@ -15,7 +15,7 @@ jest.mock('@ValenceClient/session/fetchMyPermissions');
 const aDevice = (id: string, name: string, isCurrent: boolean, more: object = {}) =>
   ReadDeviceSchema.parse({
     id,
-    name: sayVerbatim(name),
+    name: verbatimMessage(name),
     address: null,
     signedInAt: '2026-09-20T10:00:00.000Z',
     expiresAt: '2026-10-20T10:00:00.000Z',
@@ -121,8 +121,8 @@ describe('TheDevices', () => {
     jest.mocked(fetchDevices).mockResolvedValue([
       aDevice('here', 'This iPhone', true),
       aDevice('mac', 'Chrome on macOS', false, {
-        device: sayVerbatim('Dan’s MacBook Pro'),
-        client: sayVerbatim('Chrome on macOS'),
+        device: verbatimMessage('Dan’s MacBook Pro'),
+        client: verbatimMessage('Chrome on macOS'),
         isActiveNow: true,
       }),
     ]);

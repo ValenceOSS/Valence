@@ -8,7 +8,7 @@ import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { VersionRow } from './components/VersionRow/VersionRow';
 import type { VersionChoiceRequest } from '@ValenceContracts/schemas/VersionChoice';
 import type { TitleVersionsProps } from './TitleVersions.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A film's versions on its Files tab, such as a theatrical and an extended cut: what each is
@@ -35,13 +35,13 @@ const TitleVersions = ({ versions, paths, onSplit }: TitleVersionsProps) => {
       return;
     }
 
-    notify.worked(say('screens.adminArea.titleDetails.saved'));
+    notify.worked(t('screens.adminArea.titleDetails.saved'));
     await cache.invalidateQueries({ queryKey: adminQueries.key });
     await cache.invalidateQueries({ queryKey: libraryQueries.key });
   };
 
   return (
-    <PanelCard title={say('screens.adminArea.titleVersions.versions')}>
+    <PanelCard title={t('screens.adminArea.titleVersions.versions')}>
       <div className="@container flex flex-col gap-1">
         <ul className="flex flex-col divide-y divide-line">
           {versions.map((version, at) => {
@@ -72,7 +72,7 @@ const TitleVersions = ({ versions, paths, onSplit }: TitleVersionsProps) => {
           })}
         </ul>
         <p className="font-body text-xs text-text-muted">
-          {say('screens.adminArea.titleVersions.namesAndTheDefaultAreKept')}
+          {t('screens.adminArea.titleVersions.namesAndTheDefaultAreKept')}
         </p>
       </div>
     </PanelCard>

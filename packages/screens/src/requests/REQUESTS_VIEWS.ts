@@ -1,11 +1,11 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const REQUESTS_VIEWS = [
-  { id: 'discover', label: say('common.explore') },
-  { id: 'film:popular', label: say('common.movies') },
-  { id: 'series:popular', label: say('common.shows') },
-  { id: 'books', label: say('common.books') },
-  { id: 'mine', label: say('common.requests') },
+  { id: 'discover', label: t('common.explore') },
+  { id: 'film:popular', label: t('common.movies') },
+  { id: 'series:popular', label: t('common.shows') },
+  { id: 'books', label: t('common.books') },
+  { id: 'mine', label: t('common.requests') },
 ] as const;
 
 export { REQUESTS_VIEWS };

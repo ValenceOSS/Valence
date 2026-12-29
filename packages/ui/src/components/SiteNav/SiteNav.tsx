@@ -12,7 +12,7 @@ import {
 import { ChevronDown as ChevronDownIcon, Menu as MenuIcon } from '@keyline-icons/react/fill';
 import { DISCORD_URL } from '@ValenceCore/project/DISCORD_URL';
 import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { BrandGlyph } from '@ValenceUI/BrandGlyph';
 import { Button } from '@ValenceUI/Button';
 import { buttonStyles } from '@ValenceUI/Button/buttonStyles';
@@ -265,10 +265,10 @@ const SiteNav = ({
                 className="flex items-center gap-2 rounded-lg ps-2 pe-2 text-[1.0625rem] font-semibold tracking-[-0.01em] text-text no-underline focus-visible:focus-ring"
               >
                 <StackingMark className="h-[1.375rem] text-text" />
-                {say('common.valence')}
+                {t('common.valence')}
               </NavLink>
 
-              <nav aria-label={say('common.valence')} className="ms-4 hidden md:block">
+              <nav aria-label={t('common.valence')} className="ms-4 hidden md:block">
                 <ul className="flex items-center [--surface-active:transparent] [--surface-hover:transparent]">
                   <li>
                     <NavLink
@@ -282,7 +282,7 @@ const SiteNav = ({
                         'text-text no-underline',
                       )}
                     >
-                      {say('common.home')}
+                      {t('common.home')}
                     </NavLink>
                   </li>
                   {NAV_GROUPS.map((section) => {
@@ -312,7 +312,7 @@ const SiteNav = ({
                             setOpenId(isOpen && !isKept ? null : section.id);
                           }}
                         >
-                          {say(section.label)}
+                          {t(section.label)}
                           <motion.span
                             aria-hidden
                             className="flex opacity-60"
@@ -336,7 +336,7 @@ const SiteNav = ({
                 <Button
                   variant="ghost"
                   size="lg"
-                  label={say('ui.siteFooter.viewTheSourceOnGitHub')}
+                  label={t('ui.siteFooter.viewTheSourceOnGitHub')}
                   className="hidden gap-2 text-[0.9375rem] font-medium text-text sm:inline-flex"
                   onClick={() => {
                     window.open(VALENCE_REPOSITORY_URL, '_blank', 'noopener,noreferrer');
@@ -349,7 +349,7 @@ const SiteNav = ({
                   variant="ghost"
                   size="lg"
                   isIconOnly
-                  label={say('ui.siteFooter.joinTheDiscord')}
+                  label={t('ui.siteFooter.joinTheDiscord')}
                   className="hidden text-text sm:inline-flex"
                   onClick={() => {
                     window.open(DISCORD_URL, '_blank', 'noopener,noreferrer');
@@ -368,13 +368,13 @@ const SiteNav = ({
                     'ms-1.5 hidden no-underline sm:inline-flex',
                   )}
                 >
-                  {say('ui.siteFooter.getStarted')}
+                  {t('ui.siteFooter.getStarted')}
                 </NavLink>
                 <Button
                   variant="ghost"
                   size="lg"
                   isIconOnly
-                  label={say('ui.siteNav.navigation')}
+                  label={t('ui.siteNav.navigation')}
                   className="text-text md:hidden"
                   aria-expanded={isMenuOpen}
                   aria-controls="site-mobile-nav"
@@ -395,7 +395,7 @@ const SiteNav = ({
               <motion.nav
                 key="site-mobile-nav"
                 id="site-mobile-nav"
-                aria-label={say('ui.siteNav.mobileNavigation')}
+                aria-label={t('ui.siteNav.mobileNavigation')}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -409,16 +409,16 @@ const SiteNav = ({
                   onClick={close}
                   className="rounded-xl p-3 text-base font-semibold text-text no-underline hover-hover:hover:bg-[var(--surface-hover)] focus-visible:focus-ring"
                 >
-                  {say('common.home')}
+                  {t('common.home')}
                 </NavLink>
                 {NAV_GROUPS.map((section) => (
                   <section
                     key={section.id}
-                    aria-label={say(section.label)}
+                    aria-label={t(section.label)}
                     className="mt-2 border-t border-border/60 pt-3"
                   >
                     <p className="px-3 pb-1 text-sm font-semibold text-text-muted">
-                      {say(section.label)}
+                      {t(section.label)}
                     </p>
                     <div className="flex flex-col gap-1">
                       {section.items.map((item) => (
@@ -447,7 +447,7 @@ const SiteNav = ({
                       }}
                     >
                       <BrandGlyph of={social.mark} size={18} />
-                      {say(social.label)}
+                      {t(social.label)}
                     </Button>
                   ))}
                 </div>
@@ -476,7 +476,7 @@ const SiteNav = ({
                     <motion.section
                       key={group.id}
                       ref={measureRef}
-                      aria-label={say(group.label)}
+                      aria-label={t(group.label)}
                       custom={direction}
                       variants={isStill ? STILL : SECTION}
                       initial="hidden"
@@ -527,9 +527,9 @@ const SiteNav = ({
                           stops={NAV_HUES[group.id]}
                           className="absolute inset-0 -z-10"
                         />
-                        <p className="text-sm font-semibold text-text/80">{say(group.eyebrow)}</p>
+                        <p className="text-sm font-semibold text-text/80">{t(group.eyebrow)}</p>
                         <p className="text-pretty text-lg font-medium leading-snug tracking-[-0.01em] text-text">
-                          {say(group.blurb)}
+                          {t(group.blurb)}
                         </p>
                       </motion.div>
                     </motion.section>

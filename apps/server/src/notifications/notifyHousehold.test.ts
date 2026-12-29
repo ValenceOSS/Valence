@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryNotificationStore } from './createMemoryNotificationStore';
 import { notifyHousehold } from './notifyHousehold';
@@ -11,8 +11,8 @@ const keys = { publicKey: 'public', privateKey: 'private' };
 
 const news = {
   event: 'media.added' as const,
-  title: sayVerbatim('Something new to watch'),
-  body: sayVerbatim('12 episodes · The Office'),
+  title: verbatimMessage('Something new to watch'),
+  body: verbatimMessage('12 episodes · The Office'),
   link: '/?show=s1',
   resolve: () => Promise.resolve(['93.184.216.34']),
 };

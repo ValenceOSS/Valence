@@ -8,7 +8,8 @@ import {
   X as XIcon,
 } from '@keyline-icons/react/fill';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   keepPreviousData,
@@ -63,7 +64,6 @@ import type { LogView } from '@ValenceClient/admin/logView.types';
 import type { LogLevel, LogRecord, LogSort } from '@ValenceContracts/schemas/Log';
 import type { LogExplorerProps } from './LogExplorer.types';
 import { PanelCardMenu } from '@ValenceScreens/components/PanelCardMenu/PanelCardMenu';
-import { say } from '@ValenceI18n/say';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 
 const LIVE_EVERY_MS = 3000;
@@ -73,23 +73,23 @@ const TYPING_MS = 350;
 const SORTS: readonly { id: LogSort; label: string; detail: string }[] = [
   {
     id: 'newest',
-    label: say('common.newestFirst'),
-    detail: say('common.newestFirst'),
+    label: t('common.newestFirst'),
+    detail: t('common.newestFirst'),
   },
   {
     id: 'oldest',
-    label: say('common.oldestFirst'),
-    detail: say('common.oldestFirst'),
+    label: t('common.oldestFirst'),
+    detail: t('common.oldestFirst'),
   },
   {
     id: 'severest',
-    label: say('screens.observabilityPage.logExplorer.mostSeriousFirst'),
-    detail: say('screens.observabilityPage.logExplorer.errorsThenWarnings'),
+    label: t('screens.observabilityPage.logExplorer.mostSeriousFirst'),
+    detail: t('screens.observabilityPage.logExplorer.errorsThenWarnings'),
   },
   {
     id: 'busiest',
-    label: say('screens.observabilityPage.logExplorer.mostRepeatedFirst'),
-    detail: say('screens.observabilityPage.logExplorer.whatKeepsHappening'),
+    label: t('screens.observabilityPage.logExplorer.mostRepeatedFirst'),
+    detail: t('screens.observabilityPage.logExplorer.whatKeepsHappening'),
   },
 ];
 
@@ -289,7 +289,10 @@ const LogExplorer = ({
     [definitions, view.jobKinds],
   );
   const labels = useMemo(
-    () => new Map(definitions.map((definition) => [definition.kind, sayAgain(definition.label)])),
+    () =>
+      new Map(
+        definitions.map((definition) => [definition.kind, translateMessage(definition.label)]),
+      ),
     [definitions],
   );
   const selection = useMemo(
@@ -298,11 +301,11 @@ const LogExplorer = ({
   );
   const groups = useMemo<FilterGroup[]>(() => {
     const identifiers = [
-      ['job', view.ids.jobId, say('common.job')],
-      ['library', view.ids.libraryId, say('common.library')],
-      ['media', view.ids.mediaId, say('common.media')],
-      ['session', view.ids.sessionId, say('common.session')],
-      ['request', view.ids.requestId, say('common.request')],
+      ['job', view.ids.jobId, t('common.job')],
+      ['library', view.ids.libraryId, t('common.library')],
+      ['media', view.ids.mediaId, t('common.media')],
+      ['session', view.ids.sessionId, t('common.session')],
+      ['request', view.ids.requestId, t('common.request')],
     ].flatMap(([key, value, name]) =>
       key === undefined || value === undefined || name === undefined
         ? []
@@ -311,14 +314,14 @@ const LogExplorer = ({
 
     return [
       {
-        name: say('common.source'),
+        name: t('common.source'),
         options: LOG_SOURCES.map((source) => ({
           id: logFilterId('source', source),
           label: source,
         })),
       },
       {
-        name: say('common.job'),
+        name: t('common.job'),
         options: kindOptions.map((kind) => ({
           id: logFilterId('kind', kind),
           label: describeJobKind(kind, labels),
@@ -326,9 +329,7 @@ const LogExplorer = ({
       },
       ...(identifiers.length === 0
         ? []
-        : [
-            { name: say('screens.observabilityPage.logExplorer.identifier'), options: identifiers },
-          ]),
+        : [{ name: t('screens.observabilityPage.logExplorer.identifier'), options: identifiers }]),
     ];
   }, [kindOptions, labels, view.ids]);
 
@@ -336,7 +337,7 @@ const LogExplorer = ({
 
   const copyVisible = () => {
     void copy(logsAsText(records)).then(() => {
-      worked(say('common.copiedToTheClipboard'));
+      worked(t('common.copiedToTheClipboard'));
     });
   };
 
@@ -380,7 +381,7 @@ const LogExplorer = ({
         }}
         onCopy={() => {
           void copy(logLineAsText(record)).then(() => {
-            worked(say('screens.observabilityPage.logExplorer.copiedTheLine'));
+            worked(t('screens.observabilityPage.logExplorer.copiedTheLine'));
           });
         }}
         onTrace={onTraceJob}
@@ -397,8 +398,8 @@ const LogExplorer = ({
             size="sm"
             icon={SearchIcon}
             type="search"
-            aria-label={say('screens.observabilityPage.logExplorer.searchTheLog')}
-            placeholder={say('screens.observabilityPage.logExplorer.searchOrFilterWithLevelError')}
+            aria-label={t('screens.observabilityPage.logExplorer.searchTheLog')}
+            placeholder={t('screens.observabilityPage.logExplorer.searchOrFilterWithLevelError')}
             value={typed}
             onValueChange={(next) => {
               const applied = applyTypedSearch(next, view);
@@ -417,7 +418,7 @@ const LogExplorer = ({
         <FilterSplit
           size="sm"
           scope={timeRangeChoice(search, onSearchChange)}
-          label={say('screens.observabilityPage.logExplorer.filterTheLog')}
+          label={t('screens.observabilityPage.logExplorer.filterTheLog')}
           groups={groups}
           selected={selection}
           onChange={(next) => {
@@ -428,7 +429,7 @@ const LogExplorer = ({
         <div className="w-40 shrink-0">
           <Select
             size="sm"
-            aria-label={say('common.order')}
+            aria-label={t('common.order')}
             value={view.sort}
             onValueChange={(id) => {
               const sort = SORTS.find((one) => one.id === id);
@@ -447,7 +448,7 @@ const LogExplorer = ({
         </div>
 
         <ButtonGroup
-          label={say('screens.observabilityPage.logExplorer.filterTheLog')}
+          label={t('screens.observabilityPage.logExplorer.filterTheLog')}
           variant="secondary"
         >
           <Button
@@ -469,13 +470,13 @@ const LogExplorer = ({
             }}
             icon={RadioIcon}
           >
-            {say('common.live')}
+            {t('common.live')}
           </Button>
 
           <Button
             variant="secondary"
             size="sm"
-            label={say('screens.observabilityPage.logExplorer.readTheLogAgain')}
+            label={t('screens.observabilityPage.logExplorer.readTheLogAgain')}
             onClick={() => {
               setAnchor();
             }}
@@ -484,20 +485,20 @@ const LogExplorer = ({
 
           <PanelCardMenu
             size="sm"
-            label={say('screens.mediaDetailDialog.moreToDoWithThis')}
+            label={t('screens.mediaDetailDialog.moreToDoWithThis')}
             groups={[
               {
                 items: [
                   {
                     id: 'copy',
-                    label: say('screens.observabilityPage.logExplorer.copyTheseLines'),
+                    label: t('screens.observabilityPage.logExplorer.copyTheseLines'),
                     icon: CopyFilledIcon,
                     isDisabled: records.length === 0,
                     onChoose: copyVisible,
                   },
                   {
                     id: 'download',
-                    label: say('screens.observabilityPage.logExplorer.downloadTheseLines'),
+                    label: t('screens.observabilityPage.logExplorer.downloadTheseLines'),
                     icon: DownloadFilledIcon,
                     isDisabled: records.length === 0,
                     onChoose: () => {
@@ -510,13 +511,13 @@ const LogExplorer = ({
                 ],
               },
               {
-                name: say('common.view'),
+                name: t('common.view'),
                 items: [
                   {
                     id: 'wrap',
                     label: isWrapped
-                      ? say('screens.observabilityPage.logExplorer.cutLongLinesShort')
-                      : say('screens.observabilityPage.logExplorer.wrapLongLines'),
+                      ? t('screens.observabilityPage.logExplorer.cutLongLinesShort')
+                      : t('screens.observabilityPage.logExplorer.wrapLongLines'),
                     onChoose: () => {
                       setIsWrapped((was) => !was);
                     },
@@ -524,8 +525,8 @@ const LogExplorer = ({
                   {
                     id: 'time',
                     label: hasTime
-                      ? say('screens.observabilityPage.logExplorer.hideTheTime')
-                      : say('screens.observabilityPage.logExplorer.showTheTime'),
+                      ? t('screens.observabilityPage.logExplorer.hideTheTime')
+                      : t('screens.observabilityPage.logExplorer.showTheTime'),
                     onChoose: () => {
                       setHasTime((was) => !was);
                     },
@@ -566,7 +567,7 @@ const LogExplorer = ({
                 change({ ...view, zoom: null });
               }}
             >
-              {say('screens.observabilityPage.logExplorer.zoomedToFromMsUntilMs', {
+              {t('screens.observabilityPage.logExplorer.zoomedToFromMsUntilMs', {
                 fromMs: describeLogTime(view.zoom.fromMs),
                 untilMs: describeLogTime(view.zoom.untilMs),
               })}
@@ -586,8 +587,8 @@ const LogExplorer = ({
 
         {histogram === undefined ? null : (
           <TimeBars
-            empty={say('ui.timeBars.nothingInThisTime')}
-            pickHint={say('ui.timeBars.dragAcrossTheBarsToZoom')}
+            empty={t('ui.timeBars.nothingInThisTime')}
+            pickHint={t('ui.timeBars.dragAcrossTheBarsToZoom')}
             legend={false}
             bars={histogram.buckets.map((bucket) => ({
               atMs: bucket.atMs,
@@ -604,7 +605,7 @@ const LogExplorer = ({
               colour: describeLogLevel(level).colour,
             }))}
             bucketMs={histogram.bucketMs}
-            label={say('screens.observabilityPage.logExplorer.howManyEventsTheLogHolds')}
+            label={t('screens.observabilityPage.logExplorer.howManyEventsTheLogHolds')}
             formatTick={(atMs) => describeLogTick(atMs, spanMs)}
             formatSpan={describeLogSpan}
             onPickRange={(fromMs, untilMs) => {
@@ -617,7 +618,7 @@ const LogExplorer = ({
       <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <Section
           inset
-          title={say('screens.observabilityPage.logExplorer.logLines')}
+          title={t('screens.observabilityPage.logExplorer.logLines')}
           actions={
             <div className="flex items-center gap-3">
               <span aria-live="polite" className="text-xs tabular-nums text-muted max-sm:hidden">
@@ -631,15 +632,15 @@ const LogExplorer = ({
               </span>
 
               <ToggleGroup
-                label={say('common.view')}
+                label={t('common.view')}
                 size="xs"
                 value={isConsole ? 'console' : 'table'}
                 onValueChange={(id) => {
                   setIsConsole(id === 'console');
                 }}
               >
-                <Toggle value="table">{say('screens.logExplorer.asATable')}</Toggle>
-                <Toggle value="console">{say('screens.logExplorer.asTheConsole')}</Toggle>
+                <Toggle value="table">{t('screens.logExplorer.asATable')}</Toggle>
+                <Toggle value="console">{t('screens.logExplorer.asTheConsole')}</Toggle>
               </ToggleGroup>
             </div>
           }
@@ -651,20 +652,20 @@ const LogExplorer = ({
             >
               {askedLogs.isPending ? (
                 <p className="py-6 text-sm text-muted">
-                  {say('screens.observabilityPage.logExplorer.readingTheLog')}
+                  {t('screens.observabilityPage.logExplorer.readingTheLog')}
                 </p>
               ) : records.length === 0 ? (
                 <EmptyState
                   size="compact"
                   icon={TerminalIcon}
-                  title={say('screens.observabilityPage.logExplorer.noLogLinesMatchThis')}
-                  detail={say('screens.observabilityPage.logExplorer.tryALongerTimeRangeOr')}
+                  title={t('screens.observabilityPage.logExplorer.noLogLinesMatchThis')}
+                  detail={t('screens.observabilityPage.logExplorer.tryALongerTimeRangeOr')}
                 />
               ) : (
                 <>
                   {isConsole ? <LogConsole records={records} isWrapped={isWrapped} /> : null}
                   <ul
-                    aria-label={say('screens.observabilityPage.logExplorer.logLines')}
+                    aria-label={t('screens.observabilityPage.logExplorer.logLines')}
                     className="flex flex-col gap-0.5 [&>li:nth-child(even):not([class*='bg-'])]:bg-wash/50"
                   >
                     {isConsole ? null : (
@@ -673,15 +674,11 @@ const LogExplorer = ({
                         className="sticky top-0 z-10 flex gap-4 border-b border-line bg-raised px-3 py-2.5 text-[0.8125rem] text-muted"
                       >
                         <span className="w-28 shrink-0">
-                          {say('screens.logExplorer.timeInZone', { zone: LOCAL_ZONE })}
+                          {t('screens.logExplorer.timeInZone', { zone: LOCAL_ZONE })}
                         </span>
-                        <span className="w-24 shrink-0">
-                          {say('screens.logDetailDialog.level')}
-                        </span>
-                        <span className="hidden w-24 shrink-0 sm:block">
-                          {say('common.source')}
-                        </span>
-                        <span>{say('screens.adminArea.sessionCard.message')}</span>
+                        <span className="w-24 shrink-0">{t('screens.logDetailDialog.level')}</span>
+                        <span className="hidden w-24 shrink-0 sm:block">{t('common.source')}</span>
+                        <span>{t('screens.adminArea.sessionCard.message')}</span>
                       </li>
                     )}
 
@@ -689,7 +686,7 @@ const LogExplorer = ({
 
                     <li ref={sentinel} className="flex justify-center py-3 text-xs text-muted">
                       {isFetchingNextPage ? (
-                        say('screens.observabilityPage.logExplorer.loadingMore')
+                        t('screens.observabilityPage.logExplorer.loadingMore')
                       ) : hasNextPage ? (
                         canWatchTheEnd && !isLive ? null : (
                           <Button
@@ -699,13 +696,13 @@ const LogExplorer = ({
                               void fetchNextPage();
                             }}
                           >
-                            {say('common.showMore')}
+                            {t('common.showMore')}
                           </Button>
                         )
                       ) : records.length < total ? (
-                        say('screens.observabilityPage.logExplorer.thatIsAsFarBackAs')
+                        t('screens.observabilityPage.logExplorer.thatIsAsFarBackAs')
                       ) : (
-                        say('screens.observabilityPage.logExplorer.thatIsEverything')
+                        t('screens.observabilityPage.logExplorer.thatIsEverything')
                       )}
                     </li>
                   </ul>
@@ -716,15 +713,15 @@ const LogExplorer = ({
         </Section>
 
         <div className="flex flex-col gap-6">
-          <Section inset title={say('screens.observabilityPage.logExplorer.topSources')}>
+          <Section inset title={t('screens.observabilityPage.logExplorer.topSources')}>
             {askedFacets.isPending ? (
-              <Spinner center="area" size="sm" label={say('common.loading')} />
+              <Spinner center="area" size="sm" label={t('common.loading')} />
             ) : (
               <BarList
-                label={say('screens.observabilityPage.logExplorer.sourcesThatLoggedTheMost')}
-                heading={say('common.source')}
-                valueHeading={say('common.events')}
-                emptyMessage={say('screens.observabilityPage.logExplorer.nothingLoggedInThisTime')}
+                label={t('screens.observabilityPage.logExplorer.sourcesThatLoggedTheMost')}
+                heading={t('common.source')}
+                valueHeading={t('common.events')}
+                emptyMessage={t('screens.observabilityPage.logExplorer.nothingLoggedInThisTime')}
                 items={(askedFacets.data?.sources ?? []).map((facet) => ({
                   id: logFilterId('source', facet.value),
                   label: facet.value,
@@ -736,15 +733,15 @@ const LogExplorer = ({
             )}
           </Section>
 
-          <Section inset title={say('screens.observabilityPage.logExplorer.topJobs')}>
+          <Section inset title={t('screens.observabilityPage.logExplorer.topJobs')}>
             {askedFacets.isPending ? (
-              <Spinner center="area" size="sm" label={say('common.loading')} />
+              <Spinner center="area" size="sm" label={t('common.loading')} />
             ) : (
               <BarList
-                label={say('screens.observabilityPage.logExplorer.kindsOfJobThatLoggedThe')}
-                heading={say('common.job')}
-                valueHeading={say('common.events')}
-                emptyMessage={say('screens.observabilityPage.logExplorer.noJobLoggedInThisTime')}
+                label={t('screens.observabilityPage.logExplorer.kindsOfJobThatLoggedThe')}
+                heading={t('common.job')}
+                valueHeading={t('common.events')}
+                emptyMessage={t('screens.observabilityPage.logExplorer.noJobLoggedInThisTime')}
                 items={(askedFacets.data?.jobKinds ?? []).map((facet) => ({
                   id: logFilterId('kind', facet.value),
                   label: describeJobKind(facet.value, labels),

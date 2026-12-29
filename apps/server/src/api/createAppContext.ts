@@ -5,7 +5,8 @@ import { endWhatSignInsHeld } from '@ValenceServer/presence/endWhatSignInsHeld';
 import type { EndedSignIns } from '@ValenceServer/realtime/createSignedInSockets';
 import { readLibraryLocks } from '@ValenceServer/locks/readLibraryLocks';
 import { createPushDeliveries } from '@ValenceServer/notifications/createPushDeliveries';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { t } from '@ValenceI18n/t';
 import { notifyHousehold } from '@ValenceServer/notifications/notifyHousehold';
 import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
 import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
@@ -127,7 +128,6 @@ import type { GrantedPermission, Permission } from '@ValenceContracts/schemas/Pe
 import type { CreateAppOptions } from '@ValenceServer/api/CreateAppOptions';
 import { refuse } from '@ValenceI18n/refuse';
 import { whyRequestsCannotBeMadeNow } from '@ValenceServer/requests/whyRequestsCannotBeMadeNow';
-import { say } from '@ValenceI18n/say';
 import { createWebhookRequestReader } from '@ValenceServer/webhooks/createWebhookRequestReader';
 
 const SHARE_JOINER = 'valence_share_joiner';
@@ -414,7 +414,7 @@ const createAppContext = (options: CreateAppOptions) => {
       store: linkStore,
       settings: linkSettingsOf(settings),
       address: linkingOptions?.address ?? 'http://localhost:8420',
-      defaultName: linkingOptions?.defaultName ?? say('common.valence'),
+      defaultName: linkingOptions?.defaultName ?? t('common.valence'),
       peers,
     });
   const linkSharing = createLinkSharingService({
@@ -465,7 +465,7 @@ const createAppContext = (options: CreateAppOptions) => {
 
     void events.publish({
       event: 'account.roleChanged',
-      data: { accountId: userId, name: named?.name ?? say('common.somebody'), role, change },
+      data: { accountId: userId, name: named?.name ?? t('common.somebody'), role, change },
     });
   };
 
@@ -1011,8 +1011,8 @@ const createAppContext = (options: CreateAppOptions) => {
               await notifyHousehold({
                 store: notifications,
                 event: 'profiles.pinLocked',
-                title: saying('server.profiles.aPinWasGuessedWrong', { name: profileName }),
-                body: saying('server.profiles.somebodyGotNamesPinWrong', { name: profileName }),
+                title: toMessage('server.profiles.aPinWasGuessedWrong', { name: profileName }),
+                body: toMessage('server.profiles.somebodyGotNamesPinWrong', { name: profileName }),
                 link: null,
                 vapid: null,
                 only: [accountId],

@@ -9,7 +9,7 @@ import {
   thePosterKept,
   theTrickplayKept,
 } from '@ValenceDesktop/main/theHeldFolder';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const HELD =
   /^\/held\/(?<downloadId>[0-9a-fA-F-]{36})(?:(?<what>\/poster)|\/trickplay\/(?<sheet>[A-Za-z0-9_-][A-Za-z0-9._-]*))?$/u;
@@ -186,13 +186,13 @@ const aHeldFile = async (
   const asked = whatWasAsked(folder, pathname);
 
   if (asked === null) {
-    return new Response(say('desktop.main.aHeldFile.notAHeldFile'), { status: 404 });
+    return new Response(t('desktop.main.aHeldFile.notAHeldFile'), { status: 404 });
   }
 
   const there = await stat(asked.path).catch(() => null);
 
   if (there === null) {
-    return new Response(say('desktop.main.aHeldFile.thisClientIsNotHoldingThat'), { status: 404 });
+    return new Response(t('desktop.main.aHeldFile.thisClientIsNotHoldingThat'), { status: 404 });
   }
 
   const part = whichPart(range, there.size);

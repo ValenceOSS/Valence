@@ -1,6 +1,6 @@
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
 import type { Narration } from '@ValenceContracts/schemas/MediaRequest';
 
 /**
@@ -12,11 +12,11 @@ import type { Narration } from '@ValenceContracts/schemas/MediaRequest';
  */
 const describeNarration = (narration: Pick<Narration, 'narrators' | 'runtimeMinutes'>): string => {
   const [first, ...rest] = narration.narrators;
-  const narrators = first === undefined ? '' : sayAgain(sayingAll([first, ...rest]));
+  const narrators = first === undefined ? '' : translateMessage(toListMessage([first, ...rest]));
 
   return narration.runtimeMinutes === null
-    ? say('client.requests.describeNarration.readByNarrators', { narrators })
-    : say('client.requests.describeNarration.readByNarratorsLength', {
+    ? t('client.requests.describeNarration.readByNarrators', { narrators })
+    : t('client.requests.describeNarration.readByNarratorsLength', {
         narrators,
         hours: Math.floor(narration.runtimeMinutes / 60).toString(),
         minutes: (narration.runtimeMinutes % 60).toString(),

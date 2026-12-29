@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { createApp } from '@ValenceServer/App';
 import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
@@ -1542,7 +1542,7 @@ describe('telling presence what is being watched', () => {
           start: () =>
             Promise.resolve({
               kind: 'failed',
-              reason: sayVerbatim('ffmpeg would not start'),
+              reason: verbatimMessage('ffmpeg would not start'),
               problem: 'unknown',
             }),
         },

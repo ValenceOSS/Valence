@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
 import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
 import type { AudioDecision } from '@ValenceContracts/schemas/PlaybackPlan';
@@ -17,7 +17,7 @@ const whySoundIsRefused = (
   if (!profile.directPlayProfiles.some((entry) => entry.audioCodecs.includes(stream.codec))) {
     return {
       code: 'AudioCodecNotSupported',
-      detail: saying('core.negotiatePlayback.clientDoesNotSupportTheCodec', {
+      detail: toMessage('core.negotiatePlayback.clientDoesNotSupportTheCodec', {
         codec: stream.codec,
       }),
     };
@@ -32,7 +32,7 @@ const whySoundIsRefused = (
   ) {
     return {
       code: 'AudioSampleRateNotSupported',
-      detail: saying('core.negotiatePlayback.trackIsSampleRateHzAndThe', {
+      detail: toMessage('core.negotiatePlayback.trackIsSampleRateHzAndThe', {
         sampleRate: stream.sampleRate.toString(),
         maxAudioSampleRate: profile.maxAudioSampleRate.toString(),
       }),
@@ -46,7 +46,7 @@ const whySoundIsRefused = (
   ) {
     return {
       code: 'AudioProfileNotSupported',
-      detail: saying('core.negotiatePlayback.clientDoesNotDecodeTheProfile', {
+      detail: toMessage('core.negotiatePlayback.clientDoesNotDecodeTheProfile', {
         profile: stream.profile,
         codec: stream.codec,
       }),

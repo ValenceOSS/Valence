@@ -18,7 +18,7 @@ import type { BookArrangement } from '@ValenceScreens/books/BookArrangement';
 import type { BookSectionProps } from './BookSection.types';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { Book } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
 
 /**
@@ -56,7 +56,7 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
   };
   const prefersReducedMotion = useReducedMotionConfig();
   const name =
-    keeps === 'heard' ? say('screens.adminArea.cataloguePanel.audiobooks') : say('common.books');
+    keeps === 'heard' ? t('screens.adminArea.cataloguePanel.audiobooks') : t('common.books');
 
   const bar =
     books.length === 0 ? null : (

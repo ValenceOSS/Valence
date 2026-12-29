@@ -8,7 +8,7 @@ import { anAddressAPhoneCanReach } from '@ValenceClient/session/anAddressAPhoneC
 import { whereToTypeTheCode } from '@ValenceClient/session/whereToTypeTheCode';
 import type { DeviceGrant } from '@ValenceClient/session/auth';
 import type { TelevisionHandoffProps } from './TelevisionHandoff.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SLOWS_BY_SECONDS = 5;
 
@@ -48,7 +48,7 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
       }
 
       if (started === null) {
-        setProblem(say('common.valenceCouldNotBeReached'));
+        setProblem(t('common.valenceCouldNotBeReached'));
 
         return;
       }
@@ -84,13 +84,13 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
       }
 
       if (outcome.kind === 'refused') {
-        setProblem(say('screens.televisionHandoff.thatWasTurnedDownOnThe'));
+        setProblem(t('screens.televisionHandoff.thatWasTurnedDownOnThe'));
 
         return;
       }
 
       if (outcome.kind === 'expired') {
-        setProblem(say('screens.televisionHandoff.thatCodeRanOutAskFor'));
+        setProblem(t('screens.televisionHandoff.thatCodeRanOutAskFor'));
 
         return;
       }
@@ -130,11 +130,11 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
       <div className="flex w-full flex-wrap items-end justify-between gap-x-16 gap-y-10">
         <div className="flex max-w-2xl flex-col items-start gap-6">
           <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
-            {say('common.signInWithYourPhone')}
+            {t('common.signInWithYourPhone')}
           </h1>
 
           <p className="max-w-lg text-lg text-muted">
-            {say('screens.televisionHandoff.nobodyShouldHaveToSpellA', { value: name })}
+            {t('screens.televisionHandoff.nobodyShouldHaveToSpellA', { value: name })}
           </p>
 
           {problem !== null ? (
@@ -144,11 +144,11 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
               </p>
 
               <Button variant="primary" size="lg" shape="pill" morph={false} onClick={askAgain}>
-                {say('screens.televisionHandoff.askForAnotherCode')}
+                {t('screens.televisionHandoff.askForAnotherCode')}
               </Button>
             </>
           ) : grant === null ? (
-            <Spinner label={say('screens.televisionHandoff.askingForACode')} size="lg" />
+            <Spinner label={t('screens.televisionHandoff.askingForACode')} size="lg" />
           ) : (
             <>
               <p className="text-lg text-muted">
@@ -162,7 +162,7 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
               </p>
 
               <p role="status" className="text-base text-muted">
-                {say('screens.televisionHandoff.waitingForYouToSayYes')}
+                {t('screens.televisionHandoff.waitingForYouToSayYes')}
               </p>
             </>
           )}
@@ -171,7 +171,7 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
         {grant === null || problem !== null ? null : (
           <QrCode
             value={anAddressAPhoneCanReach(grant.verificationUriComplete, window.location.origin)}
-            label={say('common.openThisOnYourPhone')}
+            label={t('common.openThisOnYourPhone')}
             size={220}
           />
         )}

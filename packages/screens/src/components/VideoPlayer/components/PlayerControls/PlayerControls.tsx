@@ -58,7 +58,7 @@ import { SUBTITLE_STEP_SECONDS } from '@ValenceClient/playback/SUBTITLE_STEP_SEC
 import { describePlaybackRate } from '@ValenceClient/playback/describePlaybackRate';
 import { describeSubtitleOffset } from '@ValenceClient/playback/describeSubtitleOffset';
 import type { PlayerControlsProps } from './PlayerControls.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FETCH = 'fetch:';
 
@@ -177,7 +177,7 @@ const PlayerControls = ({
   selectedAudioIndex,
   availableQualitySteps,
   qualityLimit = null,
-  originalLabel = say('common.original'),
+  originalLabel = t('common.original'),
   originalStep = null,
   qualityStepsSavingNothing = [],
   qualityStepCosts = {},
@@ -270,7 +270,7 @@ const PlayerControls = ({
       size="lg"
       shape="pill"
       icon={Settings}
-      label={say('common.settings')}
+      label={t('common.settings')}
       disabled={isDisabled}
     >
       <ButtonMenu
@@ -282,7 +282,7 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {say('screens.videoPlayer.playerControls.audioTrack')}
+                {t('screens.videoPlayer.playerControls.audioTrack')}
                 <span className="ms-auto ps-3 text-muted">
                   {audioTracks.find(
                     (track) => track.index === (selectedAudioIndex ?? audioTracks[0]?.index),
@@ -311,11 +311,11 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {say('screens.videoPlayer.playerControls.subtitlesAndCaptions')}
+                {t('screens.videoPlayer.playerControls.subtitlesAndCaptions')}
                 <span className="ms-auto ps-3 text-muted">
                   {isSubtitled
                     ? (subtitleTracks.find((track) => track.id === selectedSubtitleId)?.label ?? '')
-                    : say('common.off')}
+                    : t('common.off')}
                 </span>
               </>
             }
@@ -333,7 +333,7 @@ const PlayerControls = ({
                 onSubtitleChange(id);
               }}
             >
-              <DropdownRadioItem value={SUBTITLES_OFF}>{say('common.off')}</DropdownRadioItem>
+              <DropdownRadioItem value={SUBTITLES_OFF}>{t('common.off')}</DropdownRadioItem>
               {subtitleTracks.map((track) => (
                 <DropdownRadioItem
                   key={track.id}
@@ -349,8 +349,8 @@ const PlayerControls = ({
                   value={`${FETCH}${language.code}`}
                   detail={
                     fetchingSubtitle === language.code
-                      ? say('screens.videoPlayer.playerControls.fetchingSubtitle')
-                      : say('screens.videoPlayer.playerControls.fetchSubtitle')
+                      ? t('screens.videoPlayer.playerControls.fetchingSubtitle')
+                      : t('screens.videoPlayer.playerControls.fetchSubtitle')
                   }
                 >
                   {language.label}
@@ -362,13 +362,13 @@ const PlayerControls = ({
 
         {onFindSubtitles === undefined ? null : (
           <DropdownItem icon={Search} onClick={onFindSubtitles}>
-            {say('screens.videoPlayer.playerControls.findSubtitles')}
+            {t('screens.videoPlayer.playerControls.findSubtitles')}
           </DropdownItem>
         )}
 
         {!isSubtitled || onSubtitleOffsetChange === undefined ? null : (
           <DropdownSubmenu
-            label={`${say('common.subtitleTiming')} · ${describeSubtitleOffset(subtitleOffsetSeconds)}`}
+            label={`${t('common.subtitleTiming')} · ${describeSubtitleOffset(subtitleOffsetSeconds)}`}
             icon={Clock}
           >
             <DropdownItem
@@ -378,7 +378,7 @@ const PlayerControls = ({
                 onSubtitleOffsetChange(subtitleOffsetSeconds - SUBTITLE_STEP_SECONDS);
               }}
             >
-              {say('screens.videoPlayer.playerControls.subtitlesEarlier')}
+              {t('screens.videoPlayer.playerControls.subtitlesEarlier')}
             </DropdownItem>
             <DropdownItem
               icon={RefreshCw}
@@ -387,7 +387,7 @@ const PlayerControls = ({
                 onSubtitleOffsetChange(0);
               }}
             >
-              {say('screens.videoPlayer.playerControls.subtitlesInTime')}
+              {t('screens.videoPlayer.playerControls.subtitlesInTime')}
             </DropdownItem>
             <DropdownItem
               icon={Plus}
@@ -396,7 +396,7 @@ const PlayerControls = ({
                 onSubtitleOffsetChange(subtitleOffsetSeconds + SUBTITLE_STEP_SECONDS);
               }}
             >
-              {say('screens.videoPlayer.playerControls.subtitlesLater')}
+              {t('screens.videoPlayer.playerControls.subtitlesLater')}
             </DropdownItem>
           </DropdownSubmenu>
         )}
@@ -408,14 +408,14 @@ const PlayerControls = ({
               setIsStyling(true);
             }}
           >
-            {say('common.captionSettings')}
+            {t('common.captionSettings')}
           </DropdownItem>
         )}
 
         <DropdownSubmenu
           label={
             <>
-              {say('screens.videoPlayer.playerControls.playbackSpeed')}
+              {t('screens.videoPlayer.playerControls.playbackSpeed')}
               <span className="ms-auto ps-3 text-muted">{describePlaybackRate(playbackRate)}</span>
             </>
           }
@@ -439,9 +439,9 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {say('screens.videoPlayer.playerControls.volumeBoost')}
+                {t('screens.videoPlayer.playerControls.volumeBoost')}
                 <span className="ms-auto ps-3 text-muted">
-                  {boost === 1 ? say('common.off') : rateLabel(boost)}
+                  {boost === 1 ? t('common.off') : rateLabel(boost)}
                 </span>
               </>
             }
@@ -455,7 +455,7 @@ const PlayerControls = ({
             >
               {BOOST_STEPS.map((step) => (
                 <DropdownRadioItem key={step} value={step.toString()}>
-                  {step === 1 ? say('common.off') : rateLabel(step)}
+                  {step === 1 ? t('common.off') : rateLabel(step)}
                 </DropdownRadioItem>
               ))}
             </DropdownRadioGroup>
@@ -466,7 +466,7 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {say('screens.videoPlayer.playerControls.hdrBrightness')}
+                {t('screens.videoPlayer.playerControls.hdrBrightness')}
                 <span className="ms-auto ps-3 text-muted">
                   {`${Math.round(hdrBrightness * 100).toString()}%`}
                 </span>
@@ -493,10 +493,10 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {say('common.quality')}
+                {t('common.quality')}
                 <span className="ms-auto ps-3 text-muted">
                   {selectedQuality === 'auto'
-                    ? say('common.auto')
+                    ? t('common.auto')
                     : selectedQuality === 'original'
                       ? originalName
                       : (QUALITY_STEPS.find((entry) => entry.id === selectedQuality)?.label ??
@@ -525,13 +525,13 @@ const PlayerControls = ({
                     : (QUALITY_STEPS.find((entry) => entry.id === autoRung)?.label ?? autoRung)
                 }
               >
-                {say('common.auto')}
+                {t('common.auto')}
               </DropdownRadioItem>
               <DropdownRadioItem
                 value="original"
                 {...tierOf(originalStep)}
                 {...(originalStep !== null && isAboveQuality(originalStep, qualityLimit)
-                  ? { disabled: true, detail: say('common.aboveYourLimit') }
+                  ? { disabled: true, detail: t('common.aboveYourLimit') }
                   : qualityStepCosts.original === undefined
                     ? {}
                     : { detail: qualityStepCosts.original })}
@@ -550,7 +550,7 @@ const PlayerControls = ({
                     {...tierOf(id)}
                     disabled={isNoSmaller || isLocked}
                     {...(isLocked
-                      ? { detail: say('common.aboveYourLimit') }
+                      ? { detail: t('common.aboveYourLimit') }
                       : detail === undefined
                         ? {}
                         : { detail })}
@@ -568,7 +568,7 @@ const PlayerControls = ({
           checked={isShowingStats}
           onCheckedChange={onToggleStats}
         >
-          {say('common.statsForNerds')}
+          {t('common.statsForNerds')}
         </DropdownSwitchItem>
       </ButtonMenu>
     </Button>
@@ -614,23 +614,23 @@ const PlayerControls = ({
         onToggleRemaining={onToggleTimeDisplay}
         timeOf={formatDuration}
         labels={{
-          play: say('common.play'),
-          pause: say('common.pause'),
-          mute: say('common.mute'),
-          unmute: say('common.unmute'),
-          volume: say('common.volume'),
-          seek: say('common.moveThroughTitle', { title }),
-          back: say('screens.videoPlayer.playerControls.backSKIPSECONDSSeconds', {
+          play: t('common.play'),
+          pause: t('common.pause'),
+          mute: t('common.mute'),
+          unmute: t('common.unmute'),
+          volume: t('common.volume'),
+          seek: t('common.moveThroughTitle', { title }),
+          back: t('screens.videoPlayer.playerControls.backSKIPSECONDSSeconds', {
             SKIP_SECONDS: SKIP_SECONDS.toString(),
           }),
-          ahead: say('screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds', {
+          ahead: t('screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds', {
             SKIP_SECONDS: SKIP_SECONDS.toString(),
           }),
-          fullScreen: say('screens.readerChrome.fillTheScreen'),
-          leaveFullScreen: say('screens.readerChrome.leaveFullScreen'),
-          live: say('common.live'),
-          showRemaining: say('screens.videoPlayer.playerControls.showTheTimeRemaining'),
-          showPlayed: say('screens.videoPlayer.playerControls.showTheTimePlayed'),
+          fullScreen: t('screens.readerChrome.fillTheScreen'),
+          leaveFullScreen: t('screens.readerChrome.leaveFullScreen'),
+          live: t('common.live'),
+          showRemaining: t('screens.videoPlayer.playerControls.showTheTimeRemaining'),
+          showPlayed: t('screens.videoPlayer.playerControls.showTheTimePlayed'),
         }}
         className="static p-0 [background:none]"
         actions={
@@ -641,7 +641,7 @@ const PlayerControls = ({
                 size="lg"
                 shape="pill"
                 icon={Shuffle}
-                label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
+                label={shuffle.isOn ? t('common.stopShuffling') : t('common.shuffleEpisodes')}
                 pressed={shuffle.isOn}
                 onClick={shuffle.onToggle}
                 disabled={isDisabled}
@@ -656,10 +656,10 @@ const PlayerControls = ({
                 icon={SkipForward}
                 label={
                   following.episodeNumber === null || following.episodeNumber === undefined
-                    ? say('screens.videoPlayer.playerControls.nextEpisodeTitle', {
+                    ? t('screens.videoPlayer.playerControls.nextEpisodeTitle', {
                         title: following.title,
                       })
-                    : say('screens.videoPlayer.playerControls.nextEpisodeNumberTitle', {
+                    : t('screens.videoPlayer.playerControls.nextEpisodeNumberTitle', {
                         number: describeEpisodeNumbers(
                           following.episodeNumber,
                           following.episodeNumberEnd,
@@ -708,8 +708,8 @@ const PlayerControls = ({
                 icon={isSubtitled ? CaptionsFilled : CaptionsOff}
                 label={
                   isSubtitled
-                    ? say('screens.videoPlayer.playerControls.turnSubtitlesOff')
-                    : say('screens.videoPlayer.playerControls.turnSubtitlesOn')
+                    ? t('screens.videoPlayer.playerControls.turnSubtitlesOff')
+                    : t('screens.videoPlayer.playerControls.turnSubtitlesOn')
                 }
                 pressed={isSubtitled}
                 onClick={() => {
@@ -729,7 +729,7 @@ const PlayerControls = ({
                 size="lg"
                 shape="pill"
                 icon={Tv}
-                label={say('common.playOnTV')}
+                label={t('common.playOnTV')}
                 onClick={onPlayOnTv}
               />
             )}
@@ -742,8 +742,8 @@ const PlayerControls = ({
                 icon={castState === 'connected' ? CastFilled : Cast}
                 label={
                   castState === 'connected'
-                    ? say('common.playingOnAnotherDevice')
-                    : say('screens.videoPlayer.playerControls.playOnADeviceYourBrowser')
+                    ? t('common.playingOnAnotherDevice')
+                    : t('screens.videoPlayer.playerControls.playOnADeviceYourBrowser')
                 }
                 pressed={castState === 'connected'}
                 disabled={castState === 'connecting'}
@@ -757,7 +757,7 @@ const PlayerControls = ({
                 size="lg"
                 shape="pill"
                 icon={isPoppedOut ? PictureInPictureFilled : PictureInPicture}
-                label={say('screens.videoPlayer.playerControls.popOut')}
+                label={t('screens.videoPlayer.playerControls.popOut')}
                 pressed={isPoppedOut}
                 onClick={onPopOut}
               />
@@ -772,10 +772,10 @@ const PlayerControls = ({
           setIsStyling(open);
           onMenuOpenChange?.(open);
         }}
-        label={say('common.captionSettings')}
+        label={t('common.captionSettings')}
       >
-        <DialogHeader close closeLabel={say('common.close')}>
-          <DialogTitle>{say('common.captionSettings')}</DialogTitle>
+        <DialogHeader close closeLabel={t('common.close')}>
+          <DialogTitle>{t('common.captionSettings')}</DialogTitle>
         </DialogHeader>
         <DialogContent>
           <CaptionSettings

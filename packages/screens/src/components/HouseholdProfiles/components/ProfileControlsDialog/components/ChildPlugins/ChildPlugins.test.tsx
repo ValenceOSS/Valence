@@ -6,7 +6,7 @@ import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { fetchProfilePlugins } from '@ValenceClient/profiles/fetchProfilePlugins';
 import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ChildPlugins } from './ChildPlugins';
 
 vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: vi.fn() }));
@@ -26,7 +26,7 @@ const GENTLE = {
   isAllowed: true,
 };
 
-const SWITCH = say('screens.householdProfiles.letNameUsePlugin', {
+const SWITCH = t('screens.householdProfiles.letNameUsePlugin', {
   name: 'Sam',
   plugin: 'Gentle picks',
 });
@@ -102,7 +102,7 @@ describe('ChildPlugins', () => {
     await waitFor(() => {
       expect(fetchProfilePlugins).toHaveBeenCalled();
     });
-    expect(screen.queryByText(say('common.plugins'))).toBeNull();
+    expect(screen.queryByText(t('common.plugins'))).toBeNull();
   });
 
   it('asks nothing of a server too old to answer', () => {

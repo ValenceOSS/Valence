@@ -10,9 +10,8 @@ import { summariseProgress } from '@ValenceScreens/components/AdminArea/componen
 import type { StepTrailStep } from '@ValenceScreens/components/StepTrail/StepTrail.types';
 import type { WorkUnderWayProps } from './WorkUnderWay.types';
 import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 
 /**
  * What Valence is working on, kept in the corner of every admin page so nobody has to go looking: a
@@ -48,7 +47,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
     );
     const summary = job.state === 'running' ? summariseProgress(theirs) : null;
     const name =
-      definition === undefined ? describeQueueKind(job.kind) : sayAgain(definition.label);
+      definition === undefined ? describeQueueKind(job.kind) : translateMessage(definition.label);
     const file = definition === undefined && job.subject !== '' ? job.subject : null;
     const said = [
       summary?.phase === null || summary?.phase === undefined
@@ -62,7 +61,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
       label: library === undefined || job.subject === '' ? name : `${name} · ${library.name}`,
       detail:
         job.state === 'queued'
-          ? [say('screens.adminArea.workUnderWay.waitingItsTurn'), file]
+          ? [t('screens.adminArea.workUnderWay.waitingItsTurn'), file]
               .filter((part) => part !== null)
               .join(' · ')
           : said.join(' · ') || undefined,
@@ -73,7 +72,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
             aside: {
               kind: 'badge' as const,
               tone: 'quiet' as const,
-              text: say('screens.importWizard.runProgress.processedOfTotal', {
+              text: t('screens.importWizard.runProgress.processedOfTotal', {
                 processed: summary.processed.toLocaleString(),
                 total: summary.total.toLocaleString(),
               }),
@@ -82,7 +81,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
     };
   });
 
-  const title = sayCount('screens.adminArea.workUnderWay.workingOn', jobs.length);
+  const title = t('screens.adminArea.workUnderWay.workingOn', { count: jobs.length });
   const isOpen = !isTucked && jobs.length > 0;
 
   useEffect(() => {
@@ -208,21 +207,21 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
                     tags={[
                       ...(running === 0
                         ? []
-                        : [sayCount('screens.cacheBreakdown.cacheRows.running', running)]),
+                        : [t('screens.cacheBreakdown.cacheRows.running', { count: running })]),
                       ...(waiting === 0
                         ? []
-                        : [sayCount('screens.adminArea.workUnderWay.waiting', waiting)]),
+                        : [t('screens.adminArea.workUnderWay.waiting', { count: waiting })]),
                     ]}
                     onDismiss={() => {
                       setIsTucked(true);
                     }}
                   >
                     <ScrollArea
-                      label={say('screens.adminArea.workUnderWay.whatValenceIsDoing')}
+                      label={t('screens.adminArea.workUnderWay.whatValenceIsDoing')}
                       maxHeight="45vh"
                     >
                       <StepTrail
-                        label={say('screens.adminArea.workUnderWay.whatValenceIsDoing')}
+                        label={t('screens.adminArea.workUnderWay.whatValenceIsDoing')}
                         steps={steps}
                       />
                     </ScrollArea>

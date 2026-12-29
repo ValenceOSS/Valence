@@ -13,7 +13,7 @@ import { ARoundAction } from '@ValenceMobile/components/ARoundAction/ARoundActio
 import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import type { AudioQuality } from '@ValenceContracts/schemas/Music';
 import type { ADownloadToListenProps } from './ADownloadToListen.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks which quality to download songs at, each with roughly how much room it takes.
@@ -31,12 +31,12 @@ const askWhichQuality = (
   return new Promise((settle) => {
     showActionSheet(
       {
-        title: say('common.downloadTitle', { title }),
+        title: t('common.downloadTitle', { title }),
         options: [
           ...ways.map((way) =>
             [way.label, way.bytes === null ? way.detail : formatBytes(way.bytes)].join(' · '),
           ),
-          say('common.cancel'),
+          t('common.cancel'),
         ],
         cancelButtonIndex: ways.length,
       },
@@ -85,10 +85,10 @@ const ADownloadToListen = ({
     };
 
     return isRound ? (
-      <ARoundAction icon={Download} says={say('common.download')} onPress={download} />
+      <ARoundAction icon={Download} says={t('common.download')} onPress={download} />
     ) : (
       <Button tone="quiet" icon={Download} onPress={download}>
-        {say('common.download')}
+        {t('common.download')}
       </Button>
     );
   }
@@ -106,26 +106,22 @@ const ADownloadToListen = ({
       return;
     }
 
-    Alert.alert(
-      say('common.removeTheDownloadOfTitle', { title }),
-      say('common.itComesOffThisDevice'),
-      [
-        { text: say('common.keepIt'), style: 'cancel' },
-        {
-          text: say('common.downloadItAgain'),
-          onPress: () => {
-            void theKeptListening().keep(keptListeningOf(toKeep(kept.quality ?? 'lossless')));
-          },
+    Alert.alert(t('common.removeTheDownloadOfTitle', { title }), t('common.itComesOffThisDevice'), [
+      { text: t('common.keepIt'), style: 'cancel' },
+      {
+        text: t('common.downloadItAgain'),
+        onPress: () => {
+          void theKeptListening().keep(keptListeningOf(toKeep(kept.quality ?? 'lossless')));
         },
-        {
-          text: say('common.removeTheDownload'),
-          style: 'destructive',
-          onPress: () => {
-            void theKeptListening().drop(kind, id);
-          },
+      },
+      {
+        text: t('common.removeTheDownload'),
+        style: 'destructive',
+        onPress: () => {
+          void theKeptListening().drop(kind, id);
         },
-      ],
-    );
+      },
+    ]);
   };
 
   return isRound ? (

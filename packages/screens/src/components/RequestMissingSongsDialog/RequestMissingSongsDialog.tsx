@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { RequestAlbumsDialog } from '@ValenceScreens/components/RequestAlbumsDialog/RequestAlbumsDialog';
 import type { RequestMissingSongsDialogProps } from './RequestMissingSongsDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Requests the albums a playlist's missing songs are on, all at once: each album once, found by
@@ -28,15 +28,15 @@ const RequestMissingSongsDialog = ({
 
   return (
     <RequestAlbumsDialog
-      title={say('common.requestMissingSongs')}
-      detail={say('common.requestsTheAlbumsTheMissingSongsAreOn')}
+      title={t('common.requestMissingSongs')}
+      detail={t('common.requestsTheAlbumsTheMissingSongsAreOn')}
       albums={matching.data?.albums}
       {...(songs === undefined ? {} : { songs })}
       isMatching={matching.data?.isMatching !== false}
       failure={
         matching.isError
           ? {
-              said: say('common.theMissingAlbumsCouldNotBeFound'),
+              said: t('common.theMissingAlbumsCouldNotBeFound'),
               isTryingAgain: matching.isFetching,
               onTryAgain: () => {
                 void matching.refetch();

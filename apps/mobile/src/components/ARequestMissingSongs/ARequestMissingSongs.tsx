@@ -16,8 +16,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ARequestMissingSongsProps } from './ARequestMissingSongs.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const COVER = 44;
@@ -105,10 +104,10 @@ const ARequestMissingSongs = ({
     }
 
     Alert.alert(
-      sayCount('common.count.albumsRequested', asked),
+      t('common.count.albumsRequested', { count: asked }),
       refused === 0
-        ? say('common.youCanFollowItUnderSearch')
-        : sayCount('common.count.albumsCouldNotBeRequested', refused),
+        ? t('common.youCanFollowItUnderSearch')
+        : t('common.count.albumsCouldNotBeRequested', { count: refused }),
     );
   };
 
@@ -125,10 +124,10 @@ const ARequestMissingSongs = ({
     const unsaid = [
       ...(outcome.refused === 0
         ? []
-        : [sayCount('common.count.songsCouldNotBeRequested', outcome.refused)]),
+        : [t('common.count.songsCouldNotBeRequested', { count: outcome.refused })]),
       ...(outcome.notAlone.length === 0
         ? []
-        : [sayCount('common.count.songsNotFoundOnTheirOwn', outcome.notAlone.length)]),
+        : [t('common.count.songsNotFoundOnTheirOwn', { count: outcome.notAlone.length })]),
     ];
 
     setIsAsking(false);
@@ -144,24 +143,24 @@ const ARequestMissingSongs = ({
     }
 
     Alert.alert(
-      sayCount('common.count.songsRequested', outcome.asked),
-      unsaid.length === 0 ? say('common.youCanFollowItUnderSearch') : unsaid.join('\n\n'),
+      t('common.count.songsRequested', { count: outcome.asked }),
+      unsaid.length === 0 ? t('common.youCanFollowItUnderSearch') : unsaid.join('\n\n'),
     );
   };
 
   return (
     <ASheet
       isOpen={isOpen}
-      title={say('common.requestMissingSongs')}
-      closeLabel={say('common.cancel')}
+      title={t('common.requestMissingSongs')}
+      closeLabel={t('common.cancel')}
       onClose={close}
     >
       {offersSongs ? (
         <SegmentedRow
-          label={say('common.songsOrWholeAlbums')}
+          label={t('common.songsOrWholeAlbums')}
           items={[
-            { id: 'songs', label: say('common.songs2') },
-            { id: 'albums', label: say('client.music.levellingChoices.wholeAlbums') },
+            { id: 'songs', label: t('common.songs2') },
+            { id: 'albums', label: t('client.music.levellingChoices.wholeAlbums') },
           ]}
           value={choice}
           isDisabled={isAsking}
@@ -174,12 +173,14 @@ const ARequestMissingSongs = ({
 
       <Words tone="muted">
         {isSongs
-          ? say('common.requestsEachMissingSongOnItsOwn')
-          : say('common.requestsTheAlbumsTheMissingSongsAreOn')}
+          ? t('common.requestsEachMissingSongOnItsOwn')
+          : t('common.requestsTheAlbumsTheMissingSongsAreOn')}
       </Words>
 
       {!isSongs && notAlone > 0 ? (
-        <Words tone="danger">{sayCount('common.count.songsNotFoundOnTheirOwn', notAlone)}</Words>
+        <Words tone="danger">
+          {t('common.count.songsNotFoundOnTheirOwn', { count: notAlone })}
+        </Words>
       ) : null}
 
       {isSongs ? (
@@ -200,7 +201,7 @@ const ARequestMissingSongs = ({
               </View>
 
               <Toggle
-                label={say('common.requestTitle', { title: song.title })}
+                label={t('common.requestTitle', { title: song.title })}
                 isOn={!songsLeftOut.has(key)}
                 isDisabled={isAsking}
                 onToggle={() => {
@@ -213,7 +214,7 @@ const ARequestMissingSongs = ({
       ) : (
         <>
           {matching.isError ? (
-            <Words tone="danger">{say('common.theMissingAlbumsCouldNotBeFound')}</Words>
+            <Words tone="danger">{t('common.theMissingAlbumsCouldNotBeFound')}</Words>
           ) : null}
 
           {matching.data === undefined && !matching.isError ? (
@@ -240,7 +241,7 @@ const ARequestMissingSongs = ({
                     <Words size="small" tone="muted" lines={1}>
                       {[
                         found?.subtitle ?? album.artist,
-                        sayCount('common.count.songs', album.songCount),
+                        t('common.count.songs', { count: album.songCount }),
                       ].join(' · ')}
                     </Words>
                   </View>
@@ -249,7 +250,7 @@ const ARequestMissingSongs = ({
                     <ASpinner colour={colours.textMuted} />
                   ) : found === null ? (
                     <Words size="small" tone="muted">
-                      {say('common.notFound')}
+                      {t('common.notFound')}
                     </Words>
                   ) : standing !== null ? (
                     <Words size="small" tone="muted">
@@ -257,7 +258,7 @@ const ARequestMissingSongs = ({
                     </Words>
                   ) : (
                     <Toggle
-                      label={say('common.requestTitle', { title })}
+                      label={t('common.requestTitle', { title })}
                       isOn={isTicked(album.key)}
                       isDisabled={isAsking}
                       onToggle={() => {
@@ -272,7 +273,7 @@ const ARequestMissingSongs = ({
 
           {looking === 0 ? null : (
             <Words size="small" tone="muted">
-              {sayCount('common.count.stillLookingForAlbums', looking)}
+              {t('common.count.stillLookingForAlbums', { count: looking })}
             </Words>
           )}
         </>
@@ -286,7 +287,7 @@ const ARequestMissingSongs = ({
             void sendSongs();
           }}
         >
-          {sayCount('common.count.requestSongs', songsTicked.length)}
+          {t('common.count.requestSongs', { count: songsTicked.length })}
         </Button>
       ) : (
         <Button
@@ -296,7 +297,7 @@ const ARequestMissingSongs = ({
             void send();
           }}
         >
-          {sayCount('common.count.requestAlbums', ticked.length)}
+          {t('common.count.requestAlbums', { count: ticked.length })}
         </Button>
       )}
     </ASheet>

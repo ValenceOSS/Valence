@@ -1,5 +1,6 @@
 import type { ConsoleLine, ServiceConsole } from '@ValenceContracts/schemas/ServiceConsole';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { t } from '@ValenceI18n/t';
 import { Hono } from 'hono';
 import { bearerAuth } from 'hono/bearer-auth';
 import {
@@ -21,7 +22,6 @@ import type { IndexerService } from '@ValenceRequests/indexers/createIndexerServ
 import type { ProfileService } from '@ValenceRequests/profiles/createProfileService';
 import { refuse } from '@ValenceI18n/refuse';
 import { refuseWith } from '@ValenceI18n/refuseWith';
-import { say } from '@ValenceI18n/say';
 import { readServiceMemory } from '@ValenceRequests/memory/readServiceMemory';
 import { readServiceCpuMicros } from '@ValenceRequests/cpu/readServiceCpuMicros';
 import { createCpuMeter } from '@ValenceCore/functions/createCpuMeter';
@@ -80,7 +80,10 @@ const createApp = ({
   app.get('/health', async (context) =>
     (await isDatabaseUp())
       ? context.json({ ok: true })
-      : context.json({ ok: false, problem: saying('requests.app.theDatabaseIsNotAnswering') }, 503),
+      : context.json(
+          { ok: false, problem: toMessage('requests.app.theDatabaseIsNotAnswering') },
+          503,
+        ),
   );
 
   app.use('/api/*', bearerAuth({ token: secret }));
@@ -199,7 +202,7 @@ const createApp = ({
           error:
             error instanceof IndexerFailure
               ? error.message
-              : say('requests.app.theReleaseCouldNotBeFetched'),
+              : t('requests.app.theReleaseCouldNotBeFetched'),
         },
         502,
       );

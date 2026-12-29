@@ -1,7 +1,7 @@
 import { changeOnServer } from '@ValenceClient/query/changeOnServer';
 import { LeftOutChangeSchema } from '@ValenceContracts/schemas/LeftOut';
 import type { LeftOutChange } from '@ValenceContracts/schemas/LeftOut';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Leaves a file or folder out of a library, so its scans pass over it and what was found there
@@ -21,7 +21,7 @@ const leaveOut = async (
     await changeOnServer(
       `/api/libraries/${libraryId}/left-out`,
       { method: 'POST', json: { path, note } },
-      say('common.thatCouldNotBeSaved'),
+      t('common.thatCouldNotBeSaved'),
     ),
   );
 

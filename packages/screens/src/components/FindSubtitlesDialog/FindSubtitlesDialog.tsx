@@ -29,8 +29,7 @@ import { SUBTITLE_CRITERIA } from '@ValenceContracts/schemas/SubtitleFinding';
 import type { FoundSubtitle, SubtitleFinding } from '@ValenceContracts/schemas/SubtitleFinding';
 import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import type { FindSubtitlesDialogProps } from './FindSubtitlesDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const WAITING_ROWS = 4;
 
@@ -60,7 +59,7 @@ const checksOf = (subtitle: FoundSubtitle): Check[] => {
     ...(subtitle.reasons.includes('differentFrameRate')
       ? [SUBTITLE_REASON_LABELS.differentFrameRate]
       : []),
-    ...(subtitle.isMachineTranslated ? [say('screens.findSubtitlesDialog.machineTranslated')] : []),
+    ...(subtitle.isMachineTranslated ? [t('screens.findSubtitlesDialog.machineTranslated')] : []),
   ].map((label): Check => ({ label, look: 'warns' }));
 
   if (
@@ -111,7 +110,7 @@ const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean) => {
   const note = subtitle.reasons.includes('madeForThisFile')
     ? SUBTITLE_REASON_LABELS.madeForThisFile
     : isFirst && subtitle.score > 0
-      ? say('screens.chooseSourceDialog.bestMatch')
+      ? t('screens.chooseSourceDialog.bestMatch')
       : undefined;
 
   return {
@@ -136,13 +135,13 @@ const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean) => {
         <span className="flex flex-col items-end gap-1">
           <span className="flex items-center gap-1.5 text-xs text-muted">
             {subtitle.isHearingImpaired ? (
-              <Badge>{say('screens.findSubtitlesDialog.sdh')}</Badge>
+              <Badge>{t('screens.findSubtitlesDialog.sdh')}</Badge>
             ) : null}
             {SUBTITLE_SITE_NAMES[subtitle.source]}
           </span>
           {subtitle.downloads === null ? null : (
             <span className="text-xs tabular-nums text-muted">
-              {sayCount('common.count.downloads', subtitle.downloads)}
+              {t('common.count.downloads', { count: subtitle.downloads })}
             </span>
           )}
         </span>
@@ -152,7 +151,7 @@ const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean) => {
             checks.some((check) => check.look === 'warns') ? 'text-warning' : 'text-text',
           )}
         >
-          {say('client.library.describeFoundSubtitle.scoreMatch', {
+          {t('client.library.describeFoundSubtitle.scoreMatch', {
             score: subtitle.score.toString(),
           })}
         </span>
@@ -170,14 +169,14 @@ const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean) => {
  */
 const whyNotOf = ({ state, server }: SubtitleFinding): string =>
   state === 'notAllowed'
-    ? say('screens.findSubtitlesDialog.serverDoesNotAllowThisServer', { server: server ?? '' })
+    ? t('screens.findSubtitlesDialog.serverDoesNotAllowThisServer', { server: server ?? '' })
     : state === 'notSupported'
-      ? say('screens.findSubtitlesDialog.serverNeedsAnUpdate', { server: server ?? '' })
+      ? t('screens.findSubtitlesDialog.serverNeedsAnUpdate', { server: server ?? '' })
       : state === 'unreachable'
-        ? say('screens.adminArea.linkedServersPanel.nameCouldNotBeReached', { name: server ?? '' })
+        ? t('screens.adminArea.linkedServersPanel.nameCouldNotBeReached', { name: server ?? '' })
         : server === null
-          ? say('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')
-          : say('screens.findSubtitlesDialog.serverHasNoSubtitleSite', { server });
+          ? t('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')
+          : t('screens.findSubtitlesDialog.serverHasNoSubtitleSite', { server });
 
 /**
  * Says which sites a title's subtitles are looked for on, and on which server where it is not this
@@ -192,8 +191,8 @@ const searchesOf = ({ sites, server }: SubtitleFinding): string => {
   );
 
   return server === null
-    ? say('screens.findSubtitlesDialog.searchesSites', { sites: named })
-    : say('screens.findSubtitlesDialog.searchesSitesOnServer', { sites: named, server });
+    ? t('screens.findSubtitlesDialog.searchesSites', { sites: named })
+    : t('screens.findSubtitlesDialog.searchesSitesOnServer', { sites: named, server });
 };
 
 /**
@@ -237,8 +236,8 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
   }));
   const title =
     media === null
-      ? say('screens.findSubtitlesDialog.findSubtitles')
-      : say('screens.findSubtitlesDialog.findSubtitlesForName', { name: media.name });
+      ? t('screens.findSubtitlesDialog.findSubtitles')
+      : t('screens.findSubtitlesDialog.findSubtitlesForName', { name: media.name });
   const subtitles = found.data?.isSetUp === true ? found.data.subtitles : [];
   const chosenSubtitle =
     subtitles.find((subtitle) => keyOf(subtitle) === picked) ?? subtitles[0] ?? null;
@@ -270,7 +269,7 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
         }
 
         worked(
-          say('screens.findSubtitlesDialog.savedName', {
+          t('screens.findSubtitlesDialog.savedName', {
             name: languageName(language),
           }),
         );
@@ -292,16 +291,16 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
+      <DialogHeader close closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
-        <DialogSubtitle>{say('screens.findSubtitlesDialog.savedBesideTheVideo')}</DialogSubtitle>
+        <DialogSubtitle>{t('screens.findSubtitlesDialog.savedBesideTheVideo')}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-4">
           {finding.data !== undefined && !canSearch ? null : (
             <div className="flex items-end justify-between gap-4">
-              <Field label={say('common.language')} className="w-56">
+              <Field label={t('common.language')} className="w-56">
                 <Select
                   value={language}
                   onValueChange={(code) => {
@@ -326,7 +325,7 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
                 )}
                 {subtitles.length === 0 ? null : (
                   <span className="text-sm tabular-nums">
-                    {sayCount('common.count.results', subtitles.length)}
+                    {t('common.count.results', { count: subtitles.length })}
                   </span>
                 )}
               </span>
@@ -338,7 +337,7 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
           ) : found.isError ? (
             <ErrorState
               size="compact"
-              title={say('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
+              title={t('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
               {...(saidByTheServer(found.error) === null
                 ? {}
                 : { detail: saidByTheServer(found.error) ?? '' })}
@@ -352,22 +351,22 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
               {Array.from({ length: WAITING_ROWS }, (_, at) => (
                 <Skeleton
                   key={at}
-                  {...(at === 0 ? { label: say('screens.findSubtitlesDialog.looking') } : {})}
+                  {...(at === 0 ? { label: t('screens.findSubtitlesDialog.looking') } : {})}
                   className="h-[4.5rem] w-full"
                 />
               ))}
             </div>
           ) : !found.data.isSetUp ? (
             <p className="text-sm text-muted">
-              {say('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}
+              {t('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}
             </p>
           ) : subtitles.length === 0 ? (
             <p className="text-sm text-muted">
-              {say('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
+              {t('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
             </p>
           ) : (
             <RadioGroup
-              label={say('screens.findSubtitlesDialog.subtitlesFound')}
+              label={t('screens.findSubtitlesDialog.subtitlesFound')}
               hideLabel
               look="rows"
               value={chosenSubtitle === null ? null : keyOf(chosenSubtitle)}
@@ -403,9 +402,9 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
 
       <DialogFooter
         {...(problem === null ? {} : { note: problem })}
-        dismiss={{ label: say('common.cancel'), onChoose: close }}
+        dismiss={{ label: t('common.cancel'), onChoose: close }}
         confirm={{
-          label: say('screens.findSubtitlesDialog.addSubtitles'),
+          label: t('screens.findSubtitlesDialog.addSubtitles'),
           onChoose: add,
           loading: isAdding,
           disabled: chosenSubtitle === null,

@@ -13,7 +13,7 @@ import { libraryDrives } from '@ValenceScreens/components/AdminArea/libraryDrive
 import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import { valenceOwnBytes } from '@ValenceScreens/components/AdminArea/valenceOwnBytes';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { diskShares } from './diskShares';
 
 import type { DiskShare } from './diskShares';
@@ -91,7 +91,7 @@ const DiskUsageCard = ({
   if (disk === null) {
     return (
       <p className="py-8 text-center text-sm text-muted">
-        {say('screens.adminArea.overviewPanel.diskUsageCard.notMeasured')}
+        {t('screens.adminArea.overviewPanel.diskUsageCard.notMeasured')}
       </p>
     );
   }
@@ -117,9 +117,9 @@ const DiskUsageCard = ({
     onDisk,
     isValencesDrive ? valenceOwnBytes(cache, artwork, bookPages) : null,
     {
-      valence: say('screens.adminArea.overviewPanel.diskUsageCard.valencesFiles'),
-      else: say('screens.adminArea.overviewPanel.diskUsageCard.everythingElse'),
-      free: say('screens.adminArea.overviewPanel.diskUsageCard.free'),
+      valence: t('screens.adminArea.overviewPanel.diskUsageCard.valencesFiles'),
+      else: t('screens.adminArea.overviewPanel.diskUsageCard.everythingElse'),
+      free: t('screens.adminArea.overviewPanel.diskUsageCard.free'),
     },
   );
   const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 });
@@ -132,13 +132,13 @@ const DiskUsageCard = ({
    */
   const aboutOf = (share: DiskShare): string => {
     if (share.is === 'library') {
-      return say('screens.adminArea.overviewPanel.diskUsageCard.shareOfTheDisk', {
+      return t('screens.adminArea.overviewPanel.diskUsageCard.shareOfTheDisk', {
         share: percent.format(share.bytes / disk.totalBytes),
       });
     }
 
     if (share.is === 'valence') {
-      return say('screens.adminArea.overviewPanel.diskUsageCard.valenceKeeps', {
+      return t('screens.adminArea.overviewPanel.diskUsageCard.valenceKeeps', {
         previews: formatBytes(cache?.previews.bytes ?? 0),
         trickplay: formatBytes(cache?.trickplay.bytes ?? 0),
         sessions: formatBytes(cache?.sessions.bytes ?? 0),
@@ -147,15 +147,15 @@ const DiskUsageCard = ({
     }
 
     return share.is === 'else'
-      ? say('screens.adminArea.overviewPanel.diskUsageCard.elseIs')
-      : say('screens.adminArea.overviewPanel.diskUsageCard.roomLeft', { mount: disk.mountPoint });
+      ? t('screens.adminArea.overviewPanel.diskUsageCard.elseIs')
+      : t('screens.adminArea.overviewPanel.diskUsageCard.roomLeft', { mount: disk.mountPoint });
   };
 
   return (
     <div className="flex flex-col gap-5">
       {drives.length < 2 ? null : (
         <ToggleGroup
-          label={say('screens.adminArea.overviewPanel.diskUsageCard.whichDrive')}
+          label={t('screens.adminArea.overviewPanel.diskUsageCard.whichDrive')}
           size="sm"
           value={driveKeyOf(disks, disk)}
           onValueChange={(key) => {
@@ -165,7 +165,7 @@ const DiskUsageCard = ({
         >
           {drives.map((drive) => (
             <Toggle key={driveKeyOf(disks, drive)} value={driveKeyOf(disks, drive)}>
-              {say('screens.adminArea.overviewPanel.diskUsageCard.driveFull', {
+              {t('screens.adminArea.overviewPanel.diskUsageCard.driveFull', {
                 mount: drive.mountPoint,
                 share: percent.format(
                   drive.totalBytes === 0
@@ -179,7 +179,7 @@ const DiskUsageCard = ({
       )}
 
       <ShareBar
-        label={say('screens.adminArea.overviewPanel.diskUsageCard.howTheDiskIsUsed', {
+        label={t('screens.adminArea.overviewPanel.diskUsageCard.howTheDiskIsUsed', {
           mount: disk.mountPoint,
         })}
         parts={shares
@@ -200,15 +200,15 @@ const DiskUsageCard = ({
               : {}),
           }))}
         total={disk.totalBytes}
-        restLabel={say('screens.adminArea.overviewPanel.diskUsageCard.free')}
+        restLabel={t('screens.adminArea.overviewPanel.diskUsageCard.free')}
         restIcon={HardDriveIcon}
-        restAbout={say('screens.adminArea.overviewPanel.diskUsageCard.roomLeft', {
+        restAbout={t('screens.adminArea.overviewPanel.diskUsageCard.roomLeft', {
           mount: disk.mountPoint,
         })}
         format={(amount) => formatBytes(amount)}
         headline={{
           value: formatBytes(disk.availableBytes),
-          caption: say('screens.adminArea.overviewPanel.diskUsageCard.freeOfTheDrive', {
+          caption: t('screens.adminArea.overviewPanel.diskUsageCard.freeOfTheDrive', {
             total: formatBytes(disk.totalBytes),
           }),
         }}

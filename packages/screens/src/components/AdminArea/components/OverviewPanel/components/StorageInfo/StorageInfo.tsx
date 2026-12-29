@@ -8,7 +8,7 @@ import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
 import { useTicking } from '@ValenceScreens/clock/useTicking';
 import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
 import type { StorageInfoProps } from './StorageInfo.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What the storage card's figures come to, behind the mark in its corner: when the disk was last
@@ -34,33 +34,33 @@ const StorageInfo = ({ cache, artwork, bookPages, libraryBytes }: StorageInfoPro
 
   return (
     <PanelCardInfo
-      label={say('screens.adminArea.overviewPanel.storageInfo.aboutTheStorage')}
+      label={t('screens.adminArea.overviewPanel.storageInfo.aboutTheStorage')}
       isList
       detail={
         <>
           <ListHeading>
             {countedAt === null
-              ? say('screens.adminArea.cacheBreakdown.countingWhatIsOnTheDisk')
-              : say('screens.adminArea.overviewPanel.storageInfo.countedWhen', {
+              ? t('screens.adminArea.cacheBreakdown.countingWhatIsOnTheDisk')
+              : t('screens.adminArea.overviewPanel.storageInfo.countedWhen', {
                   value: describeSince(new Date(countedAt).toISOString(), now),
                 })}
           </ListHeading>
 
-          <ListFact label={say('screens.adminArea.overviewPanel.storageInfo.valencesOwnFiles')}>
+          <ListFact label={t('screens.adminArea.overviewPanel.storageInfo.valencesOwnFiles')}>
             {formatBytes(own)}
           </ListFact>
 
           {libraryBytes === null ? null : (
-            <ListFact label={say('common.theLibrary')}>{formatBytes(libraryBytes)}</ListFact>
+            <ListFact label={t('common.theLibrary')}>{formatBytes(libraryBytes)}</ListFact>
           )}
 
           {share === null ? null : (
-            <ListFact label={say('screens.adminArea.overviewPanel.storageInfo.addedOnTop')}>
-              {say('screens.adminArea.overviewPanel.storageInfo.shareOfTheLibrary', { share })}
+            <ListFact label={t('screens.adminArea.overviewPanel.storageInfo.addedOnTop')}>
+              {t('screens.adminArea.overviewPanel.storageInfo.shareOfTheLibrary', { share })}
             </ListFact>
           )}
 
-          <ListNote>{say('screens.adminArea.overviewPanel.storageInfo.countsItself')}</ListNote>
+          <ListNote>{t('screens.adminArea.overviewPanel.storageInfo.countsItself')}</ListNote>
         </>
       }
     />

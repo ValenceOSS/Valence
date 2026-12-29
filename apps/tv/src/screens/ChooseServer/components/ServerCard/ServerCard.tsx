@@ -7,7 +7,7 @@ import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ServerCardProps } from './ServerCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const TILE = { width: 320, height: 300 };
@@ -91,14 +91,14 @@ const ServerCard = ({
                     width={MARK.width}
                     height={MARK.height}
                     ink={ink}
-                    label={say('common.valence')}
+                    label={t('common.valence')}
                   />
                 ) : (
                   <Image
                     source={{ uri: logo }}
                     style={styles.logo}
                     contentFit="contain"
-                    accessibilityLabel={say('common.logoOfName', {
+                    accessibilityLabel={t('common.logoOfName', {
                       name,
                     })}
                     onError={isMissing(logo)}
@@ -118,7 +118,7 @@ const ServerCard = ({
                 <View style={styles.detail}>
                   {isAvailable ? <View style={styles.dot} /> : null}
                   <Text numberOfLines={1} style={[styles.address, { color: quiet }]}>
-                    {address ?? say('common.available')}
+                    {address ?? t('common.available')}
                   </Text>
                 </View>
               )}

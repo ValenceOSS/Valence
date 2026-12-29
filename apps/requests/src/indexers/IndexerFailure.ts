@@ -1,15 +1,15 @@
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
 import type { Pause } from '@ValenceRequests/indexers/Pause';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { MessageError } from '@ValenceI18n/MessageError';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
-class IndexerFailure extends SaidError {
+class IndexerFailure extends MessageError {
   public readonly problemCode: ProblemCode | null;
 
   public readonly pause: Pause | null;
 
   public constructor(
-    said: Said,
+    said: Message,
     problemCode: ProblemCode | null = null,
     pause: Pause | null = null,
   ) {

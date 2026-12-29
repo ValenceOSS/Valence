@@ -7,8 +7,7 @@ import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { SelectField } from '@ValenceUI/SelectField';
 import { notify } from '@ValenceUI/notify';
 import type { MoveToLibraryDialogProps } from './MoveToLibraryDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Moves a film, a programme or one file into another library of films or shows, for something a
@@ -39,8 +38,8 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
     : (offered[0]?.id ?? '');
   const title =
     target === null
-      ? say('screens.adminArea.moveToLibraryDialog.moveToAnotherLibrary')
-      : say('screens.adminArea.moveToLibraryDialog.moveNameToAnotherLibrary', {
+      ? t('screens.adminArea.moveToLibraryDialog.moveToAnotherLibrary')
+      : t('screens.adminArea.moveToLibraryDialog.moveNameToAnotherLibrary', {
           name: target.name,
         });
 
@@ -56,21 +55,21 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
       <DialogTitle
         size="compact"
         title={title}
-        detail={target === null ? '' : sayCount('common.count.files', target.items.length)}
+        detail={target === null ? '' : t('common.count.files', { count: target.items.length })}
       />
 
       <DialogContent className="flex flex-col gap-4">
         <p className="text-sm leading-relaxed text-text-muted">
-          {say('screens.adminArea.moveToLibraryDialog.theFilesMoveIntoThatLibrary')}
+          {t('screens.adminArea.moveToLibraryDialog.theFilesMoveIntoThatLibrary')}
         </p>
 
         {offered.length === 0 ? (
           <p className="text-sm text-text-muted">
-            {say('screens.adminArea.moveToLibraryDialog.thereIsNoOtherLibrary')}
+            {t('screens.adminArea.moveToLibraryDialog.thereIsNoOtherLibrary')}
           </p>
         ) : (
           <SelectField
-            label={say('common.whichLibrary')}
+            label={t('common.whichLibrary')}
             options={offered.map((library) => ({ id: library.id, label: library.name }))}
             value={libraryId}
             onSelect={setChosen}
@@ -82,7 +81,7 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
         note={problem}
         dismiss={{ onChoose: onClose }}
         confirm={{
-          label: say('common.move'),
+          label: t('common.move'),
           isDisabled: target === null || libraryId === '',
           isLoading: isMoving,
           onChoose: () => {
@@ -105,7 +104,7 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
                 }
 
                 notify.worked(
-                  say('screens.adminArea.moveToLibraryDialog.nameMovedToLibrary', {
+                  t('screens.adminArea.moveToLibraryDialog.nameMovedToLibrary', {
                     name: target.name,
                     library: offered.find((library) => library.id === libraryId)?.name ?? '',
                   }),

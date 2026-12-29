@@ -9,7 +9,7 @@ import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { KeptTile } from '@ValenceScreens/components/OfflineShelf/components/KeptTile/KeptTile';
 import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
 import type { OfflineShelfProps } from './OfflineShelf.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MEANINGFUL = 0.01;
 
@@ -58,8 +58,8 @@ const OfflineShelf = ({ held, onWatch, onDrop, onPause }: OfflineShelfProps) => 
     return (
       <EmptyState
         icon={CloudOffIcon}
-        title={say('screens.offlineShelf.nothingIsOnThisDevice')}
-        detail={say('screens.offlineShelf.downloadsAreFetchedHereWhileValence')}
+        title={t('screens.offlineShelf.nothingIsOnThisDevice')}
+        detail={t('screens.offlineShelf.downloadsAreFetchedHereWhileValence')}
       />
     );
   }
@@ -69,7 +69,7 @@ const OfflineShelf = ({ held, onWatch, onDrop, onPause }: OfflineShelfProps) => 
   return (
     <div className="flex flex-col gap-10">
       {byProgramme(held).map((group) => {
-        const title = group.title ?? say('common.films');
+        const title = group.title ?? t('common.films');
 
         return (
           <Rail
@@ -77,16 +77,16 @@ const OfflineShelf = ({ held, onWatch, onDrop, onPause }: OfflineShelfProps) => 
             title={title}
             cards="poster"
             turnLabels={{
-              group: say('ui.rail.turnTitle', { title }),
-              back: say('ui.rail.backAPageOfTitle', { title }),
-              forward: say('ui.rail.forwardAPageOfTitle', { title }),
+              group: t('ui.rail.turnTitle', { title }),
+              back: t('ui.rail.backAPageOfTitle', { title }),
+              forward: t('ui.rail.forwardAPageOfTitle', { title }),
             }}
             {...(group.title === null
               ? {}
               : {
                   action: (
                     <span className="text-xs text-muted tabular-nums">
-                      {say('screens.offlineShelf.hereOfTotal', {
+                      {t('screens.offlineShelf.hereOfTotal', {
                         here: group.items.filter((one) => one.state === 'here').length.toString(),
                         total: group.items.length.toString(),
                       })}
@@ -125,12 +125,12 @@ const OfflineShelf = ({ held, onWatch, onDrop, onPause }: OfflineShelfProps) => 
       <AlertDialog
         title={
           deleting === null
-            ? say('common.deleteIt')
-            : say('common.deleteTitle', { title: deleting.title })
+            ? t('common.deleteIt')
+            : t('common.deleteTitle', { title: deleting.title })
         }
-        detail={say('screens.offlineShelf.itIsRemovedFromThisDevice')}
-        confirmLabel={say('common.delete')}
-        dismissLabel={say('common.cancel')}
+        detail={t('screens.offlineShelf.itIsRemovedFromThisDevice')}
+        confirmLabel={t('common.delete')}
+        dismissLabel={t('common.cancel')}
         destructive
         open={deleting !== null}
         onOpenChange={(open) => {

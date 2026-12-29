@@ -4,7 +4,7 @@ import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
 import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
 import { canOpenPerson } from '@ValenceContracts/schemas/Person';
 import type { CastGridProps } from './CastGrid.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useContext } from 'react';
 import { AreSectionsOpen } from '@ValenceScreens/components/DialogSections/AreSectionsOpen';
 
@@ -16,7 +16,7 @@ import { AreSectionsOpen } from '@ValenceScreens/components/DialogSections/AreSe
  * @param title - What the row is called, the cast unless said — the people a search found, say.
  * @param onOpenPerson - Told which performer to open, where opening one is offered at all.
  */
-const CastGrid = ({ members, title = say('common.cast'), onOpenPerson }: CastGridProps) => {
+const CastGrid = ({ members, title = t('common.cast'), onOpenPerson }: CastGridProps) => {
   const hrefOf = useHrefOf();
   const isOpen = useContext(AreSectionsOpen);
 
@@ -33,7 +33,7 @@ const CastGrid = ({ members, title = say('common.cast'), onOpenPerson }: CastGri
             picture={member.imageUrl}
             {...(opens
               ? {
-                  label: say('common.aboutName', { name: member.name }),
+                  label: t('common.aboutName', { name: member.name }),
                   onPress: () => {
                     onOpenPerson(member);
                   },

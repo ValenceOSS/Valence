@@ -14,8 +14,7 @@ import { ReleasePickTable } from '@ValenceScreens/components/AdminArea/component
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 import type { RequestReleasesTabProps } from './RequestReleasesTab.types';
 import { leaveOutTheUnnamed } from './leaveOutTheUnnamed';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Every release the indexers have for a request, judged against its quality profile and in the
@@ -57,13 +56,13 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
           if (value === null) {
             setProblem(
               refusal?.message ??
-                say('screens.requestDetailDialog.requestReleasesTab.thatReleaseCouldNotBeFetched'),
+                t('screens.requestDetailDialog.requestReleasesTab.thatReleaseCouldNotBeFetched'),
             );
 
             return;
           }
 
-          notify.worked(say('screens.requestDetailDialog.requestReleasesTab.fetchingThatRelease'));
+          notify.worked(t('screens.requestDetailDialog.requestReleasesTab.fetchingThatRelease'));
           onPicked(value);
         })
         .finally(() => {
@@ -78,7 +77,7 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
   if (found.isError) {
     return (
       <CouldNotRead
-        said={say('screens.requestDetailDialog.requestReleasesTab.theReleasesCouldNotBeRead')}
+        said={t('screens.requestDetailDialog.requestReleasesTab.theReleasesCouldNotBeRead')}
         isTryingAgain={found.isFetching}
         onTryAgain={() => {
           void found.refetch();
@@ -100,15 +99,15 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
         }}
       >
         <TextField
-          label={say('screens.adminArea.releaseSearchPanel.searchFor')}
+          label={t('screens.adminArea.releaseSearchPanel.searchFor')}
           type="search"
           value={typing}
           onValueChange={setTyping}
-          placeholder={say('screens.requestDetailDialog.requestReleasesTab.typeYourOwnSearch')}
+          placeholder={t('screens.requestDetailDialog.requestReleasesTab.typeYourOwnSearch')}
           className="min-w-0 flex-1"
         />
         <Button type="submit" variant="secondary" size="sm">
-          {say('common.search')}
+          {t('common.search')}
         </Button>
         {typed === null ? null : (
           <Button
@@ -119,7 +118,7 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
               setTyped(null);
             }}
           >
-            {say('screens.requestDetailDialog.requestReleasesTab.backToItsOwnSearch')}
+            {t('screens.requestDetailDialog.requestReleasesTab.backToItsOwnSearch')}
           </Button>
         )}
       </form>
@@ -136,9 +135,9 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
             <span />
           ) : (
             <FilterMenu
-              label={say('common.indexers')}
+              label={t('common.indexers')}
               hasLabel
-              groups={[{ name: say('common.indexers'), options: offered }]}
+              groups={[{ name: t('common.indexers'), options: offered }]}
               selected={new Set(chosenIndexers ?? offered.map((option) => option.id))}
               onChange={(next) => {
                 setChosenIndexers(next.size === offered.length ? null : [...next]);
@@ -155,18 +154,17 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
               }}
             >
               {showsTheUnnamed
-                ? say('screens.requestDetailDialog.requestReleasesTab.hideTheUnnamed')
-                : sayCount(
-                    'screens.requestDetailDialog.requestReleasesTab.showTheUnnamed',
-                    sorted.leftOut,
-                  )}
+                ? t('screens.requestDetailDialog.requestReleasesTab.hideTheUnnamed')
+                : t('screens.requestDetailDialog.requestReleasesTab.showTheUnnamed', {
+                    count: sorted.leftOut,
+                  })}
             </Button>
           )}
         </div>
       )}
 
       {found.data === undefined || sorted === null ? (
-        <Spinner isCentered label={say('common.askingEveryIndexer')} size="sm" />
+        <Spinner isCentered label={t('common.askingEveryIndexer')} size="sm" />
       ) : (
         <ReleasePickTable
           isHereAlready={
@@ -180,7 +178,7 @@ const RequestReleasesTab = ({ request, scope = null, onPicked }: RequestReleases
           found={showsTheUnnamed ? found.data : sorted.found}
           foundAt={found.dataUpdatedAt}
           pickingId={picking}
-          emptyMessage={say(
+          emptyMessage={t(
             'screens.requestDetailDialog.requestReleasesTab.nothingTheIndexersHaveIsFor',
           )}
           onPick={pick}

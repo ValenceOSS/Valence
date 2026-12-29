@@ -4,7 +4,7 @@ import { SelectField } from '@ValenceUI/SelectField';
 import { TextField } from '@ValenceUI/TextField';
 import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { XTREAM_USER_AGENTS } from './XTREAM_USER_AGENTS';
 import type { XtreamUserAgentFieldProps } from './XtreamUserAgentField.types';
 
@@ -60,31 +60,31 @@ const XtreamUserAgentField = ({ initial, onChange }: XtreamUserAgentFieldProps) 
   return (
     <>
       <SelectField
-        label={say('screens.adminArea.xtreamUserAgentField.userAgent')}
-        description={say(
+        label={t('screens.adminArea.xtreamUserAgentField.userAgent')}
+        description={t(
           'screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn',
         )}
         options={[
           {
             id: 'valence',
-            label: say('common.valence'),
+            label: t('common.valence'),
             ...(ourVersion === null ? {} : { detail: valenceUserAgent(ourVersion) }),
           },
           {
             id: 'vlc',
-            label: say('screens.adminArea.xtreamUserAgentField.vlc'),
+            label: t('screens.adminArea.xtreamUserAgentField.vlc'),
             detail: XTREAM_USER_AGENTS.vlc,
           },
           {
             id: 'chrome',
-            label: say('common.chrome'),
+            label: t('common.chrome'),
             detail: (
               <span className="block max-w-60 truncate" title={XTREAM_USER_AGENTS.chrome}>
                 {XTREAM_USER_AGENTS.chrome}
               </span>
             ),
           },
-          { id: 'custom', label: say('screens.adminArea.addLibraryDialog.custom') },
+          { id: 'custom', label: t('screens.adminArea.addLibraryDialog.custom') },
         ]}
         value={choice}
         showsDetail
@@ -98,7 +98,7 @@ const XtreamUserAgentField = ({ initial, onChange }: XtreamUserAgentFieldProps) 
       />
       {choice === 'custom' ? (
         <TextField
-          label={say('screens.adminArea.xtreamUserAgentField.userAgentToSend')}
+          label={t('screens.adminArea.xtreamUserAgentField.userAgentToSend')}
           value={typed}
           onValueChange={(value) => {
             setTyped(value);

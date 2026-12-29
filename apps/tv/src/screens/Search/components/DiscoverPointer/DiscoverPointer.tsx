@@ -3,8 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '@ValenceTv/components/Button/Button';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { DiscoverPointerProps } from './DiscoverPointer.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
@@ -30,16 +29,16 @@ const DiscoverPointer = ({
     <View style={styles.said}>
       <Text style={styles.heading}>
         {isAlone
-          ? say('screens.searchArea.discoverPointer.nothingOnThisServerMatches', { query: asked })
-          : say('screens.searchArea.discoverPointer.cantFindIt')}
+          ? t('screens.searchArea.discoverPointer.nothingOnThisServerMatches', { query: asked })
+          : t('screens.searchArea.discoverPointer.cantFindIt')}
       </Text>
       <Text style={styles.detail}>
-        {sayCount('screens.searchArea.discoverPointer.discoverHasCount', count, { query: asked })}
+        {t('screens.searchArea.discoverPointer.discoverHasCount', { query: asked, count })}
       </Text>
     </View>
 
     <Button
-      label={sayCount('screens.searchArea.discoverPointer.seeCountInDiscover', count)}
+      label={t('screens.searchArea.discoverPointer.seeCountInDiscover', { count })}
       icon={Search}
       variant="secondary"
       hasPreferredFocus={hasPreferredFocus}

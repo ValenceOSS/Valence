@@ -5,7 +5,7 @@ import { RequestAlbumsDialog } from '@ValenceScreens/components/RequestAlbumsDia
 import type { MissingAlbum } from '@ValenceContracts/schemas/MissingAlbums';
 import { closestAlbum } from './closestAlbum';
 import type { MixAlbumsDialogProps } from './MixAlbumsDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Requests the albums a mix's songs come from, for a mix none of whose songs are in the library yet:
@@ -42,8 +42,8 @@ const MixAlbumsDialog = ({ albums, songs, isOpen, onClose }: MixAlbumsDialogProp
 
   return (
     <RequestAlbumsDialog
-      title={say('common.requestMissingSongs')}
-      detail={say('screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary')}
+      title={t('common.requestMissingSongs')}
+      detail={t('screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary')}
       albums={found}
       {...(songs === undefined ? {} : { songs })}
       isMatching={found.some((album) => !album.isMatched)}

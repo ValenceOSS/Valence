@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { DevBuildCheck } from '@ValenceContracts/schemas/DevBuildCheck';
 import type { UpdateCheck } from '@ValenceContracts/schemas/UpdateCheck';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { compareReleases } from './compareReleases';
 import { checkDevBuild } from './checkDevBuild';
 import { devCommitOf } from './devCommitOf';
@@ -115,7 +115,7 @@ const createUpdateChecker = ({
         return {
           ...releases,
           checkedAt,
-          problem: saying('server.updates.createUpdateChecker.githubAnsweredStatus', {
+          problem: toMessage('server.updates.createUpdateChecker.githubAnsweredStatus', {
             status: answer.status.toString(),
           }),
         };
@@ -154,7 +154,7 @@ const createUpdateChecker = ({
       return {
         ...releases,
         checkedAt,
-        problem: saying('server.updates.createUpdateChecker.githubCouldNotBeReached'),
+        problem: toMessage('server.updates.createUpdateChecker.githubCouldNotBeReached'),
       };
     }
   };
@@ -180,7 +180,7 @@ const createUpdateChecker = ({
           behindBy: 0,
           commits: [],
         }),
-        problem: saying('server.updates.checkDevBuild.githubCouldNotBeReached'),
+        problem: toMessage('server.updates.checkDevBuild.githubCouldNotBeReached'),
       };
     }
   };
@@ -201,7 +201,7 @@ const createUpdateChecker = ({
         return {
           ...releases,
           dev,
-          problem: saying('server.updates.createUpdateChecker.githubAskedToWait', {
+          problem: toMessage('server.updates.createUpdateChecker.githubAskedToWait', {
             time: `${new Date(waitUntil).toISOString().slice(11, 16)} UTC`,
           }),
         };

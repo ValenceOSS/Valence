@@ -4,8 +4,8 @@ import { Callout } from '@ValenceUI/Callout';
 import { cancelMediaImport } from '@ValenceClient/imports/cancelMediaImport';
 import { startMediaImport } from '@ValenceClient/imports/startMediaImport';
 import type { MediaImportRun } from '@ValenceContracts/schemas/MediaImport';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import { RunProgress } from '@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress';
 import { useImportRun } from '@ValenceScreens/components/ImportWizard/useImportRun';
 import type { ImportStepProps } from './ImportStep.types';
@@ -52,11 +52,11 @@ const ImportStep = ({ started, onFinished }: ImportStepProps) => {
         tone={run.state === 'failed' ? 'danger' : 'quiet'}
         title={
           run.failure === null
-            ? say('screens.importWizard.importStep.theImportStopped')
-            : sayAgain(run.failure)
+            ? t('screens.importWizard.importStep.theImportStopped')
+            : translateMessage(run.failure)
         }
       >
-        {say('screens.importWizard.importStep.carryingOnPicksUpWhereItStopped')}
+        {t('screens.importWizard.importStep.carryingOnPicksUpWhereItStopped')}
       </Callout>
 
       <div className="flex justify-end">
@@ -71,7 +71,7 @@ const ImportStep = ({ started, onFinished }: ImportStepProps) => {
             });
           }}
         >
-          {say('common.resume')}
+          {t('common.resume')}
         </Button>
       </div>
     </div>

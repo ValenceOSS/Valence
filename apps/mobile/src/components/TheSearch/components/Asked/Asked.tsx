@@ -4,7 +4,7 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { useAsked } from '@ValenceMobile/hooks/useAsked';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AskedProps } from './Asked.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Everything asked for — films, programmes, music and books — newest first, each on a card saying
@@ -21,11 +21,11 @@ const Asked = ({ onAsk }: AskedProps) => {
   }
 
   if (asked.isError) {
-    return <Words tone="danger">{say('common.thoseCouldNotBeRead')}</Words>;
+    return <Words tone="danger">{t('common.thoseCouldNotBeRead')}</Words>;
   }
 
   if (asked.mine.length === 0) {
-    return <Words tone="muted">{say('phone.theSearch.asked.nothingAskedForYet')}</Words>;
+    return <Words tone="muted">{t('phone.theSearch.asked.nothingAskedForYet')}</Words>;
   }
 
   return asked.mine.map((request) => (

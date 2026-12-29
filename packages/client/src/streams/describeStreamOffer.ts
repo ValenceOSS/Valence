@@ -1,7 +1,7 @@
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
 import type { StreamOffer } from '@ValenceContracts/schemas/StreamOffer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { describeAudioCodec } from '@ValenceClient/library/describeAudioCodec';
 import { describeRange } from '@ValenceClient/library/describeRange';
 
@@ -39,12 +39,12 @@ const describeStreamOffer = (offer: StreamOffer): { summary: string; detail: str
       sound === undefined ? null : describeAudioCodec(SOUNDS[sound] ?? sound),
       offer.sizeBytes === null ? null : formatBytes(offer.sizeBytes),
       offer.isReady
-        ? say('client.streams.describeStreamOffer.instant')
-        : say('client.streams.describeStreamOffer.downloadsFirst'),
+        ? t('client.streams.describeStreamOffer.instant')
+        : t('client.streams.describeStreamOffer.downloadsFirst'),
     ]
       .filter((part) => part !== null)
       .join(' · '),
-    detail: say('client.streams.describeStreamOffer.sourceAndFile', {
+    detail: t('client.streams.describeStreamOffer.sourceAndFile', {
       source: offer.sourceName,
       file: offer.fileName ?? offer.name,
     }),

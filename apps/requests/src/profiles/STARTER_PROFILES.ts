@@ -1,7 +1,7 @@
 import { VIDEO_QUALITY_IDS } from '@ValenceContracts/schemas/QualityProfile';
 import type { Resolution } from '@ValenceContracts/schemas/ParsedRelease';
 import type { QualityProfileDraft, VideoQualityId } from '@ValenceContracts/schemas/QualityProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OFF_THE_SHELF: ReadonlySet<string> = new Set(['dvd', 'telesync', 'cam']);
 
@@ -24,12 +24,12 @@ const STARTER_PROFILES: readonly QualityProfileDraft[] = [
   { name: '1080p or 720p', kind: 'video', qualities: qualitiesAt('1080p', '720p') },
   { name: '720p', kind: 'video', qualities: qualitiesAt('720p') },
   {
-    name: say('common.any'),
+    name: t('common.any'),
     kind: 'video',
     qualities: qualitiesAt('2160p', '1080p', '720p', '576p', '480p'),
   },
   {
-    name: say('common.lossless'),
+    name: t('common.lossless'),
     kind: 'music',
     musicQualities: ['flac24', 'flac', 'alac'],
     isFallback: true,

@@ -1,5 +1,5 @@
 import { HistoryArrows } from '@ValenceLabs/core/components/HistoryArrows/HistoryArrows';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useHistoryWays } from '@ValenceScreens/desktop/useHistoryWays';
 import type { ShellHistoryProps } from './ShellHistory.types';
 
@@ -18,8 +18,8 @@ const ShellHistory = ({ history }: ShellHistoryProps) => {
       canGoForward={ways.canGoForward}
       onBack={ways.back}
       onForward={ways.forward}
-      backLabel={say('common.goBack')}
-      forwardLabel={say('screens.windowBar.goForward')}
+      backLabel={t('common.goBack')}
+      forwardLabel={t('screens.windowBar.goForward')}
       className="in-data-[valence-desktop=true]:hidden"
     />
   );

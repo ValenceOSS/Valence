@@ -5,7 +5,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { useHasScrolledPast } from '@ValenceLabs/core/functions/useHasScrolledPast';
 import type { BackToTopProps } from './BackToTop.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
 
 /**
@@ -34,7 +34,7 @@ import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
  * @param label - What it does in words, for anything reading the page aloud.
  * @param className - Extra classes for the caller's own layout.
  */
-const BackToTop = ({ label = say('ui.backToTop.backToTop'), className }: BackToTopProps) => {
+const BackToTop = ({ label = t('ui.backToTop.backToTop'), className }: BackToTopProps) => {
   const { mark, hasPassed } = useHasScrolledPast();
   const prefersReducedMotion = useReducedMotionConfig();
 

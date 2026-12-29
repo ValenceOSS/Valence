@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { EmailSecuritySchema } from './EmailSettings';
 import { EmailSendSchema } from './EmailSend';
 
@@ -37,7 +37,7 @@ const EmailTestRequestSchema = z.object({
 
 const EmailTestResultSchema = z.object({
   sent: z.boolean(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
 });
 
 type EmailSetup = z.infer<typeof EmailSetupSchema>;

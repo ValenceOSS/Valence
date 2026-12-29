@@ -9,7 +9,7 @@ import { episodeDateOf } from '@ValenceClient/podcasts/episodeDateOf';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { Equaliser } from '@ValenceScreens/components/Equaliser/Equaliser';
 import type { PodcastEpisodeRowProps } from './PodcastEpisodeRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One episode of a podcast, as a row of its page: the day it came out, its title and the start of
@@ -47,8 +47,8 @@ const PodcastEpisodeRow = ({
       tooltip={false}
       aria-label={
         isCurrent && isPlaying
-          ? say('common.pauseTitle', { title: episode.title })
-          : say('common.playTitle', { title: episode.title })
+          ? t('common.pauseTitle', { title: episode.title })
+          : t('common.playTitle', { title: episode.title })
       }
       className="group flex h-auto w-full items-start justify-start gap-4 rounded-tile px-3 py-4 text-start whitespace-normal [&>.v-btn-text]:contents"
       onClick={onPlay}
@@ -92,13 +92,13 @@ const PodcastEpisodeRow = ({
             />
           </span>
 
-          {isCurrent && isPlaying ? <Equaliser label={say('common.playing')} /> : null}
+          {isCurrent && isPlaying ? <Equaliser label={t('common.playing')} /> : null}
           {episode.isFinished ? <Icon of={CheckIcon} size={14} /> : null}
           {length === '' ? null : <span>{length}</span>}
 
           {through > 0 ? (
             <Progress
-              label={say('common.howFarThroughTitle', { title: episode.title })}
+              label={t('common.howFarThroughTitle', { title: episode.title })}
               value={through}
               max={1}
               tone="quiet"

@@ -13,7 +13,7 @@ import { deviceGlyphOf } from '@ValenceMobile/components/TheAccount/deviceGlyphO
 import { ThisPhonesNotifications } from '@ValenceMobile/components/TheAccount/components/TheDevices/components/ThisPhonesNotifications/ThisPhonesNotifications';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { TheDevicesProps } from './TheDevices.types';
 
 const styles = StyleSheet.create({
@@ -38,20 +38,16 @@ const TheDevices = ({ onOpen }: TheDevicesProps) => {
   const hasOthers = inOrder.some((device) => !device.isCurrent);
 
   const endTheRest = () => {
-    Alert.alert(
-      say('common.signOutEverywhereElse2'),
-      say('common.everyOtherDeviceWillHaveToSignIn'),
-      [
-        { text: say('common.keepThem'), style: 'cancel' },
-        {
-          text: say('common.signThemOut'),
-          style: 'destructive',
-          onPress: () => {
-            void endOtherDevices().then(() => cache.invalidateQueries({ queryKey: DEVICES }));
-          },
+    Alert.alert(t('common.signOutEverywhereElse2'), t('common.everyOtherDeviceWillHaveToSignIn'), [
+      { text: t('common.keepThem'), style: 'cancel' },
+      {
+        text: t('common.signThemOut'),
+        style: 'destructive',
+        onPress: () => {
+          void endOtherDevices().then(() => cache.invalidateQueries({ queryKey: DEVICES }));
         },
-      ],
-    );
+      },
+    ]);
   };
 
   return (
@@ -59,7 +55,7 @@ const TheDevices = ({ onOpen }: TheDevicesProps) => {
       <AGroup>
         <AnAccountRow
           icon={Tv}
-          says={say('common.signInATelevision')}
+          says={t('common.signInATelevision')}
           onPress={() => {
             onOpen('television');
           }}
@@ -68,24 +64,24 @@ const TheDevices = ({ onOpen }: TheDevicesProps) => {
 
       <ThisPhonesNotifications />
 
-      <AGroup title={say('screens.accountArea.deviceList.whereYouAreSignedIn')}>
+      <AGroup title={t('screens.accountArea.deviceList.whereYouAreSignedIn')}>
         {devices.isPending ? (
           <View style={styles.section}>
             <ASpinner colour={colours.textMuted} />
           </View>
         ) : devices.isError ? (
           <View style={styles.section}>
-            <Words tone="danger">{say('common.thoseCouldNotBeRead')}</Words>
+            <Words tone="danger">{t('common.thoseCouldNotBeRead')}</Words>
           </View>
         ) : (
           inOrder.map((device) => {
             const { device: named, client } = namesOfSignedInDevice(device);
             const lastActive = saidWhen(device.lastActiveAt ?? device.signedInAt);
             const when = device.isActiveNow
-              ? say('screens.adminArea.overviewPanel.activeNow')
+              ? t('screens.adminArea.overviewPanel.activeNow')
               : lastActive === null
                 ? null
-                : say('common.lastActiveWhen', { lastActiveAt: lastActive });
+                : t('common.lastActiveWhen', { lastActiveAt: lastActive });
 
             return (
               <AnAccountRow
@@ -93,7 +89,7 @@ const TheDevices = ({ onOpen }: TheDevicesProps) => {
                 icon={deviceGlyphOf(device.identity)}
                 says={named}
                 detail={[client, when].filter((part) => part !== null).join(' · ')}
-                {...(device.isCurrent ? { value: say('phone.aDevicesSheet.thisPhone') } : {})}
+                {...(device.isCurrent ? { value: t('phone.aDevicesSheet.thisPhone') } : {})}
                 onPress={() => {
                   onOpen(device.id);
                 }}
@@ -107,7 +103,7 @@ const TheDevices = ({ onOpen }: TheDevicesProps) => {
         <AGroup>
           <AnAccountRow
             icon={LogOut}
-            says={say('common.signOutEverywhereElse')}
+            says={t('common.signOutEverywhereElse')}
             isDestructive
             onPress={endTheRest}
           />

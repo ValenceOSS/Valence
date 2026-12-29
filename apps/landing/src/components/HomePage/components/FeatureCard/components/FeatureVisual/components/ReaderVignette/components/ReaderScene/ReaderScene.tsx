@@ -2,7 +2,7 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } fr
 import { Slider } from '@ValenceUI/Slider';
 import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
 import { ReaderChrome } from '@ValenceScreens/components/ReaderChrome/ReaderChrome';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
 import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
 
@@ -106,7 +106,7 @@ const ReaderScene = () => {
           footer={
             <>
               <Slider
-                label={say('screens.bookDialog.howFarThrough')}
+                label={t('screens.bookDialog.howFarThrough')}
                 tone="glass"
                 isSlim
                 value={readTo}

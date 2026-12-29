@@ -4,7 +4,7 @@ import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import type { ScrollView } from 'react-native';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { APageColumnProps } from './APageColumn.types';
 
 const SWELL = 1.16;
@@ -160,7 +160,7 @@ const APageColumn = ({
                 <Pressable
                   key={picture}
                   accessibilityRole="button"
-                  accessibilityLabel={say('common.pageValue', { value: (at + 1).toString() })}
+                  accessibilityLabel={t('common.pageValue', { value: (at + 1).toString() })}
                   style={[
                     styles.middle,
                     isAcross

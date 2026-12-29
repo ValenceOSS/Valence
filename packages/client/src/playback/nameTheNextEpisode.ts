@@ -1,5 +1,5 @@
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 
 /**
@@ -16,11 +16,11 @@ const nameTheNextEpisode = (
   typeof episode.seasonNumber !== 'number' || typeof episode.episodeNumber !== 'number'
     ? episode.title
     : episode.title === ''
-      ? say('client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber', {
+      ? t('client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber', {
           seasonNumber: episode.seasonNumber.toString(),
           episodeNumber: describeEpisodeNumbers(episode.episodeNumber, episode.episodeNumberEnd),
         })
-      : say('client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumberTitle', {
+      : t('client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumberTitle', {
           seasonNumber: episode.seasonNumber.toString(),
           episodeNumber: describeEpisodeNumbers(episode.episodeNumber, episode.episodeNumberEnd),
           title: episode.title,

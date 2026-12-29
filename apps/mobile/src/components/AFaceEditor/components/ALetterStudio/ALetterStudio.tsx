@@ -10,7 +10,7 @@ import { AFaceChoice } from '@ValenceMobile/components/AFaceEditor/components/AF
 import { LETTER_FACES } from '@ValenceMobile/theme/LETTER_FACES';
 import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
 import type { ALetterStudioProps } from './ALetterStudio.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   fill: { alignItems: 'center', height: '100%', justifyContent: 'center', width: '100%' },
@@ -54,8 +54,8 @@ const ALetterStudio = ({
         return (
           <AFaceChoice
             key={one}
-            label={say('screens.faceEditor.letterStudio.setItInName', { name: say(names.name) })}
-            name={say('shortName' in names ? names.shortName : names.name)}
+            label={t('screens.faceEditor.letterStudio.setItInName', { name: t(names.name) })}
+            name={t('shortName' in names ? names.shortName : names.name)}
             isChosen={one === font}
             onChoose={() => {
               onFont(one);

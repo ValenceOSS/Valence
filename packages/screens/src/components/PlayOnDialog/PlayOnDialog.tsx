@@ -10,7 +10,7 @@ import { controlDevice } from '@ValenceClient/video/controlledDevice';
 import { sendVideoCommand } from '@ValenceClient/video/videoDevices';
 import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
 import type { PlayOnDialogProps } from './PlayOnDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { readPlaybackPreferences } from '@ValenceScreens/playback/playbackPreferences';
 
 /**
@@ -28,7 +28,7 @@ const PlayOnDialog = ({ media, startSeconds, onClose, onSent }: PlayOnDialogProp
 
   return (
     <Dialog
-      label={say('common.playOn')}
+      label={t('common.playOn')}
       open={media !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -36,15 +36,15 @@ const PlayOnDialog = ({ media, startSeconds, onClose, onSent }: PlayOnDialogProp
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
-        <DialogTitle>{say('common.playOn')}</DialogTitle>
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{t('common.playOn')}</DialogTitle>
         {media === null ? null : <DialogSubtitle>{media.title}</DialogSubtitle>}
       </DialogHeader>
 
       <DialogContent>
         {televisions.length === 0 ? (
           <p className="font-body text-sm text-muted">
-            {say('screens.playOnDialog.openValenceOnYourAppleTV')}
+            {t('screens.playOnDialog.openValenceOnYourAppleTV')}
           </p>
         ) : (
           <ul className="flex flex-col gap-1">
@@ -53,7 +53,7 @@ const PlayOnDialog = ({ media, startSeconds, onClose, onSent }: PlayOnDialogProp
                 <Button
                   variant="ghost"
                   tooltip={false}
-                  aria-label={say('common.playOnLabel', { label: device.label })}
+                  aria-label={t('common.playOnLabel', { label: device.label })}
                   className="flex h-auto w-full items-center justify-start gap-3 p-3 text-start"
                   onClick={() => {
                     if (media === null) {
@@ -78,8 +78,8 @@ const PlayOnDialog = ({ media, startSeconds, onClose, onSent }: PlayOnDialogProp
                     <span className="truncate text-sm font-semibold text-text">{device.label}</span>
                     <span className="truncate text-xs text-muted">
                       {device.nowWatching === null
-                        ? say('screens.playOnDialog.notPlayingAnything')
-                        : `${device.nowWatching.isPlaying ? say('common.playing') : say('common.pausedOn')} ${device.nowWatching.title}`}
+                        ? t('screens.playOnDialog.notPlayingAnything')
+                        : `${device.nowWatching.isPlaying ? t('common.playing') : t('common.pausedOn')} ${device.nowWatching.title}`}
                     </span>
                   </span>
                   <Icon of={ChevronRightIcon} size={16} />

@@ -5,7 +5,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { SettingsMenuProps } from './SettingsMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
@@ -21,7 +21,7 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
  *   than the first.
  */
 const SettingsMenu = ({
-  title = say('common.settings'),
+  title = t('common.settings'),
   settings,
   onOpen,
   cameFrom = null,

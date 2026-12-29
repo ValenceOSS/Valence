@@ -6,7 +6,7 @@ import { TextField } from '@ValenceUI/TextField';
 import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
 import type { BulkReplace } from '@ValenceContracts/schemas/BulkTitleEdit';
 import type { FindReplaceProps } from './FindReplace.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The bulk edit dialog's find and replace: words looked for in one field of every title chosen and
@@ -32,12 +32,12 @@ const FindReplace = ({ fields, kind, replace, onReplace }: FindReplaceProps) => 
 
   return (
     <SettingGroup
-      title={say('screens.adminArea.findAndReplace.findAndReplace')}
-      description={say('screens.adminArea.findAndReplace.inAListOnlyWholeWords')}
+      title={t('screens.adminArea.findAndReplace.findAndReplace')}
+      description={t('screens.adminArea.findAndReplace.inAListOnlyWholeWords')}
     >
       <div className="grid items-end gap-4 @xl:grid-cols-2 @4xl:grid-cols-4">
         <SelectField
-          label={say('screens.adminArea.findAndReplace.inWhichField')}
+          label={t('screens.adminArea.findAndReplace.inWhichField')}
           options={fields.map((one) => ({ id: one, label: labelOfField(one, kind) }))}
           value={replace?.field ?? field}
           onSelect={(id) => {
@@ -50,7 +50,7 @@ const FindReplace = ({ fields, kind, replace, onReplace }: FindReplaceProps) => 
           }}
         />
         <TextField
-          label={say('screens.adminArea.findAndReplace.find')}
+          label={t('screens.adminArea.findAndReplace.find')}
           value={find}
           onValueChange={(typed) => {
             setFind(typed);
@@ -58,7 +58,7 @@ const FindReplace = ({ fields, kind, replace, onReplace }: FindReplaceProps) => 
           }}
         />
         <TextField
-          label={say('screens.adminArea.findAndReplace.replaceWith')}
+          label={t('screens.adminArea.findAndReplace.replaceWith')}
           value={put}
           onValueChange={(typed) => {
             setPut(typed);
@@ -66,7 +66,7 @@ const FindReplace = ({ fields, kind, replace, onReplace }: FindReplaceProps) => 
           }}
         />
         <Checkbox
-          label={say('screens.adminArea.findAndReplace.matchCase')}
+          label={t('screens.adminArea.findAndReplace.matchCase')}
           checked={matchCase}
           onCheckedChange={(checked) => {
             setMatchCase(checked);

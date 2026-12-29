@@ -1,6 +1,6 @@
 import { LANGUAGES } from '@ValenceI18n/LANGUAGES';
 import { languageName } from '@ValenceI18n/languageName';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { SAME_AS_THE_DEVICE } from './SAME_AS_THE_DEVICE';
 
 /**
@@ -12,7 +12,7 @@ import { SAME_AS_THE_DEVICE } from './SAME_AS_THE_DEVICE';
  * @returns The choices, by id and label.
  */
 const languageChoices = (
-  followLabel: string = say('screens.accountArea.profileSettings.sameAsThisDevice'),
+  followLabel: string = t('screens.accountArea.profileSettings.sameAsThisDevice'),
 ): { id: string; label: string }[] => [
   { id: SAME_AS_THE_DEVICE, label: followLabel },
   ...LANGUAGES.map((language) => ({ id: language, label: languageName(language) })),

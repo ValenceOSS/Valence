@@ -1,6 +1,6 @@
 import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import type { LogLevel } from '@ValenceContracts/schemas/Log';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How a level looks wherever it is drawn — its words, the tone of a badge for it and the colour of a
@@ -13,21 +13,21 @@ const describeLogLevel = (level: LogLevel): { label: string; tone: BadgeTone; co
   switch (level) {
     case 'debug':
       return {
-        label: say('screens.admin.describeLogLevel.debug'),
+        label: t('screens.admin.describeLogLevel.debug'),
         tone: 'quiet',
         colour: 'var(--color-muted)',
       };
     case 'info':
       return {
-        label: say('screens.admin.describeLogLevel.info'),
+        label: t('screens.admin.describeLogLevel.info'),
         tone: 'accent',
         colour: 'var(--color-accent)',
       };
     case 'warn':
-      return { label: say('common.warnings'), tone: 'warning', colour: 'var(--color-highlight)' };
+      return { label: t('common.warnings'), tone: 'warning', colour: 'var(--color-highlight)' };
     case 'error':
       return {
-        label: say('screens.admin.describeLogLevel.errors'),
+        label: t('screens.admin.describeLogLevel.errors'),
         tone: 'error',
         colour: 'var(--color-error)',
       };

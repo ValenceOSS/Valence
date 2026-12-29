@@ -25,8 +25,7 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { FolderMeasure } from '@ValenceContracts/schemas/LibraryFiles';
 import type { FileDetailsProps } from './FileDetails.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const WIDE_FROM = '(min-width: 64rem)';
 
@@ -39,9 +38,9 @@ const WIDE_FROM = '(min-width: 64rem)';
  */
 const sizeOf = (measure: FolderMeasure | undefined): string =>
   measure === undefined
-    ? say('screens.adminArea.fileDetails.addingUp')
+    ? t('screens.adminArea.fileDetails.addingUp')
     : measure.isPartial
-      ? say('screens.adminArea.fileDetails.atLeastSize', { size: formatBytes(measure.sizeBytes) })
+      ? t('screens.adminArea.fileDetails.atLeastSize', { size: formatBytes(measure.sizeBytes) })
       : formatBytes(measure.sizeBytes);
 
 /**
@@ -99,7 +98,7 @@ const FileDetails = ({
 
   const details = (
     <aside
-      aria-label={say('common.details')}
+      aria-label={t('common.details')}
       className="flex h-full flex-col gap-4 overflow-y-auto p-4"
     >
       {only !== null ? (
@@ -122,10 +121,10 @@ const FileDetails = ({
           <section className="flex flex-col">
             <InfoHeading>
               {only.isFolder
-                ? say('screens.observabilityPage.jobHistory.folder')
-                : say('desktop.main.theApplicationMenu.file')}
+                ? t('screens.observabilityPage.jobHistory.folder')
+                : t('desktop.main.theApplicationMenu.file')}
             </InfoHeading>
-            <InfoRow label={say('common.size')}>
+            <InfoRow label={t('common.size')}>
               {only.isFolder
                 ? sizeOf(measured.data)
                 : only.sizeBytes === null
@@ -133,12 +132,12 @@ const FileDetails = ({
                   : formatBytes(only.sizeBytes)}
             </InfoRow>
             {only.isFolder && measured.data !== undefined ? (
-              <InfoRow label={say('common.holds')}>
-                {sayCount('common.count.files', measured.data.files)} ·{' '}
-                {sayCount('screens.adminArea.fileDetails.count.folders', measured.data.folders)}
+              <InfoRow label={t('common.holds')}>
+                {t('common.count.files', { count: measured.data.files })} ·{' '}
+                {t('screens.adminArea.fileDetails.count.folders', { count: measured.data.folders })}
               </InfoRow>
             ) : null}
-            <InfoRow label={say('screens.adminArea.filesPanel.changed')}>
+            <InfoRow label={t('screens.adminArea.filesPanel.changed')}>
               {only.modifiedAt === null
                 ? '—'
                 : new Date(only.modifiedAt).toLocaleString(undefined, {
@@ -147,33 +146,33 @@ const FileDetails = ({
                   })}
             </InfoRow>
             {only.status === null || only.status === undefined ? null : (
-              <InfoRow label={say('common.status')}>
+              <InfoRow label={t('common.status')}>
                 <Badge size="sm" tone={FILE_STATUS_LOOKS[only.status].tone}>
                   {FILE_STATUS_LOOKS[only.status].label}
                 </Badge>
               </InfoRow>
             )}
             {only.origin === null || only.origin === undefined ? null : (
-              <InfoRow label={say('screens.adminArea.folderView.from')}>
+              <InfoRow label={t('screens.adminArea.folderView.from')}>
                 <OriginBadge origin={{ ...only.origin, link: null }} />
               </InfoRow>
             )}
             {only.origin?.link === 'linked' ? (
-              <InfoRow label={say('screens.adminArea.fileDetails.hardLink')}>
-                <Tooltip label={say('screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy')}>
+              <InfoRow label={t('screens.adminArea.fileDetails.hardLink')}>
+                <Tooltip label={t('screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy')}>
                   <span
                     tabIndex={0}
                     className="inline-flex rounded-full outline-none focus-visible:focus-ring"
                   >
                     <Badge size="sm" tone="quiet" icon={LinkIcon}>
-                      {say('common.linkState.linked')}
+                      {t('common.linkState.linked')}
                     </Badge>
                   </span>
                 </Tooltip>
               </InfoRow>
             ) : null}
             {only.title === null || only.title === undefined ? null : (
-              <InfoRow label={say('common.title')}>
+              <InfoRow label={t('common.title')}>
                 {only.titleId === null ||
                 only.titleId === undefined ||
                 onOpenTitle === undefined ? (
@@ -184,7 +183,7 @@ const FileDetails = ({
                   <Button
                     variant="link"
                     size="none"
-                    label={say('common.openTitle', { title: only.title })}
+                    label={t('common.openTitle', { title: only.title })}
                     className="max-w-full min-w-0 justify-end"
                     onClick={() => {
                       if (only.titleId !== null && only.titleId !== undefined) {
@@ -198,7 +197,7 @@ const FileDetails = ({
               </InfoRow>
             )}
             {only.belongsTo === null || only.belongsTo === undefined ? null : (
-              <InfoRow label={say('screens.adminArea.folderView.belongsWith')}>
+              <InfoRow label={t('screens.adminArea.folderView.belongsWith')}>
                 <span className="break-all">{only.belongsTo}</span>
               </InfoRow>
             )}
@@ -216,7 +215,7 @@ const FileDetails = ({
           {reason === null ? null : (
             <InfoNote>
               <span className="font-medium text-text">
-                {say('screens.adminArea.folderView.whyItIsNotInTheLibrary')}
+                {t('screens.adminArea.folderView.whyItIsNotInTheLibrary')}
               </span>{' '}
               {reason}
             </InfoNote>
@@ -226,21 +225,21 @@ const FileDetails = ({
         <>
           <div className="flex flex-col gap-0.5">
             <h3 className="text-sm font-medium text-text">
-              {sayCount('screens.adminArea.fileDetails.count.selected', selected.length)}
+              {t('screens.adminArea.fileDetails.count.selected', { count: selected.length })}
             </h3>
             <Button variant="link" size="none" className="self-start text-xs" onClick={onClear}>
-              {say('screens.adminArea.downloadsPanel.untickThem')}
+              {t('screens.adminArea.downloadsPanel.untickThem')}
             </Button>
           </div>
 
           <div className="flex flex-col">
-            <InfoRow label={say('screens.adminArea.fileDetails.together')}>
+            <InfoRow label={t('screens.adminArea.fileDetails.together')}>
               {sizeOf(together)}
             </InfoRow>
             {together === undefined ? null : (
-              <InfoRow label={say('common.holds')}>
-                {sayCount('common.count.files', together.files)} ·{' '}
-                {sayCount('screens.adminArea.fileDetails.count.folders', together.folders)}
+              <InfoRow label={t('common.holds')}>
+                {t('common.count.files', { count: together.files })} ·{' '}
+                {t('screens.adminArea.fileDetails.count.folders', { count: together.folders })}
               </InfoRow>
             )}
           </div>
@@ -254,25 +253,27 @@ const FileDetails = ({
             <div className="flex min-w-0 flex-col gap-0.5">
               <h3 className="break-words text-sm font-medium text-text">{where.name}</h3>
               <p className="text-xs text-text-muted">
-                {sayCount('common.count.items', where.holds)}
+                {t('common.count.items', { count: where.holds })}
               </p>
             </div>
           </div>
 
           {where.path === null ? null : (
             <div className="flex flex-col">
-              <InfoRow label={say('common.size')}>{sizeOf(measured.data)}</InfoRow>
+              <InfoRow label={t('common.size')}>{sizeOf(measured.data)}</InfoRow>
               {measured.data === undefined ? null : (
-                <InfoRow label={say('common.holds')}>
-                  {sayCount('common.count.files', measured.data.files)} ·{' '}
-                  {sayCount('screens.adminArea.fileDetails.count.folders', measured.data.folders)}
+                <InfoRow label={t('common.holds')}>
+                  {t('common.count.files', { count: measured.data.files })} ·{' '}
+                  {t('screens.adminArea.fileDetails.count.folders', {
+                    count: measured.data.folders,
+                  })}
                 </InfoRow>
               )}
             </div>
           )}
 
           <p className="text-xs text-text-muted">
-            {say('screens.adminArea.fileDetails.chooseSomethingToSeeIt')}
+            {t('screens.adminArea.fileDetails.chooseSomethingToSeeIt')}
           </p>
         </>
       )}
@@ -287,7 +288,7 @@ const FileDetails = ({
 
   return (
     <ResizablePanel
-      label={say('screens.adminArea.fileDetails.resizeTheDetails')}
+      label={t('screens.adminArea.fileDetails.resizeTheDetails')}
       defaultWidth={fileDetailsWidth.read()}
       minWidth={fileDetailsWidth.narrowest}
       maxWidth={fileDetailsWidth.widest}

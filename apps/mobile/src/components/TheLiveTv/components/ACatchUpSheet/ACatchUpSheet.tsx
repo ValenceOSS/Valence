@@ -11,7 +11,7 @@ import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
 import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ACatchUpSheetProps } from './ACatchUpSheet.types';
 
 const styles = StyleSheet.create({
@@ -50,8 +50,8 @@ const ACatchUpSheet = ({ channel, now, onPlay, onClose }: ACatchUpSheetProps) =>
       isOpen={channel !== null}
       title={
         shown === null
-          ? say('screens.liveTvPage.catchUp')
-          : say('screens.liveTvPage.nameCatchUp', { name: channelTagsOf(shown.name).name })
+          ? t('screens.liveTvPage.catchUp')
+          : t('screens.liveTvPage.nameCatchUp', { name: channelTagsOf(shown.name).name })
       }
       onClose={onClose}
     >
@@ -60,9 +60,9 @@ const ACatchUpSheet = ({ channel, now, onPlay, onClose }: ACatchUpSheetProps) =>
           <ASpinner colour={colours.textMuted} />
         </View>
       ) : recordings.isError ? (
-        <Words tone="muted">{say('common.thatCouldNotBeRead')}</Words>
+        <Words tone="muted">{t('common.thatCouldNotBeRead')}</Words>
       ) : days.length === 0 ? (
-        <Words tone="muted">{say('screens.liveTvPage.nothingToCatchUpOnYet')}</Words>
+        <Words tone="muted">{t('screens.liveTvPage.nothingToCatchUpOnYet')}</Words>
       ) : (
         <View style={styles.days}>
           {days.map((day) => (

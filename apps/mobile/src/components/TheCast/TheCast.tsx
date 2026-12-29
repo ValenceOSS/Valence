@@ -9,7 +9,7 @@ import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheCastProps } from './TheCast.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   face: {
@@ -42,7 +42,7 @@ const TheCast = ({ cast, onLookAtPerson }: TheCastProps) => {
   }
 
   return (
-    <AShelf title={say('common.cast')}>
+    <AShelf title={t('common.cast')}>
       {cast.map((member) => {
         const face = (
           <View style={[styles.whole, wide]}>

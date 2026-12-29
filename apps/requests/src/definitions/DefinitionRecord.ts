@@ -1,9 +1,9 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { IndexerDefinitionSummary } from '@ValenceContracts/schemas/IndexerDefinition';
 
 type DefinitionRecord = IndexerDefinitionSummary & { yaml: string; sha: string; fetchedAt: string };
 
-type CatalogueState = { updatedAt: string | null; problem: Said | null };
+type CatalogueState = { updatedAt: string | null; problem: Message | null };
 
 type DefinitionStore = {
   list: () => Promise<(IndexerDefinitionSummary & { sha: string; isUpstream: boolean })[]>;

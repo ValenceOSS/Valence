@@ -22,7 +22,7 @@ import { goToChapterBeside } from '@ValenceClient/books/goToChapterBeside';
 import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
 import type { Variants } from 'motion/react';
 import type { AudiobookTransportProps } from './AudiobookTransport.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const POPPING: Variants = {
   hidden: { opacity: 0, scale: 0.5 },
@@ -53,7 +53,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
     <div className="flex min-w-0 flex-col items-center gap-1">
       <div className="flex items-center gap-1 sm:gap-2">
         <BarButton
-          label={say('common.chapterBefore')}
+          label={t('common.chapterBefore')}
           glyph={SkipBackFilledIcon}
           isDisabled={state.chapters.length === 0}
           className="hidden sm:inline-flex"
@@ -63,7 +63,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
         />
 
         <BarButton
-          label={say('common.backBackSecondsSeconds', {
+          label={t('common.backBackSecondsSeconds', {
             backSeconds: LISTENING_CHOICES.backSeconds.toString(),
           })}
           glyph={RotateCcwFilledIcon}
@@ -78,7 +78,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
           shape="pill"
           morph={false}
           tooltip={false}
-          aria-label={state.isPlaying ? say('common.pause') : say('common.play')}
+          aria-label={state.isPlaying ? t('common.pause') : t('common.play')}
           className="relative size-9 px-0"
           onClick={() => {
             player.toggle();
@@ -95,7 +95,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
               className="flex"
             >
               {isWaiting ? (
-                <Spinner size="sm" label={say('common.loading')} />
+                <Spinner size="sm" label={t('common.loading')} />
               ) : (
                 <Icon of={state.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={18} />
               )}
@@ -104,7 +104,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
         </Button>
 
         <BarButton
-          label={say('common.onForwardSecondsSeconds', {
+          label={t('common.onForwardSecondsSeconds', {
             forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
           })}
           glyph={RotateCwFilledIcon}
@@ -114,7 +114,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
         />
 
         <BarButton
-          label={say('common.nextChapter')}
+          label={t('common.nextChapter')}
           glyph={SkipForwardFilledIcon}
           isDisabled={state.chapters.length === 0 || playing >= state.chapters.length - 1}
           className="hidden sm:inline-flex"
@@ -129,7 +129,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
           {formatDuration(position)}
         </span>
         <Slider
-          aria-label={say('screens.audiobookBar.whereTheBookIs')}
+          aria-label={t('screens.audiobookBar.whereTheBookIs')}
           value={Math.min(position, state.durationSeconds)}
           max={Math.max(state.durationSeconds, 1)}
           step={1}

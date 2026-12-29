@@ -9,10 +9,10 @@ import { upsert } from '@ValenceDatabase/upsert';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import { jobSchedule, queuedJob } from '#dialect/Schema';
 import { nextFiringOf } from './nextFiringOf';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { MessageError } from '@ValenceI18n/MessageError';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { readJobPayload } from './readJobPayload';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { JobProgress, JobQueue, JobState } from './JobQueue';
@@ -29,7 +29,7 @@ type FinishedJob = {
   kind: string;
   jobId: string;
   subject: string | null;
-  reason: Said | null;
+  reason: Message | null;
   wasStopped: boolean;
 };
 
@@ -41,7 +41,7 @@ type KindOptions = {
 
 type JobProgressEntry = {
   jobId: string;
-  phase: Said;
+  phase: Message;
   processed: number;
   total: number;
   item: string | null;
@@ -303,11 +303,11 @@ const createJobQueue = ({
     } catch (error) {
       const wasStopped = cancelled.has(job.id);
       const reason =
-        error instanceof SaidError
-          ? error.said
+        error instanceof MessageError
+          ? error.translatable
           : error instanceof Error
-            ? sayVerbatim(describeFailure(error))
-            : saying('server.jobs.jobQueue.theJobFailed');
+            ? verbatimMessage(describeFailure(error))
+            : toMessage('server.jobs.jobQueue.theJobFailed');
 
       onFinished?.({
         kind,

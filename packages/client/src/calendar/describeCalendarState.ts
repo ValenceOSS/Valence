@@ -1,5 +1,5 @@
 import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CalendarState } from '@ValenceContracts/schemas/ReleaseCalendar';
 import type { StateBadge } from '@ValenceClient/status/StateBadge';
 import { REQUEST_STATE_NAMES } from '@ValenceContracts/constants/REQUEST_STATE_NAMES';
@@ -16,16 +16,16 @@ const describeCalendarState = (state: CalendarState): StateBadge => {
     case 'available':
       return { ...STATUS_LOOK.done, label: REQUEST_STATE_NAMES.available, detail: null };
     case 'downloading':
-      return { ...STATUS_LOOK.working, label: say('common.downloading'), detail: null };
+      return { ...STATUS_LOOK.working, label: t('common.downloading'), detail: null };
     case 'wanted':
       return { ...STATUS_LOOK.attention, label: REQUEST_STATE_NAMES.wanted, detail: null };
     case 'notOutYet':
-      return { ...STATUS_LOOK.queued, tone: 'quiet', label: say('common.notOutYet'), detail: null };
+      return { ...STATUS_LOOK.queued, tone: 'quiet', label: t('common.notOutYet'), detail: null };
     case 'notHeld':
       return {
         ...STATUS_LOOK.stopped,
         tone: 'quiet',
-        label: say('common.notInTheLibrary'),
+        label: t('common.notInTheLibrary'),
         detail: null,
       };
   }

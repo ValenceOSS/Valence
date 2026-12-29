@@ -34,8 +34,7 @@ import { ResultsSection } from './components/ResultsSection/ResultsSection';
 import { SearchSkeletons } from './components/SearchSkeletons/SearchSkeletons';
 import { AppliedFilters } from '@ValenceLabs/core/components/AppliedFilters/AppliedFilters';
 import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 
 const LIBRARY_SETTLES_AFTER_MS = 120;
@@ -48,13 +47,13 @@ const isAProgramme = (media: MediaSummary): boolean =>
 const PAGE_SIZE = 60;
 
 const KINDS: { id: SearchKind; label: string }[] = [
-  { id: 'everything', label: say('common.everything') },
-  { id: 'films', label: say('common.films') },
-  { id: 'shows', label: say('common.shows') },
-  { id: 'books', label: say('common.books') },
-  { id: 'audiobooks', label: say('screens.adminArea.cataloguePanel.audiobooks') },
-  { id: 'music', label: say('common.music') },
-  { id: 'people', label: say('common.people') },
+  { id: 'everything', label: t('common.everything') },
+  { id: 'films', label: t('common.films') },
+  { id: 'shows', label: t('common.shows') },
+  { id: 'books', label: t('common.books') },
+  { id: 'audiobooks', label: t('screens.adminArea.cataloguePanel.audiobooks') },
+  { id: 'music', label: t('common.music') },
+  { id: 'people', label: t('common.people') },
 ];
 
 const EVERY_KIND = ['films', 'shows', 'books', 'audiobooks', 'music'] as const;
@@ -338,13 +337,13 @@ const SearchArea = ({
       >
         <div className="font-display">
           <Input
-            aria-label={say('screens.searchArea.searchTheLibrary')}
+            aria-label={t('screens.searchArea.searchTheLibrary')}
             look="bare"
             size="xl"
             type="search"
             autoFocus
             value={liveSearch}
-            placeholder={say('screens.searchArea.everythingYouOwn')}
+            placeholder={t('screens.searchArea.everythingYouOwn')}
             onValueChange={(next: string) => {
               setLiveSearch(next);
             }}
@@ -353,9 +352,9 @@ const SearchArea = ({
 
         <div className="flex flex-wrap items-center gap-3">
           <FilterSplit
-            label={say('screens.searchArea.filterTheLibrary')}
+            label={t('screens.searchArea.filterTheLibrary')}
             scope={{
-              label: say('common.whatToLookFor'),
+              label: t('common.whatToLookFor'),
               options: kinds,
               value: kind,
               onChange: (id) => {
@@ -369,7 +368,7 @@ const SearchArea = ({
             groups={filters.groups}
             selected={filters.selected}
             onChange={filters.change}
-            countLabel={(count) => sayCount('common.countFiltersOn', count)}
+            countLabel={(count) => t('common.countFiltersOn', { count })}
           />
 
           {items.length === 0 ? null : (
@@ -384,9 +383,9 @@ const SearchArea = ({
 
           <span className="ms-auto text-sm text-muted">
             {isReading || (howMany === 0 && isCatalogueComing) ? (
-              <Spinner label={say('common.searching')} size="sm" />
+              <Spinner label={t('common.searching')} size="sm" />
             ) : howMany === 0 ? (
-              say('screens.searchArea.nothingHere')
+              t('screens.searchArea.nothingHere')
             ) : (
               <Sentence
                 counted="common.count.results"
@@ -407,16 +406,16 @@ const SearchArea = ({
             filters.change(next);
           }}
           onClear={filters.clear}
-          label={say('ui.appliedFilters.appliedFilters')}
-          removeLabel={(said) => say('ui.appliedFilters.removeSaid', { said })}
-          clearLabel={say('common.clearAll')}
+          label={t('ui.appliedFilters.appliedFilters')}
+          removeLabel={(said) => t('ui.appliedFilters.removeSaid', { said })}
+          clearLabel={t('common.clearAll')}
         />
       </header>
 
       <ScrollArea className="flex-1">
         <section
           ref={results}
-          aria-label={say('screens.searchArea.results')}
+          aria-label={t('screens.searchArea.results')}
           className={cn(LANE, 'flex flex-col gap-8 pt-5 pb-8 [--music-lane:0px] [--rail-lane:0px]')}
         >
           <AnimatePresence initial={false} mode="popLayout" custom={direction}>
@@ -436,7 +435,7 @@ const SearchArea = ({
               >
                 {libraries.isError || found.isError ? (
                   <ErrorState
-                    title={say('common.theLibraryCouldNotBeRead')}
+                    title={t('common.theLibraryCouldNotBeRead')}
                     tryingAgain={libraries.isFetching || found.isFetching}
                     onTryAgain={() => {
                       void libraries.refetch();
@@ -456,20 +455,20 @@ const SearchArea = ({
                 ) : howMany === 0 && isCatalogueComing ? null : howMany === 0 ? (
                   <p className="max-w-prose text-muted">
                     {(kind === 'books' || kind === 'audiobooks') && !hasWords
-                      ? say('screens.searchArea.typeTheNameOfABook')
+                      ? t('screens.searchArea.typeTheNameOfABook')
                       : isNarrowed
                         ? hasWords && filters.selected.size === 0
-                          ? say('screens.searchArea.nothingInYourLibraryMatchesQuery', {
+                          ? t('screens.searchArea.nothingInYourLibraryMatchesQuery', {
                               query: settled.search ?? '',
                             })
-                          : say('screens.searchArea.nothingMatchesAllOfThatTaking')
-                        : say('screens.searchArea.thisLibraryHasNothingInIt')}
+                          : t('screens.searchArea.nothingMatchesAllOfThatTaking')
+                        : t('screens.searchArea.thisLibraryHasNothingInIt')}
                   </p>
                 ) : (
                   <>
                     {isShowing('films') ? (
                       <Rise step={0}>
-                        <ResultsSection title={say('common.films')} {...seeAll('films')}>
+                        <ResultsSection title={t('common.films')} {...seeAll('films')}>
                           {grid(films)}
                         </ResultsSection>
                       </Rise>
@@ -477,7 +476,7 @@ const SearchArea = ({
 
                     {isShowing('shows') ? (
                       <Rise step={1}>
-                        <ResultsSection title={say('common.shows')} {...seeAll('shows')}>
+                        <ResultsSection title={t('common.shows')} {...seeAll('shows')}>
                           {grid(shows)}
                         </ResultsSection>
                       </Rise>
@@ -485,14 +484,14 @@ const SearchArea = ({
 
                     {isShowing('books') && onOpenBook !== undefined ? (
                       <Rise step={2}>
-                        <BookRow title={say('common.books')} books={books} onOpen={onOpenBook} />
+                        <BookRow title={t('common.books')} books={books} onOpen={onOpenBook} />
                       </Rise>
                     ) : null}
 
                     {isShowing('audiobooks') && onOpenBook !== undefined ? (
                       <Rise step={3}>
                         <BookRow
-                          title={say('screens.adminArea.cataloguePanel.audiobooks')}
+                          title={t('screens.adminArea.cataloguePanel.audiobooks')}
                           books={audiobooks}
                           onOpen={onOpenBook}
                           isHeard
@@ -503,8 +502,8 @@ const SearchArea = ({
                     {isShowing('music') ? (
                       <Rise step={4}>
                         <div className="flex flex-col gap-8 [--music-lane:0px]">
-                          <ArtistShelf heading={say('common.artists')} artists={music.artists} />
-                          <AlbumShelf heading={say('common.albums')} albums={music.albums} />
+                          <ArtistShelf heading={t('common.artists')} artists={music.artists} />
+                          <AlbumShelf heading={t('common.albums')} albums={music.albums} />
                         </div>
                       </Rise>
                     ) : null}
@@ -512,11 +511,11 @@ const SearchArea = ({
                     {isShowing('people') ? (
                       <Rise step={5}>
                         <CastGrid
-                          title={say('common.people')}
+                          title={t('common.people')}
                           members={people.map((person) => ({
                             personId: person.personId,
                             name: person.name,
-                            role: sayCount('common.count.titles', person.titleCount),
+                            role: t('common.count.titles', { count: person.titleCount }),
                             imageUrl: person.imageUrl,
                           }))}
                           onOpenPerson={(member) => {

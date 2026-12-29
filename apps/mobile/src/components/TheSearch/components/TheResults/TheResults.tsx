@@ -9,7 +9,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { useGridCells } from '@ValenceMobile/hooks/useGridCells';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheResultsProps } from './TheResults.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const AS_MANY_AS_ARE_WORTH_SHOWING = 60;
@@ -57,7 +57,7 @@ const TheResultsSection = ({
   if (results.length === 0) {
     return (
       <Words tone="muted">
-        {say('phone.theSearch.theResults.nothingCalledAskedInTheLibrary', { asked })}
+        {t('phone.theSearch.theResults.nothingCalledAskedInTheLibrary', { asked })}
       </Words>
     );
   }

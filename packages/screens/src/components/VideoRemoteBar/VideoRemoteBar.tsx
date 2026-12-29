@@ -5,7 +5,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { VideoRemoteBarProps } from './VideoRemoteBar.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The film this device is the remote for, kept in the corner of every page while it plays on the
@@ -29,7 +29,7 @@ const VideoRemoteBar = ({ onOpen }: VideoRemoteBarProps) => {
         <div className="flex items-center gap-2 p-2 pe-3">
           <Button
             variant="plain"
-            aria-label={say('screens.videoRemoteBar.openTheRemoteForLabel', {
+            aria-label={t('screens.videoRemoteBar.openTheRemoteForLabel', {
               label: device.label,
             })}
             tooltip={false}
@@ -42,10 +42,10 @@ const VideoRemoteBar = ({ onOpen }: VideoRemoteBarProps) => {
 
             <span className="flex min-w-0 flex-col items-start">
               <span className="max-w-44 truncate text-[0.8125rem] font-semibold text-text">
-                {watching?.title ?? say('common.starting')}
+                {watching?.title ?? t('common.starting')}
               </span>
               <span className="max-w-44 truncate text-xs text-muted">
-                {say('screens.videoRemoteBar.onLabel', { label: device.label })}
+                {t('screens.videoRemoteBar.onLabel', { label: device.label })}
               </span>
             </span>
           </Button>
@@ -54,7 +54,7 @@ const VideoRemoteBar = ({ onOpen }: VideoRemoteBarProps) => {
             variant="ghost"
             size="sm"
             icon={isPlaying ? PauseIcon : PlayIcon}
-            label={isPlaying ? say('common.pause') : say('common.play')}
+            label={isPlaying ? t('common.pause') : t('common.play')}
             disabled={watching === null}
             onClick={() => {
               send({ kind: isPlaying ? 'pause' : 'resume' });

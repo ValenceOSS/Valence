@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
@@ -210,7 +210,7 @@ describe('asIssue', () => {
       id: 'issue-1',
       jobRunId: 'run-1',
       path: '/media/a.mkv',
-      reason: sayVerbatim('ffmpeg failed'),
+      reason: verbatimMessage('ffmpeg failed'),
       atMs: 1234,
     });
 
@@ -273,7 +273,7 @@ describe('buildInterruptQuery', () => {
   const queryFor = (reason: string) => {
     const { db } = createDatabase(NOWHERE);
 
-    const { sql, params } = buildInterruptQuery(db, sayVerbatim(reason)).toSQL();
+    const { sql, params } = buildInterruptQuery(db, verbatimMessage(reason)).toSQL();
 
     return { sql: sqlAsPostgresQuotes(sql), params };
   };
@@ -319,7 +319,7 @@ describe('createJobHistoryStore', () => {
       await store.recordFinished({
         id: 'run-1',
         status: 'failed',
-        errorMessage: sayVerbatim('gone'),
+        errorMessage: verbatimMessage('gone'),
       });
       await store.recordStarted({ id: 'run-1', kind: 'library.scan', subject: 'lib' });
 
@@ -341,7 +341,7 @@ describe('createJobHistoryStore', () => {
         .insert(jobRun)
         .values([aRun('a', 'library.scan', null), aRun('b', 'library.scan', 100)]);
 
-      expect(await store.interruptRunning(sayVerbatim('restarted'))).toBe(1);
+      expect(await store.interruptRunning(verbatimMessage('restarted'))).toBe(1);
     },
     STARTING_POSTGRES_MS,
   );
@@ -392,12 +392,12 @@ describe('createJobHistoryStore', () => {
       await store.recordIssue({
         jobRunId: 'broken',
         path: '/films/Broken.mkv',
-        reason: sayVerbatim('That file could not be probed.'),
+        reason: verbatimMessage('That file could not be probed.'),
       });
       await store.recordIssue({
         jobRunId: 'broken',
         path: '/films/Other.mkv',
-        reason: sayVerbatim('That file could not be probed.'),
+        reason: verbatimMessage('That file could not be probed.'),
       });
 
       const query = {
@@ -466,7 +466,7 @@ describe('createJobHistoryStore', () => {
         {
           ...aRun('a', 'library.scan', 100),
           status: 'failed',
-          errorMessage: sayVerbatim('The disk is full'),
+          errorMessage: verbatimMessage('The disk is full'),
         },
         aRun('b', 'library.scan', 100),
       ]);

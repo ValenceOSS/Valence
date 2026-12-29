@@ -30,7 +30,7 @@ import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
 import { PermissionEditor } from '@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/PermissionEditor';
 import { RoleMembers } from '@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleMembers/RoleMembers';
 import type { RoleEditorProps } from './RoleEditor.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TABS = ['permissions', 'members', 'streaming'] as const;
 
@@ -167,7 +167,7 @@ const RoleEditor = ({
     const id = role?.id ?? null;
 
     if (name.trim() === '') {
-      return { id, refused: say('screens.adminArea.rolesPanel.giveTheRoleAName') };
+      return { id, refused: t('screens.adminArea.rolesPanel.giveTheRoleAName') };
     }
 
     const { maxBitrateKbps, maxStreams, maxQuality, limitsDownloads } = readTypedStreamLimit(limit);
@@ -175,7 +175,7 @@ const RoleEditor = ({
     if (maxBitrateKbps === undefined || maxStreams === undefined) {
       setTab('streaming');
 
-      return { id, refused: say('screens.adminArea.accountStreamLimits.notALimit') };
+      return { id, refused: t('screens.adminArea.accountStreamLimits.notALimit') };
     }
 
     const read: StreamLimit = { maxBitrateKbps, maxStreams, maxQuality, limitsDownloads };
@@ -186,7 +186,7 @@ const RoleEditor = ({
       if (made.role === null) {
         return {
           id: null,
-          refused: made.refusal?.message ?? say('client.admin.readRefusal.thatCouldNotBeDoneTry'),
+          refused: made.refusal?.message ?? t('client.admin.readRefusal.thatCouldNotBeDoneTry'),
         };
       }
 
@@ -240,7 +240,7 @@ const RoleEditor = ({
       const saved = await saveRoleStreamLimit(id, read);
 
       if (saved === null) {
-        return say('screens.adminArea.accountStreamLimits.couldNotSave');
+        return t('screens.adminArea.accountStreamLimits.couldNotSave');
       }
 
       cache.setQueryData(['admin', 'roleStreamLimit', id], saved);
@@ -253,8 +253,8 @@ const RoleEditor = ({
     <Form
       label={
         isNew
-          ? say('screens.adminArea.rolesPanel.createARole')
-          : say('common.editName', { name: savedName })
+          ? t('screens.adminArea.rolesPanel.createARole')
+          : t('common.editName', { name: savedName })
       }
       isDialog
       onSubmit={(event) => {
@@ -277,7 +277,7 @@ const RoleEditor = ({
 
           if (isNew && id !== null) {
             tellOutcome(
-              say('screens.adminArea.rolesPanel.createdTheNewRoleNameRole', {
+              t('screens.adminArea.rolesPanel.createdTheNewRoleNameRole', {
                 newRoleName: name.trim(),
               }),
               refused,
@@ -294,7 +294,7 @@ const RoleEditor = ({
           }
 
           setEdits({});
-          tellOutcome(say('screens.adminArea.rolesPanel.roleSaved'), null);
+          tellOutcome(t('screens.adminArea.rolesPanel.roleSaved'), null);
 
           if (id !== null) {
             onSaved(id);
@@ -315,7 +315,7 @@ const RoleEditor = ({
           {isOutOfReach ? (
             <p className="flex items-center gap-2 text-sm text-text-muted">
               <Icon of={LockFilledIcon} size={13} tone="faint" className="shrink-0" />
-              {say('screens.adminArea.rolesPanel.thisRoleIsAtOrAboveYours')}
+              {t('screens.adminArea.rolesPanel.thisRoleIsAtOrAboveYours')}
             </p>
           ) : null}
 
@@ -324,23 +324,23 @@ const RoleEditor = ({
             className="mb-2 flex min-w-0 flex-wrap items-start gap-x-8 gap-y-4"
           >
             <TextField
-              label={say('common.name')}
+              label={t('common.name')}
               value={name}
-              placeholder={say('screens.adminArea.rolesPanel.newRole')}
+              placeholder={t('screens.adminArea.rolesPanel.newRole')}
               onValueChange={(next) => {
                 edit({ name: next });
               }}
               {...(problem !== null && name.trim() === ''
-                ? { error: say('screens.adminArea.rolesPanel.giveTheRoleAName') }
+                ? { error: t('screens.adminArea.rolesPanel.giveTheRoleAName') }
                 : {})}
               className="w-full max-w-xs"
             />
 
-            <FormField label={say('common.colour')} className="min-w-0 flex-1">
+            <FormField label={t('common.colour')} className="min-w-0 flex-1">
               <div className="-mt-1.5 -mb-[1.375rem]">
                 <ScrollRail className="flex items-center px-1.5 py-1.5">
                   <ColourChoice
-                    label={say('common.colour')}
+                    label={t('common.colour')}
                     value={color ?? ''}
                     presets={ROLE_COLOURS}
                     clear={{
@@ -360,21 +360,21 @@ const RoleEditor = ({
           </fieldset>
 
           <TabRow
-            label={say('screens.adminArea.rolesPanel.whatToChangeAboutThisRole')}
+            label={t('screens.adminArea.rolesPanel.whatToChangeAboutThisRole')}
             tone="underlined"
             size="sm"
             value={tab}
             groups={[
               {
                 items: [
-                  { id: 'permissions', label: say('screens.adminArea.rolesPanel.permissions') },
+                  { id: 'permissions', label: t('screens.adminArea.rolesPanel.permissions') },
                   {
                     id: 'members',
-                    label: say('screens.adminArea.rolesPanel.membersMemberCount', {
+                    label: t('screens.adminArea.rolesPanel.membersMemberCount', {
                       memberCount: memberIds.size.toString(),
                     }),
                   },
-                  { id: 'streaming', label: say('client.admin.groupPermissions.streaming') },
+                  { id: 'streaming', label: t('client.admin.groupPermissions.streaming') },
                 ],
               },
             ]}
@@ -442,7 +442,7 @@ const RoleEditor = ({
                 }}
               >
                 <p className="px-1 text-sm text-text-muted">
-                  {say('screens.adminArea.roleStreamLimits.everybodyHoldingIt')}
+                  {t('screens.adminArea.roleStreamLimits.everybodyHoldingIt')}
                 </p>
               </StreamLimitCard>
             </div>
@@ -468,8 +468,8 @@ const RoleEditor = ({
               >
                 {problem ??
                   (isNew
-                    ? say('screens.adminArea.rolesPanel.thisRoleIsNotSavedYet')
-                    : say('screens.adminArea.rolesPanel.youHaveUnsavedChanges'))}
+                    ? t('screens.adminArea.rolesPanel.thisRoleIsNotSavedYet')
+                    : t('screens.adminArea.rolesPanel.youHaveUnsavedChanges'))}
               </p>
 
               <Button
@@ -487,11 +487,11 @@ const RoleEditor = ({
                   setProblem(null);
                 }}
               >
-                {isNew ? say('common.cancel') : say('screens.jobRunner.describeJobGroup.reset')}
+                {isNew ? t('common.cancel') : t('screens.jobRunner.describeJobGroup.reset')}
               </Button>
 
               <Button variant="confirm" size="sm" type="submit" isLoading={isSaving}>
-                {isNew ? say('screens.adminArea.rolesPanel.createRole') : say('common.saveChanges')}
+                {isNew ? t('screens.adminArea.rolesPanel.createRole') : t('common.saveChanges')}
               </Button>
             </motion.div>
           ) : null}

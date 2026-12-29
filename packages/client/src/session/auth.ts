@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import { createAuthClient } from 'better-auth/client';
 import { AUTH_BASE, askTheServer } from '@ValenceClient/session/askTheServer';
 import {
@@ -20,7 +21,6 @@ import type { PasskeyRequestOptions } from '@ValenceContracts/schemas/PasskeyReq
 import type { SessionUser } from '@ValenceContracts/schemas/Session';
 import type { Passkey } from '@ValenceContracts/schemas/Passkey';
 import { whySignInWasRefused } from '@ValenceClient/session/whySignInWasRefused';
-import { say } from '@ValenceI18n/say';
 import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
 import { DeviceIdentitySchema } from '@ValenceContracts/schemas/DeviceIdentity';
 
@@ -63,8 +63,8 @@ type DeviceRequest = {
 };
 
 const AskingDeviceSchema = z.object({
-  device: SaidSchema,
-  client: SaidSchema,
+  device: MessageSchema,
+  client: MessageSchema,
   address: z.string().nullable().default(null),
   identity: DeviceIdentitySchema.nullable().catch(null),
 });
@@ -199,7 +199,7 @@ const signInWithUsernameOrEmail = async (
   ).catch(() => null);
 
   if (answer === null) {
-    return { kind: 'refused', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'refused', reason: t('common.valenceCouldNotBeReached') };
   }
 
   if (answer.error !== null) {
@@ -207,7 +207,7 @@ const signInWithUsernameOrEmail = async (
       kind: 'refused',
       reason: whySignInWasRefused(
         answer.error.code,
-        say('client.session.auth.thatUsernameOrAddressAndPassword'),
+        t('client.session.auth.thatUsernameOrAddressAndPassword'),
       ),
     };
   }
@@ -304,7 +304,7 @@ const confirmItIsYou = async (password: string): Promise<ConfirmOutcome> => {
     .catch(() => null);
 
   if (answer === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'failed', reason: t('common.valenceCouldNotBeReached') };
   }
 
   return answer.error === null
@@ -313,8 +313,8 @@ const confirmItIsYou = async (password: string): Promise<ConfirmOutcome> => {
         kind: 'failed',
         reason:
           answer.error.status === 429
-            ? say('client.session.auth.tooManyTriesWaitAMinute')
-            : (answer.error.message ?? say('common.thatIsNotYourPassword')),
+            ? t('client.session.auth.tooManyTriesWaitAMinute')
+            : (answer.error.message ?? t('common.thatIsNotYourPassword')),
       };
 };
 
@@ -339,7 +339,7 @@ const registerThroughTheSystem = async (
   const options = PasskeyCreationOptionsSchema.safeParse(asked?.data);
 
   if (!options.success) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'failed', reason: t('common.valenceCouldNotBeReached') };
   }
 
   let made: PasskeyAttestation | null;
@@ -351,7 +351,7 @@ const registerThroughTheSystem = async (
       kind: 'failed',
       reason: whyTheSystemSaidNo(
         error instanceof Error ? error : null,
-        say('client.session.auth.yourDeviceCouldNotCreateA'),
+        t('client.session.auth.yourDeviceCouldNotCreateA'),
       ),
     };
   }
@@ -369,14 +369,14 @@ const registerThroughTheSystem = async (
     .catch(() => null);
 
   if (verified === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'failed', reason: t('common.valenceCouldNotBeReached') };
   }
 
   return verified.error === null
     ? { kind: 'registered' }
     : {
         kind: 'failed',
-        reason: verified.error.message ?? say('client.session.auth.yourDeviceCouldNotCreateA'),
+        reason: verified.error.message ?? t('client.session.auth.yourDeviceCouldNotCreateA'),
       };
 };
 
@@ -397,7 +397,7 @@ const registerPasskey = async (name: string): Promise<RegisterOutcome> => {
   const passkeys = platformInUse().passkeys();
 
   if (passkeys.kind === 'through-a-sign-in-page') {
-    return { kind: 'failed', reason: say('client.session.auth.addAPasskeyFromValenceIn') };
+    return { kind: 'failed', reason: t('client.session.auth.addAPasskeyFromValenceIn') };
   }
 
   if (passkeys.kind === 'none') {
@@ -415,7 +415,7 @@ const registerPasskey = async (name: string): Promise<RegisterOutcome> => {
   const answer = await client.passkey.addPasskey({ name }).catch(() => null);
 
   if (answer === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'failed', reason: t('common.valenceCouldNotBeReached') };
   }
 
   const error = answer.error ?? null;
@@ -430,7 +430,7 @@ const registerPasskey = async (name: string): Promise<RegisterOutcome> => {
 
   return {
     kind: 'failed',
-    reason: error.message ?? say('client.session.auth.yourDeviceCouldNotCreateA'),
+    reason: error.message ?? t('client.session.auth.yourDeviceCouldNotCreateA'),
   };
 };
 
@@ -450,7 +450,7 @@ const authenticateThroughTheSystem = async (
   const options = PasskeyRequestOptionsSchema.safeParse(asked?.data);
 
   if (!options.success) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'failed', reason: t('common.valenceCouldNotBeReached') };
   }
 
   let signed: PasskeyAssertion | null;
@@ -462,7 +462,7 @@ const authenticateThroughTheSystem = async (
       kind: 'failed',
       reason: whyTheSystemSaidNo(
         error instanceof Error ? error : null,
-        say('client.session.auth.thatPasskeyWasNotAccepted'),
+        t('client.session.auth.thatPasskeyWasNotAccepted'),
       ),
     };
   }
@@ -480,14 +480,14 @@ const authenticateThroughTheSystem = async (
     .catch(() => null);
 
   if (verified === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'failed', reason: t('common.valenceCouldNotBeReached') };
   }
 
   return verified.error === null
     ? { kind: 'signedIn' }
     : {
         kind: 'failed',
-        reason: verified.error.message ?? say('client.session.auth.thatPasskeyWasNotAccepted'),
+        reason: verified.error.message ?? t('client.session.auth.thatPasskeyWasNotAccepted'),
       };
 };
 
@@ -518,7 +518,7 @@ const authenticateWithPasskey = async (
       ? { kind: 'signedIn' }
       : outcome === 'cancelled'
         ? { kind: 'cancelled' }
-        : { kind: 'failed', reason: say('common.thatDidNotSignYouIn') };
+        : { kind: 'failed', reason: t('common.thatDidNotSignYouIn') };
   }
 
   if (passkeys.kind === 'none') {
@@ -528,7 +528,7 @@ const authenticateWithPasskey = async (
   const answer = await client.signIn.passkey().catch(() => null);
 
   if (answer === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'failed', reason: t('common.valenceCouldNotBeReached') };
   }
 
   const error = answer.error ?? null;
@@ -543,7 +543,7 @@ const authenticateWithPasskey = async (
 
   return {
     kind: 'failed',
-    reason: error.message ?? say('client.session.auth.thatPasskeyWasNotAccepted'),
+    reason: error.message ?? t('client.session.auth.thatPasskeyWasNotAccepted'),
   };
 };
 
@@ -739,7 +739,7 @@ const askWhetherTheDeviceMayIn = async (deviceCode: string): Promise<DeviceGrant
     .catch(() => null);
 
   if (answer === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'failed', reason: t('common.valenceCouldNotBeReached') };
   }
 
   if (answer.error === null) {
@@ -764,7 +764,7 @@ const askWhetherTheDeviceMayIn = async (deviceCode: string): Promise<DeviceGrant
     return { kind: 'expired' };
   }
 
-  return { kind: 'failed', reason: say('client.session.auth.thatCodeWasNotAccepted') };
+  return { kind: 'failed', reason: t('client.session.auth.thatCodeWasNotAccepted') };
 };
 
 /**

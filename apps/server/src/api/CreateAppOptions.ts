@@ -52,7 +52,7 @@ import type {
   AccountWithoutPasswordOutcome,
   AccountWithoutPasswordRequest,
 } from '@ValenceServer/accounts/createAccountWithoutPassword';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type {
   FolderReach,
   QueueControl,
@@ -327,7 +327,7 @@ type CreateAppOptions = {
   placeDevices?: () => Promise<void>;
   folderReach?: (folders: readonly string[]) => Promise<FolderReach[] | null>;
   monitor?: () => Promise<JsonValue>;
-  stalledJobs?: () => (JobStall & { label: Said })[];
+  stalledJobs?: () => (JobStall & { label: Message })[];
   artworkUsage?: () => { count: number; bytes: number; atMs: number } | null;
   bookPageUsage?: () => { count: number; bytes: number; atMs: number } | null;
   libraryBytes?: () => Promise<number>;

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
@@ -14,7 +14,7 @@ const ActivityCard = ({ activity }: { activity: readonly Happening[] }) => {
   const columns: DataTableColumn<Happening>[] = [
     {
       accessorKey: 'who',
-      header: say('screens.webhookFields.webhookPanes.who'),
+      header: t('screens.webhookFields.webhookPanes.who'),
       size: 190,
       cell: ({ row }) => (
         <span className="sa-who">
@@ -25,53 +25,53 @@ const ActivityCard = ({ activity }: { activity: readonly Happening[] }) => {
     },
     {
       accessorKey: 'title',
-      header: say('screens.adminArea.overviewPanel.whatIsOn'),
+      header: t('screens.adminArea.overviewPanel.whatIsOn'),
       size: 260,
       meta: { fills: true },
       cell: ({ row }) => (
         <span className="sa-what">
-          <span>{say(DOINGS[row.original.doing])}</span> <b>{row.original.title}</b>
+          <span>{t(DOINGS[row.original.doing])}</span> <b>{row.original.title}</b>
         </span>
       ),
     },
     {
       accessorKey: 'device',
-      header: say('common.device'),
+      header: t('common.device'),
       size: 170,
       meta: { hidesOnPhones: true },
     },
     {
       accessorKey: 'state',
-      header: say('common.status'),
+      header: t('common.status'),
       size: 200,
       cell: ({ row }) => {
         const state = STATES[row.original.state];
         return (
           <Badge tone={state.tone} shine={state.tone === 'working'} soft>
-            {say(state.words)}
+            {t(state.words)}
           </Badge>
         );
       },
     },
     {
       accessorKey: 'when',
-      header: say('screens.observabilityPage.jobHistory.when'),
+      header: t('screens.observabilityPage.jobHistory.when'),
       size: 140,
       meta: { end: true },
     },
   ];
   return (
     <Card
-      title={say('labsScreens.admin.recentActivity')}
+      title={t('labsScreens.admin.recentActivity')}
       actions={
         <Button variant="ghost" size="xs">
-          {say('common.seeAll')}
+          {t('common.seeAll')}
         </Button>
       }
       padding="none"
     >
       <DataTable
-        label={say('labsScreens.admin.recentActivity')}
+        label={t('labsScreens.admin.recentActivity')}
         columns={columns}
         rows={[...activity]}
         getRowId={(row) => row.id}

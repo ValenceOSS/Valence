@@ -19,7 +19,7 @@ import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
 import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
 import type { MissingEpisodeDialogProps } from './MissingEpisodeDialog.types';
 import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The page about an episode the library does not have, laid out as the page about one it does: the
@@ -65,10 +65,10 @@ const MissingEpisodeDialog = ({
   const asked = useQuery(libraryQueries.detail(isOpen ? (castMediaId ?? null) : null));
   const cast = asked.data?.metadata.cast ?? [];
   const facts = [
-    say('screens.mediaFacts.ePEpisodeNumber', { episodeNumber: episodeNumber.toString() }),
+    t('screens.mediaFacts.ePEpisodeNumber', { episodeNumber: episodeNumber.toString() }),
     ...(seasonNumber === null || seasonNumber === undefined
       ? []
-      : [say('screens.mediaFacts.sSeasonNumber', { seasonNumber: seasonNumber.toString() })]),
+      : [t('screens.mediaFacts.sSeasonNumber', { seasonNumber: seasonNumber.toString() })]),
     ...(airs === undefined || airs === '' ? [] : [airs]),
   ];
 
@@ -96,7 +96,7 @@ const MissingEpisodeDialog = ({
               }
               corner={
                 <ArtworkBackButton
-                  label={say('common.backToName', { name: showTitle })}
+                  label={t('common.backToName', { name: showTitle })}
                   onBack={onClose}
                 />
               }
@@ -136,7 +136,7 @@ const MissingEpisodeDialog = ({
                         onRequest();
                       }}
                     >
-                      {say('screens.missingEpisodeDialog.requestSeason')}
+                      {t('screens.missingEpisodeDialog.requestSeason')}
                     </Button>
                   </DialogHeadlinePart>
                 )}
@@ -153,7 +153,7 @@ const MissingEpisodeDialog = ({
                   <span className="text-base text-muted">{facts.join(' · ')}</span>
                   <Badge size="sm" soft>
                     {onTheWay === null
-                      ? say('common.notInTheLibrary')
+                      ? t('common.notInTheLibrary')
                       : nameEpisodeOnTheWay(onTheWay)}
                   </Badge>
                 </DialogHeadlinePart>
@@ -168,7 +168,7 @@ const MissingEpisodeDialog = ({
               <DialogHeadlinePart className="flex flex-col gap-4 text-sm leading-relaxed">
                 {cast.length === 0 ? null : (
                   <p>
-                    <span className="text-muted">{say('common.cast')}: </span>
+                    <span className="text-muted">{t('common.cast')}: </span>
                     <span className="text-text">
                       {cast
                         .slice(0, 3)
@@ -180,7 +180,7 @@ const MissingEpisodeDialog = ({
 
                 {genres.length === 0 ? null : (
                   <p>
-                    <span className="text-muted">{say('common.genres')}: </span>
+                    <span className="text-muted">{t('common.genres')}: </span>
                     <span className="text-text">{genres.slice(0, 3).join(', ')}</span>
                   </p>
                 )}

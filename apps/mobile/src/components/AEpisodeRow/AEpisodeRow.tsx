@@ -5,7 +5,7 @@ import { AMusicArt } from '@ValenceMobile/components/AMusicArt/AMusicArt';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { AEpisodeRowProps } from './AEpisodeRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ART = 48;
 
@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
 const AEpisodeRow = ({ episode, namesShow, onPlay }: AEpisodeRowProps) => (
   <Button
     tone="bare"
-    label={say('common.playTitle', { title: episode.title })}
+    label={t('common.playTitle', { title: episode.title })}
     onPress={() => {
       onPlay(episode);
     }}

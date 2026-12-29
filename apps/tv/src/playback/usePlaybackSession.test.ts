@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { act, renderHook } from '@testing-library/react-native';
 import {
   heartbeatPlaybackSession,
@@ -32,7 +32,7 @@ jest.mock('@ValenceClient/playback/beginReadiedSession', () => ({
 
 const MEDIA = '00000000-0000-4000-8000-000000000001';
 
-const REASON = { code: 'ClientSupportsSource', detail: sayVerbatim('Plays as it is') } as const;
+const REASON = { code: 'ClientSupportsSource', detail: verbatimMessage('Plays as it is') } as const;
 
 const aSession = (delivery: StartedSession['delivery']): StartedSession => ({
   sessionId: 'session-1',

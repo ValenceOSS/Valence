@@ -32,7 +32,7 @@ import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
 import { ProfilePinDialog } from '@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog';
 import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
 import type { HouseholdProfilesProps } from './HouseholdProfiles.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The profiles on an account, each with what is done to it most — rename, PIN, parental controls
@@ -171,7 +171,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
   if (list.isError) {
     return (
       <ErrorState
-        title={say('screens.householdProfiles.theProfilesCouldNotBeRead')}
+        title={t('screens.householdProfiles.theProfilesCouldNotBeRead')}
         tryingAgain={list.isFetching}
         onTryAgain={() => {
           void list.refetch();
@@ -181,7 +181,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
   }
 
   if (list.data === undefined) {
-    return <Spinner size="sm" label={say('common.loading')} />;
+    return <Spinner size="sm" label={t('common.loading')} />;
   }
 
   const { profiles } = list.data;
@@ -192,14 +192,14 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
   return (
     <div className="flex flex-col gap-4">
       <Card
-        title={say('common.profiles')}
+        title={t('common.profiles')}
         actions={
           <PanelCardInfo
-            label={say('common.aboutName', { name: say('common.profiles') })}
+            label={t('common.aboutName', { name: t('common.profiles') })}
             detail={
               accountId === undefined
-                ? say('screens.householdProfiles.eachProfileKeepsItsOwn')
-                : say('screens.householdProfiles.theProfilesOnThisAccount')
+                ? t('screens.householdProfiles.eachProfileKeepsItsOwn')
+                : t('screens.householdProfiles.theProfilesOnThisAccount')
             }
           />
         }
@@ -211,7 +211,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
               <Button
                 variant="ghost"
                 size="sm"
-                label={say('common.renameName', { name: profile.name })}
+                label={t('common.renameName', { name: profile.name })}
                 onClick={() => {
                   setRenaming(profile);
                 }}
@@ -222,7 +222,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
               <Button
                 variant="ghost"
                 size="sm"
-                label={say('screens.householdProfiles.pinForName', { name: profile.name })}
+                label={t('screens.householdProfiles.pinForName', { name: profile.name })}
                 onClick={() => {
                   setLocking(profile);
                 }}
@@ -233,7 +233,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
               <Button
                 variant="ghost"
                 size="sm"
-                label={say('screens.householdProfiles.parentalControlsForName', {
+                label={t('screens.householdProfiles.parentalControlsForName', {
                   name: profile.name,
                 })}
                 disabled={profile.isOwner}
@@ -247,7 +247,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
               <Button
                 variant="ghost"
                 size="sm"
-                label={say('common.forgetName', { name: profile.name })}
+                label={t('common.forgetName', { name: profile.name })}
                 disabled={profile.isOwner}
                 onClick={() => {
                   setRemoving(profile);
@@ -266,7 +266,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                   variant="ghost"
                   size="sm"
                   icon={MoreHorizontalIcon}
-                  label={say('common.changeName', { name: profile.name })}
+                  label={t('common.changeName', { name: profile.name })}
                   tooltip={false}
                   morph={false}
                 >
@@ -278,7 +278,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                           setUnpinning(profile);
                         }}
                       >
-                        {say('screens.householdProfiles.removeThePin')}
+                        {t('screens.householdProfiles.removeThePin')}
                       </DropdownItem>
                     ) : null}
                     {profile.isOwner ? null : (
@@ -289,7 +289,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                           setTiming(profile);
                         }}
                       >
-                        {say('screens.householdProfiles.screenTime')}
+                        {t('screens.householdProfiles.screenTime')}
                       </DropdownItem>
                     )}
                     {profile.isOwner || profile.isKids ? null : (
@@ -299,7 +299,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                           setHanding(profile);
                         }}
                       >
-                        {say('screens.householdProfiles.makeOwner')}
+                        {t('screens.householdProfiles.makeOwner')}
                       </DropdownItem>
                     )}
                   </ButtonMenu>
@@ -313,7 +313,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
 
         <NameDialog
           longest={NAME_MAX}
-          title={say('common.renameName', { name: renaming?.name ?? '' })}
+          title={t('common.renameName', { name: renaming?.name ?? '' })}
           initialName={renaming?.name ?? ''}
           isOpen={renaming !== null}
           onClose={() => {
@@ -332,9 +332,7 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
 
         <ProfilePinDialog
           name={locking?.name ?? ''}
-          {...(pinWait === null
-            ? {}
-            : { why: say('screens.householdProfiles.chooseYourPinFirst') })}
+          {...(pinWait === null ? {} : { why: t('screens.householdProfiles.chooseYourPinFirst') })}
           isOpen={locking !== null}
           onClose={() => {
             pinWait?.giveUp();
@@ -403,14 +401,14 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
         />
 
         <AlertDialog
-          title={say('common.removeName', { name: removing?.name ?? '' })}
-          detail={say('screens.householdProfiles.everythingNameWatchedGoes', {
+          title={t('common.removeName', { name: removing?.name ?? '' })}
+          detail={t('screens.householdProfiles.everythingNameWatchedGoes', {
             name: removing?.name ?? '',
           })}
-          confirmLabel={say('common.forget')}
+          confirmLabel={t('common.forget')}
           destructive
           busy={isBusy}
-          dismissLabel={say('common.cancel')}
+          dismissLabel={t('common.cancel')}
           open={removing !== null}
           onOpenChange={(open) => {
             if (!open) {
@@ -431,16 +429,16 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
         />
 
         <AlertDialog
-          title={say('screens.householdProfiles.makeNameTheOwner', { name: handing?.name ?? '' })}
-          detail={say(
+          title={t('screens.householdProfiles.makeNameTheOwner', { name: handing?.name ?? '' })}
+          detail={t(
             handing?.hasPin === false
               ? 'screens.householdProfiles.nameBecomesTheOwnerWithoutAPin'
               : 'screens.householdProfiles.theOwnerCanChangeTheAccount',
             { name: handing?.name ?? '' },
           )}
-          confirmLabel={say('screens.householdProfiles.makeOwner')}
+          confirmLabel={t('screens.householdProfiles.makeOwner')}
           busy={isBusy}
-          dismissLabel={say('common.cancel')}
+          dismissLabel={t('common.cancel')}
           open={handing !== null}
           onOpenChange={(open) => {
             if (!open) {
@@ -461,16 +459,16 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
         />
 
         <AlertDialog
-          title={say('screens.householdProfiles.removeNamesPin', { name: unpinning?.name ?? '' })}
-          detail={say(
+          title={t('screens.householdProfiles.removeNamesPin', { name: unpinning?.name ?? '' })}
+          detail={t(
             unpinning?.isOwner === true
               ? 'screens.householdProfiles.anybodyCanThenChooseTheOwner'
               : 'screens.householdProfiles.anybodyCanThenChooseName',
             { name: unpinning?.name ?? '' },
           )}
-          confirmLabel={say('screens.householdProfiles.removeThePin')}
+          confirmLabel={t('screens.householdProfiles.removeThePin')}
           busy={isBusy}
-          dismissLabel={say('common.cancel')}
+          dismissLabel={t('common.cancel')}
           open={unpinning !== null}
           onOpenChange={(open) => {
             if (!open) {

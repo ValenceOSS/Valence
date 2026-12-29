@@ -13,7 +13,7 @@ import { theDesktopsListeningFiles } from '@ValenceDesktop/platform/theDesktopsL
 import { theDesktopsReach } from '@ValenceDesktop/platform/theDesktopsReach';
 import { notifyLocally, setUnreadBadge } from '@ValenceDesktop/platform/theDesktopsNotifications';
 import { theDesktopsPasskeys } from '@ValenceDesktop/platform/theDesktopsPasskeys';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PICK_UP_DOWNLOADS_AFTER = 3000;
 
@@ -51,7 +51,7 @@ const installDesktopPlatform = (): void => {
         version,
         isADevBuild,
         commit,
-        runsOn: say('desktop.platform.installDesktopPlatform.archElectronElectronChromiumChrome', {
+        runsOn: t('desktop.platform.installDesktopPlatform.archElectronElectronChromiumChrome', {
           arch,
           electron,
           chrome,

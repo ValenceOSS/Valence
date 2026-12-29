@@ -16,8 +16,7 @@ import { CARD_HOVER, CARD_PRESS } from '@ValenceUI/animations/motion';
 import { WatchedBar } from '@ValenceUI/WatchedBar';
 import { Link } from '@ValenceUI/Link';
 import type { MediaCardProps, MediaCardShape } from './MediaCard.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const METER_TONES = {
   busy: ['bg-busy/25', 'bg-busy'],
@@ -279,7 +278,7 @@ const MediaCard = ({
                     {marksLeftOut === 0 ? null : (
                       <CountMark
                         count={marksLeftOut}
-                        label={sayCount('ui.mediaCard.countMoreServersHaveIt', marksLeftOut)}
+                        label={t('ui.mediaCard.countMoreServersHaveIt', { count: marksLeftOut })}
                         className="ring-2 ring-shade"
                       />
                     )}
@@ -294,10 +293,10 @@ const MediaCard = ({
 
             {watchedFraction === undefined || watchedFraction < 1 ? null : (
               <span className="absolute bottom-3 end-3">
-                <Tooltip label={say('common.watched')}>
+                <Tooltip label={t('common.watched')}>
                   <span
                     role="img"
-                    aria-label={say('common.watched')}
+                    aria-label={t('common.watched')}
                     className="flex size-6 items-center justify-center rounded-full bg-success text-surface"
                   >
                     <Icon of={CheckIcon} size={14} />

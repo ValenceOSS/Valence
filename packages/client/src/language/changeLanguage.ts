@@ -1,6 +1,6 @@
 import { isLanguage } from '@ValenceI18n/isLanguage';
 import type { Language } from '@ValenceI18n/LANGUAGES';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
 import { chooseLanguageHere } from './chooseLanguageHere';
 import { fetchTheWords } from './fetchTheWords';
 import { languageToSpeak } from './languageToSpeak';
@@ -23,14 +23,14 @@ const changeLanguage = async (chosen: string): Promise<Language> => {
   const kept = readKeptWords();
 
   if (language === 'en' || kept?.language === language) {
-    speakLanguage(language, kept?.language === language ? kept.words : {});
+    switchLanguage(language, kept?.language === language ? kept.words : {});
     tellOfNewWords();
 
     return language;
   }
 
   if (!(await fetchTheWords(language))) {
-    speakLanguage('en');
+    switchLanguage('en');
     tellOfNewWords();
   }
 

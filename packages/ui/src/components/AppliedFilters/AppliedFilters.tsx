@@ -2,7 +2,7 @@ import { X as XIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import type { AppliedFiltersProps } from './AppliedFilters.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a list is narrowed by, said plainly and one at a time, each with a way to take it off — the
@@ -29,7 +29,7 @@ const AppliedFilters = ({ groups, selected, onRemove, onClear }: AppliedFiltersP
 
   return (
     <ul
-      aria-label={say('ui.appliedFilters.appliedFilters')}
+      aria-label={t('ui.appliedFilters.appliedFilters')}
       className="flex flex-wrap items-center gap-2"
     >
       {applied.map((filter) => (
@@ -37,7 +37,7 @@ const AppliedFilters = ({ groups, selected, onRemove, onClear }: AppliedFiltersP
           <Button
             variant="glossy"
             size="xs"
-            label={say('ui.appliedFilters.removeSaid', { said: filter.said })}
+            label={t('ui.appliedFilters.removeSaid', { said: filter.said })}
             hasTooltip={false}
             onClick={() => {
               onRemove(filter.id);
@@ -51,7 +51,7 @@ const AppliedFilters = ({ groups, selected, onRemove, onClear }: AppliedFiltersP
 
       <li className="flex h-7 items-center">
         <Button variant="subtle" size="xs" onClick={onClear}>
-          {say('common.clearAll')}
+          {t('common.clearAll')}
         </Button>
       </li>
     </ul>

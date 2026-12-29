@@ -1,7 +1,7 @@
 import { hostname } from 'node:os';
 import { Bonjour } from 'bonjour-service';
 import { VALENCE_SERVICE_TYPE } from '@ValenceContracts/constants/VALENCE_SERVICE_TYPE';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const USUAL_PORT = 8420;
 
@@ -38,12 +38,12 @@ const nameOnTheNetwork = (host: string, port = USUAL_PORT, brand: string | null 
   const machine = host.split('.')[0] ?? host;
   const named =
     brand === null
-      ? say('server.discovery.valenceOnHost', { host: machine })
-      : say('server.discovery.brandOnHost', { brand, host: machine });
+      ? t('server.discovery.valenceOnHost', { host: machine })
+      : t('server.discovery.brandOnHost', { brand, host: machine });
 
   return port === USUAL_PORT
     ? named
-    : say('server.discovery.nameWithItsPort', { name: named, port: port.toString() });
+    : t('server.discovery.nameWithItsPort', { name: named, port: port.toString() });
 };
 
 /**
@@ -78,7 +78,7 @@ const announceOnTheNetwork = (
 ): ((done?: () => void) => void) => {
   const failed = (error: Error) => {
     warn(
-      say('server.discovery.announceOnTheNetwork.couldNotAnnounceThisServerOn', {
+      t('server.discovery.announceOnTheNetwork.couldNotAnnounceThisServerOn', {
         message: error.message,
       }),
     );

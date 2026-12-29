@@ -2,7 +2,7 @@ import { Check as CheckIcon, Copy as CopyIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ShareLinkReadyProps } from './ShareLinkReady.types';
 
 /**
@@ -14,9 +14,9 @@ import type { ShareLinkReadyProps } from './ShareLinkReady.types';
  */
 const ShareLinkReady = ({ link, isCopied, onCopy }: ShareLinkReadyProps) => (
   <div className="flex flex-col gap-3 pt-2">
-    <p className="text-sm text-muted">{say('screens.shareDialog.copyItNowThisIsThe')}</p>
+    <p className="text-sm text-muted">{t('screens.shareDialog.copyItNowThisIsThe')}</p>
 
-    <Field label={say('common.shareLink')}>
+    <Field label={t('common.shareLink')}>
       <Input
         value={link}
         readOnly
@@ -33,7 +33,7 @@ const ShareLinkReady = ({ link, isCopied, onCopy }: ShareLinkReadyProps) => (
       icon={isCopied ? CheckIcon : CopyIcon}
       onClick={onCopy}
     >
-      {isCopied ? say('common.copied') : say('common.copyLink')}
+      {isCopied ? t('common.copied') : t('common.copyLink')}
     </Button>
   </div>
 );

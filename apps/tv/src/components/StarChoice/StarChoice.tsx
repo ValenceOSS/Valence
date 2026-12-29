@@ -1,7 +1,6 @@
 import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
 import type { StarChoiceProps } from './StarChoice.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const OUT_OF = [5, 4, 3, 2, 1] as const;
 
@@ -22,12 +21,12 @@ const StarChoice = ({ title, given, onChoose }: StarChoiceProps) => (
     choices={[
       ...OUT_OF.map((stars) => ({
         id: stars.toString(),
-        label: sayCount('common.count.stars', stars),
+        label: t('common.count.stars', { count: stars }),
         isCurrent: given === stars,
       })),
       ...(given === null
         ? []
-        : [{ id: TAKE_IT_BACK, label: say('tv.rating.takeTheRatingBack'), isCurrent: false }]),
+        : [{ id: TAKE_IT_BACK, label: t('tv.rating.takeTheRatingBack'), isCurrent: false }]),
     ]}
     onChoose={(id) => {
       onChoose(id === TAKE_IT_BACK ? null : Number(id));

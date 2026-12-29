@@ -10,7 +10,7 @@ import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
 import { AskableBookTile } from '@ValenceScreens/components/RequestsPage/components/AskableBookTile/AskableBookTile';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { BooksDiscoverProps } from './BooksDiscover.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Everything to read there is to ask for, laid out as on the pages for films, shows and music: a
@@ -40,12 +40,12 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
 
   const search = (
     <Input
-      aria-label={say('common.searchForABook')}
+      aria-label={t('common.searchForABook')}
       type="search"
       icon={SearchIcon}
       value={typed}
       onValueChange={setTyped}
-      placeholder={say('screens.requestsPage.booksDiscover.searchForABookOrAn')}
+      placeholder={t('screens.requestsPage.booksDiscover.searchForABookOrAn')}
       className="max-w-md"
     />
   );
@@ -58,7 +58,7 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
         {found.isError ? (
           <ErrorState
             size="section"
-            title={say('screens.requestsPage.booksDiscover.theBooksCouldNotBeRead')}
+            title={t('screens.requestsPage.booksDiscover.theBooksCouldNotBeRead')}
             detail={saidByTheServer(found.error) ?? undefined}
             tryingAgain={found.isFetching}
             onTryAgain={() => {
@@ -68,18 +68,18 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
         ) : found.data === undefined ? (
           <Spinner
             center="area"
-            label={say('screens.requestsPage.booksDiscover.searchingForBooks')}
+            label={t('screens.requestsPage.booksDiscover.searchingForBooks')}
           />
         ) : found.data.length === 0 ? (
           <ErrorState
             quiet
             size="section"
             icon={BookOpenIcon}
-            title={say('screens.requestsPage.booksDiscover.noBooksFound')}
-            detail={say('screens.requestsPage.booksDiscover.tryTheTitleOrTheAuthor')}
+            title={t('screens.requestsPage.booksDiscover.noBooksFound')}
+            detail={t('screens.requestsPage.booksDiscover.tryTheTitleOrTheAuthor')}
           />
         ) : (
-          grid(found.data, say('screens.requestsPage.booksDiscover.booksFound'))
+          grid(found.data, t('screens.requestsPage.booksDiscover.booksFound'))
         )}
       </div>
     );
@@ -89,7 +89,7 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
     return (
       <ErrorState
         size="section"
-        title={say('screens.requestsPage.booksDiscover.whatBooksThereAreToAskCouldNotBeRead')}
+        title={t('screens.requestsPage.booksDiscover.whatBooksThereAreToAskCouldNotBeRead')}
         tryingAgain={discovered.isFetching}
         onTryAgain={() => {
           void discovered.refetch();
@@ -102,7 +102,7 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
     return (
       <Spinner
         center="page"
-        label={say('screens.requestsPage.booksDiscover.readingWhatBooksThereAreTo')}
+        label={t('screens.requestsPage.booksDiscover.readingWhatBooksThereAreTo')}
       />
     );
   }
@@ -120,8 +120,8 @@ const BooksDiscover = ({ onAsk }: BooksDiscoverProps) => {
           quiet
           size="section"
           icon={BookOpenIcon}
-          title={say('screens.requestsPage.booksDiscover.noBooksToAskFor')}
-          detail={say('screens.requestsPage.booksDiscover.openLibraryCouldNotBeReached')}
+          title={t('screens.requestsPage.booksDiscover.noBooksToAskFor')}
+          detail={t('screens.requestsPage.booksDiscover.openLibraryCouldNotBeReached')}
         />
       ) : (
         shelves.map((shelf) => (

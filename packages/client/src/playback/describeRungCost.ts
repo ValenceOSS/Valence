@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const KBPS_IN_MBPS = 1000;
 
@@ -38,13 +38,13 @@ const describeRungCost = ({
 }: DescribeRungCostOptions): string => {
   const rate =
     maxBitrateKbps >= KBPS_IN_MBPS
-      ? say(
+      ? t(
           isCeiling
             ? 'client.playback.describeRungCost.upToMbps'
             : 'client.playback.describeRungCost.valueMbps',
           { value: (maxBitrateKbps / KBPS_IN_MBPS).toFixed(1) },
         )
-      : say(isCeiling ? 'client.playback.describeRungCost.upToKbps' : 'common.valueKbps', {
+      : t(isCeiling ? 'client.playback.describeRungCost.upToKbps' : 'common.valueKbps', {
           value: maxBitrateKbps.toString(),
         });
 

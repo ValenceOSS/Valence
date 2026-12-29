@@ -9,7 +9,7 @@ import type { DiscordActivity } from '@ValenceClient/discord/aDiscordActivity';
 import type { BuildInfo } from '@ValenceClient/platform/Platform.types';
 import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
 import type { DiscordSamples } from './useDiscordSamples';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type PreviewState = 'film' | 'episode' | 'music' | 'paused' | 'party' | 'browsing';
 
@@ -17,11 +17,11 @@ const A_MINUTE = 60_000;
 
 const PARTY = { id: 'preview', size: 3 };
 
-const MADE_UP_FILM = { title: say('common.film'), durationSeconds: 6600 };
+const MADE_UP_FILM = { title: t('common.film'), durationSeconds: 6600 };
 
 const MADE_UP_EPISODE = {
-  title: say('common.episode'),
-  seriesTitle: say('common.shows'),
+  title: t('common.episode'),
+  seriesTitle: t('common.shows'),
   seasonNumber: 1,
   episodeNumber: 3,
   durationSeconds: 2700,
@@ -78,7 +78,7 @@ const theDiscordPreview = (
 
     return aDiscordActivity(
       theListeningStatus({
-        title: track?.title ?? say('common.music'),
+        title: track?.title ?? t('common.music'),
         artists: track === null ? [] : track.artists.map((artist) => artist.name),
         durationSeconds: track?.durationSeconds ?? 210,
         positionSeconds: aThirdThrough(track?.durationSeconds),

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { DeviceIdentitySchema } from '@ValenceContracts/schemas/DeviceIdentity';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -294,8 +294,8 @@ describe('SessionCard', () => {
     draw(
       anActiveSession({
         deviceLabel: 'Valence (iPhone)',
-        device: sayVerbatim('iPhone 17 Pro Max'),
-        client: sayVerbatim('Valence for iOS'),
+        device: verbatimMessage('iPhone 17 Pro Max'),
+        client: verbatimMessage('Valence for iOS'),
         identity: DeviceIdentitySchema.parse({ app: 'phone', system: 'ios', form: 'phone' }),
         clientKind: 'phone',
       }),

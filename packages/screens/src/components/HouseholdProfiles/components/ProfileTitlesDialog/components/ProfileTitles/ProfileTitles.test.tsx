@@ -9,7 +9,7 @@ import { fetchItemsAcross, fetchLibraries } from '@ValenceClient/library/fetchLi
 import { aLibrary } from '@ValenceClient/testing/aLibrary';
 import { aMediaSummary } from '@ValenceClient/testing/aMediaSummary';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type * as FetchLibrary from '@ValenceClient/library/fetchLibrary';
 import { ProfileTitles } from './ProfileTitles';
 import type { ProfileTitlesProps } from './ProfileTitles.types';
@@ -82,7 +82,7 @@ const draw = (change: Partial<ProfileTitlesProps> = {}) => {
 };
 
 const search = async (actor: ReturnType<typeof userEvent.setup>, text: string) => {
-  await actor.type(await screen.findByRole('searchbox', { name: say('common.findATitle') }), text);
+  await actor.type(await screen.findByRole('searchbox', { name: t('common.findATitle') }), text);
 };
 
 beforeEach(() => {
@@ -100,7 +100,7 @@ describe('ProfileTitles', () => {
     draw({ effect: 'deny' });
 
     const list = await screen.findByRole('list', {
-      name: say('phone.theAccount.parentalControls.blockedTitles'),
+      name: t('phone.theAccount.parentalControls.blockedTitles'),
     });
     const items = within(list).getAllByRole('listitem');
 
@@ -119,13 +119,13 @@ describe('ProfileTitles', () => {
     draw({ effect: 'allow' });
 
     const list = await screen.findByRole('list', {
-      name: say('phone.theAccount.parentalControls.allowedTitles'),
+      name: t('phone.theAccount.parentalControls.allowedTitles'),
     });
     const items = within(list).getAllByRole('listitem');
 
     expect(items).toHaveLength(1);
     expect(items[0]).toHaveTextContent('A crime drama');
-    expect(items[0]).toHaveTextContent(say('common.wholeSeries'));
+    expect(items[0]).toHaveTextContent(t('common.wholeSeries'));
     expect(within(list).getByRole('presentation')).toHaveAttribute(
       'src',
       artworkUrl(EPISODE.id, 'poster', { isOfTitle: true, size: 'small' }),
@@ -138,7 +138,7 @@ describe('ProfileTitles', () => {
     draw({ effect: 'deny' });
 
     const list = await screen.findByRole('list', {
-      name: say('phone.theAccount.parentalControls.blockedTitles'),
+      name: t('phone.theAccount.parentalControls.blockedTitles'),
     });
 
     expect(within(list).queryByRole('presentation')).not.toBeInTheDocument();
@@ -151,7 +151,7 @@ describe('ProfileTitles', () => {
 
     expect(
       await screen.findByText(
-        say('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Kid' }),
+        t('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Kid' }),
       ),
     ).toBeInTheDocument();
   });
@@ -163,7 +163,7 @@ describe('ProfileTitles', () => {
 
     expect(
       await screen.findByText(
-        say('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Kid' }),
+        t('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Kid' }),
       ),
     ).toBeInTheDocument();
   });
@@ -174,9 +174,9 @@ describe('ProfileTitles', () => {
     draw({ effect: 'deny' });
 
     const list = await screen.findByRole('list', {
-      name: say('phone.theAccount.parentalControls.blockedTitles'),
+      name: t('phone.theAccount.parentalControls.blockedTitles'),
     });
-    const searchbox = screen.getByRole('searchbox', { name: say('common.findATitle') });
+    const searchbox = screen.getByRole('searchbox', { name: t('common.findATitle') });
 
     expect(searchbox.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -188,7 +188,7 @@ describe('ProfileTitles', () => {
 
     await actor.click(
       await screen.findByRole('button', {
-        name: say('common.forgetName', { name: 'A crime drama' }),
+        name: t('common.forgetName', { name: 'A crime drama' }),
       }),
     );
 
@@ -205,17 +205,17 @@ describe('ProfileTitles', () => {
 
     await search(actor, 'arr');
 
-    const results = await screen.findByRole('list', { name: say('common.findATitle') });
+    const results = await screen.findByRole('list', { name: t('common.findATitle') });
 
     expect(
       within(results).queryByRole('button', {
-        name: say('screens.householdProfiles.allowTitle', { title: 'Arrival' }),
+        name: t('screens.householdProfiles.allowTitle', { title: 'Arrival' }),
       }),
     ).not.toBeInTheDocument();
 
     await actor.click(
       within(results).getByRole('button', {
-        name: say('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
+        name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
       }),
     );
 
@@ -227,7 +227,7 @@ describe('ProfileTitles', () => {
       });
     });
     await waitFor(() => {
-      expect(screen.getByRole('searchbox', { name: say('common.findATitle') })).toHaveValue('');
+      expect(screen.getByRole('searchbox', { name: t('common.findATitle') })).toHaveValue('');
     });
   });
 
@@ -236,19 +236,19 @@ describe('ProfileTitles', () => {
 
     await search(actor, 'crime');
 
-    const results = await screen.findByRole('list', { name: say('common.findATitle') });
+    const results = await screen.findByRole('list', { name: t('common.findATitle') });
 
     expect(within(results).getByText('A crime drama')).toBeInTheDocument();
     expect(within(results).queryByText('Pilot')).not.toBeInTheDocument();
     expect(
       within(results).queryByRole('button', {
-        name: say('screens.adminArea.linkedServersPanel.blockName', { name: 'A crime drama' }),
+        name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'A crime drama' }),
       }),
     ).not.toBeInTheDocument();
 
     await actor.click(
       within(results).getByRole('button', {
-        name: say('screens.householdProfiles.allowTitle', { title: 'A crime drama' }),
+        name: t('screens.householdProfiles.allowTitle', { title: 'A crime drama' }),
       }),
     );
 
@@ -268,7 +268,7 @@ describe('ProfileTitles', () => {
 
     await search(actor, 'a');
 
-    const results = await screen.findByRole('list', { name: say('common.findATitle') });
+    const results = await screen.findByRole('list', { name: t('common.findATitle') });
 
     expect(within(results).getByText('Arrival')).toBeInTheDocument();
     expect(within(results).queryByText('A crime drama')).not.toBeInTheDocument();
@@ -292,13 +292,13 @@ describe('ProfileTitles', () => {
 
     await search(actor, 'Arr');
 
-    const list = await screen.findByRole('list', { name: say('common.findATitle') });
+    const list = await screen.findByRole('list', { name: t('common.findATitle') });
 
     expect(
-      within(list).getByText(`${say('core.ageRating.rated', { rating: '12A' })} · 2016`),
+      within(list).getByText(`${t('core.ageRating.rated', { rating: '12A' })} · 2016`),
     ).toBeInTheDocument();
     expect(
-      within(list).getByText(say('screens.adminArea.contentRatingField.noRating')),
+      within(list).getByText(t('screens.adminArea.contentRatingField.noRating')),
     ).toBeInTheDocument();
   });
 
@@ -307,7 +307,7 @@ describe('ProfileTitles', () => {
 
     await search(actor, 'arr');
     await screen.findByRole('button', {
-      name: say('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
+      name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
     });
 
     expect(found).toHaveBeenCalledWith(
@@ -324,7 +324,7 @@ describe('ProfileTitles', () => {
 
     await search(actor, 'zzz');
 
-    expect(await screen.findByText(say('common.nothingMatchesThat'))).toBeInTheDocument();
+    expect(await screen.findByText(t('common.nothingMatchesThat'))).toBeInTheDocument();
   });
 
   it('says why a title could not be blocked, and keeps the search', async () => {
@@ -335,14 +335,14 @@ describe('ProfileTitles', () => {
     await search(actor, 'arr');
     await actor.click(
       await screen.findByRole('button', {
-        name: say('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
+        name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
       }),
     );
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith('That title is not in a library.');
     });
-    expect(screen.getByRole('searchbox', { name: say('common.findATitle') })).toHaveValue('arr');
+    expect(screen.getByRole('searchbox', { name: t('common.findATitle') })).toHaveValue('arr');
   });
 
   it('hands each change over before making it', async () => {
@@ -352,7 +352,7 @@ describe('ProfileTitles', () => {
     const actor = draw({ effect: 'deny', onChanging });
 
     await actor.click(
-      await screen.findByRole('button', { name: say('common.forgetName', { name: 'Arrival' }) }),
+      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Arrival' }) }),
     );
 
     expect(onChanging).toHaveBeenCalledTimes(1);
@@ -377,7 +377,7 @@ describe('ProfileTitles', () => {
     const actor = draw({ effect: 'allow', accountId: 'account-7' });
 
     await actor.click(
-      await screen.findByRole('button', { name: say('common.forgetName', { name: 'Arrival' }) }),
+      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Arrival' }) }),
     );
 
     await waitFor(() => {
@@ -397,7 +397,7 @@ describe('ProfileTitles', () => {
 
     expect(
       await screen.findByText(
-        say('screens.householdProfiles.namesTitlesCouldNotBeRead', { name: 'Kid' }),
+        t('screens.householdProfiles.namesTitlesCouldNotBeRead', { name: 'Kid' }),
         { exact: false },
       ),
     ).toBeInTheDocument();
