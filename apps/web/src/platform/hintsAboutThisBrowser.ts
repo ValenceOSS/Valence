@@ -1,8 +1,11 @@
 import { z } from 'zod';
 import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
 import { browserOf } from '@ValenceCore/functions/browserOf';
+import { platformIfAny } from '@ValenceClient/platform/installPlatform';
+import { androidFormOf } from '@ValenceWeb/platform/androidFormOf';
+import type { AndroidPage } from '@ValenceWeb/platform/androidFormOf';
 
-type Page = {
+type Page = AndroidPage & {
   navigator: Navigator;
   matchMedia?: (query: string) => { matches: boolean };
   CSS?: { supports: (property: string, value: string) => boolean };
@@ -61,7 +64,8 @@ const askForTheModel = (navigator: Navigator): void => {
 /**
  * What this browser can say about its device that its user agent cannot: that Valence was opened
  * from a home screen rather than in a browser tab, that an iPad asking for the desktop site is an
- * iPad and not the Mac it claims to be, that Brave is Brave where it calls itself Chrome, and the
+ * iPad and not the Mac it claims to be, that an Android phone or tablet is one whatever the requests
+ * it sends claim, that Brave is Brave where it calls itself Chrome, and the
  * model a phone's browser names when asked. An iPad is told from a Mac by the several fingers its
  * screen takes together and by a style only Apple's mobile WebKit understands, rather than by touch
  * alone, so a Mac with a touchscreen is still a Mac.
@@ -85,6 +89,7 @@ const hintsAboutThisBrowser = (page: Page = globalThis): DeviceHints => {
     APPLE_COMPUTER.test(navigator.userAgent) &&
     TouchSchema.safeParse(navigator).success &&
     (page.CSS?.supports('-webkit-touch-callout', 'none') ?? false);
+  const androidForm = androidFormOf(page, platformIfAny()?.store);
   const browser = BraveSchema.safeParse(navigator).success
     ? 'brave'
     : browserOf(
@@ -95,6 +100,7 @@ const hintsAboutThisBrowser = (page: Page = globalThis): DeviceHints => {
   return {
     ...(isOnAHomeScreen ? { app: 'webApp' } : {}),
     ...(isAnIpad ? { system: 'ipados', form: 'tablet' } : {}),
+    ...(androidForm === null ? {} : { system: 'android', form: androidForm }),
     ...(browser === null ? {} : { browser }),
     ...(asked.model === null ? {} : { model: asked.model }),
   };

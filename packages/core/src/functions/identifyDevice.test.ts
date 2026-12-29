@@ -34,6 +34,20 @@ describe('identifyDevice', () => {
     });
   });
 
+  it('reads Samsung Internet as on Android, asking for the desktop site or not', () => {
+    const phone =
+      'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Mobile Safari/537.36';
+    const desktopSite =
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Safari/537.36';
+    const anAndroidPhone = { system: 'android', form: 'phone', browser: 'samsungInternet' };
+
+    expect(identifyDevice({ userAgent: phone })).toMatchObject(anAndroidPhone);
+    expect(identifyDevice({ userAgent: desktopSite })).toMatchObject(anAndroidPhone);
+    expect(
+      identifyDevice({ userAgent: desktopSite, hints: { system: 'android', form: 'tablet' } }),
+    ).toMatchObject({ system: 'android', form: 'tablet', browser: 'samsungInternet' });
+  });
+
   it('takes Valence opened from a home screen for the web app, not an app’s browser', () => {
     expect(
       identifyDevice({ userAgent: `${IPHONE} Mobile/15E148`, hints: { app: 'webApp' } }),

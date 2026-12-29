@@ -76,6 +76,18 @@ describe('deviceOfRequest', () => {
     expect(device.identity.browser).toBe('edge');
   });
 
+  it('believes a page on Android whose request says it is a Linux computer', () => {
+    const device = deviceOfRequest(
+      new Headers({
+        'x-valence-device': writeDeviceHints({ system: 'android', form: 'phone' }),
+        'user-agent':
+          'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
+      }),
+    );
+
+    expect(device.identity).toMatchObject({ system: 'android', form: 'phone' });
+  });
+
   it('describes from the user agent alone a device whose header cannot be read', () => {
     const device = deviceOfRequest(
       new Headers({ 'x-valence-device': '%%not-json', 'user-agent': CHROME_ON_WINDOWS }),
