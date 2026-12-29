@@ -579,11 +579,16 @@ const TheAdmin = ({
   );
 };
 
+const cpuReads = (figure: string): boolean =>
+  screen.queryByRole('region', { name: 'CPU' })?.textContent.includes(figure) ?? false;
+
 describe('AdminArea', () => {
   it('keeps the figures worth half an eye on', async () => {
     renderInAnAddress(<TheAdmin />);
 
-    expect(await screen.findByText('42%')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(cpuReads('42%')).toBe(true);
+    });
   });
 
   it('says how busy the processor of the whole machine is', async () => {
@@ -606,7 +611,7 @@ describe('AdminArea', () => {
     renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('41%')).toBeInTheDocument();
+      expect(screen.getByRole('region', { name: 'Graphics' })).toHaveTextContent('41%');
     });
 
     monitorArrives({
@@ -645,7 +650,7 @@ describe('AdminArea', () => {
     renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('42%')).toBeInTheDocument();
+      expect(cpuReads('42%')).toBe(true);
     });
 
     expect(connections).toBe(1);
@@ -655,7 +660,7 @@ describe('AdminArea', () => {
     renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('42%')).toBeInTheDocument();
+      expect(cpuReads('42%')).toBe(true);
     });
 
     monitorArrives({
@@ -663,20 +668,22 @@ describe('AdminArea', () => {
       resources: { ...MONITOR.resources, systemCpuPercent: 91 },
     });
 
-    expect((await screen.findAllByText('91%')).length).toBeGreaterThan(0);
+    await waitFor(() => {
+      expect(cpuReads('91%')).toBe(true);
+    });
   });
 
   it('stops watching once the page is left', async () => {
     const { unmount } = renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('42%')).toBeInTheDocument();
+      expect(cpuReads('42%')).toBe(true);
     });
 
     unmount();
     monitorArrives({ ...MONITOR, resources: { ...MONITOR.resources, systemCpuPercent: 91 } });
 
-    expect(screen.queryAllByText('91%')).toHaveLength(0);
+    expect(cpuReads('91%')).toBe(false);
   });
 
   it('stops following the machine while the page is hidden, and follows it again once shown', async () => {
@@ -685,7 +692,7 @@ describe('AdminArea', () => {
     renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('42%')).toBeInTheDocument();
+      expect(cpuReads('42%')).toBe(true);
     });
 
     shows.mockReturnValue('hidden');
@@ -694,7 +701,7 @@ describe('AdminArea', () => {
     });
     monitorArrives({ ...MONITOR, resources: { ...MONITOR.resources, systemCpuPercent: 91 } });
 
-    expect(screen.queryAllByText('91%')).toHaveLength(0);
+    expect(cpuReads('91%')).toBe(false);
 
     shows.mockReturnValue('visible');
     act(() => {
@@ -702,7 +709,9 @@ describe('AdminArea', () => {
     });
     monitorArrives({ ...MONITOR, resources: { ...MONITOR.resources, systemCpuPercent: 77 } });
 
-    expect((await screen.findAllByText('77%')).length).toBeGreaterThan(0);
+    await waitFor(() => {
+      expect(cpuReads('77%')).toBe(true);
+    });
 
     shows.mockRestore();
   });
@@ -710,7 +719,9 @@ describe('AdminArea', () => {
   it('shows what the media service is working on', async () => {
     renderInAnAddress(<TheAdmin />);
 
-    await screen.findByText('42%');
+    await waitFor(() => {
+      expect(cpuReads('42%')).toBe(true);
+    });
 
     const runningNow = screen.getByText('Running now').closest('section');
 
@@ -1251,7 +1262,7 @@ describe('AdminArea', () => {
     await goTo(actor, 'Libraries');
     await chooseLibrary(actor, 'Movies', /Library settings/);
 
-    expect(await screen.findByRole('dialog', { name: 'Movies settings' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Movies' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Force default audio track' })).toBeInTheDocument();
   });
 
@@ -1342,7 +1353,7 @@ describe('AdminArea', () => {
     await chooseLibraryAction(actor, 'Reset and rebuild');
 
     expect(
-      await screen.findByRole('dialog', { name: 'Reset and rebuild every library?' }),
+      await screen.findByRole('alertdialog', { name: 'Reset and rebuild every library?' }),
     ).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalledWith(
       expect.stringContaining('/reset'),
@@ -1358,7 +1369,7 @@ describe('AdminArea', () => {
     await goTo(actor, 'Libraries');
     await chooseLibraryAction(actor, 'Reset and rebuild');
 
-    const dialog = await screen.findByRole('dialog', {
+    const dialog = await screen.findByRole('alertdialog', {
       name: 'Reset and rebuild every library?',
     });
 
@@ -1379,7 +1390,7 @@ describe('AdminArea', () => {
     await goTo(actor, 'Libraries');
     await chooseLibraryAction(actor, 'Reset and rebuild');
 
-    const dialog = await screen.findByRole('dialog', {
+    const dialog = await screen.findByRole('alertdialog', {
       name: 'Reset and rebuild every library?',
     });
 
@@ -1696,7 +1707,9 @@ describe('AdminArea', () => {
 
       renderInAnAddress(<TheAdmin />);
 
-      expect(await screen.findByText('42%')).toBeInTheDocument();
+      await waitFor(() => {
+        expect(cpuReads('42%')).toBe(true);
+      });
       expect(screen.queryByRole('region', { name: 'Set up Valence' })).not.toBeInTheDocument();
     });
   });

@@ -3,6 +3,8 @@ import { Combobox as Base } from '@base-ui/react/combobox';
 import { Check, Plus, X } from '@keyline-icons/react';
 import { ChevronsUpDown } from '@keyline-icons/react/fill';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { DragEvent, KeyboardEvent } from 'react';
+import { moved } from './moved';
 import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
 import { openMorph } from '@ValenceLabs/core/animations/openMorph';
 import { useHighlightPill } from '@ValenceLabs/core/components/Dropdown/useHighlightPill';
@@ -68,6 +70,7 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
     v === null ? '' : (options.find((o) => o.value === v)?.label ?? v);
   const [query, setQuery] = useState(() => labelOf(one));
   const [open, setOpen] = useState(false);
+  const [dragging, setDragging] = useState<number | null>(null);
   const known = useMemo(() => {
     const map = new Map<string, Row>(options.map((o) => [o.value, o]));
     [...many, ...(one === null ? [] : [one])].forEach((v) => {
@@ -176,7 +179,28 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
     items: rows,
     filteredItems: rows,
     inputValue: query,
-    onInputValueChange: (v: string) => setQuery(v),
+    onInputValueChange: (v: string) => {
+      const separator = props.multiple ? props.separator : undefined;
+      if (separator === undefined || !v.includes(separator)) {
+        setQuery(v);
+        return;
+      }
+      const parts = v.split(separator);
+      const rest = parts.pop() ?? '';
+      const next = [...many];
+      parts.forEach((part) => {
+        const word = part.trim();
+        const spelled =
+          all.find((o) => o.label.toLocaleLowerCase() === word.toLocaleLowerCase())?.value ?? word;
+        if (
+          word !== '' &&
+          !next.some((v2) => v2.toLocaleLowerCase() === spelled.toLocaleLowerCase())
+        )
+          next.push(spelled);
+      });
+      if (next.length !== many.length) setMany(next);
+      setQuery(rest);
+    },
     open,
     onOpenChange: (next: boolean) => setOpen(next && !readOnly),
     itemToStringLabel: (o: Row) => (o.create ? o.value : o.label),
@@ -213,10 +237,37 @@ const Combobox = (props: ComboboxProps | MultiComboboxProps) => {
           {Icon === undefined ? null : <Icon className={inputIconStyles()} aria-hidden="true" />}
           <Base.Value>
             {(value: Row[]) =>
-              value.map((o) => (
+              value.map((o, index) => (
                 <Base.Chip
                   key={o.value}
-                  className="[&>.v-btn]:grid [&>.v-btn]:place-items-center [&>.v-btn]:size-(--chip-x) [&>.v-btn]:p-0 [&>.v-btn]:border-0 [&>.v-btn]:rounded-[calc(var(--chip-x)*var(--round))] [&>.v-btn]:text-muted [&>.v-btn]:cursor-pointer [&>.v-btn]:transition-[background-color,color,transform] [&>.v-btn]:duration-[0.15s,0.15s,var(--bounce-dur)] [&>.v-btn]:ease-[ease,ease,var(--bounce-ease)] [&>.v-btn_svg]:size-[13px] pointer-fine:[&>.v-btn:hover]:bg-wash pointer-fine:[&>.v-btn:hover]:text-text [&>.v-btn:active]:[transform:scale(0.85)] inline-flex items-center gap-0.5 h-[calc(var(--h)-10px)] ps-[9px] pe-0.5 rounded-[calc((var(--h)-10px)*var(--round))] bg-wash-hover text-text [font:500_calc(var(--fs)*0.93)/1_var(--font-sans)] [outline:none] transition-[box-shadow] duration-150 ease-[ease] focus-visible:[box-shadow:0_0_0_2px_var(--color-ring)] data-highlighted:[box-shadow:0_0_0_2px_var(--color-ring)]"
+                  {...(props.sortable && !disabled && !readOnly
+                    ? {
+                        draggable: true,
+                        'data-dragging': dragging === index || undefined,
+                        onDragStart: () => setDragging(index),
+                        onDragOver: (event: DragEvent<HTMLDivElement>) => {
+                          if (dragging !== null) event.preventDefault();
+                        },
+                        onDrop: (event: DragEvent<HTMLDivElement>) => {
+                          event.preventDefault();
+                          if (dragging !== null) setMany(moved(many, dragging, index));
+                          setDragging(null);
+                        },
+                        onDragEnd: () => setDragging(null),
+                        onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
+                          if (
+                            event.altKey &&
+                            (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+                          ) {
+                            event.preventDefault();
+                            setMany(
+                              moved(many, index, index + (event.key === 'ArrowLeft' ? -1 : 1)),
+                            );
+                          }
+                        },
+                      }
+                    : {})}
+                  className="data-dragging:opacity-50 [&>.v-btn]:grid [&>.v-btn]:place-items-center [&>.v-btn]:size-(--chip-x) [&>.v-btn]:p-0 [&>.v-btn]:border-0 [&>.v-btn]:rounded-[calc(var(--chip-x)*var(--round))] [&>.v-btn]:text-muted [&>.v-btn]:cursor-pointer [&>.v-btn]:transition-[background-color,color,transform] [&>.v-btn]:duration-[0.15s,0.15s,var(--bounce-dur)] [&>.v-btn]:ease-[ease,ease,var(--bounce-ease)] [&>.v-btn_svg]:size-[13px] pointer-fine:[&>.v-btn:hover]:bg-wash pointer-fine:[&>.v-btn:hover]:text-text [&>.v-btn:active]:[transform:scale(0.85)] inline-flex items-center gap-0.5 h-[calc(var(--h)-10px)] ps-[9px] pe-0.5 rounded-[calc((var(--h)-10px)*var(--round))] bg-wash-hover text-text [font:500_calc(var(--fs)*0.93)/1_var(--font-sans)] [outline:none] transition-[box-shadow] duration-150 ease-[ease] focus-visible:[box-shadow:0_0_0_2px_var(--color-ring)] data-highlighted:[box-shadow:0_0_0_2px_var(--color-ring)]"
                   aria-label={o.label}
                 >
                   {o.label}

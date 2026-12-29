@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import type { SaveViewDialogProps } from './SaveViewDialog.types';
 import { t } from '@ValenceI18n/t';
 
@@ -27,23 +30,30 @@ const SaveViewDialog = ({ isOpen, onClose, onSave }: SaveViewDialogProps) => {
   return (
     <Dialog
       label={t('screens.adminArea.savedViews.nameThisView')}
-      isOpen={isOpen}
-      onClose={onClose}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        size="compact"
-        title={t('screens.adminArea.savedViews.nameThisView')}
-        detail={t('screens.adminArea.savedViews.keptOnThisDeviceForThisLibrary')}
-      />
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.savedViews.nameThisView')}</DialogTitle>
+        <DialogSubtitle>
+          {t('screens.adminArea.savedViews.keptOnThisDeviceForThisLibrary')}
+        </DialogSubtitle>
+      </DialogHeader>
       <DialogContent>
-        <TextField label={t('common.name')} value={name} onValueChange={setName} />
+        <Field label={t('common.name')}>
+          <Input value={name} onValueChange={setName} />
+        </Field>
       </DialogContent>
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
           label: t('screens.adminArea.savedViews.saveView'),
           onChoose: save,
-          isDisabled: name.trim() === '',
+          disabled: name.trim() === '',
         }}
       />
     </Dialog>

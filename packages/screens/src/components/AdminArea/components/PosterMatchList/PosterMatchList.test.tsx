@@ -44,6 +44,9 @@ describe('PosterMatchList', () => {
   it('shows the one being acted on as busy', () => {
     render(<PosterMatchList matches={[BOOK]} busyId="ol:1" onChoose={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: /Red Rising/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Red Rising/ })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 });

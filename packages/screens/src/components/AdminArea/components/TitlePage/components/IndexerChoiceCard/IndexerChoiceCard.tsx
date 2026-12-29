@@ -1,4 +1,4 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { AskerPicker } from '@ValenceScreens/components/AdminArea/components/AskerPicker/AskerPicker';
 import type { IndexerChoiceCardProps } from './IndexerChoiceCard.types';
 import { t } from '@ValenceI18n/t';
@@ -21,9 +21,9 @@ const IndexerChoiceCard = ({
   onChange,
   isBusy,
 }: IndexerChoiceCardProps) => (
-  <PanelCard title={t('common.indexers')}>
+  <Card title={t('common.indexers')}>
     <div className="flex flex-col gap-3">
-      <p className="text-sm text-text-muted">
+      <p className="text-sm text-muted">
         {t('screens.adminArea.titlePage.indexerChoiceCard.searchedOnWhicheverItsLibraryUses')}
       </p>
 
@@ -47,7 +47,7 @@ const IndexerChoiceCard = ({
         }}
       />
     </div>
-  </PanelCard>
+  </Card>
 );
 
 IndexerChoiceCard.displayName = 'IndexerChoiceCard';

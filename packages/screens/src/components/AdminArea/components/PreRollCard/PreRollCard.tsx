@@ -1,11 +1,12 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { savePreRollSetup } from '@ValenceClient/admin/savePreRollSetup';
 import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
@@ -91,27 +92,29 @@ const PreRollCard = () => {
 
   if (asked.isError) {
     return (
-      <PanelCard title={title}>
-        <CouldNotRead
-          said={t('screens.adminArea.preRollCard.thePreRollSettingsCouldNotBe')}
-          isTryingAgain={asked.isFetching}
+      <Card title={title}>
+        <ErrorState
+          size="compact"
+          title={t('screens.adminArea.preRollCard.thePreRollSettingsCouldNotBe')}
+          tryingAgain={asked.isFetching}
+          tryAgainLabel={t('common.tryAgain')}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
-      </PanelCard>
+      </Card>
     );
   }
 
   if (setup === undefined) {
     return (
-      <PanelCard title={title}>
+      <Card title={title}>
         <Spinner
-          isCentered
+          center="area"
           size="sm"
           label={t('screens.adminArea.preRollCard.readingThePreRollSettings')}
         />
-      </PanelCard>
+      </Card>
     );
   }
 
@@ -125,9 +128,9 @@ const PreRollCard = () => {
         : null;
 
   return (
-    <PanelCard title={title} isFlush>
-      <SettingList isInset>
-        <SettingRow
+    <Card title={title} padding="none">
+      <List inset>
+        <ListRow
           title={t('screens.adminArea.preRollCard.playAClipFirst')}
           info={
             <PanelCardInfo
@@ -142,40 +145,44 @@ const PreRollCard = () => {
         >
           <Switch
             label={t('screens.adminArea.preRollCard.playAClipFirst')}
-            isLabelHidden
-            isOn={choices.isOn}
-            onToggle={() => {
+            hideLabel
+            checked={choices.isOn}
+            onCheckedChange={() => {
               changeChoices({ ...choices, isOn: !choices.isOn });
             }}
           />
-        </SettingRow>
+        </ListRow>
 
         {choices.isOn ? (
           <>
-            <SettingRow title={t('screens.adminArea.preRollCard.playsBefore')}>
-              <SegmentedRow
+            <ListRow title={t('screens.adminArea.preRollCard.playsBefore')}>
+              <ToggleGroup
                 label={t('screens.adminArea.preRollCard.playsBefore')}
                 size="sm"
-                tone="accent"
-                items={PLAYS_BEFORE_CHOICES}
                 value={choices.playsBefore}
-                onSelect={(id) => {
+                onValueChange={(id) => {
                   const playsBefore = playsBeforeOf(id);
 
                   if (playsBefore !== null) {
                     changeChoices({ ...choices, playsBefore });
                   }
                 }}
-              />
-            </SettingRow>
+              >
+                {PLAYS_BEFORE_CHOICES.map((choice) => (
+                  <Toggle key={choice.id} value={choice.id}>
+                    {choice.label}
+                  </Toggle>
+                ))}
+              </ToggleGroup>
+            </ListRow>
 
-            <SettingRow
+            <ListRow
               title={t('screens.observabilityPage.jobHistory.folder')}
               description={
                 folderProblem === null ? (
                   t('screens.adminArea.preRollCard.folderDetail')
                 ) : (
-                  <span className="text-danger">{folderProblem}</span>
+                  <span className="text-error">{folderProblem}</span>
                 )
               }
             >
@@ -187,11 +194,11 @@ const PreRollCard = () => {
                   onValueChange={changeFolder}
                 />
               </div>
-            </SettingRow>
+            </ListRow>
           </>
         ) : null}
-      </SettingList>
-    </PanelCard>
+      </List>
+    </Card>
   );
 };
 

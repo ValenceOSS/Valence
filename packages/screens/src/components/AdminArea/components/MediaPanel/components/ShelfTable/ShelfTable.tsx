@@ -3,16 +3,15 @@ import {
   RefreshCw as RefreshCwFilledIcon,
   Search as SearchFilledIcon,
 } from '@keyline-icons/react/fill';
-import { useMemo } from 'react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Badge } from '@ValenceUI/Badge';
-import { Icon } from '@ValenceUI/Icon';
+import { useLayoutEffect, useMemo, useRef } from 'react';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { FolderLink } from '@ValenceScreens/components/FolderLink/FolderLink';
 import { RowFoldButton } from '@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton';
 import { MediaPoster } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { ShelfItem } from '@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types';
 import type { ShelfTableProps } from './ShelfTable.types';
 import { t } from '@ValenceI18n/t';
@@ -43,6 +42,14 @@ const ShelfTable = ({
   onReadAgain,
   onOpen,
 }: ShelfTableProps) => {
+  const latest = useRef({ onOpenFolder, onReadAgain, onOpen });
+
+  useLayoutEffect(() => {
+    latest.current = { onOpenFolder, onReadAgain, onOpen };
+  });
+
+  const canOpenFolder = onOpenFolder !== undefined;
+  const canReadAgain = onReadAgain !== undefined;
   const columns = useMemo<DataTableColumn<ShelfItem>[]>(
     () => [
       {
@@ -54,7 +61,7 @@ const ShelfTable = ({
           row.depth > 0 ? (
             <span className="flex min-w-0 items-center gap-3 ps-9">
               {row.original.number === undefined ? null : (
-                <span className="w-10 shrink-0 text-xs tabular-nums text-text-muted">
+                <span className="w-10 shrink-0 text-xs tabular-nums text-muted">
                   {row.original.number}
                 </span>
               )}
@@ -63,18 +70,18 @@ const ShelfTable = ({
                   className={
                     row.original.unreadable === undefined
                       ? 'truncate text-sm text-text'
-                      : 'truncate text-sm text-text-muted'
+                      : 'truncate text-sm text-muted'
                   }
                 >
                   {row.original.name}
                 </span>
-                <span className="text-xs text-text-muted [overflow-wrap:anywhere]">
+                <span className="text-xs text-muted [overflow-wrap:anywhere]">
                   {row.original.detail}
                 </span>
               </span>
             </span>
           ) : (
-            <span className="flex min-w-0 items-center gap-3">
+            <span className="flex min-w-0 items-center gap-3 py-2">
               {row.getCanExpand() ? (
                 <RowFoldButton
                   label={
@@ -95,7 +102,7 @@ const ShelfTable = ({
                   isOpen={row.getIsExpanded()}
                   onToggle={() => {
                     if (!row.getIsExpanded()) {
-                      onOpen?.(row.original);
+                      latest.current.onOpen?.(row.original);
                     }
 
                     row.toggleExpanded();
@@ -105,63 +112,81 @@ const ShelfTable = ({
               <MediaPoster src={row.original.cover} isSquare={row.original.isSquare} />
 
               <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="flex min-w-0 flex-wrap items-center gap-2">
+                <span className="flex min-w-0 items-baseline gap-2">
                   <span
                     className={
                       row.original.unreadable === undefined
                         ? 'truncate font-medium text-text'
-                        : 'truncate font-medium text-text-muted'
+                        : 'truncate font-medium text-muted'
                     }
                   >
                     {row.original.name}
                   </span>
-
-                  {row.original.unreadable === undefined ? null : (
-                    <Badge size="sm" tone="danger">
-                      {t('screens.adminArea.mediaPanel.couldNotBeRead')}
-                    </Badge>
-                  )}
-
-                  {row.original.match === undefined ? null : row.original.match === 'matched' ? (
-                    <Badge size="sm" tone="success">
-                      {t('screens.importWizard.importReportView.matched')}
-                    </Badge>
-                  ) : row.original.match === 'review' ? (
-                    <Badge size="sm" tone="warning">
-                      {t('screens.adminArea.quickMatch.needsALook')}
-                    </Badge>
-                  ) : (
-                    <Badge size="sm" tone="quiet">
-                      {t('screens.adminArea.mediaPanel.unmatched')}
-                    </Badge>
-                  )}
-
                   {row.original.year === null ? null : (
-                    <span className="text-sm tabular-nums text-text-muted">
+                    <span className="shrink-0 text-xs tabular-nums text-muted">
                       {row.original.year}
                     </span>
                   )}
                 </span>
 
-                <span
-                  className={
-                    row.original.unreadable === undefined
-                      ? 'truncate text-xs text-text-muted'
-                      : 'text-xs text-text-muted [overflow-wrap:anywhere]'
-                  }
-                >
-                  {row.original.detail}
-                </span>
-
-                {row.original.place === null || onOpenFolder === undefined ? null : (
-                  <FolderLink
-                    shown={row.original.place.shown}
-                    folder={row.original.place.folder}
-                    onOpen={onOpenFolder}
-                  />
+                {row.original.unreadable === undefined ? (
+                  <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
+                    <span className="max-w-[50%] shrink-0 truncate">{row.original.detail}</span>
+                    {row.original.place === null || !canOpenFolder ? null : (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <FolderLink
+                          shown={row.original.place.shown}
+                          folder={row.original.place.folder}
+                          onOpen={(folder) => {
+                            latest.current.onOpenFolder?.(folder);
+                          }}
+                        />
+                      </>
+                    )}
+                  </span>
+                ) : (
+                  <>
+                    <span className="text-xs text-muted [overflow-wrap:anywhere]">
+                      {row.original.detail}
+                    </span>
+                    {row.original.place === null || !canOpenFolder ? null : (
+                      <FolderLink
+                        shown={row.original.place.shown}
+                        folder={row.original.place.folder}
+                        onOpen={(folder) => {
+                          latest.current.onOpenFolder?.(folder);
+                        }}
+                      />
+                    )}
+                  </>
                 )}
               </span>
             </span>
+          ),
+      },
+      {
+        id: 'status',
+        header: t('common.status'),
+        enableSorting: false,
+        meta: { hidesOnPhones: true },
+        cell: ({ row }) =>
+          row.depth > 0 ? null : row.original.unreadable !== undefined ? (
+            <Badge size="sm" tone="error">
+              {t('screens.adminArea.mediaPanel.couldNotBeRead')}
+            </Badge>
+          ) : row.original.match === undefined ? null : row.original.match === 'matched' ? (
+            <Badge size="sm" tone="success">
+              {t('screens.importWizard.importReportView.matched')}
+            </Badge>
+          ) : row.original.match === 'review' ? (
+            <Badge size="sm" tone="warning">
+              {t('screens.adminArea.quickMatch.needsALook')}
+            </Badge>
+          ) : (
+            <Badge size="sm" tone="quiet">
+              {t('screens.adminArea.mediaPanel.unmatched')}
+            </Badge>
           ),
       },
       {
@@ -169,7 +194,7 @@ const ShelfTable = ({
         header: t('common.size'),
         accessorFn: (item) => item.sizeBytes ?? 0,
         cell: ({ row }) => (
-          <span className="whitespace-nowrap tabular-nums text-text-muted">
+          <span className="whitespace-nowrap tabular-nums text-muted">
             {row.original.sizeBytes === null ? '—' : formatBytes(row.original.sizeBytes)}
           </span>
         ),
@@ -180,7 +205,7 @@ const ShelfTable = ({
         header: t('common.added'),
         accessorFn: (item) => item.addedAt,
         cell: ({ row }) => (
-          <span className="whitespace-nowrap tabular-nums text-text-muted">
+          <span className="whitespace-nowrap tabular-nums text-muted">
             {row.original.unreadable === undefined
               ? new Date(row.original.addedAt).toLocaleDateString(undefined, {
                   dateStyle: 'medium',
@@ -207,7 +232,7 @@ const ShelfTable = ({
                   {
                     id: 'wrong-match',
                     label: t('common.wrongMatch'),
-                    icon: <Icon of={SearchFilledIcon} size={15} />,
+                    icon: SearchFilledIcon,
                     onChoose: correct,
                   },
                 ]),
@@ -217,19 +242,19 @@ const ShelfTable = ({
                   {
                     id: 'chapter-titles',
                     label: t('screens.adminArea.chapterTitles.editTitles'),
-                    icon: <Icon of={PenFilledIcon} size={15} />,
+                    icon: PenFilledIcon,
                     onChoose: row.original.onEditChapters,
                   },
                 ]),
-            ...(again === undefined || onReadAgain === undefined
+            ...(again === undefined || !canReadAgain
               ? []
               : [
                   {
                     id: 'read-again',
                     label: t('common.readAgain'),
-                    icon: <Icon of={RefreshCwFilledIcon} size={15} />,
+                    icon: RefreshCwFilledIcon,
                     onChoose: () => {
-                      onReadAgain(again);
+                      latest.current.onReadAgain?.(again);
                     },
                   },
                 ]),
@@ -237,7 +262,7 @@ const ShelfTable = ({
 
           return items.length === 0 ? null : (
             <span className="flex justify-end">
-              <ActionMenu
+              <GroupedMenu
                 label={t('common.actionsForName', { name: row.original.name })}
                 groups={[{ items }]}
               />
@@ -246,7 +271,7 @@ const ShelfTable = ({
         },
       },
     ],
-    [onOpenFolder, onReadAgain, onOpen],
+    [canOpenFolder, canReadAgain],
   );
 
   return (
@@ -257,9 +282,11 @@ const ShelfTable = ({
       getRowId={(item) => item.id}
       getSubRows={(item) => item.children}
       pageSize={25}
-      height="fills"
+      look="flush"
+      height="fill"
+      className="min-h-0 flex-1 [&_[data-height=fill]]:max-h-none [&_[data-height=fill]]:flex-1"
       {...(toolbar === undefined ? {} : { toolbar })}
-      emptyMessage={emptyMessage}
+      empty={emptyMessage}
     />
   );
 };

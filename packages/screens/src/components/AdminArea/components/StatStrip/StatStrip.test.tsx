@@ -54,6 +54,12 @@ describe('StatStrip', () => {
     expect(screen.getByRole('img', { name: 'Recent CPU readings' })).toBeInTheDocument();
   });
 
+  it('writes the unit beside the figure', () => {
+    render(<StatStrip stats={[{ label: 'CPU', value: '40', unit: '%' }]} />);
+
+    expect(screen.getByText('%')).toBeInTheDocument();
+  });
+
   it('adds a note where a figure needs one', () => {
     render(
       <StatStrip

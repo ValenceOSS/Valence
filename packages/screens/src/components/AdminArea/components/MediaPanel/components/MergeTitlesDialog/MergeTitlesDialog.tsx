@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { correctMatch } from '@ValenceClient/library/fetchLibrary';
 import type { MergeTitlesDialogProps } from './MergeTitlesDialog.types';
 import { t } from '@ValenceI18n/t';
@@ -51,9 +53,9 @@ const MergeTitlesDialog = ({ films, onClose, onMerged }: MergeTitlesDialogProps)
     setIsBusy(false);
 
     if (problems.length > 0) {
-      notify.failed(problems[0] ?? '');
+      failed(problems[0] ?? '');
     } else {
-      notify.worked(t('screens.adminArea.mergeTitles.mergedIntoName', { name: target.name }));
+      worked(t('screens.adminArea.mergeTitles.mergedIntoName', { name: target.name }));
     }
 
     onMerged();
@@ -63,55 +65,64 @@ const MergeTitlesDialog = ({ films, onClose, onMerged }: MergeTitlesDialogProps)
   return (
     <Dialog
       label={t('screens.adminArea.mergeTitles.count.mergeFilms', { count: list.length })}
-      isOpen={films !== null}
-      onClose={onClose}
+      open={films !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        size="compact"
-        title={t('screens.adminArea.mergeTitles.count.mergeFilms', { count: list.length })}
-      />
-      <DialogContent className="flex flex-col gap-3">
-        <p className="font-body text-sm text-text-muted">
-          {t('screens.adminArea.mergeTitles.keepWhichMatch')}
-        </p>
-        <ul className="flex flex-col gap-1">
-          {list.map((film) => {
-            const named = film.year === null ? film.name : `${film.name} (${film.year.toString()})`;
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>
+          {t('screens.adminArea.mergeTitles.count.mergeFilms', { count: list.length })}
+        </DialogTitle>
+      </DialogHeader>
+      <DialogContent>
+        <div className="flex flex-col gap-3">
+          <p className="font-body text-sm text-muted">
+            {t('screens.adminArea.mergeTitles.keepWhichMatch')}
+          </p>
+          <ul className="flex flex-col gap-1">
+            {list.map((film) => {
+              const named =
+                film.year === null ? film.name : `${film.name} (${film.year.toString()})`;
 
-            return (
-              <li key={film.mediaId}>
-                <Button
-                  variant="row"
-                  size="none"
-                  isActive={film.mediaId === chosen}
-                  disabled={film.externalId === null}
-                  onClick={() => {
-                    setChosen(film.mediaId);
-                  }}
-                  className="flex items-center justify-between gap-3 px-3 py-2"
-                >
-                  <span className="truncate text-sm">
-                    {film.externalId === null
-                      ? t('screens.adminArea.mergeTitles.unmatchedFilm', { name: named })
-                      : named}
-                  </span>
-                  {film.externalId === null ? null : (
-                    <Badge size="sm">
-                      {[t('screens.adminArea.sourcedField.tmdb'), film.externalId].join(' ')}
-                    </Badge>
-                  )}
-                </Button>
-              </li>
-            );
-          })}
-        </ul>
+              return (
+                <li key={film.mediaId}>
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    pressed={film.mediaId === chosen}
+                    disabled={film.externalId === null}
+                    onClick={() => {
+                      setChosen(film.mediaId);
+                    }}
+                    morph={false}
+                    className="flex h-auto w-full items-center justify-between gap-3 px-3 py-2 text-start whitespace-normal [&>.v-btn-text]:contents"
+                  >
+                    <span className="truncate text-sm">
+                      {film.externalId === null
+                        ? t('screens.adminArea.mergeTitles.unmatchedFilm', { name: named })
+                        : named}
+                    </span>
+                    {film.externalId === null ? null : (
+                      <Badge size="sm">
+                        {[t('screens.adminArea.sourcedField.tmdb'), film.externalId].join(' ')}
+                      </Badge>
+                    )}
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </DialogContent>
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
           label: t('screens.adminArea.mergeTitles.count.mergeFilms', { count: list.length }),
-          isDisabled: target?.externalId === null || target === undefined,
-          isLoading: isBusy,
+          disabled: target?.externalId === null || target === undefined,
+          loading: isBusy,
           onChoose: () => {
             void merge();
           },

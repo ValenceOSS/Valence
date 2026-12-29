@@ -34,7 +34,7 @@ describe('GroupedMenuItems', () => {
     expect(screen.queryByRole('group', { name: 'Empty' })).not.toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Here' })).toHaveAttribute('aria-current', 'true');
 
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Play next' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Play next' }));
 
     expect(onChoose).toHaveBeenCalledOnce();
   });

@@ -1,7 +1,9 @@
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { ArtworkChooser } from '@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser';
 import type { ArtworkPickerProps } from './ArtworkPicker.types';
 import { t } from '@ValenceI18n/t';
@@ -18,27 +20,30 @@ import { t } from '@ValenceI18n/t';
  *   needed.
  */
 const ArtworkPicker = ({ subject, onClose, onChanged }: ArtworkPickerProps) => (
-  <DialogCompanion
+  <Dialog
     label={subject?.name ?? t('common.artwork')}
-    isOpen={subject !== null}
-    onClose={onClose}
-  >
-    <DialogTitle
-      size="compact"
-      title={subject?.name ?? t('common.artwork')}
-      detail={
-        subject?.isSeries === true
-          ? t('screens.adminArea.artworkPicker.reachesEveryEpisodeAndOutlivesEvery')
-          : t('screens.adminArea.artworkPicker.drawsThisFilmEverywhereAndEvery')
+    open={subject !== null}
+    onOpenChange={(open) => {
+      if (!open) {
+        onClose();
       }
-    />
+    }}
+  >
+    <DialogHeader compact>
+      <DialogTitle>{subject?.name ?? t('common.artwork')}</DialogTitle>
+      <DialogSubtitle>
+        {subject?.isSeries === true
+          ? t('screens.adminArea.artworkPicker.reachesEveryEpisodeAndOutlivesEvery')
+          : t('screens.adminArea.artworkPicker.drawsThisFilmEverywhereAndEvery')}
+      </DialogSubtitle>
+    </DialogHeader>
 
     <DialogContent>
       {subject === null ? null : <ArtworkChooser subject={subject} onChanged={onChanged} />}
     </DialogContent>
 
-    <DialogFooter dismiss={{ onChoose: onClose }} />
-  </DialogCompanion>
+    <DialogFooter dismiss={{ label: t('common.close'), onChoose: onClose }} />
+  </Dialog>
 );
 
 ArtworkPicker.displayName = 'ArtworkPicker';

@@ -4,9 +4,9 @@ import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
+import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { CoverCarouselProps } from './CoverCarousel.types';
 import { t } from '@ValenceI18n/t';
 
@@ -74,34 +74,33 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
       <div className="flex items-center gap-3">
         <span className="text-sm font-medium text-text">{label}</span>
         <span className="ms-auto flex items-center">
-          <Button
+          <ButtonGroup
+            label={t('screens.adminArea.coverCarousel.browseName', { name: label })}
             variant="glass"
-            size="sm"
-            isIconOnly
-            joins="next"
-            label={t('common.previous')}
-            hasTooltip={false}
-            disabled={at === 0}
-            onClick={() => {
-              step(-1);
-            }}
           >
-            <Icon of={ChevronLeftIcon} size={16} />
-          </Button>
-          <Button
-            variant="glass"
-            size="sm"
-            isIconOnly
-            joins="previous"
-            label={t('common.next')}
-            hasTooltip={false}
-            disabled={at === choices.length - 1}
-            onClick={() => {
-              step(1);
-            }}
-          >
-            <Icon of={ChevronRightIcon} size={16} />
-          </Button>
+            <Button
+              variant="glass"
+              size="sm"
+              label={t('common.previous')}
+              tooltip={false}
+              disabled={at === 0}
+              onClick={() => {
+                step(-1);
+              }}
+              icon={ChevronLeftIcon}
+            ></Button>
+            <Button
+              variant="glass"
+              size="sm"
+              label={t('common.next')}
+              tooltip={false}
+              disabled={at === choices.length - 1}
+              onClick={() => {
+                step(1);
+              }}
+              icon={ChevronRightIcon}
+            ></Button>
+          </ButtonGroup>
         </span>
       </div>
 
@@ -136,13 +135,14 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
               )}
             >
               <Button
-                variant="bare"
-                size="none"
-                aria-pressed={isChosen}
-                label={one.label}
-                hasTooltip={false}
+                variant="plain"
+                size="xs"
+                pressed={isChosen}
+                aria-label={one.label}
+                tooltip={false}
+                morph={false}
                 className={cn(
-                  'rounded-2xl p-1 ring-2',
+                  'h-auto rounded-2xl p-1 ring-2 [&>.v-btn-text]:contents',
                   isChosen ? 'ring-text' : 'ring-transparent',
                 )}
                 onClick={() => {
@@ -154,7 +154,7 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
               <span
                 className={cn(
                   'w-full truncate text-center text-xs',
-                  isChosen ? 'text-text' : 'text-text-muted',
+                  isChosen ? 'text-text' : 'text-muted',
                 )}
               >
                 {one.caption}

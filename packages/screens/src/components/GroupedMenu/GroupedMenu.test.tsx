@@ -40,7 +40,7 @@ describe('GroupedMenu', () => {
       'true',
     );
 
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Play next' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Play next' }));
 
     expect(onPlay).toHaveBeenCalledOnce();
     expect(onForget).not.toHaveBeenCalled();
@@ -64,6 +64,17 @@ describe('GroupedMenu', () => {
 
     expect(await screen.findByText('Every song')).toBeInTheDocument();
     expect(screen.queryByRole('group')).not.toBeInTheDocument();
+  });
+
+  it('shows three dots, named by its label, when given no picture or words', () => {
+    render(
+      <GroupedMenu
+        label="More for Sort title"
+        groups={[{ items: [{ id: 'one', label: 'One', onChoose: () => undefined }] }]}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'More for Sort title' })).toBeInTheDocument();
   });
 
   it('cannot be opened with nothing in it', () => {

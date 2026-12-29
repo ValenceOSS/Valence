@@ -3,11 +3,11 @@ import { t } from '@ValenceI18n/t';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { stopSearchingMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { Spinner } from '@ValenceUI/Spinner';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { StepTrail } from '@ValenceScreens/components/StepTrail/StepTrail';
 import type {
   StepTrailAside,
@@ -181,8 +181,8 @@ const liveLinesOf = (now: RequestNow): StepTrailLine[] => {
           id: `now-${now.downloadId}`,
           mark: 'current',
           content: (
-            <ProgressBar
-              isThin
+            <Progress
+              thin
               label={t('screens.requestDetailDialog.requestHistoryTab.nameIsDownloading', {
                 name: now.clientName,
               })}
@@ -290,7 +290,7 @@ const trailStepOf = (
           <span className="break-words">{translateMessage(line.message)}</span>
           <HowToFix href={docsFor(line.problemCode)} />
         </span>
-        <time dateTime={line.at} className="shrink-0 text-xs tabular-nums text-text-muted/70">
+        <time dateTime={line.at} className="shrink-0 text-xs tabular-nums text-muted/70">
           {WHEN.format(new Date(line.at))}
         </time>
       </span>
@@ -342,9 +342,11 @@ const RequestHistoryTab = ({ request }: RequestHistoryTabProps) => {
 
   if (said.isError) {
     return (
-      <CouldNotRead
-        said={t('common.whatItHasDoneCouldNotBeRead')}
-        isTryingAgain={said.isFetching}
+      <ErrorState
+        tryAgainLabel={t('common.tryAgain')}
+        size="compact"
+        title={t('common.whatItHasDoneCouldNotBeRead')}
+        tryingAgain={said.isFetching}
         onTryAgain={() => {
           void said.refetch();
         }}
@@ -355,7 +357,7 @@ const RequestHistoryTab = ({ request }: RequestHistoryTabProps) => {
   if (said.data === undefined) {
     return (
       <Spinner
-        isCentered
+        center="area"
         label={t('screens.requestDetailDialog.requestHistoryTab.readingWhatItHasDone')}
         size="sm"
       />
@@ -372,7 +374,7 @@ const RequestHistoryTab = ({ request }: RequestHistoryTabProps) => {
           <Button
             variant="subtle"
             size="sm"
-            isLoading={stopping.isPending}
+            loading={stopping.isPending}
             onClick={() => {
               stopping.mutate();
             }}

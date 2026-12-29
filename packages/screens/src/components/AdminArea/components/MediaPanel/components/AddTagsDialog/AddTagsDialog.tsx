@@ -1,13 +1,14 @@
 import { useState } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { useQuery } from '@tanstack/react-query';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { editTitlesInParts } from '@ValenceClient/admin/editTitlesInParts';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TagField } from '@ValenceUI/TagField';
-import { notify } from '@ValenceUI/notify';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { TagsField } from '@ValenceScreens/components/TagsField/TagsField';
 import type { AddTagsDialogProps } from './AddTagsDialog.types';
 import { t } from '@ValenceI18n/t';
 
@@ -40,14 +41,22 @@ const AddTagsDialog = ({ targets, libraryId, onClose, onDone }: AddTagsDialogPro
   return (
     <Dialog
       label={t('screens.adminArea.addTagsDialog.count.addTagsToTitles', { count })}
-      isOpen={targets !== null}
-      onClose={close}
+      open={targets !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
       holdsOutsideClicks={tags.length > 0}
     >
-      <DialogTitle title={t('screens.adminArea.addTagsDialog.count.addTagsToTitles', { count })} />
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>
+          {t('screens.adminArea.addTagsDialog.count.addTagsToTitles', { count })}
+        </DialogTitle>
+      </DialogHeader>
 
       <DialogContent>
-        <TagField
+        <TagsField
           label={t('screens.adminArea.titleDetails.tags')}
           values={tags}
           onValuesChange={setTags}
@@ -56,11 +65,11 @@ const AddTagsDialog = ({ targets, libraryId, onClose, onDone }: AddTagsDialogPro
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: close }}
+        dismiss={{ label: t('common.cancel'), onChoose: close }}
         confirm={{
           label: t('common.add'),
-          isDisabled: tags.length === 0,
-          isLoading: isSaving,
+          disabled: tags.length === 0,
+          loading: isSaving,
           onChoose: () => {
             if (targets === null) {
               return;
@@ -74,7 +83,7 @@ const AddTagsDialog = ({ targets, libraryId, onClose, onDone }: AddTagsDialogPro
                 close();
               })
               .catch((error: Error) => {
-                notify.failed(error.message);
+                failed(error.message);
               })
               .finally(() => {
                 setIsSaving(false);

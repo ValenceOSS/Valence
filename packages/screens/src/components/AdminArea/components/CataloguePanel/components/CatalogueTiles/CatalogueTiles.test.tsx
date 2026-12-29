@@ -18,22 +18,31 @@ describe('CatalogueTiles', () => {
   it('shows every status something stands at, with its count, and everything', () => {
     render(<CatalogueTiles counts={COUNTS} total={10} value="all" onChange={vi.fn()} />);
 
-    expect(screen.getByRole('radio', { name: /Everything\s*10/ })).toBeChecked();
-    expect(screen.getByRole('radio', { name: /To approve\s*2/ })).not.toBeChecked();
-    expect(screen.queryByRole('radio', { name: /Failed/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Everything\s*10/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: /To approve\s*2/ })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    expect(screen.queryByRole('button', { name: /Failed/ })).not.toBeInTheDocument();
   });
 
   it('keeps the status chosen even once nothing stands at it', () => {
     render(<CatalogueTiles counts={COUNTS} total={10} value="failed" onChange={vi.fn()} />);
 
-    expect(screen.getByRole('radio', { name: /Failed\s*0/ })).toBeChecked();
+    expect(screen.getByRole('button', { name: /Failed\s*0/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   it('says the status chosen', async () => {
     const onChange = vi.fn();
 
     render(<CatalogueTiles counts={COUNTS} total={10} value="all" onChange={onChange} />);
-    await userEvent.setup().click(screen.getByRole('radio', { name: /Not followed/ }));
+    await userEvent.setup().click(screen.getByRole('button', { name: /Not followed/ }));
 
     expect(onChange).toHaveBeenCalledWith('notFollowed');
   });
@@ -48,23 +57,25 @@ describe('CatalogueTiles', () => {
       />,
     );
 
-    expect(screen.getByText('5').closest('span.inline-flex')).not.toHaveClass('bg-danger/15');
-    expect(screen.getByText('5').closest('span.inline-flex')?.querySelector('svg')).toBeNull();
+    expect(screen.getByText('5').closest('.v-badge')).toHaveAttribute('data-tone', 'quiet');
   });
 
   it('sets a display name so devtools can identify it', () => {
     expect(CatalogueTiles.displayName).toBe('CatalogueTiles');
   });
 
-  it('brightens the count of the status chosen, so it reads on the pill it sits in', () => {
+  it('brightens the count of the status chosen, so it reads on the choice it sits in', () => {
     render(<CatalogueTiles counts={COUNTS} total={15} value="failed" onChange={vi.fn()} />);
+    const chosen = screen.getByRole('button', { pressed: true });
+    const everything = screen.getByRole('button', { name: /Everything/ });
 
-    const chosen = screen.getByRole('radio', { checked: true });
-    const everything = screen.getByRole('radio', { name: /Everything/ });
-
-    expect(within(chosen).getByText('0').closest('span.inline-flex')).toHaveClass('text-text');
-    expect(within(everything).getByText('15').closest('span.inline-flex')).not.toHaveClass(
-      'text-text',
+    expect(within(chosen).getByText('0').closest('.v-badge')).toHaveAttribute(
+      'data-tone',
+      'contrast',
+    );
+    expect(within(everything).getByText('15').closest('.v-badge')).toHaveAttribute(
+      'data-tone',
+      'quiet',
     );
   });
 });

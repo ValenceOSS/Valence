@@ -1,7 +1,6 @@
 import { SearchList as SearchListIcon } from '@keyline-icons/react';
 import { Search as SearchFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { nameSearchScope } from '@ValenceClient/requests/nameSearchScope';
 import type { SearchButtonsProps } from './SearchButtons.types';
 import { t } from '@ValenceI18n/t';
@@ -23,27 +22,23 @@ const SearchButtons = ({ scope, onSearch, onInteractiveSearch }: SearchButtonsPr
         <Button
           variant="ghost"
           size="sm"
-          isIconOnly
           label={t('screens.adminArea.titlePage.searchForName', { name })}
           onClick={() => {
             onSearch(scope);
           }}
-        >
-          <Icon of={SearchFilledIcon} size={15} />
-        </Button>
+          icon={SearchFilledIcon}
+        ></Button>
       )}
       {onInteractiveSearch === undefined ? null : (
         <Button
           variant="ghost"
           size="sm"
-          isIconOnly
           label={t('screens.adminArea.titlePage.interactiveSearchForName', { name })}
           onClick={() => {
             onInteractiveSearch(scope);
           }}
-        >
-          <Icon of={SearchListIcon} size={15} />
-        </Button>
+          icon={SearchListIcon}
+        ></Button>
       )}
     </span>
   );

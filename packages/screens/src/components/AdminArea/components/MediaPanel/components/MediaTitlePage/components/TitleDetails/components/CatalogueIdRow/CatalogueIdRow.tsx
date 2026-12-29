@@ -1,6 +1,6 @@
-import { Button } from '@ValenceUI/Button';
-import { FormField } from '@ValenceUI/FormField';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { OpenOnSite } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/OpenOnSite/OpenOnSite';
 import { addressOfId } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/addressOfId';
 import type { CatalogueIdRowProps } from './CatalogueIdRow.types';
@@ -24,7 +24,7 @@ const CatalogueIdRow = ({ subjectKey, isShow, onFixMatch, className }: Catalogue
   const site = t('screens.adminArea.sourcedField.tmdb');
 
   return (
-    <FormField
+    <Field
       label={site}
       {...(className === undefined ? {} : { className })}
       aside={
@@ -40,7 +40,7 @@ const CatalogueIdRow = ({ subjectKey, isShow, onFixMatch, className }: Catalogue
       <span
         className={cn(
           'flex h-8 items-center gap-1 text-[0.8125rem] tabular-nums',
-          id === null ? 'text-text-muted' : 'text-text',
+          id === null ? 'text-muted' : 'text-text',
         )}
       >
         {id ?? t('screens.adminArea.titleDetails.notMatchedYet')}
@@ -51,7 +51,7 @@ const CatalogueIdRow = ({ subjectKey, isShow, onFixMatch, className }: Catalogue
           />
         )}
       </span>
-    </FormField>
+    </Field>
   );
 };
 

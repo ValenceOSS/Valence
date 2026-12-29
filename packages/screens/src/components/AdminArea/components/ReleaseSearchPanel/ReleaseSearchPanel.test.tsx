@@ -489,7 +489,9 @@ describe('ReleaseSearchPanel', () => {
     expect(await screen.findByRole('menuitem', { name: /as a film/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /as a book/ })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('menuitem', { name: /Send to qBittorrent as a series/ }));
+    await user.click(
+      await screen.findByRole('menuitem', { name: /Send to qBittorrent as a series/ }),
+    );
 
     await waitFor(() => {
       expect(sendRelease).toHaveBeenCalledWith(expect.objectContaining({ libraryKind: 'shows' }));
@@ -538,8 +540,8 @@ describe('ReleaseSearchPanel', () => {
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
-    await user.click(screen.getByRole('button', { name: 'Score against' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'HD' }));
+    await user.click(screen.getByRole('combobox', { name: 'Score against' }));
+    await user.click(await screen.findByRole('option', { name: 'Scored against HD' }));
     await user.type(screen.getByRole('spinbutton', { name: /Running time/ }), '166');
     await searchFor(user, 'dune');
 
@@ -565,8 +567,8 @@ describe('ReleaseSearchPanel', () => {
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
-    await user.click(screen.getByRole('button', { name: 'Score against' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'HD' }));
+    await user.click(screen.getByRole('combobox', { name: 'Score against' }));
+    await user.click(await screen.findByRole('option', { name: 'Scored against HD' }));
     await searchFor(user, 'dune');
 
     await waitFor(() => {
@@ -577,15 +579,15 @@ describe('ReleaseSearchPanel', () => {
       });
     });
 
-    await user.click(screen.getByRole('button', { name: 'Score against' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Lossless' }));
+    await user.click(screen.getByRole('combobox', { name: 'Score against' }));
+    await user.click(await screen.findByRole('option', { name: 'Scored against Lossless' }));
 
     expect(screen.queryByRole('spinbutton', { name: /Running time/ })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Score against' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'No profile' }));
+    await user.click(screen.getByRole('combobox', { name: 'Score against' }));
+    await user.click(await screen.findByRole('option', { name: 'No profile' }));
 
-    expect(screen.getByRole('button', { name: 'Score against' })).toHaveTextContent('No profile');
+    expect(screen.getByRole('combobox', { name: 'Score against' })).toHaveTextContent('No profile');
   });
 
   it('offers only the profiles that judge what is being searched for', async () => {
@@ -593,17 +595,19 @@ describe('ReleaseSearchPanel', () => {
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
-    await user.click(screen.getByRole('button', { name: 'Score against' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Lossless' }));
+    await user.click(screen.getByRole('combobox', { name: 'Score against' }));
+    await user.click(await screen.findByRole('option', { name: 'Scored against Lossless' }));
 
     await user.click(screen.getByRole('button', { name: 'Films' }));
 
-    expect(screen.getByRole('button', { name: 'Score against' })).toHaveTextContent('No profile');
+    expect(screen.getByRole('combobox', { name: 'Score against' })).toHaveTextContent('No profile');
 
-    await user.click(screen.getByRole('button', { name: 'Score against' }));
+    await user.click(screen.getByRole('combobox', { name: 'Score against' }));
 
-    expect(await screen.findByRole('menuitemradio', { name: 'HD' })).toBeInTheDocument();
-    expect(screen.queryByRole('menuitemradio', { name: 'Lossless' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: 'Scored against HD' })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('option', { name: 'Scored against Lossless' }),
+    ).not.toBeInTheDocument();
   });
 
   it('offers no profile for a book, which none of them judge', async () => {
@@ -611,14 +615,14 @@ describe('ReleaseSearchPanel', () => {
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
-    await user.click(screen.getByRole('button', { name: 'Score against' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'HD' }));
+    await user.click(screen.getByRole('combobox', { name: 'Score against' }));
+    await user.click(await screen.findByRole('option', { name: 'Scored against HD' }));
 
     await user.click(screen.getByRole('button', { name: 'Books' }));
-    await user.click(screen.getByRole('button', { name: 'Score against' }));
+    await user.click(screen.getByRole('combobox', { name: 'Score against' }));
 
-    expect(await screen.findByRole('menuitemradio', { name: 'No profile' })).toBeInTheDocument();
-    expect(screen.queryByRole('menuitemradio', { name: 'HD' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: 'No profile' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Scored against HD' })).not.toBeInTheDocument();
   });
 
   it('says why a release could not be sent', async () => {

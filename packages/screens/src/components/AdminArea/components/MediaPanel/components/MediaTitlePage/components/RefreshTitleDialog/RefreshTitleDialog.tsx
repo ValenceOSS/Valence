@@ -1,14 +1,17 @@
 import { useState } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useQueryClient } from '@tanstack/react-query';
 import { refreshTitle } from '@ValenceClient/admin/refreshTitle';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { ChoiceList } from '@ValenceUI/ChoiceList';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { notify } from '@ValenceUI/notify';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
 import { fieldsToRefresh } from './fieldsToRefresh';
 import type { RefreshMode } from '@ValenceClient/admin/refreshTitle';
@@ -56,12 +59,12 @@ const RefreshTitleDialog = ({
     setIsSending(false);
 
     if (answer.kind === 'refused') {
-      notify.failed(answer.reason);
+      failed(answer.reason);
 
       return;
     }
 
-    notify.worked(t('screens.adminArea.refreshTitleDialog.askedTmdbAgain'));
+    worked(t('screens.adminArea.refreshTitleDialog.askedTmdbAgain'));
     void queries.invalidateQueries({
       queryKey: adminQueries.titleMetadata(mediaId, 'title').queryKey,
     });
@@ -75,103 +78,107 @@ const RefreshTitleDialog = ({
   return (
     <Dialog
       label={t('screens.adminArea.refreshTitleDialog.refreshName', { name })}
-      isOpen={isOpen}
-      onClose={onClose}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        size="compact"
-        title={t('screens.adminArea.refreshTitleDialog.refreshName', { name })}
-      />
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.refreshTitleDialog.refreshName', { name })}</DialogTitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-5">
-        <ChoiceList
-          label={t('screens.adminArea.refreshTitleDialog.whatToAskAgain')}
-          look="rows"
-          value={mode}
-          onChoose={(id) => {
-            if (
-              id === 'details' ||
-              id === 'fields' ||
-              id === 'matchAgain' ||
-              id === 'artwork' ||
-              id === 'files'
-            ) {
-              setMode(id);
-            }
-          }}
-          choices={[
-            {
-              id: 'details',
-              title: t('screens.adminArea.refreshTitleDialog.updateDetails'),
-              detail: t('screens.adminArea.refreshTitleDialog.updateDetailsDetail'),
-            },
-            {
-              id: 'fields',
-              title: t('screens.adminArea.refreshTitleDialog.updateSomeFields'),
-              detail: t('screens.adminArea.refreshTitleDialog.updateSomeFieldsDetail'),
-              isDisabled: !isMatched,
-              ...(isMatched
+      <DialogContent>
+        <div className="flex flex-col gap-5">
+          <RadioGroup
+            label={t('screens.adminArea.refreshTitleDialog.whatToAskAgain')}
+            look="rows"
+            value={mode}
+            onValueChange={(id) => {
+              if (
+                id === 'details' ||
+                id === 'fields' ||
+                id === 'matchAgain' ||
+                id === 'artwork' ||
+                id === 'files'
+              ) {
+                setMode(id);
+              }
+            }}
+          >
+            <Radio
+              value="details"
+              label={t('screens.adminArea.refreshTitleDialog.updateDetails')}
+              description={t('screens.adminArea.refreshTitleDialog.updateDetailsDetail')}
+            />
+            <Radio
+              value="fields"
+              label={t('screens.adminArea.refreshTitleDialog.updateSomeFields')}
+              description={t('screens.adminArea.refreshTitleDialog.updateSomeFieldsDetail')}
+              disabled={!isMatched}
+              {...(isMatched
                 ? {}
-                : { note: t('screens.adminArea.refreshTitleDialog.onlyAMatchedTitle') }),
-            },
-            {
-              id: 'matchAgain',
-              title: t('screens.adminArea.refreshTitleDialog.matchAgain'),
-              detail: t('screens.adminArea.refreshTitleDialog.matchAgainDetail'),
-            },
-            {
-              id: 'files',
-              title: t('screens.adminArea.refreshTitleDialog.readTheFilesAgain'),
-              detail: t('screens.adminArea.refreshTitleDialog.readTheFilesAgainDetail'),
-            },
-            {
-              id: 'artwork',
-              title: t('screens.adminArea.refreshTitleDialog.fetchArtwork'),
-              detail: t('screens.adminArea.refreshTitleDialog.fetchArtworkDetail'),
-            },
-          ]}
-        />
+                : { aside: t('screens.adminArea.refreshTitleDialog.onlyAMatchedTitle') })}
+            />
+            <Radio
+              value="matchAgain"
+              label={t('screens.adminArea.refreshTitleDialog.matchAgain')}
+              description={t('screens.adminArea.refreshTitleDialog.matchAgainDetail')}
+            />
+            <Radio
+              value="files"
+              label={t('screens.adminArea.refreshTitleDialog.readTheFilesAgain')}
+              description={t('screens.adminArea.refreshTitleDialog.readTheFilesAgainDetail')}
+            />
+            <Radio
+              value="artwork"
+              label={t('screens.adminArea.refreshTitleDialog.fetchArtwork')}
+              description={t('screens.adminArea.refreshTitleDialog.fetchArtworkDetail')}
+            />
+          </RadioGroup>
 
-        {mode === 'fields' ? (
-          <fieldset className="flex flex-col gap-3">
-            <legend className="mb-3 text-sm font-medium text-text">
-              {t('screens.adminArea.refreshTitleDialog.fieldsToUpdate')}
-            </legend>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {offered.map((field) => (
-                <Checkbox
-                  key={field}
-                  label={labelOfField(field, kind)}
-                  checked={ticked.has(field)}
-                  onCheckedChange={(isTicked) => {
-                    setTicked((before) => {
-                      const next = new Set(before);
+          {mode === 'fields' ? (
+            <fieldset className="flex flex-col gap-3">
+              <legend className="mb-3 text-sm font-medium text-text">
+                {t('screens.adminArea.refreshTitleDialog.fieldsToUpdate')}
+              </legend>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {offered.map((field) => (
+                  <Checkbox
+                    key={field}
+                    label={labelOfField(field, kind)}
+                    checked={ticked.has(field)}
+                    onCheckedChange={(isTicked) => {
+                      setTicked((before) => {
+                        const next = new Set(before);
 
-                      if (isTicked) {
-                        next.add(field);
-                      } else {
-                        next.delete(field);
-                      }
+                        if (isTicked) {
+                          next.add(field);
+                        } else {
+                          next.delete(field);
+                        }
 
-                      return next;
-                    });
-                  }}
-                />
-              ))}
-            </div>
-          </fieldset>
-        ) : null}
+                        return next;
+                      });
+                    }}
+                  />
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose, label: t('common.cancel') }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
           label: t('screens.adminArea.refreshTitleDialog.refresh'),
           onChoose: () => {
             void refresh();
           },
-          isLoading: isSending,
-          isDisabled: mode === 'fields' && !offered.some((field) => ticked.has(field)),
+          loading: isSending,
+          disabled: mode === 'fields' && !offered.some((field) => ticked.has(field)),
         }}
       />
     </Dialog>

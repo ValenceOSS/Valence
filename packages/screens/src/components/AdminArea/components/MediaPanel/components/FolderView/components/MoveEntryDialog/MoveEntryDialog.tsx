@@ -1,6 +1,8 @@
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { FolderBrowser } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser';
 import type { MoveEntryDialogProps } from './MoveEntryDialog.types';
 import { t } from '@ValenceI18n/t';
@@ -16,21 +18,30 @@ import { t } from '@ValenceI18n/t';
  * @param onMove - Told the folder chosen.
  */
 const MoveEntryDialog = ({ name, start, onClose, onMove }: MoveEntryDialogProps) => (
-  <DialogCompanion label={t('common.move')} isOpen={name !== null} onClose={onClose}>
-    <DialogTitle
-      size="compact"
-      title={
-        name === null
-          ? t('screens.filesPanel.moveEntryDialog.moveThis')
-          : t('screens.filesPanel.moveEntryDialog.moveName', { name })
+  <Dialog
+    label={t('common.move')}
+    open={name !== null}
+    onOpenChange={(open) => {
+      if (!open) {
+        onClose();
       }
-      detail={t('screens.filesPanel.moveEntryDialog.chooseTheFolderToPutIt')}
-    />
+    }}
+  >
+    <DialogHeader compact close closeLabel={t('common.close')}>
+      <DialogTitle>
+        {name === null
+          ? t('screens.filesPanel.moveEntryDialog.moveThis')
+          : t('screens.filesPanel.moveEntryDialog.moveName', { name })}
+      </DialogTitle>
+      <DialogSubtitle>
+        {t('screens.filesPanel.moveEntryDialog.chooseTheFolderToPutIt')}
+      </DialogSubtitle>
+    </DialogHeader>
 
     <DialogContent>
       <FolderBrowser start={start} onChoose={onMove} onCancel={onClose} />
     </DialogContent>
-  </DialogCompanion>
+  </Dialog>
 );
 
 MoveEntryDialog.displayName = 'MoveEntryDialog';

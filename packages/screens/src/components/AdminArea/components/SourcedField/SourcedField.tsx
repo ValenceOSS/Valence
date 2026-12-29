@@ -1,11 +1,11 @@
 import { isSameTitleValue } from '@ValenceCore/functions/isSameTitleValue';
 import { History, Lock, RotateCcw, Unlock } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { FormField } from '@ValenceUI/FormField';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { describeTitleValue } from './describeTitleValue';
 import type { SourcedFieldProps } from './SourcedField.types';
 import { t } from '@ValenceI18n/t';
@@ -60,7 +60,7 @@ const SourcedField = ({
       )}
 
       <span className="ms-auto opacity-0 transition-opacity duration-[var(--duration-fast)] group-focus-within/field:opacity-100 group-hover/field:opacity-100 has-[[data-state=open]]:opacity-100 coarse:opacity-100 motion-reduce:transition-none">
-        <ActionMenu
+        <GroupedMenu
           label={t('common.moreForName', { name: label })}
           size="sm"
           align="end"
@@ -75,7 +75,7 @@ const SourcedField = ({
                           source === 'locked'
                             ? t('screens.adminArea.sourcedField.unlockTheField')
                             : t('screens.jobRunner.describeJobGroup.reset'),
-                        icon: <Icon of={source === 'locked' ? Unlock : RotateCcw} size={15} />,
+                        icon: source === 'locked' ? Unlock : RotateCcw,
                         isDisabled: isBusy,
                         onChoose: onReset,
                       },
@@ -84,7 +84,7 @@ const SourcedField = ({
                       {
                         id: 'lock',
                         label: t('screens.adminArea.libraryLockRow.lock'),
-                        icon: <Icon of={Lock} size={15} />,
+                        icon: Lock,
                         isDisabled: isBusy,
                         onChoose: onLock,
                       },
@@ -95,7 +95,7 @@ const SourcedField = ({
                       {
                         id: 'history',
                         label: t('common.history'),
-                        icon: <Icon of={History} size={15} />,
+                        icon: History,
                         onChoose: onShowHistory,
                       },
                     ]),
@@ -133,15 +133,15 @@ const SourcedField = ({
     );
 
   return (
-    <FormField
+    <Field
       label={label}
-      isLabelHidden={isLabelHidden}
+      hideLabel={isLabelHidden}
       className={cn('group/field', className)}
       aside={badge}
-      {...(hint === null ? {} : { hint })}
+      description={hint ?? undefined}
     >
       {children}
-    </FormField>
+    </Field>
   );
 };
 

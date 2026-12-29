@@ -1,14 +1,18 @@
 import { useState } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Badge } from '@ValenceUI/Badge';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SelectField } from '@ValenceUI/SelectField';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { planPatternRenames } from '@ValenceClient/admin/planPatternRenames';
 import { renameToPattern } from '@ValenceClient/admin/renameToPattern';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
@@ -51,13 +55,11 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
     mutationFn: (ids: readonly string[]) => renameToPattern(ids, whenTaken),
     onSuccess: async (result) => {
       await cache.invalidateQueries({ queryKey: adminQueries.key });
-      notify.worked(
-        t('screens.adminArea.renameToPattern.count.renamedFiles', { count: result.renamed }),
-      );
+      worked(t('screens.adminArea.renameToPattern.count.renamedFiles', { count: result.renamed }));
       close();
     },
     onError: (error) => {
-      notify.failed(error.message);
+      failed(error.message);
     },
   });
 
@@ -74,122 +76,144 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
   return (
     <Dialog
       label={t('screens.adminArea.renameToPattern.renameToTheNamingPattern')}
-      isOpen={mediaIds !== null}
-      onClose={close}
+      open={mediaIds !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
       size="stage"
       holdsOutsideClicks={renaming.isPending}
     >
-      <DialogTitle
-        size="compact"
-        title={t('screens.adminArea.renameToPattern.renameToTheNamingPattern')}
-      />
-      <DialogContent className="flex flex-col gap-4">
-        <p className="font-body text-sm text-text-muted">
-          {t('screens.adminArea.renameToPattern.eachFileMovesToTheName')}
-        </p>
-        {plan.isPending && mediaIds !== null ? (
-          <Spinner size="sm" label={t('screens.adminArea.renameToPattern.workingOutTheNewNames')} />
-        ) : plan.isError ? (
-          <p className="font-body text-sm text-danger">{plan.error.message}</p>
-        ) : (
-          <>
-            {movable.length === 0 ? (
-              <p className="font-body text-sm text-text">
-                {t('screens.adminArea.renameToPattern.nothingToRename')}
-              </p>
-            ) : (
-              <div className="flex flex-col gap-2">
-                {isAnyTaken ? (
-                  <SelectField
-                    label={t('screens.adminArea.renameToPattern.whenTheNameIsTaken')}
-                    size="sm"
-                    value={whenTaken}
-                    options={[
-                      {
-                        id: 'skip',
-                        label: t('screens.adminArea.renameToPattern.leaveTheFileAsItIs'),
-                      },
-                      {
-                        id: 'number',
-                        label: t('screens.adminArea.renameToPattern.addANumberToTheName'),
-                      },
-                    ]}
-                    onSelect={(id) => {
-                      setWhenTaken(id === 'number' ? 'number' : 'skip');
-                    }}
-                    className="max-w-xs"
-                  />
-                ) : null}
-                <Checkbox
-                  label={t('screens.adminArea.renameToPattern.everyFileBelow')}
-                  checked={tickedCount === movable.length}
-                  isMixed={tickedCount > 0 && tickedCount < movable.length}
-                  onCheckedChange={(isTicked) => {
-                    setLeftOut(isTicked ? new Set() : new Set(movable.map((file) => file.mediaId)));
-                  }}
-                />
-                <ul className="flex max-h-[50vh] flex-col divide-y divide-line overflow-y-auto">
-                  {movable.map((file) => {
-                    const tails = differingTailsOf(file.from, file.to);
-
-                    return (
-                      <li key={file.mediaId} className="flex items-start gap-3 py-2">
-                        <Checkbox
-                          label={tails.to}
-                          isLabelHidden
-                          checked={!leftOut.has(file.mediaId)}
-                          onCheckedChange={(isTicked) => {
-                            const next = new Set(leftOut);
-
-                            if (isTicked) {
-                              next.delete(file.mediaId);
-                            } else {
-                              next.add(file.mediaId);
-                            }
-
-                            setLeftOut(next);
-                          }}
-                        />
-                        <span className="flex min-w-0 flex-col gap-0.5">
-                          <span className="break-words font-body text-xs text-text-muted line-through">
-                            {tails.from}
-                          </span>
-                          <span className="break-words font-body text-sm text-text">
-                            {tails.to}
-                          </span>
-                          <span className="flex flex-wrap items-center gap-2">
-                            {file.state === 'taken' ? (
-                              <Badge size="sm" tone="warning">
-                                {t('screens.adminArea.renameToPattern.nameTaken')}
-                              </Badge>
-                            ) : null}
-                            {file.sidecars === 0 ? null : (
-                              <span className="font-body text-xs text-text-muted">
-                                {t('screens.adminArea.renameToPattern.count.filesKeptBesideIt', {
-                                  count: file.sidecars,
-                                })}
-                              </span>
-                            )}
-                          </span>
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-            {LEFT_NOTES.map(([state, note]) =>
-              countOf(state) === 0 ? null : (
-                <p key={state} className="font-body text-sm text-text-muted">
-                  {t(note, { count: countOf(state) })}
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.renameToPattern.renameToTheNamingPattern')}</DialogTitle>
+      </DialogHeader>
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          <p className="font-body text-sm text-muted">
+            {t('screens.adminArea.renameToPattern.eachFileMovesToTheName')}
+          </p>
+          {plan.isPending && mediaIds !== null ? (
+            <Spinner
+              size="sm"
+              label={t('screens.adminArea.renameToPattern.workingOutTheNewNames')}
+            />
+          ) : plan.isError ? (
+            <p className="font-body text-sm text-error">{plan.error.message}</p>
+          ) : (
+            <>
+              {movable.length === 0 ? (
+                <p className="font-body text-sm text-text">
+                  {t('screens.adminArea.renameToPattern.nothingToRename')}
                 </p>
-              ),
-            )}
-          </>
-        )}
+              ) : (
+                <div className="flex flex-col gap-2">
+                  {isAnyTaken ? (
+                    <Field
+                      label={t('screens.adminArea.renameToPattern.whenTheNameIsTaken')}
+                      className="max-w-xs"
+                    >
+                      <Select
+                        size="sm"
+                        value={whenTaken}
+                        onValueChange={(id) => {
+                          if (id !== null) {
+                            ((id) => {
+                              setWhenTaken(id === 'number' ? 'number' : 'skip');
+                            })(id);
+                          }
+                        }}
+                      >
+                        {[
+                          {
+                            id: 'skip',
+                            label: t('screens.adminArea.renameToPattern.leaveTheFileAsItIs'),
+                          },
+                          {
+                            id: 'number',
+                            label: t('screens.adminArea.renameToPattern.addANumberToTheName'),
+                          },
+                        ].map((option) => (
+                          <SelectItem key={option.id} value={option.id}>
+                            {option.label}
+                          </SelectItem>
+                        ))}
+                      </Select>
+                    </Field>
+                  ) : null}
+                  <Checkbox
+                    label={t('screens.adminArea.renameToPattern.everyFileBelow')}
+                    checked={tickedCount === movable.length}
+                    indeterminate={tickedCount > 0 && tickedCount < movable.length}
+                    onCheckedChange={(isTicked) => {
+                      setLeftOut(
+                        isTicked ? new Set() : new Set(movable.map((file) => file.mediaId)),
+                      );
+                    }}
+                  />
+                  <ul className="flex max-h-[50vh] flex-col divide-y divide-line overflow-y-auto">
+                    {movable.map((file) => {
+                      const tails = differingTailsOf(file.from, file.to);
+
+                      return (
+                        <li key={file.mediaId} className="flex items-start gap-3 py-2">
+                          <Checkbox
+                            label={tails.to}
+                            hideLabel
+                            checked={!leftOut.has(file.mediaId)}
+                            onCheckedChange={(isTicked) => {
+                              const next = new Set(leftOut);
+
+                              if (isTicked) {
+                                next.delete(file.mediaId);
+                              } else {
+                                next.add(file.mediaId);
+                              }
+
+                              setLeftOut(next);
+                            }}
+                          />
+                          <span className="flex min-w-0 flex-col gap-0.5">
+                            <span className="break-words font-body text-xs text-muted line-through">
+                              {tails.from}
+                            </span>
+                            <span className="break-words font-body text-sm text-text">
+                              {tails.to}
+                            </span>
+                            <span className="flex flex-wrap items-center gap-2">
+                              {file.state === 'taken' ? (
+                                <Badge size="sm" tone="warning">
+                                  {t('screens.adminArea.renameToPattern.nameTaken')}
+                                </Badge>
+                              ) : null}
+                              {file.sidecars === 0 ? null : (
+                                <span className="font-body text-xs text-muted">
+                                  {t('screens.adminArea.renameToPattern.count.filesKeptBesideIt', {
+                                    count: file.sidecars,
+                                  })}
+                                </span>
+                              )}
+                            </span>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+              {LEFT_NOTES.map(([state, note]) =>
+                countOf(state) === 0 ? null : (
+                  <p key={state} className="font-body text-sm text-muted">
+                    {t(note, { count: countOf(state) })}
+                  </p>
+                ),
+              )}
+            </>
+          )}
+        </div>
       </DialogContent>
       <DialogFooter
-        dismiss={{ onChoose: close }}
+        dismiss={{ label: t('common.cancel'), onChoose: close }}
         {...(chosen.length === 0
           ? {}
           : {
@@ -200,7 +224,7 @@ const RenameToPatternDialog = ({ mediaIds, onClose }: RenameToPatternDialogProps
                 onChoose: () => {
                   renaming.mutate(chosen.map((file) => file.mediaId));
                 },
-                isLoading: renaming.isPending,
+                loading: renaming.isPending,
               },
             })}
       />

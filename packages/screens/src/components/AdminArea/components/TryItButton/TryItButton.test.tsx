@@ -16,8 +16,8 @@ describe('TryItButton', () => {
   it('spins while trying, and cannot be pressed again', () => {
     render(<TryItButton isTrying verdict="working" onTry={vi.fn()} />);
 
-    expect(screen.getByRole('status', { name: 'Working' })).toBeInTheDocument();
-    expect(screen.getByRole('button')).toBeDisabled();
+    expect(screen.getByRole('button')).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('button')).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByRole('button').querySelector('.text-success')).toBeNull();
   });
 
@@ -31,7 +31,7 @@ describe('TryItButton', () => {
     rerender(<TryItButton isTrying={false} verdict="failing" onTry={vi.fn()} />);
 
     expect(
-      screen.getByRole('button', { name: 'Test' }).querySelector('.text-danger'),
+      screen.getByRole('button', { name: 'Test' }).querySelector('.text-error'),
     ).not.toBeNull();
   });
 

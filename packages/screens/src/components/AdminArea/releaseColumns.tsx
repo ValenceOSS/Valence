@@ -1,9 +1,9 @@
 import { translateMessage } from '@ValenceI18n/translateMessage';
 import { t } from '@ValenceI18n/t';
-import { Badge } from '@ValenceUI/Badge';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { describeAge } from '@ValenceCore/functions/describeAge';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 import type { Judgement } from '@ValenceContracts/schemas/QualityProfile';
 import { qualityOfReleaseTitle } from '@ValenceClient/requests/qualityOfReleaseTitle';
@@ -52,7 +52,7 @@ const releaseColumns = ({
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="break-all text-sm text-text">{row.original.title}</span>
 
-        <span className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
+        <span className="flex flex-wrap items-center gap-2 text-xs text-muted">
           {row.original.indexerName}
           <Badge size="sm">
             {row.original.protocol === 'torrent'
@@ -148,7 +148,7 @@ const releaseColumns = ({
               <span className="flex min-w-0 flex-col items-start gap-1">
                 <Badge
                   size="sm"
-                  tone={isPicked ? 'success' : judgement.isRejected ? 'danger' : 'quiet'}
+                  tone={isPicked ? 'success' : judgement.isRejected ? 'error' : 'quiet'}
                 >
                   {isPicked
                     ? t('screens.adminArea.releaseColumns.pickedScore', {
@@ -161,7 +161,7 @@ const releaseColumns = ({
                         })}
                 </Badge>
 
-                <span className="text-xs text-text-muted">
+                <span className="text-xs text-muted">
                   {(judgement.isRejected ? judgement.rejections : judgement.reasons)
                     .map(translateMessage)
                     .join('. ')}
@@ -206,7 +206,7 @@ const releaseColumns = ({
     header: t('screens.adminArea.releaseColumns.age'),
     accessorFn: (release) => (release.publishedAt === null ? 0 : Date.parse(release.publishedAt)),
     cell: ({ row }) => (
-      <span className="whitespace-nowrap text-sm text-text-muted">
+      <span className="whitespace-nowrap text-sm text-muted">
         {row.original.publishedAt === null
           ? '—'
           : (describeAge(row.original.publishedAt, now) ?? '—')}

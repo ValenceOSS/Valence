@@ -1,4 +1,5 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
+import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
 import { ChevronsUpDown } from '@keyline-icons/react/fill';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
@@ -71,7 +72,7 @@ const Select = (props: SelectProps | MultiSelectProps) => {
     onOpenChange,
   } = props;
   const group = useInputGroup();
-  const size = sizeProp ?? group?.size ?? 'md';
+  const size = useRowSize(sizeProp ?? group?.size ?? 'md');
   const shape = shapeProp ?? group?.shape ?? 'rounded';
   const options = useMemo(() => optionsOf(children), [children]);
   const byValue = useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);

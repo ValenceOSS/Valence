@@ -116,8 +116,11 @@ describe('CataloguePanel', () => {
 
     expect(await screen.findByRole('button', { name: /Held Film/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /A Show/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: /Everything\s*2/ })).toBeChecked();
-    expect(screen.getByRole('radio', { name: /To approve\s*1/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Everything\s*2/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: /To approve\s*1/ })).toBeInTheDocument();
 
     await userEvent.setup({ delay: null }).click(screen.getByRole('button', { name: /Held Film/ }));
 
@@ -129,7 +132,7 @@ describe('CataloguePanel', () => {
 
     aPanel();
 
-    await user.click(await screen.findByRole('radio', { name: /To approve/ }));
+    await user.click(await screen.findByRole('button', { name: /To approve/ }));
 
     expect(screen.queryByRole('button', { name: /Held Film/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Asked Film/ })).toBeInTheDocument();
@@ -139,8 +142,8 @@ describe('CataloguePanel', () => {
     const user = userEvent.setup({ delay: null });
     const { onTab } = aPanel();
 
-    await user.click(await screen.findByRole('button', { name: 'Kind of library' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Shows' }));
+    await user.click(await screen.findByRole('combobox', { name: 'Kind of library' }));
+    await user.click(await screen.findByRole('option', { name: 'Shows' }));
 
     expect(onTab).toHaveBeenCalledWith('shows');
   });
@@ -186,12 +189,10 @@ describe('CataloguePanel', () => {
 
     aPanel();
 
-    await user.click(await screen.findByRole('button', { name: 'Kind of library' }));
+    await user.click(await screen.findByRole('combobox', { name: 'Kind of library' }));
 
-    expect(
-      await screen.findByRole('menuitemradio', { name: 'Shows (2 failed)' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('menuitemradio', { name: 'Films' })).toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: 'Shows (2 failed)' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Films' })).toBeInTheDocument();
   });
 
   it('reads the titles again once the server reports a new failure, so the counts keep up', async () => {
@@ -277,8 +278,8 @@ describe('CataloguePanel', () => {
 
     aPanel();
 
-    await user.click(await screen.findByRole('button', { name: 'Which library' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'movies 1' }));
+    await user.click(await screen.findByRole('combobox', { name: 'Which library' }));
+    await user.click(await screen.findByRole('option', { name: 'movies 1' }));
 
     expect(screen.queryByRole('button', { name: /Held Film/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Other Film/ })).toBeInTheDocument();
@@ -288,7 +289,7 @@ describe('CataloguePanel', () => {
     aPanel();
 
     expect(await screen.findByRole('button', { name: /Held Film/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Which library' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Which library' })).not.toBeInTheDocument();
   });
 
   it('offers no kind of library the server lacks', async () => {
@@ -296,11 +297,11 @@ describe('CataloguePanel', () => {
 
     aPanel();
 
-    await user.click(await screen.findByRole('button', { name: 'Kind of library' }));
+    await user.click(await screen.findByRole('combobox', { name: 'Kind of library' }));
 
-    expect(await screen.findByRole('menuitemradio', { name: 'Shows' })).toBeInTheDocument();
-    expect(screen.queryByRole('menuitemradio', { name: 'Music' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('menuitemradio', { name: 'Books' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: 'Shows' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Music' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Books' })).not.toBeInTheDocument();
   });
 
   it('has no kind menu where the server has one kind of library', async () => {
@@ -309,7 +310,7 @@ describe('CataloguePanel', () => {
     aPanel({ tab: 'shows' });
 
     expect(await screen.findByRole('button', { name: /A Show/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Kind of library' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Kind of library' })).not.toBeInTheDocument();
   });
 
   it('opens on the first tab there is where the one asked for has no library', async () => {

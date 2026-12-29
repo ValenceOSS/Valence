@@ -1,4 +1,5 @@
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group';
+import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
 import { useMemo, useRef, useState } from 'react';
 import { ToggleGroupContext } from './ToggleGroupContext';
 import type { ToggleGroupProps } from './ToggleGroup.types';
@@ -15,7 +16,7 @@ const ToggleGroup = (props: ToggleGroupProps) => {
   const {
     label,
     look = 'segmented',
-    size = 'md',
+    size: sizeProp = 'md',
     fill = false,
     tone,
     shape,
@@ -23,6 +24,7 @@ const ToggleGroup = (props: ToggleGroupProps) => {
     className,
     children,
   } = props;
+  const size = useRowSize(sizeProp);
   const [inner, setInner] = useState<string[]>(listOf(props.defaultValue));
   const value = props.value === undefined ? inner : listOf(props.value);
   const root = useRef<HTMLDivElement>(null);

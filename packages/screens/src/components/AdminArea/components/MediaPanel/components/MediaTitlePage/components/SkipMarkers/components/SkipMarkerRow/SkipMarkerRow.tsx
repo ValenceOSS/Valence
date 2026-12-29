@@ -1,5 +1,5 @@
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { nameOfSegment } from '@ValenceClient/playback/nameOfSegment';
 import type { SegmentOrigin } from '@ValenceContracts/schemas/SegmentMarker';
 import { clockToTheTenth } from '@ValenceScreens/admin/clockToTheTenth';
@@ -77,11 +77,11 @@ const SkipMarkerRow = ({
         <div className="flex flex-col gap-1">
           <span className="font-body text-sm font-medium text-text">{name}</span>
           {marker.isTurnedOff ? (
-            <span className="font-body text-sm text-text-muted">
+            <span className="font-body text-sm text-muted">
               {t('screens.adminArea.skipMarkers.turnedOffNothingIsSkipped')}
             </span>
           ) : chosen === null ? (
-            <span className="font-body text-sm text-text-muted">
+            <span className="font-body text-sm text-muted">
               {t('screens.adminArea.skipMarkers.nothingDetected')}
             </span>
           ) : (
@@ -93,7 +93,7 @@ const SkipMarkerRow = ({
             </span>
           )}
           {(marker.manual !== null || marker.isTurnedOff) && marker.detected !== null ? (
-            <span className="flex flex-wrap items-center gap-2 font-body text-xs text-text-muted">
+            <span className="flex flex-wrap items-center gap-2 font-body text-xs text-muted">
               {t('screens.adminArea.skipMarkers.detectionFoundStartToEnd', {
                 start: clockToTheTenth(marker.detected.startSeconds),
                 end: clockToTheTenth(marker.detected.endSeconds),

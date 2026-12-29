@@ -88,4 +88,15 @@ describe('Badge', () => {
     );
     expect(container.firstElementChild).toHaveAttribute('data-soft');
   });
+
+  it('fills with its own colour when told not to be soft', () => {
+    const { container } = render(
+      <Badge colour="#00ff00" soft={false}>
+        Films
+      </Badge>,
+    );
+
+    expect(container.firstElementChild).not.toHaveAttribute('data-soft');
+    expect(container.firstElementChild).toHaveAttribute('data-tone', 'custom');
+  });
 });

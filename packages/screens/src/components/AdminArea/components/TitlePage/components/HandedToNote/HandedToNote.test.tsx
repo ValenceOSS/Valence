@@ -14,7 +14,7 @@ describe('HandedToNote', () => {
     render(<HandedToNote handedTo={SONARR} />);
 
     expect(screen.getByRole('region', { name: 'Handled by Sonarr' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Open in Sonarr' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^Open in Sonarr/ })).toHaveAttribute(
       'href',
       SONARR.link,
     );

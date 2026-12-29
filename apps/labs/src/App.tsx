@@ -72,6 +72,7 @@ import { CollapsiblePage } from '@ValenceLabsSite/pages/CollapsiblePage';
 import { ResizablePage } from '@ValenceLabsSite/pages/ResizablePage';
 import { AvatarPage } from '@ValenceLabsSite/pages/AvatarPage';
 import { DataTablePage } from '@ValenceLabsSite/pages/DataTablePage';
+import { FileManagerPage } from '@ValenceLabsSite/pages/FileManagerPage';
 import { RailCardPage } from '@ValenceLabsSite/pages/RailCardPage';
 import { PhotoGridPage } from '@ValenceLabsSite/pages/PhotoGridPage';
 import { PhotoViewerPage } from '@ValenceLabsSite/pages/PhotoViewerPage';
@@ -170,6 +171,7 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   resizable: ResizablePage,
   avatar: AvatarPage,
   'data-table': DataTablePage,
+  'file-manager': FileManagerPage,
   rail: RailPage,
   'area-chart': AreaChartPage,
   'trend-chart': TrendChartPage,

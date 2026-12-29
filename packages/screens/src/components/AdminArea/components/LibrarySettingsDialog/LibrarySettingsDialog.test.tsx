@@ -828,11 +828,11 @@ describe('LibrarySettingsDialog', () => {
     );
 
     await openTab(user, 'Requests');
-    await user.click(screen.getByRole('button', { name: /Download requests with/ }));
+    await user.click(screen.getByRole('combobox', { name: /Download requests with/ }));
 
-    expect(screen.queryByRole('menuitemradio', { name: /Music app/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: /Music app/ })).not.toBeInTheDocument();
 
-    await user.click(await screen.findByRole('menuitemradio', { name: /Films app/ }));
+    await user.click(await screen.findByRole('option', { name: /Films app/ }));
 
     expect(
       screen.queryByRole('textbox', { name: 'Download folder for requests' }),
@@ -844,11 +844,11 @@ describe('LibrarySettingsDialog', () => {
       'Choose a root folder and a quality profile from the app.',
     );
 
-    await user.click(await screen.findByRole('button', { name: /Root folder/ }));
+    await user.click(await screen.findByRole('combobox', { name: /Root folder/ }));
     expect(await screen.findByText('The app can’t access this folder')).toBeInTheDocument();
-    await user.click(await screen.findByRole('menuitemradio', { name: '/movies' }));
-    await user.click(screen.getByRole('button', { name: /Quality profile in the app/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'HD-1080p' }));
+    await user.click(await screen.findByRole('option', { name: '/movies' }));
+    await user.click(screen.getByRole('combobox', { name: /Quality profile in the app/ }));
+    await user.click(await screen.findByRole('option', { name: 'HD-1080p' }));
     await user.click(screen.getByRole('switch', { name: 'Search as soon as it’s added' }));
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -898,9 +898,11 @@ describe('LibrarySettingsDialog', () => {
     );
 
     await openTab(user, 'Requests');
-    await user.click(await screen.findByRole('button', { name: /Metadata profile/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Standard' }));
+    await user.click(await screen.findByRole('combobox', { name: /Metadata profile/ }));
+    await user.click(await screen.findByRole('option', { name: 'Standard' }));
 
-    expect(screen.getByRole('button', { name: /Metadata profile/ })).toHaveTextContent('Standard');
+    expect(screen.getByRole('combobox', { name: /Metadata profile/ })).toHaveTextContent(
+      'Standard',
+    );
   });
 });

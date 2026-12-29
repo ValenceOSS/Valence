@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { BULK_TITLES_AT_ONCE, REPLACEABLE_FIELDS } from '@ValenceContracts/schemas/BulkTitleEdit';
 import type { BulkReplace } from '@ValenceContracts/schemas/BulkTitleEdit';
@@ -7,16 +8,17 @@ import { TITLE_VALUE_FIELDS } from '@ValenceContracts/schemas/TitleList';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { readTitlesTogether } from '@ValenceClient/admin/readTitlesTogether';
 import { editTitlesInParts } from '@ValenceClient/admin/editTitlesInParts';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SettingGroup } from '@ValenceUI/SettingGroup';
-import { SettingList } from '@ValenceUI/SettingList';
-import { Spinner } from '@ValenceUI/Spinner';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { notify } from '@ValenceUI/notify';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { BulkField } from './components/BulkField/BulkField';
 import { changeOfTouches } from './changeOfTouches';
 import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
@@ -136,7 +138,7 @@ const BulkEditDialog = ({ targets, hasShows, libraryId, onClose, onDone }: BulkE
         close();
       })
       .catch((error: Error) => {
-        notify.failed(error.message);
+        failed(error.message);
       })
       .finally(() => {
         setIsSaving(false);
@@ -146,101 +148,110 @@ const BulkEditDialog = ({ targets, hasShows, libraryId, onClose, onDone }: BulkE
   return (
     <Dialog
       label={t('screens.adminArea.bulkEditDialog.count.editTitles', { count })}
-      isOpen={targets !== null}
-      onClose={close}
+      open={targets !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
       size="stage"
       holdsOutsideClicks={changing > 0}
     >
-      <DialogTitle
-        size="compact"
-        title={t('screens.adminArea.bulkEditDialog.count.editTitles', { count })}
-        {...(hasShows
-          ? {
-              below: (
-                <SegmentedRow
-                  label={t('screens.adminArea.bulkEditDialog.whatToEdit')}
-                  size="sm"
-                  items={[
-                    { id: 'titles', label: t('screens.adminArea.cataloguePanel.titles') },
-                    {
-                      id: 'episodes',
-                      label: t('screens.adminArea.bulkEditDialog.theirEpisodes'),
-                    },
-                  ]}
-                  value={appliesTo}
-                  onSelect={(next) => {
-                    setAppliesTo(next === 'episodes' ? 'episodes' : 'titles');
-                    setTouches(new Map());
-                    setReplace(null);
-                  }}
+      <DialogHeader
+        compact
+        close
+        closeLabel={t('common.close')}
+        below={
+          hasShows ? (
+            <ToggleGroup
+              label={t('screens.adminArea.bulkEditDialog.whatToEdit')}
+              size="sm"
+              value={appliesTo}
+              onValueChange={(next) => {
+                setAppliesTo(next === 'episodes' ? 'episodes' : 'titles');
+                setTouches(new Map());
+                setReplace(null);
+              }}
+            >
+              <Toggle value="titles">{t('screens.adminArea.cataloguePanel.titles')}</Toggle>
+              <Toggle value="episodes">
+                {t('screens.adminArea.bulkEditDialog.theirEpisodes')}
+              </Toggle>
+            </ToggleGroup>
+          ) : undefined
+        }
+      >
+        <DialogTitle>
+          {t('screens.adminArea.bulkEditDialog.count.editTitles', { count })}
+        </DialogTitle>
+      </DialogHeader>
+
+      <DialogContent>
+        <div className="@container">
+          {fields.isPending ? (
+            <Spinner center="area" size="sm" label={t('common.loading')} />
+          ) : fields.isError ? (
+            <ErrorState
+              tryAgainLabel={t('common.tryAgain')}
+              size="compact"
+              title={t('client.admin.readTitlesTogether.theTitlesCouldNotBeRead')}
+              {...(fields.error.message ? { detail: fields.error.message } : {})}
+              onTryAgain={() => {
+                void fields.refetch();
+              }}
+              tryingAgain={fields.isFetching}
+            />
+          ) : (
+            <List>
+              {SECTIONS.map((section) => {
+                const shown = section.fields.filter((field) =>
+                  Object.hasOwn(fields.data.fields, field),
+                );
+
+                return shown.length === 0 ? null : (
+                  <Section key={section.title} title={section.title}>
+                    <div className="grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-4">
+                      {shown.map((field) => {
+                        const at = TITLE_VALUE_FIELDS.findIndex((one) => one === field);
+                        const suggestions = at < 0 ? undefined : words[at]?.data?.values;
+
+                        return (
+                          <BulkField
+                            key={field}
+                            field={field}
+                            kind={kind}
+                            state={fields.data.fields[field]}
+                            touch={touches.get(field)}
+                            onTouch={(touch) => {
+                              touchField(field, touch);
+                            }}
+                            region={region}
+                            {...(suggestions === undefined ? {} : { suggestions })}
+                            className={WIDE.includes(field) ? '@xl:col-span-2' : ''}
+                          />
+                        );
+                      })}
+                    </div>
+                  </Section>
+                );
+              })}
+              {replaceable.length === 0 ? null : (
+                <FindReplace
+                  key={appliesTo}
+                  fields={replaceable}
+                  kind={kind}
+                  replace={replace}
+                  onReplace={setReplace}
                 />
-              ),
-            }
-          : {})}
-      />
-
-      <DialogContent className="@container">
-        {fields.isPending ? (
-          <Spinner isCentered size="sm" label={t('common.loading')} />
-        ) : fields.isError ? (
-          <CouldNotRead
-            said={t('client.admin.readTitlesTogether.theTitlesCouldNotBeRead')}
-            why={fields.error.message}
-            onTryAgain={() => {
-              void fields.refetch();
-            }}
-            isTryingAgain={fields.isFetching}
-          />
-        ) : (
-          <SettingList>
-            {SECTIONS.map((section) => {
-              const shown = section.fields.filter((field) =>
-                Object.hasOwn(fields.data.fields, field),
-              );
-
-              return shown.length === 0 ? null : (
-                <SettingGroup key={section.title} title={section.title}>
-                  <div className="grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-4">
-                    {shown.map((field) => {
-                      const at = TITLE_VALUE_FIELDS.findIndex((one) => one === field);
-                      const suggestions = at < 0 ? undefined : words[at]?.data?.values;
-
-                      return (
-                        <BulkField
-                          key={field}
-                          field={field}
-                          kind={kind}
-                          state={fields.data.fields[field]}
-                          touch={touches.get(field)}
-                          onTouch={(touch) => {
-                            touchField(field, touch);
-                          }}
-                          region={region}
-                          {...(suggestions === undefined ? {} : { suggestions })}
-                          className={WIDE.includes(field) ? '@xl:col-span-2' : ''}
-                        />
-                      );
-                    })}
-                  </div>
-                </SettingGroup>
-              );
-            })}
-            {replaceable.length === 0 ? null : (
-              <FindReplace
-                key={appliesTo}
-                fields={replaceable}
-                kind={kind}
-                replace={replace}
-                onReplace={setReplace}
-              />
-            )}
-          </SettingList>
-        )}
+              )}
+            </List>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
         lead={
-          <span className="text-sm text-text-muted">
+          <span className="text-sm text-muted">
             {isSaving
               ? t('screens.adminArea.bulkEditDialog.changingSentOfCount', {
                   sent: sent.toLocaleString(),
@@ -254,12 +265,12 @@ const BulkEditDialog = ({ targets, hasShows, libraryId, onClose, onDone }: BulkE
                   })}
           </span>
         }
-        dismiss={{ onChoose: close }}
+        dismiss={{ label: t('common.cancel'), onChoose: close }}
         confirm={{
           label: t('screens.adminArea.fixMatchDialog.apply'),
           onChoose: apply,
-          isDisabled: changing === 0,
-          isLoading: isSaving,
+          disabled: changing === 0,
+          loading: isSaving,
         }}
       />
     </Dialog>

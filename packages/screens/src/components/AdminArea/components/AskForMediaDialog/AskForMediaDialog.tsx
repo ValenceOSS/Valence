@@ -1,23 +1,26 @@
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
 import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { notify } from '@ValenceUI/notify';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Search as SearchIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { FormField } from '@ValenceUI/FormField';
-import { Icon } from '@ValenceUI/Icon';
-import { SelectField } from '@ValenceUI/SelectField';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { ScopedField } from '@ValenceUI/ScopedField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { searchCatalogue } from '@ValenceClient/admin/fetchAdmin';
 import { ReleaseSearchPanel } from '@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/ReleaseSearchPanel';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
@@ -313,7 +316,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
           return;
         }
 
-        notify.worked(t('screens.adminArea.askForMediaDialog.askedForIt'));
+        worked(t('screens.adminArea.askForMediaDialog.askedForIt'));
         onAsked(value);
         setChosen(null);
         setMatches(null);
@@ -335,272 +338,313 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
   };
 
   return (
-    <DialogCompanion label={t('common.requestMedia')} isOpen={isOpen} onClose={close} size="stage">
-      <DialogTitle
-        size="compact"
-        title={t('common.requestMedia')}
-        detail={t('screens.adminArea.askForMediaDialog.findAFilmASeriesAn')}
-      />
+    <Dialog
+      label={t('common.requestMedia')}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+      size="stage"
+    >
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('common.requestMedia')}</DialogTitle>
+        <DialogSubtitle>
+          {t('screens.adminArea.askForMediaDialog.findAFilmASeriesAn')}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent
-        className={cn(
-          'flex flex-col gap-4',
-          (found !== null && chosen !== null) || isSearchingIndexers
-            ? 'min-h-0 flex-1 overflow-hidden'
-            : '',
-        )}
-      >
-        {isSearchingIndexers ? (
-          <ReleaseSearchPanel query={query} />
-        ) : found !== null && chosen !== null ? (
-          <ReleasePickTable
-            kind={isMusicRequest(kind) ? 'music' : isBookRequest(kind) ? 'book' : 'video'}
-            found={found.outcome}
-            foundAt={found.at}
-            pickingId={pickingId}
-            emptyMessage={t('screens.adminArea.askForMediaDialog.nothingTheIndexersHaveIsFor')}
-            onPick={(release) => {
-              ask(release);
-            }}
-          />
-        ) : chosen === null ? (
-          <>
-            <form
-              className="flex flex-wrap items-end gap-3"
-              onSubmit={(event) => {
-                event.preventDefault();
-
-                if (query.trim() !== '') {
-                  look();
-                }
+      <DialogContent>
+        <div
+          className={cn(
+            'flex flex-col gap-4',
+            (found !== null && chosen !== null) || isSearchingIndexers
+              ? 'min-h-0 flex-1 overflow-hidden'
+              : '',
+          )}
+        >
+          {isSearchingIndexers ? (
+            <ReleaseSearchPanel query={query} />
+          ) : found !== null && chosen !== null ? (
+            <ReleasePickTable
+              kind={isMusicRequest(kind) ? 'music' : isBookRequest(kind) ? 'book' : 'video'}
+              found={found.outcome}
+              foundAt={found.at}
+              pickingId={pickingId}
+              emptyMessage={t('screens.adminArea.askForMediaDialog.nothingTheIndexersHaveIsFor')}
+              onPick={(release) => {
+                ask(release);
               }}
-            >
-              <ScopedField
-                label={KINDS.find((one) => one.id === kind)?.searchFor ?? t('common.search')}
-                isLabelHidden
-                placeholder={KINDS.find((one) => one.id === kind)?.searchFor ?? t('common.search')}
-                value={query}
-                onValueChange={setQuery}
-                choices={[
-                  {
-                    label: t('screens.adminArea.addLibraryDialog.type'),
-                    options: [
-                      ...KINDS.map(({ id, label }) => ({ id, label })),
-                      { id: INDEXERS, label: t('common.indexers') },
-                    ],
-                    value: kind,
-                    onChange: (next) => {
-                      if (next === INDEXERS) {
-                        setIsSearchingIndexers(true);
+            />
+          ) : chosen === null ? (
+            <>
+              <form
+                className="flex flex-wrap items-end gap-3"
+                onSubmit={(event) => {
+                  event.preventDefault();
 
-                        return;
-                      }
-
-                      const picked = KINDS.find((one) => one.id === next)?.id;
-
-                      if (picked !== undefined) {
-                        setKind(picked);
-                        setMatches(null);
-                        setMusicMatches(null);
-                        setBookMatches(null);
-                        setProfileId(null);
-                      }
-                    },
-                  },
-                ]}
-                className="min-w-0 flex-1"
-              />
-
-              <Button
-                type="submit"
-                variant="secondary"
-                disabled={query.trim() === ''}
-                isLoading={isSearching}
+                  if (query.trim() !== '') {
+                    look();
+                  }
+                }}
               >
-                <Icon of={SearchIcon} size={16} />
-                {t('common.search')}
-              </Button>
-            </form>
+                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                  <Input
+                    icon={SearchIcon}
+                    type="search"
+                    aria-label={
+                      KINDS.find((one) => one.id === kind)?.searchFor ?? t('common.search')
+                    }
+                    value={query}
+                    onValueChange={setQuery}
+                    placeholder={
+                      KINDS.find((one) => one.id === kind)?.searchFor ?? t('common.search')
+                    }
+                    className="min-w-56 flex-1"
+                  />
+                  <Select
+                    aria-label={t('screens.adminArea.addLibraryDialog.type')}
+                    value={kind}
+                    onValueChange={(next) => {
+                      if (next !== null) {
+                        ((next) => {
+                          if (next === INDEXERS) {
+                            setIsSearchingIndexers(true);
 
-            {isSearching ? <Spinner label={t('common.askingTheCatalogue')} size="sm" /> : null}
+                            return;
+                          }
 
-            {isSearching ||
-            (isMusic ? musicMatches : isBook ? bookMatches : matches) !== null ? null : (
-              <NothingHere
-                of={SearchIcon}
-                fills
-                title={t('screens.adminArea.askForMediaDialog.findSomethingToRequest')}
-                detail={t('screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr')}
-                action={
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => {
-                      setIsSearchingIndexers(true);
+                          const picked = KINDS.find((one) => one.id === next)?.id;
+
+                          if (picked !== undefined) {
+                            setKind(picked);
+                            setMatches(null);
+                            setMusicMatches(null);
+                            setBookMatches(null);
+                            setProfileId(null);
+                          }
+                        })(next);
+                      }
                     }}
                   >
-                    {t('screens.adminArea.askForMediaDialog.searchTheIndexers')}
-                  </Button>
-                }
-              />
-            )}
+                    {[
+                      ...KINDS.map(({ id, label }) => ({ id, label })),
+                      { id: INDEXERS, label: t('common.indexers') },
+                    ].map((option) => (
+                      <SelectItem key={option.id} value={option.id}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </Select>
+                </div>
 
-            {isSearching ? null : isBook ? (
-              bookMatches === null ? null : 'problem' in bookMatches ? (
-                <p role="alert" className="font-body text-sm text-text-muted">
-                  {bookMatches.problem}
+                <Button
+                  type="submit"
+                  variant="secondary"
+                  disabled={query.trim() === ''}
+                  loading={isSearching}
+                  icon={SearchIcon}
+                >
+                  {t('common.search')}
+                </Button>
+              </form>
+
+              {isSearching ? <Spinner label={t('common.askingTheCatalogue')} size="sm" /> : null}
+
+              {isSearching ||
+              (isMusic ? musicMatches : isBook ? bookMatches : matches) !== null ? null : (
+                <EmptyState
+                  icon={SearchIcon}
+                  title={t('screens.adminArea.askForMediaDialog.findSomethingToRequest')}
+                  detail={t('screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr')}
+                  action={{
+                    label: t('screens.adminArea.askForMediaDialog.searchTheIndexers'),
+                    onPress: () => {
+                      setIsSearchingIndexers(true);
+                    },
+                  }}
+                />
+              )}
+
+              {isSearching ? null : isBook ? (
+                bookMatches === null ? null : 'problem' in bookMatches ? (
+                  <p role="alert" className="font-body text-sm text-muted">
+                    {bookMatches.problem}
+                  </p>
+                ) : bookMatches.length === 0 ? (
+                  <p className="font-body text-sm text-muted">
+                    {t('common.nothingCameBackUnderThatName')}
+                  </p>
+                ) : (
+                  <PosterMatchList
+                    matches={bookMatches.map((book) => ({
+                      id: book.id,
+                      title: book.title,
+                      year: book.year,
+                      detail: detailOfBook(book),
+                      posterUrl: book.posterUrl,
+                    }))}
+                    onChoose={(id) => {
+                      const book = bookMatches.find((one) => one.id === id);
+
+                      if (book !== undefined) {
+                        setChosen(chosenBook(book));
+                      }
+                    }}
+                  />
+                )
+              ) : isMusic ? (
+                musicMatches === null ? null : 'problem' in musicMatches ? (
+                  <p role="alert" className="font-body text-sm text-muted">
+                    {musicMatches.problem}
+                  </p>
+                ) : musicMatches.length === 0 ? (
+                  <p className="font-body text-sm text-muted">
+                    {t('screens.adminArea.askForMediaDialog.musicBrainzKnowsNothingUnderThatName')}
+                  </p>
+                ) : (
+                  <MusicMatchList
+                    matches={musicMatches}
+                    onChoose={(match) => {
+                      setChosen(chosenMusic(match));
+                    }}
+                  />
+                )
+              ) : matches === null ? null : 'problem' in matches ? (
+                <p role="alert" className="font-body text-sm text-muted">
+                  {matches.problem}
                 </p>
-              ) : bookMatches.length === 0 ? (
-                <p className="font-body text-sm text-text-muted">
+              ) : matches.length === 0 ? (
+                <p className="font-body text-sm text-muted">
                   {t('common.nothingCameBackUnderThatName')}
                 </p>
               ) : (
-                <PosterMatchList
-                  matches={bookMatches.map((book) => ({
-                    id: book.id,
-                    title: book.title,
-                    year: book.year,
-                    detail: detailOfBook(book),
-                    posterUrl: book.posterUrl,
-                  }))}
-                  onChoose={(id) => {
-                    const book = bookMatches.find((one) => one.id === id);
+                <CatalogueMatchList
+                  matches={matches}
+                  onChoose={(match) => {
+                    setChosen(chosenFilm(match));
+                  }}
+                />
+              )}
+            </>
+          ) : (
+            <>
+              <div className="flex items-start justify-between gap-3">
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span className="text-sm font-medium text-text">
+                    {chosen.title}
+                    {chosen.year === null ? '' : ` (${chosen.year.toString()})`}
+                  </span>
+                  <span className="line-clamp-3 font-body text-xs text-muted">
+                    {chosen.overview ?? (isMusic ? '' : t('common.noSynopsis'))}
+                  </span>
+                </span>
 
-                    if (book !== undefined) {
-                      setChosen(chosenBook(book));
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  onClick={() => {
+                    setChosen(null);
+                    setSeasons(null);
+                    setFollowsNew(true);
+                    setFound(null);
+                  }}
+                >
+                  {t('common.chooseAnother')}
+                </Button>
+              </div>
+
+              {isMusic || isBook ? null : (
+                <Field
+                  label={t('common.quality')}
+                  description={t('common.theProfileItsReleasesAreJudged')}
+                >
+                  <Select
+                    value={profileId ?? THE_LIBRARYS}
+                    placeholder={t('common.theLibrarysOwnProfile')}
+                    onValueChange={(id) => {
+                      if (id !== null) {
+                        ((next) => {
+                          setProfileId(next === THE_LIBRARYS ? null : next);
+                        })(id);
+                      }
+                    }}
+                  >
+                    {qualities.map((option) => (
+                      <SelectItem key={option.id} value={option.id}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </Select>
+                </Field>
+              )}
+
+              {kind !== 'artist' ? null : (
+                <ReleaseTypeChooser value={releaseTypes} onChange={setReleaseTypes} />
+              )}
+
+              {kind !== 'series' || chosen.tmdbId === null ? null : (
+                <SeasonChooser
+                  tmdbId={chosen.tmdbId}
+                  seasons={seasons}
+                  onChange={setSeasons}
+                  followsNew={followsNew}
+                  onFollowsNew={setFollowsNew}
+                />
+              )}
+
+              <Field
+                label={t('common.release')}
+                description={
+                  isPickedByHand
+                    ? t('screens.adminArea.askForMediaDialog.youPickFromWhatTheIndexers', {
+                        LATER_PICKS: LATER_PICKS[kind],
+                      })
+                    : t('screens.adminArea.askForMediaDialog.theBestReleaseByItsQuality')
+                }
+              >
+                <ToggleGroup
+                  label={t('common.release')}
+                  size="sm"
+                  value={isPickedByHand ? 'hand' : 'best'}
+                  onValueChange={(next) => {
+                    if (next !== '') {
+                      ((next) => {
+                        setIsPickedByHand(next === 'hand');
+                      })(next);
                     }
                   }}
-                />
-              )
-            ) : isMusic ? (
-              musicMatches === null ? null : 'problem' in musicMatches ? (
-                <p role="alert" className="font-body text-sm text-text-muted">
-                  {musicMatches.problem}
-                </p>
-              ) : musicMatches.length === 0 ? (
-                <p className="font-body text-sm text-text-muted">
-                  {t('screens.adminArea.askForMediaDialog.musicBrainzKnowsNothingUnderThatName')}
-                </p>
-              ) : (
-                <MusicMatchList
-                  matches={musicMatches}
-                  onChoose={(match) => {
-                    setChosen(chosenMusic(match));
-                  }}
-                />
-              )
-            ) : matches === null ? null : 'problem' in matches ? (
-              <p role="alert" className="font-body text-sm text-text-muted">
-                {matches.problem}
-              </p>
-            ) : matches.length === 0 ? (
-              <p className="font-body text-sm text-text-muted">
-                {t('common.nothingCameBackUnderThatName')}
-              </p>
-            ) : (
-              <CatalogueMatchList
-                matches={matches}
-                onChoose={(match) => {
-                  setChosen(chosenFilm(match));
-                }}
-              />
-            )}
-          </>
-        ) : (
-          <>
-            <div className="flex items-start justify-between gap-3">
-              <span className="flex min-w-0 flex-col gap-1">
-                <span className="text-sm font-medium text-text">
-                  {chosen.title}
-                  {chosen.year === null ? '' : ` (${chosen.year.toString()})`}
-                </span>
-                <span className="line-clamp-3 font-body text-xs text-text-muted">
-                  {chosen.overview ?? (isMusic ? '' : t('common.noSynopsis'))}
-                </span>
-              </span>
-
-              <Button
-                variant="ghost"
-                size="xs"
-                onClick={() => {
-                  setChosen(null);
-                  setSeasons(null);
-                  setFollowsNew(true);
-                  setFound(null);
-                }}
-              >
-                {t('common.chooseAnother')}
-              </Button>
-            </div>
-
-            {isMusic || isBook ? null : (
-              <SelectField
-                label={t('common.quality')}
-                description={t('common.theProfileItsReleasesAreJudged')}
-                options={qualities}
-                value={profileId ?? THE_LIBRARYS}
-                onSelect={(next) => {
-                  setProfileId(next === THE_LIBRARYS ? null : next);
-                }}
-                placeholder={t('common.theLibrarysOwnProfile')}
-              />
-            )}
-
-            {kind !== 'artist' ? null : (
-              <ReleaseTypeChooser value={releaseTypes} onChange={setReleaseTypes} />
-            )}
-
-            {kind !== 'series' || chosen.tmdbId === null ? null : (
-              <SeasonChooser
-                tmdbId={chosen.tmdbId}
-                seasons={seasons}
-                onChange={setSeasons}
-                followsNew={followsNew}
-                onFollowsNew={setFollowsNew}
-              />
-            )}
-
-            <FormField
-              label={t('common.release')}
-              description={
-                isPickedByHand
-                  ? t('screens.adminArea.askForMediaDialog.youPickFromWhatTheIndexers', {
-                      LATER_PICKS: LATER_PICKS[kind],
-                    })
-                  : t('screens.adminArea.askForMediaDialog.theBestReleaseByItsQuality')
-              }
-            >
-              <SegmentedRow
-                label={t('common.release')}
-                size="sm"
-                items={PICKING}
-                value={isPickedByHand ? 'hand' : 'best'}
-                onSelect={(next) => {
-                  setIsPickedByHand(next === 'hand');
-                }}
-              />
-            </FormField>
-          </>
-        )}
+                >
+                  {PICKING.map((item) => (
+                    <Toggle key={item.id} value={item.id}>
+                      {item.label}
+                    </Toggle>
+                  ))}
+                </ToggleGroup>
+              </Field>
+            </>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        note={problem}
-        dismiss={{ onChoose: close }}
+        note={problem ?? undefined}
+        dismiss={{ label: t('common.cancel'), onChoose: close }}
         confirm={
           found !== null || isSearchingIndexers
             ? undefined
             : isPickedByHand
               ? {
                   label: t('screens.adminArea.askForMediaDialog.findReleases'),
-                  isDisabled: !isReady,
-                  isLoading: isFinding,
+                  disabled: !isReady,
+                  loading: isFinding,
                   onChoose: findReleases,
                 }
               : {
                   label: t('common.request'),
-                  isDisabled: !isReady,
-                  isLoading: isAsking,
+                  disabled: !isReady,
+                  loading: isAsking,
                   onChoose: () => {
                     ask();
                   },
@@ -624,7 +668,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
           </Button>
         )}
       </DialogFooter>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

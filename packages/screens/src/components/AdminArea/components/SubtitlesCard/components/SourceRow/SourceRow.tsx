@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { t } from '@ValenceI18n/t';
 import type { SourceRowProps } from './SourceRow.types';
 
@@ -34,7 +34,7 @@ const SourceRow = ({
 
   return (
     <div>
-      <SettingRow title={title} description={description}>
+      <ListRow title={title} description={description}>
         {isSet ? (
           <Badge tone="success">{t('screens.adminArea.serviceKeyRow.keySet')}</Badge>
         ) : (
@@ -51,7 +51,7 @@ const SourceRow = ({
         >
           {isSet ? t('common.change') : t('common.setUp')}
         </Button>
-      </SettingRow>
+      </ListRow>
 
       {isEditing ? (
         <div className="flex flex-col gap-3 pb-4">
@@ -79,10 +79,10 @@ const SourceRow = ({
                 {t('common.cancel')}
               </Button>
               <Button
-                variant="confirm"
+                variant="primary"
                 size="sm"
                 disabled={!canSave}
-                isLoading={isSaving}
+                loading={isSaving}
                 onClick={() => {
                   void onSave().then((isSaved) => {
                     if (isSaved) {

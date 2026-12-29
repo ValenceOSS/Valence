@@ -128,7 +128,7 @@ describe('LibrariesPanel', () => {
 
     await choose(user, 'Films', /Upload media/);
 
-    expect(await screen.findByRole('dialog', { name: 'Upload media' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: /Upload to/ })).toBeInTheDocument();
 
     await user.upload(screen.getByLabelText(/Choose files to upload/), aFileNamed('Arrival.mkv'));
     await user.click(screen.getByRole('button', { name: 'Upload' }));
@@ -207,7 +207,7 @@ describe('LibrariesPanel', () => {
   it('labels a library with the kind it is where it has no type of its own', () => {
     render(<LibrariesPanel {...props} libraries={[library({ name: 'Cinema', flavour: null })]} />);
 
-    expect(screen.getByText('Films', { exact: false, selector: '.sr-only' })).toBeInTheDocument();
+    expect(screen.getByText('Films')).toBeInTheDocument();
   });
 
   it('tells somebody not to add a library when the list simply could not be read', () => {
@@ -381,7 +381,7 @@ describe('LibrariesPanel', () => {
       await user.click(await screen.findByRole('menuitem', { name: /Reset and rebuild/ }));
 
       expect(onResetAll).not.toHaveBeenCalled();
-      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(await screen.findByRole('alertdialog')).toBeInTheDocument();
     });
   });
 
@@ -423,7 +423,7 @@ describe('LibrariesPanel', () => {
         />,
       );
 
-      expect(screen.getByText(/3 unreadable/)).toHaveClass('text-danger');
+      expect(screen.getByText(/3 unreadable/)).toHaveClass('text-error');
     });
   });
 

@@ -1,4 +1,5 @@
 import { Popover as BasePopover } from '@base-ui/react/popover';
+import { ListRowAnswerContext } from '@ValenceLabs/core/components/ListRow/ListRowAnswerContext';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
 import { openMorph } from '@ValenceLabs/core/animations/openMorph';
@@ -106,7 +107,7 @@ const Popover = ({
                 padding !== 'none' && title !== undefined && 'pt-2',
               )}
             >
-              {children}
+              <ListRowAnswerContext value={false}>{children}</ListRowAnswerContext>
             </div>
           </BasePopover.Popup>
         </BasePopover.Positioner>

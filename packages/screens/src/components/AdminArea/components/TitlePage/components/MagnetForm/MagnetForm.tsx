@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { pickMediaRelease } from '@ValenceClient/requests/fetchMediaRequests';
 import { releaseFromMagnet } from '@ValenceClient/requests/releaseFromMagnet';
 import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
@@ -94,7 +95,7 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
               return;
             }
 
-            notify.worked(t('screens.adminArea.titlePage.magnetForm.downloadingTheMagnetLink'));
+            worked(t('screens.adminArea.titlePage.magnetForm.downloadingTheMagnetLink'));
             onPicked(value);
           })
           .finally(() => {
@@ -102,29 +103,26 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
           });
       }}
     >
-      <TextField
+      <Field
         label={t('screens.adminArea.titlePage.magnetForm.magnetLink')}
-        value={magnet}
-        onValueChange={setMagnet}
-        placeholder={t('screens.adminArea.titlePage.magnetForm.aMagnetLinkLooksLike')}
-        hasFocusOnMount
         {...(problem === null ? {} : { error: problem })}
-      />
+      >
+        <Input
+          value={magnet}
+          onValueChange={setMagnet}
+          placeholder={t('screens.adminArea.titlePage.magnetForm.aMagnetLinkLooksLike')}
+          autoFocus
+        />
+      </Field>
 
-      <TextField
+      <Field
         label={t('screens.adminArea.titlePage.magnetForm.whatItHolds')}
         description={t('screens.adminArea.titlePage.magnetForm.itsNameSaysWhichEpisodes')}
-        value={shown}
-        onValueChange={setName}
-      />
-
-      <Button
-        type="submit"
-        variant="secondary"
-        size="sm"
-        className="self-end"
-        isLoading={isSending}
       >
+        <Input value={shown} onValueChange={setName} />
+      </Field>
+
+      <Button type="submit" variant="secondary" size="sm" className="self-end" loading={isSending}>
         {t('common.downloadIt')}
       </Button>
     </form>

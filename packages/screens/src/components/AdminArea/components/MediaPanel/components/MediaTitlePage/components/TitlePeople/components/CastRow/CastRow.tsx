@@ -6,9 +6,10 @@ import {
   ChevronsUp as ChevronsUpIcon,
   X as XIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import type { CastRowProps } from './CastRow.types';
 import { t } from '@ValenceI18n/t';
 
@@ -33,7 +34,7 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
 
   return (
     <li className="flex flex-wrap items-center gap-3 py-2 @xl:flex-nowrap">
-      <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-raised text-text-muted">
+      <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-raised text-muted">
         {member.imageUrl === null ? (
           <Icon of={UserIcon} size={18} />
         ) : (
@@ -43,61 +44,56 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
       <span className="min-w-0 flex-1 truncate font-body text-sm font-medium text-text @xl:max-w-64">
         {member.name}
       </span>
-      <TextField
+      <Field
         label={t('screens.adminArea.titlePeople.roleOfName', { name: member.name })}
-        isLabelHidden
-        size="sm"
-        placeholder={t('common.role')}
-        value={role}
-        onValueChange={setRole}
-        onBlur={settle}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter') {
-            settle();
-          }
-        }}
+        hideLabel
         className="min-w-40 flex-1"
-      />
+      >
+        <Input
+          size="sm"
+          placeholder={t('common.role')}
+          value={role}
+          onValueChange={setRole}
+          onBlur={settle}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              settle();
+            }
+          }}
+        />
+      </Field>
       <span className="flex shrink-0 items-center gap-1">
         <Button
           variant="ghost"
           size="sm"
-          isIconOnly
           label={t('screens.adminArea.titlePeople.moveNameToTheTop', { name: member.name })}
           disabled={onMoveToTop === undefined}
           {...(onMoveToTop === undefined ? {} : { onClick: onMoveToTop })}
-        >
-          <Icon of={ChevronsUpIcon} size={15} />
-        </Button>
+          icon={ChevronsUpIcon}
+        ></Button>
         <Button
           variant="ghost"
           size="sm"
-          isIconOnly
           label={t('screens.adminArea.titlePeople.moveNameUp', { name: member.name })}
           disabled={onMoveUp === undefined}
           {...(onMoveUp === undefined ? {} : { onClick: onMoveUp })}
-        >
-          <Icon of={ChevronUpIcon} size={15} />
-        </Button>
+          icon={ChevronUpIcon}
+        ></Button>
         <Button
           variant="ghost"
           size="sm"
-          isIconOnly
           label={t('screens.adminArea.titlePeople.moveNameDown', { name: member.name })}
           disabled={onMoveDown === undefined}
           {...(onMoveDown === undefined ? {} : { onClick: onMoveDown })}
-        >
-          <Icon of={ChevronDownIcon} size={15} />
-        </Button>
+          icon={ChevronDownIcon}
+        ></Button>
         <Button
           variant="ghost"
           size="sm"
-          isIconOnly
           label={t('screens.adminArea.titlePeople.takeNameOff', { name: member.name })}
           onClick={onRemove}
-        >
-          <Icon of={XIcon} size={15} />
-        </Button>
+          icon={XIcon}
+        ></Button>
       </span>
     </li>
   );

@@ -30,7 +30,8 @@ const describeGraphics = (
 
   if (graphics.encoderPercent !== null) {
     return {
-      value: <FormattedNumber value={Math.round(graphics.encoderPercent)} suffix="%" />,
+      value: <FormattedNumber value={Math.round(graphics.encoderPercent)} />,
+      unit: '%',
       fraction: graphics.encoderPercent / 100,
       detail:
         graphics.measured === 'valenceOnly'
@@ -41,7 +42,8 @@ const describeGraphics = (
 
   if (graphics.devicePercent !== null) {
     return {
-      value: <FormattedNumber value={Math.round(graphics.devicePercent)} suffix="%" />,
+      value: <FormattedNumber value={Math.round(graphics.devicePercent)} />,
+      unit: '%',
       fraction: graphics.devicePercent / 100,
       detail: t('screens.adminArea.describeGraphics.wholeCardNotEncoder'),
     };

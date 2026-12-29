@@ -1,15 +1,20 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { saveChapterTitles } from '@ValenceClient/admin/saveChapterTitles';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
@@ -143,11 +148,11 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
       void cache.invalidateQueries({
         queryKey: of.kind === 'books' ? bookQueries.key : playbackQueries.chapters(of.id).queryKey,
       });
-      notify.worked(t('screens.adminArea.chapterTitles.chapterTitlesSaved'));
+      worked(t('screens.adminArea.chapterTitles.chapterTitlesSaved'));
 
       return answer;
     } catch (error) {
-      notify.failed(
+      failed(
         error instanceof Error
           ? error.message
           : t('client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved'),
@@ -162,21 +167,34 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
   };
 
   return (
-    <Dialog label={heading} isOpen={of !== null} onClose={close}>
-      <DialogTitle title={heading} detail={name} size="compact" />
+    <Dialog
+      label={heading}
+      open={of !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+    >
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{heading}</DialogTitle>
+        <DialogSubtitle>{name}</DialogSubtitle>
+      </DialogHeader>
 
       <DialogContent>
         {asked.isError ? (
-          <CouldNotRead
-            said={t('screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead')}
-            isTryingAgain={asked.isFetching}
+          <ErrorState
+            size="compact"
+            title={t('screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead')}
+            tryAgainLabel={t('common.tryAgain')}
+            tryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
             }}
           />
         ) : held === undefined ? (
           <Spinner
-            isCentered
+            center="area"
             size="sm"
             label={t('screens.adminArea.chapterTitles.readingTheChapterTitles')}
           />
@@ -184,7 +202,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
           <div className="flex flex-col gap-4">
             {held.isEdited ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm text-text-muted">
+                <p className="text-sm text-muted">
                   {t('screens.adminArea.chapterTitles.someWereTypedByHand')}
                 </p>
                 <Button
@@ -200,21 +218,26 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
               </div>
             ) : (
               <div className="flex flex-col gap-2">
-                <SegmentedRow
+                <ToggleGroup
                   label={t('screens.adminArea.chapterTitles.titlesToUse')}
                   size="sm"
-                  items={USES}
                   value={held.use}
-                  isDisabled={isSaving || drafted !== null}
-                  onSelect={(id) => {
+                  disabled={isSaving || drafted !== null}
+                  onValueChange={(id) => {
                     const use = CHAPTER_USES.find((one) => one === id);
 
                     if (use !== undefined && use !== held.use) {
                       void save({ use, chapters: null });
                     }
                   }}
-                />
-                <p className="text-xs text-text-muted">
+                >
+                  {USES.map((one) => (
+                    <Toggle key={one.id} value={one.id}>
+                      {one.label}
+                    </Toggle>
+                  ))}
+                </ToggleGroup>
+                <p className="text-xs text-muted">
                   {held.use === 'found' && held.foundBy === null
                     ? t('screens.adminArea.chapterTitles.lookingForTitles')
                     : wordsForFound(held.foundBy)}
@@ -223,24 +246,27 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
             )}
 
             {rows.length === 0 ? (
-              <p className="text-sm text-text-muted">
+              <p className="text-sm text-muted">
                 {t('screens.adminArea.chapterTitles.noChapters')}
               </p>
             ) : (
               <>
                 {rows.length < 2 ? null : (
                   <div className="flex items-end gap-2">
-                    <TextField
+                    <Field
                       label={t('screens.adminArea.chapterTitles.moveEveryChapterBy')}
-                      size="sm"
                       className="w-56"
-                      inputMode="text"
-                      placeholder="0"
-                      unit={t('screens.adminArea.chapterTitles.seconds')}
-                      disabled={isSaving}
-                      value={moveBy}
-                      onValueChange={setMoveBy}
-                    />
+                    >
+                      <Input
+                        size="sm"
+                        inputMode="text"
+                        placeholder="0"
+                        unit={t('screens.adminArea.chapterTitles.seconds')}
+                        disabled={isSaving}
+                        value={moveBy}
+                        onValueChange={setMoveBy}
+                      />
+                    </Field>
                     <Button
                       variant="secondary"
                       size="sm"
@@ -317,11 +343,11 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: close, isDisabled: isSaving }}
+        dismiss={{ label: t('common.cancel'), onChoose: close, disabled: isSaving }}
         confirm={{
           label: t('common.save'),
-          isLoading: isSaving,
-          isDisabled: drafted === null || !areInPlace,
+          loading: isSaving,
+          disabled: drafted === null || !areInPlace,
           onChoose: () => {
             if (held === undefined || drafted === null) {
               return;

@@ -1,19 +1,21 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Headphones as HeadphonesIcon, X as XIcon } from '@keyline-icons/react/fill';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
+import { Headphones as HeadphonesIcon } from '@keyline-icons/react/fill';
+import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import {
   applyAudiobookMatch,
   autoMatchAudiobook,
@@ -237,21 +239,29 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
   });
 
   return (
-    <Dialog label={title} isOpen={books !== null} onClose={close} holdsOutsideClicks={isRunning}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={
-          reviewing === null
-            ? t('screens.adminArea.audiobookMatchDialog.howItDecides')
-            : t('screens.adminArea.audiobookMatchDialog.reviewDetail')
+    <Dialog
+      label={title}
+      open={books !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
         }
-        icon={<IconTile of={HeadphonesIcon} colour={LIBRARY_KIND_NAMES.books.colour} />}
-      >
-        <Button isIconOnly variant="ghost" size="sm" label={t('common.close')} onClick={close}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+      }}
+      holdsOutsideClicks={isRunning}
+    >
+      <DialogHeader close closeLabel={t('common.close')}>
+        <div className="flex items-center gap-3">
+          <IconTile of={HeadphonesIcon} colour={LIBRARY_KIND_NAMES.books.colour} />
+          <div className="flex min-w-0 flex-col">
+            <DialogTitle>{title}</DialogTitle>
+            <DialogSubtitle>
+              {reviewing === null
+                ? t('screens.adminArea.audiobookMatchDialog.howItDecides')
+                : t('screens.adminArea.audiobookMatchDialog.reviewDetail')}
+            </DialogSubtitle>
+          </div>
+        </div>
+      </DialogHeader>
 
       <DialogContent>
         <AnimatePresence mode="popLayout" custom={direction} initial={false}>
@@ -268,13 +278,13 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
             {reviewing === null ? (
               <>
                 {outcomes.size === 0 ? null : (
-                  <ProgressBar
+                  <Progress
                     label={title}
                     value={tried}
                     max={list.length}
-                    isFull
-                    readout={
-                      <span className="text-xs whitespace-nowrap text-text-muted tabular-nums">
+                    full
+                    detail={
+                      <span className="text-xs whitespace-nowrap text-muted tabular-nums">
                         {t('common.doneOfTotal', {
                           done: tried.toLocaleString(),
                           total: list.length.toLocaleString(),
@@ -285,11 +295,21 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                 )}
 
                 {hasRun ? (
-                  <SegmentedRow
+                  <ToggleGroup
                     label={title}
                     size="sm"
-                    tone="accent"
-                    items={[
+                    value={showing}
+                    onValueChange={(next) => {
+                      if (next !== '') {
+                        ((id) => {
+                          setShowing(
+                            id === 'matched' || id === 'review' || id === 'none' ? id : 'all',
+                          );
+                        })(next);
+                      }
+                    }}
+                  >
+                    {[
                       {
                         id: 'all',
                         label: t('screens.adminArea.mediaPanel.count.allTitles', {
@@ -314,12 +334,12 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                           count: count('none'),
                         }),
                       },
-                    ]}
-                    value={showing}
-                    onSelect={(id) => {
-                      setShowing(id === 'matched' || id === 'review' || id === 'none' ? id : 'all');
-                    }}
-                  />
+                    ].map((item) => (
+                      <Toggle key={item.id} value={item.id}>
+                        {item.label}
+                      </Toggle>
+                    ))}
+                  </ToggleGroup>
                 ) : null}
 
                 <div className="flex flex-col gap-1">
@@ -327,20 +347,20 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                     <span className="text-sm font-medium text-text">
                       {t('screens.adminArea.cataloguePanel.audiobooks')}
                     </span>
-                    <span className="text-xs text-text-muted tabular-nums">
+                    <span className="text-xs text-muted tabular-nums">
                       {t('common.count.selected', { count: chosen.length })}
                     </span>
                     {untried.length === 0 ? null : (
                       <span className="ms-auto flex items-center gap-2.5">
-                        <span aria-hidden className="text-sm text-text-muted">
+                        <span aria-hidden className="text-sm text-muted">
                           {t('screens.adminArea.libraryPicker.selectAll')}
                         </span>
                         <Switch
                           label={t('screens.adminArea.libraryPicker.selectAll')}
-                          isLabelHidden
-                          isOn={chosen.length === untried.length}
+                          hideLabel
+                          checked={chosen.length === untried.length}
                           disabled={isRunning}
-                          onToggle={() => {
+                          onCheckedChange={() => {
                             setSkipped(
                               chosen.length === untried.length
                                 ? new Set(untried.map((book) => book.id))
@@ -409,10 +429,10 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                           <Button
                             variant="secondary"
                             size="sm"
-                            label={t('screens.adminArea.quickMatch.fixMatchFor', {
+                            aria-label={t('screens.adminArea.quickMatch.fixMatchFor', {
                               name: book.title,
                             })}
-                            hasTooltip={false}
+                            tooltip={false}
                             disabled={isRunning}
                             onClick={() => {
                               review([book.id]);
@@ -456,7 +476,7 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
       </DialogContent>
 
       <DialogFooter
-        note={problem}
+        note={problem ?? undefined}
         {...(reviewing !== null
           ? {
               lead: (
@@ -469,9 +489,9 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                 onChoose: () => {
                   setSearching(reviewing);
                 },
-                isDisabled: isPicking,
+                disabled: isPicking,
               },
-              confirm: { label: t('common.skip'), onChoose: next, isDisabled: isPicking },
+              confirm: { label: t('common.skip'), onChoose: next, disabled: isPicking },
             }
           : isRunning
             ? {
@@ -492,7 +512,7 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                     onChoose: () => {
                       void run();
                     },
-                    isDisabled: chosen.length === 0,
+                    disabled: chosen.length === 0,
                   },
                 }
               : left.length > 0

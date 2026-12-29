@@ -101,7 +101,7 @@ describe('RequestReleasesTab', () => {
 
     await screen.findByText(HARUHI.title);
     await user.click(screen.getByRole('button', { name: /Indexers/ }));
-    await user.click(screen.getByRole('menuitemcheckbox', { name: 'GeneralTracker' }));
+    await user.click(await screen.findByRole('menuitemcheckbox', { name: 'GeneralTracker' }));
 
     expect(fetchMediaRequestReleases).toHaveBeenLastCalledWith(
       request.id,

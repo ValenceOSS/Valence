@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { secondsOfClock } from '@ValenceCore/functions/secondsOfClock';
 import { nameOfChapter } from '@ValenceClient/playback/nameOfChapter';
 import { clockToTheTenth } from '@ValenceScreens/admin/clockToTheTenth';
@@ -51,43 +53,42 @@ const SkipMarkerEditor = ({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-end gap-2">
-        <TextField
-          label={t('screens.adminArea.skipMarkers.startsAt')}
-          size="sm"
-          placeholder="0:00"
-          value={start}
-          onValueChange={setStart}
-          className="w-32"
-        />
-        <TextField
-          label={t('screens.adminArea.skipMarkers.endsAt')}
-          size="sm"
-          placeholder="0:00"
-          value={end}
-          onValueChange={setEnd}
-          className="w-32"
-        />
+        <Field label={t('screens.adminArea.skipMarkers.startsAt')} className="w-32">
+          <Input size="sm" placeholder="0:00" value={start} onValueChange={setStart} />
+        </Field>
+        <Field label={t('screens.adminArea.skipMarkers.endsAt')} className="w-32">
+          <Input size="sm" placeholder="0:00" value={end} onValueChange={setEnd} />
+        </Field>
         {options.length === 0 ? null : (
-          <SelectField
-            label={t('screens.adminArea.skipMarkers.fillFromAChapter')}
-            size="sm"
-            options={options}
-            value=""
-            placeholder={t('screens.adminArea.skipMarkers.fillFromAChapter')}
-            onSelect={(id) => {
-              const chapter = chapters[Number(id)];
+          <Field label={t('screens.adminArea.skipMarkers.fillFromAChapter')} className="w-64">
+            <Select
+              size="sm"
+              value=""
+              placeholder={t('screens.adminArea.skipMarkers.fillFromAChapter')}
+              onValueChange={(id) => {
+                if (id !== null) {
+                  ((id) => {
+                    const chapter = chapters[Number(id)];
 
-              if (chapter !== undefined) {
-                setStart(clockToTheTenth(chapter.startSeconds));
-                setEnd(clockToTheTenth(chapter.endSeconds));
-              }
-            }}
-            className="w-64"
-          />
+                    if (chapter !== undefined) {
+                      setStart(clockToTheTenth(chapter.startSeconds));
+                      setEnd(clockToTheTenth(chapter.endSeconds));
+                    }
+                  })(id);
+                }
+              }}
+            >
+              {options.map((option) => (
+                <SelectItem key={option.id} value={option.id}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </Select>
+          </Field>
         )}
       </div>
       {isReadable || (start === '' && end === '') ? null : (
-        <p className="font-body text-xs text-danger">
+        <p className="font-body text-xs text-error">
           {t('screens.adminArea.skipMarkers.writeAsAClock')}
         </p>
       )}
@@ -101,9 +102,9 @@ const SkipMarkerEditor = ({
       ) : null}
       <div className="flex flex-wrap gap-2">
         <Button
-          variant="confirm"
+          variant="primary"
           size="sm"
-          isLoading={isBusy}
+          loading={isBusy}
           disabled={!isReadable}
           onClick={() => {
             if (startSeconds !== null && endSeconds !== null) {

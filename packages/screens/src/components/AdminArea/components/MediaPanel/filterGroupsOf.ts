@@ -1,6 +1,6 @@
 import { describeRange } from '@ValenceClient/library/describeRange';
 import type { TitleChoices, TitleFilterKind } from '@ValenceContracts/schemas/TitleList';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
+import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
 import { t } from '@ValenceI18n/t';
 
 const DECADES = [2020, 2010, 2000, 1990, 1980, 1970, 1960, 1950, 1940, 1930];

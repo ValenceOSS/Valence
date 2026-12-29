@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { bringBack } from '@ValenceClient/library/bringBack';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { failureOfThrown } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import { t } from '@ValenceI18n/t';
 import type { LeftOut } from '@ValenceContracts/schemas/LeftOut';
@@ -42,7 +42,7 @@ const LeftOutList = ({ libraryId, libraryPath }: LeftOutListProps) => {
 
   return (
     <div className="flex flex-col">
-      <SettingRow
+      <ListRow
         title={t('screens.adminArea.leftOutList.leftOutOfThisLibrary')}
         {...(asked.data?.length === 0
           ? { description: t('screens.adminArea.leftOutList.nothingIsLeftOut') }
@@ -55,18 +55,18 @@ const LeftOutList = ({ libraryId, libraryPath }: LeftOutListProps) => {
         }
       >
         {asked.data === undefined || asked.data.length === 0 ? null : (
-          <span className="text-sm tabular-nums text-text-muted">
+          <span className="text-sm tabular-nums text-muted">
             {t('common.count.items', { count: asked.data.length })}
           </span>
         )}
-      </SettingRow>
+      </ListRow>
 
       {asked.isError ? (
-        <p role="alert" className="py-3 text-sm text-danger">
+        <p role="alert" className="py-3 text-sm text-error">
           {t('screens.adminArea.leftOutList.whatIsLeftOutCouldNot')}
         </p>
       ) : asked.data === undefined || asked.data.length === 0 ? null : (
-        <ul className="valence-well my-3 flex flex-col divide-y divide-[var(--surface-line)] rounded-xl">
+        <ul className="valence-well my-3 flex flex-col divide-y divide-line rounded-xl">
           {asked.data.map((leftOut) => {
             const shown = pathInLibrary(leftOut.path, libraryPath);
 
@@ -82,16 +82,16 @@ const LeftOutList = ({ libraryId, libraryPath }: LeftOutListProps) => {
                   </span>
 
                   {leftOut.note === null ? null : (
-                    <span className="truncate text-xs text-text-muted">{leftOut.note}</span>
+                    <span className="truncate text-xs text-muted">{leftOut.note}</span>
                   )}
                 </span>
 
                 <Button
                   variant="secondary"
                   size="xs"
-                  label={t('screens.adminArea.leftOutList.bringPathBack', { path: shown })}
-                  hasTooltip={false}
-                  isLoading={returning === leftOut.id}
+                  aria-label={t('screens.adminArea.leftOutList.bringPathBack', { path: shown })}
+                  tooltip={false}
+                  loading={returning === leftOut.id}
                   onClick={() => {
                     void back(leftOut);
                   }}

@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { ANIME_AUDIO_POLICIES } from '@ValenceContracts/schemas/AnimeAudioPolicy';
 import { ANIME_AUDIO_NAMES } from '@ValenceClient/requests/ANIME_AUDIO_NAMES';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import type { CourOrder } from '@ValenceContracts/schemas/Anime';
 import type { AnimeSettingsCardProps } from './AnimeSettingsCard.types';
 import { t } from '@ValenceI18n/t';
@@ -67,37 +69,46 @@ const AnimeSettingsCard = ({
   ];
 
   return (
-    <PanelCard title={t('common.anime')}>
+    <Card title={t('common.anime')}>
       <div className="flex flex-col gap-5">
-        <SelectField
-          label={t('screens.adminArea.profileEditor.animeSpeech')}
-          options={[
-            {
-              id: LIKE_THE_PROFILE,
-              label: t('screens.adminArea.titlePage.animeSettingsCard.likeItsProfile', {
-                speech: ANIME_AUDIO_NAMES[profileAudio],
-              }),
-            },
-            ...ANIME_AUDIO_POLICIES.map((policy) => ({
-              id: policy,
-              label: ANIME_AUDIO_NAMES[policy],
-            })),
-          ]}
-          value={animeAudio ?? LIKE_THE_PROFILE}
-          onSelect={(next) => {
-            onChangeAudio(ANIME_AUDIO_POLICIES.find((policy) => policy === next) ?? null);
-          }}
-        />
+        <Field label={t('screens.adminArea.profileEditor.animeSpeech')}>
+          <Select
+            value={animeAudio ?? LIKE_THE_PROFILE}
+            onValueChange={(id) => {
+              if (id !== null) {
+                ((next) => {
+                  onChangeAudio(ANIME_AUDIO_POLICIES.find((policy) => policy === next) ?? null);
+                })(id);
+              }
+            }}
+          >
+            {[
+              {
+                id: LIKE_THE_PROFILE,
+                label: t('screens.adminArea.titlePage.animeSettingsCard.likeItsProfile', {
+                  speech: ANIME_AUDIO_NAMES[profileAudio],
+                }),
+              },
+              ...ANIME_AUDIO_POLICIES.map((policy) => ({
+                id: policy,
+                label: ANIME_AUDIO_NAMES[policy],
+              })),
+            ].map((option) => (
+              <SelectItem key={option.id} value={option.id}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </Field>
 
         <span className="flex items-end gap-2">
-          <TextField
+          <Field
             label={t('screens.profileEditor.customFormats.releaseGroup')}
             description={t('screens.adminArea.titlePage.animeSettingsCard.keepsTheShowTo')}
-            value={group}
-            onValueChange={setGroup}
-            disabled={isBusy}
             className="flex-1"
-          />
+          >
+            <Input value={group} onValueChange={setGroup} disabled={isBusy} />
+          </Field>
           <Button
             variant="secondary"
             disabled={isBusy || group.trim() === (preferredGroup ?? '')}
@@ -109,26 +120,38 @@ const AnimeSettingsCard = ({
           </Button>
         </span>
 
-        <SelectField
+        <Field
           label={t('screens.adminArea.titlePage.seasonList.cours')}
           description={t('screens.adminArea.titlePage.animeSettingsCard.howTheCoursAreWorkedOut')}
-          options={orders}
-          value={courOrder}
-          onSelect={(next) => {
-            const chosen = orders.find((order) => order.id === next);
+        >
+          <Select
+            value={courOrder}
+            onValueChange={(id) => {
+              if (id !== null) {
+                ((next) => {
+                  const chosen = orders.find((order) => order.id === next);
 
-            if (chosen !== undefined) {
-              onChangeCourOrder(chosen.id);
-            }
-          }}
-        />
+                  if (chosen !== undefined) {
+                    onChangeCourOrder(chosen.id);
+                  }
+                })(id);
+              }
+            }}
+          >
+            {orders.map((option) => (
+              <SelectItem key={option.id} value={option.id}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </Field>
 
         {names.length === 0 ? null : (
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium text-text">
               {t('screens.adminArea.titlePage.animeSettingsCard.searchedAs')}
             </span>
-            <span className="text-sm text-text-muted">{names.join(' · ')}</span>
+            <span className="text-sm text-muted">{names.join(' · ')}</span>
           </div>
         )}
 
@@ -149,13 +172,13 @@ const AnimeSettingsCard = ({
                 const { titleKey } = film;
 
                 return (
-                  <li key={film.title} className="text-sm text-text-muted">
+                  <li key={film.title} className="text-sm text-muted">
                     {titleKey === null || onOpenTitle === undefined ? (
                       named
                     ) : (
                       <Button
                         variant="link"
-                        size="none"
+                        size="xs"
                         onClick={() => {
                           onOpenTitle(titleKey);
                         }}
@@ -170,7 +193,7 @@ const AnimeSettingsCard = ({
           </div>
         )}
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 

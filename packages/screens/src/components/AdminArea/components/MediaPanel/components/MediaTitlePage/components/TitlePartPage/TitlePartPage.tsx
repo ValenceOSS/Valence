@@ -1,17 +1,17 @@
 import { ArtworkChooser } from '@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { TitlePeople } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/TitlePeople';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { MoveLeft as MoveLeftIcon, MoveRight as MoveRightIcon } from '@keyline-icons/react';
-import { Breadcrumbs } from '@ValenceUI/Breadcrumbs';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TabPanel } from '@ValenceUI/TabPanel';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
-import { useShortcut } from '@ValenceUI/useShortcut';
-import { useTravelDirection } from '@ValenceUI/useTravelDirection';
-import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
+import { Breadcrumbs } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
+import { useShortcut } from '@ValenceLabs/core/functions/useShortcut';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
 import { MediaTitleHero } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/MediaTitleHero/MediaTitleHero';
 import { TitleDetails } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/TitleDetails';
 import { TitleHistory } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/TitleHistory';
@@ -70,7 +70,6 @@ const TitlePartPage = ({
     (tab !== 'artwork' || artworkPart !== undefined)
       ? tab
       : 'details';
-  const travel = useTravelDirection([...PART_TABS], shown);
   const prefersReducedMotion = useReducedMotionConfig();
 
   useShortcut('K', onPrevious);
@@ -98,7 +97,7 @@ const TitlePartPage = ({
           <Breadcrumbs
             label={t('common.whereYouAre')}
             crumbs={trail}
-            onChoose={onTrail}
+            onNavigate={onTrail}
             className="min-w-0"
           />
 
@@ -107,25 +106,21 @@ const TitlePartPage = ({
               <Button
                 variant="secondary"
                 size="sm"
-                isIconOnly
                 label={t('common.previous')}
                 shortcut={['K']}
                 disabled={onPrevious === undefined}
                 {...(onPrevious === undefined ? {} : { onClick: onPrevious })}
-              >
-                <Icon of={MoveLeftIcon} size={15} />
-              </Button>
+                icon={MoveLeftIcon}
+              ></Button>
               <Button
                 variant="secondary"
                 size="sm"
-                isIconOnly
                 label={t('common.next')}
                 shortcut={['J']}
                 disabled={onNext === undefined}
                 {...(onNext === undefined ? {} : { onClick: onNext })}
-              >
-                <Icon of={MoveRightIcon} size={15} />
-              </Button>
+                icon={MoveRightIcon}
+              ></Button>
             </span>
           )}
         </div>
@@ -139,28 +134,20 @@ const TitlePartPage = ({
           facts={facts}
           actions={actions}
           tabs={
-            <TabRow
+            <TabList
               label={t('screens.adminArea.mediaTitlePage.whatToShowOfTheTitle')}
-              tone="underlined"
+              look="underline"
               size="sm"
-              value={shown}
-              groups={[
-                {
-                  items: [
-                    { id: 'details', label: t('common.details') },
-                    ...(scope === 'episode' ? [{ id: 'people', label: t('common.people') }] : []),
-                    ...(artworkPart === undefined
-                      ? []
-                      : [{ id: 'artwork', label: t('common.artwork') }]),
-                    { id: 'files', label: filesLabel },
-                    { id: 'history', label: t('common.history') },
-                  ],
-                },
-              ]}
-            />
+            >
+              <Tab value="details">{t('common.details')}</Tab>
+              {scope === 'episode' ? <Tab value="people">{t('common.people')}</Tab> : null}
+              <Tab value="artwork">{t('common.artwork')}</Tab>
+              <Tab value="files">{filesLabel}</Tab>
+              <Tab value="history">{t('common.history')}</Tab>
+            </TabList>
           }
         >
-          <TabPanel value="details" travel={travel}>
+          <TabPanel value="details">
             <TitleDetails
               key={mediaId}
               mediaId={mediaId}
@@ -172,7 +159,7 @@ const TitlePartPage = ({
           </TabPanel>
 
           {scope === 'episode' ? (
-            <TabPanel value="people" travel={travel}>
+            <TabPanel value="people">
               <TitlePeople
                 key={mediaId}
                 mediaId={mediaId}
@@ -186,23 +173,21 @@ const TitlePartPage = ({
           ) : null}
 
           {artworkPart === undefined ? null : (
-            <TabPanel value="artwork" travel={travel}>
-              <PanelCard title={t('screens.adminArea.artworkChooser.picturesOfTheTitle')}>
+            <TabPanel value="artwork">
+              <Card title={t('screens.adminArea.artworkChooser.picturesOfTheTitle')}>
                 <ArtworkChooser
                   key={mediaId}
                   subject={{ mediaId, name, isSeries: true, mediaIds: [mediaId] }}
                   part={artworkPart}
                   onChanged={() => {}}
                 />
-              </PanelCard>
+              </Card>
             </TabPanel>
           )}
 
-          <TabPanel value="files" travel={travel}>
-            {files}
-          </TabPanel>
+          <TabPanel value="files">{files}</TabPanel>
 
-          <TabPanel value="history" travel={travel}>
+          <TabPanel value="history">
             <TitleHistory key={mediaId} mediaId={mediaId} scope={scope} kind={scope} />
           </TabPanel>
         </MediaTitleHero>

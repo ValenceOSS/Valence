@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { FolderSizeProps } from './FolderSize.types';
@@ -22,11 +22,11 @@ const FolderSize = ({ path }: FolderSizeProps) => {
   }
 
   if (measured.data === undefined) {
-    return <span className="text-text-muted">—</span>;
+    return <span className="text-muted">—</span>;
   }
 
   return (
-    <span className="whitespace-nowrap tabular-nums text-text-muted">
+    <span className="whitespace-nowrap tabular-nums text-muted">
       {measured.data.isPartial
         ? t('screens.adminArea.fileDetails.atLeastSize', {
             size: formatBytes(measured.data.sizeBytes),

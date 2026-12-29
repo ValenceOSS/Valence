@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import type { RemoveTitleDialogProps } from './RemoveTitleDialog.types';
 import { t } from '@ValenceI18n/t';
 
@@ -34,31 +35,41 @@ const RemoveTitleDialog = ({ title, isRemoving, onClose, onRemove }: RemoveTitle
   return (
     <Dialog
       label={heading}
-      isOpen={title !== null}
-      onClose={onClose}
+      open={title !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       className="sm:w-[min(28rem,92vw)]"
     >
-      <DialogTitle title={heading} />
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{heading}</DialogTitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-3">
-        <p className="font-body text-sm text-text-muted">
-          {t('screens.adminArea.titlePage.removeTitleDialog.itStopsDownloadingAndNothing')}
-        </p>
+      <DialogContent>
+        <div className="flex flex-col gap-3">
+          <p className="font-body text-sm text-muted">
+            {t('screens.adminArea.titlePage.removeTitleDialog.itStopsDownloadingAndNothing')}
+          </p>
 
-        <Checkbox
-          label={t('screens.adminArea.titlePage.removeTitleDialog.deleteTheFilesItAdded')}
-          description={t('screens.adminArea.titlePage.removeTitleDialog.onlyFilesValenceFiledFor')}
-          checked={isDeletingFiles}
-          onCheckedChange={setIsDeletingFiles}
-        />
+          <Checkbox
+            label={t('screens.adminArea.titlePage.removeTitleDialog.deleteTheFilesItAdded')}
+            description={t(
+              'screens.adminArea.titlePage.removeTitleDialog.onlyFilesValenceFiledFor',
+            )}
+            checked={isDeletingFiles}
+            onCheckedChange={setIsDeletingFiles}
+          />
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
           label: t('common.forget'),
-          isDestructive: true,
-          isLoading: isRemoving,
+          destructive: true,
+          loading: isRemoving,
           onChoose: () => {
             onRemove(isDeletingFiles);
           },

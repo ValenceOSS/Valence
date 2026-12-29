@@ -1,4 +1,4 @@
-import { Switch } from '@ValenceUI/Switch';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import type { SwitchListProps } from './SwitchList.types';
 
 /**
@@ -23,7 +23,7 @@ const SwitchList = ({
 }: SwitchListProps) => (
   <ul
     aria-label={label}
-    className="valence-well my-3 flex flex-col divide-y divide-[var(--surface-line)] rounded-xl"
+    className="valence-well my-3 flex flex-col divide-y divide-line rounded-xl"
   >
     {items.map((item) => (
       <li key={item.id} className="flex items-center gap-3 px-3 py-2.5">
@@ -31,16 +31,16 @@ const SwitchList = ({
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="truncate text-sm font-medium text-text">{item.name}</span>
           {item.detail === undefined ? null : (
-            <span className="truncate text-xs text-text-muted tabular-nums">{item.detail}</span>
+            <span className="truncate text-xs text-muted tabular-nums">{item.detail}</span>
           )}
         </span>
         {endOf(item.id) ?? (
           <Switch
             label={item.name}
-            isLabelHidden
-            isOn={isOn(item.id)}
+            hideLabel
+            checked={isOn(item.id)}
             disabled={isLocked(item.id)}
-            onToggle={() => {
+            onCheckedChange={() => {
               onToggle(item.id);
             }}
           />

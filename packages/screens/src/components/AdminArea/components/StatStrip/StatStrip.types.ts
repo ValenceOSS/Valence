@@ -4,6 +4,7 @@ import type { ChartTone } from '@ValenceLabs/graphs/components/Chart/Chart.types
 type Stat = {
   label: string;
   value: ReactNode;
+  unit?: ReactNode;
   detail?: ReactNode;
   fraction?: number;
   trend?: readonly number[];

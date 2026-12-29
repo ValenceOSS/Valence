@@ -34,6 +34,7 @@ type DroppedReader = {
 type DroppedEntry = {
   isFile: boolean;
   isDirectory: boolean;
+  fullPath?: string | undefined;
   file?: ((done: (file: File) => void, failed: () => void) => void) | undefined;
   createReader?: (() => DroppedReader) | undefined;
 };

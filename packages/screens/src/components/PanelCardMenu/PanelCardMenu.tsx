@@ -1,3 +1,5 @@
+import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react/fill';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
 import type { PanelCardMenuProps } from './PanelCardMenu.types';
 import { t } from '@ValenceI18n/t';
@@ -14,6 +16,7 @@ import { t } from '@ValenceI18n/t';
 const PanelCardMenu = ({ label, groups, size = 'xs' }: PanelCardMenuProps) => (
   <GroupedMenu label={label} groups={groups} variant="secondary" size={size}>
     {t('common.actions')}
+    <Icon of={ChevronDownIcon} size={14} />
   </GroupedMenu>
 );
 

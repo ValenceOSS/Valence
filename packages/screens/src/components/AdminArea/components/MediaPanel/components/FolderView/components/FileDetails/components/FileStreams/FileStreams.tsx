@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { Badge } from '@ValenceUI/Badge';
-import { InfoHeading } from '@ValenceUI/InfoHeading';
-import { InfoRow } from '@ValenceUI/InfoRow';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
+import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { describeRange } from '@ValenceClient/library/describeRange';
 import { describeChannels, describeLanguage } from '@ValenceCore/functions/describeTrack';
@@ -42,41 +42,41 @@ const FileStreams = ({ mediaId }: FileStreamsProps) => {
   return (
     <>
       <section className="flex flex-col">
-        <InfoHeading>{t('common.video')}</InfoHeading>
-        <InfoRow label={t('common.quality')}>{sharpestStepOf(file)?.label ?? '—'}</InfoRow>
-        <InfoRow label={t('screens.profileEditor.customFormats.hdr')}>
+        <ListHeading>{t('common.video')}</ListHeading>
+        <ListFact label={t('common.quality')}>{sharpestStepOf(file)?.label ?? '—'}</ListFact>
+        <ListFact label={t('screens.profileEditor.customFormats.hdr')}>
           {range === null
             ? t('common.none')
             : base === null
               ? range
               : t('screens.adminArea.fileStreams.rangeWithFallback', { range, base })}
-        </InfoRow>
-        <InfoRow label={t('screens.reencodeDialog.codec')}>
+        </ListFact>
+        <ListFact label={t('screens.reencodeDialog.codec')}>
           {t('screens.adminArea.fileStreams.codecAtBits', {
             codec: file.videoCodec.toUpperCase(),
             bits: file.videoBitDepth.toString(),
           })}
-        </InfoRow>
-        <InfoRow label={t('common.resolution')}>
+        </ListFact>
+        <ListFact label={t('common.resolution')}>
           {t('screens.adminArea.fileStreams.widthByHeight', {
             width: file.width.toString(),
             height: file.height.toString(),
           })}
-        </InfoRow>
+        </ListFact>
         {frameRate === null ? null : (
-          <InfoRow label={t('tv.player.streamStats.frameRate')}>
+          <ListFact label={t('tv.player.streamStats.frameRate')}>
             {t('screens.adminArea.fileStreams.framesASecond', { rate: frameRate })}
-          </InfoRow>
+          </ListFact>
         )}
-        <InfoRow label={t('common.bitrate')}>{bitrateOf(file.bitrateKbps)}</InfoRow>
-        <InfoRow label={t('screens.adminArea.titlePage.trackTable.length')}>
+        <ListFact label={t('common.bitrate')}>{bitrateOf(file.bitrateKbps)}</ListFact>
+        <ListFact label={t('screens.adminArea.titlePage.trackTable.length')}>
           {formatDuration(file.durationSeconds)}
-        </InfoRow>
+        </ListFact>
       </section>
 
       {file.audioStreams.map((track, position) => (
         <section key={track.index} className="flex flex-col">
-          <InfoHeading>
+          <ListHeading>
             <span className="flex items-center justify-between gap-2">
               {file.audioStreams.length === 1
                 ? t('common.audio')
@@ -85,35 +85,37 @@ const FileStreams = ({ mediaId }: FileStreamsProps) => {
                 <Badge size="sm">{t('common.default')}</Badge>
               ) : null}
             </span>
-          </InfoHeading>
-          <InfoRow label={t('common.language')}>{describeLanguage(track.language) ?? '—'}</InfoRow>
-          <InfoRow label={t('screens.reencodeDialog.codec')}>
+          </ListHeading>
+          <ListFact label={t('common.language')}>
+            {describeLanguage(track.language) ?? '—'}
+          </ListFact>
+          <ListFact label={t('screens.reencodeDialog.codec')}>
             {[
               describeAudioCodec(track.codec.toLowerCase()),
               track.isAtmos ? describeAudioCodec('atmos') : null,
             ]
               .filter((part) => part !== null)
               .join(' · ')}
-          </InfoRow>
-          <InfoRow label={t('client.library.useLibraryFilters.channelLayout')}>
+          </ListFact>
+          <ListFact label={t('client.library.useLibraryFilters.channelLayout')}>
             {describeChannels(track.channels)}
-          </InfoRow>
+          </ListFact>
           {track.bitrateKbps === null || track.bitrateKbps === undefined ? null : (
-            <InfoRow label={t('common.bitrate')}>{bitrateOf(track.bitrateKbps)}</InfoRow>
+            <ListFact label={t('common.bitrate')}>{bitrateOf(track.bitrateKbps)}</ListFact>
           )}
           {track.sampleRate === null || track.sampleRate === undefined ? null : (
-            <InfoRow label={t('screens.adminArea.fileStreams.sampleRate')}>
+            <ListFact label={t('screens.adminArea.fileStreams.sampleRate')}>
               {t('screens.adminArea.fileStreams.kilohertz', {
                 rate: Number((track.sampleRate / 1000).toFixed(1)).toString(),
               })}
-            </InfoRow>
+            </ListFact>
           )}
         </section>
       ))}
 
       {file.subtitleStreams.length === 0 ? null : (
         <section className="flex flex-col">
-          <InfoHeading>{t('common.subtitles')}</InfoHeading>
+          <ListHeading>{t('common.subtitles')}</ListHeading>
           <ul className="flex flex-col">
             {file.subtitleStreams.map((track, position) => (
               <li

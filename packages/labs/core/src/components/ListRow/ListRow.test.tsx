@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { describe, expect, it } from 'vitest';
 import { ListRow } from './ListRow';
 
@@ -39,5 +40,15 @@ describe('ListRow', () => {
     );
     expect(screen.getByText('Language').nextElementSibling).toHaveTextContent('i');
     expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
+  });
+
+  it('stands a small control answering it level with the rest of the row', () => {
+    render(
+      <ListRow title="Keep prepared downloads">
+        <Button size="sm">Choose</Button>
+      </ListRow>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Choose' })).toHaveAttribute('data-size', 'md');
   });
 });

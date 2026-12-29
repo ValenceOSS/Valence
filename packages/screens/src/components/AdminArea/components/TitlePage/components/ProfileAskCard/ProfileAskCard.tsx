@@ -1,5 +1,5 @@
 import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import type { ProfileAskCardProps } from './ProfileAskCard.types';
 import { t } from '@ValenceI18n/t';
 
@@ -27,7 +27,7 @@ const ProfileAskCard = ({
   return (
     <section
       aria-label={t('screens.adminArea.titlePage.profileAskCard.aHigherQualityAsk')}
-      className="flex flex-col gap-3 rounded-2xl border border-[var(--surface-line)] bg-surface-raised p-5 sm:flex-row sm:items-center"
+      className="flex flex-col gap-3 rounded-2xl border border-line bg-surface-raised p-5 sm:flex-row sm:items-center"
     >
       <p className="flex-1 text-sm text-text">
         {t('screens.adminArea.titlePage.profileAskCard.nameAskedForProfile', {
@@ -51,9 +51,9 @@ const ProfileAskCard = ({
           </Button>
         ) : null}
         <Button
-          variant="confirm"
+          variant="primary"
           size="sm"
-          isLoading={isBusy}
+          loading={isBusy}
           onClick={() => {
             onDecide('switch');
           }}

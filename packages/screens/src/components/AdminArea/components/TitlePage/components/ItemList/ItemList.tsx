@@ -1,9 +1,9 @@
-import { Badge } from '@ValenceUI/Badge';
-import { Switch } from '@ValenceUI/Switch';
-import { Tooltip } from '@ValenceUI/Tooltip';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { describeNarration } from '@ValenceClient/requests/describeNarration';
 import { partOfItem } from '@ValenceClient/requests/partOfItem';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
 import { QUALITY_NAMES } from '@ValenceScreens/components/AdminArea/QUALITY_NAMES';
 import type { ItemListProps } from './ItemList.types';
@@ -29,8 +29,8 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
       : (request.narrations ?? []).find((narration) => narration.asin === item.narration);
 
   return (
-    <PanelCard title={title} isFlush>
-      <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
+    <Card title={title} padding="none">
+      <ul className="flex flex-col divide-y divide-line">
         {items.map((item) => {
           const look = TITLE_PART_LOOKS[partOfItem(item, request.approval)];
           const problem = item.problem?.message ?? null;
@@ -40,12 +40,12 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-sm font-medium text-text">{item.title}</span>
                 {item.airDate === null ? null : (
-                  <span className="text-xs text-text-muted">{item.airDate.slice(0, 4)}</span>
+                  <span className="text-xs text-muted">{item.airDate.slice(0, 4)}</span>
                 )}
                 {(item.trackCount ?? null) === null ||
                 (item.filedTrackCount ?? null) === null ||
                 (item.filedTrackCount ?? 0) >= (item.trackCount ?? 0) ? null : (
-                  <span className="text-xs text-text-muted">
+                  <span className="text-xs text-muted">
                     {t('screens.adminArea.titlePage.itemList.filedOfTotalTracks', {
                       filed: (item.filedTrackCount ?? 0).toString(),
                       total: (item.trackCount ?? 0).toString(),
@@ -53,19 +53,19 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
                   </span>
                 )}
                 {item.heldQuality === null || item.heldQuality === undefined ? null : (
-                  <span className="text-xs text-text-muted">
+                  <span className="text-xs text-muted">
                     {t('screens.adminArea.titlePage.itemList.youHaveItAsQuality', {
                       quality: QUALITY_NAMES[item.heldQuality],
                     })}
                   </span>
                 )}
                 {item.format === null || item.format === undefined ? null : (
-                  <span className="text-xs text-text-muted">
+                  <span className="text-xs text-muted">
                     {item.format === 'audiobook' ? t('common.audiobook') : t('common.ebook')}
                   </span>
                 )}
                 {narrationOf(item) === undefined ? null : (
-                  <span className="text-xs text-text-muted">
+                  <span className="text-xs text-muted">
                     {describeNarration(
                       narrationOf(item) ?? { narrators: [], runtimeMinutes: null },
                     )}
@@ -73,7 +73,7 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
                 )}
               </span>
 
-              <Tooltip label={problem ?? ''} isDisabled={problem === null}>
+              <Tooltip label={problem ?? ''} disabled={problem === null}>
                 <span
                   tabIndex={problem === null ? undefined : 0}
                   className="w-32 shrink-0 rounded-full outline-none focus-visible:focus-ring"
@@ -88,10 +88,10 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
                 label={t('screens.adminArea.titlePage.seasonList.followName', {
                   name: item.title,
                 })}
-                isLabelHidden
-                isOn={item.isFollowed}
+                hideLabel
+                checked={item.isFollowed}
                 disabled={isFollowing}
-                onToggle={() => {
+                onCheckedChange={() => {
                   onFollow(item, !item.isFollowed);
                 }}
               />
@@ -99,7 +99,7 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
           );
         })}
       </ul>
-    </PanelCard>
+    </Card>
   );
 };
 

@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { ListRowAnswerContext } from '@ValenceLabs/core/components/ListRow/ListRowAnswerContext';
 import type { ListRowProps } from '@ValenceLabs/core/components/List/List.types';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { listDescriptionStyles } from '@ValenceLabs/core/components/ListRow/listDescriptionStyles';
@@ -50,7 +51,7 @@ const ListRow = ({
           role="group"
           aria-labelledby={named}
         >
-          {children}
+          <ListRowAnswerContext value>{children}</ListRowAnswerContext>
         </div>
       )}
     </div>

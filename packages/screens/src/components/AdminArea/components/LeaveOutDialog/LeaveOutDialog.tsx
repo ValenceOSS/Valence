@@ -1,15 +1,18 @@
 import { useEffect } from 'react';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useQueryClient } from '@tanstack/react-query';
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
 import { leaveOut } from '@ValenceClient/library/leaveOut';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { Form } from '@ValenceUI/Form';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { failureOfThrown } from '@ValenceScreens/admin/failureOf';
 import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
 import { LeaveOutFormSchema } from './LeaveOutFormSchema';
@@ -39,7 +42,7 @@ const LeaveOutDialog = ({ target, onClose }: LeaveOutDialogProps) => {
       return failure;
     }
 
-    notify.worked(t('screens.adminArea.leaveOutDialog.nameIsLeftOut', { name: target.name }));
+    worked(t('screens.adminArea.leaveOutDialog.nameIsLeftOut', { name: target.name }));
     await cache.invalidateQueries({ queryKey: libraryQueries.leftOut(target.libraryId).queryKey });
     onClose();
 
@@ -56,40 +59,60 @@ const LeaveOutDialog = ({ target, onClose }: LeaveOutDialogProps) => {
   }, [target, reset]);
 
   return (
-    <DialogCompanion label={title} isOpen={target !== null} onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={target === null ? '' : pathInLibrary(target.path, target.libraryPath)}
-      />
+    <Dialog
+      label={title}
+      open={target !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {target === null ? '' : pathInLibrary(target.path, target.libraryPath)}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <Form label={title} onSubmit={form.submit} isDialog>
-        <DialogContent className="flex flex-col gap-4">
-          <p className="text-sm leading-relaxed text-text-muted">
-            {target?.isFolder === true
-              ? t('screens.adminArea.leaveOutDialog.scansPassOverThisFolder')
-              : t('screens.adminArea.leaveOutDialog.scansPassOverThisFile')}
-          </p>
+      <Form
+        aria-label={title}
+        onSubmit={form.submit}
+        noValidate
+        className="flex min-h-0 max-w-none flex-1 flex-col"
+      >
+        <DialogContent>
+          <div className="flex flex-col gap-4">
+            <p className="text-sm leading-relaxed text-muted">
+              {target?.isFolder === true
+                ? t('screens.adminArea.leaveOutDialog.scansPassOverThisFolder')
+                : t('screens.adminArea.leaveOutDialog.scansPassOverThisFile')}
+            </p>
 
-          <TextField
-            label={t('common.why')}
-            description={t('screens.adminArea.leaveOutDialog.shownBesideItInThe')}
-            placeholder={t('screens.adminArea.leaveOutDialog.breaksUpAnHourIn')}
-            {...form.text('note')}
-          />
+            <Field
+              label={t('common.why')}
+              description={t('screens.adminArea.leaveOutDialog.shownBesideItInThe')}
+              error={form.text('note').error}
+            >
+              <Input
+                placeholder={t('screens.adminArea.leaveOutDialog.breaksUpAnHourIn')}
+                {...form.text('note')}
+              />
+            </Field>
+          </div>
         </DialogContent>
 
         <DialogFooter
-          note={form.problem}
-          dismiss={{ onChoose: onClose }}
+          note={form.problem ?? undefined}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
             label: t('screens.importWizard.librariesStep.leaveItOut'),
-            isSubmit: true,
-            isLoading: form.isSubmitting,
+            submit: true,
+            loading: form.isSubmitting,
           }}
         />
       </Form>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

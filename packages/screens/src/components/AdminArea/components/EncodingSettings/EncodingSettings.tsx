@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import {
   saveHardwareAccel,
   saveKeepsDownloadsForDays,
@@ -127,16 +128,16 @@ const EncodingSettings = ({ overview, devices }: EncodingSettingsProps) => {
     isOn: boolean,
     onToggle: () => void,
   ) => (
-    <SettingRow title={title} info={about(title, detail)} description={description}>
-      <Switch label={title} isLabelHidden isOn={isOn} onToggle={onToggle} />
-    </SettingRow>
+    <ListRow title={title} info={about(title, detail)} description={description}>
+      <Switch label={title} hideLabel checked={isOn} onCheckedChange={onToggle} />
+    </ListRow>
   );
 
   return (
     <>
-      <PanelCard title={t('screens.adminArea.encodingSettings.hardware')} isFlush>
-        <SettingList isInset>
-          <SettingRow
+      <Card title={t('screens.adminArea.encodingSettings.hardware')} padding="none">
+        <List inset>
+          <ListRow
             title={t('screens.adminArea.settingsPanel.hardwareAcceleration')}
             info={about(
               t('screens.adminArea.settingsPanel.hardwareAcceleration'),
@@ -147,7 +148,7 @@ const EncodingSettings = ({ overview, devices }: EncodingSettingsProps) => {
             <Button
               variant="ghost"
               size="sm"
-              disabled={isTesting}
+              loading={isTesting}
               onClick={() => {
                 setIsTesting(true);
                 setHasTestFailed(false);
@@ -168,7 +169,7 @@ const EncodingSettings = ({ overview, devices }: EncodingSettingsProps) => {
               fallback={t('common.automatic')}
               onSelect={changeAccel}
             />
-          </SettingRow>
+          </ListRow>
 
           <HardwareTestResult report={report} hasFailed={hasTestFailed} />
 
@@ -182,11 +183,11 @@ const EncodingSettings = ({ overview, devices }: EncodingSettingsProps) => {
               });
             }}
           />
-        </SettingList>
-      </PanelCard>
+        </List>
+      </Card>
 
-      <PanelCard title={t('client.admin.groupPermissions.streaming')} isFlush>
-        <SettingList isInset>
+      <Card title={t('client.admin.groupPermissions.streaming')} padding="none">
+        <List inset>
           {switchRow(
             t('screens.adminArea.settingsPanel.shortSegments'),
             t('screens.adminArea.encodingSettings.shortSegmentsAbout'),
@@ -207,7 +208,7 @@ const EncodingSettings = ({ overview, devices }: EncodingSettingsProps) => {
             },
           )}
 
-          <SettingRow
+          <ListRow
             title={t('screens.adminArea.settingsPanel.previewQuality')}
             info={about(
               t('screens.adminArea.settingsPanel.previewQuality'),
@@ -215,21 +216,25 @@ const EncodingSettings = ({ overview, devices }: EncodingSettingsProps) => {
             )}
             description={t('screens.adminArea.encodingSettings.previewQualityDetail')}
           >
-            <SegmentedRow
+            <ToggleGroup
               label={t('screens.adminArea.settingsPanel.previewQuality')}
               size="sm"
-              tone="accent"
-              items={PREVIEW_QUALITY_CHOICES}
               value={quality}
-              onSelect={(id) => {
+              onValueChange={(id) => {
                 const chosen = PreviewQualitySchema.safeParse(id);
 
                 if (chosen.success) {
                   changeQuality(chosen.data);
                 }
               }}
-            />
-          </SettingRow>
+            >
+              {PREVIEW_QUALITY_CHOICES.map((choice) => (
+                <Toggle key={choice.id} value={choice.id}>
+                  {choice.label}
+                </Toggle>
+              ))}
+            </ToggleGroup>
+          </ListRow>
 
           {hasGraphics &&
             switchRow(
@@ -242,7 +247,7 @@ const EncodingSettings = ({ overview, devices }: EncodingSettingsProps) => {
               },
             )}
 
-          <SettingRow
+          <ListRow
             title={t('screens.adminArea.encodingSettings.keepPreparedDownloads')}
             info={about(
               t('screens.adminArea.encodingSettings.keepPreparedDownloads'),
@@ -256,9 +261,9 @@ const EncodingSettings = ({ overview, devices }: EncodingSettingsProps) => {
               options={downloadKeepingChoices}
               onSelect={changeKeepsFor}
             />
-          </SettingRow>
-        </SettingList>
-      </PanelCard>
+          </ListRow>
+        </List>
+      </Card>
     </>
   );
 };

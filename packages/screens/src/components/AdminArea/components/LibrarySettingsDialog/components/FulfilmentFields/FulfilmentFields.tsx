@@ -1,11 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { ARR_APP_NAMES } from '@ValenceScreens/components/AdminArea/ARR_APP_NAMES';
 import { VALENCE } from '@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/readFulfilmentForm';
-import { SelectField } from '@ValenceUI/SelectField';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import type { FulfilmentFieldsProps } from './FulfilmentFields.types';
 import { t } from '@ValenceI18n/t';
 
@@ -28,38 +30,52 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
 
   return (
     <div className="flex flex-col gap-3">
-      <SelectField
-        label={t('screens.adminArea.librarySettingsDialog.whoFulfilsRequests')}
-        value={form.appId}
-        placeholder={nothingChosen}
-        onSelect={(appId) => {
-          onChange({
-            appId,
-            rootFolderPath: '',
-            qualityProfileId: '',
-            metadataProfileId: '',
-          });
-        }}
-        options={[
-          {
-            id: VALENCE,
-            label: t('common.valence'),
-            detail: t('screens.adminArea.librarySettingsDialog.valenceSearchesDownloadsAndFilesIt'),
-          },
-          ...fitting.map((app) => ({
-            id: app.id,
-            label: app.name,
-            detail: t('screens.adminArea.librarySettingsDialog.kindSearchesDownloadsAndImports', {
-              kind: ARR_APP_NAMES[app.kind],
-            }),
-          })),
-        ]}
-      />
+      <Field label={t('screens.adminArea.librarySettingsDialog.whoFulfilsRequests')}>
+        <Select
+          value={form.appId}
+          placeholder={nothingChosen}
+          onValueChange={(id) => {
+            if (id !== null) {
+              ((appId) => {
+                onChange({
+                  appId,
+                  rootFolderPath: '',
+                  qualityProfileId: '',
+                  metadataProfileId: '',
+                });
+              })(id);
+            }
+          }}
+        >
+          {[
+            {
+              id: VALENCE,
+              label: t('common.valence'),
+              detail: t(
+                'screens.adminArea.librarySettingsDialog.valenceSearchesDownloadsAndFilesIt',
+              ),
+            },
+            ...fitting.map((app) => ({
+              id: app.id,
+              label: app.name,
+              detail: t('screens.adminArea.librarySettingsDialog.kindSearchesDownloadsAndImports', {
+                kind: ARR_APP_NAMES[app.kind],
+              }),
+            })),
+          ].map((option) => (
+            <SelectItem key={option.id} value={option.id} detail={option.detail}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </Select>
+      </Field>
 
       {!isHandedOff ? null : choices.isError ? (
-        <CouldNotRead
-          said={t('screens.adminArea.librarySettingsDialog.theAppsFoldersAndProfilesCould')}
-          isTryingAgain={choices.isFetching}
+        <ErrorState
+          tryAgainLabel={t('common.tryAgain')}
+          size="compact"
+          title={t('screens.adminArea.librarySettingsDialog.theAppsFoldersAndProfilesCould')}
+          tryingAgain={choices.isFetching}
           onTryAgain={() => {
             void choices.refetch();
           }}
@@ -71,58 +87,94 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
         />
       ) : (
         <>
-          <SelectField
-            label={t('screens.adminArea.librarySettingsDialog.rootFolder')}
-            value={form.rootFolderPath}
-            placeholder={nothingChosen}
-            onSelect={(rootFolderPath) => {
-              onChange({ rootFolderPath });
-            }}
-            options={choices.data.rootFolders.map((folder) => ({
-              id: folder.path,
-              label: folder.path,
-              ...(folder.isAccessible
-                ? {}
-                : {
-                    detail: t(
-                      'screens.adminArea.librarySettingsDialog.theAppCannotReachThisFolder',
-                    ),
-                  }),
-            }))}
-          />
+          <Field label={t('screens.adminArea.librarySettingsDialog.rootFolder')}>
+            <Select
+              value={form.rootFolderPath}
+              placeholder={nothingChosen}
+              onValueChange={(id) => {
+                if (id !== null) {
+                  ((rootFolderPath) => {
+                    onChange({ rootFolderPath });
+                  })(id);
+                }
+              }}
+            >
+              {choices.data.rootFolders
+                .map((folder) => ({
+                  id: folder.path,
+                  label: folder.path,
+                  ...(folder.isAccessible
+                    ? {}
+                    : {
+                        detail: t(
+                          'screens.adminArea.librarySettingsDialog.theAppCannotReachThisFolder',
+                        ),
+                      }),
+                }))
+                .map((option) => (
+                  <SelectItem key={option.id} value={option.id} detail={option.detail}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+            </Select>
+          </Field>
 
-          <SelectField
-            label={t('screens.adminArea.librarySettingsDialog.qualityProfileInTheApp')}
-            value={form.qualityProfileId}
-            placeholder={nothingChosen}
-            onSelect={(qualityProfileId) => {
-              onChange({ qualityProfileId });
-            }}
-            options={choices.data.qualityProfiles.map((profile) => ({
-              id: profile.id.toString(),
-              label: profile.name,
-            }))}
-          />
+          <Field label={t('screens.adminArea.librarySettingsDialog.qualityProfileInTheApp')}>
+            <Select
+              value={form.qualityProfileId}
+              placeholder={nothingChosen}
+              onValueChange={(id) => {
+                if (id !== null) {
+                  ((qualityProfileId) => {
+                    onChange({ qualityProfileId });
+                  })(id);
+                }
+              }}
+            >
+              {choices.data.qualityProfiles
+                .map((profile) => ({
+                  id: profile.id.toString(),
+                  label: profile.name,
+                }))
+                .map((option) => (
+                  <SelectItem key={option.id} value={option.id}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+            </Select>
+          </Field>
 
           {kind === 'lidarr' ? (
-            <SelectField
-              label={t('screens.adminArea.librarySettingsDialog.metadataProfile')}
-              value={form.metadataProfileId}
-              placeholder={nothingChosen}
-              onSelect={(metadataProfileId) => {
-                onChange({ metadataProfileId });
-              }}
-              options={choices.data.metadataProfiles.map((profile) => ({
-                id: profile.id.toString(),
-                label: profile.name,
-              }))}
-            />
+            <Field label={t('screens.adminArea.librarySettingsDialog.metadataProfile')}>
+              <Select
+                value={form.metadataProfileId}
+                placeholder={nothingChosen}
+                onValueChange={(id) => {
+                  if (id !== null) {
+                    ((metadataProfileId) => {
+                      onChange({ metadataProfileId });
+                    })(id);
+                  }
+                }}
+              >
+                {choices.data.metadataProfiles
+                  .map((profile) => ({
+                    id: profile.id.toString(),
+                    label: profile.name,
+                  }))
+                  .map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+              </Select>
+            </Field>
           ) : null}
 
           <Switch
             label={t('screens.adminArea.librarySettingsDialog.searchAsSoonAsItIsAdded')}
-            isOn={form.searchesOnAdd}
-            onToggle={() => {
+            checked={form.searchesOnAdd}
+            onCheckedChange={() => {
               onChange({ searchesOnAdd: !form.searchesOnAdd });
             }}
           />

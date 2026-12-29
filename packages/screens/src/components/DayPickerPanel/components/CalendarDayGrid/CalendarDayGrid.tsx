@@ -2,8 +2,8 @@ import { motion, useReducedMotionConfig } from 'motion/react';
 import { monthGridOf } from '@ValenceCore/functions/monthGridOf';
 import { nameTheDay } from '@ValenceClient/calendar/nameTheDay';
 import { nameTheWeekday } from '@ValenceClient/calendar/nameTheWeekday';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { calendarDayArrival } from '@ValenceScreens/calendar/calendarDayArrival';
 import type { CalendarDayGridProps } from './CalendarDayGrid.types';
 
@@ -43,7 +43,7 @@ const CalendarDayGrid = ({
         <span
           key={date}
           aria-hidden
-          className="py-1.5 text-center text-[0.65rem] font-semibold uppercase tracking-wider text-text-muted"
+          className="py-1.5 text-center text-[0.65rem] font-semibold uppercase tracking-wider text-muted"
         >
           {nameTheWeekday(date)}
         </span>
@@ -62,10 +62,10 @@ const CalendarDayGrid = ({
             className="flex justify-center"
           >
             <Button
-              variant="bare"
-              size="none"
-              label={nameTheDay(date, today)}
-              aria-pressed={isPicked}
+              variant="plain"
+              size="xs"
+              aria-label={nameTheDay(date, today)}
+              pressed={isPicked}
               onClick={() => {
                 onPick(date);
               }}
@@ -76,7 +76,7 @@ const CalendarDayGrid = ({
                   isPicked ? 'bg-primary font-semibold text-primary-foreground' : '',
                   !isPicked && isToday ? 'font-semibold text-text' : '',
                   !isPicked && !isToday && isThisMonth ? 'text-text' : '',
-                  !isPicked && !isToday && !isThisMonth ? 'text-text-muted opacity-50' : '',
+                  !isPicked && !isToday && !isThisMonth ? 'text-muted opacity-50' : '',
                 )}
               >
                 {Number(date.slice(8, 10))}

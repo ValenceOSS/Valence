@@ -14,7 +14,8 @@ const { search, seasonsOf, choose } = vi.hoisted(() => ({
 vi.mock('@ValenceClient/admin/fetchTitleCandidates', () => ({ fetchTitleCandidates: search }));
 vi.mock('@ValenceClient/admin/fetchCatalogueSeasons', () => ({ fetchCatalogueSeasons: seasonsOf }));
 vi.mock('@ValenceClient/admin/chooseSeasonSource', () => ({ chooseSeasonSource: choose }));
-vi.mock('@ValenceUI/notify', () => ({ notify: { worked: vi.fn(), failed: vi.fn() } }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: vi.fn() }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: vi.fn() }));
 
 /**
  * Opens the dialog on a season of a show called Old Show.

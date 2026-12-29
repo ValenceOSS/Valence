@@ -1,4 +1,4 @@
-import { Callout } from '@ValenceUI/Callout';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
 import { nameOfAccel } from '@ValenceScreens/admin/nameOfAccel';
 import type { HardwareTestReport } from '@ValenceContracts/schemas/HardwareTestReport';
 import type { HardwareTestResultProps } from './HardwareTestResult.types';
@@ -23,29 +23,29 @@ const Outcome = ({ report }: { report: HardwareTestReport }) => {
 
   if (report.accel === 'none') {
     return (
-      <Callout tone="warning" title={t('screens.adminArea.hardwareTest.inSoftware')}>
+      <Alert tone="warning" title={t('screens.adminArea.hardwareTest.inSoftware')}>
         <p>{t('screens.adminArea.hardwareTest.noHardwareEncoder')}</p>
         {softwareSpeed}
-      </Callout>
+      </Alert>
     );
   }
 
   if (!report.encodesOnDevice) {
     return (
-      <Callout
-        tone="danger"
+      <Alert
+        tone="error"
         title={t('screens.adminArea.hardwareTest.fellBack', {
           backend: nameOfAccel(report.accel),
         })}
       >
         {report.reason === null ? null : <p className="font-mono text-xs">{report.reason}</p>}
         {softwareSpeed}
-      </Callout>
+      </Alert>
     );
   }
 
   return (
-    <Callout
+    <Alert
       tone="quiet"
       title={t('screens.adminArea.hardwareTest.isWorking', {
         backend: nameOfAccel(report.accel),
@@ -69,7 +69,7 @@ const Outcome = ({ report }: { report: HardwareTestReport }) => {
           </li>
         )}
       </ul>
-    </Callout>
+    </Alert>
   );
 };
 
@@ -87,7 +87,7 @@ const HardwareTestResult = ({ report, hasFailed }: HardwareTestResultProps) =>
   report === null && !hasFailed ? null : (
     <div className="pb-4" aria-live="polite">
       {report === null ? (
-        <Callout tone="danger" title={t('screens.adminArea.hardwareTest.couldNotTest')} />
+        <Alert tone="error" title={t('screens.adminArea.hardwareTest.couldNotTest')} />
       ) : (
         <Outcome report={report} />
       )}

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { InfoHeading } from '@ValenceUI/InfoHeading';
-import { InfoRow } from '@ValenceUI/InfoRow';
+import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
+import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { describeAudioCodec } from '@ValenceClient/library/describeAudioCodec';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
@@ -26,50 +26,50 @@ const TrackFacts = ({ mediaId }: TrackFactsProps) => {
   return (
     <>
       <section className="flex flex-col">
-        <InfoHeading>{t('screens.adminArea.titlePage.trackTable.track')}</InfoHeading>
-        <InfoRow label={track.artists.length > 1 ? t('common.artists') : t('common.artist')}>
+        <ListHeading>{t('screens.adminArea.titlePage.trackTable.track')}</ListHeading>
+        <ListFact label={track.artists.length > 1 ? t('common.artists') : t('common.artist')}>
           {track.artists.map((artist) => artist.name).join(', ')}
-        </InfoRow>
-        <InfoRow label={t('common.album')}>{track.album.title}</InfoRow>
+        </ListFact>
+        <ListFact label={t('common.album')}>{track.album.title}</ListFact>
         {track.trackNumber === null ? null : (
-          <InfoRow label={t('screens.adminArea.titlePage.trackTable.track')}>
+          <ListFact label={t('screens.adminArea.titlePage.trackTable.track')}>
             {track.discNumber === null || track.discNumber <= 1
               ? track.trackNumber.toString()
               : t('screens.adminArea.fileStreams.discAndTrack', {
                   disc: track.discNumber.toString(),
                   track: track.trackNumber.toString(),
                 })}
-          </InfoRow>
+          </ListFact>
         )}
-        <InfoRow label={t('screens.adminArea.titlePage.trackTable.length')}>
+        <ListFact label={t('screens.adminArea.titlePage.trackTable.length')}>
           {formatDuration(track.durationSeconds)}
-        </InfoRow>
+        </ListFact>
       </section>
 
       <section className="flex flex-col">
-        <InfoHeading>{t('common.audio')}</InfoHeading>
-        <InfoRow label={t('screens.reencodeDialog.codec')}>
+        <ListHeading>{t('common.audio')}</ListHeading>
+        <ListFact label={t('screens.reencodeDialog.codec')}>
           {[
             describeAudioCodec(track.codec.toLowerCase()),
             track.isLossless ? t('common.lossless') : null,
           ]
             .filter((part) => part !== null)
             .join(' · ')}
-        </InfoRow>
+        </ListFact>
         {track.bitDepth === null ? null : (
-          <InfoRow label={t('screens.adminArea.fileStreams.bitDepth')}>
+          <ListFact label={t('screens.adminArea.fileStreams.bitDepth')}>
             {t('screens.adminArea.fileStreams.bits', { bits: track.bitDepth.toString() })}
-          </InfoRow>
+          </ListFact>
         )}
         {track.sampleRate === null ? null : (
-          <InfoRow label={t('screens.adminArea.fileStreams.sampleRate')}>
+          <ListFact label={t('screens.adminArea.fileStreams.sampleRate')}>
             {t('screens.adminArea.fileStreams.kilohertz', {
               rate: Number((track.sampleRate / 1000).toFixed(1)).toString(),
             })}
-          </InfoRow>
+          </ListFact>
         )}
         {track.bitrateKbps === null ? null : (
-          <InfoRow label={t('common.bitrate')}>{bitrateOf(track.bitrateKbps)}</InfoRow>
+          <ListFact label={t('common.bitrate')}>{bitrateOf(track.bitrateKbps)}</ListFact>
         )}
       </section>
     </>

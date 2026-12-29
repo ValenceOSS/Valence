@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Slider } from '@ValenceUI/Slider';
-import { useHeldWhileClosing } from '@ValenceUI/Dialog.useHeldWhileClosing';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
+import { useHeldWhileClosing } from '@ValenceLabs/core/components/Dialog/useHeldWhileClosing';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { frameAt } from './frameAt';
@@ -84,18 +86,22 @@ const ReencodeReview = ({
   return (
     <Dialog
       label={t('screens.reencodeReview.reviewAReEncode')}
-      isOpen={requested !== null}
-      onClose={onClose}
+      open={requested !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       size="stage"
     >
-      <DialogTitle
-        title={
-          reencode.seriesTitle === null
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>
+          {reencode.seriesTitle === null
             ? reencode.title
-            : `${reencode.seriesTitle} — ${reencode.title}`
-        }
-        detail={t('screens.reencodeReview.bothFilesAreStillHereNothing')}
-      />
+            : `${reencode.seriesTitle} — ${reencode.title}`}
+        </DialogTitle>
+        <DialogSubtitle>{t('screens.reencodeReview.bothFilesAreStillHereNothing')}</DialogSubtitle>
+      </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-4">
@@ -106,9 +112,9 @@ const ReencodeReview = ({
                 alt={t('screens.reencodeReview.theOriginalAtAtSeconds', {
                   atSeconds: formatDuration(atSeconds),
                 })}
-                className="w-full rounded-lg border border-line bg-shade/40"
+                className="w-full rounded-lg border border-line bg-void/40"
               />
-              <figcaption className="font-body text-xs text-text-muted">
+              <figcaption className="font-body text-xs text-muted">
                 {t('screens.reencodeReview.theOriginalOriginalSizeBytes', {
                   originalSizeBytes: formatBytes(reencode.originalSizeBytes),
                 })}
@@ -121,9 +127,9 @@ const ReencodeReview = ({
                 alt={t('screens.reencodeReview.theNewEncodeAtAtSeconds', {
                   atSeconds: formatDuration(atSeconds),
                 })}
-                className="w-full rounded-lg border border-line bg-shade/40"
+                className="w-full rounded-lg border border-line bg-void/40"
               />
-              <figcaption className="font-body text-xs text-text-muted">
+              <figcaption className="font-body text-xs text-muted">
                 {reencode.producedBytes === null
                   ? t('screens.reencodeReview.theNewEncodeSizeUnknown')
                   : t('screens.reencodeReview.theNewEncodeSize', {
@@ -136,22 +142,22 @@ const ReencodeReview = ({
           </div>
 
           <Slider
-            label={t('screens.reencodeReview.whereInTheFilmToLook')}
+            aria-label={t('screens.reencodeReview.whereInTheFilmToLook')}
             max={Math.max(1, Math.floor(reencode.durationSeconds))}
             value={atSeconds}
             valueLabel={(seconds) => formatDuration(seconds)}
             onValueChange={setAtSeconds}
           />
 
-          <p className="font-body text-xs text-text-muted">
+          <p className="font-body text-xs text-muted">
             {t('screens.reencodeReview.atSecondsPickASceneWithMotion', {
               atSeconds: formatDuration(atSeconds),
             })}
           </p>
 
-          <Callout title={t('screens.reencodeReview.whatAStillCannotTellYou')}>
+          <Alert title={t('screens.reencodeReview.whatAStillCannotTellYou')}>
             {t('screens.reencodeReview.compressionThatOnlyShowsWhileThings')}
-          </Callout>
+          </Alert>
         </div>
       </DialogContent>
 
@@ -161,7 +167,7 @@ const ReencodeReview = ({
             freed === null
               ? t('common.confirm')
               : t('screens.reencodeReview.confirmAndFreeFreed', { freed: formatBytes(freed) }),
-          isDisabled: isDeciding,
+          disabled: isDeciding,
           onChoose: () => {
             setIsConfirming(true);
           },
@@ -180,7 +186,7 @@ const ReencodeReview = ({
 
         <Button
           variant="secondary"
-          isLoading={isDeciding}
+          loading={isDeciding}
           onClick={() => {
             void decide(false);
           }}
@@ -189,10 +195,16 @@ const ReencodeReview = ({
         </Button>
       </DialogFooter>
 
-      <ConfirmDialog
-        isOpen={isConfirming}
-        isDestructive
-        isBusy={isDeciding}
+      <AlertDialog
+        open={isConfirming}
+        onOpenChange={(open) => {
+          if (!open) {
+            setIsConfirming(false);
+          }
+        }}
+        destructive
+        busy={isDeciding}
+        dismissLabel={t('common.cancel')}
         title={t('screens.reencodeReview.disposeOfTheOriginal')}
         detail={t('screens.reencodeReview.theOriginalFileIsDeletedWhat')}
         confirmLabel={
@@ -200,9 +212,6 @@ const ReencodeReview = ({
             ? t('screens.reencodeReview.disposeOfIt')
             : t('screens.reencodeReview.disposeOfItAndFreeFreed', { freed: formatBytes(freed) })
         }
-        onClose={() => {
-          setIsConfirming(false);
-        }}
         onConfirm={() => {
           void decide(true);
         }}

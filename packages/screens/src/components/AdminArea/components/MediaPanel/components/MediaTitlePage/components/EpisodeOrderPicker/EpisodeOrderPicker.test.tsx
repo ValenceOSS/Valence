@@ -21,8 +21,8 @@ describe('EpisodeOrderPicker', () => {
 
     render(<EpisodeOrderPicker mediaId="file" onChanged={onChanged} />, { wrapper: CacheScope });
 
-    await user.click(await screen.findByRole('button', { name: /Episode order/u }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'DVD Order' }));
+    await user.click(await screen.findByRole('combobox', { name: /Episode order/u }));
+    await user.click(await screen.findByRole('option', { name: 'DVD Order' }));
 
     expect(await screen.findByText('Number the episodes by DVD Order?')).toBeInTheDocument();
 

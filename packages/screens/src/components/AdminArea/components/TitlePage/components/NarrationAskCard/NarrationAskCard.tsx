@@ -1,4 +1,4 @@
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { describeNarration } from '@ValenceClient/requests/describeNarration';
 import type { NarrationAskCardProps } from './NarrationAskCard.types';
 import { t } from '@ValenceI18n/t';
@@ -16,7 +16,7 @@ import { t } from '@ValenceI18n/t';
 const NarrationAskCard = ({ title, narrations, isBusy, onDecide }: NarrationAskCardProps) => (
   <section
     aria-label={t('screens.adminArea.titlePage.narrationAskCard.aNarrationToChoose')}
-    className="flex flex-col gap-3 rounded-2xl border border-[var(--surface-line)] bg-surface-raised p-5"
+    className="flex flex-col gap-3 rounded-2xl border border-line bg-surface-raised p-5"
   >
     <p className="text-sm text-text">
       {t('screens.adminArea.titlePage.narrationAskCard.whichNarrationOfTitle', { title })}

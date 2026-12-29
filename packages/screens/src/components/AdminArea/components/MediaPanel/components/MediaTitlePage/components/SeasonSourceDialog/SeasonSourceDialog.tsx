@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowUTurnLeft as ArrowUTurnLeftIcon,
@@ -9,17 +11,17 @@ import { chooseSeasonSource } from '@ValenceClient/admin/chooseSeasonSource';
 import { fetchTitleCandidates } from '@ValenceClient/admin/fetchTitleCandidates';
 import { scoreOfMatch } from '@ValenceClient/admin/scoreOfMatch';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { Button } from '@ValenceUI/Button';
-import { ChoiceList } from '@ValenceUI/ChoiceList';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
+import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { CatalogueMatchList } from '@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList';
 import { nameOfCatalogueShow } from '@ValenceScreens/admin/nameOfCatalogueShow';
 import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
@@ -98,7 +100,7 @@ const SeasonSourceDialog = ({
     setIsShowingMore(false);
 
     if ('problem' in answer) {
-      notify.failed(answer.problem);
+      failed(answer.problem);
 
       return;
     }
@@ -143,13 +145,13 @@ const SeasonSourceDialog = ({
     setIsBusy(false);
 
     if (answer.kind === 'refused') {
-      notify.failed(answer.reason);
+      failed(answer.reason);
 
       return;
     }
 
     void cache.invalidateQueries({ queryKey: adminQueries.seasonSource(mediaId).queryKey });
-    notify.worked(t('screens.adminArea.seasonSourceDialog.readingTheSeasonAgain'));
+    worked(t('screens.adminArea.seasonSourceDialog.readingTheSeasonAgain'));
     onChanged(answer.jobId);
     onClose();
   };
@@ -157,122 +159,142 @@ const SeasonSourceDialog = ({
   return (
     <Dialog
       label={t('screens.adminArea.seasonSourceDialog.fixSeasonMatch')}
-      isOpen={isOpen}
-      onClose={onClose}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        size="compact"
-        title={t('screens.adminArea.seasonSourceDialog.fixSeasonMatch')}
-      />
-      <DialogContent className="flex flex-col gap-4">
-        {chosen === null ? (
-          <>
-            <p className="font-body text-sm text-text-muted">
-              {current === null
-                ? t('screens.adminArea.seasonSourceDialog.takesThisSeasonsEpisodes')
-                : t('screens.adminArea.seasonSourceDialog.thisSeasonsEpisodesComeFrom', {
-                    show: nameOfCatalogueShow(current),
-                    season: current.externalSeason.toString(),
-                  })}
-            </p>
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.adminArea.seasonSourceDialog.fixSeasonMatch')}</DialogTitle>
+      </DialogHeader>
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          {chosen === null ? (
+            <>
+              <p className="font-body text-sm text-muted">
+                {current === null
+                  ? t('screens.adminArea.seasonSourceDialog.takesThisSeasonsEpisodes')
+                  : t('screens.adminArea.seasonSourceDialog.thisSeasonsEpisodesComeFrom', {
+                      show: nameOfCatalogueShow(current),
+                      season: current.externalSeason.toString(),
+                    })}
+              </p>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
 
-                if (query.trim() !== '') {
-                  void look(query);
-                }
+                  if (query.trim() !== '') {
+                    void look(query);
+                  }
+                }}
+              >
+                <div className="flex items-center gap-2">
+                  <Input
+                    icon={SearchIcon}
+                    type="search"
+                    aria-label={t('screens.adminArea.matchPicker.searchForASeries')}
+                    value={query}
+                    onValueChange={setQuery}
+                    autoFocus
+                    className="min-w-0 flex-1"
+                  />
+                  <Button
+                    type="submit"
+                    variant="secondary"
+                    icon={SearchIcon}
+                    disabled={query.trim() === ''}
+                    loading={isSearching}
+                  >
+                    {t('common.search')}
+                  </Button>
+                </div>
+              </form>
+              {isSearching ? (
+                <Spinner size="sm" label={t('common.askingTheCatalogue')} />
+              ) : found === null ? null : 'problem' in found ? (
+                <p role="alert" className="font-body text-sm text-muted">
+                  {found.problem}
+                </p>
+              ) : offered.length === 0 && !found.hasMore ? (
+                <p className="font-body text-sm text-muted">
+                  {t('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', {
+                    query: found.query,
+                  })}
+                </p>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  <CatalogueMatchList
+                    matches={offered}
+                    onChoose={(match) => {
+                      setChosen(match);
+                      setSeason(null);
+                    }}
+                    scoreOf={(match) => scoreOfMatch({ title: showName, year: null }, match)}
+                  />
+                  {found.hasMore ? (
+                    <div className="flex justify-end">
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        loading={isShowingMore}
+                        onClick={() => {
+                          void lookFurther();
+                        }}
+                      >
+                        {t('common.showMore')}
+                      </Button>
+                    </div>
+                  ) : null}
+                </div>
+              )}
+            </>
+          ) : seasons.isPending ? (
+            <Spinner center="area" size="sm" label={t('common.askingTheCatalogue')} />
+          ) : seasons.isError ? (
+            <ErrorState
+              tryAgainLabel={t('common.tryAgain')}
+              size="compact"
+              title={t('error.common.theCatalogueDoesNotKnowThat')}
+              {...(seasons.error.message ? { detail: seasons.error.message } : {})}
+              onTryAgain={() => {
+                void seasons.refetch();
+              }}
+              tryingAgain={seasons.isFetching}
+            />
+          ) : seasons.data.seasons.length === 0 ? (
+            <p className="font-body text-sm text-muted">
+              {t('screens.adminArea.seasonSourceDialog.thatShowHasNoSeasons', {
+                show: nameOfCatalogueShow(chosen),
+              })}
+            </p>
+          ) : (
+            <RadioGroup
+              label={t('screens.adminArea.seasonSourceDialog.seasonOfShow', {
+                show: nameOfCatalogueShow(chosen),
+              })}
+              look="rows"
+              value={season === null ? null : season.toString()}
+              onValueChange={(id) => {
+                setSeason(Number.parseInt(id, 10));
               }}
             >
-              <ScopedField
-                label={t('screens.adminArea.matchPicker.searchForASeries')}
-                isLabelHidden
-                value={query}
-                onValueChange={setQuery}
-                hasFocusOnMount
-                submit={{
-                  label: t('common.search'),
-                  icon: SearchIcon,
-                  isDisabled: query.trim() === '',
-                  isBusy: isSearching,
-                }}
-              />
-            </form>
-            {isSearching ? (
-              <Spinner size="sm" label={t('common.askingTheCatalogue')} />
-            ) : found === null ? null : 'problem' in found ? (
-              <p role="alert" className="font-body text-sm text-text-muted">
-                {found.problem}
-              </p>
-            ) : offered.length === 0 && !found.hasMore ? (
-              <p className="font-body text-sm text-text-muted">
-                {t('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', {
-                  query: found.query,
-                })}
-              </p>
-            ) : (
-              <div className="flex flex-col gap-3">
-                <CatalogueMatchList
-                  matches={offered}
-                  onChoose={(match) => {
-                    setChosen(match);
-                    setSeason(null);
-                  }}
-                  scoreOf={(match) => scoreOfMatch({ title: showName, year: null }, match)}
+              {seasons.data.seasons.map((one) => (
+                <Radio
+                  key={one.seasonNumber}
+                  value={one.seasonNumber.toString()}
+                  label={
+                    one.name ??
+                    t('common.seasonSeasonNumber', { seasonNumber: one.seasonNumber.toString() })
+                  }
+                  description={t('common.count.episodes', { count: one.episodeCount })}
+                  {...(one.airDate === null ? {} : { aside: one.airDate.slice(0, 4) })}
                 />
-                {found.hasMore ? (
-                  <div className="flex justify-end">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      isLoading={isShowingMore}
-                      onClick={() => {
-                        void lookFurther();
-                      }}
-                    >
-                      {t('common.showMore')}
-                    </Button>
-                  </div>
-                ) : null}
-              </div>
-            )}
-          </>
-        ) : seasons.isPending ? (
-          <Spinner isCentered size="sm" label={t('common.askingTheCatalogue')} />
-        ) : seasons.isError ? (
-          <CouldNotRead
-            said={t('error.common.theCatalogueDoesNotKnowThat')}
-            why={seasons.error.message}
-            onTryAgain={() => {
-              void seasons.refetch();
-            }}
-            isTryingAgain={seasons.isFetching}
-          />
-        ) : seasons.data.seasons.length === 0 ? (
-          <p className="font-body text-sm text-text-muted">
-            {t('screens.adminArea.seasonSourceDialog.thatShowHasNoSeasons', {
-              show: nameOfCatalogueShow(chosen),
-            })}
-          </p>
-        ) : (
-          <ChoiceList
-            label={t('screens.adminArea.seasonSourceDialog.seasonOfShow', {
-              show: nameOfCatalogueShow(chosen),
-            })}
-            choices={seasons.data.seasons.map((one) => ({
-              id: one.seasonNumber.toString(),
-              title:
-                one.name ??
-                t('common.seasonSeasonNumber', { seasonNumber: one.seasonNumber.toString() }),
-              detail: t('common.count.episodes', { count: one.episodeCount }),
-              ...(one.airDate === null ? {} : { note: one.airDate.slice(0, 4) }),
-            }))}
-            value={season === null ? null : season.toString()}
-            onChoose={(id) => {
-              setSeason(Number.parseInt(id, 10));
-            }}
-          />
-        )}
+              ))}
+            </RadioGroup>
+          )}
+        </div>
       </DialogContent>
       <DialogFooter
         lead={
@@ -283,32 +305,32 @@ const SeasonSourceDialog = ({
               onClick={() => {
                 setChosen(null);
               }}
+              icon={ChevronLeftIcon}
             >
-              <Icon of={ChevronLeftIcon} size={15} />
               {t('common.back')}
             </Button>
           ) : current === null ? undefined : (
             <Button
               variant="ghost"
               size="sm"
-              isLoading={isBusy}
+              loading={isBusy}
               onClick={() => {
                 void send(null);
               }}
+              icon={ArrowUTurnLeftIcon}
             >
-              <Icon of={ArrowUTurnLeftIcon} size={15} />
               {t('screens.adminArea.seasonSourceDialog.useTheShowsOwnSeason')}
             </Button>
           )
         }
-        dismiss={{ onChoose: onClose, label: t('common.cancel') }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={
           chosen === null
             ? undefined
             : {
                 label: t('screens.adminArea.fixMatchDialog.apply'),
-                isDisabled: season === null,
-                isLoading: isBusy,
+                disabled: season === null,
+                loading: isBusy,
                 onChoose: () => {
                   if (season !== null) {
                     void send({ externalId: chosen.externalId, externalSeason: season });

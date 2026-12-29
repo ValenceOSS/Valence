@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
 import { t } from '@ValenceI18n/t';
@@ -59,53 +61,49 @@ const XtreamUserAgentField = ({ initial, onChange }: XtreamUserAgentFieldProps) 
 
   return (
     <>
-      <SelectField
+      <Field
         label={t('screens.adminArea.xtreamUserAgentField.userAgent')}
         description={t(
           'screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn',
         )}
-        options={[
-          {
-            id: 'valence',
-            label: t('common.valence'),
-            ...(ourVersion === null ? {} : { detail: valenceUserAgent(ourVersion) }),
-          },
-          {
-            id: 'vlc',
-            label: t('screens.adminArea.xtreamUserAgentField.vlc'),
-            detail: XTREAM_USER_AGENTS.vlc,
-          },
-          {
-            id: 'chrome',
-            label: t('common.chrome'),
-            detail: (
-              <span className="block max-w-60 truncate" title={XTREAM_USER_AGENTS.chrome}>
-                {XTREAM_USER_AGENTS.chrome}
-              </span>
-            ),
-          },
-          { id: 'custom', label: t('screens.adminArea.addLibraryDialog.custom') },
-        ]}
-        value={choice}
-        showsDetail
-        onSelect={(next) => {
-          const chosen: UserAgentChoice =
-            next === 'vlc' || next === 'chrome' || next === 'custom' ? next : 'valence';
+      >
+        <Select
+          value={choice}
+          showDetail
+          onValueChange={(next) => {
+            const chosen: UserAgentChoice =
+              next === 'vlc' || next === 'chrome' || next === 'custom' ? next : 'valence';
 
-          setChoice(chosen);
-          onChange(userAgentOf(chosen, typed));
-        }}
-      />
-      {choice === 'custom' ? (
-        <TextField
-          label={t('screens.adminArea.xtreamUserAgentField.userAgentToSend')}
-          value={typed}
-          onValueChange={(value) => {
-            setTyped(value);
-            onChange(userAgentOf('custom', value));
+            setChoice(chosen);
+            onChange(userAgentOf(chosen, typed));
           }}
-          autoComplete="off"
-        />
+        >
+          <SelectItem
+            value="valence"
+            detail={ourVersion === null ? undefined : valenceUserAgent(ourVersion)}
+          >
+            {t('common.valence')}
+          </SelectItem>
+          <SelectItem value="vlc" detail={XTREAM_USER_AGENTS.vlc}>
+            {t('screens.adminArea.xtreamUserAgentField.vlc')}
+          </SelectItem>
+          <SelectItem value="chrome" detail={XTREAM_USER_AGENTS.chrome}>
+            {t('common.chrome')}
+          </SelectItem>
+          <SelectItem value="custom">{t('screens.adminArea.addLibraryDialog.custom')}</SelectItem>
+        </Select>
+      </Field>
+      {choice === 'custom' ? (
+        <Field label={t('screens.adminArea.xtreamUserAgentField.userAgentToSend')}>
+          <Input
+            value={typed}
+            onValueChange={(value) => {
+              setTyped(value);
+              onChange(userAgentOf('custom', value));
+            }}
+            autoComplete="off"
+          />
+        </Field>
       ) : null}
     </>
   );

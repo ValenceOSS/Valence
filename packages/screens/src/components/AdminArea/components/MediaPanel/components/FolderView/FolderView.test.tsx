@@ -24,10 +24,10 @@ vi.mock('@ValenceClient/admin/changeLibraryFile', () => ({
   changeLibraryFile: changeLibraryFileMock,
 }));
 vi.mock('@ValenceClient/admin/createFolder', () => ({ createFolder: createFolderMock }));
+vi.mock('@ValenceLabs/core/functions/hasFinePointer', () => ({ hasFinePointer: () => true }));
 
 const notifyMock = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify: notifyMock }));
 vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notifyMock.failed }));
 vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notifyMock.worked }));
 
@@ -137,14 +137,38 @@ const draw = (mayDelete = true, openAt: string | null = null) => {
 };
 
 /**
- * Opens the Films library from the list of libraries.
+ * The line a file or folder is drawn as.
  *
- * @param actor - Who is pressing.
+ * @param path - Where it is.
+ * @returns Its line, once it shows.
  */
-const openFilms = async (actor: ReturnType<typeof userEvent.setup>) => {
-  await actor.click(await screen.findByRole('button', { name: 'Films' }));
-  await screen.findByRole('cell', { name: /^Arrival\.mkv/ });
+const findEntry = (path: string) =>
+  waitFor(() => {
+    const found = document.querySelector<HTMLElement>(`[data-entry="${path}"]`);
+
+    if (found === null) {
+      throw new Error(`No entry for ${path}`);
+    }
+
+    return found;
+  });
+
+/**
+ * Waits for the Films library, which the view opens on, to be read.
+ *
+ * @param _actor - Who is pressing.
+ */
+const openFilms = async (_actor: ReturnType<typeof userEvent.setup>) => {
+  await findEntry('/media/films/Arrival.mkv');
 };
+
+/**
+ * The dialog that asks before something is deleted.
+ *
+ * @returns Its Delete button, once it shows.
+ */
+const confirmDelete = async () =>
+  within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Delete' });
 
 describe('FolderView', () => {
   it('offers to leave a folder out of its library, saying it takes everything in it', async () => {
@@ -154,7 +178,7 @@ describe('FolderView', () => {
     await openFilms(actor);
 
     await actor.click(screen.getByRole('button', { name: 'Actions for Arrival (2016)' }));
-    await actor.click(screen.getByRole('menuitem', { name: 'Exclude from library' }));
+    await actor.click(await screen.findByRole('menuitem', { name: 'Exclude from library' }));
 
     expect(await screen.findByText('Exclude Arrival (2016)?')).toBeInTheDocument();
     expect(screen.getByText(/this folder and everything in it/)).toBeInTheDocument();
@@ -168,34 +192,37 @@ describe('FolderView', () => {
 
     await actor.click(screen.getByRole('button', { name: 'Actions for Arrival.mkv' }));
 
-    expect(screen.getByRole('menuitem', { name: 'Exclude from library' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('menuitem', { name: 'Exclude from library' }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('menuitem', { name: /Delete/ })).toBeNull();
   });
 
-  it('starts at the libraries, with nothing to do to them but open them', async () => {
+  it('opens on the first library, named by the menu that changes library', async () => {
     draw();
 
-    expect(await screen.findByRole('cell', { name: /^Films$/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Actions for/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /New folder/ })).not.toBeInTheDocument();
+    expect(await findEntry('/media/films/Arrival.mkv')).toBeInTheDocument();
+    expect(fetchLibraryFolderMock).not.toHaveBeenCalledWith(null);
+    expect(screen.getByRole('button', { name: 'Libraries' })).toHaveTextContent('Films');
+    expect(screen.getByRole('button', { name: /New folder/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Upload here/ })).toBeInTheDocument();
   });
 
-  it('opens a library, walks back along the trail, and says which files Valence knows', async () => {
+  it('opens a folder inside, names it on the trail, and steps back out', async () => {
     const actor = userEvent.setup({ delay: null });
 
     draw();
     await openFilms(actor);
+    await actor.dblClick(await findEntry('/media/films/Arrival (2016)'));
+    await findEntry('/media/films/Arrival (2016)/Inside.mkv');
 
-    const trail = screen.getByRole('navigation', { name: 'Current folder' });
+    const trail = screen.getByRole('navigation', { name: 'Files' });
 
-    expect(within(trail).getByRole('button', { name: 'Films' })).toBeInTheDocument();
-    expect(screen.queryByText('Not in library')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /New folder/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Upload here/ })).toBeInTheDocument();
+    expect(within(trail).getByText('Arrival (2016)')).toBeInTheDocument();
 
-    await actor.click(within(trail).getByRole('button', { name: 'Libraries' }));
+    await actor.click(screen.getByRole('button', { name: 'Back' }));
 
-    expect(await screen.findByRole('cell', { name: /^Films$/ })).toBeInTheDocument();
+    expect(await findEntry('/media/films/Arrival.mkv')).toBeInTheDocument();
   });
 
   it('keeps how a folder was sorted when it is left for a folder inside and come back to', async () => {
@@ -216,30 +243,23 @@ describe('FolderView', () => {
       ),
     );
     const filesInOrder = () =>
-      screen
-        .getAllByRole('cell', { name: /\.mkv/ })
-        .map((cell) => cell.textContent ?? '')
-        .filter((text) => text.startsWith('Choose '))
-        .map((text) => text.slice('Choose '.length));
+      [...document.querySelectorAll('[data-entry]')]
+        .map((line) => line.getAttribute('data-entry') ?? '')
+        .filter((path) => path.endsWith('.mkv'))
+        .map((path) => path.slice(path.lastIndexOf('/') + 1));
 
     draw();
     await openFilms(actor);
 
-    const sortByName = () =>
-      within(screen.getByRole('columnheader', { name: /Name/ })).getByRole('button');
-
-    await actor.click(sortByName());
-    await actor.click(sortByName());
+    await actor.click(screen.getByRole('button', { name: /^Name/ }));
 
     expect(filesInOrder()).toEqual(['Blade Runner.mkv', 'Arrival.mkv']);
 
-    await actor.click(screen.getByRole('button', { name: 'Arrival (2016)' }));
-    await screen.findByRole('cell', { name: /^Inside\.mkv/ });
+    await actor.dblClick(await findEntry('/media/films/Arrival (2016)'));
+    await findEntry('/media/films/Arrival (2016)/Inside.mkv');
 
-    const trail = screen.getByRole('navigation', { name: 'Current folder' });
-
-    await actor.click(within(trail).getByRole('button', { name: 'Films' }));
-    await screen.findByRole('cell', { name: /^Arrival\.mkv/ });
+    await actor.click(screen.getByRole('button', { name: 'Back' }));
+    await findEntry('/media/films/Arrival.mkv');
 
     expect(filesInOrder()).toEqual(['Blade Runner.mkv', 'Arrival.mkv']);
   });
@@ -247,7 +267,7 @@ describe('FolderView', () => {
   it('opens a folder it is handed, such as a library’s from the Libraries page', async () => {
     draw(true, '/media/films');
 
-    expect(await screen.findByRole('cell', { name: /^Arrival\.mkv/ })).toBeInTheDocument();
+    expect(await findEntry('/media/films/Arrival.mkv')).toBeInTheDocument();
     expect(fetchLibraryFolderMock).toHaveBeenCalledWith('/media/films');
   });
 
@@ -286,7 +306,7 @@ describe('FolderView', () => {
 
     expect(changeLibraryFileMock).not.toHaveBeenCalled();
 
-    await actor.click(await screen.findByRole('button', { name: 'Delete' }));
+    await actor.click(await confirmDelete());
 
     await waitFor(() => {
       expect(changeLibraryFileMock).toHaveBeenCalledWith('/media/films/Arrival.mkv', {
@@ -303,9 +323,12 @@ describe('FolderView', () => {
 
     const reads = fetchLibraryFolderMock.mock.calls.length;
 
-    await actor.click(screen.getByRole('checkbox', { name: 'Choose everything here' }));
-    await actor.click(screen.getByRole('button', { name: 'Delete…' }));
-    await actor.click(await screen.findByRole('button', { name: 'Delete' }));
+    await actor.click(await findEntry('/media/films/Arrival (2016)'));
+    await actor.keyboard('{Shift>}');
+    await actor.click(await findEntry('/media/films/Arrival.mkv'));
+    await actor.keyboard('{/Shift}');
+    await actor.click(screen.getByRole('button', { name: 'Delete' }));
+    await actor.click(await confirmDelete());
 
     await waitFor(() => {
       expect(notifyMock.worked).toHaveBeenCalledWith('Deleted 2 items.');
@@ -325,9 +348,12 @@ describe('FolderView', () => {
 
     draw();
     await openFilms(actor);
-    await actor.click(screen.getByRole('checkbox', { name: 'Choose everything here' }));
-    await actor.click(screen.getByRole('button', { name: 'Delete…' }));
-    await actor.click(await screen.findByRole('button', { name: 'Delete' }));
+    await actor.click(await findEntry('/media/films/Arrival (2016)'));
+    await actor.keyboard('{Shift>}');
+    await actor.click(await findEntry('/media/films/Arrival.mkv'));
+    await actor.keyboard('{/Shift}');
+    await actor.click(screen.getByRole('button', { name: 'Delete' }));
+    await actor.click(await confirmDelete());
 
     await waitFor(() => {
       expect(notifyMock.failed).toHaveBeenCalledTimes(1);
@@ -338,7 +364,7 @@ describe('FolderView', () => {
     );
 
     changeLibraryFileMock.mockClear();
-    await actor.click(await screen.findByRole('button', { name: 'Delete' }));
+    await actor.click(await confirmDelete());
 
     await waitFor(() => {
       expect(changeLibraryFileMock).toHaveBeenCalledTimes(1);
@@ -375,13 +401,13 @@ describe('FolderView', () => {
     });
     draw();
     await openFilms(actor);
-    await actor.type(screen.getByLabelText('Search files and folders'), 'arr');
+    await actor.type(screen.getByRole('searchbox', { name: 'Search this folder' }), 'arr');
 
-    expect(await screen.findByText('/media/films/Arrival (2016)/Arrival.mkv')).toBeInTheDocument();
+    expect(await screen.findByText('Films/Arrival (2016)/Arrival.mkv')).toBeInTheDocument();
     expect(searchLibraryFilesMock).toHaveBeenLastCalledWith('arr', '/media/films');
   });
 
-  it('names the title a file belongs to, opens it, and badges where each file stands', async () => {
+  it('names the title a file belongs to, opens it, and says why a file was left out', async () => {
     const user = userEvent.setup({ delay: null });
 
     fetchLibraryFolderMock.mockImplementation(() =>
@@ -407,17 +433,14 @@ describe('FolderView', () => {
 
     const { onOpenTitle } = draw(true, '/media/films');
 
-    expect(await screen.findByText('In the library')).toBeInTheDocument();
-    expect(screen.getByText('Unreadable')).toBeInTheDocument();
-    expect(screen.getByText('With its video')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Open Arrival' }));
+    await user.click(await screen.findByRole('button', { name: 'Open Arrival' }));
 
     expect(onOpenTitle).toHaveBeenCalledWith('m1');
 
-    await user.click(screen.getByText('Broken.mkv'));
+    await user.click(await findEntry('/media/films/Broken.mkv'));
 
-    expect(await screen.findByText('No video stream')).toBeInTheDocument();
+    expect(await screen.findByText('Unreadable')).toBeInTheDocument();
+    expect(screen.getByText('No video stream')).toBeInTheDocument();
     expect(screen.getByText('Why it isn’t in the library')).toBeInTheDocument();
   });
 
@@ -459,9 +482,9 @@ describe('FolderView', () => {
 
     expect(await screen.findByText('Arrival (2016)')).toBeInTheDocument();
     expect(fetchLibraryFolderMock).toHaveBeenCalledWith('/media/films');
-    expect(screen.getByRole('button', { name: 'Parent folder' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
     expect(screen.queryByRole('button', { name: 'Libraries' })).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Search files and folders')).not.toBeInTheDocument();
+    expect(screen.queryByRole('searchbox', { name: 'Search this folder' })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

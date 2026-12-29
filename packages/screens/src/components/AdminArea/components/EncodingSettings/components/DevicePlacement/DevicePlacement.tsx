@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { orderDevices } from '@ValenceContracts/functions/orderDevices';
 import { WhenDevicesFullSchema } from '@ValenceContracts/schemas/DevicePlacement';
 import type { HardwareDeviceSetting } from '@ValenceContracts/schemas/DevicePlacement';
@@ -47,7 +46,7 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
 
   if (devices.length === 1) {
     return (
-      <SettingRow
+      <ListRow
         title={t('screens.adminArea.graphicsDevices')}
         description={t('screens.adminArea.devicePlacement.onlyOneFound')}
       />
@@ -85,15 +84,15 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
 
   return (
     <>
-      <SettingRow
+      <ListRow
         title={t('screens.adminArea.devicePlacement.useMoreThanOne')}
         description={t('screens.adminArea.devicePlacement.useMoreThanOneDetail')}
       >
         <Switch
           label={t('screens.adminArea.devicePlacement.useMoreThanOne')}
-          isLabelHidden
-          isOn={isSpread}
-          onToggle={() => {
+          hideLabel
+          checked={isSpread}
+          onCheckedChange={() => {
             const next = !isSpread;
 
             setIsSpread(next);
@@ -102,7 +101,7 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
             });
           }}
         />
-      </SettingRow>
+      </ListRow>
 
       {isSpread ? (
         <>
@@ -131,47 +130,37 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
             />
           ))}
 
-          <SettingRow
+          <ListRow
             title={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull')}
             description={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFullDetail')}
           >
-            <OptionMenu
-              label={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull')}
-              groups={[
-                {
-                  name: t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull'),
-                  selectedId: whenFull,
-                  onSelect: (id) => {
-                    const picked = WhenDevicesFullSchema.safeParse(id);
+            <Select
+              aria-label={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull')}
+              size="sm"
+              value={whenFull}
+              onValueChange={(id) => {
+                const picked = WhenDevicesFullSchema.safeParse(id);
 
-                    if (!picked.success) {
-                      return;
-                    }
+                if (!picked.success) {
+                  return;
+                }
 
-                    const before = whenFull;
+                const before = whenFull;
 
-                    setWhenFull(picked.data);
-                    save({ whenDevicesFull: picked.data }, () => {
-                      setWhenFull(before);
-                    });
-                  },
-                  options: WHEN_FULL_CHOICES,
-                },
-              ]}
-              trigger={
-                <>
-                  <span className="truncate">
-                    {WHEN_FULL_CHOICES.find((choice) => choice.id === whenFull)?.label}
-                  </span>
-
-                  <Icon of={ChevronsUpDownIcon} size={15} className="shrink-0" />
-                </>
-              }
-              triggerShape="field"
-              align="end"
+                setWhenFull(picked.data);
+                save({ whenDevicesFull: picked.data }, () => {
+                  setWhenFull(before);
+                });
+              }}
               className="w-56 max-w-full"
-            />
-          </SettingRow>
+            >
+              {WHEN_FULL_CHOICES.map((choice) => (
+                <SelectItem key={choice.id} value={choice.id}>
+                  {choice.label}
+                </SelectItem>
+              ))}
+            </Select>
+          </ListRow>
         </>
       ) : null}
     </>

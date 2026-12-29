@@ -26,7 +26,7 @@ const MARKS: Partial<Record<BadgeTone, Glyph>> = {
 const Badge = ({
   children,
   tone = 'quiet',
-  soft = false,
+  soft,
   colour,
   icon,
   label,
@@ -40,7 +40,7 @@ const Badge = ({
   const Mark = icon === null ? undefined : (icon ?? (custom ? undefined : MARKS[tone]));
   const working = tone === 'working' && !custom;
   const markOnly = children === undefined || children === null;
-  const isSoft = soft || custom;
+  const isSoft = soft ?? custom;
   const dashed = tone === 'dashed' && !custom;
   return (
     <span
@@ -59,7 +59,7 @@ const Badge = ({
       )}
       data-tone={custom ? 'custom' : tone}
       data-size={size}
-      data-soft={soft || custom ? '' : undefined}
+      data-soft={isSoft ? '' : undefined}
       data-mark-only={markOnly ? '' : undefined}
       data-shine={shine ? '' : undefined}
       ref={(el) => {

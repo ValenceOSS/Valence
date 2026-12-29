@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { DataTable } from '@ValenceUI/DataTable';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
 import { releaseColumns } from '@ValenceScreens/components/AdminArea/releaseColumns';
 import { IndexerReportList } from '@ValenceScreens/components/AdminArea/components/IndexerReportList/IndexerReportList';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 import type { ReleasePickTableProps } from './ReleasePickTable.types';
 import { t } from '@ValenceI18n/t';
@@ -63,7 +63,7 @@ const ReleasePickTable = ({
               variant="secondary"
               size="xs"
               disabled={pickingId !== null}
-              isLoading={pickingId === row.original.id}
+              loading={pickingId === row.original.id}
               onClick={() => {
                 onPick(row.original, false);
               }}
@@ -87,10 +87,10 @@ const ReleasePickTable = ({
         label={t('common.releasesFound')}
         columns={columns}
         rows={found.releases}
-        height="parent"
+        height="fill"
         className="min-h-0 flex-1"
         getRowId={(release) => release.id}
-        emptyMessage={emptyMessage}
+        empty={emptyMessage}
       />
     </div>
   );

@@ -1,11 +1,14 @@
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { FormField } from '@ValenceUI/FormField';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TagField } from '@ValenceUI/TagField';
-import { TextField } from '@ValenceUI/TextField';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { TagsField } from '@ValenceScreens/components/TagsField/TagsField';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { TextArea } from '@ValenceLabs/core/components/TextArea/TextArea';
 import { CERTIFICATE_AGES } from '@ValenceCore/constants/CERTIFICATE_AGES';
 import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
 import { textOfValue } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/textOfValue';
@@ -71,36 +74,47 @@ const BulkField = ({
 
   const control =
     said !== null ? (
-      <p className="flex h-8 items-center text-[0.8125rem] text-text-muted">{said}</p>
+      <p className="flex h-8 items-center text-[0.8125rem] text-muted">{said}</p>
     ) : field === 'sortTitle' ? (
-      <p className="flex h-8 items-center text-[0.8125rem] text-text-muted">
+      <p className="flex h-8 items-center text-[0.8125rem] text-muted">
         {isMixed ? mixedWord : textOfValue(shared) || mixedWord}
       </p>
     ) : WORDS.includes(field) ? (
       <div className="flex flex-col gap-2">
-        <SegmentedRow
+        <ToggleGroup
           label={t('screens.adminArea.bulkField.whatToDoWithTheWords')}
           size="xs"
-          items={[
+          value={touch?.kind === 'words' ? touch.how : 'add'}
+          onValueChange={(next) => {
+            if (next !== '') {
+              ((how) => {
+                const words = touch?.kind === 'words' ? touch.words : [];
+
+                onTouch({
+                  kind: 'words',
+                  how: how === 'remove' ? 'remove' : how === 'replace' ? 'replace' : 'add',
+                  words:
+                    how === 'replace' && words.length === 0
+                      ? WordsSchema.parse(shared ?? [])
+                      : words,
+                });
+              })(next);
+            }
+          }}
+        >
+          {[
             { id: 'add', label: t('common.add') },
             { id: 'remove', label: t('common.forget') },
             { id: 'replace', label: t('common.replace') },
-          ]}
-          value={touch?.kind === 'words' ? touch.how : 'add'}
-          onSelect={(how) => {
-            const words = touch?.kind === 'words' ? touch.words : [];
-
-            onTouch({
-              kind: 'words',
-              how: how === 'remove' ? 'remove' : how === 'replace' ? 'replace' : 'add',
-              words:
-                how === 'replace' && words.length === 0 ? WordsSchema.parse(shared ?? []) : words,
-            });
-          }}
-        />
-        <TagField
+          ].map((item) => (
+            <Toggle key={item.id} value={item.id}>
+              {item.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+        <TagsField
           label={label}
-          isLabelHidden
+          hideLabel
           values={touch?.kind === 'words' ? touch.words : []}
           placeholder={
             isMixed
@@ -116,60 +130,84 @@ const BulkField = ({
       </div>
     ) : field === 'certifications' ? (
       known === undefined ? (
-        <TextField
-          label={regionName(region)}
-          isLabelHidden
-          value={touch?.kind === 'rating' ? (touch.rating ?? '') : sharedRating}
-          placeholder={isMixed ? mixedWord : ''}
-          onValueChange={(typed) => {
-            onTouch({ kind: 'rating', rating: typed.trim() === '' ? null : typed.trim() });
-          }}
-        />
+        <Field label={regionName(region)} hideLabel>
+          <Input
+            value={touch?.kind === 'rating' ? (touch.rating ?? '') : sharedRating}
+            placeholder={isMixed ? mixedWord : ''}
+            onValueChange={(typed) => {
+              onTouch({ kind: 'rating', rating: typed.trim() === '' ? null : typed.trim() });
+            }}
+          />
+        </Field>
       ) : (
-        <SelectField
-          label={regionName(region)}
-          isLabelHidden
-          value={
-            touch?.kind === 'rating' ? (touch.rating ?? '') : isMixed ? UNCHOSEN : sharedRating
-          }
-          placeholder={mixedWord}
-          options={[
-            { id: '', label: t('screens.adminArea.contentRatingField.noRating') },
-            ...Object.keys(known).flatMap((rating) => {
-              const age = describeRatingAge(region, rating);
+        <Field label={regionName(region)} hideLabel>
+          <Select
+            value={
+              touch?.kind === 'rating' ? (touch.rating ?? '') : isMixed ? UNCHOSEN : sharedRating
+            }
+            placeholder={mixedWord}
+            onValueChange={(id) => {
+              if (id !== null) {
+                ((rating) => {
+                  onTouch({ kind: 'rating', rating: rating === '' ? null : rating });
+                })(id);
+              }
+            }}
+          >
+            {[
+              { id: '', label: t('screens.adminArea.contentRatingField.noRating') },
+              ...Object.keys(known).flatMap((rating) => {
+                const age = describeRatingAge(region, rating);
 
-              return age === null ? [] : [{ id: rating, label: rating, detail: age }];
-            }),
-          ]}
-          onSelect={(rating) => {
-            onTouch({ kind: 'rating', rating: rating === '' ? null : rating });
-          }}
-        />
+                return age === null ? [] : [{ id: rating, label: rating, detail: age }];
+              }),
+            ].map((option) => (
+              <SelectItem
+                key={option.id}
+                value={option.id}
+                detail={'detail' in option ? option.detail : undefined}
+              >
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </Field>
       )
     ) : (
-      <TextField
-        label={label}
-        isLabelHidden
-        value={touch?.kind === 'set' ? textOfValue(touch.value) : textOfValue(shared)}
-        placeholder={isMixed ? mixedWord : ''}
-        type={
-          field === 'releaseDate' || field === 'addedAt'
-            ? 'date'
-            : NUMBERS.includes(field)
-              ? 'number'
-              : 'text'
-        }
-        {...(LONG.includes(field) ? { rows: 1, isGrowing: true } : {})}
-        {...(field === 'rating' ? { unit: '/ 10', min: 0, max: 10 } : {})}
-        {...(field === 'rottenTomatoes' ? { unit: '%', min: 0, max: 100 } : {})}
-        onValueChange={(typed) => {
-          onTouch({ kind: 'set', value: valueOfTyped(field, typed) });
-        }}
-      />
+      <Field label={label} hideLabel>
+        {LONG.includes(field) ? (
+          <TextArea
+            value={touch?.kind === 'set' ? textOfValue(touch.value) : textOfValue(shared)}
+            placeholder={isMixed ? mixedWord : ''}
+            rows={1}
+            grow
+            onChange={(event) => {
+              onTouch({ kind: 'set', value: valueOfTyped(field, event.currentTarget.value) });
+            }}
+          />
+        ) : (
+          <Input
+            value={touch?.kind === 'set' ? textOfValue(touch.value) : textOfValue(shared)}
+            placeholder={isMixed ? mixedWord : ''}
+            type={
+              field === 'releaseDate' || field === 'addedAt'
+                ? 'date'
+                : NUMBERS.includes(field)
+                  ? 'number'
+                  : 'text'
+            }
+            {...(field === 'rating' ? { unit: '/ 10', min: 0, max: 10 } : {})}
+            {...(field === 'rottenTomatoes' ? { unit: '%', min: 0, max: 100 } : {})}
+            onValueChange={(typed) => {
+              onTouch({ kind: 'set', value: valueOfTyped(field, typed) });
+            }}
+          />
+        )}
+      </Field>
     );
 
   return (
-    <FormField
+    <Field
       label={
         field === 'certifications'
           ? t('screens.adminArea.titleDetails.contentRatingIn', { country: regionName(region) })
@@ -190,7 +228,7 @@ const BulkField = ({
               {t('screens.adminArea.bulkField.doNotChange')}
             </Button>
           )}
-          <ActionMenu
+          <GroupedMenu
             label={t('common.moreForName', { name: label })}
             size="sm"
             align="end"
@@ -230,7 +268,7 @@ const BulkField = ({
       }
     >
       {control}
-    </FormField>
+    </Field>
   );
 };
 

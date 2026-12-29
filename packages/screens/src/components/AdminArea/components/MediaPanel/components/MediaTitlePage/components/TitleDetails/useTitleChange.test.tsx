@@ -2,7 +2,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useTitleChange } from './useTitleChange';
 import type { ReactNode } from 'react';
 
@@ -12,7 +13,8 @@ vi.mock('@ValenceClient/admin/fetchTitleMetadata', () => ({
   editTitleMetadata: edit,
   undoTitleChange: undo,
 }));
-vi.mock('@ValenceUI/notify', () => ({ notify: { worked: vi.fn(), failed: vi.fn() } }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: vi.fn() }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: vi.fn() }));
 
 const METADATA = {
   subject: { kind: 'film' as const, key: 'movie:603', libraryId: 'lib', isMatched: true },
@@ -50,14 +52,14 @@ describe('useTitleChange', () => {
 
     expect(outcome.isSaved).toBe(true);
     expect(cache.getQueryData(adminQueries.titleMetadata('a', 'title').queryKey)).toEqual(METADATA);
-    expect(vi.mocked(notify.worked).mock.calls[0]?.[0]).toBe('Saved 1 change');
+    expect(vi.mocked(worked).mock.calls[0]?.[0]).toBe('Saved 1 change');
 
     await act(async () => {
       await result.current.change({ set: { title: 'Mine again' } });
     });
 
-    expect(vi.mocked(notify.worked).mock.calls[1]?.[0]).toBe('Saved 2 changes');
-    expect(vi.mocked(notify.worked).mock.calls[0]?.[1]).toMatchObject({
+    expect(vi.mocked(worked).mock.calls[1]?.[0]).toBe('Saved 2 changes');
+    expect(vi.mocked(worked).mock.calls[0]?.[1]).toMatchObject({
       id: 'title-metadata-movie:603',
       action: { label: 'Undo' },
     });
@@ -74,7 +76,7 @@ describe('useTitleChange', () => {
     });
 
     expect(outcome).toEqual({ isSaved: false, reason: 'No' });
-    expect(notify.worked).not.toHaveBeenCalled();
+    expect(worked).not.toHaveBeenCalled();
   });
 
   it('undoes a change, saying why where it could not', async () => {
@@ -87,6 +89,6 @@ describe('useTitleChange', () => {
     });
 
     expect(undo).toHaveBeenCalledWith('a', 'title', 'set');
-    expect(notify.failed).toHaveBeenCalledWith('Changed since');
+    expect(failed).toHaveBeenCalledWith('Changed since');
   });
 });

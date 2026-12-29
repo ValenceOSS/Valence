@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { useQueries } from '@tanstack/react-query';
 import { useForm } from '@tanstack/react-form';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { cn } from '@ValenceUI/cn';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { Badge } from '@ValenceUI/Badge';
-import { SectionIndex } from '@ValenceUI/SectionIndex';
-import { notify } from '@ValenceUI/notify';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { SectionIndex } from '@ValenceLabs/core/components/SectionIndex/SectionIndex';
 import { sortKeyOf } from '@ValenceCore/functions/sortKeyOf';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { FIELDS_OF_KIND } from '@ValenceContracts/schemas/TitleEdit';
@@ -140,7 +140,7 @@ const TitleForm = ({
       }
 
       if (!outcome.isSaved) {
-        notify.failed(outcome.reason);
+        failed(outcome.reason);
         form.setFieldValue(field, serverNow.current[field] ?? null, {
           dontRunListeners: true,
           dontUpdateMeta: true,
@@ -258,7 +258,7 @@ const TitleForm = ({
                 id={id}
                 className="scroll-mt-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)]"
               >
-                <PanelCard
+                <Card
                   title={card.title}
                   {...(note === undefined && card.about === undefined
                     ? {}
@@ -294,7 +294,7 @@ const TitleForm = ({
                     ) : null}
                     {fields.map((field) => fieldOf(field, fields))}
                   </div>
-                </PanelCard>
+                </Card>
               </div>
             );
           })}

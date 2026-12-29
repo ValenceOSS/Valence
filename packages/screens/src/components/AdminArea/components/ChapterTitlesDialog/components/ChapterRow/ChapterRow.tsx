@@ -1,8 +1,7 @@
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
 import { secondsOfClock } from '@ValenceCore/functions/secondsOfClock';
 import { t } from '@ValenceI18n/t';
 import type { ChapterRowProps } from './ChapterRow.types';
@@ -39,22 +38,20 @@ const ChapterRow = ({
   return (
     <li className="flex flex-col gap-1">
       <div className="flex items-center gap-2">
-        <TextField
-          label={t('screens.adminArea.chapterTitles.startOfChapterNumber', named)}
-          isLabelHidden
+        <Input
+          aria-label={t('screens.adminArea.chapterTitles.startOfChapterNumber', named)}
           size="sm"
           className="w-24 shrink-0"
           placeholder="0:00"
           disabled={isDisabled || number === 1}
-          hasFocusOnMount={isNew}
+          autoFocus={isNew}
           value={chapter.clock}
           onValueChange={(clock) => {
             onChange({ clock, startSeconds: secondsOfClock(clock) });
           }}
         />
-        <TextField
-          label={t('screens.adminArea.chapterTitles.titleOfChapterNumber', named)}
-          isLabelHidden
+        <Input
+          aria-label={t('screens.adminArea.chapterTitles.titleOfChapterNumber', named)}
           size="sm"
           className="min-w-0 flex-1"
           disabled={isDisabled}
@@ -66,9 +63,9 @@ const ChapterRow = ({
         />
         {onPlay === null ? null : (
           <Button
-            isIconOnly
             variant="ghost"
             size="sm"
+            icon={isPlaying ? PauseFilledIcon : PlayFilledIcon}
             label={
               isPlaying
                 ? t('common.stop')
@@ -76,16 +73,15 @@ const ChapterRow = ({
             }
             disabled={!isPlaying && isWrong}
             onClick={onPlay}
-          >
-            <Icon of={isPlaying ? PauseFilledIcon : PlayFilledIcon} size={14} />
-          </Button>
+          />
         )}
-        <ActionMenu
+        <GroupedMenu
+          variant="ghost"
           label={t('common.actionsForName', {
             name: t('server.books.chapterNumbered', named),
           })}
           size="sm"
-          isDisabled={isDisabled}
+          disabled={isDisabled}
           groups={[
             {
               items: [
@@ -110,7 +106,7 @@ const ChapterRow = ({
         />
       </div>
       {isWrong ? (
-        <p className="font-body text-xs text-danger">
+        <p className="font-body text-xs text-error">
           {t('screens.adminArea.chapterTitles.startsAfterTheOneBefore')}
         </p>
       ) : null}

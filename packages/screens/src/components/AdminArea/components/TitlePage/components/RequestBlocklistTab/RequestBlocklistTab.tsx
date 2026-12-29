@@ -1,11 +1,11 @@
 import { translateMessage } from '@ValenceI18n/translateMessage';
 import { t } from '@ValenceI18n/t';
-import { notify } from '@ValenceUI/notify';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { liftRequestBlock } from '@ValenceClient/requests/fetchMediaRequests';
 import type { RequestBlocklistTabProps } from './RequestBlocklistTab.types';
@@ -33,11 +33,13 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
 
   if (blocked.isError) {
     return (
-      <CouldNotRead
-        said={t(
+      <ErrorState
+        tryAgainLabel={t('common.tryAgain')}
+        size="compact"
+        title={t(
           'screens.requestDetailDialog.requestBlocklistTab.whatItWillNotTryAgainCouldNotBeRead',
         )}
-        isTryingAgain={blocked.isFetching}
+        tryingAgain={blocked.isFetching}
         onTryAgain={() => {
           void blocked.refetch();
         }}
@@ -48,7 +50,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
   if (blocked.data === undefined) {
     return (
       <Spinner
-        isCentered
+        center="area"
         label={t('screens.requestDetailDialog.requestBlocklistTab.readingWhatItWillNotTry')}
         size="sm"
       />
@@ -57,7 +59,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
 
   if (blocked.data.length === 0) {
     return (
-      <p className="font-body text-sm text-text-muted">
+      <p className="font-body text-sm text-muted">
         {t('screens.requestDetailDialog.requestBlocklistTab.itHasGivenUpOnNothing')}
       </p>
     );
@@ -66,7 +68,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
   return (
     <div className="flex flex-col gap-3">
       {problem === null ? null : (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm text-error">
           {problem}
         </p>
       )}
@@ -82,7 +84,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
           >
             <span className="flex min-w-0 flex-col gap-0.5">
               <span className="min-w-0 break-all text-sm text-text">{block.title}</span>
-              <span className="text-xs text-text-muted">
+              <span className="text-xs text-muted">
                 {translateMessage(block.reason)} · {WHEN.format(new Date(block.at))}
               </span>
             </span>
@@ -90,7 +92,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
             <Button
               variant="ghost"
               size="xs"
-              isLoading={lifting === block.id}
+              loading={lifting === block.id}
               onClick={() => {
                 setLifting(block.id);
                 setProblem(null);
@@ -103,9 +105,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
                       return;
                     }
 
-                    notify.worked(
-                      t('screens.requestDetailDialog.requestBlocklistTab.liftedTheBlock'),
-                    );
+                    worked(t('screens.requestDetailDialog.requestBlocklistTab.liftedTheBlock'));
                     onLifted();
 
                     return cache.invalidateQueries({

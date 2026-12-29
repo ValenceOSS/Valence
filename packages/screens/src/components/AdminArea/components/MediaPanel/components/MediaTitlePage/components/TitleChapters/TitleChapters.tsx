@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { playbackQueries } from '@ValenceClient/query/playbackQueries';
 import { ChapterTitlesDialog } from '@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterTitlesDialog';
@@ -24,9 +24,9 @@ const TitleChapters = ({ mediaId, name }: TitleChaptersProps) => {
   }
 
   return (
-    <PanelCard title={t('common.chapters')}>
+    <Card title={t('common.chapters')}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-body text-sm text-text-muted">
+        <p className="font-body text-sm text-muted">
           {chapters.data === undefined
             ? null
             : chapters.data.length === 0
@@ -50,7 +50,7 @@ const TitleChapters = ({ mediaId, name }: TitleChaptersProps) => {
           setIsEditing(false);
         }}
       />
-    </PanelCard>
+    </Card>
   );
 };
 

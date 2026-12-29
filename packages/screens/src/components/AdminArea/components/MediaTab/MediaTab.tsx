@@ -10,7 +10,7 @@ import { rebuildArtefacts } from '@ValenceClient/library/fetchLibrary';
 import { deleteMedia } from '@ValenceClient/library/deleteMedia';
 import { deleteSeries } from '@ValenceClient/library/deleteSeries';
 import { fetchTrickplay } from '@ValenceClient/playback/fetchTrickplay';
-import { notify } from '@ValenceUI/notify';
+import { say as toast } from '@ValenceLabs/core/components/Toast/say';
 import { failureOfMissing, failureOfThrown } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { MediaPanel } from '@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel';
@@ -168,7 +168,7 @@ const MediaTabContents = ({
       onChooseMoment={(item) => {
         void fetchTrickplay(item.id).then((found) => {
           if (found === null) {
-            notify.say(t('screens.adminArea.scrubPreviewsForTitleHaveNot', { title: item.title }), {
+            toast(t('screens.adminArea.scrubPreviewsForTitleHaveNot', { title: item.title }), {
               description: t('screens.adminArea.aPreviewMomentCanBeChosen'),
             });
 

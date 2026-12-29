@@ -2,10 +2,10 @@ import {
   ChevronRight as ChevronRightIcon,
   Headphones as HeadphonesIcon,
 } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { describeLength } from '@ValenceClient/books/describeLength';
 import { whereFilesAre } from '@ValenceClient/books/whereFilesAre';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
@@ -42,20 +42,20 @@ const RecordingList = ({
 }: RecordingListProps) => (
   <div className="flex flex-col gap-1">
     {!saysFilesLength || filesSeconds === null || filesSeconds === 0 ? null : (
-      <p className="px-3 text-xs text-text-muted">
+      <p className="px-3 text-xs text-muted">
         {t('screens.adminArea.audiobookMatchDialog.yourFilesLast', {
           length: describeLength(filesSeconds),
         })}
       </p>
     )}
     {!saysFilesLength || files.length === 0 ? null : (
-      <p className="break-all px-3 text-xs text-text-muted">{whereFilesAre(files).join(' · ')}</p>
+      <p className="break-all px-3 text-xs text-muted">{whereFilesAre(files).join(' · ')}</p>
     )}
     {matches.length === 0 ? null : (
       <ul
         className={
           isInWell
-            ? 'valence-well flex flex-col divide-y divide-[var(--surface-line)] overflow-hidden rounded-xl'
+            ? 'valence-well flex flex-col divide-y divide-line overflow-hidden rounded-xl'
             : 'flex flex-col gap-0.5'
         }
       >
@@ -87,11 +87,13 @@ const RecordingList = ({
           return (
             <li key={`${match.source}:${match.id}`}>
               <Button
-                variant="row"
-                size="none"
-                label={match.title}
+                variant="ghost"
+                size="xs"
+                aria-label={match.title}
+                tooltip={false}
+                morph={false}
                 className={cn(
-                  'w-full items-center gap-3 px-3 py-2.5',
+                  'w-full items-center gap-3 px-3 py-2.5 h-auto justify-start whitespace-normal text-start [&>.v-btn-text]:contents',
                   isInWell ? 'rounded-none' : '',
                 )}
                 onClick={() => {
@@ -124,7 +126,7 @@ const RecordingList = ({
                     <span className="truncate text-xs text-text">{who.join(' · ')}</span>
                   )}
                   {about.length === 0 ? null : (
-                    <span className="truncate text-xs text-text-muted">{about.join(' · ')}</span>
+                    <span className="truncate text-xs text-muted">{about.join(' · ')}</span>
                   )}
                 </span>
 

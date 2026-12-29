@@ -46,7 +46,7 @@ describe('LibraryUseList', () => {
   it('keeps the last one on', () => {
     render(<LibraryUseList libraries={LIBRARIES} chosen={['films']} onChange={vi.fn()} />);
 
-    expect(screen.getByRole('switch', { name: 'Films' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Films' })).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByRole('switch', { name: 'Shows' })).toBeEnabled();
   });
 

@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { DataTable } from '@ValenceUI/DataTable';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
 import { FolderLink } from '@ValenceScreens/components/FolderLink/FolderLink';
 import { folderOf } from '@ValenceCore/functions/folderOf';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { TitleFile } from '@ValenceContracts/schemas/AdminCatalogue';
 import type { TitlePart } from '@ValenceClient/requests/TitlePart.types';
 import type { TrackTableProps } from './TrackTable.types';
@@ -82,7 +82,7 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
         header: '#',
         accessorFn: (row) => row.disc * TRACKS_A_DISC + row.number,
         cell: ({ row }) => (
-          <span className="tabular-nums text-text-muted">
+          <span className="tabular-nums text-muted">
             {isOneDisc
               ? row.original.number
               : `${String(row.original.disc)}.${String(row.original.number)}`}
@@ -104,7 +104,7 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
         header: t('screens.adminArea.titlePage.trackTable.length'),
         accessorFn: (row) => row.seconds ?? 0,
         cell: ({ row }) => (
-          <span className="tabular-nums text-sm text-text-muted">
+          <span className="tabular-nums text-sm text-muted">
             {row.original.seconds === null ? '—' : formatDuration(row.original.seconds)}
           </span>
         ),
@@ -127,9 +127,9 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
           const { path } = row.original;
 
           return path === null ? (
-            <span className="text-xs text-text-muted">—</span>
+            <span className="text-xs text-muted">—</span>
           ) : (
-            <span className="block max-w-52 text-xs text-text-muted">
+            <span className="block max-w-52 text-xs text-muted">
               {onOpenFolder === undefined ? (
                 <span className="block truncate">{path.split('/').at(-1) ?? path}</span>
               ) : (

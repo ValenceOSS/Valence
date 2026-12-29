@@ -28,4 +28,9 @@ type LibrariesPanelProps = {
   onHideSetup?: () => void;
 };
 
-export type { LibrariesPanelProps };
+type LibraryRow = Library & {
+  reading: ScanEntry | undefined;
+  work: ScanEntry[];
+};
+
+export type { LibrariesPanelProps, LibraryRow };

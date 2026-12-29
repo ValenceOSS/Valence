@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { saveLibraryLock } from '@ValenceClient/admin/saveLibraryLock';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
@@ -25,8 +26,8 @@ const RELOCK_CHOICES = [
 
 /**
  * Locks a library behind a password or PIN, saying how long an unlocking lasts, or takes the lock
- * away, as one row of its settings: a lock that is there says so with a way to change or remove it,
- * and setting one opens a small form beneath the row. Saved on its own rather than with the rest of
+ * away, as one row of its settings with a switch: turning it on opens a small form beneath the row,
+ * turning it off takes the lock away, and a lock that is there can be changed beside it. Saved on its own rather than with the rest of
  * the library's settings, since a lock is not something to change by accident while renaming it.
  *
  * @param libraryId - The library.
@@ -60,7 +61,7 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
 
   return (
     <>
-      <SettingRow
+      <ListRow
         title={t('screens.adminArea.libraryLockRow.lock')}
         info={
           <SettingInfo
@@ -69,13 +70,8 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
           />
         }
       >
-        <span className="flex items-center gap-2">
-          {hasLock ? (
-            <Badge size="sm" tone="success">
-              {t('screens.adminArea.sourcedField.locked')}
-            </Badge>
-          ) : null}
-          {isSetting ? null : (
+        <span className="flex items-center gap-3">
+          {hasLock && !isSetting ? (
             <Button
               variant="secondary"
               size="sm"
@@ -83,37 +79,43 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
                 setIsSetting(true);
               }}
             >
-              {hasLock ? t('common.change') : t('screens.adminArea.libraryLockRow.setALock')}
-            </Button>
-          )}
-          {hasLock && !isSetting ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              label={t('screens.adminArea.libraryLockRow.takeTheLockAway')}
-              onClick={() => {
-                save(null);
-              }}
-            >
-              {t('common.forget')}
+              {t('common.change')}
             </Button>
           ) : null}
+          <Switch
+            label={t('screens.adminArea.libraryLockRow.lock')}
+            hideLabel
+            checked={hasLock || isSetting}
+            onCheckedChange={(isOn) => {
+              if (isOn) {
+                setIsSetting(true);
+              } else if (hasLock) {
+                save(null);
+              } else {
+                setSecret('');
+                setIsSetting(false);
+              }
+            }}
+          />
         </span>
-      </SettingRow>
+      </ListRow>
 
       {isSetting ? (
         <div className="flex flex-col gap-3 py-3">
           <div className="flex flex-wrap items-end gap-3">
-            <TextField
+            <Field
               label={t('screens.adminArea.libraryLockRow.newSecret')}
-              type="password"
-              size="sm"
-              value={secret}
-              autoComplete="new-password"
-              hasFocusOnMount
               className="min-w-0 flex-1"
-              onValueChange={setSecret}
-            />
+            >
+              <Input
+                type="password"
+                size="sm"
+                value={secret}
+                autoComplete="new-password"
+                autoFocus
+                onValueChange={setSecret}
+              />
+            </Field>
             <div className="flex flex-col gap-1.5">
               <span className="text-sm font-medium text-text">
                 {t('screens.adminArea.libraryLockRow.locksAgainAfter')}

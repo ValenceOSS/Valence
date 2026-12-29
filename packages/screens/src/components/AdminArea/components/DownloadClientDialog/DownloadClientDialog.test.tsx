@@ -307,7 +307,7 @@ describe('DownloadClientDialog', () => {
       'qBittorrent rejected the username or password',
     );
     expect(
-      screen.getByRole('button', { name: 'Test' }).querySelector('.text-danger'),
+      screen.getByRole('button', { name: 'Test' }).querySelector('.text-error'),
     ).not.toBeNull();
   });
 
