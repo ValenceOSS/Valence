@@ -164,6 +164,7 @@ const draw = (props: Partial<AccountEditorProps> = {}) => {
       now={0}
       held={null}
       canEmailSetupLinks={false}
+      isOutOfReach={false}
       roles={[]}
       {...told}
       {...props}
@@ -191,6 +192,7 @@ const Kept = ({ opensOn }: { opensOn: AccountEditorPage }) => {
       held={null}
       onHeld={() => undefined}
       canEmailSetupLinks={false}
+      isOutOfReach={false}
       roles={[]}
       onChanged={() => Promise.resolve()}
       onBan={() => undefined}
@@ -371,6 +373,13 @@ describe('AccountEditor', () => {
     expect(within(theList()).queryByRole('button', { name: 'Unban' })).not.toBeInTheDocument();
   });
 
+  it.each([false, true])('offers neither on an account out of reach, banned: %s', (isBanned) => {
+    draw({ account: anAccount({ isBanned }), isOutOfReach: true });
+
+    expect(within(theList()).queryByRole('button', { name: 'Ban' })).not.toBeInTheDocument();
+    expect(within(theList()).queryByRole('button', { name: 'Unban' })).not.toBeInTheDocument();
+  });
+
   it('offers no button to save, since every change is kept the moment it is made', () => {
     draw();
 
@@ -420,6 +429,7 @@ describe('AccountEditor', () => {
         now={0}
         held={null}
         canEmailSetupLinks={false}
+        isOutOfReach={false}
         roles={[]}
         onPage={vi.fn()}
         onClose={vi.fn()}
@@ -441,6 +451,7 @@ describe('AccountEditor', () => {
         now={0}
         held={null}
         canEmailSetupLinks={false}
+        isOutOfReach={false}
         roles={[]}
         onPage={vi.fn()}
         onClose={vi.fn()}

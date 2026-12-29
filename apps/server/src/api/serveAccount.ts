@@ -111,14 +111,31 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   };
 
   app.openapi(listAccountsRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.manage'))) {
+    const actor = await readActor(context.req.raw.headers);
+
+    if (actor === null || !actor.permissions.has('account.manage')) {
       return context.json(refuse('common.thatIsForAdministrators'), 403);
     }
 
+    const accounts = await describeAccounts();
+    const ownerId = await theOwner();
+
     return context.json(
       {
-        accounts: await describeAccounts(),
+        accounts,
         canEmailSetupLinks: await email.isOn('setupLinks'),
+        outOfReach: accounts
+          .filter(
+            (account) =>
+              checkAccountAction({
+                actorId: actor.id,
+                ownerId,
+                actorHighestPosition: actor.highestPosition,
+                targetId: account.id,
+                targetHighestPosition: account.position,
+              }) !== null,
+          )
+          .map((account) => account.id),
       },
       200,
     );

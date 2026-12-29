@@ -91,6 +91,8 @@ const NO_ACCOUNTS: Account[] = [];
 
 const NO_ROLES: Role[] = [];
 
+const NOBODY: readonly string[] = [];
+
 /**
  * The roles worth showing on an account's row: all of them, less any role every account holds,
  * which says nothing about this one, unless that would leave none.
@@ -137,6 +139,8 @@ const AccountsPanel = () => {
 
   const accounts = askedAccounts.data?.accounts ?? NO_ACCOUNTS;
   const canEmailSetupLinks = askedAccounts.data?.canEmailSetupLinks ?? false;
+  const outOfReachIds = askedAccounts.data?.outOfReach ?? NOBODY;
+  const outOfReach = useMemo(() => new Set(outOfReachIds), [outOfReachIds]);
   const roles = askedRoles.data?.roles ?? NO_ROLES;
   const picked = accounts.find((account) => account.id === accountId) ?? null;
   const [now] = useState(() => Date.now());
@@ -479,8 +483,8 @@ const AccountsPanel = () => {
                     ],
                   },
                   {
-                    items: [
-                      ...(!mayManageAccounts
+                    items:
+                      !mayManageAccounts || outOfReach.has(account.id)
                         ? []
                         : [
                             {
@@ -502,17 +506,16 @@ const AccountsPanel = () => {
                                 setAsking({ kind: 'ban', account });
                               },
                             },
-                          ]),
-                      {
-                        id: 'remove',
-                        label: t('screens.adminArea.accountsPanel.deleteAccount'),
-                        icon: <Icon of={BinFilledIcon} size={15} />,
-                        isDestructive: true,
-                        onChoose: () => {
-                          setAsking({ kind: 'remove', account });
-                        },
-                      },
-                    ],
+                            {
+                              id: 'remove',
+                              label: t('screens.adminArea.accountsPanel.deleteAccount'),
+                              icon: <Icon of={BinFilledIcon} size={15} />,
+                              isDestructive: true,
+                              onChoose: () => {
+                                setAsking({ kind: 'remove', account });
+                              },
+                            },
+                          ],
                   },
                 ]}
               />
@@ -526,6 +529,7 @@ const AccountsPanel = () => {
       doing,
       everyonesRoles,
       mayManageAccounts,
+      outOfReach,
       roleColours,
       held,
       now,
@@ -744,6 +748,7 @@ const AccountsPanel = () => {
           }
         }}
         canEmailSetupLinks={canEmailSetupLinks}
+        isOutOfReach={picked !== null && outOfReach.has(picked.id)}
         roles={roles}
         onChanged={reload}
         onBan={(account) => {

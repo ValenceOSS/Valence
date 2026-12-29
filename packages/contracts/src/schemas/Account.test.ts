@@ -49,4 +49,8 @@ describe('AccountSchema', () => {
   it('reads the list the accounts endpoint answers with', () => {
     expect(AccountListSchema.parse({ accounts: [account] }).accounts).toHaveLength(1);
   });
+
+  it('takes nobody to be out of reach where the list does not say', () => {
+    expect(AccountListSchema.parse({ accounts: [account] }).outOfReach).toEqual([]);
+  });
 });

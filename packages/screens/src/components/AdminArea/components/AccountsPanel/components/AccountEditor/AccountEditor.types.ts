@@ -20,6 +20,7 @@ type AccountEditorProps = {
   held: IssuedSetupLink | null;
   onHeld: (link: IssuedSetupLink | null) => void;
   canEmailSetupLinks: boolean;
+  isOutOfReach: boolean;
   roles: readonly Role[];
   onChanged: () => Promise<void>;
   onBan: (account: Account) => void;
