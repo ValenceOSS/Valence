@@ -22,7 +22,7 @@ const desktopAppOffer = (): string | null => {
     return null;
   }
 
-  const system = desktopSystemOf(navigator.userAgent, navigator.maxTouchPoints);
+  const system = desktopSystemOf(navigator.userAgent, navigator.maxTouchPoints, navigator.platform);
 
   return system === null ? null : SYSTEM_NAMES[system]();
 };

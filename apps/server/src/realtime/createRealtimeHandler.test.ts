@@ -653,6 +653,32 @@ describe('createRealtimeHandler, what a device says it is', () => {
     expect(world.presenceCalls.clientLabels).toStrictEqual(['Edge on Windows']);
   });
 
+  it('believes a page on Android over a connection opened as a Linux computer', async () => {
+    const world = createWorld();
+    const session = world.handler.open(
+      {
+        accountId: 'me',
+        profileId: null,
+        userAgent:
+          'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Safari/537.36',
+      },
+      world.socket,
+    );
+
+    await session.receive(
+      JSON.stringify({
+        kind: 'identify',
+        profileId: null,
+        clientId: 'tab-one',
+        clientKind: 'browser',
+        device: { id: 'browser-device-1', system: 'android', form: 'tablet' },
+      }),
+    );
+
+    expect(world.presenceCalls.labels).toStrictEqual(['Android tablet']);
+    expect(world.presenceCalls.clientLabels).toStrictEqual(['Samsung Internet on Android']);
+  });
+
   it('reads a tab from an older build by its user agent, not by the label it gave itself', async () => {
     const world = createWorld();
     const session = world.handler.open(
