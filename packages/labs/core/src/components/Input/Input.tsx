@@ -1,4 +1,5 @@
 import { Input as BaseInput } from '@base-ui/react/input';
+import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
 import { useId, useState } from 'react';
 import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
 import { useRestrict } from './useRestrict';
@@ -26,7 +27,7 @@ const Input = ({
   ...rest
 }: InputProps) => {
   const group = useInputGroup();
-  const size = sizeProp ?? group?.size ?? 'md';
+  const size = useRowSize(sizeProp ?? group?.size ?? 'md');
   const shape = shapeProp ?? group?.shape ?? 'rounded';
   const unitId = useId();
   const [control, setControl] = useState<HTMLInputElement | null>(null);

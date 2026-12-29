@@ -1,4 +1,5 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
+import { ListRowAnswerContext } from '@ValenceLabs/core/components/ListRow/ListRowAnswerContext';
 import { useCallback, useEffect, useRef } from 'react';
 import type { DialogProps } from './Dialog.types';
 import { cn } from '@ValenceLabs/core/functions/cn';
@@ -102,7 +103,7 @@ const Dialog = ({
                   />
                 </Button>
               ) : null}
-              {children}
+              <ListRowAnswerContext value={false}>{children}</ListRowAnswerContext>
             </div>
           </BaseDialog.Popup>
         </BaseDialog.Viewport>

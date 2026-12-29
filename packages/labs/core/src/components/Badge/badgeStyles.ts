@@ -30,7 +30,7 @@ const badgeStyles = cva(
         dashed:
           '[--on:var(--color-text)] [--tone:var(--color-muted)] relative bg-transparent text-inherit [--dash:color-mix(in_oklab,currentColor_55%,transparent)] [--radius:calc(var(--h-badge,24px)/2)] [--sw:1.5px]',
         custom:
-          '[--ink:color-mix(in_oklab,var(--tone)_70%,var(--color-text))] [--on:var(--color-text)] bg-(--tone) text-(--on)',
+          '[--ink:color-mix(in_oklab,var(--tone)_70%,var(--color-text))] [--on:oklch(from_var(--tone)_calc(clamp(0,(0.68_-_l)*100,1)*0.78_+_0.2)_calc(c*0.35)_h)] bg-(--tone) text-(--on)',
       },
       size: {
         xs: 'h-[18px] gap-[3px] px-1.5 text-[11px] leading-none',

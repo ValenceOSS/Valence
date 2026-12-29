@@ -36,7 +36,9 @@ type DialogAction = {
 };
 
 type DialogFooterProps = {
-  confirm?: DialogAction & { destructive?: boolean | undefined; submit?: boolean | undefined };
+  confirm?:
+    | (DialogAction & { destructive?: boolean | undefined; submit?: boolean | undefined })
+    | undefined;
   dismiss?: DialogAction | undefined;
   lead?: ReactNode | undefined;
   note?: string | undefined;

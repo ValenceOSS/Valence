@@ -62,6 +62,14 @@ describe('TruncatedText', () => {
     expect(screen.getByText(NAME)).toHaveClass('truncate', 'text-sm');
   });
 
+  it('keeps the end in view and cuts the middle when asked to', () => {
+    render(<TruncatedText text="Q4-board-deck-final-v3.pdf" keepEnd={10} />);
+
+    expect(screen.getByLabelText('Q4-board-deck-final-v3.pdf')).toBeInTheDocument();
+    expect(screen.getByText('nal-v3.pdf')).toHaveClass('shrink-0');
+    expect(screen.getByText('Q4-board-deck-fi')).toHaveClass('truncate');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(TruncatedText.displayName).toBe('TruncatedText');
   });

@@ -1,4 +1,5 @@
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { Button as BaseButton } from '@base-ui/react/button';
@@ -62,7 +63,7 @@ const Button = ({
   const morph = useWidthMorph(ref, morphs && swap === undefined && hold === undefined);
   const held = useHoldToConfirm(hold);
   const group = useInputGroup();
-  const size = sizeProp ?? group?.size ?? 'md';
+  const size = useRowSize(sizeProp ?? group?.size ?? 'md');
   const shape = shapeProp ?? group?.shape ?? 'rounded';
   const container = partOf<{ children: ReactNode }>(children, ButtonContainer);
   const menu = partOf<ButtonMenuProps>(children, ButtonMenu);
@@ -122,7 +123,7 @@ const Button = ({
       ) : null}
       {Icon ? <Icon className="v-ic" aria-hidden="true" /> : null}
       {hasText && swap === undefined && hold === undefined ? (
-        <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge]:flex-1 has-[>.v-badge]:justify-between has-[>.v-badge]:gap-3">
+        <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge,>.v-kbd]:flex-1 has-[>.v-badge,>.v-kbd]:justify-between has-[>.v-badge,>.v-kbd]:gap-3">
           {content}
         </span>
       ) : null}
@@ -161,7 +162,7 @@ const Button = ({
           aria-hidden="true"
           ref={(el) => el?.style.setProperty('--hold-for', `${held.duration}ms`)}
         >
-          <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge]:flex-1 has-[>.v-badge]:justify-between has-[>.v-badge]:gap-3">
+          <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge,>.v-kbd]:flex-1 has-[>.v-badge,>.v-kbd]:justify-between has-[>.v-badge,>.v-kbd]:gap-3">
             {content}
           </span>
         </span>

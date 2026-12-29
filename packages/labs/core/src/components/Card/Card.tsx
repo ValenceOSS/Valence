@@ -31,7 +31,7 @@ const Card = ({
     );
   const head = headed ? (
     <header
-      className="v-card-head grid gap-1 [padding:8px_8px_8px_16px] data-tabbed:pb-0 [.v-card[data-look=shell]>&]:[padding:4px_4px_8px_12px] [.v-card[data-look=shell]>&[data-tabbed]]:pb-0"
+      className="v-card-head grid gap-1 [padding:8px_8px_8px_16px] data-tabbed:pb-0 [.v-card[data-look=shell]>&_.v-tab-list[data-look=underline]]:[box-shadow:none]! [.v-card[data-look=shell]>&]:[padding:4px_4px_8px_12px] [.v-card[data-look=shell]>&[data-tabbed]]:pb-0"
       data-tabbed={tabs === undefined ? undefined : ''}
     >
       {title === undefined && actions === undefined ? null : (

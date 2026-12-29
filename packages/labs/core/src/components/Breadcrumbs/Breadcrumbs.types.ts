@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
 type Crumb = {
@@ -15,6 +16,7 @@ type BreadcrumbsProps = {
   size?: 'xs' | 'sm' | undefined;
   most?: number | undefined;
   moreLabel?: string | undefined;
+  start?: ReactNode | undefined;
   className?: string | undefined;
 };
 

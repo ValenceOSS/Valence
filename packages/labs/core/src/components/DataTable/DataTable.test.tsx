@@ -421,6 +421,39 @@ describe('DataTable', () => {
     expect(titles()).toEqual(['Heat', 'Arrival', 'Alien']);
   });
 
+  it('still sorts the rows it holds when told to while telling whoever owns the sort', async () => {
+    const onSortingChange = vi.fn();
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        sorting={{ id: 'year', descending: true }}
+        onSortingChange={onSortingChange}
+        sortsHeldRows
+      />,
+    );
+    expect(titles()).toEqual(['Arrival', 'Heat', 'Alien']);
+    await userEvent.click(screen.getByRole('button', { name: /Year/u }));
+    expect(onSortingChange).toHaveBeenCalledWith({ id: 'year', descending: false });
+  });
+
+  it('offers to open a row whose rows beneath are not known yet', () => {
+    render(
+      <DataTable
+        label="Films"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+        getRowName={(r) => r.title}
+        canOpen={(r) => r.id === 'heat'}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Open Heat' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Open Alien' })).not.toBeInTheDocument();
+  });
+
   it('pins columns to its edges and resizes the rest', () => {
     render(
       <DataTable
@@ -645,5 +678,28 @@ describe('DataTable', () => {
     scroller.scrollTop = 4000;
     fireEvent.scroll(scroller);
     expect(screen.getAllByRole('row', { hidden: true }).length).toBeLessThan(300);
+  });
+
+  it('measures its edges again when the rows themselves grow or shrink', () => {
+    const watched: Element[] = [];
+
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe(target: Element) {
+          watched.push(target);
+        }
+
+        unobserve() {}
+
+        disconnect() {}
+      },
+    );
+
+    const { container } = render(<DataTable label="Films" columns={columns} rows={rows} />);
+
+    expect(watched).toContain(container.querySelector('.v-table-grid'));
+
+    vi.unstubAllGlobals();
   });
 });

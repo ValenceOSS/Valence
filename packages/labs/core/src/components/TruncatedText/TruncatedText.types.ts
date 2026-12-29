@@ -3,6 +3,7 @@ import type { TooltipSide } from '@ValenceLabs/core/components/Tooltip/Tooltip.t
 type TruncatedTextProps = {
   text: string;
   side?: TooltipSide | undefined;
+  keepEnd?: number | undefined;
   className?: string | undefined;
 };
 

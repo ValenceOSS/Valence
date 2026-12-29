@@ -37,6 +37,14 @@ const KEYS: Readonly<Record<string, readonly [string[], string][]>> = {
     [['Esc'], 'Closes the menu and returns focus to its trigger'],
     [['A–Z'], 'Moves to the next item starting with that letter'],
   ],
+  FileManager: [
+    [['↓', '↑'], 'Moves between entries, choosing the one moved to'],
+    [['←', '→'], 'Moves across a row of tiles, or up and into folders in columns'],
+    [['Shift', '↓'], 'Extends the choice to the entry moved to'],
+    [['Home', 'End'], 'Moves to the first or last entry'],
+    [['Enter'], 'Opens the entry with focus'],
+    [['Esc'], 'Chooses nothing'],
+  ],
   ContextMenu: [
     [['Shift', 'F10'], 'Opens the menu where focus is'],
     [['↓', '↑'], 'Moves between items'],

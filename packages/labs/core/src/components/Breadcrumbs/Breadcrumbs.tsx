@@ -17,6 +17,7 @@ const Breadcrumbs = ({
   size = 'xs',
   most = 5,
   moreLabel = 'More of the path',
+  start,
   className,
 }: BreadcrumbsProps) => {
   const row = useRef<HTMLOListElement>(null);
@@ -42,12 +43,13 @@ const Breadcrumbs = ({
     <nav aria-label={label} className={cn('min-w-0 font-sans', className)} data-size={size}>
       <ol
         ref={row}
-        className="m-0 flex list-none items-center gap-0.5 overflow-x-auto p-0 [scrollbar-width:none]"
+        className="-m-1 flex list-none items-center gap-0.5 overflow-x-auto p-1 [scrollbar-width:none]"
       >
+        {start === undefined ? null : step('start', true, start)}
         {lead.map((c) =>
           step(
             c.value,
-            true,
+            start === undefined,
             <BreadcrumbsItem crumb={c} here={false} size={size} onNavigate={onNavigate} />,
           ),
         )}
@@ -70,7 +72,7 @@ const Breadcrumbs = ({
           <Fragment key={c.value}>
             {step(
               c.value,
-              lead.length === 0 && at === 0,
+              start === undefined && lead.length === 0 && at === 0,
               <BreadcrumbsItem
                 crumb={c}
                 here={c.value === last}
