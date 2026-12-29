@@ -243,7 +243,10 @@ const createArrAppService = ({
           try {
             synced.push({ app, outcome: await prowlarr.sync(app) });
           } catch (error) {
-            synced.push({ app, outcome: error instanceof ArrAppFailure ? error.translatable : UNASKABLE });
+            synced.push({
+              app,
+              outcome: error instanceof ArrAppFailure ? error.translatable : UNASKABLE,
+            });
           }
         }
       }

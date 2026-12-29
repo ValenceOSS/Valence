@@ -51,7 +51,9 @@ const answerPluginCall = async (
     return {
       ok: false,
       problem:
-        error instanceof MessageError ? error.translatable : toMessage('common.theClientCouldNotBeAsked'),
+        error instanceof MessageError
+          ? error.translatable
+          : toMessage('common.theClientCouldNotBeAsked'),
     };
   }
 };

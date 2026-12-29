@@ -50,7 +50,9 @@ const problemOf = async (promise: Promise<object | void>): Promise<string> => {
 
     return 'none';
   } catch (error) {
-    return error instanceof MessageError ? (error.translatable.code ?? error.translatable.message) : 'other';
+    return error instanceof MessageError
+      ? (error.translatable.code ?? error.translatable.message)
+      : 'other';
   }
 };
 
