@@ -111,7 +111,7 @@ const LiveTvPanel = () => {
             items: [
               {
                 id: 'read',
-                label: say('screens.adminArea.liveTvPanel.scanNow'),
+                label: say('screens.adminArea.overviewPanel.diskUsageCard.rescan'),
                 icon: RefreshCwFilledIcon,
                 isDisabled: reading !== null,
                 onChoose: () => {

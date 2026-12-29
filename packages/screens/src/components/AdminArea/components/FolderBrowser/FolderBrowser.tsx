@@ -47,7 +47,7 @@ const folderLabelsOf = (): Partial<FileManagerLabels> => ({
   views: say('screens.adminArea.fileManager.viewAs'),
   list: say('screens.adminArea.fileManager.asList'),
   grid: say('screens.adminArea.fileManager.asGrid'),
-  columns: say('screens.adminArea.fileManager.asColumns'),
+  columns: say('screens.adminArea.mediaPanel.columns'),
   name: say('common.name'),
   size: say('common.size'),
   changed: say('screens.adminArea.filesPanel.changed'),

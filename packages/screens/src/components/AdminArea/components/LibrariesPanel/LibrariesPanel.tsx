@@ -260,7 +260,7 @@ const LibrariesPanel = ({
               latest.current.onScan(row.original.id);
             }}
           >
-            {say('screens.adminArea.liveTvPanel.scanNow')}
+            {say('screens.adminArea.overviewPanel.diskUsageCard.rescan')}
             <Icon of={RefreshCwFilledIcon} size={14} />
           </Button>
         ),

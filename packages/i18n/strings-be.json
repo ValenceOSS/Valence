@@ -22784,11 +22784,6 @@
     "context": "In the side of the admin’s file manager that says what is chosen. Beside how much several chosen things take on the disk between them."
   },
   {
-    "handler": "screens.adminArea.fileManager.asColumns",
-    "text": "Columns",
-    "context": "The button that shows the open folder beside every folder above it, a column each. In the admin’s file manager, Media’s folders shown like a desktop file browser."
-  },
-  {
     "handler": "screens.adminArea.fileManager.asGrid",
     "text": "Grid",
     "context": "The button that shows a folder as large tiles. In the admin’s file manager, Media’s folders shown like a desktop file browser."
@@ -25552,11 +25547,6 @@
     "handler": "screens.adminArea.liveTvPanel.samsungTvPlusGuide",
     "text": "Праграма Samsung TV Plus",
     "context": "Button adding the free Samsung TV Plus programme guide to a live TV source."
-  },
-  {
-    "handler": "screens.adminArea.liveTvPanel.scanNow",
-    "text": "Скануй зараз",
-    "context": "Button that reads a live TV source again now."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.signedInAsUsername",

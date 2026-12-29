@@ -61,7 +61,7 @@ const labelsOf = (): Partial<FileManagerLabels> => ({
   views: say('screens.adminArea.fileManager.viewAs'),
   list: say('screens.adminArea.fileManager.asList'),
   grid: say('screens.adminArea.fileManager.asGrid'),
-  columns: say('screens.adminArea.fileManager.asColumns'),
+  columns: say('screens.adminArea.mediaPanel.columns'),
   inspector: say('common.details'),
   places: say('common.libraries'),
   name: say('common.name'),

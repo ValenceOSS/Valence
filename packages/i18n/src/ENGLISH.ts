@@ -5406,7 +5406,6 @@ const ENGLISH = {
   'screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy':
     'Shares its space with another copy',
   'screens.adminArea.fileDetails.together': 'Together',
-  'screens.adminArea.fileManager.asColumns': 'Columns',
   'screens.adminArea.fileManager.asGrid': 'Grid',
   'screens.adminArea.fileManager.asList': 'List',
   'screens.adminArea.fileManager.dropToUploadHere': 'Drop to upload here',
@@ -6129,7 +6128,6 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.readNameCountChannels': 'Read {count} channels from {name}.',
   'screens.adminArea.liveTvPanel.removeThisSource': 'Remove this source?',
   'screens.adminArea.liveTvPanel.samsungTvPlusGuide': 'Samsung TV Plus guide',
-  'screens.adminArea.liveTvPanel.scanNow': 'Rescan',
   'screens.adminArea.liveTvPanel.signedInAsUsername': 'Signed in as {username}',
   'screens.adminArea.liveTvPanel.streamAddress': 'Stream address',
   'screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou':
